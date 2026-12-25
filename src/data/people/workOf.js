@@ -93,7 +93,7 @@ export const holdsPost = (card) => POSTS.has(titleOf(card));
 /** @param {Card} card @returns {boolean} */
 export const servesOffice = (card) => OFFICES.has(titleOf(card)) || (card?.category === 'government');
 /** @param {Card} card @returns {boolean} */
-export const hasCustomers = (card) => !NO_CUSTOMERS.has(titleOf(card)) && card?.category !== 'government' && card?.category !== 'religious';
+export const hasCustomers = (card) => !NO_CUSTOMERS.has(titleOf(card)) && !['government', 'religious', 'criminal'].includes(String(card?.category)) && /** @type {{ kind?: unknown } | null | undefined} */ (card?.institution)?.kind !== 'power'; // the face of a power keeps no house of its own
 /** Whether wares are bought and sold under their roof. @param {Card} card @returns {boolean} */
 export const sellsWares = (card) => hasCustomers(card) && !NO_WARES.has(titleOf(card));
 /** @param {Card} card @returns {boolean} */

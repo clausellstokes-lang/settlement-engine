@@ -54,7 +54,7 @@ function honorificReadOf(card, settlement) {
   if (!inst) return { honorific: '', sexless: false };
   const c = recordOf(card);
   const place = settlement && typeof settlement === 'object'
-    ? { coastal: waterOf(/** @type {import('../facts/terrain.js').TerrainRecord} */ (settlement)).coast, culture: resolveSettlementCulture(/** @type {object} */ (settlement)) }
+    ? { coastal: waterOf(/** @type {import('../facts/terrain.js').TerrainRecord} */ (settlement)).coast, culture: resolveSettlementCulture(/** @type {object} */ (settlement)), tier: recordOf(settlement).tier }
     : {};
   const seed = `${String(c.id || c.name || '')}::${inst.name}`;
   const sex = honorificSexOf(c); // 127-14: the sex from the stored title (both pages alike); AR-17: or none in hand

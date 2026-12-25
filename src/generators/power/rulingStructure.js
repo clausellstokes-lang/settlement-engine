@@ -526,20 +526,20 @@ export const generatePowerStructure = (
                     ? 'Hereditary landowners whose cooperation the crown depends on for levies, taxes, and regional order. Not powerful enough to dictate, but essential enough to court.'
                     : 'Noble families nominally loyal to the crown, but watching which way the political wind is blowing before committing resources.'
                 : priorityToCategory(priorities.military) === 'very_high'
-                  ? "Militarized noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return."
+                  ? "Militarized noble families, and those who live by their favour; their landholdings double as fortified estates, and they provide the settlement's heavy cavalry and expect political weight in return."
                   : noblePower > 20
                     // COHERENCE-POWERS-8 (the lane's row #295, rw3-metropolis-under_siege-1): "the elected council" only where a
                     // council sits in the seat; under a duke, a guild consortium or a military council, the seat itself
                     ? (['Town Council', 'City Council', 'Grand Council'].includes(String(governingFaction || ''))
-                      ? 'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the elected council cannot easily override.'
-                      : 'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.')
+                      ? 'Landed noble families, and those who live by their favour; hereditary rights, land rents, and marriage networks give them structural influence the elected council cannot easily override.'
+                      : 'Landed noble families, and those who live by their favour; hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.')
                     : noblePower > 10
                       ? tier === 'metropolis'
-                        ? 'Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.'
+                        ? 'Hereditary great families with land grants, court appointments, and dynastic marriage networks, and those who live by their favour; structurally embedded in governance even when not formally in power.'
                         : tier === 'city'
-                          ? 'Noble families with land and old privileges; active in local politics.'
-                          : 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
-                      : 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
+                          ? 'Noble families with land and old privileges, and those who live by their favour; active in local politics.'
+                          : 'Gentry families with land nearby, and those who live by their favour; active in local politics, but not as rich as the merchants.'
+                      : 'Minor landed families with limited political reach, and those who live by their favour; present in civic life but rarely decisive.';
     factions.push({
       faction: nobleLabel,
       power: noblePower,

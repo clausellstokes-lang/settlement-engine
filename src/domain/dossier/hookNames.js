@@ -27,13 +27,16 @@
  */
 
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { sameWork } from '../../data/people/workOf.js';
 
 /** the place of the name in a named form */
 export const NAME_SLOT = '{name}';
 
 /**
- * @typedef {'any' | 'high' | 'economy' | 'government' | 'magic'} NamedWho who the form admits: anyone of the town; a
- *   person of high influence; a person of that list's own kind (the form says they keep hands, hold an office, publish)
+ * @typedef {'any' | 'high' | 'economy' | 'government' | 'magic' | 'lender' | 'same work'} NamedWho who the form admits: anyone of the town; a
+ *   person of high influence; a person of that list's own kind (the form says they keep hands, hold an office, publish); one who
+ *   lends or deals in money; one of the holder's own work, whom the stored line calls a rival. Where the town has none, the
+ *   stored words stand
  * @typedef {{ named: string, who: NamedWho }} NamedHookForm
  */
 
@@ -53,7 +56,7 @@ const APART = new Set(['rival', 'enemy']);
  */
 export const NAMED_HOOK_FORMS = Object.freeze({
   // government
-  'A merchant they spoke against has started praising them in public.': form('{name}, whom they spoke against, has started praising them in public.'),
+  'A merchant they spoke against has started praising them in public.': form('{name}, whom they spoke against, has started praising them in public.', 'economy'),
   'Someone is holding them to a decision they once gave in haste.': form('{name} is holding them to a decision they once gave in haste.'),
   'Someone repeated to them, word for word, a judgement they have not yet given.': form('{name} repeated to them, word for word, a judgement they have not yet given.'),
   'Someone they once punished is well liked now, and tells the story without the reason for it.': form('{name}, whom they once punished, is well liked now, and tells the story without the reason for it.'),
@@ -63,11 +66,11 @@ export const NAMED_HOOK_FORMS = Object.freeze({
   'The man who gave them a horse has been named in a matter they must look into.': form('{name}, who gave them a horse, has been named in a matter they must look into.'),
   'Someone who has been generous to their people asks about the hours they keep.': form('{name}, who has been generous to their people, asks about the hours they keep.'),
   // economy
-  'A buyer has paid them in advance for a whole season of goods, at far above the price.': form('{name} has paid them in advance for a whole season of goods, at far above the price.'),
-  'A rival has hired away their two best hands in one week, on wages the rival cannot afford for long.': form('{name} has hired away their two best hands in one week, on wages that cannot be afforded for long.', 'economy'),
-  'A lender has bought the note on their shop and wants it settled by the end of the month.': form('{name} has bought the note on their shop and wants it settled by the end of the month.'),
-  'A buyer who always haggled now pays whatever is asked and keeps looking over one shoulder.': form('{name}, who always haggled, now pays whatever is asked and keeps looking over one shoulder.'),
-  'They cannot work out why a rival has started praising their goods to everyone.': form('They cannot work out why {name} has started praising their goods to everyone.'),
+  'A buyer has paid them in advance for a whole season of goods, at far above the price.': form('{name} has paid them in advance for a whole season of goods, at far above the price.', 'economy'),
+  'A rival has hired away their two best hands in one week, on wages the rival cannot afford for long.': form('{name} has hired away their two best hands in one week, on wages that cannot be afforded for long.', 'same work'),
+  'A lender has bought the note on their shop and wants it settled by the end of the month.': form('{name} has bought the note on their shop and wants it settled by the end of the month.', 'lender'),
+  'A buyer who always haggled now pays whatever is asked and keeps looking over one shoulder.': form('{name}, who always haggled, now pays whatever is asked and keeps looking over one shoulder.', 'economy'),
+  'They cannot work out why a rival has started praising their goods to everyone.': form('They cannot work out why {name} has started praising their goods to everyone.', 'same work'),
   'Someone they cannot afford to refuse wants them to price a thing they are certain was stolen.': form('{name}, whom they cannot afford to refuse, wants them to price a thing they are certain was stolen.'),
   'They have made something flawed for someone important, and it has not failed yet.': form('They have made something flawed for {name}, and it has not failed yet.', 'high'),
   // criminal
@@ -103,8 +106,15 @@ const SHARE_OF = 3;
 const idOf = (card) => (typeof card?.id === 'string' || typeof card?.id === 'number' ? String(card.id) : '');
 /** @param {PersonCard} card @returns {string} */
 const nameOf = (card) => (typeof card?.name === 'string' ? card.name.trim() : '');
-/** @param {PersonCard} card @param {NamedWho} who */
-const admits = (card, who) => who === 'any' || (who === 'high' ? card.influence === 'high' : card.category === who);
+/** Those who lend, or whose trade is money. */
+const LENDS = /^the (?:banker|pawnbroker|creditor's agent|senior guild master|luxury merchant|exchange master|exchange's steward|warehouse factor)$/;
+/** @param {PersonCard} card @param {NamedWho} who @param {PersonCard} holder */
+const admits = (card, who, holder) => {
+  if (who === 'any') return true;
+  if (who === 'high') return card.influence === 'high';
+  if (who === 'lender') return LENDS.test(String(/** @type {{ institution?: { title?: unknown } }} */ (card).institution?.title ?? /** @type {{ title?: unknown }} */ (card).title ?? ''));
+  return who === 'same work' ? sameWork(/** @type {any} */ (holder), /** @type {any} */ (card)) : card.category === who;
+};
 const key = (/** @type {string} */ text) => fnv1a32(text) >>> 0;
 /** the lower key first, then the id: a total order @param {[number, string]} a @param {[number, string]} b */
 const first = (a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0);
@@ -132,7 +142,7 @@ export function hookNamesOf(settlement) {
       if (!shape || key(`${seed}::${holder}::named`) % SHARE_OF >= SHARE) continue;
       /** @type {[number, string] | null} */ let best = null;
       for (const [other, their] of people) {
-        if (other === holder || nameOf(their) === nameOf(card) || !admits(their, shape.who) || (setsApart(line) && together.has(`${holder}|${other}`))) continue;
+        if (other === holder || nameOf(their) === nameOf(card) || !admits(their, shape.who, card) || (setsApart(line) && together.has(`${holder}|${other}`))) continue;
         /** @type {[number, string]} */ const at = [key(`${seed}::${holder}::names::${other}`), other];
         if (best === null || first(at, best) < 0) best = at;
       }

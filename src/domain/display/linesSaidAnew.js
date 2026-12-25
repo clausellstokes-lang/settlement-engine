@@ -16,7 +16,18 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Ordinary residents trusted with the common business; they rule for no lord, guild or temple.', 'Ordinary residents trusted with the common business, whatever their trade.'],
   // "the last word", beside a stronger power; "hereditary", beside a member who came by road (148, 201, 265, 266)
   ['Hereditary landowners; the land, the rents and the last word are all theirs.', 'The people who hold land here also hold the seat; land and rents come before other business.'],
-  ['Noble families with hereditary land rights and traditional privileges; active in local politics.', 'Noble families with land and old privileges; active in local politics.'],
+  ['Noble families with hereditary land rights and traditional privileges; active in local politics.', 'Noble families with land and old privileges; active in local politics.'], // and on, by its own row below
+  // the families of a power that others belong to for the house they keep, and a council of the oldest with young members (round 1, people 8 and 12)
+  ['The oldest heads of the place decide things together', 'The heads of the old households decide things together'],
+  ['Noble families with land and old privileges; active in local politics.', 'Noble families with land and old privileges, and those who live by their favour; active in local politics.'],
+  ['Gentry families with land nearby; active in local politics, but not as rich as the merchants.', 'Gentry families with land nearby, and those who live by their favour; active in local politics, but not as rich as the merchants.'],
+  ['Minor landed families with limited political reach; present in civic life but rarely decisive.', 'Minor landed families with limited political reach, and those who live by their favour; present in civic life but rarely decisive.'],
+  ['Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence', 'Landed noble families, and those who live by their favour; hereditary rights, land rents, and marriage networks give them structural influence'],
+  ['Militarized noble families whose landholdings double as fortified estates; they provide', 'Militarized noble families, and those who live by their favour; their landholdings double as fortified estates, and they provide'],
+  ['Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally', 'Hereditary great families with land grants, court appointments, and dynastic marriage networks, and those who live by their favour; structurally'],
+  ['Landed families who act together to keep their rights, and want more of a say in the place.', 'Landed families and those who live by their favour, who act together to keep their rights and want more of a say in the place.'],
+  // a captain who may not step in, beside soldiers who hold the streets (round 1, people 11)
+  ['Cannot step in to keep order without taking a side in the fight over the seat.', 'Cannot keep order without being said to take a side in the fight over the seat.'],
   // generations, in a place younger than they are (22)
   ['One family has owned the land for generations, and its head rules everyone who lives on it.', 'One family owns the land, and its head rules everyone who lives on it.'],
   // tolerated, beside a tie that has them hunted (19)
@@ -66,7 +77,7 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
 ]));
 
-const HINT = /rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady/;
+const HINT = /fight over the seat|oldest heads of the place|Hereditary great families|(?:N|G|n|M|L)[a-z ]*families? (?:with|whose|who act)|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

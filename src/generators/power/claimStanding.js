@@ -78,7 +78,7 @@ const watchStands = (ctx) => ctx.names.some((n) => DEFENSE_BUCKET_KEYWORDS.watch
 const militaryRung = (tier, ctx) => !watchStands(ctx) ? null : tier === 'town' ? 'Town watch; it enforces ordinances, manages disorder, and reports to the council.'
   : tier === 'city' || tier === 'metropolis' ? 'City watch; law enforcement and external defence, stretched between multiple responsibilities.' : null;
 // the clergy's two lines and LABEL_RANK live in domain/factions/clergyLines.js (ENGINE-CURE 20: moved verbatim, imported above)
-const LESSER_LANDED = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
+const LESSER_LANDED = 'Minor landed families with limited political reach, and those who live by their favour; present in civic life but rarely decisive.';
 // the feudal claim's rungs at Minor and Suppressed (hoisted to constants by FAITH-CURE AR-13c, the words unchanged)
 const NOBLE_AT_MARGINS = 'Hereditary landowners with genuine but not dominant feudal claims; they shape decisions at the margins more than they command them.';
 const NOBLE_RESIDUAL = 'Noble families with residual feudal claims; the formal obligations are real, but other powers set the practical agenda day to day.';
@@ -118,10 +118,10 @@ const merchantRung = (_tier, ctx) => !MERCHANT_POWER.test(ctx.governing)
 /** A noble claim's Minor rung: "merchant capital" only where a merchant power stands (ahead of a town's gentry). @param {string} tier @param {RungContext} ctx */
 const nobleMinorRung = (tier, ctx) => tier === 'town'
   ? (merchantsBeside(ctx).some((m) => Number(m.power || 0) > Number(ctx.self.power || 0))
-    ? 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
+    ? 'Gentry families with land nearby, and those who live by their favour; active in local politics, but not as rich as the merchants.'
     : LESSER_LANDED)
   : (merchantsBeside(ctx).length
-    ? 'Noble families with land and old privileges; active in local politics.'
+    ? 'Noble families with land and old privileges, and those who live by their favour; active in local politics.'
     : LESSER_LANDED);
 /** The seat's respect lines and their twins under a legitimacy crisis (P4). @type {ReadonlyArray<readonly [string | RegExp, string]>} */
 const SEAT_UNDER_CRISIS = Object.freeze([
@@ -203,15 +203,15 @@ const CLAIM_RUNGS = Object.freeze([
   { claim: 'Hereditary landowners whose land rights and military obligations are structurally embedded in governance here; the council works alongside them, not over them.',
     minor: () => NOBLE_AT_MARGINS,
     suppressed: () => NOBLE_RESIDUAL },
-  ...['Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the elected council cannot easily override.',
-    'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.',
+  ...['Landed noble families, and those who live by their favour; hereditary rights, land rents, and marriage networks give them structural influence the elected council cannot easily override.',
+    'Landed noble families, and those who live by their favour; hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.',
   ].map((claim) => ({ claim, minor: nobleMinorRung, suppressed: () => LESSER_LANDED })),
   // POWERS-12 (REVIEW-POWERS-3 M1): the great families (metropolis) and the militarised nobles take the ladder's lowest
   // rung at both labels. The noble Minor rung reads the roster at this call, and the density law's fold drops a merchant
   // power no house stands behind after it (r2s-occupied-metropolis-1: a Suppressed Merchant Guilds), which would leave
   // "competitive with merchant capital" naming a power the page does not show; the lowest rung reads nothing the fold moves.
-  ...['Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.',
-    "Militarized noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return.",
+  ...['Hereditary great families with land grants, court appointments, and dynastic marriage networks, and those who live by their favour; structurally embedded in governance even when not formally in power.',
+    "Militarized noble families, and those who live by their favour; their landholdings double as fortified estates, and they provide the settlement's heavy cavalry and expect political weight in return.",
   ].map((claim) => ({ claim, minor: () => LESSER_LANDED, suppressed: () => LESSER_LANDED })),
 ]);
 

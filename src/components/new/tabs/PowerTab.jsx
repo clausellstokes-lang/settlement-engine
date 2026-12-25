@@ -325,7 +325,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
       {memberCount > 0 && (
         <p className="lk-power-members">{memberCount} member{memberCount !== 1 ? 's' : ''}
           {ranked.map(({ npc, rank }) => (
-            <span key={npc.id || npc.name}>{` · ${RANK_WORD[rank]} `}<EntityLink id={entityIdFor('npc', npc, npc.name)} type="npc" fallback={npc.name} style={LOOK_LINK_STYLE} /></span>
+            <span key={npc.id || npc.name}>{ranked.some((x) => x.rank === 1) ? ` · ${RANK_WORD[rank]} ` : ' · '}<EntityLink id={entityIdFor('npc', npc, npc.name)} type="npc" fallback={npc.name} style={LOOK_LINK_STYLE} /></span>
           ))}
         </p>
       )}

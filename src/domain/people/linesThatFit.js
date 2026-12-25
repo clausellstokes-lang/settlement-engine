@@ -228,6 +228,11 @@ const HOOK_ASKS = Object.freeze([
   [/their master craftsman|^Customers are blaming them|offered their apprentice|brought back a piece of their work|^They have made something flawed|^They have had an order that only they|^Someone is paying their workers to say|^Their apprentice talked/, (c) => makesThings(c)],
   [/whole business|the business was only ever lent/, (c, f) => hasCustomers(c) && !holdsPost(c) && !f.rules(c) && !f.bornToIt(c)],
   [/^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^For years their bookkeeper|^A customer who fell sick|^A rival has hired away|^A lender has bought the note on their shop|^A family they put out of business|^For a month a rival|^A hand they took on|old customer's will|^Two of their oldest customers|^The child of a rival|^They were paid in false coin|^They hold a pledge|^The family of a customer|^Their best customer|^A customer paid them|^A regular customer/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c)],
+  // a tower's or a school's strongroom, a front, a punishment
+  [/^Someone got past the ward on their vaults/, (c) => /\b(?:tower|academy|college|mages|guild|archmage|chancellor)\b/i.test(`${text(c.title)} ${text(c.institution?.key)}`)],
+  [/^A measurement they have taken|^Each time they measure|^An instrument they built/, (c) => c.title !== 'the scroll scribe'],
+  [/one of their fronts by name/, (c) => isOfWork(c, 'gangs') || isOfWork(c, 'smuggling') || /network|guild's master/.test(text(c.title))],
+  [/^Someone they once punished/, (c, f) => isOfWork(c, 'law') || isOfWork(c, 'gaol') || isOfWork(c, 'ruling') || COMMANDS.test(text(c.title)) || f.rules(c)],
   // an office
   [/judgement they have not yet given|has paid a fine they set|^A mistaken old ruling|^Every side in a quarrel wants them/, (c, f) => (isOfWork(c, 'law') && c.title !== 'the investigator') || isOfWork(c, 'ruling') || f.rules(c)],
   [/^One of their staff|^Nobody has seen their closest adviser|left in their office|a clerk in their office|ruined by an order they signed|a petition they set aside|collects fees in their name|to their deputy|promised the same post|a ledger they swore|people who need their signature|A rule they wrote|copy of their seal|counted it and signed the tally|promised the same strip|kept a name off a list|have settled by splitting|^Someone they turned away last year|a file on them/, (c, f) => f.inOffice(c)],
@@ -240,6 +245,17 @@ const HOOK_ASKS = Object.freeze([
   [/^Their landlord has doubled/, (c, f) => !f.rules(c) && !f.bornToIt(c)],
   [/^Years ago they buried|^They buried a keepsake in the wrong place years ago|what they did years ago|^For years they have paid|^For years their/, (c, f) => f.aged(c, 24) && !f.isNew(c)],
 ]);
+/** Those who command people under arms. */
+const COMMANDS = /^the (?:garrison commander|watch commander|watch captain|watch sergeant|castellan|militia captain|company captain|blade captain|warden)$/;
+/** The soldiers' lines that ask no command: an old comrade, a wager, a life saved. */
+const OF_ANY_SOLDIER = /^They've noticed the same group|^An old comrade|^They signed for supplies|^To settle a wager|^They owe their life|^Someone they trained now|^Someone has been drilling men|^One of their best people|^One of their people came back|^Two of their people swear/;
+/** A hook or a secret that looks back over years, or to last year, in this place: never one who came not long ago, nor the very young. */
+const YEARS_HERE = /\bfor (?:years|decades)\b|\byears (?:ago|past)\b|\bever since\b|\bevery (?:spring|month)\b|\beach (?:year|season)\b|\blast (?:year|winter|season|spring)\b|\bfor (?:a|two|three) years?\b|\ba year ago\b|\beighteen months\b|\boldest customers\b|\bold customer's\b|\bold master\b|\bThis year there was no gift|^A mistaken old ruling|^Half the street bought on credit|^An auditor is coming|^Records lower duties|^Cuts stone beyond|\ba year's takings\b/i;
+/** Such lines of a life before this place, or of what somebody else has long done: true of a newcomer too. */
+const OF_A_LIFE_BEFORE = /disowned relative|sibling's serious crime|an atrocity|^Took the identity|^Took the money to kill|^Ran from a fight|arrived a decade ago|dead traveller's purse|deep water years ago|to someone who died years ago|someone else's debts|^A debt they paid off|^Someone is running up debts|^After years away|^A colleague who was declared dead|^Their spouse has been|^The only other person alive|^One of their staff|Collects the pensions of veterans/;
+const YEARS_BY_THEN = 24;
+/** Whether a line that looks back over years here can be this person's. @param {string} line @param {Rec} c @param {Facts} f */
+const yearsAllow = (line, c, f) => !YEARS_HERE.test(line) || OF_A_LIFE_BEFORE.test(line) || (!f.isNew(c) && f.aged(c, YEARS_BY_THEN));
 /** The list a hook stands in, by its text. @type {Map<string, string>} */
 const HOOK_HOME = new Map(Object.entries(NPC_FACTION_LOYALTY).flatMap(([pool, lines]) => /** @type {ReadonlyArray<unknown>} */ (lines).map((l) => /** @type {[string, string]} */ ([String(lineText(l)), pool]))));
 
@@ -248,6 +264,8 @@ export function hookFits(line, card, f) {
   const home = HOOK_HOME.get(line);
   if (!home || !workKnown(card)) return true;
   if (home === 'criminal' && card.category !== 'criminal' && !OF_ANYBODY.test(line)) return false;
+  if (home === 'military' && !COMMANDS.test(text(card.title) || text(card.institution?.title)) && !OF_ANY_SOLDIER.test(line)) return false;
+  if (!yearsAllow(line, card, f)) return false;
   if (home === 'religious' && FAITH_WORDS.test(line) && !isOfWork(card, 'faith')) return false;
   const row = HOOK_ASKS.find(([re]) => re.test(line));
   return row ? row[1](card, f) : true;
@@ -296,6 +314,9 @@ const SECRET_ASKS = Object.freeze([
   [/^Has embezzled for three years from the place they run/, (c, f) => f.hereFor(c, 3) && f.aged(c, 23)],
   [OF_PUBLIC_OFFICE, (c, f) => f.inPublicOffice(c)],
   [OF_THE_FAITH, (c) => isOfWork(c, 'faith')],
+  // a secret that hides what the holder's own post does openly
+  [/^Has a gift for magic that they have always hidden|^Studies forbidden magic|^Uses magic to change what people remember/, (c) => c.category !== 'magic' && !isOfWork(c, 'magic')],
+  [/^Their business is a front for moving contraband|payroll of the thieves|^Runs a trade in stolen goods|^Bribes several officials/, (c) => c.category !== 'criminal'],
   [/^Is themselves a newcomer/, (c, f) => f.aged(c, 26)],
   [/for decades$/, (c, f) => f.aged(c, 40)],
 ]);
@@ -306,7 +327,7 @@ const VENAL = /** @type {Set<string>} */ (new Set(Object.values(GOAL_SECRET_REFU
 const SECRET_LISTS = Object.freeze([...Object.values(STRESS_INSTITUTION_EFFECTS), ...Object.values(NPC_CRIMINAL_SECRETS_BY_HOLDER).flatMap((h) => Object.values(h))]);
 
 /** @param {string} what @param {Rec} card @param {Facts} f */
-export const secretFits = (what, card, f) => { const row = workKnown(card) ? SECRET_ASKS.find(([re]) => re.test(what)) : null; return row ? row[1](card, f) : true; };
+export const secretFits = (what, card, f) => { const row = workKnown(card) ? SECRET_ASKS.find(([re]) => re.test(what)) : null; return (row ? row[1](card, f) : true) && (!workKnown(card) || yearsAllow(what, card, f)); };
 
 /** @param {Readonly<{ needs?: readonly string[], excludes?: readonly string[], topic?: unknown }> | undefined} d @param {() => any} facts */
 const declared = (d, facts) => !d || (!d.topic && declarationAdmits(declarationOf({ needs: d.needs || [], excludes: d.excludes || [] }), facts()).admitted);
@@ -340,16 +361,17 @@ function secretsThatFit(s, stored, f, facts) {
       if (own === what) return card;
       if (own && !held.has(own)) { held.add(own); return { ...card, secret: { ...card.secret, what: own } }; }
     }
-    if (!TRADE_NEWS.test(what) && !refusedByTown && secretFits(what, card, f)) return card;
+    /** @type {RegExp[]} what the person's temper denies of any secret of theirs */
+    const denied = traitWords(card.personality?.dominant).flatMap((/** @type {string} */ w) => SECRETS_DENIED_BY_TEMPERAMENT[/** @type {keyof typeof SECRETS_DENIED_BY_TEMPERAMENT} */ (w)] || []);
+    if (!TRADE_NEWS.test(what) && !refusedByTown && secretFits(what, card, f) && (/^Knows\b/.test(what) || !denied.some((re) => re.test(what)))) return card;
+    const rare = /^Has (?:kept a thumb on the scale|watered the ale) for years|^Was sent here years ago to kill|^Has watched over .+ for years without a word/.test(what); // the very rare ones that ask years here
     const home = SECRET_LISTS.find((rows) => rows.some((/** @type {any} */ r) => r.secret === what || (TRADE_NEWS.test(what) && /^Sold commercial information/.test(r.secret))));
-    if (!home && tradeAt < 0) return card;
+    if (!home && tradeAt < 0 && !rare) return card;
     const at = home ? home.findIndex((/** @type {any} */ r) => r.secret === what || /^Sold commercial information/.test(r.secret)) : -1;
     const after = (/** @type {readonly any[]} */ rows, /** @type {number} */ from) => rows.map((_, k) => rows[(from + 1 + k) % rows.length]);
     const chain = [...(refusedByTown && Object.hasOwn(TITLE_SECRET_INSTEAD, what) ? [TITLE_SECRET_INSTEAD[what]] : []), ...(home ? after(home, at) : []), ...after(trade, tradeAt), ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.personal, ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.historical];
     const kindOf = (/** @type {Rec} */ secret) => `${secretIsPast(/** @type {any} */ ({ secret }))}|${secretIsOfHeart(/** @type {any} */ ({ secret }))}`;
     const was = kindOf(card.secret);
-    /** @type {RegExp[]} what the person's temper denies of any secret of theirs */
-    const denied = traitWords(card.personality?.dominant).flatMap((/** @type {string} */ w) => SECRETS_DENIED_BY_TEMPERAMENT[/** @type {keyof typeof SECRETS_DENIED_BY_TEMPERAMENT} */ (w === 'principled' ? 'incorruptible' : w)] || []);
     const next = chain.find((row) => row.secret !== what && !held.has(row.secret) && !/[{}]/.test(`${row.secret}${row.stakes}`) && !/thieves|guild/i.test(`${row.secret} ${row.stakes}`)
       && secretFits(row.secret, card, f) && !TRADE_NEWS.test(row.secret) && (!VENAL.has(row.secret) || VENAL.has(what)) && !denied.some((re) => re.test(row.secret))
       && kindOf({ what: row.secret, stakes: row.stakes }) === was && declared(TITLE_LINE_DECLARATIONS.secret[/** @type {never} */ (row.secret)], facts)

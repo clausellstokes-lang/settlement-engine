@@ -67,6 +67,11 @@ export const headsOldFamily = (npc) => /\b(?:Heads|Belongs to) an? (?:lesser )?o
 /** A power kind whose bearers are mostly of old family. */
 const NOBLE_KINDS = new Set(['noble', 'nobility']);
 
+/** Whether a card speaks for those who have just come: the power a wave of arrivals makes, by its name or its face's title. @param {any} npc @returns {boolean} */
+const isOfTheNewcomers = (npc) => /\bnewcomers\b/i.test(`${npc?.institution?.kind === 'power' ? str(npc.institution.title) : ''} ${(Array.isArray(npc?.memberships) ? npc.memberships : []).map((/** @type {any} */ m) => str(m?.power)).join(' ')}`);
+/** Whether a name says that its bearer is from another place ("Asmund of Vik"). @param {string} name @param {string} here @returns {boolean} */
+const isNamedForElsewhere = (name, here) => { const p = readNameParts(name); return p.reads === 'place' && !!p.second && p.second.toLowerCase() !== here.toLowerCase(); };
+
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {string} key @returns {number} a draw in [0, 1) */
@@ -152,6 +157,10 @@ function composeRoots(s) {
     * (Object.hasOwn(T.routeFactor, route) ? T.routeFactor[/** @type {keyof typeof T.routeFactor} */ (route)] : 1));
   const kinds = new Map(((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [])).map((/** @type {any} */ f) => [str(f?.faction) || str(f?.name), str(f?.category).toLowerCase()]));
   const order = powerOrderOf(s);
+  // the heads of the old households of a small place: nobody of theirs came lately, and the first of them did not come at all
+  const elders = new Set(/^(?:thorp|hamlet|village)$/.test(tier) ? (Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).filter((/** @type {any} */ f) => str(f?.category).toLowerCase() === 'government' && f?.movement !== true).map((/** @type {any} */ f) => str(f?.faction) || str(f?.name)) : []);
+  /** @param {any} npc @param {number} most @param {(power: string) => boolean} of whether a card stands among the first of such a power */
+  const standsIn = (npc, most, of) => (Array.isArray(npc?.memberships) ? npc.memberships : []).some((/** @type {any} */ m) => of(str(m?.power)) && (most === Infinity || (typeof m.rank === 'number' && m.rank <= most)));
   const npcs = (Array.isArray(s.npcs) ? s.npcs : []).filter((/** @type {any} */ n) => n && typeof n === 'object' && str(n.id));
   /** @type {Map<string, Array<{ npc: Record<string, any>, lower: number, upper: number }>>} */ const families = new Map();
   for (const npc of npcs) {
@@ -169,13 +178,17 @@ function composeRoots(s) {
     const posts = powerKinds.some((k) => POSTING_KINDS.has(k));
     const fk = `${key}::voices.roots::${fam}`;
     // THE FAMILY'S DRAW: came, or stayed (old, or born here)
-    const maxYears = townYears === null ? eldest - GROWN_AT : Math.min(townYears, eldest - GROWN_AT);
+    const newcomers = members.some((m) => isOfTheNewcomers(m.npc));
+    const longest = townYears === null ? eldest - GROWN_AT : Math.min(townYears, eldest - GROWN_AT);
+    const maxYears = newcomers ? Math.min(longest, 2) : longest; // those who have just come
+    const fewest = !newcomers && members.some((m) => standsIn(m.npc, Infinity, (p) => elders.has(p))) ? 3 : 1;
     // ONE BORN TO THE TITLE DID NOT ARRIVE, nor did their kin: of the old family, where the place is old enough to have one.
-    // Nor did the head of an old family, whose own card says that its name opens doors here
-    const crowned = members.some((m) => bornToTheTitle(s, m.npc) || headsOldFamily(m.npc));
-    const came = !crowned && maxYears >= 1 && drawOf(`${fk}::came`) < (noble ? cameShare / 3 : cameShare);
+    // Nor did the head of an old family, whose own card says that its name opens doors here, nor the first three of a power of birth
+    const crowned = members.some((m) => bornToTheTitle(s, m.npc) || headsOldFamily(m.npc) || standsIn(m.npc, 3, (p) => NOBLE_KINDS.has(kinds.get(p) || '')) || standsIn(m.npc, 1, (p) => elders.has(p)));
+    // a wave of arrivals came, and so did one whose own name tells of another place; anybody else as the draw has it
+    const came = !crowned && maxYears >= fewest && (newcomers || members.some((m) => isNamedForElsewhere(str(m.npc.name), str(s.name))) || drawOf(`${fk}::came`) < (noble ? cameShare / 3 : cameShare));
     if (came) {
-      const years = 1 + Math.floor(drawOf(`${fk}::years`) * maxYears);
+      const years = Math.max(fewest, 1 + Math.floor(drawOf(`${fk}::years`) * maxYears));
       // nobody is posted anywhere before they are of an age to hold a post
       const weights = Object.entries(T.why).filter(([w]) => w !== 'posted' || (posts && eldest - years >= POSTED_AT));
       const total = weights.reduce((a, [, p]) => a + p, 0);

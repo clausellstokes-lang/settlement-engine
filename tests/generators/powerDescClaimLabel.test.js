@@ -23,7 +23,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const CLAIMS = [/^International merchant houses controlling/, /^Dominant commercial class/, /^Church institutions hold direct temporal power/,
   /^Church holds substantial temporal power/, /^Arcane institutions hold substantial political leverage/, /^Wizard towers and mage guilds hold genuine political weight/,
   /^Underworld effectively controls/, /^Criminal organisations have captured significant influence/,
-  /^Hereditary landowners whose land rights and military obligations are structurally embedded/, /^Landed noble families whose hereditary rights/];
+  /^Hereditary landowners whose land rights and military obligations are structurally embedded/, /^Landed noble families, and those who live by their favour; hereditary rights/];
 /** The app's own shape (REVIEW-W2A-3 render.rw3.jsx :: cfgFor). @param {string} seed */
 function born(seed) {
   const m = seed.match(/^[a-z0-9]+-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-(\d+)$/);

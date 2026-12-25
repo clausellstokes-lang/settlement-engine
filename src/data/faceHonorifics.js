@@ -307,7 +307,7 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
   }),
   norse: Object.freeze({
     "the lord": ["Jarl"],
-    "the headman": ["Jarl"],
+    "the headman": [{ male: "Höfdingi", female: "Húsfreyja" }], // a headman stands in the smallest places alone: the ladder's word for them, never an earl's
     "the priest": [{ male: "Godi", female: "Gydja" }],
     "the elder priest": [{ male: "Godi", female: "Gydja" }],
     "the high priest": [{ male: "Godi", female: "Gydja" }],
@@ -424,21 +424,35 @@ export function savedFaceHonorific(face, storedTitle, seed) {
 }
 
 /**
+ * THE LORD OF A SMALL PLACE bears no great lord's word: where a culture's word for "the lord" is the one its seats keep for a town
+ * (`cultureSeatTitles.js`, '*.crown'), a thorp, a hamlet and a village read that ladder's small word.
+ * @type {Readonly<Record<string, Honorific>>}
+ */
+export const LORD_OF_A_SMALL_PLACE = Object.freeze({
+  norse: Object.freeze({ male: 'Höfdingi', female: 'Húsfreyja' }),
+  arabic: Object.freeze({ male: 'Sheikh', female: 'Sheikha' }),
+  mesoamerican: Object.freeze({ male: 'Tecuhtli', female: 'Cihuatecuhtli' }),
+  south_asian: Object.freeze({ male: 'Thākur', female: 'Thakurānī' }),
+  east_asian: 'Ryōshu',
+});
+
+/**
  * THE HONORIFIC OF A TITLE: the form `seed` picks from the title's pool (index 0 for no seed), by
  * gender; "the head of X" → "Head of X"; a title the registry does not name (a DM's own, a future
  * row) → the title without its article, capitalised. '' for no title. `place.culture` (the settlement's
  * canonical culture key) reads that culture's pool in FACE_HONORIFICS_BY_CULTURE first; then
  * `place.coastal === false` (a settlement with no coast) reads FACE_HONORIFICS_INLAND; any other
- * place, culture or title reads the registry.
+ * place, culture or title reads the registry. `place.tier` tells a lord of a small place from a great one (`LORD_OF_A_SMALL_PLACE`).
  * @param {unknown} title @param {unknown} [gender] @param {string} [seed]
- * @param {{ coastal?: boolean | null, culture?: string | null }} [place] @returns {string}
+ * @param {{ coastal?: boolean | null, culture?: string | null, tier?: unknown }} [place] @returns {string}
  */
 export function honorificOfTitle(title, gender, seed, place = {}) {
   const t = String(title ?? '').trim();
   if (!t) return '';
   const culture = place?.culture;
   const byCulture = typeof culture === 'string' && Object.hasOwn(FACE_HONORIFICS_BY_CULTURE, culture) ? FACE_HONORIFICS_BY_CULTURE[culture] : null;
-  const pool = (byCulture && Object.hasOwn(byCulture, t) && byCulture[t])
+  const smallLord = t === 'the lord' && /^(?:thorp|hamlet|village)$/.test(String(place?.tier)) && typeof culture === 'string' && Object.hasOwn(LORD_OF_A_SMALL_PLACE, culture) ? [LORD_OF_A_SMALL_PLACE[culture]] : null;
+  const pool = smallLord || (byCulture && Object.hasOwn(byCulture, t) && byCulture[t])
     || (place?.coastal === false && FACE_HONORIFICS_INLAND[t]) || FACE_HONORIFICS[t];
   if (pool) {
     const h = /** @type {Honorific} */ (pickVariant(ownOfficeForms(t, pool), seed)); // BAR6-PEOPLE (10c): never another office's name

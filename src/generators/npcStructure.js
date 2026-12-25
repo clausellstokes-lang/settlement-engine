@@ -229,7 +229,7 @@ reg('government','stable',
 reg('military',GOVERNANCE_FRACTURED,
   { position:  'Commands those under arms, and whoever holds the seat next will want them.',
     goal:      'Keep the people under their command together, whoever ends up giving the orders.',
-    constraint:'Cannot step in to keep order without taking a side in the fight over the seat.' },
+    constraint:'Cannot keep order without being said to take a side in the fight over the seat.' },
   { position:  'Leads a squad that now takes orders from more than one master.',
     goal:      'Stop any power buying their squad away from them.',
     constraint:'Keeping the squad in hand takes quiet favours that no one can be told about.' }
