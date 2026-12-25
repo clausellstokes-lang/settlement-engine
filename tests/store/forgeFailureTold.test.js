@@ -130,7 +130,8 @@ describe('one report for one failure, with the seed of this forge', () => {
     H.run = async () => ({ result: { settlement: { ...born, generationCoherenceReceipt: doubted }, resolvedConfig: {}, pipelineHistory: [] } });
     // a judgement alone leaves the record sound by its own word: the event says it, and no report goes
     expect((await forge()).reports).toHaveLength(2);
-    expect(H.events.findLast(([event]) => event === 'generation_completed')[1]).toMatchObject({ check_status: 'coherent', check_found: ['record_coherence_battery'] });
+    await vi.waitFor(() => expect(H.events.findLast((/** @type {any} */ [event]) => event === 'generation_completed')[1])
+      .toMatchObject({ check_status: 'coherent', check_found: ['record_coherence_battery'] }));
     const [, said] = H.events.find(([event]) => event === 'generation_completed');
     expect(said).toMatchObject({ check_status: 'needs_review', check_found: ['npc_identity'], check_repairs: expect.any(Number) });
     for (const text of [JSON.stringify(said), ...sent.wire]) for (const word of ['Marlow', 'miller']) expect(text).not.toContain(word);

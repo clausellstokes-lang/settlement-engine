@@ -31,10 +31,12 @@ beforeEach(async () => {
   sent = catchReports();
   ({ saves } = await import('../../src/lib/saves.js'));
 });
+/** What was sent, once the door that loads when something broke (src/lib/tellLate.js) has come and said it. */
+const told = async () => { await import('../../src/lib/brokenDossier.js'); await new Promise((done) => { setTimeout(done, 0); }); return sent.bodies(); };
 const failsWith = async (/** @type {() => Promise<any>} */ act, /** @type {any} */ error) => {
   db.answer = { data: null, error };
   await expect(act()).rejects.toBeTruthy(); // the caller has the failure as before
-  return sent.bodies();
+  return told();
 };
 
 describe('the one door of the Library', () => {
@@ -58,10 +60,11 @@ describe('the one door of the Library', () => {
     db.answer = { data: [good, { id: 'b', name: 'Marlow Quill', seed: SEED, data: 'broken' }, { id: 'c', name: 'C', data: { name: 'C' }, version_history: 'x' }], error: null };
     const rows = await saves.list();
     expect(rows.map((/** @type {any} */ r) => r.id)).toEqual(['a']);
-    const reports = sent.bodies();
+    const reports = await told();
     expect(reports.map((r) => [r.kind, r.forensics.seed])).toEqual([['dossier.library.turned_away', SEED]]);
     for (const code of ['rows_2', 'data_jsonb_invalid', 'version_history_jsonb_invalid']) expect(reports[0].message).toContain(code);
     await saves.list();
+    await told();
     expect(sent.wire).toHaveLength(1); // the same rows, read again
     expect(sent.wire[0]).not.toContain('Marlow');
   });
