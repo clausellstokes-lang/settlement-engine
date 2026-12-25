@@ -159,7 +159,7 @@ describe('several temperaments and several flaws at once', () => {
     expect(line.value).toBe('honest, pi');
     expect(line.selectionStart).toBe(10);
     // the matches look for what is typed after the last comma, and one chosen takes its place
-    expect(said(foundIn(container))).toEqual(['pious', 'hospitable']);
+    expect(said(foundIn(container))).toEqual(['pious']); // the search reads a word from its head since lane/search-words-2026-12-25: "pi" was in "hospitable" too
     fireEvent.click(foundIn(container)[0]);
     expect(line.value).toBe('honest, pious');
     type(line, 'stub');

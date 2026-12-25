@@ -23,6 +23,12 @@ describe('the traits that do not go together', () => {
     for (const [t, f] of pairs) expect(FLAWS_CONTRARY_TO[t], `${t}: ${f}`).toContain(f);
   });
 
+  test('a word and its near ones are kept from the same flaws: the ten pairs of the second reading, both ways round', () => {
+    const added = [['compassionate', 'vengeful'], ['compassionate', 'vindictive'], ['warm-hearted', 'vengeful'], ['warm-hearted', 'vindictive'], ['gracious', 'imperious'], ['gracious', 'domineering'],
+      ['forthright', 'hypocritical'], ['candid', 'hypocritical'], ['compassionate', 'dismissive'], ['magnanimous', 'cruel']];
+    for (const [t, f] of added) expect([contraryToAny(t, [f]), contraryToAny(f, [t])], `${t} and ${f}`).toEqual([true, true]);
+  });
+
   test('it reads both ways, and "stubborn" is contrary to nothing', () => {
     expect(contraryToAny('ruthless', ['wise', 'compassionate'])).toBe(true);
     expect(contraryToAny('compassionate', ['vain', 'ruthless'])).toBe(true);
