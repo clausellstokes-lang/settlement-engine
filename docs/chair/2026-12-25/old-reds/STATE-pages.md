@@ -1,7 +1,7 @@
 # OLD REDS, PAGES: STATE (lane/old-reds-pages-2026-12-25, cut from lane/join-7-2026-12-25 at 073c3e9ae)
 
 The list is pages.md beside this file: 89 cases in 55 files. On the lane as cut 21 of them were green already and 68 were red, with one new one
-(pageCensus, r2s-succession_void-city-0). lane/join-7-2026-12-25 is merged in at 3d721b8ad8 (power-says and audit), and the whole list was run again on that tree.
+(pageCensus, r2s-succession_void-city-0). lane/join-7-2026-12-25 is merged in at dbfc178512, and the whole list was run again on that tree.
 
 Now: two real faults are cured, one larger one is left and keeps one case red, 11 cases in 8 files wait for the records of the close, and the rest is green.
 The last run, on the merged tree: the 55 files, the three that read the cured lines and the fence, 452 green and 12 red, each of the 12 named here.
