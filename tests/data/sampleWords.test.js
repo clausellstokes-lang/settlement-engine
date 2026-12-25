@@ -1,7 +1,7 @@
 /**
  * tests/data/sampleWords.test.js: WHAT IS WRITTEN FOR A SAMPLE CHANGES ITS WORDS AND NO FACT (SAMPLE WORDS, 2026-12-25).
  *
- *   1. the three files that ship, whatever they hold, have no fault against the settlement today's forge makes of each sample
+ *   1. the files that ship, whatever they hold, have no fault against the record of each sample (src/data/samples/<name>.record.json)
  *      (the guard, tests/helpers/sampleWordsGuard.js, held to the narration service's own fields, caps and scan; `needs` by the script);
  *   2. the guard refuses each fault it is there for;
  *   3. a text is laid on only while it is still true of what stands: each reason to leave one out.
@@ -15,6 +15,7 @@ import { WRITTEN_SAMPLES } from '../../src/data/samples/written.js';
 import { hasSampleWords, narratedSample, standingWords, textAt, textsOf, thingsOf } from '../../src/lib/sampleWords.js';
 import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { faultsOfFile, fileOf, forgeSample, needsOf, slugOf, withNeeds, namedThings } from '../../scripts/sample-words.mjs';
+import { readRecord } from '../../scripts/sample-records.mjs';
 import { capFor, dailyLifeKeys, emptyFile, faultsOf, figuresIn, noteKeys, PARTS, rewrittenPaths } from '../helpers/sampleWordsGuard.js';
 import { wordsOfMine } from '../helpers/sampleWordsOfMine.js';
 
@@ -35,7 +36,7 @@ describe('the words files that ship', () => {
   it.each(EVERY_SAMPLE.map((s) => /** @type {[string, any]} */ ([s.name, s])))('%s: every word written stands in its place and invents nothing', (_, sample) => {
     const words = read(sample);
     expect(Object.keys(words)).toEqual([...PARTS]);
-    expect(faultsOfFile(forged.get(sample.id), words)).toEqual([]);
+    expect(faultsOfFile(readRecord(sample), words)).toEqual([]);
   });
 
   it('the list of the samples something is written for is what the files hold', () => {

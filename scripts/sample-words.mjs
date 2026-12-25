@@ -1,9 +1,11 @@
 /**
  * scripts/sample-words.mjs: WHAT THE WRITTEN WORDS OF THE SAMPLES NEED (SAMPLE WORDS, 2026-12-25).
  *
- *   node scripts/sample-words.mjs            forges each sample as "Visit <name>" does, works out `needs` for every text of its file and writes it back
+ *   node scripts/sample-words.mjs            reads each sample's record, works out `needs` for every text of its words file and writes it back
  *   node scripts/sample-words.mjs --check    writes nothing; exit 1 where a file is not what this script gives, or the guard finds a fault
  *   node scripts/sample-words.mjs --fields cnocby   lists the fields that may carry a text, each with its cap and the forge's own words, as JSON entries
+ *
+ * THE RECORD IS THE TRUTH: src/data/samples/<name>.record.json, written by scripts/sample-records.mjs. After a change of the forge, that script first.
  *
  * `needs` says which THINGS of the settlement a text speaks of, by their stored names (lib/sampleWords.js :: thingsOf). A thing is found by its stored
  * name and by the names the site prints it under; a person by any part of their name; an institution also by the telling words of its name ("militia"
@@ -28,18 +30,18 @@ import { resourceDisplayName, resourceSentenceNoun } from '../src/domain/display
 import { goodNamePrinted } from '../src/domain/display/goodNamesPrinted.js';
 import { ownNameLabel } from '../src/domain/display/powerOwnName.js';
 import { crisisNamePrinted } from '../src/domain/display/crisisNamePrinted.js';
+import { readRecord, slugOf } from './sample-records.mjs';
 import { capFor, emptyFile, faultsOf, figuresIn, rewrittenPaths } from '../tests/helpers/sampleWordsGuard.js';
 
 await loadGenerationLawPayloads(); // the create boundary's async edge, before the first birth, as the store's lane awaits it
 
 const HERE = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'samples');
-/** The file's name of a sample: its own name in small letters. @param {{ name: string }} sample */
-export const slugOf = (sample) => sample.name.toLowerCase().replaceAll(' ', '-');
+export { slugOf };
 export const fileOf = (/** @type {{ name: string }} */ sample) => join(HERE, `${slugOf(sample)}.words.json`);
 const WRITTEN_FILE = join(HERE, 'written.js');
 const NAMES_FILE = join(HERE, 'names.js');
 
-/** The settlement "Visit <name>" opens, on the site's own road. @param {any} sample @returns {any} */
+/** The settlement a sample's own seed and settings make. @param {any} sample @returns {any} */
 export function forgeSample(sample) {
   const { seed, options } = visitOf(sample);
   const forged = generateSettlementPipeline(
@@ -146,7 +148,8 @@ function main() {
   if (flag === '--fields') {
     const sample = EVERY_SAMPLE.find((s) => slugOf(s) === only);
     if (!sample) { console.error(`which one: ${EVERY_SAMPLE.map(slugOf).join(', ')}`); process.exit(2); }
-    const record = forgeSample(sample);
+    const record = readRecord(sample);
+    if (!record) { console.error('it has no record yet: node scripts/sample-records.mjs'); process.exit(2); }
     process.stdout.write(asText([...rewrittenPaths(record)].map((path) => ({ path, was: textAt(record, path)?.text, holds: capFor(record, path) }))));
     return;
   }
@@ -162,7 +165,8 @@ function main() {
     const text = readFileSync(fileOf(sample), 'utf8');
     const file = JSON.parse(text);
     if (hasSampleWords(file)) written.push(sample.id);
-    const record = forgeSample(sample);
+    const record = readRecord(sample);
+    if (!record) { console.error(`${name}: the sample has no record yet; run scripts/sample-records.mjs`); wrong += 1; continue; }
     const given = check || !Array.isArray(file.words) ? file : withNeeds(record, file);
     const faults = faultsOfFile(record, given);
     if (check && text !== asText(file)) faults.push('not set as this script sets it; run it');
