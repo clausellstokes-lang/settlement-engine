@@ -251,7 +251,7 @@ src/data/people/linesSaidBefore.js, where no guild stands:
 64. Must keep the smaller trading houses content.
 
 src/data/institutionDescVariants.js and institutionDescColour.js, the fence of a hamlet:
-65. Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to a stranger.
+65. Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to an outsider.
 
 src/domain/relationships/cardTies.js and src/generators/power/settlementNarrative.js, the kind of a tie:
 66. Mentor and pupil
