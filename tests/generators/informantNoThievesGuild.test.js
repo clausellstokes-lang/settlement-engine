@@ -73,10 +73,11 @@ describe('a secret names merchants only where the roster holds a market (R2-CODE
       expect((s.npcs || []).map((/** @type {any} */ n) => `${n?.secret?.what || ''} | ${n?.secret?.stakes || ''}`).filter((t) => /merchant/i.test(t)), `${seed} (no market): no secret names merchants`).toEqual([]);
     }), 'guard town (no market): no secret names merchants');
   });
-  it('the plague quarantine secret\'s merchant (`market`, R2-CODE-A-7 item 5): guard town r2s-plague_onset-village-0 (no market); r2s-plague_onset-town-0 keeps it', () => {
+  it('the plague quarantine secret\'s merchant (`market`, R2-CODE-A-7 item 5): guard town r2s-plague_onset-village-0 (no market); r2s-plague_onset-town-7 keeps it', () => {
     /** @param {string} seed */ const quarantine = (seed) => (born(seed).npcs || []).some((/** @type {any} */ n) => /lets through the shipments of a merchant they do business with/.test(n?.secret?.what || ''));
     expect(quarantine('r2s-plague_onset-village-0')).toBe(false);
-    expect(quarantine('r2s-plague_onset-town-0')).toBe(true);
+    // RE-AIMED 2026-12-25 (who enforces a public order holds a place in what rules, `linesThatFit.js`): the lowest of its family that keeps it (was -0, a smith)
+    expect(quarantine('r2s-plague_onset-town-7')).toBe(true);
   });
   // RE-KEYED BY CAUSE (PAGE-6 S9, c727a4d17): the old anchor, the priest of r2s-under_siege-village-0, held the scheme as a
   // misfit (a clergy face; the row's tag admits office, military and other), and S9's post-pass gave him his next admitted

@@ -301,7 +301,7 @@ function scopeAgainstRecord(phrase, source) {
     const land = /** @type {{ nearbyResources?: unknown }} */ (config || {}).nearbyResources;
     const pasture = Array.isArray(land) ? land.includes('grazing_land') : undefined;
     if (herds !== true && pasture !== true && (herds === false || pasture === false)) {
-      out = out.replace('built for a herding life half settled and half on the move', 'built on clan lines');
+      out = out.replace('built for a herding life half settled and half on the move', 'built on clan lines').replace(/^built on clan lines, held by clan$/, 'built on clan lines');
     }
   }
   // the guild: "guild and estate" only where the roster holds a guild
@@ -513,7 +513,7 @@ function scopeAgainstRule(phrase, source, facts) {
   }
   if (facts.market === false) out = out.replace(/(around compounds) and a market\b/, '$1').replace(/around a weekly market and (?=a court that travels)/, 'around ');
   const kind = facts.rulerKind;
-  if (kind == null) return out;
+  if (kind == null) return passingTradeEarns(source) ? out : out.replace(', held by clan and caravan', ', held by clan'); // ROUND 1, wealth
   const occupied = kind === 'occupier' || facts.crisis?.has?.('occupied') === true;
   const elder = kind === 'elder';
   const guilds = powersNamed(source, GUILD_POWER, 'commerceGuild');
@@ -523,7 +523,7 @@ function scopeAgainstRule(phrase, source, facts) {
   const estates = kind === 'lord' || powersNamed(source, ESTATE_POWER, 'estate').some((p) => !!p.standing && p.standing !== 'Suppressed');
   // MS-1 ROUTES 3: "caravan" stands on the trade the page PRINTS (tradeListDisplay.js :: tradeListsAsPrinted), not the record's
   const printedTrade = tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (source));
-  const caravan = facts.route !== 'isolated' && (printedTrade.imports.length > 0 || printedTrade.exports.length > 0);
+  const caravan = facts.route !== 'isolated' && passingTradeEarns(source) && (printedTrade.imports.length > 0 || printedTrade.exports.length > 0);
   const court = kind === 'lord' && !rosterHolds(source, /^palace\b/i);
   /** @type {ReadonlyArray<readonly [string, boolean, string]>} [the clause, does the record bear it, what prints if not] */
   const clauses = [
@@ -891,7 +891,7 @@ function scopePhrase(cultureKey, settlement) {
     }
     return SCOPE_PHRASE[cultureKey];
   }
-  return declaredClause(SCOPE_PHRASE[cultureKey], settlement);
+  return livingAgainstIncomes(declaredClause(SCOPE_PHRASE[cultureKey], settlement), settlement);
 }
 
 /**
@@ -1308,3 +1308,22 @@ import { capitalGovernmentName } from '../../data/governmentNameAliases.js'; imp
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
+
+/** The incomes that passing trade brings (`generators/economy/incomeShares.js`), without the market's own dues. */
+const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties', 'Entrep\u00f4t Trade', 'River Tolls', 'International Commerce']);
+
+/**
+ * HOW IT IS BUILT, AND WHAT IT LIVES ON (ROUND 1, wealth): a culture's phrase that names a living keeps those words only where the incomes hold it. The
+ * caravan road and tribute ask for an income from passing trade, and so does the caravan (`scopeAgainstRule`, after who rules). Elsewhere the phrase says how the place is built and no more. A record
+ * with no income rows is unread: the phrase stands as it did.
+ * @param {string} phrase @param {SettlementQuickGuideSource} settlement @returns {string}
+ */
+function livingAgainstIncomes(phrase, settlement) {
+  return passingTradeEarns(settlement) ? phrase : phrase.replace(', living on endowments and the caravan road', '').replace(/, on tribute\b.*$/, '');
+}
+
+/** Whether an income from passing trade stands; a record with no income rows is unread. @param {unknown} settlement @returns {boolean} */
+function passingTradeEarns(settlement) {
+  const rows = /** @type {{ economicState?: { incomeSources?: unknown } | null }} */ (settlement)?.economicState?.incomeSources;
+  return !Array.isArray(rows) || rows.some((row) => PASSING_TRADE.includes(String(row?.source)));
+}

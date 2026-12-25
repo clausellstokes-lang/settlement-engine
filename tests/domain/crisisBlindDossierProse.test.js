@@ -152,6 +152,7 @@ const PRESENCE_SETTER = {
   'monster frontier': (f, _a, want) => ({ ...f, monsterFrontier: want }),
   'food surplus': (f, _a, want) => ({ ...f, growsMoreThanEats: want }),
   'food brought in': (f, _a, want) => ({ ...f, foodBroughtIn: want }),
+  'lowered by crisis': (f, _a, want) => ({ ...f, loweredByCrisis: want }),
   // BAR8-DESKS-2 (2026-11-18, ruling BR28 (1)): the round BAR8's two presence atoms (one-home facts each): DESKS-ECO's
   // `critical import brought in` (`criticalImportBroughtIn.js`, DS-ECO-12 CRITICAL IMPORT v2 and its twin v4) and DESKS-DEF's
   // `uprising` (`uprising.js`, DS-POW-4 Stable v3)
@@ -170,6 +171,8 @@ const PRESENCE_SETTER = {
   // v1 v2, MODERATE v3 and DS-ECO-1 C3 v2: `place debt` (answered at the desks' door, `factsAnswered.js`) and `nothing laid by`
   'place debt': (f, _a, want) => ({ ...f, placeDebt: want }),
   'nothing laid by': (f, _a, want) => ({ ...f, nothingLaidBy: want }),
+  // ROUND 1, wealth (2026-12-25): `deep reserves`, declared (excludes) by DS-ECO-8 MODERATE v2 now
+  'deep reserves': (f, _a, want) => ({ ...f, deepReserves: want }),
   // BAR8-DESKS-2 (2026-11-18, the chair's ruling BR34): `trade at work` (keyed; `tradeAtWork.js`), now declared by a crisis-scoped
   // pool (DS-ECO-8 POOR v3: `no trade at work: building`); the key's answer set, every other key as it was
   'trade at work': (f, a, want) => { const prior = f.tradeAtWork; return { ...f, tradeAtWork: (k) => (k === a.key ? want : (typeof prior === 'function' ? prior(k) : undefined)) }; },
