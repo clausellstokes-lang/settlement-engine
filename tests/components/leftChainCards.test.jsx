@@ -29,7 +29,6 @@
  *       anchor's cards print otherwise on the two.
  * At the seat's base (e0242a12a) (a) finds the seventeen mines and (c) finds the two towns' bare share: both red.
  */
-import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { printedName } from '../../src/domain/display/printedNames.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -265,9 +264,8 @@ describe('LEFT-CHAIN: the chain card says who works the chain now, and its lists
     expect(found).toEqual([]);
     // FR23 (1): the transit pills passed over (the anchor), each on an entrepôt chain of its town that carries the good
     expect(transitPassed.length, 'transit pills the arm passed over').toBeGreaterThan(0);
-    // RE-KEYED (the economics-true order, E7): a page names a passing chain by its wares, so the chain is asked as the page draws it
-    const unborne = transitPassed.filter(([t, good]) => !chainsOnPage(t)
-      .some((/** @type {any} */ c) => c?.passes === true && (c.outputs || []).some((/** @type {string} */ o) => fold(o) === fold(bare(good)))));
+    const unborne = transitPassed.filter(([t, good]) => !(t?.economicState?.activeChains || [])
+      .some((/** @type {any} */ c) => c?.entrepot === true && (c.outputs || []).some((/** @type {string} */ o) => fold(o) === fold(bare(good)))));
     expect(unborne.map(([t, good]) => `${t?.name} · ${good}`), 'a transit pill no entrepôt chain of its town carries').toEqual([]);
     console.log(`FR23 (1): transit pills passed over: ${transitPassed.length} in ${new Set(transitPassed.map(([t]) => t)).size} towns`);
   }, 1_800_000);

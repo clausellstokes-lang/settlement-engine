@@ -48,7 +48,7 @@ const sha = (s) => createHash('sha256').update(s).digest('hex');
  *     stateProseKernel, weaveBlock), `src/domain/display/criticalImportRow.js`, `src/domain/display/tradeListDisplay.js`:
  *     they follow the engine's Unicode version, so only a newly assigned codepoint could read differently;
  *   - reachable but not on these hashes: `src/lib/campaignSync.js` (localeCompare, no locale),
- *     `src/domain/dossier/dossierSearch.js :: foldSearchText`
+ *     `src/lib/importReconciliationShared.js` (toLocaleLowerCase), `src/domain/dossier/dossierSearch.js :: foldSearchText`
  *     (normalize('NFKD')). No Intl formatter is reachable; `src/domain/formatNumber.js` groups digits by hand.
  * If the hashes move in CI and nowhere else, the surface that moved names its cause from this list.
  */

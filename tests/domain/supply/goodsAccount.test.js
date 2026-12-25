@@ -99,7 +99,7 @@ describe('in every place', () => {
       const { goods } = goodsAccountOf(town);
       // one verdict a place: an `expect` for each ware and each rule was most of what this case took
       expect(WARES.filter((w) => {
-        const { price, step: word, unknown: _u, cut: _c, root, pushes: _p, ...amounts } = goods[w];
+        const { price, step: word, unknown: _u, root, pushes: _p, ...amounts } = goods[w];
         const within = price >= GOODS_NUMBERS.cheapest && price <= GOODS_NUMBERS.dearest;
         return !(within && word === stepOfPrice(price) && KNOWN.has(root) && Object.values(amounts).every((v) => Number.isFinite(v) && v >= 0));
       })).toEqual([]);

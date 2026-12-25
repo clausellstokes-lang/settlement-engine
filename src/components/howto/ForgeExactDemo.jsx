@@ -17,7 +17,7 @@ import { useState } from 'react';
 import { fixture } from '../home/landingFixture.js';
 import { tl } from '../../copy/landing.js';
 import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
-import { useStore } from '../../store/index.js'; import { askForWords, CNOCBY } from '../../lib/sampleWordsLoad.js';
+import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import Button from '../primitives/Button.jsx';
@@ -40,7 +40,7 @@ export function ForgeExactButton() {
     if (forging) return;
     clearRefusal?.();
     setAsked(true);
-    setForging(true); void askForWords(CNOCBY); // SAMPLE WORDS: what is written for it comes while it is forged
+    setForging(true);
     try {
       // ⛔ A CURATED REPLAY, ASKED AS ONE (chair ruling, 2026-10-30). The fixture is a
       // village and a signed-out forge is otherwise a Town on random dials; the curated
@@ -86,7 +86,7 @@ export default function ForgeExactDemo() {
     <>
       <h3>The same settlement every time</h3>
       <p>
-        <strong>{fixture.town.name}</strong>, the village on the home page, lies in the mountains on a road. Visit it, then open “Economics” under “Systems” to see what it lives on.
+        <strong>{fixture.town.name}</strong> is a mountain village on a road, too small to keep a granary. Visit it, open “Economics” under “Systems”, and see what it lives on instead. Everyone gets the same village, the one on the home page.
       </p>
       <ForgeExactButton />
     </>

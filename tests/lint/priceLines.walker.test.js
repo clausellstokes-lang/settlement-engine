@@ -53,10 +53,15 @@ const ALLOWED_PLACES = Object.freeze({
 /** Single sentences, by a piece of their text. */
 const ALLOWED_LINES = Object.freeze({
   'Buy almost anything. Price is low.': 'what a fence pays, one house\'s own price',
+  'the price goes on every customer': 'one house\'s own bill',
   'fetch a high price': 'what the best furs are worth in any season',
+  'dear in interest': 'what a pawnbroker\'s loan costs, not a good',
   'its upkeep dear': 'what the house costs to keep, not a good',
+  'the price rises the more you seem to need it': 'one person\'s own bargaining',
+  'sold at triple the guild price': 'one person\'s own trade, against the guild\'s price',
   'at triple the official price after dark': 'the black market\'s own price; the owner\'s table keeps it',
   'and the price has been rising': 'the price of being smuggled out, not a good',
+  'The price goes up as the desperation increases': 'the price of a way past a guard, not a good',
   'when grain is dear': 'a secret, matched by its text: what the person does in such a season',
   'when flour is dear': 'a secret, matched by its text: what the person does in such a season',
   'sells it dear when the shortage comes': 'a secret, matched by its text: what the person does in such a season',
@@ -65,11 +70,11 @@ const ALLOWED_LINES = Object.freeze({
   'the smugglers ask a high price for them': 'the black market\'s own price; the owner\'s table keeps it',
   'is sold to them dear': 'what the army\'s buyers are charged, not the market\'s price',
   'the price of it is going up': 'the price of a gang\'s quiet, not a good',
-  // 2026-12-25, the pass over every sentence: eight lines left with the words that named a price; two are allowed
-  'are sold in secret at very high prices.': 'the black market\'s own price, told only in a crisis of food',
-  'or what it is made of is dear.': 'the Compendium says what "Dearer" means; no settlement\'s prices',
   'Smugglers become essential': 'the Realm: a power\'s answer to a blockade',
   'Flour prices rise.': 'the Realm: what a thing left alone comes to',
+  'Getting leave to sell costs more every year': 'a fee, not a good',
+  'Hiring carts for the old ones costs more every year': 'a hire, not a good',
+  'Lighting the vigil costs more each year': 'what a rite costs, not a good',
 });
 
 /** The state prose no page draws: the market block (`dossierMounts.js` holds it dark) and the pools of a good's scarcity. */

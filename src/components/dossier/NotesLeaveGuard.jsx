@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useStore } from '../../store/index.js';
 import { useNotesDraft, identityOf, saveKeyOf, askToLeave, putQuestionAway } from '../../store/notesDraft.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
-import { nextEntry, screenHere, walkingBack } from '../../hooks/useScreenSteps.js';
+import { nextEntry, screenHere } from '../../hooks/useScreenSteps.js';
 
 /**
  * NotesLeaveGuard: THE QUESTION BEFORE A SETTLEMENT IS LEFT WITH NOTES NOT SAVED (NEW WORDS 16, sheet 10 row 1155).
@@ -41,7 +41,6 @@ export default function NotesLeaveGuard({ saveId = null, away = false, open }) {
     let leaving = false;
     const mark = () => { held = true; under = screenHere('dossier')?.at; window.history.pushState(nextEntry({ notesUnsaved: true }), ''); };
     const onPop = () => {
-      if (walkingBack()) return;
       if (marked()) { held = true; return; }
       if (!useNotesDraft.getState().drafts[key] || tabsBehind()) return;
       if (!held) { mark(); return; }

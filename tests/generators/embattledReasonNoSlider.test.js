@@ -22,25 +22,25 @@ describe('the embattled-region warning never prints the military slider (ROUND-3
   });
 
   it('the two bands keep their own sense', () => {
-    expect(reasonAt(12)).toContain('The settlement will not hold: its defences are barely maintained and the defenders are few');
-    expect(reasonAt(38)).toContain('Fortification and forces are present but short of money');
+    expect(reasonAt(12)).toContain('This settlement will fall.');
+    expect(reasonAt(38)).toContain('Fortification and forces are present but chronically underfunded');
     expect(reasonAt(60)).toBeUndefined();
   });
 });
 
 // R3-CODE-C-2, the chair's ruling on REVIEW-R3-STAGES C11 (MED, 36 cities and metropolises of 1,536 births, e.g.
-// r2s-politically_fractured-metropolis-2): "The settlement is only just holding out." is a size word; it is
+// r2s-politically_fractured-metropolis-2): "A beleaguered outpost surviving on the edge." is a size word; it is
 // said in a thorp to a town (true there, by the reader) and left out of a city or a metropolis.
 describe('"outpost" is said only of a place small enough to be one', () => {
   const reasonFor = (tier) => checkStructuralValidity(ROSTER, { tier, monsterThreat: 'plagued', priorityMilitary: 38 })
     .violations.find((v) => v.type === 'survival_crisis')?.reason;
   it('thorp to town keep the clause; city and metropolis read the warning without it', () => {
-    const OUTPOST = 'The settlement is only just holding out.';
+    const OUTPOST = 'A beleaguered outpost surviving on the edge.';
     for (const tier of ['thorp', 'hamlet', 'village', 'town']) expect(reasonFor(tier), tier).toContain(OUTPOST);
     const large = ['city', 'metropolis'].map((tier) => reasonFor(tier));
     expect(large).toEqual([
-      'Embattled region. Fortification and forces are present but short of money: poor equipment, low morale and few reinforcements.',
-      'Embattled region. Fortification and forces are present but short of money: poor equipment, low morale and few reinforcements.',
+      'Embattled region. Fortification and forces are present but chronically underfunded: poor equipment, low morale, and thin reinforcement.',
+      'Embattled region. Fortification and forces are present but chronically underfunded: poor equipment, low morale, and thin reinforcement.',
     ]);
   });
 });

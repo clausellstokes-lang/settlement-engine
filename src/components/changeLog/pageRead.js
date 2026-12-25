@@ -202,7 +202,7 @@ export function blocksRead(root, { spots = false } = {}) {
     else if (el.matches('.lk-roll')) {
       // a list without a label of its own stands under the one before it, with what is said over this run of it
       const over = at.block.lines[at.block.lines.length - 1];
-      const own = wordsOf(el.querySelector('.lk-roll__label') || el.ownerDocument.createElement('i')).replace(/\s*:$/, '');
+      const own = wordsOf(el.querySelector('.lk-roll__label') || el.ownerDocument.createElement('i'));
       if (!own && over?.label && !over.words) { at.rolled = over.label; at.block.lines.pop(); }
       const why = el.previousElementSibling?.matches(WHY) && at.rolled ? `, ${lowerFirst(wordsOf(el.previousElementSibling))}` : '';
       const label = own || `${at.rolled || ''}${why}`;

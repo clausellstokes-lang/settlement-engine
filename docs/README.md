@@ -38,14 +38,12 @@ and a canonical doc disagree, the canonical doc wins.
 | [`GAME_GRADE_PROGRAM.md`](./GAME_GRADE_PROGRAM.md) | Current legibility, orientation, and action-surface program. |
 | [`SOAK_PLAN_R2.md`](./SOAK_PLAN_R2.md) | Current endurance/scale evidence profiles and claim boundary. |
 | [`ops/SERVICE_OBJECTIVES.md`](./ops/SERVICE_OBJECTIVES.md) | Launch service targets and required evidence. |
-| [`IMPORT_RECONCILIATION_ARCHITECTURE.md`](./IMPORT_RECONCILIATION_ARCHITECTURE.md) | Staged existing-campaign import trust model. Taken out on 2026-12-25; kept as a record. |
+| [`IMPORT_RECONCILIATION_ARCHITECTURE.md`](./IMPORT_RECONCILIATION_ARCHITECTURE.md) | Staged existing-campaign import trust model. |
 | [`USER_VALIDATION_PROTOCOL.md`](./USER_VALIDATION_PROTOCOL.md) | Uncoached task study and product-evidence rules. |
 | [`PRIVACY_LOGGING.md`](./PRIVACY_LOGGING.md) | Policy: how IDs/IPs/fingerprints are handled in logs. |
 | [`analytics-event-taxonomy.md`](./analytics-event-taxonomy.md) | The analytics event contract (enforced by the gate). |
 | [`abuse-model.md`](./abuse-model.md) | Abuse / threat model. |
 | [`settlement-schema.md`](./settlement-schema.md) | Settlement-shape reference. |
-| [`BRAND_AND_STYLE.md`](./BRAND_AND_STYLE.md) | The brand and style guide: marks, colours, type, space, buttons, pictures, movement. Its tables are held against the code by `tests/docs/brandAndStyle.test.js`. |
-| [`UIUX_PRINCIPLES.md`](./UIUX_PRINCIPLES.md) | Principles of use and the two review checklists. |
 | [`azgaar-bridge.md`](./azgaar-bridge.md) | Azgaar FMG map bridge — setup. |
 | [`fmg-fork.md`](./fmg-fork.md) | FMG fork — upgrade/reconciliation procedure. |
 | [`email-lifecycle.md`](./email-lifecycle.md) | Transactional-email setup + lifecycle. |

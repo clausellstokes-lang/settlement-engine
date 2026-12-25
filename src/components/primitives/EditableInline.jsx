@@ -190,7 +190,7 @@ export default function EditableInline({
       padding: '2px 4px',
       margin: '-2px -4px',
       background: '#fff',
-      border: `1px solid ${error ? RED : GOLD}`,
+      border: `1px solid ${error ? '#A23434' : GOLD}`,
       outline: 'none',
       fontFamily: 'inherit',
       ...textStyle,
@@ -232,7 +232,7 @@ export default function EditableInline({
             color: RED,
             background: swatch.white,
             padding: '2px 6px',
-            border: `1px solid ${RED}`,
+            border: `1px solid #A23434`,
             whiteSpace: 'nowrap',
             zIndex: 10,
           }}>

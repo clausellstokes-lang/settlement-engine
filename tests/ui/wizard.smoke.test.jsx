@@ -52,7 +52,7 @@ vi.mock('../../src/lib/saves.js', () => ({
 // Stub HomeHero — it drags in WelcomeBackCard / AnonTierTeaser and a pile
 // of its own store selectors. WizardEmptyState imports it directly, so the
 // mock still applies; keep the empty-state surface focused.
-// The stub draws what the screen hands the hero to stand beside its forge (`beside`: "Builder mode", unit (26) of
+// The stub draws what the screen hands the hero to stand beside its forge (`beside`: "Designer mode", unit (26) of
 // CURES LOOK B 1, the owner's order of 2026-12-16), so the way to the form is still drawn here.
 vi.mock('../../src/components/HomeHero.jsx', () => ({
   default: ({ beside = null }) => beside,
@@ -116,6 +116,6 @@ describe('GenerateWizard — wizard decomposition smoke', () => {
     // one of the new generate/Wizard*.jsx files) surfaces here.
     // The first screen's one way to the form (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09: the two
     // mode buttons became one; the form's own switch chooses Basic or Advanced).
-    expect(await screen.findByRole('button', { name: 'Builder mode' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Designer mode' })).toBeTruthy();
   });
 });

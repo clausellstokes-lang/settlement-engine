@@ -128,8 +128,8 @@ describe('What this Is — the trust page the manifesto moved to', () => {
     const text = container.textContent.toLowerCase();
     // RULED-2 M1 cut "This engine resolves constraints."; the paragraph keeps the method in its own words.
     // RE-AIMED (the strict pass, unit H, rows 16, 31, 32 and 38): the method in the reader's words, no machinery.
-    expect(text).toContain('you set the terrain, the trade route, the regional threat and a few other conditions');
-    // anchored: the same text is found to say what you set on the line above
+    expect(text).toContain('you set the conditions');
+    // anchored: the same text is found to hold "you set the conditions" on the line above
     expect(text).not.toContain('the settlement meets every condition you set at once'); // cut by the words pass of 2026-12-21; anchored by the lines asserted present beside it
     expect(text).toContain('measures');
     // The mechanism band's priorities line moved WITH the manifesto, not with the guide.

@@ -790,9 +790,7 @@ function resolveStressor(/** @type {MutEntity} */ s, /** @type {MutEntity} */ ev
  * input the economy derivation consumes (generateEconomy's
  * applyCustomTradeGoodsConfig): { exports, imports } plain labels,
  * { transit } entrepôt goods, { removed } the suppression list that keeps a
- * removal of a generator-derived good gone across regenerations, and beside
- * it, only where the settings hold them, { removedExports, removedImports }:
- * the list a label left (townEdit/houseGoods.js writes them, supply/goodsTownInputs.js reads them).
+ * removal of a generator-derived good gone across regenerations.
  */
 function customTradeGoodsOf(/** @type {MutEntity} */ config) {
   const ctg = config?.customTradeGoods || {};
@@ -801,7 +799,6 @@ function customTradeGoodsOf(/** @type {MutEntity} */ config) {
     imports: Array.isArray(ctg.imports) ? ctg.imports : [],
     transit: Array.isArray(ctg.transit) ? ctg.transit : [],
     removed: Array.isArray(ctg.removed) ? ctg.removed : [],
-    ...Object.fromEntries(['removedExports', 'removedImports'].filter((side) => Array.isArray(ctg[side])).map((side) => [side, ctg[side]])),
   };
 }
 
@@ -855,9 +852,7 @@ function addTradeGood(/** @type {MutEntity} */ s, /** @type {MutEntity} */ event
   const ctg = customTradeGoodsOf(s.config);
   const bucket = entrepot ? 'transit' : (direction === 'import' ? 'imports' : 'exports');
   const inBucket = ctg[bucket].some((/** @type {MutEntity} */ l) => String(l).toLowerCase() === label.toLowerCase());
-  const without = (/** @type {MutEntity} */ labels) => labels.filter((/** @type {MutEntity} */ l) => String(l).toLowerCase() !== label.toLowerCase());
-  const removed = without(ctg.removed);
-  const sides = Object.fromEntries(Object.entries(ctg).filter(([side]) => side === 'removedExports' || side === 'removedImports').map(([side, labels]) => [side, without(labels)]));
+  const removed = ctg.removed.filter((/** @type {MutEntity} */ l) => String(l).toLowerCase() !== label.toLowerCase());
   const configChanged = !inBucket || removed.length !== ctg.removed.length;
 
   if (nextEc === ec && !configChanged) return vetoMutation('trade_good_already_present', label);
@@ -865,7 +860,6 @@ function addTradeGood(/** @type {MutEntity} */ s, /** @type {MutEntity} */ event
   if (configChanged) {
     next = withCustomTradeGoods(next, {
       ...ctg,
-      ...sides,
       [bucket]: inBucket ? ctg[bucket] : [...ctg[bucket], label],
       removed,
     });
@@ -906,7 +900,6 @@ function removeTradeGood(/** @type {MutEntity} */ s, /** @type {MutEntity} */ ev
   const ctg = customTradeGoodsOf(s.config);
   const strike = (/** @type {MutEntity} */ arr) => arr.filter((/** @type {MutEntity} */ l) => !targets.has(String(l).toLowerCase()));
   const struck = {
-    ...ctg,
     exports: strike(ctg.exports),
     imports: strike(ctg.imports),
     transit: strike(ctg.transit),

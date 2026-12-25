@@ -26,7 +26,6 @@ import {
   forkConfigFor,
   forkSeedFor,
 } from '../../src/data/sampleSettlements.js';
-import { visitOf } from '../../src/lib/sampleVisit.js';
 import { codeOnly } from '../helpers/codeOnlySource.js';
 
 const stubSlice = (config) => (set) => ({
@@ -89,19 +88,26 @@ describe('a stray config `seed` never breaks generation', () => {
     expect(store.getState().lastSeed).not.toBe(firstSeed);
   });
 
-  test('no visit to a sample puts `seed` into the config it hands the forge', () => {
-    // A store-level drop would hide a writer that re-stamps the key (generation would still pass while the key returned to
-    // saved rows), so the writer is read. RE-AIMED 2026-12-25: there is one, lib/sampleVisit.js, for every set of sample
-    // cards; it was two patches, the Library's own (SettlementsPanel.jsx) and hooks/useSampleFork.js.
-    for (const sample of SAMPLE_SETTLEMENTS) {
-      const { seed, options } = visitOf(sample);
-      expect(typeof seed).toBe('string');
-      expect(options.config.customName, 'the config is not the sample\'s').toBe(sample.name);
-      expect(Object.hasOwn(options.config, 'seed'), sample.id).toBe(false);
-    }
+  test('neither fork surface puts `seed` into its config patch', () => {
+    // A store-level drop would hide a writer that re-stamps the key (generation would
+    // still pass while the key returned to persisted state and to saved rows), so the
+    // two writers are pinned at the source: both load forkConfigFor(sample), and no
+    // `seed` property appears in the patch they build.
     const read = (rel) => codeOnly(readFileSync(join(process.cwd(), rel), 'utf8'));
-    expect(read('src/hooks/useSampleFork.js')).toContain('visitOf(sample)');
-    expect(read('src/components/SettlementsPanel.jsx')).toContain('useSampleFork(');
+    const library = read('src/components/SettlementsPanel.jsx');
+    const libraryPatch = library.slice(library.indexOf('const forkedConfig = {'));
+    const libraryBlock = libraryPatch.slice(0, libraryPatch.indexOf('};') + 2);
+    expect(libraryBlock).toContain('forkConfigFor(sample)');
+    // anchored: the line above proves this block is the live fork patch (it loads forkConfigFor), so no seed here is a real absence
+    expect(libraryBlock).not.toMatch(/\bseed\s*[,:}]/);
+
+    const landing = read('src/hooks/useSampleFork.js') // the act moved here from generate/FoundingWorlds.jsx (ruling 1, 2026-12-08);
+    // RE-AIMED (MEND 2 (A)): the sample's config is the forge's own argument, no more a patch of the stored form.
+    const call = landing.slice(landing.indexOf('const config = {'));
+    const landingPatch = call.slice(0, call.indexOf('};') + 2);
+    expect(landingPatch).toContain('forkConfigFor(sample)');
+    // anchored: the line above proves this is the live fork config (it loads forkConfigFor), so no seed here is a real absence
+    expect(landingPatch).not.toMatch(/\bseed\s*[,:}]/);
   });
 
   test('the stray key is INERT: the world is decided by the argument seed alone', async () => {

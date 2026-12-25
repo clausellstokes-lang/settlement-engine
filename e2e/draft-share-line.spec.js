@@ -17,7 +17,6 @@
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), at 1,440 by 900.
  */
 import { test, expect } from '@playwright/test';
-import { holdTheList } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-share-line', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -30,7 +29,6 @@ test('a just-saved draft draws "Share" after the save\'s line; pressed, the save
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, FREE);
-  await holdTheList(page); // SAVED ON CREATE: the draft's own saved state stands where the Library's list could not be read again
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
@@ -81,7 +79,6 @@ test('the saved page opened by its own address shows no share panel until asked'
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, FREE);
-  await holdTheList(page); // SAVED ON CREATE: the draft's own saved state stands where the Library's list could not be read again
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });

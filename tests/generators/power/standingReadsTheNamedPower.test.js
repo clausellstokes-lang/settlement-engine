@@ -28,7 +28,7 @@ const ADVISORY = 'Magical practitioners are consulted but not formally empowered
 const GENUINE = 'Wizard towers and mage guilds hold genuine political weight; their services are structurally irreplaceable and they know it.';
 const LOCAL = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
 const MARGINS = 'Merchants with local reach; they trade here, but have little say in how the place is run.';
-const PERSISTENT = 'Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses have to bargain with.';
+const PERSISTENT = 'Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negotiate with, not ignore.';
 const SECONDARY = 'Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.';
 const SECONDARY_TWIN = 'The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life.';
 const CRAFT_MARGINS = 'The trades regulate their own production and apprenticeships, but carry little weight beyond the workshops.';
@@ -132,11 +132,11 @@ describe('TAIL-POWERS batch 2 · the towns read: what each prints instead (birth
         "Merchants with local reach; they trade here, but have little say in how the place is run."
     ],
     "r2r-city-30": [
-        "Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses have to bargain with.",
+        "Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negotiate with, not ignore.",
         "The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life."
     ],
     "r2r-city-32": [
-        "Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses have to bargain with.",
+        "Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negotiate with, not ignore.",
         "The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life."
     ],
     "r2r-city-5": [

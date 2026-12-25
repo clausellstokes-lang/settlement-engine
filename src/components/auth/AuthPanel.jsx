@@ -298,18 +298,6 @@ export default function AuthPanel({
     return <ForgotPasswordFlow sheet={sheet} onBackToSignIn={() => requestMode('signin')} />;
   }
 
-  // THE TWO SENTENCES OF AN ACCOUNT BEING MADE: under "Create account", and under the presses of the sign-in side that make one too
-  // (Discord, Google and the email link; the chair's word of 2026-12-25).
-  const legalLine = (
-    <p {...box({ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }, 'sg-help-line')}>
-      {t('auth.legal.before')}
-      <a href={viewToPath('terms')} target="_blank" rel="noopener">{t('auth.legal.terms')}</a>
-      {t('auth.legal.between')}
-      <a href={viewToPath('privacy')} target="_blank" rel="noopener">{t('auth.legal.privacy')}</a>
-      {t('auth.legal.after')}{' '}{t('auth.legal.usage')}
-    </p>
-  );
-
   // ── Sign-in / Sign-up ─────────────────────────────────────────────────────
   return (
     <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.md }, mode === 'signup' ? 'sg-signin-form sg-signin-form--create' : 'sg-signin-form')}>
@@ -329,7 +317,7 @@ export default function AuthPanel({
                 border: 'none',
                 borderBottom: mode === id ? `2px solid ${GOLD}` : '2px solid transparent',
                 cursor: 'pointer',
-                fontSize: FS['14'], fontWeight: mode === id ? 700 : 500,
+                fontSize: FS.sm, fontWeight: mode === id ? 700 : 500,
                 // THE TABS' INK (the chair's word of 12:29 UTC on 2026-12-19): the current tab's letters in the tokens' active
                 // gold (gold-700), the other tab's in the samples' ink; the rule under the current tab stays the gold.
                 color: mode === id ? GOLD_DEEP : swatch['#6B5340'], fontFamily: sans,
@@ -378,7 +366,15 @@ export default function AuthPanel({
       </AuthCTAButton>
 
       {/* Row 889 (HELD: the consent): under the gold press. Each link opens in a new tab, so nothing typed is lost. */}
-      {mode === 'signup' && legalLine}
+      {mode === 'signup' && (
+        <p {...box({ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }, 'sg-help-line')}>
+          {t('auth.legal.before')}
+          <a href={viewToPath('terms')} target="_blank" rel="noopener">{t('auth.legal.terms')}</a>
+          {t('auth.legal.between')}
+          <a href={viewToPath('privacy')} target="_blank" rel="noopener">{t('auth.legal.privacy')}</a>
+          {t('auth.legal.after')}
+        </p>
+      )}
 
       {/* Forgot-password, surfaced directly for sign-in (no longer buried in a
           disclosure). Routes to the security-question reset mode. */}
@@ -415,7 +411,6 @@ export default function AuthPanel({
           <AuthCTAButton variant="ghost" onClick={handleMagicLink} disabled={loading}>
             {t('auth.button.emailLink')}
           </AuthCTAButton>
-          {legalLine}
         </div>
       )}
       {mode === 'signin' && !showDiscord && !showGoogle && (
@@ -427,7 +422,6 @@ export default function AuthPanel({
           <AuthCTAButton variant="ghost" onClick={handleMagicLink} disabled={loading}>
             {t('auth.button.emailLink')}
           </AuthCTAButton>
-          {legalLine}
         </div>
       )}
 

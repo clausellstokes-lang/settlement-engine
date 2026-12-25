@@ -6,14 +6,14 @@
  * "HOW A PAGE TAKES THE GROUND").
  *
  * What a visitor is promised on /about/what-this-is, held on the rendered page:
- *   (a) the page's root is the grammar's: one `.sg`, one sheet, the head the grammar's head
+ *   (a) the page's root is the grammar's: one `.sg`, every sheet the reading sheet, the head the grammar's head
  *       (the small capitals line, the title, the line under it);
  *   (b) its body text stands in the grammar's devices, and nothing in the page's own markup carries a size, a
  *       stripe, a border, a corner, a shadow or a fill of its own (the shared parts it shows are read apart: the
  *       product's Button, the maker's seal, the door's mark, and the drawings, which are the subject's own);
  *   (c) every section stands under the grammar's rule with its heading, and the drawing stands as a plate;
  *   (d) every anchor the page publishes is present, on its section, and lands clear of the header as today;
- *   (e) the view is listed on the wash under its own outline, at the one width of every page (the owner, 2026-12-25).
+ *   (e) the view is listed on the wash under its own outline, at the reading width.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
@@ -49,13 +49,13 @@ async function renderAbout() {
 }
 
 describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
-  it('(a) the root is the grammar\'s: one .sg, one sheet, the grammar\'s head', async () => {
+  it('(a) the root is the grammar\'s: one .sg, every sheet the reading sheet, the grammar\'s head', async () => {
     const { container } = await renderAbout();
     const root = container.firstElementChild;
     expect(root.className, 'the page\'s root').toBe('sg');
     const sheets = [...container.querySelectorAll('.sg-sheet')];
     expect(sheets.length, 'one sheet').toBe(1);
-    expect(sheets[0].className, 'the one sheet of every page (the narrow one ended, 2026-12-25)').toBe('sg-sheet');
+    for (const s of sheets) expect(s.classList.contains('sg-sheet--reading'), 'a reading sheet').toBe(true);
     const head = container.querySelector('.sg-sheet > .sg-head');
     expect(head, 'the grammar\'s head').toBeTruthy();
     // RE-AIMED (the strict pass, unit H, rows 3 to 5): the tab's word, the true title, the deck gone (it described the page).
@@ -111,8 +111,8 @@ describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
     }
   });
 
-  it('(e) the view stands on the wash under its own outline, at the one width of every page', () => {
+  it('(e) the view stands on the wash under its own outline, at the reading width', () => {
     expect(WASH_NAMES).toContain('about');
-    expect(VIEW_GROUNDS['about-what-this-is']).toEqual({ wash: 'about', width: 'working' }); // one wide paper for every page (the owner, 2026-12-25)
+    expect(VIEW_GROUNDS['about-what-this-is']).toEqual({ wash: 'about', width: 'reading' });
   });
 });

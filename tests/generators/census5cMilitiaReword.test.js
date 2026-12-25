@@ -16,8 +16,8 @@ import { describe, expect, it } from 'vitest';
 import { generatePowerStructure } from '../../src/generators/power/rulingStructure.js';
 import { FACTION_DESC_SIBLINGS } from '../../src/data/powerSiblings.js';
 
-const VOLUNTEERS = 'Part-time armed volunteers with little organization; people listen to them out of respect.';
-const RESIDENTS = "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent.";
+const VOLUNTEERS = 'Part-time armed volunteers with limited organization; authority is moral rather than institutional.';
+const RESIDENTS = "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical.";
 
 /** @param {number} priorityMilitary @param {Array<{name: string, category?: string}>} institutions */
 function militaryDesc(priorityMilitary, institutions) {

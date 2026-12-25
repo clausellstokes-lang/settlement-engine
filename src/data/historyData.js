@@ -9,7 +9,6 @@
 //      EVENT_TYPE_NAMES) consumed by historyGenerator.js.
 
 import { HISTORY_DESC_VARIANTS } from './historyDescVariants.js';
-import { historyDescsBefore } from './historyDescBefore.js';
 import { pickVariant } from '../kernel/proseHash.js'; import { migrationDirectionOfConfig } from '../domain/migrationDirection.js'; import { resolveSibling } from '../domain/facts/drawDeclared.js';
 
 // Notable power-holder roles by domain (government, religious, crafts,
@@ -1136,11 +1135,11 @@ export const AGE_BY_TIER = {
 export const HISTORICAL_EVENTS_DATA = [
   {
     type: 'succession_crisis',
-    description: 'The ruler of the time was ageing or ill, and several people hoped to come next',
+    description: 'The ruler of the time was ageing or ill, and potential heirs jockeyed for position',
     factions: ['Legitimate heir', 'Popular candidate', 'Power behind throne'],
     lastingEffects: [
-      'The claimants\' families still argue over who goes first at ceremonies',
-      'The succession is now governed by a charter drawn up afterwards',
+      'Rival claimant bloodlines still contest ceremonial precedence',
+      'Succession now governed by a charter drafted in the aftermath',
     ],
     plotHooks: [
       "A would-be heir approaches outsiders to investigate a rival's past",
@@ -1148,7 +1147,7 @@ export const HISTORICAL_EVENTS_DATA = [
       { text: 'Someone is poisoning the ruler slowly, and someone in the household knows', excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-545's sibling): the same; W2-FIX-DATA-HISTORY item G: the twin carries its sibling's conditions
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'People are arguing about who will lead next, and each would-be successor is gathering support' } },
+    byMemory: { unanchored: { description: 'Who will lead next is the quarrel of the day, and the would-be successors are each gathering support' } },
     severity: ['minor', 'major'],
   },
   {
@@ -1162,25 +1161,25 @@ export const HISTORICAL_EVENTS_DATA = [
     plotHooks: [
       'A reformer has been found hanged in their own house, and their papers are missing',
       { text: "A hidden ledger documenting wage theft is circulating in the workers' quarter", needs: ['tier: >= town'] }, // CENSUS-3d unit 6
-      'A merchant is paying both the reformers and the people trying to stop them',
+      'A merchant is funding both the reform movement and the suppression of it',
     ],
     severity: ['minor', 'major'],
   },
   {
     type: 'religious_tension',
-    description: 'Different faiths, or ways of keeping one, competed for influence and converts',
+    description: 'Different faiths or interpretations competed for influence and converts',
     factions: ['Orthodox believers', 'Reformists', 'Secular camp'],
     lastingEffects: [
       "Two rival congregations still divide the settlement's faithful",
-      'Since the unrest, public preaching has been allowed only on licensed ground',
+      'Public preaching restricted to licensed grounds after the unrest',
     ],
     plotHooks: [
       'A relic claimed by both sides has resurfaced in a private collection',
       'The reformist leader is being blackmailed into silence',
-      'The miracles on one side are staged, and whoever is paying for them has not been named',
+      'Someone is staging miracles for one side, and whoever is paying for them has not been named',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Different faiths, or ways of keeping one, compete for influence and converts' } },
+    byMemory: { unanchored: { description: 'Different faiths or interpretations compete for influence and converts' } },
     severity: ['minor', 'major'],
   },
   {
@@ -1188,7 +1187,7 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'Rival guilds fought over who may sell what, and over a say in how the place is run',
     factions: ['Established guilds', 'Upstart guilds', 'Non-guild workers'],
     lastingEffects: [
-      'The guilds\' lists of members are now checked by an outsider',
+      'Guild membership rolls now audited by an outside adjudicator',
       "One guild's charter was revoked and never fully restored",
     ],
     plotHooks: [
@@ -1204,7 +1203,7 @@ export const HISTORICAL_EVENTS_DATA = [
   },
   {
     type: 'external_threat',
-    description: 'News of approaching danger set people arguing about what to do',
+    description: 'News of approaching danger divided the community on how to respond',
     factions: ['Prepare for war', 'Seek diplomacy', 'Flee/hide'],
     lastingEffects: [
       'Watch towers and muster drills maintained since the alarm',
@@ -1212,12 +1211,12 @@ export const HISTORICAL_EVENTS_DATA = [
     ],
     plotHooks: [
       { text: 'The threat is being exaggerated by someone who profits from wartime contracts', excludes: ['war: peace'] }, // TAIL-HISTORY batch 1 (the chair's Y1; READ-ALL 22261, 02538, B02462): a war's words, where a war is in force
-      { text: 'The war party is hiding a way to talk to the enemy', excludes: ['war: peace'] }, // TAIL-HISTORY batch 1 (the chair's Y1; READ-ALL 22261, 02538, B02462): a war's words, where a war is in force
+      { text: 'A diplomatic channel exists that the war party is suppressing', excludes: ['war: peace'] }, // TAIL-HISTORY batch 1 (the chair's Y1; READ-ALL 22261, 02538, B02462): a war's words, where a war is in force
       'The threat has an agent already inside the settlement',
       'Someone has been testing how quickly the place answers an alarm, and nobody ordered a drill', // HOOKS-FINISH (the chair's ruling (i), 20:49 UTC 2026-11-20): ONE line the timeline's event can say at peace (pool dominance); the loop (generateEventNarrative) re-reads the list's length, so a fourth row adds no roll and a fifth would: no template's hook list grows past four rows
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'There is news of approaching danger, and people disagree about what to do' } },
+    byMemory: { unanchored: { description: 'News of approaching danger divides the community on how to respond' } },
     severity: ['major', 'catastrophic'],
   },
   {
@@ -1230,8 +1229,8 @@ export const HISTORICAL_EVENTS_DATA = [
     ],
     plotHooks: [
       { text: 'A store of the scarce goods is being kept off the market on purpose', needs: ['market'] }, // CENSUS-3d unit 6; W2-FIX-DATA-HISTORY item G (ww-1230): the goods, not a warehouse the roster may lack (was "A warehouse full of ...")
-      'Someone destroyed the other supply route to make the goods scarce',
-      'The goods can be had elsewhere, and someone is keeping it quiet',
+      'The scarcity was engineered. Someone destroyed the competing supply route',
+      'An alternative source exists but the information is being suppressed',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'A critical resource is running short, and some are hoarding it while others cannot pay the prices asked',
@@ -1240,16 +1239,16 @@ export const HISTORICAL_EVENTS_DATA = [
   },
   {
     type: 'crime_wave',
-    description: 'Vigilantes began to form bands because there was more crime than the authorities could stop',
+    description: 'A surge in criminal activity overwhelmed the authorities; vigilantes began to form',
     factions: ['Official guards', 'Vigilantes', 'Criminal organisations'],
     lastingEffects: [
       'An expanded watch and a night curfew survive from the crackdown',
-      'Some of the vigilante bands are still active',
+      'Vigilante bands never fully disbanded and still operate quietly',
     ],
     plotHooks: [
-      'The crime wave is coordinated by someone who needs a pretext',
+      'The crime wave is coordinated. Someone is directing it to create a pretext',
       { text: 'A guard captain is on the payroll of the criminal network', needs: ['watch'] }, // CENSUS-3d unit 6; W2-FIX-DATA: a captain of the guard needs a watch, not a household levy (c04)
-      'The vigilantes have begun to punish innocent people on bad information',
+      'The vigilantes have begun targeting innocents based on bad information',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'Crime is rising faster than those in charge can answer it, and some talk of taking the law into their own hands',
@@ -1259,11 +1258,11 @@ export const HISTORICAL_EVENTS_DATA = [
   },
   {
     type: 'magical_controversy',
-    description: 'People here were divided over the place of magic and the rules for it',
+    description: 'Debate over the role and regulation of magic divided the community',
     factions: ['Pro-magic', 'Anti-magic', 'Regulation advocates'],
     lastingEffects: [
       'Spellcasting now requires a licence from the local authority',
-      'The place where the disputed spell was cast is still closed off and warded',
+      'The site of the disputed working remains cordoned and warded',
     ],
     plotHooks: [
       'A recent magical accident was covered up and the victims silenced',
@@ -1271,7 +1270,7 @@ export const HISTORICAL_EVENTS_DATA = [
       'Something was sealed away using magic years ago and the seal is weakening',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'There is a quarrel over the place of magic here, and over its rules' } },
+    byMemory: { unanchored: { description: 'Debate over the role and regulation of magic divides the community' } },
     severity: ['minor', 'major'],
   },
   {
@@ -1280,33 +1279,33 @@ export const HISTORICAL_EVENTS_DATA = [
     factions: ['Traditionalists', 'Progressives', 'Pragmatic middle'],
     lastingEffects: [
       'Offices in the hall are now split between the old guard and the young',
-      'The young won an assembly that still has to be consulted',
+      'A youth assembly won a permanent advisory voice in the aftermath',
     ],
     plotHooks: [
-      "An old custom here covers up something the elders want left alone",
-      "A young reformer has found records that weaken the old guard's claim to power",
+      "A traditional practice conceals something the elders don't want examined",
+      "A young reformer has uncovered records that undermine the old guard's legitimacy",
       "The 'new idea' being promoted was actually tried once before, and failed badly",
     ],
     severity: ['minor'],
   },
   {
     type: 'corruption_scandal',
-    description: 'Powerful people are resisting an inquiry into officials whose corruption has come to light',
+    description: 'Evidence of official corruption has surfaced but powerful figures resist investigation',
     factions: ['Corrupt officials', 'Reformers', 'Complicit beneficiaries'],
     lastingEffects: [
       'An oversight office was established to audit officials afterwards',
-      'Several old families have not lived it down',
+      'Several old families carry names still quietly disgraced',
     ],
     plotHooks: [
       'The investigator who uncovered the corruption has received a death threat',
       "A key witness can be found, but won't speak without protection",
-      'The corruption goes higher than anyone suspects, and the people trying to expose it are being used', // BAR7-LINES (LOW hook-party, 7 of the 720): names no party the town may not hold
+      'The corruption goes higher than anyone yet suspects; those pressing to expose it are being used', // BAR7-LINES (LOW hook-party, 7 of the 720): names no party the town may not hold
     ],
     severity: ['major'],
   },
   {
     type: 'outside_debt',
-    description: 'The settlement owed a heavy debt to an outside power, which was preparing to collect',
+    description: 'The settlement owed a significant debt to an external power that was preparing to collect',
     factions: [
       'Debtors who took the loans',
       'Those who will bear the cost',
@@ -1317,8 +1316,8 @@ export const HISTORICAL_EVENTS_DATA = [
       'Municipal borrowing now capped by a charter clause',
     ],
     plotHooks: [
-      'The loan papers hold a clause that was never made public',
-      { text: "A creditor's agent is in town, finding out what there is to seize", excludes: ['crisis: under_siege'] }, // TAIL-HISTORY-5 (the chair's Y17, 2026-11-15; the exports' read X9 03015): no agent comes in under a siege; the timeline's hook gives way draw-free, the tension's list drops it (1 of 71 towns)
+      'The original loan documents contain a clause that was never disclosed publicly',
+      { text: "A creditor's agent is in town conducting a quiet assessment before enforcement", excludes: ['crisis: under_siege'] }, // TAIL-HISTORY-5 (the chair's Y17, 2026-11-15; the exports' read X9 03015): no agent comes in under a siege; the timeline's hook gives way draw-free, the tension's list drops it (1 of 71 towns)
       'The debt could be voided, if someone can prove it was obtained through fraud',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
@@ -1329,7 +1328,7 @@ export const HISTORICAL_EVENTS_DATA = [
   {
     type: 'occupation_legacy',
     description:
-      'An earlier occupation ended, but collaborators and resisters continued to live side by side',
+      'A previous occupation ended, but collaborators and resisters continued to live side by side, their history unresolved',
     factions: [
       'Former collaborators',
       'Former resistance',
@@ -1344,7 +1343,7 @@ export const HISTORICAL_EVENTS_DATA = [
       'Wartime property seizures remain legally unresolved',
     ],
     plotHooks: [
-      "A collaborator family made its fortune in the war by betraying people, and this is now coming out",
+      "A collaborator family's wartime fortune was built on betrayals that are finally surfacing",
       'Resistance fighters kept records that would expose people still in power',
       { text: 'A former occupier officer has returned under a false identity', excludes: ['crisis: occupied'] }, // W2-FIX-DATA-HISTORY item C: "former" says the occupation is over; not under one in force
     ],
@@ -1353,14 +1352,14 @@ export const HISTORICAL_EVENTS_DATA = [
   {
     type: 'infiltration_fear',
     description:
-      'There were rumours of enemy agents in the settlement, some of them true, and people denounced one another',
+      'Rumours (some true) of enemy agents within the settlement caused suspicion and denunciations',
     factions: [
       'Security hardliners',
       'Civil libertarians',
       'Actual agents exploiting the confusion',
     ],
     lastingEffects: [
-      'There is still a security office here, with informants of its own',
+      'A standing security office and informant network persist',
       'Denunciation records from the panic remain sealed in the archive',
     ],
     plotHooks: [
@@ -1369,13 +1368,13 @@ export const HISTORICAL_EVENTS_DATA = [
       "The agents' handler is someone the town trusts",
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'There are rumours of enemy agents in the settlement, some of them true, and people are denouncing one another' } },
+    byMemory: { unanchored: { description: 'Rumours (some true) of enemy agents within the settlement are stirring suspicion and denunciations' } },
     severity: ['major'],
   },
   {
     type: 'disputed_land',
     description:
-      'One side claims land here under an old charter, the other side lives on it, and both have a case',
+      'A land claim from an old charter contradicts current occupation, with both sides legally plausible',
     factions: [
       'Original claimants',
       'Current occupants',
@@ -1395,47 +1394,47 @@ export const HISTORICAL_EVENTS_DATA = [
   {
     type: 'population_friction',
     description:
-      'Newcomers and the old population fell into small quarrels that went on for years',
+      'A recently arrived group and the established population fell into sustained, low-level conflict',
     factions: [
       'Old families',
       'Newcomers',
       'Merchants who benefit from cheap newcomer labour',
     ],
     lastingEffects: [
-      'Newcomers and old families still live in different districts',
+      'Newcomer and old-family districts remain socially distinct',
       'A resettlement compact governs where new arrivals may hold property',
     ],
     plotHooks: [
-      'Whatever the newcomers fled from has sent agents after them',
-      "Newcomers keep having accidents, and it is all put down to chance",
-      'An old family is stirring up trouble to drive out a newcomer who knows something',
+      'The newcomers fled something, and that something has sent agents after them',
+      "A series of 'accidents' targeting newcomers is being attributed to chance",
+      'An old family is deliberately inflaming tensions to drive out a newcomer who knows something',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Newcomers and the old population are always quarrelling over small things' } },
+    byMemory: { unanchored: { description: 'A recently arrived group and the established population are locked in sustained, low-level conflict' } },
     severity: ['minor', 'major'],
   },
   {
     type: 'leadership_vacuum',
     description:
-      'The last strong leader died or left, and nobody has yet managed to take their place',
+      'The last strong leader died or left, and no one has yet consolidated their position',
     factions: [
       'Multiple weak claimants',
       'Pragmatists who want stability',
       'Those who prefer the vacuum',
     ],
     lastingEffects: [
-      'Each of the rival claimants still holds part of the authority',
-      'A regency council set up at the time has never been dissolved',
+      'Rival claimants still hold competing partial authority',
+      'A regency council formed in the interim never fully dissolved',
     ],
     plotHooks: [
       "The departed leader left a sealed document designating a successor, and someone wants it destroyed before it's read",
-      'One claimant has faked proof of a mandate',
-      'An outside power does well while nobody is firmly in charge, and is making sure that it stays so',
+      'One claimant has manufactured evidence of a mandate they actually lack',
+      'The vacuum is being maintained deliberately by an outside power that benefits from the instability',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'No one holds a firm grip on the leadership, and those who would take it are each too weak to win it',
         factions: ['Rival claimants, none strong enough to win', 'Pragmatists who want stability', 'Those who prefer things unsettled'],
-        plotHooks: ['A sealed document naming who should lead has turned up, and someone wants it destroyed before it is read', 'One claimant has faked proof of a mandate', 'An outside power does well while nobody is firmly in charge, and is making sure that it stays so'] } },
+        plotHooks: ['A sealed document naming who should lead has turned up, and someone wants it destroyed before it is read', 'One claimant has manufactured evidence of a mandate they actually lack', 'The vacuum is being maintained deliberately by an outside power that benefits from the instability'] } },
     severity: ['major', 'catastrophic'],
   },
   // ── generators-domain-6: additional timeline templates ─────────────────────
@@ -1447,12 +1446,12 @@ export const HISTORICAL_EVENTS_DATA = [
   // resolve through the history renderer for both timelines and current tensions.
   {
     type: 'market_crash',
-    description: 'People speculated in {resource} and property until prices collapsed almost overnight. Many were ruined, and rich and poor stayed bitter for a generation',
+    description: 'A speculative frenzy in {resource} and property collapsed almost overnight, ruining fortunes and hardening class resentment for a generation',
     factions: ['Ruined speculators', 'Creditors calling in debts', 'Those who sold in time'],
     plotHooks: [
       { text: 'A ledger names who was warned to sell before the collapse, and who was not', needs: ['market'] }, // CENSUS-3d unit 6
       'A ruined family blames a rival for engineering the panic, and wants proof',
-      'An unnamed buyer picked up all the debts that survived the crash',
+      'The debts that survived the crash were quietly bought up by a single hidden buyer',
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'Talk of a coming crash in {resource} sets neighbour against neighbour: some buy as if prices can only rise, others are calling in what they are owed',
@@ -1460,13 +1459,13 @@ export const HISTORICAL_EVENTS_DATA = [
         plotHooks: [
           { text: 'A ledger names who has been warned to sell, and who has not', needs: ['market'] },
           'A family on the brink of ruin blames a rival for stirring the panic, and wants proof',
-          'Other people\'s debts are being bought up, and nobody knows by whom',
+          'Someone is quietly buying up other people\'s debts, and nobody knows who',
         ] } },
     severity: ['minor', 'major'],
   },
   {
     type: 'trade_collapse',
-    description: 'The {route_type} trade that had built the settlement failed, and within a few hard years the money was gone',
+    description: 'The {route_type} trade the settlement was built upon failed, and the wealth it once carried drained away within a few hard years',
     factions: ['Displaced traders', 'Workers left without wages', 'Rivals who profited from the diversion'],
     plotHooks: [
       { text: 'The route could be reopened, but someone with power prefers it stay closed', excludes: ['crisis: under_siege'] },
@@ -1474,16 +1473,16 @@ export const HISTORICAL_EVENTS_DATA = [
       'An old contract still obliges a distant partner to trade here, if anyone can enforce it',
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Some here say that the trade the settlement lives on is about to fail and that buyers are going elsewhere, and others say it is only rumour',
+    byMemory: { unanchored: { description: 'Whether the trade the settlement lives on is about to fail is the quarrel of the day: some see buyers going elsewhere, others see nothing but rumour',
         factions: ['Traders who fear the buyers are going elsewhere', 'Workers afraid for their wages', 'Rivals who would gain if the trade moved'],
         plotHooks: [
-          { text: 'Someone with power would like the trade to go elsewhere, and is making things hard for the merchants', excludes: ['crisis: under_siege'] },
+          { text: 'Someone with power would rather the trade went elsewhere, and is quietly making it harder', excludes: ['crisis: under_siege'] },
           { text: 'A trader swears a rival is spreading rumours to drive the buyers away, and has the letters to prove it', excludes: ['crisis: under_siege'] },
           'An old contract obliges a distant partner to trade here, if anyone can enforce it',
           { text: 'Someone with power is bargaining in secret over who gets the trade the siege cut off', needs: ['crisis: under_siege'] },
         ] },
       // the words while a siege stands (tensionByMemory's `besieged`): the trade has stopped, so nobody asks whether it is about to
-      besieged: { description: 'The siege cut the trade the settlement lives on, and people are arguing about who should bear the loss',
+      besieged: { description: 'The siege cut the trade the settlement lives on, and who should bear the loss is the quarrel of the day',
         factions: ['Traders who fear the buyers will not come back', 'Workers without wages', 'Those who hold the last goods'] } },
     severity: ['major'],
   },
@@ -1492,15 +1491,15 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'A fire that began in {location} consumed {building_type} across whole districts before it could be checked',
     factions: ['Survivors seeking someone to blame', 'Rebuilders and profiteers', 'Those accused of setting it'], byMemory: { dated: { factions: ['Families still seeking someone to blame', 'Rebuilders and profiteers', 'Those accused of setting it'] },
       // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-      unanchored: { description: 'People here are afraid of fire, and every season they argue about who may build in timber and thatch, who keeps watch at night and who pays for it',
+      unanchored: { description: 'Fire is the settlement\'s standing fear, and who may build in timber and thatch, who keeps watch at night and who pays for it are argued over every season',
         factions: ['Those who want timber and thatch forbidden', 'Households who cannot afford to build in anything else', 'Those who say the danger is overblown'],
         plotHooks: [
-          'Small fires keep starting at the same few houses',
-          'The houses most at risk of fire are being bought up cheaply, before any rule is made',
+          'Small fires keep starting at the same few houses, and nobody believes it is chance',
+          'Someone is quietly buying the houses most at risk of fire, cheaply, before any rule is made',
           'A rule against thatch is being pressed by one household, and it would ruin exactly its rivals',
         ] } }, // URBAN-FIX D-1 (generators/history/tensionByMemory.js :: tensionByMemory)
     plotHooks: [
-      'The fire took exactly the houses that one power wanted cleared, and few people believe it was chance',
+      'The fire spared exactly the houses one power wanted cleared, and nobody believes it was chance',
       'A confession was extracted from a scapegoat; the real arsonist still lives in town',
       'Rebuilding uncovered something in the ashes that predates the settlement',
     ],
@@ -1508,7 +1507,7 @@ export const HISTORICAL_EVENTS_DATA = [
   },
   {
     type: 'plague_years',
-    description: 'A sickness went through the settlement for {duration} seasons and killed a good many people',
+    description: 'A sickness moved through the settlement for {duration} seasons, thinning families and testing every institution to its limit',
     factions: ['Quarantine hardliners', 'The bereaved and the blamed', 'Healers and charlatans alike'],
     plotHooks: [
       { text: 'A healer who profited enormously during the plague is being asked how they stayed untouched', needs: ['healer'] }, // W2-FIX-DATA-HISTORY item E (CENSUS-2 kind a): the healer is asked now, so one practises here
@@ -1516,41 +1515,41 @@ export const HISTORICAL_EVENTS_DATA = [
       'The quarantine was used to settle old scores, and the survivors remember exactly who',
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Any fever here frightens people into quarrelling over who should be shut in or kept away, and whose right it is to decide',
+    byMemory: { unanchored: { description: 'Fear of sickness runs through the settlement, and every fever reopens the quarrel over who is shut indoors, who is kept away, and who has the right to decide',
         factions: ['Those who would shut the sick away', 'Families who refuse to be shut in', 'Those who trust to prayer and old remedies'],
         plotHooks: [
           { text: 'A healer is accused of hiding a fever in a household, to spare it from being shut in', needs: ['healer'] },
           'A family taken by fever swears it came in with a traveller off the road, and wants that traveller found',
-          'The fear of fever is being used to keep a rival household shut indoors, and out of a bargain',
+          'Someone is using the fear of fever to keep a rival household shut indoors, and out of a bargain',
         ] } },
     severity: ['major', 'catastrophic'],
   },
   {
     type: 'great_flood',
-    description: 'The water rose with little warning and reshaped {location}, and afterwards people could not agree on who owned what',
+    description: 'Waters rose with little warning and reshaped {location}, drowning livelihoods and redrawing who owned what',
     factions: ['Displaced families', 'Landowners pressing newly-convenient claims', 'Those who profited from the redrawing'],
     plotHooks: [
       'The old property boundaries washed away, and the new map favours whoever drew it',
-      { text: 'Something built to hold back the water had been left to rot, and someone knew', needs: ['navigable'] }, // CENSUS-3d unit 6
+      { text: 'A structure meant to hold back the water had been quietly left to rot, and someone knew', needs: ['navigable'] }, // CENSUS-3d unit 6
       { text: 'The flood uncovered an old foundation under the mud, and someone has been digging there at night', needs: ['navigable'] }, // CENSUS-3d unit 6
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Every wet season people here watch the water, and quarrel again over who must dig the ditches, who keeps the low ground and who pays for both',
+    byMemory: { unanchored: { description: 'Rising water is the settlement\'s standing fear, and every wet season reopens the quarrel over who must dig the ditches, who keeps the low ground, and who pays for both',
         factions: ['Households on the low ground', 'Landowners on the high ground', 'Those who say the water will never come'],
         plotHooks: [
           'The ditches that carry off the water are choked, and the household bound to clear them refuses',
-          { text: 'A bank meant to hold back the water is being left to rot, and someone knows why', needs: ['navigable'] },
+          { text: 'A bank meant to hold back the water is being quietly left to rot, and someone knows why', needs: ['navigable'] },
           'Someone is buying the low ground cheaply from frightened owners, and seems very sure the water will not come',
         ] } },
     severity: ['major', 'catastrophic'],
   },
   {
     type: 'heresy_trial',
-    description: 'An accusation of heresy against a prominent figure split the faithful, and the secular authorities took sides as well',
+    description: 'An accusation of heresy against a prominent figure split the faithful and drew in the secular authorities on both sides',
     factions: ['The accusers', 'The accused and their sympathizers', 'Authorities exploiting the rift'],
     plotHooks: [
       'The evidence that convicted the heretic was fabricated, and a witness is finally willing to say so',
-      "The condemned doctrine is still practised by more of the town's leaders than would admit it",
+      "The condemned doctrine is quietly practised still, by more of the town's leaders than would admit it",
       { text: 'A relic seized during the trial never reached the vault it was bound for', needs: ['institution: temple'] }, // CENSUS-3d unit 6
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
@@ -1558,56 +1557,56 @@ export const HISTORICAL_EVENTS_DATA = [
         factions: ['The accusers', 'The accused and their sympathizers', 'Those in authority who would exploit the rift'],
         plotHooks: [
           'The evidence against the accused is fabricated, and a witness is almost ready to say so',
-          'The doctrine under accusation is practised by more of the leading households than would admit it',
+          'The doctrine under accusation is quietly practised by more of the leading households than would admit it',
           'A relic held as evidence against the accused has gone missing, and each side blames the other',
         ] } },
     severity: ['minor', 'major'],
   },
   {
     type: 'pilgrimage_surge',
-    description: 'A claimed miracle or relic drew more pilgrims than the settlement could hold, and the money and the strangers changed it for good',
+    description: 'A claimed miracle or relic drew pilgrims in numbers the settlement was never built to hold, and the flood of coin and strangers changed it for good',
     factions: ['Temple beneficiaries', 'Overwhelmed old residents', 'Sceptics who doubt the miracle'],
     plotHooks: [
-      'There is an ordinary explanation for the miracle, and the person who could give it is being kept quiet',
+      'The miracle can be explained mundanely, and the person who can explain it is being kept quiet',
       { text: 'The pilgrim trade made one family rich enough to buy the office that authenticates relics', needs: ['institution: temple'] }, // CENSUS-3d unit 6
-      { text: 'A rival shrine says that the relic was stolen from it, and has sent someone to bring it back', needs: ['institution: temple'] }, // CENSUS-3d unit 6
+      { text: 'A rival shrine claims the relic is theirs, stolen, and has sent someone to recover it', needs: ['institution: temple'] }, // CENSUS-3d unit 6
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'There is talk of a miracle here, and people cannot agree whether to proclaim it for the pilgrims it would bring or call it a fraud',
+    byMemory: { unanchored: { description: 'A claimed miracle is splitting the settlement: some would proclaim it and welcome the pilgrims it could bring, others call it a fraud that will bring nothing but strangers',
         factions: ['Those who would proclaim the miracle', 'Residents who want no crowds of strangers', 'Sceptics who doubt the miracle'],
         plotHooks: [
-          'There is an ordinary explanation for the miracle, and the person who could give it is being kept quiet',
+          'The miracle can be explained mundanely, and the person who can explain it is being kept quiet',
           { text: 'One family hopes to buy the office that would authenticate the miracle, and the profits that would follow', needs: ['institution: temple'] },
-          { text: 'A rival shrine says that the relic behind the miracle was stolen from it, and has sent someone to bring it back', needs: ['institution: temple'] },
+          { text: 'A rival shrine claims the relic at the heart of the miracle is theirs, stolen, and has sent someone to recover it', needs: ['institution: temple'] },
         ] } },
     severity: ['minor', 'major'],
   },
   {
     type: 'popular_uprising',
-    description: 'The common people rose against the ruling powers over {demands}, and people here still bring it up',
+    description: 'The common people rose against the ruling powers over {demands}, and the settlement has never entirely closed the account',
     factions: ['Former rebels', 'The restored order', 'Those who changed sides at the right moment'],
     plotHooks: [
       'A list of everyone who informed on the rebels survived, and it names people still in office',
-      'Somebody outside paid for the uprising, and has come back to collect',
-      'Something won in the revolt is being taken back bit by bit, and people are angry again',
+      'The uprising was funded by an outside hand that has come back to collect on the favour',
+      'A concession won in the revolt is being quietly rolled back, and the old anger is stirring again',
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'The common people are pressing those in charge over {demands}, and each dispute grows louder than the last',
         factions: ['Those pressing their demands', 'Those in charge, who will not give way', 'Those waiting to see which side wins'],
         plotHooks: [
-          'A list of who speaks loudest for the demands is being kept and passed to those in charge',
-          'Somebody outside is paying for the agitation, and will want something for it',
+          'Someone is keeping a list of who speaks loudest for the demands, and passing it to those in charge',
+          'An outside hand is quietly paying for the agitation, and will want something for it',
           'A concession has been promised to the common people, and someone in authority means to break the promise',
         ] } },
     severity: ['major', 'catastrophic'],
   },
   {
     type: 'tyranny',
-    description: 'One person seized power through {method} and ruled unchecked for a time, and people here still think of it before they trust anyone with authority',
+    description: 'A single figure seized power through {method} and ruled without check for a time, and the memory still shapes who is trusted with authority',
     factions: ['Old loyalists', 'Those who suffered under the regime', 'Beneficiaries who kept their gains'],
     byMemory: { dated: { factions: ['Loyalist families', 'Families the regime wronged', "Families who kept the regime's gains"] },
       // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-      unanchored: { description: 'Some say that one person is taking more power than anyone granted, and they see a step towards tyranny in every new rule',
+      unanchored: { description: 'Whether one person is taking more power than anyone granted is the quarrel of the day, and every new rule is read as a step towards tyranny',
         factions: ['Those who want a strong hand', 'Those who fear a tyrant in the making', 'Those who will serve whoever wins'],
         plotHooks: [
           'Someone close to authority is gathering powers no one granted, and keeps the papers that show it locked away',
@@ -1617,24 +1616,24 @@ export const HISTORICAL_EVENTS_DATA = [
     plotHooks: [
       "The tyrant's private records survived, and they implicate respectable families in the worst of it",
       'A fortune the regime confiscated was never returned, and the rightful heirs have surfaced',
-      'Someone is trying to have the tyrant well spoken of again, and profits by it',
+      'Someone is deliberately rehabilitating the tyrant’s reputation, and profiting from it',
     ],
     severity: ['major', 'catastrophic'],
   },
   {
     type: 'wild_magic',
-    description: 'An uncontrolled surge of magic struck {quarter} and the people who were there, and not all of the effects have gone',
+    description: 'An uncontrolled surge of magic left its mark on {quarter} and on the people who were there, and the effects have never fully faded',
     factions: ['The changed and their descendants', 'Those who fear them', 'Scholars studying the residue'],
     plotHooks: [
-      'The surge came from an experiment that went wrong, and the notes on it were hidden',
+      'The surge was no accident. An experiment went wrong, and the notes were hidden, not destroyed',
       'A bloodline touched by the surge is now manifesting something the family cannot conceal',
-      { text: 'The strangeness is spreading slowly from the district it struck, and the authorities say that it is not', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item E (CENSUS-2 kind c): a district is a town's
+      { text: 'The affected district is slowly spreading its strangeness, and the authorities are pretending otherwise', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item E (CENSUS-2 kind c): a district is a town's
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Strange flares of magic come without warning, and everyone argues about what causes them and what to do about the people they touch',
+    byMemory: { unanchored: { description: 'Strange flares of magic come without warning, and what causes them, and what to do about the people they touch, is argued over by everyone',
         factions: ['Those touched by the flares', 'Those who fear them', 'Those who would study the flares'],
         plotHooks: [
-          'The flares come from someone who is working magic they cannot control, and hiding the notes',
+          'The flares are no accident: someone is working magic they cannot control, and hiding the notes',
           'A child touched by a flare is showing something the family cannot conceal',
           'The flares come more often in one part of the settlement, and those in charge are pretending otherwise',
         ] } },
@@ -1673,14 +1672,14 @@ export const HISTORICAL_EVENTS_DATA = [
     // list (kind A) prints only the hooks of the live direction.
     plotHooks: [
       { text: 'The relief meant for the newcomers is being skimmed, and the shortfall is being blamed on the newcomers', needs: ['migration: influx'] },
-      { text: 'An old family is buying the properties the departed left behind, before anyone can return to claim them', needs: ['migration: exodus'] },
-      { text: 'What the newcomers fled from has followed them here', needs: ['migration: influx'] },
+      { text: 'An old family is quietly buying the properties the departed left behind, before anyone can return to claim them', needs: ['migration: exodus'] },
+      { text: 'The newcomers fled something, and that something has followed them here', needs: ['migration: influx'] },
     ],
     severity: ['minor', 'major'],
   },
   {
     type: 'trade_dispute',
-    description: 'A dispute with a partner settlement over the terms of trade turned bad and in the end cost everyone in town money',
+    description: 'A dispute over the terms of trade with a partner settlement soured into something that touched every merchant and every purse in town',
     factions: ['Merchants tied to the old partner', 'Those who want new partners', 'Authorities caught between them'],
     plotHooks: [
       'The dispute is being kept alive by someone who profits from the uncertainty on both sides',
@@ -1688,7 +1687,7 @@ export const HISTORICAL_EVENTS_DATA = [
       'The partner settlement is applying pressure through a debt no one here wants to acknowledge',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'A dispute with a partner settlement over the terms of trade is getting worse and costing everyone here money',
+    byMemory: { unanchored: { description: 'A dispute over the terms of trade with a partner settlement is souring, and it touches every merchant and every purse in the place',
         factions: ['Merchants who trade with the partner', 'Those who want new partners', 'Authorities caught between them'] },
       besieged: { description: 'A dispute over the terms of trade with a partner settlement was still open when the roads closed, and the merchants go on arguing it among themselves' } },
     severity: ['minor', 'major'],
@@ -1841,7 +1840,7 @@ export const ownEventPlace = (type, timeline) => {
   const own = (Array.isArray(timeline) ? timeline : []).find((e) => e?.templateType === type);
   if (!own) return null;
   const said = String(own.description ?? '');
-  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || []), ...historyDescsBefore(type)];
+  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || [])];
   for (const form of forms) {
     if (typeof form !== 'string' || !/\{(quarter|location)\}/.test(form)) continue;
     const parts = form.split(/(\{[a-z_]+\})/);
@@ -1868,7 +1867,7 @@ export const ownEventDuration = (type, timeline) => {
   const own = (Array.isArray(timeline) ? timeline : []).find((e) => e?.templateType === type);
   if (!own) return null;
   const said = String(own.description ?? '');
-  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || []), ...historyDescsBefore(type)];
+  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || [])];
   for (const form of forms) {
     if (typeof form !== 'string' || !form.includes('{duration}')) continue;
     const src = form.split(/(\{[a-z_]+\})/).map((part) => {
@@ -1906,13 +1905,13 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "A fire that began in {location} consumed {building_type} across whole districts before it could be checked", needs: Object.freeze(['tier: ≥ town']) }),
     Object.freeze({ text: "A fire that began in {location} burned through the houses and their outbuildings before it could be checked", twinOf: "A fire that began in {location} consumed {building_type} across whole districts before it could be checked", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "Whole districts burned when a fire in {location} spread through {building_type} and could not be stopped in time": Object.freeze([
-    Object.freeze({ text: "Whole districts burned when a fire in {location} spread through {building_type} and could not be stopped in time", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Roof after roof caught from a fire in {location} before anyone could put it out", twinOf: "Whole districts burned when a fire in {location} spread through {building_type} and could not be stopped in time", needs: Object.freeze(['tier: ≤ village']) }),
+  "A fire out of {location} spread through {building_type} across entire districts before anyone could bring it under control": Object.freeze([
+    Object.freeze({ text: "A fire out of {location} spread through {building_type} across entire districts before anyone could bring it under control", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "A fire out of {location} spread from roof to roof before anyone could bring it under control", twinOf: "A fire out of {location} spread through {building_type} across entire districts before anyone could bring it under control", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "The fire began in {location} and took {building_type} street by street until whole quarters were gone": Object.freeze([
-    Object.freeze({ text: "The fire began in {location} and took {building_type} street by street until whole quarters were gone", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "The fire began in {location} and took house after house before it was put out", twinOf: "The fire began in {location} and took {building_type} street by street until whole quarters were gone", needs: Object.freeze(['tier: ≤ village']) }),
+  "Beginning in {location}, the blaze took {building_type} street by street until whole quarters were gone": Object.freeze([
+    Object.freeze({ text: "Beginning in {location}, the blaze took {building_type} street by street until whole quarters were gone", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "Beginning in {location}, the blaze took house after house before it was put out", twinOf: "Beginning in {location}, the blaze took {building_type} street by street until whole quarters were gone", needs: Object.freeze(['tier: ≤ village']) }),
   ]),  // W2-FIX-DATA-HISTORY item E (2026-11-13; CENSUS-2's historyGenerator.js :: generateRelationshipEvent writer; ROUND-3-CUT-INCREMENT
   // ww-26, ww-90): THE RESOURCE EVENTS' TEXTS, resolved where the event is written (`sizedResourceEvent`, below): the Great
   // Construction's civic buildings or cathedral, and its quarrymen's guild with civic influence now; the Harvest Compact's
@@ -1920,56 +1919,56 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
   // mining contract. A text with no twin is dropped where it is refused (a lasting effect, a hook). The Great Construction
   // holds a third member, no twin: a town with no house of worship takes it by the door's argmax (its civic buildings, no
   // cathedral). VETOABLE wording.
-  "For some years the settlement built in local quarry stone on a scale it had never tried: walls, civic buildings, a temple. The quarry workers became a political force.": Object.freeze([
-    Object.freeze({ text: "For some years the settlement built in local quarry stone on a scale it had never tried: walls, civic buildings, a temple. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town', 'institution: temple']) }),
-    Object.freeze({ text: "For some years the settlement built in local quarry stone on a scale it had never tried, and put up its walls and civic buildings. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town']), excludes: Object.freeze(['institution: temple']) }),
-    Object.freeze({ text: "For some years the settlement built in local quarry stone, and put up its walls and its larger houses. The quarry workers became a political force.", twinOf: "For some years the settlement built in local quarry stone on a scale it had never tried: walls, civic buildings, a temple. The quarry workers became a political force.", needs: Object.freeze(['tier: ≤ village']) }),
+  "A period of ambitious stone construction transformed the settlement's character. Walls, civic buildings, or a cathedral raised from local quarry stone. The quarry workers became a political force.": Object.freeze([
+    Object.freeze({ text: "A period of ambitious stone construction transformed the settlement's character. Walls, civic buildings, or a cathedral raised from local quarry stone. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town', 'institution: temple']) }),
+    Object.freeze({ text: "A period of ambitious stone construction transformed the settlement's character. Its walls and civic buildings were raised from local quarry stone. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town']), excludes: Object.freeze(['institution: temple']) }),
+    Object.freeze({ text: "A period of ambitious stone building transformed the settlement's character, its walls and its larger houses raised from local quarry stone. The quarry workers became a political force.", twinOf: "A period of ambitious stone construction transformed the settlement's character. Walls, civic buildings, or a cathedral raised from local quarry stone. The quarry workers became a political force.", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "For some years the settlement built in local quarry stone on a scale it had never tried: civic buildings and a temple. The quarry workers became a political force.": Object.freeze([
-    Object.freeze({ text: "For some years the settlement built in local quarry stone on a scale it had never tried: civic buildings and a temple. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town', 'institution: temple']) }),
-    Object.freeze({ text: "For some years the settlement built in local quarry stone on a scale it had never tried, and put up its civic buildings. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town']), excludes: Object.freeze(['institution: temple']) }),
-    Object.freeze({ text: "For some years the settlement built in local quarry stone, and put up its larger houses. The quarry workers became a political force.", twinOf: "For some years the settlement built in local quarry stone on a scale it had never tried: civic buildings and a temple. The quarry workers became a political force.", needs: Object.freeze(['tier: ≤ village']) }),
+  "A period of ambitious stone construction transformed the settlement's character. Civic buildings or a cathedral raised from local quarry stone. The quarry workers became a political force.": Object.freeze([
+    Object.freeze({ text: "A period of ambitious stone construction transformed the settlement's character. Civic buildings or a cathedral raised from local quarry stone. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town', 'institution: temple']) }),
+    Object.freeze({ text: "A period of ambitious stone construction transformed the settlement's character. Its civic buildings were raised from local quarry stone. The quarry workers became a political force.", needs: Object.freeze(['tier: ≥ town']), excludes: Object.freeze(['institution: temple']) }),
+    Object.freeze({ text: "A period of ambitious stone building transformed the settlement's character, its larger houses raised from local quarry stone. The quarry workers became a political force.", twinOf: "A period of ambitious stone construction transformed the settlement's character. Civic buildings or a cathedral raised from local quarry stone. The quarry workers became a political force.", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "The quarrymen's guild still has an unusual say in local affairs": Object.freeze([
-    Object.freeze({ text: "The quarrymen's guild still has an unusual say in local affairs", needs: Object.freeze(['guild']) }),
-    Object.freeze({ text: "The quarrymen's families still have an unusual say in local affairs", twinOf: "The quarrymen's guild still has an unusual say in local affairs", excludes: Object.freeze(['guild']) }),
+  "Quarrymen's guild retains unusual civic influence": Object.freeze([
+    Object.freeze({ text: "Quarrymen's guild retains unusual civic influence", needs: Object.freeze(['guild']) }),
+    Object.freeze({ text: "The quarrymen's families retain unusual civic influence", twinOf: "Quarrymen's guild retains unusual civic influence", excludes: Object.freeze(['guild']) }),
   ]),
-  "After years of quarrels over the price of grain, the big farming families and the guilds agreed on a compact for selling and storing it, which held for a generation.": Object.freeze([
-    Object.freeze({ text: "After years of quarrels over the price of grain, the big farming families and the guilds agreed on a compact for selling and storing it, which held for a generation.", needs: Object.freeze(['guild']) }),
-    Object.freeze({ text: "After years of quarrels over the price of grain, the big farming families agreed on a compact for selling and storing it, which held for a generation.", twinOf: "After years of quarrels over the price of grain, the big farming families and the guilds agreed on a compact for selling and storing it, which held for a generation.", excludes: Object.freeze(['guild']) }),
+  "After years of disputed grain prices, the major farming families and the guilds negotiated a formal compact regulating grain sale and storage. It held for a generation.": Object.freeze([
+    Object.freeze({ text: "After years of disputed grain prices, the major farming families and the guilds negotiated a formal compact regulating grain sale and storage. It held for a generation.", needs: Object.freeze(['guild']) }),
+    Object.freeze({ text: "After years of disputed grain prices, the major farming families agreed a formal compact regulating grain sale and storage. It held for a generation.", twinOf: "After years of disputed grain prices, the major farming families and the guilds negotiated a formal compact regulating grain sale and storage. It held for a generation.", excludes: Object.freeze(['guild']) }),
   ]),
-  "Magic from the ley lines that meet here changed one district of the settlement for good, and the lives of the people in it.": Object.freeze([
-    Object.freeze({ text: "Magic from the ley lines that meet here changed one district of the settlement for good, and the lives of the people in it.", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Magic from the ley lines that meet here changed part of the settlement for good, and the lives of the people in it.", twinOf: "Magic from the ley lines that meet here changed one district of the settlement for good, and the lives of the people in it.", needs: Object.freeze(['tier: ≤ village']) }),
+  "A catastrophic or transformative event tied to the local ley line concentration occurred, permanently altering a district of the settlement and the lives of its inhabitants.": Object.freeze([
+    Object.freeze({ text: "A catastrophic or transformative event tied to the local ley line concentration occurred, permanently altering a district of the settlement and the lives of its inhabitants.", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "A catastrophic or transformative event tied to the local ley line concentration occurred, permanently altering part of the settlement and the lives of its inhabitants.", twinOf: "A catastrophic or transformative event tied to the local ley line concentration occurred, permanently altering a district of the settlement and the lives of its inhabitants.", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "The district it struck still shows the effects of the magic": Object.freeze([
-    Object.freeze({ text: "The district it struck still shows the effects of the magic", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "The ground it struck still shows the effects of the magic", twinOf: "The district it struck still shows the effects of the magic", needs: Object.freeze(['tier: ≤ village']) }),
+  "Affected district retains residual magical effects": Object.freeze([
+    Object.freeze({ text: "Affected district retains residual magical effects", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "The affected ground retains residual magical effects", twinOf: "Affected district retains residual magical effects", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "An office to regulate magic was set up, with unusual powers here": Object.freeze([
-    Object.freeze({ text: "An office to regulate magic was set up, with unusual powers here", needs: Object.freeze(['tier: ≥ town']) }),
+  "Arcane regulatory body established with unusual local authority": Object.freeze([
+    Object.freeze({ text: "Arcane regulatory body established with unusual local authority", needs: Object.freeze(['tier: ≥ town']) }),
   ]),
-  "The settlement and a rival lord were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.": Object.freeze([
+  "Rights to the local iron deposits became the subject of a prolonged dispute between the settlement and a rival lord. The outcome shaped who controls extraction to this day.": Object.freeze([
     // BAR7-LINES (the culture seat's rows 137 and 138, left by name; LAW 6e, the chair's SV2): the event is resolved at the birth,
     // where no sovereign is known, so neither form names a lord; "a rival claimant" says the dispute and presumes no realm
-    Object.freeze({ text: "The settlement and a rival claimant were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.", needs: Object.freeze(['institution: mine']) }),
-    Object.freeze({ text: "The settlement and a rival claimant were in dispute for years over the rights to the iron here. The outcome still decides who holds them.", twinOf: "The settlement and a rival claimant were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.", excludes: Object.freeze(['institution: mine']) }),
+    Object.freeze({ text: "Rights to the iron in the local ground became the subject of a prolonged dispute between the settlement and a rival claimant. The outcome shaped who controls extraction to this day.", needs: Object.freeze(['institution: mine']) }),
+    Object.freeze({ text: "Rights to the iron in the local ground became the subject of a prolonged dispute between the settlement and a rival claimant. The outcome shaped who holds those rights to this day.", twinOf: "Rights to the iron in the local ground became the subject of a prolonged dispute between the settlement and a rival claimant. The outcome shaped who controls extraction to this day.", excludes: Object.freeze(['institution: mine']) }),
   ]),
   "A rival family claims their ancestor was cheated out of the original mining contract": Object.freeze([
     Object.freeze({ text: "A rival family claims their ancestor was cheated out of the original mining contract", needs: Object.freeze(['institution: mine']) }),
     Object.freeze({ text: "A rival family claims their ancestor was cheated out of the original rights to the deposits", twinOf: "A rival family claims their ancestor was cheated out of the original mining contract", excludes: Object.freeze(['institution: mine']) }),
   ]),
-  "Some of the workings were fortified during the dispute": Object.freeze([
-    Object.freeze({ text: "Some of the workings were fortified during the dispute", needs: Object.freeze(['institution: mine']) }),
+  "Fortified extraction sites established during the dispute": Object.freeze([
+    Object.freeze({ text: "Fortified extraction sites established during the dispute", needs: Object.freeze(['institution: mine']) }),
   ]),
   // W2-FIX-DATA-13 (2026-11-14; the chair's 12:11 ruling on REVIEW-W2-FIX-DATA-4's HIGH, r2r-thorp-58 and r2s-indebted-thorp-0):
   // QUARTERS AND DISTRICTS BELONG TO A TOWN OR LARGER, whatever the head count. The two lasting effects of the event
   // tables that name them (the migration's districts, the economic divide's quarters) take the size. The chair's 12:50
   // ruling: A TIER TWIN where the event can be said of a small place in its own words, ELSE SILENCE; resolved draw-free
   // (`generators/history/sizedLastingEffects.js`). VETOABLE wording (the owner's).
-  "Newcomers and old families still live in different districts": Object.freeze([
-    Object.freeze({ text: "Newcomers and old families still live in different districts", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Newcomers and the old families still keep apart", twinOf: "Newcomers and old families still live in different districts", needs: Object.freeze(['tier: ≤ village']) }),
+  "Newcomer and old-family districts remain socially distinct": Object.freeze([
+    Object.freeze({ text: "Newcomer and old-family districts remain socially distinct", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "Newcomers and the old families still keep apart", twinOf: "Newcomer and old-family districts remain socially distinct", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   "The merchant quarter and the labourers' quarter remain walled apart": Object.freeze([
     Object.freeze({ text: "The merchant quarter and the labourers' quarter remain walled apart", needs: Object.freeze(['tier: ≥ town']) }),
@@ -1992,9 +1991,9 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "A standing levy roster kept ready in the town archive", needs: Object.freeze(['tier: ≥ town']) }),
     Object.freeze({ text: "The heads of the families still keep count of who could be called on to fight", twinOf: "A standing levy roster kept ready in the town archive", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "There is still a security office here, with informants of its own": Object.freeze([
-    Object.freeze({ text: "There is still a security office here, with informants of its own", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Neighbours still watch one another, and the old informers are not forgotten", twinOf: "There is still a security office here, with informants of its own", needs: Object.freeze(['tier: ≤ village']) }),
+  "A standing security office and informant network persist": Object.freeze([
+    Object.freeze({ text: "A standing security office and informant network persist", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "Neighbours still watch one another, and the old informers are not forgotten", twinOf: "A standing security office and informant network persist", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   "Denunciation records from the panic remain sealed in the archive": Object.freeze([
     Object.freeze({ text: "Denunciation records from the panic remain sealed in the archive", needs: Object.freeze(['tier: ≥ town']) }),
@@ -2006,7 +2005,7 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
   ]),
   "Wage disputes are settled by a standing council of arbitration, founded that year": Object.freeze([
     Object.freeze({ text: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Wage disputes have been settled by the heads of the families ever since", twinOf: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≤ village']) }),
+    Object.freeze({ text: "Wage disputes are still settled by the heads of the families, as they have been since the founding", twinOf: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   "Tribute payments to the external creditor continue on a schedule": Object.freeze([
     Object.freeze({ text: "Tribute payments to the external creditor continue on a schedule", needs: Object.freeze(['crisis: indebted']) }),
@@ -2028,7 +2027,7 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
   // (draw-free: `generators/history/sizedLastingEffects.js`). VETOABLE wording (the owner's).
   "Price ceilings on the affected goods still enforced in lean seasons": Object.freeze([
     Object.freeze({ text: "Price ceilings on the affected goods still enforced in lean seasons", needs: Object.freeze(['market']) }),
-    Object.freeze({ text: "In lean seasons the affected goods are still shared out by agreement", twinOf: "Price ceilings on the affected goods still enforced in lean seasons", excludes: Object.freeze(['market']) }),
+    Object.freeze({ text: "In lean seasons the affected goods are still shared out by agreement, not sold to whoever pays most", twinOf: "Price ceilings on the affected goods still enforced in lean seasons", excludes: Object.freeze(['market']) }),
   ]),
   "Offices in the hall are now split between the old guard and the young": Object.freeze([
     Object.freeze({ text: "Offices in the hall are now split between the old guard and the young", needs: Object.freeze(['tier: ≥ town']) }),
@@ -2042,9 +2041,9 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Rival charters over the land are both still lodged with the court", needs: Object.freeze(['tier: ≥ town']) }),
     Object.freeze({ text: "Rival claims to the land are both still pressed, and no one here has the standing to settle them", twinOf: "Rival charters over the land are both still lodged with the court", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "A regency council set up at the time has never been dissolved": Object.freeze([
-    Object.freeze({ text: "A regency council set up at the time has never been dissolved", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Those who held the place in the interim still expect to be consulted", twinOf: "A regency council set up at the time has never been dissolved", needs: Object.freeze(['tier: ≤ village']) }),
+  "A regency council formed in the interim never fully dissolved": Object.freeze([
+    Object.freeze({ text: "A regency council formed in the interim never fully dissolved", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "Those who held the place in the interim have never quite stopped expecting to be consulted", twinOf: "A regency council formed in the interim never fully dissolved", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   // TAIL-HISTORY-5 (the chair's Y17 (1), 2026-11-15; the bar's readers at 5d1e3096b, HIGH): THE OCCUPATION'S PAST EVENT
   // UNDER AN OCCUPATION IN FORCE. The timeline keeps an occupation the town lived through (`historyGenerator.js ::
@@ -2052,9 +2051,9 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
   // says no occupier stands in the town now: under the occupied crisis it takes its twin, which speaks of the LAST
   // occupiers, on the same slot (draw-free: `sizedHistoryText`). Measured on the census's 720 at d7921a40c: 4 of 107
   // printing towns. VETOABLE wording (the owner's).
-  "The occupiers left, and the people who had helped them still had to live beside the people who had fought them": Object.freeze([
-    Object.freeze({ text: "The occupiers left, and the people who had helped them still had to live beside the people who had fought them", excludes: Object.freeze(['crisis: occupied']) }),
-    Object.freeze({ text: "The last occupiers left, and when the new occupation came the people who had helped them still lived beside the people who had fought them", twinOf: "The occupiers left, and the people who had helped them still had to live beside the people who had fought them", needs: Object.freeze(['crisis: occupied']) }),
+  "When the occupiers left, they left behind a town of former collaborators and former resisters, none of it ever settled": Object.freeze([
+    Object.freeze({ text: "When the occupiers left, they left behind a town of former collaborators and former resisters, none of it ever settled", excludes: Object.freeze(['crisis: occupied']) }),
+    Object.freeze({ text: "When the last occupiers left, they left behind a town of former collaborators and former resisters, and none of it was settled before the new occupation came", twinOf: "When the occupiers left, they left behind a town of former collaborators and former resisters, none of it ever settled", needs: Object.freeze(['crisis: occupied']) }),
   ]),
 });
 

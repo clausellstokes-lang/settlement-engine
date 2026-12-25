@@ -23,6 +23,7 @@ import {
   buildCustomContentArchive,
 } from '../../src/lib/customContentArchive.js';
 import {
+  exportCustomContentArchive,
   importCustomContentArchive,
 } from '../../src/lib/customContentArchiveService.js';
 
@@ -51,6 +52,21 @@ describe('custom-content archive service authority', () => {
     mocks.getUser.mockResolvedValue({
       data: { user: { id: 'destination-owner' } },
     });
+  });
+
+  test('exports through the ownership-only RPC and re-admits its graph', async () => {
+    const archive = emptyArchive();
+    mocks.rpc.mockResolvedValue({ data: archive, error: null });
+
+    const result = await exportCustomContentArchive({
+      ownerId: 'destination-owner',
+    });
+
+    expect(result.archiveFingerprint).toBe(archive.archiveFingerprint);
+    expect(mocks.rpc).toHaveBeenCalledWith(
+      'export_custom_content_archive',
+      { p_expected_owner: 'destination-owner' },
+    );
   });
 
   test('imports one prepared bundle and preserves the server identity receipt', async () => {
@@ -502,11 +518,10 @@ describe('custom-content archive service authority', () => {
     });
   });
 
-  test('fences an account switch before the RPC', async () => {
-    // RE-AIMED: the export went (2026-12-25); the import holds the same fence.
-    const receipt = await importCustomContentArchive(emptyArchive(), { ownerId: 'previous-owner' })
-      .catch((error) => ({ ok: false, reason: error.code }));
-    expect(receipt).toMatchObject({ ok: false, reason: 'auth_session_changed' });
+  test('fences an account switch before either RPC', async () => {
+    await expect(exportCustomContentArchive({
+      ownerId: 'previous-owner',
+    })).rejects.toMatchObject({ code: 'auth_session_changed' });
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 });

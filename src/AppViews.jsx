@@ -76,8 +76,6 @@ const StaffOnlyPage    = lazy(() => import('./components/StaffOnlyPage.jsx'));
 const NotFoundPage     = lazy(() => import('./components/NotFoundPage.jsx'));
 // K1 (POP-UPS 7): feedback and support, a page of its own.
 const FeedbackPage     = lazy(() => import('./components/FeedbackWidget.jsx'));
-// The search of the whole site (the owner, 2026-12-25). Lazy: its index and its words arrive with its own chunk.
-const SearchPage       = lazy(() => import('./components/search/SearchPage.jsx'));
 const PricingPage      = lazy(() => import('./components/PricingPage.jsx'));
 const GalleryPage      = campaignLazy(() => import('./components/GalleryPage.jsx'));
 const SingleDossierSuccessPage = lazy(() => import('./components/SingleDossierSuccessPage.jsx'));
@@ -219,7 +217,6 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {view === 'terms'       && <TermsPage />}
       {view === 'privacy'     && <PrivacyPage />}
       {view === 'feedback'    && <FeedbackPage />}
-      {view === 'search'      && <SearchPage />}
       {view === 'screen'      && <DmScreen />}
       {/* /refunds is retired as a standalone page — its content is now the Terms
           "Refunds and cancellation" section. The old URL still resolves: it

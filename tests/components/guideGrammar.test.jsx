@@ -5,13 +5,13 @@
  * (src/styles/siteGrammar.css, under `.sg`), as a visitor gets it (the `handbookVoice` flag at its shipped default).
  *
  * THREE ARMS, the start file's promise:
- *   1. THE ROOT IS THE GRAMMAR'S: `.sg > .sg-sheet`, its head `.sg-head` holding the one h1.
+ *   1. THE ROOT IS THE GRAMMAR'S: `.sg > .sg-sheet.sg-sheet--reading`, its head `.sg-head` holding the one h1.
  *   2. THE BODY STANDS IN THE GRAMMAR'S DEVICES: no element of the page carries a size, a stripe (a border),
  *      a corner, a shadow or a fill of its own. Left out: the shared primitives the page uses as they are
  *      (the product's Button, the closed-door mark).
  *   3. EVERY ANCHOR RESOLVES: each of the parts is a `section` with its id from the mapping manifest,
  *      its h2 the part's name and today's scroll margin; the index at the head links each by `#id`, the
- *      link's text the part's name or its true shorter one.
+ *      link's first line the part's name.
  * Red on the base (954738e697: the page was a Page/PageHeader frame with inline sizes, stripes and fills, and its
  * menu links carried the part's line inside), green at the tip.
  *
@@ -47,12 +47,12 @@ const OWN = ['fontSize', 'border', 'borderTop', 'borderRight', 'borderBottom', '
 const SHARED = 'button, [data-under-development-mark]';
 
 describe('the Guide in the site grammar', () => {
-  test('arm 1: the root is the grammar\'s, one sheet, its head holding the one h1', () => {
+  test('arm 1: the root is the grammar\'s, a reading sheet, its head holding the one h1', () => {
     const { container } = render(<HowToUse />);
     const root = container.firstElementChild;
     expect(root?.className, 'the page root').toBe('sg');
     const sheet = root.firstElementChild;
-    expect(sheet?.className, 'the sheet').toBe('sg-sheet'); // the one sheet of every page (the narrow one ended, 2026-12-25)
+    expect(sheet?.className, 'the sheet').toBe('sg-sheet sg-sheet--reading');
     const h1s = container.querySelectorAll('h1');
     expect(h1s.length).toBe(1);
     expect(h1s[0].parentElement.className).toBe('sg-head');
@@ -84,9 +84,8 @@ describe('the Guide in the site grammar', () => {
       expect(s.querySelector('h2')?.textContent, `#${u.anchor} heading`).toBe(u.heading);
       expect(s.style.scrollMarginTop, `#${u.anchor} scroll margin`).toBe(ANCHOR_OFFSET);
       const links = [...container.querySelectorAll(`.sg-sheet nav a[href="#${u.anchor}"]`)];
-      // STRICT I 1: the link's whole text is the section's name alone (aboutSplit pins no second line). RE-AIMED (2026-12-25): on its
-      // button a name of more than three words is the manifest's `short`.
-      expect(links.map((a) => a.textContent), `the index link to #${u.anchor}`).toEqual([u.short || u.heading]);
+      // STRICT I 1: the index row is the section's name alone, the link's whole text (aboutSplit pins no second line).
+      expect(links.map((a) => a.textContent), `the index link to #${u.anchor}`).toEqual([u.heading]);
     }
   });
 

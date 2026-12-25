@@ -1248,7 +1248,9 @@ function localWriteAll(entries) {
  * The same data-loss shape U22 cured at the local mint.
  *
  * MEASURED, which is why this is a refusal and not a mint. Every producer of `creates`
- * in the tree supplies an id, or can reach THIS backend with no `creates` at all:
+ * in the tree supplies an id, and the two that can reach THIS backend do so explicitly:
+ *   • `store/importReconciliationCommandTransaction.js` spreads `id: targets.saveId`
+ *     LAST, so the command's own id always wins;
  *   • `components/settlements/libraryDeleteHandlers.js` passes `options.creates || []`
  *     through, and every caller of that persister (the panel's three, and the two delete
  *     handlers) passes deletes only — so the list is empty in the shipped tree;

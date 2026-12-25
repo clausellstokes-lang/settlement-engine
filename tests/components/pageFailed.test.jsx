@@ -4,7 +4,7 @@
  *
  * It replaces tests/components/lookSiteRouteErrorBox.test.js, which held the look the owner's word of 2026-12-16 removes
  * (the route's box on a rubric rule at the left). Kept from it: every press. Here: (i) the route's screen is the
- * one sheet with the heading, a gold "Reload" and a sepia "Try again", each press as before; (ii) the whole-site
+ * reading sheet with the heading, a gold "Reload" and a sepia "Try again", each press as before; (ii) the whole-site
  * screen is the same heading on the plain paper ground with one gold "Reload" and no "Try again"; neither prints a
  * second line (the chair's ruling of 13:11 UTC on 2026-12-16); the two boundaries mount it.
  */
@@ -19,14 +19,14 @@ import { PAGE_FAILED_COPY } from '../../src/components/pageFailedCopy.js';
 afterEach(() => { cleanup(); });
 
 describe('(i) the route\'s screen', () => {
-  test('the one sheet: its heading, its line, a gold Reload and a sepia Try again, each press as before', () => {
+  test('the reading sheet: its heading, its line, a gold Reload and a sepia Try again, each press as before', () => {
     const reload = vi.fn();
     const retry = vi.fn();
     const shown = vi.fn();
     const { container, unmount } = render(<PageFailed onRetry={retry} onShown={shown} reload={reload} />);
     expect(screen.getByRole('alert')).toBeTruthy();
     // CONTROL: the heading is present; and no second line (the chair's ruling of 13:11 UTC on 2026-12-16)
-    expect(container.querySelector('.sg > .sg-sheet > .sg-head h1').textContent).toBe(PAGE_FAILED_COPY.heading); // one paper for every page (the owner, 2026-12-25)
+    expect(container.querySelector('.sg > .sg-sheet.sg-sheet--reading > .sg-head h1').textContent).toBe(PAGE_FAILED_COPY.heading);
     // anchored: the heading is asserted in this same container on the line above
     expect(container.textContent).not.toContain('Reload the page');
     const [first, second] = screen.getAllByRole('button');

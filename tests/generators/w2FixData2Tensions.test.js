@@ -1,7 +1,7 @@
 /**
  * W2-FIX-DATA-2 items 2 and 3 (2026-11-13) — the tensions and the guild war the cold list read against the record
  * (REVIEW-W2B, `docs/chair/2026-11-13/REVIEW-W2B-COLD-LIST.json` on lane/review-w2b-2026-11-13):
- *   row 31, 300  "The last strong leader died or left, and nobody has yet managed to take their place" as the CURRENT
+ *   row 31, 300  "The last strong leader died or left, and no one has yet consolidated their position" as the CURRENT
  *                tension of a town whose record calls its power Stable, its seat held, its succession settled;
  *   row 40       "A speculative frenzy … collapsed … ruining fortunes" in a city the record calls Prosperous (the
  *                trade collapse makes the same claim in the same towns, so it is declared beside it);
@@ -100,8 +100,8 @@ const CALM = { selectedStressesRandom: false, selectedStresses: [], stressType: 
 const FIXTURE = [
   { id: 'c16-town-none', seed: 'review-w2b-16', config: { settType: 'town', ...CALM }, rows: [31], text: 'The last strong leader died or left', where: 'tension' },
   { id: 'c05-thorp-random', seed: 'review-w2b-5', config: { settType: 'thorp' }, rows: [300], text: 'The last strong leader died or left', where: 'tension' },
-  { id: 'c21-city-none', seed: 'review-w2b-21', config: { settType: 'city', ...CALM }, rows: [40], text: 'until prices collapsed almost overnight', where: 'tension' },
-  { id: 'c10-hamlet-random', seed: 'review-w2b-10', config: { settType: 'hamlet' }, rows: [314], text: 'Each guild wanted the market for itself', where: 'history' },
+  { id: 'c21-city-none', seed: 'review-w2b-21', config: { settType: 'city', ...CALM }, rows: [40], text: 'A speculative frenzy', where: 'tension' },
+  { id: 'c10-hamlet-random', seed: 'review-w2b-10', config: { settType: 'hamlet' }, rows: [314], text: 'Competing guilds struggled', where: 'history' },
 ];
 
 describe('W2-FIX-DATA-2 items 2 and 3: the fixture towns, re-born', () => {

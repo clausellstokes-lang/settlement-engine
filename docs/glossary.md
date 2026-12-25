@@ -59,7 +59,7 @@ _How a settlement’s overall health reads at a glance._
 | --- | --- |
 | Stable | It takes a blow without falling into crisis. |
 | Strained | It holds, but it is stretched. A bad season would hurt. |
-| Vulnerable | A serious blow would bring it down. |
+| Vulnerable | One real shock away from failure. |
 | Critical | Already failing. |
 
 ## Strain bands
@@ -70,7 +70,7 @@ _How a single capacity (food, defense, healing, …) reads against its demand._
 | --- | --- |
 | Surplus | It has something to spare. |
 | Adequate | It is enough, with little to spare. |
-| Strained | It falls short, but it still holds. |
+| Strained | It still holds, but a shock would hurt. |
 | Critical | It is close to failing. |
 | Collapsed | It has failed. |
 | Absent | Neither supplied nor demanded. The capacity does not exist here at all. |

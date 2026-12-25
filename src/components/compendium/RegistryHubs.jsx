@@ -13,7 +13,7 @@
 import { useState, useMemo } from 'react';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RollRow, NamedList, classAnchor, countLeft, searchHolder } from './CompendiumRoll.jsx';
+import { SectionIndex, RollRow, NamedList, classAnchor, searchHolder } from './CompendiumRoll.jsx';
 import Button from '../primitives/Button.jsx';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { DOOR } from '../../lib/underDevelopment.js';
@@ -144,7 +144,7 @@ export function OperationsHub({ search = '' }) {
 // when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
 // in-place filter kept or hid that block whole.
 const PRESSURE_HEAD = 'Pressures';
-const PRESSURE_BODY = 'What pushes a settlement to act.';
+const PRESSURE_BODY = 'The strains that push a settlement to act, each with its own causes.';
 const SYSTEMS_HEAD = 'Systems';
 const PRESETS_HEAD = 'Presets';
 const LIFECYCLE_HEAD = 'Birth and death';
@@ -210,7 +210,7 @@ export function SystemsHub({ search = '' }) {
               </RollRow>))}
           </ul>)}
       </section>) }] : []),
-    ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: countLeft(remnants), body: (
+    ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length, body: (
       <section key="lifecycle">
         <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
         <p>{CD.lifecycle.satellites}</p>
@@ -219,7 +219,7 @@ export function SystemsHub({ search = '' }) {
             {remnants.map((r) => <RollRow key={r.label} name={r.label} open={open}>{r.reading}</RollRow>)}
           </ul>)}
       </section>) }] : []),
-    ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: countLeft(goals), body: (
+    ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length, body: (
       <section key="npc-goals">
         <h2 id="npc-goals">{GOALS_HEAD}</h2>
         <p>{CD.npcGoals.note}</p>

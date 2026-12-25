@@ -9,7 +9,7 @@
  *   'free'    – account, all sizes, 3 saves (Wanderer / Free tier),
  *               no neighbour/export/map-chains.
  *   'premium' – Cartographer: unlimited saves, neighbour system,
- *               PDF export, map supply chains.
+ *               PDF/JSON export, map supply chains.
  *
  * Roles (orthogonal to tier, controls administrative privileges):
  *   'user'      – default, no admin access
@@ -43,7 +43,6 @@ import { isStaffRole, staffUnlocksPaidFeatures } from '../lib/staffEntitlements.
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activateOutboxOwner } from './outbox.js';
 import { normalizeSavedSettlementsOwnerId } from './savedSettlementsHydration.js';
-import { markSignInTrip, saveWaitsForSignIn } from './tabDraft.js';
 import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor, markGivenBack, holdsEvictedSave } from './evictedSaveMemory.js';
 import { reownEvictedDraftEdits } from './settlementPendingEditActions.js'; import { pendingEditRevisionOf } from './pendingEditRevision.js';
 import { readSaveAtReturn } from './evictedSaveReturnRead.js';
@@ -233,16 +232,6 @@ function alignCampaignAuthBoundary(get, user, session, { forceSession = false } 
   } else if (forceSession || state.auth?.session !== session) {
     state.invalidateCampaignSession?.();
   }
-}
-
-/** CONSENT RECONCILE: what the account's row has off beats what is on in this browser, and an "on" there never
- *  re-grants. Lazy and fire-and-forget, as the session's claim is: it never blocks the sign-in, and the server
- *  clamps to the same row meanwhile. */
-function reconcileConsent(userId) {
-  if (!userId) return;
-  import('../lib/consentSync.js')
-    .then((m) => m.reconcileTelemetryConsent())
-    .catch(() => { /* what stands in this browser stands */ });
 }
 
 export const createAuthSlice = (set, get) => ({
@@ -507,7 +496,6 @@ export const createAuthSlice = (set, get) => ({
           };
         });
         activateOutboxOwner(result.user?.id);
-        reconcileConsent(result.user?.id); // a return: the sign-in library announces no SIGNED_IN for a restored session
       } else {
         // initAuth is HMR/remount-safe and may rerun on a live signed-in store.
         // A null authoritative session is a full sign-out boundary, not merely
@@ -616,7 +604,14 @@ export const createAuthSlice = (set, get) => ({
           import('../lib/sessionClient.js').then((m) => m.claimSession()).catch(() => { /* never block auth */ });
         }
 
-        if (event === 'SIGNED_IN') reconcileConsent(user?.id);
+        // CONSENT RECONCILE — a telemetry opt-out recorded on the account beats this
+        // device's local record (opt-out wins; it never re-grants). Lazy + fire-and-forget
+        // like the claim above: consent is already enforced locally, so this only narrows.
+        if (event === 'SIGNED_IN' && user?.id) {
+          import('../lib/consentSync.js')
+            .then((m) => m.reconcileTelemetryConsent())
+            .catch(() => { /* never block auth; the local record stands */ });
+        }
 
         // Tier 8.5 — fire the welcome email once per account. We mark a
         // localStorage flag keyed by user id so we don't double-send on
@@ -661,12 +656,6 @@ export const createAuthSlice = (set, get) => ({
         }
       }
     });
-
-    // THE SAVE PROMISED BEFORE A SIGN-IN THAT LED THROUGH ANOTHER SITE: its SIGNED_IN is announced as this load reads the session, before the
-    // listener above stands, so the promise is kept here. Announced again later, it is not kept twice (lib/authIntents.js clears it).
-    const back = get().auth;
-    if (back.user && saveWaitsForSignIn()) import('../lib/authIntents.js').then(({ consume }) => consume({ user: back.user, tier: back.tier, role: back.role }))
-      .catch((e) => { console.warn('[authSlice] the promised save was not made:', e); });
 
     // M-9d — session validation (focus/visibility + 5-min interval). LAZILY loaded so
     // the listener/interval machinery stays OFF the first-paint closure (LAW 4); its
@@ -777,12 +766,6 @@ export const createAuthSlice = (set, get) => ({
     }
     forgetEvictedSave();
     get().clearAuth(); endedAction('sign_out', 'done');
-    // WHAT ONE PERSON HAD OPEN IS NOT LEFT TO THE NEXT: the settlement in the editor (Create keeps no save's id past a change of account,
-    // generate/createSave.js), its last change, and the copy a save that did not land left on the device. Never in clearAuth, which is
-    // the eviction's road too and keeps the work on screen.
-    get().clearSettlement?.();
-    set(state => { state.lastChange = null; state.townEdit = null; });
-    await import('../lib/pendingSaveDraft.js').then((m) => m.clearDraft()).catch(() => { /* its owner's id guards it still */ });
     return true;
   },
 
@@ -892,29 +875,27 @@ export const createAuthSlice = (set, get) => ({
    * established when the user lands back on our origin and the
    * onAuthStateChange listener fires SIGNED_IN.
    *
-   * A SIGN-IN IS NO LEAVING (2026-12-25): a visitor's town not saved lives in its tab alone and is gone once
-   * its page is left, but this door leads back. So where one stands, the door says so before it leaves
-   * (store/tabDraft.js), and the way back, whatever came of the sign-in, ends on Create with the town (App.jsx).
+   * ⛔ THE REDIRECT NEEDS NO DEVICE-LOCAL RESCUE ANY MORE. This door used to stash
+   * the anonymous-draft claim in sessionStorage before navigating away, because a
+   * door that leaves the page cannot retract a store flag and the return was a
+   * fresh boot whose resolution would have dropped the very draft the visitor
+   * left to go and claim. The draft is now simply the device's until someone
+   * clears it, so the return boot adopts it like any other boot.
    *
    * @param {'google' | 'discord' | 'github'} provider
    */
   authOAuth: async (provider, rememberMe = true) => {
     set(state => { state.auth.loading = true; state.auth.error = null; });
-    const now = get();
-    const waits = !now.auth.user && !!now.settlement && now.activeSaveId == null && now.draftOrigin === 'anon';
-    if (waits) markSignInTrip(true);
     try {
       usedTool('sign_in_way', wayCode(provider)); const result = /** @type {any} */ (await authService.signInWithOAuth(provider, rememberMe));
       // Mock-mode short-circuit: there's no real redirect, so report
       // back to the caller instead of leaving the UI in a loading state.
       if (result?.mock) {
-        if (waits) markSignInTrip(false);
         set(state => { state.auth.loading = false; });
       }
       // In real mode the browser is navigating away; no UI update needed.
       return result;
     } catch (e) {
-      if (waits) markSignInTrip(false);
       // Prefer the safe, non-leaky userMessage set by describeOAuthError in
       // lib/auth.js (e.g. a not-yet-enabled provider). Rethrow the original
       // error object so the caller can also read `e.userMessage`.

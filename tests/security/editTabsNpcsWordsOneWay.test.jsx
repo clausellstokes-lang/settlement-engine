@@ -54,8 +54,6 @@ const PLACES = Object.freeze({
   'src/components/new/tabs/personFieldWords.jsx': 'helper',
   // the maker's own editing page (REMOVING 1, (z)): it writes the words in place, its line opening with the older words where any stand
   'src/components/townPages/TownPersonPage.jsx': 'line',
-  // "What changes" on the maker's own change pages: whether the line moved, told as the word "Constraint"; it prints none of it (WHAT CHANGES, 2026-12-25)
-  'src/components/townPages/followsTold.js': 'helper',
   // it finds those older words and takes them off the row at Save; it prints nothing
   'src/components/townPages/olderWords.js': 'helper',
   // the maker's own Chronicle: it hands what they changed to the entry, and prints nothing of its own

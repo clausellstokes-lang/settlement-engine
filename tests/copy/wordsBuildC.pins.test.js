@@ -62,6 +62,7 @@ export const ROWS = [
   // RE-AIMED (JOIN 23, the chair; the approved row of the bulk bar's campaign menu with none): the line's new words stand,
   // the ruled words of before are held absent. The campaigns unfold as a row on the paper since 2026-12-24, no menu: the line is a paragraph.
   ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with “New campaign”.</p>'],
+  ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'The file was not made. Try again.'"],
   ['RULED-7', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Give it a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
   ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'line="a page for each settlement, for the DM"'],
   ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "`Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`"],
@@ -74,12 +75,14 @@ export const ROWS = [
   // V5's control left with the note it dismissed (the chair's N-136 point 2 (f)): no ruled line stands; the old one stays out.
   ['RULED-7', 'V5', 'src/components/settlements/SampleDashboard.jsx', 'Dismiss the library note', null],
   ['RULED-7', 'V6', 'src/components/settlements/SampleDashboard.jsx', 'Or roll your own', 'Samples\n'],
-  ['RULED-7', 'V7', 'src/components/settlements/SampleDashboard.jsx', 'hand-picked seeds', "{isAnon ? 'Visit a sample, or forge your own.' : 'Save a settlement you forge, or visit a sample.'}"],
+  ['RULED-7', 'V7', 'src/components/settlements/SampleDashboard.jsx', 'hand-picked seeds', "{isAnon ? 'Forge your own from a sample.' : 'Save a settlement you forge, or forge your own from a sample.'}"],
   // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
   // Re-aimed by ACCOUNT SHEET 1 (the page on the grammar's sheet): the same title and the same line, in the grammar's head.
   ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '          <h1>Account</h1>\n          <p className="sg-deck">{auth.user.email}</p>'],
   ['RULED-4', 'E1', 'src/copy/en.js', "'Profile update failed'", "'Your AI model was not saved. Try again.'"],
   ['RULED-4', 'E2', 'src/copy/en.js', "'Billing portal failed'", "'The billing page did not open. Try again, or write to Support.'"],
+  ['RULED-4', 'D4', 'src/components/account/AccountDataPrivacySection.jsx', 'never overwriting unrelated work', 'Nothing you have is overwritten.'],
+  ['RULED-4', 'D9', 'src/lib/accountData.js', 'could not be loaded. Please try again.', "'Your saved settlements did not load, so nothing was exported. Try again.'"],
   ['RULED-4', 'D11', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently remove all your saved content.', 'Delete every saved settlement or every campaign. This cannot be undone.'],
   ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', "' Your right to download a PDF you bought goes with them.'"],
   // D15: RULED-5 withdrew RULED-4's D15; the line is ruled by message. The withdrawn line must be gone too.
@@ -118,15 +121,15 @@ export const ROWS = [
   ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', 'Whatever you choose here, usage and research data hold none of your campaign text or notes.'],
   ['BY-MESSAGE', 'P6', 'src/components/PrivacySettings.jsx', 'deleting your account erases your data', "You can change these settings at any time."],
   ['BY-MESSAGE', 'P7', 'src/components/PrivacySettings.jsx', 'so all telemetry is off regardless of these toggles', 'so these switches are off and no usage or research data is sent.'],
-  ['BY-MESSAGE', 'P11', 'src/components/PrivacySettings.jsx', 'studies the anonymous structure of settlements', 'desc={`SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write.${onUntil(\'research\')}`}'],
+  ['BY-MESSAGE', 'P11', 'src/components/PrivacySettings.jsx', 'studies the anonymous structure of settlements', 'desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write. It is off until you turn it on."'],
   ['BY-MESSAGE', 'P12', 'src/components/PrivacySettings.jsx', 'title="Anonymous market research"', 'id="market" title="Market research"'],
-  ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', "desc={`Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people.${onUntil('market')}`}"],
+  ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', "desc=\"Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people. It is off until you turn it on.\""],
   ['BY-MESSAGE', 'EP7', 'src/lib/emailPreferences.js', "label: 'Referral rewards'", null],
   ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', "Email about your account is sent whatever these settings say."],
   ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', "Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your\n        image stands beside it on the settlements you share in the Gallery."], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
   ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket records your browser and system.'],
-  // C17 and B6 (ruled by message): the Library's delete confirms. No sentence sends the reader to a file of the account:
-  // that file is gone (the owner's word, 2026-12-25).
+  // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
+  // a copy today (Account, Data and privacy, "Export data").
   // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
   // RE-AIMED (the second pass, sheet 8, row 772): the question's line moved to its one helper, which both presses call,
   // and the bulk press says the neighbour sentence only where a chosen settlement has a link.
@@ -141,7 +144,7 @@ export const ROWS = [
   ['BY-MESSAGE', 'L11', 'src/lib/tableClerkOffered.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
   // RULED-8 (group 1): Profile, the founder's bio, Security, the recovery questions.
   ['RULED-8', 'PS5', 'src/copy/en.js', "civilityName:        'That name can’t be used here. Think this is wrong? Feedback & support.'", "'That name cannot be used. If this is wrong, write to Support.'"],
-  ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'It appears on your chair&rsquo;s plate while “Show your public name as a founder” is on.\n'], // the setting is "On" and "Off" since 2026-12-25
+  ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'It appears on your chair&rsquo;s plate while “Show your public name as a founder” is ticked.\n'],
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A little more, please', 'return `Write at least ${HALL_BIO_MIN} characters.`;'],
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A plate is not a blog', 'return `Keep this under ${HALL_BIO_MAX} characters.`;'],
   ['RULED-8', 'FB4', 'src/components/account/FounderChairBio.jsx', 'That wording can’t be used here. Think this is wrong?', "'That wording cannot be used. If this is wrong, write to Support.'"],
@@ -186,8 +189,12 @@ export const ROWS = [
   ['RULED-8', 'TK4', 'src/copy/en.js', "'Failed to create ticket'", "'Your ticket was not created. Try again.'"],
   ['RULED-8', 'TK5', 'src/copy/en.js', "'Failed to send reply'", "'Your reply was not sent. Try again.'"],
   ['RULED-8', 'TK7', 'src/components/account/AccountTickets.jsx', 'This support ticket will stay linked', 'This ticket is about a message from SettlementForge.'],
+  ['RULED-8', 'DA1', 'src/copy/en.js', 'too large to import safely', "importTooLarge:      'That file is over 32 MB, the most that can be imported.',"],
+  ['RULED-8', 'DA3', 'src/components/account/AccountDataPrivacySection.jsx', 'Import failed. Please try again.', "'The import did not finish. Check your Library before you try again.'"],
   ['RULED-8', 'DA4', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not delete your content.', "'Not everything was deleted. Try again.'"],
   ['RULED-8', 'DA5', 'src/copy/en.js', 'Could not submit your request.', "'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.'"],
+  ['RULED-8', 'DA10', 'src/components/account/AccountDataPrivacySection.jsx', 'Campaign import needs premium', 'Campaigns need Cartographer, so this file’s campaigns are skipped.'],
+  ['RULED-8', 'DA11', 'src/store/accountImportBody.js', 'Campaign import needs premium', "reason: 'Campaigns come with Cartographer.',"],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', '<AccountPreferencesSection />', null],
   ['RULED-8', 'AK1', 'src/components/account/AccountAiKeysSection.jsx', '>AI provider &amp; keys</h2>', '>AI provider and keys</h2>'],
   ['RULED-8', 'AK2', 'src/components/account/AccountAiKeysSection.jsx', 'Bring your own provider key so Surveyor runs inference', "Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does\n          not use it."],
@@ -241,6 +248,9 @@ export const ROWS = [
   // ...and the unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '7144', 'src/components/session/SessionMode.jsx', 'Press Esc to return to the dossier', null],
   ['PLAIN-REST-1', '44991', 'src/hooks/useGalleryPageState.js', 'Report sent to the moderation queue.', "setActionNotice('Report sent.');"],
+  ['PLAIN-REST-1', '46889', 'src/store/accountImportBody.js', 'Sign in or upgrade to import your data.', "error: 'Sign in to import settlements.'"],
+  ['PLAIN-REST-1', '46939', 'src/store/accountImportBody.js', 'The durable campaign import service is unavailable.', "reason: 'It could not be imported.',"],
+  ['PLAIN-REST-1', '46940', 'src/store/accountImportBody.js', 'Campaign persistence was not confirmed.', "reason: 'It may not have been saved. Look for it in your Library.'"],
   // PLAIN REST 1, unit 7 (the shell): the two lines above that this lane ruled again (FW2 and FW3 re-aimed), and the
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
@@ -254,10 +264,10 @@ export const ROWS = [
   ['PLAIN-REST-1', '9146', 'src/copy/en.js', 'Save it. Come back tomorrow.', "headline: 'Saved to your Library.',"],
   ['PLAIN-REST-1', '9147', 'src/copy/en.js', 'plenty for a campaign’s first arc', "body:     'Free tier holds 3 saves.',"],
   // PLAIN REST 1, unit 8: the About pages, the footer, the founders' pages, the roadmap, the settings a person reads.
-  ['PLAIN-REST-1', '3552', 'src/components/howto/AboutManifesto.jsx', 'The same seed yields the', 'the regional threat and a few other conditions. A settlement is forged to fit them, with its institutions'], // re-aimed: the pass over every sentence, 2026-12-25
+  ['PLAIN-REST-1', '3552', 'src/components/howto/AboutManifesto.jsx', 'The same seed yields the', 'the pressures on the region. A settlement'],
   ['PLAIN-REST-1', '3553', 'src/components/howto/AboutManifesto.jsx', 'The engine derives the dossier', 'You set the first. Each of the others is forged from what stands before it.'],
   ['PLAIN-REST-1', '3564', 'src/components/howto/AboutManifesto.jsx', 'Your seed, your constraints', null],
-  ['PLAIN-REST-1', '3565', 'src/components/howto/ForgeExactDemo.jsx', 'The same seed and the same history give the same world.', ', the village on the home page, lies in the mountains on a road. Visit it, then open'], // re-aimed: the pass over every sentence, 2026-12-25
+  ['PLAIN-REST-1', '3565', 'src/components/howto/ForgeExactDemo.jsx', 'The same seed and the same history give the same world.', 'Everyone gets the same village, the one on the home page.'],
   ['PLAIN-REST-1', '3566', 'src/components/howto/ForgeExactDemo.jsx', 'You can forge it yourself at the bottom of this page.', null],
   ['PLAIN-REST-1', '3570', 'src/components/howto/AboutManifesto.jsx', 'operations the engine can perform', '>Operations</A> lists the'],
   ['PLAIN-REST-1', '3574', 'src/components/howto/AboutManifesto.jsx', 'the engine finds the most', 'Change any of them and you get a different settlement.'],
@@ -268,7 +278,7 @@ export const ROWS = [
   ['PLAIN-REST-1', '3560', 'src/components/howto/AboutManifesto.jsx', 'Reroll the draft', 'Play the settlement you were given, or forge another'],
   ['PLAIN-REST-1', '3561', 'src/components/howto/AboutManifesto.jsx', 'working houses', 'is a named person who wants something'],
   ['PLAIN-REST-1', '3650', 'src/components/howto/aboutSchematics.jsx', "['Engine', 'Dossier'", "['Conditions', 'Institutions', 'Economy', 'Powers', 'People']"],
-  ['PLAIN-REST-1', '1010', 'src/components/about/CompareSection.jsx', 'history inside its towns', 'so draw the world and its streets there, then forge the settlements here.'], // re-aimed: the pass over every sentence, 2026-12-25
+  ['PLAIN-REST-1', '1010', 'src/components/about/CompareSection.jsx', 'history inside its towns', 'then forge the settlements here, each with its reasons.'],
   ['PLAIN-REST-1', '1011', 'src/components/about/CompareSection.jsx', '<strong>create</strong>', 'Forge them here, export them, and keep them in your wiki.'],
   ['PLAIN-REST-1', '3646', 'src/components/howto/RoadmapPage.jsx', 'what we are building', null],
   ['PLAIN-REST-1', '3647', 'src/components/howto/RoadmapPage.jsx', 'What ships, ships when it is ready.', null],
@@ -276,7 +286,7 @@ export const ROWS = [
   ['PLAIN-REST-1', '32318', 'src/data/roadmapLedger.js', 'Same seed, same world, forever', null],
   ['PLAIN-REST-1', '32319', 'src/data/roadmapLedger.js', 'The same seed always builds the same place', null],
   ['PLAIN-REST-1', '32329', 'src/data/roadmapLedger.js', 'let the engine fill in', 'and the rest is forged to fit them.'],
-  ['PLAIN-REST-1', '32330', 'src/data/roadmapLedger.js', "'A town that wears its history'", "'What events leave behind'"], // re-aimed: the pass over every sentence, 2026-12-25
+  ['PLAIN-REST-1', '32330', 'src/data/roadmapLedger.js', "'A town that wears its history'", "'A settlement that wears its history'"],
   ['PLAIN-REST-1', '2800', 'src/components/founders/ChairDrawer.jsx', 'The chair speaks for itself.', 'This founder has not written a line for their plate.'],
   ['PLAIN-REST-1', '2809', 'src/components/founders/FirstHundredPage.jsx', 'while the world was still being built.</p>', null],
   ['PLAIN-REST-1', '2810', 'src/components/founders/FirstHundredPage.jsx', 'These are ours.', null],
@@ -326,7 +336,7 @@ describe('WORDS-BUILD C: every ruled row it built stands in the source', () => {
 export const HAND_BANKED = {
   'after-base: site-library-2026-12': [
     ['src/components/account/AccountDataPrivacySection.jsx', 'house: library', '91bcd9571c79f9cb'],
-    // AccountDataPrivacySection.jsx's row 548ce1b13f578ee8 left with its sentence: the account's import is gone (2026-12-25).
+    ['src/components/account/AccountDataPrivacySection.jsx', 'house: library', '548ce1b13f578ee8'],
     ['src/components/primitives/AvailableAtLaunchDialog.jsx', 'house: library', '07a3472be8c7d003'],
     // PLAIN REST 1, unit 5: re-keyed by identity from 6b4073c49958532e (D6's "... to show it here." cut).
     ['src/components/screen/DmScreen.jsx', 'house: library', '07912b09d91c0faf'],
@@ -342,8 +352,7 @@ export const HAND_BANKED = {
     // P13 (by message): re-keyed by identity from 1011d9def0e473a6; P12's row 3317f0f84e18e01b left with no successor
     // (its new title, "Market research", is under the walker's three-word floor and is not read).
     // Re-keyed by identity from 16345c6df416a581 at 02b1f6452a: the sentence as ef2e057b88 left it (RUN 8).
-    // Re-keyed by identity from cd8bdd71fcd9fb49 (2026-12-25): the same sentence, its last words now said by the default.
-    ['src/components/PrivacySettings.jsx', 'market', '913a5e6bafc44506'],
+    ['src/components/PrivacySettings.jsx', 'market', 'cd8bdd71fcd9fb49'],
   ],
   'after-base: site-verb-2026-12': [
     ['src/components/surveyor/ConstructionPanel.jsx', 'smith', '43af114b270a1472'],

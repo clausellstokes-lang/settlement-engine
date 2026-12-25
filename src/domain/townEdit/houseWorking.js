@@ -109,9 +109,7 @@ const homesOfQuarrels = (s) => [rec(s), rec(rec(s).powerStructure)].filter((home
  * Work the town over by the simulator's own functions, from the stored record, over `roster`.
  * THE TRADE LISTS HELD (the goods kinds, TC-1 point 6 (b), K-2): with `holdTradeLists`, the export and import lists
  * are set back after the narratives step to what they were before it, so that a good the settings take out is not
- * put back by a later writer of the forge (the narratives step puts imports back after the last re-apply). Handed two lists instead, that step
- * reads the lists the record holds, and after it the two handed in stand there, less what the account of the working says is no longer sold or
- * bought (goodsAtSeam.js :: heldListsAtSeam).
+ * put back by a later writer of the forge (the narratives step puts imports back after the last re-apply).
  * @param {Rec} settlement the stored record (read, never changed)
  * @param {unknown[]} roster the roster to hold
  * THE CRISES OF A CRISIS CHANGE (TOWN HOUSE 4): with `crisisAdd`, the crises are held as the record holds them and the
@@ -122,7 +120,7 @@ const homesOfQuarrels = (s) => [rec(s), rec(rec(s).powerStructure)].filter((home
  * figures and lays it once. Passed only by the institution kinds' paired working and by the seam itself.
  * THE SEAT HELD (REMOVING 1): with `holdSeat`, the seat is not asked for anew: the decision handed (heldSeat.js) is laid on the
  * working's powers before the pass that would decide.
- * @param {{ holdTradeLists?: boolean | { primaryExports: string[], primaryImports: string[] }, crisisAdd?: string, crisisDrop?: string, unweighed?: boolean, holdSeat?: import('../seat/governmentRecord.js').SeatDecision | null }} [opts]
+ * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string, unweighed?: boolean, holdSeat?: import('../seat/governmentRecord.js').SeatDecision | null }} [opts]
  * @returns {Rec} the working: a whole record, of which only WORKED_PARTS and what the caller names in `reads` are read
  */
 function workedAnew(settlement, roster, opts = {}) {
@@ -148,11 +146,7 @@ function workedAnew(settlement, roster, opts = {}) {
   const hold = (name, ctx) => {
     if (opts.holdTradeLists && isPlain(ctx.economicState)) {
       const eco = /** @type {Rec} */ (ctx.economicState);
-      if (typeof opts.holdTradeLists === 'object') {
-        // the narratives read the record's own lists: a good taken off is no story of how the place began, and frees no place on a list
-        if (name === SEAT_STEP) for (const key of ['primaryExports', 'primaryImports']) eco[key] = copy(rec(settlement.economicState)[key] ?? []);
-        if (name === 'generateNarratives') heldListsAtSeam(ctx, copy(opts.holdTradeLists));
-      } else if (name === 'generateNarratives' && tradeLists) Object.assign(eco, copy(tradeLists));
+      if (name === 'generateNarratives' && tradeLists) Object.assign(eco, copy(tradeLists));
       else tradeLists = { primaryExports: copy(eco.primaryExports), primaryImports: copy(eco.primaryImports) };
     }
     // the land is the record's in both its homes of the working: most readers take it from the working's own settings
@@ -197,10 +191,7 @@ function workedAnew(settlement, roster, opts = {}) {
   };
   const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
-  // which wares a good taken off still leaves coming in is asked of the imports the record holds, not of the list this working draws (supply/goodsTownInputs.js :: struckLines)
-  const lists = typeof opts.holdTradeLists === 'object' ? opts.holdTradeLists : rec(settlement.economicState);
-  const settings = Array.isArray(rec(config.customTradeGoods).removed) ? { ...config, _importsHeld: lists.primaryImports ?? [] } : config;
-  const again = rec(generateSettlementPipeline(copy(settings), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+  const again = rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
   for (const [i, { home }] of homesOfQuarrels(again).entries()) if (made[i]) home.conflicts = made[i].quarrels;
   const worked = rec(settlement.powerStructure).seat ? foldSeat(again, { twin: settlement }) : again;
   return opts.holdSeat ? keepTheSeat(worked, opts.holdSeat) : underMakersGovernment(worked, settlement);
@@ -601,4 +592,3 @@ export function landDrawn(settlement, settings) {
   return lists;
 }
 import { withoutUnity } from '../../generators/people/unity.js';
-import { heldListsAtSeam } from '../../generators/economy/goodsAtSeam.js';

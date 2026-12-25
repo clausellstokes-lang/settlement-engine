@@ -264,14 +264,11 @@ export function Schedule({ columns, rows, caption }) {
   );
 }
 
-/**
- * 7 · THE ROLL. Short names in three, two or one columns by width, each able to carry a mark. `beside`: the roll is one more row of
- * a field list (4): its label in the label column with the owner's colon, its names starting where the values start.
- */
-export function Roll({ items, label = null, beside = false }) {
+/** 7 · THE ROLL. Short names in three, two or one columns by width, each able to carry a mark. */
+export function Roll({ items, label = null }) {
   return curlyNode(
-    <div className={cx('lk-roll', beside && 'lk-roll--beside')}>
-      {label && <p className="lk-roll__label">{beside ? labelWords(label) : label}</p>}
+    <div className="lk-roll">
+      {label && <p className="lk-roll__label">{label}</p>}
       <ul className="lk-roll__list">
         {items.map((it, i) => (
           <li key={i} className="lk-roll__item">{named(it.name ?? it, true)}{it.mark && <span className="lk-mark">{it.mark}</span>}</li>

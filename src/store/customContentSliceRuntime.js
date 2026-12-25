@@ -695,6 +695,14 @@ export const createCustomContentRuntimeActions = (set, get) => {
   ...createCustomContentArchiveActions({
     set,
     get,
+    emptyContent: EMPTY,
+    normalizeGrouped: grouped => backfillLocalUids(
+      migrateCustomContent({
+        ...EMPTY,
+        ...(grouped && typeof grouped === 'object' ? grouped : {}),
+      }),
+      { allowReviewed: true },
+    ),
     ownerIdFromState,
     commandFailure,
   }),

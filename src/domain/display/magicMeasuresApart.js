@@ -15,8 +15,9 @@
  * the reliance word, what each counts where they sit on opposite sides (relied upon or integral beside Weak or
  * Critical; none or present beside Adequate or Strong: exactly the pairs two steps or more apart on B's scale).
  *
- * THE DIAL'S BAND ITSELF, the magic around the town, is printed on no page of a settlement (the owner's order of 2026-12-25:
- * the site does not decide the magic of the world, only the settlement's).
+ * AND THE MAGIC TAB'S HEADLINE (`magicProvisionShown.js :: magicHeadlineWord`) IS THE DIAL'S BAND, the same in all of
+ * the chair's 300 ("Medium"): the magic around the town, which the town's own houses and people do not move. The word
+ * stays one word (T2-26); a caption above it says whose measure it is (`magicHeadlineScope`).
  *
  * Pure: reads the record, writes nothing, draws nothing. Every clause is read from the record.
  */
@@ -36,6 +37,9 @@ const RELIES = Object.freeze(['relied-upon', 'integral']);
 const RELIANCE_ROW = 'magicReliance';
 const CAPABILITY_ROW = 'magical';
 
+/** The record's level bands, whose word the Magic tab's headline prints (`magicProvisionShown.js :: magicHeadlineWord`). */
+const LEVEL_BANDS = Object.freeze(['low', 'medium', 'high']);
+
 /** @typedef {Parameters<typeof deriveMagicRelianceView>[0]} RelianceTown */
 /** @typedef {Parameters<typeof chainPrintName>[0]} PrintedChain */
 /** @typedef {Parameters<typeof chainPrintName>[1]} PrintTown */
@@ -53,9 +57,8 @@ const STRENGTH_WORD = Object.freeze({ CRITICAL: 'very weak', WEAK: 'weak', ADEQU
 export function magicRelyNames(settlement) {
   const reliance = deriveMagicRelianceView(/** @type {RelianceTown} */ (settlement));
   if (!reliance.reliesOnMagic) return [];
-  const onPage = new Set(chainsOnPage(settlement).map((c) => /** @type {unknown} */ (c.chainId))); // E5: a chain left off the pages is named on none
   return orderByName([...new Set([
-    ...magicDependentChainsShown(settlement).filter((c) => onPage.has(c.chainId)).map((c) => chainPrintName(/** @type {PrintedChain} */ (c), /** @type {PrintTown} */ (settlement)).label)
+    ...magicDependentChainsShown(settlement).map((c) => chainPrintName(/** @type {PrintedChain} */ (c), /** @type {PrintTown} */ (settlement)).label)
       .filter((l) => typeof l === 'string' && l !== ''),
     ...(foodAmongMagicDependents(settlement)
       ? [churchLineShown(`food (${magicFoodChannelWord(foodRowShown(/** @type {FoodTown} */ (settlement), false)?.fb.magicFoodNote)} provision)`, /** @type {never} */ (settlement))]
@@ -99,6 +102,23 @@ function placeOf(settlement) {
 }
 
 /**
+ * THE MAGIC TAB'S HEADLINE CAPTION, "Magic in the world at large, not the village's own:", where the headline word is
+ * the dial's band (the record holds a level: low, medium or high), else null (a dead-magic world's sentence, or the envelope's availability word).
+ * @param {unknown} settlement
+ * @returns {string | null}
+ */
+export function magicHeadlineScope(settlement) {
+  if (!settlement || typeof settlement !== 'object') return null;
+  // A dead-magic world, read through the Magic tab's own posture (`posture.magicExists`, false exactly where the record's
+  // config says magic does not exist: magicProfile.js :: deriveMagicProfile), never the raw config key (PAGE-4
+  // MAGIC-AUDIENCE: the observed-shape register's ceiling for this file is 0).
+  if (deriveMagicPosture(/** @type {Parameters<typeof deriveMagicPosture>[0]} */ (settlement)).magicExists === false) return null;
+  const level = magicOf(/** @type {Parameters<typeof magicOf>[0]} */ (settlement)).level;
+  if (!LEVEL_BANDS.includes(level)) return null;
+  return 'In the world at large:';
+}
+
+/**
  * THE ONE LINE: where the Overview prints both "Reliance on magic" and "Magical Capability" and they sit on opposite
  * sides, what each counts, read from the record; else null.
  *   - relied upon or integral beside Weak or Critical:
@@ -133,4 +153,3 @@ export function magicMeasuresApartLine(settlement) {
   }
   return null;
 }
-import { chainsOnPage } from './chainsOnPage.js';

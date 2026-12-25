@@ -18,7 +18,7 @@
 
 // Use shared theme tokens (no private palette that can silently diverge):
 // BODY/sans are the canonical parchment-theme values; SP spaces the stack.
-import { BODY, sans, SP } from '../theme.js'; import { FS } from './accountTheme.js';
+import { BODY, sans, FS, SP } from '../theme.js';
 import { t } from '../../copy/index.js';
 import { FOUNDER_SEATS } from '../../config/tierFacts.js';
 import Disclosure from '../primitives/Disclosure.jsx';

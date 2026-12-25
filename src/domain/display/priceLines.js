@@ -9,7 +9,6 @@
  *   pricedText(text, record)   a sentence on the record's prices
  *   pricedText(text, record, { dear })   the same for a sentence that names one good
  *   goodIsDear(good, record)   whether a good, by its printed name, is dear
- *   wantOnPrices(want, record)   a person's want to buy a good "while the price is still fair", said over where the good is dear already
  * The sentences the forge stores are settled on the finished record by `generators/settlePriceLines.js`.
  *
  * NOT SETTLED: a crisis's own summary (`stress[].summary`). A change of the settlement holds the crises as stored, so the summary is said
@@ -195,16 +194,4 @@ export function goodIsDear(good, record) {
   if (!prices) return undefined;
   const name = String(good ?? '').trim().toLowerCase();
   return [name, ...name.split(/ (?:and|or) /)].some((n) => (goodsOfListName(n) || PLAIN_GOODS[n] || []).some((ware) => prices.dear.includes(ware)));
-}
-
-/** A want to buy "while the price is still fair" (data/people/goalFamilies.js): the good, and what is said where it is dear already. */
-const BUY_NOW = /^(Buy (.+) at the market in bulk this season), while the price is still fair\.$/;
-
-/**
- * A person's want on the prices the record holds; the want itself where it names no fair price, or the good is not dear.
- * @template T @param {T} want @param {unknown} record the settlement @returns {T | string}
- */
-export function wantOnPrices(want, record) {
-  const buy = typeof want === 'string' ? BUY_NOW.exec(want) : null;
-  return buy && goodIsDear(buy[2], record) ? `${buy[1]}, before it costs even more.` : want;
 }

@@ -84,47 +84,47 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
   const TOWNS = /** @type {Record<string, [string, string, string]>} */ ({
     "r2s-under_siege-town-0": [
         "the bowyer",
-        "Easy to talk to, mostly about the woods and where the hunting has been best.",
-        "Asks what the bow is for before agreeing to make it."
+        "Talks about the woods, the game and where the hunting has been best; easy to fall into talk with.",
+        "Asks what the bow is for before agreeing to make it, and remembers the answer."
     ],
     "r2s-under_siege-hamlet-0": [
         "the innkeeper",
         "Offers a seat, a meal and the gossip of the road before you have taken your coat off.",
-        "Friendly, but asks anyone new to pay up front."
+        "Friendly while the coin lasts; asks for payment up front from anyone they have not seen before."
     ],
     "r2r-city-44": [
         "the innkeeper",
         "Gives a room and a meal, and keeps an eye on who you sit with and how long you stay.",
-        "Friendly, but asks anyone new to pay up front."
+        "Friendly while the coin lasts; asks for payment up front from anyone they have not seen before."
     ],
     "r2s-famine-city-2": [
         "the master baker",
-        "Sells what is baked. Anything special has to be ordered the day before.",
-        "Gives no credit to anyone they do not know."
+        "Sells what is baked; special orders by the day before, paid on collection.",
+        "Polite and brief; does not give credit to anyone they do not know."
     ],
     "r2s-famine-metropolis-0": [
         "the master baker",
-        "Knows every household by the bread it buys, and talks while serving.",
-        "Gives no credit to anyone they do not know."
+        "Talks while serving; knows every household by the bread it buys.",
+        "Polite and brief; does not give credit to anyone they do not know."
     ],
     "r2r-thorp-58": [
         "the boat-headman",
-        "Quick to offer a meal of fish and talk about the weather.",
-        "Wants to know why you have come to the landing."
+        "Talks about the catch, the weather and the boats; quick to offer a meal of fish.",
+        "Answers about the fishing; asks why you have come to the landing."
     ],
     "r2r-metropolis-14": [
         "the postmaster",
-        "Takes letters at the posted rate, and more for the urgent ones.",
+        "Takes letters at the posted rate; urgent ones cost more and leave sooner.",
         "Polite, but asks for the name and lodgings of anyone collecting a letter."
     ],
     "r2s-under_siege-metropolis-0": [
         "the postmaster",
-        "Cannot help telling you who has been writing to whom.",
+        "Talks about the roads and the riders' news; knows who has been writing to whom.",
         "Polite, but asks for the name and lodgings of anyone collecting a letter."
     ],
     "r2s-under_siege-city-1": [
         "the master of granaries",
-        "Writes good grain down as spoiled and sells it to merchants in another market",
+        "Has been selling grain from the stores to merchants in another market and writing it down as spoiled",
         "Lets the rats in one store go untreated, so the losses can be blamed on them"
     ],
     "r2s-under_siege-metropolis-3": [
@@ -135,7 +135,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
     "r2s-politically_fractured-hamlet-0": [
         "the master of the hunt",
         "Has been hunting on land that belongs to someone else and selling the game in the market",
-        "Said that a hunter killed by a beast last season had gone off alone"
+        "Lost a hunter to a beast last season and said the hunter had gone off alone"
     ],
     "r2r-hamlet-25": [
         "the innkeeper",
@@ -145,7 +145,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
     "r2r-town-2": [
         "the master baker",
         null,
-        "Knows every household by the bread it buys, and talks while serving."
+        "Talks while serving; knows every household by the bread it buys."
     ],
     "r2r-village-6": [
         "the master of the hunt",
@@ -160,7 +160,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
     "r2s-under_siege-city-5": [
         "the lanista",
         "Shows off the training yard and invites you to the next games.",
-        "Will not say where the fighters came from."
+        "Answers questions about the school and the games; nothing about the fighters' pasts."
     ]
 });
   it('every false town prints its admitted line; every keep town keeps its line', () => {

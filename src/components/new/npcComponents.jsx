@@ -22,7 +22,7 @@ import { npcGoalShownOf, npcInteriority } from '../../domain/display/npcInterior
 import { cardStandingLine } from '../../domain/display/cardStandingRead.js';
 // the card's house prints through churchLinesElsewhere.js :: houseNameShownIn (SOUTH ASIAN BUILD 2, U1b (3)); one line, so no cited line moves
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
-import { cardTieLines, tieKindShown } from '../../domain/relationships/cardTies.js';
+import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
 import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { BORN_OPENS_LINE, bornToTheTitle, peopleShownOf, personShownOf, rulerNameShown, rulerTitleOn, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
@@ -158,7 +158,7 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
       <div style={{background:open?style.bg:'#faf8f4'}}>
         <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',padding:'10px 14px 0',marginBottom:3}}>
           <span style={{...serif,fontSize:FS.lg,fontWeight:700,color:swatch.inkMag}}>{rel.from?<EntityLink id={rel.from} type="npc" fallback={rel.npc1Name} style={{...serif,fontSize:FS.lg}}/>:<MentionText text={rel.npc1Name} structural/>}</span>
-          <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:style.color,background:style.bg,border:`1px solid ${style.border}`,padding:'1px 6px',letterSpacing:'0.05em'}}>{tieKindShown(rel.typeName||rel.type)}</span>
+          <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:style.color,background:style.bg,border:`1px solid ${style.border}`,padding:'1px 6px',letterSpacing:'0.05em'}}>{rel.typeName||rel.type}</span>
           <span style={{...serif,fontSize:FS.lg,fontWeight:700,color:swatch.inkMag}}>{rel.to?<EntityLink id={rel.to} type="npc" fallback={rel.npc2Name} style={{...serif,fontSize:FS.lg}}/>:<MentionText text={rel.npc2Name} structural/>}</span>
           {rel.flagDriven&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:swatch.magic,background:swatch['#F0EBFF'],padding:'1px 6px',textTransform:'uppercase'}}>◆ Emergent</span>}
         </div>
@@ -183,7 +183,7 @@ export function ConflictCard({conflict:c}) {
   // so the head carries the one new fact (the issue) and `desc` is not rendered. A record
   // with no issue (another writer, or a legacy save) still shows its description. The
   // conflict's plot hooks live on the Plot Hooks page (X-2).
-  const intStyle={high:{color:'#8b1a1a',label:'High tension'},moderate:{color:'#a0762a',label:'Moderate tension'},low:{color:'#1b1408',label:'Low tension'}};
+  const intStyle={high:{color:'#8b1a1a',label:'High tension'},moderate:{color:'#a0762a',label:'Moderate tension'},low:{color:'#1c1409',label:'Low tension'}};
   const d=intStyle[c.intensity]||intStyle.moderate;
   return (
     <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',borderLeft:'3px solid #8b1a1a',padding:'12px 14px',marginBottom:10}}>

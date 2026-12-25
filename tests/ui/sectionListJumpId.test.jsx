@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * sectionListJumpId.test.jsx: since 2026-12-25 THE FIELD IS GONE, and the row's "Actions" is bound to its own lines (below). It was (EDIT TABS 5, unit R1, by the chair's message of 06:18 UTC on 2026-12-19): THE BOOKMARK'S JUMP FIELD
+ * sectionListJumpId.test.jsx (EDIT TABS 5, unit R1, by the chair's message of 06:18 UTC on 2026-12-19): THE BOOKMARK'S JUMP FIELD
  * HAS THE SAME ID ON A SECOND MOUNT, its label still bound to it; and two lists in one document, at two places, hold two ids.
  * The list is `src/components/organic/SectionList.jsx`; its place is handed by its caller (`organic/DossierRail.jsx`).
  */
@@ -9,47 +9,41 @@ import React from 'react';
 import { afterEach, describe, expect, test } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import SectionList from '../../src/components/organic/SectionList.jsx';
-import useRowActions from '../../src/components/organic/useRowActions.js';
 
 afterEach(cleanup);
 
-const page = () => <section><h2 id="one" className="lk-sechead__text">One</h2><p>words</p></section>;
-/** What names a thing for the ear in a list or a row, beside the page's own heads: every id and every binding to one. @param {Element} root */
-const bound = (root) => [...root.querySelectorAll('.lk-sl-list, .lk-sl-list *, .lk-sl-jump, .lk-sl-jump *')]
-  .flatMap((el) => ['id', 'for', 'aria-controls', 'aria-labelledby'].map((a) => el.getAttribute(a))).filter(Boolean);
-/** "Actions" of the row and what it unfolds, bound by the id the hook mints (organic/useRowActions.js), as organic/DossierRail.jsx draws them. */
-function Row() {
-  const { id, open, pressRef, listRef } = useRowActions();
-  return (
-    <SectionList name="Overview" dossier more={<details ref={pressRef}><summary aria-controls={id}>Actions</summary></details>}
-      below={<div id={id} ref={listRef} hidden={!open} />}>{page()}</SectionList>
-  );
+const page = () => <section><h2 id="one">One</h2><p>words</p></section>;
+/** The jump field's select and the label bound to it, in a container. @param {HTMLElement} root */
+function jump(root) {
+  const select = /** @type {HTMLSelectElement|null} */ (root.querySelector('.lk-sl-jump select'));
+  expect(select, 'the jump field stands').not.toBeNull();
+  const label = root.querySelector('.lk-sl-jump label');
+  return { id: select?.id, label: label?.getAttribute('for') };
 }
 
-// RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the field, its id and its label are gone. What is
-// held is that nothing takes their place, and that the row's one control keeps a binding of its own where two stand in one document
-describe('R1: the jump field is gone, and what stands in the row is bound to its own', () => {
-  test('a first and a second mount draw the same list, with no field, no label and no id of the list\'s own', () => {
-    const first = render(<SectionList name="Overview" dossier>{page()}</SectionList>);
-    const list = first.container.querySelector('nav.lk-sl-list').outerHTML;
-    expect(first.container.querySelector('nav.lk-sl-list').textContent, 'the list stands').toBe('PagesOne');
-    expect(first.container.querySelectorAll('select, label')).toHaveLength(0);
-    expect(bound(first.container)).toEqual([]);
+describe('R1: the jump field\'s id is stable from mount to mount', () => {
+  test('the same id on a second mount, the label bound to it', () => {
+    const first = render(<SectionList name="Overview" dossier place="saved">{page()}</SectionList>);
+    const a = jump(first.container);
+    expect(a.id).toBeTruthy();
+    expect(a.label).toBe(a.id);
     first.unmount();
     render(<div>before</div>);
-    const second = render(<SectionList name="Overview" dossier>{page()}</SectionList>);
-    expect(second.container.querySelector('nav.lk-sl-list').outerHTML).toBe(list);
+    const second = render(<SectionList name="Overview" dossier place="saved">{page()}</SectionList>);
+    const b = jump(second.container);
+    expect(b.id).toBe(a.id);
+    expect(b.label).toBe(b.id);
   });
-  test('two rows in one document: two ids, each control bound to its own lines', () => {
-    const { container } = render(<div><div data-at="a"><Row /></div><div data-at="b"><Row /></div></div>);
-    const [a, b] = ['a', 'b'].map((at) => {
-      const root = container.querySelector(`[data-at="${at}"]`);
-      const id = root.querySelector('.lk-sl-jump summary').getAttribute('aria-controls');
-      expect(id).toBeTruthy();
-      expect(root.querySelectorAll(`[id="${id}"]`), 'its own lines').toHaveLength(1);
-      return id;
-    });
-    expect(a).not.toBe(b);
-    expect(document.querySelectorAll(`[id="${a}"]`)).toHaveLength(1);
+  test('two lists in one document, at two places: two ids, each label bound to its own', () => {
+    const { container } = render(<div>
+      <div data-at="a"><SectionList name="Overview" dossier place="saved">{page()}</SectionList></div>
+      <div data-at="b"><SectionList name="Overview" dossier place="visit">{page()}</SectionList></div>
+    </div>);
+    const a = jump(/** @type {HTMLElement} */ (container.querySelector('[data-at="a"]')));
+    const b = jump(/** @type {HTMLElement} */ (container.querySelector('[data-at="b"]')));
+    expect(a.id).not.toBe(b.id);
+    expect(a.label).toBe(a.id);
+    expect(b.label).toBe(b.id);
+    expect(document.querySelectorAll(`[id="${a.id}"]`).length).toBe(1);
   });
 });

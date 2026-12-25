@@ -29,30 +29,10 @@ export function tiesOfCard(relationships, npcId) {
 }
 
 /**
- * A tie's kind in the plain words a page prints it with, where the stored name reads like an office's. By the stored name
- * in sentence case; keys and matches read the stored one. @type {Readonly<Record<string, string>>}
- */
-const TIE_KIND_PRINTED = Object.freeze({
-  'Commercial complicity': 'Crooked trade',
-  'Institutional cover': 'Hidden money',
-  'Jurisdictional tension': 'Quarrel over orders',
-  'Mutual leverage': 'A hold on each other',
-  'Unresolved history': 'Old quarrel',
-  'Pragmatic alliance': 'Allies out of need',
-  'Family complication': 'Family trouble',
-  'Financial dependence': 'Borrowed money',
-  'Corrupt arrangement': 'Paid to look away',
-  'Protection arrangement': 'Protection money',
-});
-
-/**
  * A tie's kind as a line prints it, in sentence case ("Genuine respect"): the stored word keeps its capitals ("Genuine
  * Respect"), for keys and matches read it. @param {unknown} kind @returns {string}
  */
-export const tieKindShown = (kind) => {
-  const word = String(statusCase(typeof kind === 'string' ? kind : '') || '');
-  return Object.hasOwn(TIE_KIND_PRINTED, word) ? TIE_KIND_PRINTED[word] : word;
-};
+export const tieKindShown = (kind) => String(statusCase(typeof kind === 'string' ? kind : '') || '');
 
 /**
  * The card's ties as one ordered list of lines: its own first ("→ the other end"), then each

@@ -24,10 +24,9 @@
 /* THE VEIL'S STRENGTH: one named value, in one place, for every painting (W-107 (1): board B, 62). */
 .page-wash { --wash-veil: 0.62; }
 
-/* THE PAPER'S WIDTH, one for every page but a settlement's (the owner, 2026-12-25: "I want every page to have that wider paper view"; "it
-   should scale with either zoom, screen dimensions, etc so that on any device all of it ... should efficiently and effectively use the
-   space"): 1040 px on a laptop, then about two thirds of the window, up to 1480 px; the letters grow with it (siteGrammar.css). */
-.page-wash { --frame-max: clamp(1040px, 64vw, 1480px); }
+/* The clearing's width: the sheet's box the page's config names (the grammar's --sg-sheet-read / --sg-sheet-work). */
+.page-wash[data-sheet="reading"] { --frame-max: 666px; }
+.page-wash[data-sheet="working"] { --frame-max: 1040px; }
 
 /* 1. THE VEIL: today's three-stop cream gradient is REPLACED by one even veil of the page tone. */
 .page-wash.page-painted.parchment-bg,
@@ -51,6 +50,9 @@
   overflow-x: clip;
   padding: 0;                                        /* App.jsx gives main no padding of its own under the wash */
 }
+/* THE SEAMLESS FADE (DOSSIER GROUND 4; the twentieth chair's ruling on its trials): a reading page's flat paper stops 36 px
+   outside its text column (the sheet's own padding is --space-8), so that as much of the veiled picture shows as can. */
+.page-wash[data-sheet="reading"] main#main-content { --wash-m: calc(36px - var(--space-8)); }
 .page-wash:not([data-sheet="dossier"]) main#main-content::before {
   content: '';
   position: absolute;
@@ -70,8 +72,7 @@
 
 /* 3. THE SHEET ON THE WASH: the head and foot room sits on the grammar's root; the sheet keeps its box. */
 .page-wash:not([data-sheet="dossier"]) .sg {
-  /* its foot: EVERY PAPER ENDS WITH ITS TEXT (at this sheet's foot) */
-  padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6) calc(var(--wash-db) - var(--foot-lap, 0px) + var(--wash-fband));
+  padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6) calc(var(--wash-db) + var(--wash-fband));
 }
 
 /* 4. THE PHONE: the core runs edge to edge (the side bands lie beyond the screen and are clipped); the painting
@@ -80,7 +81,7 @@
 @media (max-width: 600px) {
   .page-wash:not([data-sheet="dossier"]) main#main-content {
     --wash-band: 26px;
-    --wash-fband: 0px;
+    --wash-fband: 36px;
     --core-half: 50vw;
   }
   .page-wash:not([data-sheet="dossier"]) main#main-content::before { left: calc(0px - var(--wash-dl)); width: calc(100% + var(--wash-dl) + var(--wash-dr)); }
@@ -91,7 +92,7 @@
     background-attachment: scroll, scroll;
     background-repeat: no-repeat, no-repeat;
   }
-  .page-wash:not([data-sheet="dossier"]) .sg { padding-left: 0; padding-right: 0; padding-bottom: 40px; }
+  .page-wash:not([data-sheet="dossier"]) .sg { padding-left: 0; padding-right: 0; }
   /* the first line: the paper's own rise is room enough above the head (the chair, 2026-12-06) */
   .page-wash:not([data-sheet="dossier"]) .sg .sg-sheet { padding-top: var(--space-3); }
 }
@@ -121,16 +122,16 @@
      stands above the card (its room lies between them) */
   border-image-width: calc(var(--sheet-dark-h, calc(0px - var(--wash-dark-room))) + var(--wash-dark-below)) var(--wash-paper-sides);
 }
-/* The page's foot: room after the card for what its torn foot reaches past it and for a strip of the painting before the footer
-   (EVERY PAPER ENDS WITH ITS TEXT, at this sheet's foot); at a phone, whose ground is the paper's own tone, for the footer's
-   torn head alone. */
+/* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
+   before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture (at the desk
+   it now runs on under the footer: A PAGE'S END, below). The page grows at its foot; nothing above it moves. */
 .page-wash[data-sheet="dossier"] main#main-content::after {
   content: '';
   display: block;
-  height: calc(var(--wash-db) + 14px);
+  height: calc(var(--wash-db) + 44px);
 }
 @media (max-width: 600px) {
-  .page-wash[data-sheet="dossier"] main#main-content::after { height: 40px; }
+  .page-wash[data-sheet="dossier"] main#main-content::after { height: calc(var(--wash-db) + 36px); }
 }
 /* ONE SHEET, ONE OUTLINE (the owner's words of 2026-12-15: "The black back and the paper should be considered one and the
    same ... rather consider it all the same paper (fade included) where the black bar is simply turned black continuous and
@@ -240,7 +241,7 @@
    the wash (a settlement's page apart, whose ground is the dossier's own), the paper is drawn on the page's grammar root
    instead, by the same rule and the same seeded mask: it ends the sheet's own foot room below the last line and dissolves
    there as at its top and sides; main keeps its floor, so on a short page the footer still stands at the window's foot and
-   the painting shows between. A page taller than the window ends so too (this sheet's foot). AT A PHONE (600 px and under) the
+   the painting shows between. A page taller than the window ends exactly where it did. AT A PHONE (600 px and under) the
    painting stands at the page's head alone and the ground below it is the paper's own tone, so the paper runs on to the
    footer as it did (4 above): ending it there would leave only a faint seam. */
 @media (min-width: 601px) {
@@ -290,19 +291,17 @@
   mask-composite: subtract, add, add, add, add;
 }
 
-/* ── PAPER 2, unit P5: THE LONG FADE, ON EVERY PAPER ─────────────────────────────────────────────────────────────────
+/* ── PAPER 2, unit P5: EVERY NARROW READING PAGE TAKES THE LONG FADE ──────────────────────────────────────────────────
    (the owner's order of 2026-12-19, "make sure every paper organically fades into the filter it's over, seamlessly, not
-   rushed"; first the narrow reading pages alone, since 2026-12-25 every page, for every page has the one wide paper). At
-   the desk a sheet's two sides are drawn over bands wider than its outline's own, outward: by what the window leaves beside
-   the paper, less 24 px of painting, and by 160 px at most. In a window with no room beside the paper the bands are the
-   outline's own. The sheet's inner side (where its band ends and the solid paper begins) stays where it stands, so no word
-   stands nearer the fade and no box moves; each page's four strips, shifted by its own number, are drawn on the wider
-   bands, so each page keeps its own edge. No percentage in the two lengths: the box and its mask read the same ones. */
+   rushed"; the twenty-third chair's order of 06:44 UTC: Terms and the other reading pages faded over 45 to 82 px, too
+   short). At the desk a reading sheet's two sides are drawn over bands 240 px wider than its outline's own, outward: the
+   sheet's inner side (where its band ends and the solid paper begins) stays where it stood, so no word stands nearer the
+   fade than before and no box moves; each page's four strips, shifted by its own number, are drawn on the wider bands, so
+   each page keeps its own edge, now faded over some 150 to 270 px. The head and the foot are as they were. */
 @media (min-width: 601px) {
-  .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
-  .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
-    --paper-dl: calc(var(--wash-dl) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dl) - 24px, 160px));
-    --paper-dr: calc(var(--wash-dr) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dr) - 24px, 160px));
+  .page-wash[data-paper][data-sheet="reading"] main#main-content .sg:not(.sg .sg)::before {
+    --paper-dl: calc(var(--wash-dl) + 240px);
+    --paper-dr: calc(var(--wash-dr) + 240px);
     left: calc(50% - var(--core-half) - var(--paper-dl));
     width: calc(2 * var(--core-half) + var(--paper-dl) + var(--paper-dr));
     mask-size: 100% 100%, var(--paper-dl) var(--paper-strip-len), var(--paper-dr) var(--paper-strip-len),
@@ -319,7 +318,7 @@
 @media (min-width: 601px) {
   .page-wash[data-paper][data-wash="create"][data-sheet="working"] main#main-content .sg:not(.sg .sg)::before {
     top: calc(var(--wash-band) - 40px);
-    mask-size: 100% 100%, var(--paper-dl) var(--paper-strip-len), var(--paper-dr) var(--paper-strip-len),
+    mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
       var(--paper-strip-len) calc(var(--wash-dt) + 40px), var(--paper-strip-len) var(--wash-db);
   }
 }
@@ -340,7 +339,8 @@
     var(--sem-page-bg);
 }
 /* AT THE DESK, THE MARGINS (P3b): one strip of stronger clouds down each side of the paper, from its edge to short of the
-   words' column (its band and 40 px: the words stand some 50 px inside the band), each tile easing to nothing along a wandering line before its inner side. At a phone the words
+   words' column (its band and 40 px: the words stand some 50 px inside the band on a wide sheet, 60 on a reading sheet's
+   long one, P5), each tile easing to nothing along a wandering line before its inner side. At a phone the words
    fill the paper side to side, so it keeps the faint layer alone. */
 @media (min-width: 601px) {
   .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
@@ -479,39 +479,6 @@
     background-color: var(--box-foot-tone);
     border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
   }
-  /* ITS SIDE TOWARD THE SHEET, WHERE THE SHEET HAS ENDED (2026-12-25): a sheet ends with its last line and the bookmark stays to the page's
-     end, so there the box hangs past the sheet's foot, and the side that lies on the sheet everywhere else stood bare and straight on the
-     picture. It is torn as its free sides are, outward, in the same tone, so over the sheet nothing of it shows. It opens under the box's
-     head, where the settlement's dark bar may stand beside it. */
-  .page-wash[data-paper] .lk-dr::after {
-    --box-foot-tone: color-mix(in srgb, var(--sem-page-bg) 99%, var(--oc-ink-body));
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    top: 2rem;
-    bottom: 0;
-    left: 100%;
-    width: var(--wash-box-dr);
-    background-color: var(--box-foot-tone);
-    border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
-    mask-image: linear-gradient(to bottom, transparent, var(--sem-page-bg) 3rem), linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-b);
-    mask-clip: no-clip;
-    mask-size: 100% calc(100% + var(--wash-box-db)), 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), var(--box-len) var(--wash-box-db);
-    mask-position: 0 0, 0 0, right 0 top calc(1024px - var(--paper-or)),
-      left calc(1024px - var(--paper-ob) - var(--wash-box-dl) - var(--lk-bm-w, var(--lk-bm-box))) bottom calc(0px - var(--wash-box-db));
-    mask-repeat: no-repeat, no-repeat, repeat-y, repeat-x;
-    mask-composite: intersect, subtract, add;
-  }
-  .page-wash[data-paper] .lk-dr-frame--right .lk-dr::after {
-    left: auto;
-    right: 100%;
-    width: var(--wash-box-dl);
-    mask-image: linear-gradient(to bottom, transparent, var(--sem-page-bg) 3rem), linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-b);
-    mask-size: 100% calc(100% + var(--wash-box-db)), 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), var(--box-len) var(--wash-box-db);
-    mask-position: 0 0, 0 0, left 0 top calc(1024px - var(--paper-ol)),
-      left calc(1024px - var(--paper-ob) + var(--wash-box-dl)) bottom calc(0px - var(--wash-box-db));
-  }
 }
 /* ── PAPER 7, (3c): THE "JUMP TO" ROW ON THE PAGE'S OWN PAPER ───────────────────────────────────────────────────────────
    (the twenty-third chair's order of 17:54 UTC on 2026-12-19, from its look at a phone's width: the row sat on a flat band of
@@ -579,11 +546,6 @@
 @media (max-width: 600px) {
   .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { border-bottom-color: var(--_hairline); --jump-db: 0px; }
 }
-/* THE ROW STANDS ON THE SEARCH'S LINE AT REST (the owner's words of 2026-12-25; organic/sectionList.css): there it is one word on the page's
-   own paper, so its layer, its backing and its line are drawn only while it is docked. */
-.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump[data-lifted]:not([data-docked]) { border-bottom-color: transparent; }
-.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump[data-lifted]:not([data-docked])::before,
-.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump[data-lifted]:not([data-docked])::after { content: none; }
 /* ── PAPER 9, (8): THE STRIP ABOVE THE DOCKED ROW ───────────────────────────────────────────────────────────────────────
    (the twenty-fourth chair's word of 04:02 UTC on 2026-12-20; item (R3) of the list to fix afterwards). Docked under the site's header,
    the column's words showed in the last 4 to 8 px above the row's top, where the header's thinned lower edge and the row's top tear
@@ -605,7 +567,7 @@
 }
 @media print {
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
-  .page-wash .lk-dr::before, .page-wash .lk-dr::after { content: none; }
+  .page-wash .lk-dr::before { content: none; }
 }
 
 /* ── POP-UPS 6, unit (7) ────────────────────────────────────────────────────────────────────────────────────────────
@@ -665,49 +627,26 @@
 }
 @media print { .page-wash .wash-clear { display: none; } }
 
-/* ── EVERY PAPER ENDS WITH ITS TEXT (the owner's orders of 2026-12-25: "the bottom of the paper should only be as low as the text and
-   adjust for that", of a settlement's page, and then "make sure to correct this for every page on the site") ──────────────────
-   On every page, long or short, the paper's torn foot begins inside the sheet's own foot room (`--foot-lap` of it): it opens some 6 to
-   12 px under the last line and has gone about a hundred pixels lower. Under it stands the painting, a strip of it on a page taller
-   than the window (`--wash-fband`, the footer's own torn head over its lower part), then the footer. No page's paper runs on under the
-   footer any more. The last thing on a sheet brings no margin of its own (siteGrammar.css, 1), so the rule holds for each page.
-   A phone's ground is the paper's own tone: there the text ends, and 40 px lower the footer begins (4 and 6 above). */
-/* ON A SETTLEMENT'S PAGE LIKEWISE: whatever stands last on a tab, as deep as it lies, keeps none of the room it holds against what would
-   follow it (a block's, a fold's, an entry's, the sharing form's), so every tab's paper ends the same length under its last line. */
-.page-wash[data-sheet="dossier"] .lk-page > :last-child,
-.page-wash[data-sheet="dossier"] .lk-page > :last-child > :last-child:not(button, li, dd, td),
-.page-wash[data-sheet="dossier"] .lk-page > :last-child > :last-child > :last-child:not(button, li, dd, td) { margin-bottom: 0; }
-.page-wash[data-sheet="dossier"] :is(.lk-page, .lk-page > :last-child, .lk-page > :last-child > :last-child, .lk-page > :last-child > :last-child > :last-child,
-  .lk-page > :last-child > :last-child > :last-child > :last-child, .lk-page > :last-child > :last-child > :last-child > :last-child > :last-child) > :is(.lk-block, .lk-secfold, .lk-entry, .lk-outlook-verdict, .lk-fold__body, .ms-form):last-child { padding-bottom: 0; }
+/* ── A PAGE'S END (the same order: the bottom shows the picture no more) ───────────────────────────────────────────────────
+   At the desk a page taller than the window ended with a strip of the painting between its paper and the footer. Now the paper runs
+   on under the footer, whose own head dissolves over it (THE FOOTER'S STRIP, above); at the sides the veiled picture stands as along
+   the whole page. A page that does not fill the window keeps its paper ending under its last line (CURES LOOK B 3's (65)). WHICH OF
+   THE TWO, WITHOUT A SCRIPT: the box the paper is laid in is compared with main's own floor (index.css `.app-route-main`), and the
+   clamp turns the least excess into the whole reach. The reach is short of the footer's height, so it adds no scroll. No box moves. */
 @media (min-width: 601px) {
-  .page-wash:not([data-sheet="dossier"]) main#main-content { --foot-lap: 52px; }
-  .page-wash[data-sheet="dossier"][data-paper] main#main-content { --foot-lap: 26px; }
-  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after { bottom: calc(var(--foot-lap) - var(--wash-db)); }
-  /* EQUAL ROOM OVER AND UNDER A SETTLEMENT'S SHEET (the owner, 2026-12-25: "the gap between the default positioning of the dossier and the
-     bottom of the arrow. The paper of the page should extend so that it has an equal gap between its bottom and the bottom ribbon"). The
-     picture shows as tall under the sheet's foot as over its dark bar, below the header's arrow. A page shorter than the window is held
-     long enough for that, in any window; a longer one ends with its last line, and the ribbon follows at the same room.
-     --sheet-room is the room from the card's foot to the footer's box: the page's headroom, and 30 px for the three torn edges, by where
-     each is half gone (the paper's foot 38 px under the card, the footer's head 13 px over its box, the bar's 21 px over its own).
-     Main's own foot room (16 px, App.jsx) is part of it, and main is as tall as the window leaves it between the header and the footer's
-     part in view, so the footer lies where it is held and the room is the same at rest and at the page's end. */
-  .page-wash[data-sheet="dossier"][data-paper] main#main-content {
-    --sheet-room: calc(var(--sf-page-room, 0px) + 30px);
-    --window-left: calc(100vh - var(--sf-header-h, 0px) - var(--sf-footer-inset, 0px));
-    --sheet-host-room: 0px; /* the players' link sets no room of its own over and under the sheet (PartyLinkView.jsx) */
-    min-height: var(--window-left);
+  .page-wash:not([data-sheet="dossier"]) main#main-content {
+    --page-floor: calc(100svh - var(--sf-header-h, 0px) + 1px);
+    --page-end: calc(var(--wash-fband) - clamp(0px, (100% - var(--page-floor)) * 1000, var(--wash-fband) + 96px));
   }
-  @supports (height: 100svh) {
-    .page-wash[data-sheet="dossier"][data-paper] main#main-content { --window-left: calc(100svh - var(--sf-header-h, 0px) - var(--sf-footer-inset, 0px)); }
+  .page-wash:not([data-sheet="dossier"]) main#main-content::before,
+  .page-wash:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before { bottom: var(--page-end); }
+  /* A SETTLEMENT'S PAGE: its paper stands in the card's place, 60 to 108 px of its own foot band's end above main's foot on the four
+     faces, so it reaches 120 px further; and its foot's tear (129 px, longer than the footer) goes past the paper's end with it. */
+  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+    --card-floor: calc(100svh - var(--sf-header-h, 0px) - var(--sf-page-room, 0px) - var(--wash-db) - 84px);
+    bottom: calc(0px - var(--wash-db) - clamp(0px, (100% - var(--card-floor)) * 1000, 120px));
+    mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+      left calc(0px - var(--paper-ot)) top 0,
+      left calc(0px - var(--paper-ob)) top calc(100% + clamp(0px, (100% - var(--card-floor) - 72px) * 1000, var(--wash-db)));
   }
-  .page-wash[data-sheet="dossier"][data-paper] main#main-content::after { height: calc(var(--sheet-room) - 16px); }
-  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground { min-height: calc(var(--window-left) - var(--sf-page-room, 0px) - var(--sheet-room)); }
-  /* while a notice stands at the head of a page (above) the paper is main's: it is held to the rows of what stands on the page, by
-     main's own grid, not to main's floor, so it ends with the text there too */
-  .page-wash:not([data-sheet="dossier"]) main#main-content:has([data-notices-home] > .sf-notices:not(:empty)) {
-    display: grid;
-    grid-template: repeat(8, auto) / minmax(0, 1fr);
-    align-content: start;
-  }
-  .page-wash:not([data-sheet="dossier"]) main#main-content:has([data-notices-home] > .sf-notices:not(:empty))::before { grid-area: 1 / 1 / -1 / -1; }
 }

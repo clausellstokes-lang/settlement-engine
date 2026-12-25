@@ -102,7 +102,7 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // lowest of its family whose pair has a warm mentorship first and a respect's tie second
   // RE-KEYED BY IDENTITY 2026-12-23 (d4c98b156a: the cultures): the same seed is still the lowest of its family with that pair, under new names (was Jayadatta and
   // Vasantalekhādevī of Panchcheri), a lifelong mentorship first and a respect's tie second
-  ['C18833', 'bar0-hamlet-calm-rand-11', 'Dogo lost a fortune and has not spoken to Hafsatu daughter of Danladi since.', "Hafsatu daughter of Danladi would sooner have Dogo's word than a written contract."],
+  ['C18833', 'bar0-hamlet-calm-rand-11', 'Dogo lost a fortune and has not spoken to Hafsatu daughter of Danladi since.', "Hafsatu daughter of Danladi trusts Dogo's word over any written contract."],
   // a successor drawn only where the place can pass (TI1): the index resolves to another of the pool's own lines
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's PD1): the pair keeps its drawn index 7 (as before the round) and prints the successor line's TWIN
   // (`mentor_legacy.desc#7`, where the two share no place); at f19c3b28b the gate had re-drawn it to desc#4's twin ("…spent seven years…")
@@ -116,7 +116,7 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was bar0-town-occupied-rand-13, Asiza Müllerin and Wilmar Riedgrunder;
   // the lowest of its family that prints the twin
   // RE-AIMED 2026-12-24 (RANKS: nobody's age is said, and the final places re-deal who is tied to whom): was bar0-town-occupied-rand-2, Horaia and Isidotos; the lowest of its family that prints the twin
-  ['C41801', 'bar0-town-occupied-rand-0', 'Qin Enlai named Qin Pengnian as successor in front of witnesses', 'Qin Enlai once told a full room that Qin Pengnian was the best pupil they had taught.'],
+  ['C41801', 'bar0-town-occupied-rand-0', 'Qin Enlai named Qin Pengnian as successor in front of witnesses.', 'Qin Enlai once told a full room that Qin Pengnian was the best pupil they had taught.'],
   ['C4412', 'bar0-city-under_siege+famine-rand-22', 'Bought the vineyard by lending its old owner money', 'Came by the business by lending its old owner money'],
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): the same town and the same magistrate
   // (npc_courthouse); the name-keyed draw moved the line off his tie with the mine captain, and his tie with the stable master now
@@ -125,8 +125,7 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births), RE-PICKED BY THE PREMISE: the lowest of its family that draws the line (was -22, Ishaq ibn Nabil on Waheed al-Jabali)
   // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-calm-rand-25, Anangamanjaridevi on Nagabhata's credit
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-town-calm-rand-21, Ernst Sauter on Jutta Schnitzerin's credit; the lowest of its family that draws the line
-  // RE-KEYED BY IDENTITY 2026-12-25: the same town, line and lender; its debtor in office is Chimalxochitl now (was Tlohui; red before the wording pass)
-  ['C37293', 'bar0-town-calm-rand-3', "Chimalxochitl governs on Poton's credit.", "Chimalxochitl holds office on Poton's credit."],
+  ['C37293', 'bar0-town-calm-rand-3', "Tlohui governs on Poton's credit.", "Tlohui holds office on Poton's credit."],
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-metropolis-calm-rand-21; the lowest of its family that draws the line
   ['C23720', 'bar0-metropolis-calm-rand-8', 'a good ear on the waterfront.', 'a good ear at the berths.'],
 ]);
@@ -145,7 +144,7 @@ const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // its rule belongs to the seat law before the grid's: no r2r-hamlet of 400 born today prints a true successor's line
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-hamlet-97, Ivana daughter of Uglješa and Dragomir; the lowest r2r-hamlet under that law that prints it, the namer first
   // and the named third of the Headman's Authority
-  ['r2r-hamlet-52', 'Randvér Hávarsson named Gudleif Rögnvaldsdóttir as successor in front of witnesses but has not handed over yet.', 2],
+  ['r2r-hamlet-52', 'Randvér Hávarsson named Gudleif Rögnvaldsdóttir as successor in front of witnesses.', 2],
   // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
   // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
   // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the
@@ -158,7 +157,7 @@ const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // that prints it, the namer first and the named third of the Elders
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-335, Tümelün of the Tudaqlin and Höelün Girte; the lowest r2r-village that prints it, the namer first of the Artisans
   // RE-AIMED 2026-12-24 (RANKS: nobody's age is said, and the final places re-deal who is tied to whom): was r2r-village-46, Ehta and Estifanos; the lowest of its family that prints the line
-  ['r2r-village-15', 'Eyfríd Freyvidardóttir named Gunnvald Gardarsson as successor in front of witnesses but has not handed over yet.'],
+  ['r2r-village-15', 'Eyfríd Freyvidardóttir named Gunnvald Gardarsson as successor in front of witnesses.'],
 ]);
 
 /** @type {Record<string, any>} */

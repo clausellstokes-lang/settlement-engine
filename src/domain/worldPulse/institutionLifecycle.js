@@ -184,7 +184,6 @@ export function deriveLifecycleChains(/** @type {any} */ settlement) {
     [],
     nativeLifecycleDepletedResources(settlement),
     Number.isFinite(settlement?.config?.priorityMagic) ? settlement.config.priorityMagic : 50,
-    [], settlement?._seed ?? null, // what passes through is the settlement's own draw, the forge's
   );
 }
 

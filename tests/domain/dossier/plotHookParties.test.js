@@ -23,7 +23,7 @@ const base = (over = {}) => ({
   powerStructure: POWERS,
   npcs: [
     { id: 'npc_mill', name: 'Ada', category: 'other', memberships: [{ power: 'Merchant Guilds', rank: 1 }], plotHooks: ['A stranger passed through, asked specific questions, and left before they could follow up.'] },
-    { id: 'npc_watch', name: 'Bo', category: 'military', memberships: [{ power: 'Military/Guard', rank: 1 }], plotHooks: ['A recruit they turned away is now paid by another company to spy on them.'] },
+    { id: 'npc_watch', name: 'Bo', category: 'military', memberships: [{ power: 'Military/Guard', rank: 1 }], plotHooks: ['A recruit they turned away has since joined a different outfit.'] },
   ],
   ...over,
 });

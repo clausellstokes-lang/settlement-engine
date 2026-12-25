@@ -54,7 +54,7 @@ const pairKey = (pair) => [...pair].map(String).sort().join('\u0000');
 /** the pairs the conflicts of either record name @param {...any[]} lists */
 const pairsNamed = (...lists) => new Set(lists.flat().filter((c) => Array.isArray(c?.parties) && c.parties.length === 2).map((c) => pairKey(c.parties)));
 /** the echo the twin writes (factionDynamics.js :: withConflictRelations, its three forms) */
-const ECHO = /now at odds over|fight over who keeps the profit of the trade, and they are at odds over .+\./;
+const ECHO = /now at odds over|are at odds over .+, and fight over who keeps the profit of the trade\./;
 /** the power structure with the two fields the twin writes left out of every row whose pair a conflict names
  * @param {any} ps @param {Set<string>} named */
 const withoutEchoes = (ps, named) => ({ ...ps, factionRelationships: (ps?.factionRelationships || []).map((/** @type {any} */ row) => {

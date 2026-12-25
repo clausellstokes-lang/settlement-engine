@@ -26,7 +26,6 @@ import { BORDER, INK } from '../../src/components/theme.js';
 import { t } from '../../src/copy/index.js';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
-import { customPropertiesOf, everySheetUnderSrc, resolveLength } from '../helpers/sheetReader.js';
 
 // A width-driven matchMedia, as tests/components/lookSiteLibraryList.test.jsx sets it.
 const ORIGINAL_INNER_WIDTH = window.innerWidth;
@@ -97,9 +96,7 @@ describe('a saved settlement\'s row: "Open" is the kit\'s word, the first the he
     expect(open.style.textDecorationColor, 'in the hairline').toBe(asDrawn(BORDER));
     expect(open.style.fontSize, 'the name takes its heading\'s size').toBe('inherit');
     expect(open.closest('h3').style.fontSize, 'which is the sheet\'s').toBe('');
-    // the sheet's sizes follow the window since the site has one wide paper, so the rule is resolved at the desk's width
-    const heading = resolveLength(/font-size:\s*([^;]+);/.exec(said('siteGrammar.css', '.sg h3'))[1], 1024, customPropertiesOf(everySheetUnderSrc()));
-    expect(heading, 'a size is read').toBeGreaterThan(0);
+    const heading = px(/font-size:\s*(\d+px)/.exec(said('siteGrammar.css', '.sg h3'))[1]);
     for (const press of ['Visit Greenhollow', 'Delete Greenhollow']) {
       expect(heading, `the first the heavier: ${press}`).toBeGreaterThan(px(screen.getByRole('button', { name: press }).style.fontSize));
     }

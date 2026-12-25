@@ -412,11 +412,11 @@ const LEGITIMACY_SEEDS = Object.freeze({
 });
 
 const STABILITY_BY_CAUSE = Object.freeze({
-  coup:        'Unsettled: power was taken by force, and new oaths are being sworn',
+  coup:        'Unsettled: power changed hands by force; loyalties are being re-sworn',
   conquest:    'Subjugated: an outside power imposed the new order',
-  election:    'Stable: newly elected, and still learning the work',
-  succession:  'Transitional: the heir has taken over, and the household is still being rearranged',
-  appointment: 'Transitional: the appointed government is settling in',
+  election:    'Stable: a fresh mandate, still finding its footing',
+  succession:  'Transitional: the succession held, the household is reordering',
+  appointment: 'Transitional: an appointed authority is establishing itself',
 });
 
 const MAX_PREVIOUS_GOVERNMENTS = 6;
@@ -533,7 +533,7 @@ function passSeat(settlement, governing, newPowerName, { cause, tick, losers, op
     if (!loser || loser === winner || [...ties, ...grudges].some(rel => Array.isArray(rel?.pair) && rel.pair.includes(winner) && rel.pair.includes(loser))) continue;
     grudges.push({
       pair: [winner, loser], type: 'competitive', direction: 'escalating',
-      narrative: `${loser} moved for the seat and lost. There is bad blood between them and the new government.`,
+      narrative: `${loser} moved for the seat and lost. The new order has not forgotten, and neither have they.`,
     });
   }
 
@@ -814,7 +814,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
       pair: [toGovernment, loser],
       type: 'competitive',
       direction: 'escalating',
-      narrative: `${loser} moved for the seat and lost. There is bad blood between them and the new government.`,
+      narrative: `${loser} moved for the seat and lost. The new order has not forgotten, and neither have they.`,
     });
   }
 
@@ -924,7 +924,7 @@ export const RULING_POWER_SIBLINGS = Object.freeze({
   'Clergy rule; their faith gives them the right to, and the temple\'s calendar sets the year.': Object.freeze([
     Object.freeze({ text: 'Clergy rule; their faith gives them the right to, and the temple\'s calendar sets the year.', needs: Object.freeze(['temple']) }),
   ]),
-  'Stable: newly elected, and still learning the work': Object.freeze([
-    Object.freeze({ text: 'Stable: newly elected, and still learning the work', crisis: Object.freeze(['calm']) }),
+  'Stable: a fresh mandate, still finding its footing': Object.freeze([
+    Object.freeze({ text: 'Stable: a fresh mandate, still finding its footing', crisis: Object.freeze(['calm']) }),
   ]),
 });

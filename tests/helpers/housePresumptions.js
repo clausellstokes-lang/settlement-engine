@@ -15,7 +15,7 @@
  *            occupation (the crisis home's `occupied`, or an occupier ruling) (C39560);
  *   market   a foodways line's market and its vendors (`foodways.js :: MARKET_WORDS`, its sellers) presume the market
  *            trading: false under a siege, which stops what comes in to sell (C19810);
- *   store    "dried to last the winter", "and in winter on", "for the lean months" (and their older words) presume food in
+ *   store    "stretch the harvest through winter", "fills the winter", "carries it through the lean months" presume food in
  *            store: false where the food record's band is famine or deficit (C47050, C48079; the measure's rule 3);
  *   source   the composer's one-source frame ("Its own food is …") presumes its source is the town's own food: false where a
  *            live house of the roster is a subsistence holding (`foodLand.js :: hasSubsistence`'s four names, by native
@@ -39,8 +39,8 @@ const FEMALE = /\b(?:she|her|hers|herself)\b/i;
 const TIMBER = /\btimber to hand\b|\bsited near timber\b/i;
 const ANSWERS = /\banswers to no one\b|\banswering to no higher lord\b|\bno higher lord\b|\bno overlord above it\b/i;
 const SELLERS = /\b(?:vendors?|stalls?|hawkers?)\b/i;
-const STORE = /\bstretch the harvest through winter\b|\bdried to last the winter\b|\bfills the winter\b|, and in winter on \b|\bcarries it through the lean months\b|\bfor the lean months\b/i;
-const ONE_FRAME = /^(?:Its own food is|What it puts on the table itself is|It puts) /;
+const STORE = /\bstretch the harvest through winter\b|\bfills the winter\b|\bcarries it through the lean months\b/i;
+const ONE_FRAME = /^(?:Its own food is|What it puts on the table itself is) /;
 /** A subsistence holding of the roster (`foodLand.js :: hasSubsistence`'s names), read by its native name. */
 const TILLS = /subsistence|common field|household farm|farming community/;
 

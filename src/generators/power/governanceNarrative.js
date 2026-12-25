@@ -422,13 +422,13 @@ const deriveBaselineConflict = ({
 
   if (stressFlags.stateCrime) {
     return hasMilitaryInstitution
-      ? 'Several households disappeared after their taxes were checked. The garrison commander has said nothing about it.'
+      ? 'Several households disappeared following a tax audit. The garrison commander has not been available for comment.'
       : 'Several households stopped paying what they owe. The person collecting those payments has not been seen since.';
   }
   if (stressFlags.crimeIsGovt) {
     return hasUrbanCommerceInstitution || hasCivicInstitution
-      ? 'The guild and the district council both claim authority over the new market. Some of the disputes have been settled by violence, and people expect more of it.'
-      : 'Two of the stronger families have been settling their disputes between themselves, without the elders. It worries everyone else.';
+      ? 'The guild and the district council both claim authority over the new market. Violence has settled some of the disputes; more is expected.'
+      : 'Two of the stronger families have been resolving disputes between themselves rather than involving the elders. The rest of the community is watching nervously.';
   }
   if (stressFlags.crusaderSynthesis && theocraticSeat) { // TAIL-POWERS-3 batch 2: no commander-prelate where no church rules
     return hasMilitaryInstitution
@@ -451,33 +451,33 @@ const deriveBaselineConflict = ({
   }
   if (stressFlags.merchantCriminalBlur) {
     return hasUrbanCommerceInstitution
-      ? "Two guild masters are having each other's warehouses robbed. They deny it in public, but they are losing patience with each other."
+      ? "Two guild masters are having each other's warehouses robbed. Both deny it publicly. Both are losing patience."
       : "Two households have been undercutting each other on market day for months. Last week someone's cart was damaged. No one saw anything.";
   }
-  if (neighbourRelationship) return `Everyone here knows that relations with ${neighbourRelationship.neighborName} have soured.`;
+  if (neighbourRelationship) return `Relations with ${neighbourRelationship.neighborName} have soured, and everyone here knows it.`;
   if (institutionFlags.criminalEffective > 65) {
     // POWERS-13: the merchants and the guard it names stand (a market; a force), else the communal stores
     return hasMilitaryInstitution && hasLiveMarket
       ? 'Several merchants have been found murdered this season, and people say the guard is doing nothing about it.'
-      : 'Someone has been stealing from the communal stores. People have their suspicions and keep them to themselves.';
+      : 'Someone has been stealing from the communal stores. Everyone suspects someone. No one is saying anything.';
   }
   if (hasRoyalAuthority && hasNoblePower && priorities.military > 55) {
     if (priorities.economy < 40) {
-      return 'The crown has called in military levies from the noble houses. Two houses have complied, but one has not and gives no reason.';
+      return 'The crown has called in military levies from the noble houses. Two houses have complied. One has not, and has not explained why.';
     }
     if (priorities.military > 70) {
-      return 'A noble house has begun recruiting its own soldiers, more than it owes the crown as a levy. The crown has noticed but has not yet decided what to say.';
+      return 'A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and has not yet decided what to say about it.';
     }
-    return "The crown's last order took six weeks to get through the noble houses that were meant to pass it on. The crown and the nobles bargain over everything now, and it gets harder each time.";
+    return "The crown's last order took six weeks to get through the noble houses that were meant to pass it on. The crown and the nobles bargain over everything now, and each bargain comes harder.";
   }
   if (hasNoblePower && institutionFlags.economyOutput > 55 && hasLiveMarket) { // POWERS-13: both lines name the merchants and their market
     return priorities.economy > 65
-      ? 'The merchants are buying up noble land. Three estates have changed hands in the last decade, and the families that lost them still resent it.'
-      : "A noble family is contesting a merchant's right to trade in what has always been the family's market. The council has to hear the case and would rather not.";
+      ? 'The merchant class is outbuying noble landholdings. Three estates have changed hands in the last decade. The families that lost them have not forgotten.'
+      : "A noble family is contesting a merchant's right to operate in their traditional market territory. The council is hearing the case and wishes it were not.";
   }
   if (institutionFlags.militaryEffective > 68 && !seatIsMilitary) { // TAIL-POWERS-3 batch 2: the commanders' own seat loses no ground to them
     if (hasMilitaryInstitution && hasCourt) { // POWERS-13: the civilian courts it names stand
-      return 'The military commanders want more power over the civilian courts, and the council is losing ground.';
+      return 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.';
     }
     if (hasCivicInstitution && !hasMilitaryInstitution) {
       return 'The village militia captain is pushing for authority over disputes that the reeve used to handle.';
@@ -489,7 +489,7 @@ const deriveBaselineConflict = ({
       return 'The church is demanding veto power over council appointments. The council has not yet refused publicly.';
     }
     if (hasReligiousInstitution) {
-      return 'The church wants to decide what may be done on market day. The village reeve disagrees.';
+      return 'The church wants approval rights over market day activities. The village reeve disagrees.';
     }
     return 'The priest has been insisting on a say in who can marry whom and what gets planted when. Several families are unhappy.';
   }
@@ -509,10 +509,10 @@ const deriveBaselineConflict = ({
     if (hasCivicInstitution) {
       return 'Monster attacks on the outlying farms have not stopped. The village is debating whether to build proper defences or petition the nearest lord for help.';
     }
-    return 'Farms nearby have been abandoned after attacks. The community cannot agree whether to sit it out, build defences or leave.';
+    return 'Farms nearby have been abandoned after attacks. The community cannot agree on whether to shelter in place, build defences, or leave.';
   }
   if ((hasCivicInstitution || hasUrbanCommerceInstitution) && hasLiveMarket) { // POWERS-13 (#291): the market it levies, and its merchants, stand
-    return 'The council has been debating market levies for three months. The merchants have stopped attending the sessions. Each side behaves as if it had already won.';
+    return 'The council has been debating market levies for three months. The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
   }
   if (hasMarketInstitution) {
     return 'A dispute over field rotation and grazing rights has divided the village for most of this season.';
@@ -546,10 +546,10 @@ const buildBetrayalNarrative = ({
   governingFactionName, seat = null,
 }) => {
   if (hasRoyalAuthority && hasNoblePower) {
-    return 'A noble house passed intelligence to a rival power, and denies it. The crown knows, but cannot afford to act yet because it needs their levies.';
+    return 'A noble house passed intelligence to a rival power. The crown knows. The house denies it. The crown cannot yet afford to act. It needs their levies.';
   }
   if (!hasCivicInstitution) {
-    return 'Someone told an outsider what should have stayed inside the settlement. No one has admitted it, and people suspect one another.';
+    return 'Someone talked. Information that should have stayed inside the settlement reached an outside party. No one has admitted it. Everyone suspects someone.';
   }
 
   // The null rendering is legacy output, not an attractive fallback. Preserve
@@ -560,8 +560,8 @@ const buildBetrayalNarrative = ({
     ? governingFactionName.toLowerCase()
     : (powerNameWithArticle(governingFactionName) || governingFactionName); // NAMES-1 (CN1): "inside the Ducal Governorship" (no name: the legacy rendering, as before)
   return (
-    'The investigation into the betrayal has been blocked twice, ' +
-    `both times from ${location}${authority}. No one will say who.`
+    'The investigation into the betrayal has been obstructed twice. ' +
+    `The obstruction came from ${location}${authority}. No one will say who.`
   );
 };
 
@@ -572,7 +572,7 @@ const buildSlaveRevoltNarrative = (institutionNames) => {
   return (
     `The revolt began ${revoltOrigin} and has not been put down. ` +
     'Those in charge were slow to act, because nobody wanted to admit how organized the rebels were. ' +
-    "Everyone can see which buildings the rebels hold, and parts of the settlement are contested." // TAIL-POWERS-4 (21621): a thorp has no streets
+    "The rebels' buildings are marked, and parts of the settlement are contested." // TAIL-POWERS-4 (21621): a thorp has no streets
   );
 };
 
@@ -599,7 +599,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
       'The settlement is under siege. Its stores and every able pair of hands now go to the defence, and nothing else is discussed.',
     famine:
       hasMilitaryInstitution || hasCivicInstitution || hasMarketInstitution
-        ? 'Food is short, and every quarrel in the settlement has grown sharper for it. People with food put by do not mention it, and the others are watching them.'
+        ? 'Food is short, and every quarrel in the settlement has grown sharper for it. Those with stocks are not advertising the fact. Those without are watching those with.'
         : `${['fish', 'livestock', 'game'].includes(String(failedFoodSource)) ? `The ${Object(FAILED_SOURCE_WORDS)[String(failedFoodSource)]} failed badly this year.` : 'The last harvest failed badly.'} What remains is being rationed by whoever holds the stores. Neighbours who shared meals last winter are watching each other carefully.`, // BAR3-POWERS (C36418): the failed source's own word where it is not the harvest
     occupied:
       `An occupying officer arrested a local elder for "seditious speech". ${/* NAMES-1 (CN1): The Elder Council, with its article; no name gives the legacy rendering. NAMES-2: nothing after the closing backtick moves (the presumption walkers bank the text from there) */ powerNameWithArticle(governingFactionName, true) || governingFactionName}` +
@@ -610,11 +610,11 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
       hasMilitaryInstitution ||
       hasUrbanCommerceInstitution
         ? 'Two powers have stopped coming to council meetings. Each makes its own decisions now, and the others overturn them within days.'
-        : 'The community is split. Two households are not speaking to each other or to anyone who sides with the other. Nothing that needs everyone\'s agreement gets done any more.',
+        : 'The community is split. Two households are not speaking to each other or to anyone who sides with the other. Everything requiring collective decision has stopped.',
     indebted:
       hasRoyalAuthority && hasNoblePower
         ? "The crown owes the noble houses more than it can repay. Three of its decisions this year were reversed after private meetings with the lords it owes, and nobody admits the connection."
-        : "The creditor's agent has blocked the money for repairs. They call it prudence, but in private they point to a clause in the loan.",
+        : "The creditor's agent has blocked the money for repairs. In public they talk of prudence; in private they point to a clause in the loan.",
     recently_betrayed: buildBetrayalNarrative({
       hasRoyalAuthority,
       hasNoblePower,
@@ -626,13 +626,13 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
       'The sick have been shut away under quarantine. Many ignore it, and two people who tried to enforce it were beaten.',
     succession_void: hasRoyalAuthority
       ? hasNoblePower
-        ? 'Two noble houses are contesting the succession, each with legal arguments and soldiers. The settlement is watching which house the other noble families back, because that is what will decide it.'
-        : 'The throne is vacant, and those who must settle the succession cannot agree. Every power that gains from this is dragging it out without saying so.'
+        ? 'Two noble houses are contesting the succession. Both have legal arguments. Both have soldiers. The settlement is watching which house the other noble families back, because that is what will decide it.'
+        : 'The throne is vacant and the council of succession has deadlocked. Every power that benefits from the current stalemate is quietly prolonging it.'
       : hasCivicInstitution
-        ? 'Two candidates for the vacant position held public assemblies on the same day. Each said that the other assembly was illegal.'
-        : 'The elder who kept the peace is gone, and no one has come forward to take over. Small disputes that used to be settled quickly are left open.',
+        ? 'Two candidates for the vacant position each held separate public assemblies on the same day. Both claimed the other was illegal.'
+        : 'The elder who kept the peace is gone. No one has stepped forward to take that role. Small disputes that would have been settled quickly are now sitting open.',
     monster_pressure: hasMilitaryInstitution
-      ? 'A farmstead three miles out was destroyed last night. The farmer and his family are missing. ' +
+      ? 'A farmstead three miles out was destroyed last night. The farmer and his family are unaccounted for. ' +
         `${defenseGroupLabel} is not going out to look.`
       : 'A farmstead a short walk from here was destroyed last night. The family is gone. No one is going to look for them.',
     insurgency: buildInsurgencyNarrative(

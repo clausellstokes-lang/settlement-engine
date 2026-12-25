@@ -153,44 +153,44 @@ export const plainConflictNature = (nature) => CONFLICT_NATURE_PLAIN[nature] || 
 function buildConflictDesc(npcA, npcB, settA, settB, relType, nature, rng) {
   const templates = {
     trade_partner: [
-      `${npcA.name} (${officeAsHeld(npcA)}) and ${npcB.name} (${officeAsHeld(npcB)}) of ${settB.name} are on opposite sides of a ${nature}. Both claim the right to set the terms of trade between them.`,
-      `${npcA.name} and ${npcB.name} of ${settB.name} have put off renewing the trade agreement for two seasons because of a ${nature}.`,
+      `${npcA.name} (${officeAsHeld(npcA)}) and ${npcB.name} (${officeAsHeld(npcB)}) of ${settB.name} are locked in a ${nature}. Both claim the right to set the terms of trade between them.`,
+      `A ${nature} between ${npcA.name} and ${npcB.name} of ${settB.name} has stalled the trade agreement renewal for two seasons.`,
     ],
     allied: [
-      `${npcA.name} and ${npcB.name} of ${settB.name} cannot settle a ${nature}. The alliance still holds.`,
-      `A ${nature} has set ${npcA.name} against ${settB.name}'s ${npcB.name}, and could break the pact that binds the two places to defend each other.`,
+      `${npcA.name} and ${npcB.name} of ${settB.name} have reached an impasse over a ${nature}. The alliance holds, but with open tension.`,
+      `The ${nature} between ${npcA.name} and ${settB.name}'s ${npcB.name} could break the pact that binds the two places to defend each other.`,
     ],
     patron: [
-      `${npcB.name} of ${settB.name} wants ${npcA.name} to give way in a ${nature}, and points to the patronage between the two places.`,
-      `A ${nature} has brought ${npcA.name} into conflict with ${settB.name}'s ${npcB.name}, who speaks for the patron.`,
+      `${npcB.name} of ${settB.name} is pressing ${npcA.name} on a ${nature}, and holding them to the patronage between the two places.`,
+      `A ${nature} has put ${npcA.name} in direct conflict with ${settB.name}'s ${npcB.name}, who represents the patron's interests.`,
     ],
     client: [
-      `${npcA.name} and ${settB.name}'s ${npcB.name} are trying to settle a ${nature}, and the client settlement needs better terms.`,
-      `Because of a ${nature}, ${npcA.name} is thinking of breaking with ${npcB.name} and those they speak for in ${settB.name}.`,
+      `${npcA.name} is negotiating with ${settB.name}'s ${npcB.name} over a ${nature}, and the client settlement needs better terms.`,
+      `Tension over a ${nature} has led ${npcA.name} to consider breaking with ${npcB.name} and those they speak for in ${settB.name}.`,
     ],
     rival: [
-      `${npcA.name} and ${settB.name}'s ${npcB.name} are openly at odds because of a ${nature}, and neither will give way.`,
-      `A ${nature} has turned into personal hatred between ${npcA.name} and ${npcB.name} of ${settB.name}.`,
-      `${npcA.name} accuses ${settB.name}'s ${npcB.name} of being behind a ${nature}. The charge is probably true.`,
+      `${npcA.name} and ${settB.name}'s ${npcB.name} are engaged in open ${nature}, with neither willing to concede ground.`,
+      `The ${nature} between ${npcA.name} and ${npcB.name} of ${settB.name} has escalated from professional friction to personal enmity.`,
+      `${npcA.name} accuses ${settB.name}'s ${npcB.name} of deliberately undercutting a ${nature}. The charge is probably true.`,
     ],
     cold_war: [
-      `${npcA.name} thinks ${settB.name}'s ${npcB.name} is to blame for a ${nature}. There is no proof.`,
-      `${npcA.name} and ${npcB.name} of ${settB.name} are caught up in a ${nature}, and both work through go-betweens.`,
+      `${npcA.name} suspects ${settB.name}'s ${npcB.name} of orchestrating a ${nature}. There is no proof, but the suspicion is corrosive.`,
+      `A ${nature} involving ${npcA.name} and ${npcB.name} of ${settB.name} has both sides operating through intermediaries.`,
     ],
     hostile: [
-      `${npcA.name} and ${settB.name}'s ${npcB.name} are on opposite sides of a ${nature}, and sooner or later they will fight each other.`,
-      `There has been blood on both sides since a ${nature} set ${npcA.name} against ${npcB.name} of ${settB.name}.`,
+      `${npcA.name} and ${settB.name}'s ${npcB.name} are on opposite sides of an active ${nature}. Fighting between them is only a matter of time.`,
+      `The ${nature} between ${npcA.name} and ${npcB.name} of ${settB.name} has claimed blood on both sides.`,
     ],
     vassal: [
-      `${npcB.name} of ${settB.name} is pressing ${npcA.name} because of a ${nature}. They argue about the terms of the oath, but keep it.`,
-      `A ${nature} has come between ${npcA.name} and ${settB.name}'s ${npcB.name}, who speaks for the liege.`,
+      `${npcB.name} of ${settB.name} is pressing ${npcA.name} over a ${nature}. The oath holds, but its terms are contested.`,
+      `A ${nature} has strained relations between ${npcA.name} and ${settB.name}'s ${npcB.name}, who speaks for the liege's interests.`,
     ],
     criminal_network: [
-      `${npcA.name} and ${settB.name}'s ${npcB.name} have fallen out because of a ${nature}, and neither can take it to anyone in authority.`,
-      `A ${nature} has made ${npcA.name} and ${npcB.name} of ${settB.name} trust each other less. The network still runs.`,
+      `${npcA.name} and ${settB.name}'s ${npcB.name} are quietly at odds over a ${nature}, and neither can bring the matter to any authority.`,
+      `A ${nature} has soured the arrangement between ${npcA.name} and ${npcB.name} of ${settB.name}. The network still runs, but trust is thin.`,
     ],
     neutral: [
-      `${npcA.name} and ${settB.name}'s ${npcB.name} have an ordinary ${nature}, and it was never properly settled.`,
+      `${npcA.name} and ${settB.name}'s ${npcB.name} have a routine ${nature} that hasn't been resolved cleanly.`,
     ],
   };
   const pool = templates[relType] || templates.neutral;
@@ -209,12 +209,12 @@ function buildFactionDesc(facA, facB, settA, settB, relType, rng) {
   const of = (f) => `${the(f)}${powerPossessive(f.name).slice(powerSentenceName(f.name).length)}`;
   const templates = {
     rival: [
-      `${the(facA, true)} of ${settA.name} and ${the(facB)} of ${settB.name} are competing for the same trade.`,
-      `${the(facA, true)} set out to weaken ${of(facB)} influence in ${settB.name}, and revenge is expected.`,
+      `${the(facA, true)} of ${settA.name} and ${the(facB)} of ${settB.name} are competing for the same trade, and neither will back down.`,
+      `${the(facA, true)} has been systematically undercutting ${of(facB)} influence in ${settB.name}. Retaliation is expected.`,
     ],
     cold_war: [
-      `${the(facA, true)} and ${settB.name}'s ${own(facB)} are spying on each other, and both know it.`,
-      `${the(facA, true)} and ${the(facB)} of ${settB.name} have agents in each other's ranks.`,
+      `${the(facA, true)} and ${settB.name}'s ${own(facB)} are spying on each other, and each knows the other knows.`,
+      `${the(facA, true)} has agents inside ${the(facB)} of ${settB.name}, and it has agents of theirs inside it in turn.`,
     ],
     hostile: [
       `${the(facA, true)} and ${settB.name}'s ${own(facB)} are in open conflict. People have died on both sides.`,
@@ -223,16 +223,16 @@ function buildFactionDesc(facA, facB, settA, settB, relType, rng) {
       `${the(facA, true)} and ${settB.name}'s ${own(facB)} have a formal agreement to work together, though each keeps putting its own interests first.`,
     ],
     patron: [
-      `${the(facB, true)} of ${settB.name} can keep a close watch on ${the(facA)} through the patronage between the two places.`,
+      `${the(facB, true)} of ${settB.name} keeps a close watch on everything ${the(facA)} does, through the patronage between the two places.`,
     ],
     trade_partner: [
       `${the(facA, true)} and ${settB.name}'s ${own(facB)} share a market agreement, but competition still flares at the edges.`,
     ],
     vassal: [
-      `${the(facB, true)} of ${settB.name} can make feudal claims on ${the(facA)}. The claims are met in public and resisted in private.`,
+      `${the(facB, true)} of ${settB.name} presses feudal claims on ${the(facA)}, which complies in public and resists in private.`,
     ],
     criminal_network: [
-      `${the(facA, true)} and ${settB.name}'s ${own(facB)} share routes and fences. They make money by it, and do not trust each other.`,
+      `${the(facA, true)} and ${settB.name}'s ${own(facB)} share routes and fences. The partnership is profitable, and neither side trusts it.`,
     ],
     neutral: [
       `${the(facA, true)} and ${settB.name}'s ${own(facB)} maintain careful distance, neither allied nor opposed.`,

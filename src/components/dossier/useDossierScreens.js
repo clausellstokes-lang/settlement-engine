@@ -12,14 +12,15 @@ function askTheAddingPage(go) {
 /**
  * useDossierScreens: THE DOSSIER'S SCREENS FOR THE BROWSER'S BACK (the owner's order of 2026-12-23; hooks/useScreenSteps.js):
  * its tabs, and the page that adds to one, which stands in the tab's place (`tab|kind`).
- * @param {{ of: string, live: boolean, activeTab: string, adding: string|null, setTab: (tab: string) => void,
+ * @param {{ of: string, live: boolean, draft: boolean, activeTab: string, adding: string|null, setTab: (tab: string) => void,
  *   setAdding: (kind: string|null) => void, onHistory: (tab: string) => void }} page
  *   `onHistory`: told the tab that Back or Forward puts back. The answer's `open` opens an adding page over the tab.
  */
-export function useDossierScreens({ of, live, activeTab, adding, setTab, setAdding, onHistory }) {
+export function useDossierScreens({ of, live, draft, activeTab, adding, setTab, setAdding, onHistory }) {
   const screens = useScreenSteps('dossier', {
     of,
     live,
+    alone: draft,
     at: adding ? `${activeTab}|${adding}` : activeTab,
     holds: adding ? askTheAddingPage : null,
     show: (at, fromHistory) => {

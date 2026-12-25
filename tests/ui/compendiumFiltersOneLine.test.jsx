@@ -42,15 +42,13 @@ describe('the Compendium\'s rows of options keep every letter on the ink and wra
   });
   it('the Powers page has no row of options (sheet 11, row 1388): its links bring each part', () => {
     const { container } = render(<PowerTab_ search="" />);
-    expect(container.querySelectorAll('.sg-jump a').length).toBeGreaterThan(8); // anchored: the page and its links stand
+    expect(container.querySelectorAll('.sg-index a').length).toBeGreaterThan(8); // anchored: the page and its links stand
     expect(container.querySelector('.cx-filters')).toBeNull();
   });
-  // RE-AIMED (2026-12-25): on the wide paper the seven stand on one line from 768 px up (572 px of the 624 there); under it they wrap as before.
-  it('a row of seven options is held to 340 px under 768 px alone, so there it wraps four above three, no option alone on a line', () => {
+  it('a row of seven options is held to 340 px, so it wraps four above three, no option alone on a line', () => {
     const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    const rule = css.match(/@media \(max-width: 767px\) \{ \.sg \.cx-filters:has\(> :nth-child\(7\):last-child\) \{([^}]*)\} \}/);
+    const rule = css.match(/\.sg \.cx-filters:has\(> :nth-child\(7\):last-child\) \{([^}]*)\}/);
     expect(rule, 'the seven options\' rule').toBeTruthy();
     expect(rule[1].match(/(?:^|;)\s*max-width:\s*([^;]+);/)?.[1].trim()).toBe('340px');
-    expect(css.match(/:nth-child\(7\):last-child/g), 'and nowhere else').toHaveLength(1);
   });
 });

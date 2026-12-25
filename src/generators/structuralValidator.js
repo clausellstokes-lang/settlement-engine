@@ -283,18 +283,18 @@ export const checkInstCompat = (institutions, tier, _magicPriority) => {
   if (has('great cathedral')) {
     return pickRandom([
       "The great cathedral's spire is the tallest thing for miles.",
-      'A cathedral stands over the settlement, larger than anything else in it.',
+      'A cathedral dominates the skyline. Larger than anything else in the settlement, which may say something about what matters here.',
     ]);
   }
   if (has('cathedral') && tier !== 'thorp' && tier !== 'hamlet') {
     return pickRandom([
-      'A stone cathedral stands on the high ground.',
+      'A stone cathedral anchors the high ground.',
       'The cathedral bell tower is the first thing visible from this direction.',
     ]);
   }
   if (has('massive wall', 'citadel')) {
     return textOf(pickRandom([
-      { text: 'The stone walls are high and well kept, with watchtowers spaced to cover every angle.', needs: ['walls'] },
+      { text: 'The walls are serious. High stone, maintained, with watchtowers spaced to cover every angle.', needs: ['walls'] },
       'The citadel on the high ground makes clear that this settlement has been defended before and expects to be again.',
     ]));
   }
@@ -306,26 +306,26 @@ export const checkInstCompat = (institutions, tier, _magicPriority) => {
   }
   if (has('wizard', 'mage') && has('tower')) {
     return pickRandom([
-      "A tower rises above the roofs. It was added later and matches nothing around it.",
+      "A tower rises above the roofline in a way that isn't architectural. It was added later, and whoever added it wasn't interested in fitting in.",
       'The mage tower catches the light differently from the other buildings.',
     ]);
   }
   if (has('major port')) {
     return textOf(pickRandom([
-      { text: 'The tall harbour cranes are visible from the road.', needs: ['navigable'] },
+      { text: 'The harbour cranes are visible from the road: tall, necessary, industrial.', needs: ['navigable'] },
       { text: 'Half the settlement seems to be about the water.', needs: ['navigable'] },
     ]));
   }
   if (has('palace', 'royal seat')) {
     return textOf(pickRandom([
-      'The palace complex sits on the highest point of the settlement.',
+      'The palace complex sits on the highest point of the settlement and does not look apologetic about it.',
       { text: 'Flags on the palace towers. Someone is in residence.', excludes: ['crisis: succession'] },
     ]));
   }
   if (has('university', 'academy of magic')) {
     return pickRandom([
       'The university buildings take up more of the skyline than you expected.',
-      'The old stone buildings in the northern quarter are the university.',
+      'A complex of old stone buildings (the university) anchors the northern quarter.',
     ]);
   }
   return null;
@@ -569,21 +569,21 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
       violations.push({
         type:        'survival_crisis',
         institution: SETTLEMENT_REGIONAL_THREAT,
-        reason:      'Embattled region with no fortification or military force. With creatures pressing in all the time, the settlement cannot last without defences.',
+        reason:      'Embattled region with no fortification or military force. Constant creature pressure makes this settlement unsurvivable without defensive infrastructure.',
         severity:    isTownPlus ? 'warning' : 'error',
       });
     } else if (!hasFort) {
       violations.push({
         type:        'survival_crisis',
         institution: SETTLEMENT_REGIONAL_THREAT,
-        reason:      'Embattled region with no fortification. Creatures press in all the time, and the defenders have no wall or palisade to stand behind.',
+        reason:      'Embattled region with no fortification. Walls, a palisade, or a citadel are not optional under constant creature pressure. Defenders need something to stand behind.',
         severity:    isTownPlus ? 'warning' : 'error',
       });
     } else if (!hasMilForce) {
       violations.push({
         type:        'survival_crisis',
         institution: SETTLEMENT_REGIONAL_THREAT,
-        reason:      'Embattled region with no military force. The defences have no garrison, militia or mercenaries to hold them.',
+        reason:      'Embattled region with no military force. Walls without defenders are a convenient funnel. A garrison, militia, or mercenary force is required.',
         severity:    isTownPlus ? 'warning' : 'error',
       });
     } else {
@@ -592,14 +592,14 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
         violations.push({
           type:        'survival_crisis',
           institution: 'Regional Threat',
-          reason:      'Embattled region. The settlement will not hold: its defences are barely maintained and the defenders are few, because so little is spent on them.', // R3-CODE-C #325/#468: no slider figure on the page
+          reason:      'Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained and the defenders are few. This settlement will fall.', // R3-CODE-C #325/#468: no slider figure on the page
           severity:    'error',
         });
       } else if (resolvedMilPriority < 40) {
         violations.push({
           type:        'survival_crisis',
           institution: 'Regional Threat',
-          reason:      `Embattled region. Fortification and forces are present but short of money: poor equipment, low morale and few reinforcements.${tierAtLeast(tier, 'city') ? '' : ' The settlement is only just holding out.'}`, // R3-CODE-C-2 (REVIEW-R3-STAGES C11): "outpost" is a size word, said only of a place small enough to be one
+          reason:      `Embattled region. Fortification and forces are present but chronically underfunded: poor equipment, low morale, and thin reinforcement.${tierAtLeast(tier, 'city') ? '' : ' A beleaguered outpost surviving on the edge.'}`, // R3-CODE-C-2 (REVIEW-R3-STAGES C11): "outpost" is a size word, said only of a place small enough to be one
           severity:    'warning',
         });
       }
@@ -608,7 +608,7 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
     violations.push({
       type:        'survival_crisis',
       institution: SETTLEMENT_REGIONAL_THREAT,
-      reason:      'Frontier region with no fortification. Monsters are about, and for all its size the settlement has nothing to keep them or raiders out.',
+      reason:      'Frontier region with no fortification. Active monster threats make an unfortified town-scale settlement a liability. Raiders and creatures exploit the lack of a perimeter.',
       severity:    'warning',
     });
   }
@@ -915,8 +915,8 @@ const SETTLEMENT_REGIONAL_THREAT = 'Settlement (Regional Threat)';
 // "chronically underfunded" false in 26 of 54 (gate 1); "barely maintained" prints in none.
 /** The two funding reasons' leads (above), and the twin true at a gate of 1. */
 const UNDERFUNDED_LEADS = Object.freeze([
-  'Embattled region. Fortification and forces are present but short of money: poor equipment, low morale and few reinforcements.',
-  'Embattled region. The settlement will not hold: its defences are barely maintained and the defenders are few, because so little is spent on them.',
+  'Embattled region. Fortification and forces are present but chronically underfunded: poor equipment, low morale, and thin reinforcement.',
+  'Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained and the defenders are few. This settlement will fall.',
 ]);
 export const FUNDED_EMBATTLED = 'Embattled region. Fortification and forces are present and paid, but the pressure on them never lets up.';
 

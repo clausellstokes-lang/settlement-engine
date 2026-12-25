@@ -1,6 +1,7 @@
 import { useState, useMemo, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { firstSinceForge } from './generate/formListCount.js';
 import {INSTITUTION_SERVICES} from '../data/tradeGoodsData';
 import ControlsStrip from './ControlsStrip.jsx';
+import { GOLD } from './theme.js';
 import Button from './primitives/Button.jsx';
 import EmptyState from './primitives/EmptyState.jsx';
 import { useStore } from '../store/index.js';
@@ -214,6 +215,9 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
 
   return (
     <div>
+      {/* role=button rows have no default ring; give keyboard focus a perceivable
+          outline without forcing a 44px target (dense-scan rationale). */}
+      <style>{`.svc-card-row:focus-visible{outline:2px solid ${GOLD};outline-offset:-2px;}`}</style>
       <ControlsStrip
         onForceAll={bulkForce}
         onReset={bulkReset}

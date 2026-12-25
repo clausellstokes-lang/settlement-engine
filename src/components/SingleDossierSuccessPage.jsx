@@ -41,6 +41,8 @@ import { paymentCheckOn } from '../lib/humanCheck.js';
 import { GOLD, INK, BORDER, sans, serif_, SP, FS, swatch, RED } from './theme.js';
 import Button from './primitives/Button.jsx';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
+import useIsMobile from '../hooks/useIsMobile.js';
+import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 import '../styles/siteGrammar.css';
 import '../styles/siteWash.css';
 import '../styles/wash/wash-create.css';
@@ -65,7 +67,7 @@ function Sheet({ children }) {
     <div className="sg">
       {/* ONE MOMENT, ONE THING TO DO (the consistency pass, rule (B), the chair's 18:10 UTC): words and buttons centred together,
           each button its own width. */}
-      <div className="sg-sheet" style={{ fontFamily: sans, color: INK, textAlign: 'center' }}>{children}</div>
+      <div className="sg-sheet sg-sheet--reading" style={{ fontFamily: sans, color: INK, textAlign: 'center' }}>{children}</div>
     </div>
   );
 }
@@ -93,6 +95,7 @@ function resolveReturn() {
 
 export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }) {
   // Resolved once on mount — the URL params are stable for this landing.
+  const mobile = useIsMobile();
   const isSignedIn = useStore((st) => Boolean(st.auth?.user?.id));
   const [ret] = useState(resolveReturn);
   const { sessionId, token } = ret;
@@ -268,8 +271,8 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </h1>
         {/* The page prints its own line by state, never an error's raw text (the strict pass, unit B, rows 186, 190). */}
         <p style={{
-          margin: `${SP.sm}px 0 0`,
-          fontSize: 'var(--sg-text)', color: BODY, lineHeight: 1.55,
+          margin: `${SP.sm}px auto 0`, maxWidth: 420,
+          fontSize: FS['16'], color: BODY, lineHeight: 1.55,
         }}>
           If you were charged, send your Stripe receipt through Support.
         </p>
@@ -307,7 +310,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           Try again
         </Button>
         </div>
-        <p style={{ margin: `${SP.md}px 0 0`, fontSize: FS['14'], color: MUTED }}>
+        <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
           If this keeps failing, <a href={supportMailto('Dossier PDF not confirmed')} style={{ fontWeight: 600 }}>email Support</a>.
         </p>
       </Sheet>
@@ -337,9 +340,9 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         The dossier is ready
       </h1>
       <p style={{
-        margin: `${SP.sm}px 0 0`,
+        margin: `${SP.sm}px auto 0`, maxWidth: 460,
         fontFamily: "'Lora', Georgia, serif", fontStyle: 'italic',
-        fontSize: 'var(--sg-text)', color: BODY, lineHeight: 1.55,
+        fontSize: FS.lg, color: BODY, lineHeight: 1.55,
       }}>
         <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
         is yours.
@@ -364,15 +367,14 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         {downloadError && (
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
-            color: RED, fontSize: FS['14'],
+            color: RED, fontSize: FS.sm,
           }}>
             <AlertCircle size={14} /> {downloadError}
           </div>
         )}
 
         {/* The ruled record block — the receipt artifact: item · price · date,
-            framed by rules (no box). The price stays config-fed. It keeps its 340 px: a line's
-            name and its figure are read together. */}
+            framed by rules (no box). The price stays config-fed. */}
         <div style={{
           margin: `${SP.md}px auto 0`, width: '100%', maxWidth: 340,
           borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`,
@@ -380,16 +382,16 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           display: 'grid', gap: 4, fontFamily: sans,
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm }}>
-            <span style={{ fontSize: FS['14'], color: BODY }}>Dossier PDF</span>
-            <span style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>{SINGLE_DOSSIER.priceLabel}</span>
+            <span style={{ fontSize: FS.sm, color: BODY }}>Dossier PDF</span>
+            <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>{SINGLE_DOSSIER.priceLabel}</span>
           </div>
-          <div style={{ fontSize: FS['14'], color: MUTED }}>
+          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
             {new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date())}
           </div>
         </div>
         <p style={{
-          margin: `${SP.sm}px 0 0`,
-          fontSize: FS['14'], color: MUTED, lineHeight: 1.55,
+          margin: `${SP.sm}px auto 0`, maxWidth: 420,
+          fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.55,
         }}>
           Receipt sent to the email you entered at checkout.
         </p>
@@ -404,8 +406,8 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           Save the settlements you forge
         </h2>
         <p style={{
-          margin: `${SP.sm}px 0 0`,
-          fontSize: 'var(--sg-text)', color: BODY, lineHeight: 1.5,
+          margin: `${SP.sm}px auto 0`, maxWidth: 440,
+          fontSize: FS.sm, color: BODY, lineHeight: 1.5,
         }}>
           A free account keeps {FREE_SAVE_LIMIT} saved settlements and your settings on
           every device. No card is needed.
@@ -435,7 +437,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       {/* The colophon — the maker's mark at the receipt's foot, under a rule. */}
       <div style={{
         marginTop: SP.xl, paddingTop: SP.md, borderTop: `1px solid ${BORDER}`,
-        fontFamily: serif_, fontSize: FS['14'], letterSpacing: '0.14em',
+        fontFamily: serif_, fontSize: chromeFontSize(FS.xs, mobile), letterSpacing: '0.14em',
         textTransform: 'uppercase', color: MUTED,
       }}>
         SettlementForge

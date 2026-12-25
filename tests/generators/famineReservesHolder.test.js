@@ -19,7 +19,7 @@ describe('the famine reserves line names no holder', () => {
   it('no famine line hands the reserves to the leading power', () => {
     const lines = PRESSURE_SENTENCES.famine({ name: 'X', topFaction: 'Military/Guard', govFaction: 'the city council', foodRecord: { hasGranary: true } }).map((l) => (typeof l === 'string' ? l : l.text));
     expect(lines.filter((l) => /Military\/Guard controls/.test(l))).toEqual([]);
-    expect(lines).toContain('X is two bad weeks away from starving. The last grain reserves are in a few hands, and whoever holds them is keeping quiet.');
+    expect(lines).toContain('X is two bad weeks from genuine starvation; the remaining grain reserves are in few hands, and whoever holds them is not discussing it openly.');
   });
 });
 
@@ -28,6 +28,6 @@ describe('the cold list\'s famine city, born as the app births it', () => {
   it('rw3-city-famine-1 (#891): no holder named; the reserves are the grain its granary keeps', () => {
     const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city', selectedStressesRandom: false, selectedStresses: ['famine'], _randomizePriorities: true }), null, { seed: 'rw3-city-famine-1', customContent: {} }));
     expect(foodStoreWord(s.economicState.foodSecurity.foodRecord)).toBe('grain');
-    expect(s.pressureSentence).toBe('Mörkvaag is two bad weeks away from starving. The last grain reserves are in a few hands, and whoever holds them is keeping quiet.');
+    expect(s.pressureSentence).toBe('Mörkvaag is two bad weeks from genuine starvation; the remaining grain reserves are in few hands, and whoever holds them is not discussing it openly.');
   });
 });

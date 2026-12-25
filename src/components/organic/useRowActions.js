@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
-/** The rows standing now, each by its own fold. @type {Set<() => void>} */
-const standing = new Set();
-/** Folds whatever row's lines are unfolded, the reader brought back to the words as after a press (generate/switchInPlace.js). */
-export const foldRows = () => { for (const fold of standing) fold(); };
-
 /**
  * organic/useRowActions.js: THE ACTIONS UNDER THE ROW. Where the bookmark is the row "Jump to ... Actions" (a phone, a tablet, a narrow
  * window), "Actions" unfolds its lines beneath the row in the page's flow, as it does in the desk's box: the page gives them their
@@ -55,8 +50,6 @@ export default function useRowActions() {
     if (held) pressRef.current?.querySelector('summary')?.focus({ preventScroll: true });
     if (Math.abs(window.scrollY - to) >= 1) window.scrollTo({ top: to, behavior: 'instant' });
   }, []);
-
-  useEffect(() => { standing.add(fold); return () => { standing.delete(fold); }; }, [fold]);
 
   useEffect(() => {
     if (!open) return undefined;

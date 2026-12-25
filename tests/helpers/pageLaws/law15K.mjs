@@ -21,7 +21,7 @@ export function law15K(T, town) {
   // ---- 15a · an unending line of carts in a thorp or a hamlet
   if (small) {
     for (const x of T.findSent(/\bin a line that never seems to end\b/i)) push('15a.endless', x, { tab: 'record', line: sizeLine }, `an unending line of laden carts in a ${T.tier} of ${T.pop}`, 'carts', 'src/data/arrivalProse.js (the workings pool: needs trade at work: stone; no tier)');
-    for (const x of T.findSent(/\bthe sound of the workings never quite stops\b|\bhear the workings all day\b|\bnever quite stops\b|\bring all day long\b|\bhangs over everything\b|\blies over the whole place\b/i, /^Summary\/Overview$/)) push('15a.endless.kin', x, { tab: 'record', line: sizeLine }, `unending work in a ${T.tier} of ${T.pop}`, 'work', 'src/data/arrivalProse.js');
+    for (const x of T.findSent(/\bthe sound of the workings never quite stops\b|\bnever quite stops\b|\bhangs over everything\b/i, /^Summary\/Overview$/)) push('15a.endless.kin', x, { tab: 'record', line: sizeLine }, `unending work in a ${T.tier} of ${T.pop}`, 'work', 'src/data/arrivalProse.js');
   }
 
   // ---- 15b · a quarrel over grazing where there is no grazing
@@ -55,7 +55,7 @@ export function law15K(T, town) {
   for (const b of T.bars) {
     if (b.label !== 'Invasion & War' || !/^(Adequate|Strong|Excellent|Formidable)$/.test(b.word)) continue;
     for (const u of b.under) {
-      if (!/\bno line and no force\b|\bcould not hold off\b|\bcannot be resisted here\b|\bcould not resist an organized attack\b/i.test(u.text)) continue;
+      if (!/\bno line and no force\b|\bcould not hold off\b|\bcannot be resisted here\b/i.test(u.text)) continue;
       push('15d.bar', { tab: DEF, i: u.i, line: u.text, s: u.text }, { tab: DEF, i: b.i, line: `${b.label} · ${b.word}` },
         `the line says the place has no force; the bar over it prints "${b.word}"`, 'bar',
         'src/domain/display/defenseDisplay.js (the bar\'s word off defenseProfile.scores.military) beside src/data/dossierStateProse/defense.generated.js (Invasion & War: neither walls nor force)');

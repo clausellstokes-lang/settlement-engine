@@ -50,9 +50,9 @@ const TIE_GLOSS = Object.freeze({
   'Mentor and Successor': 'are teacher and heir',
   'Mutual Leverage': 'each hold something over the other',
   'Pragmatic Alliance': 'are allies of convenience',
-  'Genuine Respect': 'have real respect for each other',
+  'Genuine Respect': 'respect each other, and it is real',
   'Outstanding Debt': 'are tied by a debt not yet paid',
-  'Family Complication': 'are family, which complicates things',
+  'Family Complication': 'are family, and it is not simple',
   'Unresolved History': 'share a past neither has put behind them',
 });
 // BAR2-PEOPLE-2 (PP3b, the chair's ruling of 2026-11-15, vetoable by the owner): a gloss that claims a PRESENT SHARED
@@ -111,7 +111,7 @@ export const genSuccessionNarr = (ctx) => {
   const narratives = [];
   if (ctx.topTension === 'succession_crisis')
     narratives.push(
-      `Who will rule ${ctx.name} next is in dispute, and a candidate backed by ${ctx.topFaction || 'the dominant power'} is already waiting.`
+      `${ctx.name}'s ruler is old and the succession is disputed; ${ctx.topFaction || 'the dominant power'} already has its candidate ready.`
     );
   if (ctx.topTension === 'corruption_scandal')
     narratives.push(
@@ -127,15 +127,15 @@ export const genSuccessionNarr = (ctx) => {
     );
   if (!ctx.isViable && ctx.viabilityIssues?.length > 0)
     narratives.push(
-      `${ctx.name} has a problem that its leaders have not dealt with yet (${((issueMessage = ctx.viabilityIssues[0].message) == null ? void 0 : issueMessage.toLowerCase()) || 'an economic vulnerability'}).`
+      `${ctx.name} has a problem it has not solved (${((issueMessage = ctx.viabilityIssues[0].message) == null ? void 0 : issueMessage.toLowerCase()) || 'an economic vulnerability'}), and sooner or later its leaders will have to face it.`
     );
   if (ctx.hasNeighborConflict && ctx.neighbor)
     narratives.push(
-      `Relations with ${ctx.neighbor} are so bad that ${ctx.name}'s ${ctx.topNPCRole || 'leadership'} weighs every decision against the cost of a conflict.`
+      `The relationship with ${ctx.neighbor} has deteriorated to the point where ${ctx.name}'s ${ctx.topNPCRole || 'leadership'} is making decisions with one eye on what conflict would cost.`
     );
   if (ctx.prosperity === 'Wealthy' || ctx.prosperity === 'Thriving')
     narratives.push(
-      `There is money in ${ctx.name}, and people quarrel over who controls it. ${sentenceStart(ctx.topFaction || 'The dominant power')} got the most of it and would like more.`
+      `${ctx.name} is prosperous enough that the real conflicts are about who controls the surplus. ${sentenceStart(ctx.topFaction || 'The dominant power')} has the most and wants more.`
     );
   if (ctx.prosperity === 'Poor') {
     const [costGov, costTop] = pairOf(
@@ -149,11 +149,11 @@ export const genSuccessionNarr = (ctx) => {
   }
   if (ctx.commodity && ctx.isCrossroads)
     narratives.push(
-      `${ctx.name} sits where trade roads cross, and they carry its ${ctx.commodity} in both directions. Whoever sets the toll controls the settlement's money, which is not lost on ${ctx.topFaction || 'the guilds'}.`
+      `${ctx.name} sits where trade roads cross, and its ${ctx.commodity} passes through in both directions. Whoever sets the toll controls the settlement's money, and ${ctx.topFaction || 'the guilds'} knows it.`
     );
   if (ctx.commodity && ctx.isPort)
     narratives.push(
-      `${ctx.name}'s port handles more ${ctx.commodity} than the official records show, and the difference goes untaxed with the knowledge of ${ctx.topFaction || 'the merchant class'} and the guard.`
+      `${ctx.name}'s port handles more ${ctx.commodity} than the official records show; the gap between what arrives and what is taxed is understood by ${ctx.topFaction || 'the merchant class'} and the guard alike.`
     );
   if (
     ((stabilityUnstable = ctx.stability) != null && stabilityUnstable.includes('Unstable')) ||
@@ -176,21 +176,21 @@ export const genSuccessionNarr = (ctx) => {
     );
     narratives.push(
       surplusGov
-        ? `The rich and the poor of ${ctx.name} live different lives now. The surplus stays with ${surplusTop}, and ${surplusGov} cannot or will not have it shared. People resent this in good seasons too.`
-        : `The rich and the poor of ${ctx.name} live different lives now. The surplus stays with ${surplusTop}, who will not share it, and people resent this in good seasons too.`
+        ? `The rich and the poor of ${ctx.name} live different lives now: ${surplusTop} holds the surplus, and ${surplusGov} cannot or will not make it share. The resentment does not ease between bad seasons.`
+        : `The rich and the poor of ${ctx.name} live different lives now: ${surplusTop} holds the surplus and will not share it, and the resentment does not ease between bad seasons.`
     );
   }
   if (ctx.topTension === 'religious_tension')
     narratives.push(
-      `Two versions of the faith compete in ${ctx.name}. Each calls itself the true one, and each has somebody powerful behind it. ${sentenceStart(ctx.govFaction || 'The council')} will not take sides, and both resent that.`
+      `Two versions of faith are competing in ${ctx.name}; both claim legitimacy and both have the ear of someone powerful. ${sentenceStart(ctx.govFaction || 'The council')} has avoided taking sides so far, which means both powers resent it equally.`
     );
   if (ctx.topTension === 'guild_conflict')
     narratives.push(
-      `The guild dispute in ${ctx.name} is about who gets into the market, whatever is said of craft standards. ${sentenceStart(ctx.topFaction || 'The dominant guild')} had the upper hand for so long that the challengers no longer play by guild rules.`
+      `The guild dispute in ${ctx.name} is not about craft standards. It is about who controls access to the market. ${sentenceStart(ctx.topFaction || 'The dominant guild')} has held the advantage long enough that the challengers have stopped playing by guild rules.`
     );
   if (ctx.topTension === 'external_threat' && ctx.neighbor)
     narratives.push(
-      `${ctx.name} is watching ${ctx.neighbor} and does not like what it sees. ${sentenceStart(ctx.govFaction || 'The council')} and ${ctx.milForce || 'the garrison'} disagree about what to do, and no longer hide it.`
+      `${ctx.name} is watching ${ctx.neighbor} and does not like what it sees. ${sentenceStart(ctx.govFaction || 'The council')} and ${ctx.milForce || 'the garrison'} disagree about what to do about it, and that disagreement is now public.`
     );
   if (ctx.topTension === 'external_threat' && !ctx.neighbor)
     narratives.push(
@@ -202,8 +202,8 @@ export const genSuccessionNarr = (ctx) => {
     );
     narratives.push(
       numbersGov
-        ? `The supply of ${ctx.commodity} in ${ctx.name} is smaller than people are told. ${sentenceStart(numbersTop)} could give the real figure. ${sentenceStart(numbersGov)} got a different one.`
-        : `The supply of ${ctx.commodity} in ${ctx.name} is smaller than people are told. ${sentenceStart(numbersTop)} could give the real figure and will not.`
+        ? `${ctx.name}'s ${ctx.commodity} supply is tighter than the official position acknowledges. ${sentenceStart(numbersTop)} knows the real numbers. ${sentenceStart(numbersGov)} has been told a different version.`
+        : `${ctx.name}'s ${ctx.commodity} supply is tighter than the official position acknowledges. ${sentenceStart(numbersTop)} knows the real numbers and has kept them close.`
     );
   }
   if (ctx.topTension === 'resource_scarcity' && !ctx.commodity)
@@ -212,7 +212,7 @@ export const genSuccessionNarr = (ctx) => {
     );
   if (ctx.topTension === 'crime_wave')
     narratives.push(
-      `There is more crime in ${ctx.name} than ${ctx.milForce || 'the guard'} can deal with. It is up to ${ctx.govFaction || 'the council'} whether to bring in more force, negotiate or find a scapegoat, and somebody powerful would gain from each.`
+      `${ctx.name}'s criminal problem has grown past the point ${ctx.milForce || 'the guard'} can contain through normal enforcement. The question is whether ${ctx.govFaction || 'the council'} brings in more force, negotiates, or finds a scapegoat. Someone powerful benefits from each option.`
     );
   if (ctx.topTension === 'magical_controversy')
     narratives.push(
@@ -224,7 +224,7 @@ export const genSuccessionNarr = (ctx) => {
     );
   if (ctx.topTension === 'occupation_legacy')
     narratives.push(
-      ((ctx) => `Officially the occupation of ${ctx.name} is over and dealt with. Collaborators and resisters still share the streets, the market and the same ${ctx.govFaction || 'council'}.`)({ ...ctx, govFaction: ctx.govFaction && `rule under ${ctx.govFaction}` }) // NAMES-2 (CN1): the value carries the power with its article ("the same rule under the Elder Council"; a tier's wording, "under the village elders"), so the banked line reads as it did
+      ((ctx) => `${ctx.name} carries the memory of an occupation that officially ended. Collaborators and resisters still share the same streets, the same market, the same ${ctx.govFaction || 'council'}. The official position is that this is resolved.`)({ ...ctx, govFaction: ctx.govFaction && `rule under ${ctx.govFaction}` }) // NAMES-2 (CN1): the value carries the power with its article ("the same rule under the Elder Council"; a tier's wording, "under the village elders"), so the banked line reads as it did
     );
   if (ctx.topTension === 'disputed_land')
     narratives.push(

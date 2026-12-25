@@ -21,17 +21,17 @@ describe('generateSettlementReason deficit honesty', () => {
     // The deficit acknowledgement above proves lines[0] is the live isolated-founding
     // sentence, so this exclusion measures wording rather than an empty line.
     // anchored: lines[0] is pinned live by the 'cannot fully feed itself' assertion
-    expect(lines[0]).not.toMatch(/so it has to live on what it grows/);
+    expect(lines[0]).not.toMatch(/Self-sufficiency/);
   });
 
   it('legacy callers (no foodBalance) keep the self-sufficient wording', () => {
     const lines = generateSettlementReason('village', 'isolated', null, {});
-    expect(lines[0]).toMatch(/so it has to live on what it grows and makes itself/);
+    expect(lines[0]).toMatch(/Self-sufficiency is not an aspiration here/);
   });
 
   it('a sub-5% gap is rounding noise and does not flip the founding narrative', () => {
     const lines = generateSettlementReason('village', 'isolated', null, {}, { dailyNeed: 1000, rawDeficit: 40 });
-    expect(lines[0]).toMatch(/so it has to live on what it grows and makes itself/);
+    expect(lines[0]).toMatch(/Self-sufficiency is not an aspiration here/);
   });
 
   it('the residual deficit (after imports) also counts as a meaningful gap', () => {
@@ -41,10 +41,10 @@ describe('generateSettlementReason deficit honesty', () => {
 
   it("the city tier line stops claiming 'produces what it consumes' under deficit", () => {
     const deficit = generateSettlementReason('city', 'road', null, {}, { dailyNeed: 20000, rawDeficit: 4000 });
-    expect(deficit[1]).toMatch(/Larger than its own fields can feed/);
+    expect(deficit[1]).toMatch(/appetites outrun its fields/);
     const fed = generateSettlementReason('city', 'road', null, {}, { dailyNeed: 20000, rawDeficit: 0 });
     // The style law (W5 HIS 2026-11-07): the mechanism wording "produce what it consumes" became plain.
-    expect(fed[1]).toMatch(/feeds itself/);
+    expect(fed[1]).toMatch(/feed itself/);
   });
 });
 

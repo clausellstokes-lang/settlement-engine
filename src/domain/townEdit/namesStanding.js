@@ -2,8 +2,7 @@
  * domain/townEdit/namesStanding.js: WHERE A REMOVED THING IS STILL NAMED (REMOVING 1, (g)). Asked of the record as a change leaves it, for
  * the removing page alone: the parts whose words still say the name, and apart from them those a maker wrote. It mends nothing: the
  * acts' own writers have been asked already, and a maker's words are never touched. Reads words, not marks: an id, a key and the
- * settings are no words. A longer name that still stands, an institution's ("Water mill" for "Mill") or an NPC's ("Anna Voss the Younger" for
- * "Anna Voss"), is not the removed one's.
+ * settings are no words. A longer name of an institution that still stands ("Water mill" for "Mill") is not the removed one's.
  */
 import { wholeNameTest } from './wholeName.js';
 
@@ -23,8 +22,8 @@ export function namesStanding(settlement, name, { anyCase = false } = {}) {
   const whole = wholeNameTest(name.trim());
   if (!whole) return { parts: [], own: [] };
   const test = anyCase ? new RegExp(whole.source, 'iu') : whole;
-  const longer = [settlement.institutions, settlement.npcs].flatMap((all) => (Array.isArray(all) ? all : [])).map((/** @type {any} */ one) => String(one?.name ?? ''))
-    .filter((n) => n !== name && test.test(n)).sort((a, b) => b.length - a.length);
+  const longer = (Array.isArray(settlement.institutions) ? settlement.institutions : []).map((/** @type {any} */ i) => String(i?.name ?? ''))
+    .filter((n) => n !== name && test.test(n));
   const says = (/** @type {string} */ s) => test.test(s) && !isMark(s) && test.test(longer.reduce((words, n) => words.split(n).join(' '), s));
   /** @type {Set<string>} */ const parts = new Set();
   /** @type {Set<string>} */ const own = new Set();

@@ -25,11 +25,6 @@
  *   --bank <reason> --base <rev> --thing <id>
  *                              the same, for the fresh hits of ONE registered word only (a re-key by identity
  *                              and a narrowed implication are banked under their two reasons, W2-B-DECLARE F4)
- *   --follow <folder>          THE ROWS FOLLOW THE WORDS (the chair's ruling of 2026-12-25; `lib/registerFollow.mjs`):
- *                              each row of <folder>/CARRIED.tsv is banked again under its new words, in its place, in its
- *                              own register and under its own reason, and each line of <folder>/NAMED.tsv is banked under
- *                              `words-6: pass` or `words-6: before`, its own reason beside it (`named`). Every row is
- *                              proved over the sources first; one fault, or one row more than before, and nothing is written
  *
  * Run from the tree root. Writes nothing in --check.
  */
@@ -37,7 +32,6 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { checkFollow, readFollow } from './lib/registerFollow.mjs';
 import { REGISTER_REL, WIDENED_REGISTER_REL, bankRow, bankedKeys, corpusConfig, corpusSeeds, literalHash, printedAbsent, rowCovers, rowKeys, hitKey, scanTree, stripKey, stripTree } from '../tests/lint/presumedThings.shared.mjs';
 
 const ROOT = process.cwd();
@@ -65,7 +59,6 @@ const write = () => {
   const arm1 = {};
   for (const f of Object.keys(reg.arm1).sort()) if (reg.arm1[f].length) arm1[f] = reg.arm1[f];
   reg.arm1 = arm1;
-  if (reg.named) { const kept = bankedKeys(reg); reg.named = Object.fromEntries(Object.entries(reg.named).filter(([k]) => kept.has(k)).sort(([a], [b]) => (a < b ? -1 : 1))); }
   writeFileSync(join(ROOT, WIDENED_REGISTER_REL), `${JSON.stringify(reg, null, 1)}\n`);
 };
 // the first register keeps its own layout (one row per line): only its arm-1 section is re-written, byte-identical
@@ -197,37 +190,7 @@ if (mode === '--check' || mode === undefined) {
   reg.strips.sort((p, q) => stripKey(p[0], p[1]).localeCompare(stripKey(q[0], q[1])));
   write();
   console.log(`banked ${mine.length} strip sites of ${file} under '${reason}'`);
-} else if (mode === '--follow') {
-  const folder = args[args.indexOf('--follow') + 1];
-  if (!folder) { console.error('--follow needs the folder of CARRIED.tsv and NAMED.tsv'); process.exit(2); }
-  const lists = readFollow(join(ROOT, folder), 'things');
-  const byKey = new Map(hits.map((h) => [hitKey(h.file, h.thing, h.text), h]));
-  const words = new Map([main, reg].flatMap((r) => Object.entries(r.arm1).flatMap(([f, rows]) => rows.flatMap((row) => rowKeys(f, row).map((k) => [k, row[2]])))));
-  const faults = checkFollow(lists, { banked: words, hits: new Map([...byKey].map(([k, h]) => [k, h.text])) });
-  if (faults.length) { for (const f of faults) console.error(f); console.error(`${faults.length} faults: nothing is written`); process.exit(1); }
-  const toNew = new Map(lists.carried.map((c) => [c.oldKey, c.newKey]));
-  const before = bankedKeys(main).size + bankedKeys(reg).size;
-  for (const r of [main, reg]) {
-    for (const [f, rows] of Object.entries(r.arm1)) {
-      r.arm1[f] = rows.flatMap((row) => {
-        const keys = rowKeys(f, row); const moved = keys.filter((k) => toNew.has(k));
-        if (!moved.length) return [row];
-        // a row that banks several literals keeps those that did not move
-        const left = keys.filter((k) => !toNew.has(k)).map((k) => k.split('\t')[2]);
-        const kept = left.length ? [[row[0], row[1], row[2], left.length === 1 ? left[0] : left]] : [];
-        return [...moved.map((k) => bankRow(byKey.get(toNew.get(k)), row[1])), ...kept];
-      });
-    }
-  }
-  reg.named ||= {};
-  for (const n of lists.named) { (reg.arm1[n.file] ||= []).push(bankRow(byKey.get(n.key), `words-6: ${n.since}`)); reg.named[n.key] = n.why; }
-  const staleNow = [...stale, ...mainStale].filter((k) => !toNew.has(k)).length;
-  const after = bankedKeys(main).size + bankedKeys(reg).size - staleNow;
-  if (after > before) { console.error(`REFUSED: ${after} rows after, ${before} before`); process.exit(1); }
-  for (const id of ['words-6: pass', 'words-6: before']) if (!reg.reasons[id]) { console.error(`the register does not name the reason ${id}`); process.exit(1); }
-  write(); writeMain();
-  console.log(`carried ${lists.carried.length} rows to their new words, named ${lists.named.length} lines; ${staleNow} stale rows are left for --shrink`);
 } else {
-  console.error('usage: --check | --follow <folder> | --shrink | --shrink-arm2 | --rekey-whole | --bank <reason> --base <rev> [--thing <id>] | --bank-strip <reason> <file> --base <rev>');
+  console.error('usage: --check | --shrink | --shrink-arm2 | --rekey-whole | --bank <reason> --base <rev> [--thing <id>] | --bank-strip <reason> <file> --base <rev>');
   process.exit(2);
 }

@@ -179,14 +179,6 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   // NEW WORDS 6, row 547: the services' names the spelling had missed
   // row 556
   'Full religious coverage':    'Worship in every quarter',
-  // the last pass over the words: seven more services in the words of the place
-  'Price discovery':            'Comparing prices',
-  'Trade facilitation':         'Finding buyers',
-  'Quest coordination':         'Work for adventurers',
-  'Diverse programming':        'Comedy and tragedy',
-  'Network coordination':       'Shared feast days',
-  'Citywide religious infrastructure': 'Worship across the city',
-  'Low-level enforcement':      'Cheap muscle',
   // row 533: a name says "and", as almost every other does
   'Small prison/stocks':        'Small prison and stocks',
   // row 393 names these two: the names the site already prints for some cultures

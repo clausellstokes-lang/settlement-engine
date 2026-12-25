@@ -28,7 +28,7 @@ describe("the reader's towns, born as the app births them", () => {
   it("Qal'atqala (#651): the debt's contract names no first word", () => {
     const s = born('rr2s-town-indebted-port-1', 'town', ['indebted'], { tradeRouteAccess: 'port' });
     expect(secrets(s).filter((t) => /recovered contract/.test(t))).toEqual([]);
-    expect(secrets(s)).toContain('Knew, at the signing, that the original contract for the debt rested on false figures');
+    expect(secrets(s)).toContain('The original contract that created the debt was based on projections they knew were false at the time of signing');
   });
   it('the monster village (#327): the work that disturbed the nest names no first word', () => {
     const s = born('rr2s-village-monster_pressure-rand-1', 'village', ['monster_pressure']);

@@ -317,7 +317,6 @@ describe('F12 · the crisis dimensions on the state-prose desks', () => {
     // 14 at BAR3-CORPUS-3 batch 3 (2026-11-15, measured on lane/bar3-corpus-2026-11-15 over 52f0a1684): DS-DEF-4 organized v4's "very little street violence" cured at the source.
     // 13 at BAR4-CORPUS-DEF 6f8081add (2026-11-16, measured by BAR4-CLOSE-SWEEP on the joined line f19c3b28b against c4ac1ef84a; the
     // seat's DECLARED rewording, its hand-back's inventory diff): DS-DEF-11 WALLED-QUIET v3's threat claim cured at the source (14 - 1).
-    // still 13 after the wording pass of 2026-12-25: the finder knows DS-ECO-8 MODERATE v3 by its new words too (crisisBlindFindings.js, `nothing to remark on`)
     expect(claims).toBeGreaterThanOrEqual(13);
   });
 

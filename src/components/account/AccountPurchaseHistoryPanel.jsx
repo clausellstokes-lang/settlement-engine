@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
-import { INK, BODY, MUTED, SECOND, BORDER, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
+import { INK, BODY, MUTED, SECOND, BORDER, SP, FS, swatch } from '../theme.js';
 
 // The word beside an item that was paid back or is in dispute, in the date's quiet ink (NEW WORDS 13, row 1009).
 const STATUS_WORDS = { refunded: 'Refunded', disputed: 'In dispute', reversed: 'Reversed' };
@@ -146,7 +146,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
           })}
           {hasMore && (
             <div style={{ marginTop: SP.md }}>
-              <Button variant="secondary" size="md" onClick={showEarlier} disabled={loadingMore}>
+              <Button variant="secondary" size="sm" onClick={showEarlier} disabled={loadingMore}>
                 {loadingMore ? 'Loading earlier purchases…' : 'Show earlier purchases'}
               </Button>
               {failed && <div role="alert" style={{ marginTop: SP.sm, fontSize: FS['14'], color: swatch.danger }}>Your purchases did not load. Reload the page.</div>}

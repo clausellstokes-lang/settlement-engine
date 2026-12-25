@@ -64,7 +64,7 @@ describe('a campaign is never read unchecked', () => {
   });
 
   it('D3 the late files that read campaigns without waiting hold the check', () => {
-    for (const file of ['src/store/campaignHydration.js', 'src/lib/campaignContentBindingCache.js']) {
+    for (const file of ['src/store/campaignHydration.js', 'src/store/importReconciliationCommandTransaction.js', 'src/lib/campaignContentBindingCache.js']) {
       expect(readFileSync(resolve(ROOT, file), 'utf8'), file).toMatch(/import '\.\.\/domain\/content\/campaignBindingCheck\.js'/);
     }
   });

@@ -105,7 +105,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
 
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
     const none = screen.getByRole('heading', { level: 1, name: 'Page not found' }); // RE-AIMED (NOT FOUND 1, n2): the site's page not found
-    expect(none.closest('.sg > .sg-sheet > .sg-head')).toBeTruthy(); // one paper for every page (the owner, 2026-12-25)
+    expect(none.closest('.sg > .sg-sheet.sg-sheet--reading > .sg-head')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Go to the Gallery' }).closest('.sg-actions')).toBeTruthy();
   });
 

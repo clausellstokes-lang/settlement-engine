@@ -101,17 +101,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
   changes: 'What changes',
-  // WHAT A PERSON'S CHANGE BRINGS (WHAT CHANGES; the owner's words of 2026-12-25): the labels under "What changes" beyond those above
-  newTies: 'New ties',
-  endedTies: 'Ended ties',
-  changedTies: 'Changed ties',
-  newConflicts: 'New conflicts',
-  endedConflicts: 'Ended conflicts',
-  changedConflicts: 'Changed conflicts',
-  sameInfluence: 'No power gains or loses influence.', // where people or conflicts move and no power's figure does
-  inInstitutions: 'Institutions',
-  placesInPowers: 'Places in powers',
-  newNameOn: 'Also renamed on',
   governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
   powersHeading: 'The powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21), its words as the last wording pass left them
@@ -293,33 +282,6 @@ export const seatRiskLine = (word) => `The seat: ${SEAT_SAID[word] ?? `now ${Str
 export const outranksLine = (power) => `${power}: now above the ruler`;
 /** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
 export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
-
-/**
- * WHAT FOLLOWS FROM A CHANGE OF A PERSON (WHAT CHANGES; the owner's words of 2026-12-25: "noting that adding then introduces things like new ties for
- * NPCs and changing the forumla for the institution"). Each line is a difference of two readings of the record (townPages/followsTold.js).
- */
-/** (7) @param {string} power @param {boolean} rises how the people of a power stand with one another */
-export const unityLine = (power, rises) => `${power}: unity ${rises ? 'rises' : 'falls'}`;
-/** Two of the settlement's own and what stands between them, where one of the two parts of it moves: the same order says the second part alone. @param {string} was @param {string} now @param {string} part the second part as it is now @param {boolean} turned the two have changed places */
-export const betweenMoved = (was, now, part, turned) => nowReads(was, turned || !part ? now : part);
-/** Two people and the kind of their tie. @param {string} one @param {string} other @param {string} kind */
-export const tieLine = (one, other, kind) => `${one} and ${other}: ${kind || TOWN_PAGE_WORDS.tie}`;
-/** Two powers and what they fight over. @param {string} one @param {string} other @param {string} issue */
-export const conflictLine = (one, other, issue) => `${one} against ${other}${issue ? `: ${issue}` : ''}`;
-/** Who stands for a power in a conflict now, where another did or nobody. @param {string} name @param {string} power with its article @param {string} issue as a sentence goes on with it */
-export const standsNowLine = (name, power, issue) => `${name} now stands for ${power} in the conflict over ${issue}.`;
-/** A conflict that ends because nobody stands at odds across its two powers any more. @param {string} one with its article @param {string} other likewise */
-export const conflictEndsLine = (one, other) => `The conflict between ${one} and ${other} ends.`;
-/** How many of the NPCs an institution has. @param {string} house @param {number} a @param {number} b */
-export const peopleInLine = (house, a, b) => `${house}: from ${a} to ${b} ${b === 1 ? 'NPC' : 'NPCs'}`;
-/** A place in a power ("first", "second", "third", or none of them). @param {string} word */
-const placeWord = (word) => (word === 'member' ? 'a member' : word);
-/** One person's place in one power: what comes, what moves, what goes. @param {string} power as a sentence names it @param {string | null} was @param {string | null} now */
-export const placeInPower = (power, was, now) => (!was ? `${placeWord(String(now))} of ${power}` : now ? `${placeWord(was)} of ${power}, now ${placeWord(now)}` : `no longer ${placeWord(was)} of ${power}`);
-/** A part of a crisis and who has it. @param {string} part @param {string} was @param {string} now */
-export const partInCrisisLine = (part, was, now) => `${part}: ${nowReads(was, now || 'nobody')}`;
-/** An institution a crisis turns on, and who holds it. @param {string} house @param {string} was @param {string} now */
-export const heldInCrisisLine = (house, was, now) => (was ? partInCrisisLine(house, `held by ${was}`, now) : `${house}: held by ${now}`);
 
 /** WHY A LAND OR A ROUTE IS IN RED (the owner's orders 98 and 99): what the forge does not give a land, or a route. */
 const ON_LAND = Object.freeze({ coastal: 'on the coast', desert: 'in a desert', forest: 'in a forest', hills: 'in the hills', mountain: 'in the mountains', plains: 'on farmland', riverside: 'in a river valley' });

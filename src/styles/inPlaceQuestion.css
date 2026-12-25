@@ -5,23 +5,7 @@
 .lk-question__title { margin: 0; color: var(--oc-ink-strong); font-size: inherit; font-weight: 700; line-height: 1.3; }
 .lk-question__body { margin: 0; color: var(--oc-ink-body); font-size: 0.9em; line-height: 1.45; }
 .lk-question__answers { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.15rem; }
-/* A question that stands over a dossier, outside its card ("Leave without saving?"): on the edges of the dossier's text, the sheet's own
+/* A question that stands over a dossier, outside its card ("Leave this draft?"): on the edges of the dossier's text, the sheet's own
    side room (organicDevices.css `.lk-page`) within the card's 1 px of border, measured as there by the sheet's width. */
 .lk-question-on-sheet { container-type: inline-size; }
 .lk-question-on-sheet > .lk-question { padding-left: calc(clamp(1rem, 4cqi, 2.5rem) + 1px); padding-right: calc(clamp(1rem, 4cqi, 2.5rem) + 1px); }
-/* THE QUESTION BEFORE A TOWN NOT SAVED IS LEFT (the owner's orders of 2026-12-25; generate/LeaveQuestion.jsx): at the head of the town in the
-   sheet's own paper, and just under the site's bar once the town has gone by (`data-pinned`), where it brings paper of its own that fades at its
-   foot. The button stands beside the words where there is room, near them, clear of the arrow's barb at the window's right. Over the bookmark (2)
-   and the dark bar (40), under the site's bar (50). */
-.lk-question-leave { position: sticky; top: var(--sf-header-h, 0px); z-index: 41; width: 100%; margin: 0 auto; }
-.lk-question-leave[data-pinned]::before { content: ''; position: absolute; inset: 0 0 -14px; z-index: -1; background: linear-gradient(to top, transparent, var(--sem-page-bg) 22px); pointer-events: none; }
-.lk-question-leave--film { position: fixed; left: 0; right: 0; z-index: 46; box-sizing: border-box; } /* over the forging screen (pipelineReveal.css, 45) */
-@media (min-width: 640px) { .lk-question-leave--film::before { mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); } } /* its paper lies on the film, so its sides fade too */
-.lk-question-leave > .lk-question { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-@container (min-width: 34rem) {
-  .lk-question-leave > .lk-question { display: grid; grid-template-columns: fit-content(70%) auto; justify-content: start; column-gap: 2rem; row-gap: 0.15rem; align-items: center; }
-  .lk-question-leave > .lk-question > .lk-question__answers { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-}
-/* A press that waits for a save that is out (generate/useLeavingCreate.js): the control pressed, wherever it stands, is seen to be busy,
-   over the style it carries itself (the painted bar's seats). */
-:is(button, a)[aria-busy="true"]:not(:disabled) { cursor: progress !important; opacity: 0.6 !important; }

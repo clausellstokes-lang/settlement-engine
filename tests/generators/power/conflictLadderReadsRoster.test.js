@@ -47,8 +47,8 @@ const LEVIES = 'has been debating market levies for three months. The merchants 
 // Mayor stands `subordinate`, `stable` to the Merchant Guilds, and the line naming the market still prints where it stands
 const LEVIES_SETTLED = 'has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.';
 const MURDERED = 'Several merchants have been found murdered this season';
-const OUTBUYING = 'The merchants are buying up noble land.';
-const COURTS = 'want more power over the civilian courts';
+const OUTBUYING = 'The merchant class is outbuying noble landholdings.';
+const COURTS = 'pushing for expanded authority over civilian courts';
 
 describe('POWERS-13 #291 · the conflict ladder names a market or a court only where it stands', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

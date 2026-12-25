@@ -232,7 +232,7 @@ export function superiorOf(card, cards, place) {
 /** The card's personality and disposition words. @param {Rec} card @returns {string[]} */
 function traitWordsOf(card) {
   const p = rec(card.personality);
-  return [p.dominant, p.flaw, p.modifier, rec(card.presentation).disposition].flatMap(traitWords).filter(Boolean);
+  return [p.dominant, p.flaw, p.modifier, rec(card.presentation).disposition].map((w) => str(w).toLowerCase()).filter(Boolean);
 }
 
 /** The card's own hook lines, as one text. @param {Rec} card @returns {string} */
@@ -485,4 +485,3 @@ export function rareSecretRows() {
 
 /** The holder keys a row may carry (re-read from the data, for the guard). */
 export const RARE_HOLDER_KEYS = HOLDER_KEYS;
-import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

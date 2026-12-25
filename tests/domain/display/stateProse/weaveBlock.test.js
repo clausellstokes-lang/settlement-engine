@@ -397,11 +397,11 @@ describe('THE OWNER\'S VALLEPAGUS TRIPLE (2026-09-18) — the reading this exist
  * — where the corpus's word is already right — rendering anything but the identical string.
  */
 describe('the settlement speaks in its own tier noun', () => {
-  const KOLSTAD = "The town's plan for an army is to not be interesting to one.";
+  const KOLSTAD = "The town's plan for an army is to not be interesting to one, and everybody here can state the plan.";
 
   it('stands the corpus\'s generic noun down to the settlement\'s own, possessive and all', () => {
     expect(weaveBlock([KOLSTAD], { settlementName: 'Kolstad', tierNoun: VILLAGE }).paragraph)
-      .toBe("The village's plan for an army is to not be interesting to one.");
+      .toBe("The village's plan for an army is to not be interesting to one, and everybody here can state the plan.");
   });
 
   it('reaches sentence 0 and a lone line — a one-lens position is as entitled to its noun as a three-lens one', () => {

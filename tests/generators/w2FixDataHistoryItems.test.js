@@ -114,8 +114,8 @@ describe('W2-FIX-DATA-HISTORY item A: merchants only where a market stands', () 
 
   // GUARDS: the readers' own towns (ww-543 and ww-572; ww-1524), each a hamlet with no market
   for (const [seed, words] of /** @type {const} */ ([
-    ['rww-hamlet-succession_void-1', ['The merchants are getting richer', 'A merchant is paying both', 'the merchants prosper while they fall behind', 'The Economic Divide']],
-    ['rww-hamlet-calm-1', ['a partner settlement over the terms of trade', 'Merchants tied to the old partner']],
+    ['rww-hamlet-succession_void-1', ['The merchants are getting richer', 'A merchant is funding both', 'The merchant class prospers', 'The Economic Divide']],
+    ['rww-hamlet-calm-1', ['every merchant and every purse', 'Merchants tied to the old partner']],
   ])) {
     it(`${seed}: no merchant of the divide or the dispute where no market stands, and the town keeps its history`, () => {
       const s = born(seed);
@@ -143,7 +143,7 @@ describe('W2-FIX-DATA-HISTORY item C: the occupation\'s legacy only where the ti
   // GUARDS: the readers' own towns with no occupation on the timeline (a thorp under a siege, ww-254; a calm city, ww-752..756)
   /** a phrase each guard town's own current tensions print (the liveness anchor of the JSON the negative reads) */
   const TENSION_ANCHOR = /** @type {Record<string, string>} */ ({
-    'rww-thorp-under_siege-1': 'has no dependable trade route', 'rww-city-calm-23': 'There is proof that officials took bribes',
+    'rww-thorp-under_siege-1': 'has no dependable trade route', 'rww-city-calm-23': 'Proof of official graft has come to light',
     'rww-hamlet-under_siege-1': 'has no dependable trade route',
   });
   for (const seed of ['rww-thorp-under_siege-1', 'rww-city-calm-23', 'rww-hamlet-under_siege-1']) {
@@ -190,7 +190,7 @@ describe('W2-FIX-DATA-HISTORY item L: the lead says what the town lives on by it
 
 describe('W2-FIX-DATA-HISTORY item D: a culture detail of a larger place does not print in a small one', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  const LARGE = /older wards|principal square|fountains at the centre|market streets|merchant quarter|where the edge used to be|ward gates|administrative precinct|divide one neighbourhood from the next|among the workshop lanes|each trade has its quarter|along the edge of the market, where it is busiest|approaches to the agora/;
+  const LARGE = /older wards|principal square|civic centre|market streets|merchant quarter|successive stages of expansion|ward gates, shop fronts|administrative precinct|organized neighbourhoods|workshop lanes layer|occupational quarters|busiest civic ground|approaches to the agora/;
 
   it('each of the thirteen declares its size and has a twin for the smaller places', () => {
     const mine = Object.entries(CULTURE_LINE_SIBLINGS).filter(([k]) => LARGE.test(k));
@@ -209,11 +209,11 @@ describe('W2-FIX-DATA-HISTORY item D: a culture detail of a larger place does no
   const PRINTS = /** @type {Record<string, [string, string | null]>} */ ({
     'rww-thorp-under_siege-1': ['fenced garden plots', 'Nets hang drying on poles'],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2): was 'Barrels of salt fish stand stacked by the water'; the sense draw moved to an appended line
-    'rww-hamlet-succession_void-1': ['planted courts', null],
+    'rww-hamlet-succession_void-1': ['planted courtyards', null],
     'rpf-thorp-occupied-0': ['deep eaves shade the open ground', 'notices are posted in two languages'],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2): was 'Porters bent under loaded frames'; the people draw moved to an appended line
     'rw3-thorp-famine-1': ['a raised path and a water channel', null],
-    'rr2s-village-calm-port-22': ['planted courts', 'planted courts'],
+    'rr2s-village-calm-port-22': ['planted courtyards divide public from household space', 'planted courtyards divide public from household space'],
   });
   // GUARDS: the readers' small towns that printed a larger place's detail at the base
   for (const seed of ['rww-thorp-under_siege-1', 'rww-hamlet-succession_void-1', 'rpf-thorp-occupied-0', 'rw3-thorp-famine-1', 'rr2s-village-calm-port-22']) {
@@ -235,7 +235,7 @@ describe('W2-FIX-DATA-HISTORY item B: the culture\'s foodways sentence only wher
   const foodways = (/** @type {any} */ s) => String(s.economicState?.foodSecurity?.foodRecord?.foodwaysLine || '');
   for (const [seed, words, why, anchor] of /** @type {const} */ ([
     // [seed, the sentences' words (each was a plain-literal alternation), why, a phrase its own foodways line prints]
-    ['rww-thorp-calm-1', ['Herding and mixed farming', 'The herds and the field grain'], 'a thorp that eats game (ww-10)', 'Meals follow the season'],
+    ['rww-thorp-calm-1', ['Herding and mixed farming', 'Herds and field grain'], 'a thorp that eats game (ww-10)', 'Meals follow the season'],
     ['rww-thorp-monster_pressure-1', ['neighborhood vendors', 'Public ovens'], 'a thorp with no market and no neighbourhoods', 'cheese and smoked meat'],
     ['rww-hamlet-succession_void-1', ['urban food supply', 'waterworks'], 'a hamlet of 31', "The table is the day's catch"],
   ])) {
@@ -247,7 +247,7 @@ describe('W2-FIX-DATA-HISTORY item B: the culture\'s foodways sentence only wher
   }
   it('the herds and the grain are named in the reader\'s own source words', async () => {
     const { sourcesNamedIn } = await import('../../src/domain/foodways.js');
-    expect(sourcesNamedIn('The herds and the field grain decide what is eaten in each season.').sort()).toEqual(['grain', 'livestock']);
+    expect(sourcesNamedIn('Herds and field grain set a strongly seasonal food calendar.').sort()).toEqual(['grain', 'livestock']);
   });
 });
 
@@ -256,41 +256,41 @@ describe('W2-FIX-DATA-HISTORY item E: the resource events and two timeline hooks
   const village = (/** @type {string[]} */ houses, tier = 'village') => factsOf({ tier, institutions: houses.map((name) => ({ name })), config: {} });
 
   it('each text resolves to its twin, or is dropped, where the town makes it false', () => {
-    const construction = { description: "For some years the settlement built in local quarry stone on a scale it had never tried: civic buildings and a temple. The quarry workers became a political force.", lastingEffects: ["The quarrymen's guild still has an unusual say in local affairs"], plotHooks: [] };
+    const construction = { description: "A period of ambitious stone construction transformed the settlement's character. Civic buildings or a cathedral raised from local quarry stone. The quarry workers became a political force.", lastingEffects: ["Quarrymen's guild retains unusual civic influence"], plotHooks: [] };
     const small = sizedResourceEvent(construction, village([]));
-    expect(small.description).toContain('built in local quarry stone, and put up');
+    expect(small.description).toContain('raised from local quarry stone');
     // anchored: the positive above (the twin's own words) holds on the same description; the i flag keeps the regex
     expect(small.description).not.toMatch(/civic buildings|cathedral/i);
-    expect(small.lastingEffects).toEqual(["The quarrymen's families still have an unusual say in local affairs"]);
+    expect(small.lastingEffects).toEqual(["The quarrymen's families retain unusual civic influence"]);
     expect(sizedResourceEvent(construction, village(['Craft guilds (5-15)', 'Parish church'], 'town'))).toEqual(construction);
-    expect(sizedResourceEvent(construction, village(['Craft guilds (5-15)'], 'town')).description, 'a town with no house of worship: no cathedral').toBe("For some years the settlement built in local quarry stone on a scale it had never tried, and put up its civic buildings. The quarry workers became a political force.");
-    const arcane = { description: 'Magic from the ley lines that meet here changed one district of the settlement for good, and the lives of the people in it.', lastingEffects: ['The district it struck still shows the effects of the magic', 'An office to regulate magic was set up, with unusual powers here'], plotHooks: [] };
-    expect(sizedResourceEvent(arcane, village([], 'thorp')).lastingEffects).toEqual(['The ground it struck still shows the effects of the magic']);
-    const iron = { description: 'The settlement and a rival lord were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.', lastingEffects: ['Some of the workings were fortified during the dispute'], plotHooks: ['A rival family claims their ancestor was cheated out of the original mining contract'] };
+    expect(sizedResourceEvent(construction, village(['Craft guilds (5-15)'], 'town')).description, 'a town with no house of worship: no cathedral').toBe("A period of ambitious stone construction transformed the settlement's character. Its civic buildings were raised from local quarry stone. The quarry workers became a political force.");
+    const arcane = { description: 'A catastrophic or transformative event tied to the local ley line concentration occurred, permanently altering a district of the settlement and the lives of its inhabitants.', lastingEffects: ['Affected district retains residual magical effects', 'Arcane regulatory body established with unusual local authority'], plotHooks: [] };
+    expect(sizedResourceEvent(arcane, village([], 'thorp')).lastingEffects).toEqual(['The affected ground retains residual magical effects']);
+    const iron = { description: 'Rights to the local iron deposits became the subject of a prolonged dispute between the settlement and a rival lord. The outcome shaped who controls extraction to this day.', lastingEffects: ['Fortified extraction sites established during the dispute'], plotHooks: ['A rival family claims their ancestor was cheated out of the original mining contract'] };
     const noMine = sizedResourceEvent(iron, village([]));
-    expect(noMine.description).toMatch(/The outcome still decides who holds them/);
+    expect(noMine.description).toMatch(/who holds those rights to this day/);
     expect(noMine.lastingEffects).toEqual([]);
     expect(noMine.plotHooks).toEqual(['A rival family claims their ancestor was cheated out of the original rights to the deposits']);
     // RE-KEYED BY IDENTITY (BAR7-LINES, 2026-11-17; the culture seat's rows 137 and 138, LAW 6e, the chair's SV2): neither
     // form of the iron dispute names a lord now, so no town keeps the drawn description whole; the same claim (a town with a
     // mine keeps the mine's own words: "controls extraction", the fortified sites, the mining contract) is held on the
     // event as every town now prints it, the assertion's form kept.
-    expect(sizedResourceEvent(iron, village(['Mine (shaft)']))).toEqual({ ...iron, description: 'The settlement and a rival claimant were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.' });
+    expect(sizedResourceEvent(iron, village(['Mine (shaft)']))).toEqual({ ...iron, description: 'Rights to the iron in the local ground became the subject of a prolonged dispute between the settlement and a rival claimant. The outcome shaped who controls extraction to this day.' });
     expectAbsentWithAnchor(noMine.description, 'lord', 'a rival claimant', 'BAR7-LINES: no form names a lord');
   });
 
   it('the plague\'s healer and the wild magic\'s district declare what they presume', () => {
     const hooks = HISTORICAL_EVENTS_DATA.flatMap((e) => e.plotHooks || []).filter((h) => typeof h === 'object');
     expect(hooks).toContainEqual({ text: 'A healer who profited enormously during the plague is being asked how they stayed untouched', needs: ['healer'] });
-    expect(hooks).toContainEqual({ text: 'The strangeness is spreading slowly from the district it struck, and the authorities say that it is not', needs: ['tier: ≥ town'] });
+    expect(hooks).toContainEqual({ text: 'The affected district is slowly spreading its strangeness, and the authorities are pretending otherwise', needs: ['tier: ≥ town'] });
   });
 
   // GUARDS: the readers' towns that printed them at the base
   for (const [seed, words, anchor] of /** @type {const} */ ([
     // [seed, the words (each was a plain-literal alternation), a phrase its own history prints]
-    ['rww-village-religious_conversion-19', ['Civic buildings or a cathedral', "quarrymen's guild"], 'built in local quarry stone, and put up'], // ww-90, a village of 89
-    ['rw3-thorp-famine-1', ['the guilds negotiated'], 'the big farming families agreed'],
-    ['rww-hamlet-succession_void-1', ['who may dig for it', 'original mining contract', 'workings were fortified', 'district it struck'], 'The outcome still decides who holds them'],
+    ['rww-village-religious_conversion-19', ['Civic buildings or a cathedral', "Quarrymen's guild"], 'its larger houses raised from local quarry stone'], // ww-90, a village of 89
+    ['rw3-thorp-famine-1', ['the guilds negotiated'], 'the major farming families agreed'],
+    ['rww-hamlet-succession_void-1', ['controls extraction', 'original mining contract', 'Fortified extraction sites', 'affected district'], 'who holds those rights to this day'],
     ['rpf-village-occupied-59', ['A healer who profited'], 'The Plague Years'], // the past plague, whose hooks would carry the healer
   ])) {
     it(`${seed}: no history line names what the town lacks`, () => {
@@ -309,7 +309,7 @@ describe('W2-FIX-DATA-HISTORY item F: the arrival and the inland fish stall say 
     const decl = (/** @type {any} */ row) => ({ needs: row.needs || [], excludes: row.excludes || [] });
     const said = (/** @type {any[]} */ pool, /** @type {string} */ start) => pool.find((r) => typeof r === 'object' && String(r.text('X')).startsWith(start));
     expect(decl(said(ARRIVAL_PEOPLE.east_asian, 'Each lane seems'))).toEqual({ needs: ['tier: ≥ town'], excludes: [] });
-    expect(decl(said(ARRIVAL_PEOPLE.east_asian, 'A merchant is given tea first'))).toEqual({ needs: ['market'], excludes: [] });
+    expect(decl(said(ARRIVAL_PEOPLE.east_asian, 'Tea is poured'))).toEqual({ needs: ['market'], excludes: [] });
     expect(decl(said(ARRIVAL_PEOPLE.arabic, 'A merchant swears'))).toEqual({ needs: ['market'], excludes: [] });
     const timber = ARRIVAL_SENSES.find((/** @type {any} */ s) => s.key === 'timber');
     // BAR4-SCENES-2 (2026-11-16, re-keyed by identity): BAR4-SCENES 187c46f61 (kind A1, REVIEW-BAR-4 C45961) adds a timber need (no
@@ -333,23 +333,20 @@ describe('W2-FIX-DATA-HISTORY item G: the succession, the shortage, the purge an
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('the declarations', () => {
     const rows = HISTORICAL_EVENTS_DATA.find((e) => e.type === 'succession_crisis')?.plotHooks?.filter((h) => typeof h === 'object') || [];
-    // set to the new truth 2026-12-25 (it stood so before the pass over every sentence): the ailing ruler is no occupier's officer either
-    expect(rows.length).toBeGreaterThan(0);
-    for (const r of rows) expect(r.excludes).toEqual(['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void']);
+    for (const r of rows) expect(r.excludes).toEqual(['ruler: council', 'ruler: elder', 'crisis: succession_void']);
     expect(HISTORY_TEMPLATE_RECORD_DECLARATIONS.infiltration_fear).toEqual({ excludes: ['crisis: infiltrated'], timeline: false });
     expect(HISTORY_TEMPLATE_RECORD_DECLARATIONS.pilgrimage_surge).toEqual({ needs: ['institution: temple'], timeline: false });
     expectAbsentWithAnchor(JSON.stringify(HISTORICAL_EVENTS_DATA), 'A warehouse full of the scarce goods', 'A store of the scarce goods is being kept off the market on purpose');
   });
   for (const [seed, words, anchor] of /** @type {const} */ ([
     // [seed, the words (each was a plain-literal alternation), a phrase its own current tensions print]
-    // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): rww-hamlet-calm-6 -> -125, the lowest ruled by an Elder Council that holds the succession quarrel
-    ['rww-hamlet-calm-125', ['The ailing ruler wants a final errand'], 'People are arguing about who will lead next'], // pf-160's case: an Elder Council, and the succession quarrel whose hooks would carry it
+    ['rww-hamlet-calm-6', ['The ailing ruler wants a final errand'], 'Who will lead next is the quarrel of the day'], // pf-160's case: an Elder Council, and the succession quarrel whose hooks would carry it
     ['rww-village-under_siege-4', ['A warehouse full of the scarce goods'], 'A store of the scarce goods is being kept off the market on purpose'], // ww-1230: no warehouse
-    ['rww-metropolis-infiltrated-1', ['of enemy agents in the settlement', 'enemy agents within the settlement'], 'A dispute with a partner settlement over the terms of trade'], // ww-1261: nobody there knows
+    ['rww-metropolis-infiltrated-1', ['Talk of enemy agents in the settlement', 'enemy agents within the settlement'], 'A dispute over the terms of trade with a partner settlement'], // ww-1261: nobody there knows
   ])) {
     it(`${seed}: no such line, and the town keeps a tension`, () => {
       const s = born(seed);
-      if (seed === 'rww-hamlet-calm-125') expect(s.powerStructure.government, 'premise: rww-hamlet-calm-125: ruled by a council').toBe('Elder Council');
+      if (seed === 'rww-hamlet-calm-6') expect(s.powerStructure.government, 'premise: rww-hamlet-calm-6: ruled by a council').toBe('Elder Council');
       // the current tensions (the infiltration's past Purge may stand on the timeline: a town may have hunted agents before)
       for (const w of words) expectAbsentWithAnchor(JSON.stringify(s.history.currentTensions), w, anchor, seed);
       expect(s.history.currentTensions.length).toBeGreaterThan(0);

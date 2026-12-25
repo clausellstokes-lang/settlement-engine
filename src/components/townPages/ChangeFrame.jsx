@@ -1,7 +1,7 @@
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { refusalLine } from '../../copy/townPages.js';
-import SaveLine, { RowLines } from './SaveLine.jsx';
+import SaveLine from './SaveLine.jsx';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -16,7 +16,7 @@ export default function ChangeFrame({ kind, heading, lead, open, page, children 
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
-        <h2 className="ek-page__heading">{heading}</h2><RowLines />
+        <h2 className="ek-page__heading">{heading}</h2>
         <SaveLine inRail={inRail} acts={acts} lead={lead} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, open.town)}</p>}
       </div>

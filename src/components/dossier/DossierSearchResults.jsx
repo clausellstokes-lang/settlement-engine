@@ -26,12 +26,7 @@ import { useMemo, useState } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
-import { SectionHead, Entry, Verb } from '../organic/Devices.jsx';
-import { ForceGroup } from '../new/tabs/DefenseTab.jsx';
-import { CrisisSection } from '../new/tabs/CrisisTab.jsx';
-import { TownRumorCard, LiftedRumorCard } from '../new/tabs/RumorsTab.jsx';
-import { GoodFound } from './GoodFound.jsx';
-import { openPageAt, placeOf } from './openPageAt.js';
+import { SectionHead, Verb } from '../organic/Devices.jsx';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { enumerateDossierObjects, rankDossierObjects, isSearchActive, SEARCH_RESULTS_ID, MATCH } from '../../domain/dossier/dossierSearch.js';
@@ -43,7 +38,7 @@ import { Ts } from '../new/tabConstants.js';
 import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
 import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
 import { Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
-import { PowerRow, SeatFound, rosterRowsOf, noShareOf, seatPowersOf } from '../new/tabs/PowerTab.jsx';
+import { PowerRow, rosterRowsOf, noShareOf, seatPowersOf } from '../new/tabs/PowerTab.jsx';
 import { seatListNamed } from '../new/tabs/powerView.js';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
@@ -191,7 +186,7 @@ const RENDERERS = Object.freeze({
     Component: ConflictEntry, page: 'lk-relationships-page',
     props: (o, ctx) => {
       const conflict = pageConflictOf(ctx.page.relationships.page?.conflicts, o.raw);
-      return conflict ? { conflict, settlement: ctx.page.record, reader: ctx.page.reader } : null;
+      return conflict ? { conflict } : null;
     },
   },
   event: {
@@ -219,19 +214,6 @@ const RENDERERS = Object.freeze({
       return entry ? entry.props : null;
     },
   },
-  // THE OTHER PAGES' THINGS (the lane SEARCH WORDS of 2026-12-25, S4), each drawn by its page's own piece from what the search
-  // read for this reader off the record the pages are handed (`ctx.handed`; dossierSearchPages.js), its name the way to its place on that page (openPageAt.js).
-  seat: { Component: SeatFound, page: 'lk-power-page', props: (o, ctx) => ({ head: o.raw, settlement: ctx.handed, reader: ctx.page.reader, onOpen: ctx.openAt(o) }) },
-  good: { Component: GoodFound, page: 'lk-ledger-page', props: (o, ctx) => ({ ...o.raw, onOpen: ctx.openAt(o) }) },
-  force: {
-    Component: ForceGroup, page: 'lk-defense-page',
-    props: (o, ctx) => ({ label: o.raw.label, members: o.raw.members, settlement: ctx.handed, audience: ctx.page.reader ? 'reader' : 'owner', onOpen: ctx.openAt(o) }),
-  },
-  crisis: {
-    Component: CrisisFound, page: 'lk-crisis-page',
-    props: (o, ctx) => (ctx.page.reader ? { ...o.raw, onOpen: ctx.openAt(o) } : { section: o.raw, settlement: ctx.handed, onOpen: ctx.openAt(o) }),
-  },
-  rumour: { Component: RumourFound, page: 'lk-rumors-page', props: (o, ctx) => ({ row: o.raw, reader: ctx.page.reader, onOpen: ctx.openAt(o) }) },
   // SW-B7b item 3: one shipped site's carried text, verbatim — no new words; the group's header
   // above is the jump to the tab that prints it.
   prose: { Component: ShippedProse, props: (o) => ({ lines: Array.isArray(o.raw) ? o.raw.map(String) : [] }) },
@@ -245,21 +227,6 @@ const RENDERERS = Object.freeze({
 function ShippedProse({ lines }) {
   if (!lines.length) return null;
   return <p className="lk-chrome-prose">{lines.join(' ')}</p>;
-}
-
-/** A rumour as this reader's page draws it: the maker's with what is so, a reader's by its telling and where it is heard alone. */
-function RumourFound({ row, reader, onOpen }) {
-  return reader ? <LiftedRumorCard row={row} onOpen={onOpen} /> : <TownRumorCard words={row} onOpen={onOpen} />;
-}
-
-/** A crisis as this reader's page draws it: the maker's, its section of the Crisis page; a reader's, the Overview's own lines. */
-function CrisisFound({ section = null, settlement = null, stress = null, said = '', hook = '', onOpen }) {
-  if (section) return <CrisisSection section={section} settlement={settlement} onOpen={onOpen} />;
-  return (
-    <Entry crisis name={<Verb onAction={onOpen}>{String(said)}</Verb>} lines={hook ? [{ label: 'Hook', value: hook }] : []}>
-      {stress.summary}
-    </Entry>
-  );
 }
 
 /**
@@ -292,7 +259,7 @@ const drawnObject = (object, ctx) => !!RENDERERS[object.type]?.props(object, ctx
  */
 function FoundGroup({ group, label, ctx, onOpenTab }) {
   const [all, setAll] = useState(false);
-  const drawn = group.objects;
+  const drawn = group.objects.filter((object) => drawnObject(object, ctx));
   const more = drawn.length - GROUP_CAP;
   return (
     <section className="lk-block" data-testid={`search-group-${group.tab}`} aria-label={label}>
@@ -335,27 +302,22 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
   const canAuthor = !!npcProps.canAuthorNpc; // the Institutions page is handed the same word (OutputContainer :: npcAuthoringAllowed)
-  // A RESULT IS ITS PAGE'S OWN ENTRY, COMPUTED FROM THE COPY THE SEARCH SEARCHED: where the search projects (the player view alone),
+  // A RESULT IS ITS PAGE'S OWN ENTRY, COMPUTED FROM THE COPY THE SEARCH SEARCHED: where the search projects (the player flag),
   // every kind's entry is computed from the search's own copy, never from the record the results were handed.
   const pageRecord = playerView ? enumeration.settlement : settlement;
   const page = useMemo(() => pageContext(pageRecord, { publicDossier, playerView, canAuthor }), [pageRecord, publicDossier, playerView, canAuthor]);
-  // where a found thing stands on its page (null: at the page's head)
-  const openAt = (object) => () => openPageAt(onOpenTab, object.tab, placeOf(object));
-  const ctx = { ...baseCtx, page, handed: settlement, openAt, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
+  const ctx = { ...baseCtx, page, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
   if (!isSearchActive(query)) return children;
-  // WHAT IS NOT DRAWN IS NOT SAID (S6): a found thing its page does not draw for this reader makes no heading and no count, so
-  // the results are exactly what is drawn; with nothing drawn, nothing was found.
-  const groups = result.groups.map((group) => ({ ...group, objects: group.objects.filter((object) => drawnObject(object, ctx)) })).filter((group) => group.objects.length);
 
   return (
     <Surface id={SEARCH_RESULTS_ID} role="region" aria-label={`Search results for ${q}`} className="lk-page lk-chrome-results"
       data-look-page="">
-      {groups.length === 0 && (
+      {result.total === 0 && (
         <p className="lk-chrome-none">{`Nothing found for “${q}”.`}</p>
       )}
-      {groups.map((group) => (
+      {result.groups.map((group) => (
         <FoundGroup key={`${q}:${group.tab}`} group={group} label={labelOf(group.tab)} ctx={ctx} onOpenTab={onOpenTab} />
       ))}
     </Surface>

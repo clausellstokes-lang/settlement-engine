@@ -21,10 +21,8 @@
 
 /* ── Magic ─────────────────────────────────────────────────────────────────── */
 .lk-magic-display { padding: 0.35rem 0 1.1rem; }
-/* On a phone the label and its word share a line; from the kit's desk width they stand in its two columns, as on every page. */
-.lk-magic-facet { break-inside: avoid; }
+.lk-magic-facet { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.5rem; break-inside: avoid; }
 .lk-magic-facet .lk-fields__label { margin: 0; }
-@container lkpage (max-width: 43.99rem) { .lk-magic-facet { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.5rem; } }
 /* The kit's line between field rows (organicDevices.css :: .lk-fields__row) cannot reach the facets: the column
    primitive (NameColumns) wraps each row, so every row is a first child. The same hairline, by the kit's own token,
    above every row but the first of a column (six rows: one column on a phone, two at the desk, three and three). */

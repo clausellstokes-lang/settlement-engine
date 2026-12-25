@@ -51,7 +51,6 @@ import AccountSubscriptionSection from '../../src/components/account/AccountSubs
 import AccountAutoReloadPanel from '../../src/components/account/AccountAutoReloadPanel.jsx';
 import AccountSeatTransferPanel from '../../src/components/account/AccountSeatTransferPanel.jsx';
 import { RedeemBlock } from '../../src/components/account/ReferralRedeemBlocks.jsx';
-import { flip, isOn } from '../helpers/onOff.js';
 
 /** The control is a disabled button and the pill sits INSIDE it. */
 function expectLockedWithPill(button) {
@@ -117,11 +116,11 @@ describe('the Account, with the switch off', () => {
   test('row 7, its anchor: a stored setting that is on keeps the panel, so it can still be turned off', async () => {
     mocks.fetchSettings.mockResolvedValue({ enabled: true, thresholdCredits: 5, targetCredits: 25, monthlyCapCents: 4000, exists: true });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    await screen.findByRole('group', { name: 'Reload credits automatically' });
-    expect(isOn('Reload credits automatically')).toBe(true);
-    // Its save is launch-locked while it would keep enabling; once turned off (turning off, never a purchase) it is drawn.
+    const enable = await screen.findByRole('checkbox');
+    expect(enable.checked).toBe(true);
+    // Its save is launch-locked while it would keep enabling; once unticked (turning off, never a purchase) it is drawn.
     expect(screen.queryByRole('button', { name: /Save auto-reload/ })).toBeNull();
-    flip('Reload credits automatically');
+    fireEvent.click(enable);
     expect(await screen.findByRole('button', { name: /Save auto-reload/ })).toBeTruthy();
   });
 

@@ -105,7 +105,7 @@ export default function DmScreen() {
   if (!settlement) {
     return (
       <div className="sg">
-        <div className="sg-sheet">
+        <div className="sg-sheet sg-sheet--reading">
           <div className="sg-head">
             <h1>DM Screen</h1>
           </div>

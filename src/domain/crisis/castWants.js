@@ -25,19 +25,19 @@ import { isSeatVacant } from '../people/seatKeeper.js';
  */
 export const CAST_WANTS = Object.freeze(/** @type {Record<string, ReadonlyArray<CastWant>>} */ ({
   instigator: Object.freeze([
-    Object.freeze({ id: 'instigator.1', text: 'keep pressing until the seat gives way, and not be seen doing it.' }),
+    Object.freeze({ id: 'instigator.1', text: 'keep the pressure on until the seat gives way, and keep their own hand out of sight.' }),
     Object.freeze({ id: 'instigator.2', text: 'use this crisis to take the seat for themselves.' }),
     Object.freeze({ id: 'instigator.3', text: 'be the one people turn to when the seat fails.' }),
   ]),
   brunt: Object.freeze([
     Object.freeze({ id: 'brunt.1', text: 'get {people} their fair share of the {scarce}.' }),
     Object.freeze({ id: 'brunt.2', text: 'be heard by the seat before the {noun} takes what {people} have left.' }),
-    Object.freeze({ id: 'brunt.3', text: 'hold {people} together through the {noun}.' }),
+    Object.freeze({ id: 'brunt.3', text: 'hold {people} together through the {noun}, and remember who helped.' }),
   ]),
   lever: Object.freeze([
     Object.freeze({ id: 'lever.1', text: 'decide who gets the {scarce}, and not be blamed by those who go without.' }),
-    Object.freeze({ id: 'lever.2', text: 'keep {house} working through the {noun}.' }),
-    Object.freeze({ id: 'lever.3', text: 'share out the {scarce} without making enemies over it.' }),
+    Object.freeze({ id: 'lever.2', text: 'keep {house} working through the {noun}, whatever it costs them.' }),
+    Object.freeze({ id: 'lever.3', text: 'share out the {scarce} without making enemies of those who go without.' }),
   ]),
   exploiter: Object.freeze([
     Object.freeze({ id: 'exploiter.1', text: 'sell {scarce} for as much as they can get while others go without.' }),
@@ -76,7 +76,7 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   ]),
   'leaving.voice': Object.freeze([
     want('leaving.voice.1', 'see that everyone who wants to go can leave safely, with what they own.'),
-    want('leaving.voice.2', 'leave before they are made to stay.'),
+    want('leaving.voice.2', 'be gone before anyone decides to hold them here.'),
     want('leaving.voice.3', 'hear those in charge say openly why so many are leaving.'),
   ]),
   'monster_pressure.brunt': Object.freeze([
@@ -87,7 +87,7 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   'monster_pressure.exploiter': Object.freeze([
     want('monster_pressure.exploiter.1', 'be paid for protection by people too afraid to refuse.'),
     want('monster_pressure.exploiter.2', 'buy cheaply from people the raids have frightened into leaving.'),
-    want('monster_pressure.exploiter.3', 'get rich on the raids and let nobody know how.'),
+    want('monster_pressure.exploiter.3', 'come out of the raids richer than they went in, without anyone tracing how.'),
   ]),
   'politically_fractured.voice': Object.freeze([
     want('politically_fractured.voice.1', 'be treated as an equal by whoever ends up in the seat.'),
@@ -102,17 +102,17 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   'succession_void.voice': Object.freeze([
     want('succession_void.voice.1', 'be named to the seat before anyone looks too closely at the claim.'),
     want('succession_void.voice.2', 'win over enough people to take the seat without a fight.'),
-    want('succession_void.voice.3', 'get the claim put in writing, where nobody can argue with it.'),
+    want('succession_void.voice.3', 'see the claim put in writing before anyone can argue with it.'),
   ]),
   'insurgency.leader': Object.freeze([
     want('insurgency.leader.1', 'win over enough people that the seat has to give way.'),
-    want('insurgency.leader.2', 'see the seat change hands without bloodshed.'),
+    want('insurgency.leader.2', 'see the seat change hands without blood being shed.'),
     want('insurgency.leader.3', 'make whoever holds the seat answer to the people here.'),
     want('insurgency.leader.4', 'win a say for people who have never had one.'),
   ]),
   'insurgency.target': Object.freeze([
     want('insurgency.target.1', 'keep the seat until this is over, and remember who stood by them.'),
-    want('insurgency.target.2', 'learn who is behind the unrest.'),
+    want('insurgency.target.2', 'learn who is behind the unrest before it goes any further.'),
     want('insurgency.target.3', 'give way just enough to stay in the seat.'),
   ]),
   'slave_revolt.leader': Object.freeze([
@@ -123,7 +123,7 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   'slave_revolt.target': Object.freeze([
     want('slave_revolt.target.1', 'end the revolt before word of it spreads.'),
     want('slave_revolt.target.2', 'find out who helped the revolt begin.'),
-    want('slave_revolt.target.3', 'talk to the rebels in secret.'),
+    want('slave_revolt.target.3', 'talk to the rebels without anyone learning of it.'),
   ]),
   'religious_conversion.voice': Object.freeze([
     want('religious_conversion.voice.1', 'win over whoever holds the seat, because the rest will follow.'),
@@ -132,8 +132,8 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   ]),
   'religious_conversion.target': Object.freeze([
     want('religious_conversion.target.1', 'keep the two sides from coming to blows.'),
-    want('religious_conversion.target.2', 'hold on to the seat until this is over.'),
-    want('religious_conversion.target.3', 'give both sides just enough to stay in the seat.'),
+    want('religious_conversion.target.2', 'keep the seat until this is over, and remember who stood by them.'),
+    want('religious_conversion.target.3', 'give way just enough to stay in the seat.'),
   ]),
   'recently_betrayed.voice': Object.freeze([
     want('recently_betrayed.voice.1', 'name whoever sold the place out, no matter who it turns out to be.'),
@@ -142,17 +142,17 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   ]),
   'recently_betrayed.target': Object.freeze([
     want('recently_betrayed.target.1', 'find out what was sold, and to whom, before the buyer uses it.'),
-    want('recently_betrayed.target.2', 'learn who else knew about the betrayal.'),
+    want('recently_betrayed.target.2', 'learn who else knew before anything more is lost.'),
     want('recently_betrayed.target.3', 'be trusted again by the people here.'),
   ]),
   'infiltrated.agent': Object.freeze([
     want('infiltrated.agent.1', 'be trusted here a little longer.'),
-    want('infiltrated.agent.2', 'find out what they were sent to find out, and leave unnoticed.'),
+    want('infiltrated.agent.2', 'learn what they were sent to learn, and be gone before anyone asks.'),
     want('infiltrated.agent.3', 'find one more person here who can be bought.'),
   ]),
   'infiltrated.instigator': Object.freeze([
     want('infiltrated.instigator.1', 'keep people from asking who is really deciding things.'),
-    want('infiltrated.instigator.2', 'get friends of the outsiders into every post worth having.'),
+    want('infiltrated.instigator.2', 'see friends of the outsiders in every post that matters.'),
     want('infiltrated.instigator.3', 'use what the outsiders know to come out ahead of the seat.'),
   ]),
   'infiltrated.collaborator': Object.freeze([
@@ -167,7 +167,7 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   ]),
   'under_siege.profiteer': Object.freeze([
     want('under_siege.profiteer.1', 'sell what they have stored while nobody can bring in more.'),
-    want('under_siege.profiteer.2', 'be a good deal richer when the {noun} is over.'),
+    want('under_siege.profiteer.2', 'come out of the {noun} richer, and never be asked how.'),
   ]),
   'occupied.face': Object.freeze([
     want('occupied.face.1', 'keep the place quiet and its taxes coming in, without sending for more soldiers.'),
@@ -175,12 +175,12 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
     want('occupied.face.3', 'win over someone people here trust, so that fewer orders need force behind them.'),
   ]),
   'occupied.collaborator': Object.freeze([
-    want('occupied.collaborator.1', lineText({ text: 'stay useful to the occupiers without the neighbours finding out.', needs: ['crisis: occupation'] })),
+    want('occupied.collaborator.1', lineText({ text: 'stay useful to the occupiers, and keep the neighbours from learning how useful.', needs: ['crisis: occupation'] })),
     want('occupied.collaborator.2', 'be safe whichever way the {noun} ends.'),
     want('occupied.collaborator.3', lineText({ text: 'get a post from the occupiers that will outlast them.', needs: ['crisis: occupation'] })),
   ]),
   'occupied.profiteer': Object.freeze([
-    want('occupied.profiteer.1', lineText({ text: 'sell the occupiers what they need, and never say for how much.', needs: ['crisis: occupation'] })),
+    want('occupied.profiteer.1', lineText({ text: 'sell the occupiers what they need, and keep the price from the neighbours.', needs: ['crisis: occupation'] })),
     want('occupied.profiteer.2', 'buy up what the {noun} forces others to sell.'),
   ]),
   'wartime.voice': Object.freeze([
@@ -190,7 +190,7 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   ]),
   'wartime.profiteer': Object.freeze([
     want('wartime.profiteer.1', 'sell to the army, and be paid before the {noun} ends.'),
-    want('wartime.profiteer.2', 'make money out of the {noun} without anyone asking how.'),
+    want('wartime.profiteer.2', 'come out of the {noun} richer, and never be asked how.'),
   ]),
   'indebted.treater': Object.freeze([
     want('indebted.treater.1', 'win more time from the creditor, and pledge nothing the place needs to live.'),
@@ -200,7 +200,7 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
   'indebted.voice': Object.freeze([
     want('indebted.voice.1', 'take back what they were sent for, and be gone before it comes to blows.'),
     want('indebted.voice.2', 'find out what this place is keeping from the creditor.'),
-    want('indebted.voice.3', 'leave with what the creditor is owed, without a fight if possible.'),
+    want('indebted.voice.3', 'leave with what the creditor is owed, and without a fight if there is a choice.'),
   ]),
   'indebted.profiteer': Object.freeze([
     want('indebted.profiteer.1', 'buy cheaply what others must sell to pay the debt.'),

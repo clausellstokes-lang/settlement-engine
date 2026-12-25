@@ -3,7 +3,7 @@
  *
  * A person's rough age stands at `npc.physical.age` and keeps a family straight. No door prints, shares, downloads or
  * sends it. Forty forged settlements of every size are walked, each word of them: the view the book and the Foundry
- * files print from, the cards' roots lines, the shared copy (a reader's and the whole share), and what is sent.
+ * files print from, the cards' roots lines, the shared copy (a reader's and the whole share), and the maker's own files.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -15,6 +15,7 @@ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 import { buildFoundryModuleFiles } from '../../../src/foundry/moduleBuilder.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
+import { filesWithoutSeeds } from '../../../src/lib/exportSeedStrip.js';
 import { looksWithoutAge, withoutAges } from '../../../src/domain/people/ageStaysHere.js';
 import { rootsLineOf } from '../../../src/domain/voices/roots.js';
 import { ageWordsIn, textsOf } from '../../helpers/ageWords.js';
@@ -73,12 +74,11 @@ describe('nobody\'s age leaves the record', () => {
     }
   });
 
-  // RE-AIMED: the maker's own file went (2026-12-25); the strip it used stands for what is sent to an AI (lib/ai.js).
-  it('what is sent carries none, a campaign\'s members included; the store is not touched', () => {
+  it('the maker\'s own files carry none, their earlier versions and a campaign\'s members included; the store is not touched', () => {
     const s = towns[20];
-    const save = { id: 'a', settlement: s };
+    const save = { id: 'a', settlement: s, versionHistory: [{ id: 'v', settlement: s }] };
     const campaign = { id: 'c', name: 'Vale', worldState: { pausedAdvance: { preIntervalUndo: { saves: [{ id: 'a', settlement: s }] } } } };
-    const files = withoutAges({ saves: [save], campaigns: [campaign] });
+    const files = filesWithoutSeeds({ saves: [save], campaigns: [campaign] });
     expect(holdsAge(files)).toBe(false);
     expect(holdsAge(save) && holdsAge(campaign)).toBe(true);
     expect(files.saves[0].settlement.npcs.map((n) => n.name)).toEqual(s.npcs.map((n) => n.name));

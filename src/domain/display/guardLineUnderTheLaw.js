@@ -69,8 +69,8 @@ export const GUARD_LAW_SIBLINGS = Object.freeze({
   'There is no watch here. A thief is known by name within a day, and everyone shuns them until they make it right.': declaredSet(
     'There is no watch here. A thief is known by name within a day, and everyone shuns them until they make it right.',
     'There is no watch here. Everyone knows who the thieves are, and nobody can make them give anything back.'),
-  ' With a functioning court and a prison, criminals do get punished.': declaredSet(
-    ' With a functioning court and a prison, criminals do get punished.', COURT_AND_PRISON_UNDER_COLLAPSE),
+  ' A functioning court and prison mean crimes carry real consequences.': declaredSet(
+    ' A functioning court and prison mean crimes carry real consequences.', COURT_AND_PRISON_UNDER_COLLAPSE),
   ' A wrong done here goes before the court, and the guilty can be locked up for it.': declaredSet(
     ' A wrong done here goes before the court, and the guilty can be locked up for it.', COURT_AND_PRISON_UNDER_COLLAPSE),
   ' Thieves here know that the court sits and the cells are real.': declaredSet(

@@ -114,6 +114,8 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const clearSavedSettlements = useStore(s => s.clearSavedSettlements);
   const withSettlementDeletionLock = useStore(s => s.withSettlementDeletionLock);
   const deleteCampaign = useStore(s => s.deleteCampaign);
+  const importAccountData = useStore(s => s.importAccountData);
+  const canSave = useStore(s => s.canSave());
   const activeSaves = activeSaveCount(savedSettlements);
   const inactiveSaves = inactiveRetentionCount(savedSettlements);
   const isMobile = useIsMobile();
@@ -499,7 +501,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         />
       )}
 
-      {/* Data & Privacy (consent, shares, bulk delete, deletion request). */}
+      {/* Data & Privacy (import, export, bulk delete, deletion request, consent). */}
       {section === 'data' && (
         <AccountDataPrivacySection
           auth={auth}
@@ -508,6 +510,9 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           onDeleteAllSettlements={handleDeleteAllSettlements}
           onDeleteAllCampaigns={handleDeleteAllCampaigns}
           onSignOut={handleSignOut}
+          onImport={importAccountData}
+          canSave={canSave}
+          maxSaves={maxSaves}
           modelPreference={modelPreference} setModelPreference={setModelPreference}
           profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
           handleSaveProfilePreferences={handleSaveProfilePreferences}

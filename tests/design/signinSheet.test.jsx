@@ -4,7 +4,7 @@
  * the seventeenth chair's plate for the sign-in family, ruled 2026-12-08).
  *
  * What a visitor is promised on /signin, held by rendering the page:
- *   1. the page's root is the grammar's (`.sg`), its sheet the one sheet (`sg-sheet`; 2026-12-25: the narrower reading sheet is gone);
+ *   1. the page's root is the grammar's (`.sg`), its sheet the reading sheet (`sg-sheet sg-sheet--reading`);
  *   2. the plate carries NO band, card, corner, shadow, gradient or inline size: no element of the page's own sets a
  *      font size, a background, a box border, a left stripe, a rounded corner, a shadow or a gradient in its style
  *      attribute. A control drawn by the house's shared Button and IconButton primitives keeps that primitive's own
@@ -92,13 +92,13 @@ describe('the sign-in plate reader (controls first)', () => {
 // (no account, no service). The phase with no reset link ('no-session') is what a configured build shows, and is read in
 // the browser by the lane's tools.
 describe('/set-new-password stands on the grammar, its form and its notice (red before its rebuild, green after)', () => {
-  it("the page's root is the grammar's `.sg`, its sheet the one sheet, no line under the title (S14)", () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, no line under the title (S14)", () => {
     const { container } = render(<SetNewPasswordPage />);
     const root = container.firstElementChild;
     expect(root, 'the page rendered nothing').toBeTruthy();
     expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
     const sheet = root.querySelector('.sg-sheet');
-    expect(sheet?.className, 'the one sheet under the root').toBe('sg-sheet sg-signin-sheet');
+    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
     expect(sheet.querySelector('h1')?.textContent).toBe('Set a new password');
     expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull(); // anchored: the h1 above is read from the same head
   });
@@ -136,7 +136,7 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 
-  it("the page's root is the grammar's `.sg`, its sheet the one sheet, its title the h1", () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, its title the h1", () => {
     const saved = useStore.getState().auth;
     try {
       at(PHASES[2][1]);
@@ -145,7 +145,7 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
       expect(root, 'the page rendered nothing').toBeTruthy();
       expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
       const sheet = root.querySelector('.sg-sheet');
-      expect(sheet?.className, 'the one sheet under the root').toBe('sg-sheet sg-signin-sheet');
+      expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
       expect(sheet.querySelector('h1')?.textContent).toBe('Confirm your email');
     } finally {
       useStore.setState({ auth: saved });
@@ -179,7 +179,7 @@ describe('/confirm-email stands on the grammar, each phase (red before its rebui
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 
-  it("the page's root is the grammar's `.sg`, its sheet the one sheet, the phase's title the h1", () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, the phase's title the h1", () => {
     const saved = useStore.getState().auth;
     try {
       for (const [phase, auth, title] of PHASES) {
@@ -189,7 +189,7 @@ describe('/confirm-email stands on the grammar, each phase (red before its rebui
         expect(root, `${phase}: the page rendered nothing`).toBeTruthy();
         expect(root.classList.contains('sg'), `${phase}: root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
         const sheet = root.querySelector('.sg-sheet');
-        expect(sheet?.className, `${phase}: the one sheet under the root`).toBe('sg-sheet sg-signin-sheet');
+        expect(sheet && sheet.classList.contains('sg-sheet--reading'), `${phase}: no reading sheet under the root`).toBe(true);
         expect(sheet.querySelector('h1')?.textContent, phase).toBe(title);
         unmount();
       }

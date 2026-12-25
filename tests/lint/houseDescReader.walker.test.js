@@ -163,7 +163,6 @@ const audienceOf = (span) => {
     'src/components/new/tabs/servicesView.js': { svc: [3, 'a service row (the old ServicesTab.jsx\'s two reads and ServiceItem\'s one, carried by the tab switched in place)'] },
     // LOOK HOUSES 6 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of PowerTab.jsx and its strata
     // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
-    'src/components/townPages/nameTold.js': { row: [1, 'a power, printed through powerDescShownOf; the house beside it goes through institutionDescShown (WHAT CHANGES, 2026-12-25)'] },
     'src/components/new/tabs/PowerTab.jsx': { f: [3, 'a power (PowerStrata.jsx\'s read, in the register, the Power tab since TABS SWITCH F 1), printed through powerDescShownOf; whether it has words to change (two)'] },
     // the editing kit (QUILLS 1): three keys of its table of readers, `<part>.desc`, no read of a field
     'src/components/editKit/printedWords.js': { power: [1, 'a key: a power\'s words'], crimePattern: [1, 'a key: a kind of crime\'s words'], income: [1, 'a key: an income line\'s words'] },

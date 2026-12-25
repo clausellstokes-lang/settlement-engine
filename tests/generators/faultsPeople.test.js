@@ -81,8 +81,8 @@ describe("FAULTS-PEOPLE 14e · a trade's hook is not dealt to a card that keeps 
     for (const row of set ?? []) expect(pool.includes(/** @type {any} */ (row)), plotHookText(row)).toBe(true);
     // a trade's own line is not among them (the pool's shop and its customers); a debt bought up is
     const named = new Set([...(set ?? [])].map((row) => plotHookText(row).trim()));
-    expect(named.has('They can prove that prices are fixed across the whole market, but saying so would help their rivals too.')).toBe(false);
-    expect(named.has("Someone is buying up their debts. They do not know who it is, or when the debts will be called in.")).toBe(true);
+    expect(named.has('They have evidence of price-fixing across the whole market. Publishing it helps their competition as much as their customers.')).toBe(false);
+    expect(named.has("Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.")).toBe(true);
   });
 
   it('over the towns where it stood: no soldier who keeps no trade holds a trade line, and each keeps one hook', () => {
@@ -114,7 +114,7 @@ describe("FAULTS-PEOPLE 14e · a trade's hook is not dealt to a card that keeps 
     }
     // C5296 beside them: the garrison commander (one seat, the Garrison Bloc) no longer holds the market's price-fixing
     expect(hookOf('the garrison commander'), 'the garrison commander keeps one hook').not.toBe('');
-    expect(hookOf('the garrison commander')).not.toMatch(/prices are fixed across the whole market/); // anchored: the card's one hook is pinned non-empty on the line above, beside its two siblings printed in full
+    expect(hookOf('the garrison commander')).not.toMatch(/price-fixing/); // anchored: the card's one hook is pinned non-empty on the line above, beside its two siblings printed in full
   }, 120_000);
 
   /** a constructed record: one card of a house, its seats, its hook @param {any} house @param {string[]} seats @param {string} hook */
@@ -127,7 +127,7 @@ describe("FAULTS-PEOPLE 14e · a trade's hook is not dealt to a card that keeps 
   const GARRISON = { name: 'Garrison', category: 'Defense', priorityCategory: 'military', catalogId: 'garrison' };
   const COMPANY = { name: 'Free company hall', category: 'Defense', priorityCategory: 'military', catalogId: 'free_company_hall' };
   const SHOP = 'A lender has bought the note on their shop and wants it settled by the end of the month.';
-  const DEBTS = "Someone is buying up their debts. They do not know who it is, or when the debts will be called in.";
+  const DEBTS = "Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.";
 
   it('a constructed garrison commander on no seat of trade: the shop line is refused and the card redraws a line that is no trade', () => {
     const out = truePersonHooks(/** @type {any} */ (record(GARRISON, ['War council'], SHOP)), 'none');

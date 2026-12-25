@@ -91,14 +91,12 @@ describe('the dice on a person\'s page', () => {
       const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});
       // RE-AIMED (the owner's words of about 23:10 UTC the same day, the wording pass): a secret stands with its full stop, as every other line here does
       const words = (o) => curly(key === 'presentation' ? listed.rows[listed.options.indexOf(o)].behaviour : key === 'secret' ? withStop(o) : o);
-      // RE-AIMED (TRAIT CHOICES, the owner's words of 2026-12-25: several at once): a trait's own words stand among the five, on the black blot
-      const own = listed.chosen ?? [];
-      const others = [...own, ...listed.options.filter((o) => o !== listed.current)].map(words);
+      const others = listed.options.filter((o) => o !== listed.current).map(words);
       const drawn = await comeTo(container, key);
       expect(container.querySelectorAll('.ek-ready'), 'one list on the page').toHaveLength(1);
       expect(drawn.length, `${key}: five at the most`).toBe(Math.min(5, others.length));
       expect(said(drawn).filter((x) => !others.includes(x)), `${key}: ready ones alone`).toEqual([]);
-      expect(said(drawn.filter((b) => b.getAttribute('aria-pressed') === 'true')), key).toEqual(own);
+      expect(drawn.filter((b) => b.getAttribute('aria-pressed') === 'true'), key).toEqual([]);
       if (key !== 'secret') continue;
       const notes = drawn.map((b) => b.closest('li').querySelector('.ek-ready__note')?.textContent || '');
       expect(notes).toEqual(said(drawn).map((w) => curly(listed.rows[listed.options.findIndex((o) => words(o) === w)].stakes || '')));

@@ -35,23 +35,23 @@ const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, n
 export const COMMONER_RESENTMENTS_DM = Object.freeze({
   /** criminal opportunity >= 70: the law bends ("the watch" only where the record keeps a watch). */
   crime70: frozen([
-    { id: 'K70_0', text: 'People resent that the watch can be paid to look the other way.', needs: ['watch'] },
-    { id: 'K70_1', text: 'The watch sees nothing when the right purse is opened.', needs: ['watch'] },
+    { id: 'K70_0', text: 'Commoners resent the watch turning a blind eye to the right pockets.', needs: ['watch'] },
+    { id: 'K70_1', text: 'Commoners grumble that the watch looks the other way when the right purse is opened.', needs: ['watch'] },
     { id: 'K70_2', text: 'People resent that those who keep order here seem to see only what suits them.', needs: ['guardPresence'] },
-    { id: 'K70_3', text: 'With the right friends you can get away with wrongdoing here, people say.', needs: [] },
+    { id: 'K70_3', text: 'Commoners say that wrongdoing goes unpunished here if the wrongdoer has the right friends.', needs: [] },
     { id: 'K70_4', text: 'Ordinary folk resent that the law here bends for anyone who can pay.', needs: [] },
     { id: 'K70_5', text: 'People grumble that honest folk are pressed hard while lawbreakers with money walk free.', needs: [] },
   ]),
   /** criminal opportunity >= 55 and below 70: smugglers (only where a smuggling house stands; B3 F2) and wrongdoing pays
    * (the chair's three of 18:47). */
   crime55: frozen([
-    { id: 'K55_0', text: 'The smugglers pay no tax while honest carts queue, and people resent it.', needs: ['house: smuggling', 'gate', 'route open'], excludes: ['crisis: under_siege'] },
+    { id: 'K55_0', text: 'Commoners resent the smugglers who pay no tax while honest carts queue.', needs: ['house: smuggling', 'gate', 'route open'], excludes: ['crisis: under_siege'] },
     { id: 'K55_1', text: 'Commoners resent the smugglers who slip goods past while honest traders pay their dues.', needs: ['house: smuggling', 'market'], excludes: ['crisis: under_siege'] },
     { id: 'K55_2', text: 'People grumble that smuggled goods undercut honest sellers at the market.', needs: ['house: smuggling', 'market'], excludes: ['crisis: under_siege'] },
-    { id: 'K55_3', text: 'Honest carriers have to wait their turn while smugglers come and go as they please.', needs: ['house: smuggling', 'route open'], excludes: ['crisis: under_siege'] },
+    { id: 'K55_3', text: 'Honest carriers resent waiting their turn while smugglers come and go as they please.', needs: ['house: smuggling', 'route open'], excludes: ['crisis: under_siege'] },
     { id: 'K55_4', text: 'People grumble that those who break the rules do better here than those who keep them.', needs: [] },
-    { id: 'K55_5', text: 'Crime pays better here than work, honest folk will tell you.', needs: [] },
-    { id: 'K55_6', text: 'Everyone knows of the wrongdoing here, and very little is done about it.', needs: [] },
+    { id: 'K55_5', text: 'Honest folk say that crime pays better here than work.', needs: [] },
+    { id: 'K55_6', text: 'People resent how little is done about wrongdoing that everyone knows of.', needs: [] },
   ]),
 });
 

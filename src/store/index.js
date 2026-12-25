@@ -23,6 +23,7 @@
  *   ui                – cross-cutting UI flags (modals, wizard step / mode)
  *   displayPrefs      – PERSISTED device-scoped display preferences (uiSlice's
  *                       persisted counterpart; see that slice's header)
+ *   accountImport     – the "Import my data" write pipeline (batch + rollback)
  *   fogEdit           – map fog-of-war editing state
  *
  * Usage:
@@ -57,15 +58,16 @@ import { createInstantWorldSlice }  from './instantWorldSlice.js';
 import { createOnboardingSlice }    from './onboardingSlice.js';
 import { createUiSlice }            from './uiSlice.js';
 import { createDisplayPrefsSlice }  from './displayPrefsSlice.js';
+import { createAccountImportSlice } from './accountImportSlice.js';
 // W-H4 — the DM's three verbs over the world NPC ledger, plus their inverse. Thin and
 // eager by construction: the bodies dynamic-import on first use.
 import { createNpcVerbsSlice }      from './npcVerbsSlice.js';
 import { mergePersistedState }     from './persistMerge.js';
-import { partializeStoreState, PERSIST_KEY } from './persistProjection.js'; import { townInItsTab } from './tabDraft.js';
+import { partializeStoreState, PERSIST_KEY } from './persistProjection.js';
 import { setCustomContentSource }   from '../lib/customContentSource.js';
 import { setCrashForensics }        from '../lib/errorReporter.js';
 import { buildCrashForensics }      from '../lib/crashForensics.js';
-import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js'; import { createdAfter } from './lineAfter.js'; import { outWhile, sameSettlement, standingMark } from './saveUnderWay.js';
+import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js'; import { createdAfter } from './lineAfter.js';
 
 /**
  * THE PERSIST DOOR, MADE NON-FATAL (2026-09-18).
@@ -117,15 +119,16 @@ export const useStore = create(
           ...createOnboardingSlice(set),
           ...createUiSlice(set, get),
           ...createDisplayPrefsSlice(set, get),
+          ...createAccountImportSlice(set, get),
           ...createNpcVerbsSlice(set, get),
         })),
         {
-          // Taken from the projection (persistProjection.js). One spelling.
+          // Taken from the projection, which must read this key back to tell its own
+          // tab's draft from another tab's (persistProjection.js). One spelling.
           name: PERSIST_KEY,
           // The default storage with every access wrapped — see the comment on
           // resilientLocalStorage above.
-          // …and a visitor's town not saved parted from the rest, into the tab's own storage (tabDraft.js).
-          storage: townInItsTab(createJSONStorage(() => resilientLocalStorage)),
+          storage: createJSONStorage(() => resilientLocalStorage),
           // store-6: an explicit persist version + a migrate hook, so a future
           // persisted-shape change has a real upgrade seam instead of silently
           // forking returning users. v2 adds the JSON-safe, field-level config
@@ -226,13 +229,12 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
     let raiseLine = () => {};
     const lineRaised = new Promise((resolve) => { raiseLine = () => resolve(undefined); });
     try {
-      const stood = standingMark(useStore.getState());
-      const result = await outWhile('save', savesService.save({
+      const result = await savesService.save({
         name: payload.name || 'Untitled settlement',
         tier: payload.tier || 'unknown',
         settlement: payload.settlement,
         config: payload.config || null,
-      }));
+      });
       // ⭐ BIND THE NEW SAVE ID THROUGH THE SAME DOOR EVERY OTHER CREATE
       // CHOKEPOINT USES (2026-09-18). setActiveSaveId → bindActiveSaveId does what
       // this handler needs and did not: it CLAIMS the world in the editor for
@@ -249,9 +251,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       // the four chokepoints that "already funnel through" it; that was the one
       // claim in it which was not true.
       createdAfter(useStore.getState, result, 'forged', payload.settlement);
-      // Only while the settlement it saved still stands here: one discarded or forged over meanwhile is in the Library, and the page stays as it is.
-      const here = useStore.getState();
-      if (standingMark(here) === stood && (!here.settlement || sameSettlement(here.settlement, payload.settlement))) try { here.setActiveSaveId?.(result); }
+      try { useStore.getState().setActiveSaveId?.(result); }
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
       // The campaign chosen on the Forge page (MEND 1, unit (E)): never waited on.
       import('./joinChosenCampaign.js')

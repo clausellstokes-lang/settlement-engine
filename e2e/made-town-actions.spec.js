@@ -73,7 +73,7 @@ test.describe('THE GALLERY VISITOR\'S PAGE (M-ACT (2))', () => {
 /**
  * M-ACT (3) (POP-UPS 2; the owner's "Yes:" of about 19:58 UTC on 2026-12-20): THE SITE BAR'S FORGE ON A MADE TOWN is the way back.
  * At the same three sizes (the bottom bar's Forge on the phone), signed out and signed in: pressed, an unsaved town asks "Leave
- * without saving?" in place (no dialog), the mark on its one answer (2026-12-25); Escape keeps the town; pressed again and "Discard",
+ * this draft?" in place (no dialog), the mark on "Cancel"; "Cancel" keeps the town; pressed again and "Discard draft",
  * Forge's first screen stands and the town is gone.
  */
 test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
@@ -94,14 +94,14 @@ test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
         await forge.click();
         const q = page.locator('[data-question]');
         await expect(q).toBeVisible();
-        await expect(q).toContainText('Leave without saving?');
+        await expect(q).toContainText('Leave this draft?');
         await expect(page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]'), 'no dialog').toHaveCount(0);
-        await expect(q.getByRole('button', { name: 'Discard', exact: true })).toBeFocused();
-        await page.keyboard.press('Escape');
+        await expect(q.getByRole('button', { name: 'Keep draft', exact: true })).toBeFocused();
+        await q.getByRole('button', { name: 'Keep draft', exact: true }).click();
         await expect(q).toHaveCount(0);
-        await expect(page.locator('.lk-dr__verbs--draft'), 'Escape keeps the town').toHaveCount(1);
+        await expect(page.locator('.lk-dr__verbs--draft'), '"Keep draft" keeps the town').toHaveCount(1);
         await forge.click();
-        await page.locator('[data-question]').getByRole('button', { name: 'Discard', exact: true }).click();
+        await page.locator('[data-question]').getByRole('button', { name: 'Discard draft' }).click();
         await expect(page.locator('.lk-dr__verbs--draft'), 'the town gone').toHaveCount(0, { timeout: 15_000 });
         await expect(page.locator('section[aria-label="Forge a settlement"]').first(), 'Forge\'s first screen').toBeVisible({ timeout: 15_000 });
       });

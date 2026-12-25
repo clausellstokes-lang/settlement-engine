@@ -20,18 +20,14 @@ const AS_TEXT = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justify
  *
  * UNDER ITS OWN LINE (`under`: an NPC's page, with ten lines on one sheet): the list stands right below the line one is in, so its heading need not name
  * the field and the bookmark, which leads to the lines, lists none; single words (`short`) stand side by side.
- *
- * WHERE SEVERAL MAY STAND AT ONCE (`chosen`: a temperament, a flaw) each has a black blot of its own, and a press on a chosen one is a press too: the caller
- * takes it out.
  * @param {{ texts: ReadonlyArray<{ words: string, lead?: string, note?: string }>|null, inUse?: number, onUse: (at: number) => void, onOthers?: (() => void)|null,
- *   disabled?: boolean, id?: string, of?: string|null, under?: boolean, short?: boolean, chosen?: ReadonlyArray<boolean>|null, tally?: import('./useSuggestionTally.js').FieldTally|null }} props  `texts`: null while they are being fetched; `inUse`: the place of the one that
+ *   disabled?: boolean, id?: string, of?: string|null, under?: boolean, short?: boolean, tally?: import('./useSuggestionTally.js').FieldTally|null }} props  `texts`: null while they are being fetched; `inUse`: the place of the one that
  *   stands, -1 where none does; `onOthers`: the die's press, null where there are no others; `id`: the section's own id on its page; `of`: the
  *   field they are for, where the page has fields of several kinds; a text's `note`: what it brings beside its words (a secret's stakes); `tally`: the page's keeper for this field
  */
-export default function ReadyTexts({ texts, inUse = -1, onUse, onOthers = null, disabled = false, id = 'ek-ready', of = null, under = false, short = false, chosen = null, tally = null }) {
+export default function ReadyTexts({ texts, inUse = -1, onUse, onOthers = null, disabled = false, id = 'ek-ready', of = null, under = false, short = false, tally = null }) {
   useEffect(() => { if (texts) tally?.shown(texts); });
   if (texts !== null && texts.length === 0 && !onOthers) return null;
-  const on = (/** @type {number} */ at) => (chosen ? chosen[at] : at === inUse);
   return (
     <section className={`ek-ready${under ? ' ek-ready--under' : ''}${short ? ' ek-ready--short' : ''}`} id={id} data-lk-mark={under ? undefined : READY_WORDS.head} aria-labelledby={`${id}-head`} aria-busy={texts === null || undefined}>
       <div className="ek-ready__head">
@@ -40,11 +36,11 @@ export default function ReadyTexts({ texts, inUse = -1, onUse, onOthers = null, 
         {onOthers && <DieMark label={READY_WORDS.others} onPress={() => { usedTool('suggestions', 'others'); tally?.again(texts || []); onOthers(); }} disabled={disabled} />}
       </div>
       {texts !== null && texts.length > 0 && (
-        <ul className="ek-ready__list" {...(chosen ? { 'data-blot-each': '' } : { 'data-blot-set': '' })}>
+        <ul className="ek-ready__list" data-blot-set="">
           {texts.map((text, at) => (
             <li key={text.words} className="ek-ready__item">
-              <Button variant="secondary" size="sm" style={AS_TEXT} aria-pressed={on(at)} disabled={disabled} onMouseDown={(e) => e.preventDefault()}
-                onClick={() => { if (!on(at)) { usedTool('suggestions', 'chosen'); tally?.press(texts, at); } else if (!chosen) return; onUse(at); }}>{text.lead && text.words.startsWith(text.lead) ? <span><strong>{text.lead}</strong>{text.words.slice(text.lead.length)}</span> : text.words}</Button>
+              <Button variant="secondary" size="sm" style={AS_TEXT} aria-pressed={at === inUse} disabled={disabled} onMouseDown={(e) => e.preventDefault()}
+                onClick={() => { if (at !== inUse) { usedTool('suggestions', 'chosen'); tally?.press(texts, at); onUse(at); } }}>{text.lead && text.words.startsWith(text.lead) ? <span><strong>{text.lead}</strong>{text.words.slice(text.lead.length)}</span> : text.words}</Button>
               {text.note && <p className="ek-ready__note">{text.note}</p>}
             </li>
           ))}

@@ -68,17 +68,17 @@ const BAND_COPY = Object.freeze({
   shortage: {
     label: 'Trade choked',
     dependency: 'strained',
-    headline: 'Little reaches the markets by road, and what the town depends on is not arriving.',
+    headline: 'The roads have gone quiet. Little reaches the markets, and what the town depends on is not arriving.',
   },
   adequate: {
     label: 'Trade steady',
     dependency: 'met',
-    headline: 'Caravans keep to their rounds, much as they always have.',
+    headline: 'Caravans keep to their rounds. Trade moves at its accustomed pace.',
   },
   surplus: {
     label: 'Trade brisk',
     dependency: 'abundant',
-    headline: 'Caravans crowd the roads both ways, and the markets are busy.',
+    headline: 'The roads are busy. Caravans arrive thick and depart laden, and the markets are well-fed.',
   },
 });
 

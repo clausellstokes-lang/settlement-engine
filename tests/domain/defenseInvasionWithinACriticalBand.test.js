@@ -36,12 +36,12 @@ const birth = (seed) => {
 /** A record of the town with its Invasion & War score set to `military` (the band the rebuild may print). */
 const withMilitary = (s, military) => ({ ...s, defenseProfile: { ...s.defenseProfile, scores: { ...s.defenseProfile.scores, military } } });
 
-const CLAIMS = /raiders stay away|would think again|could be held|credible against raiders|would do against raiders|would see off a raid|answers raiders well/;
+const CLAIMS = /raiders stay away|would think again|could be held|credible against raiders|would see off a raid|answers raiders well/;
 // TAIL-CLOSE-SWEEP-C (2026-11-15): RE-KEYED by identity. rr3-thorp-occupied-rand-1 (Makropyrgos) reads WEAK and
 // rr3-town-occupied-rand-4 ADEQUATE since 07ebe8bdc (COHERENCE-UPKEEP: the five upkeep gates read the one home, a DECLARED move of
 // the readiness labels, landed at 33b12cbef): neither is in the band. Of the census's 720 (221 Critical), the towns of the case,
 // Critical and drawing a claiming pool above it, are twelve thorps with walls and townspeople; the two below are an occupied one
-// ("would do against raiders" above Critical, as Makropyrgos's walls-and-townsfolk pool) and a calm one ("would see off a raid").
+// ("credible against raiders" above Critical, as Makropyrgos's walls-and-townsfolk pool) and a calm one ("would see off a raid").
 const REAL = ['r2s-occupied-thorp-0', 'r2r-thorp-8'];
 /** Walls with townspeople; a force with no walls; walls with a garrison (each at peace, Adequate at birth). */
 // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rr3-town-calm-rand-1 keeps a watch alone now, no garrison and no hired company; the lowest calm town with no walls and

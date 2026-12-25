@@ -69,8 +69,8 @@ describe('M12: the religious contender that outweighs the governor holds the rea
       // RE-AIMED 2026-12-21 (the chair's ruling): the faith's name as the line's door sets it, "the" before it but none before
       // the simpler name "Religion" (data/people/powerSentenceName.js :: withPowerArticle)
       const said = withPowerArticle(`the ${f.name}`, f.name);
-      const real = lines.includes(`Much of the real power here is with ${said}.`);
-      const voice = lines.some((l) => l.startsWith(`People listen to ${said} in `) && l.endsWith('’s affairs.'));
+      const real = lines.includes(`Real political weight rests with ${said}.`);
+      const voice = lines.some((l) => l.startsWith('A voice in ') && l.endsWith(`belongs to ${said}.`));
       if (f.power > other) { outweighs += 1; if (!real || voice) wrong.push([seed, 'outweighs', f.power, gov, lines]); }
       else { held += 1; if (f.power > gov) third += 1; if (real || !voice) wrong.push([seed, 'held', f.power, gov, other, lines]); }
     }

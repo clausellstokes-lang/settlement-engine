@@ -1,8 +1,8 @@
 /**
  * useLibraryBulkSelect — the Library multi-select state + bulk-action handlers
  * (UX overhaul Phase 3, plan §4.2). Extracted from SettlementsPanel so the panel
- * stays focused on layout/wiring and this owns the selection set + the three bulk
- * operations (add-to-campaign / canonize / delete).
+ * stays focused on layout/wiring and this owns the selection set + the four bulk
+ * operations (add-to-campaign / canonize / export / delete).
  *
  * Pure store-free hook: every mutation is performed via the callbacks the caller
  * passes in (the panel already owns `saves`, `addToCampaign`, `canonizeSaved...`,
@@ -15,6 +15,8 @@
  */
 
 import { useCallback, useMemo, useState } from 'react';
+import { filesWithoutSeeds } from '../lib/exportSeedStrip.js';
+import { ACCOUNT_EXPORT_VERSION } from '../lib/accountTransferContract.js';
 import { usedTool } from '../lib/usage.js';
 
 /**
@@ -48,6 +50,7 @@ export function useLibraryBulkSelect({
   const selectedSaves = useMemo(() => saves.filter(save => marked.has(String(save.id))), [saves, marked]);
   const selectedIds = useMemo(() => new Set(selectedSaves.map(save => String(save.id))), [selectedSaves]);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
+  const [exportError, setExportError] = useState('');
 
   const toggleSelect = useCallback((id) => {
     const key = String(id);
@@ -67,6 +70,7 @@ export function useLibraryBulkSelect({
     setMarked(new Set());
     setSelectMode(false);
     setDeleteConfirm(false);
+    setExportError('');
     onClosed?.();
   }, [onClosed]);
   const toggleMode = useCallback(() => {
@@ -74,6 +78,7 @@ export function useLibraryBulkSelect({
     setSelectMode(!selectMode);
     setMarked(new Set());
     setDeleteConfirm(false);
+    setExportError('');
     onClosed?.();
   }, [selectMode, onClosed]);
 
@@ -106,6 +111,38 @@ export function useLibraryBulkSelect({
     clear();
   }, [selectedIds, saves, canonizeSavedSettlement, isActive, isDraft, clear]);
 
+  const exportBulk = useCallback(() => {
+    if (!selectedSaves.length) {
+      clear();
+      return;
+    }
+    try {
+      setExportError('');
+      const blob = new Blob(
+        // Point 129 (decision SEED-3, ruling 129-S4): the file carries no seed. It wears the account export's own
+        // envelope, so "Import data" in the Account takes it back (second pass, row 776). It is made to be handed on: no Chronicle.
+        [JSON.stringify({ version: ACCOUNT_EXPORT_VERSION, exportedAt: new Date().toISOString(), settlements: filesWithoutSeeds({ saves: selectedSaves }).saves, campaigns: [] }, null, 2)],
+        { type: 'application/json' },
+      );
+      const url = URL.createObjectURL(blob);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = url;
+      downloadLink.download = `settlements-export-${selectedSaves.length}.json`;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      // P10: a failed export must not look identical to a success. Surface a
+      // recoverable error and KEEP the selection so the user can retry — do not
+      // clear() on the failure path.
+      console.error('[useLibraryBulkSelect] export failed:', error);
+      setExportError('The file was not made. Try again.');
+      return;
+    }
+    clear();
+  }, [selectedSaves, clear]);
+
   const getDeleteBlock = useCallback(
     () => getSettlementDeletionBlock?.([...selectedIds]) || null,
     [selectedIds, getSettlementDeletionBlock],
@@ -126,12 +163,15 @@ export function useLibraryBulkSelect({
     selectedSaves,
     deleteConfirm,
     setDeleteConfirm,
+    exportError,
+    setExportError,
     toggleSelect,
     toggleMode,
     clear,
     addToCampaignBulk,
     getAddToCampaignBlock,
     canonizeBulk,
+    exportBulk,
     confirmDelete,
     getDeleteBlock,
   };

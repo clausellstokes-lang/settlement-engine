@@ -46,9 +46,9 @@
       mask: var(--blot-shape) 0 0 / 100% 100% no-repeat;
     }
     /* G6: hover deepens the ink a step, as the box's own rule mixes eight parts of ink in a hundred (a11y.css) */
-    :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):hover:not(:disabled)::before { background-color: color-mix(in srgb, var(--blot-ink), var(--oc-ink-deepest) 8%); }
+    :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):hover:not(:disabled)::before { background-color: color-mix(in srgb, var(--blot-ink), #1c1409 8%); }
     /* a press whose question stands open holds a deeper step of its ink, under the pointer or not, and reads as pressed (settlements/DeletePress.jsx) */
-    .sf-blot.sf-btn[data-asked]:not(:disabled)::before { background-color: color-mix(in srgb, var(--blot-ink), var(--oc-ink-deepest) 32%); }
+    .sf-blot.sf-btn[data-asked]:not(:disabled)::before { background-color: color-mix(in srgb, var(--blot-ink), #1c1409 32%); }
     /* THE LAUNCH SKIN (X-39): its glossed ground lies under the patch exactly where it lay on the box (sized to the
        box, at the box's place), and past the box it continues in its own two end tones; the letters and their
        shimmer stay on the button itself. Only the straight line and the square outline go. */

@@ -93,12 +93,12 @@ describe('(PT) the maker\'s own words on a person\'s lines', () => {
       expect(typed(attribute, 'x'.repeat(bound), part).ok, line).toBe(true);
       expect(typed(attribute, 'x'.repeat(bound + 1), part), line).toEqual({ ok: false, code: 'words_too_long', detail: bound });
     }
-    expect(TYPED_BOUNDS).toEqual({ role: 40, temperament: 120, flaw: 120, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180, constraint: 180 }); // RE-AIMED (REMOVING 1, (z)): the constraint's line joins them; (TRAIT CHOICES) a temperament's and a flaw's line holds several words
+    expect(TYPED_BOUNDS).toEqual({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180, constraint: 180 }); // RE-AIMED (REMOVING 1, (z)): the constraint's line joins them
   });
 
   test('a bound never cuts an option: the line\'s bound is the longest option offered there where that is longer', () => {
-    expect(typedBound('role', ['short'])).toBe(40);
-    expect(typedBound('role', ['y'.repeat(44)])).toBe(44);
+    expect(typedBound('flaw', ['short'])).toBe(30);
+    expect(typedBound('flaw', ['y'.repeat(44)])).toBe(44);
   });
 
   test('the hook: words typed or an option picked replace only the hook the line shows (the first); the others stay (the twenty-third chair, 18:13 UTC)', () => {

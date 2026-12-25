@@ -14,7 +14,7 @@
   "rows": [
     {
       "id": "instigator#0",
-      "text": "keep pressing until the seat gives way, and not be seen doing it.",
+      "text": "keep the pressure on until the seat gives way, and keep their own hand out of sight.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -54,7 +54,7 @@
     },
     {
       "id": "brunt#2",
-      "text": "hold {people} together through the {noun}.",
+      "text": "hold {people} together through the {noun}, and remember who helped.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -70,7 +70,7 @@
     },
     {
       "id": "lever#1",
-      "text": "keep {house} working through the {noun}.",
+      "text": "keep {house} working through the {noun}, whatever it costs them.",
       "needs": [],
       "excludes": [],
       "crisis": [],

@@ -53,7 +53,6 @@ import { hasGoodsAccount } from './fortune/fortuneLaw.js';
 import { deriveAllCapacities } from './capacityModel.js';
 import { deriveAllFactionProfiles } from './factionProfile.js';
 import { deriveAllSupplyChainStates } from './supplyChainState.js';
-import { townWithChainsOnPage } from './display/chainsOnPage.js';
 import { chainPrintName } from './display/chainPrintName.js';
 import { deriveAllActiveConditions } from './activeConditions.js';
 import { deriveAllThreatProfiles } from './threatProfile.js';
@@ -364,12 +363,11 @@ function topHooksBySeverity(settlement, n) {
  * @param {AiSettlement | null | undefined} settlement
  */
 function groundingChains(settlement) {
-  const paged = townWithChainsOnPage(settlement); // E5: the chains a page prints
-  const source = /** @type {import('./supplyChainState.js').ChainsSettlementSource} */ (paged || {});
+  const source = /** @type {import('./supplyChainState.js').ChainsSettlementSource} */ (settlement || {});
   const record = (source.economicState?.activeChains || source.economy?.activeChains || source.supplyChains || [])
     .filter((c) => c && typeof c === 'object');
   const town = /** @type {{ config?: { tradeRouteAccess?: unknown } }} */ (settlement || {});
-  return deriveAllSupplyChainStates(paged)
+  return deriveAllSupplyChainStates(settlement)
     .map((projected, i) => ({ ...projected, resource: /** @type {string | undefined} */ (chainPrintName(record[i], town).resource) }));
 }
 

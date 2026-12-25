@@ -30,7 +30,7 @@ import { chromeFontSize } from '../design/proseScale.js';
 
 // ── Visual tokens, aligned with SettlementDetail / Primitives ────────────────
 const BORDER = swatch['#E0D0B0'];
-const INK    = swatch['#1B1408'];
+const INK    = swatch['#1C1409'];
 const MUTED  = swatch['#9C8068'];
 const CARD   = swatch['#FFFBF5'];
 
@@ -197,7 +197,7 @@ function FullEntryModal({ entry, onClose }) {
       >
         {/* Header */}
         <div style={{
-          padding: '12px 18px', background: 'linear-gradient(135deg, #1b1408 0%, #2d1f0e 100%)',
+          padding: '12px 18px', background: 'linear-gradient(135deg, #1c1409 0%, #2d1f0e 100%)',
           display: 'flex', alignItems: 'center', gap: 10, borderBottom: `1px solid ${swatch['#C49A3C']}33`,
         }}>
           <div style={{ flex: 1, minWidth: 0 }}>

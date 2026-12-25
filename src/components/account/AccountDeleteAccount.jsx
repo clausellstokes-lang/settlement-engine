@@ -10,8 +10,8 @@ import { t } from '../../copy/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import Button from '../primitives/Button.jsx';
-import { BODY, SP, swatch } from '../theme.js';
-import { BLOT_CLEAR, FS, LINE_FIELD, SHORT_FIELD } from './accountTheme.js';
+import { BODY, SP, FS, swatch } from '../theme.js';
+import { GHOST_LINE, LINE_FIELD } from './accountTheme.js';
 
 const DELETE_PHRASE = 'DELETE';
 
@@ -87,7 +87,7 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
             lists what is kept.
           </p>
           {!deleteOpen ? (
-            <Button variant="danger" size="md" style={{ marginTop: SP.sm }} onClick={() => { setDeleteOpen(true); setDeleteError(null); }}>
+            <Button variant="ghost" size="md" style={GHOST_LINE.md} onClick={() => { setDeleteOpen(true); setDeleteError(null); }}>
               Delete account
             </Button>
           ) : (
@@ -104,9 +104,9 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
                 value={deletePhrase}
                 onChange={e => setDeletePhrase(e.target.value)}
                 placeholder={DELETE_PHRASE}
-                style={{ ...LINE_FIELD, ...SHORT_FIELD }}
+                style={LINE_FIELD}
               />
-              <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button
                   variant="danger" size="md" busy={deleteBusy}
                   disabled={deletePhrase.trim().toUpperCase() !== DELETE_PHRASE}
@@ -114,7 +114,7 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
                 >
                   Delete account
                 </Button>
-                <Button variant="secondary" size="md" disabled={deleteBusy} onClick={() => { setDeleteOpen(false); setDeletePhrase(''); setDeleteError(null); }}>
+                <Button variant="ghost" size="md" disabled={deleteBusy} onClick={() => { setDeleteOpen(false); setDeletePhrase(''); setDeleteError(null); }}>
                   Cancel
                 </Button>
               </div>

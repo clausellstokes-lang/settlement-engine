@@ -34,6 +34,6 @@ describe('a rice-first town: its table names rice, and its Bakers do not call br
   it('r2r-town-45: the Bakers\' bread is daily bread, not the staple food of most people', () => {
     const s = birth('r2r-town-45');
     expect(firstGrainOf(s.economicState.foodSecurity.foodRecord.staple.mix)).toBe('rice');
-    expect(breadLines(s)).toEqual(['Daily bread. Some of it is better than the rest.']);
+    expect(breadLines(s)).toEqual(['Daily bread. Quality and price vary.']);
   }, 60_000);
 });

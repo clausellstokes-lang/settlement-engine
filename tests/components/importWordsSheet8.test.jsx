@@ -1,8 +1,9 @@
 /** @vitest-environment jsdom */
-/** The second pass, sheet 8, rows 841 and 860: the notes' file and the doubtful event. */
+/** The second pass, sheet 8, rows 841, 860 and 866: the notes' file, the doubtful event and the counts to apply. */
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import CampaignImportPanel from '../../src/components/settlements/CampaignImportPanel.jsx';
+import { ImportPreviewFacts } from '../../src/components/settlements/StructuredCampaignReconciliationParts.jsx';
 
 afterEach(cleanup);
 
@@ -21,5 +22,16 @@ describe('Import notes', () => {
     expect(screen.getByText('Choose what happened.')).toBeTruthy();
     fireEvent.change(screen.getByRole('combobox', { name: 'What happened' }), { target: { value: 'obligation' } });
     expect(screen.queryByText('Choose what happened.')).toBeNull();
+  });
+});
+
+describe('Changes to apply (row 866)', () => {
+  test('only the counts above 0 are drawn', () => {
+    const effects = {
+      settlementsToCreate: 2, existingSettlementsToReuse: 1, membershipsToAdd: 3, membershipsToRemove: 0,
+      settlementsToRehome: 0, membershipsAlreadyPresent: 0, skipped: 0, deferred: 0, relationshipsDeferred: 0,
+    };
+    const { container } = render(<ImportPreviewFacts preview={{ effects }} />);
+    expect([...container.querySelectorAll('dt')].map((n) => n.textContent)).toEqual(['New settlements', 'Saved settlements used', 'Added to this campaign']);
   });
 });

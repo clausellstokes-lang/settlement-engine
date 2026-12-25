@@ -103,8 +103,6 @@ function* leavesOf(root) {
 // the cascade's PROSE homes take its matcher; its KEY homes move only a field that IS the name; the tension moves only inside its
 // edge's own end titles (ruling 124e-7 (c)), which are prose homes of their own, so it is not read beside them
 const PROSE_HOMES = new Set(FACTION_RENAME_SURFACES.filter((h) => h.kind === 'prose' && h.path !== 'relationships[].tension').map((h) => h.path));
-// a power's description, whose ordinary opening words the cascade leaves (`powerNameMatch.js :: ordinaryOpeningOf`): no name is read in them
-const DESCRIPTIONS = new Set(['powerStructure.factions[].desc', 'townPlaces.powers[].row.desc']);
 const KEY_HOMES = new Set(FACTION_RENAME_SURFACES.filter((h) => h.kind === 'key').map((h) => h.path));
 const HOMES = new Set(FACTION_RENAME_SURFACES.map((h) => h.path));
 const LEDGERS = new Set(NON_CASCADED_SURFACES.map((h) => h.path));
@@ -121,7 +119,7 @@ function cascadeTextOf(settlement, copy) {
   /** @type {Map<string, string>} */ const twin = new Map();
   /** @param {string} generic @param {string} t @param {boolean} own the copy's own prose */
   const take = (generic, t, own) => {
-    if (PROSE_HOMES.has(generic) || own) prose.push(DESCRIPTIONS.has(generic) ? t.slice(ordinaryOpeningOf(t).length) : t);
+    if (PROSE_HOMES.has(generic) || own) prose.push(t);
     else if (KEY_HOMES.has(generic)) keys.add(t.trim());
   };
   for (const [path, generic, t] of leavesOf(settlement)) { twin.set(path, t); take(generic, t, false); }
@@ -244,4 +242,3 @@ export function withoutNamesHeld(groups, settlement, copy) {
     .filter((g) => g.options.length > 0);
 }
 import { readsAsHiddenPowerName } from './powerNameHidden.js'; // the one reading of a hidden power's name, a leaf of its own (at the end of the file, so no cited line moves)
-import { ordinaryOpeningOf } from './powerNameMatch.js'; // the ordinary words a power's description may open with (here for the same reason)

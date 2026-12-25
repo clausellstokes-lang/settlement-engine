@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * pressesCountedDossier.test.jsx - one press on a settlement's own pages, one count, and the right code: the dice of the change pages,
- * the filters of two pages, the eye of a rumour, a visit to one of the sample settlements.
+ * the filters of two pages, the eye of a rumour, a settlement forged from one of the Founding Worlds.
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -85,10 +85,10 @@ describe('the eye of a rumour', () => {
 });
 
 describe('Founding Worlds', () => {
-  test('a visit counts; one refused does not', async () => {
+  test('one forged counts; one refused does not', async () => {
     const forge = vi.fn(async () => ({ name: 'New' })); useStore.setState({ generateSettlement: forge });
     const fork = async () => { const { result } = renderHook(() => useSampleFork({ onNavigate: () => {} })); await act(async () => { await result.current.forkSample(SAMPLE_SETTLEMENTS[0])(); }); };
-    await fork(); counted(['founding_worlds', 'visit']);
+    await fork(); counted(['founding_worlds', 'forged']);
     h.used.mockClear(); forge.mockResolvedValue(null); await fork(); counted();
   });
 });

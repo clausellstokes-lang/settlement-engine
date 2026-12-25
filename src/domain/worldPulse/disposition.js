@@ -123,7 +123,7 @@ function authoredTraits(npc = {}) {
   if (!p) core = [];
   else if (typeof p === 'string') core = [p];
   else if (Array.isArray(p)) core = p.filter((x) => typeof x === 'string');
-  else core = [p.dominant, p.flaw, p.modifier].flatMap(traitWords);
+  else core = [p.dominant, p.flaw, p.modifier].filter((x) => typeof x === 'string');
   return acquired.length ? [...core, ...acquired] : core;
 }
 
@@ -598,4 +598,3 @@ export const ALIGNMENT_TUNING = Object.freeze({
   OCCUPIED_LAW_DRAG, OCCUPATION_MALICE_PER_HOLDING,
   GOV_LAW_BAND, GOV_MALICE_BAND,
 });
-import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

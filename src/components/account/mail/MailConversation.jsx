@@ -9,7 +9,7 @@ import { accountDate } from '../../../lib/accountDates.js';
 import { usedTool } from '../../../lib/usage.js';
 import { GHOST_LINE } from '../accountTheme.js';
 import MailWriting from './MailWriting.jsx';
-import { Forwarded, MailWords, Paused, ReportMessage, Said } from './MailParts.jsx';
+import { Forwarded, MailWords, Paused, ReportMessage, Said, TALL } from './MailParts.jsx';
 
 /**
  * MailConversation: A CONVERSATION OPENED, OR ONE MESSAGE OF THE SITE (MESSAGES 2). Opening it marks it read. The conversation
@@ -91,14 +91,14 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
   };
 
   const back = (
-    <Button variant="ghost" onClick={() => leave(onBack)} style={{ alignSelf: 'flex-start', ...GHOST_LINE }}>{W.back}</Button>
+    <Button variant="ghost" onClick={() => leave(onBack)} style={{ alignSelf: 'flex-start', ...GHOST_LINE.md, ...TALL }}>{W.back}</Button>
   );
   if (!shown) {
     return (
       <div className="mail-open">
         {back}
         {failed
-          ? <div className="mail-acts"><Said said={{ words: W.openFailed, bad: true }} /><Button variant="secondary" onClick={load}>{W.retry}</Button></div>
+          ? <div className="mail-acts"><Said said={{ words: W.openFailed, bad: true }} /><Button variant="secondary" onClick={load} style={TALL}>{W.retry}</Button></div>
           : <p role="status" className="mail-quiet">{W.loading}</p>}
       </div>
     );
@@ -106,15 +106,15 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
 
   const acts = (
     <>
-      <Button variant="secondary" disabled={busy} onClick={() => finish('unread')}>{W.markUnread}</Button>
-      <Button variant="secondary" disabled={busy} onClick={() => finish(archived ? 'inbox' : 'archived')}>{archived ? W.toInbox : W.toArchive}</Button>
-      <Button variant="danger" disabled={busy} onClick={() => setAsking('delete')}>{W.remove}</Button>
+      <Button variant="secondary" disabled={busy} onClick={() => finish('unread')} style={TALL}>{W.markUnread}</Button>
+      <Button variant="secondary" disabled={busy} onClick={() => finish(archived ? 'inbox' : 'archived')} style={TALL}>{archived ? W.toInbox : W.toArchive}</Button>
+      <Button variant="secondary" disabled={busy} onClick={() => setAsking('delete')} style={TALL}>{W.remove}</Button>
     </>
   );
   const question = asking === 'delete'
-    ? <InPlaceQuestion {...deleteWords(1, !site)} cancelLabel={W.cancel} confirmLabel={W.remove} onCancel={() => setAsking(null)} onConfirm={() => { setAsking(null); finish('deleted'); }} />
+    ? <InPlaceQuestion tall {...deleteWords(1, !site)} cancelLabel={W.cancel} confirmLabel={W.remove} onCancel={() => setAsking(null)} onConfirm={() => { setAsking(null); finish('deleted'); }} />
     : asking === 'block'
-      ? <InPlaceQuestion {...blockWords(shown.name)} cancelLabel={W.cancel} confirmLabel={W.block} onCancel={() => setAsking(null)} onConfirm={block} />
+      ? <InPlaceQuestion tall {...blockWords(shown.name)} cancelLabel={W.cancel} confirmLabel={W.block} onCancel={() => setAsking(null)} onConfirm={block} />
       : null;
 
   if (site) {
@@ -135,11 +135,11 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
         {paused && !question && <Paused ticket={paused} onTicket={onTicket} />}
         {question || (
           <div className="mail-acts">
-            {shown.kind === 'direct' && <Button variant="primary" onClick={() => onReplyInSupport?.(shown)}>Reply in Support</Button>}
+            {shown.kind === 'direct' && <Button variant="primary" onClick={() => onReplyInSupport?.(shown)} style={TALL}>Reply in Support</Button>}
             {!paused && <Button variant="secondary" onClick={() => forwardOn({
               source: 'site', id: shown.id, subject: shown.subject,
               shown: { from: W.site, at: shown.createdAt || shown.deliveredAt, subject: shown.subject, body: shown.body, plain: true },
-            })}>{W.forward}</Button>}
+            })} style={TALL}>{W.forward}</Button>}
             {acts}
           </div>
         )}
@@ -195,9 +195,9 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
           {paused && <Paused ticket={paused} onTicket={onTicket} />}
           {cannot && <Said said={{ words: cannot }} />}
           <div className="mail-acts">
-            {!paused && shown.canWrite && !shown.waits && !shown.blocked && <Button variant="primary" onClick={() => { setSaid(null); setAnswering(true); }}>{W.answer}</Button>}
+            {!paused && shown.canWrite && !shown.waits && !shown.blocked && <Button variant="primary" onClick={() => { setSaid(null); setAnswering(true); }} style={TALL}>{W.answer}</Button>}
             {acts}
-            {!shown.blocked && <Button variant="secondary" disabled={busy} onClick={() => setAsking('block')}>{W.block}</Button>}
+            {!shown.blocked && <Button variant="secondary" disabled={busy} onClick={() => setAsking('block')} style={TALL}>{W.block}</Button>}
           </div>
         </>
       )}

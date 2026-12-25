@@ -51,8 +51,8 @@ import {
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
-import { RED, SP, swatch } from '../theme.js';
-import { BLOT_CLEAR, FS, PART_NAME } from './accountTheme.js';
+import { MUTED, RED, SP, FS, swatch } from '../theme.js';
+import { GHOST_LINE, PART_NAME } from './accountTheme.js';
 
 /**
  * The crop hands back a LOSSLESS PNG square; the rungs are then encoded to WebP
@@ -216,17 +216,17 @@ export default function AccountIdentitySection() {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.lg, flexWrap: 'wrap' }}>
         {/* one initial circle on the Account, the profile's own (AccountProfileSection.jsx). */}
-        <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', ...GHOST_LINE.sm }}>
           <Button
-            variant="secondary" size="md"
+            variant="ghost" size="sm"
             disabled={busy} onClick={() => inputRef.current?.click()}
           >
             {avatarUrl ? 'Replace' : 'Upload image'}
           </Button>
           {avatarUrl && (
             <Button
-              variant="danger" size="md"
-              disabled={busy} onClick={onRemove}
+              variant="ghost" size="sm"
+              disabled={busy} onClick={onRemove} style={{ color: MUTED }}
             >
               Remove
             </Button>

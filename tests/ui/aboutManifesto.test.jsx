@@ -127,7 +127,7 @@ describe('About manifesto — the trust page', () => {
   });
 });
 
-// ⛔ "VISIT CNOCBY" IS A CURATED REPLAY (chair ruling, 2026-10-30). It replays the
+// ⛔ "FORGE THIS EXACT TOWN" IS A CURATED REPLAY (chair ruling, 2026-10-30). It replays the
 // lf-033 fixture (Cnocby, a village) and asks as a curated fork, so a signed-out visitor is
 // handed the identical town rather than a Town clamp or a floor refusal; the lane half of
 // the pin (the fixture's own config reaching the engine) lives in tests/ui/anonPreGenLocked.
@@ -142,8 +142,8 @@ describe('About: the exact-town replay', () => {
     });
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { getAllByRole } = render(<AboutPage />);
-    // Twice on the page: after the granary's story (the owner, 2026-12-24) and at its foot. Both open the same village.
-    const buttons = getAllByRole('button', { name: 'Visit Cnocby' });
+    // Twice on the page: after the granary's story (the owner, 2026-12-24) and at its foot. Both forge the same village.
+    const buttons = getAllByRole('button', { name: 'Forge this exact village' });
     expect(buttons.map((b) => b.closest('section').id)).toEqual(['the-premise', 'examine-it']);
     fireEvent.click(buttons[1]);
     await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));

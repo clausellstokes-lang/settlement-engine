@@ -11,7 +11,7 @@
  *     (RE-AIMED, VERSIONS, 2026-12-24: the versions stand on the server and this proof has none, so its library keeps no version and offers
  *     no lever at any width. The levers with a server, drawn at a desk and not on a phone: tests/components/versionsTab.test.jsx and
  *     tests/components/versionPreview.test.jsx.)
- *   - THE FORGE PAGE keeps the pick of a size and the one button; no Builder mode, and a designer asked for by the store draws
+ *   - THE FORGE PAGE keeps the pick of a size and the one button; no Designer mode, and a designer asked for by the store draws
  *     the plain Forge page.
  *   - AN ADDING PAGE open on a tablet draws the town's own page once the window is a phone's width.
  * What is drawn, never what is allowed: this case reads the page alone.
@@ -107,7 +107,7 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       const turn = await open(page, vp, '/create', []);
       await turn();
       expect(await count(page, 'button', /^Forge a /), 'the one button stays').toBeGreaterThan(0);
-      expect(await count(page, 'button', /^Builder mode$/), `Builder mode at ${vp.width}`).toBe(phone(vp) ? 0 : 1);
+      expect(await count(page, 'button', /^Designer mode$/), `Designer mode at ${vp.width}`).toBe(phone(vp) ? 0 : 1);
       // the designer asked for by the store (as a landing's sample asks it)
       await page.evaluate(() => window.__store.getState().setWizardMode('basic'));
       await page.waitForTimeout(400);

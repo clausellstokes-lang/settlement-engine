@@ -335,11 +335,11 @@ const CAUTIOUS_TRAITS = new Set(['cautious']);
 export function riskToleranceOf(npc) {
   const T = ROADS_TUNING;
   const p = asObject(asObject(npc).personality);
-  const dominant = traitWords(p.dominant);
-  const both = [...dominant, ...traitWords(p.flaw)];
-  if (both.some((w) => TIMID_TRAITS.has(w))) return T.RISK_TIMID;
-  if (both.some((w) => BOLD_TRAITS.has(w))) return T.RISK_BOLD;
-  if (dominant.some((w) => CAUTIOUS_TRAITS.has(w))) return T.RISK_CAUTIOUS;
+  const dominant = String(p.dominant || '').toLowerCase();
+  const flaw = String(p.flaw || '').toLowerCase();
+  if (TIMID_TRAITS.has(dominant) || TIMID_TRAITS.has(flaw)) return T.RISK_TIMID;
+  if (BOLD_TRAITS.has(dominant) || BOLD_TRAITS.has(flaw)) return T.RISK_BOLD;
+  if (CAUTIOUS_TRAITS.has(dominant)) return T.RISK_CAUTIOUS;
   return T.RISK_BASE;
 }
 
@@ -415,8 +415,10 @@ export function conversionFlawFactor(npc, corruptibleFlaws) {
   const T = ROADS_TUNING;
   const set = corruptibleFlaws instanceof Set ? corruptibleFlaws : new Set(Array.isArray(corruptibleFlaws) ? corruptibleFlaws : []);
   const p = asObject(asObject(npc).personality);
-  if (traitWords(p.flaw).some((w) => set.has(w))) return T.CONVERT_FLAW_CORRUPTIBLE;
-  if (traitWords(p.dominant).some((w) => CONVERSION_RESISTANT_DOMINANTS.has(w))) return T.CONVERT_FLAW_RESISTANT;
+  const flaw = String(p.flaw || '').toLowerCase();
+  const dominant = String(p.dominant || '').toLowerCase();
+  if (set.has(flaw)) return T.CONVERT_FLAW_CORRUPTIBLE;
+  if (CONVERSION_RESISTANT_DOMINANTS.has(dominant)) return T.CONVERT_FLAW_RESISTANT;
   return T.CONVERT_FLAW_BASE;
 }
 
@@ -606,4 +608,3 @@ export function settlementWeight01(settlement) {
   return clampNum(T.SETTLEMENT_WEIGHT_BASE + T.SETTLEMENT_WEIGHT_POWER * powerRank01
     + T.SETTLEMENT_WEIGHT_INFLUENCE * influenceRank01, T.SETTLEMENT_WEIGHT_MIN, T.SETTLEMENT_WEIGHT_MAX);
 }
-import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

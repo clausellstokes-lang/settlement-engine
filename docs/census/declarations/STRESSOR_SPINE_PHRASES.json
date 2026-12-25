@@ -118,7 +118,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.famine.fear",
-          "text": "another hungry season",
+          "text": "a second failed harvest on top of the first",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -243,7 +243,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.politically_fractured.fear",
-          "text": "the quarrel turning bloody",
+          "text": "the quarrel turning into something with blood in it",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -327,7 +327,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.recently_betrayed.strain",
-          "text": "a betrayal that is still doing harm",
+          "text": "a betrayal still working its way through the town",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -385,7 +385,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.infiltrated.strain",
-          "text": "outsiders who have worked their way in unnoticed",
+          "text": "quiet penetration by an outside interest",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -413,7 +413,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.infiltrated.fear",
-          "text": "finding out who has been listening",
+          "text": "learning at last who has been listening",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -553,7 +553,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.monster_pressure.strain",
-          "text": "beasts and raiders from the country around it",
+          "text": "beast and raider pressure out of the surrounding country",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -665,7 +665,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.religious_conversion.strain",
-          "text": "a change of faith that not everyone accepts",
+          "text": "a change of faith the community did not choose",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -835,7 +835,7 @@
       "lines": [
         {
           "lineId": "STRESSOR_SPINE_PHRASES.mass_migration.strain",
-          "text": "more newcomers than it has room for",
+          "text": "an arrival of people it was never built to hold",
           "needs": [],
           "excludes": [],
           "crisis": [

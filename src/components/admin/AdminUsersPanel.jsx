@@ -57,7 +57,7 @@ async function callAdmin(body) {
 /**
  * Deliver a diagnostic bundle as a downloaded JSON file. Guards the DOM/Blob
  * APIs so a non-browser environment (or a stubbed test) doesn't throw. Returns
- * the filename used so callers can surface it.
+ * the filename used so callers can surface it. Mirrors downloadAccountExport.
  */
 function downloadBundle(bundle, userId, full) {
   const json = JSON.stringify(bundle ?? {}, null, 2);

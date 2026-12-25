@@ -320,13 +320,14 @@ describe('THE LANE — what an anonymous forge actually generates', () => {
     expect(sent()?.culture, 'the curated dials were rolled').toBe('celtic');
   });
 
-  // ⛔ A VISIT TO A SAMPLE MEETS NO SIZE (RE-AIMED 2026-12-25; the owner: "remove the requirement for black crag needing
-  // an account to visit"). From 2026-10-30 a sample passed the floor and never the ceiling, so the city was refused. The
-  // anonymous range is still Town alone for a visitor's own forge: the same city asked for without the sample's intent is a Town.
-  test('the three samples, visited without an account: Cnocby a village, Mossgate a town, Black Crag a city', async () => {
+  // ⛔ THE FLOOR IS BYPASSED BY A CURATED FORK, NEVER THE CEILING (chair ruling,
+  // 2026-10-30). The anonymous range is now Town alone, so a gate that judged a fork by
+  // the floor would refuse Cnocby; a fork at or under the ceiling forges at its own tier,
+  // and Black Crag (a city, over the ceiling) still refuses with the sign-in door.
+  test('the three Founding Worlds, forked anonymously: Cnocby a village, Mossgate a town, Black Crag refused', async () => {
     const byTier = Object.fromEntries(SAMPLE_SETTLEMENTS.map((sample) => [sample.tier, sample]));
     expect(Object.keys(byTier).sort(), 'the Founding Worlds fixture moved').toEqual(['city', 'town', 'village']);
-    for (const tier of ['village', 'town', 'city']) {
+    for (const tier of ['village', 'town']) {
       const sample = byTier[tier];
       const store = laneStore('anon', tier);
       store.state.config = { ...DEFAULT_CONFIG, ...forkConfigFor(sample), _forkedFromSample: sample.id };
@@ -338,8 +339,9 @@ describe('THE LANE — what an anonymous forge actually generates', () => {
     const crag = byTier.city;
     const store = laneStore('anon', 'city');
     store.state.config = { ...DEFAULT_CONFIG, ...forkConfigFor(crag), _forkedFromSample: crag.id };
-    await runLane(store);
-    expect(sent()?.settType, 'the city was forged for a visitor who did not press the sample').toBe('town');
+    expect(await runLane(store, { intent: GENERATION_INTENT_SAMPLE_FORK })).toBeNull();
+    expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER);
+    expect(refusalCopy(store.state.lastRefusal.reason, store.state.lastRefusal.vars).body).toMatch(/sign in/i);
   });
 
   test('the exact-town replay (lf-033, a village) reaches the engine as the fixture recorded it', async () => {
@@ -370,13 +372,11 @@ describe('THE LANE — what an anonymous forge actually generates', () => {
     expect(sent()?.settType, 'a persisted fork stamp reopened the size picker').toBe('town');
   });
 
-  test('the CEILING\'s sentence, where an account\'s range ends below the size asked for', async () => {
-    // RE-AIMED 2026-12-25: the visit to Black Crag was this sentence's one door for a visitor, and the owner took its gate
-    // away (their own forge is a Town whatever it asks). The gate stands for a range that ends lower, so it is read there.
+  test('the Black Crag city fork is still refused by the CEILING, in the ceiling\'s sentence', async () => {
+    // The tier gate still binds a fork (§934.24(b)); the town clamp does not reach it.
     const store = laneStore('anon', 'city');
-    store.state.canCustomizePreGeneration = () => true;
-    store.state.config = { ...DEFAULT_CONFIG, settType: 'city' };
-    expect(await runLane(store)).toBeNull();
+    store.state.config = { ...DEFAULT_CONFIG, settType: 'city', _forkedFromSample: 'black-crag' };
+    expect(await runLane(store, { intent: GENERATION_INTENT_SAMPLE_FORK })).toBeNull();
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER);
     const said = refusalCopy(store.state.lastRefusal.reason, store.state.lastRefusal.vars).body;
     // ⛔ AND IT NAMES WHOSE FORGE IT IS TALKING ABOUT (REVIEW-P F13, 2026-09-20). The phrase

@@ -208,8 +208,8 @@ export async function handleFounderTransfer(req: Request, deps: Deps = {}): Prom
         if (chErr) throw new Error(chErr.message);
         if (ch?.ok) {
           await sendTransferEmail(email,
-            'Confirm your SettlementForge Founder chair transfer',
-            `Your code to start the transfer of your Founder chair is: ${ch.code}\n\nIt expires in 10 minutes. If you did not request this, ignore this email and the transfer will not proceed.`,
+            'Confirm your SettlementForge seat transfer',
+            `Your code to confirm starting a Founder seat transfer is: ${ch.code}\n\nIt expires in 10 minutes. If you did not request this, ignore this email and the transfer will not proceed.`,
             deps.emailDispatch);
         }
         return json({ ok: true, case_id: opened.case_id, challenge_issued: Boolean(ch?.ok) });
@@ -230,8 +230,8 @@ export async function handleFounderTransfer(req: Request, deps: Deps = {}): Prom
         if (!v?.ok) return json({ error: 'bad_code', reason: v?.reason ?? 'bad_code' }, 400);
         // Now email the nominee their invitation (they act via nominee_accept_start).
         await sendTransferEmail(c.to_email_lower,
-          'You have been offered a SettlementForge Founder chair',
-          `A SettlementForge Founder has offered to transfer their chair (#${c.seat_id}) to you for $99. To review and accept it, sign in to the account this email was sent to: the offer is in Account, under Subscription. It follows the published Terms.`,
+          'You have been offered a SettlementForge Founder seat',
+          `A SettlementForge Founder has offered to transfer their seat (#${c.seat_id}) to you for $99, through the official transfer process. Sign in to the account this email was sent to and open Account → Subscription to review and accept. This offer follows the published terms.`,
           deps.emailDispatch);
         return json({ ok: true });
       }
@@ -252,8 +252,8 @@ export async function handleFounderTransfer(req: Request, deps: Deps = {}): Prom
         if (chErr) throw new Error(chErr.message);
         if (ch?.ok) {
           await sendTransferEmail(email,
-            'Your code for the SettlementForge Founder chair transfer',
-            `Your code to accept the Founder chair is: ${ch.code}\n\nIt expires in 10 minutes.`,
+            'Your SettlementForge seat-transfer verification code',
+            `Your code to verify accepting a Founder seat transfer is: ${ch.code}\n\nIt expires in 10 minutes.`,
             deps.emailDispatch);
         }
         return json({ ok: true, case_id: c.id, challenge_issued: Boolean(ch?.ok) });
@@ -440,8 +440,8 @@ export async function handleFounderTransfer(req: Request, deps: Deps = {}): Prom
         if (chErr) throw new Error(chErr.message);
         if (ch?.ok) {
           await sendTransferEmail(email,
-            'Confirm the sale of your SettlementForge Founder chair',
-            `Your code to sell your Founder chair back to SettlementForge is: ${ch.code}\n\nIt expires in 10 minutes. If you did not request this, ignore this email and nothing will change.`,
+            'Confirm selling your SettlementForge Founder seat',
+            `Your code to confirm selling your Founder seat back to SettlementForge is: ${ch.code}\n\nIt expires in 10 minutes. If you did not request this, ignore this email and nothing will change.`,
             deps.emailDispatch);
         }
         return json({ ok: true, challenge_issued: Boolean(ch?.ok) });
@@ -463,8 +463,8 @@ export async function handleFounderTransfer(req: Request, deps: Deps = {}): Prom
         // THE 6.5 SUBSCRIBED-EX-FOUNDER TIER LOGIC (the edge leg, mirroring finalize).
         await runExFounderTierLeg(admin, user.id, deps);
         await sendTransferEmail(email,
-          'Your SettlementForge Founder chair has been sold back',
-          'Your Founder chair has been sold back to SettlementForge and returns to the pool. Your payout follows in the form you chose.',
+          'Your SettlementForge Founder seat buyback is confirmed',
+          'Your Founder seat has been sold back to SettlementForge and returns to the pool. Your payout will follow at the payout form you elected. Thank you.',
           deps.emailDispatch);
         return json({ ok: true, buyback_id: bb.buyback_id, amount_cents: bb.amount_cents, payout_form: bb.payout_form });
       }
@@ -634,9 +634,9 @@ async function sweepCoolingNotifications(admin: AnyClient, deps: Deps): Promise<
     const fromEmail = await lookupEmail(admin, c.from_user);
     const toEmail = c.to_user ? (await lookupEmail(admin, c.to_user)) : (c.to_email_lower as string | null);
     const body = (who: 'outgoing' | 'incoming') =>
-      `A Founder chair transfer (#${c.seat_id}) is in its 72-hour review period. You can stop it for any reason, a lost or compromised account included, with this link. It works once, even if you cannot sign in:\n\n${abortUrl}\n\nIf nobody stops it, the transfer completes by itself when the 72 hours are over.`;
-    await sendTransferEmail(fromEmail, 'Your SettlementForge Founder chair transfer is under review (72 hours)', body('outgoing'), deps.emailDispatch);
-    await sendTransferEmail(toEmail, 'Your SettlementForge Founder chair transfer is under review (72 hours)', body('incoming'), deps.emailDispatch);
+      `A Founder seat transfer (#${c.seat_id}) is now in its 72-hour review period. If it should NOT proceed — for any reason, including a lost or compromised account — you can stop it immediately with this one-click link, which works even if you cannot sign in:\n\n${abortUrl}\n\nThe transfer completes automatically after the review period unless it is stopped. This link is single-use.`;
+    await sendTransferEmail(fromEmail, 'Your SettlementForge seat transfer is under review (72 hours)', body('outgoing'), deps.emailDispatch);
+    await sendTransferEmail(toEmail, 'Your SettlementForge seat transfer is under review (72 hours)', body('incoming'), deps.emailDispatch);
     issued += 1;
   }
   return issued;
@@ -707,10 +707,10 @@ async function runFinalizeEdgeLeg(admin: AnyClient, c: { id: string; from_user: 
   // ── Both notification emails (seam-inert until keys land).
   const fromEmail = await lookupEmail(admin, c.from_user);
   const toEmail = await lookupEmail(admin, c.to_user);
-  await sendTransferEmail(fromEmail, 'Your Founder chair transfer is complete',
-    'Your SettlementForge Founder chair transfer is complete. Your payout follows within 14 to 30 days, in the form you chose.', deps.emailDispatch);
+  await sendTransferEmail(fromEmail, 'Your Founder seat transfer is complete',
+    'Your SettlementForge Founder seat transfer has completed. Your payout will follow within 14-30 days, at the payout form you elected. Thank you.', deps.emailDispatch);
   await sendTransferEmail(toEmail, 'You are now a SettlementForge Founder',
-    'The SettlementForge Founder chair is now yours. Your Founder benefits are active when you next sign in.', deps.emailDispatch);
+    'Your SettlementForge Founder seat transfer has completed and the seat is now yours. Your Founder benefits are active on your next sign-in.', deps.emailDispatch);
 }
 
 /** THE 6.5 SUBSCRIBED-EX-FOUNDER TIER LEG for a seat BUYBACK (§6.8/M-10). Mirrors the
@@ -890,8 +890,8 @@ async function sweepStewardship(admin: AnyClient, deps: Deps, _nowIso: string): 
     for (const n of nudges) {
       const to = await lookupEmail(admin, n.user_id);
       await sendTransferEmail(to,
-        'Your SettlementForge Founder chair',
-        `You have not signed in for a while. Your Founder chair (#${n.seat_id}) is still yours, and you do not have to do anything. You can transfer it to someone else or sell it back to SettlementForge in Account, under Subscription.`,
+        'Your SettlementForge Founder seat has been quiet',
+        `Your Founder seat (#${n.seat_id}) has been inactive for a while. Nothing is required — your lifetime seat stays yours. If you would like to pass it on, you can nominate a transfer, or sell it back to SettlementForge, any time from Account → Subscription.`,
         deps.emailDispatch);
       actions += 1;
     }
@@ -903,15 +903,15 @@ async function sweepStewardship(admin: AnyClient, deps: Deps, _nowIso: string): 
       if (a.action === 'notice') {
         const to = await lookupEmail(admin, a.user_id);
         await sendTransferEmail(to,
-          'Sign in to keep your SettlementForge Founder chair',
-          `Nobody has signed in to the account that holds Founder chair #${a.seat_id} for a long time. To keep the chair, sign in. If you do not, it returns to SettlementForge, and its stated value is held for you as a credit. To claim it, write to Support.`,
+          'Action needed: your SettlementForge Founder seat',
+          `We have not seen activity on the account holding Founder seat #${a.seat_id} for a long time. To keep your seat, simply sign in. If we do not hear from you, the seat will return to SettlementForge and its stated value will be held for you as a claimable credit — contact support any time.`,
           deps.emailDispatch);
         actions += 1;
       } else if (a.action === 'escheated') {
         const to = await lookupEmail(admin, a.user_id);
         await sendTransferEmail(to,
-          'Your SettlementForge Founder chair has returned to the pool',
-          'Nobody has signed in for a long time or answered the notices, so your Founder chair has returned to SettlementForge. Its stated value is held for you as a credit. To claim it, write to Support.',
+          'Your SettlementForge Founder seat has returned to the pool',
+          'After an extended period of inactivity and repeated notices, your Founder seat has returned to SettlementForge. Its stated value is held for you as a claimable credit — contact support to arrange it.',
           deps.emailDispatch);
         actions += 1;
       } else {

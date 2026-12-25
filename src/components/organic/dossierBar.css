@@ -28,8 +28,6 @@
      (CURES REDS 1: the inset moved from 0.5rem when the search became a page of the kit, LOOK CHROME 1) */
   padding: 0.8rem clamp(1rem, 4%, 2.5rem);
   --dark-bar-ground: var(--lk-db-ground); background-color: var(--dark-bar-paint, var(--lk-db-ground)); color: var(--lk-db-ink);
-  /* ON CREATE (generate/SavedOnCreate.jsx) the bar is as tall as the made draft's whose place it takes, so that nothing under it moves */
-  box-sizing: border-box; min-height: var(--lk-db-least, 0);
 }
 .lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
 .lk-db__id { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
@@ -92,4 +90,4 @@
 .lk-db__row .lk-db__dot { flex: none; width: var(--_dot); text-align: center; }
 
 /* the players' link: by whom it is shared, on the paper under the bar (NEW WORDS 4, row 265) */
-.lk-db__said { margin: 0; padding: 0.75rem 1rem 0 clamp(1rem, 4%, 2.5rem); font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-secondary); }
+.lk-db__said { margin: 0; padding: 0.75rem 1rem 0 clamp(1rem, 4%, 2.5rem); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }

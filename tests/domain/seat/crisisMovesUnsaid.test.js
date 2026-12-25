@@ -173,7 +173,7 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
   it('a recent conflict that names a hidden power is not told, nor the pressure line where it is the same; another\'s stands', () => {
     const s = forged(114, { priorityMilitary: 95, selectedStressesRandom: true });
     const { recentConflict } = s.powerStructure;
-    expect(recentConflict, 'positive control').toContain('The military commanders want more power over');
+    expect(recentConflict, 'positive control').toContain('The military commanders are pushing');
     for (const pressureSentence of [recentConflict, 'The bridge is out.']) {
       const town = { ...s, pressureSentence };
       const told = (p) => [p.powerStructure.recentConflict, p.pressureSentence];

@@ -157,7 +157,7 @@ export const generateTradeIncomeStreams = (tier, institutions = [], route = 'roa
     bonuses.push({
       source: 'International Commerce',
       percentage: 25,
-      desc: 'Fees for licences, changing money, and finding buyers, all from trade with other lands.',
+      desc: 'Revenue from international trade: licensing fees, currency exchange, and commodity brokerage.',
     });
   return {
     exports,

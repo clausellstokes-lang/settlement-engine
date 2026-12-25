@@ -9,7 +9,6 @@
  */
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
-import { drawn, flip, isOn } from '../helpers/onOff.js';
 
 const rpc = vi.fn();
 const getUser = vi.fn();
@@ -75,7 +74,7 @@ describe('FounderCreditToggle — founder-only, dormant-safe', () => {
     const { container } = render(<Toggle />);
     // no fetch, no toggle
     expect(container.textContent).toBe('');
-    expect(drawn('Show your public name as a founder')).toBe(false);
+    expect(screen.queryByRole('checkbox')).toBeNull();
   });
 
   test('a founder sees the toggle reflecting the current flag; toggling calls the RPC', async () => {
@@ -83,11 +82,11 @@ describe('FounderCreditToggle — founder-only, dormant-safe', () => {
     rpc.mockResolvedValue({ error: null });
     const Toggle = await importToggle();
     render(<Toggle />);
-    await screen.findByRole('group', { name: 'Show your public name as a founder' });
-    expect(isOn('Show your public name as a founder')).toBe(false);
-    flip('Show your public name as a founder');
+    const box = await screen.findByRole('checkbox');
+    expect(box.checked).toBe(false);
+    fireEvent.click(box);
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('set_founder_credit_listed', { p_listed: true }));
-    await waitFor(() => expect(isOn('Show your public name as a founder')).toBe(true));
+    await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(true));
   });
 
   test('hides itself when the column is undeployed (feature-detect on error)', async () => {
@@ -95,7 +94,7 @@ describe('FounderCreditToggle — founder-only, dormant-safe', () => {
     const Toggle = await importToggle();
     const { container } = render(<Toggle />);
     await waitFor(() => expect(maybeSingle).toHaveBeenCalled());
-    expect(drawn('Show your public name as a founder')).toBe(false);
+    expect(screen.queryByRole('checkbox')).toBeNull();
     expect(container.textContent).toBe('');
   });
 
@@ -105,10 +104,10 @@ describe('FounderCreditToggle — founder-only, dormant-safe', () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'down' } });
     const Toggle = await importToggle();
     render(<Toggle />);
-    await screen.findByRole('group', { name: 'Show your public name as a founder' });
-    flip('Show your public name as a founder');
+    const box = await screen.findByRole('checkbox', { name: 'Show your public name as a founder' });
+    fireEvent.click(box);
     expect((await screen.findByRole('alert')).textContent).toBe('Your choice was not saved. Try again.');
-    expect(isOn('Show your public name as a founder')).toBe(true);
+    expect(screen.getByRole('checkbox').checked).toBe(true);
     log.mockRestore();
   });
 });

@@ -19,7 +19,7 @@ const PLAIN_LINES = Object.freeze([
   [/Must travel to manor\/\w+ mill\. Home grinding often illegal\./g, 'The grain goes to the manor\'s mill or the next village\'s. Grinding at home is often against the law.'],
   [/Performs sacraments, collects tithes\. Often only literate person\./g, 'Performs the sacraments and collects the tithes. Often the only person here who can read.'],
   [/Performs the rites, collects offerings\. Often only literate person\./g, 'Performs the rites and collects the offerings. Often the only person here who can read.'],
-  [/Servants made, not born, if magic permits it\./g, 'Servants that somebody built.'],
+  [/Servants made, not born, if magic permits it\./g, 'Servants made, not born.'],
 ]);
 
 /** An American form (lower case, a whole word) to the British form printed in its place. */

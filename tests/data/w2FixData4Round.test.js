@@ -54,7 +54,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     const riverTown = bornCensus('r2r-village-13');
     const riverRows = servicesOf(riverTown).filter((v) => /^River (boatyard|ferry)$/.test(v.institution)).map((v) => String(v.desc));
     expect(riverRows).toContain('Transport foot travellers and small goods across the river.');
-    expect(riverRows).toContain('Flat-bottomed cargo barges for the river, simpler to build than a ship.');
+    expect(riverRows).toContain('Flat-bottomed cargo barges for river transport. Simpler than sea vessels.');
   }, 60_000);
 
   test('a stone quarry is named for what it is, never as worked now: true where the quarry is worked out (#236, #421, HIGH)', async () => {
@@ -108,7 +108,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     const failures = collectSeedFailures([
       ['rr2s-thorp-calm-port-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
       ['rr2s-hamlet-calm-rand-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
-      ['rw3-hamlet-calm-14', 'several household compounds share a green, a bathhouse, and a well', 'several household compounds share a green, a bathhouse, and a well'],
+      ['rw3-hamlet-calm-14', 'A communal green, bathhouse, and well', 'A communal green, bathhouse, and well'],
     ], ([seed, gone, materialized]) => {
       const town = seed.startsWith('rr2s-') ? bornRr2s(seed) : bornRw3(seed);
       expect(String(town.culturalIdentity?.architecturalDetail).toLowerCase(), `${seed}: the materialized detail`).toContain(materialized.toLowerCase());
@@ -122,7 +122,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     const thorp = bornRr2s('rr2s-thorp-famine-rand-1');
     expect(String(thorp.arrivalScene), 'the thorp\'s arrival scene names its town').toContain(thorp.name);
     // anchored: the same arrival scene is shown directly above to name its town (the scene's own hook)
-    expect(String(thorp.arrivalScene)).not.toMatch(/When the bells of .+ ring, people in the streets slow down to listen/);
+    expect(String(thorp.arrivalScene)).not.toMatch(/answer one another across the roofs/);
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rr2s-town-indebted-port-1 -> -151,
     // the lowest of the family with no smith
     const town = bornRr2s('rr2s-town-indebted-port-151');
@@ -131,7 +131,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // anchored: the same arrival scene is shown directly above to print its indebted hook
     expect(String(town.arrivalScene)).not.toMatch(/Every forge you pass/);
     // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): Plaviets (rw3-hamlet-calm-1) keeps its smith, and its sense beat now draws
-    // another true smith line ("A few finished spearheads lie unsold on a workshop bench"); the same claim in a hamlet whose draw
+    // another true smith line ("A few finished spearheads lie on a workshop bench"); the same claim in a hamlet whose draw
     // is the smith's blade: rw3-hamlet-calm-57
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rw3-hamlet-calm-57 ->
     // -141, the lowest rw3-hamlet-calm whose arrival prints the blade beside a smith that stands
@@ -139,7 +139,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     expect(hamlet.institutions.some((/** @type {any} */ i) => /smith|forge/i.test(i.name)), 'premise: a smith stands').toBe(true);
     expect(String(hamlet.arrivalScene)).toContain('A smith tests a new blade against a post');
     // anchored: the same arrival scene is shown directly above to print the smith's line
-    expect(String(hamlet.arrivalScene)).not.toMatch(/most of it is blades being made/);
+    expect(String(hamlet.arrivalScene)).not.toMatch(/most of it is the sound of blades being made/);
   }, 60_000);
 
   test('the docks are described, never by the catalogue\'s condition for them (ROUND-3 HIGH #1343)', () => {

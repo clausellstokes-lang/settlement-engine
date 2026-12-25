@@ -51,21 +51,20 @@ async function mount(el) {
 }
 /** The list's entries as drawn (its first, "Top", left out): the address and the words. */
 const listed = (c) => [...c.querySelectorAll('.lk-sl-list a')].slice(1).map((a) => [a.getAttribute('href'), a.textContent]);
-/** RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the list is the one place that names them. */
-const noField = (c) => c.querySelectorAll('.lk-sl-jump, select').length;
+const options = (c) => [...c.querySelectorAll('.lk-sl-jump select option')].slice(1).map((o) => [o.value, o.textContent]);
 
 describe('R9 ON A DOSSIER PAGE: THE LIST STANDS WHEREVER THE PAGE PRINTS ANY PART', () => {
-  test('a page of one head lists it, in the box, and no field beside it', async () => {
+  test('a page of one head lists it, in the box and in the phone\'s docked "Jump to" row', async () => {
     const { container: c } = await mount(reader(<Heads n={1} />));
     expect(listed(c)).toEqual([['#sl-head-a', 'Head a']]);
     expect(c.querySelector('.lk-dr'), 'the box stands').not.toBeNull();
-    expect(noField(c), 'no field').toBe(0);
+    expect(options(c), 'the docked row\'s menu').toEqual([['#sl-head-a', 'Head a']]);
   });
 
   test('a page of three heads lists the three, in page order', async () => {
     const { container: c } = await mount(reader(<Heads n={3} />));
     expect(listed(c)).toEqual([['#sl-head-a', 'Head a'], ['#sl-head-b', 'Head b'], ['#sl-head-c', 'Head c']]);
-    expect(noField(c), 'no field').toBe(0);
+    expect(options(c)).toEqual(listed(c));
   });
 
   test('a page of group labels alone lists them, however few', async () => {
@@ -88,7 +87,7 @@ describe('R9 ON A DOSSIER PAGE: THE LIST STANDS WHEREVER THE PAGE PRINTS ANY PAR
     await act(async () => { view.rerender(reader(<p>No part.</p>)); });
     expect(listed(view.container), 'a page that prints no part').toEqual([]);
     expect([...view.container.querySelectorAll('.lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
-    expect(noField(view.container), 'no field').toBe(0);
+    expect(view.container.querySelector('.lk-sl-jump select').value).toBe('#top');
   });
 
   test('a page the rule of four listed is listed entry for entry as before: four heads and more, four group labels, the category runs over their floors', async () => {

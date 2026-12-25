@@ -10,10 +10,9 @@
  * has merged, you need to regeenrate mossgate, cnocby, and black crag vwith the updated
  * system".
  *
- * ⛔ WHAT A VISITOR OPENS IS THE FIRST THING HELD (the owner, 2026-12-25: "Visit" opens the
- * sample's own settlement, the same for everybody; lib/sampleVisit.js). Before that day it forked
- * the card with a seed suffixed by who was forking (forkSeedFor); the forks stay measured, so a
- * card's promise is one of its settings and no accident of one seed. The chair's ruling N8
+ * ⛔ AND THE CANONICAL SEED IS NOT WHAT A VISITOR OPENS. "Visit" forks the card with a
+ * seed suffixed by who is forking (forkSeedFor), so a promise the canonical town keeps
+ * and its forks do not is a promise broken to nearly every visitor. The chair's ruling N8
  * (2026-11-10): every clause of every teaser and every tag HOLDS IN AT LEAST 19 OF 20
  * FORKS AT THE CARD'S DIALS, or is pinned by a real wizard dial, or leaves the card.
  * Measured that day, the guild government held in 1 of 20 Black Crag forks, Cnocby's
@@ -33,8 +32,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
-import { visitOf } from '../../src/lib/sampleVisit.js';
-import { FORK_PRIORITIES_ROLLED } from '../../src/lib/generationIntent.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
@@ -55,16 +52,6 @@ const generateAt = (sample, seed) => generateSettlementPipeline(
   { seed, customContent: {} },
 );
 
-/** The settlement "Visit <name>" opens, on the forge's own road. @param {any} sample */
-const visited = (sample) => {
-  const { seed, options } = visitOf(sample);
-  return generateSettlementPipeline(
-    birthConfig({ ...DEFAULT_CONFIG, ...options.config, ...(options.forkPriorities === FORK_PRIORITIES_ROLLED ? { _randomizePriorities: true } : {}) }),
-    null,
-    { seed, customContent: {} },
-  );
-};
-
 /** The fork seeds: forkSeedFor's own shape, with a fixed, spread-out forker per index. */
 const forkSeeds = (/** @type {any} */ sample) => Array.from({ length: FORK_SAMPLE }, (_, i) =>
   String(forkSeedFor(sample, `f${String(i).padStart(2, '0')}x${((i * 2654435761) >>> 0).toString(16)}`)));
@@ -84,23 +71,23 @@ const goodNames = (s, list) => (s.economicState?.[list] || []).map((/** @type {a
  */
 const PROMISES = {
   'sample-cnocby': {
-    teaser: 'A mountain village on a through road. The good timber was cut faster than it could grow back, and the village lives by its farms, common grazing and mill.',
+    teaser: 'A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, the common grazing and the mill keep the place.',
     tags: ['Mountain road', 'Exhausted timber', 'Farms and grazing'],
     promises: [
       { clause: 'a mountain village on a through road · tag Mountain road', holds: (s) => s.tier === 'village' && s.config.terrainType === 'mountain' && s.config.tradeRouteAccess === 'road' },
-      { clause: 'the good timber was cut faster than it could grow back · tag Exhausted timber', holds: (s) => conditionOf(s, 'mountain_timber') === 'depleted' },
-      { clause: 'the village lives by its farms, common grazing and mill · tag Farms and grazing', holds: (s) => hasInstitution(s, /^Farmland$/) && hasInstitution(s, /^Common grazing land$/) && hasInstitution(s, /^Mill$/) },
+      { clause: 'the good timber has been cut faster than it can grow back · tag Exhausted timber', holds: (s) => conditionOf(s, 'mountain_timber') === 'depleted' },
+      { clause: 'the farms, the common grazing and the mill keep the place · tag Farms and grazing', holds: (s) => hasInstitution(s, /^Farmland$/) && hasInstitution(s, /^Common grazing land$/) && hasInstitution(s, /^Mill$/) },
     ],
   },
   'sample-mossgate': {
-    teaser: 'The merchants and the church hold power in this harbour town. It has docks and a harbour master, and all its iron comes from elsewhere.',
+    teaser: 'A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes from elsewhere.',
     tags: ['Coastal trade', 'Merchants and church', 'Imported iron'],
     promises: [
       { clause: 'a harbour town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },
-      { clause: 'it has docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
+      { clause: 'with docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
       { clause: 'the merchants and the church hold power (both among the three strongest) · tag Merchants and church', holds: (s) => ['Merchants', 'Religion'].every((name) => strongest(s, 3).includes(name)) && hasInstitution(s, /^Parish churches/) },
       // RE-AIMED 2026-12-24 (the account of goods): a town whose smith smelts for himself buys the ore and no iron, and that is iron from elsewhere too.
-      { clause: 'all its iron comes from elsewhere (Iron or Iron ore among the imports, no deposit, no ore or iron among its own goods) · tag Imported iron', holds: (s) => goodNames(s, 'primaryImports').some((name) => /^Iron(?: ore)?$/.test(name)) && conditionOf(s, 'iron_deposits') == null && !goodNames(s, 'localProduction').some((name) => /\b(?:iron|ore)\b/i.test(name)) },
+      { clause: 'all the iron comes from elsewhere (Iron or Iron ore among the imports, no deposit, no ore or iron among its own goods) · tag Imported iron', holds: (s) => goodNames(s, 'primaryImports').some((name) => /^Iron(?: ore)?$/.test(name)) && conditionOf(s, 'iron_deposits') == null && !goodNames(s, 'localProduction').some((name) => /\b(?:iron|ore)\b/i.test(name)) },
     ],
   },
   'sample-blackcrag': {
@@ -119,14 +106,14 @@ const PROMISES = {
   },
 };
 
-/** @type {Record<string, { visit: any, canonical: any, forks: any[] }>} */
+/** @type {Record<string, { canonical: any, forks: any[] }>} */
 const towns = {};
 
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const id of Object.keys(PROMISES)) {
     const sample = card(id);
-    towns[id] = { visit: visited(sample), canonical: generateAt(sample, sample.config.seed), forks: forkSeeds(sample).map((seed) => generateAt(sample, seed)) };
+    towns[id] = { canonical: generateAt(sample, sample.config.seed), forks: forkSeeds(sample).map((seed) => generateAt(sample, seed)) };
   }
 }, 120_000);
 
@@ -138,13 +125,6 @@ describe('every Founding World keeps every promise on its card', () => {
       expect(card(id).tags, `${id}: the tags changed; re-measure them against the forks`).toEqual(row.tags);
       expect(row.promises.length, `${id}: a card with no measured promise`).toBeGreaterThan(0);
     }
-  });
-
-  it('every promise holds in the settlement its "Visit" opens', () => {
-    const broken = Object.entries(PROMISES).flatMap(([id, row]) => row.promises
-      .filter((p) => !p.holds(towns[id].visit))
-      .map((p) => `${card(id).name}: ${p.clause}`));
-    expect(broken).toEqual([]);
   });
 
   it('every promise holds at the card\'s canonical seed', () => {

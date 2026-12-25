@@ -54,10 +54,10 @@ const refusedBy = (/** @type {any} */ t, /** @type {string} */ house) => (house 
 const RED = [
   ['r2r-thorp-2', ELDER, 'speaks for the settlement without ever being chosen', 'is the door people knock on first'],
   ['r2r-thorp-6', ELDER, 'speaks for the settlement without ever being chosen', 'is the door people knock on first'],
-  ['r2r-thorp-5', ELDER, "one head of household speaks for the settlement", 'is heard first on the'],
-  ['r2r-thorp-21', ELDER, "one head of household speaks for the settlement", 'is heard first on the'],
-  ['r2r-thorp-28', ELDER, 'speaks for the settlement without a title or an appointment', 'is the person everyone goes to first'],
-  ['r2r-thorp-49', ELDER, 'speaks for the settlement without a title or an appointment', 'is the person everyone goes to first'],
+  ['r2r-thorp-5', ELDER, "carries the settlement's voice", 'is heard first on the'],
+  ['r2r-thorp-21', ELDER, "carries the settlement's voice", 'is heard first on the'],
+  ['r2r-thorp-28', ELDER, 'acts as de facto voice for the', 'is the person everyone goes to first'],
+  ['r2r-thorp-49', ELDER, 'acts as de facto voice for the', 'is the person everyone goes to first'],
   ['r2r-city-39', OLIGARCHY, 'belongs solely to the wealthy merchant families', 'Civic power rests with the wealthy merchant families'],
   // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): occupied-town-1 -> -28,
   // the lowest of its family that holds the oligarchy whose original the record refuses
@@ -124,8 +124,7 @@ describe('TAIL-HOUSES-5 batch 8: the late re-read reaches a house description (H
     // FAULTS-ROWS (2026-11-18, the chair's FR12 (2)): 33 → 35, the luxury quarter's two lines (their colour marks struck)
     // FAULTS-ROWS (2026-11-18, the chair's FR12 (3)): 35 → 36, the fish market's card on `fish bought in`
     // FAULTS-ROWS (2026-11-18, the chair's FR20 (2)): 36 → 38, the fish card's two siblings (the catalogue line and #0)
-    // 2026-12-25, by the chair's word: 38 → 40, the brewery's two varied lines that sell across the region
-    expect(Object.keys(DESC_LATE_SIBLINGS)).toHaveLength(40);
+    expect(Object.keys(DESC_LATE_SIBLINGS)).toHaveLength(38);
     for (const [key, set] of Object.entries(DESC_LATE_SIBLINGS)) {
       expect(set).toHaveLength(2);
       expect(set[0].text).toBe(key);

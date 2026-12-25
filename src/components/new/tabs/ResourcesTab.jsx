@@ -57,7 +57,7 @@ function DrawsOn({ deps, mobile }) {
 }
 
 // Value badge
-const valColor = v => v==='high'?'#1b1408':v==='medium'?'#a0762a':'#6b5340';
+const valColor = v => v==='high'?'#1c1409':v==='medium'?'#a0762a':'#6b5340';
 const valBg    = v => v==='high'?'transparent':v==='medium'?'#faf4e8':'#f0ead8';
 
 /**
@@ -266,7 +266,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 
       <section className="lk-ledger-head">
         <FieldList rows={[{ label: 'Terrain', value: terrainPrinted(res.terrain) || 'Unknown' }]} />
-        {strengths.length > 0 && <Roll beside label="What the land offers" items={strengths} />}
+        {strengths.length > 0 && <Roll label="What the land offers" items={strengths} />}
       </section>
 
       {any && (
@@ -283,11 +283,11 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
       {g.shown && (
         <SectionFold head={RESOURCES_HEADS['resources-nearby']} id="resources-nearby">
           {/* the states from the richest down, which is A to Z by their labels too (LISTS 2, Part 10) */}
-          {g.abundant.length > 0 && <Roll beside label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
-          {g.available.length > 0 && <Roll beside label="Available" items={g.available.map((rk) => groundItem(g, rk))} />}
-          {g.depleted.length > 0 && <Roll beside label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
+          {g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
+          {g.available.length > 0 && <Roll label="Available" items={g.available.map((rk) => groundItem(g, rk))} />}
+          {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
           {commoditiesListed(r).length > 0 && (
-            <Roll beside label="Raw commodities" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+            <Roll label="Raw commodities" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
         </SectionFold>
       )}

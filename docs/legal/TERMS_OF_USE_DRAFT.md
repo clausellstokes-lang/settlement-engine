@@ -83,7 +83,7 @@ amount actually charged.
   3 saved settlements, and pay per dossier for PDF export (see below).
 - **Cartographer** — currently **$5.99/month**, billed monthly through Stripe.
   Unlimited saves and cloud sync, the living simulation, campaigns, custom content,
-  unlimited PDF export, and currently 30 narrative credits each month.
+  unlimited PDF and JSON export, and currently 30 narrative credits each month.
 - **Founder Lifetime** — currently **$99 one-time**. A transferable lifetime
   individual license; terms in §6.
 

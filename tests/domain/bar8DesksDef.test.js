@@ -5,10 +5,10 @@
  *
  *   13f  DS-DEF-4 semi-organized v4 "has no rival, and no crew is contesting the streets" leaves the key whose own note says
  *        "lacks a single controlling authority" (`crime: = organized`); v7 its twin there.
- *   13a  DS-DEF-2 full legal chain v1 "held and given a hearing" (once "arrested, heard and held"; re-worded in place by
+ *   13a  DS-DEF-2 full legal chain v1 "heard and held" (once "arrested, heard and held"; re-worded in place by
  *        CHAIR-2026-11-23-N70, same vid and marks) declares the court the Legal row prints (`court sits`), and so
  *        does its sibling v3 "there is a court to hear it" (drawn in v1's place where v1 alone was declared).
- *   14c  DS-POW-5 council v2 "goes before the whole {seat}" declares `seat members`; v6 the twin "goes to the {seat}" (BR15); its
+ *   14c  DS-POW-5 council v2 "goes to the whole {seat}" declares `seat members`; v6 the twin "goes to the {seat}" (BR15); its
  *        sibling v1 "the whole {seat} must agree" declares the same atom (drawn in v2's place where v2 alone was declared).
  *   12e  DS-POW-4 Stable v3 "nobody … stands ready to lead them" declares `no uprising`, the NEW atom (BR14 (c)): a live
  *        popular-uprising tension of the history (`domain/facts/uprising.js`).

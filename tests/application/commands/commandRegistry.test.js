@@ -38,6 +38,8 @@ describe('application command registry', () => {
       'campaign.party-impact.record',
       'settlement.pending-edits.commit',
       'settlement.plain-edit.apply',
+      'import.settlement.create-and-attach',
+      'import.campaign.attach-existing',
       'content.definition.create-revision',
       'content.definition.archive',
       'content.definition.restore',

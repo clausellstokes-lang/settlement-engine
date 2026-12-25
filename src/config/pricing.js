@@ -266,6 +266,7 @@ export const TIERS = Object.freeze({
       // and, having no reader anywhere, lied silently; the tierFacts contract test
       // now pins it to the gate so it cannot drift again.
       pdfExport:           false,
+      jsonExport:          false,
       supplyChainMap:      false,
       founderBadge:        false,
     },
@@ -283,6 +284,7 @@ export const TIERS = Object.freeze({
     features: {
       neighbourhoodSystem: true,
       pdfExport:           true,
+      jsonExport:          true,
       supplyChainMap:      true,
       founderBadge:        false,
     },
@@ -313,6 +315,7 @@ export const TIERS = Object.freeze({
     features: {
       neighbourhoodSystem: true,
       pdfExport:           true,
+      jsonExport:          true,
       supplyChainMap:      true,
       founderBadge:        true,
     },

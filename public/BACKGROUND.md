@@ -51,7 +51,7 @@ page reads too dark or too washed out.
 Drop a new web-optimized `<name>.jpg` into `public/backgrounds/` at the same
 name. Keep them reasonably sized (≤~500 KB) — they load as full-screen
 backgrounds. If a file is missing, the page degrades to flat parchment cream
-(`#fbf5e6`, the `background-color` fallback on `.page-bg`).
+(`#f7f0e4`, the `background-color` fallback on `.page-bg`).
 
 > Legacy: `public/parchment-bg.jpg` was the old single global background. It was
 > no longer referenced (the body is now flat cream and each view paints its own

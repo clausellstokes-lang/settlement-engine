@@ -213,7 +213,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
           {/* VERIFIER F13 (X-2: a tie's tension is a FACT of the tie, not a hook) and N9: every tie
               prints, named by its pair and type rather than the "Link" fallback, with its tension
               line beside it, as the screen's tie card carries it. */}
-          {byKindThenName(r.internal, (rel) => tieKindShown(rel.typeName || (rel.type ? humanize(rel.type) : '')), tieName).map((rel, i) => (
+          {byKindThenName(r.internal, (rel) => rel.typeName || (rel.type ? humanize(rel.type) : ''), tieName).map((rel, i) => (
             <View key={`i-${i}`} style={{ flexDirection: 'row', marginBottom: 2 }} wrap={false}>
               <Text style={{ color: palette.cool, marginRight: 4, fontSize: pt['9'] }}>•</Text>
               <View style={{ flex: 1 }}>

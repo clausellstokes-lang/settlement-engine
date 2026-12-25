@@ -21,24 +21,24 @@ export const LOCAL_COAL_LINE = 'Local coal fires the forges, but the iron is bou
 /** The two metal lines as settlements born before 2026-12-22 hold them (`METAL_WORK_LINES` answers those too). */
 const METAL_LINES_BEFORE = Object.freeze(['Local coal fires the forges, but the iron is bought in; this income stream leans on the trade route.',
   'Iron imported from mining regions and worked locally; this income stream is vulnerable to supply disruption.']);
-export const LOCAL_ORE_LINE = 'Local ore feeds the smithy, so metalwork here does not depend on the trade route.';
-export const IRON_IMPORTED_LINE = 'Iron is brought in from mining country and worked here. Without it the forges earn nothing.';
+export const LOCAL_ORE_LINE = 'Local ore feeds the smithy directly. Metalwork income is not trade-route dependent.';
+export const IRON_IMPORTED_LINE = 'Iron is brought in from mining country and worked here; if the iron stops coming, so does the income.';
 export const METAL_WORKED_LINE = 'Metal is smelted or worked here.';
 /** BAR7-ECON item 1 (8f; vetoable by the owner): the metal line's twin where the metal chain is impaired, as the cloth line's is. */
 export const METAL_SHORT_LINE = 'Little metal is worked here while the metal trade is short of what it needs.';
 /** LEFT-CHAIN L7 (BRIEF-LEFT, 2026-11-17; vetoable by the owner): the metal lines' twin where every smelting or working house of
  * the trade is marked short and a mine of the trade is at work (`economicsCrisisMarks.js :: forgeIdleHere`, read at print by
  * `ordinaryIncomeLineOf`): the mine is worked; the metalworking is not. */
-export const METAL_FORGE_IDLE_LINE = 'Digging goes on, but the metalworking stands idle for want of material.';
+export const METAL_FORGE_IDLE_LINE = 'The digging goes on here, but the metalworking stands idle, short of what it needs.';
 
 /** The roster's forge houses, as a name word (the census's "metal house"): the coal line's gate, and (the chair's ruling of
  * 2026-11-18, BR33 (2)) the metal arm's live house that smelts or works metal. Moved here unchanged from `incomeLineSiblings.js`. */
 export const FORGE_HOUSE_WORDS = Object.freeze(['smith', 'forge', 'foundr', 'smelt', 'metal', 'armor', 'armour', 'weapon']);
 
 /** The timber lines (the trade's ordinary line, with or without a sawmill, and the short twin). */
-export const TIMBER_PLAIN_LINE = 'Local forest is cut and the timber sold.';
+export const TIMBER_PLAIN_LINE = 'Local forest provides timber revenue.';
 /** BAR2-LABELS LB6: the timber line's twin where a sawmill stands and no managed woodland does (vetoable by the owner). */
-export const TIMBER_SAWN_LINE = 'Local forest is cut, and the timber is sawn here.';
+export const TIMBER_SAWN_LINE = 'Local forest provides timber revenue, and the timber is sawn here.';
 /** BAR7-ECON item 1 (8f.chain; vetoable by the owner): the timber line's twin where the timber chain is impaired. */
 export const TIMBER_SHORT_LINE = 'Little timber is worked here while the timber trade is short of what it needs.';
 

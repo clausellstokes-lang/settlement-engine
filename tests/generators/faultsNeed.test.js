@@ -416,7 +416,7 @@ describe('FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wher
   const withNeed = (facts, need) => Object.create(facts, { needNotBroughtIn: { value: need } });
   const none = Object.fromEntries(NEED_KEYS.map((k) => [k, false]));
   it('v1 declares `no need not brought in: any`; v6 is its twin: v1\'s angle and bands, the atom held, nothing of "every essential"', () => {
-    expect(v1.text).toMatch(/^\{settlement\} can pay for the essentials and nothing more\./);
+    expect(v1.text).toMatch(/^\{settlement\} covers what it must and nothing beyond\. Every essential is accounted for/);
     expect(v1.marks).toEqual(['crisis: any', 'food: ≥ secure', 'no need not brought in: any']);
     expect(v6.angle).toBe(v1.angle);
     expect(v6.marks).toEqual(['crisis: any', 'food: ≥ secure', 'need not brought in: any']);

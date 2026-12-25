@@ -9,7 +9,6 @@ import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js';
 import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { collectPlotHooksShown } from '../../domain/dossier/storedHookShown.js';
 import { isFixedConflictHook } from '../../domain/dossier/plotHooks.js';
-import { writtenField } from '../../domain/display/writtenWords.js';
 import { normalizePlotHook } from '../../lib/proseSeams.js';
 import { ordinaryIncomeLineOf } from '../../generators/economy/incomeLineSiblings.js';
 
@@ -57,8 +56,6 @@ export function printedFields(record, address) {
       if (!said && found.kind === 'quarrel' && isFixedConflictHook(f.words) && [...hooks.keys()].length) return [];
       return [{ ...f, words: oneParagraph(said || normalizePlotHook(f.words)) }];
     }
-    const written = writtenField(found.part, f.field); // SAMPLE WORDS: as the page prints it
-    if (written) return [{ ...f, words: oneParagraph(written) }];
     const said = SAID[`${found.kind}.${key}`]?.(f.words, found.part, record);
     return [{ ...f, words: oneParagraph(typeof said === 'string' && said.trim() ? said : f.words) }];
   });

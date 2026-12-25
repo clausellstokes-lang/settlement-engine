@@ -3,8 +3,7 @@
  *
  * Bridges the privacy-safe extractor (structuralFingerprint.js) to the sink
  * (analyticsQueue.enqueueSnapshot) and fires the research-class
- * SETTLEMENT_FINGERPRINT_CAPTURED event. Research consent is on for an account until it is
- * turned off, and always off without one (consent.js). It is enforced twice over:
+ * SETTLEMENT_FINGERPRINT_CAPTURED event. Consent is enforced twice over:
  *   - the snapshot's `structural` payload is only built under research consent
  *     (product-tier rows carry the minimal hot-column form);
  *   - the fingerprint event is research-class, so track() drops it without
@@ -17,7 +16,7 @@
  * uuid-less rows are sent here.
  */
 
-import { getConsent, signedInAccount, CONSENT_MODEL_VERSION } from './consent.js';
+import { getConsent, CONSENT_MODEL_VERSION } from './consent.js';
 import { track, EVENTS } from './analytics.js';
 import { enqueueSnapshot } from './analyticsQueue.js';
 import {
@@ -103,7 +102,6 @@ export function captureFingerprint(moment, settlement, opts = {}) {
     const reduced = extractReducedFingerprint(settlement);
     // opts.worldState carries the campaign's live npcStates (NPC sim-evolution),
     // filtered to this settlement inside the extractor; absent for pre-pulse moments.
-    const account = signedInAccount();
     const full = consent.research
       ? extractSettlementFingerprint(settlement, save, { npcStates: opts.worldState?.npcStates, settlementUuid })
       : null;
@@ -112,12 +110,11 @@ export function captureFingerprint(moment, settlement, opts = {}) {
       computeFingerprintHash(full || reduced),
       computeConfigSignature(settlement.config),
     ]).then(([fingerprintHash, configSignature]) => {
-      if (full && signedInAccount() !== account) return; // built for an account that is signed out by now
       enqueueSnapshot({
         settlementUuid,
         capturePoint: moment,
-        // Consent basis stamped on every research payload (the model in force, consent.js),
-        // so a snapshot's consent provenance is auditable server-side.
+        // Consent basis stamped on every research payload (model v2 = the opt-out
+        // flip), so a snapshot's consent provenance is auditable server-side.
         consentVersion: CONSENT_MODEL_VERSION,
         hot: {
           ...hotColumns(reduced, save, full),

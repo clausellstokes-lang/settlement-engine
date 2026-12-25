@@ -29,8 +29,7 @@ describe('the empty Library prints no note', () => {
       // RE-AIMED BY STRICT F 1 (rows 22 to 25): the empty page's title, its one line and the samples' label.
       expect(screen.getByRole('heading', { name: 'No saved settlements' })).toBeTruthy();
       expect(screen.getByText('Samples')).toBeTruthy();
-      // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody).
-      expect(screen.getByText(tier === 'anon' ? 'Visit a sample, or forge your own.' : 'Save a settlement you forge, or visit a sample.')).toBeTruthy();
+      expect(screen.getByText(/forge your own from a sample\.$/i)).toBeTruthy();
       expect(SAMPLE_SETTLEMENTS.length).toBeGreaterThan(0);
       // What goes: the note, its voice and the control that dismissed it.
       expect(screen.queryByText(/note from the surveyor/i)).toBeNull();

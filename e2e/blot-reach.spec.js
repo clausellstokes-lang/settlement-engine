@@ -143,7 +143,7 @@ test.describe('the area that turns black is the area that reacts', () => {
     const g = await geometry(page);
     expect(g.count).toBeGreaterThan(10);
     expect(g.clashes, 'no point answers for two controls').toEqual([]);
-    // RE-AIMED (RUN 7): Create's own presses are blots now ("Builder mode" among them), so its presses drawn as words are the header's
+    // RE-AIMED (RUN 7): Create's own presses are blots now ("Designer mode" among them), so its presses drawn as words are the header's
     // alone, read above; one that stands on the paper, whose area reaches past its box and turns black, is read on the Account page
     await page.goto('/account');
     await expect(page.locator('main .sf-btn[data-sf-words][data-blot-hit]').filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
@@ -196,7 +196,7 @@ test.describe('no button shows its box', () => {
     await signedIn(page, '/create');
     await measured(page);
     expect(await boxed(page, SHARED), 'at rest').toEqual([]);
-    const designer = page.getByRole('button', { name: /^Builder mode/ });
+    const designer = page.getByRole('button', { name: /^Designer mode/ });
     await designer.hover();
     await page.waitForTimeout(250);
     expect(await boxed(page, SHARED), 'under the pointer').toEqual([]);

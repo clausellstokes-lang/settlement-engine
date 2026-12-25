@@ -42,10 +42,10 @@ const TOLD_IN_ORIGIN = Object.freeze({
   [TERRAIN_NARRATIVE_HOOKS.forest[3]]: 'a noble',
   [TERRAIN_NARRATIVE_HOOKS.crossroads[4]]: 'a merchant',
   'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them': 'a family',
-  'began when a failed soldier received a land grant and the soil turned out to be good': 'a soldier',
+  'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield': 'a soldier',
   'began when a merchant realized the local sheep produced finer wool than anything available on the open market': 'a merchant',
-  'was established to control a salt deposit that the local lord thought worth more than all the farmland round it': 'a noble',
-  'was founded when a group of skilled artisans pooled their money to build a workshop district out of reach of the guilds': 'artisans',
+  'was established to control a salt deposit that the local lord considered more valuable than the surrounding farmland combined': 'a noble',
+  'was founded when a group of skilled artisans pooled resources to build a permanent workshop district away from guild restrictions': 'artisans',
 });
 
 /** Every row of a table by its text. @param {Table} table @returns {ReadonlyMap<string, Exclude<Row, string>>} */

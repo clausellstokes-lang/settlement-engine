@@ -127,8 +127,6 @@ export const NOINDEX_VIEWS = new Set([
   'refunds',
   // K1 (POP-UPS 7): the feedback page is a form with no content of its own to index.
   'feedback',
-  // The search of the whole site finds what stands on other pages; it has no content of its own.
-  'search',
   // V-18 — the DM Screen is an at-the-table app tool (reads active state),
   // not indexable content.
   'screen',

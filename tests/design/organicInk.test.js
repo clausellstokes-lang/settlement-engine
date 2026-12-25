@@ -77,8 +77,7 @@ describe('rubric — one reserved voice', () => {
     }
   });
 
-  it('the apparatus red and the red of danger are one ink', () => {
-    expect(RUBRIC.rubric).toBe('#8B2E2E');
-    expect(color['red-600']).toBe(RUBRIC.rubric);
+  it('the apparatus red is a distinct hue from the destructive error red', () => {
+    expect(RUBRIC.rubric).not.toBe(color['red-600']);
   });
 });

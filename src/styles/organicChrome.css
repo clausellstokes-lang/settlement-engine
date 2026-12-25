@@ -12,8 +12,6 @@
 /* Brought to the top of the window (the list's first entry "Pages", organic/SectionList.jsx; an entry of a shared page's bar), it stands
    close under the site's header, by its own room above, and the line of the search before it is out of sight behind the header. */
 .lk-page.lk-chrome-index .lk-tabs { scroll-margin-top: var(--sf-header-h, 0px); }
-/* under 80rem the row of "Actions" docks under that header (organic/sectionList.css, `--lk-sl-row`), and the index comes to stand under the row */
-.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-page.lk-chrome-index .lk-tabs { scroll-margin-top: calc(var(--sf-header-h, 0px) + 3.25rem); }
 
 /* The search (dossier/DossierSearchBar.jsx): the kit's ruled slip on a page of the kit that spans the dossier's width,
    the clear control beside it, its mark drawn here and never printed (the rebuilt Services tab's own clear, LOOK HOUSES). */
@@ -37,12 +35,6 @@
 .lk-chrome-search .lk-chrome-clear { margin: 0; padding: 0; border: 0; appearance: none; background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
 .lk-chrome-search .lk-chrome-clear.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-chrome-search .lk-chrome-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
-/* "ACTIONS" AT THE LINE'S RIGHT END (organic/sectionList.css, the lifted row; a window under 80rem): the field's one line runs beneath both
-   to the paper's end, the words typed stop before the word, and the clear mark stands left of it. */
-.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search { --_acts: 5rem; }
-.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search .lk-search { padding-right: var(--_acts); }
-.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search .lk-search:has(~ .lk-chrome-clear) { padding-right: calc(var(--_acts) + 2.75rem); }
-.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search .lk-chrome-clear { margin: 0 var(--_acts) 0 calc(0px - var(--_acts) - 3.15rem); }
 /* While the search's results show, the index of tabs fades away and its room closes, so the results stand under the
    field (the owner's word of about 01:53 UTC on 2026-12-20). Keyed to the results' region, which a later sibling of the
    index holds; unseen once faded, so out of the focus order and out of reading; back at once when the results leave. */
@@ -53,9 +45,6 @@
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
 .lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; white-space: normal; }
-/* A found thing's own name that opens its page (a rumour, a good, a group of arms, the crisis, the seat): the entry's own type,
-   and a long one turns onto the next line. */
-.lk-chrome-results .lk-entry__name .lk-verb { font: inherit; color: inherit; white-space: normal; text-align: left; }
 /* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind and a service's stand above the name, as the kit sets them on
    a narrow page, and keep no column of their own. */
 .lk-chrome-results :is(.lk-houses-at, .lk-services-at) > .lk-entry--keyed { display: block; }

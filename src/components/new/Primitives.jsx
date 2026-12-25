@@ -105,7 +105,7 @@ export function Section({ title, collapsible = false, defaultOpen = true, accent
   if (collapsible) {
     const borderColor = accent ? `${accent}50` : '#e0d0b0';
     const headerBg   = accent ? `${accent}12` : (open ? '#f5ede0' : '#faf8f4');
-    const titleColor = accent || '#1b1408';
+    const titleColor = accent || '#1c1409';
     return (
       // marginBottom 0 (owner order 2026-07-22, flush sweep): flush dossier cards. FLUSH (X-44,
       // 2026-11-02): the top edge over the previous block's bottom edge, so two edges paint as one.

@@ -79,8 +79,7 @@ export function placeOf(settlement) {
 }
 
 /** @typedef {{ words: string, puts?: string }} Shown  `puts`: what a press lays in this very field, where the list prints more than that */
-/** @typedef {{ was: string, now: string, given?: string, several?: boolean }} Stands  what the field held when the page opened, what it holds, and what it would hold with no words of the
- *  maker's; `several`: words between commas, each pressed one a suggestion of its own, kept where it stands in the line */
+/** @typedef {{ was: string, now: string, given?: string }} Stands  what the field held when the page opened, what it holds, and what it would hold with no words of the maker's */
 
 /**
  * The keeper of one page. A field is counted from the first time its list is shown to somebody who is in it.
@@ -111,12 +110,11 @@ export function suggestionTally(page) {
         try {
           const names = [...new Set([...f.towns, town].flatMap(namesOf))];
           const code = (/** @type {unknown} */ w) => suggestionCode(w, names);
-          const { now, given, several } = standsAt(at);
+          const { now, given } = standsAt(at);
           const held = code(now);
           const same = held === code(f.was);
-          const [had, has] = [f.was, now].map((line) => new Set(several ? String(line ?? '').split(',').map(code) : []));
           // of several that would lay the same words, the last one pressed
-          const mine = same || !now ? [] : several ? f.shown.filter((s) => has.has(code(s.words)) && (f.tried.includes(s.words) || !had.has(code(s.words)))) : f.shown.filter((s) => code(s.puts ?? s.words) === held).sort((a, b) => f.tried.indexOf(b.words) - f.tried.indexOf(a.words)).slice(0, 1);
+          const mine = same || !now ? [] : f.shown.filter((s) => code(s.puts ?? s.words) === held).sort((a, b) => f.tried.indexOf(b.words) - f.tried.indexOf(a.words)).slice(0, 1);
           const how = same || (!mine.length && given !== undefined && held === code(given)) ? 'unchanged' : !saved ? 'cancelled' : mine.length ? 'kept' : 'own';
           const kept = how === 'kept' ? mine.map((s) => code(s.words)) : [];
           const tried = [...new Set(f.tried.map(code))].slice(-MOST);

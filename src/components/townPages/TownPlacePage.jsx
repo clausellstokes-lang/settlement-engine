@@ -18,8 +18,7 @@ import { aToZ, summary, withNames } from './changeSummary.js';
 import { get, set, useChangeActs, useOpenTown } from './useChangePage.js';
 import { tellTogether, useChosenSteps } from './useChosenSteps.js';
 import { useTeller } from './useTeller.js';
-import WhatChanges, { ToldPart } from './WhatChanges.jsx';
-import { toldWhole } from './toldWhole.js';
+import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
 
 /**
  * townPages/TownPlacePage.jsx: "CHANGE SETTLEMENT" (the owner's orders 98 and 99 of 2026-12-24: "user should be able to edit basic information
@@ -59,7 +58,7 @@ export default function TownPlacePage({ saveId, onClose }) {
     import('./placeReadings.js').then((m) => { if (open) setReading(() => m.placeReading); }, () => {});
     return () => { open = false; };
   }, []);
-  const [shown, setShown] = useState(/** @type {null | { rows: Array<[string, string, string]>, told: ReturnType<typeof toldWhole> }} */ (null));
+  const [shown, setShown] = useState(/** @type {null | { rows: Array<[string, string, string]>, told: ReturnType<typeof toldOf> }} */ (null));
   const teller = useTeller();
   /** What the maker has chosen that differs, read at once by the next press. @type {React.MutableRefObject<Record<string, any>>} */
   const picks = useRef({});
@@ -73,7 +72,7 @@ export default function TownPlacePage({ saveId, onClose }) {
     if (!laid.length || !after) { setShown(null); return; }
     const [old, now] = [base, after].map(placeShown);
     const [had, has] = [base, after].map(landOf);
-    const told = toldWhole(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }), { altogether: true, things: true });
+    const told = toldOf(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }), { altogether: true });
     const land = (/** @type {string[]} */ of, /** @type {string[]} */ less) => of.filter((key) => !less.includes(key)).map(resourceDisplayName);
     setShown({
       rows: /** @type {Array<[string, string, string]>} */ ([[W.size, old.size, now.size], [W.population, old.population, now.population], [W.terrain, old.terrain, now.terrain], [W.tradeRoute, old.route, now.route], [W.regionalThreat, old.threat, now.threat]]).filter(([, a, b]) => a !== b),
@@ -114,7 +113,6 @@ export default function TownPlacePage({ saveId, onClose }) {
     return () => clearTimeout(timer);
   }, [typed, sound, people, lay]);
   const waiting = typed !== null && people !== at.population;
-  const rests = waiting && sound; // a number is typed and not worked yet: the column says so and nothing older
 
   const newName = name !== null && name.trim() && name.trim() !== town ? name.trim() : null;
   const roll = async () => {
@@ -205,11 +203,11 @@ export default function TownPlacePage({ saveId, onClose }) {
           <div className="tp-follows" aria-live="polite">
             <p className="tp-changes__head">{W.changes}</p>
             {Object.entries(refused).map(([key, { code, detail }]) => <p key={key} className="tp-line" role="status" data-town-refusal={code}>{refusalLine(code, town, code === 'server_version' ? moved : detail)}</p>)}
-            {(working || rests) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+            {working && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
             {!moved && !working && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
             {red && <p className="tp-warning" data-town-may-stop="">{mayStopLine(town)}</p>}
-            {!rests && rows.map(([label, old, now]) => <ToldPart key={label} label={label} run={[nowReads(old, now)]} data-town-now={label} />)}
-            {!rests && chosen.length > 0 && shown && <WhatChanges told={shown.told} alone={!rows.length && !red && !working} />}
+            {rows.map(([label, old, now]) => <ToldPart key={label} label={label} run={[nowReads(old, now)]} data-town-now={label} />)}
+            {chosen.length > 0 && shown && <WhatChanges told={shown.told} alone={!rows.length && !red && !working} />}
           </div>
         </aside>
       </div>

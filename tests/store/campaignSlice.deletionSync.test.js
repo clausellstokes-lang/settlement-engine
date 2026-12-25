@@ -172,6 +172,53 @@ describe('campaignSlice deletion reconciliation', () => {
     expect(store.getState().campaigns.find(c => c.id === id)?.pendingSync).toBe(true);
   });
 
+  test('imports one final campaign envelope before exposing confirmed state', async () => {
+    const store = makeStore();
+    const binding = { bindingHash: 'binding-imported' };
+    const receipt = await store.getState().createImportedCampaign(
+      'Imported Realm',
+      {
+        settlementIds: ['save-a', 'save-b'],
+        contentBinding: binding,
+        contentBindingHistory: [{ bindingHash: 'binding-earlier' }],
+      },
+    );
+
+    expect(receipt).toMatchObject({
+      ok: true,
+      status: 'applied',
+      persistence: { state: 'confirmed' },
+    });
+    expect(h.upserts).toHaveLength(1);
+    expect(h.upserts[0]).toMatchObject({
+      name: 'Imported Realm',
+      settlementIds: ['save-a', 'save-b'],
+      contentBinding: binding,
+      contentBindingHistory: [{ bindingHash: 'binding-earlier' }],
+    });
+    expect(store.getState().campaigns[0]).toMatchObject({
+      settlementIds: ['save-a', 'save-b'],
+      contentBinding: binding,
+      pendingSync: false,
+    });
+  });
+
+  test('does not expose an imported campaign whose first insert is unconfirmed', async () => {
+    h.failNextUpsert(new TypeError('Failed to fetch'));
+    const store = makeStore();
+    const receipt = await store.getState().createImportedCampaign(
+      'Ambiguous Realm',
+      { settlementIds: ['save-a'] },
+    );
+
+    expect(receipt).toMatchObject({
+      ok: false,
+      status: 'reconcile-required',
+      persistence: { state: 'unconfirmed' },
+    });
+    expect(store.getState().campaigns).toEqual([]);
+  });
+
   test('create → delete → reload does not resurrect on the deleting device', async () => {
     const store = makeStore();
     const id = store.getState().createCampaign('Doomed');

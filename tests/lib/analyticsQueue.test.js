@@ -14,8 +14,8 @@ vi.mock('../../src/lib/supabase.js', () => ({
   supabase: { auth: { onAuthStateChange: (fn) => { _auth.tell = (session) => fn('SIGNED_IN', session); } } },
 }));
 // Mutable consent so a test can revoke research mid-flight (lib-infra-2 purge pin).
-const _h = vi.hoisted(() => ({ account: 'user-1', consent: { essential: true, research: true, market: false } }));
-vi.mock('../../src/lib/consent.js', () => ({ getConsent: () => _h.consent, signedInAccount: () => _h.account }));
+const _h = vi.hoisted(() => ({ consent: { essential: true, research: true, market: false } }));
+vi.mock('../../src/lib/consent.js', () => ({ getConsent: () => _h.consent }));
 
 import {
   enqueueEvent, enqueueSnapshot, flush, flushOnLeave, debugSnapshot, setAnalyticsElevated,

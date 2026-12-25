@@ -31,7 +31,7 @@ import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { atomHolds, parseAtom } from '../../src/domain/facts/factVocabulary.js';
 import { pageCensusFindings } from '../../src/domain/coherence/pageCensusFindings.js';
 
-const K2 = 'Every fish that comes in is counted and shared out house by house.';
+const K2 = 'Every fish that comes in is counted, and the shares are measured out house by house.';
 const K1 = 'Every hand that can be spared is out at first light, and what comes in is counted before it is eaten.';
 const ATOM = 'food production: ≥ adequate';
 /** @param {string} branch @param {string} id */

@@ -42,14 +42,6 @@ const siegeNamed = variantByVid({
 });
 
 describe('F12 · coh:crisis-blind-prose, the instrument', () => {
-  it('the money line of a quiet place under a crisis is a finding, in its words of 2026-12-25 and in the ones before', () => {
-    const today = variantByVid({ leaf: 'economy', blockId: 'DS-ECO-8', poolKey: 'MODERATE', vid: 3, slots: { settlement: 'Rundfeld' } });
-    expect(today).toContain('pays its own way');
-    for (const economics of [today, "Nothing about Rundfeld's condition asks to be remarked on."]) {
-      expect(crisisBlindFindings(placeUnder('under_siege'), { economics }).filter((f) => f.family === 'crisis'), economics).toHaveLength(1);
-      expect(crisisBlindFindings(placeUnder(), { economics }), economics).toEqual([]);
-    }
-  });
   it('soak1k-5404: the calm defence line under a siege is a finding, on its own surface', () => {
     const found = crisisBlindFindings(placeUnder('under_siege'), { defense: nothingPresses });
     expect(found).toHaveLength(1);

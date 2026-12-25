@@ -15,14 +15,14 @@
  "rows": [
   {
    "id": "hooks.NPC_FACTION_LOYALTY::government#0",
-   "text": "They have had a sealed letter for three weeks without opening it.",
+   "text": "A sealed letter arrived for them three weeks ago. They haven't opened it. They won't say why.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::government#1",
-   "text": "They are buying up property in a district where building is planned and not yet announced.",
+   "text": "They've been quietly buying up property in a district that hasn't been announced as a development site. Yet.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -43,14 +43,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::government#4",
-   "text": "Nobody has seen their closest adviser for four days, and the reason given is never the same.",
+   "text": "Their most trusted advisor hasn't been seen in four days. The official story changes each time it's told.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::government#5",
-   "text": "They have not told the guard that they know who committed the crime it is looking into.",
+   "text": "They know who committed a crime the guard is currently investigating. They're not telling the guard.",
    "needs": [
     "guardPresence"
    ],
@@ -67,7 +67,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::government#7",
-   "text": "They have been meeting someone from outside the settlement in secret.",
+   "text": "They've been meeting privately with someone from outside the settlement whose identity they won't disclose.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -81,7 +81,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::government#9",
-   "text": "They know that one of their loudest supporters is paid by someone who opposes them.",
+   "text": "Someone who publicly supports them is being paid by someone who opposes them. They know this.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -95,7 +95,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#0",
-   "text": "Three guards went missing on night patrol in the same district, and the report calls them deserters.",
+   "text": "Three guards have gone missing in the same district on night patrol. The report filed says they deserted.",
    "needs": [
     "guardPresence"
    ],
@@ -115,14 +115,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#2",
-   "text": "They have not yet carried out an order from above that they think is wrong.",
+   "text": "They received orders from above that contradict what they know to be right. They haven't acted on either yet.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#3",
-   "text": "Somebody wants to silence a prisoner in their custody who knows something valuable.",
+   "text": "A prisoner in their custody knows something valuable. So does someone with reason to ensure they never speak.",
    "needs": [
     "guardPresence"
    ],
@@ -132,14 +132,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#4",
-   "text": "They've noticed the same group of faces wherever there has been trouble.",
+   "text": "They've noticed the same group of faces at multiple locations where incidents occurred. No one else has.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#5",
-   "text": "Their soldiers will not say who is paying them extra.",
+   "text": "Someone is paying their soldiers more than their salary. The soldiers aren't saying who.",
    "needs": [
     "guardPresence"
    ],
@@ -149,14 +149,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#6",
-   "text": "A spy they turned is now reporting to both sides.",
+   "text": "A spy they turned is now being turned back, and feeding information in both directions.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#7",
-   "text": "Whoever laid the ambush that killed two of their best people knew the patrol route.",
+   "text": "The ambush that killed two of their best people wasn't random. Someone knew the patrol route.",
    "needs": [
     "guardPresence"
    ],
@@ -180,7 +180,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::military#10",
-   "text": "They have not reported that some of the weapons in their charge are missing.",
+   "text": "A weapons cache they were responsible for is smaller than it should be. They haven't reported it yet.",
    "needs": [
     "guardPresence"
    ],
@@ -197,14 +197,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::religious#1",
-   "text": "Only they know that the holy relic in their keeping is not what people believe it is.",
+   "text": "The holy relic in their keeping is not what everyone believes it is. Only they know this.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::religious#2",
-   "text": "The shrine has been sealed since someone began leaving offerings there that should not be possible.",
+   "text": "Someone has been leaving offerings at the shrine that shouldn't be possible. The site has been sealed.",
    "needs": [
     "institution: temple"
    ],
@@ -214,21 +214,21 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::religious#3",
-   "text": "A novice has the gift. They know what it means for the novice but not what to do.",
+   "text": "A novice has the gift. They know what that means for the novice. They're not sure what to do.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::religious#4",
-   "text": "They are expected to obey an order from above that goes against what they believe.",
+   "text": "They received a directive from the hierarchy that contradicts their own theology. Compliance is expected.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::religious#5",
-   "text": "Twice now they have healed someone and could not say how.",
+   "text": "A healing they performed was successful in a way they cannot explain. It's happened twice now.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -242,7 +242,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::religious#7",
-   "text": "One of their own congregation is working against the faith.",
+   "text": "A member of their congregation is systematically working against the faith. From inside it.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -263,7 +263,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::religious#10",
-   "text": "They know which of the current leadership will be the next to fall from grace. They are waiting for it.",
+   "text": "They know which of the current leadership will be the next to fall from grace. They are waiting.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -308,7 +308,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::economy#5",
-   "text": "Someone is buying up their debts. They do not know who it is, or when the debts will be called in.",
+   "text": "Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -323,14 +323,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::economy#7",
-   "text": "They have said nothing yet about their master craftsman talking to a rival.",
+   "text": "Their master craftsman is talking to a rival. They haven't confronted them. They're not sure what they'd do.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::economy#8",
-   "text": "A contract they signed in difficult times has a clause they never read, but someone else has.",
+   "text": "A contract they signed in difficult times has a clause they didn't fully read. Someone has read it.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -351,7 +351,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::criminal#0",
-   "text": "They do not know which of their people is talking to the guard.",
+   "text": "One of their people is talking to the guard. They don't know which one yet. They're watching.",
    "needs": [
     "guardPresence"
    ],
@@ -361,7 +361,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::criminal#1",
-   "text": "Three different parties have asked about something valuable that passed through their hands lately.",
+   "text": "A valuable item came through their network recently. Three different parties have asked about it quietly.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -376,14 +376,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::criminal#3",
-   "text": "A job went wrong because somebody talked, and they suspect three people.",
+   "text": "A job went wrong in a way that suggests information was leaked. They have three suspects.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::criminal#4",
-   "text": "They are protecting someone who does not know it and would not thank them.",
+   "text": "They're protecting someone from something worse. The someone doesn't know and wouldn't thank them.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -397,7 +397,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::criminal#6",
-   "text": "The guard captain has a file on them. They know it from someone who works for both.",
+   "text": "The guard captain has a file. They know because someone who works for the guard captain also works for them.",
    "needs": [
     "guardPresence"
    ],
@@ -428,7 +428,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::magic#2",
-   "text": "Each time they measure, something in the settlement is drawing in more magic.",
+   "text": "Something in the settlement is absorbing ambient magical energy. The readings are increasing.",
    "needs": [
     "magic"
    ],
@@ -444,7 +444,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::magic#4",
-   "text": "A colleague who was declared dead six years ago has written to ask for a meeting.",
+   "text": "An old colleague has sent a message asking for a meeting. The colleague was declared dead six years ago.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -460,7 +460,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::magic#6",
-   "text": "Both of their explanations for what is happening to magic in this region alarm them.",
+   "text": "They have two competing theories about what is happening to magic in this region. Both are alarming.",
    "needs": [
     "magic"
    ],
@@ -469,7 +469,7 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::magic#7",
-   "text": "Someone has been asking about the work they never published.",
+   "text": "Someone has been making inquiries about their past research. Not the published work, the unpublished work.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -483,28 +483,28 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::other#1",
-   "text": "A regular customer has stopped coming, for a reason that makes no sense.",
+   "text": "A regular customer has stopped coming. The reason they've been given doesn't make sense.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::other#2",
-   "text": "Someone left something valuable in their care and has not come back for it.",
+   "text": "Someone left an item in their care and hasn't returned. The item is valuable. The absence is now suspicious.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::other#3",
-   "text": "Three people who do not know each other have asked them the same odd question.",
+   "text": "Three different people have asked them the same unusual question. None of them knew each other.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::other#4",
-   "text": "They found something hidden where it should not be, and put it back without telling anyone.",
+   "text": "They found something hidden in a place it shouldn't be. They put it back. They haven't told anyone.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -539,14 +539,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::other#9",
-   "text": "They have been offered money to stop asking about something they never asked about.",
+   "text": "They've been offered money to not ask questions about something they hadn't even started asking about.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::other#10",
-   "text": "They said nothing about a clause they noticed in a document they were asked to witness.",
+   "text": "A document they were asked to witness contained a clause they noticed at the time and said nothing about.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -581,14 +581,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::small_settlement#3",
-   "text": "Something is left at the crossroads at each new moon. By morning it is gone.",
+   "text": "Something is left at the crossroads each new moon. No one admits to leaving it. It is always gone by morning.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::small_settlement#4",
-   "text": "Two families with every reason to feud have lately become polite to each other.",
+   "text": "Two families who should be feuding are recently, unexpectedly civil. Neither will explain why.",
    "needs": [],
    "excludes": [],
    "colour": true
@@ -602,14 +602,14 @@
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::small_settlement#6",
-   "text": "The well still gives good water, although the spring above it dried up three years ago.",
+   "text": "The well gives good water. The spring above it dried up three years ago. No one mentions this.",
    "needs": [],
    "excludes": [],
    "colour": true
   },
   {
    "id": "hooks.NPC_FACTION_LOYALTY::small_settlement#7",
-   "text": "Someone was buried here last season whom people call only 'the traveller'.",
+   "text": "They buried someone last season that they refer to only as 'the traveller'. They will not say more.",
    "needs": [],
    "excludes": [],
    "colour": true

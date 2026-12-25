@@ -2,7 +2,7 @@
  * importScrub.test.js — store-4 pin.
  *
  * scrubImportedConfig is the SINGLE writer for the imported-settlement dormancy
- * strip, shared by galleryImportSettlement.js and galleryImportMap.js. It must drop
+ * strip, shared by galleryImportSettlement.js and accountImport.js. It must drop
  * every deity/faith embed (primaryDeitySnapshot / cultDeitySnapshots / primaryDeityRef
  * / faithProfile) AND the generation seed, so an imported settlement arrives DORMANT —
  * the religion subsystem gate (which flips on config.primaryDeitySnapshot /
@@ -22,6 +22,7 @@ import {
 import { LIVING_CONTENT_LAW_CONFIG_KEY } from '../../src/domain/content/livingContentLawVersion.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { isSubsystemActive } from '../../src/domain/worldPulse/subsystemActivation.js';
+import { prepareSettlementEntry, ensureNormalizeLoaded } from '../../src/lib/accountImport.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -104,12 +105,15 @@ describe('W-COIN A1.8 — scrubImportedTreasury: imports arrive COINLESS', () =>
     expect(live.economicState.treasury.coin).toBe(4200);
   });
 
-  it('BOTH import paths call it — the one-path-only shape store-4 was', () => {
-    // The two gallery paths are store modules behind a network fetch. Their wiring is
-    // therefore pinned by ADDRESS. Named individually because a second door silently covering a deleted first
+  it('ALL THREE import paths call it — the one-path-only shape store-4 was', () => {
+    // A behavioural test can reach the account path (below); the two gallery paths are
+    // store modules behind a network fetch. Their wiring is therefore pinned by ADDRESS,
+    // which is the same instrument tests/lib/accountImport.test.js uses for its sibling
+    // import. Named individually because a second door silently covering a deleted first
     // is this program's most-repeated verification failure.
     const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
     for (const rel of [
+      'src/lib/accountImport.js',
       'src/store/galleryImportSettlement.js',
       'src/store/galleryImportMap.js',
     ]) {
@@ -118,6 +122,53 @@ describe('W-COIN A1.8 — scrubImportedTreasury: imports arrive COINLESS', () =>
         .toMatch(/import\s*\{[^}]*\bscrubImportedTreasury\b[^}]*\}\s*from\s*['"][^'"]*importScrub\.js['"]/);
       expect(src.includes('scrubImportedTreasury('), `${rel} imports the coin strip but never calls it`).toBe(true);
     }
+  });
+});
+
+describe('W-COIN A1.8 — the account-file import path arrives coinless end to end', () => {
+  it('prepareSettlementEntry strips a foreign coin ledger', async () => {
+    await ensureNormalizeLoaded();
+    const res = prepareSettlementEntry({
+      settlement: {
+        name: 'Rich Import', tier: 'town',
+        economicState: {
+          foodSecurity: { storageMonths: 2 },
+          treasury: { coin: 99999, openedTick: 1, lastTick: 50, coinFlows: { taxed: 12, upkeep: 0, transferredIn: 0, transferredOut: 0, shortfall: 0 } },
+        },
+      },
+    });
+    expect(res.ok).toBe(true);
+    const eco = res.entry.settlement.economicState || {};
+    expect(Object.hasOwn(eco, 'treasury')).toBe(false);
+    // anchored: `res.ok` is asserted true above and the surviving food ledger below proves
+    // the entry really carries an economicState, so an emptied entry reds there, not here.
+    expect(eco.foodSecurity).toBeDefined();
+  });
+});
+
+describe('store-4 — the account-file import path routes through the shared scrub', () => {
+  it('prepareSettlementEntry drops the deity/faith embeds (parity with the gallery path)', async () => {
+    await ensureNormalizeLoaded();
+    const res = prepareSettlementEntry({
+      settlement: {
+        name: 'Imported', tier: 'town',
+        config: {
+          culture: 'x',
+          cultDeitySnapshots: [{ name: 'Foreign Cult' }],
+          primaryDeitySnapshot: { name: 'Foreign Patron' },
+          primaryDeityRef: 'deity:acct-9:sol',
+          faithProfile: { piety: 0.5 },
+          _seed: 'zzz',
+        },
+      },
+    });
+    expect(res.ok).toBe(true);
+    const cfg = res.entry.settlement.config || {};
+    expect(cfg.cultDeitySnapshots).toBeUndefined();
+    expect(cfg.primaryDeitySnapshot).toBeUndefined();
+    expect(cfg.primaryDeityRef).toBeUndefined();
+    expect(cfg.faithProfile).toBeUndefined();
+    expect(cfg._seed).toBeUndefined();
   });
 });
 
@@ -178,6 +229,21 @@ describe('DEF-1 — scrubGalleryImportLivingContent', () => {
     expect(scrubGalleryImportLivingContent(null)).toBe(null);
   });
 
+  it('⛔ THE ACCOUNT PATH KEEPS THE MARKER — the shared scrub must never learn this key', async () => {
+    // The refusal recorded beside the cure: `scrubImportedConfig` is shared by all
+    // three import paths, and on the ACCOUNT path the marker is a saved world's own
+    // immutable birth law. Dropping it there would reclassify a v2 world as v1 while
+    // the roster remap keeps its record — the two halves would then disagree.
+    await ensureNormalizeLoaded();
+    const res = prepareSettlementEntry({
+      settlement: {
+        name: 'My Own World', tier: 'town',
+        config: { culture: 'x', [LIVING_CONTENT_LAW_CONFIG_KEY]: 2 },
+      },
+    });
+    expect(res.ok).toBe(true);
+    expect(res.entry.settlement.config[LIVING_CONTENT_LAW_CONFIG_KEY]).toBe(2);
+  });
 });
 
 /**
@@ -285,13 +351,15 @@ describe('EM-B3d — scrubImportedEditState: an import carries no editor state',
     ]);
   });
 
-  it('A4 — BOTH import paths call the edit-state strip, the one-path-only shape store-4 was', () => {
-    // The same instrument, and the same reason, as the coin strip's arm above: the two
-    // gallery paths are store modules behind a network fetch, so their wiring is pinned by ADDRESS. Named
+  it('A4 — ALL THREE import paths call the edit-state strip, the one-path-only shape store-4 was', () => {
+    // The same instrument, and the same reason, as the coin strip's arm above: a
+    // behavioural test reaches the account path, but the two gallery paths are store
+    // modules behind a network fetch, so their wiring is pinned by ADDRESS. Named
     // individually because a second door silently covering a deleted first is this
     // program's most-repeated verification failure.
     const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
     for (const rel of [
+      'src/lib/accountImport.js',
       'src/store/galleryImportSettlement.js',
       'src/store/galleryImportMap.js',
     ]) {
@@ -302,32 +370,33 @@ describe('EM-B3d — scrubImportedEditState: an import carries no editor state',
     }
   });
 
-  // RE-AIMED: the account's door went with its file (2026-12-25); the composition the gallery's doors make is asked directly.
-  it('A5 — the edit-state and coin strips COMPOSE, neither shadows', () => {
-    const out = /** @type {any} */ (scrubImportedEditState(scrubImportedTreasury({
-      name: 'Foreign Estate', tier: 'town',
-      institutions: [{ id: 'inst.market', name: 'Market' }],
-      dmLayer: dmLayerFixture(),
-      decrees: decreesFixture(),
-      economicState: {
-        foodSecurity: { storageMonths: 2 },
-        treasury: { coin: 4200, openedTick: 3, lastTick: 40, coinFlows: { taxed: 5, upkeep: 0, transferredIn: 0, transferredOut: 0, shortfall: 0 } },
+  it('A5 — the account door end to end: the edit-state and coin strips COMPOSE, neither shadows', async () => {
+    await ensureNormalizeLoaded();
+    const res = prepareSettlementEntry({
+      settlement: {
+        name: 'Foreign Estate', tier: 'town',
+        institutions: [{ id: 'inst.market', name: 'Market' }],
+        dmLayer: dmLayerFixture(),
+        decrees: decreesFixture(),
+        economicState: {
+          foodSecurity: { storageMonths: 2 },
+          treasury: { coin: 4200, openedTick: 3, lastTick: 40, coinFlows: { taxed: 5, upkeep: 0, transferredIn: 0, transferredOut: 0, shortfall: 0 } },
+        },
       },
-    })));
-    // The world's own content survives, so an emptied record cannot pass for a stripped one: the anchors of the exclusions below.
+    });
+    expect(res.ok).toBe(true);
+    const out = res.entry.settlement;
+    // The world's own content survives the door, so an emptied entry cannot pass for a
+    // stripped one — these are the anchors the two exclusions below are measured against.
+    expect(res.entry.name).toBe('Foreign Estate');
     expect(out.institutions).toEqual([{ id: 'inst.market', name: 'Market' }]);
     expect(out.economicState.foodSecurity).toEqual({ storageMonths: 2 });
-    expectAbsentWithAnchor(Object.keys(out), 'dmLayer', 'institutions', 'the composed strips');
-    expectAbsentWithAnchor(Object.keys(out), 'decrees', 'name', 'the composed strips');
-    expect(Object.hasOwn(out.economicState, 'treasury')).toBe(false);
-  });
 
-  // MOVED HERE from the account import's own test, which went with it: the gallery's half of that case.
-  it('a gallery import begins with no past: no events, no narrated copy, no versions', () => {
-    const gallerySource = readFileSync(join(ROOT, 'src/store/galleryImportSettlement.js'), 'utf8');
-    expect(gallerySource).toContain("campaignState: { phase: 'draft', eventLog: [] }");
-    expect(gallerySource).toContain('versionHistory: []');
-    expect(gallerySource).toContain('aiData: {}');
+    expectAbsentWithAnchor(Object.keys(out), 'dmLayer', 'institutions', 'the account import door');
+    expectAbsentWithAnchor(Object.keys(out), 'decrees', 'name', 'the account import door');
+    // …AND the coin ledger is still gone. The new strip WRAPS the coin strip rather than
+    // replacing it, so one seam cannot shadow the other on the way through.
+    expect(Object.hasOwn(out.economicState, 'treasury')).toBe(false);
   });
 
   it('B4 — an INHERITED key is not an OWN key: the strip stays reference-identical and the heir keeps its own', () => {

@@ -35,8 +35,8 @@ const pageText = (s) => [
 const GONE = [
   ['B05887', 'r2r-thorp-24', 'Crisis Cutting the Food Supply :: The occupiers are fed from local stores', 'Crisis Adding Mouths to Feed :: The occupiers are fed from local stores'],
   ['B05887', 'r2r-city-3', 'Crisis Cutting the Food Supply :: Newcomers keep arriving', 'Crisis Adding Mouths to Feed :: Newcomers keep arriving'],
-  ['03703', 'r2r-city-19', 'A thriving alchemical trade', 'Apothecary & Alchemy :: Herbal remedies and a few potions, made and sold by the local alchemist.'],
-  ['03703', 'r2s-famine-city-2', 'A thriving alchemical trade', 'made and sold by the local alchemist.'],
+  ['03703', 'r2r-city-19', 'A thriving alchemical trade', 'Apothecary & Alchemy :: Herbal remedies, minor alchemical preparations, and potion sales. The local alchemist supplements conventional trade.'],
+  ['03703', 'r2s-famine-city-2', 'A thriving alchemical trade', 'The local alchemist supplements conventional trade.'],
   ['B27952', 'r2s-slave_revolt-city-0', 'nobody is bringing in the harvest', 'With the enslaved workers in revolt, the outlying fields lie idle, and less of the harvest is coming in.'],
   ['15458', 'r2r-city-17', 'exports semi-finished goods', 'cut stone, stone blocks :: Partial processing - worked only to semi-finished goods'],
 ];
@@ -45,7 +45,7 @@ const KEEP = [
   ['B05887', 'r2r-thorp-46', 'Crisis Cutting the Food Supply :: The crops failed'],
   // RE-KEYED BY IDENTITY (BAR4-CORPUS-ECO, 2026-11-16): the true sibling is the same line, its degree word gone (C38176:
   // "thriving" said of the smallest income share in all 70 of the 720 that print it); the town and the row are unchanged.
-  ['03703', 'r2r-city-11', 'Reagents, remedies, and healing potions. People come from nearby settlements to buy them.'],
+  ['03703', 'r2r-city-11', 'An alchemical trade in reagents, preparations, and curative potions draws customers from surrounding settlements.'],
   ['15458', 'r2r-city-0', 'Complete production chain in place'],
 ];
 

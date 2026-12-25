@@ -20,7 +20,7 @@ const birth = (seed) => {
   const m = seed.match(/^rv[234]-([a-z_+]+)-(thorp|hamlet|village|town|city|metropolis)-(\d+)$/);
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[2], selectedStresses: m[1] === 'calm' ? [] : m[1].split('+'), selectedStressesRandom: false }), null, { seed, customContent: {} });
 };
-const AGAINST = /walls and nobody|people admit that nobody does|no line and no force|could not hold off a raid|would struggle to hold|all but undefended|could not survive a serious attack|nobody on it/;
+const AGAINST = /walls and nobody|no line and no force|could not hold off a raid|would struggle to hold|all but undefended|could not survive a serious attack|nobody on it/;
 // TAIL-CORPUS-DEF-5, RE-KEYED BY IDENTITY: three of the red-first towns no longer read Strong on their Invasion & War
 // bar after the declared moves of the military score (07ebe8bdc COHERENCE-UPKEEP fundedGate, 94c5d408f UPKEEP-CAPACITY
 // C1, 7509b3794 UPKEEP-13 P4 people.milPerHead 1): rv2-wartime-hamlet-5 (walls, no force) 60 Adequate,

@@ -70,7 +70,7 @@ function titleize(key) {
 const STRAIN_DEFS = Object.freeze({
   surplus:   'It has something to spare.',
   adequate:  'It is enough, with little to spare.',
-  strained:  'It falls short, but it still holds.',
+  strained:  'It still holds, but a shock would hurt.',
   critical:  'It is close to failing.',
   collapsed: 'It has failed.',
   absent:    'Neither supplied nor demanded. The capacity does not exist here at all.',

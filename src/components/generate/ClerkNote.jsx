@@ -42,14 +42,14 @@ export function ClerkNote({ rubric, children, role, actions, style }) {
         <div style={{
           // The rubric is the apparatus's voice and the first thing read when something
           // has gone wrong; it took the chrome floor when the law reached /create.
-          fontFamily: sans, fontSize: chromeFontSize(mobile ? FS.xs : FS['14'], mobile), fontWeight: 700,
+          fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
           letterSpacing: '0.1em', textTransform: 'uppercase',
           color: 'var(--oc-rubric)', marginBottom: 2,
         }}>
           {rubric}
         </div>
         <div style={{
-          fontFamily: serif_, fontSize: FS['14'], color: SECOND, lineHeight: 1.55,
+          fontFamily: serif_, fontSize: FS.sm, color: SECOND, lineHeight: 1.55,
         }}>
           {children}
         </div>

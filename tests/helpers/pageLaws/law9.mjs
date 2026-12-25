@@ -16,7 +16,7 @@ const LAW = 'L9';
 
 /** A working watch on the page: the safety line's Moderate watch rows (`src/data/safetyDescLines.js :: MIXED_FORCE.watch`, each
  *  whole, never a copied literal; PLACE-1, 2026-11-20) or the Safe line's "The watch is present and responsive". */
-const WORKING_WATCH = new RegExp(`(${[...MIXED_FORCE.watch.map((r) => r.text.trim()), 'The watch is present and responsive', 'The watch is about and does its work']
+const WORKING_WATCH = new RegExp(`(${[...MIXED_FORCE.watch.map((r) => r.text.trim()), 'The watch is present and responsive']
   .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`);
 
 // ---------------------------------------------------------------- reading the page's state words
@@ -103,14 +103,14 @@ const pair = (rule, claim, state, why, opts = {}) => ({
 // calm-times law prose (the controls C8611 C14349 C26333 C28848 C26311 C219464; bar read C42116)
 // PROSE-E (CHAIR-2026-11-23-N70): DS-DEF-2 full legal chain v1 re-worded in place, "people expect a hearing, not a beating" ->
 // "the accused can expect a hearing, not a beating"; the same calm-law claim, so the pin reads both words.
-const CALM_LAW = /\b((?:people|the accused can) expect a hearing, not a beating|is held and given a hearing|A functioning court and prison mean crimes carry real consequences|With a functioning court and a prison, criminals do get punished|The old families keep the peace|A thief is known by name within a day|Thieves here know that the court sits and the cells are real|With a working court, organized crime treads carefully)\b/;
+const CALM_LAW = /\b((?:people|the accused can) expect a hearing, not a beating|A functioning court and prison mean crimes carry real consequences|The old families keep the peace|A thief is known by name within a day|Thieves here know that the court sits and the cells are real|With a working court, organized crime treads carefully)\b/;
 // the line that says crime is kept down / quiet (C143088 C43177)
 const CRIME_KEPT_DOWN = /\b(enforcement keeps it down and keeps it from growing|keeps the streets quiet because trouble brings the law|Crime exists but is well-managed)\b/;
 // the diffuse claims, strong (no organisation at all) and limited
-const NO_ORG = /\b(organized crime has found no foothold|comes from lone thieves, not a gang|There is no gang at .+?, only lone thieves|The thieves at .+? work alone|there is no boss to threaten or to bribe|with no gang behind it|with nothing to threaten and nobody to buy|with nobody in charge to threaten or buy off|either nobody does, or the \w+ hides it very well)\b/;
+const NO_ORG = /\b(organized crime has found no foothold|comes from lone thieves, not a gang|there is no boss to threaten or to bribe|with no gang behind it|with nothing to threaten and nobody to buy|either nobody does, or the \w+ hides it very well)\b/;
 const LIMITED_ORG = /\borganized crime has a limited foothold\b/;
 const ORG_STRUCT = /^(Organized syndicate|Semi-organized networks)$/;
-const EMBEDDED = /\b(Deeply embedded in civic life|One criminal ring decides what crime is allowed here|theirs to say first, and the law's after|they decide what is allowed in the town before the law does)\b/;
+const EMBEDDED = /\b(Deeply embedded in civic life|One criminal ring decides what crime is allowed here|theirs to say first, and the law's after)\b/;
 
 export const RULES = [
   // (held by BAR5-SAFETY) the law's calm prose under a band the page prints Collapsed, where a crisis, a crime wave or an
@@ -174,21 +174,21 @@ export const RULES = [
 
   // the militia's own row (C199950)
   pair('9a.militia', /\bThe militia is present and responsive\b/,
-    (T) => find(T, /\b(absent during routine crime|not for everyday crime|cannot maintain consistent patrol|cannot patrol every day)\b/)
+    (T) => find(T, /\b(absent during routine crime|cannot maintain consistent patrol)\b/)
       || (() => { const c = T.cards.find((c) => /militia/i.test(c.name) && c.marked); return c ? { tab: 'Systems/Institutions', i: c.headIdx, text: c.head } : null; })(),
     (h, ag) => `the page prints the militia absent from routine crime ("${ag.sentence || ag.text}"); this line says it is present and responsive`),
-  pair('9a.militia', /\bThe watch is (?:present and responsive|about and does its work)\b/,
+  pair('9a.militia', /\bThe watch is present and responsive\b/,
     (T) => find(T, /\bThere is no watch\b/),
     (h, ag) => `the page prints "${ag.sentence}"; this line says the watch is present and responsive`),
 
   // the law "present" where the page says there is none (C157107; WEAK C162769 where a law house stands)
-  pair('9a.balance', /\bkeeps a working balance: the law is present\b|\bThere is law at .+? and there is crime, and neither has the town to itself\b/,
+  pair('9a.balance', /\bkeeps a working balance: the law is present\b/,
     (T) => { const w = find(T, /\bThere is no watch\b/); const c = find(T, /\bkeeps no court and no gaol\b/); return w && c ? c : null; },
     'the page says the place keeps no watch and no court; this line says the law is present'),
 
   // the lawless service line where the page keeps a court and a gaol (C172465)
   pair('9a.lawless', /\bThe law here is slow and easily outbid\b/,
-    (T, W) => (W.bandWord && /^(Adequate|Strong|Secure|Robust)$/.test(W.bandWord) ? find(T, /\b(keeps its own court and its own gaol|A functioning court and prison mean|With a functioning court and a prison)\b/) : null),
+    (T, W) => (W.bandWord && /^(Adequate|Strong|Secure|Robust)$/.test(W.bandWord) ? find(T, /\b(keeps its own court and its own gaol|A functioning court and prison mean)\b/) : null),
     (h, ag) => `the page prints "${ag.sentence}" and Law & order Adequate or better; this service line says the law is easily outbid`),
 
   // walls too thinly manned against forces in good order (C80552)
@@ -203,7 +203,7 @@ export const RULES = [
 
   // the forces "well paid" against the page's own cut pay (C51048)
   pair('9a.pay', /\b(are well paid, well equipped|watch are well paid)\b/,
-    (T) => find(T, /\b(cuts the pay of those sent to stop it|people whose pay has been cut|the pay for stopping it shrinks|Keeps order on less pay than before|Chronically underpaid)\b/),
+    (T) => find(T, /\b(cuts the pay of those sent to stop it|the pay for stopping it shrinks|Chronically underpaid)\b/),
     (h, ag) => `the page prints "${ag.sentence}"; this line says the forces are well paid`),
 
   // CONTESTED (ruled both ways): no organisation, against the hook "The crime wave is coordinated" (C154050 C155339 STANDS;
@@ -247,12 +247,12 @@ export const RULES = [
     },
   },
   // WEAK, apart: the shadow economy's sentences against the share its heading prints (C89075 C83868 C216091 C216874)
-  pair('9b.shadow', /\b(What passes for a shadow economy here has never grown into one|People who trade without a licence here each do it on their own|A little changes hands here (?:quietly, )?between neighbours)\b/,
+  pair('9b.shadow', /\b(What passes for a shadow economy here has never grown into one|A little changes hands here quietly, between neighbours)\b/,
     (T) => { const x = find(T, /^Shadow Economy: (\d+)% of trade unrecorded/, ['Systems/Economics']); return x && Number(x.text.match(/(\d+)%/)[1]) >= 10 ? x : null; },
     (h, ag) => `the heading prints "${ag.text}"; this line says the off-book trade is next to nothing`, { status: 'apart' }),
 
   // 9c · FOOD -----------------------------------------------------------------------------------------------------------
-  pair('9c.putby', /\bless is being put by against .+ than ought to be\b|\bnot enough is being put by in case .+ is cut off\b/,
+  pair('9c.putby', /\bless is being put by against .+ than ought to be\b/,
     (T) => find(T, /\b(for more than a year at full rations|more than two years on half)\b/),
     (h, ag) => `the same panel prints "${ag.sentence}"; this line says less is put by than ought to be`),
   pair('9c.nothing-over', /\bleaves nothing over in an ordinary year\b/,
@@ -279,7 +279,7 @@ export const RULES = [
     (T) => { const ch = T.record?.economicViability?.metrics?.foodBalance?.importChannel || ''; const im = T.record?.economicState?.foodSecurity?.importCoverage || 0; if (/circle|magic|teleport|planar|airship/i.test(ch) || im <= 0) return null; return find(T, /\b(carts bring in|\+ ?[1-9][\d,]* imported|brought in by road)\b/, ['Systems/Economics']); },
     (h, ag) => `the page prints "${ag.sentence}" (food brought in by road); this line says no trade reaches the place`),
   pair('9d.no-exports', /^No significant exports\.$/,
-    (T) => (T.crises.has('under_siege') || T.crises.has('siege') ? null : find(T, /\b(the raw material moves|then sells the raw material on|is sold on raw|leaves as it comes out of the ground)\b/, ['Systems/Resources'])),
+    (T) => (T.crises.has('under_siege') || T.crises.has('siege') ? null : find(T, /\b(the raw material moves|is sold on raw|leaves as it comes out of the ground)\b/, ['Systems/Resources'])),
     (h, ag) => `the Resources tab prints "${ag.sentence}" (an export that moves); this line says there are none`),
 
   // 9e · MAGIC'S OWN ROWS ---------------------------------------------------------------------------------------------

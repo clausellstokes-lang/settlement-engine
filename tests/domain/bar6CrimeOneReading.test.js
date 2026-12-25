@@ -50,7 +50,7 @@ const WIDE = SHAPES.flatMap((s) => Array.from({ length: 15 }, (_, i) => `bar0-${
 
 // ── the auditors' claims, spelled as their detectors spell them (law9.mjs; D's 8e.crime; F's 10b, 10e-pay; C's 6d-paid) ──
 const CRIME_KEPT_DOWN = /\b(enforcement keeps it down and keeps it from growing|keeps the streets quiet because trouble brings the law|Crime exists but is well-managed)\b/;
-const NO_ORG = /\b(organized crime has found no foothold|comes from lone thieves, not a gang|There is no gang at .+?, only lone thieves|The thieves at .+? work alone|there is no boss to threaten or to bribe|with no gang behind it|with nothing to threaten and nobody to buy|with nobody in charge to threaten or buy off)\b/;
+const NO_ORG = /\b(organized crime has found no foothold|comes from lone thieves, not a gang|there is no boss to threaten or to bribe|with no gang behind it|with nothing to threaten and nobody to buy)\b/;
 const LIMITED_ORG = /\borganized crime has a limited foothold\b/;
 const PAPER = /\bexists? on paper\b/;
 const MILITIA_PRESENT = /\bThe militia is present and responsive\b/;
@@ -109,7 +109,7 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
   }, 900_000);
 
   test('(b) the crime wave has ONE exported reading, and the vocabulary reads it', () => {
-    const wave = { history: { currentTensions: [{ type: 'crime_wave', plotHooks: ['The crime wave is coordinated by someone who needs a pretext'] }] } };
+    const wave = { history: { currentTensions: [{ type: 'crime_wave', plotHooks: ['The crime wave is coordinated. Someone is directing it to create a pretext'] }] } };
     const calm = { history: { currentTensions: [{ type: 'famine' }] } };
     expect(crimeWaveShown, 'the display re-exports the fact').toBe(crimeWaveStands);
     expect([crimeWaveStands(wave), crimeWaveCoordinated(wave), crimeWaveStands(calm), crimeWaveCoordinated(calm)]).toEqual([true, true, false, false]);
@@ -175,12 +175,12 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     const calm42 = { ...w42, history: { ...w42.history, currentTensions: w42.history.currentTensions.filter((x) => x?.type !== 'crime_wave') } };
     expect(deriveCriminalStructure(calm42)?.note, 'the rank heads with the streets vantage').toMatch(/keeps the streets quiet/);
     expect([crimeWaveStands(w42), criminalStructureKeyOf(w42)]).toEqual([true, 'organized']);
-    expect(deriveCriminalStructure(w42)?.note).toMatch(/^All the crime here comes back to one ring\. It sets the rules/);
+    expect(deriveCriminalStructure(w42)?.note).toMatch(/^Ask who runs crime here and the answer is one ring\./);
   }, 600_000);
 
   test('(d) KEEP: where the fact does not refuse the line, the drawn line prints as drawn', () => {
     const quiet = { history: { currentTensions: [] }, institutions: [{ name: 'Garrison' }], npcs: [] };
-    for (const line of ['Crime exists but is well-managed. There is a garrison to call on. Petty theft is the primary risk; organized crime has found no foothold.',
+    for (const line of ['Crime exists but is well-managed. The garrison is present and responsive. Petty theft is the primary risk; organized crime has found no foothold.',
       'The garrison is well paid, well equipped and patrols properly. They come when called, and though some take bribes, it is not the custom.']) {
       expect(guardLineUnderTheForce(line, quiet), line).toBe(line);
     }

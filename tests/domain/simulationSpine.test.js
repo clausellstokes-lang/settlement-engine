@@ -270,7 +270,7 @@ describe('the first-contact prose defects', () => {
     const spine = deriveSimulationSpine(besieged());
     // BEFORE: "It is currently strained by — Strained by under Siege, infiltrated."
     expect(spine.strainedBy).toBe(
-      'It is currently strained by an active siege and outsiders who have worked their way in unnoticed.',
+      'It is currently strained by an active siege and quiet penetration by an outside interest.',
     );
     // The title-case display label must never survive into the sentence. The
     // exact mangling shipped was "under Siege": a mid-sentence capital is the
@@ -286,7 +286,7 @@ describe('the first-contact prose defects', () => {
     // active siege. Every resource decision… survival.."
     expect(spine.peopleFear).toBe(
       'Its people fear the wall coming down before any relief arrives'
-      + ' and finding out who has been listening.',
+      + ' and learning at last who has been listening.',
     );
     // The vignette that used to be spliced in is absent, anchored by the
     // phrase that IS there — so a drift that empties the line reds here.

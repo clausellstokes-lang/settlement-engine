@@ -51,7 +51,7 @@ describe('a service row prints facts, never the machinery', () => {
   test('a row whose provider slot holds any provenance tag prints no provider line', () => {
     expect(SERVICE_PROVENANCE_SENTINELS.length).toBe(11);
     for (const tag of SERVICE_PROVENANCE_SENTINELS) {
-      const svc = { name: 'Contraband transport', desc: 'Goods taken past the checkpoints by people who know the routes and the hours.', institution: tag };
+      const svc = { name: 'Contraband transport', desc: 'Goods move past checkpoints.', institution: tag };
       const { container } = render(<Service svc={svc} sets={{}} settlement={null} />);
       expect(container.textContent).toContain('Contraband transport');
       // anchored: the row's own name is asserted present on the line above, in the same render

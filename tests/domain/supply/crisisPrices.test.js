@@ -53,12 +53,11 @@ describe('what a crisis does to prices', () => {
 });
 
 describe('what the resources of the land give', () => {
-  // RE-AIMED (COMPENDIUM TRUE, 2026-12-25): the sentence states no figure any more, and a little of a depleted resource is sold.
-  it('says more and less without the two figures of the table, and refuses a table that does not bear the words out', () => {
+  it('states the two figures of the table, and refuses one it has no words for', () => {
     const { rich, spent } = GOODS_NUMBERS.yields;
     expect([rich, spent]).toEqual([1.5, 0.25]);
-    expect(landYieldText()).toBe('What the land around a settlement gives. An abundant resource gives more than an available one. A depleted one gives less, and little of it is sold.');
-    expect(() => landYieldText({ rich: 1, spent })).toThrow();
-    expect(() => landYieldText({ rich, spent: 1 })).toThrow();
+    expect(landYieldText()).toBe('What the land around a settlement gives. An abundant resource gives half as much again as an ordinary one; a depleted one gives at most a quarter as much, and nothing of it is sold.');
+    expect(landYieldText({ rich: 2, spent: 0.5 })).toContain('gives twice as much as an ordinary one; a depleted one gives at most half as much,');
+    expect(() => landYieldText({ rich: 1.37, spent })).toThrow();
   });
 });

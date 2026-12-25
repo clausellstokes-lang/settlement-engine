@@ -400,7 +400,7 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     expect(defenseMagicDependencyProse(s, opts(s)).arcaneReliance?.sentence, 'fixture premise: the desk would speak').toBeTruthy();
     expect(buildPrintProse(s).viability?.['viability.magicDependency'] ?? null, 'print draws no magic reading').toBeFalsy();
     const { container } = render(e(MagicTab, { settlement: s }));
-    expect(container.textContent).toMatch(/There is no magic here\./); // the settlement's own, never the world's (the owner, 2026-12-25)
+    expect(container.textContent).toMatch(/There is no magic in this world\./);
     expect(container.querySelector('[data-testid="magic-dependence"]')).toBeNull();
   });
 

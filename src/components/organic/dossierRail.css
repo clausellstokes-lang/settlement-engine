@@ -11,12 +11,7 @@
 /* THE FOLDS (BOX FOLDS 1, F1 and F3): a part folded is its head line alone. The sections' head folds the list; the actions' head
    folds every line after it. Read wherever the box stands (the box itself is drawn only on a desk, below). */
 .lk-dr > .lk-dr__head:not([open]) + .lk-dr__body > .lk-sl-list { display: none; }
-.lk-dr__actions > .lk-dr__head:not([open]) ~ :not(.lk-dr__slip) { display: none; }
-/* THE SAVE'S SENTENCE (SAVED ON CREATE), in the letters it had under the save's line: in the box under "Actions", folded or not; in the docked row
-   on a line of its own, so that it is in sight wherever the page is scrolled to */
-.lk-dr__slip { margin: 0; padding: 0.25rem 0; font: 400 0.875rem/1.45 'Nunito', system-ui, sans-serif; color: var(--oc-ink-secondary); overflow-wrap: anywhere; }
-.lk-sl-jump:has(> .lk-dr__slip) { flex-wrap: wrap; height: auto; min-height: var(--lk-sl-row); }
-.lk-sl-jump > .lk-dr__slip { flex: 1 0 100%; padding: 0 0 0.6rem; }
+.lk-dr__actions > .lk-dr__head:not([open]) ~ * { display: none; }
 
 /* THE ACTIONS, in the rail and under the row alike: one line each (organic/ActionLine.jsx and its sheet; DRAFT ACTIONS 7, S3,
    X-2 point 3 (c)). IN THE BOX each line stands at the section links' pitch (26 px a line at 1,440), no hint line under it at rest;
@@ -28,8 +23,8 @@
    at the desk), under the row here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
 .lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
 
-/* NARROWER THAN 60rem: THE DOCKED ROW. At its right one control, "Actions", a word (no list there: the owner's word of 2026-12-25),
-   which unfolds every action beneath the row. */
+/* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
+   which unfolds every action beneath the row. With no list the row holds "Actions" alone, at its right. */
 .lk-dr-row__more { flex: none; margin-left: auto; }
 .lk-dr-row__ctl {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
@@ -58,9 +53,6 @@
 .lk-dr-row__menu > .lk-dr__verbs { flex-flow: row wrap; justify-content: flex-end; align-items: center; column-gap: 1.75rem; }
 .lk-dr-row__menu .lk-dr__act:has(> [data-question]) { flex: 1 0 100%; }
 .lk-dr-row__menu .lk-dr__act--apart { margin: 0 0 0 1.25rem; }
-/* UNDER A HEADING (townPages/SaveLine.jsx, `RowLines`): inside the page's own margins; brought into view from a row docked far below, they stand so that
-   the row is still docked, and the word stays under the hand that pressed it */
-.lk-sl .lk-sl-sheet > .lk-sl-column .lk-dr-row__place > .lk-dr-row__menu { margin: 0 0 0.75rem; scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) - 0.75rem); }
 /* NARROWER THAN 30rem: one beneath the other, from the row's own left edge, their hairline as long as the row's. */
 @container lkdr (max-width: 29.99rem) {
   .lk-dr-row__menu { margin: 0; padding: 0.25rem clamp(1rem, 4cqi, 2.5rem) 0.5rem; }
@@ -82,7 +74,6 @@
 @container lkdr (min-width: 60rem) {
   @media (max-width: 79.99rem) {
     .lk-sl-sheet > .lk-sl-jump { display: flex; }
-    .lk-sl .lk-sl-sheet > .lk-sl-column :is([id], [data-lands]) { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); } /* the row stands here, so what is gone to lands under it */
   }
 }
 /* THE BOX STANDS AT EVERY WINDOW FROM 80rem (THE EQUAL BANDS, the owner's word in the chair's message of 04:15 UTC on 2026-12-15,
@@ -94,7 +85,6 @@
     .lk-sl-sheet:has(> .lk-dr-pin) { --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
     .lk-sl-sheet:has(> .lk-dr-pin) > :is(.lk-sl-jump, .lk-dr-row__menu) { display: none; }
     .lk-sl:has(.lk-dr-pin) .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
-    .lk-sl:has(.lk-dr-pin) .lk-sl-column [data-lands] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
     .lk-sl-sheet:has(> .lk-dr-pin) { display: grid; grid-template-columns: minmax(0, 1fr); }
     .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-column { grid-area: 1 / 1; overflow-x: hidden; overflow-x: clip; }
     /* THE SPOT IT OPENS AT, AND THE PLACE IT KEEPS (the owner's word of 2026-12-25: the bookmark "should travel up to the top with the
@@ -115,7 +105,6 @@
       position: sticky; top: calc(var(--_bm-rest) - var(--_bm-spot) + var(--_bm-stay)); z-index: 2;
     }
     .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }
-    .lk-dr[data-scrolls] > .lk-dr__body > .lk-sl-list { flex: none; overflow: visible; }
     .lk-dr {
       display: flex; flex-direction: column; position: absolute; top: calc(var(--_bm-spot) - var(--_bm-rest)); right: 1px; width: var(--lk-bm-w, var(--lk-bm-box)); box-sizing: border-box;
       max-height: calc(100vh - var(--_bm-floor) - var(--_bm-spot)); padding: 0 var(--lk-sl-gutter) 0.25rem;
@@ -150,12 +139,6 @@
     .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
     .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
     .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
-    /* A LOW WINDOW (LAST CHECKS 1): where the box, its list at three lines, does not fit at its spot, it gives up its spare room (the
-       part says so, `data-tight`), and the actions stand whole under a list that scrolls. The room under the last
-       action stays: the footer strip's torn head reaches into it. */
-    .lk-dr[data-tight] { --lk-dr-pad: 0.25rem; padding-bottom: 0; }
-    .lk-dr[data-tight] > .lk-dr__head > summary { min-height: 1.75rem; }
-    .lk-dr[data-tight] .lk-dr__actions > .lk-dr__head > summary { margin-bottom: 0; }
 
     /* AT THE PAGE'S END THE BOX STAYS (the owner's order of 2026-12-23, in place of T-26 point 2 (e)'s fade over the last 9rem of
        scroll): the picture is seen at the top of a page now, and there the box goes with its dossier (lib/topPicture.js). */

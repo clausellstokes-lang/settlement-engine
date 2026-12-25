@@ -497,9 +497,8 @@ describe('(g) the breakpoint arms', () => {
     // 1, the chair's order of 01:18 UTC on 2026-12-16): five destinations, then the arrow. Was: five buttons in all.
     const seats = [...bottomBar(container).querySelectorAll('button')];
     expect(seats.length).toBe(6);
-    expect(seats.filter((b) => b.getAttribute('aria-label') !== 'Back to top').length, 'the five destinations').toBe(5);
-    // its name was "Scroll to top" until the corner took one button (2026-12-25)
-    expect(seats.at(-1).getAttribute('aria-label'), 'the arrow is the last seat').toBe('Back to top');
+    expect(seats.filter((b) => b.getAttribute('aria-label') !== 'Scroll to top').length, 'the five destinations').toBe(5);
+    expect(seats.at(-1).getAttribute('aria-label'), 'the arrow is the last seat').toBe('Scroll to top');
     expect(bottomBar(container).getAttribute('aria-label')).toBe('Primary');
     const home = within(h).getByRole('button', { name: 'SettlementForge home' });
     const plate = within(h).getByRole('button', { name: 'Sign in' });

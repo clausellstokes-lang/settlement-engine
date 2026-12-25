@@ -23,7 +23,7 @@ describe('R-AY — the waterside scopes declare only what scopePhrase verifies',
 
 describe('row 95 — the dropped scope slots take a twin that presumes nothing', () => {
   it('each declared scope carries one twin with no declaration', () => {
-    for (const re of [/on tribute, a market and waterworks/, /tank and the bazaar/]) {
+    for (const re of [/market-and-waterworks/, /tank and the bazaar/]) {
       const twins = set(re).filter((l) => typeof l.twinOf === 'string');
       expect(twins).toHaveLength(1);
       expect(twins[0].needs ?? []).toEqual([]);
@@ -33,7 +33,7 @@ describe('row 95 — the dropped scope slots take a twin that presumes nothing',
   it('a mesoamerican place with no market prints the twin; with a market, the original', () => {
     expect(cultureScopeLine(place('mesoamerican', []))).toMatch(/on tribute and the ritual calendar/);
     // R2-CODE-B-SIDE item 5: the waterworks are a house the roster holds, so the original is read with one.
-    expect(cultureScopeLine(place('mesoamerican', [{ name: 'Market square', category: 'Economy' }, { name: 'Aqueduct or water system' }]))).toMatch(/on tribute, a market and waterworks/);
+    expect(cultureScopeLine(place('mesoamerican', [{ name: 'Market square', category: 'Economy' }, { name: 'Aqueduct or water system' }]))).toMatch(/market-and-waterworks/);
   });
   it('a south-asian place with no market or temple prints the twin', () => {
     expect(cultureScopeLine(place('south_asian', []))).toMatch(/built around the tank, in quarters by trade and kin/);

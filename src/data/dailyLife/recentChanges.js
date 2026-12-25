@@ -65,38 +65,38 @@ const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, n
 export const RECENT_CHANGES = Object.freeze({
   'condition.plague': frozen([
     { id: 'K0', text: 'A sickness has taken hold here, and it is still spreading.', needs: [] },
-    { id: 'K1', text: 'Sickness has broken out, and more and more people are ill.', needs: [] },
-    { id: 'K2', text: 'A fever is going round, and people are keeping away from each other.', needs: [] },
+    { id: 'K1', text: 'Sickness has broken out in the place, and more people are falling ill.', needs: [] },
+    { id: 'K2', text: 'A fever has begun to go round, and people are keeping their distance.', needs: [] },
   ]),
   'condition.famine': frozen([
-    { id: 'K0', text: 'Everyone here is worrying about food now.', needs: [] },
-    { id: 'K1', text: 'Food has run short, and it is everyone\'s trouble.', needs: [] },
-    { id: 'K2', text: 'So many are going hungry that the whole place feels it.', needs: [] },
+    { id: 'K0', text: 'Food has become a public worry here, not just a private one.', needs: [] },
+    { id: 'K1', text: 'The shortage of food has grown into a trouble the whole place shares.', needs: [] },
+    { id: 'K2', text: 'Going hungry is no longer a private matter here; the whole place feels it.', needs: [] },
   ]),
   'condition.war_pressure': frozen([
-    { id: 'K2', text: 'War is close now, and it tells on business and on people\'s tempers.', needs: [] },
+    { id: 'K2', text: 'War is close enough now to be felt in everyday business and in the mood of the place.', needs: [] },
   ]),
   'condition.alliance_burden': frozen([
     { id: 'K0', text: 'Help sent to an ally has left the place short of what it needs at home.', needs: [] },
     { id: 'K1', text: 'Aid for an ally is costing the place more than people expected.', needs: [] },
   ]),
   'condition.vassal_extraction': frozen([
-    { id: 'K0', text: 'A stronger power has begun to take more from the place than it can easily spare.', needs: [] },
-    { id: 'K1', text: 'An overlord is demanding more from the place than before, and the money has to be found.', needs: ['sovereign'] },
+    { id: 'K0', text: 'A stronger power has begun to draw wealth or men from the place, and the loss is felt.', needs: [] },
+    { id: 'K1', text: 'An overlord\'s demands have grown, and the place feels the draw on its purse.', needs: ['sovereign'] },
     { id: 'K2', text: 'More of what the place earns now goes to the power above it.', needs: [] },
   ]),
   'condition.rebellion': frozen([
-    { id: 'K0', text: 'People here have begun to band together against an overlord.', needs: ['sovereign'] },
+    { id: 'K0', text: 'Resistance to an overlord has begun to organize here.', needs: ['sovereign'] },
     { id: 'K1', text: 'Some here have begun to organize against those who hold power over them.', needs: [] },
-    { id: 'K2', text: 'People now talk openly of resistance, and they are choosing sides.', needs: [] },
+    { id: 'K2', text: 'Open talk of resistance has started, and people are choosing sides.', needs: [] },
   ]),
   'condition.faction_challenge': frozen([
-    { id: 'K0', text: 'A strong party is working to change who holds sway here.', needs: [] },
-    { id: 'K1', text: 'The present rulers are being challenged, and people are watching to see how it goes.', needs: [] },
+    { id: 'K0', text: 'A strong party has begun working to change who holds sway here.', needs: [] },
+    { id: 'K1', text: 'A challenge to the present rulers is under way, and people are watching to see how it goes.', needs: [] },
     { id: 'K2', text: 'A major power in the place has begun moving against the present rulers.', needs: [] },
   ]),
   'condition.government_overthrown': frozen([
-    { id: 'K0', text: 'The old rulers have been overthrown. New masters are settling in.', needs: [] },
+    { id: 'K0', text: 'Those who ruled here have been overthrown, and new masters are settling in.', needs: [] },
     { id: 'K1', text: 'Power has just changed hands, and the new rulers are still finding their feet.', needs: [] },
   ]),
   'condition.coup_suppressed': frozen([
@@ -104,16 +104,16 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'K1', text: 'A grab for power was put down, and those who backed it are being rooted out.', needs: [] },
   ]),
   'condition.stressor_residual': frozen([
-    { id: 'K0', text: 'You can still see the marks left by a trouble that is over.', needs: [] },
+    { id: 'K0', text: 'A trouble that has passed has still left its marks on the place.', needs: [] },
     { id: 'K1', text: 'The worst is over, but the place is still feeling the after-effects.', needs: [] },
   ]),
   'condition.custom_crisis': frozen([
-    { id: 'K0', text: 'The place has a crisis of its own now.', needs: [] },
+    { id: 'K0', text: 'A crisis of its own has taken hold of the place.', needs: [] },
     { id: 'K1', text: 'Something has gone badly wrong here, and the whole place is caught up in it.', needs: [] },
   ]),
   'condition.magical_instability': frozen([
     { id: 'K0', text: 'Magic here has started to misbehave, and nobody trusts it to work as it should.', needs: [] },
-    { id: 'K1', text: 'Magic has been behaving strangely here, and nobody is sure why.', needs: [] },
+    { id: 'K1', text: 'Magic in the place has begun to behave strangely, and nobody is sure why.', needs: [] },
   ]),
   'condition.trade_route_cut': frozen([
     { id: 'K0', text: 'A trade route the place depends on is no longer passable.', needs: ['route open'] },
@@ -128,13 +128,13 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'K1', text: 'Buyers elsewhere are taking less of what the place sells.', needs: [] },
   ]),
   'condition.regional_route_disruption': frozen([
-    { id: 'K0', text: 'Trouble along a route that leads here is upsetting trade.', needs: [] },
+    { id: 'K0', text: 'Trouble along a connected route has begun to disrupt trade here.', needs: [] },
     { id: 'K1', text: 'Trade coming in along the routes of the region has been disturbed.', needs: [] },
   ]),
   'condition.regional_authority_instability': frozen([
     { id: 'K0', text: 'Trouble in the place that governs this one is beginning to be felt here.', needs: [] },
-    { id: 'K1', text: 'The powers above the place are unsettled, and that makes people here uneasy.', needs: [] },
-    { id: 'K2', text: 'Political trouble in a patron place is making trouble here too.', needs: [] },
+    { id: 'K1', text: 'The powers above the place are unsettled, and the uncertainty has reached here.', needs: [] },
+    { id: 'K2', text: 'Political trouble in a patron place has spilled over into local affairs.', needs: [] },
   ]),
   'condition.regional_tax_revenue_disruption': frozen([
     { id: 'K0', text: 'A place that owes dues here has stopped paying them reliably.', needs: [] },
@@ -146,7 +146,7 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'K1', text: 'The ally that guarded the place is less able to do so.', needs: [] },
   ]),
   'condition.regional_service_disruption': frozen([
-    { id: 'K0', text: 'A nearby place that people here go to for services is in trouble, and they are feeling it.', needs: [] },
+    { id: 'K0', text: 'A nearby place that provides services is under strain, and the effects reach here.', needs: [] },
     { id: 'K1', text: 'Services the place gets from a neighbour have become unreliable.', needs: [] },
   ]),
   'condition.cold_war_sanctions': frozen([
@@ -155,20 +155,20 @@ export const RECENT_CHANGES = Object.freeze({
   ]),
   'condition.regional_conflict_pressure': frozen([
     { id: 'K0', text: 'Fighting elsewhere in the region has begun to spill over.', needs: [] },
-    { id: 'K1', text: 'A conflict nearby is making life hard here.', needs: [] },
+    { id: 'K1', text: 'Conflict nearby is putting pressure on the place.', needs: [] },
   ]),
   'condition.regional_migration_pressure': frozen([
     { id: 'K0', text: 'People driven from their homes elsewhere have started arriving here.', needs: [] },
     { id: 'K1', text: 'A trouble nearby is sending people this way.', needs: [] },
-    { id: 'K2', text: 'Newcomers fleeing trouble elsewhere are turning up here.', needs: [] },
+    { id: 'K2', text: 'Newcomers fleeing trouble elsewhere have begun to arrive.', needs: [] },
   ]),
   'condition.regional_information_shock': frozen([
     { id: 'K0', text: 'News and rumour from a neighbouring place have stirred up local politics.', needs: [] },
     { id: 'K1', text: 'Word from a neighbouring place has unsettled opinion here.', needs: [] },
   ]),
   'condition.regional_religious_pressure': frozen([
-    { id: 'K0', text: 'Religious trouble elsewhere is unsettling the faithful here.', needs: [] },
-    { id: 'K1', text: 'Disputes about faith that began elsewhere have reached here.', needs: [] },
+    { id: 'K0', text: 'Religious trouble elsewhere is being felt in the place\'s own faith.', needs: [] },
+    { id: 'K1', text: 'Disputes of faith from elsewhere have reached here.', needs: [] },
     { id: 'K2', text: 'What is happening in the faith elsewhere is being argued over here too.', needs: [] },
   ]),
   'condition.food_anchor_lost': frozen([
@@ -176,9 +176,9 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'K1', text: 'The place has lost one of the houses that fed it.', needs: [] },
   ]),
   'condition.dominant_npc_removed': frozen([
-    { id: 'K0', text: 'A leading figure is gone. It is not settled who will take their place.', needs: [] },
+    { id: 'K0', text: 'A leading figure is gone, and who takes their place is not settled.', needs: [] },
     { id: 'K1', text: 'The place has lost a leading figure, and nobody has yet filled the gap.', needs: [] },
-    { id: 'K2', text: 'People are asking who will replace the leading figure they have lost.', needs: [] },
+    { id: 'K2', text: 'With a leading figure gone, the question of who comes next is open.', needs: [] },
   ]),
   'condition.war_exhaustion': frozen([
     { id: 'K0', text: 'A long war has left the place tired of fighting and short of means.', needs: [] },
@@ -197,11 +197,11 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'K1', text: 'Trade has begun to shift towards a new supplier.', needs: [] },
   ]),
   'condition.vassal_trade_coercion': frozen([
-    { id: 'K0', text: 'The overlord now dictates what the place may trade, and business here is the worse for it.', needs: ['sovereign'] },
+    { id: 'K0', text: 'The overlord now dictates what the place may trade, and the local economy feels it.', needs: ['sovereign'] },
     { id: 'K1', text: 'Trade here is now set by the overlord\'s orders, not by the place itself.', needs: ['sovereign'] },
   ]),
   'condition.trade_embargo': frozen([
-    { id: 'K0', text: 'A supplier the place counted on has stopped trading with it, and everybody feels the loss.', needs: [] },
+    { id: 'K0', text: 'A key supplier has stopped trading with the place, and the loss is felt everywhere.', needs: [] },
     { id: 'K1', text: 'An embargo has cut off goods the place depends on.', needs: [] },
   ]),
   'condition.occupation_burden': frozen([
@@ -213,29 +213,29 @@ export const RECENT_CHANGES = Object.freeze({
   ]),
   'condition.reconstruction': frozen([
     { id: 'K0', text: 'Rebuilding has begun after the calamity, and the work is going on everywhere.', needs: [] },
-    { id: 'K1', text: 'Everyone here has a hand in the rebuilding.', needs: [] },
+    { id: 'K1', text: 'The work of rebuilding is under way, and everyone has a hand in it.', needs: [] },
   ]),
   'condition.boom': frozen([
     { id: 'K1', text: 'Business is booming, and the place is busier than it has been.', needs: [] },
   ]),
   'condition.flourishing': frozen([
-    { id: 'K0', text: 'After a long peace the place is having its best years.', needs: [] },
+    { id: 'K0', text: 'A long peace has let the place settle into a quiet golden age.', needs: [] },
     { id: 'K1', text: 'Times are good, and people have the leisure to make and enjoy fine things.', needs: [] },
   ]),
   'threat.unrest.void.imminent': frozen([
-    { id: 'T0', text: 'Order has been under strain since the loss at the top.', needs: [] },
-    { id: 'T1', text: 'Things are close to getting out of hand for want of a leader.', needs: [] },
+    { id: 'T0', text: 'With a leading figure gone, order is under strain.', needs: [] },
+    { id: 'T1', text: 'The loss of a leading figure has left a gap nobody has filled, and it shows.', needs: [] },
   ]),
   'threat.unrest.void.realized': frozen([
-    { id: 'T0', text: 'With nobody at the head, things are not quite under control.', needs: [] },
-    { id: 'T1', text: 'The loss at the top has thrown the place into confusion.', needs: [] },
+    { id: 'T0', text: 'With a leading figure gone, nobody is quite in control of things.', needs: [] },
+    { id: 'T1', text: 'The gap left by a leading figure has thrown the place into confusion.', needs: [] },
   ]),
   'threat.unrest.stressor.imminent': frozen([
     { id: 'T0', text: 'The place is unsettled, and tempers are short.', needs: [] },
-    { id: 'T1', text: 'People are restless, and they expect trouble before long.', needs: [] },
+    { id: 'T1', text: 'Unrest is stirring, and people expect trouble before long.', needs: [] },
   ]),
   'threat.unrest.stressor.realized': frozen([
-    { id: 'T0', text: 'The unrest that broke out here has not yet died down.', needs: [] },
+    { id: 'T0', text: 'Unrest has broken out, and it has not yet died down.', needs: [] },
     { id: 'T1', text: 'The place is in uproar, and those in charge are struggling to calm it.', needs: [] },
   ]),
   'threat.economic_collapse.route.imminent': frozen([
@@ -243,7 +243,7 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'T1', text: 'The trade the place relies on is faltering badly.', needs: [] },
   ]),
   'threat.economic_collapse.route.realized': frozen([
-    { id: 'T0', text: 'With trade all but stopped, money is short everywhere.', needs: [] },
+    { id: 'T0', text: 'Trade has all but stopped, and money is short everywhere.', needs: [] },
     { id: 'T1', text: 'The trade the place relied on has broken down.', needs: [] },
   ]),
   'threat.economic_collapse.stressor.imminent': frozen([
@@ -251,81 +251,81 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'T1', text: 'Business is failing, and people fear for their livelihoods.', needs: [] },
   ]),
   'threat.economic_collapse.stressor.realized': frozen([
-    { id: 'T0', text: 'With trade all but stopped, money is short everywhere.', needs: [] },
+    { id: 'T0', text: 'Trade has all but stopped, and money is short everywhere.', needs: [] },
     { id: 'T1', text: 'The trade the place lives by has collapsed.', needs: [] },
   ]),
   'threat.monster_pressure.overrun.imminent': frozen([
-    { id: 'T0', text: 'Beasts are pressing close to the place.', needs: [], excludes: ['crisis: monster_pressure'] },
+    { id: 'T0', text: 'Beasts are pressing close to the place, and people are uneasy.', needs: [], excludes: ['crisis: monster_pressure'] },
     { id: 'T1', text: 'More beasts are being seen near the place than anyone likes.', needs: [], excludes: ['crisis: monster_pressure'] },
   ]),
   'threat.monster_pressure.overrun.realized': frozen([
     { id: 'T0', text: 'Beasts have overrun the country around, and nobody travels alone any more.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'T1', text: 'The country around is overrun with beasts, and the roads are dangerous.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'T2', text: 'Beasts now roam the country around, so people stay near the houses.', needs: [] },
-    { id: 'T3', text: 'Travel has become dangerous, with so many beasts about.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'T2', text: 'Beasts now roam the country around, and people keep close to home.', needs: [] },
+    { id: 'T3', text: 'Travel has become dangerous: the land around is thick with beasts.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'T4', text: 'People go out only in company now, for the beasts are everywhere.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'T5', text: 'Beasts have overrun the country beyond the besiegers\' lines, and nobody here can say what is left of the farms.', needs: ['crisis: under_siege'] },
   ]),
   'threat.monster_pressure.frontier.imminent': frozen([
-    { id: 'T0', text: 'It makes people uneasy how close the beasts from the wild are coming.', needs: [], excludes: ['crisis: monster_pressure'] },
-    { id: 'T1', text: 'Beasts are seen more and more often at the edge of the settled land.', needs: [], excludes: ['crisis: monster_pressure'] },
+    { id: 'T0', text: 'Beasts from the wild are coming closer, and people are uneasy.', needs: [], excludes: ['crisis: monster_pressure'] },
+    { id: 'T1', text: 'More beasts are being seen at the edge of the settled land than anyone likes.', needs: [], excludes: ['crisis: monster_pressure'] },
   ]),
   'threat.monster_pressure.frontier.realized': frozen([
     { id: 'T0', text: 'Beasts from the wild have come right up to the place.', needs: [] },
-    { id: 'T1', text: 'The wild has pressed in so far that beasts are seen close by.', needs: [] },
+    { id: 'T1', text: 'The wild has pressed in, and beasts are seen close by.', needs: [] },
   ]),
   'threat.monster_pressure.stressor.imminent': frozen([
-    { id: 'T0', text: 'Beasts and raiders are pressing close.', needs: [], excludes: ['crisis: monster_pressure'] },
-    { id: 'T1', text: 'More beasts and raiders are about than there used to be.', needs: [], excludes: ['crisis: monster_pressure'] },
+    { id: 'T0', text: 'Beasts and raiders are pressing close, and people are uneasy.', needs: [], excludes: ['crisis: monster_pressure'] },
+    { id: 'T1', text: 'More beasts and raiders are about than anyone likes.', needs: [], excludes: ['crisis: monster_pressure'] },
   ]),
   'threat.monster_pressure.stressor.realized': frozen([
     { id: 'T0', text: 'Beasts and raiders have struck, and the roads are no longer safe.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'T1', text: 'The country around is in the hands of beasts and raiders.', needs: [] },
   ]),
   'threat.plague.any.imminent': frozen([
-    { id: 'T0', text: 'Every fever makes people wary, with a sickness close to taking hold.', needs: [], excludes: ['crisis: plague_onset'] },
-    { id: 'T1', text: 'There is sickness about that is getting close to a real outbreak.', needs: [], excludes: ['crisis: plague_onset'] },
+    { id: 'T0', text: 'A sickness is close to taking hold, and people are wary of every fever.', needs: [], excludes: ['crisis: plague_onset'] },
+    { id: 'T1', text: 'There is sickness about, and it is getting close to a real outbreak.', needs: [], excludes: ['crisis: plague_onset'] },
     { id: 'T2', text: 'Sickness is spreading, and the healers fear it will get worse.', needs: ['sick house'], excludes: ['crisis: plague_onset'] },
   ]),
   'threat.plague.any.realized': frozen([
-    { id: 'T0', text: 'Few households are untouched by the sickness that has broken out.', needs: [] },
-    { id: 'T1', text: 'The sickness is everywhere now, and a great many people are ill.', needs: [] },
+    { id: 'T0', text: 'Sickness has broken out in earnest, and few households are untouched.', needs: [] },
+    { id: 'T1', text: 'The sickness is everywhere now, and the sick are many.', needs: [] },
   ]),
   'threat.famine.any.imminent': frozen([
-    { id: 'T0', text: 'Food is close to running out. Every household is counting what it has.', needs: [], excludes: ['crisis: famine'] },
-    { id: 'T1', text: 'Hunger is so close that people are eating as little as they can.', needs: [], excludes: ['crisis: famine'] },
+    { id: 'T0', text: 'Food is close to running out, and every household is counting what it has.', needs: [], excludes: ['crisis: famine'] },
+    { id: 'T1', text: 'Hunger is close, and people are eating as little as they can.', needs: [], excludes: ['crisis: famine'] },
   ]),
   'threat.famine.any.realized': frozen([
-    { id: 'T0', text: 'People are hungry now, and many households go without.', needs: [] },
-    { id: 'T1', text: 'There is no longer enough food to keep people from going hungry.', needs: [] },
+    { id: 'T0', text: 'Hunger has arrived, and many households now go without.', needs: [] },
+    { id: 'T1', text: 'There is no longer enough food, and people are going hungry.', needs: [] },
   ]),
   'threat.siege.any.imminent': frozen([
-    { id: 'T0', text: 'With an enemy close, the place is preparing for a siege.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'T1', text: 'A siege is expected. People are getting ready for it.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'T0', text: 'An enemy is close, and the place is preparing for a siege.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'T1', text: 'A siege is expected, and people are getting ready for it.', needs: [], excludes: ['crisis: under_siege'] },
   ]),
   'threat.siege.any.realized': frozen([
     { id: 'T0', text: 'The place is under siege, and nothing comes in or goes out freely.', needs: ['crisis: under_siege'] },
     { id: 'T1', text: 'The enemy is at hand, and the place is shut in.', needs: [] },
   ]),
   'threat.bandit_raids.any.imminent': frozen([
-    { id: 'T0', text: 'Raiders have been seen nearby. People are wary.', needs: [] },
+    { id: 'T0', text: 'Raiders have been seen nearby, and people are wary.', needs: [] },
     { id: 'T1', text: 'Raiders are close, and the roads are being watched.', needs: [], excludes: ['crisis: under_siege'] },
   ]),
   'threat.bandit_raids.any.realized': frozen([
-    { id: 'T0', text: 'The place is counting the cost of a raid.', needs: [] },
-    { id: 'T1', text: 'The roads are not safe now that the raiders have come.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'T0', text: 'Raiders have struck the place, and people are counting the cost.', needs: [] },
+    { id: 'T1', text: 'The raiders have come, and the roads are no longer safe.', needs: [], excludes: ['crisis: under_siege'] },
   ]),
   'threat.rival_neighbor.any.imminent': frozen([
-    { id: 'T0', text: 'Relations with a neighbouring place are so bad that it may come to open conflict.', needs: [] },
+    { id: 'T0', text: 'Relations with a neighbouring place have soured to the edge of open conflict.', needs: [] },
     { id: 'T1', text: 'The quarrel with a neighbour is close to breaking into the open.', needs: [] },
   ]),
   'threat.rival_neighbor.any.realized': frozen([
     { id: 'T0', text: 'The quarrel with a neighbouring place has broken into the open.', needs: [] },
-    { id: 'T1', text: 'The place and a neighbour are now openly hostile to each other.', needs: [] },
+    { id: 'T1', text: 'Hostility with a neighbour is now open and acknowledged.', needs: [] },
   ]),
   'threat.arcane_instability.any.imminent': frozen([
     { id: 'T0', text: 'Magic in the place is close to going badly wrong.', needs: ['magic'] },
-    { id: 'T1', text: 'The magic here has grown so unsteady that people are wary of it.', needs: ['magic'] },
+    { id: 'T1', text: 'The magic here has grown unsteady, and people are wary of it.', needs: ['magic'] },
   ]),
   'threat.arcane_instability.any.realized': frozen([
     { id: 'T0', text: 'Magic in the place has gone badly wrong.', needs: ['magic'] },
@@ -334,13 +334,13 @@ export const RECENT_CHANGES = Object.freeze({
   beat: frozen([
     { id: 'B0', text: 'The place still lives with what {event} left behind.', needs: [] },
     { id: 'B1', text: 'People here still talk of {event}, and of what it changed.', needs: [] },
-    { id: 'B2', text: 'Daily life here is not what it was before {event}.', needs: [] },
-    { id: 'B3', text: '{Event} changed how people here go about things.', needs: [] },
-    { id: 'B4', text: 'Sooner or later somebody here will mention {event}.', needs: [] },
+    { id: 'B2', text: 'What {event} left behind is still part of daily life here.', needs: [] },
+    { id: 'B3', text: '{Event} still shapes how people here go about things.', needs: [] },
+    { id: 'B4', text: 'Talk here still comes back, sooner or later, to {event}.', needs: [] },
     { id: 'B5', text: 'Much of how the place works now goes back to {event}.', needs: [] },
-    { id: 'B6', text: 'You can still tell that {event} happened here.', needs: [] },
+    { id: 'B6', text: 'The mark {event} left on the place has not faded.', needs: [] },
     { id: 'B7', text: 'Ask how things came to be as they are here, and {event} soon comes up.', needs: [] },
-    { id: 'B8', text: '{Event} is still spoken of seriously here.', needs: [] },
+    { id: 'B8', text: '{Event} is still remembered here, and not lightly.', needs: [] },
   ]),
   calm: frozen([
     { id: 'C1', text: 'Nothing much has changed here lately; the days go on as they always have.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:03 UTC, 2026-11-29): the place without change or upset is not a crime wave (Y1-d: the wave is public)

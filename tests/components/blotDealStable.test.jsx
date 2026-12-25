@@ -18,9 +18,9 @@ afterEach(() => cleanup());
 const Controls = () => (
   <div data-probe="controls">
     <Button variant="primary">Forge a town</Button>
-    <Button variant="secondary">Builder mode</Button>
+    <Button variant="secondary">Designer mode</Button>
     <Button variant="ghost">Guide</Button>
-    <Button variant="secondary">Builder mode</Button>
+    <Button variant="secondary">Designer mode</Button>
   </div>
 );
 const markup = (c) => c.querySelector('[data-probe="controls"]').outerHTML;
@@ -35,7 +35,7 @@ describe('a blot\'s outline is a function of its own stable name', () => {
     // a filled store: other controls drawn and dealt first, one with a count in its words
     const filled = render(
       <div>
-        <Button variant="secondary">Builder mode</Button>
+        <Button variant="secondary">Designer mode</Button>
         <Button variant="secondary">Open 12 settlements</Button>
         <Button variant="primary">Forge a town</Button>
         <Controls />

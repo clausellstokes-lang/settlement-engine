@@ -40,11 +40,11 @@ export const HANDLER_TIE_LINES = Object.freeze({
       { line: (r, s) =>
         `${r.name} does what ${s.name} asks, and ${s.name} pays for it in coin that never passes through a counting-house. In company the two of them speak only of ordinary business.`, colour: true },
       { line: (r, s) =>
-        `${s.name} has put money into ${r.name}'s affairs for years and takes a share of everything ${r.name} earns. Neither of them wants a contract.`, colour: true },
+        `${s.name} has put money into ${r.name}'s affairs for years and takes a share of everything ${r.name} earns. No contract exists, and neither of them wants one.`, colour: true },
       { line: (r, s) =>
         `${r.name} wanted more than honest work could pay. ${s.name} made up the difference, and now ${r.name} passes on whatever ${s.name} needs to know.`, colour: true },
       { line: (r, s) =>
-        `${s.name}'s silver bought the friends who raised ${r.name} to where ${r.name} stands today. ${r.name} repays it in favours.`, colour: true },
+        `${s.name}'s silver bought the friends who raised ${r.name} to where ${r.name} stands today. ${r.name} repays it in favours, quietly and on time.`, colour: true },
       { line: (r, s) =>
         `Once a month ${r.name} and ${s.name} meet in a back room to split what the month brought in. In the street they pass each other without a nod.`, colour: true },
       { line: (r, s) =>
@@ -54,7 +54,7 @@ export const HANDLER_TIE_LINES = Object.freeze({
       { line: (r, s) =>
         `${r.name} has started spending ${s.name}'s coin where people can see it: a new roof, a new horse. ${s.name} has noticed, and so have the neighbours.`, colour: true },
       { line: (r, s) =>
-        `${s.name} wants a larger share this year, and ${r.name} cannot think how to refuse ${s.name}.`, colour: true },
+        `${s.name} wants a larger share this year. ${r.name} thinks the share is large enough already and has not yet found a way to tell ${s.name} so.`, colour: true },
       { line: (r, s) =>
         `${s.name} has asked ${r.name} for something ${r.name} cannot give without being noticed. ${r.name} asked for time, and ${s.name} gave a week.`, colour: true },
       { line: (r, s) =>
@@ -72,11 +72,11 @@ export const HANDLER_TIE_LINES = Object.freeze({
     type: 'patron_client',
     desc: Object.freeze([
       { line: (r, s) =>
-        `${r.name} owes everything to ${s.name}, and nobody who knows ${r.name} would believe it. All ${s.name} asks for is loyalty.`, colour: true },
+        `${r.name} owes everything to ${s.name}, and nobody who knows ${r.name} would believe it. ${s.name} has never asked for thanks, only for loyalty.`, colour: true },
       { line: (r, s) =>
         `When ${r.name} was starting out and had no friends, ${s.name} paid the fees, settled the debts and found the first work. ${r.name} has not said ${s.name}'s name in public since.`, colour: true },
       { line: (r, s) =>
-        `${s.name} arranged ${r.name}'s rise: the letters of introduction, the rival who withdrew, the deal that went the right way. ${r.name} answers to ${s.name} and nobody else.`, colour: true },
+        `${s.name} is the hand behind ${r.name}'s rise: the letters of introduction, the rival who withdrew, the deal that went the right way. ${r.name} answers to ${s.name} and, in truth, to nobody else.`, colour: true },
       { line: (r, s) =>
         `${r.name} visits ${s.name} after dark, by the back way, twice a season. They talk about what ${s.name} wants done next.`, colour: true },
       { line: (r, s) =>
@@ -90,7 +90,7 @@ export const HANDLER_TIE_LINES = Object.freeze({
       { line: (r, s) =>
         `Someone from ${r.name}'s past has come back and remembers who paid the fees. ${s.name} wants to know what ${r.name} means to do about it.`, excludes: ['crisis: under_siege'] },
       { line: (r, s) =>
-        `${s.name} wants one large favour from ${r.name} for the old help, the first in years, and ${r.name} does not know how to get out of it.`, colour: true },
+        `${s.name} has asked ${r.name} to repay the old help with one large favour, the first in years. ${r.name} has not refused and does not want to agree.`, colour: true },
       { line: (r, s) =>
         `A servant saw ${r.name} leave ${s.name}'s door before dawn. ${s.name} has offered to deal with the servant, and ${r.name} has asked for a day to find another way.`, colour: true },
       { line: (r, s) =>
@@ -120,11 +120,11 @@ export const HANDLER_TIE_LINES = Object.freeze({
     ]),
     tension: Object.freeze([
       { line: (r, s) =>
-        `${s.name} has ordered something that will hurt the people ${r.name} believes the cause protects, and ${r.name} is thinking of refusing.`, colour: true },
+        `${s.name} has ordered something that will hurt the very people ${r.name} believes the cause protects. ${r.name} has not decided whether to obey.`, colour: true },
       { line: (r, s) =>
-        `${r.name}'s family has learned of the oath and begged ${r.name} to break it, and ${s.name} has heard.`, colour: true },
+        `${r.name}'s family has learned of the oath and begged ${r.name} to break it. ${s.name} has heard about the begging.`, colour: true },
       { line: (r, s) =>
-        `${s.name} wants ${r.name} to act openly this season, though it would cost ${r.name} everything ${r.name} has here. ${r.name} is only waiting for ${s.name} to give the word.`, colour: true },
+        `${s.name} wants ${r.name} to act openly this season, and it would cost ${r.name} everything ${r.name} has built here. ${r.name} is ready; ${s.name} has not yet given the word.`, colour: true },
       { line: (r, s) =>
         `${r.name} saw ${s.name} take a purse from a rich merchant, the kind of person the cause is meant to fight. ${r.name} has asked ${s.name} to explain.`, colour: true },
       { line: (r, s) =>
@@ -140,7 +140,7 @@ export const HANDLER_TIE_LINES = Object.freeze({
     type: 'debtor_creditor',
     desc: Object.freeze([
       { line: (r, s) =>
-        `${r.name} owes ${s.name} more than ${r.name} could repay in half a lifetime, so ${s.name} asks for favours. ${s.name} marks each one against the debt.`, colour: true },
+        `${r.name} owes ${s.name} more than ${r.name} could repay in half a lifetime. ${s.name} does not ask for the money; ${s.name} asks for favours, and each one is marked against the debt.`, colour: true },
       { line: (r, s) =>
         `${s.name} bought up ${r.name}'s debts when the lenders would wait no longer. Now ${r.name} pays in information every week, and the sum never seems to fall.`, colour: true },
       { line: (r, s) =>
@@ -166,7 +166,7 @@ export const HANDLER_TIE_LINES = Object.freeze({
     type: 'debtor_creditor',
     desc: Object.freeze([
       { line: (r, s) =>
-        `${s.name} knows something about ${r.name} that would end ${r.name}'s standing here, so ${s.name} has never had to threaten.`, colour: true },
+        `${s.name} knows something about ${r.name} that would end ${r.name}'s standing here. ${s.name} has never threatened to tell, and has never needed to.`, colour: true },
       { line: (r, s) =>
         `${s.name} holds letters ${r.name} wrote years ago, in ${r.name}'s own hand. ${r.name} does what ${s.name} asks so the letters stay locked away.`, colour: true },
       { line: (r, s) =>
@@ -202,11 +202,11 @@ export const HANDLER_TIE_LINES = Object.freeze({
     ]),
     tension: Object.freeze([
       { line: (r, s) =>
-        `Someone has started digging near the place where the body was hidden. ${s.name} wants ${r.name} to put a stop to it, and ${r.name} cannot think of a reason to give.`, colour: true },
+        `Someone has started digging near the place where the body was hidden. ${s.name} wants ${r.name} to put a stop to it, and ${r.name} has no reason to give that would not raise questions.`, colour: true },
       { line: (r, s) =>
         `Someone has asked to see the old accounts. ${s.name} has offered to make the ledgers disappear, for a price ${r.name} has not yet heard.`, colour: true },
       { line: (r, s) =>
-        `One of the witnesses to the fire wants to confess before dying. ${s.name} wants ${r.name} to decide what should be done, and ${r.name} keeps putting it off.`, colour: true },
+        `One of the witnesses to the fire wants to confess before dying. ${s.name} has asked ${r.name} what should be done, and ${r.name} has no answer.`, colour: true },
       { line: (r, s, f) =>
         `One of ${r.name}'s old crewmates has been taken by the ${f.body} and may talk to save their own neck. ${s.name} could get the prisoner out if ${r.name} asks, and ${r.name} knows what asking will cost.`, needs: ['prison'] }, // BAR8 K-PEOPLE (13b): a prisoner is held where a prison stands
     ]),

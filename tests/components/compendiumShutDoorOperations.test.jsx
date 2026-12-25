@@ -4,8 +4,8 @@
  * Operations tab and in the A to Z alike, nor in the Compendium's search or in a count that names them; THEY COME BACK
  * WITH THE DOOR (the nineteenth chair's ruling N-122 point 5 (b); PLAIN LAST 1, unit 3, 2026-12-14).
  *
- * The 79 are PLAIN REST 3's count less one (80 until 2026-12-25), read here from the one list beside the doors' record
- * (src/lib/underDevelopmentOperations.js). With the doors as the registry has them, none of the 79 prints and each of
+ * The 80 are PLAIN REST 3's count, read here from the one list beside the doors' record
+ * (src/lib/underDevelopmentOperations.js). With the doors as the registry has them, none of the 80 prints and each of
  * the other operations prints. With one door opened by the one helper (tests/helpers/openDoors.js), that door's
  * operations print again and the other doors' stay out.
  */
@@ -57,14 +57,14 @@ const linksInAtoZ = () => {
 const anchor = (o) => `op-${slug(o.opType)}`;
 
 describe('the shut doors\' operations, in the Compendium', () => {
-  test('anti-vacuity: 79 operations of the shut doors, every one of them in the Compendium\'s data', () => {
-    expect(SHUT.size).toBe(79); // 80 until 2026-12-25: the archive's import went with the account's file
+  test('anti-vacuity: 80 operations of the shut doors, every one of them in the Compendium\'s data', () => {
+    expect(SHUT.size).toBe(80);
     const ids = new Set(ALL.map((o) => o.opType));
     expect([...SHUT].filter((op) => !ids.has(op))).toEqual([]);
     expect(OPEN_ONES.length).toBeGreaterThan(0);
   });
 
-  test('with the doors shut: none of the 79 prints on the Operations tab or in the A to Z; each of the others does', () => {
+  test('with the doors shut: none of the 80 prints on the Operations tab or in the A to Z; each of the others does', () => {
     const tab = cardsOnTab();
     const az = linksInAtoZ();
     const shutPrinted = ALL.filter((o) => SHUT.has(o.opType) && (tab.ids.has(anchor(o)) || az.has(anchor(o)))).map((o) => o.opType);
@@ -74,7 +74,7 @@ describe('the shut doors\' operations, in the Compendium', () => {
     expect(tab.text, 'the tab\'s count names only what it prints').toContain(`${OPEN_ONES.length} operations`);
   });
 
-  test('with the doors shut: the Compendium\'s search finds none of the 79', () => {
+  test('with the doors shut: the Compendium\'s search finds none of the 80', () => {
     const found = ALL.filter((o) => SHUT.has(o.opType))
       .filter((o) => searchCompendium(o.label).some((r) => r.anchor === anchor(o)))
       .map((o) => o.opType);

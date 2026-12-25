@@ -222,7 +222,7 @@ describe('the session screen\'s people in the new look', () => {
 describe('the session screen\'s threads to pull in the new look', () => {
   test('a section head; each hook an entry of the kit, its source the name, its category the clerk\'s word; no box', () => {
     // The Tonight sheet takes the first hooks and this list prints the rest, so the town holds more than the sheet takes.
-    const people = ['Sita Goswami', 'Zhong Wu', 'Mara Vell', 'Oswin Hale', 'Ilse Brand', 'Tomas Reed', 'Anke Holt', 'Bram Oster', 'Cato Lund', 'Dilys Penn', 'Edda Roth', 'Finn Arlo']; // twelve: the maker's own sheet takes up to eight hooks now (TONIGHT T4, 2026-12-25)
+    const people = ['Sita Goswami', 'Zhong Wu', 'Mara Vell', 'Oswin Hale', 'Ilse Brand', 'Tomas Reed'];
     const npcs = people.map((name, i) => ({ name, role: 'Mayor', power: 10, plotHooks: [`Hook ${i + 1} of ${name}, who will not say why.`] }));
     const { container } = render(<SessionMode settlement={town({ npcs })} saveId="11" onClose={() => {}} />);
     const section = container.querySelector('#sf-session-hooks');
@@ -233,7 +233,7 @@ describe('the session screen\'s threads to pull in the new look', () => {
     const names = entries.map((e) => e.querySelector('.lk-entry__name').textContent);
     expect(names.every((n) => people.includes(n)), 'each hook\'s source, its own spelling').toBe(true);
     expect(entries.every((e) => e.querySelector('.lk-word')), 'each category the clerk\'s word').toBe(true);
-    expect(entries.every((e) => /^Hook \d+ of /.test(e.querySelector('.lk-entry__desc').textContent)), 'the hook\'s words').toBe(true);
+    expect(entries.every((e) => /^Hook \d of /.test(e.querySelector('.lk-entry__desc').textContent)), 'the hook\'s words').toBe(true);
     expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
     const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
     expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
@@ -244,8 +244,7 @@ describe('the session screen\'s threads to pull in the new look', () => {
 // session's screen hands the kit's form (no edged box, no stripe: the kit's eyebrow and hairline); the sheet's default
 // is today's form, which the Table View carries and which does not move.
 const SHEET = {
-  opening: 'The granaries are watched day and night.', crisis: { count: 1 }, pressure: 'The hall has met twice.',
-  tensions: [{ name: 'Crime wave', text: 'Crime is rising.', sides: ['Military', 'the criminal network'] }], // the tensions' block (TONIGHT T1, 2026-12-25)
+  opening: 'The granaries are watched day and night.', crisis: true,
   people: [{ name: 'Serah Voss', role: 'Captain of the Watch', why: 'seat', line: 'hold the wall at any cost' }],
   facts: [{ id: 'f1', label: 'Food.', text: 'Stores for a month.' }],
   hooks: [{ text: 'The caravans have stopped.', source: 'Trade route' }],
@@ -266,16 +265,15 @@ describe('the one Tonight sheet\'s own form, handed by the mount', () => {
     expect(eyebrows.length, 'the kit\'s eyebrow').toBeGreaterThan(0);
   });
 
-  test('the kit\'s form draws every block (the crisis, what is urgent, the people, the facts, the hooks) with no box, edge or stripe', () => {
+  test('the kit\'s form draws every block (the crisis, the people, the facts, the hooks) with no box, edge or stripe', () => {
     const { container } = render(<TonightSheet sheet={SHEET} palette={NIGHT} form="kit" />);
     const sheet = container.querySelector('[data-tonight-sheet]');
     expect(sheet.textContent).toContain('The caravans have stopped.');
-    expect(sheet.textContent).toContain('Crime waveCrime is rising.Sides Military · the criminal network');
     expect(boxedInline(sheet).map((n) => n.outerHTML.slice(0, 80)), 'no edged box, no stripe').toEqual([]);
     const styles = [sheet, ...sheet.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
     expect(/border|box-shadow|background/.test(styles), 'no edge, no stripe, no ground').toBe(false);
-    expect(sheet.querySelectorAll('.lk-tonight__ruled').length, 'each block ruled by the kit\'s hairline').toBe(4); // the crisis, what is urgent, the person, the hook
-    expect(sheet.querySelectorAll('.oc-eyebrow').length, 'the kit\'s eyebrow over each block').toBe(5);
+    expect(sheet.querySelectorAll('.lk-tonight__ruled').length, 'each block ruled by the kit\'s hairline').toBe(3);
+    expect(sheet.querySelectorAll('.oc-eyebrow').length, 'the kit\'s eyebrow over each block').toBe(4);
   });
 
   test('the kit\'s form keeps every word, part for part, of today\'s form', () => {

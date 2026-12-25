@@ -52,9 +52,9 @@ describe('the device — canonical geometry', () => {
     }
   });
 
-  it('the seal-point is the rubric oxblood, the one red of the site', () => {
+  it('the seal-point is the rubric oxblood — never the destructive red', () => {
     expect(devicePalette('light').rubric).toBe(RUBRIC.rubric);
-    expect(devicePalette('light').rubric).toBe(color['red-600']);
+    expect(devicePalette('light').rubric).not.toBe(color['red-600']);
     // One-ink variant: the dot renders in the ink and the device still reads.
     const oneInk = houseDevice({ oneInk: true });
     expect(oneInk).not.toContain(RUBRIC.rubric);

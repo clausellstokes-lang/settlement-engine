@@ -34,7 +34,7 @@ describe('no one-ring note where the tab says the streets are fought over', () =
   test('the unit: a revolt\'s fighting line, an insurgency\'s street confrontations, a lawless line under a crisis: no note; key and label stand', () => {
     for (const s of [
       town('Critical — Slave Revolt', 'Rebels and guards are fighting in the contested districts. People keep off certain streets, and the regular patrols have stopped.'),
-      town('Dangerous — Insurgency', 'Calm.', [{ type: 'Political violence', desc: 'Street-level confrontations between rebel supporters and the watch.' }]),
+      town('Dangerous — Insurgency', 'Calm.', [{ type: 'Political violence', desc: 'Street-level confrontations between insurgent supporters and the watch.' }]),
       town('Unsafe — Famine Conditions', 'Hungry.', [{ type: 'Lawlessness', desc: 'There is no meaningful law enforcement. Disputes are settled by whoever is stronger.' }]),
     ]) {
       const st = deriveCriminalStructure(s);

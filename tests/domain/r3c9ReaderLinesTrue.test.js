@@ -112,7 +112,7 @@ const BREWER_TOWNS = ['r2r-town-39', 'r2r-city-1', 'r2r-metropolis-3'];
 // RE-AIMED 2026-12-23 (the forge's figures set for the opening): r2r-town-38's hall leaves its underworld alone and r2r-metropolis-11's is bought by it; the
 // lowest whose hall hunts at that rung, its only quarrel, are r2r-town-8 and r2r-metropolis-2
 const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-8', 'r2r-city-16', 'r2r-metropolis-2'];
-const HOLD_ALONE = /can no longer enforce (?:its orders|them|it) alone/;
+const HOLD_ALONE = /make its orders hold alone|can no longer make them hold alone/;
 /** @param {any} s */
 const brewerStands = (s) => (s.institutions || []).some((/** @type {any} */ i) => /^brew/i.test(String(i?.name || '')));
 /** @param {any} s */
@@ -177,7 +177,7 @@ describe('n240: the faith is not said to have no say in the hall where the recor
   it('no relationship line says it beside the World/Faith voice the same town prints', () => {
     const seen = faithTowns.map((s) => {
       // TAIL-CRISIS batch 4 (READ-ALL 03046, re-keyed by identity): a faith the record stands Suppressed prints its standing, not a voice
-      const voice = faithLinesOf(faithReadingOf(s)).find((line) => /People listen (?:now and then )?to |Much of the real power here is with | suppressed in /.test(line)) || '';
+      const voice = faithLinesOf(faithReadingOf(s)).find((line) => /voice in|political weight| suppressed in /.test(line)) || '';
       const rows = (s.powerStructure?.factionRelationships || []).filter((/** @type {any} */ r) => String(r.narrative || '').includes(NO_SAY));
       return { town: s.name, voice, noSay: rows.map((/** @type {any} */ r) => r.narrative) };
     });

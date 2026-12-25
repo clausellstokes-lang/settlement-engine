@@ -5,7 +5,7 @@
  *
  * What a visitor is promised, held on the page as it renders, in BOTH of its states (the roll is the server's,
  * migration 230, read through src/lib/firstHundredRoll.js; each state is a constructed read here):
- *   (a) the page's root is the grammar's: `.sg`, holding one sheet (`.sg-sheet`);
+ *   (a) the page's root is the grammar's: `.sg`, holding one reading sheet (`.sg-sheet.sg-sheet--reading`);
  *   (b) its head is the grammar's head: the title as the h1 (its kicker went in the strict pass, unit H) (its deck went in PLAIN REST 1);
  *   (c) every word of the page's own stands in one of the grammar's devices (the head, prose, the ruled list
  *       and its group head, the notice, the action row), and no element of the page's own carries a style of
@@ -79,13 +79,13 @@ describe.each([
   ['the empty roll (as it ships)', null],
   ['a named roll (constructed)', NAMED],
 ])('the First Hundred in the grammar: %s', (_label, roll) => {
-  test('(a) the root is the grammar\'s, with one sheet', async () => {
+  test('(a) the root is the grammar\'s, with one reading sheet', async () => {
     const { container } = await renderPage(roll);
     const root = container.firstElementChild;
     expect(root.className).toBe('sg');
     const sheets = root.querySelectorAll('.sg-sheet');
     expect(sheets.length).toBe(1);
-    expect(sheets[0].className.split(/\s+/).filter((c) => c.startsWith('sg-sheet'))).toEqual(['sg-sheet']); // one paper for every page (the owner, 2026-12-25)
+    expect(sheets[0].classList.contains('sg-sheet--reading')).toBe(true);
   });
 
   test('(b) the head is the grammar\'s: the title (the kicker gone, said twice: the strict pass, unit H, row 97)', async () => {

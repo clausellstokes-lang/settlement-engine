@@ -26,16 +26,6 @@
  */
 
 export const landing = {
-  // The last line of every paper but the last, naming the paper that follows by its own label (home/ScrollCue.jsx; the owner,
-  // 2026-12-25). It brings back a cue the strict pass had left out. A phone's page ends with the opening picture, so it has none.
-  scrollCue: {
-    forge: 'Scroll down to see Forge',
-    voice: 'Scroll down to see Narrate',
-    realm: 'Scroll down to see the Realm',
-    commons: 'Scroll down to see the Gallery',
-    closer: 'Scroll down to set out',
-  },
-
   // ── Hero ──────────────────────────────────────────────────────────────────
   // Owner amendment: the spec's eyebrow ("A SIMULATOR FOR DUNGEON MASTERS") is
   // removed entirely — no replacement — so the category framing doesn't exclude
@@ -50,7 +40,7 @@ export const landing = {
     // MECHANISM. "The town answers for it" is the thing the four stops below
     // actually demonstrate, in order, about one town: Cnocby.
     // The strict pass, unit A (the chair's ruled lines 2 to 6): the sub says what each settlement comes with; the
-    // second button ("Sign in", which the header offers) and the pointer to prices are gone.
+    // second button ("Sign in", which the header offers), the pointer to prices and the cue to scroll are gone.
     sub:       'Each comes with its economy, its people and the quarrel it is having this week.',
     cta:       'Forge your first settlement',
     // Signed in, the button says where it goes (the owner's words of 2026-12-21: "For signed in accounts the landing
@@ -74,13 +64,13 @@ export const landing = {
     // 2026-10-31 derives a quarrel again, voice.receipts.conflict, which §02 names.
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
-    body:  'The rest follows from the place: its road, who holds power there and how much timber is left.',
+    body:  'The rest follows from the place: where the road runs, who holds power, what was cut down and never grew back.',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a
     // settlement") is DELETED rather than left unrendered — an unused copy key
     // is the rot this same act cured in `realm.whyTraceTag`. Forging is still
     // one click away from here: the hero CTA, the closer CTA, and the brief
-    // card's own "Visit Cnocby". What replaces it is the narrative
+    // card's own "Forge this exact town". What replaces it is the narrative
     // hand-off to the next stop, in the estate's caps-link idiom.
     // THE LIMIT, SAID BEFORE IT IS MET (ruled line 11): store/authSlice.js TIER_GATE.anon is a Town alone
     // (minTier and maxTier 'town') with no pre-forge options; a free account has every size and every option.
@@ -194,7 +184,7 @@ export const landing = {
     // "let the world RUN" describes a machine starting; "let the world HAPPEN TO
     // IT" keeps Cnocby the subject, which is what the card beside it now shows.
     h2:    'Then let the world happen to it.',
-    body1: 'Advance time, and its Chronicle says what changed.',
+    body1: 'It keeps a chronicle. Advance time and it answers.',
     // ⚑ FIXTURE-GROUNDED, EVENT BY EVENT. Every beat in this sentence is one row
     // of realm.advance — the same six records the card beside it renders, in the
     // same order, at the same weeks (4 the faiths' split over · 5 war footing · 9 capture
@@ -244,7 +234,7 @@ export const landing = {
     // the 09-18 walk found four of. The slot carries the SEASON instead, derived
     // from the fixture (realm.advance[].season, via the advance report's own
     // tickCalendarLabel) — a fact, so it needs no copy key at all.
-    derivedLine:   'Each entry gives the reason.',
+    derivedLine:   'Every change carries its cause.',
     clockLabel: 'Realm clock',
     clockValue: 'Week {week}, year 1',
     chronicleTitle: 'The Chronicle',
@@ -259,7 +249,7 @@ export const landing = {
   // Owner amendment W-L2/3: real published gallery settlements render here
   // (fetched on below-fold mount, ranked by the strongest signal gallery.js
   // actually tracks). Below three real rows the strip shows the three curated
-  // Founding Worlds instead — the Create page's own samples, real.
+  // Founding Worlds instead — the Create page's own samples, forkable, real.
   commons: {
     waypoint: 'The Gallery',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
@@ -286,13 +276,13 @@ export const landing = {
     // three curated Founding Worlds the Create page already offers (real generations,
     // forkable, single-sourced from src/data/sampleSettlements.js). No slot is ever
     // filled with fiction, so no 'fork' chip copy is needed either — the fallback
-    // carries the Create page's real "Visit" buttons.
+    // carries the Create page's real 'Fork this sample' button.
   },
 
   // ── 06 · Set out (closer) ────────────────────────────────────────────────────
   closer: {
     waypoint: 'Set out',
-    h2:       'Make one of your own.',
+    h2:       'The world holds together. Yours can too.',
     // ⚑ The closer is the one place the page may say what it just did. The week
     // count is fixture.weeks; "before the kettle boils" is the best line in the
     // old closer and is kept whole.

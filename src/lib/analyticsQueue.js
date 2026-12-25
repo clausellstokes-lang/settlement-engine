@@ -31,7 +31,6 @@
  */
 
 import { isConfigured } from './supabase.js';
-import { getConsent, signedInAccount } from './consent.js';
 import {
   __queueState as S, SPILL_KEY, recordBytes, spillNow, scheduleSpill, clearSpill,
 } from './analyticsQueueState.js';
@@ -104,15 +103,11 @@ function capQueue() {
 // send path is synchronous. The pagehide fallback (flushOnLeave) covers the
 // narrow first-enqueue-to-load window with a synchronous spill.
 
-/** Whose record this is and whether that account's market switch was on, both read by the flush and never sent:
- *  what a visitor or another account did must not go out under the consent of the one signed in by then. */
-const stamped = () => ({ _who: signedInAccount(), _market: getConsent().market === true });
-
 /** Enqueue a product/research event. _class is the resolved EVENT_CLASS. */
 export function enqueueEvent(event, props, opts = {}) {
   if (!isConfigured) return;            // no backend sink configured
   loadFlush();
-  S.events.push({ event, props: props || {}, ts: nowMs(), subjectId: opts.subjectId, _class: opts._class || 'essential', ...stamped() });
+  S.events.push({ event, props: props || {}, ts: nowMs(), subjectId: opts.subjectId, _class: opts._class || 'essential' });
   if (import.meta?.env?.DEV) pushRing({ kind: 'event', event, _class: opts._class || 'essential', props });
   capQueue(); scheduleSpill(); maybeFlush();
 }
@@ -120,7 +115,7 @@ export function enqueueEvent(event, props, opts = {}) {
 export function enqueueEdit(row) {
   if (!isConfigured) return;
   loadFlush();
-  const rec = { ...row, ts: row.ts || nowMs(), consentTier: 'research', ...stamped() };
+  const rec = { ...row, ts: row.ts || nowMs(), consentTier: 'research' };
   if (recordBytes(rec) > MAX_RECORD_BYTES) { S.droppedCount += 1; return; } // reject oversize at the source
   S.edits.push(rec);
   capQueue(); scheduleSpill(); maybeFlush();
@@ -133,7 +128,7 @@ export function enqueueEdit(row) {
 export function enqueueSnapshot(row) {
   if (!isConfigured) return;
   loadFlush();
-  const rec = { ...row, ts: row.ts || nowMs(), ...stamped() };
+  const rec = { ...row, ts: row.ts || nowMs() };
   if (recordBytes(rec) > MAX_RECORD_BYTES) { S.droppedCount += 1; return; }
   S.snapshots.push(rec);
   capQueue(); scheduleSpill();
@@ -142,7 +137,7 @@ export function enqueueSnapshot(row) {
 export function enqueuePulseEffect(row) {
   if (!isConfigured) return;
   loadFlush();
-  const rec = { ...row, ts: row.ts || nowMs(), consentTier: 'research', ...stamped() };
+  const rec = { ...row, ts: row.ts || nowMs(), consentTier: 'research' };
   if (recordBytes(rec) > MAX_RECORD_BYTES) { S.droppedCount += 1; return; }
   S.pulseEffects.push(rec);
   capQueue(); scheduleSpill();

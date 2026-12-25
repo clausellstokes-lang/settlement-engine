@@ -125,6 +125,7 @@ const baseStoreState = () => ({
   institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {},
   displayPrefs: {},
   advanceAutoResolve: false,
+  retiringDraftIdentity: null,
 });
 
 beforeEach(() => {
@@ -250,22 +251,22 @@ describe('EM-B3a — the two editor keys ride the save blob and nothing else', (
 });
 
 describe('EM-B3a — the anonymous-draft envelope is gated, never stripped', () => {
-  test('A6 — an account-origin write carries no town, an anon-origin write carries the edited world whole, and the projection mints no key', () => {
+  test('A6 — an account-origin write leaves another tab’s slot untouched, an anon-origin write carries the edited world whole, and the projection mints no key', () => {
     // Another tab's anonymous draft is already in the one device slot.
     const otherTabsWorld = { id: 'set-other-tab', name: 'Redhollow' };
     globalThis.localStorage.setItem(PERSIST_KEY, JSON.stringify({
       state: { anonDraft: { settlement: otherTabsWorld, lastSeed: 'seed-other' } }, version: 2,
     }));
 
-    // (a) AN ACCOUNT-ORIGIN WORLD WRITES NO ENVELOPE FOR ITSELF, and re-emits no other: since 2026-12-25 a town not saved lives in its own
-    // tab's storage (store/tabDraft.js), so what an older version left on the device is not written back. The edited world reaches storage nowhere.
+    // (a) AN ACCOUNT-ORIGIN WORLD WRITES NO ENVELOPE FOR ITSELF. The slot is not
+    // this tab's to retire, so the projection re-emits what is there — case (c),
+    // a re-emit rather than a null — and the edited world reaches storage nowhere.
     const accountBlob = partializeStoreState({
       ...baseStoreState(),
       settlement: editedSettlement(), lastSeed: 'seed-edited',
       draftOrigin: 'account', auth: { user: { id: 'u-1' } },
     });
-    expect(Object.hasOwn(accountBlob, 'anonDraft')).toBe(true);
-    expect(accountBlob.anonDraft).toBeNull();
+    expectByteEqual(accountBlob.anonDraft, { settlement: otherTabsWorld, lastSeed: 'seed-other' });
     expect(JSON.stringify(accountBlob).includes('"dmLayer"')).toBe(false);
     expect(JSON.stringify(accountBlob).includes('"decrees"')).toBe(false);
 

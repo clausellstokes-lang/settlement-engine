@@ -38,7 +38,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.political_heavy[2]",
-          "text": "The current governing arrangements are a compromise nobody fully chose, left over from the ${event}",
+          "text": "The current governing arrangements are a compromise nobody fully chose: shaped more by the ${event} than by any founding design",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -98,7 +98,7 @@
       "lines": [
         {
           "lineId": "POLITICAL_FLAVOR.disaster_heavy[0]",
-          "text": "People here take few risks and like to be prepared. They learned it in the ${event}, and they still talk about who was left behind",
+          "text": "A settlement defined by what it survived. The ${event} shaped how this community thinks about risk, preparation, and who gets left behind",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -107,7 +107,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.disaster_heavy[1]",
-          "text": "Visitors find the people here too cautious and too fond of doing everything themselves. It goes back to the ${event}",
+          "text": "Cautious and self-sufficient in ways that visitors find excessive. The ${event} made it that way and the lesson has never been unlearned",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -118,7 +118,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.disaster_heavy[2]",
-          "text": "Most things here are dated from the ${event}, though a whole generation has grown up since who know it only from stories",
+          "text": "The ${event} is the reference point for everything: before it, during it, after it. A generation has grown up for whom it is history rather than memory",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -136,7 +136,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.disaster_heavy[4]",
-          "text": "The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. It has done so since the ${event}, and has never been talked out of the expense",
+          "text": "The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. The ${event} is the reason, and no argument about the expense has ever won against that memory",
           "needs": [
             "walls",
             "institution: granary"
@@ -149,7 +149,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.disaster_heavy[5]",
-          "text": "A good many customs here seem excessive. They were needed after the ${event} and have never been dropped",
+          "text": "Ask why a custom here seems excessive and the answer is always the same shape: it did not used to be, until the ${event} made it necessary, and now it is simply how things are done",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -173,7 +173,7 @@
       "lines": [
         {
           "lineId": "POLITICAL_FLAVOR.economic_heavy[0]",
-          "text": "There were merchants here before the ${event}, but it made them what they are now",
+          "text": "A settlement whose identity was built on commerce. The ${event} didn't create the merchant class here, but it defined what the merchant class could become",
           "needs": [
             "market"
           ],
@@ -184,7 +184,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.economic_heavy[1]",
-          "text": "Money is made quickly here and sometimes lost as quickly. The ${event} is recent enough for everyone to remember it",
+          "text": "Economically dynamic in ways that occasionally tip into instability: the ${event} is recent enough to remind everyone that prosperity here has always been earned and can always be lost",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -193,7 +193,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.economic_heavy[2]",
-          "text": "The ${event} changed how this place looks as well as how its people live together",
+          "text": "The ${event} gave this place its current shape: the physical one as much as the social one",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -202,7 +202,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.economic_heavy[3]",
-          "text": "Since the ${event} people here have talked about money openly, which shocks some visitors",
+          "text": "Money is discussed openly here in a way that scandalizes visitors from more genteel places. The ${event} taught everyone that pretending not to care about it is a luxury for people who already have it",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -244,7 +244,7 @@
       "lines": [
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[0].other",
-          "text": "Everything before the ${event} is referred to as 'the old settlement'. What exists now was built after it, by other people with other ideas",
+          "text": "Everything before the ${event} is referred to as 'the old settlement'. What exists now was built after, by different people, with different assumptions, over different rubble",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -253,7 +253,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[0].occupation_infiltration",
-          "text": "The ${event} is over, but people here still watch strangers and mind what they say about those in charge, and official records from that time are not trusted",
+          "text": "The ${event} ended, but the habits of occupation never fully left: the way people speak about authority, the way they watch strangers, the way official records from that period are still treated with suspicion",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -271,7 +271,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[1].monster_incursion",
-          "text": "This settlement has walls where others do not, because of the ${event}. Its militia still drills, and there are paths nearby that people will not take",
+          "text": "The ${event} is why this settlement has walls where others do not, why the militia drills when other villages have forgotten how, and why certain paths through the surrounding territory are still considered inadvisable",
           "needs": [
             "walls",
             "militia"
@@ -284,7 +284,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[2].political",
-          "text": "The ${event} left a government that not everyone here has ever accepted, and people will give you different answers about who has the right to rule",
+          "text": "The ${event} produced a governing arrangement that has never been fully endorsed by everyone it governs. Ask who has legitimate authority here and you will get different answers depending on who you ask",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -293,7 +293,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[2].other",
-          "text": "Ask anyone here what year something happened and they will say whether it was before or after the ${event}",
+          "text": "Ask anyone here what year something happened and they will tell you whether it was before or after the ${event}. Time is measured by it",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -311,7 +311,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[3].economic",
-          "text": "Debt and speculation have been disliked here since the ${event}, and the merchants keep more coin in hand than they do in other places like it",
+          "text": "The ${event} is why this settlement has no patience for debt, no tolerance for speculation, and a merchant class that keeps more coin in hand than any comparable settlement. Prosperity here is treated as temporary until proven otherwise",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -320,7 +320,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[4]",
-          "text": "Older residents still talk about 'the original settlement' and 'what we have now', meaning before and after the ${event}",
+          "text": "Older residents still distinguish between 'the original settlement' and 'what we have now'. The ${event} is where that line falls, not a clean line, but a real one",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -338,7 +338,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.catastrophic[5].religious",
-          "text": "Civic and religious authority here have been very careful with each other ever since the ${event}",
+          "text": "The ${event} is why the relationship between civic and religious authority here is more carefully managed than in settlements that have never had to think about it",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -381,7 +381,7 @@
       ],
       "twins": [
         {
-          "text": "The story of the ${event} is still told here, and every family has its own part of it",
+          "text": "The ${event} is this place's defining story, and every family here still tells its own part of it",
           "twinOf": "The ${event} is this place's defining story, and the people who lived through it are still here to tell it",
           "needs": [],
           "excludes": [],
@@ -459,7 +459,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.layered_history[6]",
-          "text": "Everything here has been patched and compromised over so often that nobody remembers how it was meant to work, but it does work",
+          "text": "This is a settlement of accommodations and half-repairs, where every institution bears the compromise that let it survive the era before this one. It works, in the way a much-mended tool works: not elegantly, but reliably, and no one can quite remember what it looked like new",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -528,7 +528,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.stable[3]",
-          "text": "Its oldest quarrels are about inheritances that were never settled and debts rolled over until the original amount was forgotten",
+          "text": "Its oldest tensions are the slow kind: inherited grievances, unresolved inheritances, debts that have been rolled over so many times no one remembers the original amount",
           "needs": [],
           "excludes": [],
           "crisis": "calm",
@@ -603,7 +603,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.stable[8].ge2",
-          "text": "Beside whatever else divides it, its oldest quarrels are the domestic kind: inheritances, boundaries, who goes first at the festival. Each generation takes them up again and none has settled them",
+          "text": "Beside whatever else divides it, its oldest quarrels are the domestic kind (inheritances, boundaries, precedence at the festival), and they are managed rather than resolved, passed down like the disputes they are, each generation adding a footnote and settling nothing",
           "needs": [],
           "excludes": [],
           "crisis": "calm",
@@ -647,7 +647,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.religious_heavy[1]",
-          "text": "There is an official account of the ${event} and an unofficial one, and people here can tell which side you are on by which one you know",
+          "text": "Religious history here is complicated: the ${event} left an official account and an unofficial one, and which version you know says something about who you are",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -656,7 +656,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.religious_heavy[2]",
-          "text": "Since the ${event} the local clergy and the civic authority have been polite to each other and put everything in writing",
+          "text": "The ${event} is why the local clergy and the civic authority maintain a relationship of careful, documented mutual respect rather than the easy cooperation you find elsewhere",
           "needs": [
             "institution: temple"
           ],
@@ -669,7 +669,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.religious_heavy[3]",
-          "text": "Ordinary people here argue about points of theology that other places leave to the priests. The ${event} got them started",
+          "text": "Visitors sometimes ask why the people here seem so personally invested in theological questions that most settlements leave to the priests. The ${event} is the explanation",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -680,7 +680,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.religious_heavy[4]",
-          "text": "The ${event} divided people here. Everyone remembers which side each family was on, and some still hold it against them",
+          "text": "Faith here is a matter of loyalty as much as belief. The ${event} drew a line through the community, and which side of it a family stood on is still remembered, still counted, still quietly held against them",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -689,7 +689,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.religious_heavy[5]",
-          "text": "There are more holy days here than an outsider can keep track of. Since the ${event} two sides have claimed the same ones, and each keeps them as loudly as the other",
+          "text": "The calendar here is crowded with observances an outsider cannot keep straight, and the crowding is the point: the ${event} left rival claims to the same holy days, and each is kept as loudly as the other",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -698,7 +698,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.religious_heavy[6]",
-          "text": "People here are careful when they talk about doctrine. During the ${event} it was dangerous to sound too certain",
+          "text": "There is a wariness in how people here speak of doctrine. The ${event} made it dangerous to be too certain out loud, and the habit of caution has outlived the danger that taught it",
           "needs": [],
           "excludes": ["heresy: hunted"],
           "crisis": null,
@@ -722,7 +722,7 @@
       "lines": [
         {
           "lineId": "POLITICAL_FLAVOR.magical_heavy[0]",
-          "text": "After the ${event} this settlement became more careful about magic than its neighbours are",
+          "text": "The ${event} is why this settlement treats arcane matters with more caution than neighbours do, not superstition, institutional memory",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -731,7 +731,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.magical_heavy[1]",
-          "text": "The ${event} left the settlement more dependent on arcane resources, and more wary of them",
+          "text": "A settlement with an unusual relationship to magic: the ${event} made it both more dependent on arcane resources and more wary of them simultaneously",
           "needs": [
             "magic",
             "magic reliance: ≥ relied-upon"
@@ -754,7 +754,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.magical_heavy[3]",
-          "text": "Ask about the rules on magic here and you will get a long answer, most of it about the ${event}",
+          "text": "Ask what the local policy on arcane practice is and you will get a longer answer than the question seems to warrant. The ${event} is why",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -763,7 +763,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.magical_heavy[4]",
-          "text": "The settlement relies on arcane workings it has not entirely trusted since the ${event}",
+          "text": "The settlement relies on arcane workings it does not entirely trust. The ${event} proved the two feelings can coexist indefinitely, and here they do, in the same shrug people give the weather",
           "needs": [
             "magic",
             "magic reliance: ≥ relied-upon"
@@ -775,7 +775,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.magical_heavy[5]",
-          "text": "There are places in and around the settlement where nobody goes. The custom started with the ${event}",
+          "text": "There are places in and around the settlement that people simply do not go, and the reasons have hardened into custom without needing to be spoken. The ${event} is where the custom started",
           "needs": [],
           "excludes": [],
           "crisis": null,

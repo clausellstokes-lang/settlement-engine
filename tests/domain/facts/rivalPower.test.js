@@ -49,8 +49,8 @@ describe('THE HAZARD (K10): true of the SETTLED record; a line rendered before t
   // last roster write (tests/generators/stressLateReRead.test.js holds the births and the source order).
   it('the insurgency summary is keyed by it: the strong line with a rival of standing, the plain line without', async () => {
     const { renderStressSummary } = await import('../../../src/generators/stressNarrative.js');
-    expect(renderStressSummary('insurgency', 'Dioneia', null, null, factsOf(rival))).toBe('A strong power in Dioneia has stopped obeying the government. Its taxes go unpaid, and its people stall and wait.');
-    expect(renderStressSummary('insurgency', 'Dioneia', null, null, factsOf(alone))).toBe('Some in Dioneia have stopped obeying the government. They pay no taxes and stall over every order.');
+    expect(renderStressSummary('insurgency', 'Dioneia', null, null, factsOf(rival))).toBe('A strong power in Dioneia has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits.');
+    expect(renderStressSummary('insurgency', 'Dioneia', null, null, factsOf(alone))).toBe('Some in Dioneia have stopped obeying the government. They stall, their taxes go unpaid, and they wait.');
   });
 });
 

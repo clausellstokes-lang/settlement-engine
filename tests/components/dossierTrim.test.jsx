@@ -46,8 +46,8 @@ describe('Plot Hooks — a source is named once over all of its hooks', () => {
   const town = {
     name: 'Xindao',
     npcs: [
-      { name: 'Fenghua Guo', role: 'Mayor', plotHooks: ['They have been meeting privately with someone from outside the settlement.', 'They know that one of their loudest supporters is paid by someone who opposes them.'] },
-      { name: 'Zhen Li', role: 'Guard Captain', plotHooks: ['A recruit they turned away is now paid by another company to spy on them.'] },
+      { name: 'Fenghua Guo', role: 'Mayor', plotHooks: ['They have been meeting privately with someone from outside the settlement.', 'Someone who publicly supports them is being paid by someone who opposes them.'] },
+      { name: 'Zhen Li', role: 'Guard Captain', plotHooks: ['A recruit they turned away has since joined a different outfit.'] },
     ],
   };
   it('groups by source in order of first appearance, merging non-adjacent repeats', () => {
@@ -66,7 +66,7 @@ describe('Plot Hooks — a source is named once over all of its hooks', () => {
     // the name prints once on the page, over both of its hooks
     expect(container.textContent.split('Fenghua Guo').length - 1).toBe(1);
     expect(container.textContent).toContain('meeting privately');
-    expect(container.textContent).toContain('one of their loudest supporters');
+    expect(container.textContent).toContain('publicly supports');
   });
 });
 

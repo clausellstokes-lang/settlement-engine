@@ -29,6 +29,6 @@ describe('the cold list\'s thorp, born as the app births it', () => {
     const all = JSON.stringify(s);
     expect(all).toMatch(/The most devout households want a say over who may trade and when, and not everyone here agrees\./);
     // anchored: the toMatch above proves the devout-households twin printed in this same record
-    expect(all).not.toMatch(/The church wants (?:approval rights|to decide what may be done on market day)/);
+    expect(all).not.toMatch(/The church wants approval rights/);
   });
 });

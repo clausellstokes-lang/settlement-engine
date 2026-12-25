@@ -75,7 +75,7 @@ describe('governance narrative precedence', () => {
 
     expect(result.stability).toBe('Desperate — hunger is eroding order');
     expect(result.recentConflict).toBe(
-      'Food is short, and every quarrel in the settlement has grown sharper for it. People with food put by do not mention it, and the others are watching them.',
+      'Food is short, and every quarrel in the settlement has grown sharper for it. Those with stocks are not advertising the fact. Those without are watching those with.',
     );
   });
 
@@ -90,7 +90,7 @@ describe('governance narrative precedence', () => {
 
     expect(result.stability).toBe('Unstable (pervasive organized crime)');
     expect(result.recentConflict).toBe(
-      'Someone has been stealing from the communal stores. People have their suspicions and keep them to themselves.',
+      'Someone has been stealing from the communal stores. Everyone suspects someone. No one is saying anything.',
     );
   });
 
@@ -115,7 +115,7 @@ describe('governance narrative institutional phrasing', () => {
     });
 
     expect(result.recentConflict).toBe(
-      "Several households disappeared after their taxes were checked. The watch's commander has said nothing about it.",
+      "Several households disappeared following a tax audit. The watch's commander has not been available for comment.",
     );
   });
 
@@ -139,7 +139,7 @@ describe('governance narrative institutional phrasing', () => {
     });
 
     expect(result.recentConflict).toBe(
-      'The investigation into the betrayal has been blocked twice, both times from within the office of the elected reeve. No one will say who.',
+      'The investigation into the betrayal has been obstructed twice. The obstruction came from within the office of the elected reeve. No one will say who.',
     );
   });
 
@@ -153,7 +153,7 @@ describe('governance narrative institutional phrasing', () => {
 
     expect(result).toEqual({
       stability: 'Tense (external threat)',
-      recentConflict: 'Everyone here knows that relations with Grimhold have soured.',
+      recentConflict: 'Relations with Grimhold have soured, and everyone here knows it.',
     });
   });
 });

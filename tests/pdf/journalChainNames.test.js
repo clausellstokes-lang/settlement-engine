@@ -8,7 +8,6 @@
  * (`chainPrintName`, the leaf every chain-name print site reads), and a chain with no name is not printed.
  * Guarded on three born towns (a thorp, a besieged city, a town) and on a hand-made record (the nameless chain).
  */
-import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
@@ -41,7 +40,7 @@ describe('(j) the Foundry journal names each supply chain by its record', () => 
   for (const i of [9764, 2277, 6525]) {
     it(`soak1k-${i}: every chain row is the record's printed name, A to Z; none is "Chain"`, () => {
       const s = /** @type {any} */ (birth(i).settlement);
-      const chains = chainsOnPage(s); // RE-KEYED (the economics-true order, E5): the journal prints the chains that stand on something
+      const chains = s.economicState.activeChains;
       expect(chains.length, 'anti-vacuity: the town holds chains').toBeGreaterThan(0);
       const rows = chainRows(journalText(s));
       expect(rows.map((r) => /^- \*\*(.+?)\*\*(?: \*\(|:|$)/.exec(r)?.[1])).toEqual(orderByName(chains.map((/** @type {any} */ c) => chainPrintName(c, s).label), (n) => n).map((n) => esc(n))); // LISTS 174; a chain a crisis stops says its mark alone, with no state after its name

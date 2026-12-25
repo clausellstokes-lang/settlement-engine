@@ -47,13 +47,12 @@ const DENIED = {
 
 /** [seed, house, what denies it, the old text's words (must not print), the rewording's words (print instead)] */
 const RED = [
-  ['r2r-city-0', "Cartographer's guild", 'coast', 'sea charts', 'They make regional maps, property surveys'],
+  ['r2r-city-0', "Cartographer's guild", 'coast', 'sea charts', 'producing regional maps, property surveys'],
   ['r2r-metropolis-54', 'Message network (high magic)', 'crown', 'only the crown', 'only the richest powers keep one'],
   ['r2r-town-1', 'Weekly market', 'crown', 'Held by royal charter.', 'Held by charter.'],
   ['r2r-town-0', 'Weekly market', 'crown', 'Requires a charter from the crown.', 'Requires a market charter.'],
   ['r2r-town-5', 'Weekly market', 'crown', 'Royal charter required.', 'Charter required.'],
-  // RE-KEYED 2026-12-25 (a lord rules r2r-village-14 now, so its charter may be royal): r2r-village-15, the lowest r2r-village no lord rules that prints it
-  ['r2r-village-15', 'Weekly market', 'crown', 'Requires royal/noble charter.', 'Requires a charter.'],
+  ['r2r-village-14', 'Weekly market', 'crown', 'Requires royal/noble charter.', 'Requires a charter.'],
   ['r2r-village-25', 'Weekly market', 'crown', 'Held under royal or noble charter.', 'Held under charter.'],
   ["r2r-hamlet-21", "Woodcutter's camp", 'charcoal', 'wood for the charcoal kilns', 'The crews live by timber and the carting of it.'],
   ["r2r-hamlet-12", "Woodcutter's camp", 'charcoal', 'Timber, charcoal wood', 'Timber and the hauling of it are the camp\'s whole living.'],
@@ -67,7 +66,7 @@ const KEEP = [
 ];
 
 /** Batch 1's hedge forms before the one form (the chair's note, 00:38 UTC); the vintner's and glassblower's stand. */
-const OLD_HEDGES = [/when there is clay/i, /as far as the clay/, /clay reaches/, /beasts to (milk|run)/, /where one can be kept/, /beasts can be kept/, /saline source can be had/, /\bwhen brine can be had/, /wood to burn/, /whatever wood can be had/, /logs reach/, /\bwhen hides can be had/, /whenever they can be had/, /fish to be had/, /whatever catch/, /\bwhen fish can be had/, /ore reaches/];
+const OLD_HEDGES = [/when there is clay/, /as far as the clay/, /clay reaches/, /beasts to (milk|run)/, /where one can be kept/, /beasts can be kept/, /saline source can be had/, /\bwhen brine can be had/, /wood to burn/, /whatever wood can be had/, /logs reach/, /\bwhen hides can be had/, /whenever they can be had/, /fish to be had/, /whatever catch/, /\bwhen fish can be had/, /ore reaches/];
 
 /** Every description text of the catalogue and the variant table (and their twins). */
 const allTexts = () => {

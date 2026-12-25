@@ -10,7 +10,6 @@
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { installScopedTestEnv } from "../_shared/scopedTestEnv.ts";
-import { pictureStorage } from "../_shared/pictureStorageStub.ts";
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: "https://stub.supabase.co",
@@ -36,11 +35,9 @@ function makeAdmin(options: {
   cfg?: Record<string, unknown> | null;
   configError?: boolean;
   enqueueError?: boolean;
-  strays?: string[] | Error;
 } = {}) {
   const rpc: Array<{ fn: string; args: Record<string, unknown> }> = [];
   const upserts: Array<unknown> = [];
-  const files = pictureStorage(Array.isArray(options.strays) ? options.strays : []);
   // deno-lint-ignore no-explicit-any
   const client: any = {
     from: (table: string) => {
@@ -78,11 +75,7 @@ function makeAdmin(options: {
         },
       };
     },
-    storage: files.storage,
     rpc: (fn: string, args: Record<string, unknown>) => {
-      if (fn === "support_pictures_without_message") { // 268: the worker's second work, pinned by its own two tests below
-        return Promise.resolve(options.strays instanceof Error ? { data: null, error: { message: options.strays.message } } : { data: files.held(), error: null });
-      }
       rpc.push({ fn, args });
       if (fn !== "process_account_deletions") {
         throw new Error(`unexpected rpc ${fn}`);
@@ -94,7 +87,7 @@ function makeAdmin(options: {
       );
     },
   };
-  return { client, rpc, upserts, files };
+  return { client, rpc, upserts };
 }
 
 const EMPTY_CLEANUP_SUMMARY = {
@@ -250,33 +243,4 @@ scopedEnv.test("partial external failure is queued for retry and never reported 
   });
   assertEquals(res.status, 502);
   assertEquals((await res.json()).queued, true);
-});
-
-const lastRun = (admin: ReturnType<typeof makeAdmin>) =>
-  (admin.upserts.at(-1) as Array<{ value: Record<string, unknown> }>)[0].value;
-const runWith = (admin: ReturnType<typeof makeAdmin>) =>
-  handleAccountDeletionWorker(workerRequest(), {
-    envSecret: () => SECRET,
-    adminClient: () => admin.client,
-    stripeClient: () => null,
-    processQueue: () => Promise.resolve(EMPTY_CLEANUP_SUMMARY),
-  });
-
-scopedEnv.test("the pictures of no message are removed after the queue, and the run says how many (268)", async () => {
-  const admin = makeAdmin({ strays: ["u/1.jpg", "u/2.jpg"] });
-  assertEquals((await runWith(admin)).status, 200);
-  assertEquals(admin.files.held(), []);
-  assertEquals([lastRun(admin).ok, lastRun(admin).strayPictures], [true, 2]);
-});
-
-scopedEnv.test("a sweep that fails is recorded, and the accounts' run stands (268)", async () => {
-  const admin = makeAdmin({ strays: new Error("no such function") });
-  assertEquals((await runWith(admin)).status, 200);
-  assertEquals([lastRun(admin).ok, lastRun(admin).strayPictures], [true, "no such function"]);
-});
-
-scopedEnv.test("a disabled worker removes no picture (268)", async () => {
-  const admin = makeAdmin({ cfg: { enabled: false }, strays: ["u/1.jpg"] });
-  await runWith(admin);
-  assertEquals(admin.files.held(), ["u/1.jpg"]);
 });

@@ -162,7 +162,7 @@ export function renderSurfaces(h, settlement) {
   }
   let tonight = ''; let tonightSheet = null;
   try {
-    tonightSheet = ledgered('tonight', () => m.tonightModel.composeTonightSheet(s, { audience: 'owner' }));
+    tonightSheet = ledgered('tonight', () => m.tonightModel.composeTonightSheet(s));
     const html = ledgered('tonight', () => RDS.renderToStaticMarkup(React.createElement(m.tonight.default, { sheet: tonightSheet, palette: {} })));
     tonight = htmlToText(html); prose.tonight = proseOfHtml(html);
   } catch (e) { errors.tonight = String(e?.message ?? e).slice(0, 300); }

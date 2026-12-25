@@ -71,12 +71,19 @@
  * Promoters 2 and 3 hold for a reason the DOOR supplies rather than a strip: a settlement can
  * only be promoted from a substrate this account's own session built. Promoter 2's ring is
  * store-only state a reload clears and nothing persists (A5). Promoter 3's snapshot can be
- * parked durably on a campaign record, so the reason is not "it never persists" but that no
- * file brings a campaign in and a birth mints its world, which is PINNED in A6 rather than
- * assumed. Promoter 1's is A7: a version is made and kept by the server alone.
- * (A6 and A7 stood over the account's import until that went on 2026-12-25. Its lesson is
- * kept: an envelope that ADMITS a field proves nothing about what is DONE with it, so follow
- * the value to the write.)
+ * parked durably on a campaign record — so the reason is not "it never persists" but that the
+ * account import MINTS a fresh campaign world and reads the incoming one NOWHERE, which is
+ * PINNED in A6 rather than assumed. Promoter 1's is A7: a version is made and kept by the server
+ * alone, and the import leaves out whatever a file holds of them.
+ *
+ * ⛔ THE FIRST CUT OF THIS FILE GOT PROMOTER 3 WRONG, and the correction is the reason A6
+ * exists. It followed `campaigns` as far as the LIB ENVELOPE — `accountImport.js` admits the
+ * array — and concluded from that admission that a parked snapshot crosses the door inward.
+ * It does not: EM-B3f's compile lane executed the real import, and the value never reaches a
+ * store WRITE that lands it. THE LESSON, recorded because it is cheap to repeat: an envelope
+ * that ADMITS a field proves nothing about what is DONE with it — follow the value to the
+ * write, which is what A6 now asserts. The way OUT is a separate, real question and is
+ * EM-B3f's, not this walker's.
  *
  * ⚠ NOTHING HERE IS A CLAIM THAT THE VEIL IS CLOSED TODAY. EM-B3e is not landed at this tip,
  * and until EM-C4a lands nothing in `src/` writes either key at all, so every gap named below
@@ -386,7 +393,7 @@ const CENSUS = Object.freeze([
     file: 'src/store/campaignWorldPulseDeferred.js', fn: 'restorePulseSnapshotOnDraft', sites: 1, shapes: 'W2', kind: PROMOTER,
     reads: 'snapshot.saves[i].settlement — a `capturePulseSnapshot` pre-act clone, reached from the session `pulseUndoStack`, the session `proposalUndoStack`, or the PARKED `worldState.pausedAdvance.preIntervalUndo`',
     persists: 'persistUpdates.push({ saveId, settlement, campaignState }), flushed by flushWorldPulsePersist in both callers',
-    why: 'THE VEIL HOLDS BECAUSE THERE IS NO DOOR: no file brings a campaign in (the account\'s import and the campaign\'s went on 2026-12-25) and a birth MINTS its world, `campaignImportedCreation.js :: buildNewCampaign` answering `worldState: createNewCampaignWorldState(...)`. So although a paused advance can park this snapshot durably on a campaign record, no foreign snapshot can ever arrive on one. PINNED in A6, because that premise is the whole sentence. Nothing takes one out either: the account\'s file went with the import.',
+    why: 'THE VEIL HOLDS AT THE DOOR, NOT BY A STRIP: the account import MINTS a fresh campaign world and reads the incoming one NOWHERE — `accountImportBody.js` hands `createImportedCampaign` exactly `{settlementIds, contentBinding, contentBindingHistory}`, `campaignImportedCreation.js:57` answers `worldState: createNewCampaignWorldState(...)`, and `importReconciliationAdmission.js:396` DECLARES the refusal as `world_state_not_imported`. So although a paused advance can park this snapshot durably on a campaign record, no foreign snapshot can ever arrive on one. PINNED in A6, because that premise is the whole sentence. (The way OUT is CLOSED TOO: `preflightAccountExport` now passes every campaign through `withoutParkedSnapshotEditState`, so the parked snapshot\'s member settlements leave the account STRIPPED and the veil holds through the export door — EM-B3f, export-only.)',
   },
   {
     file: 'src/store/canonEventCommandTransaction.js', fn: 'runCanonEventCommandTransaction', sites: 1, shapes: 'W2', kind: FORWARD,
@@ -474,8 +481,10 @@ const PLANT = Object.freeze({
   importsMintedOnly: 'async function body(get) { await get().createImportedCampaign(name, { settlementIds: ids, contentBinding: b, contentBindingHistory: h }); }',
 });
 
-/** The file A6's premise rests on, named once so a message and an assertion agree. */
+/** The three files A6's premise rests on, named once so a message and an assertion agree. */
+const IMPORT_BODY_REL = 'src/store/accountImportBody.js';
 const IMPORT_CREATION_REL = 'src/store/campaignImportedCreation.js';
+const ADMISSION_REL = 'src/lib/importReconciliationAdmission.js';
 
 describe('TOOL-30 — the snapshot-promotion census', () => {
   test('A1 — the scan is live and the predicate discriminates, in both directions', () => {
@@ -610,25 +619,48 @@ describe('TOOL-30 — the snapshot-promotion census', () => {
     ).toContain('worldState?.pausedAdvance?.preIntervalUndo');
   });
 
-  // RE-AIMED: the account's import and the campaign's export-file import went with that file (2026-12-25), so what
-  // stood pinned over their sources is asked of the whole tree: nobody hands a campaign in, and a birth mints its world.
-  test('A6 — NO DOOR HANDS A CAMPAIGN IN, AND A BIRTH MINTS ITS WORLD (promoter 3\'s veil)', () => {
+  test('A6 — THE IMPORT MINTS A CAMPAIGN WORLD AND READS THE INCOMING ONE NOWHERE (promoter 3\'s veil)', () => {
+    // ⛔ THIS ARM IS THE WHOLE OF PROMOTER 3's SENTENCE. Because that snapshot CAN be parked
+    // durably on a campaign record (A5), the only thing that makes it the account's own is
+    // that no foreign campaign world ever lands. The day someone imports one, this reds — and
+    // promoter 3 becomes foreign-reachable in the same moment.
+    const importBody = SOURCE.get(IMPORT_BODY_REL) || '';
     const creation = SOURCE.get(IMPORT_CREATION_REL) || '';
+    const admission = SOURCE.get(ADMISSION_REL) || '';
+    expect(importBody, `${IMPORT_BODY_REL} did not load — every absence below would be vacuous`).toBeTruthy();
     expect(creation, `${IMPORT_CREATION_REL} did not load`).toBeTruthy();
-    const handing = [...SOURCE].filter(([, src]) => src.includes('createImportedCampaign') && importedCampaignArgKeys(src)).map(([rel]) => rel);
+    expect(admission, `${ADMISSION_REL} did not load`).toBeTruthy();
+    // (i) THE ENVELOPE, BY EXACT SET. Follow the value to the WRITE, never stop at the lib
+    // envelope that merely ADMITS `campaigns` — stopping there is precisely the error this
+    // arm was added to prevent.
     expect(
-      handing,
-      'a file hands a campaign envelope in again. If the envelope carries `worldState`, promoter 3 is FOREIGN-REACHABLE:'
-      + ' a parked pre-interval pulse snapshot would arrive from outside and `restorePulseSnapshotOnDraft` would promote'
-      + ' it onto live saved records. That is a veil decision for the chair, not a roster edit.',
+      importedCampaignArgKeys(importBody),
+      'the createImportedCampaign envelope moved. If it gained `worldState`, promoter 3 is now'
+      + ' FOREIGN-REACHABLE: a parked pre-interval pulse snapshot would arrive from another'
+      + ' account\'s export and `restorePulseSnapshotOnDraft` would promote it onto live saved'
+      + ' records. That is a veil decision for the chair, not a roster edit.',
+    ).toEqual(['contentBinding', 'contentBindingHistory', 'settlementIds']);
+    // (ii) …and not one READ of it anywhere on that path, in code (comments are not code).
+    expect(
+      worldStateTouchesIn(importBody),
+      `${IMPORT_BODY_REL} now touches \`worldState\` in code — the import path is supposed to`
+      + ' read the incoming campaign world NOWHERE',
     ).toEqual([]);
+    // (iii) the minted world comes from the ONE named birth door, not from the envelope.
     expect(
       /worldState:\s*createNewCampaignWorldState\(/.test(creation),
-      `${IMPORT_CREATION_REL} no longer MINTS a campaign's world through createNewCampaignWorldState`,
+      `${IMPORT_CREATION_REL} no longer MINTS the imported campaign's world through`
+      + ' createNewCampaignWorldState — promoter 3\'s veil sentence is now unproven',
     ).toBe(true);
-    expect(worldStateTouchesIn(creation), 'the birth writes the key once and reads no incoming world').toEqual(['buildNewCampaign:key']);
+    // (iv) the refusal is DECLARED rather than merely true by omission.
+    expect(
+      admission,
+      'the reconciliation admission no longer declares `world_state_not_imported` — the refusal'
+      + ' this arm rests on has stopped being a stated contract',
+    ).toContain('world_state_not_imported');
     // PLANTED CONTROLS, driving the SAME two functions the live arms above call.
-    expect(importedCampaignArgKeys(PLANT.importsMintedOnly)).toEqual(['contentBinding', 'contentBindingHistory', 'settlementIds']);
+    expect(importedCampaignArgKeys(PLANT.importsMintedOnly), 'the honest envelope shape must itself pass, or the conviction below proves nothing')
+      .toEqual(['contentBinding', 'contentBindingHistory', 'settlementIds']);
     expect(importedCampaignArgKeys(PLANT.importsWorldState), 'an envelope carrying the INCOMING world must be convicted by name')
       .toEqual(['contentBinding', 'settlementIds', 'worldState']);
     expect(worldStateTouchesIn(PLANT.importsWorldState), 'the read probe must name the function that touches it').toEqual(['body:key', 'body:read']);
@@ -636,9 +668,18 @@ describe('TOOL-30 — the snapshot-promotion census', () => {
     expect(importedCampaignArgKeys('const x = 1;'), 'the extractor must answer null where the call does not resolve, never an empty set').toBeNull();
   });
 
-  test('A7 — NO STORE MODULE KEEPS A LIST OF VERSIONS (promoter 1\'s veil)', () => {
+  test('A7 — NO DOOR BRINGS A VERSION IN (promoter 1\'s veil): what an import prepares holds none, and no store module keeps a list of them', async () => {
+    const { prepareSettlementEntry, ensureNormalizeLoaded } = await import('../../src/lib/accountImport.js');
+    await ensureNormalizeLoaded();
+    const settlement = { name: 'Ashford', tier: 'town', npcs: [] };
+    const foreign = { id: 'v1', kind: 'manual', label: 'FOREIGN-VERSION', settlement: { ...settlement, name: 'FOREIGN-WORLD' } };
+    for (const restoreLifecycle of [true, false]) {
+      const prepared = prepareSettlementEntry({ name: 'Ashford', tier: 'town', settlement, versionHistory: [foreign] }, { importedAt: null, restoreLifecycle });
+      expect(prepared.ok).toBe(true);
+      expect(JSON.stringify(prepared.entry)).toContain('Ashford'); // the control: the entry was built
+      expect(JSON.stringify(prepared.entry)).not.toMatch(/FOREIGN/);
+    }
     const keepers = [...SOURCE].filter(([rel, src]) => rel.startsWith('src/store/') && /\.(?:draftV|v)ersionHistory\s*(?:=[^=]|\.push)/.test(src)).map(([rel]) => rel);
-    expect(SOURCE.size, 'anchor: the tree was read').toBeGreaterThan(500);
     expect(keepers).toEqual([]);
   });
 });

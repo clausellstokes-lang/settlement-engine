@@ -63,11 +63,11 @@ describe('BAR2-PLACES: the rows read the town', () => {
   /** [row, seed, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     ['C24150 no generations', 'r2r-thorp-10', /for generations its news came/, /its news has always come on somebody else's cart\./],
-    ['C29731 no road age', 'r2r-thorp-5', /a road a century old/, /Sited on a route that was already worn deep before anyone built here\./],
-    ['C25604 the road, not the living', 'r2r-hamlet-32', /makes its living from other people's journeys/, /A road settlement, where some of the people passing through stop for a meal\./],
-    ['C14951 no mill claimed', 'r2r-thorp-1', /All three still hold/, /Built on the river, which gives the place its water and carries what the fields produce\./],
-    ['C25910 no public ovens', 'r2r-village-25', /Public ovens/, /Food is sold at the market, and meals are eaten together\./],
-    ['C26954 no shared ovens', 'r2r-thorp-23', /and shared ovens stretch/, /Much of the harvest is pickled, fermented, or dried to last the winter\./],
+    ['C29731 no road age', 'r2r-thorp-5', /a road a century old/, /before anyone built here; a road that old is not soon abandoned\./],
+    ['C25604 the road, not the living', 'r2r-hamlet-32', /makes its living from other people's journeys/, /other people's journeys pass its doors, and some of them stop for a meal on the way\./],
+    ['C14951 no mill claimed', 'r2r-thorp-1', /All three still hold/, /Built on the river: it gives the place its water, and carries what the fields produce, as it always has\./],
+    ['C25910 no public ovens', 'r2r-village-25', /Public ovens/, /Market vendors and shared dining customs make food distribution visibly civic\./],
+    ['C26954 no shared ovens', 'r2r-thorp-23', /and shared ovens stretch/, /Fermentation, pickling, and drying stretch the harvest through winter\./],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-thorp-10 -> r2r-thorp-23, a slavic thorp (the row above's
     // own town) whose people line is the oven's reword
     ['C26954 class: the arrival oven', 'r2r-thorp-23', /Smoke rises from a shared oven/, /Smoke rises from a household oven, and a neighbour stops in to share its warmth\./],
@@ -89,11 +89,11 @@ describe('BAR2-PLACES: the rows read the town', () => {
     ['C0434 class: the canonical', 'r2r-city-0', /A power in the city's trade/, /They handle much of the city's trade\./],
     ['C34394 the village is a village', 'r2r-village-4', /The hamlet benefits from fees/, /The village benefits from fees paid in kind\./],
     ['C27929 no gate presumed', 'r2r-town-9', /buries beyond the gate/, /Each congregation keeps its own burial ground, and one that has filled its ground buries beyond the town's edge instead\./],
-    ['C5767 no hollowed-out workforce', 'r2s-wartime-thorp-0', /Conscription has hollowed out/, /What .+ sees of the war is demands, for men, for .+ and for coin, and none of them can be refused/], // BAR6-SCENES (2026-11-16, LAW 9 rule 9f; re-keyed by identity): a town under a legitimacy crisis: the row that calls it loyal is refused and resolves to the next
+    ['C5767 no hollowed-out workforce', 'r2s-wartime-thorp-0', /Conscription has hollowed out/, /The war reaches .+ as a series of demands rather than battles/], // BAR6-SCENES (2026-11-16, LAW 9 rule 9f; re-keyed by identity): a town under a legitimacy crisis: the row that calls it loyal is refused and resolves to the next
     // batch 2 (the chair's grant VW2: the atoms `patrol` and `iron at hand`), on the towns the bar's readers met
-    ['C3297 no blades without iron', 'bar0-city-under_siege+famine-rand-5', /most of it is blades being made/, /The forges of \S+ are cold: there is no iron left to make blades from\./],
-    ['C34238 no enforced order without a patrol', 'bar0-village-famine-rand-5', /The streets of \S+ are clear, and rationing markers/, /is quiet and hungry\. Rationing markers are painted on the doors, and people keep to their own thresholds\./],
-    ['C34241 no guard patrol with a militia alone', 'bar0-village-famine-rand-5', /A guard patrol passes/, /people keep to their own thresholds\. Members of some association walk by together, all wearing the same small badge\./],
+    ['C3297 no blades without iron', 'bar0-city-under_siege+famine-rand-5', /sound of blades being made/, /The forges of \S+ stand cold: there is no iron left to make blades from\./],
+    ['C34238 no enforced order without a patrol', 'bar0-village-famine-rand-5', /orderly in the way that a settlement is orderly/, /is quiet in the way a hungry settlement is quiet\. The rationing markers are painted on the doors, and people keep to their own thresholds\./],
+    ['C34241 no guard patrol with a militia alone', 'bar0-village-famine-rand-5', /A guard patrol passes/, /people keep to their own thresholds\. Members of some association walk together, each wearing the same small badge, and greet one another by it\./],
   ]);
   it('the flagged line no longer prints, and its slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {
@@ -106,8 +106,8 @@ describe('BAR2-PLACES: the rows read the town', () => {
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
     ['the river: the water was the only road', 'r2r-thorp-0', /Sited at the water's edge, where the river was the only road worth having/],
-    ['VW2: blades where the iron is at hand (local)', 'r2r-town-126', /You hear the hammering echo throughout \S+, and most of it is blades being made\./],
-    ['VW2: blades where the iron is at hand (imported, no siege)', 'r2r-metropolis-50', /most of it is blades being made\./],
+    ['VW2: blades where the iron is at hand (local)', 'r2r-town-126', /The hammering echoes throughout \S+, and most of it is the sound of blades being made\./],
+    ['VW2: blades where the iron is at hand (imported, no siege)', 'r2r-metropolis-50', /most of it is the sound of blades being made\./],
     ['VW2: the patrol where a garrison stands', 'r2r-city-44', /A guard patrol passes and everyone steps aside\./],
   ]);
   it('the true siblings still print (every row)', () => {

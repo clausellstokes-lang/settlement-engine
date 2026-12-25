@@ -9,7 +9,6 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { stepEnd } from '../../../src/domain/townEdit/backsFeed.js';
 import powerRenameKind from '../../../src/domain/townEdit/powerRename.js';
 import { applyFactionRenameToSettlement } from '../../../src/domain/factionRename.js';
-import { powerNameHeldBy } from '../../../src/domain/powerNameHeld.js';
 import { houseBackPointsOf } from '../../../src/domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../../src/data/institutionBacking.js';
 import { governingFactionOf, nameOf } from '../../../src/domain/rulingPower.js';
@@ -183,56 +182,5 @@ describe('the step\'s end reads the step\'s own renames (the chair\'s ruling of 
       const after = structuredClone(p.town);
       expect(JSON.stringify(stepEnd(town, after, []))).toBe(JSON.stringify(stepEnd(town, after)));
     }
-  });
-});
-
-describe('a power renamed and named back', () => {
-  const [NEW, AWAY] = ['The Quill Table', 'The Lamp Table'];
-  /** The forge's lines that open with ordinary words a power is also called by, each with that name. */
-  const LINES = [
-    ['Gentry', 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'],
-    ['Merchants', 'Merchants with local reach; they trade here, but have little say in how the place is run.'],
-    ['Merchants', 'Merchants who act together and want a larger share of the trade here, and of the say that goes with it.'],
-    ['Merchants', 'Merchants trade here in number but carry little weight in how the place is run; they speak up in small disputes and seldom beyond them.'],
-    ['Merchants', 'Merchants, clergy, and common voices arguing that the cost of continued war exceeds any achievable gain.'],
-    ['Arcane', 'Arcane institutions hold substantial political leverage here.'],
-    ['Elders', 'Elders guide the community by custom, not by formal authority, but fewer and fewer people accept their word.'],
-    ['Military', 'Military officers hold decisive influence over civilian governance.'],
-    ['Military', 'Military commanders and their officers carry the most weight; ordinary business waits on the needs of defence.'],
-  ];
-  const record = (faction, desc, more = {}) => ({ name: 'Oxmere', npcs: [], institutions: [], powerStructure: { factions: [{ faction, power: 40, desc }, { faction: 'Weavers', power: 20, desc: 'They weave.' }] }, ...more });
-  const stepped = (s, from, to) => { const done = powerRenameKind.apply(structuredClone(s), { kind: 'rename-powers', renames: [[from, to]] }); expect(done.ok, `${from} to ${to}: ${done.code}`).toBe(true); return done.settlement; };
-
-  test('a line that opens with ordinary words stays as it was, on a power that stands and on one that is away, and the way back is not refused', () => {
-    for (const [name, line] of LINES) {
-      const desc = `${line} The ${name} have more say than most.`;
-      const s = record(name, desc, { townPlaces: { powers: [{ forge: 'Artisans', row: { faction: AWAY, desc } }] } });
-      const there = stepped(s, name, NEW);
-      for (const said of [rows(there)[0].desc, there.townPlaces.powers[0].row.desc]) expect(said).toBe(`${line} The Quill Table have more say than most.`);
-      const back = stepped(there, NEW, name);
-      expect([rows(back)[0].desc, back.townPlaces.powers[0].row.desc]).toEqual([desc, desc]);
-    }
-  });
-  test('a name that truly stands elsewhere in the record is still refused, also behind such an opening', () => {
-    const held = (s, name) => powerNameHeldBy(s, NEW, name, null)?.kind ?? null;
-    for (const [name, line] of LINES) {
-      expect(held(record(NEW, line), name), line).toBe(null);
-      expect(held(record(NEW, `${line} The ${name} have more say than most.`), name), 'later in the card').toBe('carried');
-      expect(held(record(NEW, line, { pressureSentence: line }), name), 'a sentence that is no card').toBe('carried');
-      expect(held(record(NEW, line, { institutions: [{ name: `${name} Hall` }] }), name), 'a house').toBe('carried');
-    }
-    expect(held(record(NEW, 'Gentry of the old blood.'), 'Gentry'), 'another opening').toBe('carried');
-  });
-  test('in settlements of every size each power renamed and named back leaves every card letter for letter', () => {
-    let met = 0;
-    for (const town of TOWNS) for (const { faction } of rows(town)) {
-      const there = powerRenameKind.apply(structuredClone(town), { kind: 'rename-powers', renames: [[faction, NEW]] });
-      expect(there.ok, there.code).toBe(true);
-      const back = powerRenameKind.apply(structuredClone(there.settlement), { kind: 'rename-powers', renames: [[NEW, faction]] });
-      if (!back.ok) continue; // a house, a government or another power holds the name: the refusal above
-      met += 1;
-      expect(rows(back.settlement).map((f) => f.desc), `${town.name}: ${faction}`).toEqual(rows(town).map((f) => f.desc));
-    }
-    expect(met).toBeGreaterThan(60);
   });
 });

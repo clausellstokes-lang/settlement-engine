@@ -60,7 +60,7 @@
   "rows": [
     {
       "id": "under_siege#0.secret",
-      "text": "Has been negotiating surrender terms with the besieging force without telling the council",
+      "text": "Secretly negotiating surrender terms with the besieging force, without the council's knowledge",
       "needs": [],
       "excludes": [
         "ruler: lord",
@@ -71,7 +71,7 @@
     },
     {
       "id": "under_siege#0.stakes",
-      "text": "It is treason, and the defenders would kill them on the spot if they knew",
+      "text": "Treason. The defenders would execute them on the spot if they found out",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -79,7 +79,7 @@
     },
     {
       "id": "under_siege#1.secret",
-      "text": "Eats from private food stores while enforcing the rationing order on everyone else",
+      "text": "Has been rationing their own private food stores while publicly enforcing the communal rationing order",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -103,7 +103,7 @@
     },
     {
       "id": "under_siege#2.stakes",
-      "text": "People have died because of it",
+      "text": "People have already died because of it; they've been living with that knowledge",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -111,7 +111,7 @@
     },
     {
       "id": "under_siege#3.secret",
-      "text": "Knows the barricade across the main approach is weak and has told no one",
+      "text": "Knows the barricade across the main approach is structurally compromised and has told no one",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -119,7 +119,7 @@
     },
     {
       "id": "under_siege#3.stakes",
-      "text": "If they tell the council, they must say why they kept quiet for two weeks",
+      "text": "Telling the council means explaining why they knew and said nothing for two weeks",
       "needs": [],
       "excludes": [
         "ruler: lord",
@@ -148,7 +148,7 @@
     },
     {
       "id": "under_siege#5.secret",
-      "text": "The supplies they declared destroyed in a fire are hidden, and only they know where",
+      "text": "The supplies they declared destroyed in a fire are actually hidden in a location only they know",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -166,7 +166,7 @@
     },
     {
       "id": "under_siege#6.secret",
-      "text": "Is in contact with the besieging commander, a former colleague",
+      "text": "Is in contact with the besieging commander (not as a spy, as a former colleague)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -174,7 +174,7 @@
     },
     {
       "id": "under_siege#6.stakes",
-      "text": "They are using it to buy time, but the council would call it spying",
+      "text": "The relationship predates the siege. They've been using it to buy time, but the council would not accept the distinction",
       "needs": [],
       "excludes": [
         "ruler: lord",
@@ -193,7 +193,7 @@
     },
     {
       "id": "under_siege#7.stakes",
-      "text": "{npc} survived it and has been drinking heavily ever since",
+      "text": "{npc} survived it. They know, and they've been drinking heavily ever since",
       "needs": [
         "other npc"
       ],
@@ -211,7 +211,7 @@
     },
     {
       "id": "under_siege#8.stakes",
-      "text": "The shortage will show when the stores are counted. They hope to be dead by then",
+      "text": "The shortage will be noticed when the final accounting is done. They're hoping they die before that happens",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -243,7 +243,7 @@
     },
     {
       "id": "famine#1.stakes",
-      "text": "The flood was real, but the reserves were already gone. One date is missing from the paperwork",
+      "text": "The flood was real. The reserves were already gone. The paperwork is missing one date",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -251,7 +251,7 @@
     },
     {
       "id": "famine#2.secret",
-      "text": "Has been sending false harvest figures to the regional authority, so that no aid comes to bring prices down",
+      "text": "Has been reporting false harvest figures to the regional authority to suppress aid that would undercut their price control",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -267,7 +267,7 @@
     },
     {
       "id": "famine#3.secret",
-      "text": "Knows who is hoarding and has agreed to give the name, for a price",
+      "text": "Knows who is hoarding and has made a private arrangement to share the information, for a price",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -283,7 +283,7 @@
     },
     {
       "id": "famine#4.secret",
-      "text": "Their family has eaten normally all through the famine, from a private source they will not name",
+      "text": "Their family has been eating normally throughout the famine (not from stores, from a private source they will not name)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -291,7 +291,7 @@
     },
     {
       "id": "famine#4.stakes",
-      "text": "{npc} asked about it once and was told to forget it",
+      "text": "{npc} has noticed. They asked once. They were told to forget it",
       "needs": [
         "other npc"
       ],
@@ -309,7 +309,7 @@
     },
     {
       "id": "famine#5.stakes",
-      "text": "It has lasted six, and they can neither undo it nor admit it",
+      "text": "It has lasted six. They did not anticipate this. They cannot undo it. They cannot admit it",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -325,7 +325,7 @@
     },
     {
       "id": "famine#6.stakes",
-      "text": "Three people knew. One of them is dead, and the other two don't know about each other",
+      "text": "Three people know. One of them is already dead. The other two don't know about each other",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -349,7 +349,7 @@
     },
     {
       "id": "occupied#0.secret",
-      "text": "Has been feeding information to the occupation authority since the first week, of their own free will",
+      "text": "Has been feeding information to the occupation authority since the first week, not under duress",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -357,7 +357,7 @@
     },
     {
       "id": "occupied#0.stakes",
-      "text": "{npc} is part of the resistance and trusts them completely",
+      "text": "{npc} is part of the resistance. They trust this person completely",
       "needs": [
         "other npc"
       ],
@@ -367,7 +367,7 @@
     },
     {
       "id": "occupied#1.secret",
-      "text": "Gave the occupation commander three names in a private arrangement that keeps them and their family safe",
+      "text": "Made a private arrangement with the occupation commander that ensures their safety and their family's at the cost of three others' names",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -383,7 +383,7 @@
     },
     {
       "id": "occupied#2.secret",
-      "text": "Was in the original resistance, and surrendered the names of their whole cell to escape imprisonment",
+      "text": "Was part of the original resistance but surrendered their entire cell's identities to avoid imprisonment",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -399,7 +399,7 @@
     },
     {
       "id": "occupied#3.secret",
-      "text": "Keeps a secret record of occupation atrocities, to sell to the highest bidder",
+      "text": "Has been documenting occupation atrocities in secret, but for sale to the highest bidder, not for justice",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -415,7 +415,7 @@
     },
     {
       "id": "occupied#4.secret",
-      "text": "Owes their position under the occupation to a public statement in the first week that helped legitimize the takeover",
+      "text": "Their position under the occupation exists because they helped legitimize the takeover (a public statement they made in the first week)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -439,7 +439,7 @@
     },
     {
       "id": "occupied#5.stakes",
-      "text": "{npc} has been waiting for weeks and cannot pay. The next group leaves in two days",
+      "text": "{npc} can't pay. They've been waiting for weeks. The next group leaves in two days",
       "needs": [
         "other npc"
       ],
@@ -449,7 +449,7 @@
     },
     {
       "id": "occupied#6.secret",
-      "text": "Knows the occupation commander's real orders, which include a date",
+      "text": "Knows the occupation commander's real orders (not the stated ones), and those orders include a date",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -457,7 +457,7 @@
     },
     {
       "id": "occupied#6.stakes",
-      "text": "The date is soon, and whoever they warned would ask how they know",
+      "text": "The date is soon. Telling anyone means explaining how they know",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -465,7 +465,7 @@
     },
     {
       "id": "politically_fractured#0.secret",
-      "text": "Has been feeding each of the two powers the other's plans",
+      "text": "Has been playing both powers simultaneously, feeding each the other's plans",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -473,7 +473,7 @@
     },
     {
       "id": "politically_fractured#0.stakes",
-      "text": "{faction} sent someone to check one of these reports, and it is false. The meeting is tomorrow",
+      "text": "{faction} just sent someone to verify information that won't check out. The meeting is tomorrow",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -502,7 +502,7 @@
     },
     {
       "id": "politically_fractured#2.secret",
-      "text": "Has agreed to support whichever power wins, in exchange for an appointment they have told nobody about",
+      "text": "Has already agreed to support whichever power wins in exchange for a specific appointment they have not disclosed",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -510,7 +510,7 @@
     },
     {
       "id": "politically_fractured#2.stakes",
-      "text": "Each side thinks it is the only one they promised",
+      "text": "They've made this offer to both sides. Both sides believe they have an exclusive commitment",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -518,7 +518,7 @@
     },
     {
       "id": "politically_fractured#3.secret",
-      "text": "Caused the fracture by an act of sabotage, and got the other power blamed for it",
+      "text": "Was responsible for the incident that triggered the fracture: an act of deliberate sabotage they've successfully blamed on the other power",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -534,7 +534,7 @@
     },
     {
       "id": "politically_fractured#4.secret",
-      "text": "Knows where the settlement's founding documents are, and that by them the present government has no right to rule",
+      "text": "Knows where the settlement's founding documents are (documents that would legally invalidate the current governing structure entirely)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -542,7 +542,7 @@
     },
     {
       "id": "politically_fractured#4.stakes",
-      "text": "They have said nothing for eighteen months, waiting for the right moment",
+      "text": "They've been sitting on this information for eighteen months, waiting for the right moment",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -558,7 +558,7 @@
     },
     {
       "id": "politically_fractured#5.stakes",
-      "text": "{npc} traced one payment and came to ask. They accepted the explanation without believing it",
+      "text": "{npc} traced one payment. They came to ask about it. They accepted the explanation. They didn't believe it",
       "needs": [
         "other npc"
       ],
@@ -587,7 +587,7 @@
     },
     {
       "id": "indebted#1.secret",
-      "text": "Makes side payments to the creditor's representative, who sends official-looking notices of delay in return",
+      "text": "Has been making personal side payments to the creditor's representative in exchange for delay notices that look official",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -595,7 +595,7 @@
     },
     {
       "id": "indebted#1.stakes",
-      "text": "The representative's records will be audited in three months, when the contract matures",
+      "text": "The representative's records will be audited when the contract matures. In three months",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -603,7 +603,7 @@
     },
     {
       "id": "indebted#2.secret",
-      "text": "Knows of a clause, buried in the original document, that gives the creditor much of the settlement's property on default",
+      "text": "Knows the debt contains a clause that transfers significant civic assets to the creditor on default (a clause that was buried in the original document)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -621,7 +621,7 @@
     },
     {
       "id": "indebted#3.secret",
-      "text": "Has been embezzling civic funds to pay a debt of their own, owed to the same creditors",
+      "text": "Has been embezzling from civic funds to make personal debt payments, using the same creditor network for both",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -629,7 +629,7 @@
     },
     {
       "id": "indebted#3.stakes",
-      "text": "The two debts are about to be made into one, which they could never explain",
+      "text": "The two debts are about to merge in a way that will be impossible to explain separately",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -637,7 +637,7 @@
     },
     {
       "id": "indebted#4.secret",
-      "text": "Sold commercial information that {faction} considers confidential to a foreign merchant house, to cover an interest payment",
+      "text": "Sold privileged commercial information to a foreign merchant house to cover an interest payment (information that {faction} considers proprietary)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -661,7 +661,7 @@
     },
     {
       "id": "indebted#5.stakes",
-      "text": "The creditor's representative has begun asking questions, as if they had found the papers behind the figures",
+      "text": "The creditor's representative has begun asking questions that suggest they've found the original projection documents",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -669,7 +669,7 @@
     },
     {
       "id": "indebted#6.secret",
-      "text": "Has moved their own wealth to safety outside the settlement, expecting a default they will have to answer for",
+      "text": "Has already transferred personal assets out of the settlement to a safe location, anticipating default and the personal liability that follows",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -677,7 +677,7 @@
     },
     {
       "id": "indebted#6.stakes",
-      "text": "{npc} helped with the move, and is waiting to see what they get for their silence",
+      "text": "{npc} helped with the transfer. They've said nothing. They're waiting to see what they get for their silence",
       "needs": [
         "other npc"
       ],
@@ -687,7 +687,7 @@
     },
     {
       "id": "recently_betrayed#0.secret",
-      "text": "Is the betrayer, while the investigation goes after someone else",
+      "text": "They were the betrayer, not the person the investigation has been pursuing",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -695,7 +695,7 @@
     },
     {
       "id": "recently_betrayed#0.stakes",
-      "text": "The evidence against that person is circumstantial but strong. All they have to do is keep quiet",
+      "text": "The evidence against the other person is circumstantial but strong. Letting it proceed is the easiest thing in the world",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -703,7 +703,7 @@
     },
     {
       "id": "recently_betrayed#1.secret",
-      "text": "Knows who the betrayer is and has said nothing, being deep in that person's debt",
+      "text": "Knows who did it and has said nothing. The betrayer is someone they owe a significant debt to",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -719,7 +719,7 @@
     },
     {
       "id": "recently_betrayed#2.secret",
-      "text": "Had a small part in the original betrayal, and has helped to frame someone else ever since",
+      "text": "Participated in the original betrayal in a minor capacity and has been helping frame someone else ever since",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -737,7 +737,7 @@
     },
     {
       "id": "recently_betrayed#3.secret",
-      "text": "Stumbled on evidence of who committed the betrayal, and hid it at once",
+      "text": "Has the actual evidence of who committed the betrayal. They found it accidentally and immediately hid it",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -745,7 +745,7 @@
     },
     {
       "id": "recently_betrayed#3.stakes",
-      "text": "It also implicates {faction}, so the scandal would be far bigger than anyone expects",
+      "text": "The evidence also implicates {faction}, which means the fallout would be much larger than anyone currently expects",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -753,7 +753,7 @@
     },
     {
       "id": "recently_betrayed#4.secret",
-      "text": "Was approached before the betrayal, said no, and warned nobody. They still think they had good reason",
+      "text": "Was approached before the betrayal and said no, but also said nothing to warn anyone, for reasons they still believe were defensible",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -761,7 +761,7 @@
     },
     {
       "id": "recently_betrayed#4.stakes",
-      "text": "If the investigation reaches them, their career is over, even if they are never charged",
+      "text": "If the investigation reaches them, the question of what they knew and when will end their career even if they're not charged",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -769,7 +769,7 @@
     },
     {
       "id": "infiltrated#0.secret",
-      "text": "Has been meeting someone whose loyalties they now suspect, and cannot stop without showing it",
+      "text": "Has been meeting with someone whose affiliation they now suspect. They didn't know at the time, and stopping the meetings would confirm they suspect something",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -777,7 +777,7 @@
     },
     {
       "id": "infiltrated#0.stakes",
-      "text": "What they passed on seemed minor at the time. They are no longer certain",
+      "text": "The information passed was minor. Or seemed minor. They're no longer certain",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -785,7 +785,7 @@
     },
     {
       "id": "infiltrated#1.secret",
-      "text": "Saw {npc} behaving oddly three weeks ago, decided it was probably nothing, and told nobody",
+      "text": "Noticed an inconsistency in {npc}'s behaviour three weeks ago and said nothing, deciding it was probably nothing",
       "needs": [
         "other npc"
       ],
@@ -795,7 +795,7 @@
     },
     {
       "id": "infiltrated#1.stakes",
-      "text": "They were wrong, and if they raise it now they must explain why they waited",
+      "text": "It was not nothing. And now they've waited too long to raise it without explaining why they waited",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -803,7 +803,7 @@
     },
     {
       "id": "infiltrated#2.secret",
-      "text": "Someone has been reading their letters, and left evidence of it. They do not know who",
+      "text": "Their correspondence has been read (by whom, they don't know), but the evidence is there for anyone paying attention",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -811,7 +811,7 @@
     },
     {
       "id": "infiltrated#2.stakes",
-      "text": "A line in one of the letters, taken out of context, would end their career",
+      "text": "The correspondence contains something that would end their career if taken out of context. It will be taken out of context",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -819,7 +819,7 @@
     },
     {
       "id": "infiltrated#3.secret",
-      "text": "Is the infiltrator, placed here by outsiders before the settlement's present leaders took power",
+      "text": "Is the infiltrator, placed by an outside interest before the settlement's current leadership took power",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -827,7 +827,7 @@
     },
     {
       "id": "infiltrated#3.stakes",
-      "text": "Their handler has not been in touch for four months. They do not know whether the work is over",
+      "text": "Their handler has not made contact in four months. They don't know if that means the operation is over or if something has changed",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -843,7 +843,7 @@
     },
     {
       "id": "infiltrated#4.stakes",
-      "text": "They were recently asked for something that does matter, and they agreed",
+      "text": "They were recently asked for something that does matter. They said yes",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -867,7 +867,7 @@
     },
     {
       "id": "plague_onset#1.secret",
-      "text": "Has caught the disease and is hiding the signs",
+      "text": "Has already been exposed and is symptomatic, presenting publicly as unaffected",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -875,7 +875,7 @@
     },
     {
       "id": "plague_onset#1.stakes",
-      "text": "They stand close to {npc} every day and have said nothing",
+      "text": "{npc} stands close to them every day. They've said nothing",
       "needs": [
         "other npc"
       ],
@@ -885,7 +885,7 @@
     },
     {
       "id": "plague_onset#2.secret",
-      "text": "Enforces the quarantine order, but lets through the shipments of a merchant they do business with",
+      "text": "The quarantine order they're enforcing doesn't apply to shipments from a specific merchant they have a financial relationship with",
       "needs": [
         "market"
       ],
@@ -905,7 +905,7 @@
     },
     {
       "id": "plague_onset#3.secret",
-      "text": "Has been selling ways round the quarantine for cash, and puts the price up as people grow desperate",
+      "text": "Has been selling access to unquarantined routes for cash. The price goes up as the desperation increases",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -913,7 +913,7 @@
     },
     {
       "id": "plague_onset#3.stakes",
-      "text": "Three of the people who paid are now sick. They know where they got through",
+      "text": "Three of the people who paid are now symptomatic. They know where they got through",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -921,7 +921,7 @@
     },
     {
       "id": "plague_onset#4.secret",
-      "text": "Falsified the first count of the sick to prevent a panic. The real number is now far higher",
+      "text": "Falsified the initial case count to prevent panic, and now the actual count is far higher than the official record",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -945,7 +945,7 @@
     },
     {
       "id": "plague_onset#5.stakes",
-      "text": "The official stores are plainly too low, and someone will ask where the rest went",
+      "text": "The official stores are now visibly insufficient. Someone will investigate where the gap is",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -953,7 +953,7 @@
     },
     {
       "id": "succession_void#0.secret",
-      "text": "Has promised one claimant their support in private, and tells everyone else they are neutral",
+      "text": "Has already committed to supporting a specific claimant in private, while publicly presenting as neutral",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -961,7 +961,7 @@
     },
     {
       "id": "succession_void#0.stakes",
-      "text": "They promised the other claimant the same last week",
+      "text": "They made the same commitment to the other claimant last week",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -969,7 +969,7 @@
     },
     {
       "id": "succession_void#1.secret",
-      "text": "Was told privately what the deceased wanted for the succession, and has kept it quiet",
+      "text": "Knows the deceased's actual wishes regarding succession. They were told privately and have chosen not to share them",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -985,7 +985,7 @@
     },
     {
       "id": "succession_void#2.secret",
-      "text": "Has a document that would settle the succession in law, but would cost them their own position",
+      "text": "Has a document that would legally resolve the succession, in a direction that would require them to give up their current position",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -993,7 +993,7 @@
     },
     {
       "id": "succession_void#2.stakes",
-      "text": "They have had it for three weeks. It will be hard to explain now",
+      "text": "They've been sitting on it for three weeks. The longer they wait, the harder the explanation",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1001,7 +1001,7 @@
     },
     {
       "id": "succession_void#3.secret",
-      "text": "Was promised an appointment by one claimant for speaking up for them in public, and has not yet done so",
+      "text": "Was promised a specific appointment by one claimant in exchange for a public endorsement they have not yet delivered",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1009,7 +1009,7 @@
     },
     {
       "id": "succession_void#3.stakes",
-      "text": "The claimant has begun to ask why. The other claimant offered more",
+      "text": "The claimant is now asking why the endorsement hasn't come. The answer is that the other claimant offered more",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1017,7 +1017,7 @@
     },
     {
       "id": "succession_void#4.secret",
-      "text": "Has been removing records that would complicate the succession they want",
+      "text": "Has been quietly removing records that would complicate the succession in ways they prefer not to see complicated",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1035,7 +1035,7 @@
     },
     {
       "id": "monster_pressure#0.secret",
-      "text": "Sent out the party that provoked the attacks three weeks ago. No one came back, and they filed a false report",
+      "text": "The attacks are not random. They sent a party into that territory three weeks ago and provoked something. No one came back. They filed a false report",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1043,7 +1043,7 @@
     },
     {
       "id": "monster_pressure#0.stakes",
-      "text": "The families believe it was an accident, but they have been asking questions",
+      "text": "The survivors' families believe their people died in an accident. They've been asking questions",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1051,7 +1051,7 @@
     },
     {
       "id": "monster_pressure#1.secret",
-      "text": "Has been negotiating with the creatures on their own authority, and has offered them rights of way the settlement knows nothing about",
+      "text": "Has been negotiating with the creature threat on their own authority, and the terms they've offered include access rights the settlement doesn't know they gave",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1059,7 +1059,7 @@
     },
     {
       "id": "monster_pressure#1.stakes",
-      "text": "{npc} intercepted one of the messages and has not fully understood it",
+      "text": "{npc} intercepted one communication. They don't fully understand what they read",
       "needs": [
         "other npc"
       ],
@@ -1085,7 +1085,7 @@
     },
     {
       "id": "monster_pressure#3.secret",
-      "text": "Has been selling information about who travels the roads and when, to someone who claims to be a monster hunter",
+      "text": "Has been selling information about who travels the roads and when to an outside party who claims to be a monster hunter, and may not be",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1101,7 +1101,7 @@
     },
     {
       "id": "monster_pressure#4.secret",
-      "text": "Has inherited land beyond the last fields, inside the contested territory, and steers the hunting parties away from it",
+      "text": "Their private property (inherited land beyond the last fields) is part of the territory being contested. They've been subtly steering the hunting parties away from it",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1109,7 +1109,7 @@
     },
     {
       "id": "monster_pressure#4.stakes",
-      "text": "Two defenders have died where a hunting party should have been sent",
+      "text": "Two defenders died in an area they should have been sent to protect",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1117,7 +1117,7 @@
     },
     {
       "id": "insurgency#0.secret",
-      "text": "Has been passing a share of the taxes they collect to the insurgency, in case it wins",
+      "text": "Has been quietly forwarding a share of the taxes they collect to the insurgency (as insurance, not conviction)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1125,7 +1125,7 @@
     },
     {
       "id": "insurgency#0.stakes",
-      "text": "If the authority survives, this is treason. If the insurgency wins, it may still not be enough",
+      "text": "If the authority survives, this is treason. If the insurgency wins, it is not enough. They bet on neither side and owe both",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1141,7 +1141,7 @@
     },
     {
       "id": "insurgency#1.stakes",
-      "text": "{npc} recognized the phrasing, and has said nothing about it",
+      "text": "{npc} recognized the phrasing. They have said nothing, but they read the condemnation with a strange expression",
       "needs": [
         "other npc"
       ],
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "insurgency#2.stakes",
-      "text": "Three other districts have suffered and theirs has not. Someone has begun to notice",
+      "text": "Three other districts have suffered. Theirs has not. Someone is beginning to notice the pattern",
       "needs": [
         "tier: ≥ town"
       ],
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "insurgency#5.secret",
-      "text": "Knows the insurgency's money comes from outside the settlement, from someone the authority also deals with",
+      "text": "Knows the insurgency is being funded from outside the settlement, by a party the authority itself has been quietly dealing with",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1216,7 +1216,7 @@
     },
     {
       "id": "insurgency#5.stakes",
-      "text": "They cannot report it without exposing the authority too, and have kept quiet for months",
+      "text": "Exposing the funding exposes the deal. They have been sitting on both halves for months",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "insurgency#6.secret",
-      "text": "Has been moving fighters and sealed messages for the insurgency through the underways, the tunnels dug beneath the settlement, from cellar to cellar",
+      "text": "Has been moving insurgent fighters and sealed messages through the underways (the dug tunnels beneath the settlement), one cellar-mouth at a time",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1242,7 +1242,7 @@
     },
     {
       "id": "mass_migration#0.secret",
-      "text": "Has been selling residency papers and gate-passes to newcomers who cannot legally settle, and charges the desperate more",
+      "text": "Has been selling residency papers and gate-passes to newcomers who cannot legally settle, at a price that rises with their desperation",
       "needs": [
         "gate",
         "migration: influx"
@@ -1253,7 +1253,7 @@
     },
     {
       "id": "mass_migration#0.stakes",
-      "text": "Set against the arrivals, the register is plainly false. An audit has been asked for",
+      "text": "The register is falsified in a pattern anyone auditing arrivals would find. An audit has been requested",
       "needs": [
         "migration: influx"
       ],
@@ -1273,7 +1273,7 @@
     },
     {
       "id": "mass_migration#1.stakes",
-      "text": "People in the camp are dying for want of it, and so far the lie is believed",
+      "text": "People in the camp are dying of the shortfall. The blame is holding, for now",
       "needs": [
         "migration: influx"
       ],
@@ -1364,7 +1364,7 @@
     },
     {
       "id": "wartime#0.stakes",
-      "text": "At the next requisition the stores will be counted by hand. The ledgers are wrong by a wagon-train",
+      "text": "The next requisition will physically count what the ledgers claim. The ledgers are wrong by a wagon-train",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1372,7 +1372,7 @@
     },
     {
       "id": "wartime#1.secret",
-      "text": "Falsified the conscription rolls to keep the men of their household at home, and sent poor and friendless men instead",
+      "text": "Falsified the conscription rolls to keep their own household's men home, filling the quota with the names of the poor and the friendless",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1388,7 +1388,7 @@
     },
     {
       "id": "wartime#2.secret",
-      "text": "Took a private share of the war contracts that made the settlement rich, through a merchant house that exists only on paper",
+      "text": "Took a private share of the war contracts that made the settlement rich, routed through a merchant house that does not exist on paper",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1396,7 +1396,7 @@
     },
     {
       "id": "wartime#2.stakes",
-      "text": "The house's accounts are kept somewhere, and a rival contractor is looking for them",
+      "text": "The house's accounts exist somewhere. A rival contractor has been looking for exactly this",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "wartime#3.secret",
-      "text": "Knows the war is going worse than people here have been told, and has been moving their family and their wealth out ahead of the news",
+      "text": "Knows the war is going worse than the settlement has been told, and has been quietly moving their family and their wealth ahead of the news",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1412,7 +1412,7 @@
     },
     {
       "id": "wartime#3.stakes",
-      "text": "{npc} helped load the last cart without asking why, and has now begun to ask",
+      "text": "{npc} helped load the last cart. They asked no questions then. They are asking them now",
       "needs": [
         "other npc"
       ],
@@ -1430,7 +1430,7 @@
     },
     {
       "id": "wartime#4.stakes",
-      "text": "The rival's heir has come home from the war with the original documents",
+      "text": "The rival's heir survived the war the seizure was meant to fund, and has come home with the original documents",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1438,7 +1438,7 @@
     },
     {
       "id": "wartime#5.secret",
-      "text": "Has been feeding the enemy's quartermasters and their own the same false figures, and skimming from both requisitions",
+      "text": "Has been feeding the enemy's quartermasters the same false supply figures they feed their own, playing both requisitions for the skim",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1446,7 +1446,7 @@
     },
     {
       "id": "wartime#5.stakes",
-      "text": "After the war both sides will compare books, and the difference will lead to this person",
+      "text": "When the war ends, both sides will reconcile their books. The discrepancy points one direction",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1454,7 +1454,7 @@
     },
     {
       "id": "religious_conversion#0.secret",
-      "text": "Converted to the new faith in public, still keeps the old one in private, and informs on others like them to look sincere",
+      "text": "Converted publicly to the ascendant faith while still practising the old one in private, and has been informing on other secret adherents to prove their sincerity",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1462,7 +1462,7 @@
     },
     {
       "id": "religious_conversion#0.stakes",
-      "text": "They named people who trusted them, and some are already ruined. One more is still to be named",
+      "text": "The people they named trusted them. Some are already ruined. One has not yet been named",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1470,7 +1470,7 @@
     },
     {
       "id": "religious_conversion#1.secret",
-      "text": "Was meant to hand over the deeds and endowments of the old religious institution, and has kept them in the confusion",
+      "text": "Holds the deeds and endowments of the old religious institution, which they were meant to transfer, and has been quietly keeping them in the confusion",
       "needs": [
         "institution: temple"
       ],
@@ -1480,7 +1480,7 @@
     },
     {
       "id": "religious_conversion#1.stakes",
-      "text": "Both faiths claim the property, and nobody else knows the deeds never changed hands",
+      "text": "Both faiths claim the properties. Only this person knows the documents never actually moved",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1488,7 +1488,7 @@
     },
     {
       "id": "religious_conversion#2.secret",
-      "text": "Staged the 'miracle' that turned the settlement towards the new faith, and has hidden the evidence",
+      "text": "Engineered the 'miracle' that tipped the settlement towards the new faith, and knows exactly how it was done",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1504,7 +1504,7 @@
     },
     {
       "id": "religious_conversion#3.secret",
-      "text": "Was a senior figure in the old faith, and surrendered its accounts, its sanctuary lists and its private sins to the new one for a place in it",
+      "text": "Was a senior figure in the old faith and surrendered its secrets (its finances, its sanctuary lists, its private sins) to the new one to secure a place",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "religious_conversion#4.secret",
-      "text": "Has been forging records to strike out the old faith's marriages, oaths and births, with their inheritances and alliances",
+      "text": "Has been forging records to erase the old faith's marriages, oaths, and legitimacies, retroactively unmaking inheritances and alliances",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1530,7 +1530,7 @@
     },
     {
       "id": "religious_conversion#4.stakes",
-      "text": "One of the families struck out has the means to check the originals",
+      "text": "One of the unmade legitimacies belongs to a family with the means to check the originals",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1538,7 +1538,7 @@
     },
     {
       "id": "religious_conversion#5.secret",
-      "text": "Knows the conversion was arranged over a debt and a marriage, with a foreign hand in it, and holds the letters that prove it",
+      "text": "Knows the conversion was arranged for reasons that had nothing to do with faith (a debt, a marriage, a foreign hand) and holds the correspondence that proves it",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "slave_revolt#0.stakes",
-      "text": "They have told no one. If it comes out, they will hang as a traitor",
+      "text": "If the negotiation is discovered they hang as a traitor; if it fails the settlement burns. They have told no one",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1570,7 +1570,7 @@
     },
     {
       "id": "slave_revolt#1.secret",
-      "text": "Owned a share in the slaves worked here, and has been destroying the records of whom they owned",
+      "text": "Owned a share in the slaves worked here and has been destroying the records of exactly whom they owned before those records can be turned against them",
       "needs": [
         "market"
       ],
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "slave_revolt#2.secret",
-      "text": "Freed and armed a group of the enslaved before the revolt began, and will not say why",
+      "text": "Freed and armed a group of the enslaved themselves, quietly, before the revolt began, for reasons they have not disclosed and cannot now defend",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1598,7 +1598,7 @@
     },
     {
       "id": "slave_revolt#2.stakes",
-      "text": "Some of that group now lead the revolt, and could say who armed them",
+      "text": "Those they armed are among the revolt's leaders. If it is known who gave them steel, the answer implicates this person entirely",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1606,7 +1606,7 @@
     },
     {
       "id": "slave_revolt#3.secret",
-      "text": "Knows the revolt began with an atrocity the authorities ordered and then denied",
+      "text": "Knows the revolt began because of a specific atrocity the authorities ordered and then denied",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1614,7 +1614,7 @@
     },
     {
       "id": "slave_revolt#3.stakes",
-      "text": "This person filed the written order, and has been trying for six days to make it disappear",
+      "text": "The order exists in writing. This person filed it. They have been trying to make it disappear for six days",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1622,7 +1622,7 @@
     },
     {
       "id": "slave_revolt#4.secret",
-      "text": "Has arranged to flee with their wealth as soon as the revolt breaks through, and to abandon the defence they organize in public",
+      "text": "Has already arranged to flee with their wealth the moment the revolt breaks through, abandoning the defence they are publicly organizing",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1630,7 +1630,7 @@
     },
     {
       "id": "slave_revolt#4.stakes",
-      "text": "Those holding out do so partly because they trust this person to lead them",
+      "text": "Those holding out are doing so partly on faith in this person's leadership. That faith is misplaced",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1638,7 +1638,7 @@
     },
     {
       "id": "slave_revolt#5.secret",
-      "text": "Is protecting one of the enslaved for private reasons, and holds back news that would help to contain the revolt",
+      "text": "Is protecting one specific enslaved person for private reasons, at the cost of intelligence that would help contain the revolt",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1654,7 +1654,7 @@
     },
     {
       "id": "slave_revolt#6.secret",
-      "text": "Was taking the enslaved out through the underways for weeks before the revolt broke, by smugglers' tunnels that are on no record",
+      "text": "Has been running the enslaved out through the underways for weeks before the revolt broke, using smugglers' tunnels no census ever recorded",
       "needs": [],
       "excludes": [],
       "crisis": [],

@@ -29,8 +29,8 @@ const EXPECTED = `Last updated ${britishDay(POLICY_EFFECTIVE)}. Version ${POLICY
 describe('the note under the head of each legal page', () => {
   test('the expected sentence is the approved one for the stored values of today', () => {
     // anchored: the stored values this pin was written against; a new date or version moves both lines together.
-    if (POLICY_EFFECTIVE === '2026-12-25' && POLICY_VERSION === 3) {
-      expect(EXPECTED).toBe('Last updated 25 December 2026. Version 3, a draft not yet reviewed by a lawyer.');
+    if (POLICY_EFFECTIVE === '2026-08-02' && POLICY_VERSION === 2) {
+      expect(EXPECTED).toBe('Last updated 2 August 2026. Version 2, a draft not yet reviewed by a lawyer.');
     }
     expect(EXPECTED.startsWith('Last updated ')).toBe(true);
   });

@@ -1,7 +1,7 @@
 {
   "id": "settlementforge-world-importer",
-  "title": "SettlementForge: World Importer",
-  "description": "Import a SettlementForge world export (settlementforge-world JSON) into Foundry as journal entries: a realm index and a dossier for each settlement. Read-only. What is shown depends on the export, DM or player.",
+  "title": "SettlementForge — World Importer",
+  "description": "Import a SettlementForge world export (settlementforge-world JSON) into Foundry as journal entries: a realm index plus a dossier per settlement. Read-only; the DM/player export variant governs what is shown.",
   "version": "1.0.0",
   "authors": [{ "name": "SettlementForge" }],
   "compatibility": { "minimum": "11", "verified": "13" },

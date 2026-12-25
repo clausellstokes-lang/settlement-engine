@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 /**
  * e2e/event-composer-on-paper.spec.js: THE EVENT COMPOSER LEFT THE SAVED TOWN. RE-AIMED (918bfb8d1b, EDITOR OUT 1: the old paid
@@ -26,7 +25,7 @@ test('1440: no event composer and no edit panel is drawn; the page that changes 
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 15_000 });

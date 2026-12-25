@@ -43,7 +43,7 @@ import { useIconsOn } from './IconsContext.js';
 // THE NEW LOOK (LOOK PANELS 6, unit 2): outside the map the empty state is a note on the paper: no ground, no edge, no
 // inset at the sides; the heading in the deepest ink and the body in the body's ink, read from the root
 // (`organicVars.css`, which the first paint loads). Inside the map's gate (the map's own news panel mounts it) the old
-// plate stands, byte for byte. Both lines are 14 px outside the map, the floor of a page. The weights, the role, the name, the words and the action unchanged. Pinned in
+// plate stands, byte for byte. Sizes, weights, the role, the name, the words and the action unchanged. Pinned in
 // tests/components/lookPanelsEmptyState.test.jsx.
 export default function EmptyState({ heading, body, action, align = 'start' }) {
   const items = align === 'center' ? 'center' : 'flex-start';
@@ -62,12 +62,12 @@ export default function EmptyState({ heading, body, action, align = 'start' }) {
       }}
     >
       {heading && (
-        <div style={{ color: mapForm ? INK : 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: mapForm ? FS.md : FS['14'], fontWeight: 800, lineHeight: 1.4 }}>
+        <div style={{ color: mapForm ? INK : 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: FS.md, fontWeight: 800, lineHeight: 1.4 }}>
           {heading}
         </div>
       )}
       {body && (
-        <div style={{ color: mapForm ? BODY : 'var(--oc-ink-body)', fontFamily: sans, fontSize: mapForm ? FS.sm : FS['14'], lineHeight: 1.5, maxWidth: 460 }}>
+        <div style={{ color: mapForm ? BODY : 'var(--oc-ink-body)', fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, maxWidth: 460 }}>
           {body}
         </div>
       )}

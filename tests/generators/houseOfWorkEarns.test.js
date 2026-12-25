@@ -32,10 +32,10 @@ describe('#93: a small place\'s house of work earns', () => {
     // re-keyed by identity (PORTS 1, 2026-12-22): the reader's thorp, port-1, now holds fishing grounds and earns by a fish line of its own
     ['rr2s-thorp-calm-port-11', 'What the fishers land is sold here.'], // a Fishing community, rents its only other line
     ['rv2-famine-thorp-13', 'What the fishers land is sold here.'],
-    ['rv2-wartime-thorp-5', 'The woodcutters sell their wood here.'],
-    ['rv2-calm-hamlet-25', 'Hunters bring in game and hides and sell them here.'],
+    ['rv2-wartime-thorp-5', 'The wood the woodcutters cut is sold here.'],
+    ['rv2-calm-hamlet-25', 'The game and hides the hunters bring in are sold here.'],
     ['rv2-calm-village-3', 'What the miners dig is sold here.'],
-    ['rv3-recently_betrayed-village-1', "The quarrymen's stone is sold here."],
+    ['rv3-recently_betrayed-village-1', 'The stone the quarrymen cut is sold here.'],
   ];
   test('each town prints its trade\'s line beside its rents, and no house\'s stored name', () => {
     const failures = collectSeedFailures(ROWS, ([seed, text]) => {

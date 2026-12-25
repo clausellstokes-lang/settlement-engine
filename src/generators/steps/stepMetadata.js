@@ -42,10 +42,9 @@ export const STEP_METADATA = Object.freeze({
     summary: (ctx) => ctx.tier ? `Target size: ${ctx.tier}` : null,
   },
   buildGenerationContext: {
-    // Of the settlement alone, never of the world at large (the owner's order of 2026-12-25).
     summary: (ctx) => ctx.generationContext?.worldLaw?.magicFunctions()
-      ? 'Magic works here'
-      : 'There is no magic here',
+      ? 'Magic functions in this world'
+      : 'Magic does not function in this world',
   },
   resolveResources: {
     summary: (ctx) => {

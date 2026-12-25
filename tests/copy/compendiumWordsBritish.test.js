@@ -14,12 +14,11 @@ describe('SPELLING 4 (G): the Compendium prints British', () => {
       const l = ladders.find((x) => x.id === 'defense-readiness');
       expect(l.concept).toBe('Defence');
     });
-    // RE-AIMED (the wording pass of 2026-12-25): the two sentences in their plain words.
-    it(`${name}: magic's legality reads "practising" and "honour"`, () => {
+    it(`${name}: magic's legality reads "practising" and "honoured"`, () => {
       const r = readings(ladders, 'magic-legality');
-      expect(r).toContain('Practising magic is a crime.');
-      expect(r).toContain('People honour magic openly.');
-      expect(r.join(' ')).not.toMatch(/practicing|honor(?!ary)/i); // anchored: the same readings are found to hold both British sentences above
+      expect(r).toContain('Magic is outlawed; practising it is a crime.');
+      expect(r).toContain('Magic is embraced and openly honoured.');
+      expect(r.join(' ')).not.toMatch(/practicing|honored/); // anchored: the same readings are found to hold both British sentences above
     });
   }
   it('the neighbours entries are grouped under "Neighbours", their tab unchanged, each at an address of its own', () => {

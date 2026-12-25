@@ -1,7 +1,5 @@
 # SETTLEMENTFORGE — Comprehensive UI/UX Overhaul Plan
 
-History, kept for its reasons. The rules in force stand in [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md).
-
 > **Status:** Synthesis / design spec. Supersedes the per-surface design notes by merging them into one cohesive information architecture. Where the per-surface designs conflicted, the conflicts are resolved here in favor of the durable, reorganized architecture (see §3 and §7).
 >
 > **Author's correction to the source audits:** the audits repeatedly cite `src/components/settlement/CausalViewTabs.jsx` as a "fully built but mounted-nowhere" orphan to wire in. **That file does not exist** (`ls` confirms). It is therefore a **primitive to BUILD**, not a wiring fix. The genuinely-unused-but-present helpers are `deriveBlockadeRelief` and `deriveMagicPosture` in `src/domain/display/dossierViewModel.js` (both exported, both consumed by zero components — verified). Plan accordingly.

@@ -28,7 +28,7 @@ describe('the stress secrets declare', () => {
     const declaring = entries.filter((e) => declares(declarationOf(e)));
     expect(declaring).toHaveLength(39);
     expect(declaring.find((e) => /besieging camp in the first days of the siege/.test(e.secret))?.needs).toEqual(['crisis: under_siege']);
-    expect(declaring.find((e) => /lets through the shipments of a merchant they do business with/.test(e.secret))?.needs).toEqual(['market']);
+    expect(declaring.find((e) => /shipments from a specific merchant/.test(e.secret))?.needs).toEqual(['market']);
     expect(declaring.some((e) => /war contracts that made the settlement rich/.test(e.secret))).toBe(true);
     expect(declaring.find((e) => /^Is having \{food\} brought in past the besiegers by night/.test(e.secret))?.needs).toEqual(['crisis: under_siege']);
     expect(declaring.find((e) => /through a covert route/.test(e.secret))?.excludes).toEqual(['crisis: under_siege']);

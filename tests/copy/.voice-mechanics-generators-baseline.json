@@ -7,6 +7,10 @@
   "em": 3,
   "bang": 0
  },
+ "src/generators/narrative/settlementOriginProse.js": {
+  "em": 5,
+  "bang": 0
+ },
  "src/generators/pipeline.js": {
   "em": 2,
   "bang": 0

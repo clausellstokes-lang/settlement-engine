@@ -95,7 +95,7 @@ describe('the goods kinds', () => {
     expect(settings(change(added, { kind: 'remove-export', label: 'Furs and pelts' }).town.settlement)).toEqual(settings(s));
     const first = s.economicState.primaryImports[0];
     const removed = change(s, { kind: 'remove-import', label: first }).town.settlement;
-    expect(removed._config.customTradeGoods).toEqual({ removed: [first], removedImports: [first] });
+    expect(removed._config.customTradeGoods).toEqual({ removed: [first] });
     expect(settings(change(removed, { kind: 'add-import', label: first }).town.settlement)).toEqual(settings(s));
   });
 

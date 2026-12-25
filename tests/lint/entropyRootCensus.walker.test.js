@@ -756,7 +756,7 @@ describe('EP-0 · the three executed mutants', () => {
 describe('EP-0 · the closure record, re-run rather than transcribed', () => {
   // Each figure states the command that reproduces it. The volume published 68/37/TEN/31/"8";
   // the corrected, executable set is below and every one is asserted here.
-  test('`rngSeed` LINES in src = 74 across 31 files', () => {
+  test('`rngSeed` LINES in src = 75 across 32 files', () => {
     // grep -rn "rngSeed" src --include="*.js" --include="*.jsx" | wc -l
     // ⚠ LINES, not occurrences. The per-OCCURRENCE count (grep -o) is higher, and quoting
     // one number under the other's label is how this figure was reported as "grown by 12"
@@ -802,8 +802,7 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // RE-MEASURED 2026-12-22: 74/32 -> 75/32, ONE line and no file: src/generators/power/economyReconciliation.js, `withSchismPicked`
     // (the grid's law), which reads the POWER INTENT's own `rngSeed` (the power step's stream, fixed at the birth) with '::schism' for
     // which of the three splits a conversion brings. No world root is read, so the read-site census above is unmoved.
-    // 75/32 -> 74/31 on 2026-12-25: exportSeedStrip.js went with the account's file.
-    expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 31 });
+    expect({ lines, files: hits.length }).toEqual({ lines: 75, files: 32 });
   });
 
   test('`createPRNG(` sites: 49 in src/domain, 67 whole-src; `generateSeed()` 11 hits / 8 call sites', () => {

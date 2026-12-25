@@ -282,7 +282,7 @@
     },
     {
       "id": "defenderInstitution",
-      "text": "the town's defence, with no one named to lead it",
+      "text": "the town's defence, with no one on the roster leading it",
       "needs": [
         "tier: ≥ town"
       ],

@@ -23,10 +23,6 @@ import {customDeps} from '../lib/dependencyEngine.js';
 // unregistered — its slug fallback matches — this keeps the enumerated path live.)
 import '../lib/prebuiltResourceChains.js';
 import { compareCodepoint } from '../domain/deterministicSort.js';
-import { PASSING_TRADE } from '../data/passingTrade.js';
-import { passingHousesOf } from '../domain/facts/passingHere.js';
-import { getActiveRng } from '../kernel/rngContext.js';
-import { createPRNG } from '../kernel/prng.js';
 // The food-surplus gate is read from its home, not through economy/foodBalance.js's re-export: that
 // re-export made this module (pinned to the lazy `resource-chains` chunk) evaluate foodBalance.js first,
 // and since the pool census (measured: present at f5dc50c6b, absent at 1bff51c6d) Rollup keeps that order
@@ -134,30 +130,7 @@ const _INCOME_TO_CHAINS = {
   'Guild Fees':           ['manufacturing.weapons_armor', 'manufacturing.textiles', 'manufacturing.leather'],
 };
 
-/**
- * THE DRAW OF A PASSING TRADE (the owner's word 194: goods that pass through "are randomly rolled and only happen if there
- * are the appropriate market institutions"). The chance by how many institutions that trade or carry the ware stand here
- * (`domain/facts/passingHere.js :: passingHousesOf`): none never, one a half, two three quarters, three or more nine in ten.
- */
-export const PASSING_CHANCE = Object.freeze([0, 0.5, 0.75, 0.9]);
-/**
- * Whether this ware's trade passes through this settlement. The roll is keyed on the settlement's own seed and the chain's id
- * alone, a stream of its own, so no other draw of the forge moves and the same settlement always answers the same; one more
- * right institution can only open a trade, never close one. Without a seed nothing is drawn: an open trade passes.
- * @param {string | null | undefined} seed @param {string} chainId @param {number} houses the right institutions that stand
- */
-export function passingTradeDrawn(seed, chainId, houses) {
-  const chance = PASSING_CHANCE[Math.min(houses, PASSING_CHANCE.length - 1)];
-  return chance > 0 && (!seed || createPRNG(seed).fork(`passingTrade.${chainId}`).random() < chance);
-}
-/** The settlement's own seed while it is forged: a step of the pipeline runs on a fork of it, named after the step. */
-function seedOfThisForge() {
-  const seed = String(getActiveRng()?.seed ?? ''), step = seed.lastIndexOf('::');
-  return step > 0 ? seed.slice(0, step) : seed;
-}
-
-/** @param {string | null} [seed] the settlement's own seed, for the draw of what passes through; the forge's own where it is not handed in */
-export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50, grainWithheld = [], seed = seedOfThisForge()) { // STAPLE BUILD 9, K3 (N-41 point 3 (b)): `grainWithheld`, the rows the staple withheld in a place that lives on a grain it works at home
+export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50, grainWithheld = []) { // STAPLE BUILD 9, K3 (N-41 point 3 (b)): `grainWithheld`, the rows the staple withheld in a place that lives on a grain it works at home
   const insts = institutions.filter(Boolean);
   /** @type {Readonly<Record<string, unknown>> | null} */
   let facts = null;
@@ -226,8 +199,6 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
   });
 
   const activeChains = [];
-  /** The chains of a ware that does not pass and has no ground here: they lack no workshop's feed, so they ask for no import. @type {Set<object>} */
-  const atRest = new Set();
 
   Object.entries(SUPPLY_CHAIN_NEEDS).forEach(([needKey, need]) => {
     need.chains.forEach(chain => {
@@ -281,21 +252,12 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
       // magic settings" — where the dial reads no magic, a druidic faith row processes no
       // food or defence chain. Its herbal remedies stay: healing can be mundane.
       const druidsIdle = magicPriority <= 0 && (needKey === 'food_security' || needKey === 'defense_security');
-      // E7: a ware the settlement neither has the ground for nor a stand-in is one that passes through, or nothing. The
-      // institutions that TRADE or CARRY it open that trade, and the draw says whether it runs; its makers open none.
-      const wareOfNoGround = Boolean(PASSING_TRADE[chain.id]) && !substituteActive && (resourceAvailable || primaryCondition === 'absent');
-      const passingHouses = wareOfNoGround ? passingHousesOf(chain.id, insts, tradeRoute) : [];
-      const passes = wareOfNoGround && passingTradeDrawn(seed, chain.id, passingHouses.length);
-      const workingInsts = processingPatterns.filter(pattern =>
+      const matchedInsts = processingPatterns.filter(pattern =>
         insts.some(institution => (
           institutionMatchesProcessor(institution, pattern)
           && !(druidsIdle && druidicFaithRole(nativeSemanticName(institution), false))
         ))
       );
-      // where the ware does not pass, only its makers keep the chain (they may work goods that are brought in)
-      const matchedInsts = !wareOfNoGround || (passes && workingInsts.length > 0) ? workingInsts
-        : passes ? PASSING_TRADE[chain.id].trades.filter(pattern => passingHouses.some(house => institutionMatchesProcessor(house, pattern)))
-          : workingInsts.filter(pattern => PASSING_TRADE[chain.id].makes.some(name => institutionMatchesProcessor({ name }, pattern)));
       if (matchedInsts.length === 0 && !(chain.id === 'grain' && processingPatterns.some((pattern) => (grainWithheld || []).some((row) => institutionMatchesProcessor(row, pattern))))) return; // STAPLE BUILD 9, K3: THE GRAIN'S CHAIN STANDS, WORKED AT HOME, where every house it names is withheld (houses none)
 
       // Entrepôt boost: crossroads/port settlements can run entrepôt chains
@@ -388,14 +350,13 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
         outputs: outputs.slice(0, 4),
         services: chain.services,
         exportable: effectiveExportable,
-        entrepot: wareOfNoGround ? passes : chain.entrepot,
+        entrepot: chain.entrepot,
         entrepotNote: chain.entrepotNote || null,
         externalMillNote,
         activatedByResource: chainActivatedByResource.has(chainId),
         substituteActive,
         resourceDepleted: primaryCondition === 'depleted',
       });
-      if (wareOfNoGround && !passes) atRest.add(activeChains[activeChains.length - 1]);
     });
   });
 
@@ -503,7 +464,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
 
   activeChains.forEach(chain => {
     const upstream = chain.upstreamChains || [];
-    if (upstream.length === 0 || atRest.has(chain)) return;
+    if (upstream.length === 0) return;
 
     const missingUpstream = upstream.filter(uid => !activeChainIds.has(uid));
     const impairedUpstream = upstream.filter(uid => {
@@ -534,7 +495,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
   // (needed because first pass may not process chains in dependency order)
   activeChains.forEach(chain => {
     const upstream = chain.upstreamChains || [];
-    if (upstream.length === 0 || atRest.has(chain)) return;
+    if (upstream.length === 0) return;
     if (chain.status === 'vulnerable' || chain.status === 'impaired') return; // already downgraded
     const impairedUpstream = upstream.filter(uid => {
       const up = activeChains.find(c => c.chainId === uid);
@@ -769,31 +730,6 @@ export function strikeExcludedGood(list, key, val) {
   return name && val.allow === false ? list.filter(e => !e.toLowerCase().includes(name.toLowerCase())) : list;
 }
 
-/** Whether a chain of the record is a ware on its way through: a trade the draw opened, on no ground of the settlement's own. @param {any} c */
-const passesOnly = (c) => c.entrepot === true && Boolean(PASSING_TRADE[c.chainId]) && !c.substituteActive && (!c.resourceKey || c.resourceCondition === 'absent');
-/** Whether none of the chain's own institutions stands on it: the trading institutions of the passing table opened it. @param {any} c */
-const openedByTradersAlone = (c) => !Object.values(SUPPLY_CHAIN_NEEDS).some((need) => need.chains.some((chain) => chain.id === c.chainId && chain.processingInstitutions.some((p) => c.processingInstitutions.includes(p))));
-/**
- * THE WARES THAT PASS THROUGH, on the record's exports: each by its own name with the transit mark, once, after everything the place sells. Written
- * last of all (`generateSettlementPipeline.js`), when the lists are filled and the income is weighed, so a passing ware takes no place from a good made
- * here and moves nothing else; and written on the record, so the maker can take each off. None under a siege; taxed where the exports are; none the
- * maker excluded before the forging or took off since.
- * @param {any} economicState its exports are written @param {any} config the settlement's @param {Record<string, any>} [goodsToggles]
- */
-export function seatPassingWares(economicState, config, goodsToggles) {
-  const chains = (economicState?.activeChains || []).filter(passesOnly);
-  const stress = [...(config?.stressTypes || []), ...(config?.intendedStressTypes || [])];
-  if (chains.length === 0 || !Array.isArray(economicState.primaryExports) || stress.includes('under_siege')) return;
-  const bare = (/** @type {unknown} */ x) => String(x).replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+$/i, '').toLowerCase();
-  const wares = chains.flatMap((/** @type {any} */ c) => PASSING_TRADE[c.chainId].wares), lines = new Set([...wares, ...chains.flatMap((/** @type {any} */ c) => c.outputs)].map(bare));
-  const added = new Set((config?.customTradeGoods?.transit || []).map(bare));
-  const own = economicState.primaryExports.filter((/** @type {unknown} */ x) => !/\(transit\)/i.test(String(x)) || !lines.has(bare(x)) || added.has(bare(x)));
-  const held = new Set([...own, ...(config?.customTradeGoods?.removed ?? [])].map(bare));
-  let passing = wares.filter((ware) => !held.has(bare(ware)) && held.add(bare(ware))).map((ware) => `${ware} (transit)${stress.includes('occupied') ? ' (taxed by occupation)' : ''}`);
-  for (const [key, val] of Object.entries(goodsToggles || {})) passing = strikeExcludedGood(passing, key, val);
-  economicState.primaryExports = [...own, ...passing];
-}
-
 export function deriveExportsFromChains(
   activeChains,
   nearbyResources,
@@ -878,10 +814,8 @@ export function deriveExportsFromChains(
     }));
 
   // 3. Entrepôt transit goods — flagged distinctively (COHERENCE-AGREE-6, F2: a chain the leaf refuses sends none)
-  // One line for each such chain, as it always was, so that nothing after this moves by it; a trade opened by trading institutions alone, none of
-  // the chain's own, writes none here. `seatPassingWares` puts every passing ware in these lines' place, by its own name, at the very end.
   activeChains
-    .filter(c => c.entrepot && !(passesOnly(c) && openedByTradersAlone(c)) && !chainYieldRefused(c, isDepletedResource))
+    .filter(c => c.entrepot && !chainYieldRefused(c, isDepletedResource))
     .forEach(chain => goodsHeldByFoodRecord(chain.outputs, foodRecord).slice(0, 1).forEach(o => {
       // C1-E: a transit good passes through untouched; a toll on it is earned, and only where a house takes it.
       if (/^toll /i.test(o) && !goodWorkedHere(o, housedHere)) return;

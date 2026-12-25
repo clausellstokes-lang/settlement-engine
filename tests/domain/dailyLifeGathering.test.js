@@ -108,7 +108,7 @@ describe('the route on born places (ruling 12): eligible by declared atoms, then
   it('a named place: N0 (today\'s, reworded) at index 0 for a nameless record holding a church, a market and an inn', () => {
     // the house said through `institutionSentenceNoun` (the label seam: a parish church reads "house of worship"; the bracket struck)
     const rec = { institutions: [{ id: 'a', name: 'Parish church' }, { id: 'b', name: 'Weekly market' }, { id: 'c', name: 'Inn (multiple)' }] };
-    expect(text(rec)).toBe('By midday there are people talking on the steps of the house of worship, at the weekly market and at the inn.');
+    expect(text(rec)).toBe('By midday people are gathered on the steps of the house of worship, at the weekly market and at the inn: talking, trading, and watching.');
   });
   it('a place with no true line prints the EMPTY string (ruling 3), and a thorp without fields is never told of them', () => {
     expect(text({ name: 'Nowhere', institutions: [] })).toBe('');

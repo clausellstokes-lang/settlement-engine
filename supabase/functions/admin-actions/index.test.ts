@@ -22,7 +22,6 @@
 import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import type { MailAdapter, MailMessage } from '../_shared/mailAdapter.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
-import { pictureStorage } from '../_shared/pictureStorageStub.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
@@ -1814,24 +1813,4 @@ scopedEnv.test('list_users keeps the email / display-name substring search for a
   );
   assertEquals(res.status, 200);
   assertEquals(stub.filters, [{ op: 'or', args: ['email.ilike.%alice%,display_name.ilike.%alice%'] }]);
-});
-
-// 268: a ticket's pictures. The database is asked as the staff member whether they may be seen; the links are the service's.
-scopedEnv.test("a ticket's thread carries its pictures, asked under the staff member's own sign-in", async () => {
-  const stub = makeAdminClient('support');
-  const files = pictureStorage(['u1/a.jpg']);
-  const own: string[] = [];
-  // deno-lint-ignore no-explicit-any
-  const userClient = (authHeader: string): any => ({
-    ...makeUserClient({ id: 'staff1', email: 'staff@x.com' })(authHeader),
-    rpc: (fn: string) => {
-      own.push(fn);
-      return Promise.resolve({ data: fn === 'list_ticket_thread' ? [{ id: 't1', body: 'words' }] : [{ message_id: 't1', name: 'u1/a.jpg' }], error: null });
-    },
-  });
-  // deno-lint-ignore no-explicit-any
-  const adminClient = (): any => ({ ...(stub.adminClient() as any), storage: files.storage });
-  const res = await handleAdminActions(req({ action: 'list_ticket_thread', ticketId: 't1' }, { Authorization: 'Bearer jwt' }), { userClient, adminClient });
-  assertEquals((await res.json()).events, [{ id: 't1', body: 'words', pictures: ['https://files/u1/a.jpg?token=t'] }]);
-  assertEquals(own, ['list_ticket_thread', 'list_support_pictures']);
 });

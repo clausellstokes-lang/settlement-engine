@@ -71,7 +71,7 @@ function ChainRow({ chain, word, mark, yieldsAs, instNames, town }) {
   // The houses by the seam's house label, each once, handed the card and its town as the page's card is (PDF-2 item 1).
   const houses = chainHousesOf(chain.processingInstitutions, instNames, town ? { chain, town } : null)
     .map((inst) => `${nameMarkPrinted(institutionDisplayName(inst.name))}${inst.present ? '' : ' (missing)'}`);
-  const outputs = (town ? chainOutputsOnCard(chain, town, { audience: 'owner' }) : (chain.outputs || [])).slice(0, 3).map((o) => printedName(goodNamePrinted(o))); // no town, no page: the bare chain's own
+  const outputs = (town ? chainOutputsOnCard(chain, town) : (chain.outputs || [])).slice(0, 3).map((o) => printedName(goodNamePrinted(o))); // no town, no page: the bare chain's own
   return (
     <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} state={word}>
       {mark ? <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic' }}>{safe(mark)}</Text> : null}

@@ -5,15 +5,18 @@
 // also `scrubImportedConfig`'s JSDoc and must abut its function.)
 import { LIVING_CONTENT_LAW_CONFIG_KEY } from '../domain/content/livingContentLawVersion.js';
 import { withoutOwnerMark } from '../domain/townRename.js'; // point 124c (C): the owner's rename mark
+// point 129 (129-S9): the save layer's own phantom predicate (a zero-import module, already on
+// every import's path; its spelling is joined to the editor leaf's by tests/store/phantomQuota.test.js).
+import { isPhantomSave } from './saveAccess.js';
 import { fillBareEditRecords } from '../domain/servedEditRecords.js';
 
 /**
  * importScrub.js — the SINGLE writer for the imported-settlement dormancy strip.
  *
- * An imported settlement (a gallery clone) must arrive
+ * An imported settlement (a gallery clone or an account-file import) must arrive
  * DORMANT: it carries NO foreign pantheon, NO foreign coin, and cannot regenerate its
- * unsanitized original. BOTH import paths, galleryImportSettlement.js and
- * galleryImportMap.js, route their scrub through here, so a NEW
+ * unsanitized original. ALL THREE import paths — galleryImportSettlement.js,
+ * galleryImportMap.js and accountImport.js — route their scrub through here, so a NEW
  * deity/faith embed key can never re-open the resurrection gap in one path only
  * (store-4: cultDeitySnapshots was missed by both hand-maintained strips).
  *
@@ -24,8 +27,15 @@ import { fillBareEditRecords } from '../domain/servedEditRecords.js';
  *     config destructure — see that function's own note);
  *   • `scrubGalleryImportLivingContent` — over the SETTLEMENT, on the GALLERY paths
  *     ONLY (the two custom-content exactness records + the living-content law
- *     marker).
+ *     marker). Its own note says why it is gallery-scoped and why the account path
+ *     must NOT share it.
  *   • `scrubImportedEditState` — over the SETTLEMENT (the editor's two private keys).
+ *   • `scrubImportedPhantomSeed` — over the SETTLEMENT, on the ACCOUNT import (point 129,
+ *     ruling 129-S9): a phantom record's own seed, which the Forge would generate from.
+ *   • `scrubImportedSeeds` — over the SETTLEMENT, on the
+ *     ACCOUNT import (point 129, ruling 129-S10): the root `_seed`, the phantom's seed, and the
+ *     seed keys of `config` and `_config` (`scrubImportedConfigSeedKeys`), so no seed a file
+ *     names is one revert away from the live record.
  *
  * The keys dropped, and why each is a dormancy hazard:
  *   • primaryDeitySnapshot / cultDeitySnapshots — the religion subsystem gate flips
@@ -107,7 +117,9 @@ export function scrubImportedTreasury(settlement) {
  * living-content definitions were in scope for that run) and
  * `customContentProvenance` (which of them materialized) — and both are keyed on
  * `customDefinition*` identifiers that belong to the SOURCE account's ledger.
- * THIS boundary has no identity map and never can: a gallery dossier carries no archive, no receipt
+ * The account-file importer resolves those identifiers through an archive-backed
+ * identity map, or drops the whole record and says so. THIS boundary has no
+ * identity map and never can: a gallery dossier carries no archive, no receipt
  * and no pack, so there is nothing to resolve against. A DROP is therefore the
  * honest act — the alternative is a destination world asserting an exact scope
  * in a namespace where those ids mean nothing.
@@ -120,8 +132,14 @@ export function scrubImportedTreasury(settlement) {
  * downstream re-mints a roster. Dropping the marker makes the imported clone say
  * what it is: a v1 world with no exactness record.
  *
- * It stands apart from `scrubImportedConfig`, for both records sit on the SETTLEMENT and
- * that destructure reads its config.
+ * ⛔ WHY THIS IS GALLERY-SCOPED AND MUST NOT MOVE INTO `scrubImportedConfig`.
+ * That destructure is shared by all three import paths, and the ACCOUNT path is
+ * the user's OWN estate moving between their OWN accounts. There the roster is
+ * REMAPPED (accountImportBody.js, through the archive receipt) rather than
+ * dropped, and the marker is a saved world's immutable birth law — erasing it
+ * would silently reclassify a v2 world as v1, and would leave the remapped
+ * roster attached to a world that denies the law that minted it. Two different
+ * boundaries, two different honest acts; the single-writer module holds both.
  *
  * Pure, and REFERENCE-IDENTICAL when there is nothing to strip: a settlement
  * with none of the three keys comes back as the very object that went in.
@@ -130,7 +148,8 @@ export function scrubImportedTreasury(settlement) {
  * now carries the law marker on its config, so the reference-identical branch is
  * taken for a NARROWER set than it was: worlds born before the flip, and imported
  * worlds carrying none of the three. The strip itself is unchanged, and it never
- * rested on the dial.
+ * rested on the dial — a record reaches this boundary from an import FILE, which
+ * is exactly where one comes from with no dial moving at all.
  *
  * @param {Record<string, any>|null|undefined} settlement
  * @returns {Record<string, any>|null|undefined}
@@ -229,11 +248,89 @@ function dropEditorState(settlement) {
 }
 
 /**
+ * AN IMPORTED PHANTOM ARRIVES WITHOUT ITS SEED (point 129, ruling 129-S9).
+ *
+ * A phantom record (an off-stage counterparty, `domain/edit/phantoms.js`) carries its own
+ * `seed`, and the Forge promotes the phantom into the settlement that seed names
+ * (`store/settlementGenerateAction.js`). A town row's seeds are dropped on import (`_seed`
+ * above, the envelope's column, `config._seed`), but this one key was not, so a seed written
+ * into an account file survived the import and the Forge generated from it: a manual way to
+ * put a seed in. The record is KEPT (an honest export holds a DM's off-stage counterparties;
+ * refusing the row would lose them); only its seed goes, and the Forge mints one for a phantom
+ * that carries none. The cost, named: an imported phantom forges a different town than the
+ * same phantom would have before the export.
+ *
+ * Pure, and REFERENCE-IDENTICAL for anything that is not a phantom record holding a seed.
+ *
+ * @param {Record<string, any>|null|undefined} settlement
+ * @returns {Record<string, any>|null|undefined}
+ */
+export function scrubImportedPhantomSeed(settlement) {
+  if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return settlement;
+  if (!isPhantomSave({ settlement }) || !Object.hasOwn(settlement, 'seed')) return settlement;
+  const {
+    // eslint-disable-next-line no-unused-vars -- intentional drop of the phantom's own seed
+    seed,
+    ...rest
+  } = /** @type {Record<string, any>} */ (settlement);
+  return rest;
+}
+
+/**
+ * A CONFIGURATION'S SEED KEYS (point 129, ruling 129-S10): `_seed` (the replay key the pipeline
+ * reads) and `seed` (a key the birth drops). Applied to a record's `config` and to its saved
+ * configuration `_config`, which the Library's "Apply Saved Configuration" loads into the store.
+ * Pure, and REFERENCE-IDENTICAL when the configuration carries neither key.
+ * @param {unknown} config
+ * @returns {unknown}
+ */
+export function scrubImportedConfigSeedKeys(config) {
+  if (!config || typeof config !== 'object' || Array.isArray(config)) return config;
+  if (!Object.hasOwn(config, '_seed') && !Object.hasOwn(config, 'seed')) return config;
+  const {
+    // eslint-disable-next-line no-unused-vars -- intentional drop of the configuration's seed keys
+    _seed, seed,
+    ...rest
+  } = /** @type {Record<string, any>} */ (config);
+  return rest;
+}
+
+/**
+ * EVERY SEED A RECORD CAN CARRY INTO THE LIBRARY, DROPPED (point 129, ruling 129-S10).
+ *
+ * The campaign content preview forges from the live `_seed` and the history reroll keys its prose on
+ * it, so no seed a file wrote may reach the live record. This is the live record's seed scrub, its
+ * two configurations with it: the root `_seed`, a phantom's own seed, and the seed keys of `config` and
+ * `_config`. It drops seeds only; nothing is refused.
+ *
+ * Pure, and REFERENCE-IDENTICAL when the record carries no seed in any of those places.
+ * @param {Record<string, any>|null|undefined} settlement
+ * @returns {Record<string, any>|null|undefined}
+ */
+export function scrubImportedSeeds(settlement) {
+  if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return settlement;
+  const phantomFree = /** @type {Record<string, any>} */ (scrubImportedPhantomSeed(settlement));
+  const { config, _config } = phantomFree;
+  const nextConfig = scrubImportedConfigSeedKeys(config);
+  const nextSaved = scrubImportedConfigSeedKeys(_config);
+  if (!Object.hasOwn(phantomFree, '_seed') && nextConfig === config && nextSaved === _config) return phantomFree;
+  const {
+     
+    _seed,
+    ...rest
+  } = phantomFree;
+  if (Object.hasOwn(rest, 'config')) rest.config = nextConfig;
+  if (Object.hasOwn(rest, '_config')) rest._config = nextSaved;
+  return rest;
+}
+
+/**
  * THE GALLERY IMPORT DROPS THE OWNER's RENAME MARK (point 124c (C); the twelfth chair's ruling of 22:26 UTC on 2026-11-29). A
  * DM-full share (the owner's `gallery_share_dm` opt-in) carries the record's top-level mark (its value is the
  * `name` the share prints, so it tells nothing new), and an imported copy must not arrive "owner-renamed" by its importer: the
  * one reader (`townRename.js :: configWithOwnerName`) would then carry a name the importer never set. GALLERY-ONLY: both
- * gallery roads call it (galleryImportSettlement.js, galleryImportMap.js). Pure, and REFERENCE-IDENTICAL where the record holds no mark (`townRename.js :: withoutOwnerMark`).
+ * gallery roads call it (galleryImportSettlement.js, galleryImportMap.js); the ACCOUNT import, the owner's own data, keeps the
+ * mark. Pure, and REFERENCE-IDENTICAL where the record holds no mark (`townRename.js :: withoutOwnerMark`).
  * @param {Record<string, any>|null|undefined} settlement
  * @returns {Record<string, any>|null|undefined}
  */

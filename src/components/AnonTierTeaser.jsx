@@ -25,7 +25,9 @@
  */
 import { getPublicTiers, getTierDisplayName } from '../config/pricing.js';
 import { t, tierPriceSlot, tx } from '../copy/index.js';
-import { INK, BODY, BORDER, sans, serif_, FS, SP } from './theme.js';
+import { INK, BODY, BORDER, sans, serif_, FS, SP, PROSE_MAX } from './theme.js';
+import useIsMobile from '../hooks/useIsMobile.js';
+import { chromeFontSize } from '../design/proseScale.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a bullet that sells a
 // closed thing wears the two words beside it while its door is closed.
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
@@ -33,21 +35,23 @@ import { lineMarkOf } from './pricing/closedLines.js';
 import AvailableAtLaunchMark from './pricing/AvailableAtLaunchMark.jsx';
 
 export default function AnonTierTeaser() {
+  const mobile = useIsMobile();
   const tiers = getPublicTiers();
 
   // One quiet comparison strip subordinate to the unlock card's headline, not
   // three bordered cards inside the hero's own bordered card. A single top
   // hairline fences the whole teaser off as a group; the tiers below are
-  // borderless clusters separated by spacing. The strip takes the paper's full
-  // width, and its columns fall under one another where they do not fit (auto-fit).
+  // borderless clusters separated by spacing. Width is routed through the shared
+  // prose cap so the columns reflow cleanly (auto-fit) to one legible column on
+  // narrow widths instead of stranding a 2+1 orphan.
   return (
     <div style={{
-      margin: `${SP.lg}px 0 0`,
+      maxWidth: PROSE_MAX, margin: `${SP.lg}px auto 0`,
       paddingTop: SP.lg, borderTop: `1px solid ${BORDER}`,
       textAlign: 'center',
     }}>
       <div style={{
-        fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.10em',
+        fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, letterSpacing: '0.10em',
         textTransform: 'uppercase', color: 'var(--oc-ink-secondary)', marginBottom: SP.lg,
       }}>
         Plans

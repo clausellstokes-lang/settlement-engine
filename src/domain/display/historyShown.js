@@ -16,7 +16,6 @@
  */
 import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
-import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
 import { isEdited } from '../userEdits.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
@@ -52,63 +51,38 @@ function spelled(line) {
 export const EVENT_TOLD_AS_PAST = Object.freeze({
   'The merchants are getting richer and the labourers are not, and the labourers have noticed':
     'The merchants were getting richer and the labourers were not, and the labourers had noticed',
-  'Rich and poor have grown further apart here, and the poor resent it':
-    'Rich and poor grew further apart here, and the poor resented it',
-  'Common labourers are bitter that the merchants prosper while they fall behind':
-    'Common labourers were bitter that the merchants prospered while they fell behind',
+  'A widening gulf between the well-off and the working poor breeds lasting resentment':
+    'A widening gulf between the well-off and the working poor bred lasting resentment',
+  'The merchant class prospers while common labourers fall behind, and the bitterness spreads':
+    'The merchant class prospered while common labourers fell behind, and the bitterness spread',
   'The young want to change how things are done, and the old will not let them':
     'The young wanted to change how things were done, and the old would not let them',
-  'Old and young are quarrelling openly about how things should be done':
-    'Old and young quarrelled openly about how things should be done',
-  'The old want things left as they are, the young want changes, and neither side will listen':
-    'The old wanted things left as they were, the young wanted changes, and neither side would listen',
-  'Powerful people are resisting an inquiry into officials whose corruption has come to light':
-    'Powerful people resisted an inquiry into officials whose corruption had come to light',
-  'There is proof that officials took bribes, and the ones named are blocking any inquiry':
-    'There was proof that officials had taken bribes, and the ones named were blocking any inquiry',
+  'Established custom and new thinking pull the generations into open conflict':
+    'Established custom and new thinking pulled the generations into open conflict',
+  'The old defend tradition while the young press for change, and the two will not meet':
+    'The old defended tradition while the young pressed for change, and the two would not meet',
+  'Evidence of official corruption has surfaced but powerful figures resist investigation':
+    'Evidence of official corruption had surfaced but powerful figures resisted investigation',
+  'Proof of official graft has come to light, and the implicated are blocking any inquiry':
+    'Proof of official graft had come to light, and the implicated were blocking any inquiry',
   'Corruption among officials has been exposed, but those in power are stifling the investigation':
     'Corruption among officials had been exposed, but those in power were stifling the investigation',
-  'One side claims land here under an old charter, the other side lives on it, and both have a case':
-    'One side claimed land here under an old charter, the other side lived on it, and both had a case',
+  'A land claim from an old charter contradicts current occupation, with both sides legally plausible':
+    'A land claim from an old charter contradicted the occupation of the time, with both sides legally plausible',
   'An old charter grants land to one party that another now holds, and neither claim is easily dismissed':
     'An old charter granted land to one party that another then held, and neither claim was easily dismissed',
-  'The people who hold the land now are not the ones a forgotten charter names, and each side has some law to point to':
-    'The people who held the land then were not the ones a forgotten charter named, and each side had some law to point to',
+  'A forgotten charter and the present occupation contradict each other, each side with law on its side':
+    'A forgotten charter and the occupation of the time contradicted each other, each side with law on its side',
   'Newcomers have come faster than they can be housed or given work, and the old families and the new now compete for the same jobs':
     'Newcomers had come faster than they could be housed or given work, and the old families and the new competed for the same jobs',
   'Season after season families have moved away, and the houses, fields and posts they left are hard to fill':
     'Season after season families had moved away, and the houses, fields and posts they left were hard to fill',
-  'The last strong leader died or left, and nobody has yet managed to take their place':
-    'The last strong leader had died or left, and nobody had yet managed to take their place',
-});
-
-/**
- * Those sentences as they stood before the wording pass of 2026-12-25, each with the key above that says it now: a settlement saved before
- * holds the old one. For the lookup alone; what is printed is always the table's. @type {Readonly<Record<string, string>>}
- */
-export const EVENT_SAID_BEFORE = Object.freeze({
-  "A widening gulf between the well-off and the working poor breeds lasting resentment":
-    "Rich and poor have grown further apart here, and the poor resent it",
-  "The merchant class prospers while common labourers fall behind, and the bitterness spreads":
-    "Common labourers are bitter that the merchants prosper while they fall behind",
-  "Established custom and new thinking pull the generations into open conflict":
-    "Old and young are quarrelling openly about how things should be done",
-  "The old defend tradition while the young press for change, and the two will not meet":
-    "The old want things left as they are, the young want changes, and neither side will listen",
-  "Evidence of official corruption has surfaced but powerful figures resist investigation":
-    "Powerful people are resisting an inquiry into officials whose corruption has come to light",
-  "Proof of official graft has come to light, and the implicated are blocking any inquiry":
-    "There is proof that officials took bribes, and the ones named are blocking any inquiry",
-  "A land claim from an old charter contradicts current occupation, with both sides legally plausible":
-    "One side claims land here under an old charter, the other side lives on it, and both have a case",
-  "A forgotten charter and the present occupation contradict each other, each side with law on its side":
-    "The people who hold the land now are not the ones a forgotten charter names, and each side has some law to point to",
-  "The last strong leader died or left, and no one has yet consolidated their position":
-    "The last strong leader died or left, and nobody has yet managed to take their place",
+  'The last strong leader died or left, and no one has yet consolidated their position':
+    'The last strong leader had died or left, and no one had yet consolidated their position',
 });
 
 /** The one kind whose own words for the present say "recently", which an old event makes untrue. */
-export const FRICTION_TODAY = 'Newcomers and long-settled residents dislike each other, though it has not come to blows';
+export const FRICTION_TODAY = 'Newcomers and long-settled residents have settled into a slow, grinding antagonism that has never quite boiled over';
 
 /**
  * A kind's past sentences as matchers, with its words for the present; null for a kind whose own sentence is told in the
@@ -125,7 +99,7 @@ function kindOf(type) {
     HISTORICAL_EVENTS_DATA.find((e) => e.type === type));
   const live = type === 'population_friction' ? FRICTION_TODAY : template?.byMemory?.unanchored?.description;
   const variants = /** @type {Readonly<Record<string, readonly string[]>>} */ (HISTORY_DESC_VARIANTS)[type] || [];
-  const kind = template && live ? { live, past: [template.description, ...variants, ...(type === 'crime_wave' ? [SMALL_PLACE_CRIME_WAVE] : []), ...historyDescsBefore(type)].map((line) => {
+  const kind = template && live ? { live, past: [template.description, ...variants, ...(type === 'crime_wave' ? [SMALL_PLACE_CRIME_WAVE] : [])].map((line) => {
     /** @type {string[]} */
     const slots = [];
     const source = line.split(/(\{\w+\})/).map((part) => {
@@ -180,7 +154,7 @@ function mapped(rows, each) {
 function eventShown(event) {
   const row = turned(event, (line, key) => {
     const said = spelled(line);
-    return key === 'description' ? EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said : said;
+    return key === 'description' ? EVENT_TOLD_AS_PAST[said] || said : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
 }

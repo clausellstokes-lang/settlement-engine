@@ -88,11 +88,11 @@ const ENDGAME_SYSTEMS = [
   { id: 'momentum',           label: 'Momentum',                        flag: 'momentumEnabled', needs: 'news',
     blurb: 'The more openly a settlement commits to a course, by a siege or a blockade, the harder it is to turn back without losing face. It needs the realm’s geography mapped.' },
   { id: 'upswing',            label: 'Recovery and boom',                    flag: 'upswingArcsEnabled',
-    blurb: 'A settlement can rebuild after a siege or a calamity, boom and bust with its trade, and pass through a golden age that ends.' },
+    blurb: 'A settlement can rebuild after a siege or a calamity, boom and bust with its trade, and pass through a golden age that ends. Every gain is paid for.' },
   { id: 'resources',          label: 'Resource discovery',               flag: 'resourceDynamicsEnabled',
     blurb: 'Now and then a settlement finds a new resource that its land can hold, or loses for good one that was worked out long ago.' },
   { id: 'generosity',         label: 'Aid and generosity', flag: 'constructiveFlowsEnabled',
-    blurb: 'When a settlement goes hungry, its allies, trade partners and patrons may send grain, lend it, or take its people in. Each weighs the bond against its own stores, and never gives what it needs to live on. Help, or a refusal, is remembered on both sides.' },
+    blurb: 'When a settlement goes hungry, its allies, trade partners and patrons may send grain, lend it, or take its people in. Each weighs the bond against its own stores, and never gives what it needs to live on. Both sides remember the answer.' },
   { id: 'peace',              label: 'Causes of war and peace',                flag: 'peaceEngineEnabled', needs: 'war',
     blurb: 'Wars begin and end for stated reasons. When a war ends in a suit for peace, the victor sets the terms, such as tribute, a forced alliance or a limit on the loser’s army. Terms can be broken in secret, and a broken treaty can cause the next war.' },
   { id: 'navy',               label: 'Sea lanes',                 flag: 'navalEnabled',
@@ -104,11 +104,11 @@ const ENDGAME_SYSTEMS = [
   { id: 'distancePricedNews', label: 'News and distance',           flag: 'distancePricedNewsEnabled', needs: 'news',
     blurb: 'News from far away arrives late, and later still from a place under siege. It needs the realm’s geography mapped.' },
   { id: 'reframe',            label: 'Gifts and debts remembered',       flag: 'reframeEnabled',
-    blurb: 'As two settlements grow closer or fall out, an old gift, a tribute or a dependence comes to mean something else to them, though the record of it stays the same.' },
+    blurb: 'As two settlements grow closer or fall out, an old gift, a tribute or a dependence comes to mean something else to them. What happened is never rewritten.' },
   { id: 'spatialConsequence', label: 'Where harm falls',            flag: 'spatialConsequenceEnabled',
     blurb: 'Decides which quarters of a settlement bear a calamity, a breach in the walls or creeping corruption. The harm as a whole stays the same. It needs the realm’s geography mapped.' },
   { id: 'provenance',         label: 'Causes on record',           flag: 'provenanceLedgerEnabled',
-    blurb: 'Every lasting event keeps what caused it, so the chronicle can say what led to it.' },
+    blurb: 'Every lasting event keeps what caused it, so the chronicle can say what led to it, and not only what came before it.' },
   { id: 'urbanFabric',        label: 'Quarters with a past',                    flag: 'urbanFabricEnabled',
     blurb: 'A quarter that was rich or powerful stays so for years after its fortunes change, and the scars of a siege or a fire fade slowly.' },
   { id: 'npcGrowth',          label: 'People who change',                      flag: 'npcGrowthEnabled',
@@ -152,7 +152,7 @@ const CAUSAL_VARIABLE_DESC = {
   housing_pressure:         'Whether there are homes enough for its people. Many newcomers at once crowd them.',
   infrastructure_condition: 'The state of its roads, bridges, walls and public works.',
   magical_stability:        'How steady its magic is. Much practice, and a power that oversees it, keep it so. In a world without magic, a settlement’s page leaves this one out.',
-  social_trust:             'How far people trust one another and those who lead them. It falls with hardship, quarrels and betrayal.',
+  social_trust:             'How far people trust one another and those who lead them. It frays under hardship, quarrels and betrayal.',
   economic_capacity:        'How strong its economy is, and on how many trades it rests.',
   law_order:                'How firmly the law holds from day to day. A court and a watch raise it, and crime lowers it.',
 };
@@ -162,13 +162,13 @@ const MEASURE_NAMES = { labor_capacity: 'Labour capacity', defense_readiness: 'D
 
 /** label + description per pressure (the 0..1 directional strain on a settlement). */
 const PRESSURE_GLOSSARY = {
-  food:       { label: 'Food',       description: 'Too little is grown, stored or brought in for the people here. Famine and debt follow, and people leave.' },
+  food:       { label: 'Food',       description: 'Too little is grown, stored or brought in for the people here. It leads to famine and debt, and people leave.' },
   disease:    { label: 'Disease',    description: 'Sickness outruns the healers, the more so where homes are crowded. It leads to outbreaks.' },
-  conflict:   { label: 'Conflict',   description: 'War or raiders are near, and the settlement is too weakly held. It can be raided, besieged or occupied.' },
+  conflict:   { label: 'Conflict',   description: 'War or raiders are near, and the settlement is too weakly held. It leads to raids, sieges and occupation.' },
   hostility:  { label: 'Hostility',  description: 'Fear and anger grow between the settlement and a rival or an enemy. It feeds conflict.' },
   trade:      { label: 'Trade',      description: 'A route, a partner or an export has failed. It leads to debt and to shocks in the market.' },
-  economy:    { label: 'Economy',    description: 'Trade, work, roads and food fall short together, and institutions close.' },
-  legitimacy: { label: 'Legitimacy', description: 'The people stop accepting whoever rules. The government divides, and there may be a coup or a revolt.' },
+  economy:    { label: 'Economy',    description: 'Trade, work, roads and food fall short together. It leads to institutions closing.' },
+  legitimacy: { label: 'Legitimacy', description: 'The people stop accepting whoever rules. It leads to a divided government, coups and revolt.' },
   defense:    { label: 'Defence',    description: 'The walls, the garrison and the hands to man them fall short of what is needed.' },
   crime:      { label: 'Crime',      description: 'There is more crime than the settlement can contain. It leads to smuggling, infiltration and betrayal.' },
 };
@@ -178,11 +178,11 @@ const PRESSURE_GLOSSARY = {
 // from DISASTER_TYPE_BY_TERRAIN keys (the Calamity page pairs each land with its calamity); the build guard reds if a terrain lacks a reading.
 const TERRAIN_READINGS = {
   plains:    'Open, fertile land, the best for farming.',
-  hills:     'Sites easy to defend, with less land to farm.',
-  forest:    'Timber, and little open land to farm.',
+  hills:     'Stone, and sites easy to defend, with less land to farm.',
+  forest:    'Timber and game, and little open land to farm.',
   riverside: 'Mills, ferries, and cheap transport of heavy goods.',
   coastal:   'Fishing, ports, and trade by ship.',
-  mountain:  'Timber, high pasture, and sites easy to defend. Farmland is short, so food is brought in.',
+  mountain:  'Rich in ore and easy to defend, but short of farmland, so food is brought in.',
   desert:    'Dry land, with little farming and hard travel.',
 };
 
@@ -192,7 +192,7 @@ const CULTURE_VALUES = [
   ...CULTURE_PROFILE_KEYS.map((id) => ({ id, label: CULTURE_PROFILES[id].label })),
   { id: 'mixed', label: 'Mixed' },
 ];
-const CULTURE_NOTE = 'It gives a settlement its names and titles, its food and customs, and the goods it wants, and makes some institutions likelier. Mixed joins two of them, and makes no institution likelier.';
+const CULTURE_NOTE = 'It gives a settlement its names and titles, its food and customs, and the goods it wants, and makes some institutions likelier. Mixed draws on several of them.';
 
 // Preset copy (Wave E): the four quiet presets read identically ("lights no endgame
 // systems") with no basis to choose among them. A per-preset one-liner + the humanized
@@ -202,10 +202,10 @@ const PRESET_SUMMARIES = {
   quiet_local:        'Time passes, but the wider region stays still.',
   realistic_regional: 'The region changes at a measured pace.',
   dramatic_campaign:  'Events land hard, wars break out, and the realm acts on its own.',
-  static_campaign:    'Nothing moves unless you move it.',
-  narrative_campaign: 'The realm reacts and proposes, and you decide.',
+  static_campaign:    'A recorded world: nothing moves unless you move it.',
+  narrative_campaign: 'An authored world that reacts and proposes, but never takes over.',
   living_realm:       'Routine life runs itself. The major changes still ask you first.',
-  full_simulation:    'War, faith, trade and politics all act on their own.',
+  full_simulation:    'The whole living world: war, faith, trade, and politics act on their own.',
 };
 // The two axes under the names the Realm's rules give them (SimulationRulesAxes.jsx, SimulationRulesDialog.jsx).
 const INTENSITY_LABELS = { conservative: 'Quiet', normal: 'Normal', dramatic: 'Dramatic' };
@@ -225,12 +225,12 @@ const THE_POWERS = [
   { label: 'Elders and Officials', reading: 'Elders, in a village or smaller: the heads of the old households. Officials, in a town or larger: those who keep its books, laws and streets. Either holds the seat where no other power does.' },
   { label: 'Merchants', reading: 'Those who own the trade.' },
   { label: 'Military', reading: 'The garrison, the guard, or another armed force.' },
-  { label: 'Nobility', reading: 'The families who own the land: the Manor in a village or smaller, the Gentry in a town.' },
+  { label: 'Nobility', reading: 'The families who own the land: the Manor in a village, the Gentry in a town.' },
   { label: 'The Occupiers', reading: 'A force from outside that holds the settlement, for as long as it does.' },
   { label: 'Organized Crime', reading: 'The gangs and the criminal houses.' },
   { label: 'Religion', reading: 'The temples and their clergy.' },
 ];
-const POWERS_NOTE = 'Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when another has grown stronger, because people are used to them or still trust them. A crisis can raise a power of its own while it lasts, such as the Grain Holders in a famine. Such a power can press for the seat but never holds it, unless it is the Occupiers. If it wins, the power it leans on takes the seat, such as the Merchants for the Grain Holders.';
+const POWERS_NOTE = 'Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when another has grown stronger, because people are used to them or still trust them. A crisis can raise a power of its own while it lasts, such as the Grain Holders in a famine.';
 const GOVERNANCE_LABELS = [
   { label: 'Anxious', reading: 'People fear the sickness more than they heed orders.' },
   { label: 'Critical', reading: 'Under siege.' },
@@ -244,9 +244,9 @@ const GOVERNANCE_LABELS = [
   { label: 'Stable', reading: 'Settled, with nothing pressing on it.' },
   { label: 'Strained', reading: 'In debt, or with many people arriving or leaving.' },
   { label: 'Suppressed', reading: 'Under occupation.' },
-  { label: 'Tense', reading: 'It holds, but something presses on it, such as monsters, a war, a hostile neighbour, a quarrel over the creed, or doubt about who has the right to rule.' },
+  { label: 'Tense', reading: 'It holds, but something presses on it, such as a hostile neighbour, monsters, a war, or a quarrel over the creed.' },
   { label: 'Unstable', reading: 'Crime is everywhere or in power, or an uprising is under way.' },
-  { label: 'Volatile', reading: 'The succession is open.' },
+  { label: 'Volatile', reading: 'The succession is open, and power goes to whoever moves first.' },
   { label: 'Vulnerable', reading: 'Rich and poorly defended, or with its decisions shaped from outside.' },
 ];
 const GOVERNANCE_NOTE = 'How firmly a settlement is governed. A crisis sets its own word.';
@@ -293,8 +293,8 @@ const GOVERNING_POWERS = {
 };
 /** The two governments a crisis brings, each on the row of the one power it belongs to (R89), with when it stands. */
 const CRISIS_LINES = {
-  military: [{ name: 'War Council', when: 'During a siege or a war, unless it rules by a crown' }],
-  religion: [{ name: 'Quarantine Council', when: 'During a disease outbreak, unless it rules by a crown' }],
+  military: [{ name: 'War Council', when: 'During a siege or a war, unless a crown rules' }],
+  religion: [{ name: 'Quarantine Council', when: 'During a disease outbreak, unless a crown rules' }],
 };
 /** Each power's ways, each with its names and the sizes they stand at. */
 function governmentRows() {
@@ -588,7 +588,7 @@ export function buildCompendiumDataObject() {
       note: ARCHETYPES_LINE,
       entries: ARCHETYPES.map((a) => ({ name: a.name, desc: a.desc })),
     },
-    priorityTurns: { note: PRIORITY_TURNS_LINE, entries: PRIORITY_TURNS.map((a) => ({ name: a.name, desc: a.desc, ...(a.address ? { address: a.address } : {}) })) },
+    priorityTurns: { note: PRIORITY_TURNS_LINE, entries: PRIORITY_TURNS.map((a) => ({ name: a.name, desc: a.desc })) },
 
     relationships: {
       count: REL_TYPES.length,

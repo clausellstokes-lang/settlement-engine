@@ -4,7 +4,7 @@
  *
  * Every section of the account's pages sits on the one card `account/AccountSection.jsx` draws: it stands square,
  * with no shadow, its opaque paper and its hairline kept. The four consent switches of the Data section
- * (`PrivacySettings.jsx`) stand square, and keep their state, their name and their
+ * (`PrivacySettings.jsx`) stand square, track and knob, and keep their role, their state, their name and their
  * press. Form alone: no word, condition or call moves.
  */
 import { readFileSync } from 'node:fs';
@@ -29,7 +29,6 @@ vi.mock('../../src/store/index.js', () => {
 
 import Section from '../../src/components/account/AccountSection.jsx';
 import PrivacySettings from '../../src/components/PrivacySettings.jsx';
-import { flip, isOn } from '../helpers/onOff.js';
 
 afterEach(cleanup);
 
@@ -58,22 +57,22 @@ describe('the account\'s section stands square on the paper sheet', () => {
   }
 });
 
-// RE-AIMED 2026-12-25: the switch, a track and a knob of its own, is the site's two words now (account/OnOff.jsx). The laws held are
-// the same: each stands square, with its name, its state and its press.
 describe('the consent switches stand square and keep what they do', () => {
-  test('every switch: its two words square; its name, state and press kept', () => {
-    const { container } = render(<PrivacySettings bare />);
-    const sets = [...container.querySelectorAll('[role="group"][data-blot-set]')];
-    expect(sets.length).toBe(3); // row 988: "AI-prose research" left; was 4
-    for (const set of sets) {
-      expect(set.getAttribute('aria-label')).toBeTruthy();
-      const words = [...set.querySelectorAll('button')];
-      expect(words.map((b) => b.textContent)).toEqual(['On', 'Off']);
-      for (const b of words) expect(square(b.style.borderRadius), `a word ${b.style.borderRadius}`).toBe(true);
-      expect(typeof isOn(String(set.getAttribute('aria-label')))).toBe('boolean');
+  test('every switch: square track and knob; its role, name, state and press kept', () => {
+    render(<PrivacySettings bare />);
+    const switches = screen.getAllByRole('switch');
+    expect(switches.length).toBe(3); // row 988: "AI-prose research" left; was 4
+    for (const sw of switches) {
+      expect(square(sw.style.borderRadius), `track ${sw.style.borderRadius}`).toBe(true);
+      const knob = sw.querySelector('span');
+      expect(knob, 'the knob is drawn').toBeTruthy();
+      expect(square(knob.style.borderRadius), `knob ${knob.style.borderRadius}`).toBe(true);
+      expect(sw.getAttribute('aria-label')).toBeTruthy();
+      expect(['true', 'false']).toContain(sw.getAttribute('aria-checked'));
     }
-    const before = isOn('Forge research');
-    flip('Forge research');
-    expect(isOn('Forge research')).toBe(!before);
+    const research = screen.getByRole('switch', { name: 'Forge research' });
+    const before = research.getAttribute('aria-checked');
+    fireEvent.click(research);
+    expect(screen.getByRole('switch', { name: 'Forge research' }).getAttribute('aria-checked')).not.toBe(before);
   });
 });

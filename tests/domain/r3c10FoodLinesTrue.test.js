@@ -8,7 +8,7 @@
  *   where the food record holds a herd. r2r-city-1 (a city of 13,260 fed by its grain alone): "Most meals start from the
  *   field grain. Herding and mixed farming produce a strongly seasonal food calendar." (124 of the 1,722 births).
  *   RE-KEYED BY IDENTITY (TAIL-CLOSE-POOLS-3), a declared move: 825bcf24 (W2-FIX-DATA-HISTORY item B, ww-10, ww-345)
- *   reworded the sentence to "The herds and the field grain decide what is eaten in each season.", in the reader's own source
+ *   reworded the sentence to "Herds and field grain set a strongly seasonal food calendar.", in the reader's own source
  *   words (sourcesNamedIn reads ['grain', 'livestock']), so it stands only where both feed the place (1 of the 720 prints
  *   it, r2r-village-38, on grain, herds and fish; none where the record lacks either). The arm reads the culture's
  *   sentences that claim a herd as the reader reads them (`sourcesNamedIn` holds 'livestock'), not the one word
@@ -298,6 +298,6 @@ describe('(e) "game from the woods" only where the record holds woodland', () =>
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'thorp', _randomizePriorities: true }), null, { seed: 'dp-thorp-80', customContent: {} });
     expect([s.config.terrainType, s.config.nearbyResources]).toEqual(['plains', ['hunting_grounds', 'crossroads_position', 'stone_quarry']]);
     expect(s.economicState.foodSecurity.foodRecord.foodwaysLine).toContain('game from the woods');
-    expect(foodwaysLineOf(s)).toBe('Each holding grows for its own table, and beyond that its food is the hunters\' game. Small garden plots are carefully watered, and much of what they give is fermented.');
+    expect(foodwaysLineOf(s)).toBe('Each holding grows for its own table, and beyond that its food is the hunters\' game. Fermentation, careful use of water, and intensive garden plots shape the food supply.');
   }, 120000);
 });

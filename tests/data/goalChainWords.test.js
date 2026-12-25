@@ -25,8 +25,8 @@ function born(seed) {
 }
 /** Every chain label of the catalogue. */
 const LABELS = [...new Set(JSON.stringify(SUPPLY_CHAIN_NEEDS).match(/"label":"[^"]+"/g).map((s) => s.slice(9, -1)))];
-const SIEGE_WORDS = /new source of supply|Bring in from outside|whoever can still supply|second supplier|Lay in a season|at the market in bulk|Take on more hands|Win new business|one more pair of hands|Make the most of the good times/;
-const FAMINE_WORDS = /Take on more hands|one more pair of hands|Make the most of the good times/;
+const SIEGE_WORDS = /new source of supply|Bring in from outside|whoever can still supply|second supplier|Lay in a season|at the market in bulk|Take on more hands|Win new business|one more pair of hands|Get the most out of/;
+const FAMINE_WORDS = /Take on more hands|one more pair of hands|Get the most out of/;
 const lineOf = (/** @type {any} */ l) => (typeof l === 'string' ? l : l.line);
 
 describe('POWERS-9 · the goal lines name no chain', () => {
@@ -62,6 +62,6 @@ describe('POWERS-9 · the readers\' towns', () => {
   }, 420_000);
   it('THE GUARD: the reworded lines still print where true (rpf-metropolis-politically_fractured-13 keeps a SUPPLY line through its house)', () => {
     const s = born('rpf-metropolis-politically_fractured-13');
-    expect(s.npcs.some((c) => /the work at the |^Make the most of the good times at the |^Waste nothing at |^Ration what is left at |^Find whoever can still supply /.test(c.goal?.short || ''))).toBe(true);
+    expect(s.npcs.some((c) => /the work at the |^Waste nothing at |^Ration what is left at |^Find whoever can still supply /.test(c.goal?.short || ''))).toBe(true);
   }, 60_000);
 });

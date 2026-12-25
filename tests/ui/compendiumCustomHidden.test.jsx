@@ -56,9 +56,8 @@ describe('HIDDEN (the build as it is)', () => {
     expect(names).toContain('A–Z index');
     expect(names).not.toContain('Custom content'); // anchored: the same names are found to hold the A to Z tile on the line above
     // RE-AIMED (CURES AFTER 16, item (32)): eleven tiles before; the Operations tile is hidden too as the build stands
-    // (lib/compendiumOperationsGate.js compendiumOperationsShown), so ten; and the
-    // Calamity tile since 2026-12-25 (compendiumCalamityShown), so nine.
-    expect(names).toHaveLength(9);
+    // (lib/compendiumOperationsGate.js compendiumOperationsShown), so ten.
+    expect(names).toHaveLength(10);
     expect(container.querySelector('a[href="/compendium/custom"]')).toBeNull();
   });
 
@@ -99,9 +98,8 @@ describe('SHOWN (VITE_CUSTOM_CONTENT_SHOWN=true): everything as it was', () => {
     window.history.replaceState(null, '', '/compendium');
     const { container } = render(<CompendiumPanel standalone />);
     expect(tileNames(container)).toContain('Custom content');
-    // RE-AIMED (CURES AFTER 16, item (32)): twelve tiles before; the Operations tile stays hidden by its own switch, so eleven;
-    // the Calamity tile by its own since 2026-12-25, so ten.
-    expect(tileNames(container)).toHaveLength(10);
+    // RE-AIMED (CURES AFTER 16, item (32)): twelve tiles before; the Operations tile stays hidden by its own switch, so eleven.
+    expect(tileNames(container)).toHaveLength(11);
     const tile = container.querySelector('a[href="/compendium/custom"]');
     expect(tile).not.toBeNull();
     expect(tile.textContent).toMatch(/Under development/);

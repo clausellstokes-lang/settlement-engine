@@ -3,8 +3,8 @@
  *
  * ⛔ SAMPLE FORKS ARE EXEMPT FROM THE ANONYMOUS DAILY CAP (owner ruling, ODQ
  * §934.24(b)): "a fork of a curated sample is a curated seed, not a free generation".
- * Nor does the tier gate bind it (the owner, 2026-12-25: Black Crag, a city, is visited
- * without an account), and the cap keeps binding every real generation. `store/settlementGenerateAction.js` is the ONE reader — the cap gate
+ * The tier gate still applies to a fork, and the cap keeps binding every real
+ * generation. `store/settlementGenerateAction.js` is the ONE reader — the cap gate
  * and the two counter increments both consult it.
  *
  * ⛔ WHY THE CONSTANT LIVES HERE AND NOT BESIDE ITS READER. The generation lane is
@@ -28,7 +28,7 @@
 /** An ordinary generation: the wizard, the hero, a reroll. Bound by the cap, spends it. */
 export const GENERATION_INTENT_GENERATE = 'generate';
 
-/** A visit to a curated sample settlement. Exempt from the cap, which it never spends, and from the size gate. */
+/** A fork of a curated sample settlement. Exempt from the cap; never spends it. */
 export const GENERATION_INTENT_SAMPLE_FORK = 'sampleFork';
 
 /** The registered intents, for walkers and exhaustiveness checks. */

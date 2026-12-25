@@ -104,9 +104,9 @@ const NOT = [
   // is short here and the siege's head line ends where it did before BAR7-CARDS (HEAD_SIEGE, as E17/income reads it)
   // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-town-6; no row of its inn goes on under the siege now; the lowest of the family that shows it
   ['E17/house', 'r2s-under_siege-town-2', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
-  ['E17/service', 'r2s-famine-city-3', 'institutions', /^: Daily bread, which most people live on\./m, /^: Scarce in the famine\. Daily bread, which most people live on\./m],
+  ['E17/service', 'r2s-famine-city-3', 'institutions', /^: Daily bread\./m, /^: Scarce in the famine\. Daily bread\./m],
   ['E17/pill', 'r2s-under_siege-town-2', 'services', /^Accommodation$/m, [/^Accommodation \(stopped\)$/m, HEAD_SIEGE]], // re-keyed BIRTH-3 2026-11-17 (above, E17/house) // re-keyed BAR7-CARDS 2026-11-17 (above),
-  ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Local ore feeds the smithy, so metalwork here does not depend on the trade route/m, [/^Curtailed by the siege\. Local ore feeds the smithy, so metalwork here does not depend on the trade route/m, HEAD_SIEGE]], // the income row this town prints under the seat law 3; the magical trade's is drawn by none of the census's sieges
+  ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Local ore feeds the smithy directly/m, [/^Curtailed by the siege\. Local ore feeds the smithy directly/m, HEAD_SIEGE]], // the income row this town prints under the seat law 3; the magical trade's is drawn by none of the census's sieges
   // E1, RE-AIMED (row 1522): the page's card marks no output as exported, and neither does the print: no EXPORT anywhere,
   // each output on its chain's line of outputs
   ['17065', 'r2s-mass_migration-hamlet-1', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Milled timber/m],
@@ -130,7 +130,7 @@ const NOT = [
 // [seed, surface, must still print]
 const KEEP = [
   ['r2s-famine-city-6', 'economics', / · Running\nFrom: Crossroads\nVia: Toll bridge, Relay inn, Customs house$/m], // a famine stops no road
-  ['r2s-famine-town-1', 'economics', /^Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on/m],
+  ['r2s-famine-town-1', 'economics', /^Transit duties, warehouse fees, and re-export premiums/m],
   ['r2r-city-0', 'cover', /^Top export: Furs and pelts$/m],
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the lowest r2r-metropolis whose first export is this one is 161 (was 23)
   ['r2r-metropolis-161', 'cover', /^Top export: Recovered artefacts$/m],
@@ -141,9 +141,9 @@ const CALM = [['r2r-city-0', 'institutions'], ['r2r-city-0', 'services'], ['r2r-
 const MARKS = ['ordinary times', 'Stopped by the siege', 'Curtailed by the outbreak', 'Scarce in the famine', '(stopped)', '(curtailed)', '(scarce)'];
 /** surface -> a row the calm town really prints there, of the kind the leaf would mark (the liveness anchor) */
 const CALM_ROW = /** @type {Record<string, string>} */ ({
-  institutions: ': The daily running of the settlement: its plans, its money, and its disputes.', // a service row with its description
+  institutions: ': Day-to-day governance of the settlement.', // a service row with its description
   services: 'Rooms at every price', // a pill
-  economics: 'Duties on goods sold in each district', // an income share's description
+  economics: 'District-level duties on specialized goods', // an income share's description
 });
 /** The silent slot's sibling on its own surface: the crisis the cover names in its place (r2r-village-21). */
 const SILENT_SLOT_ANCHOR = /^Under siege$/m;

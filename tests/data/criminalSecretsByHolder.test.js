@@ -29,9 +29,7 @@ import { classOfRole } from '../../src/domain/roles/roleClass.js';
 // 2026-12-24, re-keyed by its cause: the two role-free rows of soldiers name a thing of their own past, far from here, never a war or a
 // victory this place's history does not hold (the owner's order of 2026-12-23 on causes); was 24843e65...a236
 // 2026-12-24, re-keyed by its cause: the same two rows, two secrets and one stake in plainer words, read row by row; was e22899af...ba04
-// 2026-12-25, re-keyed by its cause: the pass over every sentence said 118 of the 124 texts plainly (2c1170d55a); the
-// table's shape and order are unchanged, row for row; was ae525c3e...8df5
-const BASE_SHA = '8450f6c12bb49b91e1c3a96265fe9228d268fec3125ca1ca901ec69cbaf59294';
+const BASE_SHA = 'ae525c3e57db3b356edd9efb0e5210ba47a7fc345594158d78016934ffa18df5';
 const secretsOf = (/** @type {Array<{secret: string}>} */ rows) => rows.map((r) => r.secret);
 
 describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
@@ -42,20 +40,20 @@ describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
   it('the clerical secrets sit under clergy, the soldierly under military, the rest are role-free', () => {
     expect(Object.keys(NPC_CRIMINAL_SECRETS_BY_HOLDER)).toEqual(['any', 'clergy', 'military']);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.clergy.religious)).toEqual([
-      "Lost their faith, and treats the work as a job like any other",
-      "Covers up a colleague's heresy out of loyalty",
-      'Has falsified reports of miracles for decades',
-      'Knows that their order was founded on a lie',
-      "Has a relic that was declared destroyed. They were to destroy it and could not",
+      "Lost their faith completely but maintains the role. It's just a job now",
+      "Has been covering for a colleague's heretical activities out of personal loyalty",
+      'Has been systematically falsifying miracle reports for decades',
+      'Knows their religious order was founded on a historical lie',
+      "Possesses a relic that was officially declared destroyed, and kept it because they couldn't face destroying something real",
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.religious)).toEqual([
-      'Is terrified by what they believe are divine visions',
+      'Secretly receives what they believe are genuine divine visions, which terrifies them',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.military.military)).toEqual([
-      'Gave an order in battle that killed their own people. The enemy was blamed',
+      'Gave an order during a battle that caused friendly casualties. It was covered up as enemy action',
       'Has been selling patrol routes and schedules to someone outside the settlement',
-      "Has been skimming the supply money for years with a subordinate's help",
-      'Obeyed an order to commit an atrocity, and was promoted',
+      'Has been skimming from military supply budgets for years through a trusted subordinate',
+      'Was ordered to commit an atrocity and complied, and has since risen in the organization that ordered it',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.military)).toEqual([
       'Was held captive once, far from here, and has never said what they promised for their release',

@@ -220,7 +220,7 @@ describe('AMENDMENT B — sentence-start faction interpolations are capitalised 
   it('mid-sentence faction interpolations stay lowercase (not over-capitalised)', () => {
     const r = { name: 'Ashholt', govFaction: 'the town council', commodity: 'grain' };
     // under_siege[1] uses govFaction mid-sentence after "; " — must remain lowercase.
-    expect(textOf(PRESSURE_SENTENCES.under_siege(r)[1])).toMatch(/second week, and the town council controls/);
+    expect(textOf(PRESSURE_SENTENCES.under_siege(r)[1])).toMatch(/second week; the town council controls/);
   });
 });
 

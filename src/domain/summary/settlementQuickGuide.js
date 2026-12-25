@@ -235,11 +235,11 @@ export const SCOPE_LINE_FRAMES = Object.freeze([
   // [plain] the line as it always read
   Object.freeze({ id: 'plain', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}, ${phrase}` }),
   // [traveller] what shows on arrival
-  Object.freeze({ id: 'traveller', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label} throughout, ${phrase}` }),
+  Object.freeze({ id: 'traveller', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}, and it shows: ${phrase}` }),
   // [local] where people live
-  Object.freeze({ id: 'local', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. It is ${phrase}` }),
+  Object.freeze({ id: 'local', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}; people here live in a place ${phrase}` }),
   // [newcomer] what you are told when you ask
-  Object.freeze({ id: 'newcomer', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. The whole place is ${phrase}` }),
+  Object.freeze({ id: 'newcomer', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. Ask about the place and you are told it is ${phrase}` }),
   // [official] the plain description, headed
   Object.freeze({ id: 'official', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}: ${phrase}` }),
 ]);
@@ -250,12 +250,12 @@ export const SCOPE_LINE_FRAMES = Object.freeze([
  */
 const SCOPE_GROUND = Object.freeze({
   plains: 'on the open plain',
-  hills: 'on a hillside',
+  hills: 'on hillside ground',
   forest: 'in forest country',
-  riverside: 'by the river',
+  riverside: 'on riverside ground',
   coastal: 'on the coast',
-  mountain: 'on the mountainside',
-  desert: 'in the desert',
+  mountain: 'on mountain ground',
+  desert: 'on desert ground',
 });
 
 /** The tiers a herding life still fits (A·O2: "pastoral life half-moving" for a metropolis of 93,000). */
@@ -277,8 +277,8 @@ function scopeAgainstRecord(phrase, source) {
   let out = phrase;
   // the tier: a herding life, and pasture, belong to the small places only
   if (tier && !SMALL_TIERS.has(tier)) {
-    out = out.replace('built for a herding life half settled and half on the move', 'built on clan lines')
-      .replace(', among pastures and earthworks', '');
+    out = out.replace('built for a pastoral life half-settled and half-moving', 'built on clan lines')
+      .replace(', on pasture and earthwork', '');
   }
   // TAIL-CRISIS-4 (K19, the layout line's law J1 carried to the quick guide): A CULTURE PHRASE NAMES ONLY WHAT STANDS.
   // The tank is a water work on the roster (WATERWORKS_HOUSE, or a metropolis's water infrastructure; a village's wells
@@ -296,12 +296,12 @@ function scopeAgainstRecord(phrase, source) {
   // TAIL-CRISIS-4 (K19): a pastoral life needs herds on the food record (the vocabulary's `livestock`) or pasture among
   // the resources (`grazing_land`); where the record holds neither, the small place takes the large tiers' own twin
   // (r2r-hamlet-41, a coastal port fed by its fish). An unanswered record (no food sources, no resources) keeps it.
-  if (out.includes('built for a herding life half settled and half on the move')) {
+  if (out.includes('built for a pastoral life half-settled and half-moving')) {
     const herds = atomHolds('livestock', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (source))));
     const land = /** @type {{ nearbyResources?: unknown }} */ (config || {}).nearbyResources;
     const pasture = Array.isArray(land) ? land.includes('grazing_land') : undefined;
     if (herds !== true && pasture !== true && (herds === false || pasture === false)) {
-      out = out.replace('built for a herding life half settled and half on the move', 'built on clan lines');
+      out = out.replace('built for a pastoral life half-settled and half-moving', 'built on clan lines');
     }
   }
   // the guild: "guild and estate" only where the roster holds a guild
@@ -310,8 +310,8 @@ function scopeAgainstRecord(phrase, source) {
     out = out.replace('run by guild and estate', 'run by its estates');
   }
   // earthworks: a defence fact of their own
-  if (roster && out.includes('among pastures and earthworks') && !factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (source)).defence.walls) {
-    out = out.replace('among pastures and earthworks', 'among pastures');
+  if (roster && out.includes('on pasture and earthwork') && !factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (source)).defence.walls) {
+    out = out.replace('on pasture and earthwork', 'on pasture');
   }
   if (!config || typeof config !== 'object') return scopeAtSize(out, source);
   const terrain = resolveTerrain(config);
@@ -345,9 +345,9 @@ function scopeAgainstRecord(phrase, source) {
           : out;
   }
   // pasture: a small place's herding ground, only where the record's resources hold grazing land
-  if (out.includes(', among pastures') && Array.isArray(/** @type {{ nearbyResources?: unknown }} */ (config).nearbyResources)
+  if (out.includes(', on pasture') && Array.isArray(/** @type {{ nearbyResources?: unknown }} */ (config).nearbyResources)
     && !(/** @type {{ nearbyResources: unknown[] }} */ (config).nearbyResources).includes('grazing_land')) {
-    out = out.replace(', among pastures and earthworks', '').replace(', among pastures', '');
+    out = out.replace(', on pasture and earthwork', '').replace(', on pasture', '');
   }
   return scopeAtSize(out, source);
 }
@@ -381,8 +381,8 @@ function scopeAtSize(phrase, source) {
   let out = phrase;
   if (tiny) {
     out = out.replace('built in masonry around a civic square, and run by', 'run by')
-      .replace('built around a plaza for rites and public business, on tribute and the ritual calendar', 'built on tribute and the ritual calendar')
-      .replace('built around a plaza for rites and public business, on tribute, a market and waterworks', 'built on tribute, a market and waterworks');
+      .replace('built around a civic-ritual plaza, on tribute and the ritual calendar', 'built on tribute and the ritual calendar')
+      .replace('built around a civic-ritual plaza, tribute, and market-and-waterworks', 'built on tribute, market and waterworks');
   }
   if (tiny || noMarket) {
     out = out.replace('built around the agora and the harbour', 'built around the harbour')
@@ -395,7 +395,7 @@ function scopeAtSize(phrase, source) {
       .replace(', in quarters by trade,', ',')
       .replace('built in wards and courtyards', 'built around courtyards')
       // R2-CODE-B-SIDE item 5: a bureau is an office no small place keeps (the increment's hamlet of 31).
-      .replace('kept in order by officials and old families', 'kept in order by old families');
+      .replace('ordered by bureau and lineage', 'ordered by lineage');
   }
   // R2-CODE-B-SIDE item 5: the houses and the office the phrase names, read against the roster (after the size reads,
   // so a phrase is first said at the place's size). A record with no roster is legacy and unread.
@@ -442,13 +442,13 @@ function scopeAgainstRoster(phrase, source) {
   let out = phrase;
   if (!holds(WATERWORKS_HOUSE)) {
     out = out.replace('built around courtyards and waterworks', 'built around courtyards')
-      .replace('tribute, a market and waterworks', 'tribute and a market')
-      .replace('built on tribute, a market and waterworks', 'built on tribute and a market');
+      .replace('tribute, and market-and-waterworks', 'tribute and market')
+      .replace('built on tribute, market and waterworks', 'built on tribute and market');
   }
-  if (!holds(ENDOWED_HOUSE)) out = out.replace(', living on endowments and ', ', living on ').replace(', living on endowments', '');
+  if (!holds(ENDOWED_HOUSE)) out = out.replace(', on endowed institutions and ', ', on ').replace(', on endowed institutions', '');
   if (!holds(GUILD_HOUSE)) out = out.replace(', under temple and guild', ', under the temple');
   if (!(governmentSeatName(/** @type {Parameters<typeof governmentSeatName>[0]} */ (source)) || holds(OFFICE_HOUSE))) {
-    out = out.replace('kept in order by officials and old families', 'kept in order by old families');
+    out = out.replace('ordered by bureau and lineage', 'ordered by lineage');
   }
   if (NOT_CIVIC_RULE.has(String(facts.rulerKind))) {
     out = out.replace(', and run by civic association', '').replace(' and civic association', '');
@@ -852,14 +852,14 @@ function articleFor(descriptors) {
 const SCOPE_PHRASE = Object.freeze({
   germanic: 'built in timber and stone, and run by guild and estate',
   latin: 'built in masonry around a civic square, and run by patronage and law',
-  celtic: 'built around kin districts and an assembly ground, among pastures and earthworks',
-  arabic: 'built around courtyards and waterworks, living on endowments and the caravan road',
+  celtic: 'built around kin districts and an assembly ground, on pasture and earthwork',
+  arabic: 'built around courtyards and waterworks, on endowed institutions and the caravan road',
   norse: 'built around the hall and the water, on assembly and what the season allows',
   slavic: 'built in timber compounds on common land, between river and forest',
-  east_asian: 'built in wards and courtyards, kept in order by officials and old families',
-  mesoamerican: 'built around a plaza for rites and public business, on tribute, a market and waterworks',
+  east_asian: 'built in wards and courtyards, ordered by bureau and lineage',
+  mesoamerican: 'built around a civic-ritual plaza, tribute, and market-and-waterworks',
   south_asian: 'built around the tank and the bazaar, in quarters by trade, under temple and guild',
-  steppe: 'built for a herding life half settled and half on the move, held by clan and caravan',
+  steppe: 'built for a pastoral life half-settled and half-moving, held by clan and caravan',
   greek: 'built around the agora and the harbour, on hillside ground and civic association',
   west_african: 'built of earth around compounds and a market, under a ruler and a titled council', // CULTURES WIRE 1: PROFILE.md builtForm, civicPattern
   east_african: 'built of round thatched houses on the hillside, around a weekly market and a court that travels', // CULTURES WIRE 1: PROFILE.md scope, builtForm, exchangePattern
@@ -1048,8 +1048,8 @@ function composeMaterialTruth(settlement) {
  * @type {Readonly<Record<string, string>>}
  */
 const FOOD_SECURITY_CLAUSE = Object.freeze({
-  'deficit - active famine': 'there is not enough food, and famine has set in',
-  deficit: 'there is not enough food',
+  'deficit - active famine': 'food is in deficit and famine is active',
+  deficit: 'food is in deficit',
   'import-dependent': 'the food supply depends on imports',
   pressured: 'the food supply is under pressure',
   surplus: 'there is food to spare',
@@ -1074,7 +1074,7 @@ export const QUICK_GUIDE_SIBLINGS = Object.freeze({
   // 44 of 95 south-asian on the 1,000).
   [SCOPE_PHRASE.mesoamerican]: Object.freeze([
     Object.freeze({ text: SCOPE_PHRASE.mesoamerican, needs: ['market'] }),
-    Object.freeze({ text: 'built around a plaza for rites and public business, on tribute and the ritual calendar', twinOf: SCOPE_PHRASE.mesoamerican }),
+    Object.freeze({ text: 'built around a civic-ritual plaza, on tribute and the ritual calendar', twinOf: SCOPE_PHRASE.mesoamerican }),
   ]),
   [SCOPE_PHRASE.south_asian]: Object.freeze([
     Object.freeze({ text: SCOPE_PHRASE.south_asian, needs: ['market', 'institution: temple'] }),

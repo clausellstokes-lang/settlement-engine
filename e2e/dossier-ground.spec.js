@@ -170,40 +170,35 @@ function groundAt() {
   // (outside, a hit one pixel past the box can still name the card, so the hit is taken two and three out)
   const outside = (x, y) => { const e = document.elementFromPoint(x + 0.5, y + 0.5); return !!e && e.contains(card) && e !== card; };
   // the box's pixels: L its first column, R and B the first column and row past it (a fractional edge stays in the box)
-  // RE-AIMED 2026-12-25 (the owner: "the bottom of the paper should only be as low as the text"): at the desk the paper's torn foot begins
-  // inside the card's own foot room (`--foot-lap` of it, siteWash.css), so the paper is whole down to B, where its foot band begins, and no
-  // further; it was the card's own foot, and still is at a phone's width, which has no lap.
-  const lap = parseFloat(getComputedStyle(card).getPropertyValue('--foot-lap')) || 0;
-  const L = Math.floor(r.left), R = Math.ceil(r.right), B = Math.floor(r.bottom - lap) + (lap ? 0 : 1);
+  const L = Math.floor(r.left), R = Math.ceil(r.right), B = Math.ceil(r.bottom);
   const pick = (list) => (list.length < 3 ? list : [list[0], list[Math.floor(list.length / 2)], list[list.length - 1]]);
   const ys = (lo, hi) => { const a = []; for (let y = lo; y <= hi; y += 4) a.push(y); return a; };
   const left = pick(ys(clearTop, Math.min(B - 4, clearBottom)).filter((y) => inside(L + 1, y) && inside(L + 2, y) && outside(L - 2, y) && outside(L - 3, y)));
   const right = pick(ys(clearTop, Math.min(B - 4, clearBottom)).filter((y) => inside(R - 2, y) && inside(R - 3, y) && outside(R + 1, y) && outside(R + 2, y)));
   const xs = []; for (let x = L + 8; x <= R - 8; x += 8) xs.push(x);
   const footSeen = B - 3 >= clearTop && B + 2 <= clearBottom;
-  const footXs = footSeen ? pick(xs.filter((x) => inside(x, B - 3) && inside(x, B - 2) && (lap ? inside(x, B + 1) && inside(x, B + 2) : outside(x, B + 1) && outside(x, B + 2)))) : [];
+  const footXs = footSeen ? pick(xs.filter((x) => inside(x, B - 3) && inside(x, B - 2) && outside(x, B + 1) && outside(x, B + 2))) : [];
   // under the tab's last line: the lowest painted leaf inside the panel, then the ground down to the box's foot
   let last = 0;
   panel.querySelectorAll('*').forEach((e) => { const b = e.getBoundingClientRect(); if (b.height && !e.children.length) last = Math.max(last, b.bottom); });
   const under = [];
-  const columns = xs.filter((x) => x >= L + 40 && x <= R - 40); // every eighth column (it was three): a few rows are left under the line, and a line would run along them
-  for (const x of columns) {
-    for (let y = Math.ceil(last) + 2; y <= Math.min(B - 1, clearBottom); y += 1) if (inside(x, y)) under.push([x, y]);
+  for (const x of [L + 40, Math.round((L + R) / 2), R - 40]) {
+    for (let y = Math.ceil(last) + 6; y <= Math.min(B - 1, clearBottom); y += 1) if (inside(x, y)) under.push([x, y]);
   }
   // THE GROUND THE PAGE ITSELF HAS UNDER THAT LINE (the chair's word of 20:22 UTC on 2026-12-18), from the page's own boxes:
-  // below the last line (and the read's own 2 px), below the foot of the tab's own painted page (a box of the panel that paints:
-  // the Outlook's page since it was drawn), down to the paper's whole foot or the window's clear foot; the same columns
+  // below the last line (and the read's own 6 px), below the foot of the tab's own painted page (a box of the panel that paints:
+  // the Outlook's page since it was drawn), down to the dossier's box's foot or the window's clear foot; three columns
   let painted = 0;
   panel.querySelectorAll('*').forEach((e) => { const b = e.getBoundingClientRect(); if (b.height && b.bottom > last && !bare(e)) painted = Math.max(painted, b.bottom); });
-  const underFrom = Math.max(Math.ceil(last) + 2, Math.ceil(painted));
-  const underWant = columns.length * Math.max(0, Math.min(B - 1, clearBottom) - underFrom + 1);
+  const underFrom = Math.max(Math.ceil(last) + 6, Math.ceil(painted));
+  const underWant = 3 * Math.max(0, Math.min(B - 1, clearBottom) - underFrom + 1);
   // THE FOURTH HEIGHT (unit 3; T-34 point 5 (b)): ten pixels under the dark bar's foot (found from the painted pixels,
   // readOnePaper), the band beside the box read where nothing else stands on it.
   window.__oneSide = (y4) => ({
     left: [outside(L - 2, y4) && outside(L - 3, y4), inside(L + 1, y4) && inside(L + 2, y4)],
     right: [outside(R + 1, y4) && outside(R + 2, y4), inside(R - 2, y4) && inside(R - 3, y4)],
   });
-  return { tone, columns: columns.length, L, R, B, left, right, footXs, footSeen, under, underWant, last: Math.round(last), top: Math.round(r.top) };
+  return { tone, L, R, B, left, right, footXs, footSeen, under, underWant, last: Math.round(last), top: Math.round(r.top) };
 }
 
 async function readOnePaper(page) {
@@ -317,7 +312,7 @@ for (const width of [1440, 390]) {
     expect(shortTab.g.footXs.length, 'presence control: three places read across the foot').toBe(3);
     // RE-AIMED (CURES BROWSER 2, the chair's word of 20:22 UTC on 2026-12-18; it was "more than 150"): (a) the read covers all the
     // ground the page has under that line, to a pixel a column; (b) it is long enough to show a line by the file's own measure
-    expect(Math.abs(shortTab.g.under.length - shortTab.g.underWant), `presence control (a): the stretch read (${shortTab.g.under.length}) is all the ground under the short tab's last line (${shortTab.g.underWant})`).toBeLessThanOrEqual(shortTab.g.columns);
+    expect(Math.abs(shortTab.g.under.length - shortTab.g.underWant), `presence control (a): the stretch read (${shortTab.g.under.length}) is all the ground under the short tab's last line (${shortTab.g.underWant})`).toBeLessThanOrEqual(3);
     expect(shortTab.g.under.length, 'presence control (b): the stretch under the short tab\'s last line is long enough to show a line').toBeGreaterThan(RUN * 2);
     expect(shortTab.under, `${width} the Outlook: pixels under its last line off the page's paper`).toEqual([]);
     expect([...shortTab.sides, ...shortTab.foot], `${width} the Outlook: pixels across the box's sides and foot off the page's paper`).toEqual([]);

@@ -51,7 +51,7 @@ describe('COHERENCE-POWERS-8 · the claim read against the label', () => {
     const s = born('rw3-city-infiltrated-1');
     const r = s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Religion');
     expect(r.powerLabel).toBe('Minor');
-    expect(r.desc.startsWith('The clergy stand at the margins of civic life; people respect them, but they have little say in politics.')).toBe(true);
+    expect(r.desc.startsWith('Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.')).toBe(true);
   }, 60000);
   it('rw3-metropolis-politically_fractured-1 (#111) and fresh births: no covered claim beside a Minor or Suppressed label', async () => {
     await loadGenerationLawPayloads();

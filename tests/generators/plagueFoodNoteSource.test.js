@@ -25,8 +25,8 @@ describe("the reader's two fishing towns under an outbreak, born as the app birt
     ], ([seed, settType, route]) => {
       const s = born(seed, settType, route);
       expect(s.economicState.foodSecurity.foodRecord.foodSources[0], `${seed}: fish first`).toBe('fish');
-      expect(notes(s).filter((m) => /work the fields|[Pp]lague/.test(m)), `${seed}: not the fields, and no onset called a plague`).toEqual([]);
-      expect(notes(s), `${seed}: the note names the boats`).toContain('Sickness has left the boats short of hands. Catches are thin, and the winter will be hard.');
+      expect(notes(s).filter((m) => /work the fields|The plague has/.test(m)), `${seed}: not the fields, and no onset called a plague`).toEqual([]);
+      expect(notes(s), `${seed}: the note names the boats`).toContain('The sickness is spreading among those who crew the boats, and the ones still at sea face a thin catch and a hard winter.');
     }), 'the note names the boats, not the fields, and calls no onset a plague');
   });
 });

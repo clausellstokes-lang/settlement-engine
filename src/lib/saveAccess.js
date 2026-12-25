@@ -78,7 +78,7 @@ export function isPhantomSave(save) {
 /**
  * THE QUOTA COUNT. Every surface that measures the library against `maxSaves` reads this
  * one function: the meter's `used` (SettlementsPanel `activeSlotsUsed`), the account
- * card's `activeSaves`, the
+ * card's `activeSaves`, the import pre-flight's `used` (store/accountImportBody.js), the
  * reactivation slot check, and the save service's own `count()` on the local backend.
  *
  * A row counts iff the viewer can both HOLD it (active) and REACH it (not hidden). The

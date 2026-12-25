@@ -154,7 +154,7 @@ export function deriveDefenseVulnerabilities(settlement) {
 export function criminalOpNote(name) {
   const n = String(name || '').toLowerCase();
   if (n.includes("thieves' guild") || n.includes('thieves guild'))
-    return 'It rules the other criminals here, and chance thieves leave alone whoever pays it. It has a hand in a good deal else.';
+    return 'It rules the other criminals here, keeps chance crime away from those who pay it, and reaches deep into the life of the place.';
   if (n.includes('black market'))
     return 'It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants.';
   if (n.includes('smuggling')) // presumes no bribed official, by the ring notes' law below (W2-A-LEAVES-2): most towns with this house hold none
@@ -163,19 +163,19 @@ export function criminalOpNote(name) {
     return 'Honest-looking houses that clean criminal money and hide what goes on behind them.';
   // BAR6-CRIME (LAW 5 widened, office): "the law", not "the watch": a gang house stands where no watch does
   if (n.includes('gang') || n.includes('street'))
-    return 'Some streets are held by violence, and the businesses on them pay to be left alone.';
+    return 'Streets held by violence, and businesses that pay to be left alone. On these streets the law has a rival.';
   if (n.includes('gambling'))
     return 'Gambling without a licence. The takings feed the wider criminal network, and the debts drive people to crime.';
   if (n.includes('underground'))
     return 'A second economy below street level, where the law rarely reaches.';
   if (n.includes('assassin'))
-    return 'Professional killers for hire, and the politics here gives them work.';
+    return 'Professional killers for hire. That there is work for them says how politics is done here.';
   if (n.includes('fence'))
-    return 'Buys stolen goods and sells them on as honest stock.';
+    return 'Buys stolen goods and sells them on as honest stock; without the fence, theft would not pay.';
   // TAIL-DEFECON-D (READ-ALL #B02441, 132 towns): the safety profile lists a Red light district as an operation; the house
   // is the town's pleasure quarter (Entertainment), not a criminal hold, and the note says what the house is.
   if (n.includes('red light'))
-    return 'A quarter given over to pleasure, some of it barely legal.';
+    return 'A quarter given over to pleasure: a trade that runs at the edge of the law.';
   return 'A criminal operation with a hold on part of the place or its trade.';
 }
 
@@ -261,8 +261,8 @@ export function patternDeniesOrganisation(pattern) {
 }
 
 /** The Arcane Support row's note where no practitioner stands, and its twin where a magical service is made (BAR2-LABELS C1229). */
-export const ARCANE_NONE = 'Nobody here works arcane magic, so nobody can ward the place, detect magic or counter a spell.';
-export const ARCANE_NONE_WITH_SERVICE = 'Nobody who works magic stands with the defence, so nobody can ward the place, detect magic or counter a spell.';
+export const ARCANE_NONE = 'Nobody here works arcane magic, so there are no wards, no detection and no counterspells.';
+export const ARCANE_NONE_WITH_SERVICE = 'Nobody who works magic stands with the defence, so it has no wards, no detection and no counterspells.';
 
 /**
  * THE ONE READER OF THE ARCANE SUPPORT ROW BY ITS LABEL (JOIN-1, the fifteenth chair's ruling (a) of 2026-12-05): the row
@@ -355,10 +355,10 @@ export function deriveSupportingCapabilities(settlement) {
         : econScore >= SCORE_BAND_CUTS.adequate ? 'Adequate'
           : econScore >= SCORE_BAND_CUTS.weak ? 'Underfunded' : 'Critical',
       color: scoreColor(econScore), score: econScore,
-      note: econScore >= SCORE_BAND_CUTS.strong ? 'Full pay, sound equipment and something in reserve.'
-        : econScore >= SCORE_BAND_CUTS.adequate ? 'Adequate upkeep, with some shortfalls.'
-          : econScore >= SCORE_BAND_CUTS.weak ? 'Irregular pay and worn equipment. Morale may suffer.'
-            : 'It can no longer keep its forces.',
+      note: econScore >= SCORE_BAND_CUTS.strong ? 'Full pay, maintained equipment, reserve capacity.'
+        : econScore >= SCORE_BAND_CUTS.adequate ? 'Adequate upkeep, some shortfalls.'
+          : econScore >= SCORE_BAND_CUTS.weak ? 'Irregular pay, worn equipment, morale risk.'
+            : 'Cannot sustain forces. Systemic breakdown.',
     },
     {
       // ⛔⛔ THE LABEL IS THE QUESTION THIS ROW ASKS, AND IT IS NOT THE OVERVIEW'S QUESTION
@@ -442,8 +442,8 @@ export function deriveSupportingCapabilities(settlement) {
         ? (bypass === 'teleport'
             ? 'A hostile fleet blockades the sea approaches. Only a teleportation circle still runs supply past it.'
             : bypass === 'airship'
-              ? 'A hostile fleet blockades the sea approaches. Airships still get through, though the enemy hinders them.'
-              : 'A hostile fleet blockades the sea approaches. Nothing gets into the port, and no magic brings supply past the ships.')
+              ? 'A hostile fleet blockades the sea approaches. Airships run the blockade, hampered by siege countermeasures.'
+              : 'A hostile fleet blockades the sea approaches. The port is choked, and no magical channel runs the line.')
         : f.hasNavy
           ? 'The place\'s own ships hold the sea approaches; an attack by water would have to beat them first.'
           : crisisOf(r).has('under_siege') ? 'No warships guard the port, and nothing here could stop an enemy ship.'
@@ -692,7 +692,7 @@ export const ORGANIZED_RING_NOTES = Object.freeze([
   // reading `facts/lawBand.js :: crimeWaveStands`); refused, the table's own note prints (no roll moves)
   Object.freeze({ id: 'RING-2', text: 'Crime here answers to one ring. It keeps the streets quiet because trouble brings the law, lives on protection money and on whatever official it can pay, and anyone who needs something from it can bargain.', needs: ['tier: ≥ village'], excludes: ['crime wave'] }),
   Object.freeze({ id: 'RING-3', text: 'Shopkeepers here pay one ring for protection, and the ring pays any official who will take its money. It stamps out random violence, which would bring the law, and its terms are known and can be negotiated.' }),
-  Object.freeze({ id: 'RING-4', text: 'All the crime here comes back to one ring. It sets the rules and keeps to them, and it can be bargained with. Violence that would bring the law is put down. The ring lives on protection money and on any official it can bribe.' }),
+  Object.freeze({ id: 'RING-4', text: 'Ask who runs crime here and the answer is one ring. It sets the rules and keeps to them, it can be bargained with, and it puts down any violence that would bring the law; it lives on protection money and on any official it can bribe.' }),
 ]);
 
 /**
@@ -875,7 +875,7 @@ function streetsNotQuiet(settlement) {
  * the colours stand (every reader of `key` unmoved); no roll is added.
  */
 const NO_SEAT_RING_NOTE = Object.freeze({
-  front: 'The money from crime here passes through shops that look honest, and whoever runs it keeps out of sight.',
+  front: 'Crime here is run as a business: its money passes through shops that look honest, and whoever runs it keeps out of sight.',
   under: 'Crime here runs through a second economy underground, and whoever runs it keeps out of sight.',
 });
 /**
@@ -977,7 +977,7 @@ import { gangHousesOf } from '../crimeSignal.js';
  * 149 organised towns (each a several-gangs house; none with two street gangs). The other criminal houses (a fence, a
  * front, a black market) are the ring's own trade and leave the note as drawn. No draw; only the note.
  */
-export const RING_AMONG_RIVAL_GANGS_NOTE = 'Who runs crime here depends on the street. Rival gangs dispute the turf, and whoever holds a street lives on the protection money it pays and on any official it can buy.';
+export const RING_AMONG_RIVAL_GANGS_NOTE = 'Ask who runs crime here and the answer depends on the street: rival gangs dispute the turf, and whoever holds a street lives on the protection money it pays and on any official it can buy.';
 /**
  * @param {{ key: string, label: string, color: string, bg: string, note: string }} row
  * @param {DefenseDisplaySettlement} settlement

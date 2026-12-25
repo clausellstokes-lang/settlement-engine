@@ -18,6 +18,29 @@ import { fingerprintContent } from './contentFingerprint.js';
 export const SETTLEMENT_CONTENT_PROVENANCE_SCHEMA_VERSION = 1;
 
 const SHA256_RE = /^[0-9a-f]{64}$/;
+const RECEIPT_KEYS = new Set([
+  'schemaVersion',
+  'scope',
+  'environment',
+  'bindingHash',
+  'materializedDefinitions',
+  'receiptHash',
+]);
+const ENVIRONMENT_REFERENCE_KEYS = new Set([
+  'environmentId',
+  'environmentRevisionId',
+  'environmentHash',
+  'source',
+]);
+const MATERIALIZED_DEFINITION_KEYS = new Set([
+  'category',
+  'definitionId',
+  'revisionId',
+  'contentHash',
+  'localUid',
+  'name',
+  'surfaces',
+]);
 const MATERIALIZED_CATEGORIES = Object.freeze([
   'deities',
   'factions',
@@ -80,6 +103,12 @@ function record(value) {
 /** @param {unknown} value @returns {string} */
 function text(value) {
   return typeof value === 'string' ? value.trim() : '';
+}
+
+/** @param {Record<string, unknown>} value @param {Set<string>} keys */
+function hasExactKeys(value, keys) {
+  const actual = Object.keys(value);
+  return actual.length === keys.size && actual.every(key => keys.has(key));
 }
 
 /** @param {unknown} value @returns {string} */
@@ -361,4 +390,143 @@ export function buildSettlementContentProvenance(
     materializedDefinitions: Object.freeze(definitions),
     receiptHash: fingerprintContent(core),
   });
+}
+
+/**
+ * Admit a persisted provenance receipt at trust boundaries.
+ *
+ * The receipt is deliberately narrower than a full content environment. It is
+ * a tamper-evident usage fact, so every key, identity, hash, and materialized
+ * surface is checked before callers may treat it as an exact join.
+ *
+ * @param {unknown} value
+ * @returns {{ok:true, provenance:Readonly<SettlementContentProvenance>}
+ *   | {ok:false, reason:string, message:string}}
+ */
+export function admitSettlementContentProvenance(value) {
+  try {
+    const source = record(value);
+    if (
+      !hasExactKeys(source, RECEIPT_KEYS)
+      || source.schemaVersion !== SETTLEMENT_CONTENT_PROVENANCE_SCHEMA_VERSION
+      || !['campaign', 'standalone'].includes(String(source.scope))
+      || !Array.isArray(source.materializedDefinitions)
+      || source.materializedDefinitions.length > 2_000
+    ) {
+      throw new TypeError('Settlement content provenance has an invalid shape.');
+    }
+
+    let environment = null;
+    if (source.environment != null) {
+      const environmentRecord = record(source.environment);
+      if (
+        !hasExactKeys(environmentRecord, ENVIRONMENT_REFERENCE_KEYS)
+        || !text(environmentRecord.environmentId)
+        || !text(environmentRecord.environmentRevisionId)
+        || !SHA256_RE.test(text(environmentRecord.environmentHash))
+        || (
+          environmentRecord.source != null
+          && !text(environmentRecord.source)
+        )
+      ) {
+        throw new TypeError(
+          'Settlement content provenance has an invalid environment reference.',
+        );
+      }
+      environment = Object.freeze({
+        environmentId: text(environmentRecord.environmentId),
+        environmentRevisionId: text(
+          environmentRecord.environmentRevisionId,
+        ),
+        environmentHash: text(environmentRecord.environmentHash),
+        source: environmentRecord.source == null
+          ? null
+          : text(environmentRecord.source),
+      });
+    }
+
+    const seenDefinitions = new Set();
+    const definitions = source.materializedDefinitions.map((rawDefinition) => {
+      const definition = record(rawDefinition);
+      const category = text(definition.category);
+      const definitionId = text(definition.definitionId);
+      const revisionId = text(definition.revisionId);
+      const contentHash = text(definition.contentHash);
+      const localUid = definition.localUid == null
+        ? null
+        : text(definition.localUid);
+      const name = definition.name == null ? null : text(definition.name);
+      const surfaces = Array.isArray(definition.surfaces)
+        ? definition.surfaces.map(text)
+        : [];
+      if (
+        !hasExactKeys(definition, MATERIALIZED_DEFINITION_KEYS)
+        || !MATERIALIZED_CATEGORIES.includes(category)
+        || !definitionId
+        || !revisionId
+        || !SHA256_RE.test(contentHash)
+        || (definition.localUid != null && !localUid)
+        || (definition.name != null && !name)
+        || surfaces.length === 0
+        || surfaces.some(surface => !surface)
+        || new Set(surfaces).size !== surfaces.length
+        || seenDefinitions.has(definitionId)
+      ) {
+        throw new TypeError(
+          'Settlement content provenance has an invalid definition reference.',
+        );
+      }
+      seenDefinitions.add(definitionId);
+      return Object.freeze({
+        category,
+        definitionId,
+        revisionId,
+        contentHash,
+        localUid,
+        name,
+        surfaces: Object.freeze([...surfaces]),
+      });
+    });
+    const bindingHash = source.bindingHash == null
+      ? null
+      : text(source.bindingHash);
+    if (bindingHash != null && !SHA256_RE.test(bindingHash)) {
+      throw new TypeError(
+        'Settlement content provenance has an invalid campaign binding hash.',
+      );
+    }
+    /** @type {'campaign'|'standalone'} */
+    const scope = source.scope === 'campaign' ? 'campaign' : 'standalone';
+    const core = {
+      schemaVersion: SETTLEMENT_CONTENT_PROVENANCE_SCHEMA_VERSION,
+      scope,
+      environment,
+      bindingHash,
+      materializedDefinitions: definitions,
+    };
+    if (
+      !SHA256_RE.test(text(source.receiptHash))
+      || fingerprintContent(core) !== text(source.receiptHash)
+    ) {
+      throw new TypeError(
+        'Settlement content provenance receipt hash does not match.',
+      );
+    }
+    return {
+      ok: true,
+      provenance: Object.freeze({
+        ...core,
+        materializedDefinitions: Object.freeze(definitions),
+        receiptHash: text(source.receiptHash),
+      }),
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      reason: 'settlement_content_provenance_invalid',
+      message: error instanceof Error
+        ? error.message
+        : 'Settlement content provenance is invalid.',
+    };
+  }
 }

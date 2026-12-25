@@ -28,10 +28,10 @@ export const MAGIC_DEPENDS = [
 /** 1a · prose that DENIES it (negative controls C31972 C40444 under Present; old C36862). */
 export const MAGIC_DENIES = [
   /\bnothing structural at .+ depends on arcane work\b/i,
-  /\bdoes not rest on it: nothing it lives by would stop without it\b|\bnothing the town lives by would stop without it\b/i,
+  /\bdoes not rest on it: nothing it lives by would stop without it\b/i,
   /\bwould go on as it is if the arcane went away\b/i,
   /\bnothing it lives by waits on a spell\b/i,
-  /\bwould go on making (?:without a practitioner|if nobody there worked magic)\b/i,
+  /\bwould go on making without a practitioner\b/i,
 ];
 /** 1a · a denial of practitioners, false where an arcane house stands on the roster. */
 const NO_ARCANE_PRACTITIONER = /\bNo arcane practitioners\b|\bNobody here works arcane magic\b/i;
@@ -47,7 +47,7 @@ export const FOOD_REASSURES = [
 /** 1b · food alarm, false where the page prints Secure (no crisis): the town said not to feed itself. */
 export const FOOD_ALARMS = [
   /\buntil the \w+ can feed itself\b/i,
-  /\bwill (?:stay poor|not mend) for as long as it stays hungry\b/i,
+  /\bwill stay poor for as long as it stays hungry\b/i,
   /\bcannot grow richer while it cannot feed itself\b/i,
   /\bhouseholds still go short\b/i,
 ];
@@ -76,7 +76,7 @@ export const FORCE_CLAIMS = [
   { re: /^(?:Town|City) watch; /, needs: ['watch'] },
 ];
 /** 1c · a person's card that asserts a secure hold (C35627), false beside its own "Standing marginal". */
-const NPC_SECURE = /\bits hold is secure\b|\bits say is real\b|\bwith a secure hold\b|\ba real say\b/i;
+const NPC_SECURE = /\bits hold is secure\b|\bits say is real\b/i;
 /** 1c · the seat holds because no rival outweighs it (C38889). */
 const NO_RIVAL = /^The (.+?) at .+ holds because no rival yet outweighs\b/;
 const LADDER = { Dominant: 5, Strong: 4, Significant: 3, Minor: 2, Marginal: 1, Suppressed: 0 };
@@ -87,14 +87,14 @@ export const PROSPERITY_UP = [
   /\btreasury takes in a little more than it pays out\b/i,
   /\bcloses every year ahead\b/i,
   /\bis rich and behaves like it\b/i,
-  /\bThe wealth here is not the kind a stranger has to look for\b|\bA stranger sees the wealth here straight away\b/i,
+  /\bThe wealth here is not the kind a stranger has to look for\b/i,
   /\baccounts still balance\b/i,
   /\baccounts have money in hand\b/i,
 ];
 export const PROSPERITY_DOWN = [
   /\bnever quite makes ends meet\b/i,
   /\bis short more often than not\b/i,
-  /\bwill stay poor\b|\bfortunes will not mend\b/i,
+  /\bwill stay poor\b/i,
 ];
 const STABILITY_POOR = /\bunderfunded\b|\bbankrupt\b|\binsolven/i;
 const STABILITY_RICH = /\bprosperous\b/i;

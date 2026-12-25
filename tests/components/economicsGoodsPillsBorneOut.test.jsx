@@ -55,18 +55,18 @@ afterEach(cleanup);
 describe('the goods pills print only where the record bears them out (item 2)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('books by Glassmakers alone are not exported; the glass is; silk from distant lands passes through as transit (rww-city-famine-1)', () => {
+  test('books by Glassmakers alone are not exported; the glass is; spices from distant lands pass through as transit (rww-city-famine-1)', () => {
     const town = birthApp('rww-city-famine-1');
     // Re-keyed by identity (TAIL-DEFECON-C-2, C1-E, the chair's D18): the record exported both, and since C1-E it exports
     // the books no more (no scribe, printer, library, monastery, sage or wizard works them); the glass and the spices it
     // still exports, so the pills below still read the record's own list.
-    expect(town.economicState.primaryExports, 'anchored: the record exports the glass and the silk').toEqual(expect.arrayContaining(['Glassware', 'Silk (transit)'])); // RE-KEYED (the economics-true order, E7): was the spices, which are not drawn here; the silk passes, by its own name
+    expect(town.economicState.primaryExports, 'anchored: the record exports the glass and the spices').toEqual(expect.arrayContaining(['Glassware', 'Rare spices and exotic dyes']));
     expectAbsentWithAnchor(town.economicState.primaryExports, 'Books and manuscripts', 'Glassware', 'C1-E: the record no longer exports the books');
     expect(roster(town).some((n) => /print|scriptor|librar|bookbind/i.test(n)), 'anchored: no house makes books').toBe(false);
     const exports = pillsUnder(town, 'Exports');
     expect(exports).toContain('Glassware');
     expect(exports).not.toContain('Books and manuscripts'); // anchored: the line above finds Glassware among the same pills
-    expect(exports).toContain('Silk (transit)†'); // THE SWITCH (T-19): the ledger adds the transit mark, keyed "† Brought in and sold on"
+    expect(exports).toContain('Rare spices and exotic dyes (transit)†'); // THE SWITCH (T-19): the ledger adds the transit mark, keyed "† Brought in and sold on"
   }, 60000);
 
   test('no guild goods without a guild, no barrels by a thatcher, no cloth by a shepherd (rww-village-famine-246)', () => {

@@ -124,8 +124,7 @@ describe('"Delete" on the page where the thing is edited', () => {
     chooseName(page.container, 'tie', '');
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
     expect(watch.store.getState().townEdit.steps[0].town.settlement.relationships).toEqual(town.relationships.filter((t) => t.id !== `tie_${who.id}`));
-    // RE-AIMED (WHAT CHANGES, 2026-12-25): the column tells the tie itself, with whom and of what kind, where it said only "Tie"
-    await waitFor(() => expect(page.q('[data-town-follows="ties-ended"]').textContent).toContain(`${who.name} and `));
+    await waitFor(() => expect(page.q('.tp-pick').textContent).toContain(`${who.name}: Tie`));
   }, 60_000);
 
   test('a rumour the town made: "Yes" keeps it on the page until Save; after it, it is told nowhere', async () => {

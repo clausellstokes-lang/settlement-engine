@@ -1,7 +1,0 @@
-/* sampleTextPair.css: the choice of text in a sample settlement's black bar (dossier/SampleTextPair.jsx). The saved page's bar (organic/dossierBar.css) and
-   the made draft's (generate/WizardOutputToolbar.jsx) draw it alike: the bar's ink, the view shown in its gold and not underlined. The negative
-   margins give the verbs their room to press without making the bar taller. */
-.lk-textpair { --_ink: #F3E7C6; --_gold: #D9B566; --_quiet: #C0AE8A; order: 1; margin: -0.7rem 0 -0.7rem auto; display: inline-flex; flex: none; align-items: center; column-gap: 1rem; }
-.lk-textpair .lk-verb { color: var(--_ink); }
-.lk-textpair .lk-verb__text { text-decoration-color: var(--_quiet); }
-.lk-textpair .lk-verb[aria-pressed='true'], .lk-textpair .lk-verb[aria-pressed='true'] .lk-verb__text { color: var(--_gold); text-decoration: none; }

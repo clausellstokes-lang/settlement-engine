@@ -214,8 +214,6 @@ const FILE_ARMS = Object.freeze({
     'tests/security/playerBookFeedAtRest.test.js',
     'tests/security/playerExportFeedAtRest.test.js',
   ]),
-  // Tonight's page (TONIGHT, 2026-12-25): any veiled copy is given a reader's sheet, though the maker's own is asked for.
-  'src/domain/summary/tonightSheet.js :: composeTonightSheet → veilGroupingsOf': Object.freeze(['tests/domain/tonightPressing.test.js']),
   // The printed chapter on defence: a copy with the block hidden names no structure, kind of crime or criminal power, and its
   // lines are a reader's; the file prints the chapter from such a copy and compares it with the page.
   'src/pdf/lib/viewModelBodySlices.js :: defenseSlice → isVeiled': Object.freeze(['tests/pdf/crimeSaidInPrint.test.jsx']),
@@ -229,7 +227,7 @@ describe('A. every reader of the veil\'s marks under src has an arm', () => {
   it('the census: every call of an accessor in src code is a reader with an arm here (count pinned)', () => {
     const census = readerCensus(markAccessors().readers);
     expect(census).toEqual([...Object.keys(ARMS), ...Object.keys(FILE_ARMS)].sort());
-    expect(census).toHaveLength(6);
+    expect(census).toHaveLength(5);
   });
   it('every reader listed with file arms is held by files that exist and read that reader\'s module', () => {
     for (const [reader, files] of Object.entries(FILE_ARMS)) {
@@ -276,7 +274,6 @@ describe('D. where a reader is not reached from a rendered page', () => {
     expect(Object.keys(ARMS).length + Object.keys(FILE_ARMS).length).toBe(readerCensus(markAccessors().readers).length);
     // A reader listed with file arms prints no page, so no road reaches it: it is held by its files, above.
     expect(Object.keys(FILE_ARMS)).toEqual(['src/domain/display/playersFeedAtRest.js :: playersFeedAtRest → veilChronicle',
-      'src/domain/summary/tonightSheet.js :: composeTonightSheet → veilGroupingsOf',
       'src/pdf/lib/viewModelBodySlices.js :: defenseSlice → isVeiled', 'src/pdf/lib/viewModelBodySlices.js :: defenseSlice → veilGroupingsOf']);
     const skipped = Object.entries(ARMS).flatMap(([reader, arm]) => Object.keys(ROADS).filter((r) => arm.roads && !arm.roads(r)).map((r) => `${reader} @ ${r}`));
     const without = ['a gallery share at rest (lib/gallery.js :: fetchPublicDossier)', 'the party link (lib/gallery.js :: fetchPublicDossier, unlisted)'];

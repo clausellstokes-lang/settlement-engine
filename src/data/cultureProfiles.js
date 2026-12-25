@@ -60,37 +60,37 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Germanic-inspired',
     scope: 'Towns of timber and stone, run by guilds and estates.',
     builtForm: [
-      'Timber-framed houses stand round a central green, and only the larger halls are stone.',
-      'Farmsteads and craft yards are packed close round a hall, a church, or a fortified manor.',
+      'Timber-framed street houses cluster around a central green, with stone kept for the larger halls.',
+      'Farmsteads and craft yards form compact wards around a hall, church, or fortified manor.',
     ],
     civicPattern: [
-      'Household heads, landowners, and the crafts settle between them who decides what, by old custom.',
-      { text: 'A lordly court runs the place together with guild officers and people sworn in from each neighbourhood.', needs: ['ruler: lord'] },
+      'Household heads, landed patrons, and craft associations negotiate authority through customary rights.',
+      { text: 'A lordly court shares practical administration with guild officers and sworn neighbourhood representatives.', needs: ['ruler: lord'] },
     ],
     exchangePattern: [
-      'The guilds set the rules for what is made, and much of it is sold at fairs.',
-      'What the farms grow reaches the workshops as dues, in pedlars\' packs, and through the merchants.',
+      'Guild-regulated craft production and overland fairs organize exchange.',
+      'Estate dues, pedlars, and merchant associations connect farms to specialist workshops.',
     ],
     foodways: [
-      'Meals are grain, orchard fruit, preserved meat, and dairy, with ale to drink.',
-      'An ordinary meal is rye or barley bread, pottage, smoked food, and whatever the livestock give that season.',
+      'Grain, orchard produce, preserved meat, dairy, and ale anchor the local table.',
+      'Rye or barley breads, pottage, smoked foods, and seasonal livestock products dominate ordinary meals.',
     ],
     sacredLife: [
-      { text: 'Alongside the parish feasts there are household customs, saints, oath sites, and seasonal rites.', needs: ['institution: temple'] },
-      { text: 'The holy days are public, but people still go to their own wells, groves, and family memorials.', needs: ['institution: temple'] },
+      { text: 'Parish observance coexists with household customs, saints, oath sites, and seasonal rites.', needs: ['institution: temple'] },
+      { text: 'The sacred calendar is public and institutional, while wells, groves, and family memorials retain local weight.', needs: ['institution: temple'] },
     ],
     defensePattern: [
-      'Defence starts with earthworks and timber palisades. Gated stone comes later, once there is the money for it and the need.',
+      'Defence starts with earthworks and timber palisades and turns to gated stone only as wealth and threat increase.',
       'Households are expected to turn out when called; a standing force comes only as a place grows.',
     ],
     socialTexture: [
-      'A person owes duties to household, guild, parish, and estate all at once, and is owed some in return.',
-      'In everyday disputes a good name in the craft and an old right count for almost as much as rank.',
+      'Household, guild, parish, and estate obligations overlap; authority is visible through office and reciprocal duty.',
+      'Craft reputation and customary rights matter almost as much as formal rank in daily disputes.',
     ],
     architecturalDetails: [
-      'half-timbered upper floors lean out over the busier lanes',
-      { text: 'the older wards have steep roofs, carved lintels, and craft yards shut in behind them', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
-      'one broad street leads up through the middle to the hall',
+      'half-timbered upper floors project above the busier lanes',
+      { text: 'steep roofs, enclosed craft yards, and carved lintels mark the older wards', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      'one broad street leading up to the hall organizes the settlement centre',
     ],
     institutionBias: {
       categories: { Crafts: 1.12, Economy: 1.05 },
@@ -103,37 +103,37 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Latin-inspired',
     scope: 'Stone towns built round civic squares, run by patrons and lawyers.',
     builtForm: [
-      'Stone houses with tiled roofs and courtyards face the public squares and processional streets.',
-      { text: 'The close-built lanes open onto arcades, fountains, markets, and old monuments put to new use.', needs: ['market'] },
+      'Masonry courtyard buildings and tiled roofs gather around public squares and processional streets.',
+      { text: 'Dense street blocks open into arcades, fountains, markets, and reused monumental precincts.', needs: ['market'] },
     ],
     civicPattern: [
-      { text: 'Councils, magistrates, patrons, and corporations try to outdo one another with offices, charters, and public works.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      'Most people in office have a patron behind them, and paying for something public is a known way to gain influence.',
+      { text: 'Councils, magistrates, patrons, and legal corporations compete through offices, charters, and public works.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Civic office and private patronage are intertwined; public generosity is a recognized route to influence.',
     ],
     exchangePattern: [
-      'Long-distance trade runs on written contracts, warehousing, tolls, and sealed papers.',
-      { text: 'Farm goods, workshop goods, and cargoes all come to market, where they are written down and taxed.', needs: ['market', 'navigable'] },
+      'Contract, warehousing, tolls, and notarial practice support long-distance commerce.',
+      { text: 'Urban markets aggregate agricultural estates, workshops, and regional shipping into a documented tax base.', needs: ['market', 'navigable'] },
     ],
     foodways: [
-      'Bread, pulses, garden produce, oil or rendered fat, wine, and preserved fish are everyday food.',
-      { text: 'Food is sold at the market, and meals are eaten together.', needs: ['market'] }, // BAR2-PLACES (the chair's ruling (PL1), 2026-11-15): no oven house is claimed (the vocabulary names none); was "Public ovens, market vendors, and ..." // W2-FIX-DATA-HISTORY item B (CENSUS-2 kind c): the vendors are the market's (domain/foodways.js :: MARKET_WORDS), so a place with none, and the neighbourhoods a thorp lacks, never read it; was "neighborhood vendors"
+      'Bread grains, pulses, garden produce, oil or rendered fats, wine, and preserved fish form the staple pattern.',
+      { text: 'Market vendors and shared dining customs make food distribution visibly civic.', needs: ['market'] }, // BAR2-PLACES (the chair's ruling (PL1), 2026-11-15): no oven house is claimed (the vocabulary names none); was "Public ovens, market vendors, and ..." // W2-FIX-DATA-HISTORY item B (CENSUS-2 kind c): the vendors are the market's (domain/foodways.js :: MARKET_WORDS), so a place with none, and the neighbourhoods a thorp lacks, never read it; was "neighborhood vendors"
     ],
     sacredLife: [
-      { text: 'Shrines, confraternities, and priesthoods each have their days in the public calendar, and their processions.', needs: ['institution: temple'] },
-      'The same festivals and memorials are kept at home and in public, and a patron often pays.',
+      { text: 'Shrines, processions, confraternities, and formal priesthoods share the public religious calendar.', needs: ['institution: temple'] },
+      'Household devotion and civic cult practice overlap in festivals, memorials, and patronage.',
     ],
     defensePattern: [
-      'Where a place can pay for them, stone defences, watch posts, and road gates are maintained out of the public purse.',
-      { text: 'Paid guards stand beside a levy called up by district and by patron.', needs: ['militia', 'guardPresence'] },
+      'Where a place can pay for them, masonry defences, watch posts, and road gates are kept as civic infrastructure.',
+      { text: 'Professional guards supplement levy forces organized by district and patron.', needs: ['militia', 'guardPresence'] },
     ],
     socialTexture: [
-      'Standing comes from family, office, a good patron, the law, and what a person has done for the public.',
-      'Politics is argued out in the squares and courts, though a patron has often settled the matter beforehand.',
+      'Public standing is negotiated through family networks, office, clientage, law, and visible contribution to civic life.',
+      'Squares and courts make politics unusually public even when decisions are settled through private patronage.',
     ],
     architecturalDetails: [
-      { text: 'market arcades run round the principal square', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
-      { text: 'houses with tiled roofs and closed courtyards line the stone streets', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-2 item 4: stone streets are a town's
-      { text: 'old columns have been built into the steps and fountains at the centre', needs: ['tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      { text: 'arcaded market fronts define the principal square', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      { text: 'warm tile roofs and enclosed courtyards break up the stone streets', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-2 item 4: stone streets are a town's
+      { text: 'fountains, steps, and reused columns give the civic centre a layered age', needs: ['tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
     institutionBias: {
       categories: { Government: 1.08, Economy: 1.06, Infrastructure: 1.05 },
@@ -146,37 +146,37 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Celtic-inspired',
     scope: 'Kin districts and open assemblies, with pasture and earthworks around them.',
     builtForm: [
-      'The older compounds are round or oval and the later halls square-built, with lanes winding between them.',
-      'What began as scattered houses has filled in round an assembly green, a defended height, or a sacred enclosure.',
+      'Older round or oval compounds sit among later rectangular halls, linked by winding lanes with no set grid.',
+      'A dispersed settlement has grown inward around an assembly green, defended height, or sacred enclosure.',
     ],
     civicPattern: [
-      'Power is split between the kin groups and an assembly, held together by oaths and by learned mediators.',
-      'A leader gets as far by hospitality, fair judgement, and keeping allies as by holding office.',
+      'Kin groups, oath relationships, learned mediators, and an assembly divide political authority.',
+      'Leadership depends on hospitality, judgement, and alliance maintenance as much as coercive office.',
     ],
     exchangePattern: [
-      'Households are scattered, and meet at seasonal fairs to trade animals, metalwork, and gifts.',
-      'Kin groups buy and sell, but they also pay tribute, foster one another\'s children, and owe each other favours.',
+      'Pastoral wealth, seasonal fairs, metalwork, and gift exchange connect dispersed households.',
+      'Buying and selling go on beside tribute, fosterage, and reciprocal obligations between kin groups.',
     ],
     foodways: [
-      'Meals are oats or barley with dairy, meat from the cattle, fish, woodland food, and preserves in their season.',
-      'The herds and the field grain decide what is eaten in each season.', // W2-FIX-DATA-HISTORY item B (ww-10, ww-345): the herds and the grain in the foodways reader's own source words (domain/foodways.js :: SOURCE_WORDS), so it stands only where both feed the place; was "Herding and mixed farming produce ..."
+      'Oats or barley, dairy, cattle products, woodland foods, fish, and seasonal preserves shape the table.',
+      'Herds and field grain set a strongly seasonal food calendar.', // W2-FIX-DATA-HISTORY item B (ww-10, ww-345): the herds and the grain in the foodways reader's own source words (domain/foodways.js :: SOURCE_WORDS), so it stands only where both feed the place; was "Herding and mixed farming produce ..."
     ],
     sacredLife: [
-      'People go to wells, groves, and sacred enclosures, each with its keeper, and keep their own rites at home.',
-      { text: 'Sanctuaries, seasonal gatherings, and old local customs each have a say in how the rites are kept.', needs: ['institution: temple'] },
+      'Sacred enclosures, wells, groves, learned keepers, and household observances form a layered ritual landscape.',
+      { text: 'Ritual authority is distributed among formal sanctuaries, seasonal gatherings, and place-based customs.', needs: ['institution: temple'] },
     ],
     defensePattern: [
       'Ditches and banks come first; heavier timber works follow only where a place can build and man them.',
-      { text: 'A few experienced fighters make up the retinue, and war bands and kin levies gather round them.', needs: ['militia'] },
+      { text: 'War bands and kin levies assemble around a smaller retinue of experienced fighters.', needs: ['militia'] },
     ],
     socialTexture: [
-      { text: 'What people owe their kin and neighbours is law here, and poets, judges, and mediators remember who owes what.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      'A person of standing gives freely, keeps oaths, and can call out relatives and clients.',
+      { text: 'Kinship and neighbourhood obligations carry legal force, while poets, judges, and mediators preserve public memory.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Status is made visible through generosity, oath keeping, and the ability to mobilize relatives and clients.',
     ],
     architecturalDetails: [
-      'old round foundations and earth banks still show between the newer halls',
+      'earth-banked enclosures and older rounded foundations remain visible between newer halls',
       'carved stone and timber markers stand where roads meet the assembly ground',
-      'the houses follow the lie of the land',
+      'the settlement follows the contours of the land instead of a surveyed grid',
     ],
     institutionBias: {
       categories: { Agriculture: 1.08, Religious: 1.05, Defense: 1.04 },
@@ -189,37 +189,37 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Arabic-inspired',
     scope: 'Courtyard houses, waterworks, endowed institutions and caravan trade.',
     builtForm: [
-      'The houses open onto courtyards inside, and shaded lanes lead on to arcades, gardens, and water.',
-      { text: 'Between the close-built stone houses are caravan yards, covered lanes, and planted courtyards.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Shaded lanes connect inward-looking courtyard buildings, arcades, gardens, and managed water points.',
+      { text: 'Dense masonry quarters open onto caravan yards, covered lanes, and planted courtyards.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
     ],
     civicPattern: [
-      { text: 'The judges, the endowments, the leading households, and the great merchants run the place between them.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      'People turn to the law, to an endowment, to a mediator they know, or to a patron at court.',
+      { text: 'Judges, endowed institutions, leading households, and merchant notables share administration.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Formal law and charitable endowment sit beside neighbourhood mediation and courtly patronage.',
     ],
     exchangePattern: [
-      { text: 'Caravans, brokers, and lenders keep the region\'s trade going, with warehousing and inspected weights.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      'Merchants go into partnership, share news of the routes, and sell the workshops\' goods far away.',
+      { text: 'Caravan organization, brokerage, credit, warehousing, and inspected weights sustain regional exchange.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Merchant partnerships and route intelligence connect local workshops to long-distance trade.',
     ],
     foodways: [
-      'A meal is flatbread with grains, pulses, dairy, spices, dates or orchard fruit, and what the watered gardens give.',
-      'Where water is short, or food will not keep, more has to come by caravan.',
+      'Flatbreads, grains, pulses, dates or orchard fruits, dairy, spices, and irrigated garden produce anchor meals.',
+      'Water access and preservation skill determine the balance between local produce and caravan-borne staples.',
     ],
     sacredLife: [
-      { text: 'Prayers, schools, charities, neighbourhood shrines, and passing pilgrims make faith a part of every day.', needs: ['institution: school'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
-      { text: 'The houses of the faith also teach, settle disputes, look after the water, and take in travellers.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      { text: 'Daily observance, schools, charitable endowments, pilgrimage traffic, and neighbourhood shrines organize sacred life.', needs: ['institution: school'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      { text: 'Religious institutions also support law, education, hospitality, water, and relief for travellers.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
     ],
     defensePattern: [
-      { text: 'Defence means guarded gates, towers, citadels, and a protected water supply.', needs: ['gate'] },
-      { text: 'Each ward has its watch, backed by mounted patrols and household troops.', needs: ['watch'] },
+      { text: 'Controlled gates, towers, citadels, and protected water infrastructure define strategic defence.', needs: ['gate'] },
+      { text: 'Mounted patrols and household troops reinforce ward-based watches.', needs: ['watch'] },
     ],
     socialTexture: [
-      'In any one courtyard people may be neighbours, kin, business partners, and parties to the same lawsuit.',
-      'It pays to be known as a good host, to keep a contract, and to have someone who will mediate for you.',
+      'Neighbourhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.',
+      'Hospitality, reputation, contract, and access to mediation are practical forms of social capital.',
     ],
     architecturalDetails: [
-      { text: 'the market streets are shaded by arcades, with latticed windows above', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
-      'through a courtyard gate you see planted beds and water',
-      { text: 'covered lanes lead from one caravan court to the next through the merchant quarter', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      { text: 'shaded arcades and latticed upper windows soften the market streets', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      'courtyard gates reveal planted interiors and carefully managed water',
+      { text: 'caravan courts and covered lanes make movement through the merchant quarter deliberate', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
     institutionBias: {
       categories: { Economy: 1.1, Infrastructure: 1.08 },
@@ -233,35 +233,35 @@ export const CULTURE_PROFILES = Object.freeze({
     scope: 'Great halls and the sea, open assemblies, and a year planned around the hard season.',
     builtForm: [
       { text: 'Long halls, boat sheds, turf-roofed outbuildings, and timber yards face a landing or sheltered common.', needs: ['navigable'] },
-      'The houses keep close to the hall and run along the best of the shore or the ridge.',
+      'A compact hall-centred settlement stretches along the best shoreline, roadstead, or defensible ridge.',
     ],
     civicPattern: [
-      'Household leaders and law speakers bargain in the assembly, under a chieftain or a royal officer.',
-      { text: 'A leader is judged by followers, ships, land, verdicts, and how much is given away in public.', needs: ['navigable'] },
+      'Household leaders and law speakers bargain in assembly beneath a chieftain or royal representative.',
+      { text: 'Authority depends on followings, ships, land, judgements, and the public distribution of wealth.', needs: ['navigable'] },
     ],
     exchangePattern: [
-      { text: 'People trade by sea, go on voyages in season, fish, keep animals, and carry their wealth with them.', needs: ['coast'] },
-      'Trading is done in the halls until there is somewhere better for it.',
+      { text: 'Maritime trade, seasonal voyaging, fishing, pastoral production, and portable wealth drive exchange.', needs: ['coast'] },
+      'Halls serve as trading places before specialized commercial institutions emerge.',
     ],
     foodways: [
-      'Barley, dairy, hardy greens, and preserved fish or meat are usual, and more from the livestock in season.',
-      'Every household smokes, dries, ferments, and stores food for the winter.',
+      'Barley, dairy, preserved fish or meat, hardy greens, and seasonal livestock products dominate.',
+      'Smoking, drying, fermenting, and winter storage are central household technologies.',
     ],
     sacredLife: [
-      'Rites are kept at home, at the oath sites, by the graves, on feast days, and in the sanctuaries.',
-      'The say over the rites is shared by those who know them and the patrons who pay for them.',
+      'Household rites, oath sites, burial memory, feast days, and formal sanctuaries overlap.',
+      'Religious authority remains distributed between local ritual specialists and powerful patrons.',
     ],
     defensePattern: [
-      'The crews are the first defence. Ringworks, earth banks, and beacons come where there are people to man them.',
-      { text: 'A warrior following is kept all year, and the levy and the ships\' crews gather round it.', needs: ['navigable'] },
+      'Readily mobilized crews come first; ringworks, earth banks, and beacon systems follow where a place can man them.',
+      { text: 'A warrior following provides the permanent core around which levy and ship crews assemble.', needs: ['navigable'] },
     ],
     socialTexture: [
-      'What counts is the law, a household\'s good name, gifts given and returned, and a share in ships or land.',
-      'In the hard season people remember who stored enough, who shared, and who kept their word.',
+      'Law, household reputation, reciprocal gifts, and access to ships or land structure public standing.',
+      'Seasonal scarcity makes storage, mutual aid, and dependable leadership visibly political.',
     ],
     architecturalDetails: [
-      { text: 'long halls with carved roof beams fill the older quarter', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-2 item 4: a quarter is a town's
-      { text: 'turf-roofed houses and timber sheds crowd behind the waterfront', needs: ['navigable'] },
+      { text: 'carved roof beams and long hall ridges dominate the older quarter', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-2 item 4: a quarter is a town's
+      { text: 'turf roofs and timber sheds gather behind the working waterfront', needs: ['navigable'] },
       { text: 'the assembly ground sits between the principal hall and the landing', needs: ['navigable'] },
     ],
     institutionBias: {
@@ -275,37 +275,37 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Slavic-inspired',
     scope: 'Timber compounds and common land, between river and forest.',
     builtForm: [
-      'Timber compounds, kitchen gardens, workshops, and communal greens spread along a riverbank or up a rise that is easy to defend.',
-      'Farm lanes, yards, sheds, and newer streets have grown up round a tight old centre.',
+      'Timber compounds, kitchen gardens, workshops, and communal greens spread along a riverbank or defensible rise.',
+      'A tight older core is surrounded by farm lanes, yards, sheds, and newer streets.',
     ],
     civicPattern: [
-      'The assembly and the elders share power with the families that serve the court and the officers it sends.',
-      'Land and work are shared by custom, and tribute, estate dues, and service at court are owed on top.',
+      'Communal assemblies, household elders, service elites, and princely or appointed officers share authority.',
+      'Collective land and labour customs coexist with tribute, estate, and court obligations.',
     ],
     exchangePattern: [
-      { text: 'Grain, wax, furs, and forest goods go by river or to the seasonal fairs.', needs: ['river', 'exports'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
-      'People make things together and sell to travelling merchants. Guilds and warehouses come later.',
+      { text: 'River trade, forest products, grain, wax, furs, and seasonal fairs connect households to wider routes.', needs: ['river', 'exports'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      'Communal production and itinerant merchants precede more formal guild and warehouse systems.',
     ],
     foodways: [
-      { text: 'Rye, millet, cabbage, and mushrooms are daily food, and so are river fish, dairy, and preserves from the forest.', needs: ['river'] },
-      'Much of the harvest is pickled, fermented, or dried to last the winter.', // BAR2-PLACES (PL1): no shared oven claimed; was "..., drying, and shared ovens stretch ..."
+      { text: 'Rye, millet, cabbage, mushrooms, river fish, dairy, and preserved forest foods form the staple pattern.', needs: ['river'] },
+      'Fermentation, pickling, and drying stretch the harvest through winter.', // BAR2-PLACES (PL1): no shared oven claimed; was "..., drying, and shared ovens stretch ..."
     ],
     sacredLife: [
-      { text: 'People go to temple or church, and also honour the ancestors and the springs, and keep the season\'s festivals and rites at home.', needs: ['institution: temple'] },
-      'Some holy days are fixed by the calendar and some by the fields.',
+      { text: 'Formal temples or churches coexist with ancestor customs, seasonal festivals, springs, and household rites.', needs: ['institution: temple'] },
+      'Sacred life follows both an institutional calendar and the agricultural year.',
     ],
     defensePattern: [
-      { text: 'An attacker has the river, the ditches, and the palisade to get past, and then the fortified compounds.', needs: ['palisade', 'river'] },
+      { text: 'Palisades, ditches, river barriers, and fortified compounds provide layered defence.', needs: ['palisade', 'river'] },
       'A household levy is the common defence; a retinue stands beside it only where a lord can keep one.',
     ],
     socialTexture: [
-      'Anyone who skips their share of the common work hears of it from the neighbours, the assembly, and the officers.',
-      'With shared water and shared work in season, people have little private life.', // BAR2-PLACES-2 (PL1; the chair's grant PT3, vetoable by the owner): no oven house (the vocabulary names none), no bathhouse (its declaration could not be answered at the draw, where only the tier is known: the record held the line in 27 towns of the census's 720, 18 without a bathhouse; the exports' culture row refused it there and printed it in the 9 with one) and no wells (8 of 27 drink from an aqueduct); every town holds its water source (institutionalCatalog.js :: 'Water source', required). Was "Shared ovens, bathhouses, wells, and seasonal work …" with needs institution: bathhouse
+      'Household and communal labour obligations are enforced through reputation, assembly, and local office.',
+      'Shared water and seasonal work make private life unusually communal.', // BAR2-PLACES-2 (PL1; the chair's grant PT3, vetoable by the owner): no oven house (the vocabulary names none), no bathhouse (its declaration could not be answered at the draw, where only the tier is known: the record held the line in 27 towns of the census's 720, 18 without a bathhouse; the exports' culture row refused it there and printed it in the 9 with one) and no wells (8 of 27 drink from an aqueduct); every town holds its water source (institutionalCatalog.js :: 'Water source', required). Was "Shared ovens, bathhouses, wells, and seasonal work …" with needs institution: bathhouse
     ],
     architecturalDetails: [
-      'the older lanes have painted timber fronts and fenced gardens',
-      { text: 'several household compounds share a green, a bathhouse, and a well', needs: ['institution: bathhouse'] },
-      { text: 'old palisade lines and river stairs show where the edge used to be', needs: ['palisade', 'river', 'tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      'painted timber fronts and enclosed garden plots line the older lanes',
+      { text: 'a communal green, bathhouse, and well bind several household compounds together', needs: ['institution: bathhouse'] },
+      { text: 'palisade lines and river stairs reveal successive stages of expansion', needs: ['palisade', 'river', 'tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
     institutionBias: {
       categories: { Agriculture: 1.08, Infrastructure: 1.04 },
@@ -318,36 +318,36 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'East-Asian-inspired',
     scope: 'Wards and courtyards, run by officials and old families.',
     builtForm: [
-      'Each ward is laid out on straight streets, with shop houses, walled compounds, tiled roofs, and garden courts.',
-      'One straight street runs to the administrative compound, with the wards laid out on either side.',
+      'Walled compounds, tiled roofs, axial streets, shop houses, and garden courts organize distinct wards.',
+      'A planned civic axis runs straight to the administrative compound, with wards laid out on either side.',
     ],
     civicPattern: [
-      'Officials, lineages, neighbourhood heads, guilds, and landowners all decide things, and often the same things.',
-      'Officials are examined or appointed, but households, temples, and merchants have authority of their own.',
+      'Administrative officers, lineage organizations, neighbourhood heads, guilds, and landed patrons overlap.',
+      'Written office and examination or appointment coexist with household, temple, and merchant authority.',
     ],
     exchangePattern: [
-      'Weights and prices are regulated, guilds act as brokers, and what moves by road or canal is written down.',
-      'Merchant associations buy from the craft wards and the farms, and send the goods a long way.',
+      'Guild brokerage, regulated weights and prices, roads or canals, and standardized records support exchange.',
+      'Merchant associations connect specialist craft wards to agricultural hinterlands and long routes.',
     ],
     foodways: [
-      'The usual foods are rice or millet, wheat, soy or pulses, vegetables, and fish, with tea and pickles.',
-      'Small garden plots are carefully watered, and much of what they give is fermented.', // W2-FIX-DATA-HISTORY item B (CENSUS-2 kinds a and c): no waterworks and no town presumed; was "Shared waterworks, fermentation, and intensive garden production structure urban food supply."
+      'Rice or millet, wheat foods, soy or pulse products, vegetables, tea, fish, and preserved condiments vary by ecology.',
+      'Fermentation, careful use of water, and intensive garden plots shape the food supply.', // W2-FIX-DATA-HISTORY item B (CENSUS-2 kinds a and c): no waterworks and no town presumed; was "Shared waterworks, fermentation, and intensive garden production structure urban food supply."
     ],
     sacredLife: [
-      'There are temples, shrines, household rites, ancestors, philosophers, and rites of state, with none above the rest.',
-      { text: 'The calendar has days for family memorials, neighbourhood festivals, pilgrimage, and the rites of government.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional centre.',
+      { text: 'Ritual calendars connect family memorials, neighbourhood festivals, pilgrimage, and civic legitimacy.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
     ],
     defensePattern: [
       'Where the state can pay for it, defence runs in depth: enclosed wards, controlled gates, stored grain, and drilled troops.',
-      'Anyone who serves under arms, levied or paid, is enrolled by district.',
+      'Any armed service, levied or paid, is organized through districts and administrative chains.',
     ],
     socialTexture: [
-      'A person may rank high by office, age, lineage, or guild, and lower by learning or neighbourhood duty.',
-      'A dispute often goes to the family, the guild, or an official before it becomes public.',
+      'Office, household seniority, lineage, guild membership, education, and neighbourhood duty create intersecting hierarchies.',
+      'Disputes often move through family, guild, or official intermediaries before becoming public contests.',
     ],
     architecturalDetails: [
-      'tiled roofs and closed courts stand in line along the main way',
-      { text: 'shop fronts face the street, and behind the ward gates are planted courtyards', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      'tiled rooflines and enclosed courts create a measured rhythm along the main axis',
+      { text: 'ward gates, shop fronts, and planted courtyards divide public from household space', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
       { text: 'the main street ends at the administrative precinct', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
     institutionBias: {
@@ -361,19 +361,19 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Mesoamerican-inspired',
     scope: 'A ritual plaza at the centre, tribute coming in, and waterworks and gardens around it.',
     builtForm: [
-      { text: 'Houses and gardens spread out from a raised ceremonial precinct and a broad market plaza.', needs: ['market'] },
-      'Crowded neighbourhoods are joined to the great plazas by causeways, terraces, and canals or reservoirs.',
+      { text: 'Residential compounds and gardens radiate from a raised civic-ritual precinct and broad market plaza.', needs: ['market'] },
+      'Causeways, terraces, canals or reservoirs connect dense neighbourhoods to monumental public space.',
     ],
     civicPattern: [
-      'The ward leaders, the tribute officers, the priestly houses, the warrior societies, and the ruling families share power.',
-      { text: 'The market and the neighbourhoods run their own affairs, but everyone owes labour and tribute.', needs: ['market'] },
+      'Ward leaders, tribute officers, priestly institutions, military societies, and dynastic households divide authority.',
+      { text: 'Markets and neighbourhood organizations operate inside a wider system of civic labour and tribute.', needs: ['market'] },
     ],
     exchangePattern: [
-      'Merchants and specialist crafts do the trading, and tribute is gathered in and shared out again.',
-      'Food and fine goods travel on people\'s backs, along the causeways, and by canoe where there is water.',
+      'Professional merchants, tribute redistribution, and specialist craft production drive exchange.',
+      'Porters, canoe traffic where possible, and managed causeways move staple and prestige goods.',
     ],
     foodways: [
-      'Maize, beans, and squash come first, then chillies, tomatoes, greens, cacao, and any fish or game there is.',
+      'Maize, beans, squash, chile, tomatoes, greens, cacao, and locally available fish or game form the staple pattern.',
       // BAR6-CULTURE (LAW 6 rule 6d-fields, C113231): the fields are credited with feeding the town only where it grows grain; the
       // foodways composer keeps a culture sentence only where the sources it names feed the place (domain/foodways.js ::
       // SOURCE_WORDS), so the sentence names its grain. Was "Intensive plots, terraces, raised fields, and tribute redistribution
@@ -384,24 +384,24 @@ export const CULTURE_PROFILES = Object.freeze({
       // `grain` reads unanswered and would refuse the line in every town); the grain the composer already keys it on says
       // the same thing, so the land-works words leave. Was "Maize and other grain from intensive plots, terraces, and raised
       // fields, with tribute redistribution, support dense populations." A DECLARED MOVE of the stored foodways line (B5).
-      { text: 'So many people can be fed because maize and other grain are grown intensively and shared out through tribute.', needs: ['population: ≥ middling'] },
+      { text: 'Maize and other grain, grown intensively and redistributed through tribute, support dense populations.', needs: ['population: ≥ middling'] },
     ],
     sacredLife: [
-      { text: 'Offerings are made at home and in the neighbourhood temples, and the calendar sets the pilgrimages and public rites.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
-      'Those who keep the calendar say when the rites for the fields, the ruling house, and the people fall due.',
+      { text: 'Calendar rites, neighbourhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      'Ritual specialists track agricultural, dynastic, and communal obligations through a public festival cycle.',
     ],
     defensePattern: [
-      'The defence is made of terraces, causeways, guarded approaches, fortified heights, and military orders.',
+      'Terraces, causeways, controlled approaches, fortified heights, and organized military orders shape defence.',
       { text: 'Ward levies reinforce trained warrior societies and palace guards.', needs: ['militia', 'guardPresence'] },
     ],
     socialTexture: [
-      'People are known by their ward, their craft, the tribute they owe, and any part they have in the rites.',
-      'Everyone takes a turn at the common work and at the festivals.',
+      'Ward membership, craft specialization, craft standing, tribute duty, and ritual office structure public life.',
+      'Civic labour and festival obligations make the settlement a visibly collective project.',
     ],
     architecturalDetails: [
       { text: 'a raised ceremonial precinct overlooks a broad and busy open plaza', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-3 (REVIEW-W2A-3 #33): a precinct over a busy plaza is a town's (a thorp of twelve printed it)
-      'terraces and plastered house platforms follow the rise and fall of the ground',
-      { text: 'causeways and water channels divide one neighbourhood from the next', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS); BAR6-CULTURE (6a, C209939): neighbourhoods are a town's, was `tier: ≥ village`
+      'terraces, plastered platforms, and residential compounds step with the terrain',
+      { text: 'causeways and managed water divide the settlement into organized neighbourhoods', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS); BAR6-CULTURE (6a, C209939): neighbourhoods are a town's, was `tier: ≥ village`
     ],
     institutionBias: {
       categories: { Religious: 1.08, Economy: 1.07, Agriculture: 1.07 },
@@ -414,37 +414,37 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'South-Asian-inspired',
     scope: 'Temple tanks and bazaars, with a quarter for each trade and guilds to run them.',
     builtForm: [
-      { text: 'Bazaars, shrines, tanks, and shaded arcades are packed in among courtyard houses, with a quarter for each trade.', needs: ['market'] },
-      'The neighbourhoods lie round a large central compound, each with its wells and workshops.',
+      { text: 'Dense bazaar streets, occupational quarters, courtyard homes, shrines, tanks, and shaded arcades interlock.', needs: ['market'] },
+      'A large central compound anchors neighbourhoods organized around wells and workshops.',
     ],
     civicPattern: [
-      'Court officers, councils, merchant and craft corporations, religious endowments, and neighbourhood leaders all have a say.',
-      'The assemblies and guilds bargain with the rulers over tax, water, rites, and who may do which work.',
+      'Court officers, councils, merchant and craft corporations, religious endowments, and neighbourhood leaders overlap.',
+      'Local assemblies and guild institutions negotiate tax, water, ritual, and occupational obligations with rulers.',
     ],
     exchangePattern: [
-      { text: 'Goods pass through bazaars, merchant houses, and craft corporations, on credit, by caravan or sea, and with the pilgrims.', needs: ['market'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
-      'What the countryside grows is worked and sold on, each step by people who do nothing else.',
+      { text: 'Bazaars, merchant houses, craft corporations, credit, pilgrimage, and caravan or maritime routes support exchange.', needs: ['market'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      'Occupational specialization links rural production to dense networks of processing and resale.',
     ],
     foodways: [
-      'Rice, wheat or millet is eaten with pulses, vegetables, dairy, oil, spices, and whatever fruit the region grows.',
-      { text: 'Tanks hold the water, street kitchens cook, much food is preserved, and faith rules what may be eaten.', needs: ['tier: ≥ village'] }, // BAR6-CULTURE (LAW 6 rule 6a): a street's kitchens need a village's lanes
+      'Rice, wheat or millet, pulses, vegetables, dairy, oils, spices, and regional fruits vary with climate and water.',
+      { text: 'Irrigation, tanks, street kitchens, preservation, and ritual food rules shape supply and consumption.', needs: ['tier: ≥ village'] }, // BAR6-CULTURE (LAW 6 rule 6a): a street's kitchens need a village's lanes
     ],
     sacredLife: [
-      { text: 'Temples, monasteries, shrines, philosophers, and pilgrims are all found close together, and rites are kept at home too.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
-      { text: 'The sanctuaries pay for festivals, feed people, teach, and look after the water, as well as holding the rites.', needs: ['institution: temple'] },
+      { text: 'Temple, monastery, shrine, household, philosophical, and pilgrimage traditions share a crowded sacred landscape.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      { text: 'Festival patronage, feeding, waterworks, education, and ritual service make sacred institutions civic actors.', needs: ['institution: temple'] },
     ],
     defensePattern: [
-      { text: 'The defence has gates, watch towers, fortified precincts, guarded water tanks, and yards for elephants or cavalry.', needs: ['gate'] },
-      { text: 'Paid retainers and district levies each answer to a patron, who answers to someone higher.', needs: ['militia'] },
+      { text: 'Fortified precincts, gates, watch towers, protected tanks, and elephant or cavalry yards support strategic defence.', needs: ['gate'] },
+      { text: 'Professional retainers and district levies answer through layered patrons and offices.', needs: ['militia'] },
     ],
     socialTexture: [
-      'A person belongs by trade, neighbourhood, household, guild, patron, or faith, and usually by several at once.',
-      'People argue every day over water, the rank of a trade, who serves at the rites, and who owes whom.',
+      'Occupation, neighbourhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.',
+      'Water access, trade standing, ritual service, and credit relationships are everyday political facts.',
     ],
     architecturalDetails: [
-      { text: 'shaded bazaar fronts face the tanks, the wells, and the neighbourhood shrines', needs: ['market', 'institution: temple', 'tier: ≥ town'] }, // BAR6-CULTURE (6a, B4): neighbourhoods are a town's; its small-place twin in CULTURE_LINE_SIBLINGS
-      { text: 'carved stone and plastered courtyards stand among the workshop lanes', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
-      { text: 'each trade has its quarter, built round a shared well or channel', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      { text: 'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines', needs: ['market', 'institution: temple', 'tier: ≥ town'] }, // BAR6-CULTURE (6a, B4): neighbourhoods are a town's; its small-place twin in CULTURE_LINE_SIBLINGS
+      { text: 'carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      { text: 'occupational quarters cluster around shared wells and water channels', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
     institutionBias: {
       categories: { Economy: 1.08, Religious: 1.06, Crafts: 1.08, Infrastructure: 1.06 },
@@ -457,40 +457,40 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Steppe-inspired',
     scope: 'Herds and caravans, part settled and part on the move, held together by clans.',
     builtForm: [
-      'Halls, corrals, storehouses, and workshops stay up all year, beside ground kept for the seasonal camp.',
-      'A fortified trade station or river town is a settled place in a wide country of people on the move.',
+      'Permanent halls, corrals, storehouses, and workshops stand beside seasonal encampment space.',
+      'A fortified trade station or river town acts as the settled hinge of a much wider mobile hinterland.',
     ],
     civicPattern: [
-      'Clan leaders, assemblies, war followings, trade brokers, and appointed governors bargain over who commands.',
-      { text: 'Power goes to whoever has pasture, herds, fast riders, good marriages, and a hold on the caravan routes.', needs: ['livestock'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Clan leaders, assemblies, military followings, trade brokers, and appointed governors negotiate authority.',
+      { text: 'Political power depends on pasture access, herds, mobility, marriage alliances, and control of caravan corridors.', needs: ['livestock'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
     ],
     exchangePattern: [
-      { text: 'Trade here is livestock, horses, felt, leather, and carrying, with tribute and caravan brokerage besides.', needs: ['livestock'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      { text: 'At the seasonal markets the herding families trade for grain, metalwork, and textiles, and deal with officials.', needs: ['market', 'tier: ≥ town'] },
+      { text: 'Livestock, horses, felt, leather, transport, tribute, and caravan brokerage dominate exchange.', needs: ['livestock'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      { text: 'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.', needs: ['market', 'tier: ≥ town'] },
     ],
     foodways: [
-      'The staples are meat, milk, fermented drinks, hardy vegetables, food that keeps on the road, and traded grain.',
-      'The herds and their winter fodder matter as much for food as the harvest does.',
+      'Meat, dairy, fermented drinks, traded grain, hardy vegetables, and preserved travel foods form the staple pattern.',
+      'Herd cycles and winter fodder matter as much as harvests to food security.',
     ],
     sacredLife: [
-      'Settled or on the move, people honour household, ancestors, sky, land, shrines, and faiths taken over from others.',
-      'The great sanctuaries draw people together, but most rites travel with the household.',
+      'Household, ancestor, sky, land, shrine, and adopted institutional traditions coexist across mobile and settled life.',
+      'Ritual authority often travels with households even when major sanctuaries anchor regional gatherings.',
     ],
     defensePattern: [
-      { text: 'Riders patrol, signals call the muster, and earthworks and corrals shelter people and herds.', needs: ['militia', 'livestock'] }, // BAR6-CULTURE (B4): declares what it presumes
-      { text: 'The standing guard is small and counts on riders coming in fast from the country around.', needs: ['guardPresence'] },
+      { text: 'Mounted patrols, mobile musters, earthworks, corrals, and signal systems protect people and herds.', needs: ['militia', 'livestock'] }, // BAR6-CULTURE (B4): declares what it presumes
+      { text: 'A small permanent guard relies on rapid reinforcement from a dispersed mounted population.', needs: ['guardPresence'] },
     ],
     socialTexture: [
-      { text: 'People are ranked by clan, household, herd, allies, and followers, and by how they treat a guest.', needs: ['livestock'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      'Many of the people who belong here live out in the open country and only come in from time to time.',
+      { text: 'Clan, household, herd ownership, alliance, military following, and hospitality obligations organize public standing.', needs: ['livestock'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'The settlement is where mobile and settled ways of life meet, and much of the society lives beyond it.',
     ],
     architecturalDetails: [
-      'the corrals and the open assembly ground take up as much room as the halls',
+      'corrals and open assembly ground occupy as much space as the permanent halls',
       // SEAM-CULTURE (2026-11-17, BRIEF-BAR6-SEAM item 4: the table's row 120, whose reason no gate bore out): the caravan
       // yards are kept for traffic that reaches the place, so the row declares a route the caravans can use (read at print:
       // the arrival's sight beat and the PDF's Architecture row, `architecturalDetailRefused`; the draw reads only the tier).
-      { text: 'storehouses and caravan yards stand between the houses and the seasonal camp', excludes: ['route: isolated'] },
-      'the lanes are broad enough for herds, carts, and riders',
+      { text: 'storehouses and caravan yards mark the boundary between settlement and seasonal encampment', excludes: ['route: isolated'] },
+      'broad lanes are sized for herds, carts, and mounted movement',
     ],
     institutionBias: {
       categories: { Defense: 1.06, Economy: 1.05 },
@@ -503,36 +503,36 @@ export const CULTURE_PROFILES = Object.freeze({
     label: 'Greek-inspired',
     scope: 'An agora at the centre, civic associations, and houses climbing the hillside.',
     builtForm: [
-      { text: 'Stone and plaster houses with courtyards climb steep lanes round an agora, its stoas, and its shrines.', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-2 item 4
-      { text: 'A fortified high precinct looks down on the market, the theatre, and the workshops.', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-2 item 4
+      { text: 'Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-2 item 4
+      { text: 'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-2 item 4
     ],
     civicPattern: [
-      { text: 'Assemblies, magistrates, councils, patrons, sanctuaries, and associations all want their own people in office.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      'Citizens have their rights, rich families have more say than most, and many who live here came from elsewhere.',
+      { text: 'Assemblies, magistrates, councils, patrons, sanctuaries, and civic associations compete through public office.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Citizenship institutions coexist with oligarchic wealth, household patronage, and resident outsider communities.',
     ],
     exchangePattern: [
-      { text: 'Trade by sea or land, the workshops, contracts, coin exchange, and the public market keep the place going.', needs: ['market'] },
-      'Goods from near and far pass through brokers, associations, and the offices that farm the taxes.',
+      { text: 'Maritime or regional trade, workshops, contracts, coin exchange, and public markets support the civic economy.', needs: ['market'] },
+      'Goods from near and far meet through brokers, associations, and tax-farming offices.',
     ],
     foodways: [
-      'On most tables there is grain, pulses, olive or some other oil, wine, vegetables, cheese, and fish.',
-      { text: 'As the place grows, people argue more about the market and the grain bought in.', needs: ['market'] },
+      'Grain, pulses, olives or other oil crops, wine, vegetables, cheese, and fish vary with terrain and trade.',
+      { text: 'Market supply and imported grain become politically charged as population grows.', needs: ['market'] },
     ],
     sacredLife: [
-      'Rites at home, public festivals, sanctuaries, mysteries, oracles, and patron cults all have their followers.',
-      'Holding a priesthood or paying for a festival is how a family gets its name remembered.',
+      'Household rites, civic festivals, sanctuaries, mystery associations, oracles, and patron cults overlap.',
+      'Sacred offices and festival funding are inseparable from civic status and public memory.',
     ],
     defensePattern: [
-      'The defence is a levy of citizens or districts, and stone enclosures, towers, and fortified heights come as a place grows.',
-      'Citizens muster first, and paid guards are hired only if the threat lasts and the place can pay.',
+      'Citizen or district levies provide defence; stone enclosures, towers, fortified heights, and naval assets where relevant follow as a place grows.',
+      'Civic musters come first; paid guards are added only when a threat lasts and the place can pay.',
     ],
     socialTexture: [
-      'A person can rise by birth, citizenship, an association, a patron, a good speech, or service in war.',
-      { text: 'People disagree openly in the market and the assembly, and the rich and well connected are heard most.', needs: ['market'] },
+      'Household, citizenship, association, patronage, public rhetoric, and military service define competing forms of status.',
+      { text: 'The market and assembly make disagreement public, while wealth and networks shape who is heard.', needs: ['market'] },
     ],
     architecturalDetails: [
-      { text: 'a colonnade runs along the edge of the market, where it is busiest', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
-      'whitewashed courts and stone steps lie between the houses', // W2-FIX-DATA-2 item 4 (cold list rows 2, 17): reworded to presume nothing; was "whitewashed courts and stone stairs climb toward a fortified high precinct"
+      { text: 'a colonnaded market edge frames the busiest civic ground', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      'whitewashed courts and stone steps catch the light between the houses', // W2-FIX-DATA-2 item 4 (cold list rows 2, 17): reworded to presume nothing; was "whitewashed courts and stone stairs climb toward a fortified high precinct"
       { text: 'workshops, shrines, and meeting halls crowd the approaches to the agora', needs: ['market', 'institution: temple', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
     institutionBias: {
@@ -553,19 +553,19 @@ export const CULTURE_PROFILES = Object.freeze({
       { text: 'An earth wall pierced by gates closes round the compounds and the market.', needs: ['walls', 'market'] }, // builtForm: walled with gates; defensePattern: walled towns with gates
     ],
     civicPattern: [
-      'A ruler governs with a council of titled officers, ranked by office.', // civicPattern: a king and his council of titled officers
+      'A ruler governs with a council of titled officers, each office holding its own place in the council\'s order.', // civicPattern: a king and his council of titled officers
       'The titled officers advise the throne and, when they must, stand against it.', // civicPattern: Oyo's council checking the king; Kano's council in its order
     ],
     exchangePattern: [
-      { text: 'Farm produce, cloth, and wares of every kind are sold at the market.', needs: ['market'] }, // exchangePattern: the markets of the walled towns
+      { text: 'The market brings together farm produce, cloth, and wares of every kind.', needs: ['market'] }, // exchangePattern: the markets of the walled towns
       'Kola travels north from the forest, and salt, cloth, and copper come south in return.', // exchangePattern: the caravan trade
     ],
     foodways: [
-      'The daily meal is a stiff porridge of millet or sorghum with leaf sauces and shea butter, or pounded yam with palm oil.', // STAPLES: the foodways sentences
-      'People eat cowpeas, dried fish traded inland, and milk and meat from the herders.', // STAPLES: cowpea; fish dried and smoked; cattle, milk
+      'A stiff porridge of millet or sorghum with leaf sauces and shea butter, or pounded yam with palm oil, makes the daily meal.', // STAPLES: the foodways sentences
+      'Cowpeas, dried fish traded inland, and milk and meat from the herders round out the table.', // STAPLES: cowpea; fish dried and smoked; cattle, milk
     ],
     sacredLife: [
-      'The rites of the gods are kept at home and in public, and each has its own keepers.', // sacredLife: household and town shrines
+      'The rites of the gods are kept at home and in common, each by its own keepers.', // sacredLife: household and town shrines
       'The past is kept in words spoken aloud, and those who keep a family\'s words are honoured guests.', // sacredLife: the tellers of the house's words keep the past
     ],
     defensePattern: [
@@ -573,11 +573,11 @@ export const CULTURE_PROFILES = Object.freeze({
       { text: 'Bowmen muster from the compounds, and horsemen ride out where the open country allows.', needs: ['militia'] }, // defensePattern: horsemen in the grassland; bowmen
     ],
     socialTexture: [
-      'A person\'s standing and their family\'s deeds are told aloud in praise names.', // socialTexture: praise names spoken aloud
+      'Praise names spoken aloud carry a person\'s standing and the deeds of their family.', // socialTexture: praise names spoken aloud
       'The compound, its household head, and the titles held within it decide who is heard.', // builtForm: the compound; civicPattern: titled officers
     ],
     architecturalDetails: [
-      { text: 'the market is held under old shade trees', needs: ['market'] }, // architecturalDetails: a market under shade trees
+      { text: 'a market spreads beneath old shade trees', needs: ['market'] }, // architecturalDetails: a market under shade trees
       'compound walls of red earth enclose shaded yards', // builtForm: compounds of earth walls about courtyards
       { text: 'the gates in the earth wall stand open by day', needs: ['walls'] }, // defensePattern: walled towns with gates
     ],
@@ -611,7 +611,7 @@ export const CULTURE_PROFILES = Object.freeze({
       'Barley, wheat, and teff fill the fields, and honey wine is poured at a feast.', // STAPLES: the highland's staples; honey wine
     ],
     sacredLife: [
-      'The year goes by fasting days and feast days, and everyone comes for the great holy days.', // sacredLife: fasts, feasts, holy days
+      'Fasting days and feast days order the year, and the great holy days gather everyone.', // sacredLife: fasts, feasts, holy days
       'Scribes copy and keep the books of the faith, and the devout guard them.', // sacredLife: books kept by the devout
     ],
     defensePattern: [
@@ -647,21 +647,21 @@ export const CULTURE_PROFILES = Object.freeze({
  * @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, needs: ReadonlyArray<string>, twinOf?: string }>>>>}
  */
 export const CULTURE_LINE_SIBLINGS = Object.freeze({
-  'Stone and plaster houses with courtyards climb steep lanes round an agora, its stoas, and its shrines.': Object.freeze([
-    Object.freeze({ text: 'Stone and plaster houses with courtyards climb steep lanes round an agora, its stoas, and its shrines.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'Stone and plaster houses with whitewashed courts stand close together.', twinOf: 'Stone and plaster houses with courtyards climb steep lanes round an agora, its stoas, and its shrines.', needs: Object.freeze(['tier: ≤ village']) }),
+  'Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.': Object.freeze([
+    Object.freeze({ text: 'Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'Stone and plaster houses with whitewashed courts stand close together.', twinOf: 'Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'A fortified high precinct looks down on the market, the theatre, and the workshops.': Object.freeze([
-    Object.freeze({ text: 'A fortified high precinct looks down on the market, the theatre, and the workshops.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'Whitewashed stone and plaster houses look out over the fields around them.', twinOf: 'A fortified high precinct looks down on the market, the theatre, and the workshops.', needs: Object.freeze(['tier: ≤ village']) }),
+  'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.': Object.freeze([
+    Object.freeze({ text: 'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'Whitewashed stone and plaster houses look out over the fields around them.', twinOf: 'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'houses with tiled roofs and closed courtyards line the stone streets': Object.freeze([
-    Object.freeze({ text: 'houses with tiled roofs and closed courtyards line the stone streets', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'tiled houses with closed yards stand close together', twinOf: 'houses with tiled roofs and closed courtyards line the stone streets', needs: Object.freeze(['tier: ≤ village']) }),
+  'warm tile roofs and enclosed courtyards break up the stone streets': Object.freeze([
+    Object.freeze({ text: 'warm tile roofs and enclosed courtyards break up the stone streets', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'warm tile roofs and enclosed yards keep close together', twinOf: 'warm tile roofs and enclosed courtyards break up the stone streets', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'long halls with carved roof beams fill the older quarter': Object.freeze([
-    Object.freeze({ text: 'long halls with carved roof beams fill the older quarter', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'a long hall with carved roof beams stands above the other roofs', twinOf: 'long halls with carved roof beams fill the older quarter', needs: Object.freeze(['tier: ≤ village']) }),
+  'carved roof beams and long hall ridges dominate the older quarter': Object.freeze([
+    Object.freeze({ text: 'carved roof beams and long hall ridges dominate the older quarter', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'carved roof beams and a long hall ridge stand above the other roofs', twinOf: 'carved roof beams and long hall ridges dominate the older quarter', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   // W2-FIX-DATA-3 (REVIEW-W2A-3 #33): the mesoamerican precinct and plaza are a town's. VETOABLE wording (the owner's).
   'a raised ceremonial precinct overlooks a broad and busy open plaza': Object.freeze([
@@ -671,33 +671,33 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
   // neighbourhoods, a principal square, market streets, a civic centre of columns, an agora, an administrative precinct
   // in thorps and hamlets (the chair's size ruling). Each twin names nothing its size makes false and presumes no house.
   // VETOABLE wording (the owner's).
-  'the older wards have steep roofs, carved lintels, and craft yards shut in behind them': Object.freeze([
-    Object.freeze({ text: 'the older wards have steep roofs, carved lintels, and craft yards shut in behind them', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'the older houses have steep roofs, carved lintels, and yards shut in behind them', twinOf: 'the older wards have steep roofs, carved lintels, and craft yards shut in behind them', needs: Object.freeze(['tier: ≤ village']) }),
+  'steep roofs, enclosed craft yards, and carved lintels mark the older wards': Object.freeze([
+    Object.freeze({ text: 'steep roofs, enclosed craft yards, and carved lintels mark the older wards', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'steep roofs, enclosed yards, and carved lintels mark the older houses', twinOf: 'steep roofs, enclosed craft yards, and carved lintels mark the older wards', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'market arcades run round the principal square': Object.freeze([
-    Object.freeze({ text: 'market arcades run round the principal square', needs: Object.freeze(['market', 'tier: ≥ village']) }),
-    Object.freeze({ text: 'deep eaves shade the open ground between the houses', twinOf: 'market arcades run round the principal square', needs: Object.freeze(['tier: ≤ hamlet']) }),
+  'arcaded market fronts define the principal square': Object.freeze([
+    Object.freeze({ text: 'arcaded market fronts define the principal square', needs: Object.freeze(['market', 'tier: ≥ village']) }),
+    Object.freeze({ text: 'deep eaves shade the open ground between the houses', twinOf: 'arcaded market fronts define the principal square', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
-  'old columns have been built into the steps and fountains at the centre': Object.freeze([
-    Object.freeze({ text: 'old columns have been built into the steps and fountains at the centre', needs: Object.freeze(['tier: ≥ village']) }),
-    Object.freeze({ text: 'a well stands among the houses, with worn steps and an old carved stone', twinOf: 'old columns have been built into the steps and fountains at the centre', needs: Object.freeze(['tier: ≤ hamlet']) }),
+  'fountains, steps, and reused columns give the civic centre a layered age': Object.freeze([
+    Object.freeze({ text: 'fountains, steps, and reused columns give the civic centre a layered age', needs: Object.freeze(['tier: ≥ village']) }),
+    Object.freeze({ text: 'a well, worn steps, and an old carved stone give the houses a layered age', twinOf: 'fountains, steps, and reused columns give the civic centre a layered age', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
-  'the market streets are shaded by arcades, with latticed windows above': Object.freeze([
-    Object.freeze({ text: 'the market streets are shaded by arcades, with latticed windows above', needs: Object.freeze(['market', 'tier: ≥ village']) }),
-    Object.freeze({ text: 'latticed windows look out on the lane between the houses', twinOf: 'the market streets are shaded by arcades, with latticed windows above', needs: Object.freeze(['tier: ≤ hamlet']) }),
+  'shaded arcades and latticed upper windows soften the market streets': Object.freeze([
+    Object.freeze({ text: 'shaded arcades and latticed upper windows soften the market streets', needs: Object.freeze(['market', 'tier: ≥ village']) }),
+    Object.freeze({ text: 'latticed windows look out on the lane between the houses', twinOf: 'shaded arcades and latticed upper windows soften the market streets', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
-  'covered lanes lead from one caravan court to the next through the merchant quarter': Object.freeze([
-    Object.freeze({ text: 'covered lanes lead from one caravan court to the next through the merchant quarter', needs: Object.freeze(['market', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'covered lanes run between the houses, through shaded gateways', twinOf: 'covered lanes lead from one caravan court to the next through the merchant quarter', needs: Object.freeze(['tier: ≤ village']) }),
+  'caravan courts and covered lanes make movement through the merchant quarter deliberate': Object.freeze([
+    Object.freeze({ text: 'caravan courts and covered lanes make movement through the merchant quarter deliberate', needs: Object.freeze(['market', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'covered lanes and shaded gateways make movement between the houses deliberate', twinOf: 'caravan courts and covered lanes make movement through the merchant quarter deliberate', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'old palisade lines and river stairs show where the edge used to be': Object.freeze([
-    Object.freeze({ text: 'old palisade lines and river stairs show where the edge used to be', needs: Object.freeze(['palisade', 'river', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'painted gables and fenced garden plots face the lane', twinOf: 'old palisade lines and river stairs show where the edge used to be', needs: Object.freeze(['tier: ≤ village']) }),
+  'palisade lines and river stairs reveal successive stages of expansion': Object.freeze([
+    Object.freeze({ text: 'palisade lines and river stairs reveal successive stages of expansion', needs: Object.freeze(['palisade', 'river', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'painted gables and fenced garden plots face the lane', twinOf: 'palisade lines and river stairs reveal successive stages of expansion', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'shop fronts face the street, and behind the ward gates are planted courtyards': Object.freeze([
-    Object.freeze({ text: 'shop fronts face the street, and behind the ward gates are planted courtyards', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'gates and low walls divide the planted courts from the lane', twinOf: 'shop fronts face the street, and behind the ward gates are planted courtyards', needs: Object.freeze(['tier: ≤ village']) }),
+  'ward gates, shop fronts, and planted courtyards divide public from household space': Object.freeze([
+    Object.freeze({ text: 'ward gates, shop fronts, and planted courtyards divide public from household space', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'gates, low walls, and planted courtyards divide public from household space', twinOf: 'ward gates, shop fronts, and planted courtyards divide public from household space', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   'the main street ends at the administrative precinct': Object.freeze([
     Object.freeze({ text: 'the main street ends at the administrative precinct', needs: Object.freeze(['tier: ≥ town']) }),
@@ -705,34 +705,34 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
   ]),
   // BAR6-CULTURE (6a, B4, 2026-11-16): the bazaar's neighbourhood shrines are a town's; the twin names no neighbourhood and
   // presumes no house (the twins' form above: a twin is not held to a row at print). VETOABLE wording (the owner's).
-  'shaded bazaar fronts face the tanks, the wells, and the neighbourhood shrines': Object.freeze([
-    Object.freeze({ text: 'shaded bazaar fronts face the tanks, the wells, and the neighbourhood shrines', needs: Object.freeze(['market', 'institution: temple', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'shaded doorways open onto the ground between the houses', twinOf: 'shaded bazaar fronts face the tanks, the wells, and the neighbourhood shrines', needs: Object.freeze(['tier: ≤ village']) }),
+  'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines': Object.freeze([
+    Object.freeze({ text: 'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines', needs: Object.freeze(['market', 'institution: temple', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'shaded doorways open onto the ground between the houses', twinOf: 'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'causeways and water channels divide one neighbourhood from the next': Object.freeze([
+  'causeways and managed water divide the settlement into organized neighbourhoods': Object.freeze([
     // BAR6-CULTURE (LAW 6 rule 6a, C209939): neighbourhoods are a town's (the chair's size ruling); was `tier: ≥ village`.
-    Object.freeze({ text: 'causeways and water channels divide one neighbourhood from the next', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'a raised path and a water channel run between the house compounds', twinOf: 'causeways and water channels divide one neighbourhood from the next', needs: Object.freeze(['tier: ≤ village']) }),
+    Object.freeze({ text: 'causeways and managed water divide the settlement into organized neighbourhoods', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'a raised path and a water channel run between the house compounds', twinOf: 'causeways and managed water divide the settlement into organized neighbourhoods', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'carved stone and plastered courtyards stand among the workshop lanes': Object.freeze([
-    Object.freeze({ text: 'carved stone and plastered courtyards stand among the workshop lanes', needs: Object.freeze(['market', 'tier: ≥ village']) }),
-    Object.freeze({ text: 'plastered courtyards and shaded doorways stand among the houses', twinOf: 'carved stone and plastered courtyards stand among the workshop lanes', needs: Object.freeze(['tier: ≤ hamlet']) }),
+  'carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space': Object.freeze([
+    Object.freeze({ text: 'carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space', needs: Object.freeze(['market', 'tier: ≥ village']) }),
+    Object.freeze({ text: 'plastered courtyards and shaded doorways stand among the houses', twinOf: 'carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
-  'each trade has its quarter, built round a shared well or channel': Object.freeze([
-    Object.freeze({ text: 'each trade has its quarter, built round a shared well or channel', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'the houses are grouped round shared wells and water channels', twinOf: 'each trade has its quarter, built round a shared well or channel', needs: Object.freeze(['tier: ≤ village']) }),
+  'occupational quarters cluster around shared wells and water channels': Object.freeze([
+    Object.freeze({ text: 'occupational quarters cluster around shared wells and water channels', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'households cluster around shared wells and water channels', twinOf: 'occupational quarters cluster around shared wells and water channels', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'a colonnade runs along the edge of the market, where it is busiest': Object.freeze([
-    Object.freeze({ text: 'a colonnade runs along the edge of the market, where it is busiest', needs: Object.freeze(['market', 'tier: ≥ village']) }),
-    Object.freeze({ text: 'a low wall and a shade tree mark the open ground between the houses', twinOf: 'a colonnade runs along the edge of the market, where it is busiest', needs: Object.freeze(['tier: ≤ hamlet']) }),
+  'a colonnaded market edge frames the busiest civic ground': Object.freeze([
+    Object.freeze({ text: 'a colonnaded market edge frames the busiest civic ground', needs: Object.freeze(['market', 'tier: ≥ village']) }),
+    Object.freeze({ text: 'a low wall and a shade tree mark the open ground between the houses', twinOf: 'a colonnaded market edge frames the busiest civic ground', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
   'workshops, shrines, and meeting halls crowd the approaches to the agora': Object.freeze([
     Object.freeze({ text: 'workshops, shrines, and meeting halls crowd the approaches to the agora', needs: Object.freeze(['market', 'institution: temple', 'tier: ≥ village']) }),
     Object.freeze({ text: 'a shade tree and a worn bench mark the ground where people meet', twinOf: 'workshops, shrines, and meeting halls crowd the approaches to the agora', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
-  'At the seasonal markets the herding families trade for grain, metalwork, and textiles, and deal with officials.': Object.freeze([
-    Object.freeze({ text: 'At the seasonal markets the herding families trade for grain, metalwork, and textiles, and deal with officials.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'Families on the move and families that stay barter with one another.', twinOf: 'At the seasonal markets the herding families trade for grain, metalwork, and textiles, and deal with officials.', needs: Object.freeze(['tier: ≤ village']) }),
+  'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.': Object.freeze([
+    Object.freeze({ text: 'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'Families on the move and families that stay barter with one another.', twinOf: 'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
 });
 
@@ -865,7 +865,7 @@ export function materializeCulturalIdentity(culture, rng = null, known = null) {
   return Object.freeze({
     key: 'mixed',
     label: `${first.label} + ${second.label}`,
-    scope: 'A local blend in which you can still see both traditions.',
+    scope: 'A local blend in which both traditions stay visible.',
     sourceKeys: Object.freeze([first.key, second.key]),
     builtForm: `${first.builtForm} ${second.builtForm}`,
     civicPattern: `${first.civicPattern} ${second.civicPattern}`,

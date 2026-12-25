@@ -60,19 +60,19 @@ const textOf = (t) => { const v = page(t); v.container.querySelectorAll('.lk-acc
 // RE-AIMED 2026-12-22 (RUN 2, row 575): an income source's name stands in sentence case, here and in the two tables below.
 /** [seed, the unmarked line that must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([
-  ['r2r-town-37', 'Port duties Ships pay to anchor, and everything landed or loaded is inspected and taxed.', 'Port duties Curtailed by the outbreak. Ships pay to anchor, and everything landed or loaded is inspected and taxed.'],
+  ['r2r-town-37', 'Port duties Import and export taxes', 'Port duties Curtailed by the outbreak. Import and export taxes'],
   ['r2r-town-37', 'Market taxes Market day stall fees', 'Market taxes Curtailed by the outbreak. Market day stall fees'],
   // RE-KEYED BY IDENTITY (TAIL-CLOSE-DISPLAY-1) to the nearest town of the same shape that still shows the claim (a row
   // the crisis marks, then its description): the economy family's DECLARED MOVES on the joined line left both rows
   // with no description (TAIL-DEFECON-3 2ac50c55d: the fish row's line where the record holds none, in every famine birth
   // of the census's r2s- arm; TAIL-DEFECON-2 5f67f382d: Pilgrim Trade only where a house of pilgrimage stands, its line
   // off under a siege): the famine's grain row in a town, the siege's magical trade row in a town
-  ['r2s-famine-town-5', 'Grain sales Grain bought in farming country, to be sold again or made into other goods here.', 'Grain sales Scarce in the famine. Grain bought in farming country, to be sold again or made into other goods here.'],
+  ['r2s-famine-town-5', 'Grain sales Grain purchased from farming regions', 'Grain sales Scarce in the famine. Grain purchased from farming regions'],
   // RE-AIMED 2026-12-22 (RUN 2; INCOME SHARES, unit 3, the owner's "Build it." of 2026-12-20: a town cut off by a siege earns nothing by a trade
   // line, and a line none of whose houses works goes): the same town, whose circle and closed road stand as before, prints no row of magical
   // trade at all, bare or marked (none of the 200 first besieged towns of the family does); the row the siege does mark there prints instead.
-  ['r2s-under_siege-town-2', 'Magical trade revenue', 'Iron & metalwork Curtailed by the siege. Local ore feeds the smithy, so metalwork here does not depend on the trade route.'],
-  ['r2s-plague_onset-thorp-2', 'Toll revenue Tolls taken on the roads that cross here.', 'Toll revenue Curtailed by the outbreak. Tolls taken on the roads that cross here.'],
+  ['r2s-under_siege-town-2', 'Magical trade revenue', 'Iron & metalwork Curtailed by the siege. Local ore feeds the smithy directly.'],
+  ['r2s-plague_onset-thorp-2', 'Toll revenue Tolls taken on the roads', 'Toll revenue Curtailed by the outbreak. Tolls taken on the roads'],
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11), so the
   // besieged forge's share prints the siege's mark. Measured on the census: of the 720's 31 besieged towns 15 print the
@@ -98,7 +98,7 @@ const KEEP = /** @type {const} */ ([
   // state that cuts no supply and stops no forge: r2r-city-31, no crisis, its iron its own (none bought in).
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-31; it works no iron now; the lowest of the family with no crisis and its iron its own: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2r-city-4', 'Iron & metalwork Metal is smelted or worked here.'],
-  ['r2r-town-37', 'Guild fees Licence fees paid once a year, and fines for breaking guild rules.'],
+  ['r2r-town-37', 'Guild fees Annual licensing fees'],
   // re-keyed by identity (TAIL-CLOSE-DISPLAY-1): the same claim in a famine hamlet that still holds the rents row (TAIL-DEFECON-2
   // df2fa5ca: r2s-famine-hamlet-0's own-fields share is "Harvest" now, the rents row only where a lord's steward or reeve stands)
   ['r2s-famine-hamlet-2', 'Agricultural rents Payments in kind or coin from tenant farmers'],

@@ -359,7 +359,7 @@ export function housesNotWithheld(names, withheld, roster, worksStaple) {
  * people, and nothing else of it moves. Keyed by the line's own text, so a maker's own line is never touched.
  */
 export const BREAD_NOT_FIRST_LINES = Object.freeze({
-  'Daily bread, which most people live on. Some of it is better than the rest.': 'Daily bread. Some of it is better than the rest.',
+  'Daily bread. The staple food of most people. Quality and price vary.': 'Daily bread. Quality and price vary.',
 });
 
 /**

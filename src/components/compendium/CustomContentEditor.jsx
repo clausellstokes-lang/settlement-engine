@@ -246,7 +246,7 @@ function CustomContentFieldControl({
     const maxLength = spec?.maxLength;
     const placeholder = field === 'portfolio'
       ? td('form.portfolioPlaceholder')
-      : 'Such as “kept every year since the flood”';
+      : 'Such as “kept since the first hearth was lit”';
     return (
       <>
         <textarea

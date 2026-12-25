@@ -22,7 +22,7 @@
     },
     {
       "id": "transactional",
-      "text": "Helps within limits, for something in return.",
+      "text": "Cooperative within clear limits; every exchange has an implicit value.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -30,7 +30,7 @@
     },
     {
       "id": "cautious",
-      "text": "Answers your questions and watches who you talk to next.",
+      "text": "Answers questions without volunteering; watches who you talk to next.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -38,7 +38,7 @@
     },
     {
       "id": "dismissive",
-      "text": "Polite, but lets you know that they are busy.",
+      "text": "Polite but brief; makes clear their time is limited.",
       "needs": [],
       "excludes": [],
       "crisis": [],

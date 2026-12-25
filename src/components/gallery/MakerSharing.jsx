@@ -40,7 +40,7 @@ import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stop
 import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
 import { updateSharedPage, fetchSharedPageStatus, fetchSharedPagePreview } from '../../lib/sharedPage.js';
 import { enterPreview, peekForm, takeForm } from './readerPreview.js';
-import { useOpenPreview } from '../settlementDetail/savedPlace.js';
+import { navigate } from '../../hooks/useRoute.js';
 import Ask from './ShareAsk.jsx';
 import { wayOf } from './shareWay.js';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
@@ -384,7 +384,6 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   /** Asks the server what a reader on the way chosen would be sent if the maker pressed now (EDIT PAGE 6, (V1)). Its answer
    *  becomes the settlement's own page, at the preview address (pushed, so Back leaves it); no answer, the form stays. */
-  const showPreview = useOpenPreview();
   const openPreview = async () => {
     if (previewBusy) return;
     setPreviewBusy(true); setError(null);
@@ -394,7 +393,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     setPreviewBusy(false);
     if (!dossier) { setError(W.previewFailed); return; } // (V9) 3: the press's own error, cleared at the next press
     enterPreview({ saveId, way: pw, dossier, form: { choice, title, summary, description, imageUrl, kept, newSlug, importable } });
-    showPreview(saveId, 'preview');
+    navigate('settlements', { params: { id: saveId, preview: true } });
   };
 
   // the Description is kept a moment after the maker stops typing (its editor has no blur of its own to read)

@@ -98,24 +98,23 @@ create table public.analytics_device_links (
 
 ## 3. Consent tiers
 
-The live head comment is `src/lib/consent.js` (model v4, 2026-12-25). The switches are stored in
-`profiles.telemetry_consent jsonb` and in localStorage `sf_consent_v1`
-(`{ essential, research, ai_prose, market, updatedAt }`). At a sign-in and at every return an "off" on the
-account wins over this browser, and an "on" there never re-grants.
+Three tiers, stored in `profiles.telemetry_consent jsonb` (column precedent: `email_notifications`,
+migration `018_account_billing_models_credits.sql:7`) mirrored to localStorage `sf_consent_v1`
+(`{ essential, research, ai_prose, updatedAt }`; newer `updatedAt` wins on login — opt-in propagates
+across devices).
 
 | Tier | Default | Unlocks |
 |---|---|---|
 | `essential` | **on**, unless DNT or explicit opt-out | product telemetry: all 41 existing events + most new ones. Coarse props only. |
-| `research` | **on** with an account until turned off; **off** without one, and on every account opened before migration 267 that never chose | full structural fingerprints, `edit_events` payloads, raw `_seed`, the 4 research-class events |
-| `market` | as `research` | the account's usage in k-anonymous totals that may be shared or licensed (`market_opt_in`) |
+| `research` | **off** — explicit opt-in | full structural fingerprints, `edit_events` payloads, raw `_seed`, the 4 research-class events |
 | `ai_prose` | **off** — reserved, no v1 events | future prose-delta analysis of `edit-prose` payloads. Named now so the consent UI doesn't churn later. |
 
 Rules:
 
 - **Stamp-at-write:** every row records the `consent_tier` in force at capture. Downgrades apply
   going forward; retroactive erasure goes through `purge_analytics_for_user()`. State this in the UI copy.
-- **Server clamps:** research and market = min(client-asserted, `profiles.telemetry_consent`), an absent `market` being off. Anonymous
-  requests clamp to `essential`/product — anon users can never contribute research rows or stand in the market totals (no account
+- **Server clamps:** effective tier = min(client-asserted, `profiles.telemetry_consent`). Anonymous
+  requests clamp to `essential`/product — anon users can never contribute research rows (no account
   to consent with).
 - **Client gates before enqueue:** `track()` checks a frozen `EVENT_CLASS` map (parallel to `EVENTS`)
   — `essential` | `research` (| `ai_prose` reserved). Research-class events are never even built
@@ -591,6 +590,5 @@ strength · graph topology of player-built regions.
   third-party CDPs.
 - **Trust posture, stated plainly for users:** product usage and settlement *structure* are
   collected to improve the generator; private campaign text, NPC secrets, and notes are user IP and
-  never enter analytics; research contribution is on for an account until it is turned off, never runs without one, and is
-  under a pseudonym and structural-only; data can
+  never enter analytics; research contribution is opt-in, anonymous, and structural-only; data can
   be deleted; DNT is honored.

@@ -106,8 +106,6 @@ const RULED = Object.freeze({
     + 'kit\'s Roll, which lays its own three, two or one columns by width under a basis caption said once (the switch, T-19).',
   'src/components/new/tabs/PowerTab.jsx :: houses': // 81215189b0 (R129): the houses that hold back from a power a crisis lifts
     'inline-run - the houses with one reason run inline before the reason itself, a short run of names in one sentence.',
-  'src/components/new/tabs/PointPeopleLine.jsx :: line.sides': // who stands for each power in a conflict (2026-12-25)
-    'inline-run - at most two people, one for each power of a conflict, run inline in one sentence, a comma between them.',
   'src/components/new/tabs/PowerTab.jsx :: ranked':
     'prose - a power\'s first three members, each a link inside its members line (the switch, T-19).',
   'src/components/new/tabs/PowerTab.jsx :: rungs':
@@ -170,8 +168,6 @@ const RULED = Object.freeze({
     'inline-run — the type filter\'s verbs run inline in one line (LOOK WORLD A 3: the list moved to relationshipsView.js).',
   'src/components/new/tabs/RumorsTab.jsx :: rumors':
     'card — a RumorCard carries the rumour, its provenance chain and its truth state.',
-  'src/components/new/tabs/RumorsTab.jsx :: rows': // 2026-12-25: a lifted rumour is a card of its own (LiftedRumorCard), drawn by the page and by the search
-    'card - the rumours a maker lifted, each its telling with where it is heard beneath it.',
   'src/components/new/tabs/RumorsTab.jsx :: words':
     'card — a TownRumorCard carries one of the town\'s own rumors, where it is heard and the maker\'s fold.',
   'src/components/new/tabs/TraditionsTab.jsx :: traditions':

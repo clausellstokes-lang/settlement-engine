@@ -28,7 +28,7 @@ const born = (seed) => {
 const of = (/** @type {string} */ seed) => { if (!births.has(seed)) births.set(seed, born(seed)); return births.get(seed); };
 /** every person's secret text in the town @param {string} seed @returns {string[]} */
 const secrets = (seed) => (of(seed).npcs || []).map((/** @type {any} */ n) => JSON.stringify(n.secret ?? ''));
-const OLD = 'shorting investments they publicly recommend', NOW = 'Bets against the ventures they talk their neighbours into';
+const OLD = 'shorting investments they publicly recommend', NOW = 'betting against the ventures they talk their neighbours into';
 /** [seed, why the old line was false there] */
 const NOT = [['r2r-hamlet-32', 'a hamlet with no house of finance'], ['r2r-town-17', 'no house of finance'], ['r2s-famine-metropolis-2', 'no house of finance']];
 
@@ -44,7 +44,7 @@ describe('TAIL-TIES-4 batch 3: a secret claims no investments the town has no ho
   });
 
   it('KEEP: the row\'s stakes still print beside it', () => {
-    const failures = collectSeedFailures(NOT, ([seed]) => { expect(secrets(seed).some((t) => t.includes('Nobody would trade with them again once the fraud was known')), seed).toBe(true); });
+    const failures = collectSeedFailures(NOT, ([seed]) => { expect(secrets(seed).some((t) => t.includes('Civil fraud liability')), seed).toBe(true); });
     expectNoSeedFailures(failures, 'the row\'s stakes still print beside it');
   });
 });

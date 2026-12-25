@@ -251,7 +251,7 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
         open={askMagic}
         tone="default"
         title="Does magic exist in these lands?"
-        body="This shapes every settlement in the realm: its mages and arcane orders, its magical events and its enchanted trade. Gods and temples remain either way."
+        body="This shapes every settlement in the realm: its mages and arcane orders, its magical events, its enchanted trade. Gods and temples remain either way. Belief is not a spell."
         choices={MAGIC_OPTIONS}
         defaultChoiceId={rememberedMagic}
         cancelLabel="Cancel"

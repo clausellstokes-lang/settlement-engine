@@ -156,7 +156,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.AGRICULTURAL,
       p: 0.8,
       on: !0,
-      desc: "Wheat, barley, and oats the place does not need itself",
+      desc: "Wheat, barley, oats beyond subsistence needs",
     },
     "Raw wool": { category: GOODS_CATEGORIES.RAW_MATERIALS, p: 0.7, on: !0, desc: "Unprocessed wool from sheep" },
     "Dairy products": { category: GOODS_CATEGORIES.FOOD_PROCESSED, p: 0.6, on: !0, desc: "Cheese, butter, milk" },
@@ -165,7 +165,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.FOOD_PROCESSED,
       p: 0.4,
       on: !0,
-      desc: "From local hives",
+      desc: "Local beekeeping products",
     },
     "Game meat": {
       category: GOODS_CATEGORIES.FOOD_PROCESSED,
@@ -208,13 +208,13 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.AGRICULTURAL,
       p: 0.9,
       on: !0,
-      desc: "Wheat, barley, and other grain in quantity",
+      desc: "Grain, wheat, barley in quantity",
     },
     [RAW_WOOL_AND_HIDES]: {
       category: GOODS_CATEGORIES.RAW_MATERIALS,
       p: 0.8,
       on: !0,
-      desc: "Unworked, sold in bulk",
+      desc: "Bulk unprocessed animal products",
     },
     Livestock: {
       category: GOODS_CATEGORIES.AGRICULTURAL,
@@ -226,9 +226,9 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.FOOD_PROCESSED,
       p: 0.8,
       on: !0,
-      desc: "Brought to market regularly",
+      desc: "Regular production for market",
     },
-    "Honey and beeswax": { category: GOODS_CATEGORIES.FOOD_PROCESSED, p: 0.5, on: !0, desc: "From hives kept here" },
+    "Honey and beeswax": { category: GOODS_CATEGORIES.FOOD_PROCESSED, p: 0.5, on: !0, desc: "Established beekeeping" },
     "Milled flour": {
       category: GOODS_CATEGORIES.FOOD_PROCESSED,
       p: 0.9,
@@ -299,7 +299,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.TRADE,
       p: 0.15,
       on: !1,
-      desc: "Captives held and sold on through slave markets.",
+      desc: "Captives trafficked on through slave markets and holding networks.",
     },
     "Guild-manufactured goods": {
       category: GOODS_CATEGORIES.MANUFACTURED,
@@ -320,7 +320,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.7,
       requiredInstitution: "Blacksmiths (3-10)",
       on: !0,
-      desc: "Good tools and plain arms",
+      desc: "Well-crafted implements and basic arms",
     },
     "Baked goods": {
       category: GOODS_CATEGORIES.FOOD_PROCESSED,
@@ -361,7 +361,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.5,
       requiredInstitution: CRAFT_GUILDS_5_15,
       on: !0,
-      desc: "Ships and builders cannot do without it",
+      desc: "Essential for shipping and construction",
     },
     "Ale (wholesale)": {
       category: GOODS_CATEGORIES.FOOD_PROCESSED,
@@ -382,7 +382,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.6,
       requiredInstitution: "Cobbler's guild",
       on: !0,
-      desc: "Footwear passed by the guild",
+      desc: "Guild-certified footwear",
     },
     "Finished garments": {
       category: GOODS_CATEGORIES.MANUFACTURED,
@@ -411,7 +411,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.LUXURY,
       p: 0.8,
       on: !0,
-      desc: "Fine things made by the best craftsmen",
+      desc: "High-quality crafted items",
     },
     "Fine metalwork and jewelry": {
       category: GOODS_CATEGORIES.LUXURY,
@@ -439,7 +439,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.9,
       requiredInstitution: CRAFT_GUILDS_30_80,
       on: !0,
-      desc: "Work from more than fifty trades",
+      desc: "50+ specializations available",
     },
     "Books and manuscripts": {
       category: GOODS_CATEGORIES.LUXURY,
@@ -453,7 +453,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.6,
       requiredInstitution: SPECIALIZED_METALWORKERS,
       on: !0,
-      desc: "Well-made equipment for war",
+      desc: "Professional military equipment",
     },
     "Fine textiles": {
       category: GOODS_CATEGORIES.LUXURY,
@@ -483,13 +483,13 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.9,
       requiredInstitution: "Banking district",
       on: !0,
-      desc: "Letters of credit, foreign loans",
+      desc: "Letters of credit, international finance",
     },
     "Extreme luxury goods": {
       category: GOODS_CATEGORIES.LUXURY,
       p: 0.8,
       on: !0,
-      desc: "Rare things and masterpieces",
+      desc: "Rare items, masterwork crafts",
     },
     "High art and culture": {
       category: GOODS_CATEGORIES.SERVICES,
@@ -508,15 +508,15 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.SERVICES,
       p: 0.9,
       on: !0,
-      desc: "Access to the powerful and to those who make the law",
+      desc: "Access to power, legal frameworks",
     },
-    "Rare spices and dyes": { category: GOODS_CATEGORIES.LUXURY, p: 0.7, on: !0, desc: "Brought from abroad" },
+    "Rare spices and dyes": { category: GOODS_CATEGORIES.LUXURY, p: 0.7, on: !0, desc: "Imported exotic materials" },
     "Master-crafted weapons": {
       category: GOODS_CATEGORIES.LUXURY,
       p: 0.6,
       requiredInstitution: SPECIALIZED_METALWORKERS,
       on: !0,
-      desc: "Arms and armour of the very best make",
+      desc: "Legendary quality arms and armour",
     },
     "Architectural services": {
       category: GOODS_CATEGORIES.SERVICES,
@@ -529,7 +529,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.SERVICES,
       p: 0.5,
       on: !0,
-      desc: "Texts printed in large numbers",
+      desc: "Mass-produced texts",
     },
   },
 };

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef } from 'react'; import { bringTo } from './bringTo.js';
+import { createContext, useContext, useEffect, useRef } from 'react';
 import { useStore } from '../../store/index.js';
 import { useDossierEntities } from './DossierEntityContext.jsx'; import { usePastPage } from './pastPage.js';
 
@@ -57,7 +57,7 @@ export function useEntityFocus(id, onFocus) {
   useEffect(() => {
     if (!storeFocused && !forced) return;
     onFocusRef.current?.();
-    if (storeFocused) bringTo(ref.current);
+    if (storeFocused) ref.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }, [ts, storeFocused, forced]);
   return { ref, isFocused: storeFocused || forced };
 }

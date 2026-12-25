@@ -37,11 +37,12 @@ import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
+import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
 import {
   ANON_SIZES, SIZE_LADDER, signInUnlocksClause,
 } from '../config/tierFacts.js';
 import { TIER_ORDER, POPULATION_RANGES } from '../data/constants.js';
+import { ANON_DRAFT_TTL_MS } from '../store/persistMerge.js';
 
 // Sizes per audience. The signed-in ladder is read from config/tierFacts.js; order
 // matters, the picker renders left-to-right. A signed-out visitor gets one station.
@@ -109,7 +110,7 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
         // A visitor's one size stands alone, as wide as its words, so its blot never spans the row (unit (36)(g)).
         flex: alone ? '0 0 auto' : (mobile ? '0 0 calc((100% - 2 * 8px) / 3)' : '1 1 0'), minWidth: mobile && !alone ? 0 : 'max-content',
         boxSizing: 'border-box', minHeight: 44,
-        padding: `${SP.xs}px ${mobile ? SP.xs / 2 : SP.sm}px`, // a phone's third of the row is as wide as the longest figure at 320
+        padding: `${SP.xs}px ${SP.sm}px`,
         // `backgroundColor` in both states, never `background`: a size that is left would keep the browser's own grey box
         backgroundColor: 'transparent', border: '1px solid transparent',
         cursor: 'pointer',
@@ -135,7 +136,7 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
         // The station's population band ("20–100") is the figure the reader compares
         // the sizes BY. Chrome, not prose: it is a figure under a label.
         fontSize: FS['14'], color: 'inherit', marginTop: 1,
-        fontVariantNumeric: 'oldstyle-nums', letterSpacing: mobile ? 0 : '0.01em', whiteSpace: 'nowrap',
+        fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: 'nowrap',
       }}>
         {popFigure(value)}
       </div>
@@ -221,7 +222,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
   // its number the counter's own cap of full forges (never typed) and its noun from the registry's two town forms. One forge
   // a day without an account (a1): after it the day is spent and the cap's block stands here, so no count of what is left
   // is ever printed.
-  const freeTodayLine = t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP,
+  const freeTodayLine = t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP, hours: ANON_DRAFT_TTL_MS / 3_600_000,
     towns: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany') });
   // The note's "Sign in" is a link inside its sentence: the sentence is split round the link's place.
   const [noteBefore, noteAfter] = t('hero.note', { signin: '\u0000' }).split('\u0000');
@@ -397,6 +398,10 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           perceivable without pointer state.
       */}
       <style>{`
+        .sf-gauge-station:focus-visible {
+          outline: 2px solid ${GOLD};
+          outline-offset: 2px;
+        }
         /* THE STAGE BACKDROP (C1r-c3). Faint, sepia-toned, masked top+bottom so
            it reads as a ground the strip sits ON, never a wash competing with the
            ink stations (opacity 0.13 keeps the INK labels + population figures AA
@@ -472,7 +477,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           // recap to a quiet subhead. Tier facts stay config-derived
           // (TIER_FACTS/SINGLE_DOSSIER_PRICE) so they can never drift from the cap.
           <>
-            <div style={{ textAlign: 'center' }}>
+            <div style={{ maxWidth: 460, margin: '0 auto', textAlign: 'center' }}>
               <div style={{ fontSize: FS['14'], color: BODY, marginBottom: SP.sm }}>
                 {t('hero.anonCap.spent')}
               </div>
@@ -564,7 +569,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       {/* Not at the day's cap (w9): there the unlock sentence carries the link. */}
       {isAnon && !atCap && (
         <p style={{
-          margin: `${SP.lg}px auto 0`,
+          margin: `${SP.lg}px auto 0`, maxWidth: 480,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
           {noteBefore}

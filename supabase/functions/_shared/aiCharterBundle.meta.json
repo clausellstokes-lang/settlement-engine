@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T11:01:59.177Z",
+  "generatedAt": "2026-12-23T12:06:21.932Z",
   "entry": "src/domain/aiCharter.js",
-  "sourceHash": "e617626827120e26",
+  "sourceHash": "f390254b92124cfa",
   "inputs": [
     "node_modules/immer/dist/immer.mjs",
     "node_modules/seedrandom/seedrandom.js",
@@ -24,7 +24,6 @@
     "src/data/people/crownFaceWords.js",
     "src/data/people/governmentPerson.js",
     "src/data/people/powerSentenceName.js",
-    "src/data/people/traitWords.js",
     "src/data/powerData.js",
     "src/data/resourceData.js",
     "src/data/stressTypes.js",
@@ -98,7 +97,6 @@
     "src/domain/people/nameHoldsRole.js",
     "src/domain/prosperityRank.js",
     "src/domain/region/deriveRegionalState.js",
-    "src/domain/region/edgeId.js",
     "src/domain/region/goodsCatalog.js",
     "src/domain/region/graph.js",
     "src/domain/region/neutralNeighbourEdges.js",

@@ -6,7 +6,7 @@
  * with no granary and three days of household stores: the frame presumes a common store. The chair's
  * rule: the line prints only where the record holds one (a granary, the vocabulary's `institution:
  * granary`). The draw resolves a refused row to the NEXT admitted row (`narrativeGenerator.js ::
- * generatePressureSentence`), so row 0 ("the remaining … reserves are in a few hands"), the same
+ * generatePressureSentence`), so row 0 ("the remaining … reserves are in few hands"), the same
  * presumption, declares it too.
  * #48: "Since the harvest failed … at least three powers are fighting over the stores" in a one-power
  * thorp whose famine failed its fishing: the row names the failed source from the food record, counts
@@ -34,8 +34,8 @@ describe('the famine pool: a common store, a failed source, the powers counted',
 
   it('one power, a failed fishing, no granary: no harvest, no count, no stores', () => {
     const line = textOf(PRESSURE_SENTENCES.famine({ ...base, powerCount: 1 })[1]);
-    expect(line).toMatch(/^Since the fishing failed, food is all that counts in X, /); // a pattern (proseDrawnAnchors)
-    for (const refused of ['harvest', 'three powers', 'the stores']) expectAbsentWithAnchor(line, refused, 'Since the fishing failed, food is all that counts in X, ');
+    expect(line).toMatch(/^Since the fishing failed, food is power in X, /); // a pattern (proseDrawnAnchors)
+    for (const refused of ['harvest', 'three powers', 'the stores']) expectAbsentWithAnchor(line, refused, 'Since the fishing failed, food is power in X, ');
   });
 
   it('two powers: the two, over what food is left', () => {
@@ -57,7 +57,7 @@ describe("the reader's two thorps, born as the app births them", () => {
   it('Batn al-Tahtānī (#40, Sahlfort in the older names): no granary, so no reserves are promised', () => {
     const s = born('rr2s-thorp-calm-rand-1', 'thorp', []);
     expect(s.economicState.foodSecurity.foodRecord.hasGranary).toBe(false);
-    for (const refused of ['reserves', 'stores']) expectAbsentWithAnchor(s.pressureSentence, refused, 'everything in Batn al-Tahtānī turns on food'); // 2026-12-23: a crisis raises a power of its own (59e25f41d9), so the thorp's line is the one that counts its powers
+    for (const refused of ['reserves', 'stores']) expectAbsentWithAnchor(s.pressureSentence, refused, 'whoever holds the food in Batn al-Tahtānī'); // 2026-12-23: a crisis raises a power of its own (59e25f41d9), so the thorp's line is the one that counts its powers
   });
 
   it('Archodion (#48): one power and a failed fishing, so no harvest and no three powers', () => {

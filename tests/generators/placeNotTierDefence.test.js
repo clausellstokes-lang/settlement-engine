@@ -6,7 +6,7 @@
  *
  *   - `factionDynamics.js :: computeFactionRelationships`, the Governing ↔ Military subordinate
  *     line "Command authority is unambiguous: soldiers enforce rather than govern." (since the W3 POW
- *     third seat's style pass: "The soldiers enforce the law and have no part in making it.");
+ *     third seat's style pass: "The soldiers enforce the law; they do not make it.");
  *   - `npcGenerator.js :: generateNPCs`, the tier's mandated "Guard Captain" (and the pool's);
  *   - `historyGenerator.js :: buildHistoricalEvent`, "Official guards" → "The garrison".
  *
@@ -22,7 +22,7 @@ import { defenseWordsFindings } from '../../src/domain/coherence/defenseWordsFin
 import { computeFactionRelationships } from '../../src/generators/factionDynamics.js';
 
 // Re-keyed with cause (W3 POW third seat, the owner's style law of 2026-11-07, worklist #30): the line's words moved, its gate did not.
-const LINE = 'The soldiers enforce the law and have no part in making it.';
+const LINE = 'The soldiers enforce the law; they do not make it.';
 const NO_FORCE = Object.freeze({ hasGarrison: false, hasWatch: false, hasMilitia: false, hasMercenary: false });
 
 /** @param {any} s */

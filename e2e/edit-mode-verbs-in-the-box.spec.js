@@ -16,7 +16,6 @@
  * leaving it by the store and by "Stop Editing" gone. Every other assertion is kept.
  */
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const PAID = {
   user: { id: 'mock-edit-verbs', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -47,7 +46,7 @@ async function savedPage(page, viewport) {
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
   expect(id, 'positive control: the town was saved').toBeTruthy();
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);

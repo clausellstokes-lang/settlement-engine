@@ -19,7 +19,7 @@ export const RULES = [
   {
     id: 'L2.siege.abroad', crisis: 'under_siege',
     reach: /nothing comes in by road|Trade by road, gate and water has stopped/,
-    claim: /\b(brought from abroad|from abroad|from distant (lands|parts)|from far (away|off)|imported from|the caravans\b|caravans (buy|come|arrive|stop|pass|crowd)|caravan masters|merchants from (abroad|afar)|foreign (merchants|traders)|passing trade|(road |coach )?travell?ers\b|pilgrims?\b)/i,
+    claim: /\b(brought from abroad|from abroad|from distant (lands|parts)|from far (away|off)|imported from|the caravans\b|caravans (buy|come|arrive|stop|pass)|caravan masters|merchants from (abroad|afar)|foreign (merchants|traders)|passing trade|(road |coach )?travell?ers\b|pilgrims?\b)/i,
     why: 'the siege stops everything coming in by road, gate or water; this unmarked line offers what comes from outside',
   },
   {
@@ -65,7 +65,7 @@ export const RULES = [
     reach: /War has taken the iron|the smiths have nothing to mend tools with/,
     chip: /^(Repairs|Tool manufacture|Weapon smithing|Tool repair|Blade sharpening)$/i,
     chipHouse: /smith|forge|metal|farrier/i,
-    claim: /\b(Reforge broken tools|Broken tools reforged|mend ironwork|ironwork mended|re-edge blades|blades re-edged)\b/i,
+    claim: /\b(Reforge broken tools|mend ironwork|re-edge blades)\b/i,
     rowsOnly: true,
     why: 'the page says war has taken the iron and the smiths have nothing to mend tools with; this unmarked smith row offers ironwork',
   },
@@ -168,7 +168,7 @@ export function law2(T, town) {
         // BAR5-MARKS (2026-11-16), A NAMED EXCLUSION of `L2.siege.cutgood`: a line that itself says its herbs run short
         // (`economy/incomeLineSiblings.js :: REMEDIES_SHORT_LINE`, "… made here, but few, while the herbs and reagents they need
         // run short"): it offers few remedies and says why, true beside the siege's cut (1 instance in the read's 300 at tip)
-        if (r.id === 'L2.siege.cutgood' && /\bbut few\b.*\brun short\b|\brunning short, so few\b/.test(s0)) continue;
+        if (r.id === 'L2.siege.cutgood' && /\bbut few\b.*\brun short\b/.test(s0)) continue;
         push(x.tab, x.i, s0);
         break;
       }

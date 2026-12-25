@@ -13,42 +13,39 @@
     The script is /unsubscribe.js, a file of its own because the site's policy allows no inline script.
   -->
   <style>
-    @font-face { font-family: 'Lora'; font-weight: 400; font-display: swap; src: url('/fonts/Lora-Regular.woff2') format('woff2'); }
-    @font-face { font-family: 'Lora'; font-weight: 700; font-display: swap; src: url('/fonts/Lora-Bold.woff2') format('woff2'); }
-    @font-face { font-family: 'Nunito'; font-weight: 800; font-display: swap; src: url('/fonts/Nunito-ExtraBold.woff2') format('woff2'); }
-    /* The site's look (docs/BRAND_AND_STYLE.md), its values written out, since this page loads no sheet of the app. */
     :root {
-      color-scheme: light;
-      --paper: #FBF5E6; --ink: #1B1408; --body: #4A3B22; --quiet: #6B5340;
-      --hairline: #C8B89A; --ring: #A0762A;
-      --gold: #C9A24C; --wash: #E6DBC6;
+      --ink: #23201a; --body: #4a463d; --muted-text: #4a463d;
+      --paper: #f6f2e9; --border: #ddd6c6; --rule: #b8945f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #efe9dc; --body: #cec7b8; --muted-text: #9a9385;
+        --paper: #1a1814; --border: #3a352c; --rule: #b8945f;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; background: var(--paper); color: var(--body);
-      font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5;
-      font-variant-ligatures: none; -webkit-text-size-adjust: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6; padding: 0 20px;
     }
-    .wrap { max-width: 666px; margin: 0 auto; padding: 48px 48px 64px; }
-    h1 { color: var(--ink); font-size: 32px; font-weight: 700; line-height: 1.2; margin: 0 0 8px; }
-    a { color: var(--body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-    a:hover { color: var(--ink); }
-    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-    .wrap > div p { margin: 0 0 24px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 0 64px; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif; color: var(--ink);
+      font-size: 28px; font-weight: 600; margin: 0 0 4px;
+    }
+    .wrap > div p { margin: 0 0 28px; font-size: 17px; }
     button {
-      font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800; line-height: 1.4;
-      color: var(--ink); background: var(--gold); border: 0; border-radius: 0;
-      min-height: 44px; padding: 12px 16px; cursor: pointer;
+      font: inherit; font-weight: 600; color: #23201a; background: #b8945f; border: 0;
+      min-height: 44px; padding: 8px 20px; cursor: pointer;
     }
-    button:disabled { color: var(--quiet); background: var(--wash); cursor: default; }
+    button:focus-visible, h1:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    button:disabled { opacity: 0.6; cursor: default; }
     footer {
-      margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline);
-      color: var(--quiet); font-size: 14px;
+      margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
+      color: var(--muted-text); font-size: 14px;
     }
-    @media (max-width: 600px) {
-      .wrap { padding: 32px 20px 48px; }
-      h1 { font-size: 28px; }
-    }
+    footer a { color: var(--ink); }
   </style>
   <script src="/unsubscribe.js" defer></script>
 </head>

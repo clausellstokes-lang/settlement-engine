@@ -9,7 +9,7 @@ import { visibleText } from '../../GalleryDescriptionEditor.jsx';
 import { usedTool } from '../../../lib/usage.js';
 import { setLeaveGuard } from '../../../hooks/useRoute.js';
 import { LINE_FIELD, PART_NAME } from '../accountTheme.js';
-import { Forwarded, Said } from './MailParts.jsx';
+import { Forwarded, Said, TALL } from './MailParts.jsx';
 
 const WRITING = Object.freeze({ name: W.message, clean: cleanMessage, written: cleanMessageWriting, quotes: true, tall: true });
 
@@ -106,8 +106,8 @@ export default function MailWriting({ mail, thread = null, forward = null, begin
             <div className="mail-find">
               <input id={`${id}-to`} aria-label={W.to} value={to} placeholder={W.toHint} autoComplete="off" autoCapitalize="none" spellCheck={false}
                 onChange={(e) => { setTo(e.target.value); setName(null); setNoOne(null); setFinding(false); lookup.current += 1; }}
-                style={{ ...LINE_FIELD, flex: '1 1 10rem', minWidth: 0 }} />
-              <Button type="submit" variant="secondary" busy={finding} disabled={finding || !to.trim()}>{W.find}</Button>
+                style={{ ...LINE_FIELD, ...TALL, flex: '1 1 10rem', minWidth: 0 }} />
+              <Button type="submit" variant="secondary" busy={finding} disabled={finding || !to.trim()} style={TALL}>{W.find}</Button>
             </div>
             <p role="status" className="mail-found">{name}</p>
             <Said said={noOne ? { words: off && noOne === W.noOne ? refusalWords('mail_off') : noOne, bad: true } : null} />
@@ -116,7 +116,7 @@ export default function MailWriting({ mail, thread = null, forward = null, begin
             <label htmlFor={`${id}-s`} className="mail-field" style={PART_NAME}>
               {W.subject}
               <input id={`${id}-s`} aria-label={W.subject} aria-describedby={`${id}-n`} value={subject} maxLength={SUBJECT_LIMIT} autoComplete="off"
-                onChange={(e) => setSubject(e.target.value)} style={LINE_FIELD} />
+                onChange={(e) => setSubject(e.target.value)} style={{ ...LINE_FIELD, ...TALL }} />
             </label>
             {/* its count, in the words' own form (DescriptionOnPaper) */}
             <span id={`${id}-n`} className="ms-count">
@@ -130,12 +130,12 @@ export default function MailWriting({ mail, thread = null, forward = null, begin
       {forward && <Forwarded message={forward.shown} />}
       <Said said={fault ? { words: fault, bad: true } : null} />
       {asking ? (
-        <InPlaceQuestion title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
+        <InPlaceQuestion tall title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
           onCancel={() => setAsking(null)} onConfirm={() => { const go = asking; setAsking(null); leaveRef.current = null; go(); }} />
       ) : (
         <div className="mail-acts">
-          <Button variant="primary" busy={busy} disabled={busy || (!thread && !name)} onClick={send}>{busy ? W.sending : W.send}</Button>
-          <Button variant="secondary" disabled={busy} onClick={() => { if (dirty) setAsking(() => onCancel); else onCancel(); }}>{W.cancel}</Button>
+          <Button variant="primary" busy={busy} disabled={busy || (!thread && !name)} onClick={send} style={TALL}>{busy ? W.sending : W.send}</Button>
+          <Button variant="secondary" disabled={busy} onClick={() => { if (dirty) setAsking(() => onCancel); else onCancel(); }} style={TALL}>{W.cancel}</Button>
         </div>
       )}
     </div>

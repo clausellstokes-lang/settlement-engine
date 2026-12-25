@@ -39,7 +39,6 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
-import { wantOnPrices } from './priceLines.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
@@ -318,22 +317,18 @@ export function npcInteriority({
  * and on the handler's card the line that names that agent (read by the names the lines print). The other half stands; the tie is left; no prose
  * is rewritten; the record is untouched. A town born after D-2 holds no such pair, so the reader hands every card back
  * as it is (the same object). Every print site of a person's goal reads the person through this one function.
- * A CHANGE OF THE SETTLEMENT KEEPS ITS PEOPLE as they are stored, so a want to buy a good "while the price is still fair" is
- * said over here on the prices of the day, as the forge says it at a birth (priceLines.js :: wantOnPrices).
  * @template T
  * @param {unknown} settlement @param {T} npc
- * @returns {T} the card itself, or a copy whose crossed goal halves read '', or whose want is said on the prices
+ * @returns {T} the card itself, or a copy whose crossed goal halves read ''
  */
 export function npcGoalShownOf(settlement, npc) {
   const card = /** @type {Record<string, unknown> | null} */ (npc && typeof npc === 'object' ? npc : null);
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = wantOnPrices(goal.short, settlement);
-  if (!withheld?.size && short === goal.short) return npc;
-  /** @type {Record<string, unknown>} */
-  const shown = { ...goal, short };
-  for (const k of withheld ?? []) shown[k] = '';
+  if (!withheld || !withheld.size) return npc;
+  const shown = { ...goal };
+  for (const k of withheld) shown[k] = '';
   return /** @type {T} */ ({ ...card, goal: shown });
 }
 

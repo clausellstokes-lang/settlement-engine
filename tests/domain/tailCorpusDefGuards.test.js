@@ -50,7 +50,7 @@ const DECLARED = [
   // RE-KEYED BY IDENTITY (FAULTS-DESKS, 2026-11-18; the chair's FR6, R8): the neighbours' line (v5 of both pools) is a
   // "record of crimes" line and now declares `court or gaol`, which none of these three towns keeps (no court sits, no gaol
   // stands), so it is refused there too. The same rows, the same towns, the same cured lines; "instead" is the sibling each
-  // town now prints: Safe v1 ("Crime … stays small"), Very Safe v2 ("The people of {settlement} walk about at any hour").
+  // town now prints: Safe v1 ("Crime … stays small"), Very Safe v2 ("You can walk {settlement} at any hour").
   { batch: 6, seed: 'r2s-infiltrated-village-2', pool: 'DS-DEF-3::Safe', vid: 2, instead: 1, why: 'nobody under arms: "enforcement keeps it down" (C18, Safe v2)' },
   { batch: 6, seed: 'r2r-thorp-28', pool: 'DS-DEF-3::Safe', vid: 4, instead: 1, why: 'nobody under arms: "plain that somebody keeps it that way" (Safe v2\'s sibling)' },
   { batch: 6, seed: 'r2r-village-49', pool: 'DS-DEF-3::Very Safe', vid: 3, instead: 2, why: 'nobody under arms: "enforcement far outweighs the criminals" (Safe v2\'s class)' },

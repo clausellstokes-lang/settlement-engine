@@ -23,7 +23,6 @@
  */
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-joint', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -44,7 +43,7 @@ const drop = (h) => h.evaluate((n) => n.remove());
 async function open(page, face, side, vp) {
   await page.setViewportSize(vp);
   await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, FREE);
-  if (side === 'right') { await page.goto('/account?section=preferences'); await page.getByRole('button', { name: 'Right side', exact: true }).click(); }
+  if (side === 'right') { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); }
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
@@ -52,7 +51,7 @@ async function open(page, face, side, vp) {
     const more = page.locator('.lk-dr-row__more');
     if (await more.isVisible()) await more.locator('summary').click();
     await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-    await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
     const town = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}));
     expect(town.id, 'presence control: the town was saved').toBeTruthy();
     await page.goto(`/settlements/${encodeURIComponent(String(town.id))}`);

@@ -114,7 +114,7 @@ describe('composeSettlementQuickGuide', () => {
     // RE-KEYED (R2-CODE-B-SIDE item 5, the chair's ruling: a frame that names an institution reads the roster):
     // the roster holds a market and no waterworks, so the hamlet's phrase names the market alone.
     expect(guide.identitySentence).toBe(
-      'Edznaxochitl is a Mesoamerican-inspired hamlet of 130 people, built on tribute and a market.',
+      'Edznaxochitl is a Mesoamerican-inspired hamlet of 130 people, built on tribute and market.',
     );
   });
 
@@ -166,11 +166,11 @@ describe('composeSettlementQuickGuide', () => {
     // RE-KEYED (R2-CODE-B-SIDE item 5): a village is a small place by its tier, so its phrase carries no wards and no
     // bureau (the chair's size ruling reaches every frame); the stack this pin holds still reads whole.
     expect(say('east_asian')).toBe(
-      'Testholm is an East-Asian-inspired village of 400 people, built around courtyards, kept in order by old families.',
+      'Testholm is an East-Asian-inspired village of 400 people, built around courtyards, ordered by lineage.',
     );
     expect(say('steppe')).toBe(
-      'Testholm is a Steppe-inspired village of 400 people, built for a herding life '
-      + 'half settled and half on the move, held by clan and caravan.',
+      'Testholm is a Steppe-inspired village of 400 people, built for a pastoral life '
+      + 'half-settled and half-moving, held by clan and caravan.',
     );
 
     // The article follows the label rather than being hardcoded 'a'.
@@ -206,9 +206,7 @@ describe('composeSettlementQuickGuide', () => {
     // market-and-waterworks needs market, with its twin), so neither presumes and neither moved.
     // 05b9e6d78861 -> 88e0e1bf1cd4 at CULTURES WIRE 1 (2026-12-21): the West-African-inspired scope added (the chair's ruling (c)).
     // 88e0e1bf1cd4 -> abdc5f6d8e0a at CULTURES WIRE 1: the East-African-inspired scope added.
-    // abdc5f6d8e0a -> 6fb60ac5cb58 on 2026-12-25 (every sentence said plainly): the scopes keep their terms in plainer words, and the paraphrases
-    // of four of them moved with the pass (arabic, east_asian, mesoamerican, steppe); all thirteen were read against their phrases again and hold.
-    const SCOPE_TEXT_DIGEST = '6fb60ac5cb58';
+    const SCOPE_TEXT_DIGEST = 'abdc5f6d8e0a';
     const scopesInKeyOrder = Object.values(CULTURE_PROFILES).map((profile) => profile.scope);
     const digest = (parts) => createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 12);
 
@@ -461,20 +459,20 @@ describe('composeSettlementQuickGuide', () => {
   });
 
   it('STYLE-2 A·O2: the culture scope line reads tier, terrain and route before it speaks, and the seed picks its frame', () => {
-    // soak1k-11, Gankhuushari: a steppe metropolis of 93,360 printed "a herding life half settled and half on the move"
+    // soak1k-11, Gankhuushari: a steppe metropolis of 93,360 printed "a pastoral life half-settled and half-moving"
     const metropolis = cultureScopeLine({ tier: 'metropolis', culturalIdentity: { key: 'steppe', label: 'Steppe-inspired' }, config: { terrainType: 'mountain', tradeRouteAccess: 'mountain_pass' } });
     expect(metropolis).toBe('Steppe-inspired, built on clan lines, held by clan and caravan.');
-    expect(cultureScopeLine({ tier: 'hamlet', culturalIdentity: { key: 'steppe', label: 'Steppe-inspired' } })).toMatch(/herding life/);
+    expect(cultureScopeLine({ tier: 'hamlet', culturalIdentity: { key: 'steppe', label: 'Steppe-inspired' } })).toMatch(/pastoral life/);
     // soak1k-3, Al-karez: an Arabic river port read "the caravan road"
     expect(cultureScopeLine({ tier: 'town', culturalIdentity: { key: 'arabic', label: 'Arabic-inspired' }, config: { terrainType: 'riverside', tradeRouteAccess: 'port' } }))
-      .toMatch(/living on endowments and the river trade\.$/);
+      .toMatch(/on endowed institutions and the river trade\.$/);
     // the seed chooses: frame 0 without one; the same seed the same frame forever; the facts never move
     const greek = { culturalIdentity: { key: 'greek', label: 'Greek-inspired' }, config: { terrainType: 'riverside', tradeRouteAccess: 'road' } };
     const lines = new Set();
     for (let i = 0; i < 40; i++) {
       const line = cultureScopeLine({ ...greek, _seed: `soak1k-${i}` });
       expect(line).toBe(cultureScopeLine({ ...greek, _seed: `soak1k-${i}` }));
-      expect(line).toMatch(/^Greek-inspired\b.*agora, by the river, and run by civic association\.$/i);
+      expect(line).toMatch(/^Greek-inspired\b.*agora, on riverside ground, and run by civic association\.$/i);
       expect(line).not.toMatch(/harbou?r|hillside/); // anchored: the toMatch above proves `line` is the live scope sentence
       lines.add(line);
     }
@@ -489,9 +487,9 @@ describe('composeSettlementQuickGuide', () => {
     // The six labels foodGenerator.js can emit, each as a clause rather than a
     // spliced field name ("deficit — active famine food security").
     expect(lives('Struggling', 'Deficit — Active Famine')).toBe(
-      'The economy is struggling; there is not enough food, and famine has set in.',
+      'The economy is struggling; food is in deficit and famine is active.',
     );
-    expect(lives('Poor', 'Deficit')).toBe('The economy is poor; there is not enough food.');
+    expect(lives('Poor', 'Deficit')).toBe('The economy is poor; food is in deficit.');
     expect(lives('Moderate', 'Import-Dependent')).toBe(
       'The economy is moderate; the food supply depends on imports.',
     );
@@ -530,7 +528,7 @@ describe('composeSettlementQuickGuide', () => {
     // a Secure band whose record leaves a share of the need unmet (r2r-thorp-4, -10, -16: 160 towns of the 800)
     expect(lives('Secure', { band: 'secure', gapPct: 12 })).toBe('The economy is moderate; the food supply is under pressure.');
     // "Import-Dependent" where no food comes in by trade (r2s-under_siege-hamlet-2, -village-1, -metropolis-1)
-    expect(lives('Import-Dependent', { band: 'importDependent', normalImportPct: 0 })).toBe('The economy is moderate; there is not enough food.');
+    expect(lives('Import-Dependent', { band: 'importDependent', normalImportPct: 0 })).toBe('The economy is moderate; food is in deficit.');
     // the guard town: a Secure band with no gap keeps its word
     expect(lives('Secure', { band: 'secure', gapPct: 0 })).toBe('The economy is moderate; the food supply is secure.');
   });

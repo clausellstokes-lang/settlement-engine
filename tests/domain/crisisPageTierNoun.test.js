@@ -5,7 +5,7 @@
  * Rung 1 counted 333 of 1,000 places calling themselves "town" when they are not one; 326 of
  * them are the crisis page's event line, "Religious Conversion, a crisis of the town itself."
  * (`crisisPage.js :: CRISIS_PAGE_COPY.nature.social`), and 8 more the cast's reason vocabulary,
- * "the town's defence, with no one named to lead it" (`crisisCast.js`). The page
+ * "the town's defence, with no one on the roster leading it" (`crisisCast.js`). The page
  * composer now routes its line and every reason it prints through the estate's ONE
  * substitution, `speakTierNoun`, with the place's tier noun, as lane TIER-NOUN-POOLS did for the
  * fixed pools. A town reads exactly as before (the substitution returns the line by identity).
@@ -51,7 +51,7 @@ describe('the crisis page names a thorp a thorp', () => {
         type: 'under_siege', label: 'Under Siege',
         cast: {
           nature: 'external',
-          roles: [{ role: 'defender', kind: 'institution', id: 'Palisade or earthworks', name: 'Palisade or earthworks', reason: "the town's defence, with no one named to lead it", temporary: false }],
+          roles: [{ role: 'defender', kind: 'institution', id: 'Palisade or earthworks', name: 'Palisade or earthworks', reason: "the town's defence, with no one on the roster leading it", temporary: false }],
           absent: [], stakes: [], levers: [],
         },
       }],

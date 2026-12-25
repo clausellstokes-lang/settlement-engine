@@ -318,7 +318,7 @@ export function law11(T, town) {
   // 11b.landOffers: a tick of "What the land offers" naming a material whose every ground is used up
   {
     const ls = T.tabs['Systems/Resources'] || [];
-    const i = ls.findIndex((l) => l === 'What the land offers:');
+    const i = ls.findIndex((l) => l === 'What the land offers');
     if (i >= 0 && ls[i + 1]) {
       for (const tick of ls[i + 1].split('✓').map((x) => x.trim()).filter(Boolean)) {
         const hit = OFFERS.find(([re]) => re.test(tick));
@@ -355,7 +355,7 @@ export function law11(T, town) {
   let warIron = false;
   try { warIron = warIronHookOutsideWar(rec) && !siegeOf(rec); } catch { warIron = false; }
   if (warIron && ironImports.length) {
-    const IRON_WANT = /\b[Ss]hort of iron\b|\bfor want of iron\b|\bWar has taken the iron\b|\bnothing to mend tools with\b|\bno iron\b|\bforges? (?:are |stand )?(?:quiet|cold|idle)\b|\(short\)/;
+    const IRON_WANT = /\bShort of iron\b|\bfor want of iron\b|\bWar has taken the iron\b|\bnothing to mend tools with\b|\bno iron\b|\bforges? (?:are |stand )?(?:quiet|cold|idle)\b|\(short\)/;
     const ironHouses = new Set(liveHouses.filter((h) => MATERIAL_OF[idOfHouse(h)] === 'ironOre').map((h) => h.name));
     for (const [tab, ls] of Object.entries(T.tabs)) {
       if (!DOSSIER.test(tab)) continue;

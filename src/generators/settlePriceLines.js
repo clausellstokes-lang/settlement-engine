@@ -8,8 +8,11 @@
  * It writes the record it is handed, and touches none that stores no prices. No randomness, no clock.
  * @enforced-by tests/domain/display/priceLines.test.js
  */
-import { pricedText, wantOnPrices } from '../domain/display/priceLines.js';
+import { goodIsDear, pricedText } from '../domain/display/priceLines.js';
 import { pricesOf } from '../domain/facts/prices.js';
+
+/** A want to buy "while the price is still fair" (data/people/goalFamilies.js): the good, and what is said where it is dear already. */
+const BUY_NOW = /^(Buy (.+) at the market in bulk this season), while the price is still fair\.$/;
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -32,7 +35,7 @@ export function settlePriceLines(settlement) {
   settleField(s.powerStructure, 'recentConflict', s);
   settleField(s, 'arrivalScene', s);
   for (const npc of Array.isArray(s.npcs) ? s.npcs : []) {
-    const short = wantOnPrices(npc?.goal?.short, s);
-    if (short !== npc?.goal?.short) npc.goal = { ...npc.goal, short };
+    const want = typeof npc?.goal?.short === 'string' ? BUY_NOW.exec(npc.goal.short) : null;
+    if (want && goodIsDear(want[2], s)) npc.goal = { ...npc.goal, short: `${want[1]}, before it costs even more.` };
   }
 }

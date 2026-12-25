@@ -57,7 +57,7 @@ export default function PeopleTab() {
         ]} />
       <PlaceTables />
       <UsageTable id="returns" heading="Who comes back, by week" {...returns} rows={weeks} sort={{ key: 'cohort', down: true }} rowKey={(r) => String(r.cohort)}
-        note="People by the week (from Monday) of their first visit, and how many were seen again exactly 1, 7 and 30 days after it. Each share is of the people for whom that day is over. A day that nobody has reached yet has no column. The table goes back 90 days at most."
+        note="People by the week (from Monday) of their first visit, and how many were seen again exactly 1, 7 and 30 days after it. Each share is of the people for whom that day is over; a day that is over for nobody yet has no column. The last 90 days alone."
         columns={[
           { key: 'cohort', head: 'Week of the first visit' }, { key: 'people', head: 'People', num: true },
           ...later,

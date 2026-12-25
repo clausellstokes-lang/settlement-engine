@@ -37,7 +37,7 @@ describe('the history hooks declare what their event does not guarantee', () => 
   // spreading district a town (re-keyed by cause: 18 → 20 rows). Item G (pf-160): the ailing and the poisoned ruler
   // exclude an elders' council too (re-keyed by cause; still 20 rows).
   // TAIL-HISTORY batch 1 (2026-11-15, the chair's Y1, Y7; READ-ALL 22261, 02538, B02462): the external threat's two war
-  // hooks ("wartime contracts", "The war party is hiding a way to talk") exclude `war: peace` (re-keyed by identity: 20 → 22 rows).
+  // hooks ("wartime contracts", "the war party is suppressing") exclude `war: peace` (re-keyed by identity: 20 → 22 rows).
   // TAIL-HISTORY-5 (2026-11-15, the chair's Y17; the exports' read X9 03015): the outside debt's creditor's agent "in town"
   // excludes `crisis: under_siege` (re-keyed by identity: 22 → 23 rows).
   it('the twenty-four declaring rows carry their atoms, every atom declarable', () => {
@@ -50,7 +50,7 @@ describe('the history hooks declare what their event does not guarantee', () => 
       'guild_conflict: guild',
       'guild_conflict: market, guild', // BAR3-PLACES-3 (2026-11-15, C13868): "both guilds" declares the guild too
       'external_threat: no war: peace', // TAIL-HISTORY batch 1: "…profits from wartime contracts"
-      'external_threat: no war: peace', // TAIL-HISTORY batch 1: "The war party is hiding a way to talk…"
+      'external_threat: no war: peace', // TAIL-HISTORY batch 1: "…the war party is suppressing"
       'resource_scarcity: market',
       'crime_wave: watch',
       'outside_debt: no crisis: under_siege', // TAIL-HISTORY-5: "A creditor's agent is in town…"
@@ -83,11 +83,11 @@ describe('the history hooks declare what their event does not guarantee', () => 
       ['a store of the scarce goods', { needs: ['market'] }], // W2-FIX-DATA-HISTORY item G: the hook's words (was "a warehouse full of")
       ['a guard captain is on the payroll', { needs: ['guardPresence'] }],
       ['a ledger names who was warned', { needs: ['market'] }],
-      ['something built to hold back the water', { needs: ['navigable'] }],
+      ['a structure meant to hold back the water', { needs: ['navigable'] }],
       ['the flood uncovered an old foundation', { needs: ['navigable'] }],
       ['a relic seized during the trial', { needs: ['institution: temple'] }],
       ['the pilgrim trade made one family', { needs: ['institution: temple'] }],
-      ['a rival shrine says that the relic', { needs: ['institution: temple'] }],
+      ['a rival shrine claims the relic', { needs: ['institution: temple'] }],
     ].map(([t, d]) => [t, { text: t, ...d }]));
     const bad = [];
     const failures = collectSeedFailures(SEEDS, (i) => {

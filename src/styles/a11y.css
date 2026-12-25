@@ -39,6 +39,7 @@
 *:focus-visible {
   outline: 3px solid var(--sf-focus);
   outline-offset: var(--sf-focus-ring-offset);
+  border-radius: 3px;
 }
 
 /* THE STICKY BAR DRAWS ITS RING INSIDE ITS OWN BOX.
@@ -83,19 +84,11 @@
 button,
 [role="button"],
 a,
+input[type="checkbox"],
+input[type="radio"],
 [tabindex]:not([tabindex="-1"]) {
   min-height: 24px;
   min-width: 24px;
-}
-
-/* A checkbox and a radio button are 18 px, their mark in the black of what is chosen. The room round one brings the label
- * that holds it to the 24 px floor above, and a press anywhere on the label counts. No weight, so a control that is
- * drawn some other way keeps its own size. */
-:where(input[type="checkbox"], input[type="radio"]) {
-  width: 18px;
-  height: 18px;
-  margin: 3px;
-  accent-color: var(--oc-ink-deepest);
 }
 
 /* Respect user motion preferences. */
@@ -124,7 +117,7 @@ a,
   background-color: var(--sf-btn-bg, transparent);
 }
 .sf-btn:hover:not(:disabled) {
-  background-color: var(--sf-btn-hover-bg, color-mix(in srgb, var(--sf-btn-bg, transparent), var(--oc-ink-deepest) 8%));
+  background-color: var(--sf-btn-hover-bg, color-mix(in srgb, var(--sf-btn-bg, transparent), #1c1409 8%));
 }
 
 /* Visually hidden but accessible to assistive tech. Used by IconButton
@@ -139,34 +132,32 @@ a,
   border: 0;
 }
 
-/* Skip-to-content link: the first focusable element in the DOM (App.jsx renders
+/* Skip-to-content link — the first focusable element in the DOM (App.jsx renders
  * <a href="#main-content" class="skip-link">). Off-screen until focused, then it
- * slides into view so a keyboard/SR user can jump past the header/nav to <main>.
- * Its one definition. Pale gold on black, square; the ring is the one above, in the
- * paper's colour because the link lies on the painted wood. */
+ * slides into view so a keyboard/SR user can jump past the header/nav to <main>. */
 .skip-link {
   position: absolute;
-  top: -56px;
+  top: -48px;
   left: 8px;
-  /* Meet the 44x44 mobile touch-target floor (tests/e2e mobile-pointer-targets):
-   * min-height + inline-flex centering guarantees at least 44px tall regardless of
+  /* Meet the 44×44 mobile touch-target floor (tests/e2e mobile-pointer-targets):
+   * min-height + inline-flex centering guarantees ≥44px tall regardless of
    * line-height, instead of relying on padding math that yields ~38px. */
   box-sizing: border-box;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  /* its ground and ink are index.css's: the top bar's plates, pale gold on near-black (row 1025) */
   padding: 8px 16px;
   z-index: 2000;
-  background: var(--oc-ink-deepest);
-  color: #e8c98a;
-  --sf-link-ink: #e8c98a; /* the links' sign on focus keeps its own ink on its dark ground (below) */
-  --sf-focus: var(--sem-page-bg);
-  font-weight: 700;
+  border-radius: 0 0 4px 4px;
   text-decoration: none;
+  font-weight: 600;
   transition: top 0.15s ease;
 }
 .skip-link:focus {
-  top: 8px;
+  top: 0;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 /* THE LINK'S SIGN (the owner, 2026-12-15: every link bolds or pops when the pointer is on it). ONE RULE for the

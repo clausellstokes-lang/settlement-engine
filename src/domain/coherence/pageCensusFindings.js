@@ -217,7 +217,7 @@ const F4_TESTS = /** @type {const} */ ([
   ['ore', 'Local ore feeds the smithy', /smith|forge|foundr|smelt|metal|armou?r|weapon/],
   ['coal', 'Local coal fires the forges, ', /smith|forge|foundr|smelt|metal|armou?r|weapon/],
   ['quarry', 'Local quarry provides dressed stone', /quarr|mason|stone/],
-  ['saw', 'felled every year, and the logs are cut into planks', /sawmill|lumber|timber|carpent|wood|forest/],
+  ['saw', 'managed felling and sawmilling', /sawmill|lumber|timber|carpent|wood|forest/],
 ]);
 
 /**
@@ -353,7 +353,7 @@ export function pageCensusFindings(settlement, views) {
   });
   run('P14', () => {
     if (!SMALL.has(s(rec.tier))) return null;
-    const words = all.find((l) => /urban food supply|dense populations|^So many people can be fed because/.test(l));
+    const words = all.find((l) => /urban food supply|dense populations/.test(l));
     const districts = all.find((l) => l !== OV[1] && /\bdistricts?\b|whole quarters/i.test(l) && !/\(district\)/.test(l));
     return words || districts ? [words || districts, `tier ${s(rec.tier)}`] : null;
   });

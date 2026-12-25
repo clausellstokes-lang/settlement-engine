@@ -42,11 +42,11 @@ describe('A1 the rows declare what they name', () => {
 
 describe('A1b the courts only where a courthouse stands', () => {
   it('the court is named only on a roster that holds one', () => {
-    expect(String(/** @type {any} */ (PRESSURE_SENTENCES.religious_conversion({ name: 'X', hasCourt: true })[1]).text)).toContain('and the courts are not equipped to settle it quickly');
+    expect(String(/** @type {any} */ (PRESSURE_SENTENCES.religious_conversion({ name: 'X', hasCourt: true })[1]).text)).toContain('that the courts are not equipped');
     const none = String(/** @type {any} */ (PRESSURE_SENTENCES.religious_conversion({ name: 'X', hasCourt: false, govFaction: 'Town Council' })[1]).text);
     // anchored: the next line asserts the same row printed its council clause
     expect(none).not.toMatch(/court/i);
-    expect(none).toContain('and the Town Council is not equipped to settle it quickly'); // NAMES-1 (CN1): the article
+    expect(none).toContain('that the Town Council is not equipped to resolve quickly'); // NAMES-1 (CN1): the article
   });
 });
 
@@ -98,7 +98,7 @@ describe('A3 the history\'s character, born in the census shape', () => {
     expect(born('r2s-occupied-village-0').history.historicalCharacter).not.toMatch(/merchant class/);
   });
   it('r2s-famine-town-0 (a market) keeps the line', () => {
-    expect(born('r2s-famine-town-0').history.historicalCharacter).toMatch(/There were merchants here before the /);
+    expect(born('r2s-famine-town-0').history.historicalCharacter).toMatch(/didn't create the merchant class/);
   });
 });
 
@@ -108,7 +108,7 @@ describe('A4 a famine with fewer than two powers says no one eats well (R2-CODE-
     expectNoSeedFailures(collectSeedFailures([['r2s-famine-thorp-0', 'thorp'], ['r2s-famine-hamlet-0', 'hamlet']], ([seed, size]) => {
       // fewer than two powers in a famine is the law before the grid of governments: today the crisis raises a power of its own (59e25f41d9)
       const s = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded', settType: size, selectedStresses: ['famine'], selectedStressesRandom: false }), _seatLawVersion: 2 }, null, { seed, customContent: {} }));
-      expect(String(s.pressureSentence), `${seed}: the famine's power line prints`).toMatch(/^Since the \w+ failed, food is all that counts in /);
+      expect(String(s.pressureSentence), `${seed}: the famine's power line prints`).toMatch(/^Since the \w+ failed, food is power in /);
       expect(String(s.pressureSentence), `${seed}: nobody eats well`).not.toMatch(/eats? well/); // anchored: the line above asserts the same sentence prints; red at 8e6fd5e58
     }), 'a famine with fewer than two powers says no one eats well');
   });

@@ -30,7 +30,8 @@
  * THE ARMS (E61 (4)), each for EVERY row at once:
  *   (a) NO MIGRATION: a place born with every law dark keeps every law at 1 through save, load, section regen, the
  *       edit re-derive at the tick (`applyRosterDecreesAtTick` -> `regenerateWithLayer`, both SAVED-SEAT's arm 6 road
- *       and SAVED-TOWN's re-derive), the clone seam, three months of play and the import (the gallery body), ON A BUILD WITH EVERY DIAL LIT, under a lit form config.
+ *       and SAVED-TOWN's re-derive), the clone seam, three months of play and the import (the gallery body and a
+ *       reconciled export), ON A BUILD WITH EVERY DIAL LIT, under a lit form config.
  *   (b) THE CONVERSE: a place born lit keeps every marker through the same steps, under a dark form config.
  *   (c) INDEPENDENCE: each law lit ALONE marks only its own key; no law's marker rides another's mint.
  *   (d) BIRTHS: "Apply Saved Configuration & Regenerate" and the full reroll mint every marker lit.
@@ -265,6 +266,8 @@ async function buildUnder(lit, { full = true } = {}) {
     G.time = await import('../../src/domain/timeProgression.js');
     G.migration = await import('../../src/lib/settlementConfigMigration.js');
     G.gallery = await import('../../src/store/galleryImportSettlement.js');
+    G.recon = await import('../../src/lib/importReconciliation.js');
+    G.accountData = await import('../../src/lib/accountData.js');
     G.band = await import('../../src/generators/npc/powerBand.js');
   }
   await G.boundary.loadGenerationLawPayloads();
@@ -409,8 +412,8 @@ function playThreeMonths(G, world) {
   return current;
 }
 
-/** THE IMPORT: the gallery body (its network door answered, the client strip, the veil and the scrubs real), of the same
- *  saved place. (The reconciled export went with the account's file on 2026-12-25.) */
+/** THE IMPORT: the gallery body (its network door answered, the client strip, the veil and the scrubs real) and a
+ *  reconciled export (`admitExistingCampaignImport`), of the same saved place. */
 async function importsOf(G, world, slug) {
   door.rows[slug] = { id: `d-${slug}`, name: world.name, tier: world.tier, data: JSON.parse(JSON.stringify(world)) };
   const state = { auth: { user: { id: 'u-1' }, tier: 'premium' }, maxSaves: () => 50, savedSettlements: [] };
@@ -420,7 +423,22 @@ async function importsOf(G, world, slug) {
   } finally {
     door.open = false;
   }
-  return { gallery: state.savedSettlements[0].settlement };
+  const text = JSON.stringify({
+    version: G.accountData.ACCOUNT_EXPORT_VERSION,
+    campaigns: [],
+    settlements: [{ id: `s-${slug}`, name: world.name, tier: world.tier, settlement: JSON.parse(JSON.stringify(world)) }],
+  });
+  const ingest = G.recon.ingestSettlementForgeExport(text, {
+    label: `${slug}.sf.json`, ingestedAt: NOW, storageRef: `local-file:${slug}.sf.json`,
+  });
+  expect(ingest.ok, 'the export did not ingest').toBe(true);
+  const admitted = await G.recon.admitExistingCampaignImport(ingest.value, {
+    targetCampaign: { id: 'target-campaign', name: 'Current campaign', settlementIds: [] },
+    existingSettlements: [],
+    existingCampaigns: [],
+  });
+  expect(admitted.ok, 'the reconciled export was not admitted').toBe(true);
+  return { gallery: state.savedSettlements[0].settlement, reconciled: admitted.value.proposals[0].normalizedInput.settlement };
 }
 
 /**
@@ -458,6 +476,7 @@ async function walk(G, row, formConfig, slug) {
   steps.push(['advanceTime x3', played]);
   const imported = await importsOf(G, saved.settlement, slug);
   steps.push(['the gallery import (importGallerySettlementImpl)', imported.gallery]);
+  steps.push(['the reconciled export (admitExistingCampaignImport)', imported.reconciled]);
   return { steps, controls, rederived: derived.world, newcomer: derived.newcomer };
 }
 
@@ -473,6 +492,7 @@ const LIVE_CONTROLS = Object.freeze({
 });
 const IMPORT_STEPS = Object.freeze([
   'the gallery import (importGallerySettlementImpl)',
+  'the reconciled export (admitExistingCampaignImport)',
 ]);
 
 // ── the builds and the two places ────────────────────────────────────────────────────────────────────────────────

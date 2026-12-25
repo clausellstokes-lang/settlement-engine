@@ -56,12 +56,22 @@ export function paperParams(key, bands) {
   };
 }
 
-/** The one filter of an outline, over the user space's stretch from `y`, `height` tall: the wander, the ease and the tear. */
-function edgeFilter(id, y, height, p) {
+/** The SVG of one paper's outline: a white mask, full over the core, sized 100% of the box it is drawn on. */
+export function paperSvg(p) {
   const f4 = (v) => +v.toFixed(4);
+  const g = (id, x2, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
+  // the alpha before the ease: field + amp * env * (2 * wander - 1), held in [0, 1] by the composite's own clamp
   const kt = 5, aj = 0.6;      // the tear's line: its softness (a few px of the fade) and the fibres' reach
   const kg = 7;                // the gate's softness: a torn stretch comes and goes over a long run
-  return `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="${y}" width="100%" height="${height}" color-interpolation-filters="sRGB">`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs>`
+    + (p.l ? g('l', p.l, 0) : '') + (p.r ? g('r', -p.r, 0) : '') + (p.t ? g('t', 0, p.t) : '') + (p.b ? g('b', 0, -p.b) : '')
+    + `<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>`
+    + (p.l ? `<rect width="${p.l}" height="100%" fill="url(#l)"/>` : '')
+    + (p.r ? `<svg x="100%" overflow="visible"><rect x="-${p.r}" width="${p.r}" height="100%" fill="url(#r)"/></svg>` : '') + `</mask>`
+    + `<mask id="y" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>`
+    + (p.t ? `<rect width="100%" height="${p.t}" fill="url(#t)"/>` : '')
+    + (p.b ? `<svg y="100%" overflow="visible"><rect y="-${p.b}" width="100%" height="${p.b}" fill="url(#b)"/></svg>` : '') + `</mask>`
+    + `<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
     + `<feTurbulence type="fractalNoise" baseFrequency="${p.long}" numOctaves="2" seed="${p.seed}" result="nl"/>`
     + `<feTurbulence type="fractalNoise" baseFrequency="${p.short}" numOctaves="2" seed="${(p.seed + 7) % 100000}" result="ns"/>`
     + `<feComposite in="nl" in2="ns" operator="arithmetic" k1="0" k2="${p.mix}" k3="${f4(1 - p.mix)}" k4="0" result="n"/>`
@@ -81,34 +91,8 @@ function edgeFilter(id, y, height, p) {
     // w = gate * (1 - u); the paper outside the line keeps 1 - step of its strength where the gate is open
     + `<feComposite in="g" in2="u" operator="arithmetic" k1="-1" k2="1" k3="0" k4="0" result="w"/>`
     + `<feComposite in="m" in2="w" operator="arithmetic" k1="${-p.step}" k2="1" k3="0" k4="0" result="o"/>`
-    + `<feFlood flood-color="white"/><feComposite in2="o" operator="in"/></filter>`;
-}
-
-/** The SVG of one paper's outline: a white mask, full over the core, sized 100% of the box it is drawn on. */
-export function paperSvg(p) {
-  const g = (id, x2, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
-  // A FOOT OF ITS OWN (LAST CHECKS 1): the noise lies over the image from its head, so a sheet's height, which its words make,
-  // picked the stretch of noise its foot fell on, and at some heights that stretch reads straight. `p.foot` (another paper's
-  // figures) draws the foot band alone, measured up from the image's own foot, so it is one edge at every height; the head and the
-  // sides are drawn as if the paper ran on, and the paper is the product of the two, as a page's four strips are.
-  const own = !!p.foot && !!p.b;
-  const foot = own
-    ? `<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-${p.b}"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>`
-      + edgeFilter('h', -p.b, p.b, p.foot) + `<mask id="z" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">`
-      // the core stops 1 px inside the band, whose inner end is full, so no hairline opens where the two meet
-      + `<svg height="100%" y="-${p.b - 1}" overflow="visible"><rect width="100%" height="100%" fill="white"/></svg>`
-      + `<svg y="100%" overflow="visible"><g filter="url(#h)"><rect y="-${p.b}" width="100%" height="${p.b}" fill="url(#b)"/></g></svg></mask>`
-    : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs>`
-    + (p.l ? g('l', p.l, 0) : '') + (p.r ? g('r', -p.r, 0) : '') + (p.t ? g('t', 0, p.t) : '') + (p.b && !own ? g('b', 0, -p.b) : '')
-    + `<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>`
-    + (p.l ? `<rect width="${p.l}" height="100%" fill="url(#l)"/>` : '')
-    + (p.r ? `<svg x="100%" overflow="visible"><rect x="-${p.r}" width="${p.r}" height="100%" fill="url(#r)"/></svg>` : '') + `</mask>`
-    + `<mask id="y" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>`
-    + (p.t ? `<rect width="100%" height="${p.t}" fill="url(#t)"/>` : '')
-    + (p.b && !own ? `<svg y="100%" overflow="visible"><rect y="-${p.b}" width="100%" height="${p.b}" fill="url(#b)"/></svg>` : '') + `</mask>`
-    + edgeFilter('f', 0, '100%', p) + `${foot}</defs>`
-    + (own ? '<g mask="url(#z)">' : '') + `<g filter="url(#f)"><g mask="url(#y)"><rect width="100%" height="100%" fill="white" mask="url(#x)"/></g></g>` + (own ? '</g>' : '') + '</svg>';
+    + `<feFlood flood-color="white"/><feComposite in2="o" operator="in"/></filter></defs>`
+    + `<g filter="url(#f)"><g mask="url(#y)"><rect width="100%" height="100%" fill="white" mask="url(#x)"/></g></g></svg>`;
 }
 
 /** The outline as a CSS image. */

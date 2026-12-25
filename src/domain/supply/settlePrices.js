@@ -17,15 +17,15 @@ import { DERIVED_OFFERS } from '../../data/townOffers.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { goodsAccountOf, priceStepsOf } from './goodsAccount.js';
 import { goodsTownOf } from './goodsTownInputs.js';
-import { goesOnWithout, storedPriceOf } from './servicePrices.js';
-import { lacksByHouse, settleLineSupply, supplyMarksOf, waresMadeBy } from './supplyMarks.js';
+import { storedPriceOf } from './servicePrices.js';
+import { lacksByHouse, settleLineSupply, supplyMarksOf } from './supplyMarks.js';
 
 /** @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount */
 /** @typedef {Record<string, any>} Row */
 
 /**
  * The steps of the entries a page may derive.
- * @param {GoodsAccount} account @param {any} record @param {(house: string) => string[]} lacking
+ * @param {GoodsAccount} account @param {any} record @param {(house: string) => boolean} lacking
  * @returns {Array<{ name: string, institution: string, step: string, why?: string }>}
  */
 function offerStepsOf(account, record, lacking) {
@@ -40,20 +40,6 @@ function offerStepsOf(account, record, lacking) {
 }
 
 /**
- * Whether anything an institution offers goes on without what it has none of: a service on the page, or one a page may derive for it.
- * @param {GoodsAccount} account @param {import('./goodsTownInputs.js').GoodsTown} town
- * @param {{ availableServices?: Record<string, Row[] | null> | null, config?: { magicExists?: boolean } | null }} record @returns {(house: string) => boolean}
- */
-function goesOnHere(account, town, record) {
-  const rows = [...Object.values(record.availableServices || {}).filter(Array.isArray).flat().filter((row) => row && !row.custom && row.source !== 'custom').map(({ name, institution }) => ({ name, houses: [institution] })),
-    ...DERIVED_OFFERS.filter((offer) => record.config?.magicExists !== false || !offer.needsMagic).map(({ name, bearers }) => ({ name, houses: bearers }))];
-  return (house) => {
-    const made = new Set(town.houses.filter(({ name, shown = name }) => shown === house).flatMap(({ id }) => waresMadeBy(id)));
-    return rows.some(({ name, houses }) => houses.includes(house) && goesOnWithout(account, String(name ?? ''), house, made));
-  };
-}
-
-/**
  * Lay the prices on a record whose economy, services and roster are final.
  * @param {any} record the settlement, or the parts of one in the making in its shape; its economy and its lists of services are written
  * @param {any} quietFood the food security of the same place in calm times
@@ -63,7 +49,7 @@ export function settlePrices(record, quietFood) {
   const town = goodsTownOf(record, quietFood);
   const account = goodsAccountOf(town);
   const lacks = lacksByHouse(account, town);
-  const lacking = (/** @type {string} */ house) => (lacks.get(house) || []).flatMap(({ state, ware }) => (state === 'bought' ? [] : [ware]));
+  const lacking = (/** @type {string} */ house) => (lacks.get(house) || []).some(({ state }) => state !== 'bought');
   for (const rows of Object.values(record.availableServices || {})) {
     if (!Array.isArray(rows)) continue;
     rows.forEach((row, i) => {
@@ -76,7 +62,7 @@ export function settlePrices(record, quietFood) {
   }
   record.economicState.priceSteps = priceStepsOf(account);
   record.economicState.offerSteps = offerStepsOf(account, record, lacking);
-  record.economicState.supplyMarks = supplyMarksOf(lacks, record, goesOnHere(account, town, record));
+  record.economicState.supplyMarks = supplyMarksOf(lacks, record);
   settleLineSupply(lacks, record);
   return account;
 }

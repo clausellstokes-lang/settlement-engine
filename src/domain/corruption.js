@@ -26,7 +26,6 @@ import { firstRankMembershipOf } from './people/membership.js';
 // so it imports the LIGHT leaf directly — importing from npcData.js would drag that 64 kB
 // module into the first-paint static closure (FP-G3 reclaim). @see data/npcTraitWeights.js
 import { TRAIT_ALIGNMENT, acquiredTraitDescriptors } from '../data/npcTraitWeights.js';
-import { traitWords } from '../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words
 
 // ── Eligibility: corruptible flaws → corruption vector ──────────────────────
 // Maps the susceptible NPC personality flaws (from npcData.js negative+neutral)
@@ -78,10 +77,13 @@ export function corruptionVectorForFlaw(flaw) {
  *  flaw. Since trait generation now makes flaw genuinely optional, a temperament
  *  must never masquerade as a corruptible flaw, or a temperament-only NPC would be
  *  (mis)read as corruptible and turned by the sim, breaking the no-flaw rule.
- *  Of several flaws the first that is corruptible.
  *  @param {import('./settlement.schema.js').SimNpc} npc @returns {string|null} */
 export function npcCorruptibleFlaw(npc) {
-  return [npc?.personality?.flaw, npc?.flaw].flatMap(traitWords).find(isCorruptibleFlaw) ?? null;
+  const candidates = [npc?.personality?.flaw, npc?.flaw];
+  for (const c of candidates) {
+    if (isCorruptibleFlaw(c)) return String(c).toLowerCase();
+  }
+  return null;
 }
 
 /**
@@ -208,7 +210,7 @@ function authoredAlignmentTraits(npc = {}) {
   if (!p) core = [];
   else if (typeof p === 'string') core = [p];
   else if (Array.isArray(p)) core = p.filter((x) => typeof x === 'string');
-  else core = [p.dominant, p.flaw, p.modifier].flatMap(traitWords);
+  else core = [p.dominant, p.flaw, p.modifier].filter((x) => typeof x === 'string');
   return acquired.length ? [...core, ...acquired] : core;
 }
 

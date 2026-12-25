@@ -34,7 +34,6 @@ import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
 // Structured server-side error logging — the real (possibly internal) detail is
 // logged here; clients only ever see a generic message.
 import { logError } from "../_shared/logError.ts";
-import { threadWithPictures } from "../_shared/supportPictures.ts";
 import { deviceLabelFromRequest, isSessionSuperseded } from "../_shared/sessionGate.ts";
 // AI pricing resync — the deterministic core (parsers, merge guards, calibration)
 // lives in a shared PURE module (_shared/pricingResync.ts) so BOTH the manual
@@ -1916,8 +1915,7 @@ export async function handleAdminActions(
         }
         const { data, error } = await userClient.rpc("list_ticket_thread", { p_id: ticketId });
         if (error) return adminFail(error, 500);
-        const events = await threadWithPictures(userClient, adminClient.storage, ticketId, data, (m) => logError("admin-actions", callingUser.id, m));
-        return json({ success: true, events });
+        return json({ success: true, events: data || [] });
       }
 
       // Claim a ticket — assign to the calling agent. Audited in the RPC.

@@ -202,16 +202,3 @@ it('the password is a method like the others: a row, its name and its state; the
   expect(screen.getByText('Where you are signed in')).toBeTruthy();
   expect(screen.queryByText(/me@example\.test/)).toBeNull(); // anchored: the section is drawn
 });
-
-// The owner's word of 2026-12-25: the company's own mark before each name, once a row, and none in the button.
-it('"Discord" and "Google" each stand after their own mark, one a row, with the sign-in form\'s gap', async () => {
-  getIdentities.mockResolvedValue([{ id: 'g', provider: 'google' }, { id: 'e', provider: 'email' }]);
-  render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
-  for (const [name, provider] of [['Discord', 'discord'], ['Google', 'google']]) {
-    const said = await screen.findByText(name);
-    expect(said.style.gap).toBe('10px');
-    expect(said.firstElementChild.getAttribute('data-provider-mark')).toBe(provider);
-    expect(said.parentElement.querySelectorAll('[data-provider-mark]')).toHaveLength(1);
-  }
-  expect(document.querySelectorAll('button [data-provider-mark]')).toHaveLength(0);
-});

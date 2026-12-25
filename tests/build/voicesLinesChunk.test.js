@@ -24,7 +24,7 @@ const requireDist = process.env.VERIFY_DIST === '1';
 const distExists = existsSync(ASSETS);
 
 /** A said line, a re-worded version of it (V-7 (13)), and a liar line: three marks only the lines carry. */
-const MARKS = Object.freeze(['SAID.inst.workshop-ordinary.2', 's done, but then you', 'LIE.smuggling.1']);
+const MARKS = Object.freeze(['SAID.inst.workshop-ordinary.2', 'Nobody here shows an outsider how it', 'LIE.smuggling.1']);
 
 describe('the voices lines in the built dist', () => {
   it('dist/assets exists when VERIFY_DIST=1 (a skipped build gate is green-on-nothing)', () => {

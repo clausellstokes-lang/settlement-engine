@@ -239,7 +239,7 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
 
     // the word, the safety line and the recent conflict name no hidden power, by the name it has or by one it had
     const guard = [{ faction: 'Military', category: 'military' }, { faction: 'The Iron Hand', formerNames: ['Military'], category: 'military' }, { faction: 'The Iron Hand', formerNames: [null, 7, 'Merchants', 'Military'], category: 'other' }];
-    const quarrel = 'The military commanders want more power over the civilian courts, and the council is losing ground.';
+    const quarrel = 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.';
     const lines = (stability, safetyDesc, recentConflict, pressureSentence) => ({ powerStructure: { stability, recentConflict }, pressureSentence, economicState: { safetyProfile: { safetyLabel: 'Safe', safetyDesc } } });
     const toldLines = (p) => [p.powerStructure.stability, p.economicState.safetyProfile.safetyDesc, p.powerStructure.recentConflict, p.pressureSentence];
     for (const row of guard) {

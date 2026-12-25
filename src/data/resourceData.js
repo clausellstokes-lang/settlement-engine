@@ -14,7 +14,7 @@ import { TAG } from './entityTags.js';
 export const RESOURCE_DATA = {
   fishing_grounds: {
     label: "Fishing Grounds",
-    desc: "Deep water or a reef close to shore, and a steady supply of fish and seafood.",
+    desc: "Deep water or a reef close to shore. It gives a steady supply of fish and seafood.",
     commodities: ["fish", "salt"],
     instBoosts: { dock: 1.6, fishm: 2.0, salt: 1.5, fisher: 1.8, fish: 1.6 },
     tradeGoods: ["Salted fish", "Smoked seafood", "Fish oil"],
@@ -83,7 +83,7 @@ export const RESOURCE_DATA = {
   },
   fertile_floodplain: {
     label: "Fertile Floodplain",
-    desc: "The river floods the farmland every year and renews the soil, so the harvests are rich.",
+    desc: "The river floods every year and renews the soil. The farmland gives rich harvests.",
     commodities: ["grain", "livestock"],
     instBoosts: { farm: 1.8, granar: 1.6, mill: 1.4, market: 1.2 },
     tradeGoods: ["Grain surplus", "Agricultural surplus", "Livestock"],
@@ -105,7 +105,7 @@ export const RESOURCE_DATA = {
   },
   hunting_grounds: {
     label: "Hunting Grounds",
-    desc: "Wild country with deer, boar, and small game, hunted for fur and meat.",
+    desc: "Wild country with deer, boar, and small game. It gives furs and meat.",
     // Wild game is not livestock. Keeping those vocabularies distinct prevents
     // a hunting ground from satisfying herd, dairy, and caravan-animal chains.
     commodities: ["game meat", "animal hides", "furs"],
@@ -117,7 +117,7 @@ export const RESOURCE_DATA = {
   },
   managed_forest: {
     label: "Managed Woodland",
-    desc: "Woodland cut for timber and charcoal, with care, so that it grows back.",
+    desc: "Woodland cut with care, so that it grows back. It gives timber and charcoal.",
     commodities: ["timber"],
     instBoosts: { sawmill: 1.8, carpenter: 1.6, charcoal: 1.5, smelter: 1.15 },
     tradeGoods: ["Milled timber", "Charcoal", "Hardwood beams"],
@@ -137,7 +137,7 @@ export const RESOURCE_DATA = {
   },
   ancient_grove: {
     label: "Ancient Grove",
-    desc: "Old trees that people hold sacred, visited by druids and pilgrims.",
+    desc: "Old trees that people hold sacred. They draw druids and pilgrims.",
     commodities: ["medicinal_herbs", "honey"],
     instBoosts: { druid: 2, church: 1.3, shrine: 1.6, magic: 1.2 },
     tradeGoods: ["Sacred wood", "Ritual components"],
@@ -157,7 +157,7 @@ export const RESOURCE_DATA = {
   },
   grazing_land: {
     label: "Open Grazing Land",
-    desc: "Wide pasture for cattle, sheep, and horses. Wool, leather, and dairy come from here.",
+    desc: "Wide pasture for cattle, sheep, and horses. It gives wool, leather, and dairy.",
     commodities: ["livestock", "wool", "dairy", "animal hides"],
     instBoosts: { weaver: 1.5, tanner: 1.5, market: 1.3, butcher: 1.4, dairy: 1.6 },
     tradeGoods: ["Raw wool", "Livestock", "Dairy products", "Leather goods"],
@@ -191,7 +191,7 @@ export const RESOURCE_DATA = {
   },
   stone_quarry: {
     label: "Stone quarry",
-    desc: "Limestone, granite, or sandstone for building, and easy to reach.",
+    desc: "Limestone, granite, or sandstone that is easy to reach, good for building.",
     commodities: ["stone"],
     instBoosts: { mason: 1.8, quarry: 2.5, stonemason: 1.6 },
     tradeGoods: ["Quarried stone", "Building materials"],
@@ -201,7 +201,7 @@ export const RESOURCE_DATA = {
   },
   precious_metals: {
     label: "Precious Metal Veins",
-    desc: "Silver, gold, or copper in the rock. Merchants and banks come for it.",
+    desc: "Silver, gold, or copper in the rock. It draws merchants and banks.",
     commodities: ["luxury"], // D34: a precious-metal vein gives no gems (a gem deposit is its own resource)
     instBoosts: { jewel: 2, mint: 2.5, bank: 1.5, guild: 1.3, merchant: 1.4 },
     tradeGoods: ["Precious metals", "Coin minting", "Jewellery"],
@@ -244,7 +244,7 @@ export const RESOURCE_DATA = {
   },
   hot_springs: {
     label: "Hot Springs / Healing Waters",
-    desc: "Warm springs that are said to heal. Pilgrims and the sick bathe here.",
+    desc: "Warm springs that are said to heal. They draw pilgrims and the sick.",
     commodities: [], // D34: hot springs give no medicinal herbs (a herb ground or a grove does)
     instBoosts: { healer: 2.0, church: 1.4, inn: 1.8 },
     tradeGoods: ["Healing waters (bottled)", "Pilgrim hospitality"],
@@ -254,7 +254,7 @@ export const RESOURCE_DATA = {
   },
   magical_node: {
     label: "Magical Ley Line Node",
-    desc: "A place where magic gathers. Practitioners find rituals easier here.",
+    desc: "A place where magic gathers. It draws practitioners and makes rituals easier.",
     commodities: ["medicinal_herbs"],
     instBoosts: { wizard: 1.8, mage: 1.8, alchemist: 1.5, academy: 1.5, magic: 1.6, scroll: 1.4 },
     tradeGoods: ["Arcane reagents", "Magical services"],
@@ -322,7 +322,7 @@ export const RESOURCE_DATA = {
   desert_salt: {
     terrain: "desert",
     label: "Salt Pans",
-    desc: "Thick salt from dried seabeds, sold along every desert route.",
+    desc: "Thick salt from dried seabeds. It sells along every desert route.",
     commodities: ["salt"],
     instBoosts: { market: 1.6, merchant: 1.5 },
     tradeGoods: ["Rock salt", "Salt blocks", "Evaporated salt"],
@@ -355,7 +355,7 @@ export const RESOURCE_DATA = {
   mountain_timber: {
     terrain: "mountain",
     label: "Mountain Timber",
-    desc: "Dense evergreen forest high up, cut for timber, firewood, and charcoal.",
+    desc: "Dense evergreen forest high up. It gives timber, firewood, and charcoal.",
     commodities: ["timber"],
     instBoosts: { sawmill: 2.0, carpenter: 1.7, charcoal: 1.8 },
     tradeGoods: ["Hewn timber", "Pine planks", "Charcoal"],
@@ -366,7 +366,7 @@ export const RESOURCE_DATA = {
   hot_springs_mineral: {
     terrain: "mountain",
     label: "Mineral Hot Springs",
-    desc: "Warm springs that heal. Pilgrims and rich travellers visit them. Alum and sulphur lie nearby.",
+    desc: "Warm springs that heal. They draw pilgrims and rich travellers. Alum and sulphur lie nearby.",
     commodities: [], // D34: as the hot springs above
     instBoosts: { alchemist: 1.8, apoth: 1.8, inn: 1.5 },
     tradeGoods: ["Mineral salts", "Alum", "Sulfur"],

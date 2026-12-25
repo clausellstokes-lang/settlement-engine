@@ -431,7 +431,7 @@ describe('the institution label seam — the WORD does not reach a reader', () =
     // The two authored strings that simply SAID the word, with no institution in sight.
     for (const [file, gone, kept] of [
       ['src/domain/display/defenseDisplay.js', 'Parish care', 'Clerical care'],
-      ['src/domain/display/threatAssessment.js', 'Parish clergy', 'Clergy dress wounds here'], // 2026-12-25, the pass over every sentence: the same line in plainer words
+      ['src/domain/display/threatAssessment.js', 'Parish clergy', 'Clergy provide basic wound care'],
     ]) {
       const source = readFileSync(join(ROOT, file), 'utf8');
       // anchored: the replacement is asserted PRESENT in the same file, so a deletion of the

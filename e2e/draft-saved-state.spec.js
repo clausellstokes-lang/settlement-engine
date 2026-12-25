@@ -6,7 +6,6 @@
  * is found by its words before the press, and the saved state is found by its words after it.
  */
 import { test, expect } from '@playwright/test';
-import { holdTheList } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-saved-state', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -16,7 +15,6 @@ const FREE = {
 async function madeDraft(page, viewport) {
   await page.setViewportSize(viewport);
   await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, FREE);
-  await holdTheList(page); // SAVED ON CREATE: the draft's own saved state stands where the Library's list could not be read again
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });

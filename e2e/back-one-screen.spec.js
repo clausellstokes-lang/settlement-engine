@@ -5,7 +5,6 @@
  * opens, the page that adds an institution, a made draft, and the form's two modes. Another reader: tests/ui/dossierBackOneScreen.test.jsx.
  */
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MAKER = {
   user: { id: 'mock-back', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -34,7 +33,7 @@ async function savedTown(page) {
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 30_000 });
   const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
   await page.goto('/compendium');
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
@@ -107,7 +106,7 @@ for (const [name, viewport] of [['a desk', DESK], ['a phone', PHONE]]) {
     await at(page, '/compendium');
   });
 
-  test(`${name}: a made draft: Back walks its tabs, Forward puts them back; from its first, Back stands on the forge page and the draft is gone`, async ({ page }) => {
+  test(`${name}: a made draft: Back walks its tabs and leaves Forge from its first; the draft is there again`, async ({ page }) => {
     await signIn(page, viewport);
     await page.goto('/compendium');
     await forge(page);
@@ -118,13 +117,6 @@ for (const [name, viewport] of [['a desk', DESK], ['a phone', PHONE]]) {
     await history(page, -1); await panel(page, 'npcs');
     await history(page, -1); await panel(page, 'overview');
     await history(page, 2); await panel(page, 'institutions');
-    // set to the owner's order of 2026-12-25 (e2e/leaving-create.spec.js holds the whole of it)
-    await history(page, -3);
-    await expect(page.locator('[role="tabpanel"]')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible();
-    await at(page, '/forge');
-    await history(page, -1);
-    await at(page, '/compendium');
   });
 }
 
@@ -185,11 +177,11 @@ test('a desk: the page that adds an institution: Back closes it; with a choice n
   await history(page, -1); await panel(page, 'overview');
 });
 
-test('a desk: Forge\'s first screen and the Builder mode form: Back returns to the first screen, Forward to the form; the bar\'s Forge on a draft leaves no tabs behind', async ({ page }) => {
+test('a desk: Forge\'s first screen and the Designer form: Back returns to the first screen, Forward to the form; the bar\'s Forge on a draft leaves no tabs behind', async ({ page }) => {
   await signIn(page, DESK);
   await page.goto('/compendium');
   await page.goto('/create');
-  await page.getByRole('button', { name: 'Builder mode' }).click();
+  await page.getByRole('button', { name: 'Designer mode' }).click();
   const form = page.locator('[data-create-form]');
   await expect(form).toBeVisible();
   await history(page, -1);
@@ -201,7 +193,7 @@ test('a desk: Forge\'s first screen and the Builder mode form: Back returns to t
   await group(page, 'World');
   await panel(page, 'npcs');
   await page.getByRole('navigation').getByText('Forge', { exact: true }).first().click();
-  await page.getByRole('button', { name: 'Discard', exact: true }).click();
+  await page.getByRole('button', { name: 'Discard draft' }).click();
   await expect(page.locator('[role="tabpanel"]')).toHaveCount(0);
   await expect(form).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => window.history.state?.screens?.create?.n)).toBe(0);

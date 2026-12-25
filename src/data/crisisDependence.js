@@ -994,7 +994,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
 export const SERVICE_DEPENDENCE_BY_DESC = Object.freeze({
   "General trade": Object.freeze({
     // BAR6-MARKS (8c.failed): the week's produce and livestock are the food a famine fails
-    "Farm produce, household goods, and livestock. It is the busiest day of the week.": Object.freeze([GATHERINGS, GOODS, GRAIN, LIVESTOCK]),
+    "Agricultural produce, household goods, livestock. The economic heartbeat of the week.": Object.freeze([GATHERINGS, GOODS, GRAIN, LIVESTOCK]),
   }),
   // TAIL-SERVICES-3 (READ-ALL 11805, X9 06145): burial in a ground beyond the gates; a siege stops it, an outbreak does not (S8's word)
   "Burial": Object.freeze({

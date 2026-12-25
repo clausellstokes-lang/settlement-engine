@@ -22,19 +22,19 @@ describe('the import hook reads the roster for its merchants, born as the app bi
     return /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} }));
   };
   /** @param {any} s */
-  const hook = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any} */ h) => h?.hook).find((/** @type {string} */ h) => /waiting (?:for the answer|to hear)\.$/.test(h || ''));
+  const hook = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any} */ h) => h?.hook).find((/** @type {string} */ h) => /watching it decide\.$/.test(h || ''));
   it('no market, so no merchants (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(['rr2s-thorp-famine-rand-1', 'rww-village-famine-1'], (seed) => {
       const s = born(seed);
       expect(hasMarketInstitution(s.institutions), `${seed}: no market`).toBe(false);
-      expect(hook(s), `${seed}: no merchants`).toMatch(/and whoever brings the food in is waiting for the answer\.$/);
+      expect(hook(s), `${seed}: no merchants`).toMatch(/and whoever brings the food in is watching it decide\.$/);
     }), 'no market, so no merchants');
   });
   it('a market stands, and the merchants watch (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(['rww-town-famine-1', 'rww-city-famine-1'], (seed) => {
       const s = born(seed);
       expect(hasMarketInstitution(s.institutions), `${seed}: a market stands`).toBe(true);
-      expect(hook(s), `${seed}: the merchants watch`).toMatch(/and the merchants are waiting for the answer\.$/);
+      expect(hook(s), `${seed}: the merchants watch`).toMatch(/and the merchants are watching it decide\.$/);
     }), 'a market stands, and the merchants watch');
   });
 });

@@ -49,11 +49,11 @@ const HOUSE_TAIL = / Still .+ as well\.$/;
 const MACHINERY = /legitimacy|institutional|governance|governing|structur|faction|civic|rather than|Formal title|contingent|consolidat|accountab|capacity|settlement/i;
 const DEFENCE_WORDS = /\bsoldiers?\b|\bgarrison|\b(?:walls|walled)\b|\bhospitals?\b|Guard Captain/i;
 const SUBORDINATE = new RegExp([
-  'Heads an old family\\. Its name counts', 'Heads an old family, whose old duties', 'Serves the faith under its leaders', 'Belongs to a lesser', 'Runs a smaller house',
+  'Heads an old family while the seat', 'Serves the faith under its leaders', 'Belongs to a lesser', 'Runs a smaller house',
   'Leads a squad', 'Works spells under', 'Holds an office', 'Holds a place',
   'under (its|the|a) (leaders|senior casters|seat|crew)', 'behind the leading', 'a lesser (old )?family', 'smaller house',
-  'takes orders from', 'counts for less now that fewer people obey the seat', 'without the seniors\'? leave', 'has little say',
-  'decides? what it (may|can) do', 'fewer people wait for the family', 'truly runs? the seat', 'say (slowly )?shrinks',
+  'takes orders from', 'only as strong as the seat', 'without the seniors\'? leave', 'has little say',
+  'decides? what it (may|can) do', 'offices that run things', 'truly runs? the seat', 'say (slowly )?shrinks',
 ].join('|'));
 const UNDER = /under its leaders|under the senior casters|under the crew's boss|in a crew|Works spells|Serves the faith|Holds a place/;
 const HOLDS = /^Holds the seat\b/;
@@ -94,7 +94,7 @@ describe('PEOPLE-1 B1 · the pools, canonical at zero', () => {
       });
       const cards = rank === 'dominant' ? [head(category, 1, 'a'), head(category, 3, 'b'), head(category, 3, 'c')] : [head(category, 3, 'a'), head(category, 3, 'b'), head(category, 1, 'c')];
       const pool = composedOf(POSITION_POOL_OF[key] || key);
-      const canon = new Set([pool[0].text, 'Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.', 'Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.']);
+      const canon = new Set([pool[0].text, 'Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.', 'Heads the casters in quiet times; their spells are in demand, though their word counts for little beyond them.']);
       for (const c of enrichNPCsWithStructure(cards, place(undefined))) {
         const p = String(c.structuralPosition || '').replace(HOUSE_TAIL, '');
         if (!p) continue;
@@ -121,7 +121,7 @@ describe('PEOPLE-1 B1 · the wordings guarded', () => {
       if (/^other__/.test(key) && /\boffice\b/i.test(t)) misses.push(`${key}#${at}: an old family's row says office: ${t}`);
       if (/__dominant$/.test(key) && UNDER.test(t)) misses.push(`${key}#${at}: a head's row places it under: ${t}`);
       if (/__stable__/.test(key) && !row.excludes.includes('crisis')) misses.push(`${key}#${at}: a calm row that does not exclude crisis: ${t}`);
-      if (at > 0 && /(?:its hold|their place) is secure|with a secure hold|say is real|a real say/.test(t)) misses.push(`${key}#${at}: a new wording claims a secure hold: ${t}`);
+      if (at > 0 && /(?:its hold|their place) is secure|say is real/.test(t)) misses.push(`${key}#${at}: a new wording claims a secure hold: ${t}`);
     }
     expect(misses).toEqual([]);
     expect(VARIANTS.length, 'premise: the pools hold their wordings').toBeGreaterThan(50);

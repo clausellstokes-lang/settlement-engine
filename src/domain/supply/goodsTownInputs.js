@@ -6,12 +6,6 @@
  *   goodsPlanOf(town, { calm })      what people use, what each institution makes and asks for, what the land gives and what
  *                                    the road can bring; `calm` leaves the crises out and takes the quiet food record.
  *
- * A ware the maker took off the imports (`config.customTradeGoods`: `removed` holds the label, `removedImports` says from which list) no longer comes: no
- * road, river, ship, spell or smuggler brings it, in calm times or in a crisis. One taken off the exports (`removedExports`) is no longer carried away.
- * Where the settings name no list, the account says it: what the place sells it doesn't buy, so a line of which it has something to sell left the exports
- * (goodsAccount.js :: sidesOf). A ware that the maker put on the imports under another name comes all the same, and a place that gives up its luxuries goes
- * on buying the cloth it wears.
- *
  * Institutions stand sorted by their catalogue id, so their order in the record moves nothing. One that isn't at work, that
  * the catalogue doesn't know, or that is a maker's own counts for nothing here. What an institution offers is found by its
  * catalogue id, never by a name a maker gave it.
@@ -42,8 +36,6 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { migrationDirectionOfConfig } from '../migrationDirection.js';
 import { offersFoodSurplus } from '../foodSurplus.js';
 import { chainMagicallySustained } from '../magicReliance.js';
-import { SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
-import { goodsOfListName } from './listNameGoods.js';
 
 /**
  * @typedef {'sound' | 'rich' | 'half' | 'spent'} GroundState
@@ -51,9 +43,7 @@ import { goodsOfListName } from './listNameGoods.js';
  * @typedef {{ need: number, grown: number, carried: number, magic: number, surplus: boolean }} TownFood in any one unit
  * A house's `name` is the catalogue's; `shown` is the one it has on the roster.
  * @typedef {{ size: number, houses: Array<{ id: string, name: string, shown?: string }>, grounds: Record<string, GroundState>, road: Road, siegeRoad: Road,
- *   food: TownFood, quietFood: TownFood, crises: string[], direction: string | null, struck?: StruckLine[] }} GoodsTown
- * `struck`: what the maker took off the trade lists, line by line
- * @typedef {{ wares: string[], side: 'imports' | 'exports' | null }} StruckLine the wares a label names, and the list it left; null: the settings don't say
+ *   food: TownFood, quietFood: TownFood, crises: string[], direction: string | null }} GoodsTown
  * @typedef {{ any: ReadonlyArray<string>, amount: number, first?: boolean, house: string }} Ask first: before every other use of these wares
  * @typedef {{ local: number, brought: number, over: number }} GrainShare parts of the need for grain
  * @typedef {Record<string, number>} Points a ware to its points
@@ -61,8 +51,7 @@ import { goodsOfListName } from './listNameGoods.js';
  * @typedef {{ size: number, crises: string[], direction: string | null, open: number, carriage: number, people: Points, home: Points, homeWhole: Points, usual: Points,
  *   asks: Ask[], makes: Points, toOrder: Points, makers: Record<string, Array<{ house: string, points: number }>>, land: Points, thin: Points,
  *   grain: GrainShare, surplus: boolean, mostWork: (ware: string, need: number) => number, grainFor: (ware: string) => number, arrives: (ware: string) => number,
- *   smuggled: number, store: number, kinds: Points, offRoad?: boolean, barred?: ReadonlySet<string>, stays?: ReadonlySet<string> }} GoodsPlan
- * `offRoad`: no great road leads here; `barred`: what nothing brings any more; `stays`: what nobody carries away any more (goodsAccount.js :: sidesOf)
+ *   smuggled: number, store: number, kinds: Points }} GoodsPlan
  */
 
 /** The wares, from raw to finished. */
@@ -80,58 +69,6 @@ const byCode = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
 const add = (to, ware, points) => { to[ware] = (to[ware] || 0) + points; };
 /** The wares these goods count as, each once. @param {Iterable<string>} goods @returns {string[]} */
 const waresOf = (goods) => [...new Set([...goods].flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
-/** What an institution makes of other wares, what it makes beside, and the lines it needs. @type {(id: string) => { worked: string[], beside: string[], needs: string[][] }} */
-export const makesOf = (id) => {
-  const { makes = [], needs = [] } = SUPPLY_RECIPES[id] || {};
-  const made = waresOf(makes);
-  return { worked: made.filter((w) => GOODS_TABLE[w].of), beside: made.filter((w) => !GOODS_TABLE[w].of), needs: needs.map(waresOf).filter((any) => any.length) };
-};
-/** What a place with coin to spare buys, beside what it lacks: the words a city's own list has for it (generators/computeActiveChains.js). */
-export const LUXURIES = 'Luxury textiles and exotic goods';
-/** The wares a line of a trade list names; none: it is a service, or its words name no ware. @param {string} label @returns {string[]} */
-export const waresOfLabel = (label) => waresOf(goodsOfListName(label) || []);
-/** The words of a filed need (data/economicData.js) and of an import that name no ware of the table, and the wares they stand for. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
-const NEED_WARES = Object.freeze({
-  'paper materials': Object.freeze(['paper']), 'metal ore': Object.freeze(['iron_ore']), metals: Object.freeze(['bar_iron', 'precious_metals']), fuel: FUELS, gems: Object.freeze(['gems']),
-  fishing: Object.freeze(['fish']), supplies: Object.freeze(['herbal_remedies', 'linen']), 'coal and fuel': FUELS,
-});
-/** @param {string} label @returns {ReadonlyArray<string>} */
-const wantedAs = (label) => (Object.hasOwn(SUPPLY_FACTION_WANTS, label) ? SUPPLY_FACTION_WANTS[label] : []);
-/** @param {string} words @returns {ReadonlyArray<string>} */
-const neededAs = (words) => (Object.hasOwn(NEED_WARES, words) ? NEED_WARES[words] : []);
-/**
- * The wares a line of the imports brings, a culture's own label read as the want it stands for (data/supplyGoods.js :: SUPPLY_FACTION_WANTS): "Salt slabs" is
- * salt. Read where a line is taken off, and where a page asks what comes in; never by the account at large.
- * @param {string} label @returns {string[]}
- */
-export function waresBroughtBy(label) {
-  const own = waresOfLabel(label);
-  return own.length ? own : [...new Set([...neededAs(label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()), ...waresOf(wantedAs(label))])];
-}
-/** What is made of a ware in one step and serves whoever asks for it. Tools do not serve a smith who asks for iron. @type {Readonly<Record<string, string>>} */
-const SERVES_AS = Object.freeze({ grain: 'flour', stone: 'cut_stone', timber: 'sawn_timber' });
-/** The one cloth whose name says what it is of: it brings the wool that weavers ask for. */
-const WOOLLEN = /\bwool cloth\b/i;
-/**
- * Whether an import brings what a part of a filed need asks for: a ware of the need, or only what is made of it in one step. No word is matched: "stone" is not
- * in "Gemstones", nor iron in "Shield-boards and iron rims".
- * A smith who takes iron or its ore, whichever there is, is served by the ore too.
- * @param {string} need "iron", "wool / flax" @param {string} imported a line of the imports @param {string} house whose need it is, by its catalogue name
- * @returns {boolean | null} null: the need names no ware
- */
-export function bringsWareOf(need, imported, house) {
-  const words = neededAs(need.trim().toLowerCase());
-  const own = words.length ? words : waresOfLabel(need);
-  if (!own.length) return null;
-  const asked = own.includes('bar_iron') && takesOre(catalogIdForName(house) ?? '') ? [...own, 'iron_ore'] : own;
-  const wares = waresBroughtBy(imported);
-  return wares.some((w) => asked.includes(w)) || (wares.length > 0 && wares.every((w) => asked.some((from) => SERVES_AS[from] === w))) || (asked.includes('wool') && WOOLLEN.test(imported));
-}
-/** Whether a line names wares, and all of them are among these; the line of luxuries names none that somebody lacks. @param {string} label @param {ReadonlySet<string> | undefined} among */
-export function namesOnly(label, among) {
-  const wares = among?.size && label !== LUXURIES ? waresOfLabel(label) : [];
-  return wares.length > 0 && wares.every((w) => among?.has(w));
-}
 /** A number by size; `none` where the row is missing or holds 0. @param {ReadonlyArray<number> | undefined} row @param {number} size @param {number} none */
 const bySize = (row, size, none) => row?.[size] || none;
 /** @template T @param {(key: string) => T} work @returns {(key: string) => T} the same, each key worked once */
@@ -213,9 +150,6 @@ export const linesAskedBy = once((id) => {
   return lines;
 });
 
-/** The roads of a place that no great road reaches. @type {ReadonlyArray<Road>} */
-const OFF_ROAD = Object.freeze(/** @type {Road[]} */ (['none', 'minor', 'magic']));
-
 /** Can this institution smelt the ore itself? */
 const takesOre = once((id) => !!SUPPLY_RECIPES[id]?.needs.some((line) => line.includes('iron_ore') && line.includes('bar_iron')));
 
@@ -265,32 +199,6 @@ function townGrounds(record, config) {
 }
 
 /**
- * The lines the maker took off the trade lists, without the wares of the imports the maker put there, nor of those that another line of the imports still
- * names under a culture's own word: "Salt" taken off while "Salt slabs" stays moves nothing. Such a word taken off is the first ware it is wanted for.
- * @param {{ customTradeGoods?: Record<string, unknown> | null, _importsHeld?: unknown } | null | undefined} config @param {unknown} [imports] the imports as they stand;
- *   a working of the maker's change hands the lists the record holds (townEdit/houseWorking.js), which go before them @returns {StruckLine[]}
- */
-export const struckLines = (config, imports) => struckByLabel(config, imports).flatMap(({ wares, side }) => (wares.length ? [{ wares, side }] : []));
-
-/**
- * The same with each label, also one that cuts nothing: its words name no ware, or another line still brings it.
- * @param {Parameters<typeof struckLines>[0]} config @param {unknown} [imports] @returns {Array<StruckLine & { label: string }>}
- */
-export function struckByLabel(config, imports) {
-  const { removed, removedImports, removedExports, imports: added } = config?.customTradeGoods || {};
-  const named = (/** @type {unknown} */ labels) => arr(labels).filter((label) => typeof label === 'string');
-  const holds = (/** @type {unknown} */ labels, /** @type {string} */ label) => named(labels).some((l) => l.toLowerCase() === label.toLowerCase());
-  const asked = new Set(named(added).filter((label) => label !== LUXURIES).flatMap(waresOfLabel));
-  const stays = new Set(named(config?._importsHeld ?? imports).filter((label) => !holds(removed, label) || (holds(removedExports, label) && !holds(removedImports, label))).filter((label) => label !== LUXURIES).flatMap(waresBroughtBy));
-  return named(removed).map((label) => {
-    const side = holds(removedImports, label) ? 'imports' : holds(removedExports, label) ? 'exports' : null;
-    const own = label === LUXURIES ? [] : waresOfLabel(label);
-    const wares = (label === LUXURIES || own.length || side === 'exports' ? own : waresBroughtBy(label).slice(0, 1)).filter((w) => !asked.has(w) && (side === 'exports' || !stays.has(w))).sort(byCode);
-    return { label, wares, side: /** @type {StruckLine['side']} */ (side) };
-  });
-}
-
-/**
  * A settlement as the account reads it.
  * @param {any} record the finished record, or a settlement in the making in its shape
  * @param {any} quietFood the food security of the same place in calm times
@@ -320,7 +228,7 @@ export function goodsTownOf(record, quietFood) {
     size, houses, grounds: townGrounds(record, config), road, siegeRoad: route === 'port' ? 'siege_sea' : magic ? 'siege_magic' : 'none',
     food: townFood(record?.economicState?.foodSecurity), quietFood: townFood(quietFood),
     crises: [...new Set([...arr(config.stressTypes), ...arr(config.intendedStressTypes)].filter((c) => typeof c === 'string'))].sort(byCode),
-    direction: migrationDirectionOfConfig(config), struck: struckLines(config, record?.economicState?.primaryImports),
+    direction: migrationDirectionOfConfig(config),
   };
 }
 
@@ -457,7 +365,7 @@ export function goodsPlanOf(town, { calm = false } = {}) {
   const grainFor = (w) => (w === 'ale' || w === 'malt' ? brewed : milled);
   const push = food.surplus ? Math.min(NUM.harvestPush, Math.max(1, food.grown / food.need)) : 1;
   return {
-    size, crises, direction, open: road.fills, carriage: road.carriage, offRoad: OFF_ROAD.includes(town.road), people, home, homeWhole, usual, asks, makes, toOrder, makers, land, thin, grain, surplus: food.surplus,
+    size, crises, direction, open: road.fills, carriage: road.carriage, people, home, homeWhole, usual, asks, makes, toOrder, makers, land, thin, grain, surplus: food.surplus,
     mostWork: (w, need) => (GOODS_TABLE[w].crop ? need * push * grainFor(w) : Infinity), grainFor,
     arrives: (w) => Math.min(does.arrives(w), carters),
     smuggled: Math.min(NUM.smuggledMost, smuggled), store: siege ? NUM.siegeStore : 0, kinds,

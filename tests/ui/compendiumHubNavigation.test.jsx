@@ -17,8 +17,7 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
 // This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
 // load), and again before each case where the file clears its stubs; every assertion is as it was.
-// The Calamity section is hidden in the same way since 2026-12-25 (compendiumCalamityShown): it is read here drawn, by the same switch.
-vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup, act, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -27,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
 // button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
 // were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
-beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 afterEach(() => { vi.unstubAllEnvs(); });
 
 const storeState = {
@@ -71,7 +70,7 @@ const grid = (c) => c.querySelector('nav[aria-label="Compendium sections"]');
 const backButton = (c) => [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back to the Compendium');
 
 describe('H2 — a box opens its section page, pushed; Back returns', () => {
-  it('clicking the Institutions box pushes /compendium/institutions, and Back goes back to the front page that is behind it', async () => {
+  it('clicking the Institutions box pushes /compendium/institutions, and Back pushes /compendium', async () => {
     const { container } = await mountHost('/compendium');
     const box = [...grid(container).querySelectorAll('a')].find((a) => a.getAttribute('href') === '/compendium/institutions');
     const before = window.history.length;
@@ -80,14 +79,8 @@ describe('H2 — a box opens its section page, pushed; Back returns', () => {
     expect(window.history.length).toBe(before + 1);
     expect(grid(container)).toBeNull();
     expect(container.querySelector('h1').textContent).toBe('Institutions');
-    // RE-AIMED (2026-12-25): the button pushed a second front page, and the browser's Back then led into the section again; it goes back.
-    await act(async () => {
-      const back = new Promise((done) => { window.addEventListener('popstate', done, { once: true }); });
-      fireEvent.click(backButton(container));
-      await back;
-    });
+    await act(async () => { fireEvent.click(backButton(container)); });
     expect(here()).toBe('/compendium');
-    expect(window.history.length).toBe(before + 1);
     expect(grid(container)).not.toBeNull();
   });
 });

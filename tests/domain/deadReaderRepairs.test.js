@@ -209,7 +209,7 @@ describe('currentTensions.title: the arm is deleted at all three readers', () =>
     const events = [{ type: 'political', name: 'the Rowan Succession', yearsAgo: 5 }];
 
     const live = generateSiegeCapability(events, [{ type: 'succession_crisis', description: 'the levy still rankles' }], 100);
-    expect(String(live)).toContain('The levy still rankles'); // a sentence of its own now, so it opens with a capital
+    expect(String(live)).toContain('the levy still rankles');
 
     const dead = generateSiegeCapability(events, [DEAD_ONLY], 100);
     // THE ANTI-VACUITY CONTROL IS NOW A PRECONDITION OF THE DENIAL RATHER THAN AN
@@ -244,6 +244,6 @@ describe('currentTensions.title: the arm is deleted at all three readers', () =>
     // control: the tension slot must have resolved to the authored fallback. Under the
     // restored-arm regression this reds ALONGSIDE the exclusion above, so the pair names
     // both halves — the dead spelling got in, and the fallback it displaced is gone.
-    expect(String(dead)).toContain('Its effects shape current decisions');
+    expect(String(dead)).toContain('its effects shape current decisions');
   });
 });

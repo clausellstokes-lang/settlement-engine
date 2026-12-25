@@ -51,7 +51,6 @@ describe('the Account page draws no First Hundred switch', () => {
       await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
       expect(container.textContent).toContain('Profile');
       expect(screen.queryByRole('checkbox', { name: /First Hundred/ })).toBeNull(); // anchored: the section is drawn above
-      expect(screen.queryByRole('group', { name: /First Hundred/ })).toBeNull(); // anchored: the same; a setting is a group of two words since 2026-12-25
       expect(container.textContent).not.toMatch(WORDS); // anchored: as above
     });
   }

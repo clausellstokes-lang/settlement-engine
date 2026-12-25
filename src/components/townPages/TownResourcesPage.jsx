@@ -16,8 +16,7 @@ import { countPlace, savePlace } from './placeSave.js'; import { measureSaved } 
 import { get, set, useChangeActs, useOpenTown } from './useChangePage.js';
 import { tellTogether, useChosenSteps } from './useChosenSteps.js';
 import { useTeller } from './useTeller.js';
-import WhatChanges from './WhatChanges.jsx';
-import { toldWhole } from './toldWhole.js';
+import WhatChanges, { toldOf } from './WhatChanges.jsx';
 
 /**
  * townPages/TownResourcesPage.jsx: "CHANGE RESOURCES" (the owner's orders 98 and 99 of 2026-12-24: "the resources tab should have a change resources
@@ -39,7 +38,7 @@ const stateKey = (key, state) => `state:${key}:${state}`;
 export default function TownResourcesPage({ saveId, onClose }) {
   const open = useOpenTown(saveId);
   const { base, town } = open;
-  const [shown, setShown] = useState(/** @type {null | ReturnType<typeof toldWhole>} */ (null));
+  const [shown, setShown] = useState(/** @type {null | ReturnType<typeof toldOf>} */ (null));
   const teller = useTeller();
   /** The state each pressed name is taken to, read at once by the next press. @type {React.MutableRefObject<Record<string, State>>} */
   const picks = useRef({});
@@ -47,7 +46,7 @@ export default function TownResourcesPage({ saveId, onClose }) {
     picks.current = Object.fromEntries(laid.map((c) => [c.key, /** @type {State} */ (c.change.state)]));
     const after = selectTownEdit(get())?.town?.settlement;
     if (!laid.length || !after) { setShown(null); return; }
-    const told = toldWhole(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }), { altogether: true, things: true });
+    const told = toldOf(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }), { altogether: true });
     setShown({ ...told, left: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...told.left] });
   });
 

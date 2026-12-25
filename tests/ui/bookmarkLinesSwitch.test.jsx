@@ -11,8 +11,7 @@ import React from 'react';
 import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
 import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 const BL = vi.hoisted(() => ({ canonize: false, fullEditor: false }));
-vi.mock('../../src/config/bookmarkLines.js', async (original) => ({
-  exportLineShown: (await original()).exportLineShown, // the export's line keeps its own rule: launch alone brings it
+vi.mock('../../src/config/bookmarkLines.js', () => ({
   get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; }, NEW_CAMPAIGN_SHOWN: false,
 }));
 import { useStore } from '../../src/store/index.js';
@@ -50,12 +49,8 @@ function rail({ canEdit }) {
 describe('the bookmark\'s two switches', () => {
   it('both are closed in the code as it ships, and so is the Library\'s', async () => {
     const real = await vi.importActual('../../src/config/bookmarkLines.js');
-    const { exportLineShown, ...switches } = real;
-    expect(switches).toEqual({ CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: false, NEW_CAMPAIGN_SHOWN: false });
-    // the export's line is no switch of its own: launch alone brings it (the owner's order of 2026-12-25)
-    expect(exportLineShown()).toBe(false);
-    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); expect(exportLineShown()).toBe(true); vi.unstubAllEnvs();
-    expect(Object.keys(SWITCHES).sort()).toEqual(['CANONIZE_LINE_SHOWN', 'FULL_EDITOR_LINE_SHOWN', 'NEW_CAMPAIGN_SHOWN', 'exportLineShown']);
+    expect({ ...real }).toEqual({ CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: false, NEW_CAMPAIGN_SHOWN: false });
+    expect(Object.keys(SWITCHES).sort()).toEqual(['CANONIZE_LINE_SHOWN', 'FULL_EDITOR_LINE_SHOWN', 'NEW_CAMPAIGN_SHOWN']);
   });
 
   it('(A1) "Canonize for Campaign": closed, drawn in neither the box nor the docked row; opened, drawn first in both, as before', () => {
@@ -115,32 +110,6 @@ describe('the bookmark\'s two switches', () => {
     }
   });
 
-  it('"Export dossier" (the owner\'s order of 2026-12-25): on no bookmark before launch, the staff\'s included, reading or in Edit mode; at launch it is back', () => {
-    const was = useStore.getState();
-    const edit = { settlement: { name: 'Dunham' }, saveId: 's1', canEdit: true, purchasesAreOpen: true, toggleEditMode: vi.fn(), setPurchaseModalOpen: vi.fn(), narrated: false, sessionModeEnabled: false, exportAllowed: true, exportStaff: true };
-    const lines = (editMode, handlers = { onEdit: vi.fn(), onExport: vi.fn(), onOpenExportSheet: vi.fn() }) => {
-      const { container } = render(
-        <EditKitContext.Provider value={{ ...INERT_KIT, owner: true }}>
-          <DossierRail name="History" settlement={{ name: 'Quillmere' }} save={{ id: 's1' }} handlers={handlers} canEdit editMode={editMode} editVerbs={editMode ? edit : undefined}><p>page</p></DossierRail>
-        </EditKitContext.Provider>);
-      const out = Object.fromEntries(PLACES.map((p) => [p, [...container.querySelectorAll(`${p} .lk-act__words`)].map((w) => w.textContent)]));
-      cleanup();
-      return out;
-    };
-    try {
-      for (const staff of [false, true]) for (const editMode of [false, true]) for (const open of [false, true]) {
-        useStore.setState({ phase: 'draft', isElevated: () => staff, canExport: () => true, isSettlementClockBound: () => false });
-        vi.stubEnv('VITE_PURCHASES_OPEN', open ? 'true' : 'false');
-        BL.fullEditor = true; // so that every page holds a line to read
-        for (const [place, words] of Object.entries(lines(editMode))) {
-          const what = `${place}, staff ${staff}, edit mode ${editMode}, purchases ${open}`;
-          expect(words.length, `${what}: anchored, the lines are read`).toBeGreaterThan(0);
-          expect(words.includes('Export dossier'), what).toBe(open);
-        }
-      }
-    } finally { useStore.setState({ isElevated: was.isElevated, canExport: was.canExport, isSettlementClockBound: was.isSettlementClockBound }); }
-  });
-
   // RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box", "change action to visit"): the line's menu
   // is gone and what it held of a settlement's standing are presses of the line itself. "Canonize" follows this switch as it did; so
   // does "Record its destruction", its sister; the canon mark the menu repeated is the Status column's own word.
@@ -172,7 +141,7 @@ describe('the bookmark\'s two switches', () => {
   });
 
   it('(A1), in the Library\'s Select bar (MEND 2 (H)): closed, no "Canonize"; opened, drawn after "Add to campaign", as before', () => {
-    const bulk = { selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(),
+    const bulk = { selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), exportBulk: vi.fn(),
       setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null };
     const words = () => { render(<BulkActionBar bulk={bulk} campaigns={[{ id: 'c1', name: 'Ravens' }]} canManageCampaigns />);
       const out = screen.getAllByRole('button').map((b) => (b.textContent || '').replace(/[▴▾]/, '').trim()); cleanup(); return out; };

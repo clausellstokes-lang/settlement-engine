@@ -77,15 +77,15 @@ describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their 
     // ROUTES 3: the page's exports and imports are the printed lists, and the killswitch cell reads the CARD's reader (re-aimed: the
     // section of market prices, whose own read of the lists stood here, left the page with the owner's orders of 2026-12-24)
     expect(readFileSync(join(ROOT, 'src/components/new/tabs/economicsView.js'), 'utf8')).toMatch(/const trade = tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}, \{ audience: offerAudience \}\);\n.*exports: shownExports, arriving: shownImports.* = trade;/);
-    expect(readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8')).toMatch(/chainOutputsOnCard\(printedChains\[i\], settlement, \{ audience: 'owner' \}\)/); // RE-KEYED (the economics-true order, E2): the printed dossier is its owner's, and says so
+    expect(readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8')).toMatch(/chainOutputsOnCard\(printedChains\[i\], settlement\)/);
   });
   test('ROUTES 2: the leading export\'s homes read the printed first export, and the chain flow\'s mark reads no raw list', () => {
     const src = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
     expect(src('src/domain/summary/settlementQuickGuide.js')).toMatch(/const topExport = cleanText\(firstText\(exportsAsPrinted\(\/\*\* @type \{Parameters<typeof exportsAsPrinted>\[0\]\} \*\/ \(settlement\)\)\)\)/);
     expect(src('src/domain/display/dossierViewModel.js')).toMatch(/const item = tradeListsAsPrinted\(settlement\)\.exports\[0\]/);
-    expect(src('src/pdf/lib/viewModel.js')).toMatch(/topExport: labelOfThing\(exportsAsPrinted\(s, \{ audience: 'owner' \}\)\[0\]\)/);
+    expect(src('src/pdf/lib/viewModel.js')).toMatch(/topExport: labelOfThing\(exportsAsPrinted\(s\)\[0\]\)/);
     const flow = src('src/pdf/sections/SupplyChainFlow.jsx'); // row 1522: the page's card marks no output as exported, and neither does the print
-    expect(flow).toContain("chainOutputsOnCard(chain, town, { audience: 'owner' })");
+    expect(flow).toContain('chainOutputsOnCard(chain, town)');
     expect(flow).not.toMatch(/isExport|EXPORT|primaryExports/); // anchored: the same source is found to call chainOutputsOnCard on the line above
   });
 });

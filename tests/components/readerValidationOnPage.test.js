@@ -29,8 +29,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 const e = React.createElement;
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
-/** The validator's own sentence shapes (readerBattery.js :: validationOnPageFindings), and the four reasons that say "needs the sea" and the like since 2026-12-25 (data/spatialData.js). */
-const VALIDATOR = /\brequires? [a-z ]+? access\b|\bis not compatible with\b|\bexists but lacks access to\b|Consider: |\bA navy needs the sea\b|\bGoods are stored in bulk only where\b|\bShips can only come in from the sea\b|\bA major port needs the sea\b/;
+/** The validator's own sentence shapes (readerBattery.js :: validationOnPageFindings). */
+const VALIDATOR = /\brequires? [a-z ]+? access\b|\bis not compatible with\b|\bexists but lacks access to\b|Consider: /;
 
 const text = (Tab, s) => {
   const { container } = render(e(Tab, { settlement: s }));

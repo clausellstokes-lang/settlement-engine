@@ -7,7 +7,6 @@
  * and saved to the Library as a signed-in free account (the local-data seam of flow-c-save-journey.spec.js).
  */
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -63,7 +62,7 @@ test.describe('THE FOLDED BOX COVERS NO LETTER of the live Overview', () => {
       const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
       await expect(save).toBeVisible({ timeout: 30_000 });
       await save.click();
-      await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
+      await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
       const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
       expect(id).toBeTruthy();
       await page.evaluate(() => localStorage.setItem('sf:dossier:folds', 'both'));

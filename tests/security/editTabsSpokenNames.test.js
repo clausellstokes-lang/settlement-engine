@@ -70,6 +70,7 @@ const NOT_NAMES = new Map([
   ["The town's leading notables", 'a phrase pair'],
   ["the rolls and the town's records", 'a phrase pair'],
   ["The rolls and the town's records", 'a phrase pair'],
+  ["the town's debt", "a rumour's phrase"],
 ]);
 /** The catalogues' own pools, by the export that holds each. */
 const POOLS = [

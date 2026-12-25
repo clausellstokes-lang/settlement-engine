@@ -46,7 +46,7 @@ export const buildInsurgencyNarrative = (
     return 'Pamphlets against those in charge pass from hand to hand, and several who were expected stayed away from the last assembly. Those in charge know that cells meet at night, and they have not moved, because moving would admit there is a rising.';
   }
   return (
-    'The trouble is inside the government. ' +
+    'The trouble is inside the government, not in the streets. ' +
     'Officials drag their feet on orders, and taxes are collected but not handed over. ' +
     // RUNG2-F13 (soak1k-3000): this named the GOVERNING house as the one meeting against the
     // governing house. The plotter is the crisis cast's instigator (the Crisis tab names them);
@@ -68,7 +68,7 @@ export const buildWartimeNarrative = (institutionFlags, governingFactionName, in
 
   if (isWellSupplied) {
     return (
-      (sovereign ? 'Those under arms have doubled, and the city treasury pays their keep, so contracts for grain, leather and ironwork go to anyone who can fill them. ' : 'There are twice as many under arms as before, and the crown pays for them, so contracts for grain, leather and ironwork go to anyone who can fill them. ') +
+      (sovereign ? 'Those under arms have doubled, and the city treasury pays their keep, so contracts for grain, leather and ironwork go to anyone who can fill them. ' : 'The garrison has doubled and the crown pays its bills, so contracts for grain, leather and ironwork go to anyone who can fill them. ') +
       'The men who left to fight have not come back. ' +
       `${governingFactionName} must decide how much more the settlement can give to the war.`
     );
@@ -83,7 +83,7 @@ export const buildReligiousConversionNarrative = (governingFactionName, schism =
   const variant = schism ?? (governingFactionName ? governingFactionName.length % 3 : 0);
   if (governingFactionName) governingFactionName = powerNameWithArticle(governingFactionName, variant === 1); // NAMES-1 (CN1): the seat opens variant 1's sentence, and stands inside variant 2's
   if (variant === 0) {
-    return 'The new faith does not yet have a building. It meets in kitchens and private rooms, and its preacher travels from place to place. The old faith has the building, the records and all that was given to it over the years, but its congregation is slipping away to the new one. Both sides are counting who comes on holy days, and neither wants an open fight yet.';
+    return 'The new faith does not yet have a building. It has kitchens, meeting rooms in private homes, and a preacher who travels a circuit. The old faith has the building, the records, the donations of generations, and a congregation that is quietly slipping away to the new one. Neither side is ready to force a confrontation, and both are counting who comes on holy days.';
   }
   if (variant === 1) {
     return (
@@ -105,13 +105,13 @@ export const buildMigrationNarrative = (institutionFlags, governingFactionName, 
   // ARRIVALS wordings (F13's), never a direction.
   if (governingFactionName) governingFactionName = powerNameWithArticle(governingFactionName, true); // NAMES-1 (CN1): the seat opens its sentence
   if (migrationDirectionOf(migrationEntry) === 'exodus') {
-    return 'Three families left this week and two more the week before, without any fuss; they have thought it through. Some of those left behind cannot go and some will not, and every trade and office is short of hands.';
+    return 'Three families left this week and two more the week before, quietly and in good order; they have thought it through. Those left behind are the ones who cannot go and the ones who will not, and every trade and office is short of hands.';
   }
   if ((institutionFlags.economyOutput || 50) >= 50) {
     return (
       'Newcomers arrive faster than they can be housed, fed or given work. ' +
       'The old residents and the new are not yet one community. ' +
-      `${governingFactionName} is being asked to do something about it and has not decided what.`
+      `${governingFactionName} is being asked to do something about it and cannot agree what.`
     );
   }
   // RUNG2-F13 (soak1k-0, soak1k-4204): the weak-economy arm told a DEPARTURE under an influx. It

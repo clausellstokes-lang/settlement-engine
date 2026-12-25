@@ -71,7 +71,7 @@ describe('item 3 and item 7 · the desks\' twins say a noun every tier bears', (
     }), 'every twin says a noun every tier bears');
   });
   test('the travellers\' line is declared against the THREAT family, and its twin stands under one', () => {
-    const trav = lines.filter((v) => /^Travellers who reach \{settlement\} see soldiers everywhere and nobody else about/.test(v.text));
+    const trav = lines.filter((v) => /^Travellers reach \{settlement\} and find nobody about/.test(v.text));
     expect(trav.length).toBe(1);
     expect(trav[0].marks).toEqual(['garrison', 'no crisis: threat']);
     const twin = lines.filter((v) => /^Soldiers are posted all over \{settlement\} and nobody else is about\./.test(v.text));
@@ -81,7 +81,7 @@ describe('item 3 and item 7 · the desks\' twins say a noun every tier bears', (
 });
 
 describe('item 4 · the brewery\'s tavern lines declare the tavern', () => {
-  const sets = Object.entries(DESC_LATE_SIBLINGS).filter(([k]) => /^(?:Commercial-scale ale and beer production|Brews ale and beer on a commercial scale)/.test(k));
+  const sets = Object.entries(DESC_LATE_SIBLINGS).filter(([k]) => /^Commercial-scale ale and beer production/.test(k));
   test('two sets of two; every line that names the taverns needs one', () => {
     expect(sets.length).toBe(2);
     for (const [, set] of sets) {
@@ -128,9 +128,9 @@ describe('item 5 · the safety profile\'s two lines leave the build guard\'s doo
   });
   test('the war profiteers\' line names no leather, and no goods word of it is a hit', () => {
     // the old words are gone from the file and the line that replaced them stands in it (the anchor)
-    expectAbsentWithAnchor(src, 'adulterating grain and leather', "Suppliers pad out the grain and provisions sold to the army.", 'the war profiteers line');
-    expect(src).toMatch(/Suppliers pad out the grain and provisions sold to the army\./);
-    expect(rows.filter((h) => /^Suppliers pad out/.test(h.text))).toEqual([]);
+    expectAbsentWithAnchor(src, 'adulterating grain and leather', "Suppliers adulterating the grain and provisions sold to the army's contracts.", 'the war profiteers line');
+    expect(src).toMatch(/Suppliers adulterating the grain and provisions sold to the army's contracts\./);
+    expect(rows.filter((h) => /^Suppliers adulterating/.test(h.text))).toEqual([]);
   });
 });
 
@@ -180,10 +180,10 @@ describe('item 8 · "candid" and "forthright" yield to the secrets of deceit onl
   const card = (dominant, what) => temperamentYieldsToSecret({ personality: { dominant, flaw: null }, secret: { what } });
   test('forthright and candid yield beside the four secrets of deceit', () => {
     expectNoSeedFailures(collectSeedFailures([
-      ['forthright', 'Got their post with forged papers'],
+      ['forthright', 'Their appointment was secured through forged credentials'],
       ['forthright', 'Lied about the battle that earned the lodge\'s honours, and the men who could say otherwise are almost all dead'],
-      ['candid', 'Made up the story of where they come from, to get away from their past'],
-      ['forthright', 'Falsified the conscription rolls to keep the men of their household at home, and sent poor and friendless men instead'],
+      ['candid', 'Their celebrated origin story is a fabrication they created to escape an intolerable past'],
+      ['forthright', 'Falsified the conscription rolls to keep their own household\'s men home'],
     ], ([dominant, what]) => {
       const out = card(dominant, what).personality.dominant;
       expect(out).not.toBe(dominant);

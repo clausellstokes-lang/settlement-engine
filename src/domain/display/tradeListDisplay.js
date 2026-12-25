@@ -74,13 +74,13 @@ const NOT_A_GOOD_SET = new Set(NOT_A_GOOD.map(fold));
  * @param {ReadonlyArray<unknown> | null | undefined} list the record's list (raw strings)
  * @param {Parameters<typeof factsOf>[0]} settlement the record (its `factsOf` answers the declarations)
  * @param {{ side?: 'exports'|'imports', exports?: ReadonlyArray<unknown> | null }} [options]
- *   for the imports, the exports beside them (the export wins, but for what only passes through)
+ *   for the imports, the exports beside them (the export wins)
  * @returns {string[]} the raw items kept, in order
  */
 export function displayTradeList(list, settlement, options = {}) {
   const items = (Array.isArray(list) ? list : []).filter((x) => typeof x === 'string' && x.trim());
   const exported = options.side === 'imports'
-    ? new Set((Array.isArray(options.exports) ? options.exports : []).filter((x) => !tradeMarkOf(x).kinds.includes('transit')).map((x) => fold(tradeMarkOf(x).label))) // a ware that passes through is brought in as well
+    ? new Set((Array.isArray(options.exports) ? options.exports : []).map((x) => fold(tradeMarkOf(x).label)))
     : null;
   const kept = items.filter((raw) => {
     const label = fold(tradeMarkOf(raw).label);
@@ -352,7 +352,7 @@ export function localProductionAsPrinted(settlement, options = {}) {
     return houses.some((h) => { const m = roster.filter((r) => r.includes(h)); return m.length > 0 && m.every((r) => r.startsWith('access to')); });
   };
   const made = new Set(chains
-    .filter((c) => chainAtWork(c) && !accessOnly(c) && !['off', 'passes'].includes(chainStandingOf(c, settlement)))
+    .filter((c) => chainAtWork(c) && !accessOnly(c))
     .flatMap((c) => (Array.isArray(c.outputs) ? c.outputs : []).map((o) => String(o).toLowerCase())));
   const outputs = new Set(chains.flatMap((c) => (Array.isArray(c.outputs) ? c.outputs : []).map((o) => String(o).toLowerCase())));
   const bought = new Set(arrivingOf(settlement).map((x) => fold(tradeMarkOf(x).label)));
@@ -501,9 +501,6 @@ function pillAsPrinted(raw, side, settlement) {
   const mark = tradeMarkOf(raw);
   const good = fold(mark.label).replace(/_/g, ' ');
   if (NOT_A_GOOD_HERE.has(good)) return null;
-  if (side === 'exports' && addedByMaker(settlement, good)) return raw;
-  if (NEVER_MADE_HERE.some((ware) => fold(ware) === good)) return null; // E7: it passes (`withPassingWares` adds it, with its mark), or it is no export
-  if (side === 'exports' && mark.kinds.includes('transit') && PASSING_WARES.has(good)) return passingPill(good, mark, settlement);
   const eco = settlement?.economicState || {};
   const chains = /** @type {Array<{ outputs?: unknown, processingInstitutions?: unknown, status?: unknown, entrepot?: unknown, resourceInputKey?: unknown }>} */ (
     (Array.isArray(eco.activeChains) ? eco.activeChains : []).filter((c) => c && typeof c === 'object'));
@@ -517,9 +514,8 @@ function pillAsPrinted(raw, side, settlement) {
   const grounds = TRADE_GOOD_GROUNDS.get(good) || [];
   const makers = chains.filter((c) => (Array.isArray(c.outputs) ? c.outputs : []).some((o) => fold(o) === good));
   if (makers.length > 0) {
-    // E5, E7: a chain that stands on nothing the place has, buys or carries through makes nothing here, and one whose ware
-    // passes through makes none of it; a service never passes. What passes is added by `exportsAsPrinted` under its wares' names.
-    /** @param {{ entrepot?: unknown }} c */ const standing = (c) => chainStandingOf(c, settlement);
+    /** @param {{ entrepot?: unknown }} c an entrepôt that works no ground of the town's carries the good; it makes it only by a house here */
+    const carries = (c) => c.entrepot === true && !SERVICE_OUTPUTS.has(good) && !makerStands && ['transit', 'none'].includes(chainCarrierOf(c, settlement).kind);
     // W2-C-LEAVES-6 item 7: whether the chain makes the good here, by its houses or its ground, is read by ONE helper
     // (`chainMakesHere`, at the end of the file), shared with a chain card's own Outputs (`chainOutputsShown`), so the
     // pills and the card read the same rule (iii). The helper is the reading that stood here, moved whole: the good is
@@ -528,9 +524,9 @@ function pillAsPrinted(raw, side, settlement) {
     // first word). The chain's state (`works`) and an entrepôt's carriage (`carries`) stay read here. Eight lines, as
     // the four closures took: a census row below keys this file by line (`tests/lint/arcaneClassifierCensus`).
     // (The record is not touched.)
-    if (makers.some((c) => !['off', 'passes'].includes(standing(c)) && works(c) && chainMakesHere(c, good, settlement, roster))) return withMarks(mark.label, mark.kinds.filter((k) => k !== 'transit' || side === 'local'), raw);
-    // a good only such chains name, whose own maker stands here all the same, is read by its maker below
-    if (!makerStands || mark.kinds.includes('transit') || makers.some((c) => standing(c) !== 'off')) return null;
+    if (makers.some((c) => !carries(c) && works(c) && chainMakesHere(c, good, settlement, roster))) return raw;
+    if (side !== 'exports' || !makers.some((c) => carries(c) && works(c))) return null;
+    return mark.kinds.includes('transit') ? raw : [mark.label, 'transit', ...mark.kinds].map((k, i) => (i === 0 ? k : `(${k === 'naval' ? 'naval route only' : k === 'occupation' ? 'taxed by occupation' : k})`)).join(' ');
   }
   // W2-C-LEAVES-12, the chair's ruling (3), HIGH (REVIEW-W2-C-LEAVES [13]): a raw good whose own card the page marks Impaired
   // by the crisis in force is not listed as an export ("Raw wool, Livestock" beside "The herds failed this year")
@@ -586,29 +582,9 @@ function rawWorkedNow(settlement, keys, item) {
   return chains.length === 0 || chains.some((c) => WORKING_CHAIN_STATUSES.includes(stateInCrisis(c, settlement)));
 }
 
-/** Every ware of the passing table, folded. */
-const PASSING_WARES = new Set(Object.values(PASSING_TRADE).flatMap((row) => row.wares.map(fold)));
-/**
- * A ware the record files as passing through, as the page prints it: with its mark where it passes on a chain at work, as the place's own
- * where a chain here makes it (of its own ground, of goods brought in, or another trade's), and not at all where neither is so.
- * @param {string} good folded @param {ReturnType<typeof tradeMarkOf>} mark @param {Parameters<typeof localProductionAsPrinted>[0]} settlement @returns {string | null}
- */
-function passingPill(good, mark, settlement) {
-  const chains = /** @type {Array<{ chainId?: unknown }>} */ ((Array.isArray(settlement?.economicState?.activeChains) ? settlement.economicState.activeChains : []).filter((c) => c && typeof c === 'object'));
-  const [label, ...said] = [mark.label, ...mark.kinds.filter((k) => k !== 'transit')];
-  const own = withMarks(label, said, ''), names = (/** @type {{ chainId?: unknown }} */ c) => (PASSING_TRADE[String(c.chainId)]?.wares ?? []).some((ware) => fold(ware) === good);
-  for (const c of chains.filter(names)) {
-    const standing = chainStandingOf(c, settlement);
-    if (standing === 'passes') { if (passingWaresShown(c, settlement).some((ware) => fold(ware) === good)) return null; } // `withPassingWares` prints it, where its chain is at work
-    else if (standing === 'own' || standing === 'bought') return pillAsPrinted(own, 'exports', settlement);
-  }
-  return NEVER_MADE_HERE.some((ware) => fold(ware) === good) || !MADE_GOOD_HOUSES.has(good) ? null : pillAsPrinted(own, 'exports', settlement);
-}
-
 /** The outputs an entrepôt offers as a house's service (a bank, a warehouse, a market), not goods carried through. */
-// (that list is the one table's now: `data/townOffers.js :: outputKindOf`, every output's name a ware or a service)
-/** A trade list's entry with the marks given, or the record's own words where the marks are all it had. @param {string} label @param {ReadonlyArray<string>} kinds @param {string} raw @returns {string} */
-const withMarks = (label, kinds, raw) => (raw !== '' && kinds.length === tradeMarkOf(raw).kinds.length ? raw : [label, ...kinds.map((k) => `(${k === 'naval' ? 'naval route only' : k === 'occupation' ? 'taxed by occupation' : k})`)].join(' '));
+const SERVICE_OUTPUTS = new Set(['financial services', 'international banking services', 'cargo handling', 'goods storage', 'magical item market',
+  'weapon enchantment', 'planar travel information', 'diplomatic access', 'meals and drink']);
 
 /** (iv) Keys the lists carry that are not goods (a position, a revenue, a label): never printed as a pill. */
 const NOT_A_GOOD_HERE = new Set(['trade access', 'maritime trade access', 'toll income', 'market taxes', 'date export', 'maritime trade revenue']);
@@ -803,13 +779,13 @@ export function exportsAsPrinted(settlement, options = {}) {
   const eco = settlement?.economicState || {};
   const seen = new Set();
   const scarce = harvestScarceHere(settlement); // SEAM-ECON item 1 (8c.export)
-  return withPassingWares(withMagicRule(displayTradeList(eco.primaryExports, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }) // MS-1: a magical good prints only where the record offers it
+  return withMagicRule(displayTradeList(eco.primaryExports, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }) // MS-1: a magical good prints only where the record offers it
     .filter((raw) => !(scarce && HARVEST_CROP_GOOD.test(fold(tradeMarkOf(raw).label))))
     .filter((raw) => !halfWayDeniedHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // SEAM-ECON item 4
     .filter((raw) => !everyMakerShortHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // BAR7-ECON item 5 (8j.exports)
     .map((raw) => pillAsPrinted(raw, 'exports', settlement))
     .filter((x) => x !== null && !seen.has(fold(tradeMarkOf(x).label)) && !!seen.add(fold(tradeMarkOf(x).label)))
-    .map(String), settlement, { ...options, makersToo: true }), settlement);
+    .map(String), settlement, options);
 }
 import { chainCrisisStateShown, failedGroundsOf } from './chainStateShown.js';
 import { failedFoodGoodsOf, commoditiesShown } from './commoditiesShown.js'; // BAR5-FOOD (L3.failedFood); RULING-R (R8 luxury): the place's own commodities
@@ -864,7 +840,6 @@ function halfWayDeniedHere(settlement, good) {
 }
 import { halfWayGoodsDenied } from '../facts/halfWayGoods.js';
 import { chainCarrierOf } from '../facts/chainCarrier.js';
-import { makersGoodsOf, passingTradeOf } from '../facts/passingHere.js';
 
 /**
  * THE HOUSES WHOSE TRADE IS NO ONE CHAIN'S (W2-C-LEAVES-6 item 6; the chair's ruling of 2026-11-13 23:40 UTC on the first
@@ -934,11 +909,6 @@ function chainMakesHere(c, good, settlement, roster) {
 export function chainOutputsShown(chain, settlement, options = {}) {
   const outputs = (Array.isArray(chain?.outputs) ? chain.outputs : []).filter((o) => typeof o === 'string' && o.trim()).map(String);
   if (!chain) return outputs;
-  const standing = chainStandingOf(chain, settlement);
-  if (standing === 'passes') return passingWaresShown(chain, settlement); // E7: what passes through is named by its wares, and nothing else is
-  // a ware made here of goods that are brought in is named by what it is, where the chain's own list names none of its wares
-  const row = PASSING_TRADE[String(/** @type {{ chainId?: unknown }} */ (chain).chainId ?? '')];
-  if (row && standing === 'bought' && madeOfGoodsBroughtIn(String(/** @type {{ chainId?: unknown }} */ (chain).chainId), settlement) && !row.wares.some((ware) => outputs.includes(ware))) return [...row.wares];
   const roster = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement))
     .map((i) => String(/** @type {{ name?: unknown }} */ (i)?.name ?? '').toLowerCase()).filter(Boolean);
   const spare = foodToSpareHere(settlement);
@@ -1210,7 +1180,7 @@ export const ONLY_FOOD_IMPORTED = 'Only food is brought in.';
 // "Alchemical trade (potions, reagents)") stands where the town offers ANY of them (ruled "ANY"); only where it offers
 // none is it withheld. RULING 4, A NAMED LIMIT: the rule never empties a list that prints something; a list it would
 // empty prints as it did, and that is counted.
-import { offerFamiliesOfLabel, townOffersOf } from './townOffers.js';
+import { offerFamiliesOfLabel, townOffersFamily } from './townOffers.js';
 
 /**
  * Is this printed entry's good one the record offers (or not a magical good at all)? `audience` is the surface's: the
@@ -1220,26 +1190,22 @@ import { offerFamiliesOfLabel, townOffersOf } from './townOffers.js';
  */
 export function magicalGoodOfferedHere(entry, record, options = {}) {
   const families = offerFamiliesOfLabel(tradeMarkOf(entry).label.trim());
-  return families.length === 0 || families.some((family) => soldHere(record, options).has(family));
+  const audience = options.audience === 'owner' ? 'owner' : 'player';
+  return families.length === 0 || families.some((family) => townOffersFamily(record, family, { audience }));
 }
 
-/** The families the settlement's Services page sells to this page's readers. @param {unknown} record @param {{ audience?: 'owner' | 'player' }} options @returns {Set<string>} */
-const soldHere = (record, options) => new Set(townOffersOf(record, { audience: options.audience === 'owner' ? 'owner' : 'player' }).flatMap((row) => row.families));
-
 /**
- * The list less every service and magical good the settlement's Services page does not sell (E2); an empty list where that
- * leaves nothing. `magicRule: false` hands the list on as it was; `makersToo` keeps a good the maker put on the exports.
+ * The list less its unoffered magical goods; the list as it was where that would leave nothing (ruling 4). A caller that
+ * prints the list further narrowed (the chain card, `economicsCrisisMarks.js :: chainOutputsOnCard`) asks for it as it was
+ * (`magicRule: false`) to hold ruling 4 at its own line.
  * @param {ReadonlyArray<string>} list @param {unknown} record
- * @param {{ magicRule?: boolean, audience?: 'owner' | 'player', makersToo?: boolean }} [options]
+ * @param {{ magicRule?: boolean, audience?: 'owner' | 'player' }} [options]
  * @returns {string[]}
  */
 export function withMagicRule(list, record, options = {}) {
   if (options.magicRule === false) return [...list];
-  const families = list.map((entry) => offerFamiliesOfLabel(tradeMarkOf(entry).label.trim()));
-  if (families.every((named) => named.length === 0)) return [...list];
-  const sold = soldHere(record, options);
-  return list.filter((entry, i) => families[i].length === 0 || families[i].some((family) => sold.has(family))
-    || (options.makersToo === true && addedByMaker(record, fold(tradeMarkOf(entry).label).replace(/_/g, ' '))));
+  const kept = list.filter((entry) => magicalGoodOfferedHere(entry, record, options));
+  return kept.length === 0 && list.length > 0 ? [...list] : kept;
 }
 import { worksThoughShort } from '../chainYield.js';
 
@@ -1250,90 +1216,3 @@ import { worksThoughShort } from '../chainYield.js';
 function stateInCrisis(chain, settlement) {
   return String(chainCrisisStateShown(worksThoughShort(chain) ? { ...chain, status: 'running' } : chain, settlement));
 }
-
-// ─── E5, E7 (the owner's words 194 and "camel trade appears only where there are camels"): WHAT A CHAIN STANDS ON ───
-import { NEVER_MADE_HERE, PASSING_TRADE } from '../../data/passingTrade.js';
-import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
-import { CHAIN_NAMES_BY_ACCESS } from '../../data/chainAccessNames.js';
-
-/**
- * WHAT A CHAIN STANDS ON HERE. A chain that lives on something of the land, or on a ware brought from afar, stands on a page
- * only on one of these grounds; one that stands on none of them is left out of every page (`chainsOnPage.js`), the record untouched:
- *   'house'   it lives on nothing of the land: its institutions are all it needs;
- *   'own'     the settlement has the ground, used up or not, a stand-in for it, or the route it is a toll on;
- *   'passes'  its ware passes through (`facts/passingHere.js :: passingTradeOf`);
- *   'bought'  the page's own imports name what it works (a ware of the passing table: and one of its makers stands). Asked before
- *             the passage where a maker here works what is brought in into the ware: that ware is made here;
- *   'off'     none of these.
- * @param {unknown} chain one of `economicState.activeChains` @param {unknown} settlement the record
- * @returns {'house' | 'own' | 'passes' | 'bought' | 'off'}
- */
-export function chainStandingOf(chain, settlement) {
-  const c = /** @type {{ chainId?: unknown, resourceKey?: unknown, substituteActive?: unknown }} */ (chain && typeof chain === 'object' ? chain : {});
-  const id = String(c.chainId ?? ''), key = typeof c.resourceKey === 'string' ? c.resourceKey : '';
-  const row = Object.prototype.hasOwnProperty.call(PASSING_TRADE, id) ? PASSING_TRADE[id] : null;
-  if (!key && !row) return 'house';
-  const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null }} */ (settlement && typeof settlement === 'object' ? settlement : {});
-  if (key && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(key)) return 'own';
-  if (c.substituteActive === true) return 'own';
-  const route = String(s.config?.tradeRouteAccess ?? '');
-  const ground = /** @type {Record<string, { requires?: unknown, commodities?: unknown }>} */ (/** @type {unknown} */ (RESOURCE_DATA))[key];
-  if (Array.isArray(ground?.requires) && ground.requires.includes(route)) return 'own';
-  if (/** @type {Record<string, Record<string, unknown>>} */ (/** @type {unknown} */ (CHAIN_NAMES_BY_ACCESS))[id]?.[route]) return 'own';
-  if (row && madeOfGoodsBroughtIn(id, settlement)) return 'bought';
-  if (passingWaresShown(c, settlement).length > 0) return 'passes';
-  const arriving = arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (settlement)).map((x) => tradeMarkOf(x).label);
-  const makes = row && liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((inst) => row.makes.some((name) => institutionMatchesProcessor(inst, name)));
-  if (row) return makes && arriving.some((imp) => (goodsOfListName(imp) || []).some((good) => row.bought.includes(good))) ? 'bought' : 'off';
-  const wants = [RESOURCE_LABELS.get(key) ?? '', ...(Array.isArray(ground?.commodities) ? ground.commodities.map((x) => String(x).replace(/_/g, ' ')) : [])].filter(Boolean);
-  return arriving.some((imp) => wants.some((want) => needMetBy(want, imp))) ? 'bought' : 'off';
-}
-/** Whether a maker here works goods that are brought in into this chain's ware (`passingTrade.js :: from`). @param {string} id @param {unknown} settlement */
-function madeOfGoodsBroughtIn(id, settlement) {
-  const from = PASSING_TRADE[id]?.from;
-  if (!from || !liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((inst) => from.by.some((name) => institutionMatchesProcessor(inst, name)))) return false;
-  const imports = /** @type {{ economicState?: { primaryImports?: unknown } | null } | null | undefined} */ (settlement)?.economicState?.primaryImports;
-  return Array.isArray(imports) && imports.some((x) => from.goods.some((good) => fold(good) === fold(x) || fold(good) === fold(tradeMarkOf(String(x)).label)));
-}
-/**
- * The wares that only pass through on this chain's account: those another chain at work here makes are left out, since a ware made here
- * is never told as only brought in.
- * @param {unknown} chain one of `economicState.activeChains` @param {unknown} settlement @returns {string[]}
- */
-export function passingWaresShown(chain, settlement) {
-  const wares = passingTradeOf(chain, settlement)?.wares ?? [];
-  if (wares.length === 0) return [];
-  const id = /** @type {{ chainId?: unknown } | null} */ (chain)?.chainId;
-  const s = /** @type {Parameters<typeof localProductionAsPrinted>[0]} */ (settlement);
-  const others = /** @type {Array<{ chainId?: unknown, outputs?: unknown, status?: unknown }>} */ ((Array.isArray(s?.economicState?.activeChains) ? s.economicState.activeChains : [])
-    .filter((c) => c && typeof c === 'object' && c.chainId !== id && !Object.prototype.hasOwnProperty.call(PASSING_TRADE, String(c.chainId))));
-  const roster = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (s)).map((i) => String(/** @type {{ name?: unknown }} */ (i)?.name ?? '').toLowerCase()).filter(Boolean);
-  const madeHere = (/** @type {string} */ ware) => !NEVER_MADE_HERE.includes(ware) && others.some((c) => (Array.isArray(c.outputs) ? c.outputs : []).some((o) => fold(o) === fold(ware))
-    && WORKING_CHAIN_STATUSES.includes(stateInCrisis(c, s)) && chainMakesHere(/** @type {Parameters<typeof chainMakesHere>[0]} */ (c), fold(ware), s, roster));
-  return wares.filter((ware) => !madeHere(ware));
-}
-const RESOURCE_LABELS = new Map(Object.entries(RESOURCE_DATA).map(([key, row]) => [key, String(/** @type {{ label?: unknown }} */ (row).label ?? '')]));
-
-/**
- * THE EXPORTS WITH WHAT PASSES THROUGH (E7): each ware of a chain at work whose goods pass, under its own name with the transit
- * mark, after the goods of the place. A ware the list already names as the place's own is not said again, and nothing passes
- * where a siege stops the trade. Where the settlement's exports are taxed by an occupation, so is what passes.
- * @param {string[]} list the exports as printed @param {Parameters<typeof localProductionAsPrinted>[0]} settlement @returns {string[]}
- */
-function withPassingWares(list, settlement) {
-  if (tradeStoppedHere(settlement)) return list;
-  const chains = /** @type {object[]} */ ((Array.isArray(settlement?.economicState?.activeChains) ? settlement.economicState.activeChains : []).filter((c) => c && typeof c === 'object'));
-  const named = new Set(list.map((x) => fold(tradeMarkOf(x).label)));
-  const eco = /** @type {{ primaryExports?: unknown } | null | undefined} */ (settlement?.economicState), filed = Array.isArray(eco?.primaryExports) ? eco.primaryExports : [];
-  const taxed = [...list, ...filed].some((x) => tradeMarkOf(String(x)).kinds.includes('occupation')) ? ' (taxed by occupation)' : '';
-  const atWork = (/** @type {object} */ c) => WORKING_CHAIN_STATUSES.includes(stateInCrisis({ ...c, status: 'entrepot' }, settlement));
-  const fresh = (/** @type {string} */ ware) => !named.has(fold(ware)) && !!named.add(fold(ware));
-  const passing = chains.filter((c) => chainStandingOf(c, settlement) === 'passes' && atWork(c)).flatMap((c) => passingWaresShown(c, settlement)).filter(fresh).map((ware) => `${ware} (transit)`);
-  // a ware made here of goods brought in, whose trade the draw and the market institutions open, leaves the place as its own
-  const made = chains.filter((c) => chainStandingOf(c, settlement) === 'bought' && madeOfGoodsBroughtIn(String(/** @type {{ chainId?: unknown }} */ (c).chainId), settlement) && atWork(c))
-    .flatMap((c) => passingTradeOf(c, settlement)?.wares ?? []).filter((ware) => !everyMakerShortHere(settlement, fold(ware))).filter(fresh);
-  return [...list, ...[...made, ...passing].map((ware) => `${ware}${taxed}`)];
-}
-
-/** A good the maker put on the exports (`facts/passingHere.js :: makersGoodsOf`): their own choice, printed as they made it. @param {unknown} settlement @param {string} good folded @returns {boolean} */
-const addedByMaker = (settlement, good) => makersGoodsOf(settlement).added.some((name) => fold(name).replace(/_/g, ' ') === good);

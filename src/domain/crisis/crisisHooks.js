@@ -253,7 +253,7 @@ function leverSentence(noun, house, holder, loser, s) {
   // on" was machinery (the DM decides what the players push on).
   return loser
     ? `The ${noun} ${turns} on the ${place}${run}: if it gives way, ${loserClause(loser)}.`
-    : `The ${noun} ${turns} on the ${place}${run}. Whoever wins it over decides how the ${noun} ${goes}.`;
+    : `The ${noun} ${turns} on the ${place}${run}: whoever wins it over decides how the ${noun} ${goes}.`;
 }
 
 /**

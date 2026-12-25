@@ -105,7 +105,7 @@ describe('a power a crisis raises of its own (R123)', () => {
         const members = membersByRank(s.npcs, row.faction);
         const told = voices(s, crisis);
         if (row.faction === 'The Old Faith') { // it works in secret: its line says so, and the one the cast names is another's
-          expect([at, members.length, /^The old faith's people keep its rites in secret, house by house, without a priest\./.test(leaderlessLineOf(s, row.faction))]).toEqual([at, 0, true]);
+          expect([at, members.length, /^It has no one priest: /.test(leaderlessLineOf(s, row.faction))]).toEqual([at, 0, true]);
           expect([at, told.map((r) => r.name)]).toEqual([at, brought(s, crisis).map((p) => p.name)]);
           continue;
         }

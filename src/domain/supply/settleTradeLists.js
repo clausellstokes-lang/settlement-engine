@@ -8,8 +8,7 @@
  *                   second word for one good
  *   a luxury        joins what a town or a bigger place buys where it is Prosperous or better
  * Never touched: goods that only pass through, services, a line whose words name no ware, luxuries that are bought, and what the maker put there. A line
- * bought that names its cause, or that a power wants, leaves only where its ware is sold. What the maker struck out doesn't join, and a line whose
- * every ware he took off the lists leaves, whatever it is called: nothing brings it any more, to stay or to pass through. A place without a road keeps its lists, but for what is dear in it.
+ * bought that names its cause, or that a power wants, leaves only where its ware is sold. What the maker struck out doesn't join. A place without a road keeps its lists, but for what is dear in it.
  *
  * Settled lists settle to themselves. Pure: it draws nothing and writes nothing.
  * @enforced-by tests/domain/supply/settleTradeLists.test.js
@@ -21,7 +20,8 @@ import { priceRankOf } from '../display/priceWords.js';
 import { chainModelsResource, chainWorksResource } from '../facts/chainWorking.js';
 import { subsumeTradeGoods } from '../region/goodsCatalog.js';
 import { stepOfPrice } from './goodsAccount.js';
-import { LUXURIES, namesOnly, WARES, WARE_OF_GOOD, waresOfLabel } from './goodsTownInputs.js';
+import { WARES, WARE_OF_GOOD } from './goodsTownInputs.js';
+import { goodsOfListName } from './listNameGoods.js';
 
 /** @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount */
 /** @typedef {{ exports: ReadonlyArray<string>, imports: ReadonlyArray<string> }} TradeLists */
@@ -35,10 +35,15 @@ const PASSES = /transit/i;
 const CAUSE_NAMED = /\(local [^)]+\)/i;
 /** Luxuries: they are bought because somebody can pay, not because something is lacking. */
 const LUXURY = /luxury|silk|spice|exotic|wine|furs and pelts|fine furs|olive|aromatic/i;
+/** What a place with coin to spare buys, beside what it lacks: the words a city's own list has for it (generators/computeActiveChains.js). */
+const LUXURIES = 'Luxury textiles and exotic goods';
 /** What a ware is called where it joins a list, if not by its own name. */
 const JOINS_AS = Object.freeze({ grain: 'Grain surplus', wool: 'Raw wool', dates: 'Dates and fruit' });
 /** From this step on a ware is dear, and nobody sells it out of the place. */
 const DEAR = priceRankOf('half_more');
+
+/** The wares a line names; none: it is a service, or its words name no ware. @param {string} label @returns {string[]} */
+export const waresOfLabel = (label) => [...new Set((goodsOfListName(label) || []).flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
 
 /**
  * The wares that only a mine or quarry nobody works gives here: the page says "No one here works the stone", so no stone starts to be sold.
@@ -71,7 +76,7 @@ export function settleTradeLists({ exports, imports }, { goods, plan }, own = {}
   const names = (/** @type {Set<string>} */ side, /** @type {string[]} */ wares) => { for (const w of wares) side.add(w); return true; };
 
   const kept = exports.filter((label) => {
-    if (PASSES.test(label)) return !namesOnly(label, plan.barred);
+    if (PASSES.test(label)) return true;
     const wares = waresOfLabel(label);
     if (wares.length && own.unmade?.(label) && !own.sold?.(label)) return false;
     const stays = !wares.length || own.sold?.(label) || CAUSE_NAMED.test(label) || wares.some((w) => !dear(w) && (!road || sellsOf(w)));
@@ -79,9 +84,7 @@ export function settleTradeLists({ exports, imports }, { goods, plan }, own = {}
   });
   const brought = imports.filter((label) => {
     const wares = LUXURY.test(label) ? [] : waresOfLabel(label);
-    if (own.bought?.(label)) return true;
-    if (namesOnly(label, plan.barred)) return false;
-    if (!wares.length) return true;
+    if (!wares.length || own.bought?.(label)) return true;
     if (!road) return true;
     if (wares.some((w) => sold.has(w))) return false;
     if (own.feedsItself && own.fill !== false && wares.every((w) => w === 'grain') && !own.wanted?.(label)) return false;

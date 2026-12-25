@@ -41,7 +41,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "gate",
             "market"
           ],
-          "text": "Nothing comes to market through the gate now, so people eat what the siege leaves them.",
+          "text": "Nothing comes to market through the gate now, and the siege decides what the town eats.",
           "slots": [],
           "vid": 3
         },
@@ -51,7 +51,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "walls",
             "gate"
           ],
-          "text": "{settlement}'s gates have been shut from outside. Everyone inside is trying to make things last until they open.",
+          "text": "{settlement}'s gates have been shut from outside, and everything inside is now about lasting until they open.",
           "slots": [
             "settlement"
           ],
@@ -59,7 +59,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "{settlement}'s stores are counted daily and issued against a list that not everyone in the town is on.",
+          "text": "{settlement}'s stores are being counted daily and issued against a list, and the list is shorter than the town.",
           "slots": [
             "settlement"
           ],
@@ -137,7 +137,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "tier: >= village"
           ],
-          "text": "Hunger has moved from the poorest streets into the ordinary ones.",
+          "text": "Hunger has moved from the poorest streets into the ordinary ones; what the fields returned does not reach the table.",
           "slots": [],
           "vid": 2
         },
@@ -177,7 +177,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "There is too little on {settlement}'s market stalls for the time of year.",
+          "text": "{settlement}'s market is open and thin, and the thinness is not seasonal.",
           "slots": [
             "settlement"
           ],
@@ -187,7 +187,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "UNDER OCCUPATION": [
         {
           "angle": "visitor",
-          "text": "Another power's writ runs here, through the same offices the town had before.",
+          "text": "Another power's writ runs here. The offices are the same offices; the authority behind them is not.",
           "slots": [],
           "vid": 1
         },
@@ -219,7 +219,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "Every licence, levy and permission in {settlement} has to be approved by people who do not answer to the town.",
+          "text": "Every licence, levy and permission in {settlement} passes a hand that is not the town's before it takes effect.",
           "slots": [
             "settlement"
           ],
@@ -246,13 +246,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "POLITICALLY FRACTURED": [
         {
           "angle": "ledger",
-          "text": "The powers can block one another but none of them can rule, so the work of governing is left undone.",
+          "text": "Nothing is decided. The powers each hold enough to block and none hold enough to rule, so the work of governing sits unattended.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "unfolding",
-          "text": "Repairs, judgements and appointments are all waiting for an agreement that does not come.",
+          "text": "Authority here is divided past the point of use. Repairs, judgements and appointments all wait on a consensus that does not arrive.",
           "slots": [],
           "vid": 2
         },
@@ -264,7 +264,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "People give two or three different names when asked who runs {settlement}.",
+          "text": "Ask who runs {settlement} and you get two or three different names.",
           "slots": [
             "settlement"
           ],
@@ -272,7 +272,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "Two sets of instructions go round {settlement}. The clerks have decided between themselves which to obey.",
+          "text": "Two sets of instructions circulate in {settlement} and the clerks have quietly decided which to obey.",
           "slots": [
             "settlement"
           ],
@@ -293,7 +293,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "A large share of everything {settlement} earns goes to a creditor beyond the walls.",
+          "text": "A share of everything {settlement} earns leaves for a creditor beyond the walls, and the share is not small.",
           "slots": [
             "settlement"
           ],
@@ -301,19 +301,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "The books balance, but only because nothing is being built while the debt is paid.",
+          "text": "The books balance only because nothing is being built. The debt is served first and the town second.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "visitor",
-          "text": "Coin that would have paid for public works goes to the collector.",
+          "text": "The obligation is outside and the payment is here; coin that would have gone to the works goes to the collector.",
           "slots": [],
           "vid": 3
         },
         {
           "angle": "ledger",
-          "text": "{settlement} produces less in a year than its creditor asks, so it makes up the rest by promising next year's.",
+          "text": "{settlement}'s obligations exceed what its year produces, and the shortfall is being met by promising against the next one.",
           "slots": [
             "settlement"
           ],
@@ -329,7 +329,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "{settlement} works hard, but much of the profit leaves with the creditor's collector.",
+          "text": "{settlement} works hard and stays poor: the profit leaves with the creditor's collector.",
           "slots": [
             "settlement"
           ],
@@ -340,7 +340,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "A large share of everything {settlement} earns goes to a creditor far from here.",
+          "text": "A share of everything {settlement} earns leaves for a creditor far from here, and the share is not small.",
           "slots": [
             "settlement"
           ],
@@ -356,13 +356,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "Offices that used to tell each other things have stopped since the betrayal.",
+          "text": "The betrayal is over and its consequences are not. Offices that once shared information now keep it.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "visitor",
-          "text": "{settlement} still works, but the arrangements that depended on good faith have lapsed.",
+          "text": "{settlement} works, but it works suspiciously; the arrangements that depended on good faith have quietly lapsed.",
           "slots": [
             "settlement"
           ],
@@ -370,7 +370,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{settlement} has been careful with everyone since somebody it had reason to trust let it down.",
+          "text": "{settlement} was let down by somebody it had reason to trust, and the town has grown careful in a way that reaches past the person responsible.",
           "slots": [
             "settlement"
           ],
@@ -378,7 +378,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "Agreements at {settlement} are written out at much greater length than they used to be.",
+          "text": "Agreements at {settlement} are being written longer than they used to be written, and the length is the town's answer.",
           "slots": [
             "settlement"
           ],
@@ -386,7 +386,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "{settlement} deals fairly with outsiders, but makes a point of taking its time.",
+          "text": "{settlement} deals fairly with outsiders, but slowly, and the slowness is deliberate.",
           "slots": [
             "settlement"
           ],
@@ -396,7 +396,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "INFILTRATED": [
         {
           "angle": "visitor",
-          "text": "Decisions here turn out slightly odd, and information reaches the wrong hands too often.",
+          "text": "Nothing here looks wrong. Decisions land slightly askew, and information reaches the wrong hands slightly too often.",
           "slots": [],
           "vid": 1
         },
@@ -406,7 +406,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no crisis: hunger",
             "no crisis: indebted"
           ],
-          "text": "Trade goes on as normal, but what is decided in {settlement} reaches someone else first.",
+          "text": "Trade goes on as normal; what leaks is information, and what is decided in {settlement} reaches someone else first.",
           "slots": [
             "settlement"
           ],
@@ -414,13 +414,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The same small things keep going wrong, which only someone keeping count would notice.",
+          "text": "Nothing looks wrong, but the same small things keep going wrong, and only someone keeping count would notice.",
           "slots": [],
           "vid": 3
         },
         {
           "angle": "street",
-          "text": "People know that somebody in {settlement} answers to someone elsewhere, but not who.",
+          "text": "Somebody in {settlement} answers elsewhere, and the town knows it without knowing who.",
           "slots": [
             "settlement"
           ],
@@ -431,7 +431,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "What {settlement}'s hall writes down is no longer what {settlement}'s hall discussed.",
+          "text": "What {settlement}'s hall discusses and what {settlement}'s hall records have come apart.",
           "slots": [
             "settlement"
           ],
@@ -439,7 +439,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "People in {settlement} break off mid-sentence, and are careful when they start again.",
+          "text": "Conversation in {settlement} stops when it should not and resumes carefully.",
           "slots": [
             "settlement"
           ],
@@ -459,7 +459,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "The sick outnumber the hands that can tend them. Some houses keep the quarantine and others ignore it.",
+          "text": "The sick outnumber the hands that can tend them, and the quarantine is observed unevenly, street by street.",
           "slots": [],
           "vid": 2
         },
@@ -468,7 +468,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "healer"
           ],
-          "text": "Supplies reach {settlement} late and work goes undone. The healers are the busiest people here.",
+          "text": "{settlement} has stopped moving at its ordinary speed: supply arrives late, work goes undone, and the healers are the busiest people here.",
           "slots": [
             "settlement"
           ],
@@ -492,7 +492,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "Doors in {settlement} have been marked, so recently that people still look at them.",
+          "text": "Doors in {settlement} are marked, and the marking is recent enough that people still look at it.",
           "slots": [
             "settlement"
           ],
@@ -502,25 +502,25 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SUCCESSION VOID": [
         {
           "angle": "ledger",
-          "text": "The seat is empty and no claim has been settled. Major decisions wait while everything else carries on.",
+          "text": "The seat is empty and no claim has settled. Major decisions are deferred; the institutions carry on under their own momentum.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "street",
-          "text": "With no one to sign anything, several offices have begun deciding for themselves.",
+          "text": "There is no one to sign, so nothing is signed. Several offices have simply begun deciding for themselves.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "unfolding",
-          "text": "Every claim to the seat is disputed. For now the work is done by whoever stands nearest to it.",
+          "text": "Authority here has no undisputed heir, and the vacancy is being filled unofficially by whoever stands nearest the work.",
           "slots": [],
           "vid": 3
         },
         {
           "angle": "street",
-          "text": "The seat at {settlement} is empty, and it is not certain who should fill it.",
+          "text": "The seat at {settlement} is empty and nobody has been able to say for certain who should fill it.",
           "slots": [
             "settlement"
           ],
@@ -536,7 +536,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "Asked who governs {settlement}, people still name the one who died.",
+          "text": "Ask who governs {settlement} and people name the one who died.",
           "slots": [
             "settlement"
           ],
@@ -546,7 +546,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "BEAST & RAIDER THREAT": [
         {
           "angle": "visitor",
-          "text": "The roads outside are not safe. Trade comes thinner and later, and the town spends what it has on defence.",
+          "text": "The roads outside are not safe. Trade arrives thinner and later, and what the town does not spend on defence it does not have.",
           "slots": [],
           "vid": 1
         },
@@ -562,7 +562,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "walls",
             "watch"
           ],
-          "text": "{settlement} keeps more watch than it can afford, because the country beyond the walls is no longer safe.",
+          "text": "{settlement} keeps more watch than it can afford; the country beyond the walls has stopped being ordinary country.",
           "slots": [
             "settlement"
           ],
@@ -570,7 +570,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Something in the country around {settlement} has made the outlying work dangerous, but it still has to be done.",
+          "text": "Something in the country around {settlement} has made the outlying work dangerous, and the outlying work is not optional.",
           "slots": [
             "settlement"
           ],
@@ -586,7 +586,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "The fields furthest from {settlement} are standing untended, though it is not the season to leave them.",
+          "text": "The fields furthest from {settlement} are standing untended, and nothing about the season explains it.",
           "slots": [
             "settlement"
           ],
@@ -598,7 +598,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no walls",
             "watch"
           ],
-          "text": "{settlement} keeps more watch than it can afford, because the country beyond the last houses is no longer safe.",
+          "text": "{settlement} keeps more watch than it can afford; the country beyond the last houses has stopped being ordinary country.",
           "slots": [
             "settlement"
           ],
@@ -608,7 +608,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "INSURGENCY": [
         {
           "angle": "street",
-          "text": "An armed movement is at work among the town's own people, and the town cannot tell who belongs to it.",
+          "text": "An armed movement operates inside the town's own population, and the town cannot tell it from the town.",
           "slots": [],
           "vid": 1
         },
@@ -620,7 +620,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "Parts of {settlement} answer to people who hold no office, and the rest is governed nervously.",
+          "text": "Parts of {settlement} are governed by the consent of people who hold no office; the rest is governed nervously.",
           "slots": [
             "settlement"
           ],
@@ -666,7 +666,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "A rival observance has divided households. The old rite still has the buildings, but it has lost the street.",
+          "text": "A rival observance has taken root deep enough to divide households. The old rite still holds the buildings and no longer holds the street.",
           "slots": [],
           "vid": 2
         },
@@ -678,7 +678,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{settlement}'s faith is changing, faster in some households than in others.",
+          "text": "What {settlement} keeps has changed, and the households have not all changed at the same rate.",
           "slots": [
             "settlement"
           ],
@@ -686,7 +686,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "People at {settlement} keep the new observances in public and the old ones in private. The clerks record only the new.",
+          "text": "{settlement}'s observances are being kept twice (in the new form publicly, in the old form otherwise), and the clerks record only one of them.",
           "slots": [
             "settlement"
           ],
@@ -697,7 +697,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "You can see from the stonework that the altars in {settlement} are newly kept.",
+          "text": "The altars in {settlement} are tended and the tending is new, which is visible in the stonework.",
           "slots": [
             "settlement"
           ],
@@ -707,7 +707,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SLAVE REVOLT": [
         {
           "angle": "ledger",
-          "text": "{settlement} can no longer rely on the bound labour it was built on.",
+          "text": "The bound labour of {settlement} has stopped being reliable, and the settlement was built on its reliability.",
           "slots": [
             "settlement"
           ],
@@ -715,19 +715,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "Whole gangs have downed tools together and the work is not being done.",
+          "text": "The work is not being done, and the refusal is organized: whole gangs have downed tools together.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "street",
-          "text": "The overseers keep order only in the daylight hours now.",
+          "text": "The overseers keep order in the daylight hours; what happens after them is no longer theirs to decide.",
           "slots": [],
           "vid": 3
         },
         {
           "angle": "street",
-          "text": "The people {settlement} held are held no longer, and the town has no plan for what follows.",
+          "text": "The people {settlement} held have stopped being held, and the town has no arrangement for what follows.",
           "slots": [
             "settlement"
           ],
@@ -735,7 +735,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "The names are all on {settlement}'s rolls, but the people are no longer where the rolls say.",
+          "text": "{settlement}'s rolls are wrong in a way the clerks cannot correct: the names are there and the people are not where the names say.",
           "slots": [
             "settlement"
           ],
@@ -753,13 +753,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "WARTIME": [
         {
           "angle": "ledger",
-          "text": "The town is on a war footing. Grain, iron and men are all counted for the campaign now.",
+          "text": "The town is on a war footing. Grain, iron and men are counted for the campaign now, not for the season.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "street",
-          "text": "Everything ordinary in {settlement} now has to fit round a war levy.",
+          "text": "{settlement} lives at the rhythm of a war it is part of. Everything ordinary is scheduled around the levy.",
           "slots": [
             "settlement"
           ],
@@ -773,7 +773,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{settlement} is at war. The men and the carts have gone, and there is no counting on next year.",
+          "text": "{settlement} is at war, and the war has reached the town as absence: the men, the carts, and the ordinary expectation of next year.",
           "slots": [
             "settlement"
           ],
@@ -781,7 +781,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "Levies and requisitions are now the largest single cost in {settlement}'s year, and they cannot be bargained down.",
+          "text": "{settlement}'s levies and requisitions have become the largest single line in the year, and they are not negotiable.",
           "slots": [
             "settlement"
           ],
@@ -824,7 +824,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: influx"
           ],
-          "text": "The newcomers came from somewhere worse. The town can afford less with them here.",
+          "text": "The newcomers came from somewhere worse, and their arrival is reshaping what the town can afford.",
           "slots": [],
           "vid": 3
         },
@@ -833,7 +833,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: influx"
           ],
-          "text": "More people have come into {settlement} than the town planned for, and it is only now making plans.",
+          "text": "People have come into {settlement} in numbers the town did not plan for, and the planning is happening after the fact.",
           "slots": [
             "settlement"
           ],
@@ -889,7 +889,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "Every season {settlement}'s tax lists name more families who have already left.",
+          "text": "{settlement}'s tax lists still name families who have left, and every season there are more such names.",
           "slots": [
             "settlement"
           ],
@@ -900,7 +900,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "The families leaving {settlement} are the ones who could afford to go, and the rest are poorer without them.",
+          "text": "The families leaving {settlement} are the ones who could afford to, and the ones left behind are the poorer for it.",
           "slots": [
             "settlement"
           ],
@@ -911,7 +911,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "Each season more doors in {settlement} are boarded up, and there is no end to it in sight.",
+          "text": "Each season more doors in {settlement} are boarded up, and nobody expects the leaving to stop soon.",
           "slots": [
             "settlement"
           ],
@@ -921,7 +921,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ARITY: several banners standing at once": [
         {
           "angle": "counterforce",
-          "text": "The crises in {settlement} make each other harder to end.",
+          "text": "{settlement} is carrying more than one crisis at once, and they are not independent. Each makes the others harder to end.",
           "slots": [
             "settlement"
           ],
@@ -929,7 +929,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "Several troubles at once have made life in {settlement} very hard.",
+          "text": "No one trouble explains how hard life in {settlement} has become; it is all of them at once.",
           "slots": [
             "settlement"
           ],
@@ -937,7 +937,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "Every hand and coin {settlement} spends on one trouble is missing from the others, so none of them gets fixed.",
+          "text": "Every hand and coin {settlement} spends on one trouble is missing from the other, so neither is getting fixed.",
           "slots": [
             "settlement"
           ],
@@ -947,7 +947,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "Overview's own section framing": [
         {
           "angle": "visitor",
-          "text": "{settlement} has its ordinary troubles and no crisis.",
+          "text": "{settlement} carries no emergency. What troubles it are the ordinary troubles, and they are being handled at the ordinary pace.",
           "slots": [
             "settlement"
           ],
@@ -955,19 +955,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Nothing here is urgent. The town's difficulties are old ones, and it has the time to work on them.",
+          "text": "Nothing here is urgent. The town's difficulties are old ones, not emergencies, and it has the room to work on them.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "ledger",
-          "text": "There is no crisis here, and the settlement can bear whatever strain it is under.",
+          "text": "There is no crisis on the books. Whatever strain the settlement carries, it carries at a weight it can hold.",
           "slots": [],
           "vid": 3
         },
         {
           "angle": "counterforce",
-          "text": "With no emergency on its hands, {settlement} deals with things in the ordinary way.",
+          "text": "Nothing at {settlement} stands at the pitch of an emergency; whatever the place has to deal with, it deals with in the ordinary way.",
           "slots": [
             "settlement"
           ],
@@ -1392,19 +1392,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "LIFECYCLE: emerging": [
         {
           "angle": "unfolding",
-          "text": "The trouble is new here. A schedule slips or a price moves, but nobody has put a name to it yet.",
+          "text": "The trouble is new here. It shows in small displacements (a schedule slipping, a price moving) and has not yet been named out loud.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "street",
-          "text": "This has only just begun. The town has made no plans for it, and the people worst placed for it do not know that yet.",
+          "text": "Something has begun. The town is not yet organized around it, and the people worst placed for it have not worked that out.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "threshold",
-          "text": "It is still early enough that anyone who would rather not see it can look away.",
+          "text": "It is early yet: anyone paying attention can see it, and anyone who would rather not can still look away.",
           "slots": [],
           "vid": 3
         }
@@ -1412,19 +1412,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "LIFECYCLE: active": [
         {
           "angle": "visitor",
-          "text": "The crisis is fully under way. Ordinary business gets done when there is time for it.",
+          "text": "The crisis is fully underway and the town is arranged around it. Everything ordinary now happens in its margins.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "ledger",
-          "text": "What people here improvised at the start is now how things are done, and they are not counting on relief.",
+          "text": "This is the middle of it. The improvisations have become procedures, and nothing in the accounts assumes relief.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "street",
-          "text": "The trouble has already changed how people at {settlement} live from day to day.",
+          "text": "{settlement} is living inside the trouble rather than reacting to it; the shape of ordinary life has already shifted to accommodate it.",
           "slots": [
             "settlement"
           ],
@@ -1434,19 +1434,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "LIFECYCLE: peaking": [
         {
           "angle": "counterforce",
-          "text": "It is as bad as it has been. The town is spending its reserves and has no others.",
+          "text": "It is as bad as it has been. Whatever the town had in reserve is being spent, and there is no obvious second reserve.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "unfolding",
-          "text": "This is the worst of it. Things have stopped getting worse, but nothing here was built to bear this much.",
+          "text": "This is the worst of it. Things are no longer getting worse, but they are holding at a level nothing here was built to bear.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "threshold",
-          "text": "Whatever is going to fail here is failing now, with the pressure at its height.",
+          "text": "The pressure is at its height. Whatever is going to fail here is failing now, and whatever gets through this will last.",
           "slots": [],
           "vid": 3
         }
@@ -1454,7 +1454,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "LIFECYCLE: easing": [
         {
           "angle": "unfolding",
-          "text": "The worst has passed. The town has not recovered, but people are making plans for afterwards.",
+          "text": "The worst has passed. The town is not recovered, but it has begun to plan past the trouble rather than around it.",
           "slots": [],
           "vid": 1
         },
@@ -1466,7 +1466,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "The danger is passing, but the damage is still there.",
+          "text": "It is receding. What remains is the damage rather than the danger.",
           "slots": [],
           "vid": 3
         }
@@ -1474,7 +1474,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "LIFECYCLE: residual": [
         {
           "angle": "elder",
-          "text": "The town still keeps the habits the crisis forced on it, though the crisis is over.",
+          "text": "The crisis is over and the town still moves as though it were not. The habits it forced have outlived the reason for them.",
           "slots": [],
           "vid": 1
         },
@@ -1486,7 +1486,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "People in {settlement} are as careful now as they were while it lasted.",
+          "text": "{settlement} still carries the mark. The event is finished; the caution it taught is not.",
           "slots": [
             "settlement"
           ],
@@ -1496,7 +1496,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "COUNTERFORCE: floorsMet with a strong score": [
         {
           "angle": "counterforce",
-          "text": "{settlement} has the right strengths for this kind of trouble, and it is ending faster here than it would elsewhere.",
+          "text": "{settlement} is meeting this well: its strengths are the right ones for this kind of trouble, and the trouble is ending faster here than it would elsewhere.",
           "slots": [
             "settlement"
           ],
@@ -1504,7 +1504,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "Recovery is only a matter of time, because {settlement} has everything this crisis calls for.",
+          "text": "{settlement} has everything this crisis calls for, and recovery here is a matter of time, not luck.",
           "slots": [
             "settlement"
           ],
@@ -1522,7 +1522,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "COUNTERFORCE: floorsMet: false": [
         {
           "angle": "threshold",
-          "text": "{settlement} is strong in most of what this demands and short in one thing, which holds everything back.",
+          "text": "{settlement} is strong in most of what this demands and short in one thing, and that one thing sets the pace.",
           "slots": [
             "settlement"
           ],
@@ -1538,7 +1538,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "The response here is good, but one gap in it is dragging the recovery out.",
+          "text": "The response here is good enough but not decisive; one gap is enough to turn a recovery into a long wait.",
           "slots": [],
           "vid": 3
         }
@@ -1574,7 +1574,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "COUNTERFORCE: weak or absent": [
         {
           "angle": "street",
-          "text": "The town has little to bring against this. Nothing {settlement} does will end it sooner.",
+          "text": "The town has little to bring against this. It will end when it ends, and not because of anything {settlement} does.",
           "slots": [
             "settlement"
           ],
@@ -1582,7 +1582,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "{settlement} lacks the strengths it would need to shorten this crisis.",
+          "text": "Nothing here can shorten this crisis: {settlement} lacks the very strengths it would need.",
           "slots": [
             "settlement"
           ],
@@ -1590,7 +1590,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "elder",
-          "text": "{settlement} is waiting out the trouble, which is fading at its own pace.",
+          "text": "{settlement} is enduring rather than resisting. The trouble decays at its own pace, and the town waits it out.",
           "slots": [
             "settlement"
           ],
@@ -1600,7 +1600,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SYNERGY: famine × disease_outbreak": [
         {
           "angle": "ledger",
-          "text": "People here are too ill to work the fields, and they are ill because they are hungry.",
+          "text": "Hunger and sickness are compounding here. The ill cannot work the fields, and the fields are why they are ill.",
           "slots": [],
           "vid": 1
         },
@@ -1612,7 +1612,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "{settlement} is short of food, and too many of its people are ill to grow more.",
+          "text": "{settlement} is short of food and short of the health to grow it, and neither shortage lifts before the other.",
           "slots": [
             "settlement"
           ],
@@ -1625,19 +1625,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "The hunger cannot lift while the lines hold, because the food is on the wrong side of the walls.",
+          "text": "The hunger cannot lift while the lines hold. Relief exists; it is simply on the wrong side of the walls.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "ledger",
-          "text": "There is grain a short way down the road that cannot reach the town until the siege ends.",
+          "text": "There is grain within a short road of here and none of it can reach the town. The shortage ends when the siege does, and not before.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "visitor",
-          "text": "This famine was caused by the blockade and will last as long as the blockade does.",
+          "text": "This famine is not a failure of harvest. It is a blockade, and it keeps exactly as long as the blockade keeps.",
           "slots": [],
           "vid": 3
         },
@@ -1646,7 +1646,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "The hunger cannot lift while the lines hold, because the food is on the wrong side of them.",
+          "text": "The hunger cannot lift while the lines hold. Relief exists; it is simply on the wrong side of the lines.",
           "slots": [],
           "vid": 4
         }
@@ -1654,7 +1654,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SYNERGY: occupation × insurgency": [
         {
           "angle": "unfolding",
-          "text": "The resistance is bleeding the garrison, and holding the place costs the occupier more each season.",
+          "text": "The resistance is bleeding the garrison. Occupation and revolt feed each other here, and the arrangement costs the occupier more each season.",
           "slots": [],
           "vid": 1
         },
@@ -1671,7 +1671,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The occupation brought about the resistance that is now wearing it down, at great cost to both sides.",
+          "text": "The occupation gave rise to the resistance, and now the resistance is wearing the occupation down; both sides are paying dearly for it.",
           "slots": [],
           "vid": 3
         }
@@ -1679,13 +1679,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SYNERGY: mass_migration × disease_outbreak": [
         {
           "angle": "visitor",
-          "text": "People in the camps are packed so close that the sickness goes straight from one to the next.",
+          "text": "The camps and the contagion are one problem. People packed close enough to shelter each other are packed close enough to infect each other.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "unfolding",
-          "text": "The people running from the sickness are spreading it with every column that leaves.",
+          "text": "Flight from the sickness is spreading the sickness; every column that leaves carries some of it forward.",
           "slots": [],
           "vid": 2
         },
@@ -1701,7 +1701,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SYNERGY: coup_detat × succession_void": [
         {
           "angle": "threshold",
-          "text": "The vacancy did not start the conspiracy, but it has left the plotters no reason to hold back.",
+          "text": "An empty seat invites the knives. The vacancy did not cause the conspiracy, but it removed every reason not to have one.",
           "slots": [],
           "vid": 1
         },
@@ -1721,13 +1721,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SYNERGY: market_shock × indebtedness": [
         {
           "angle": "ledger",
-          "text": "Since the crash, creditors are calling in what they are owed because they doubt it can be paid.",
+          "text": "The crash and the debt are one problem now. Creditors are calling in what they are owed precisely because they doubt it is collectable.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "street",
-          "text": "{settlement} owes coin it could have paid before the market turned, and every week the debt gets harder to meet.",
+          "text": "{settlement} owes coin it could have paid before the market turned; each week the obligation grows against the means.",
           "slots": [
             "settlement"
           ],
@@ -1735,7 +1735,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "The panic made the debts unpayable. Now the unpaid debts are making the panic worse.",
+          "text": "The panic made the debts unpayable, and the unpaid debts are making the panic worse; neither will mend on its own.",
           "slots": [],
           "vid": 3
         }
@@ -1743,13 +1743,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: foreign_sponsored": [
         {
           "angle": "ledger",
-          "text": "There is foreign coin behind the trouble here, and someone local lives better than their station explains.",
+          "text": "The trouble here has a foreign hand behind it: coin that traces back across a border, and someone local living better than their station explains.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "street",
-          "text": "What is happening in {settlement} was decided and paid for abroad.",
+          "text": "This was paid for from abroad: it happens in {settlement}, but it was decided somewhere else.",
           "slots": [
             "settlement"
           ],
@@ -1757,7 +1757,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The conspirators are local people with foreign money. Naming their sponsor aloud would be an act of war.",
+          "text": "The conspiracy is domestic in its faces and foreign in its funding; naming the sponsor aloud would be an act of war.",
           "slots": [],
           "vid": 3
         }
@@ -1765,19 +1765,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: abandoned_agent": [
         {
           "angle": "unfolding",
-          "text": "Whoever set this in motion has stopped paying for it, and the people still at it go on from habit and desperation.",
+          "text": "Whoever set this in motion has stopped paying for it. The work continues out of habit and desperation rather than instruction.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "ledger",
-          "text": "The agent left behind by the handler knows dangerous things and has no protection.",
+          "text": "The handler is gone and the asset remains. What was an operation is now a person with dangerous knowledge and no protection.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "threshold",
-          "text": "Nobody is directing this any more. Whoever is still doing it acts alone and is harder to predict for that.",
+          "text": "Nobody is directing this any more; whoever is still doing it acts alone, and that makes them harder to predict, not less dangerous.",
           "slots": [],
           "vid": 3
         }
@@ -1785,7 +1785,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: internal_conspiracy": [
         {
           "angle": "counterforce",
-          "text": "The threat came from inside {settlement}, and the council knows it: its members are testing each other's loyalty.",
+          "text": "No outsider is behind this. The threat came from inside {settlement}, and the loyalty tests now going round the council show that its members know it.",
           "slots": [
             "settlement"
           ],
@@ -1793,13 +1793,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "There is no foreign sponsor here and no recent feud. This was planned by people who already had a seat at the table.",
+          "text": "There is no foreign sponsor and no recent feud. Whatever is being planned here was planned by people who already had a seat at the table.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "visitor",
-          "text": "The plot is hard to find because it is entirely local and nothing about it looks out of place.",
+          "text": "The plot is entirely local. That is why it is difficult to find. Nothing about it looks out of place.",
           "slots": [],
           "vid": 3
         }
@@ -1807,7 +1807,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: declared_war": [
         {
           "angle": "visitor",
-          "text": "The hostility here is open. {counterpart} shows its banners and states its aims, and hides only its supply lines.",
+          "text": "The hostility here is open. {counterpart}'s banners are shown, its intentions stated, and its supply lines are the only part not on display.",
           "slots": [
             "counterpart"
           ],
@@ -1815,13 +1815,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "This is a declared quarrel. The town knows exactly who is pressing it and why.",
+          "text": "This is a declared quarrel rather than a shadow one. The town knows exactly who is pressing it and why.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "ledger",
-          "text": "The pressure on {settlement} comes from a neighbour that has openly declared itself an enemy.",
+          "text": "The pressure on {settlement} comes from a neighbour that has openly declared itself an enemy; nothing needs uncovering, only an answer.",
           "slots": [
             "settlement"
           ],
@@ -1840,13 +1840,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "Whoever is doing this has given no name but knew exactly where the walls are weakest.",
+          "text": "Whoever is doing this has not troubled to identify themselves, and knew precisely where the walls are weakest.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "ledger",
-          "text": "Nobody knows who the attacker is, though scouts could find out.",
+          "text": "Nobody knows who the attacker is. Scouts could find out; nobody has yet, and people here live with not knowing.",
           "slots": [],
           "vid": 3
         },
@@ -1855,7 +1855,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "Whoever is doing this has given no name but knew exactly where the town is weakest.",
+          "text": "Whoever is doing this has not troubled to identify themselves, and knew precisely where the town is weakest.",
           "slots": [],
           "vid": 4
         }
@@ -1863,7 +1863,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: resistance": [
         {
           "angle": "unfolding",
-          "text": "This resistance began under an occupation, so its quarrel is with the occupier.",
+          "text": "This is a resistance rather than a revolt. It was born under an occupation, and it defines itself against the occupier rather than the seat.",
           "slots": [],
           "vid": 1
         },
@@ -1882,7 +1882,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "crisis: occupied",
             "tier: >= village"
           ],
-          "text": "{settlement} is occupied and is fighting back. The people in the alleys are organized and patient, and they do not want reforms.",
+          "text": "{settlement} is occupied and it is fighting back; what runs in the alleys is organized, patient, and not interested in reform.",
           "slots": [
             "settlement"
           ],
@@ -1892,19 +1892,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: palace_coup": [
         {
           "angle": "visitor",
-          "text": "The conspirators are courtiers, and everyone on the guest list for their private dinners is in the plot.",
+          "text": "The conspiracy is a courtly one. Invitations to private dinners are circulating, and the guest list is the plot.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "ledger",
-          "text": "The plotting here is done by people in office. Papers turn up whose seals do not match the hands that signed them.",
+          "text": "The plotting here happens at the top of the building: seals that do not match the hands that signed them, and no crowd involved at all.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "threshold",
-          "text": "The people who threaten the seat are the ones who already stand nearest it.",
+          "text": "What threatens the seat is not the street. It is the people who already stand nearest it.",
           "slots": [],
           "vid": 3
         }
@@ -1924,7 +1924,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "The soldiers here have become the seat's rival, and officers loyal to the ruler are posted to the walls one by one.",
+          "text": "The soldiers here have stopped being the seat's instrument and started being its rival; officers loyal to the ruler are posted to the walls one by one.",
           "slots": [],
           "vid": 2
         },
@@ -1933,7 +1933,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "The government's armed and disciplined enemies have every right to be inside the walls.",
+          "text": "What moves against the government is armed, disciplined, and already inside the walls by right.",
           "slots": [],
           "vid": 3
         },
@@ -1942,7 +1942,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "The soldiers here have become the seat's rival, and officers loyal to the ruler are posted away one by one.",
+          "text": "The soldiers here have stopped being the seat's instrument and started being its rival; officers loyal to the ruler are posted away one by one.",
           "slots": [],
           "vid": 4
         },
@@ -1951,7 +1951,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "The government's armed and disciplined enemies have every right to be inside the town.",
+          "text": "What moves against the government is armed, disciplined, and already inside the town by right.",
           "slots": [],
           "vid": 5
         }
@@ -1971,7 +1971,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The government is in danger because the houses that lend to {settlement} have stopped lending to its rulers.",
+          "text": "The threat to the government is not force but money: the houses that lend to {settlement} have stopped lending to its rulers.",
           "slots": [
             "settlement"
           ],
@@ -1984,7 +1984,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "The sermons have changed. From the pulpit people now hear it asked whether unworthy rulers should be obeyed.",
+          "text": "The sermons have changed. Obedience to unworthy rulers is suddenly a live question, and it is being asked from a pulpit.",
           "slots": [],
           "vid": 1
         },
@@ -1996,7 +1996,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "Religious authority here is replacing the government it used to prop up.",
+          "text": "Religious authority here has stopped propping the government and started replacing it.",
           "slots": [],
           "vid": 3
         }
@@ -2016,7 +2016,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "magic"
           ],
-          "text": "Someone is scrying the seat of power, and wants it known.",
+          "text": "Someone is scrying the seat of power and wants that known. The threat here is arcane, and it is not being hidden.",
           "slots": [],
           "vid": 2
         },
@@ -2025,7 +2025,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "magic"
           ],
-          "text": "The mages who challenge the government in {settlement} need no crowd and no garrison. A workroom will do, and they have several.",
+          "text": "What challenges the government in {settlement} needs neither a crowd nor a garrison; it needs a workroom, and it has several.",
           "slots": [
             "settlement"
           ],
@@ -2047,7 +2047,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "The seat is contested from inside the government, and both sides go by its name.",
+          "text": "The seat is contested from within its own institution; there is no rebellion here, only two governments wearing the same name.",
           "slots": [],
           "vid": 3
         }
@@ -2058,7 +2058,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "tier: >= village"
           ],
-          "text": "The streets rose on their own, and no power has taken charge of them yet.",
+          "text": "The streets rose on their own. No power owns this yet, which is what makes it dangerous to everyone.",
           "slots": [],
           "vid": 1
         },
@@ -2077,7 +2077,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "court sits",
             "court"
           ],
-          "text": "A list of grievances was nailed to the courthouse door and nobody has dared take it down. The rising is popular and has no leader.",
+          "text": "A list of grievances was nailed to the courthouse door and nobody has dared take it down. The rising is genuinely popular, and genuinely leaderless.",
           "slots": [],
           "vid": 3
         }
@@ -2093,13 +2093,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "The bound are rising. Manumission papers, real and forged, change hands at night.",
+          "text": "This is the rising of people who were never asked. Manumission papers, real and forged, change hands at night.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "elder",
-          "text": "The wealth of {settlement} rested on bound labour, and that labour has stopped obeying.",
+          "text": "What broke here was the old order itself: the wealth of {settlement} rested on bound labour, and that labour has stopped obeying.",
           "slots": [
             "settlement"
           ],
@@ -2109,7 +2109,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: tax_revolt": [
         {
           "angle": "ledger",
-          "text": "The treasury asked more than the commons would bear. Its collectors went round in pairs, then in fours, and lately not at all.",
+          "text": "The levies of a drowning treasury finally broke the commons. Collectors travel in pairs, then in fours, and lately not at all.",
           "slots": [],
           "vid": 1
         },
@@ -2118,13 +2118,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: tavern"
           ],
-          "text": "The revolt here is about coin. The tally of every levy taken is being read aloud in the taverns.",
+          "text": "The revolt here is about coin and only coin. The tally of every levy taken is being read aloud in the taverns.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "threshold",
-          "text": "{settlement} rose against its taxes, but the government takes it for a rising against itself.",
+          "text": "{settlement} did not rise against its government, only against its taxes, and the government has not yet seen the difference.",
           "slots": [
             "settlement"
           ],
@@ -2140,7 +2140,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "elder",
-          "text": "What ran wild through {settlement} has run itself out. The ground is exhausted.",
+          "text": "The ground is exhausted. What ran wild through {settlement} ran itself out and left the deadness behind.",
           "slots": [
             "settlement"
           ],
@@ -2156,19 +2156,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ORIGIN: leyline_silence": [
         {
           "angle": "unfolding",
-          "text": "The magic stopped answering, without an omen or a surge before it, and nobody yet knows why.",
+          "text": "The magic simply stopped answering. No omen, no surge, no warning: only the silence, and nobody yet knows why.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "threshold",
-          "text": "Magic went quiet here on its own and has stayed quiet. With nothing to blame, people do not know what to do.",
+          "text": "Nothing broke here. The magic simply went quiet on its own and has stayed quiet, and with nothing to blame, nobody knows what to do.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "street",
-          "text": "Hedge wizards are leaving {settlement}, and the ones who stay have started learning herbcraft.",
+          "text": "Hedge wizards are leaving {settlement} quietly; the ones who stay have started learning herbcraft.",
           "slots": [
             "settlement"
           ],
@@ -2718,7 +2718,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "It is small enough that {settlement} has not had to change anything.",
+          "text": "It is a real pressure and a small one; {settlement} absorbs it without changing anything it does.",
           "slots": [
             "settlement"
           ],
@@ -2734,13 +2734,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SEVERITY: medium": [
         {
           "angle": "ledger",
-          "text": "People here are making choices because of it that they would not have made otherwise.",
+          "text": "The pressure is genuine now. Choices are being made because of it that would not have been made otherwise.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "trade",
-          "text": "{settlement} now has to spend hands and coin on this.",
+          "text": "{settlement} now spends real hands and coin on this.",
           "slots": [
             "settlement"
           ],
@@ -2772,7 +2772,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "The town has nothing more serious to deal with now.",
+          "text": "Above everything else, this is what the town is living through now.",
           "slots": [],
           "vid": 3
         }
@@ -2780,7 +2780,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "SEVERITY: critical": [
         {
           "angle": "counterforce",
-          "text": "The town is at its limit, with nothing left to meet this or whatever comes next.",
+          "text": "The town is at its limit. There is no capacity left to absorb this, and nothing behind it that could absorb the next thing.",
           "slots": [],
           "vid": 1
         },
@@ -2808,7 +2808,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "Nothing done so far has stopped it getting worse.",
+          "text": "Each season it gets worse, and nothing done so far has slowed it.",
           "slots": [],
           "vid": 2
         },
@@ -2824,7 +2824,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable, and the FLAT case (no valid directional status)": [
         {
           "angle": "local",
-          "text": "People have started treating it as normal, since it gets no worse and no better.",
+          "text": "It is no worse and no better, and people have started treating it as normal.",
           "slots": [],
           "vid": 1
         },
@@ -2846,13 +2846,13 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: easing": [
         {
           "angle": "unfolding",
-          "text": "It is lifting, but slowly. People here remember clearly how bad it was.",
+          "text": "It is lifting. Slowly, and from a level the town remembers clearly, but lifting.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "local",
-          "text": "The pressure is coming off, though the town is still paying for it.",
+          "text": "The pressure is coming off; what the town still carries is the cost of it, not the cause.",
           "slots": [],
           "vid": 2
         },
@@ -2868,7 +2868,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: under_siege": [
         {
           "angle": "traveller",
-          "text": "The stores inside {settlement} keep going down, since no cart has got through in weeks.",
+          "text": "No cart has reached {settlement} in weeks, and the stores inside run lower every week.",
           "slots": [
             "settlement"
           ],
@@ -2876,7 +2876,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "{settlement} has less food and fewer ways out as the siege goes on. Its leaders see no relief coming.",
+          "text": "Each week of the siege leaves {settlement} with less food and fewer ways out, and those in charge see no relief coming.",
           "slots": [
             "settlement"
           ],
@@ -2892,7 +2892,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "watch",
-          "text": "The besiegers draw closer to {settlement}, and every morning the lookouts count more of them.",
+          "text": "The besiegers draw closer to {settlement} each week, and the lookouts count more of them every morning.",
           "slots": [
             "settlement"
           ],
@@ -2902,7 +2902,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: under_siege": [
         {
           "angle": "local",
-          "text": "The siege of {settlement} has settled into a routine. The lines outside do not move and the ration does not change.",
+          "text": "The siege of {settlement} has settled into a routine: the lines outside do not move, and nor does the ration inside.",
           "slots": [
             "settlement"
           ],
@@ -2944,7 +2944,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "tier: ≥ village"
           ],
-          "text": "The famine in {settlement} is getting worse: the rations are smaller, and the queues for them longer.",
+          "text": "The famine in {settlement} is getting worse: the rations shrink each week, and the queues for them grow longer.",
           "slots": [
             "settlement"
           ],
@@ -2952,7 +2952,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "More people in {settlement} go hungry every week. Its leaders have not stopped it.",
+          "text": "Each week more people in {settlement} go hungry, and those in charge have not stopped it.",
           "slots": [
             "settlement"
           ],
@@ -2963,7 +2963,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dear food"
           ],
-          "text": "Food costs more in {settlement} each week, because there is less of it than the town needs.",
+          "text": "Food costs more in {settlement} each week, and there is less of it than the town needs.",
           "slots": [
             "settlement"
           ],
@@ -2981,7 +2981,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: famine": [
         {
           "angle": "local",
-          "text": "The famine in {settlement} is no worse than last season and no better. The rations are still short.",
+          "text": "The famine in {settlement} is no worse than last season and no better: the rations are short, and they stay short.",
           "slots": [
             "settlement"
           ],
@@ -2999,7 +2999,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: easing · CRISIS: famine": [
         {
           "angle": "local",
-          "text": "Rations in {settlement} are growing again, but people are still not eating well.",
+          "text": "The worst of the famine in {settlement} is over: the rations are growing again, though nobody has eaten well yet.",
           "slots": [
             "settlement"
           ],
@@ -3010,7 +3010,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dear food"
           ],
-          "text": "Food has started to get cheaper in {settlement} as more of it reaches the town.",
+          "text": "More food is reaching {settlement} now, and its price has started to fall.",
           "slots": [
             "settlement"
           ],
@@ -3020,7 +3020,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: occupied": [
         {
           "angle": "local",
-          "text": "The occupiers make more searches and seizures in {settlement} than before, and punish resistance more harshly.",
+          "text": "The occupiers are tightening their hold on {settlement}: more searches, more seizures, and harsher punishment for anyone who resists.",
           "slots": [
             "settlement"
           ],
@@ -3038,7 +3038,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: occupied": [
         {
           "angle": "local",
-          "text": "The occupation of {settlement} has settled in and is not expected to end this year.",
+          "text": "The occupation of {settlement} has settled in, and nobody there expects it to end this year.",
           "slots": [
             "settlement"
           ],
@@ -3057,7 +3057,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "For months {settlement}'s own leaders have protested against the occupation and been ignored.",
+          "text": "{settlement}'s own leaders still protest the occupation, and the occupiers still ignore them; nothing has changed in months.",
           "slots": [
             "settlement"
           ],
@@ -3081,7 +3081,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "tier: >= village"
           ],
-          "text": "The occupiers send fewer patrols through {settlement}'s streets now, and take fewer people for questioning.",
+          "text": "The occupiers are easing their grip on {settlement}: fewer patrols walk the streets, and fewer people are taken for questioning.",
           "slots": [
             "settlement"
           ],
@@ -3099,7 +3099,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: politically_fractured": [
         {
           "angle": "local",
-          "text": "As the quarrel among {settlement}'s powers gets worse, neighbours who took different sides have stopped speaking.",
+          "text": "The quarrel among {settlement}'s powers grows sharper each week, and neighbours who took different sides have stopped speaking.",
           "slots": [
             "settlement"
           ],
@@ -3115,7 +3115,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "traveller",
-          "text": "People in {settlement} disagree about who governs it, more angrily than they did.",
+          "text": "Ask who governs {settlement} and you get a different answer depending on whom you ask, and the answers are angrier than they were.",
           "slots": [
             "settlement"
           ],
@@ -3133,7 +3133,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: politically_fractured": [
         {
           "angle": "local",
-          "text": "{settlement}'s powers have settled into a stand-off in which nobody gains ground.",
+          "text": "{settlement}'s powers have settled into a stand-off: none gains ground, and none gives any.",
           "slots": [
             "settlement"
           ],
@@ -3141,7 +3141,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "For months nothing has been decided in {settlement} that more than one power must agree to.",
+          "text": "Nothing gets decided in {settlement} that more than one power must agree to, and that has been so for months.",
           "slots": [
             "settlement"
           ],
@@ -3159,7 +3159,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "The business of governing {settlement} is moving again, now that its powers are agreeing on small things one by one.",
+          "text": "One by one, {settlement}'s powers are agreeing on small things, and the business of governing is moving again.",
           "slots": [
             "settlement"
           ],
@@ -3177,7 +3177,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "{settlement} is deeper in debt after each payment, so its leaders have started selling what they cannot buy back.",
+          "text": "Each payment leaves {settlement} deeper in debt, and its leaders have started selling what they cannot buy back.",
           "slots": [
             "settlement"
           ],
@@ -3187,7 +3187,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: indebted": [
         {
           "angle": "trade",
-          "text": "The same share of {settlement}'s earnings goes to its creditor every season, which never leaves enough to build with.",
+          "text": "Every season the same share of {settlement}'s earnings goes to its creditor, and there is never enough left to build with.",
           "slots": [
             "settlement"
           ],
@@ -3203,7 +3203,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "The creditor's agent is a familiar face in {settlement}, where wages stay low and the debt neither grows nor shrinks.",
+          "text": "The debt over {settlement} is neither growing nor shrinking: wages stay low, and the creditor's agent is a familiar face.",
           "slots": [
             "settlement"
           ],
@@ -3211,7 +3211,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "newcomer",
-          "text": "Newcomers to {settlement} find that part of their dues goes to paying the town's creditor.",
+          "text": "Newcomers to {settlement} soon learn who the town owes, and that their own dues will go to paying it.",
           "slots": [
             "settlement"
           ],
@@ -3221,7 +3221,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: easing · CRISIS: indebted": [
         {
           "angle": "trade",
-          "text": "{settlement} is paying its debt down and keeping a little of what it earns.",
+          "text": "{settlement} is paying its debt down, and a little of what it earns now stays at home.",
           "slots": [
             "settlement"
           ],
@@ -3229,7 +3229,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "The creditor has eased its terms, so {settlement}'s leaders can see the end of the debt.",
+          "text": "The creditor has eased its terms, and {settlement}'s leaders can see the end of the debt.",
           "slots": [
             "settlement"
           ],
@@ -3247,7 +3247,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "{settlement}'s leaders trust fewer of their own people now, so they do more of their business behind closed doors.",
+          "text": "Those in charge of {settlement} trust fewer of their own people each week, and more business is done behind closed doors.",
           "slots": [
             "settlement"
           ],
@@ -3263,7 +3263,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "newcomer",
-          "text": "Anyone new to {settlement} is questioned before being welcomed. Since the betrayal every strange face is suspect.",
+          "text": "Arrive in {settlement} now and you are questioned before you are welcomed; since the betrayal, every new face is suspect.",
           "slots": [
             "settlement"
           ],
@@ -3273,7 +3273,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: recently_betrayed": [
         {
           "angle": "local",
-          "text": "The betrayal still sits heavily on {settlement}, and no one has been named for it.",
+          "text": "The betrayal still sits heavily on {settlement}; no one has been named, and no one has forgotten it.",
           "slots": [
             "settlement"
           ],
@@ -3281,7 +3281,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "Nothing more has come out since {settlement}'s leaders closed ranks after the betrayal.",
+          "text": "{settlement}'s leaders have closed ranks since the betrayal, and nothing more has come out.",
           "slots": [
             "settlement"
           ],
@@ -3291,7 +3291,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: easing · CRISIS: recently_betrayed": [
         {
           "angle": "local",
-          "text": "Old friends in {settlement} are talking again, and the accusations have stopped.",
+          "text": "{settlement} is beginning to trust again: old friends are talking, and the accusations have stopped.",
           "slots": [
             "settlement"
           ],
@@ -3317,7 +3317,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
-          "text": "The same few outsiders are getting more and more of {settlement}'s contracts.",
+          "text": "Contracts in {settlement} keep going to the same few outsiders, more of them each season.",
           "slots": [
             "settlement"
           ],
@@ -3325,7 +3325,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "watch",
-          "text": "More new faces are turning up in {settlement}'s affairs. The same ones are seen in too many places.",
+          "text": "New faces turn up in {settlement}'s affairs more often each season, and the same ones are seen in too many places.",
           "slots": [
             "settlement"
           ],
@@ -3333,7 +3333,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "Decisions that make no sense are becoming more common in {settlement}, and people cannot tell who is behind them.",
+          "text": "Something in {settlement} is slowly going wrong: a decision that makes no sense, then another, and no one can say who is behind them.",
           "slots": [
             "settlement"
           ],
@@ -3343,7 +3343,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: infiltrated": [
         {
           "angle": "official",
-          "text": "Whoever has a hand in {settlement}'s affairs has reached no further lately, and has not let go either.",
+          "text": "Whoever has a hand inside {settlement}'s affairs is holding still, reaching no further and drawing back no further.",
           "slots": [
             "settlement"
           ],
@@ -3379,7 +3379,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: plague_onset": [
         {
           "angle": "local",
-          "text": "The sickness in {settlement} is still spreading from one household to the next.",
+          "text": "The sickness in {settlement} spreads further each week, and more households have someone ill.",
           "slots": [
             "settlement"
           ],
@@ -3387,7 +3387,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "{settlement}'s leaders still cannot agree on how to stop the sickness, and more people catch it each week.",
+          "text": "Each week more of {settlement} falls sick, and those in charge still cannot agree on how to stop it.",
           "slots": [
             "settlement"
           ],
@@ -3395,7 +3395,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "traveller",
-          "text": "More of the doors in {settlement} are shut now, and fewer people stop in the street to talk.",
+          "text": "More doors in {settlement} are shut each week, and fewer people stop in the street to talk.",
           "slots": [
             "settlement"
           ],
@@ -3403,7 +3403,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
-          "text": "Fear of the sickness is keeping more buyers and sellers away from {settlement}.",
+          "text": "Fewer buyers come to {settlement} each week for fear of the sickness, and fewer sellers.",
           "slots": [
             "settlement"
           ],
@@ -3421,7 +3421,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "{settlement}'s leaders have stopped the sickness spreading, but have not beaten it.",
+          "text": "Those in charge of {settlement} have the sickness held where it is, though not yet beaten.",
           "slots": [
             "settlement"
           ],
@@ -3457,7 +3457,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "With no one in charge, {settlement}'s officers have started ignoring each other, so small things go undone.",
+          "text": "With no one in charge, {settlement}'s officers have started ignoring each other, and small things go undone.",
           "slots": [
             "settlement"
           ],
@@ -3475,7 +3475,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "Life in {settlement} goes on without a leader: what was done before is still done, but nobody begins anything new.",
+          "text": "Life in {settlement} goes on without a leader: what was done before is still done, and nobody begins anything new.",
           "slots": [
             "settlement"
           ],
@@ -3494,7 +3494,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "newcomer",
-          "text": "Everyone in {settlement} names the claimant they back as its leader, so you hear several names.",
+          "text": "Ask who leads {settlement} and you hear several names, each from someone who backs a different one.",
           "slots": [
             "settlement"
           ],
@@ -3512,7 +3512,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "{settlement} expects to have a leader again soon, so the officers already defer to the likeliest.",
+          "text": "{settlement} expects to have a leader again soon, and the officers already defer to the likeliest.",
           "slots": [
             "settlement"
           ],
@@ -3530,7 +3530,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "Fewer people work {settlement}'s far fields, because more of the outlying families have come in from the farms.",
+          "text": "More of {settlement}'s outlying families have come in from the farms, and fewer people work the far fields.",
           "slots": [
             "settlement"
           ],
@@ -3574,7 +3574,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: easing · CRISIS: monster_pressure": [
         {
           "angle": "watch",
-          "text": "Families have begun to return to {settlement}'s outlying farms since the attacks dropped off.",
+          "text": "The attacks around {settlement} have dropped off, and families have begun to return to the outlying farms.",
           "slots": [
             "settlement"
           ],
@@ -3592,7 +3592,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: insurgency": [
         {
           "angle": "official",
-          "text": "Fewer people at {settlement} obey the government's orders now.",
+          "text": "Each week fewer people at {settlement} answer to those in charge, and more of their orders go unheeded.",
           "slots": [
             "settlement"
           ],
@@ -3600,7 +3600,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "More of {settlement}'s households now side openly with the power that defies the government, and have stopped paying their dues.",
+          "text": "More of {settlement}'s households side openly with the power that defies the government now, and stop paying it their dues.",
           "slots": [
             "settlement"
           ],
@@ -3619,7 +3619,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "watch",
-          "text": "Those in charge of {settlement} trust fewer and fewer of the people around them, because they cannot tell who has changed sides.",
+          "text": "Those in charge of {settlement} trust fewer of the people around them each week, and cannot tell who has changed sides.",
           "slots": [
             "settlement"
           ],
@@ -3629,7 +3629,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: insurgency": [
         {
           "angle": "official",
-          "text": "Neither side in the quarrel over who rightly governs {settlement} is giving ground. Both collect what dues they can.",
+          "text": "The quarrel over who rightly governs {settlement} has stalled: neither side gives ground, and both collect what dues they can.",
           "slots": [
             "settlement"
           ],
@@ -3655,7 +3655,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "The dues are being paid again in {settlement}, as fewer households side with the power that defies the government.",
+          "text": "Fewer households in {settlement} side with the power that defies the government now, and the dues are being paid again.",
           "slots": [
             "settlement"
           ],
@@ -3665,7 +3665,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: religious_conversion": [
         {
           "angle": "local",
-          "text": "The quarrel over {settlement}'s faith is splitting more families, and old friends no longer pray together.",
+          "text": "The quarrel over {settlement}'s faith is turning bitter: families split, and old friends no longer pray together.",
           "slots": [
             "settlement"
           ],
@@ -3683,7 +3683,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: religious_conversion": [
         {
           "angle": "local",
-          "text": "The quarrel over {settlement}'s faith is no nearer an end, because each household keeps the rite it has chosen.",
+          "text": "The quarrel over {settlement}'s faith is no nearer an end: each household keeps the rite it has chosen, and neither side is winning more of them.",
           "slots": [
             "settlement"
           ],
@@ -3691,7 +3691,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "Neither of the two rites kept in {settlement} is gaining on the other.",
+          "text": "The contest over {settlement}'s faith is neither won nor lost; both rites are kept, and neither is gaining.",
           "slots": [
             "settlement"
           ],
@@ -3699,7 +3699,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "newcomer",
-          "text": "Newcomers to {settlement} are soon asked which rite they keep, because some people will deal only with their own.",
+          "text": "Newcomers to {settlement} are soon asked which rite they keep, and the answer decides who will deal with them.",
           "slots": [
             "settlement"
           ],
@@ -3717,7 +3717,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: easing · CRISIS: religious_conversion": [
         {
           "angle": "local",
-          "text": "Families in {settlement} who split over the faith have begun to meet again as the quarrel cools.",
+          "text": "The quarrel over {settlement}'s faith is cooling, and families who split over it have begun to meet again.",
           "slots": [
             "settlement"
           ],
@@ -3735,7 +3735,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: slave_revolt": [
         {
           "angle": "local",
-          "text": "Less of the work in {settlement} gets done as the revolt spreads.",
+          "text": "The revolt in {settlement} spreads further each week, and less of the work gets done.",
           "slots": [
             "settlement"
           ],
@@ -3751,7 +3751,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "watch",
-          "text": "More and more of {settlement}'s enslaved are joining the revolt. Those set to watch them are too few.",
+          "text": "More of {settlement}'s enslaved join the revolt each week, and those set to watch them are too few.",
           "slots": [
             "settlement"
           ],
@@ -3759,7 +3759,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
-          "text": "Buyers have started looking elsewhere, because {settlement} makes less of what it sells.",
+          "text": "Less of what {settlement} sells is being made, and buyers have started looking elsewhere.",
           "slots": [
             "settlement"
           ],
@@ -3769,7 +3769,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: slave_revolt": [
         {
           "angle": "official",
-          "text": "The work in {settlement} stays undone while the rebels hold out and the owners hold firm.",
+          "text": "The revolt in {settlement} has stalled: the rebels hold out, the owners hold firm, and the work stays undone.",
           "slots": [
             "settlement"
           ],
@@ -3787,7 +3787,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: easing · CRISIS: slave_revolt": [
         {
           "angle": "official",
-          "text": "Some gangs are back at work in {settlement} while the owners and the rebels hold talks.",
+          "text": "Talks have begun between {settlement}'s owners and the rebels, and some gangs are back at work.",
           "slots": [
             "settlement"
           ],
@@ -3805,7 +3805,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: worsening · CRISIS: wartime": [
         {
           "angle": "local",
-          "text": "The war takes more of {settlement}'s men, carts and harvest each season.",
+          "text": "The war asks more of {settlement} each season: more men, more carts, more of the harvest.",
           "slots": [
             "settlement"
           ],
@@ -3813,7 +3813,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "official",
-          "text": "The leaders of {settlement} are running out of ways to meet the demands the war keeps making.",
+          "text": "Each season the war brings new demands to {settlement}, and those in charge are running out of ways to meet them.",
           "slots": [
             "settlement"
           ],
@@ -3821,7 +3821,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
-          "text": "Fewer of {settlement}'s goods reach ordinary buyers, because more of them go to the army.",
+          "text": "More of {settlement}'s goods go to the army every season, and fewer reach ordinary buyers.",
           "slots": [
             "settlement"
           ],
@@ -3829,7 +3829,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "traveller",
-          "text": "The army's carts pass through {settlement} more and more often, and people at every door talk of the war.",
+          "text": "More army carts pass through {settlement} every time you come, and the talk at every door is of the war.",
           "slots": [
             "settlement"
           ],
@@ -3839,7 +3839,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DIRECTION: stable · CRISIS: wartime": [
         {
           "angle": "local",
-          "text": "The war is as near to {settlement} as it was, and the town has grown used to its demands.",
+          "text": "The war goes on far from {settlement}, neither nearer nor further, and the town has grown used to its demands.",
           "slots": [
             "settlement"
           ],
@@ -3847,7 +3847,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
-          "text": "The war's demands on {settlement} have settled. The army takes its share while trade goes on around it.",
+          "text": "The war's demands on {settlement} have settled: the army takes its share, and trade goes on around it.",
           "slots": [
             "settlement"
           ],
@@ -3933,7 +3933,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "{settlement} has fewer people to collect dues from now, and posts its leaders cannot fill.",
+          "text": "Each season fewer people in {settlement} pay their dues, and those in charge cannot fill the posts they have.",
           "slots": [
             "settlement"
           ],
@@ -3944,7 +3944,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "More of {settlement}'s houses are shuttered now, and more carts leave loaded.",
+          "text": "Each time you pass {settlement} more of its houses are shuttered, and more carts leave loaded.",
           "slots": [
             "settlement"
           ],
@@ -3955,7 +3955,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "Each season {settlement} has fewer hands for the work and fewer buyers to trade with.",
+          "text": "Fewer hands are left in {settlement} each season to do the work, and fewer buyers to trade with.",
           "slots": [
             "settlement"
           ],
@@ -3979,7 +3979,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: influx"
           ],
-          "text": "Those in charge of {settlement} are trying to find work and roofs for the newcomers, whose number has stopped growing.",
+          "text": "The number of newcomers in {settlement} has stopped growing, and those in charge are trying to find them work and roofs.",
           "slots": [
             "settlement"
           ],
@@ -3990,7 +3990,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "The empty houses in {settlement} are no longer remarked on. People still leave, but no faster than before.",
+          "text": "People still leave {settlement}, but no faster than before, and the empty houses are no longer remarked on.",
           "slots": [
             "settlement"
           ],
@@ -4025,7 +4025,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: influx"
           ],
-          "text": "The arrivals in {settlement} are slowing, so those in charge are starting to catch up.",
+          "text": "The arrivals in {settlement} are slowing, and those in charge are starting to catch up with them.",
           "slots": [
             "settlement"
           ],
@@ -4047,7 +4047,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "migration: exodus"
           ],
-          "text": "The leaving has slowed enough in {settlement} for those in charge to see who will stay.",
+          "text": "The leaving has slowed in {settlement}, and those in charge can see who will stay.",
           "slots": [
             "settlement"
           ],
@@ -4070,7 +4070,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no crisis: threat",
             "crisis: any"
           ],
-          "text": "There is scaffolding in {settlement} where there were ruins, and a great deal of work with an end in sight.",
+          "text": "{settlement} is in its repair season: scaffolding where there were ruins, and a great deal of work with a visible end.",
           "slots": [
             "settlement"
           ],
@@ -4082,7 +4082,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no crisis: threat",
             "crisis: any"
           ],
-          "text": "The rebuilding is going well enough that people now argue about what it should look like.",
+          "text": "The rebuild is going well enough that people now argue about what it should look like, not whether it will happen.",
           "slots": [],
           "vid": 3
         }
@@ -4122,7 +4122,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no crisis: indebted",
             "crisis: any"
           ],
-          "text": "Coin is easy here. Work is plentiful and wages hold, for as long as the trade stays.",
+          "text": "Coin is easy here: work is plentiful, wages hold, and nobody asks what happens if the trade moves elsewhere.",
           "slots": [],
           "vid": 3
         },
@@ -4131,7 +4131,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: any"
           ],
-          "text": "Coin moves freely in {settlement} at present, and work is easy to find.",
+          "text": "It is a good stretch for {settlement}: coin moves freely and work is easy to find.",
           "slots": [
             "settlement"
           ],
@@ -4141,7 +4141,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "ARCHETYPE: flourishing": [
         {
           "angle": "ledger",
-          "text": "The town is doing well enough to pay for things it does not strictly need.",
+          "text": "This is a good stretch for the town. There is room here for things that are not strictly necessary, and the accounts carry them without strain.",
           "slots": [],
           "vid": 1
         },
@@ -4155,7 +4155,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no crisis: plague_onset",
             "crisis: any"
           ],
-          "text": "{settlement} is having a good stretch, and its people are enjoying it.",
+          "text": "{settlement} is having a good stretch, modest but real, and its people are enjoying it.",
           "slots": [
             "settlement"
           ],
@@ -4172,7 +4172,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no crisis: plague_onset",
             "crisis: any"
           ],
-          "text": "For the first time in a while the town can afford workshops, schools and arguments about art.",
+          "text": "The town is culturally fertile: workshops, schools, and arguments about art, all of them affordable for the first time in a while.",
           "slots": [],
           "vid": 3
         },
@@ -4181,7 +4181,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: hunger, threat, unrest, indebted, plague_onset"
           ],
-          "text": "What {settlement} has gained is now going on the trouble in front of it, though the town is still doing well.",
+          "text": "The good stretch {settlement} was having has not ended, but it is being spent now on the trouble in front of it.",
           "slots": [
             "settlement"
           ],
@@ -4209,7 +4209,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "{reason} caused this, and the argument now is about what to do.",
+          "text": "{reason} caused this, and nobody argues otherwise; the argument is about what to do.",
           "slots": [
             "reason"
           ],
@@ -4225,7 +4225,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "No single event began this, so {settlement} cannot say when it started.",
+          "text": "This is simply the state of {settlement}. No single event owns it, and nobody here can point to a beginning.",
           "slots": [
             "settlement"
           ],
@@ -4243,19 +4243,19 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "DURATION: inside the expiry wind-down window": [
         {
           "angle": "local",
-          "text": "It is nearly over, and the rest will pass on its own.",
+          "text": "It is nearly over, though nobody here did anything to end it.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "threshold",
-          "text": "The end of this is in sight, though nothing in particular has been fixed.",
+          "text": "The end of this is in sight. The pressure has begun releasing without anything in particular being fixed.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "street",
-          "text": "This is the tail end of it. What is left is lifting.",
+          "text": "The town is at the tail of it. What is left is lifting, and nobody is treating that as an achievement.",
           "slots": [],
           "vid": 3
         }
@@ -4269,7 +4269,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "local",
-          "text": "Nothing else gets done in {settlement} until this crisis passes.",
+          "text": "{settlement} is in crisis, and nothing else gets done until it passes.",
           "slots": [
             "settlement"
           ],
@@ -4285,7 +4285,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "FAMILY: regional transmission": [
         {
           "angle": "ledger",
-          "text": "The trouble reached {settlement} along a connection it depends on.",
+          "text": "The trouble did not begin here. It arrived along a connection {settlement} depends on, and the dependence is why it arrived.",
           "slots": [
             "settlement"
           ],
@@ -4318,7 +4318,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no war: front",
             "crisis: any"
           ],
-          "text": "The war is being fought elsewhere and paid for here, in men, coin and grain that leave faster than anything comes back.",
+          "text": "The war is being fought elsewhere and paid for here. Men, coin and grain leave; nothing comes back on the same schedule.",
           "slots": [],
           "vid": 1
         },
@@ -4332,7 +4332,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "no war: front",
             "crisis: any"
           ],
-          "text": "{settlement} sends men and money to a war fought somewhere else. The cost shows in the treasury and the thin garrison.",
+          "text": "{settlement} sends men and money to a war fought somewhere else. The cost shows in the treasury and the thin garrison, not in the walls.",
           "slots": [
             "settlement"
           ],
@@ -4357,7 +4357,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "tier: >= village"
           ],
-          "text": "Men and money leave {settlement} for a war fought somewhere else. The cost shows in the treasury and the missing men.",
+          "text": "Men and money leave {settlement} for a war fought somewhere else. The cost shows in the treasury and the missing men, not in the streets.",
           "slots": [
             "settlement"
           ],
@@ -4389,7 +4389,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "FAMILY: recovery": [
         {
           "angle": "unfolding",
-          "text": "The worst is behind {settlement}, but getting back to normal is slower than it looks.",
+          "text": "The worst is behind {settlement}. What remains is the work of being a normal town again, which is slower than it looks.",
           "slots": [
             "settlement"
           ],
@@ -4397,7 +4397,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "elder",
-          "text": "The crisis is over. It damaged trust and institutions here, and people keep the habits they formed to survive it.",
+          "text": "The crisis ended and left its scars in the ordinary places: trust, institutions, and the habits people formed to survive it.",
           "slots": [],
           "vid": 2
         },

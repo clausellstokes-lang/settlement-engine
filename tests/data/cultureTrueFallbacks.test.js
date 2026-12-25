@@ -103,7 +103,7 @@ describe('127 arm A (4): the Faith tab prints no frozen word, in every house mix
   test('anti-vacuity: the mixes reach a house line, the access line and the quiet line', () => {
     expect(lines.some((l) => /keep the faith/.test(l))).toBe(true);
     expect(lines.some((l) => /next village/.test(l))).toBe(true);
-    expect(lines.some((l) => /People here worship/.test(l))).toBe(true);
+    expect(lines.some((l) => /quiet observances/.test(l))).toBe(true);
   });
   test('no line holds a frozen word', () => {
     expect([...new Set(lines)].filter((l) => FROZEN_WORD_RE.test(l))).toEqual([]);

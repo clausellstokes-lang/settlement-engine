@@ -91,8 +91,9 @@ export default function TermsPage({ scrollToId = null } = {}) {
           projects.
         </LegalP>
         <LegalP>
-          You can delete your saved work, in your Library or on your{' '}
-          <LegalLink href="/account">Account page</LegalLink> under “Data and privacy”.
+          On your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”, you can export
+          your saved work as one file, and import such a file within your plan’s limits. There you can also
+          delete your saved work.
         </LegalP>
       </LegalSection>
 
@@ -112,7 +113,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="What is not allowed" short="Not allowed" id="terms-use">
+      <LegalSection heading="What is not allowed" id="terms-use">
         <LegalP>
           You may not:
         </LegalP>
@@ -160,7 +161,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           When a payment is refunded, or your bank takes it back, the credits that came with it go back too. If
           you have already spent them, they come out of the next credits you get.
         </LegalP>
-        <h3 id="terms-cancel">Cancelling your plan</h3>
+        <h3>Cancelling your plan</h3>
         <LegalP>
           The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under
           “Subscription”. Your access then continues to the end of the billing period you have already paid for,
@@ -171,7 +172,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           The <LegalLink href="/privacy#privacy-lapse">Privacy policy</LegalLink> says what becomes of your
           saved work after that.
         </LegalP>
-        <h3 id="terms-narration">Narration</h3>
+        <h3>Narration</h3>
         <LegalP>
           Your first narration is free, unless you have chosen a fast model under “AI model” in your account.
           Every other narration spends credits, and you are only charged for narrations you actually receive.
@@ -183,7 +184,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           some of the text has arrived, or if the narration reached its end with at least half of it written. If
           credits that should come back do not, write to Support and we will correct the charge.
         </LegalP>
-        <h3 id="terms-pdf">Dossier PDF</h3>
+        <h3>Dossier PDF</h3>
         <LegalP>
           One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page
           you return to. If you are charged and the PDF never arrives, write to Support and we will make it
@@ -203,7 +204,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         <LegalP>
           A founder holds a chair in the <LegalLink href="/founders">Founders’ Hall</LegalLink>, and has all the
           Cartographer plan’s features for as long as SettlementForge runs. The plan’s monthly credits do not
-          come with a chair. There is nothing to renew or keep paying for, and no plan that can lapse.
+          come with a chair. There is no renewal, no plan that can lapse, and nothing to keep paying for.
         </LegalP>
         <LegalP>
           There are {FOUNDER_SEATS} chairs, and there will never be more. They are offered by invitation, to
@@ -236,7 +237,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Our liability and your rights" short="Liability and rights" id="terms-liability">
+      <LegalSection heading="Our liability and your rights" id="terms-liability">
         <LegalP>
           SettlementForge is an independently run project, provided on a best-effort basis. The service is
           provided as is, without warranties of any kind.

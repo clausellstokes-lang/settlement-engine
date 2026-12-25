@@ -35,7 +35,7 @@ const arrivalText = (town) => JSON.stringify(town.arrivalScene || {});
 /** @param {any} town */
 const crisisText = (town) => JSON.stringify([town.stress, town.stressors].flat().filter(Boolean).map((/** @type {any} */ c) => [c.crisisHook, c.viabilityNote]));
 
-const WAR_HOOKS = /wartime contracts|The war party is hiding a way to talk/;
+const WAR_HOOKS = /wartime contracts|the war party is suppressing/;
 
 describe('TAIL-HISTORY batch 1: the rows cured at the history group\'s tables', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
@@ -90,7 +90,7 @@ describe('TAIL-HISTORY batch 1: the rows cured at the history group\'s tables', 
       expect(crises(town).some((c) => c === 'under_siege' || c === 'famine'), `${seed} is under a siege or a famine`).toBe(true);
       expect(text, `${seed}: the arrival scene names its town`).toContain(town.name);
       // anchored: the same arrival text is shown directly above to name its town (the scene's own hook)
-      expect(text, seed).not.toMatch(/notice of the next fair|Porters bent under loaded frames|goods that came by distant routes|writing down every cartload|still flapping|handed out to anyone who asks|baking since before dawn/);
+      expect(text, seed).not.toMatch(/notice of the next fair|Porters bent under loaded frames|goods from routes you have never travelled|records every cartload|still flapping|handed out to anyone who asks|baking since before dawn/);
     }), 'no traffic or offered food under the siege or the famine');
   }, 600_000);
   test('Y4 KEEP: the same lines still print where no siege or famine stands', () => {

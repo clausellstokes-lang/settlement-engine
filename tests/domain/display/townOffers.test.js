@@ -60,15 +60,13 @@ describe('the family table', () => {
     for (const key of OFFER_FAMILY_KEYS) {
       for (const name of OFFER_FAMILIES[key].services) {
         expect(menuNames.has(name), `${key}: ${name}`).toBe(true);
-        // RE-KEYED (the economics-true order, E1): "not a good" speaks of the ten magical families; "Arcane research" is no magical good, and it is research
-        if (OFFER_FAMILY_KEYS.indexOf(key) < 10) expect(NOT_A_GOOD.includes(name), `${key}: ${name}`).toBe(false);
+        expect(NOT_A_GOOD.includes(name), `${key}: ${name}`).toBe(false);
       }
     }
   });
 
-  // RE-KEYED (the economics-true order, E1): the ten stand first as they did; the services the chains name follow them (outputKinds.test.js)
   it('holds the ten families of magical good, each with a card word', () => {
-    expect(OFFER_FAMILY_KEYS.slice(0, 10)).toEqual([
+    expect(OFFER_FAMILY_KEYS).toEqual([
       'scrolls', 'spellcasting', 'identification', 'enchanting', 'magic_items',
       'potions', 'reagents', 'teleportation', 'planar', 'magical_entertainment',
     ]);
@@ -98,8 +96,7 @@ describe('townOffersOf and townOffersFamily', () => {
     const rows = townOffersOf(town({ magic: [tower, enchant] }));
     expect(rows.map((r) => [r.name, r.institution, r.families])).toEqual([
       ['Arcane identification', "Wizard's tower", ['identification']],
-      // RE-KEYED (E2): a card names weapon enchantment or armour warding only where a row that sells it stands, so each is a family
-      ['Enchantment services', "Enchanter's shop", ['enchanting', 'weapon_enchantment', 'armour_warding', 'utility_enchantments']],
+      ['Enchantment services', "Enchanter's shop", ['enchanting']],
     ]);
     expect(rows.every((r) => r.derived === false)).toBe(true);
   });

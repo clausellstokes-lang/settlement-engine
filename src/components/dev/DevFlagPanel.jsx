@@ -82,7 +82,7 @@ export default function DevFlagPanel() {
     // DEV-gated (this whole component tree-shakes out of prod above).
     position: 'fixed', bottom: isMobile ? bottomClearance(CHROME.fabLift) : aboveBottomNav(12), left: 12, zIndex: 10000,
     fontFamily: 'system-ui, -apple-system, sans-serif',
-    fontSize: FS.sm, color: '#1b1408',
+    fontSize: FS.sm, color: '#1c1409',
   };
 
   if (!open) {
@@ -113,7 +113,7 @@ export default function DevFlagPanel() {
       ...baseStyle,
       width: 340, maxHeight: '70vh',
       display: 'flex', flexDirection: 'column',
-      background: PARCH, border: '2px solid #1b1408',
+      background: PARCH, border: '2px solid #1c1409',
       boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
       overflow: 'hidden',
     }}>
@@ -121,9 +121,9 @@ export default function DevFlagPanel() {
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '8px 12px',
-        background: 'linear-gradient(to right, #1b1408, #2c2210)',
+        background: 'linear-gradient(to right, #1c1409, #2c2210)',
         color: GOLD,
-        borderBottom: '1px solid #1b1408',
+        borderBottom: '1px solid #1c1409',
       }}>
         <span style={{ fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: chromeFontSize(FS.xs, mobile) }}>
           Feature flags (DEV)
@@ -154,7 +154,7 @@ export default function DevFlagPanel() {
                 alignItems: 'flex-start',
                 padding: '6px 10px',
                 cursor: 'pointer',
-                borderBottom: '1px solid rgba(27,20,8,0.08)',
+                borderBottom: '1px solid rgba(28,20,9,0.08)',
               }}
             >
               <input
@@ -207,8 +207,8 @@ export default function DevFlagPanel() {
       <div style={{
         padding: '6px 10px',
         fontSize: chromeFontSize(FS.xxs, mobile), color: swatch.inkMag3,
-        background: 'rgba(27,20,8,0.05)',
-        borderTop: '1px solid rgba(27,20,8,0.08)',
+        background: 'rgba(28,20,9,0.05)',
+        borderTop: '1px solid rgba(28,20,9,0.08)',
       }}>
         Overrides persist in localStorage. URL params (?flag.X=true) also work.
       </div>

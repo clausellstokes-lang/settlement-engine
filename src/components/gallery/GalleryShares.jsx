@@ -40,7 +40,7 @@ function ShareCard({ item, name, facts, marks, onView, importLine, said }) {
         <div className="sg-plate-ring">
           <Button variant="ghost" className="gx-pic" onClick={onView} aria-label={`Open ${name}`} style={BARE}>
             {picture
-              ? <img src={picture} alt={name} loading="lazy" style={{ width: '100%', height: 'var(--gx-pic-h, 120px)', objectFit: 'cover', display: 'block' }} />
+              ? <img src={picture} alt={name} loading="lazy" style={{ width: '100%', height: 120, objectFit: 'cover', display: 'block' }} />
               : <span className="gx-nopic">Generated terrain</span>}
           </Button>
         </div>

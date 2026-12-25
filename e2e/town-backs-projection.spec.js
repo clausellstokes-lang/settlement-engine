@@ -5,7 +5,6 @@
  * a move; a move draws the lines; the saved town is unchanged until Save.
  */
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MAKER = {
   user: { id: 'mock-town-backs', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -23,7 +22,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     const more = page.locator('.lk-dr-row__more');
     if (await more.isVisible()) await more.locator('summary').click();
     await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-    await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 15_000 });
     const saved = () => page.evaluate(() => localStorage.getItem('dnd_settlement_saves'));
     const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
     expect(id, 'positive control: the town was saved').toBeTruthy();
@@ -46,8 +45,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     await sliders.nth(at).fill(values[at] === 0 ? '100' : '0');
     const shown = backs.locator('[data-town-projection]');
     await expect(shown).toBeVisible();
-    await expect(backs.locator('.tp-pick .tp-changes__head')).toHaveText('What changes'); // it stands from the start (WHAT CHANGES, 2026-12-25)
-    const lines = await shown.locator('.tp-changes__run').allTextContents();
+    await expect(shown.locator('.tp-changes__head')).toHaveText('What changes');
+    const lines = await shown.locator('li').allTextContents();
     expect(lines.length).toBeGreaterThan(0);
     expect(lines.some((l) => /leads/i.test(l))).toBe(false);
     expect(await saved(), 'nothing is saved by a move').toBe(before);

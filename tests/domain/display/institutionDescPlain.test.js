@@ -13,7 +13,7 @@ describe('the lines in plain words', () => {
   it('every key is a line the tables hold, once, and its printed line is another', () => {
     const held = new Set([...descTableLines(), ...Object.values(DESC_CHURCH_TWIN_SETS).flat().map((l) => l.text)]);
     const rows = [...DESC_PLAIN, ...DESC_EVERY_CULTURE];
-    expect(rows).toHaveLength(143); // COMPENDIUM TRUE (2026-12-25): six more, the open pit and the druids as the forge has them
+    expect(rows).toHaveLength(137);
     // a line the catalogue has since replaced with its plain form: no table holds it, older saves store it
     const retired = ['Religious community. May operate hospital/school.'];
     expect(rows.filter(([stored]) => !held.has(stored)).map(([stored]) => stored)).toEqual(retired);

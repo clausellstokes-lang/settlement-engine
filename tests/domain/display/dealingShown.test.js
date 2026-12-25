@@ -48,7 +48,7 @@ describe('how a person deals, while a siege stands', () => {
 
 describe('lines that need someone to come in are not dealt in a siege', () => {
   test('the carts let across at night; the one who has come back', () => {
-    expect(TITLE_LINE_DECLARATIONS.secret['Lets certain carts across at night without the toll and takes part of the load as a bribe']?.excludes).toEqual(['crisis: under_siege']);
+    expect(TITLE_LINE_DECLARATIONS.secret['Lets certain carts across at night without the toll, for a share of what they carry']?.excludes).toEqual(['crisis: under_siege']);
     const back = Object.values(HANDLER_TIE_LINES).flatMap((k) => [...k.desc, ...k.tension])
       .filter((row) => /has come back/.test((row.line || row)({ name: 'Ada' }, { name: 'Bo' }, { body: '', members: '', member: '' })));
     expect(back.map((row) => row.excludes)).toEqual([['crisis: under_siege']]);

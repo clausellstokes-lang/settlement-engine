@@ -57,6 +57,7 @@ vi.mock('../../src/utils/generateSettlementPDF.js', () => ({ generateSettlementP
 import { track } from '../../src/lib/analytics.js';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import { CampaignFolder } from '../../src/components/settlements/CampaignFolder.jsx';
+import BulkActionBar from '../../src/components/settlements/BulkActionBar.jsx';
 import SettlementDetailActions from '../../src/components/settlementDetail/SettlementDetailActions.jsx';
 import NextActionRail from '../../src/components/settlement/NextActionRail.jsx';
 import ExportDraftButton from '../../src/components/generate/ExportDraftButton.jsx';
@@ -89,6 +90,11 @@ const CONTROLS = {
     const save = { id: 'f1', name: 'Stoneford', accessState: 'inactive_plan', settlement: SETTLEMENT, campaignState: { phase: 'canon', eventLog: [], locks: {} }, savedAt: 1 };
     render(<table><tbody><SettlementCard s={save} allModifiers={new Map()} onView={() => {}} deleteId={null} setDeleteId={() => {}} deleteConfirmed={() => {}} campaigns={[]} addToCampaign={() => {}} removeFromCampaign={() => {}} currentCampaignId={null} regionalCounts={{}} onReactivate={() => {}} canReactivate reactivatingId={null} onCanonize={() => {}} nameFor={String} onCreateCampaign={() => {}} onNavigate={() => {}} canManageCampaigns /></tbody></table>);
     return { control: screen.getByRole('button', { name: /^Export PDF/ }), label: 'Export PDF', fired: () => track.mock.calls.length };
+  },
+  'BulkActionBar :: Export': () => {
+    const exportBulk = vi.fn();
+    render(<BulkActionBar bulk={{ selectedIds: new Set(['a']), exportBulk, addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null }} campaigns={[]} canManageCampaigns={false} />);
+    return { control: screen.getByRole('button', { name: /^Export settlements \(JSON\)$/ }), label: 'Export settlements (JSON)', fired: () => exportBulk.mock.calls.length };
   },
   ...Object.fromEntries(['World book', 'Player book', 'Campaign PDF'].map((name) => [`CampaignFolder :: ${name}`, () => {
     render(<CampaignFolder campaign={{ id: 'c1', name: 'Realm', collapsed: true }} settlements={[{ id: 's1', name: 'A', settlement: SETTLEMENT }]} canManageCampaigns toggleCollapsed={() => {}} />);

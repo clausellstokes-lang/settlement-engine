@@ -31,9 +31,9 @@ const SURVIVAL_NO_NETWORK_DESC =
 /** The indebted stress's debt-evasion line, and the same line without the network it names
  *  (lane RUNG1B-F4 unit 4b: the clause is dropped, no word is added). */
 const DEBT_EVASION_DESC =
-  'Debtors run, sign their goods over to others, or use criminals to hold off the collectors.';
+  'Residents fleeing creditor obligations, transferring assets fraudulently, or using criminal networks to avoid collection.';
 const DEBT_EVASION_NO_NETWORK_DESC =
-  'Debtors run, or sign their goods over to others before the collectors come.';
+  'Residents fleeing creditor obligations or transferring assets fraudulently to avoid collection.';
 
 // ─── generateSafetyProfile ────────────────────────────────────────────────────
 
@@ -200,7 +200,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       const strainLabel = safetyRatio >= 2 ? 'Strained' : 'Tense';
       safetyStrains.push({ strain: strainLabel, condition: 'Wartime' });
       safetyDescs.push(
-        'Because of the war, strangers are watched closely, ' +
+        'The war has changed daily life: strangers are watched closely, ' +
         'and curfews and fixed prices are enforced now and then.'
       );
     }
@@ -215,14 +215,14 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       const strainLabel = safetyRatio >= 2 ? 'Tense' : safetyRatio >= 1 ? 'Strained' : 'Volatile';
       safetyStrains.push({ strain: strainLabel, condition: 'Succession Crisis' });
       safetyDescs.push(
-        said("Nobody agrees on who is in charge. The watch does not know whose orders to follow, and crime is rising.")
+        said("Authority is contested. The watch is uncertain whose orders to follow. Opportunistic crime is rising in the gap.")
       );
     }
     if (hasStress('recently_betrayed')) {
       const strainLabel = safetyRatio >= 2 ? 'Tense' : safetyRatio >= 1 ? 'Strained' : 'Suspicious';
       safetyStrains.push({ strain: strainLabel, condition: 'Aftermath of Betrayal' });
       safetyDescs.push(
-        "Since the betrayal, strangers are watched closely and neighbours test each other's loyalty."
+        "Since the betrayal, strangers are watched closely and neighbours quietly test each other's loyalty."
       );
     }
     if (hasStress('monster_pressure')) {
@@ -275,17 +275,17 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
   } else if (stress.stateCrime) {
     safetyLabel = 'Controlled — Authoritarian';
     const visibleAuthority = inst.hasGarrison
-      ? 'The garrison is everywhere.'
-      : 'There are armed officials everywhere.';
+      ? 'The garrison is visible everywhere.'
+      : 'Armed officials are visible everywhere.';
     // BAR6-CRIME (LAW 5 widened, size): no streets in a thorp or a hamlet; SEAM-DESKS (2026-11-17): the gate in the guard's sight (`tierKey`)
     // LAST-DECLARE (2026-11-18): the streets line declares its size (`tier: ≥ village`, SAFETY_LINE_SIBLINGS below) and resolves
     // through the door on the town's tier; its twin is the small place's line, exactly where the tier test printed it before.
     const quietOpening = resolveSibling('The streets are unusually quiet.', SAFETY_LINE_SIBLINGS, { facts: () => factsOf({ institutions, tier }), poolId: 'safetyProfile:SAFETY_LINE_SIBLINGS', surface: 'defense', drawKind: 'T' });
-    safetyDesc = `${quietOpening} ${visibleAuthority} People have little to fear from thieves and much more from those in charge. When somebody disappears, it is not talked about.`;
+    safetyDesc = `${quietOpening} ${visibleAuthority} Residents face little risk from common thieves and considerably more from the authorities themselves. Unofficial disappearances are not discussed openly.`;
   } else if (stress.crimeIsGovt) {
     safetyLabel = 'Dangerous — Criminal Governance';
     const crimeLead = criminalGovernanceLead(inst.hasThievesGuild); // GUARD-LINE: the lead's home is domain/facts/beneathTheWalls.js
-    const garNote  = inst.hasGarrison ? ' The garrison takes its orders from the criminals.' : '';
+    const garNote  = inst.hasGarrison ? ' The garrison takes orders from criminal leadership.' : '';
     safetyDesc = crimeLead +
       `protection is bought, and those who cannot pay go without.${garNote}`;
   // ── Safety label thresholds ─────────────────────────────────────────────
@@ -312,7 +312,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const wallNote   = !inst.hasWalls ? '' : inst.hasGates ? verySafeGatesClause(institutions, said) : said(GATES_SEEN_BY_THE_GUARD); // BAR3-DEFECON (C20212 C26238): safetyLineTruth.js
     const charNote   = inst.hasCharterHall ? said(" The adventurers' charter hall handles threats the watch cannot.") : ''; // F12: the watch, where it stands
     // Canonical threat vocabulary is heartland/frontier/plagued ('embattled' was never emitted).
-    const threatNote = threat !== 'plagued' ? '' : inst.hasGarrison || inst.hasWatch ? ' With monsters always about, the guard is very well drilled and alert.' : MONSTER_THREAT_NO_DRILL; // BAR3-DEFECON (C55188): no drilled guard where only volunteers stand
+    const threatNote = threat !== 'plagued' ? '' : inst.hasGarrison || inst.hasWatch ? ' The constant monster threat keeps the guard exceptionally well-drilled and alert.' : MONSTER_THREAT_NO_DRILL; // BAR3-DEFECON (C55188): no drilled guard where only volunteers stand
     const seesTo = lawRef === 'local guard' ? '' : `; the ${lawRef} sees to that`; // TAIL-DEFECON (#23466): no garrison, watch or militia, no force named
     safetyDesc = `Visitors can walk anywhere at any hour, and there is little crime${seesTo}.` +
       `${wallNote}${charNote}${threatNote}`;
@@ -338,20 +338,20 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const lawRef =
       inst.hasGarrison  ? slot('garrison', UNSAFE_GARRISON) :
       inst.hasWatch      ? slot('watch', UNSAFE_WATCH) :
-      inst.hasMilitia    ? 'The militia cannot be everywhere, and its people have other work to do.' :
-      inst.hasMercenary  ? 'The mercenary company protects those who pay it and nobody else.' :
-                           'There is no guard worth the name.';
+      inst.hasMilitia    ? 'The militia cannot maintain consistent coverage. They have other jobs to do.' :
+      inst.hasMercenary  ? 'The mercenary company focuses on protecting those who pay them, not the general population.' :
+                           'There is no meaningful guard presence.';
     const wallNote = inst.hasWalls && inst.hasGates ? slot('walls', UNSAFE_WALLS) : ''; // AR-5b: as the Moderate band (a wall with no gate of record takes the no-walls branch)
     safetyDesc = `${slot('opening', UNSAFE_OPENING)} ${lawRef} ${hasStress('under_siege') ? lineText({ text: 'Inside the siege lines, people are advised to move in groups and keep valuables hidden.', needs: ['crisis: siege'] }) : slot('advice', UNSAFE_ADVICE)}${wallNote}`; // BAR5-SAFETY (LAW 5): no travellers come in under a siege
   } else {
     safetyLabel = 'Dangerous';
     const lawRef =
-      inst.hasGarrison  ? 'The garrison hardly exists except on paper.' :
-      inst.hasWatch      ? 'The watch cannot keep up, and nothing comes of reporting a crime.' :
-      inst.hasMilitia    ? 'The militia musters only for emergencies, and nobody deals with everyday crime.' :
-      inst.hasMercenary  ? 'The mercenary company behaves like one more gang.' :
-                           'There is no law enforcement to speak of.';
-    const wallNote   = inst.hasWalls ? ' The walls are little help, because the danger is inside them.' : '';
+      inst.hasGarrison  ? 'The garrison is a formality: present on paper, absent in practice.' :
+      inst.hasWatch      ? 'The watch cannot respond effectively; reports are filed and forgotten.' :
+      inst.hasMilitia    ? 'The militia musters for emergencies only; day-to-day crime is uncontested.' :
+      inst.hasMercenary  ? 'The mercenary company has effectively become another gang.' :
+                           'There is effectively no law enforcement.';
+    const wallNote   = inst.hasWalls ? ' Even the walls provide limited protection. The threat is within.' : '';
     const courtNote  = inst.hasCourtSystem ? '' : ' With no court, quarrels are settled with fists and knives.';
     const selfHelp = tiny ? 'Residents protect themselves through their neighbours, or by paying whoever is strongest.' // TAIL-DEFECON (#16568): no streets to control in a thorp or a hamlet
       : 'Residents protect themselves through community networks or tribute paid to whoever controls their street.';
@@ -374,8 +374,8 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       : inst.hasCourtSystem
       ? (courthouse ? voiceOf('courtNoPrison', COURT_NO_PRISON(lawRef)) : '') // UPKEEP-8: the court flag with no courthouse names no court (the flag is #598's, step 7)
       : inst.hasPrison
-      ? ' Offenders can be jailed, but without a working court that happens on a whim.'
-      : ' Without a court or a prison, wrongdoers are fined, driven out or beaten.';
+      ? ' Offenders can be jailed, but without a working court system enforcement is arbitrary.'
+      : ' Without courts or prison, enforcement relies entirely on fines, exile, or summary violence.';
 
     // COHERENCE-AGREE-3 (F5): the gate home answers "gates"; walls with no gate take the twin that names none.
     // (A template over the force noun, so it is chosen here by the home, not keyed in the sibling table; the twin carries its declaration, COHERENCE-AGREE-4.)
@@ -386,8 +386,8 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
         : lineText({ text: ` The walls leave few ways in, so smugglers have to get past the ${lawRef}.`, needs: ['walls'], excludes: ['gate'] });
 
     if (stress.stateCrime) {
-      guardEffectivenessDesc = (many ? `The ${lawRef} are well organized, and they work for the rulers' purses and for whoever pays them.`
-        : `The ${lawRef} is well organized, and it works for the rulers' purses and for whoever pays it.`) + prisonNote;
+      guardEffectivenessDesc = (many ? `The ${lawRef} are well organized and work for the rulers' purses, not for the public; they are loyal to whoever pays them.`
+        : `The ${lawRef} is well organized and works for the rulers' purses, not for the public; it is loyal to whoever pays it.`) + prisonNote;
     } else if (flags.militaryEffective < 30 && pri.economy < 35 && lawRef !== "adventurers' charter hall") { // TAIL-DEFECON (#18786): a charter hall is no enforcer; its own branch below
       const militiaNote = inst.hasMilitia ? ': these are volunteers with day jobs, not soldiers' : '';
       guardEffectivenessDesc = `The ${lawRef} ${many ? 'exist' : 'exists'} on paper. Chronically underpaid and poorly equipped${militiaNote}. ` +
@@ -396,21 +396,21 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       const secRef = inst.hasMercenary ? 'mercenary companies' : 'private security';
       const guildRef = inst.hasMerchantGuild ? 'The merchant guilds' : 'Wealthy interests';
       guardEffectivenessDesc = (inst.hasGarrison || inst.hasWatch ? `${guildRef} keep their own ${secRef} beside the ${lawRef}: ` : `Public law enforcement is largely a formality. ${guildRef} maintain their own ${secRef}: `) + // UPKEEP-8 (#1080)
-        `they protect only people with the right connections.${prisonNote}`;
+        `real protection exists, but only for those with the right associations.${prisonNote}`;
     } else if (inst.hasMilitia && !inst.hasGarrison && !inst.hasWatch) {
       if (flags.militaryEffective >= 55) {
-        guardEffectivenessDesc = `The citizen militia is well organized and willing, because its people are defending their own homes. ` +
-          `They are not practised at patrolling, but they know every lane.${prisonNote}${wallNote}`;
+        guardEffectivenessDesc = `The citizen militia is well organized and willing: these are people defending their own homes. ` +
+          `They do not patrol like professionals, but they know every lane.${prisonNote}${wallNote}`;
       } else {
-        guardEffectivenessDesc = `The citizen militia musters when it is needed but cannot patrol every day. ` +
-          `Its volunteers have other work. They turn up in a crisis, but not for everyday crime.${prisonNote}`;
+        guardEffectivenessDesc = `The citizen militia musters when needed but cannot maintain consistent patrol. ` +
+          `Volunteers with other work to do; reliable in a crisis, absent during routine crime.${prisonNote}`;
       }
     } else if (inst.hasMercenary && !inst.hasGarrison && !inst.hasWatch) { // COHERENCE-UPKEEP-7 (the cut's #640): where a watch stands, its own line
       guardEffectivenessDesc = `A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community. ` +
-        `If the pay stops, the company goes.${prisonNote}${wallNote}`;
+        `When the coin stops, so does the protection.${prisonNote}${wallNote}`;
     } else if (inst.hasCharterHall && !inst.hasGarrison && !inst.hasWatch) {
-      guardEffectivenessDesc = `The adventurers' charter hall sends people out against threats. It deals with monsters and serious trouble, ` +
-        `but seldom with ordinary crime.${prisonNote}`;
+      guardEffectivenessDesc = `The adventurers' charter hall coordinates emergency response to threats. Effective for monster incursions and major disturbances, ` +
+        `less so for routine crime prevention. Not a police force.${prisonNote}`;
     } else if (flags.militaryEffective >= 65 && pri.economy >= 50) {
       // TAIL-DISPLAY-CIVIC-3 V3: under a siege, an occupation or a famine, the twin (safetyLineTruth.js :: patrolTwin)
       guardEffectivenessDesc = (patrolTwin(lawRef, patrolCrisisOf(hasStress), true) ?? `The ${lawRef} ${many ? 'are well paid, well equipped and patrol' : 'is well paid, well equipped and patrols'} properly. ` +
@@ -446,7 +446,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     crimeTypes.push({
       type: 'State predation',
       desc: `The worst thieves here hold office: ${garRef} use their authority to line their own pockets. ` +
-            'They squeeze out taxes, seize goods, and go after anyone without friends in power.',
+            'Tax extortion, forced confiscations, and selective enforcement targeting those without political connections.',
     });
   }
   if (stress.crimeIsGovt) {
@@ -467,30 +467,30 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
             : 'Magical practitioners';
     crimeTypes.push({
       type: 'Arcane black market',
-      desc: `${providers} working outside the law sell forbidden components, illegal rituals and forgeries that nobody can tell from the real thing.`,
+      desc: `${providers} who operate outside legal channels supply a sophisticated underground market for forbidden components, illegal rituals, and undetectable forgeries.`,
     });
   }
   if (stress.religiousFraud) {
     // BAR3-DEFECON (C14930): the cover and the clergy are a church of the place's own (the temple leaf), not access to a neighbour's
-    crimeTypes.push({ type: 'Religious fraud', desc: hasInstitution(rosterRecord, 'temple') ? "People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money." : RELIGIOUS_FRAUD_NO_CHURCH });
+    crimeTypes.push({ type: 'Religious fraud', desc: hasInstitution(rosterRecord, 'temple') ? "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity." : RELIGIOUS_FRAUD_NO_CHURCH });
   }
   if (stress.merchantCriminalBlur) {
     const tradeRef = inst.hasMerchantGuild ? 'Guild merchants' : 'Wealthy traders';
     crimeTypes.push({
       type: 'Commercial crime',
-      desc: `${tradeRef} and the criminals are often the same people.`,
+      desc: `${tradeRef} and the criminals are often the same people; what separates them is a licence.`,
     });
   }
   if (flags.criminalEffective >= 60 && pri.economy >= 60 &&
       !stress.merchantCriminalBlur && inst.hasThievesGuild) {
     const courtNote = inst.hasCourtSystem && inst.hasPrison
-      ? ' The guild is careful. It keeps well away from violence, so it is hard to bring to court.'
+      ? ' Guild operations are careful and layered. They keep enough distance from violent crime that prosecution is difficult.'
       : inst.hasCourtSystem // COHERENCE-AGREE: a court and no prison is not "no court"
-      ? lineText({ text: ' With nowhere to hold the guilty, it hardly troubles to hide.', needs: ['court'], excludes: ['prison'] })
-      : ' There is no reliable court to fear, so it hardly troubles to hide.';
+      ? lineText({ text: ' With nowhere to hold the guilty, operations are conducted openly enough to be an open secret.', needs: ['court'], excludes: ['prison'] })
+      : ' With no reliable court system to fear, operations are conducted openly enough to be an open secret.';
     crimeTypes.push({
       type: 'Organized guild crime',
-      desc: `The thieves' guild is rich and well run. It takes protection money, smuggles, and does jobs for whoever pays.${courtNote}`,
+      desc: `The thieves' guild is rich and well run: protection rackets, smuggling, and jobs done for whoever pays.${courtNote}`,
     });
   }
   // Survival crime: requires either a criminal institution OR a settlement large enough
@@ -516,37 +516,37 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const magRef = inst.hasWizardTower ? 'tower resources' : inst.hasAlchemist ? 'alchemical knowledge' : 'magical ability';
     crimeTypes.push({
       type: 'Magical crime',
-      desc: `Practitioners misuse ${magRef} for money. They sell false faces, scrying and curses, or commit ${inst.hasAlchemist ? 'alchemical fraud' : 'fraud'}.`,
+      desc: `Practitioners misuse ${magRef} for profit. Identity alteration, scrying, ${inst.hasAlchemist ? 'alchemical fraud' : 'fraud'}, or targeted curses-for-hire.`,
     });
   }
   if (inst.hasSmuggling) {
-    const routeType = inst.hasPort ? 'through the port' : 'overland';
+    const routeType = inst.hasPort ? 'port-based' : 'overland';
     const gateNote  = inst.hasGates
-      ? said(" They get past the gates and walls by bribing officials, by hidden ways in, or when the shift changes.")
-      : ' There are no gates, so goods come and go easily.';
+      ? said(" The settlement's gates and walls are checkpoints that smugglers work around. Bribing officials, using hidden routes, or moving shipments at shift changes.")
+      : ' The lack of controlled entry points makes movement relatively easy; no gates to bribe and no checkpoints to avoid.';
     const prosecuteNote = inst.hasPrison && inst.hasCourtSystem
-      ? ' Smugglers do get caught and tried at the court, so the network is careful.'
+      ? ' Arrests do happen. Prosecution is real, which is why the network is careful.'
       : inst.hasPrison
-      ? ' Offenders can be jailed, but with no reliable court it seldom happens.'
+      ? ' Offenders can be jailed, but without consistent courts, enforcement is sporadic.'
       : inst.hasCourtSystem // COHERENCE-AGREE: a court and no prison is not "no court"
-      ? lineText({ text: ' With nowhere to hold the guilty, a smuggler who is caught pays a fine at worst.', needs: ['court'], excludes: ['prison'] })
-      : ' With no court or prison, a smuggler who is caught pays a fine at worst.';
+      ? lineText({ text: ' With nowhere to hold the guilty, the risk of operating is low. Arrest means a fine at worst.', needs: ['court'], excludes: ['prison'] })
+      : ' Without prison or courts, the risk of operating is low. Arrest means a fine at worst.';
     crimeTypes.push({
       type: 'Smuggling',
       desc: hasStress('under_siege') ? (inst.hasWalls ? lineText({ text: 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.', needs: ['crisis: siege', 'walls'] }) : lineText({ text: 'The siege has shut the roads, so goods come in past the besiegers by night, and the smugglers ask a high price for them.', needs: ['crisis: siege'] })) + prosecuteNote // SIEGE 1: smuggling is what a siege does not stop
-        : `Smugglers move contraband ${routeType}. They have their routes, and they know when the patrols pass.${gateNote}${prosecuteNote}`,
+        : `An active ${routeType} smuggling operation moves contraband through the settlement. The routes are established and the operators have learned the patrol schedules.${gateNote}${prosecuteNote}`,
     });
   }
   if (inst.hasGangInfra && crimeTypes.length === 0) {
-    const garRef  = inst.hasGarrison ? said(' The garrison knows about it, but the walls and gates come first, and little is done inside them.')
-                  : inst.hasWatch    ? ' The watch comes out for the worst, but cannot take the ground back.'
-                  : inst.hasMilitia  ? ' The militia are locals who know the gang members personally, which makes things awkward.'
-                  :                    ' There is no guard, and nobody stands in the way.';
-    const wallNote = inst.hasWalls ? ' The borders between gangs often follow the old walls and the alleyways.' : '';
+    const garRef  = inst.hasGarrison ? said(' The garrison acknowledges the problem but focuses on the walls and gates. Interior policing is under-resourced.')
+                  : inst.hasWatch    ? ' The watch responds to the worst incidents but cannot contest territorial control.'
+                  : inst.hasMilitia  ? ' The militia is composed of locals who know the gangs personally. Enforcement is complicated.'
+                  :                    ' With no formal guard, the gangs operate without meaningful opposition.';
+    const wallNote = inst.hasWalls ? ' District boundaries often follow the old wall lines and alleyways.' : '';
     crimeTypes.push({
       type: 'Street gang activity',
-      desc: GANG_HOUSES_OF(institutions) >= 2 && !small ? `Gangs hold some districts and take money from traders and households. They fight now and then, mostly over who holds what.${garRef}${wallNote}` // UPKEEP-8 (#ww-516): one gang, or a small place
-        : `A street gang holds part of the place and takes money from traders and households. Its violence comes and goes, mostly over its territory.${garRef}`,
+      desc: GANG_HOUSES_OF(institutions) >= 2 && !small ? `Territorial gangs control specific districts, extorting local businesses and residents. Violence is episodic rather than constant: mostly enforcing territorial boundaries.${garRef}${wallNote}` // UPKEEP-8 (#ww-516): one gang, or a small place
+        : `A street gang controls part of the place, extorting local businesses and residents. Its violence comes and goes, mostly over its territory.${garRef}`,
     });
   }
 
@@ -562,22 +562,22 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     // (already reflected in communityOrderBonus above)
   } else if (crimeTypes.length === 0 && (isDangerous || flags.criminalEffective >= 45)) {
     if (flags.criminalEffective < 35 || effectiveSafety < 0.6) {
-      const lawRef  = inst.hasMilitaryInst ? said('The watch is spread too thin to keep order.') : 'There is no meaningful law enforcement.';
-      const charNote = inst.hasCharterHall ? ' The charter hall deals with threats from outside and leaves this alone.' : '';
-      const courtNote = inst.hasCourtSystem ? '' : ' Without a court, there is nowhere to settle a dispute peacefully.';
+      const lawRef  = inst.hasMilitaryInst ? said('The watch is too thinly spread to maintain order.') : 'There is no meaningful law enforcement.';
+      const charNote = inst.hasCharterHall ? ' The charter hall handles external threats but is not equipped for civil enforcement.' : '';
+      const courtNote = inst.hasCourtSystem ? '' : ' Without a court, there is no formal mechanism for resolving disputes peacefully.';
       crimeTypes.push({
         type: 'Lawlessness',
-        desc: `${lawRef} Whoever is stronger wins a dispute, and people keep only what they can defend.${charNote}${courtNote}`,
+        desc: `${lawRef} Disputes are settled by whoever is stronger. Property is kept only by those who can defend it.${charNote}${courtNote}`,
       });
     } else {
       const courtNote = inst.hasCourtSystem && inst.hasPrison
-        ? ' Offenders are tried at the court, and that keeps organized crime from taking hold.'
+        ? ' Consequences exist (offenders risk real prosecution) which keeps serious organized crime from taking root.'
         : inst.hasCourtSystem // COHERENCE-AGREE: a court and no prison is not "no court"
-        ? lineText({ text: ' With nowhere to hold the guilty, most offenders get away with it.', needs: ['court'], excludes: ['prison'] })
-        : ' There is no reliable court or prison, and most offenders get away with it.';
+        ? lineText({ text: ' With nowhere to hold the guilty, most offenders face no meaningful consequences.', needs: ['court'], excludes: ['prison'] })
+        : ' The lack of reliable courts and detention means most offenders face no meaningful consequences.';
       crimeTypes.push({
         type: 'Background crime',
-        desc: `Petty theft, small frauds and chance violence go on all the time. No single dominant organization is behind them, only people who have too little.${courtNote}`,
+        desc: `Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization: just the steady pressure of too many people with too little, and too few consequences for taking.${courtNote}`,
       });
     }
   }
@@ -593,19 +593,19 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       addCrimeIfMissing('desperation theft', DESPERATION_THEFT_DESC);
     }
     addCrimeIfMissing('black market food', tiny ? "What food there is goes to whoever can pay the holder's price." // TAIL-DEFECON (#05801): no controls or channels in a thorp or a hamlet; TAIL-CORPUS-DEF-5: no stores named (the Defense tab prints none)
-      : 'Grain, salt and preserved meat are sold in secret at very high prices.');
+      : 'Controlled goods (grain, salt, preserved meat) changing hands at extortionate prices through unofficial channels.');
   }
   if (hasStress('occupied')) {
     addCrimeIfMissing('resistance activity',
-      'Sabotage, spying and some violence against the new administration. The law calls it crime, but not everyone does.');
+      'Sabotage, information-passing, and low-level violence against occupation infrastructure. Officially classified as criminal; morally contested.');
     addCrimeIfMissing('collaboration fraud',
-      "Some residents profit by informing on neighbours or by making use of the new administration. It causes bad blood.");
+      "Residents profiting by informing on neighbours or manipulating occupation administration. Source of deep social tension.");
   }
   if (hasStress('plague_onset')) {
     addCrimeIfMissing('quarantine violation',
-      'People break the quarantine to work or see their families. That spreads the sickness, and anyone caught is fined.');
+      'Movement restrictions ignored for economic necessity or family access. Creates both genuine public health risk and enforcement revenue.');
     addCrimeIfMissing('plague profiteering',
-      inst.hasMarket || inst.hasMerchantGuild ? 'People are overcharged for medicines, protective herbs and burials, often by otherwise respectable merchants.' : 'People are overcharged for medicines, protective herbs and burials.');
+      inst.hasMarket || inst.hasMerchantGuild ? 'Price gouging on medicines, protective herbs, and burial services. Often conducted by otherwise respectable merchants.' : 'Price gouging on medicines, protective herbs, and burial services.');
   }
   if (hasStress('indebted')) {
     addCrimeIfMissing('debt evasion', DEBT_EVASION_DESC);
@@ -614,52 +614,52 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const insurgentDriven = (flags.criminalEffective || 0) > (flags.militaryEffective || 0);
     addCrimeIfMissing('political violence',
       insurgentDriven
-        ? said(said('Street-level confrontations between rebel supporters and the watch. The authorities call it rioting.')) // TAIL-DEFECON (#18708): its twin through its own set
-        : 'Officials loyal to the authorities are threatened, and sometimes attacked, by people who know their work.');
+        ? said(said('Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.')) // TAIL-DEFECON (#18708): its twin through its own set
+        : 'Targeted intimidation and occasional violence against officials loyal to the current authority. Professionally executed.');
     addCrimeIfMissing('loyalty testing',
-      'Both those in power and the rebels press people to declare a side. Refusing is dangerous, and many lie.');
+      'Both the governing power and the insurgency pressure individuals to declare allegiance. Refusal is dangerous. False declarations are common.');
     addCrimeIfMissing('information trade',
-      'Both sides pay well for names, plans and movements.');
+      'Intelligence about the other side commands real money. Both sides pay for names, plans, and movements.');
   }
   if (hasStress('slave_revolt')) {
-    addCrimeIfMissing('revolt violence', small ? 'The rebels and those set against them are fighting. People keep to their homes.' :
-      said('Rebels and the forces sent against them are fighting in the contested districts. People avoid some streets, and the watch no longer walks its usual rounds.'));
+    addCrimeIfMissing('revolt violence', small ? 'Armed fighting between the rebels and those set against them. People keep to their homes.' :
+      said('Active armed conflict between revolt participants and security forces in contested districts. Civilians are avoiding specific streets. The watch has abandoned normal patrol patterns.'));
     addCrimeIfMissing('escape networks',
-      'A network helps enslaved people escape with safe houses, forged papers and a way out of the settlement. It used to be small and careful, but it has grown.');
+      'Organized infrastructure helping enslaved persons escape. Safe houses, forged papers, passage out of the settlement. The same network that was small and cautious is now large and urgent.');
     addCrimeIfMissing('informant pressure',
-      'The authorities and the leaders of the revolt both press people for information. Anyone who stays silent is taken for an enemy, and some residents have left so as not to choose.');
+      'Both the authorities and the revolt leadership are pressing people for information. Silence is being interpreted as allegiance. Some residents have already left, so they will not be forced to choose.');
     addCrimeIfMissing('weapons trade',
-      small ? 'The rebels have stolen weapons and home-made ones, and some are smuggled in from outside.' : 'Stolen and home-made weapons change hands in the districts the rebels hold. Some are smuggled in from outside, and the black market does well.');
+      small ? 'Stolen and improvised weapons circulating among the rebels. Some are being smuggled in from outside.' : 'Stolen and improvised weapons circulating in the revolt-held districts. Some are being smuggled in from outside. The black market is very active.');
   }
   if (hasStress('religious_conversion')) {
     addCrimeIfMissing('underground worship',
-      'Banned or disputed worship goes on in homes, cellars and outbuildings. Others lend the room and what is needed, and warn of searches.');
+      'Banned or contested religious practice continuing in private homes, cellars, and outbuildings. Informal networks providing space, materials, and warning of enforcement activity.');
     addCrimeIfMissing('religious fraud',
-      inst.hasChurch ? 'False declarations of conversion are sold, and so are forged certificates. Some priests take money to record conversions that never took place.' : 'False declarations of conversion are sold, and so are forged certificates.');
+      inst.hasChurch ? 'False conversion declarations sold or arranged for a fee. Forged certification of compliance. Priests accepting payment to record conversions that did not occur.' : 'False conversion declarations sold or arranged for a fee. Forged certification of compliance.');
     if (institutions.some((i) => RELIGIOUS_HOUSE.test(String(i?.name ?? '')) && !/^access to/i.test(String(i?.name ?? '')))) { // TAIL-DEFECON (#16495): only where a religious house stands
       addCrimeIfMissing('contested property',
-        "Since the change of faith nobody is sure who owns the religious buildings, land and endowments. Whoever is quickest moves in, sells them on or strips them.");
+        "Religious buildings, land, and endowments whose ownership is legally ambiguous following the change in religious authority. Being occupied, transferred, or stripped by whoever moves fastest.");
     }
     addCrimeIfMissing('informant networks',
-      'Those in charge pay for word of households that break the new rules. Neighbours report each other, often to settle a score.');
+      'Enforcement authorities paying for information about non-compliant households. Neighbour reporting on neighbour. Some reports are sincere. Many are settled scores.');
   }
   if (hasStress('wartime')) {
     // BAR6-CRIME (the chair's SV1): the army's contracts, no crown named. TAIL-DEFECON (#18752 #11777 #21987 #03039 #B27552): no crown contracts, inspectors, industry or wealthy families in a thorp or a hamlet
     // TAIL-DISPLAY-CIVIC-3 V3: a place with no trade route sells nothing to an army's buyers (r2s-wartime-thorp-2: isolated, no
     // exports, no imports); the deserters' food is settled against the food record at assembly (settleCrimeLinesToSignal)
     if (config.tradeRouteAccess !== 'isolated') addCrimeIfMissing('war profiteering', tiny ? "Whatever the army's buyers will take is sold to them dear, and not all of it is as sound as it is said to be."
-      : "Suppliers pad out the grain and provisions sold to the army. Inspectors are overworked or bribed. The settlement is losing its good name as a supplier for a quick profit."); // SEAM-DESKS (2026-11-17): no leather named (the draw reads the roster alone, and no atom on the line names the leather trade)
+      : "Suppliers adulterating the grain and provisions sold to the army's contracts. Inspectors are overworked or bribed. The settlement's reputation for reliable supply is being consumed for short-term profit."); // SEAM-DESKS (2026-11-17): no leather named (the draw reads the roster alone, and no atom on the line names the leather trade)
     addCrimeIfMissing('deserter networks', tiny ? DESERTERS_FED_TINY : DESERTERS_FED);
     if (!tiny) addCrimeIfMissing('conscription fraud',
-      'Wealthy families pay poorer ones to send sons in their place. It is illegal but common and seldom punished, and the same few households do most of the dying.');
+      'Wealthy families paying poorer ones to send sons in their place. The practice is illegal, widespread, and poorly enforced. It concentrates the actual dying in specific households.');
   }
   if (hasStress('mass_migration')) {
     addCrimeIfMissing('displacement crime',
-      said('Some of the new arrivals have no ties here and no credit, and they steal or cheat. The watch has trouble telling them from residents.'));
+      said('Theft and petty fraud by new arrivals with no local ties and no established credit. The watch struggles to distinguish transients from residents.'));
     addCrimeIfMissing('cultural friction',
-      'Residents and newcomers come to blows. It usually starts with an argument about money.');
-    addCrimeIfMissing('black market passage', tiny ? 'A way onward is sold to newcomers who were told to move on.' // TAIL-DISPLAY-CIVIC-3 V3: no bed is presumed (r2s-mass_migration-thorp-3: seven people, no inn or lodging house); TAIL-DEFECON (#09343): no documents or authorities in a thorp or a hamlet
-      : 'There is good money in forged papers, hidden lodging and routes for those the authorities turned away.');
+      'Violent incidents between established residents and newcomers. Usually starts with an economic dispute and escalates.');
+    addCrimeIfMissing('black market passage', tiny ? 'A way onward, sold quietly to newcomers who were told to move on.' // TAIL-DISPLAY-CIVIC-3 V3: no bed is presumed (r2s-mass_migration-thorp-3: seven people, no inn or lodging house); TAIL-DEFECON (#09343): no documents or authorities in a thorp or a hamlet
+      : 'Forged residence documents, unofficial lodging, underground routes for those authorities have turned away. Very profitable.');
   }
 
   // ── Criminal institutions present (named) ─────────────────────────────────
@@ -718,7 +718,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       : !inst.hasMarket ? 'Goods change hands here in back rooms and after dark, and nobody accounts for them.'
         : 'Goods change hands here in back rooms and after dark, the duty on them goes unpaid, and the stalls that pay their fees lose custom to the ones that do not.';
   } else if (blackMarketCapture > 5) {
-    economicDragDesc = tiny ? 'A little changes hands here between neighbours, and no one reckons it up.' : factsOf({ institutions }).crime === 'organized' ? 'Some goods change hands here without a licence or a duty paid.' : 'Some goods change hands here without a licence or a duty paid. It is noticed, and so far it does little harm.'; // UPKEEP-8 (#1377): no 'little harm' beside an organised criminal power; TAIL-DEFECON (#18208 #B11404): no licence or duty in a thorp or a hamlet
+    economicDragDesc = tiny ? 'A little changes hands here quietly, between neighbours, and no one reckons it up.' : factsOf({ institutions }).crime === 'organized' ? 'Some goods change hands here without a licence or a duty paid.' : 'Some goods change hands here without a licence or a duty paid. It is noticed, and so far it does little harm.'; // UPKEEP-8 (#1377): no 'little harm' beside an organised criminal power; TAIL-DEFECON (#18208 #B11404): no licence or duty in a thorp or a hamlet
   }
 
   // ── Plot hooks ────────────────────────────────────────────────────────────
@@ -726,7 +726,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
 
   if (stress.stateCrime) {
     const _garRef = inst.hasGarrison ? 'the garrison' : 'armed officials';
-    plotHooks.push(`A local family wants somebody to gather evidence of tax extortion in secret. The extorter holds office.`);
+    plotHooks.push(`A local family wants evidence of tax extortion gathered quietly, but the extorter wears an official badge.`);
   }
   if (stress.crimeIsGovt) {
     // ⚠ 'whoever controls this block' READ WRONG BELOW A TOWN. The hook fires at
@@ -743,7 +743,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     if (inst.hasWizardTower) plotHooks.push("A part from the wizard's tower has gone missing, and the black market has it; the fence wants a price the wizard will not pay."); // TAIL-DEFECON (#02876): silent where no tower stands
   }
   if (stress.religiousFraud) {
-    plotHooks.push("A pilgrim paid a fortune for a holy relic that is plainly a fake, and wants the fraud exposed without losing their faith.");
+    plotHooks.push("A pilgrim paid a fortune for a holy relic that is obviously fake. They want the fraud exposed without losing their faith in the process.");
   }
   if (stress.merchantCriminalBlur) {
     plotHooks.push("A guild merchant is paying outsiders for something the guild forbids; the pay is good, and someone else in the guild already knows.");
@@ -871,15 +871,15 @@ const declaredSet = (text, needs, twin, shared = []) => Object.freeze([
  * chaplain 12 / 0. Each twin is the chair's ruling (R-G), recorded in the lane doc.
  */
 export const SAFETY_LINE_SIBLINGS = Object.freeze({
-  'Nobody agrees on who is in charge. The watch does not know whose orders to follow, and crime is rising.': declaredSet(
-    'Nobody agrees on who is in charge. The watch does not know whose orders to follow, and crime is rising.', ['watch'],
-    'Nobody agrees on who is in charge. Whoever keeps order does not know whose orders to follow, and crime is rising.'),
+  'Authority is contested. The watch is uncertain whose orders to follow. Opportunistic crime is rising in the gap.': declaredSet(
+    'Authority is contested. The watch is uncertain whose orders to follow. Opportunistic crime is rising in the gap.', ['watch'],
+    'Authority is contested. Whoever keeps order is uncertain whose orders to follow. Opportunistic crime is rising in the gap.'),
   'More people have arrived than there are roofs or work for, and newcomers and old residents quarrel in the streets. The watch cannot tell one stranger from the next.': declaredSet(
     'More people have arrived than there are roofs or work for, and newcomers and old residents quarrel in the streets. The watch cannot tell one stranger from the next.', ['watch'],
     'More people have arrived than there are roofs or work for, and newcomers and old residents quarrel in the streets. Whoever keeps order cannot tell one stranger from the next.'),
-  'Rebels and the forces sent against them are fighting in the contested districts. People avoid some streets, and the watch no longer walks its usual rounds.': declaredSet(
-    'Rebels and the forces sent against them are fighting in the contested districts. People avoid some streets, and the watch no longer walks its usual rounds.', ['watch'],
-    'Rebels and the forces sent against them are fighting in the contested districts. People avoid some streets.'),
+  'Active armed conflict between revolt participants and security forces in contested districts. Civilians are avoiding specific streets. The watch has abandoned normal patrol patterns.': declaredSet(
+    'Active armed conflict between revolt participants and security forces in contested districts. Civilians are avoiding specific streets. The watch has abandoned normal patrol patterns.', ['watch'],
+    'Active armed conflict between revolt participants and security forces in contested districts. Civilians are avoiding specific streets.'),
   // SW-B6 (2026-11-09, STYLE-RULINGS-2 B1(a)/B6): the guard assessment's "There is no watch" is the ONE
   // reader of the force fact; these two stress lines name guards and patrols, so they read it too —
   // `guardPresence` (watch ∨ garrison ∨ militia ∨ hired company, `factsOf`), the twin where none stands.
@@ -889,22 +889,22 @@ export const SAFETY_LINE_SIBLINGS = Object.freeze({
   'Rebels and guards are fighting in the contested districts. People keep off certain streets, and the regular patrols have stopped.': declaredSet(
     'Rebels and guards are fighting in the contested districts. People keep off certain streets, and the regular patrols have stopped.', ['guardPresence'],
     'The rebels hold some districts. People keep off those streets, and nobody walks them after dark.'),
-  'Street-level confrontations between rebel supporters and the watch. The authorities call it rioting.': declaredSet(
-    'Street-level confrontations between rebel supporters and the watch. The authorities call it rioting.', ['watch'],
-    'Street-level confrontations between rebel supporters and those who keep order. The authorities call it rioting.'),
+  'Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.': declaredSet(
+    'Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.', ['watch'],
+    'Street-level confrontations between insurgent supporters and those who keep order. Officially categorized as riot and disorder.'),
   // TAIL-DEFECON (#18708): the twin above names those who keep order, so it needs a force of any kind; its own twin names none.
-  'Street-level confrontations between rebel supporters and those who keep order. The authorities call it rioting.': declaredSet(
-    'Street-level confrontations between rebel supporters and those who keep order. The authorities call it rioting.', ['guardPresence'],
-    "The rebels' supporters brawl with people loyal to those in power. The authorities call it rioting."),
-  'Some of the new arrivals have no ties here and no credit, and they steal or cheat. The watch has trouble telling them from residents.': declaredSet(
-    'Some of the new arrivals have no ties here and no credit, and they steal or cheat. The watch has trouble telling them from residents.', ['watch'],
-    'Some of the new arrivals have no ties here and no credit, and they steal or cheat. Those who keep order have trouble telling them from residents.'),
-  ' The garrison knows about it, but the walls and gates come first, and little is done inside them.': declaredSet(
-    ' The garrison knows about it, but the walls and gates come first, and little is done inside them.', ['walls'],
-    ' The garrison knows about it, but the approaches come first, and little is done inside.'),
-  " They get past the gates and walls by bribing officials, by hidden ways in, or when the shift changes.": declaredSet(
-    " They get past the gates and walls by bribing officials, by hidden ways in, or when the shift changes.", ['walls'],
-    " They get past the gates by bribing officials, by hidden ways in, or when the shift changes."),
+  'Street-level confrontations between insurgent supporters and those who keep order. Officially categorized as riot and disorder.': declaredSet(
+    'Street-level confrontations between insurgent supporters and those who keep order. Officially categorized as riot and disorder.', ['guardPresence'],
+    "Confrontations between the rebels' supporters and those loyal to the current authority. Officially categorized as riot and disorder."),
+  'Theft and petty fraud by new arrivals with no local ties and no established credit. The watch struggles to distinguish transients from residents.': declaredSet(
+    'Theft and petty fraud by new arrivals with no local ties and no established credit. The watch struggles to distinguish transients from residents.', ['watch'],
+    'Theft and petty fraud by new arrivals with no local ties and no established credit. Those who keep order struggle to distinguish transients from residents.'),
+  ' The garrison acknowledges the problem but focuses on the walls and gates. Interior policing is under-resourced.': declaredSet(
+    ' The garrison acknowledges the problem but focuses on the walls and gates. Interior policing is under-resourced.', ['walls'],
+    ' The garrison acknowledges the problem but focuses on the approaches. Interior policing is under-resourced.'),
+  " The settlement's gates and walls are checkpoints that smugglers work around. Bribing officials, using hidden routes, or moving shipments at shift changes.": declaredSet(
+    " The settlement's gates and walls are checkpoints that smugglers work around. Bribing officials, using hidden routes, or moving shipments at shift changes.", ['walls'],
+    " The settlement's gates are checkpoints that smugglers work around. Bribing officials, using hidden routes, or moving shipments at shift changes."),
   // COHERENCE-AGREE-3 (REVIEW-AGREE F5, 2026-11-12): the safety line's gates read the gate home; a palisade
   // has no gate of record. Measured on the 2,866-birth L2 corpus at 65ce74ce6: printed with no gate 15.
   ' Everyone comes in by the gates, where the guard sees them.': declaredSet(
@@ -914,10 +914,10 @@ export const SAFETY_LINE_SIBLINGS = Object.freeze({
   // twin names no force. Measured on the 2,866-birth L2 corpus at 65ce74ce6: printed with no watch 11.
   " The adventurers' charter hall handles threats the watch cannot.": declaredSet(
     " The adventurers' charter hall handles threats the watch cannot.", ['watch'],
-    " The adventurers' charter hall takes the jobs that need hunters."),
-  'The watch is spread too thin to keep order.': declaredSet(
-    'The watch is spread too thin to keep order.', ['watch'],
-    'Those who keep order are too few for the work.'),
+    " The adventurers' charter hall takes the jobs that need hunters, not guards."),
+  'The watch is too thinly spread to maintain order.': declaredSet(
+    'The watch is too thinly spread to maintain order.', ['watch'],
+    'Enforcement is too thinly spread to maintain order.'),
   "The merchant guild's private security force just detained someone, with no legal authority to do so. The watch is looking the other way.": declaredSet(
     "The merchant guild's private security force just detained someone, with no legal authority to do so. The watch is looking the other way.", ['watch'],
     "The merchant guild's private security force just detained someone, with no legal authority to do so. No one with the authority to stop it is trying."),
@@ -939,14 +939,14 @@ export const SAFETY_LINE_SIBLINGS = Object.freeze({
   'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.': Object.freeze([Object.freeze({ text: 'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.', needs: Object.freeze(['mercenary']), excludes: Object.freeze(['nothing laid by']) }), // S-D: the band's atom
     Object.freeze({ text: 'A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community.',
       twinOf: 'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.', needs: Object.freeze(['mercenary', 'nothing laid by']) })]),
-  'A hired company is on the books and comes when it is called, but there is hardly the coin to keep it.': declaredSet(
-    'A hired company is on the books and comes when it is called, but there is hardly the coin to keep it.', ['nothing laid by'],
+  'A hired company is on the books, but the coin to keep it runs short; it comes when called and leaves when the coin does.': declaredSet(
+    'A hired company is on the books, but the coin to keep it runs short; it comes when called and leaves when the coin does.', ['nothing laid by'],
     'A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community.', ['mercenary']),
   'Hired swords back the garrison when the purse allows.': Object.freeze([Object.freeze({ text: 'Hired swords back the garrison when the purse allows.',
     needs: Object.freeze(['garrison']), excludes: Object.freeze(['deep reserves']) }), // S-D: the band not Strong
     Object.freeze({ text: 'Hired swords back the garrison.', twinOf: 'Hired swords back the garrison when the purse allows.', needs: Object.freeze(['garrison', 'deep reserves']) })]),
   "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.": Object.freeze([Object.freeze({ text: "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.",
-    excludes: Object.freeze(['deep reserves']) }), Object.freeze({ text: "The adventurers' charter hall sends people out against threats.", // S-D: the band not Strong
+    excludes: Object.freeze(['deep reserves']) }), Object.freeze({ text: "The adventurers' charter hall coordinates emergency response to threats.", // S-D: the band not Strong
       twinOf: "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.", needs: Object.freeze(['deep reserves']) })]),
   // COHERENCE-UPKEEP-6 (the review's F7): the charter hall's two true readings, as the hired company's pair:
   // the coin for bounties short (nothing laid by); its twin, the purse line above (the row Adequate: no deep reserves).
@@ -996,7 +996,7 @@ const SMUGGLING_HOOKS = Object.freeze([
 /** #17: a court AND a prison stand (the branch's two facts). @param {string} lawRef */
 export function COURT_AND_PRISON(lawRef) {
   return [
-    ' With a functioning court and a prison, criminals do get punished.',
+    ' A functioning court and prison mean crimes carry real consequences.',
     ' A wrong done here goes before the court, and the guilty can be locked up for it.',
     ` Offenders the ${lawRef} ${manyForce(lawRef) ? 'catch' : 'catches'} are tried at the court and held in the prison.`,
     ' Thieves here know that the court sits and the cells are real.',
@@ -1016,11 +1016,11 @@ export function COURT_NO_PRISON(lawRef) {
 function STANDARD_PATROL(lawRef) {
   const many = manyForce(lawRef); // TAIL-DEFECON (#20616): two bodies, a plural verb
   return [
-    `The ${lawRef} ${many ? 'maintain' : 'maintains'} standard patrol coverage. Chance thieves are deterred, but ` +
-      'anyone better organized can plan around the patrol routes.',
-    `The ${lawRef} ${many ? 'walk' : 'walks'} the usual rounds. That stops a pickpocket or a brawl, though a thief who has learned the rounds can work between them.`,
+    `The ${lawRef} ${many ? 'maintain' : 'maintains'} standard patrol coverage. Effective against opportunistic crime; ` +
+      'less effective against organized operations that can plan around patrol routes.',
+    `The ${lawRef} ${many ? 'walk' : 'walks'} the usual rounds. That stops a pickpocket or a brawl; anyone who has learned the rounds can work between them.`,
     `The ${lawRef} ${many ? 'patrol' : 'patrols'} on a regular round, so petty theft is often caught and planned crime seldom is.`,
-    `You will see the ${lawRef} on the rounds most hours of the day; ${many ? 'they catch' : 'it catches'} the odd careless thief.`,
+    `You will see the ${lawRef} on the rounds most hours of the day; ${many ? 'they catch the careless and miss' : 'it catches the careless and misses'} the careful.`,
   ];
 }
 
@@ -1041,7 +1041,7 @@ export const NO_WATCH_SMALL = Object.freeze([ // exported for the no-watch pin (
  * is read off its declared set, where it declares the hired company it names (P6), not spelled again.
  */
 const MERCENARY_LEAD = SAFETY_LINE_SIBLINGS['There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.'][1].text;
-const CHARTER_LEAD = "The adventurers' charter hall sends people out against threats.";
+const CHARTER_LEAD = "The adventurers' charter hall coordinates emergency response to threats.";
 /**
  * The merchant-army lead (the safety writer's own branch, above): the guilds' companies serve "only those
  * with the right associations", so no line after it puts them behind the public garrison (COHERENCE-UPKEEP-5,
@@ -1104,7 +1104,7 @@ export function keptGuardLine(desc, institutions, prosperity, read = {}) {
   if (text.startsWith(MERCENARY_LEAD) && d.mercenary && !standing) {
     const paid = said('There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.');
     const lead = paid !== MERCENARY_LEAD ? paid
-      : resolved('A hired company is on the books and comes when it is called, but there is hardly the coin to keep it.');
+      : resolved('A hired company is on the books, but the coin to keep it runs short; it comes when called and leaves when the coin does.');
     return lead + text.slice(MERCENARY_LEAD.length);
   }
   if (text.startsWith(CHARTER_LEAD)) {

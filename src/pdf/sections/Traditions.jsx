@@ -80,7 +80,7 @@ export function Traditions({ settlement, chapter = null, narrativeMode, voices =
       />
       {lit && (
         <ChapterHeadline tone="gold">
-          The traditions this settlement keeps, its founding rite included.
+          The observances this settlement keeps: its founding rite and the customs it has accrued.
         </ChapterHeadline>
       )}
 

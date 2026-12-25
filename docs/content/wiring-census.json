@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1840
+    "producerIndexFiles": 1838
   },
   "totals": {
     "pools": 861,
@@ -37,8 +37,8 @@
     "syntheticTableFields": 178,
     "tiers": {
       "MISSING": 35,
-      "THIN": 615,
-      "COVERED": 246,
+      "THIN": 613,
+      "COVERED": 248,
       "MISSING-AT-TIER": 45
     },
     "tierSilences": 352,
@@ -744,7 +744,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [
         {
           "field": "beastsRowSituation(family, perimeter, force) (via BEASTS_ROW_POOL in defenseStateProse.js)",
@@ -1312,7 +1312,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 4,
+      "grammars": 3,
       "predicate": [
         {
           "field": "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)",
@@ -1385,7 +1385,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)",
@@ -1451,7 +1451,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)",
@@ -2095,7 +2095,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [
         {
           "field": "scoreBand(economicScore) (via ECONOMIC_ROW_POOL in defenseStateProse.js)",
@@ -3050,7 +3050,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -4372,7 +4372,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "key (via CRIMINAL_STRUCTURE_POOL in defenseStateProse.js)",
@@ -5144,7 +5144,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [
@@ -7730,7 +7730,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "blockaded",
@@ -8667,7 +8667,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "text(active.type) (via OVERRIDE_POOL_BY_TYPE in defenseStateProse.js)",
@@ -9698,7 +9698,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [
         "magicDependency"
@@ -9896,7 +9896,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 1,
       "predicate": [
         {
           "field": "magicAbsent",
@@ -11215,7 +11215,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 11,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "settlement.isolationSupport.capacity",
@@ -11967,7 +11967,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "rank"
@@ -12044,7 +12044,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "rank"
@@ -13151,7 +13151,6 @@
       "lineDeclares": {
         "colour": 1,
         "market": 3,
-        "no crisis: famine": 2,
         "no crisis: under_siege": 1
       },
       "undeclared": 0,
@@ -13280,7 +13279,7 @@
       ],
       "hasBag": false,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -13433,7 +13432,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -13832,7 +13831,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -14045,7 +14044,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -14729,7 +14728,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -14840,7 +14839,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -15216,7 +15215,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "eco.foodSecurity.prosperityMod.type",
@@ -15424,7 +15423,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 10,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -16215,7 +16214,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "eco.foodSecurity.foodRecord.foodSources.length",
@@ -16445,7 +16444,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -16498,7 +16497,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -16552,7 +16551,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -17400,7 +17399,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -17565,7 +17564,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)",
@@ -17636,7 +17635,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)",
@@ -17919,7 +17918,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)",
@@ -17991,7 +17990,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)",
@@ -18167,7 +18166,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -18221,7 +18220,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [
         "analysis.economicStrengths"
@@ -18290,7 +18289,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "analysis.economicStrengths"
@@ -18497,7 +18496,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [
         "leading.bucket",
@@ -18793,7 +18792,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [
         "depletedRow",
@@ -19436,7 +19435,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [
         "eco",
@@ -19523,7 +19522,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "eco",
@@ -19879,7 +19878,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "criticalRow",
@@ -20888,7 +20887,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -20987,7 +20986,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -21038,7 +21037,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -21133,7 +21132,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -22249,7 +22248,7 @@
       ],
       "hasBag": false,
       "variants": 5,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -22306,7 +22305,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 5,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [
         {
           "field": "conflict.intensity",
@@ -22379,7 +22378,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 5,
-      "grammars": 2,
+      "grammars": 4,
       "predicate": [
         {
           "field": "conflict.intensity",
@@ -22452,7 +22451,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 5,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "conflict.intensity",
@@ -23174,7 +23173,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "axis",
@@ -23886,7 +23885,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "axis",
@@ -24208,7 +24207,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [
         {
           "field": "text(label) (via PROSPERITY_POOL_OF in generalStateProse.js)",
@@ -25062,7 +25061,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "text(label) (via FOOD_POOL_OF in generalStateProse.js)",
@@ -25198,7 +25197,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 3,
+      "grammars": 4,
       "predicate": [
         {
           "field": "text(label) (via FOOD_POOL_OF in generalStateProse.js)",
@@ -25473,7 +25472,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [
         "readings",
@@ -26944,7 +26943,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -26999,7 +26998,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [
         "ruin",
@@ -27072,7 +27071,7 @@
       ],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [
         "row"
@@ -27272,7 +27271,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -27512,7 +27511,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -27616,7 +27615,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -27784,7 +27783,7 @@
       ],
       "hasBag": true,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "row",
@@ -28264,7 +28263,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -28486,7 +28485,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 4,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -28659,7 +28658,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 2,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "marker.yearsAgo",
@@ -29520,7 +29519,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -30162,7 +30161,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "text(terrainType) (via TERRAIN_FAMILY_OF in generalStateProse.js)",
@@ -30360,7 +30359,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [
@@ -31148,7 +31147,7 @@
       ],
       "hasBag": true,
       "variants": 7,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "hist"
@@ -31604,7 +31603,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -31698,7 +31697,7 @@
       ],
       "hasBag": false,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -31964,7 +31963,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 2,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -32312,7 +32311,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 5,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "hist.legacyAnnotations"
@@ -32494,7 +32493,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 2,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -32547,7 +32546,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 2,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "hist.legacyAnnotations"
@@ -33081,7 +33080,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 8,
-      "grammars": 4,
+      "grammars": 5,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [
@@ -33163,7 +33162,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [
@@ -35007,7 +35006,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 4,
+      "grammars": 3,
       "predicate": [
         {
           "field": "label (via RISK_POOL_OF in powerStateProse.js)",
@@ -35606,7 +35605,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 3,
+      "grammars": 4,
       "predicate": [],
       "branchReads": [
         "politics.blocs"
@@ -36329,7 +36328,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 4,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [
         "flags",
@@ -36411,7 +36410,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "flags.crimeIsGovt",
@@ -36679,7 +36678,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "flags.secularBrutalism",
@@ -36854,7 +36853,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 4,
       "predicate": [],
       "branchReads": [
         "ledger",
@@ -36933,7 +36932,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 11,
-      "grammars": 3,
+      "grammars": 4,
       "predicate": [
         {
           "field": "breakdown.safety",
@@ -37130,7 +37129,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [
         "power.criminalCaptureState"
@@ -37263,7 +37262,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -39111,7 +39110,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 7,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "token (via CRISIS_POOL_OF in stressorsStateProse.js)",
@@ -39176,7 +39175,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [
         {
           "field": "token (via CRISIS_POOL_OF in stressorsStateProse.js)",
@@ -39238,7 +39237,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "token (via CRISIS_POOL_OF in stressorsStateProse.js)",
@@ -39369,7 +39368,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "token (via CRISIS_POOL_OF in stressorsStateProse.js)",
@@ -39561,7 +39560,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 4,
+      "grammars": 5,
       "predicate": [
         {
           "field": "token (via CRISIS_POOL_OF in stressorsStateProse.js)",
@@ -39687,7 +39686,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 6,
-      "grammars": 3,
+      "grammars": 2,
       "predicate": [
         {
           "field": "token (via CRISIS_POOL_OF in stressorsStateProse.js)",
@@ -39916,7 +39915,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [
         {
           "field": "worldStressor.lifecycleStage",
@@ -39981,7 +39980,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "worldStressor.lifecycleStage",
@@ -40044,7 +40043,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "worldStressor.lifecycleStage",
@@ -40384,7 +40383,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -40673,7 +40672,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -40982,7 +40981,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "worldStressor.originContext.variant",
@@ -42044,7 +42043,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [
         {
           "field": "condition.severity",
@@ -42227,7 +42226,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "condition.status",
@@ -42641,7 +42640,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 2,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [
         {
           "field": "(the table is never indexed) (via CRISIS_EASING_POOL_OF in stressorsStateProse.js)",
@@ -44282,7 +44281,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 2,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [
         {
           "field": "(the table is never indexed) (via CRISIS_EASING_POOL_OF in stressorsStateProse.js)",
@@ -45717,7 +45716,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [
@@ -45875,7 +45874,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 4,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -52289,7 +52288,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 3,
-      "grammars": 2,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -54957,7 +54956,7 @@
       "name": "CAST_REASONS",
       "drawKind": "T",
       "drawSite": "crisisCast.js:461-701 (src/domain/crisis/crisisCast.js)",
-      "lines": 52,
+      "lines": 51,
       "declares": [],
       "lineDeclares": {
         "crisis: hunger": 1,
@@ -54969,7 +54968,7 @@
         "no walls": 1,
         "walls": 1
       },
-      "undeclared": 44,
+      "undeclared": 43,
       "crisisScoped": false
     },
     {
@@ -55906,7 +55905,7 @@
         "DS-GEN-3 :: scores.magical: CRITICAL"
       ],
       "variants": 65,
-      "grammars": 28,
+      "grammars": 30,
       "blocks": [
         "DS-GEN-3"
       ]
@@ -55923,7 +55922,7 @@
         "DS-DEF-2 :: Beasts & Monsters: settled, nothing organized"
       ],
       "variants": 29,
-      "grammars": 11,
+      "grammars": 10,
       "blocks": [
         "DS-DEF-2"
       ]
@@ -55946,7 +55945,7 @@
         "DS-POW-6 :: capture pressure RECOVERING (strong security, prosperity)"
       ],
       "variants": 15,
-      "grammars": 6,
+      "grammars": 7,
       "blocks": [
         "DS-POW-6"
       ]
@@ -55958,7 +55957,7 @@
         "DS-POW-6 :: capture pressure RECOVERING (strong security, prosperity)"
       ],
       "variants": 15,
-      "grammars": 6,
+      "grammars": 7,
       "blocks": [
         "DS-POW-6"
       ]
@@ -56010,7 +56009,7 @@
         "DS-CND-1 :: SEVERITY: critical"
       ],
       "variants": 12,
-      "grammars": 6,
+      "grammars": 7,
       "blocks": [
         "DS-CND-1"
       ]
@@ -56022,7 +56021,7 @@
         "DS-CND-1 :: DIRECTION: easing"
       ],
       "variants": 6,
-      "grammars": 3,
+      "grammars": 4,
       "blocks": [
         "DS-CND-1"
       ]
@@ -56106,7 +56105,7 @@
         "DS-ECO-9 :: FOOD SOURCES: one source"
       ],
       "variants": 7,
-      "grammars": 3,
+      "grammars": 2,
       "blocks": [
         "DS-ECO-9"
       ]
@@ -56119,7 +56118,7 @@
         "DS-ECO-8 :: FOOD AND PROSPERITY: full stores lift the town"
       ],
       "variants": 12,
-      "grammars": 4,
+      "grammars": 5,
       "blocks": [
         "DS-ECO-8"
       ]
@@ -56223,7 +56222,7 @@
         "DS-POW-5 :: FLAG: crimeIsGovt"
       ],
       "variants": 4,
-      "grammars": 2,
+      "grammars": 3,
       "blocks": [
         "DS-POW-5"
       ]
@@ -56256,7 +56255,7 @@
         "DS-POW-5 :: FLAG: secularBrutalism"
       ],
       "variants": 3,
-      "grammars": 3,
+      "grammars": 2,
       "blocks": [
         "DS-POW-5"
       ]
@@ -56377,7 +56376,7 @@
         "DS-DEF-2 :: Invasion & War: neither walls nor force"
       ],
       "variants": 31,
-      "grammars": 15,
+      "grammars": 16,
       "blocks": [
         "DS-DEF-2"
       ]
@@ -56390,7 +56389,7 @@
         "DS-DEF-4 :: structure diffuse"
       ],
       "variants": 17,
-      "grammars": 5,
+      "grammars": 4,
       "blocks": [
         "DS-DEF-4"
       ]
@@ -56404,7 +56403,7 @@
         "DS-POW-4 :: riskLabel: Critical. The seat could fall"
       ],
       "variants": 19,
-      "grammars": 17,
+      "grammars": 16,
       "blocks": [
         "DS-POW-4"
       ]
@@ -56461,7 +56460,7 @@
         "DS-DEF-9 :: magicDependency false, availability absent"
       ],
       "variants": 3,
-      "grammars": 3,
+      "grammars": 1,
       "blocks": [
         "DS-DEF-9"
       ]
@@ -56476,7 +56475,7 @@
         "DS-GEN-9 :: recency framing: Deep history"
       ],
       "variants": 10,
-      "grammars": 5,
+      "grammars": 6,
       "blocks": [
         "DS-GEN-9"
       ]
@@ -56634,7 +56633,7 @@
         "DS-DEF-2 :: Economic Survival: CRITICAL"
       ],
       "variants": 26,
-      "grammars": 7,
+      "grammars": 6,
       "blocks": [
         "DS-DEF-2"
       ]
@@ -56867,7 +56866,7 @@
         "DS-DEF-12 :: CAPACITY: short"
       ],
       "variants": 18,
-      "grammars": 3,
+      "grammars": 4,
       "blocks": [
         "DS-DEF-12"
       ]
@@ -56902,7 +56901,7 @@
         "DS-DEF-8 :: override: WAR FOOTING"
       ],
       "variants": 53,
-      "grammars": 21,
+      "grammars": 20,
       "blocks": [
         "DS-DEF-8"
       ]
@@ -56918,7 +56917,7 @@
         "DS-GEN-3 :: foodSecurity.label: Deficit × Active Famine"
       ],
       "variants": 27,
-      "grammars": 11,
+      "grammars": 13,
       "blocks": [
         "DS-GEN-3"
       ]
@@ -56933,7 +56932,7 @@
         "DS-GEN-3 :: prosperity: Wealthy / Thriving"
       ],
       "variants": 16,
-      "grammars": 7,
+      "grammars": 6,
       "blocks": [
         "DS-GEN-3"
       ]
@@ -57003,7 +57002,7 @@
         "DS-ECO-11 :: TERRAIN: Desert"
       ],
       "variants": 22,
-      "grammars": 13,
+      "grammars": 15,
       "blocks": [
         "DS-ECO-11"
       ]
@@ -57018,7 +57017,7 @@
         "DS-GEN-12 :: DRY-GROUND"
       ],
       "variants": 16,
-      "grammars": 7,
+      "grammars": 8,
       "blocks": [
         "DS-GEN-12"
       ]
@@ -57115,7 +57114,7 @@
         "DS-STR-2 :: LIFECYCLE: residual"
       ],
       "variants": 15,
-      "grammars": 7,
+      "grammars": 8,
       "blocks": [
         "DS-STR-2"
       ]
@@ -57142,7 +57141,7 @@
         "DS-STR-2 :: ORIGIN: leyline_silence"
       ],
       "variants": 54,
-      "grammars": 27,
+      "grammars": 28,
       "blocks": [
         "DS-STR-2"
       ]
@@ -67690,7 +67689,7 @@
         "beastsRowSituation(family, perimeter, force) (via BEASTS_ROW_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "BEASTS_ROW_POOL",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67770,7 +67769,7 @@
         "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "INVASION_ROW_POOL",
-      "count": "7 variant(s) · 4 grammar(s) · slots {settlement}"
+      "count": "7 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67780,7 +67779,7 @@
         "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "INVASION_ROW_POOL",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67790,7 +67789,7 @@
         "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "INVASION_ROW_POOL",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67877,7 +67876,7 @@
         "scoreBand(economicScore) (via ECONOMIC_ROW_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "ECONOMIC_ROW_POOL",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68007,7 +68006,7 @@
       "subject": "COMPOUND override (a crisis stress has rewritten the label)",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68211,7 +68210,7 @@
         "key (via CRIMINAL_STRUCTURE_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "CRIMINAL_STRUCTURE_POOL",
-      "count": "6 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68315,7 +68314,7 @@
       "subject": "walls ABSENT",
       "fields": [],
       "readingFunction": "fortificationPoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68647,7 +68646,7 @@
       "subject": "Naval Defense: Port only",
       "fields": [],
       "readingFunction": "navalDefensePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68793,7 +68792,7 @@
         "text(active.type) (via OVERRIDE_POOL_BY_TYPE in defenseStateProse.js)"
       ],
       "readingFunction": "OVERRIDE_POOL_BY_TYPE",
-      "count": "4 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68943,7 +68942,7 @@
       "subject": "magicDependency true",
       "fields": [],
       "readingFunction": "magicDependencyPoolKey",
-      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "COVERED",
@@ -68969,7 +68968,7 @@
         "magicAbsent"
       ],
       "readingFunction": "magicDependencyPoolKey",
-      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69177,7 +69176,7 @@
         "settlement.isolationSupport.capacity"
       ],
       "readingFunction": "isolationSupportPoolKey",
-      "count": "11 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "11 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69250,20 +69249,20 @@
       "count": "2 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-ECO-1",
       "subject": "COMBINATION C1: a high rung on a working approach",
       "fields": [],
       "readingFunction": "prosperityHeaderPoolKey",
-      "count": "7 variant(s) · 1 grammar(s) · slots {complexity, settlement}"
+      "count": "7 variant(s) · 2 grammar(s) · slots {complexity, settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-ECO-1",
       "subject": "COMBINATION C2: a high rung on a narrow approach (isolated / mountain_pass)",
       "fields": [],
       "readingFunction": "prosperityHeaderPoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {complexity, settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {complexity, settlement}"
     },
     {
       "tier": "THIN",
@@ -69404,12 +69403,12 @@
       "count": "4 variant(s) · 2 grammar(s) · slots {good, settlement}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-ECO-4",
       "subject": "HIGHLIGHT: cheap",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 2 grammar(s) · slots {good, settlement}"
+      "count": "4 variant(s) · 1 grammar(s) · slots {good, settlement}"
     },
     {
       "tier": "THIN",
@@ -69433,7 +69432,7 @@
       "subject": "IMPAIRED (canonical scarce), with a named dependency",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {chain, institution, resource, settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {chain, institution, resource, settlement}"
     },
     {
       "tier": "THIN",
@@ -69497,7 +69496,7 @@
       "subject": "A PROCESSING HOUSE MISSING FROM THE ROSTER",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 3 grammar(s) · slots {good, institution, resource, settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {good, institution, resource, settlement}"
     },
     {
       "tier": "COVERED",
@@ -69529,7 +69528,7 @@
       "subject": "BLOCKED: nothing can be got away",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {chain, resource, settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {chain, resource, settlement}"
     },
     {
       "tier": "COVERED",
@@ -69619,7 +69618,7 @@
       "subject": "SUBSISTENCE",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69635,7 +69634,7 @@
       "subject": "POOR",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69687,7 +69686,7 @@
         "eco.foodSecurity.prosperityMod.type"
       ],
       "readingFunction": "foodProsperityPoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69713,7 +69712,7 @@
       "subject": "SECURE",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "10 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "10 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69809,7 +69808,7 @@
         "eco.foodSecurity.foodRecord.foodSources.length"
       ],
       "readingFunction": "foodSourcesPoolKey",
-      "count": "7 variant(s) · 3 grammar(s) · slots {good, settlement}"
+      "count": "7 variant(s) · 2 grammar(s) · slots {good, settlement}"
     },
     {
       "tier": "COVERED",
@@ -69828,28 +69827,28 @@
       "count": "3 variant(s) · 2 grammar(s) · slots {good, settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-SUP-2",
       "subject": "STABLE",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {chain, settlement}"
-    },
-    {
-      "tier": "THIN",
-      "block": "DS-SUP-2",
-      "subject": "STRAINED",
-      "fields": [],
-      "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {chain}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {chain, settlement}"
     },
     {
       "tier": "COVERED",
       "block": "DS-SUP-2",
+      "subject": "STRAINED",
+      "fields": [],
+      "readingFunction": "(unresolved)",
+      "count": "3 variant(s) · 2 grammar(s) · slots {chain}"
+    },
+    {
+      "tier": "THIN",
+      "block": "DS-SUP-2",
       "subject": "SCARCE",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {chain, settlement}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {chain, settlement}"
     },
     {
       "tier": "COVERED",
@@ -69965,7 +69964,7 @@
       "subject": "SCARCITY: adequate",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {good}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {good}"
     },
     {
       "tier": "COVERED",
@@ -69991,7 +69990,7 @@
         "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)"
       ],
       "readingFunction": "TERRAIN_POOL_BY_KEY",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70001,7 +70000,7 @@
         "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)"
       ],
       "readingFunction": "TERRAIN_POOL_BY_KEY",
-      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70041,7 +70040,7 @@
         "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)"
       ],
       "readingFunction": "TERRAIN_POOL_BY_KEY",
-      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70051,7 +70050,7 @@
         "text(terrainKey) (via TERRAIN_POOL_BY_KEY in economyStateProse.js)"
       ],
       "readingFunction": "TERRAIN_POOL_BY_KEY",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70075,7 +70074,7 @@
       "subject": "TERRAIN: anything else (the default accent)",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70083,7 +70082,7 @@
       "subject": "ECONOMIC STRENGTHS: the roster is populated",
       "fields": [],
       "readingFunction": "economicStrengthsPoolKey",
-      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70091,7 +70090,7 @@
       "subject": "ECONOMIC STRENGTHS: none recorded",
       "fields": [],
       "readingFunction": "economicStrengthsPoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70115,7 +70114,7 @@
       "subject": "EXPLOITATION: unexploited, exportValue: medium or low",
       "fields": [],
       "readingFunction": "exploitationPoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {resource, settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {resource, settlement}"
     },
     {
       "tier": "COVERED",
@@ -70146,12 +70145,12 @@
       "count": "5 variant(s) · 3 grammar(s) · slots {good, resource, settlement}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-ECO-11",
       "subject": "RESOURCE CONDITION: worked out, recovers in time",
       "fields": [],
       "readingFunction": "resourceConditionPoolKey",
-      "count": "6 variant(s) · 2 grammar(s) · slots {resource, settlement}"
+      "count": "6 variant(s) · 1 grammar(s) · slots {resource, settlement}"
     },
     {
       "tier": "THIN",
@@ -70221,7 +70220,7 @@
       "subject": "TRADE PROFILE: no significant exports",
       "fields": [],
       "readingFunction": "tradeProfilePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70229,7 +70228,7 @@
       "subject": "TRADE PROFILE: imports only, nothing outward",
       "fields": [],
       "readingFunction": "tradeProfilePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70260,12 +70259,12 @@
       "count": "9 variant(s) · 3 grammar(s) · slots {good, settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-ECO-12",
       "subject": "CRITICAL IMPORT: the land cannot give it",
       "fields": [],
       "readingFunction": "criticalImportPoolKey",
-      "count": "7 variant(s) · 1 grammar(s) · slots {good, settlement}"
+      "count": "7 variant(s) · 2 grammar(s) · slots {good, settlement}"
     },
     {
       "tier": "THIN",
@@ -70393,7 +70392,7 @@
       "subject": "QUANTITY: several hundred",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70409,15 +70408,15 @@
       "subject": "QUANTITY: thousands",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-POP-1",
       "subject": "HERALD KIND: hungry_gap",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {season, settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {season, settlement}"
     },
     {
       "tier": "THIN",
@@ -70433,7 +70432,7 @@
       "subject": "RECEIPT: births exceed deaths",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70617,17 +70616,17 @@
       "subject": "succession_crisis",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "5 variant(s) · 3 grammar(s) · slots {faction, faction2, settlement}"
+      "count": "5 variant(s) · 2 grammar(s) · slots {faction, faction2, settlement}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-GEN-2",
       "subject": "intensity: low",
       "fields": [
         "conflict.intensity"
       ],
       "readingFunction": "conflictIntensityPoolKey",
-      "count": "5 variant(s) · 2 grammar(s) · slots {faction, faction2, issue, settlement, stakes}"
+      "count": "5 variant(s) · 1 grammar(s) · slots {faction, faction2, issue, settlement, stakes}"
     },
     {
       "tier": "COVERED",
@@ -70637,7 +70636,7 @@
         "conflict.intensity"
       ],
       "readingFunction": "conflictIntensityPoolKey",
-      "count": "5 variant(s) · 2 grammar(s) · slots {faction, faction2, issue, settlement, stakes}"
+      "count": "5 variant(s) · 4 grammar(s) · slots {faction, faction2, issue, settlement, stakes}"
     },
     {
       "tier": "COVERED",
@@ -70647,7 +70646,7 @@
         "conflict.intensity"
       ],
       "readingFunction": "conflictIntensityPoolKey",
-      "count": "5 variant(s) · 3 grammar(s) · slots {faction, faction2, issue, settlement, stakes}"
+      "count": "5 variant(s) · 2 grammar(s) · slots {faction, faction2, issue, settlement, stakes}"
     },
     {
       "tier": "THIN",
@@ -70747,7 +70746,7 @@
         "axis"
       ],
       "readingFunction": "systemsHealthScorePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70847,7 +70846,7 @@
         "axis"
       ],
       "readingFunction": "systemsHealthScorePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -70897,7 +70896,7 @@
         "text(label) (via PROSPERITY_POOL_OF in generalStateProse.js)"
       ],
       "readingFunction": "PROSPERITY_POOL_OF",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71027,7 +71026,7 @@
         "text(label) (via FOOD_POOL_OF in generalStateProse.js)"
       ],
       "readingFunction": "FOOD_POOL_OF",
-      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71047,7 +71046,7 @@
         "text(label) (via FOOD_POOL_OF in generalStateProse.js)"
       ],
       "readingFunction": "FOOD_POOL_OF",
-      "count": "7 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "7 variant(s) · 4 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71085,7 +71084,7 @@
       "subject": "port",
       "fields": [],
       "readingFunction": "situationPoolKey",
-      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71285,7 +71284,7 @@
       "subject": "lifecycleStatus: abandoned_site",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "COVERED",
@@ -71293,7 +71292,7 @@
       "subject": "history.ancientRuin present",
       "fields": [],
       "readingFunction": "ancientRuinPoolKey",
-      "count": "4 variant(s) · 2 grammar(s) · slots {ruin, settlement, timeband_age, timeband_since}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {ruin, settlement, timeband_age, timeband_since}"
     },
     {
       "tier": "COVERED",
@@ -71301,7 +71300,7 @@
       "subject": "steading row: organic",
       "fields": [],
       "readingFunction": "steadingPoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {band, resource, settlement, steading}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {band, resource, settlement, steading}"
     },
     {
       "tier": "COVERED",
@@ -71320,12 +71319,12 @@
       "count": "3 variant(s) · 1 grammar(s) · slots {band, settlement, steading}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-REL-1",
       "subject": "trade_partner",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {counterpart, settlement}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {counterpart, settlement}"
     },
     {
       "tier": "COVERED",
@@ -71352,12 +71351,12 @@
       "count": "3 variant(s) · 2 grammar(s) · slots {counterpart, settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-REL-1",
       "subject": "rival",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {counterpart, settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {counterpart, settlement}"
     },
     {
       "tier": "COVERED",
@@ -71368,12 +71367,12 @@
       "count": "3 variant(s) · 2 grammar(s) · slots {counterpart, settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-REL-1",
       "subject": "hostile",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {counterpart, settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {counterpart, settlement}"
     },
     {
       "tier": "COVERED",
@@ -71397,7 +71396,7 @@
       "subject": "cross-settlement engagements",
       "fields": [],
       "readingFunction": "crossEngagementPoolKey",
-      "count": "3 variant(s) · 3 grammar(s) · slots {counterpart, faction, settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {counterpart, faction, settlement}"
     },
     {
       "tier": "THIN",
@@ -71461,7 +71460,7 @@
       "subject": "event type: economic",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "7 variant(s) · 2 grammar(s) · slots {event, settlement, timeband_age, timeband_since}"
+      "count": "7 variant(s) · 3 grammar(s) · slots {event, settlement, timeband_age, timeband_since}"
     },
     {
       "tier": "COVERED",
@@ -71493,7 +71492,7 @@
       "subject": "event type: exile_return",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "7 variant(s) · 4 grammar(s) · slots {event, settlement, timeband_age, timeband_since}"
+      "count": "7 variant(s) · 3 grammar(s) · slots {event, settlement, timeband_age, timeband_since}"
     },
     {
       "tier": "COVERED",
@@ -71521,7 +71520,7 @@
         "marker.yearsAgo"
       ],
       "readingFunction": "recencyFramingPoolKey",
-      "count": "2 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "2 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71655,7 +71654,7 @@
       "subject": "clock bread_riot",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71749,7 +71748,7 @@
         "text(terrainType) (via TERRAIN_FAMILY_OF in generalStateProse.js)"
       ],
       "readingFunction": "TERRAIN_FAMILY_OF",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71777,7 +71776,7 @@
       "subject": "MARKET-OPEN",
       "fields": [],
       "readingFunction": "marketPoolKey",
-      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71866,7 +71865,7 @@
       "subject": "FOUNDED-OLD",
       "fields": [],
       "readingFunction": "foundedPoolKey",
-      "count": "7 variant(s) · 3 grammar(s) · slots {settlement, timeband_age}"
+      "count": "7 variant(s) · 2 grammar(s) · slots {settlement, timeband_age}"
     },
     {
       "tier": "THIN",
@@ -71917,12 +71916,12 @@
       "count": "2 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-GEN-15",
       "subject": "SCARRED-FRESH",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {calamity, settlement, timeband_since}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {calamity, settlement, timeband_since}"
     },
     {
       "tier": "THIN",
@@ -71938,7 +71937,7 @@
       "subject": "REBUILT",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71973,12 +71972,12 @@
       "count": "3 variant(s) · 2 grammar(s) · slots {calamity, settlement, timeband_age}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-GEN-16",
       "subject": "ANCHORED-OLD-MARKED",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "2 variant(s) · 1 grammar(s) · slots {calamity, settlement, timeband_age}"
+      "count": "2 variant(s) · 2 grammar(s) · slots {calamity, settlement, timeband_age}"
     },
     {
       "tier": "THIN",
@@ -72021,12 +72020,12 @@
       "count": "2 variant(s) · 1 grammar(s) · slots {calamity, settlement, timeband_age}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-GEN-16",
       "subject": "LEGACY-RECOVERED",
       "fields": [],
       "readingFunction": "legacyPoolKey",
-      "count": "5 variant(s) · 1 grammar(s) · slots {calamity, settlement, timeband_age}"
+      "count": "5 variant(s) · 2 grammar(s) · slots {calamity, settlement, timeband_age}"
     },
     {
       "tier": "COVERED",
@@ -72045,20 +72044,20 @@
       "count": "2 variant(s) · 1 grammar(s) · slots {calamity, settlement, timeband_age}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-GEN-16",
       "subject": "LEGACY-SHIFTED-MARKED",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "2 variant(s) · 2 grammar(s) · slots {calamity, settlement, timeband_age}"
+      "count": "2 variant(s) · 1 grammar(s) · slots {calamity, settlement, timeband_age}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-GEN-16",
       "subject": "LEGACY-LINKED",
       "fields": [],
       "readingFunction": "legacyPoolKey",
-      "count": "2 variant(s) · 1 grammar(s) · slots {calamity, settlement, timeband_age}"
+      "count": "2 variant(s) · 2 grammar(s) · slots {calamity, settlement, timeband_age}"
     },
     {
       "tier": "THIN",
@@ -72122,7 +72121,7 @@
       "subject": "STALLED",
       "fields": [],
       "readingFunction": "craftReasonPoolKey",
-      "count": "8 variant(s) · 4 grammar(s) · slots {institution, resource, settlement}"
+      "count": "8 variant(s) · 5 grammar(s) · slots {institution, resource, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72130,7 +72129,7 @@
       "subject": "HOME-FED",
       "fields": [],
       "readingFunction": "craftReasonPoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {institution, resource, settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {institution, resource, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72368,7 +72367,7 @@
         "label (via RISK_POOL_OF in powerStateProse.js)"
       ],
       "readingFunction": "RISK_POOL_OF",
-      "count": "6 variant(s) · 4 grammar(s) · slots {seat, settlement}"
+      "count": "6 variant(s) · 3 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72450,7 +72449,7 @@
       "subject": "autocrat",
       "fields": [],
       "readingFunction": "politicsPresencePoolKey",
-      "count": "6 variant(s) · 3 grammar(s) · slots {seat, settlement}"
+      "count": "6 variant(s) · 4 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72554,7 +72553,7 @@
       "subject": "FLAG: stateCrime, heavy",
       "fields": [],
       "readingFunction": "structureFlagPoolKey",
-      "count": "4 variant(s) · 4 grammar(s) · slots {seat, settlement}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72564,7 +72563,7 @@
         "flags.crimeIsGovt"
       ],
       "readingFunction": "structureFlagPoolKey",
-      "count": "4 variant(s) · 2 grammar(s) · slots {seat, settlement}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "THIN",
@@ -72594,7 +72593,7 @@
         "flags.secularBrutalism"
       ],
       "readingFunction": "structureFlagPoolKey",
-      "count": "3 variant(s) · 3 grammar(s) · slots {seat, settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72612,7 +72611,7 @@
       "subject": "neutral baseline (nothing pulling either way)",
       "fields": [],
       "readingFunction": "legitimacyReadingPoolKey",
-      "count": "4 variant(s) · 2 grammar(s) · slots {seat, settlement}"
+      "count": "4 variant(s) · 4 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72623,7 +72622,7 @@
         "breakdown.prosperity"
       ],
       "readingFunction": "capturePoolKey",
-      "count": "11 variant(s) · 3 grammar(s) · slots {seat, settlement}"
+      "count": "11 variant(s) · 4 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "THIN",
@@ -72642,7 +72641,7 @@
       "subject": "capture reached an AGENT of a faction",
       "fields": [],
       "readingFunction": "capturePoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {faction, settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {faction, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72658,7 +72657,7 @@
       "subject": "operation role parallel marketplace",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -72934,7 +72933,7 @@
         "token (via CRISIS_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_POOL_OF",
-      "count": "7 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "7 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -72944,7 +72943,7 @@
         "token (via CRISIS_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_POOL_OF",
-      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -72954,7 +72953,7 @@
         "token (via CRISIS_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_POOL_OF",
-      "count": "6 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -72974,7 +72973,7 @@
         "token (via CRISIS_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_POOL_OF",
-      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73004,7 +73003,7 @@
         "token (via CRISIS_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_POOL_OF",
-      "count": "6 variant(s) · 4 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 5 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73024,7 +73023,7 @@
         "token (via CRISIS_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_POOL_OF",
-      "count": "6 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "COVERED",
@@ -73053,14 +73052,14 @@
       "count": "5 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-STR-2",
       "subject": "LIFECYCLE: emerging",
       "fields": [
         "worldStressor.lifecycleStage"
       ],
       "readingFunction": "stressorLifecyclePoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {none}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {none}"
     },
     {
       "tier": "THIN",
@@ -73070,7 +73069,7 @@
         "worldStressor.lifecycleStage"
       ],
       "readingFunction": "stressorLifecyclePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "COVERED",
@@ -73080,7 +73079,7 @@
         "worldStressor.lifecycleStage"
       ],
       "readingFunction": "stressorLifecyclePoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {none}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {none}"
     },
     {
       "tier": "THIN",
@@ -73132,7 +73131,7 @@
       "subject": "COUNTERFORCE: weak or absent",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73180,7 +73179,7 @@
       "subject": "SYNERGY: market_shock × indebtedness",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73230,7 +73229,7 @@
         "worldStressor.originContext.variant"
       ],
       "readingFunction": "stressorOriginPoolKey",
-      "count": "4 variant(s) · 2 grammar(s) · slots {none}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {none}"
     },
     {
       "tier": "THIN",
@@ -73390,7 +73389,7 @@
         "condition.severity"
       ],
       "readingFunction": "conditionSeverityPoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73418,7 +73417,7 @@
         "condition.status"
       ],
       "readingFunction": "conditionDirectionPoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73478,7 +73477,7 @@
         "(the table is never indexed) (via CRISIS_EASING_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_EASING_POOL_OF",
-      "count": "2 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "2 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73718,7 +73717,7 @@
         "(the table is never indexed) (via CRISIS_EASING_POOL_OF in stressorsStateProse.js)"
       ],
       "readingFunction": "CRISIS_EASING_POOL_OF",
-      "count": "2 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "2 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -73917,12 +73916,12 @@
       "count": "3 variant(s) · 2 grammar(s) · slots {settlement, timeband_age}"
     },
     {
-      "tier": "COVERED",
+      "tier": "THIN",
       "block": "DS-CND-1",
       "subject": "DURATION: inside the expiry wind-down window",
       "fields": [],
       "readingFunction": "conditionDurationPoolKey",
-      "count": "3 variant(s) · 2 grammar(s) · slots {none}"
+      "count": "3 variant(s) · 1 grammar(s) · slots {none}"
     },
     {
       "tier": "THIN",
@@ -73946,7 +73945,7 @@
       "subject": "FAMILY: war layer, aggressor side",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 4 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -74836,7 +74835,7 @@
       "subject": "live: false",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "COVERED",

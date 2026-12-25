@@ -147,8 +147,7 @@ afterEach(() => { cleanup(); });
 
 describe('the configuration before generation: no bare text on the painting', () => {
   test('Advanced, desktop: the opening block and every header, subtitle and label stand on a house surface', () => {
-    // Set to the new truth (8305b15db3, 2026-12-24): while "New campaign" is hidden, "Place in a campaign" is drawn for a member who has one
-    S.state = { ...baseState(), campaigns: [{ id: 'c1', name: 'The Marches' }] };
+    S.state = baseState();
     const { container } = render(<GenerateWizard isMobile={false} />);
     // The surface under test is the pre-generation stage: everything above the Generate
     // button that the wizard draws (the ChangeModeBar onward). Its root is the wizard's own

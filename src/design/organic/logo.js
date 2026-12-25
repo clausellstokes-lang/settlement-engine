@@ -10,7 +10,7 @@
  *   ring     M 7 44 A 27 27 0 1 1 57 44            (stroke ~3)
  *   skyline  M 7 44 H 20 L 25 37 L 30 44 H 34 L 40 35 L 46 44 H 57  (stroke ~3, round joins)
  *   triangle M 32 15 L 41 31 H 23 Z                (stroke ~2.6)
- *   dot      cx 32 cy 25.7 r 2.6                   (the rubric oxblood, the site's one red)
+ *   dot      cx 32 cy 25.7 r 2.6                   (the rubric oxblood — never destructive red)
  *
  * HAND-INKED, NOT GEOMETRIC (the craft law): the shipped paths below are the
  * canonical geometry with AUTHORED sub-half-pixel modulation — the ring is an

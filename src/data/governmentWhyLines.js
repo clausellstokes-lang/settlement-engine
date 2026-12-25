@@ -38,10 +38,10 @@ export const SEAT_WHY_NOBODY_STRONGER = Object.freeze({
  */
 export const CRISIS_CURB_LINES = Object.freeze({
   under_siege: 'Until the siege ends, nothing about the defence is decided without {rival}.',
-  wartime: 'While the war lasts, {rival} must agree to anything decided about soldiers or supplies.',
-  monster_pressure: 'While the attacks go on, {rival} must agree to anything decided about the watch or the roads.',
+  wartime: 'Until the war ends, nothing about soldiers or supplies is decided without {rival}.',
+  monster_pressure: 'Until the attacks stop, nothing about the watch or the roads is decided without {rival}.',
   plague_onset: 'Until the sickness passes, nothing about the sick or the dead is decided without {rival}.',
-  famine: 'Until the famine ends, {rival} must agree to whatever is done about food.',
+  famine: 'Until the famine ends, nothing about food is decided without {rival}.',
   indebted: 'Until the debt is paid, nothing is spent without {rival}.',
   slave_revolt: 'Until the revolt ends, no order reaches the ground {rival} {hold}.',
   insurgency: 'Until the unrest ends, no new tax or rule stands unless {rival} {accept} it.',
@@ -108,7 +108,7 @@ export const REASON_LINES = Object.freeze({
   many_small: 'no power here is much stronger than the rest',
   walls: '{wall} {need} one commander',
   walls_garrison: '{wall} and the garrison need one commander',
-  garrison: 'the garrison takes its orders from one person',
+  garrison: 'the garrison takes its orders from one voice',
   monsters: 'the monsters are too near for long debate',
   monsters_raids: 'the raids leave no time for debate',
   port: 'the port brings in more business than one ruler can judge',
@@ -120,12 +120,12 @@ export const REASON_LINES = Object.freeze({
   tyranny: 'a tyrant ruled here {n} years ago',
   tyranny_year: 'a tyrant ruled here a year ago',
   tyranny_old: 'a tyrant once ruled here',
-  siege_held: 'one person led them through the siege {n} years ago',
-  siege_held_year: 'one person led them through the siege a year ago',
-  siege_held_old: 'one person led them through a siege long ago',
+  siege_held: 'one voice brought them through the siege {n} years ago',
+  siege_held_year: 'one voice brought them through the siege a year ago',
+  siege_held_old: 'one voice brought them through a siege long ago',
   academy: 'the academy has many masters',
   lone_tower: 'the only tower here answers to them',
-  magic_disaster: '{event} taught them not to leave everything to one person',
+  magic_disaster: '{event} taught them not to trust one voice alone',
 });
 
 /** A past older than this many years is told without its number. */

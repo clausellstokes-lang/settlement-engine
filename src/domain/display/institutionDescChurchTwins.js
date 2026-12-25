@@ -25,12 +25,12 @@ import { institutionalCatalog } from '../../data/institutionalCatalog.js'; impor
 /** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, twinOf?: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string> }>>>>} */
 export const DESC_CHURCH_TWIN_SETS = Object.freeze({
   "catalog:village/Crafts/Woodcarver": Object.freeze([
-    Object.freeze({ text: "Carves useful and decorative things from wood: tool handles, religious figures, furniture inlays. Makes sacred images and reliquaries for the temples.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Carves useful and decorative things from wood: tool handles, religious figures, furniture inlays. Makes sacred images and reliquaries.", twinOf: "Carves useful and decorative things from wood: tool handles, religious figures, furniture inlays. Makes sacred images and reliquaries for the temples." }),
+    Object.freeze({ text: "Carves functional and decorative items from wood: tool handles, religious figures, furniture inlays. Produces sacred images and reliquaries for the temples.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Carves functional and decorative items from wood: tool handles, religious figures, furniture inlays. Produces sacred images and reliquaries.", twinOf: "Carves functional and decorative items from wood: tool handles, religious figures, furniture inlays. Produces sacred images and reliquaries for the temples." }),
   ]),
   "variant:village|Crafts|Woodcarver#0": Object.freeze([
-    Object.freeze({ text: "Carves tool handles, holy figures, and inlay for furniture, and makes the sacred images and reliquaries the temples require.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Carves tool handles, holy figures, and inlay for furniture, and makes sacred images and reliquaries.", twinOf: "Carves tool handles, holy figures, and inlay for furniture, and makes the sacred images and reliquaries the temples require." }),
+    Object.freeze({ text: "Works wood into the useful and the ornamental alike (tool handles, holy figures, inlay for furniture) and makes the sacred images and reliquaries the temples require.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Works wood into the useful and the ornamental alike (tool handles, holy figures, inlay for furniture) and makes sacred images and reliquaries.", twinOf: "Works wood into the useful and the ornamental alike (tool handles, holy figures, inlay for furniture) and makes the sacred images and reliquaries the temples require." }),
   ]),
   "catalog:village/Religious/Wayside shrine": Object.freeze([
     Object.freeze({ text: "A roadside prayer marker at the edge of the town's lands. No clergy of its own." }),
@@ -47,12 +47,12 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "The faith reaches every street of the city.", twinOf: "Scores of temples, from fifty to a hundred and more. The faith reaches every street of the city." }),
   ]),
   "variant:metropolis|Religious|Parish churches (50-100+)#0": Object.freeze([
-    Object.freeze({ text: "Temples by the score, anywhere from fifty to past a hundred, and no street is far from one.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "No street of the city is far from the faith.", twinOf: "Temples by the score, anywhere from fifty to past a hundred, and no street is far from one." }),
+    Object.freeze({ text: "Temples by the score, anywhere from fifty to past a hundred. No street of the city is far from the faith.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "No street of the city is far from the faith.", twinOf: "Temples by the score, anywhere from fifty to past a hundred. No street of the city is far from the faith." }),
   ]),
   "variant:metropolis|Religious|Parish churches (50-100+)#1": Object.freeze([
-    Object.freeze({ text: "Every quarter keeps its own temple.", needs: Object.freeze(["church", "tier: ≥ town"]) }),
-    Object.freeze({ text: "Faith runs through every part of the city.", twinOf: "Every quarter keeps its own temple." }),
+    Object.freeze({ text: "Every quarter keeps its own temple, so that faith runs through every part of the city.", needs: Object.freeze(["church", "tier: ≥ town"]) }),
+    Object.freeze({ text: "Faith runs through every part of the city.", twinOf: "Every quarter keeps its own temple, so that faith runs through every part of the city." }),
   ]),
   "catalog:town/Religious/Parish burial grounds": Object.freeze([
     Object.freeze({ text: "Each congregation keeps its own burial ground, and one that has filled its ground buries beyond the town's edge instead. The keeper of the grounds holds the register of who lies where, which is the town's longest unbroken record and the one it reaches for in an inheritance dispute. Guilds buy plots together so their members lie among their trade.", needs: Object.freeze(["guild", "court"]) }),
@@ -76,23 +76,23 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
   ]),
   "catalog:city/Religious/Cathedral (10,000+ only)": Object.freeze([
     Object.freeze({ text: "Seat of the region's high priest. Defines major city status.", needs: Object.freeze(["church", "priest"]) }),
-    Object.freeze({ text: "Only a great city has one.", twinOf: "Seat of the region's high priest. Defines major city status." }),
+    Object.freeze({ text: "Defines major city status.", twinOf: "Seat of the region's high priest. Defines major city status." }),
   ]),
   "variant:city|Religious|Cathedral (10,000+ only)#0": Object.freeze([
-    Object.freeze({ text: "The high priest's seat, which few cities have.", needs: Object.freeze(["church", "priest"]) }),
-    Object.freeze({ text: "Few cities have one.", twinOf: "The high priest's seat, which few cities have." }),
+    Object.freeze({ text: "The high priest's seat, and its presence marks a city as a major one.", needs: Object.freeze(["church", "priest"]) }),
+    Object.freeze({ text: "Its presence marks a city as a major one.", twinOf: "The high priest's seat, and its presence marks a city as a major one." }),
   ]),
   "variant:city|Religious|Cathedral (10,000+ only)#1": Object.freeze([
-    Object.freeze({ text: "Seat of a high priest, in a city of the first rank.", needs: Object.freeze(["church", "priest"]) }),
-    Object.freeze({ text: "It takes a city of the first rank to have one.", twinOf: "Seat of a high priest, in a city of the first rank." }),
+    Object.freeze({ text: "Seat of a high priest, and the mark of a first-rank city.", needs: Object.freeze(["church", "priest"]) }),
+    Object.freeze({ text: "The mark of a first-rank city.", twinOf: "Seat of a high priest, and the mark of a first-rank city." }),
   ]),
   "catalog:metropolis/Religious/Great cathedral": Object.freeze([
     Object.freeze({ text: "Great temple of the region. Seat of the highest regional religious authority. Pilgrimage destination.", needs: Object.freeze(["church", "population: ≥ middling"]), excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Seat of the region's highest religious authority.", twinOf: "Great temple of the region. Seat of the highest regional religious authority. Pilgrimage destination." }),
+    Object.freeze({ text: "Seat of the highest regional religious authority.", twinOf: "Great temple of the region. Seat of the highest regional religious authority. Pilgrimage destination." }),
   ]),
   "late:catalog:metropolis/Religious/Great cathedral#1": Object.freeze([
-    Object.freeze({ text: "The chief temple of the region, and the seat of its highest religious authority. Its pilgrims cannot reach it while the siege holds.", needs: Object.freeze(["church", "population: ≥ middling"]), crisis: Object.freeze(["under_siege"]) }),
-    Object.freeze({ text: "Seat of the region's highest religious authority.", twinOf: "The chief temple of the region, and the seat of its highest religious authority. Its pilgrims cannot reach it while the siege holds." }),
+    Object.freeze({ text: "Great temple of the region. Seat of the highest regional religious authority. Its pilgrims cannot reach it while the siege holds.", needs: Object.freeze(["church", "population: ≥ middling"]), crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "Seat of the highest regional religious authority.", twinOf: "Great temple of the region. Seat of the highest regional religious authority. Its pilgrims cannot reach it while the siege holds." }),
   ]),
   "variant:metropolis|Religious|Great cathedral#0": Object.freeze([
     Object.freeze({ text: "The great temple of the region, seat of its highest priest and a draw for pilgrims.", needs: Object.freeze(["church", "priest"]), excludes: Object.freeze(["crisis: under_siege"]) }),
@@ -115,24 +115,24 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Charitable house for the destitute poor, aged, and disabled who cannot work. Funded by endowment and wealthy donors. Residents receive food and shelter; in return they pray for their benefactors.", twinOf: "Charitable house for the destitute poor, aged, and disabled who cannot work. Funded by temple endowment and wealthy donors. Residents receive food and shelter; in return they pray for their benefactors." }),
   ]),
   "variant:town|Religious|Almshouse#0": Object.freeze([
-    Object.freeze({ text: "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Temple endowment and wealthy donors pay for it. Residents get board and lodging, and say prayers for the benefactors.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Endowment and wealthy donors pay for it. Residents get board and lodging, and say prayers for the benefactors.", twinOf: "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Temple endowment and wealthy donors pay for it. Residents get board and lodging, and say prayers for the benefactors." }),
+    Object.freeze({ text: "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Temple endowment and wealthy donors pay for it. Board and lodging are given; prayers for the benefactors are returned.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Endowment and wealthy donors pay for it. Board and lodging are given; prayers for the benefactors are returned.", twinOf: "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Temple endowment and wealthy donors pay for it. Board and lodging are given; prayers for the benefactors are returned." }),
   ]),
   "variant:town|Religious|Almshouse#1": Object.freeze([
     Object.freeze({ text: "Kept for the poor, the old, and the crippled who have no work in them, funded by temple endowment and rich patrons. It feeds and houses its residents, who repay the kindness in prayer for those who gave it.", needs: Object.freeze(["church"]) }),
     Object.freeze({ text: "Kept for the poor, the old, and the crippled who have no work in them, funded by endowment and rich patrons. It feeds and houses its residents, who repay the kindness in prayer for those who gave it.", twinOf: "Kept for the poor, the old, and the crippled who have no work in them, funded by temple endowment and rich patrons. It feeds and houses its residents, who repay the kindness in prayer for those who gave it." }),
   ]),
   "catalog:town/Religious/Foundling home": Object.freeze([
-    Object.freeze({ text: "Receives abandoned infants and young children, and cares for them until they can be apprenticed or placed with families. Some grow up in the house. Usually temple-run. Infants can be left unseen at night, in the wheel in the wall.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Receives abandoned infants and young children, and cares for them until they can be apprenticed or placed with families. Some grow up in the house. Infants can be left unseen at night, in the wheel in the wall.", twinOf: "Receives abandoned infants and young children, and cares for them until they can be apprenticed or placed with families. Some grow up in the house. Usually temple-run. Infants can be left unseen at night, in the wheel in the wall." }),
+    Object.freeze({ text: "Receives abandoned infants and young children, providing basic care until they can be apprenticed, placed with families, or raised within the institution. Usually temple-run. The wheel in the wall allows anonymous deposit at night.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Receives abandoned infants and young children, providing basic care until they can be apprenticed, placed with families, or raised within the institution. The wheel in the wall allows anonymous deposit at night.", twinOf: "Receives abandoned infants and young children, providing basic care until they can be apprenticed, placed with families, or raised within the institution. Usually temple-run. The wheel in the wall allows anonymous deposit at night." }),
   ]),
   "variant:town|Religious|Foundling home#0": Object.freeze([
     Object.freeze({ text: "Takes in abandoned infants and small children and keeps them in basic care until they are apprenticed, placed with families, or raised on within its walls. A temple usually runs it. A turning wheel set in the wall lets a child be left anonymously after dark.", needs: Object.freeze(["church"]) }),
     Object.freeze({ text: "Takes in abandoned infants and small children and keeps them in basic care until they are apprenticed, placed with families, or raised on within its walls. A turning wheel set in the wall lets a child be left anonymously after dark.", twinOf: "Takes in abandoned infants and small children and keeps them in basic care until they are apprenticed, placed with families, or raised on within its walls. A temple usually runs it. A turning wheel set in the wall lets a child be left anonymously after dark." }),
   ]),
   "variant:town|Religious|Foundling home#1": Object.freeze([
-    Object.freeze({ text: "Abandoned babies and young children are received here and given plain care until they are apprenticed or a family takes them, or else they grow up in the house itself. Generally a temple foundation. The wheel in the wall admits a child by night, no name asked.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Abandoned babies and young children are received here and given plain care until they are apprenticed or a family takes them, or else they grow up in the house itself. The wheel in the wall admits a child by night, no name asked.", twinOf: "Abandoned babies and young children are received here and given plain care until they are apprenticed or a family takes them, or else they grow up in the house itself. Generally a temple foundation. The wheel in the wall admits a child by night, no name asked." }),
+    Object.freeze({ text: "Abandoned babies and young children are received here and given plain care until apprenticeship, a family placement, or a childhood spent in the house itself. Generally a temple foundation. The wheel in the wall admits a child by night, no name asked.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Abandoned babies and young children are received here and given plain care until apprenticeship, a family placement, or a childhood spent in the house itself. The wheel in the wall admits a child by night, no name asked.", twinOf: "Abandoned babies and young children are received here and given plain care until apprenticeship, a family placement, or a childhood spent in the house itself. Generally a temple foundation. The wheel in the wall admits a child by night, no name asked." }),
   ]),
   "catalog:city/Infrastructure/Multiple courthouses": Object.freeze([
     Object.freeze({ text: "Commercial, criminal, and religious courts.", needs: Object.freeze(["church"]) }),
@@ -147,8 +147,8 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Commercial and criminal benches, each in its own house.", twinOf: "Commercial, criminal, and religious benches, each in its own house." }),
   ]),
   "catalog:metropolis/Infrastructure/Multiple court buildings": Object.freeze([
-    Object.freeze({ text: "Separate courts for trade, for crime, for appeals, and for matters of faith.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Separate courts for trade, for crime, and for appeals.", twinOf: "Separate courts for trade, for crime, for appeals, and for matters of faith." }),
+    Object.freeze({ text: "Specialized courts (commercial, criminal, appellate, religious) operating simultaneously.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Specialized courts (commercial, criminal, appellate) operating simultaneously.", twinOf: "Specialized courts (commercial, criminal, appellate, religious) operating simultaneously." }),
   ]),
   "variant:metropolis|Infrastructure|Multiple court buildings#0": Object.freeze([
     Object.freeze({ text: "Several courts sitting at once, each to its province: commercial, criminal, appellate, religious.", needs: Object.freeze(["church"]) }),
@@ -167,12 +167,12 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Consecrated earth set apart for the dead.", twinOf: "Consecrated earth ringing the temple." }),
   ]),
   "catalog:village/Religious/Parish church": Object.freeze([
-    Object.freeze({ text: "Built of stone, at the centre of village life. Temple dues are mandatory.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Built of stone, at the centre of village life.", twinOf: "Built of stone, at the centre of village life. Temple dues are mandatory." }),
+    Object.freeze({ text: "Centre of village life. Stone construction. Mandatory temple dues.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Centre of village life. Stone construction.", twinOf: "Centre of village life. Stone construction. Mandatory temple dues." }),
   ]),
   "variant:village|Religious|Parish church#0": Object.freeze([
-    Object.freeze({ text: "Built in stone. Most of village life goes on in it or around it, and temple dues are compulsory.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Built in stone. Most of village life goes on in it or around it.", twinOf: "Built in stone. Most of village life goes on in it or around it, and temple dues are compulsory." }),
+    Object.freeze({ text: "The hub of village life. Built in stone. Temple dues are compulsory.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "The hub of village life. Built in stone.", twinOf: "The hub of village life. Built in stone. Temple dues are compulsory." }),
   ]),
 });
 

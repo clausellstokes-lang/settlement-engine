@@ -98,7 +98,7 @@ describe('crisisHooksOf: one hook bound to the cast, one bound to the lever', ()
     const [hook] = crisisHooksOf(hamlet, entry);
     // re-keyed by identity (R2-CODE-B-4, ROUND THREE item 4, the chair's ruling): the hook names the house through houseInProse,
     // so the catalogue's sentence-case "Watch house" reads lower-led mid-sentence; the same hook, the same holder and reason.
-    expect(hook.text).toBe("In the siege, the watch house leads the defence: the hamlet's defence, with no one named to lead it.");
+    expect(hook.text).toBe("In the siege, the watch house leads the defence: the hamlet's defence, with no one on the roster leading it.");
     expect(hookTruthViolations(hook.text, settlementHookFacts(hamlet))).toEqual([]);
   });
 
@@ -125,7 +125,7 @@ describe('slotCrisisHook: the catalog sentence gains a {holder} slot only where 
   it('the plague\'s healer is named when the cast holds the lever in a person', () => {
     const c = cast([npcRow('lever', 'h1', 'Hesk Marrow', CAST_REASONS.leverRuns)]);
     expect(slotCrisisHook('plague_onset', STRESS_TYPE_MAP.plague_onset.crisisHook, c, [{ id: 'h1', name: 'Hesk Marrow', role: 'Healer' }])).toBe(
-      'Hesk Marrow, the healer who identified the outbreak first, has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.',
+      'Hesk Marrow, the healer who identified the outbreak first, has gone quiet. Their last message suggested the disease is not natural. Accessing them means navigating a quarantine that is not being enforced consistently.',
     );
   });
 
@@ -156,11 +156,11 @@ describe('slotCrisisHook: the catalog sentence gains a {holder} slot only where 
     const base = STRESS_TYPE_MAP.under_siege.crisisHook;
     const two = cast([npcRow('defender', 'd', 'Karl Hoffmann', 'r'), npcRow('treater', 't', 'Andreas Hoffmann', 'r')]);
     expect(slotCrisisHook('under_siege', base, two)).toBe(
-      'The settlement is surrounded. Andreas Hoffmann is considering terms. Karl Hoffmann would rather risk a sortie.',
+      'The settlement is surrounded. Andreas Hoffmann is considering terms. Karl Hoffmann is considering a desperate sortie.',
     );
     const one = cast([npcRow('defender', 'd', 'Karl Hoffmann', 'r'), npcRow('treater', 'd', 'Karl Hoffmann', 'r')]);
     expect(slotCrisisHook('under_siege', base, one)).toBe(
-      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else would rather risk a sortie.',
+      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else is considering a desperate sortie.',
     );
   });
 
@@ -208,7 +208,7 @@ describe('crisisHooksOf: the lever hook in plain grammar', () => {
   const lever = (institution, holderName = null) => ({ institution, holderId: holderName ? 'n2' : null, holderName });
   it('a plural crisis noun takes a plural verb, and the catalogue\'s capital does not print mid-sentence', () => {
     const hooks = crisisHooksOf(town(), { type: 'monster_pressure', cast: cast([], [lever('Professional city watch', 'Oswin Hale')]) });
-    expect(hooks.map((h) => h.text)).toEqual(['The raids turn on the professional city watch, run by Oswin Hale. Whoever wins it over decides how the raids go.']);
+    expect(hooks.map((h) => h.text)).toEqual(['The raids turn on the professional city watch, run by Oswin Hale: whoever wins it over decides how the raids go.']);
   });
   it('the roster\'s count and district tags never print in the sentence', () => {
     const loser = { factionId: 'Town Council', stake: 'loses', reason: STAKE_REASONS.loses };
@@ -217,7 +217,7 @@ describe('crisisHooksOf: the lever hook in plain grammar', () => {
     expect(war.map((h) => h.text).join(' ')).not.toMatch(/\(|\)/);
     expect(war[0].text).toMatch(/^The war turns on the blacksmiths, run by Oswin Hale: /);
     const inns = crisisHooksOf(town(), { type: 'mass_migration', cast: cast([], [lever('Inns and taverns (district)')]) });
-    expect(inns[0].text).toBe('The migration turns on the inns and taverns. Whoever wins it over decides how the migration goes.');
+    expect(inns[0].text).toBe('The migration turns on the inns and taverns: whoever wins it over decides how the migration goes.');
   });
 });
 
@@ -278,7 +278,7 @@ describe('the plague slot on born towns: the dean is not named the healer, the h
     expect(s.npcs.find((n) => n.id === lever?.id)?.role, 'premise: the dean holds the lever').toMatch(/dean/i);
     const hook = plagueHookOf(s);
     // re-keyed at the landing: town-37 keeps no healer, so it stores the data lane's twin (745c05a1f), its own words kept
-    expect(hook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.');
+    expect(hook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural. Reaching them means crossing a quarantine that is not being enforced consistently.');
   });
 
   it('r2s-plague_onset-thorp-0 and r2r-city-19: a lever who is a healer is still named', () => {
@@ -363,7 +363,7 @@ describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no 
     const t = bornCity('dp-city-34');
     const entry = [t.stress].flat().find((e) => e?.type === 'succession_void');
     expect(entry).toBeTruthy();
-    expect(JSON.stringify(t.history?.currentTensions || [])).toMatch(/each would-be successor is gathering support/);
+    expect(JSON.stringify(t.history?.currentTensions || [])).toMatch(/would-be successors are each gathering support/);
     expectAbsentWithAnchor(crisisHookFor(t, entry), 'gathering support', 'would-be successors', 'the hook repeats no clause the tension prints');
   });
 });

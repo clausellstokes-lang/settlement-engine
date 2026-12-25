@@ -14,5 +14,5 @@
 /** The voiced handbook header: the title and the line under it, the same words as the plain header's. */
 export const VOICED_HEADER = Object.freeze({
   title: 'Guide',
-  subtitleLead: 'How to forge a settlement, change it, share it and take it to the table.',
+  subtitleLead: 'What to press, from your first settlement to the night you run it.',
 });

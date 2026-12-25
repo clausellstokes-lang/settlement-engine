@@ -48,10 +48,6 @@ it('an amount with its unit, and a list with a name that holds a comma', () => {
   </>)[0].lines).toEqual([{ label: 'Port duties', words: '36% \u00b7 Tolls on ships.' },
     { label: 'Imports', words: 'Incense, ritual oil, and vestment materials; Salt', items: ['Incense, ritual oil, and vestment materials', 'Salt'] }]);
 });
-it('a list that is a row of the field list (its label with the colon, 2026-12-25) is read as a list under its bare label', () => {
-  expect(read(<Roll beside label="What the land offers" items={['Timber', 'Water']} />)[0].lines)
-    .toEqual([{ label: 'What the land offers', words: 'Timber, Water', items: ['Timber', 'Water'] }]);
-});
 it('a mark on a name of a list says what the list\'s own key says of it, and the key itself is no line', () => {
   const page = document.createElement('div');
   page.innerHTML = `<div class="lk-roll"><p class="lk-roll__label">Imports</p><ul><li class="lk-roll__item">Glass sand<span class="lk-mark">*</span></li><li class="lk-roll__item"><span class="lk-ledger-necessity">Iron</span></li><li class="lk-roll__item">Salt</li></ul></div>

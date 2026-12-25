@@ -206,7 +206,7 @@ describe('Bound Book policy maps', () => {
     }
   });
 
-  it('closes the seam grammar and joins no artwork by an edge (the sheets\' torn edge is design/paperEdge.js\'s, no seam)', () => {
+  it('closes the seam grammar and keeps edge parked and unused', () => {
     expect(SEAM_IDS).toEqual(['letterbox', 'feather', 'plate', 'edge']);
     expect(Object.keys(SEAM_KINDS)).toEqual(SEAM_IDS);
     expect(SEAM_KINDS.edge.status).toBe('parked');

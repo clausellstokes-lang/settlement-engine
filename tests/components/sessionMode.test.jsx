@@ -183,7 +183,6 @@ describe('SessionMode — the constitutional faith seam', () => {
     expect(screen.getByRole('button', { name: 'Faith' })).toBeTruthy();
     expect(section.textContent).toMatch(/house of worship/i); // CULTURE-TRUE 127 (127-4, re-pointed by meaning; 127-16): the Faith tab names the town's house in the ruled words ("A house of worship"), no longer "church"
     expect(section.textContent).not.toContain('quiet observances'); // anchored: the line above reads the house in this same section
-    expect(section.textContent).not.toContain('They share no creed'); // anchored: the same; the line's words since 2026-12-25
   });
 
   it('FREE viewer: deity-event narration is dropped from the recent-events tail', () => {

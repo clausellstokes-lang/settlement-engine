@@ -53,6 +53,9 @@ export const READERS = Object.freeze({
   'src/store/settlementContentRuntime.js': [DRAW, 'a generation and a re-roll'],
   'src/store/settlementDeityHelpers.js': [DRAW, 'a deity given to a town'],
   'src/lib/customContentDraw.js': [DRAW, "the library's traditions a town's pages show"],
+  // DISPLAY — what is stored, or what a town carries
+  'src/components/account/AccountDataPrivacySection.jsx': [DISPLAY, "the account's data export"],
+  'src/lib/accountData.js': [DISPLAY, "the account's data count and export"],
   // CLOSED — the closed page's own files and its domain code
   'src/components/EntityPicker.jsx': [CLOSED, 'mounted by compendium/Dependencies.jsx'],
   'src/components/compendium/ContentPackBar.jsx': [CLOSED, 'the page'],
@@ -65,6 +68,7 @@ export const READERS = Object.freeze({
   'src/lib/customContentSource.js': [CLOSED, "the library source's definition"],
   'src/lib/customRegistry.js': [CLOSED, "the registry's own helper"],
   'src/store/activeCustomContentContext.js': [CLOSED, "the library selector's definition"],
+  'src/store/customContentArchiveActions.js': [CLOSED, 'the library slice'],
   'src/store/customContentEnvironmentSession.js': [CLOSED, 'the library slice'],
   'src/store/customContentReviewedSupplyChainActions.js': [CLOSED, 'the library slice'],
   'src/store/customContentSlice.js': [CLOSED, 'the library slice'],
@@ -125,9 +129,8 @@ describe('the readers of the stored custom content library', () => {
   });
 
   it('the classes, counted', () => {
-    // DISPLAY 2 to 0 and CLOSED 16 to 15 on 2026-12-25: the account's file read them, and it is gone.
     const count = (c) => Object.values(READERS).filter(([k]) => k === c).length;
     expect({ DRAW: count(DRAW), DISPLAY: count(DISPLAY), CLOSED: count(CLOSED), MEASURED: count(MEASURED) })
-      .toEqual({ DRAW: 7, DISPLAY: 0, CLOSED: 15, MEASURED: 9 });
+      .toEqual({ DRAW: 7, DISPLAY: 2, CLOSED: 16, MEASURED: 9 });
   });
 });

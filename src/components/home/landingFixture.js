@@ -15,7 +15,7 @@
  * over a 5-settlement region (fixture town + 4 neighbors), engine
  * generatorVersion 0.11.0 / simulationVersion 1.
  * The town is a village — within the anon tier ceiling by design: the
- * "Visit Cnocby" button replays { seed, config } through the SAME
+ * "Forge this exact town" button replays { seed, config } through the SAME
  * store forge action as every other generation, so the artifact is a promise
  * an anonymous visitor can verify in one click. REGEN POLICY: regenerate this
  * fixture whenever engine generation output changes (goldens regen = signal),

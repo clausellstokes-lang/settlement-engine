@@ -9,7 +9,6 @@
  * found and holds the town's name; the way back is pressed and the list holds the town.
  */
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-head-strip', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -25,7 +24,7 @@ async function savedPage(page, viewport) {
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const name = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).name);
   expect(name, 'positive control: the town was saved').toBeTruthy();
   await page.goto('/settlements');

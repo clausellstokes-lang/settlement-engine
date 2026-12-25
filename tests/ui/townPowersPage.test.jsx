@@ -258,8 +258,7 @@ describe('who rules, and by what government (R82)', () => {
   test('the second choice is the chosen power\'s; the old and the new are told; Save is two steps', async () => {
     const { container, page } = open();
     const [who, rule] = [page.querySelector('[data-town-ruler]'), page.querySelector('[data-town-government]')];
-    // RE-AIMED (WHAT CHANGES, the chair's second order of 2026-12-25): before a choice the column says so, as its neighbours do
-    expect(page.querySelector('[data-town-changes]').textContent).toBe('What changesNothing changes yet.');
+    expect(page.querySelector('[data-town-changes]')).toBeNull();
     fireEvent.click(within(who).getByRole('button', { name: 'Religion' }));
     expect(black(who)).toEqual(['Religion']);
     // who ruled keeps the blot, in grey, until it is pressed in again (the owner's words of about 05:05 UTC on 2026-12-24)
@@ -318,10 +317,7 @@ describe('who rules, and by what government (R82)', () => {
       fireEvent.click(within(page.querySelector('[data-town-ruler]')).getByRole('button', { name: x.id }));
       await told(page, `, now ${x.id}`);
       const parts = Object.fromEntries([...page.querySelectorAll('[data-town-changes] .tp-changes__part')].map((d) => [d.children[0].textContent, d.children[1].textContent]));
-      // RE-AIMED (the same order): under them stands what follows among the people and the powers, where they moved
-      expect(Object.keys(parts).slice(0, 4)).toEqual(['Who rules', 'Government', 'Ruler', 'Legitimacy']);
-      expect(Object.keys(parts)).toEqual(expect.arrayContaining(['Places in powers', 'Powers']));
-      expect(page.querySelector('[data-town-follows="powers"]').textContent).not.toContain('Legitimacy'); // anchored: the part is found, and the legitimacy stands in its own above it
+      expect(Object.keys(parts)).toEqual(['Who rules', 'Government', 'Ruler', 'Legitimacy']);
       const [before, after] = parts.Ruler.split(', now ');
       expect([before.startsWith(`${first(town, town.powerStructure.governingName)}, `), after.startsWith(`${first(x.s, x.id)}, `)]).toEqual([true, true]);
       expect(parts.Legitimacy).toBe(cost);

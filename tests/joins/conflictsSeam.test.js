@@ -17,7 +17,6 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { extractFullContext } from '../../src/generators/aiLayer.js';
 import { extractSettlementContext } from '../../src/components/new/dailyLifeLogic.js';
 import { generateConflicts } from '../../src/generators/powerGenerator.js';
-import { gravityOf } from '../../src/generators/power/conflicts.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 
@@ -130,31 +129,29 @@ describe('GS-2: one faction set, the power factions', () => {
     expect(miscounted, 'every affiliated NPC sits in exactly one group').toEqual([]);
   });
 
-  // SET TO THE NEW TRUTH (the owner's word of 2026-12-25: a conflict stems from people at odds in its two powers, the higher ranked
-  // first, a tense tie among them): it held a tie of type rival or enemy under each conflict, a person's home read by rank.
-  test('each conflict stands between two powers with people at odds across them, one a side', () => {
+  test('each conflict is grounded in a rival or enemy tie that crosses its two power factions', () => {
     let seen = 0;
     const ungrounded = [];
-    // read here without the code under test: the side is the power a person leads, else the power their institution gives most to
-    const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'old_debt', 'money_on_account', 'family_complication'];
-    const atOdds = (r) => r.covert !== true && (['rival', 'enemy'].includes(r.type) || TENSE.includes(r.archetypeKey));
-    const sideOf = (n, a, b) => {
-      const ms = (n?.memberships || []).filter((m) => m && typeof m.power === 'string');
-      const leads = (p) => ms.some((m) => m.power === p && m.rank === 1);
-      if (leads(a) !== leads(b)) return leads(a) ? a : b;
-      const home = ms.reduce((best, m) => (best === null || (Number(m.share) || 0) > (Number(best.share) || 0) ? m : best), null)?.power;
-      return home === a || home === b ? home : null;
-    };
     for (const seed of GS2_SEEDS) {
       const s = gen(GS2_CFGS[0], seed);
-      const people = new Map((s.npcs || []).map((n) => [n.id, n]));
+      // RE-KEYED (MERGE-234: the union of lanes 3 and 4): a person's home is read as the conflicts read
+      // it (power/conflicts.js :: homePowerOf, PEOPLE-3 HOOKS: the power it ranks best in, memberships
+      // order on a tie, else the legacy affiliation). The shim's `factionAffiliation` breaks a tie by
+      // the governing seat and the roster instead, and lane 4's directed ties put a grounding tie on
+      // such a card in gs2-c and gs2-d (the two definitions are reported to the chair, not chosen here).
+      const homePowerOf = (n) => {
+        const ms = (n.memberships || []).filter((m) => m && typeof m.power === 'string');
+        if (!ms.length) return n.factionAffiliation;
+        const r = (m) => (Number.isInteger(m.rank) ? m.rank : Number.MAX_SAFE_INTEGER);
+        return [...ms].sort((x, y) => r(x) - r(y))[0].power;
+      };
+      const home = new Map((s.npcs || []).map((n) => [n.id, homePowerOf(n)]));
       for (const c of s.conflicts || []) {
         seen += 1;
         const [a, b] = c.parties;
-        const tie = (s.relationships || []).some((r) => {
-          const [x, y] = [sideOf(people.get(r.from), a, b), sideOf(people.get(r.to), a, b)];
-          return atOdds(r) && x && y && x !== y;
-        });
+        const tie = (s.relationships || []).some((r) => ['rival', 'enemy'].includes(r.type)
+          && ((home.get(r.from) === a && home.get(r.to) === b)
+            || (home.get(r.from) === b && home.get(r.to) === a)));
         if (a === b || !tie) ungrounded.push(`${seed} ${a} / ${b}`);
       }
     }
@@ -163,20 +160,17 @@ describe('GS-2: one faction set, the power factions', () => {
   });
 });
 
-describe('GS-2: generateConflicts pairs power factions across people at odds', () => {
+describe('GS-2: generateConflicts pairs power factions across a rival or enemy tie', () => {
   // RE-KEYED (PEOPLE-3 HOOKS, 2026-11-07): the conflicts pair over the POWERS
-  // (`powerStructure.factions` rows), each person's side read from its memberships, never over
-  // the NPC grouping. Three powers; Ida and Jon share one (Jon is second in it, and his house gives
-  // it more than it gives the council, so it is his home).
-  // SET TO THE NEW TRUTH (the standing law of 2026-12-24 reads a home by the share, and the owner's word of 2026-12-25 a side by the
-  // power a person leads, else their home): the cast holds its shares, and Jon is second where two had stood first in one power.
+  // (`powerStructure.factions` rows), each person's home read from its memberships, never over
+  // the NPC grouping. Three powers; Ida and Jon share one (Jon also ranks second in the council,
+  // so his home is the power he ranks best in).
   const powers = () => [{ faction: 'Town Council' }, { faction: 'Merchant Guilds' }, { faction: 'Military/Guard' }];
   const cast = [
-    { id: 'a', name: 'Ada', memberships: [{ power: 'Town Council', rank: 1, share: 1 }] },
-    { id: 'i', name: 'Ida', memberships: [{ power: 'Merchant Guilds', rank: 1, share: 1 }] },
-    { id: 'j', name: 'Jon', memberships: [{ power: 'Town Council', rank: null, share: 0.3 }, { power: 'Merchant Guilds', rank: 2, share: 0.7 }] },
-    { id: 'm', name: 'Mara', memberships: [{ power: 'Military/Guard', rank: 1, share: 1 }] },
-    { id: 'n', name: 'Ned', memberships: [{ power: 'Military/Guard', rank: null, share: 1 }] },
+    { id: 'a', name: 'Ada', memberships: [{ power: 'Town Council', rank: 1 }] },
+    { id: 'i', name: 'Ida', memberships: [{ power: 'Merchant Guilds', rank: 1 }] },
+    { id: 'j', name: 'Jon', memberships: [{ power: 'Town Council', rank: 2 }, { power: 'Merchant Guilds', rank: 1 }] },
+    { id: 'm', name: 'Mara', memberships: [{ power: 'Military/Guard', rank: 1 }] },
   ];
   const groups = powers;
   const seeded = (seed, body) => {
@@ -192,46 +186,19 @@ describe('GS-2: generateConflicts pairs power factions across people at odds', (
     expect(seeded('gs2-none', () => generateConflicts(groups(), rels, {}, [], cast))).toEqual([]);
   });
 
-  // SET TO THE NEW TRUTH (the owner's word of 2026-12-25): it held the pair with the most ties first and the gravity from the count
-  // of ties; the pair whose people at odds stand highest comes first now, and the gravity is read from their places.
-  test('the pairs with people at odds become the conflicts, the best places first, the gravity from the places', () => {
+  test('the crossing pairs become the conflicts, strongest first, intensity from the tie count', () => {
     const rels = [
-      { from: 'j', to: 'm', type: 'rival' },
-      { from: 'm', to: 'j', type: 'rival' },
+      { from: 'i', to: 'm', type: 'rival' },
+      { from: 'j', to: 'm', type: 'enemy' },
       { from: 'a', to: 'i', type: 'rival' },
     ];
-    // NOT VACUOUS: some seed deals both conflicts; the merchants and the guard have the more ties, and stood first before
-    const both = ['gs2-pairs', 'gs2-pairs-1', 'gs2-pairs-2', 'gs2-pairs-3', 'gs2-pairs-4', 'gs2-pairs-5', 'gs2-pairs-6', 'gs2-pairs-7']
-      .map((seed) => seeded(seed, () => generateConflicts(groups(), rels, {}, [], cast))).find((list) => list.length === 2);
-    expect(both).toBeTruthy();
-    // the two who lead their powers: first, and high
-    expect(both[0].parties).toEqual(['Town Council', 'Merchant Guilds']);
-    expect(both[0].intensity).toBe('high');
-    // a second against a first, rivals, one pair: moderate
-    expect(both[1].parties).toEqual(['Merchant Guilds', 'Military/Guard']);
-    expect(both[1].intensity).toBe('moderate');
-    expect(both[1].desc).toContain('are in moderate conflict over');
-  });
-
-  test('the gravity: the leaders high, the first three moderate, a minor figure low; one step up for enemies or a second pair', () => {
-    const pair = (ranks, standing, count = 1) => gravityOf({ ties: 1, count, best: { ranks, standing } });
-    expect(pair([1, 1], 'rivals')).toBe('high');
-    expect(pair([1, 1], 'enemies', 3)).toBe('high');
-    expect(pair([1, 3], 'rivals')).toBe('moderate');
-    expect(pair([2, 3], 'tense')).toBe('moderate');
-    expect(pair([2, 3], 'enemies')).toBe('high');
-    expect(pair([2, 3], 'tense', 2)).toBe('high');
-    expect(pair([1, 4], 'rivals')).toBe('low');
-    expect(pair([4, 4], 'tense')).toBe('low');
-    expect(pair([4, 2], 'enemies')).toBe('moderate');
-    expect(pair([4, 4], 'rivals', 2)).toBe('moderate');
-    // a pair of powers that a rival or enemy tie crosses by its people's homes while nobody stands at odds by their places: as before
-    expect(gravityOf({ ties: 1, count: 0, best: null })).toBe('moderate');
-    expect(gravityOf({ ties: 2, count: 0, best: null })).toBe('high');
-    // a minor figure in a made conflict: the sentence says low
-    const low = ['gs2-low', 'gs2-low-1', 'gs2-low-2'].map((seed) => seeded(seed, () => generateConflicts(groups(), [{ from: 'n', to: 'a', type: 'rival' }], {}, [], cast)))[0];
-    expect(low.map((c) => [c.parties.join(' / '), c.intensity])).toEqual([['Town Council / Military/Guard', 'low']]);
-    expect(low[0].desc).toContain('are in low conflict over');
+    const conflicts = seeded('gs2-pairs', () => generateConflicts(groups(), rels, {}, [], cast));
+    expect(conflicts.length).toBeGreaterThan(0);
+    expect(conflicts[0].parties).toEqual(['Merchant Guilds', 'Military/Guard']);
+    expect(conflicts[0].intensity).toBe('high');
+    const seen = conflicts.map((c) => c.parties.join(' / '));
+    expect(seen.every((p) => ['Merchant Guilds / Military/Guard', 'Town Council / Merchant Guilds'].includes(p))).toBe(true);
+    expect(conflicts.find((c) => c.parties[0] === 'Town Council')?.intensity ?? 'moderate').toBe('moderate');
   });
 
   test('a grouping row is never a party: only a power on the roster pairs (PEOPLE-3 HOOKS)', () => {

@@ -154,7 +154,7 @@ describe('claims-parity — each synopsis is proven by the forged world', () => 
 // for that place (npcStructure.js).
 const deanOf = (t) => (Array.isArray(t.npcs) ? t.npcs : []).find((n) => (n?.memberships || []).some((m) => m.power === 'Religion' && m.rank === 1)
   && n?.settlementCondition === 'governance_fractured' && n?.structuralRank === 'head'
-  && /Leads the faith, which more and more people ask to judge in place of the seat\./.test(n?.structuralPosition || ''));
+  && /Leads the faith while fewer heed the seat, and more ask the faith to settle what the seat once did\./.test(n?.structuralPosition || ''));
 const governingOf = (t) => (t.powerStructure?.factions || []).find((f) => f.isGoverning);
 const religionOf = (t) => (t.powerStructure?.factions || []).find((f) => f.faction === 'Religion');
 /** The showcase story's five facts, each a predicate on the forged world (the same truths the claims above pin). */
@@ -175,7 +175,7 @@ const LINK_FIELDS = {
   // foodBalance's plague branch cuts local production (×0.75) and writes the stress's consequence for food.
   'economicViability.issues[stress_consequence]': { cause: 'plague', effect: 'poor harvests',
     holds: (t) => (t.economicViability?.issues || []).some((i) => i?.type === 'stress_consequence'
-      && i?.category === 'Food Supply' && /^The sickness has reached those who work the fields\. The harvest will be short,/.test(i?.message || '')) }, // re-keyed with the note's rewrite (W1 ECO second seat, 2026-11-07); re-keyed again (R2-CODE-A-3, round three #1312): the onset's note reads the record's food source, and this world's is its fields
+      && i?.category === 'Food Supply' && /^The sickness is spreading among those who work the fields,/.test(i?.message || '')) }, // re-keyed with the note's rewrite (W1 ECO second seat, 2026-11-07); re-keyed again (R2-CODE-A-3, round three #1312): the onset's note reads the record's food source, and this world's is its fields
   // computePublicLegitimacy's safety term reads the safety label, whose strain is the plague's own.
   'powerStructure.publicLegitimacy.breakdown.safety': { cause: 'plague', effect: 'title unhonoured',
     holds: (t) => (legitOf(t).breakdown?.safety ?? 0) < 0

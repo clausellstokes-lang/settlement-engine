@@ -30,7 +30,7 @@ export const esc = escapeMarkdown;
 /** @param {any} data @returns {string} */
 export function worldFolderName(data) {
   const name = data && data.realm && data.realm.name ? String(data.realm.name) : 'Realm';
-  return `SettlementForge: ${name}`;
+  return `SettlementForge — ${name}`;
 }
 
 /** A text markdown page. @param {string} name @param {string} markdown */
@@ -117,7 +117,7 @@ function realmJournal(data) {
 
   const members = ['## Settlements', ''];
   for (const s of settlements) {
-    members.push(`- **${esc(s && s.name)}**${s && s.tier ? ` (${esc(s.tier)})` : ''}`);
+    members.push(`- **${esc(s && s.name)}**${s && s.tier ? ` — ${esc(s.tier)}` : ''}`);
   }
   pages.push(page('Settlements', joinLines(members)));
 
@@ -126,13 +126,13 @@ function realmJournal(data) {
     const lines = ['## Recent history', ''];
     for (const tickRow of chronicle.slice(0, 20)) {
       for (const h of (Array.isArray(tickRow.headlines) ? tickRow.headlines : [])) {
-        lines.push(`- **${esc(h.headline)}**${h.summary ? `: ${esc(h.summary)}` : ''}`);
+        lines.push(`- **${esc(h.headline)}**${h.summary ? ` — ${esc(h.summary)}` : ''}`);
       }
     }
     if (lines.length > 2) pages.push(page('Chronicle', joinLines(lines)));
   }
 
-  return { name: `${realm.name || 'Realm'}: Realm`, pages };
+  return { name: `${realm.name || 'Realm'} — Realm`, pages };
 }
 
 /**
@@ -157,7 +157,7 @@ function settlementJournal(entry, realmName) {
   if (npcs.length) {
     const lines = ['## Notable people', ''];
     for (const n of npcs) {
-      lines.push(`### ${esc(n && n.name)}${n && n.role ? ` (${esc(n.role)})` : ''}`);
+      lines.push(`### ${esc(n && n.name)}${n && n.role ? ` — ${esc(n.role)}` : ''}`);
       // DM-variant fields (absent in a player export) render when present.
       const goal = n && typeof n.goal === 'object' && n.goal ? (n.goal.short || n.goal.long) : (n && n.goal);
       const secret = n && typeof n.secret === 'object' && n.secret ? n.secret.what : (n && n.secret);
@@ -185,7 +185,7 @@ function settlementJournal(entry, realmName) {
     lines.push('## Factions', '');
     for (const f of factions) {
       const fname = f && (f.faction || f.name);
-      lines.push(`- **${esc(fname)}**${f && f.desc ? `: ${esc(f.desc)}` : ''}`);
+      lines.push(`- **${esc(fname)}**${f && f.desc ? ` — ${esc(f.desc)}` : ''}`);
     }
     pages.push(page('Power & Factions', joinLines(lines)));
   }
@@ -199,7 +199,7 @@ function settlementJournal(entry, realmName) {
     pages.push(page('Plot Hooks', joinLines(lines)));
   }
 
-  return { name: `${entry && entry.name ? entry.name : 'Settlement'}: Dossier`, pages };
+  return { name: `${entry && entry.name ? entry.name : 'Settlement'} — Dossier`, pages };
 }
 
 /**

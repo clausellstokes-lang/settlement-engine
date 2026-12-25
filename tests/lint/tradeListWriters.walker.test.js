@@ -45,7 +45,6 @@ const WRITERS = Object.freeze({
   // 2026-12-22, the editing kit and the metered engine: each site opened and read.
   'src/domain/townEdit/goodFit.js': ['COPIES', 1, 'the export writer\'s inputs, asked again: hands out the record\'s own export list, read whole'],
   'src/domain/townEdit/houseWorking.js': ['COPIES', 1, 'the trade lists held: copies the working\'s own two lists before the narratives step and sets the same back after it; adds no good'],
-  'src/domain/townEdit/houseGoods.js': ['USER', 2, 'the maker\'s own good taken off or put back; every other line is one the record held, or one that had left with that good and comes back where it stood'],
   'supabase/functions/engine-generate/index.ts': ['COPIES', 1, 'no list: the most entries a posted list of that name may hold, measured before the body is read'],
   'src/generators/economy/tradeGoods.js': ['COPIES', 1, 'a local list of the land\'s commodities, read for the necessity imports'],
   'src/generators/historyGenerator.js': ['COPIES', 1, 'the history\'s economic context'],

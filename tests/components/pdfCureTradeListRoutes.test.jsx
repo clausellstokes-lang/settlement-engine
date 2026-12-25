@@ -13,7 +13,6 @@
  * Each route prints only what its reader printed before, less what the list withholds (a subset, in order). A chain whose
  * card prints no output keeps its row with no OUT cell.
  */
-import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 
 vi.mock('../../src/store/index.js', () => {
@@ -31,7 +30,6 @@ import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { setFlagOverride } from '../../src/lib/flagRegistry.js';
 import { exportsAsPrinted, chainOutputsShown, tradeMarkOf } from '../../src/domain/display/tradeListDisplay.js';
-import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js';
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { printedName } from '../../src/domain/display/printedNames.js';
 import { label } from '../../src/pdf/lib/format.js';
@@ -47,7 +45,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
-const bornWith = birthConfigWith(['d13-create-240']);
+const bornWith = birthConfigWith(['d13-create-438']);
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
@@ -103,11 +101,7 @@ describe('MS-1 ROUTES: the readers that escaped the printed lists read them', ()
       const town = birth(seed, size);
       const printed = exportsAsPrinted(town);
       expect(/Exports: (.*?)\.(?: Food deficit|\n|$)/.exec(summaryCopy(town))?.[1], seed).toBe(printed.join(', ') || 'none');
-      // RE-KEYED (the economics-true order, E7): the place's own goods stand in the record's order, and what passes through after them; every one is the record's
-      const own = printed.filter((x) => !/\(transit\)/.test(x)), held = town.economicState.primaryExports.map((/** @type {string} */ x) => item(x));
-      expect(isOrderedSubset(held, own.map(item)), seed).toBe(true);
-      expect(printed.map(item).filter((x) => !held.includes(x)), seed).toEqual([]);
-      expect(printed.slice(own.length).every((x) => /\(transit\)/.test(x)), `${seed}: what passes stands last`).toBe(true);
+      expect(isOrderedSubset(town.economicState.primaryExports.map((/** @type {string} */ x) => item(x)), printed.map(item)), seed).toBe(true);
     });
     expectNoSeedFailures(failures, 'the route adds nothing');
   }, 120000);
@@ -134,20 +128,18 @@ describe('MS-1 ROUTES: the readers that escaped the printed lists read them', ()
     setFlagOverride('pdfVisualChains', false);
     const failures = collectSeedFailures(/** @type {Array<[string, string]>} */ ([['pdfcure-thorp-16', 'thorp'], ['pdfcure-town-5', 'town'], ['pdfcure-city-3', 'city']]), ([seed, size]) => {
       const town = birth(seed, size);
-      // RE-KEYED (the economics-true order, E3, E7): the chains are the ones the page prints, a passing ware's by the wares' names; the cards are the owner's
-      const owners = /** @type {const} */ ({ audience: 'owner' });
-      for (const chain of chainsOnPage(town)) expect(isOrderedSubset(chain.outputs, chainOutputsShown(chain, town, owners)), `${seed} ${chain.chainId}`).toBe(true);
+      for (const chain of town.economicState.activeChains) expect(isOrderedSubset(chain.outputs, chainOutputsShown(chain, town)), `${seed} ${chain.chainId}`).toBe(true);
       const text = leaves(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
       // a compact card prints its meta as one leaf ("OUT a, b  ·  DEP c"): the OUT cell is the part before the next meta
       const printed = text.filter((x) => /^(OUT|NORMALLY YIELDS) /.test(x)).flatMap((x) => x.replace(/^(OUT|NORMALLY YIELDS) /, '').split('  ·  ')[0].split(', '));
-      const shown = new Set(chainsOnPage(town).flatMap((/** @type {any} */ c) => chainOutputsOnCard(c, town, owners).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))))); // RE-AIMED 2026-12-22 (RUN 2, row 1518): each good by its printed name
+      const shown = new Set(town.economicState.activeChains.flatMap((/** @type {any} */ c) => chainOutputsShown(c, town).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))))); // RE-AIMED 2026-12-22 (RUN 2, row 1518): each good by its printed name
       expect(printed.filter((x) => !shown.has(x)).map((x) => `${x} | ${[...shown].join(' / ')}`).slice(0, 3), `${seed}: an OUT cell names an output no card prints`).toEqual([]);
     });
     expectNoSeedFailures(failures, 'the OUT cells print the cards\' outputs');
   }, 120000);
 
-  test('the players\' page: the Summary reads the served record, so it prints nothing the page hides (Rhodostoon\'s contraband transit)', () => {
-    const owner = generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...RIDERS, settType: 'thorp' }, 'd13-create-240'), null, { seed: 'd13-create-240', customContent: {} });
+  test('the players\' page: the Summary reads the served record, so it prints nothing the page hides (Nektarrema\'s contraband transit)', () => {
+    const owner = generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...RIDERS, settType: 'thorp' }, 'd13-create-438'), null, { seed: 'd13-create-438', customContent: {} });
     const page = projectShareVeil(toPublicSafe(withPublicProse(owner, composePublicProse(owner))), writeShareVeil({}, []));
     expect(exportsAsPrinted(owner), 'the owner prints it (non-vacuity)').toEqual(['Contraband goods (transit)']);
     expect(exportsLineOf(summaryCopy(page))).toEqual([]);

@@ -44,7 +44,7 @@ const town = (/** @type {string} */ seed) => {
   }
   return towns.get(seed);
 };
-/** @param {any} t @returns {string[]} the Magic tab's lines: a line over its first section, were there one, and its role rows */
+/** @param {any} t @returns {string[]} the Magic tab's lines: its headline word and its role rows */
 const magicTab = (t) => {
   const { container, unmount } = render(<MagicTab settlement={t} />);
   const head = container.querySelector('[data-testid="magic-tab"] > p')?.textContent || '';
@@ -69,7 +69,7 @@ const ROLES = [
   ['r2r-hamlet-27', 'Defence:Absent', 'Infrastructure:Common'], ['r2r-town-5', 'Defence:Absent', 'Infrastructure:Common'],
 ];
 const ROLES_KEEP = [['r2r-village-3', 'Defence:Absent'], ['r2r-village-16', 'Defence:Absent']];
-// the towns whose headline read the record's level and not the availability, while there was a headline: [seed, availability, level]
+// [seed, the headline that must not print, the level it prints]
 const HEADLINE = [['r2r-city-14', 'Moderate', 'Low'], ['r2r-city-0', 'Moderate', 'Low'], ['r2r-thorp-8', 'Limited', 'Medium']];
 const ARCANE = ['r2r-village-12', 'r2r-village-14', 'r2r-village-23'];
 // RE-KEYED 2026-12-23 (RUN 22): was r2r-village-0; it has some arcane support now; the lowest of the family that shows it (village-1 stands here already): the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
@@ -98,13 +98,10 @@ describe('BAR2-LABELS batch 2: every magic word reads what the record shows magi
     for (const [seed, row] of ROLES_KEEP) expect(magicTab(town(seed)), `${seed} keeps "${row}"`).toContain(row);
   }, 240_000);
 
-  // RE-AIMED 2026-12-25 (the owner: "it is not for us to decide magic in the world at large just for the settlement"): the headline is gone,
-  // so neither the envelope's availability nor the record's own level stands over the page; the roles under it are drawn as before.
-  test('NOT: a headline, the envelope\'s availability or the record\'s level, over the settlement\'s own magic', () => {
-    for (const [seed] of HEADLINE) {
-      const [head, ...roles] = magicTab(town(seed));
-      expect(roles.length, `${seed}: anchor, the page is drawn`).toBeGreaterThan(0);
-      expect(head, seed).toBe('');
+  test('NOT: the envelope\'s availability as the headline; the record\'s own level prints', () => {
+    for (const [seed, not, level] of HEADLINE) {
+      const [head] = magicTab(town(seed));
+      expect(head.trim(), `${seed}: prints "${level}", not "${not}"`).toBe(`In the world at large: ${level}`);
     }
   }, 240_000);
 

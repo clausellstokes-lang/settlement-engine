@@ -310,7 +310,7 @@ describe('the settlement-state readers', () => {
   });
 
   test('a workhouse is NOT a prison, though its description says the line is blurry', () => {
-    const workhouse = { institutions: [{ name: 'Workhouse', desc: 'It is not called a prison, though it is hard to see the difference.' }] };
+    const workhouse = { institutions: [{ name: 'Workhouse', desc: 'Not a prison but the line is blurry.' }] };
     expect(hasPrison(workhouse)).toBe(false);
     // ANCHOR: the same reader on the same shape DOES see a real prison, so the false
     // above is a name-scoped read rather than a detector that sees nothing.

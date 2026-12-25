@@ -508,7 +508,23 @@
       "required": true
     },
     {
+      "path": "src/lib/accountContentPortability.js",
+      "required": true
+    },
+    {
+      "path": "src/lib/accountContentReferenceInspection.js",
+      "required": true
+    },
+    {
       "path": "src/lib/accountData.js",
+      "required": true
+    },
+    {
+      "path": "src/lib/accountImport.js",
+      "required": true
+    },
+    {
+      "path": "src/lib/accountSettlementContentPortability.js",
       "required": true
     },
     {
@@ -545,6 +561,10 @@
     },
     {
       "path": "src/store/customContentReviewedSupplyChainActions.js",
+      "required": true
+    },
+    {
+      "path": "src/store/accountImportBody.js",
       "required": true
     },
     {
@@ -747,6 +767,27 @@
       ]
     },
     {
+      "id": "CC-ACCOUNT-PORTABILITY",
+      "status": "implemented",
+      "proofClass": "repository",
+      "claim": "Account import restores one v3 constitutional archive, including reviewed-derived artifact history, before dependent saves and rebuilds campaign current/history plus settlement provenance in the receiving identity and hash namespace without retaining unproved foreign joins.",
+      "evidence": [
+        "src/lib/accountContentReferenceInspection.js",
+        "src/lib/accountContentPortability.js",
+        "src/lib/accountSettlementContentPortability.js",
+        "src/lib/accountData.js",
+        "src/lib/accountImport.js",
+        "src/store/accountImportBody.js",
+        "src/store/campaignImportedCreation.js",
+        "tests/lib/accountData.test.js",
+        "tests/lib/accountImport.test.js",
+        "tests/lib/accountContentPortability.test.js",
+        "tests/lib/accountSettlementContentPortability.test.js",
+        "tests/store/accountImportSlice.test.js",
+        "tests/store/campaignSlice.deletionSync.test.js"
+      ]
+    },
+    {
       "id": "CC-CUTOVER-PROTOCOL",
       "status": "implemented_in_repository",
       "proofClass": "repository",
@@ -755,6 +796,7 @@
         "src/lib/customContentCutover.js",
         "src/lib/customContentLocalArchiveSession.js",
         "src/store/customContentArchiveActions.js",
+        "tests/store/customContentArchiveActions.test.js",
         "tests/store/customContentCutover.test.js"
       ]
     },

@@ -47,25 +47,25 @@ const SIGNS_HOLDER = Object.freeze({ roles: Object.freeze([...HEAD_WORDS, 'treas
 export const STRESS_INSTITUTION_EFFECTS = {
   under_siege: [
     {
-      secret: "Has been negotiating surrender terms with the besieging force without telling the council",
-      stakes: "It is treason, and the defenders would kill them on the spot if they knew",
+      secret: "Secretly negotiating surrender terms with the besieging force, without the council's knowledge",
+      stakes: "Treason. The defenders would execute them on the spot if they found out",
       excludes: ["ruler: lord","ruler: occupier"],
       holder: Object.freeze({ ...COMMAND_HOLDER, roles: Object.freeze([...COMMAND_HOLDER.roles, 'envoy']) }), // BAR8 K-PEOPLE (14f): terms of surrender are a command's or an envoy's
     },
     {
-      secret: "Eats from private food stores while enforcing the rationing order on everyone else",
+      secret: "Has been rationing their own private food stores while publicly enforcing the communal rationing order",
       stakes: "Two of the people enforcing the rationing know about the stores; they've been paid to look the other way",
     },
     {
       // BAR5-THINGS (LAW 4 "the weeks"; REVIEW-BAR-5 C2000): the secret counts no weeks the siege's own age may deny ("The
       // siege has entered its second week", narrativeText.js); it dates the betrayal by the siege itself
       secret: "Passed information about the settlement's water supply to someone in the besieging camp in the first days of the siege",
-      stakes: "People have died because of it",
+      stakes: "People have already died because of it; they've been living with that knowledge",
       needs: ["crisis: under_siege"], // BAR5-THINGS: the besieging camp is the siege's: declared
     },
     {
-      secret: "Knows the barricade across the main approach is weak and has told no one",
-      stakes: "If they tell the council, they must say why they kept quiet for two weeks",
+      secret: "Knows the barricade across the main approach is structurally compromised and has told no one",
+      stakes: "Telling the council means explaining why they knew and said nothing for two weeks",
       excludes: ["ruler: lord","ruler: occupier"],
     },
     {
@@ -74,120 +74,120 @@ export const STRESS_INSTITUTION_EFFECTS = {
       needs: ["other npc"],
     },
     {
-      secret: "The supplies they declared destroyed in a fire are hidden, and only they know where",
+      secret: "The supplies they declared destroyed in a fire are actually hidden in a location only they know",
       stakes: "People are starving. The supplies could last another month",
       needs: ["starving"],
       holder: Object.freeze({ keepsHouse: true }), // BAR8 K-PEOPLE (14f): the supplies are their own house's (`.supplies`: not a command)
     },
     {
-      secret: "Is in contact with the besieging commander, a former colleague",
+      secret: "Is in contact with the besieging commander (not as a spy, as a former colleague)",
       stakes:
-        "They are using it to buy time, but the council would call it spying",
+        "The relationship predates the siege. They've been using it to buy time, but the council would not accept the distinction",
       excludes: ["ruler: lord","ruler: occupier"],
     },
     {
       secret: "Authorized an illegal sortie that failed. Five people died and no record was kept",
-      stakes: "{npc} survived it and has been drinking heavily ever since",
+      stakes: "{npc} survived it. They know, and they've been drinking heavily ever since",
       needs: ["other npc"],
       holder: COMMAND_HOLDER, // BAR8 K-PEOPLE (14f, C6865): a sortie is a command's
     },
     {
       secret: "Has been skimming from the {food} reserves to pay a personal debt that predates the siege",
       stakes:
-        "The shortage will show when the stores are counted. They hope to be dead by then",
+        "The shortage will be noticed when the final accounting is done. They're hoping they die before that happens",
     },
   ],
   famine: [
     {
-      secret: "Has a hidden cache of {food} that could feed the settlement for two more weeks",
+      secret: "Controls a hidden cache of {food} reserves that could feed the settlement for two more weeks",
       stakes: "{faction} {power|suspects|suspect} it. They've been watching the property",
     },
     {
       secret:
         "Sold off the settlement's emergency stores three months ago and reported them destroyed in a flood",
-      stakes: "The flood was real, but the reserves were already gone. One date is missing from the paperwork",
+      stakes: "The flood was real. The reserves were already gone. The paperwork is missing one date",
       holder: Object.freeze({ roles: Object.freeze([...HEAD_WORDS, 'granary', 'granaries', 'warehouse', 'quartermaster']), notRoles: NOT_HEAD }), // BAR8 K-PEOPLE (14f): the settlement's stores are its head's or their keeper's
     },
     {
       secret:
-        "Has been sending false harvest figures to the regional authority, so that no aid comes to bring prices down",
+        "Has been reporting false harvest figures to the regional authority to suppress aid that would undercut their price control",
       stakes: "People have died. The regional inspector arrives in six days",
     },
     {
-      secret: "Knows who is hoarding and has agreed to give the name, for a price",
+      secret: "Knows who is hoarding and has made a private arrangement to share the information, for a price",
       stakes: "Both the hoarder and {faction} would move against them if either found out",
     },
     {
       secret:
-        "Their family has eaten normally all through the famine, from a private source they will not name",
-      stakes: "{npc} asked about it once and was told to forget it",
+        "Their family has been eating normally throughout the famine (not from stores, from a private source they will not name)",
+      stakes: "{npc} has noticed. They asked once. They were told to forget it",
       needs: ["other npc"],
     },
     {
       secret:
         "Helped cause the original shortfall that triggered the famine, believing it would only last a week",
-      stakes: "It has lasted six, and they can neither undo it nor admit it",
+      stakes: "It has lasted six. They did not anticipate this. They cannot undo it. They cannot admit it",
     },
     {
       secret:
         "Is receiving {food} shipments through a covert route and selling them at triple the official price after dark",
-      stakes: "Three people knew. One of them is dead, and the other two don't know about each other",
+      stakes: "Three people know. One of them is already dead. The other two don't know about each other",
       excludes: ["crisis: under_siege"], text: "Is receiving {food} shipments through a covert route and selling them at triple the official price after dark", // BAR3-PLACES (H1, 2026-11-15): under a siege the slot takes the twin below
     },
     {
       // BAR3-PLACES (H1): the siege twin of the covert route, reached only by resolution (`twinOf`): no draw moves. SIEGE 1: it comes in by night.
       secret: "Is having {food} brought in past the besiegers by night, and is selling it at triple the official price after dark",
-      stakes: "Three people knew. One of them is dead, and the other two don't know about each other",
+      stakes: "Three people know. One of them is already dead. The other two don't know about each other",
       twinOf: "Is receiving {food} shipments through a covert route and selling them at triple the official price after dark",
       needs: ["crisis: under_siege"],
     },
     {
       secret:
         "Has documentation proving the famine was made worse by decisions taken by {faction}, and has been paid to lose it", // BAR3-PLACES (H1, 2026-11-15): no export claimed (the failed food may be one the town never sold)
-      stakes: "The same proof is also written down elsewhere",
+      stakes: "The documentation exists in another form. Somewhere",
     },
   ],
   occupied: [
     {
-      secret: "Has been feeding information to the occupation authority since the first week, of their own free will",
-      stakes: "{npc} is part of the resistance and trusts them completely",
+      secret: "Has been feeding information to the occupation authority since the first week, not under duress",
+      stakes: "{npc} is part of the resistance. They trust this person completely",
       needs: ["other npc"],
     },
     {
       secret:
-        "Gave the occupation commander three names in a private arrangement that keeps them and their family safe",
+        "Made a private arrangement with the occupation commander that ensures their safety and their family's at the cost of three others' names",
       stakes: "Those three people don't know why they were arrested",
     },
     {
       secret:
-        "Was in the original resistance, and surrendered the names of their whole cell to escape imprisonment",
+        "Was part of the original resistance but surrendered their entire cell's identities to avoid imprisonment",
       stakes:
         "Some of them are still alive in the occupation's custody. They believe they were betrayed by someone else",
     },
     {
       secret:
-        "Keeps a secret record of occupation atrocities, to sell to the highest bidder",
+        "Has been documenting occupation atrocities in secret, but for sale to the highest bidder, not for justice",
       stakes: "{faction} would pay well. So would the occupation authority, to suppress it",
     },
     {
       secret:
-        "Owes their position under the occupation to a public statement in the first week that helped legitimize the takeover",
+        "Their position under the occupation exists because they helped legitimize the takeover (a public statement they made in the first week)",
       stakes: "They were told it was just paperwork. They knew it wasn't",
     },
     {
       secret: "Is smuggling people out, but only those who can pay, and the price has been rising",
-      stakes: "{npc} has been waiting for weeks and cannot pay. The next group leaves in two days",
+      stakes: "{npc} can't pay. They've been waiting for weeks. The next group leaves in two days",
       needs: ["other npc"],
     },
     {
-      secret: "Knows the occupation commander's real orders, which include a date",
-      stakes: "The date is soon, and whoever they warned would ask how they know",
+      secret: "Knows the occupation commander's real orders (not the stated ones), and those orders include a date",
+      stakes: "The date is soon. Telling anyone means explaining how they know",
     },
   ],
   politically_fractured: [
     {
-      secret: "Has been feeding each of the two powers the other's plans",
-      stakes: "{faction} sent someone to check one of these reports, and it is false. The meeting is tomorrow",
+      secret: "Has been playing both powers simultaneously, feeding each the other's plans",
+      stakes: "{faction} just sent someone to verify information that won't check out. The meeting is tomorrow",
     },
     {
       secret: "The vote that split the council was not actually close. They falsified the count",
@@ -196,24 +196,24 @@ export const STRESS_INSTITUTION_EFFECTS = {
     },
     {
       secret:
-        "Has agreed to support whichever power wins, in exchange for an appointment they have told nobody about",
-      stakes: "Each side thinks it is the only one they promised",
+        "Has already agreed to support whichever power wins in exchange for a specific appointment they have not disclosed",
+      stakes: "They've made this offer to both sides. Both sides believe they have an exclusive commitment",
     },
     {
       secret:
-        "Caused the fracture by an act of sabotage, and got the other power blamed for it",
+        "Was responsible for the incident that triggered the fracture: an act of deliberate sabotage they've successfully blamed on the other power",
       stakes: "One member of the power they framed knows the truth and has been building a case",
     },
     {
       secret:
-        "Knows where the settlement's founding documents are, and that by them the present government has no right to rule",
-      stakes: "They have said nothing for eighteen months, waiting for the right moment",
+        "Knows where the settlement's founding documents are (documents that would legally invalidate the current governing structure entirely)",
+      stakes: "They've been sitting on this information for eighteen months, waiting for the right moment",
     },
     {
       secret:
-        "Claims to be neutral, but funds one of the powers through a third party",
+        "Their public neutrality is a cover. They are actively funding one power's operations through a third party",
       stakes:
-        "{npc} traced one payment and came to ask. They accepted the explanation without believing it",
+        "{npc} traced one payment. They came to ask about it. They accepted the explanation. They didn't believe it",
       needs: ["other npc"],
     },
   ],
@@ -227,99 +227,99 @@ export const STRESS_INSTITUTION_EFFECTS = {
     },
     {
       secret:
-        "Makes side payments to the creditor's representative, who sends official-looking notices of delay in return",
-      stakes: "The representative's records will be audited in three months, when the contract matures",
+        "Has been making personal side payments to the creditor's representative in exchange for delay notices that look official",
+      stakes: "The representative's records will be audited when the contract matures. In three months",
     },
     {
       secret:
-        "Knows of a clause, buried in the original document, that gives the creditor much of the settlement's property on default",
+        "Knows the debt contains a clause that transfers significant civic assets to the creditor on default (a clause that was buried in the original document)",
       // BAR5-THINGS (LAW 4 "the notary"): {npc} is any other card, never a notary by the record: the stakes name no office
-      stakes: "{npc} was in the room when it was signed, and has not met their eye for six months",
+      stakes: "{npc} was in the room when it was signed. They've been avoiding eye contact for six months",
       needs: ["other npc"],
       holder: Object.freeze({ roles: Object.freeze([...SIGNS_HOLDER.roles, 'exchange', 'banker', 'notary', 'scribe', 'clerk', 'lawyer', 'envoy']), category: Object.freeze(['government']), notRoles: NOT_HEAD }), // BAR8 K-PEOPLE (14f): one who read the town's document
     },
     {
       secret:
-        "Has been embezzling civic funds to pay a debt of their own, owed to the same creditors",
-      stakes: "The two debts are about to be made into one, which they could never explain",
+        "Has been embezzling from civic funds to make personal debt payments, using the same creditor network for both",
+      stakes: "The two debts are about to merge in a way that will be impossible to explain separately",
     },
     {
       secret:
-        "Sold commercial information that {faction} considers confidential to a foreign merchant house, to cover an interest payment",
+        "Sold privileged commercial information to a foreign merchant house to cover an interest payment (information that {faction} considers proprietary)",
       stakes: "The merchant house used the information publicly. The source will be traced",
     },
     {
       secret:
-        "Knew, at the signing, that the original contract for the debt rested on false figures",
+        "The original contract that created the debt was based on projections they knew were false at the time of signing",
       stakes:
-        "The creditor's representative has begun asking questions, as if they had found the papers behind the figures",
+        "The creditor's representative has begun asking questions that suggest they've found the original projection documents",
     },
     {
       secret:
-        "Has moved their own wealth to safety outside the settlement, expecting a default they will have to answer for",
+        "Has already transferred personal assets out of the settlement to a safe location, anticipating default and the personal liability that follows",
       stakes:
-        "{npc} helped with the move, and is waiting to see what they get for their silence",
+        "{npc} helped with the transfer. They've said nothing. They're waiting to see what they get for their silence",
       needs: ["other npc"],
     },
   ],
   recently_betrayed: [
     {
-      secret: "Is the betrayer, while the investigation goes after someone else",
+      secret: "They were the betrayer, not the person the investigation has been pursuing",
       stakes:
-        "The evidence against that person is circumstantial but strong. All they have to do is keep quiet",
+        "The evidence against the other person is circumstantial but strong. Letting it proceed is the easiest thing in the world",
     },
     {
-      secret: "Knows who the betrayer is and has said nothing, being deep in that person's debt",
+      secret: "Knows who did it and has said nothing. The betrayer is someone they owe a significant debt to",
       stakes:
-        "The debt will be called in if they speak. They have kept quiet for six weeks, and the settlement has suffered for it",
+        "The debt is called in if they speak. The settlement suffers if they don't. For six weeks they have kept quiet to save themselves",
     },
     {
       secret:
-        "Had a small part in the original betrayal, and has helped to frame someone else ever since",
+        "Participated in the original betrayal in a minor capacity and has been helping frame someone else ever since",
       stakes: "{npc} saw them at a meeting they claimed not to attend. {npc} has not yet understood what they saw",
       needs: ["other npc"],
     },
     {
       secret:
-        "Stumbled on evidence of who committed the betrayal, and hid it at once",
+        "Has the actual evidence of who committed the betrayal. They found it accidentally and immediately hid it",
       stakes:
-        "It also implicates {faction}, so the scandal would be far bigger than anyone expects",
+        "The evidence also implicates {faction}, which means the fallout would be much larger than anyone currently expects",
     },
     {
       secret:
-        "Was approached before the betrayal, said no, and warned nobody. They still think they had good reason",
+        "Was approached before the betrayal and said no, but also said nothing to warn anyone, for reasons they still believe were defensible",
       stakes:
-        "If the investigation reaches them, their career is over, even if they are never charged",
+        "If the investigation reaches them, the question of what they knew and when will end their career even if they're not charged",
     },
   ],
   infiltrated: [
     {
       secret:
-        "Has been meeting someone whose loyalties they now suspect, and cannot stop without showing it",
-      stakes: "What they passed on seemed minor at the time. They are no longer certain",
+        "Has been meeting with someone whose affiliation they now suspect. They didn't know at the time, and stopping the meetings would confirm they suspect something",
+      stakes: "The information passed was minor. Or seemed minor. They're no longer certain",
     },
     {
       secret:
-        "Saw {npc} behaving oddly three weeks ago, decided it was probably nothing, and told nobody",
-      stakes: "They were wrong, and if they raise it now they must explain why they waited",
+        "Noticed an inconsistency in {npc}'s behaviour three weeks ago and said nothing, deciding it was probably nothing",
+      stakes: "It was not nothing. And now they've waited too long to raise it without explaining why they waited",
       needs: ["other npc"],
     },
     {
       secret:
-        "Someone has been reading their letters, and left evidence of it. They do not know who",
+        "Their correspondence has been read (by whom, they don't know), but the evidence is there for anyone paying attention",
       stakes:
-        "A line in one of the letters, taken out of context, would end their career",
+        "The correspondence contains something that would end their career if taken out of context. It will be taken out of context",
     },
     {
       secret:
-        "Is the infiltrator, placed here by outsiders before the settlement's present leaders took power",
+        "Is the infiltrator, placed by an outside interest before the settlement's current leadership took power",
       stakes:
-        "Their handler has not been in touch for four months. They do not know whether the work is over",
+        "Their handler has not made contact in four months. They don't know if that means the operation is over or if something has changed",
     },
     {
       secret:
         "Was recruited by the infiltrating party a year ago and has been passing low-level information, telling themselves it doesn't matter",
-      stakes: "They were recently asked for something that does matter, and they agreed",
+      stakes: "They were recently asked for something that does matter. They said yes",
     },
   ],
   plague_onset: [
@@ -328,58 +328,58 @@ export const STRESS_INSTITUTION_EFFECTS = {
       stakes: "The outbreak has spread to three more households since they made that decision",
     },
     {
-      secret: "Has caught the disease and is hiding the signs",
-      stakes: "They stand close to {npc} every day and have said nothing",
+      secret: "Has already been exposed and is symptomatic, presenting publicly as unaffected",
+      stakes: "{npc} stands close to them every day. They've said nothing",
       needs: ["other npc"],
     },
     {
       secret:
-        "Enforces the quarantine order, but lets through the shipments of a merchant they do business with",
+        "The quarantine order they're enforcing doesn't apply to shipments from a specific merchant they have a financial relationship with",
       stakes: "That merchant's last shipment arrived four days ago",
       needs: ["market"], // R2-CODE-A-7 (step 1 item 4b): a merchant's shipments only where the roster holds a market
     },
     {
       secret:
-        "Has been selling ways round the quarantine for cash, and puts the price up as people grow desperate",
-      stakes: "Three of the people who paid are now sick. They know where they got through",
+        "Has been selling access to unquarantined routes for cash. The price goes up as the desperation increases",
+      stakes: "Three of the people who paid are now symptomatic. They know where they got through",
     },
     {
       secret:
-        "Falsified the first count of the sick to prevent a panic. The real number is now far higher",
-      stakes: "{faction} {power|is|are} about to make their own count of the sick, along with the stores",
+        "Falsified the initial case count to prevent panic, and now the actual count is far higher than the official record",
+      stakes: "{faction} {power|is|are} about to do their own independent count as part of a resource audit",
     },
     {
       secret:
-        "Is hoarding medicines that should have been given out, and keeps them for their own circle",
-      stakes: "The official stores are plainly too low, and someone will ask where the rest went",
+        "Is hoarding medicines that should have been distributed, rationing them for their own use and close associates",
+      stakes: "The official stores are now visibly insufficient. Someone will investigate where the gap is",
     },
   ],
   succession_void: [
     {
       secret:
-        "Has promised one claimant their support in private, and tells everyone else they are neutral",
-      stakes: "They promised the other claimant the same last week",
+        "Has already committed to supporting a specific claimant in private, while publicly presenting as neutral",
+      stakes: "They made the same commitment to the other claimant last week",
     },
     {
       secret:
-        "Was told privately what the deceased wanted for the succession, and has kept it quiet",
+        "Knows the deceased's actual wishes regarding succession. They were told privately and have chosen not to share them",
       stakes:
-        "It favours neither claimant, and telling it would throw the succession open again",
+        "The wishes favour neither of the current claimants. Telling the truth would be the just thing, and it would throw the succession open again",
     },
     {
       secret:
-        "Has a document that would settle the succession in law, but would cost them their own position",
-      stakes: "They have had it for three weeks. It will be hard to explain now",
+        "Has a document that would legally resolve the succession, in a direction that would require them to give up their current position",
+      stakes: "They've been sitting on it for three weeks. The longer they wait, the harder the explanation",
     },
     {
       secret:
-        "Was promised an appointment by one claimant for speaking up for them in public, and has not yet done so",
+        "Was promised a specific appointment by one claimant in exchange for a public endorsement they have not yet delivered",
       stakes:
-        "The claimant has begun to ask why. The other claimant offered more",
+        "The claimant is now asking why the endorsement hasn't come. The answer is that the other claimant offered more",
     },
     {
       secret:
-        "Has been removing records that would complicate the succession they want",
+        "Has been quietly removing records that would complicate the succession in ways they prefer not to see complicated",
       stakes: "{npc} keeps the settlement's records and has noticed the gaps. They've raised it with {faction}",
       needs: ["other npc"],
     },
@@ -387,13 +387,13 @@ export const STRESS_INSTITUTION_EFFECTS = {
   monster_pressure: [
     {
       secret:
-        "Sent out the band that provoked the attacks three weeks ago. No one came back, and they filed a false report",
-      stakes: "The families believe it was an accident, but they have been asking questions",
+        "The attacks are not random. They sent a party into that territory three weeks ago and provoked something. No one came back. They filed a false report",
+      stakes: "The survivors' families believe their people died in an accident. They've been asking questions",
     },
     {
       secret:
-        "Has been negotiating with the creatures on their own authority, and has offered them rights of way the settlement knows nothing about",
-      stakes: "{npc} intercepted one of the messages and has not fully understood it",
+        "Has been negotiating with the creature threat on their own authority, and the terms they've offered include access rights the settlement doesn't know they gave",
+      stakes: "{npc} intercepted one communication. They don't fully understand what they read",
       needs: ["other npc"],
     },
     {
@@ -404,28 +404,28 @@ export const STRESS_INSTITUTION_EFFECTS = {
     },
     {
       secret:
-        "Has been selling information about who travels the roads and when, to someone who claims to be a monster hunter",
+        "Has been selling information about who travels the roads and when to an outside party who claims to be a monster hunter, and may not be",
       stakes: "The last three attacks fell on people travelling on days they had told almost no one about",
     },
     {
       secret:
-        "Has inherited land beyond the last fields, inside the contested territory, and steers the hunting parties away from it",
-      stakes: "Two defenders have died where a hunting party should have been sent",
+        "Their private property (inherited land beyond the last fields) is part of the territory being contested. They've been subtly steering the hunting parties away from it",
+      stakes: "Two defenders died in an area they should have been sent to protect",
     },
   ],
   insurgency: [
     {
-      secret: "Has been passing a share of the taxes they collect to the insurgency, in case it wins",
-      stakes: "If the authority survives, this is treason. If the insurgency wins, it may still not be enough",
+      secret: "Has been quietly forwarding a share of the taxes they collect to the insurgency (as insurance, not conviction)",
+      stakes: "If the authority survives, this is treason. If the insurgency wins, it is not enough. They bet on neither side and owe both",
     },
     {
       secret: "Wrote the anonymous manifesto that gave the insurgency its language, and has since publicly condemned it more than once",
-      stakes: "{npc} recognized the phrasing, and has said nothing about it",
+      stakes: "{npc} recognized the phrasing. They have said nothing, but they read the condemnation with a strange expression",
       needs: ["other npc"],
     },
     {
       secret: "Is the insurgency's contact inside the council, and has been feeding it exactly the information that keeps the fighting away from their own district",
-      stakes: "Three other districts have suffered and theirs has not. Someone has begun to notice",
+      stakes: "Three other districts have suffered. Theirs has not. Someone is beginning to notice the pattern",
       needs: ["tier: ≥ town"], excludes: ["ruler: lord","ruler: occupier"],
     },
     {
@@ -438,25 +438,25 @@ export const STRESS_INSTITUTION_EFFECTS = {
       needs: ["gate"],
     },
     {
-      secret: "Knows the insurgency's money comes from outside the settlement, from someone the authority also deals with",
-      stakes: "They cannot report it without exposing the authority too, and have kept quiet for months",
+      secret: "Knows the insurgency is being funded from outside the settlement, by a party the authority itself has been quietly dealing with",
+      stakes: "Exposing the funding exposes the deal. They have been sitting on both halves for months",
     },
     {
       // [D6 THE UNDERWAYS] the insurgency uses the tunnels — content integration.
-      secret: "Has been moving fighters and sealed messages for the insurgency through the underways, the tunnels dug beneath the settlement, from cellar to cellar",
-      stakes: "There is no map of the tunnels, but {npc} has walked them. If the authority ever has one drawn, this person's route will give them away",
+      secret: "Has been moving insurgent fighters and sealed messages through the underways (the dug tunnels beneath the settlement), one cellar-mouth at a time",
+      stakes: "The warren has no map, but {npc} has walked it. If the authority ever has one drawn, this person's own route through it will give them away",
       needs: ["other npc"],
     },
   ],
   mass_migration: [
     {
-      secret: "Has been selling residency papers and gate-passes to newcomers who cannot legally settle, and charges the desperate more",
-      stakes: "Set against the arrivals, the register is plainly false. An audit has been asked for",
+      secret: "Has been selling residency papers and gate-passes to newcomers who cannot legally settle, at a price that rises with their desperation",
+      stakes: "The register is falsified in a pattern anyone auditing arrivals would find. An audit has been requested",
       needs: ["gate","migration: influx"],
     },
     {
       secret: "Diverted the relief meant for the newcomer camp into a private arrangement, and the shortfall is being blamed on the newcomers themselves",
-      stakes: "People in the camp are dying for want of it, and so far the lie is believed",
+      stakes: "People in the camp are dying of the shortfall. The blame is holding, for now",
       needs: ["migration: influx"], text: "Diverted the relief meant for the newcomer camp into a private arrangement, and the shortfall is being blamed on the newcomers themselves", // CENSUS-4b: `text` is the line's identity for its exodus twin (drawDeclared :: lineText)
     },
     {
@@ -464,13 +464,13 @@ export const STRESS_INSTITUTION_EFFECTS = {
       // influx pair mirrored. Reached only by resolution (`twinOf`): out of the draw's domain, so no
       // birth moves where the place fills; it serves a refused draw of its original where it empties.
       secret: "Diverted the coin meant to keep the departing families here into a private arrangement, and the shortfall is being blamed on the families who left",
-      stakes: "More households go every week for want of it, and so far the lie is believed",
+      stakes: "More households go every week for want of it. The blame is holding, for now",
       twinOf: "Diverted the relief meant for the newcomer camp into a private arrangement, and the shortfall is being blamed on the newcomers themselves",
       needs: ["migration: exodus"],
     },
     {
       secret: "Is themselves a newcomer, arrived a decade ago under a false history that the current upheaval is threatening to expose",
-      stakes: "They would turn others away for the same kind of lie",
+      stakes: "The people they would rule against for lying are lying no more than they once did",
     },
     {
       // MERGE-R2 (the chair's ruling 1): A DIRECTION PAIR. F13 retold this slot as the arrival
@@ -481,26 +481,26 @@ export const STRESS_INSTITUTION_EFFECTS = {
       // RUNG2-F13: this secret told an exodus ("those who fled") under the influx the crisis is
       // (ODQ §934.101); it tells the arrival now. Same slot, so no draw moves.
       direction: "arrivals",
-      secret: "Has been buying up the houses the newcomers need, through a third party, and raises the rent with every arrival",
-      stakes: "The tenants have begun comparing what they pay, and one of them will ask who the landlord is",
+      secret: "Has been quietly buying up the houses the newcomers need, through a third party, and letting them at a price that rises with every arrival",
+      stakes: "The tenants have begun comparing what they pay. The first one to ask who the third party really is will find this person behind it",
       needs: ["migration: influx"],
     },
     {
       // WIRING-W0 (2026-11-07, R-W7 e): a DEPARTURES secret; drawn only where the record's
       // `stress[].direction` is 'departures' (npcGenerator.js; domain/migrationDirection.js).
       direction: "departures",
-      secret: "Has been buying up the houses of those who fled, through a third party, at a fraction of their worth",
-      stakes: "Some of those who left mean to return, and will ask who bought their houses so cheaply",
+      secret: "Has been quietly buying up the emptied properties of those who fled, through a third party, at a fraction of their worth",
+      stakes: "Some of the departed intend to return. When they do, they will want their houses back and will ask who bought them so cheaply",
       needs: ["migration: exodus"],
     },
     {
-      secret: "Knows that {faction} helped cause the trouble the newcomers are fleeing, and {has} been concealing it",
-      stakes: "The newcomers could prove it, but nobody here has asked them",
+      secret: "Knows the migration was triggered by something upstream (a failed harvest, a war, a purge) that {faction} helped cause and {has} been concealing",
+      stakes: "The newcomers carry the proof in their own stories, if anyone here thinks to listen",
       needs: ["migration: influx"],
     },
     {
-      secret: "Signed the order that closed the settlement to new arrivals, then let one group in for money",
-      stakes: "{npc} was turned away the same week, saw the others let in, and remembers their faces",
+      secret: "Signed the order closing the settlement to further arrivals, then made a paid exception for one group now already settled inside",
+      stakes: "{npc} was turned away the same week. They saw the paid group admitted. They have not forgotten a face",
       needs: ["migration: influx","other npc"],
       holder: Object.freeze({ ...SIGNS_HOLDER, category: Object.freeze(['military']) }), // BAR8 K-PEOPLE (14f): an order of the town's
     },
@@ -508,89 +508,89 @@ export const STRESS_INSTITUTION_EFFECTS = {
   wartime: [
     {
       secret: "Has been under-declaring the settlement's stores to the requisition officers and selling the concealed {food} to both armies",
-      stakes: "At the next requisition the stores will be counted by hand. The ledgers are wrong by a wagon-train",
+      stakes: "The next requisition will physically count what the ledgers claim. The ledgers are wrong by a wagon-train",
     },
     {
-      secret: "Falsified the conscription rolls to keep the men of their household at home, and sent poor and friendless men instead",
+      secret: "Falsified the conscription rolls to keep their own household's men home, filling the quota with the names of the poor and the friendless",
       stakes: "Several of those men are dead. Their families were told it was an honour",
     },
     {
-      secret: "Took a private share of the war contracts that made the settlement rich, through a merchant house that exists only on paper",
-      stakes: "The house's accounts are kept somewhere, and a rival contractor is looking for them", needs: ["prosperity: ≥ comfortable"], // R2-CODE-A-2 (cold #723): the war made the place rich
+      secret: "Took a private share of the war contracts that made the settlement rich, routed through a merchant house that does not exist on paper",
+      stakes: "The house's accounts exist somewhere. A rival contractor has been looking for exactly this", needs: ["prosperity: ≥ comfortable"], // R2-CODE-A-2 (cold #723): the war made the place rich
     },
     {
-      secret: "Knows the war is going worse than people here have been told, and has been moving their family and their wealth out ahead of the news",
-      stakes: "{npc} helped load the last cart without asking why, and has now begun to ask",
+      secret: "Knows the war is going worse than the settlement has been told, and has been quietly moving their family and their wealth ahead of the news",
+      stakes: "{npc} helped load the last cart. They asked no questions then. They are asking them now",
       needs: ["other npc"],
     },
     {
       secret: "Authorized the seizure of a rival's property as a 'war measure', on evidence they invented",
-      stakes: "The rival's heir has come home from the war with the original documents",
+      stakes: "The rival's heir survived the war the seizure was meant to fund, and has come home with the original documents",
       holder: Object.freeze({ ...SIGNS_HOLDER, category: Object.freeze(['military']) }), // BAR8 K-PEOPLE (14f): a war measure is a command's or an office's
     },
     {
-      secret: "Has been feeding the enemy's quartermasters and their own the same false figures, and skimming from both requisitions",
-      stakes: "After the war both sides will compare books, and the difference will lead to this person",
+      secret: "Has been feeding the enemy's quartermasters the same false supply figures they feed their own, playing both requisitions for the skim",
+      stakes: "When the war ends, both sides will reconcile their books. The discrepancy points one direction",
     },
   ],
   religious_conversion: [
     {
-      secret: "Converted to the new faith in public, still keeps the old one in private, and informs on others like them to look sincere",
-      stakes: "They named people who trusted them, and some are already ruined. One more is still to be named",
+      secret: "Converted publicly to the ascendant faith while still practising the old one in private, and has been informing on other secret adherents to prove their sincerity",
+      stakes: "The people they named trusted them. Some are already ruined. One has not yet been named",
     },
     {
-      secret: "Was meant to hand over the deeds and endowments of the old religious institution, and has kept them in the confusion",
-      stakes: "Both faiths claim the property, and nobody else knows the deeds never changed hands",
+      secret: "Holds the deeds and endowments of the old religious institution, which they were meant to transfer, and has been quietly keeping them in the confusion",
+      stakes: "Both faiths claim the properties. Only this person knows the documents never actually moved",
       needs: ["institution: temple"],
     },
     {
-      secret: "Staged the 'miracle' that turned the settlement towards the new faith, and has hidden the evidence",
-      stakes: "The apparatus still exists. Anyone who found it could prove the miracle a fake and end every career built on the conversion",
+      secret: "Engineered the 'miracle' that tipped the settlement towards the new faith, and knows exactly how it was done",
+      stakes: "The apparatus still exists, hidden. Anyone who found it could prove the miracle a fake, and every career built on the conversion would fall with it",
     },
     {
-      secret: "Was a senior figure in the old faith, and surrendered its accounts, its sanctuary lists and its private sins to the new one for a place in it",
+      secret: "Was a senior figure in the old faith and surrendered its secrets (its finances, its sanctuary lists, its private sins) to the new one to secure a place",
       stakes: "The sanctuary lists named people now being hunted. {npc} was on a list this person handed over",
       needs: ["other npc"],
     },
     {
-      secret: "Has been forging records to strike out the old faith's marriages, oaths and births, with their inheritances and alliances",
-      stakes: "One of the families struck out has the means to check the originals",
+      secret: "Has been forging records to erase the old faith's marriages, oaths, and legitimacies, retroactively unmaking inheritances and alliances",
+      stakes: "One of the unmade legitimacies belongs to a family with the means to check the originals",
     },
     {
-      secret: "Knows the conversion was arranged over a debt and a marriage, with a foreign hand in it, and holds the letters that prove it",
+      secret: "Knows the conversion was arranged for reasons that had nothing to do with faith (a debt, a marriage, a foreign hand) and holds the correspondence that proves it",
       stakes: "{faction} would pay to bury it. The other faith would pay more to reveal it",
     },
   ],
   slave_revolt: [
     {
       secret: "Has been in secret contact with the revolt's leadership, brokering terms the governing power has refused to authorize",
-      stakes: "They have told no one. If it comes out, they will hang as a traitor",
+      stakes: "If the negotiation is discovered they hang as a traitor; if it fails the settlement burns. They have told no one",
     },
     {
-      secret: "Owned a share in the slaves worked here, and has been destroying the records of whom they owned",
+      secret: "Owned a share in the slaves worked here and has been destroying the records of exactly whom they owned before those records can be turned against them",
       stakes: "{npc} kept a copy. They have not yet decided what to do with it",
       needs: ["market","other npc"],
     },
     {
-      secret: "Freed and armed a group of the enslaved before the revolt began, and will not say why",
-      stakes: "Some of that group now lead the revolt, and could say who armed them",
+      secret: "Freed and armed a group of the enslaved themselves, quietly, before the revolt began, for reasons they have not disclosed and cannot now defend",
+      stakes: "Those they armed are among the revolt's leaders. If it is known who gave them steel, the answer implicates this person entirely",
     },
     {
-      secret: "Knows the revolt began with an atrocity the authorities ordered and then denied",
-      stakes: "This person filed the written order, and has been trying for six days to make it disappear",
+      secret: "Knows the revolt began because of a specific atrocity the authorities ordered and then denied",
+      stakes: "The order exists in writing. This person filed it. They have been trying to make it disappear for six days",
       holder: Object.freeze({ roles: Object.freeze([...HEAD_WORDS, 'scribe', 'clerk']), category: Object.freeze(['government', 'military']), notRoles: NOT_HEAD }), // BAR8 K-PEOPLE (14f): "This person filed it": an office's
     },
     {
-      secret: "Has arranged to flee with their wealth as soon as the revolt breaks through, and to abandon the defence they organize in public",
-      stakes: "Those holding out do so partly because they trust this person to lead them",
+      secret: "Has already arranged to flee with their wealth the moment the revolt breaks through, abandoning the defence they are publicly organizing",
+      stakes: "Those holding out are doing so partly on faith in this person's leadership. That faith is misplaced",
     },
     {
-      secret: "Is protecting one of the enslaved for private reasons, and holds back news that would help to contain the revolt",
+      secret: "Is protecting one specific enslaved person for private reasons, at the cost of intelligence that would help contain the revolt",
       stakes: "The person they are protecting is close to the revolt's leadership. The connection would ruin them if it were traced",
     },
     {
       // [D6 THE UNDERWAYS] the revolt uses the tunnels — content integration.
-      secret: "Was taking the enslaved out through the underways for weeks before the revolt broke, by smugglers' tunnels that are on no record",
+      secret: "Has been running the enslaved out through the underways for weeks before the revolt broke, using smugglers' tunnels no census ever recorded",
       stakes: "Those they moved are now among the revolt's fighters, and the tunnel-keepers know exactly who paid for the passage",
     },
   ],

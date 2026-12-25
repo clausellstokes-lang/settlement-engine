@@ -48,7 +48,7 @@ export const computeRelTension = (factionA, factionB, stressFlags, instFlags) =>
       return personality
         ? Array.isArray(personality)
           ? personality.join(' ')
-          : [personality.dominant, personality.flaw, personality.modifier].flatMap(traitWords).filter(Boolean).join(' ')
+          : [personality.dominant, personality.flaw, personality.modifier].filter(Boolean).join(' ')
         : '';
     },
     personalityA = getPersonality(factionA),
@@ -380,4 +380,3 @@ import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js';
 import { plainLetters } from '../../domain/display/plainLetters.js';
 import { widenedLeadsLast } from '../npc/tieWiden.js'; // TIES 2: who a new kind's lines name first
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
-import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

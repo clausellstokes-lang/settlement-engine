@@ -91,8 +91,8 @@ export default function AboutManifesto() {
         {/* The seal moment: the large house device + the motto caption in type
             (owner placement: the About page opens under the maker's seal). */}
         <div style={{ marginBottom: 18 }}><HouseColophon size={56} /></div>
-        <p>SettlementForge makes villages, towns and cities for game masters. You set the terrain, the trade route, the regional threat and a few other conditions. A settlement is forged to fit them, with its institutions, its economy, who holds power and the secrets its people keep.</p>
-        <p>You run it from its dossier: the pages that tell you who governs, what the place lives on, and why. They hold no stat blocks and no prices in coin, so they fit whatever fantasy game you play.</p>
+        <p>SettlementForge makes villages, towns and cities for game masters. You set the conditions: the terrain, the trade, the pressures on the region. A settlement is forged to fit them, with its institutions, its economy, who holds power and the secrets its people keep.</p>
+        <p>You run it from its dossier: the pages that tell you who governs, what the place lives on, and why. They hold no stat blocks and no prices in coin, so they fit whatever fantasy game you play. What becomes of the place is for you and your table.</p>
       </Band>
 
       <Plate bare caption="You set the first. Each of the others is forged from what stands before it.">
@@ -114,11 +114,11 @@ export default function AboutManifesto() {
       </Band>
 
       <Band id={anchorFor('premise')} title="Built from causes">
-        <p>If your players burn down a town’s granary, the dossier has already told you what it was worth.</p>
-        <p>The granary could feed the town for months behind a shut gate. Without it, the town has what is in its kitchens, and that lasts weeks.</p>
+        <p>Your players burn the granary. In most games nothing comes of it: the fire was a scene, and the scene is over.</p>
+        <p>Here you know what the fire cost, because the dossier says what the granary was worth. It could feed the town for months behind a shut gate. Without it, the town has what is in its kitchens, and that lasts weeks.</p>
         <p>Now add a famine. The harvest fails, so the town grows poor and unsafe, until few still accept its council’s right to rule. The people who hold the last of the grain become a power of their own, the Grain Holders.</p>
-        <p>All of it comes from the same rules that built the town.</p>
-        <p>This button forges a small mountain village, the same one for everyone. You need no account.</p>
+        <p>Nobody wrote that chain. It falls out of the same rules that built the town.</p>
+        <p>Rather see one than read about it? This button forges a small mountain village, the same one for everyone. You need no account.</p>
         <ForgeExactButton />
       </Band>
 
@@ -127,35 +127,35 @@ export default function AboutManifesto() {
         <h3>What you set</h3>
         <p>Size comes first. After it come the trade route, the terrain, what the land still yields, the regional threat and, if you want one, a crisis. Change any of them and you get a different settlement.</p>
         <p>Five priorities sway which institutions a settlement gets: Economy, Military, Magic, Religion and Crime. Raise Religion and a monastery becomes likelier, not certain. The five act together too, so high Religion with low Magic can give you a settlement that hunts magic as heresy.</p>
-        <p>Sometimes what comes out is not what you pictured. Play the settlement you were given, or forge another with some institutions forced and others excluded.</p>
+        <p>Sometimes what comes out is not what you pictured. Play the settlement you were given, or forge another: force what must stand and exclude what must not.</p>
         <p>With a free account you can set all of this on a tablet or larger screen, or leave any of it to chance. On a phone you choose the size, and chance does the rest.</p>
         <h3>What follows from it</h3>
         <p>Say you marked the town’s grain fields as depleted. The mill and the taverns now depend on the grain that carts bring in.</p>
-        <p>The town need not be poorer for all that, because the carts keep it fed. Its wealth comes from its road and its trades, from the weight you gave its economy, and from being fed and safe. So a town can be comfortable and still go hungry when its road closes.</p>
-        <p>Power is built the same way. Each power draws its strength from the institutions behind it, and the one that rules needs its standing as well. Poverty, crime, hunger and weak defences wear that standing down.</p>
-        <h3>In the dossier</h3>
+        <p>The town need not be poorer for all that, because the carts keep it fed. Its wealth comes from its road and its trades, from the weight you gave its economy, and from being fed and safe. So a comfortable town can rest on a fragile base, and this one rests on a road.</p>
+        <p>Power is built the same way. Each power draws its strength from the institutions behind it, and the one that rules needs its standing as well. Poverty, crime, hunger and weak defences wear that standing down, which is how a failed harvest reached the council.</p>
+        <h3>What you can trace back</h3>
         <p>Start at the tavern. On “Economics” the dossier says: “Meals, ale and lodging here depend on grain brought in, which a siege, a closed road or a blockade would cut off.”</p>
-        <p>Follow the bread back, on the same page, and you come to “Grain fields (depleted)”, which is what you set.</p>
+        <p>Follow the bread back, on the same page, and you come to “Grain fields (depleted)”. That was your doing.</p>
         <AboutDossierPage />
         <p>“Power” does the same for the council: “Poverty and insecurity have cost the Town Council its standing.”</p>
         <p>Where magic stands in for a field or a road, the dossier marks it. Druids may coax a harvest from spent ground, and strong magic can supply a city that no road reaches. You can see what would fall if the magic failed.</p>
       </Band>
 
       <Band id={anchorFor('table')} title="Yours to keep and to change">
-        <p>You can make up a town in an evening. Keeping it is harder, because when the party doubles back a year later you have to know who ran the mill and what she wanted.</p>
-        <p>A saved settlement does the remembering, and a free account keeps {FREE_SAVE_LIMIT} of them. Your own notes stay with it.</p>
+        <p>You can make up a town in an evening. The work is in keeping it: who ran the mill and what she wanted, still to hand when the party doubles back a year later.</p>
+        <p>A saved settlement does the remembering, and a free account keeps {FREE_SAVE_LIMIT} of them. Your own notes stay with it, the burned granary among them.</p>
         <p>When you come back to one, “Foundations” sums the place up in {CD.causal.variableCount} measures, from its food to its law and order. Each has one word, such as “Strained”, and the weakest come first.</p>
         <p>You can change it too, though not on a phone: rename it and anyone in it, add or delete a person, put its story in your own words. Change its size, terrain or resources, add or remove an institution, a trade good or a crisis{POWERS_PAGE_OPEN ? ', or choose who rules' : ''}, and you see what else that changes before you save. Its Chronicle keeps every change, and you can go back to a version from the last 30 days.</p>
         <h3>At the table</h3>
-        <p>Behind most of a town’s institutions is a named person who wants something, such as the granary keeper or the senior priestess. Ask where the smith’s iron comes from, or who holds power and who opposes them, and there is an answer. Type the person, place or service your players ask for, and if the town has it, the dossier finds it.</p>
-        <p>A player may look for something the settlement does not have. This town has no one to lift a curse, because none of its institutions can, so the party has to find out who can and how far away they live.</p>
-        <p>A private link opens a page for your players: the settlement as a visitor knows it, with its trade, its services, who governs and the people worth knowing. Your secrets are left out.</p>
+        <p>Behind most of a town’s doors is a named person who wants something, from the granary keeper to the senior priestess. Ask where the smith’s iron comes from, or who holds power and who opposes them, and there is an answer. Whichever way your players turn, type the person, place or service they ask for: if the town has it, the dossier finds it.</p>
+        <p>When a settlement lacks what a player looks for, the gap is part of the settlement. This town has no one to lift a curse, because none of its institutions can. So the party must ask who can, how far away they live, and what the help will cost.</p>
+        <p>Hand your players the settlement. A private link opens their page: the settlement as a visitor knows it, with its trade, its services, who governs and the faces worth knowing. Your secrets are left out.</p>
       </Band>
 
       <Band id={anchorFor('time')} title="When time passes">
         <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} block />
-        <p>On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run and read what changed and why. If the granary burns there, food runs shorter and people trust the council less.</p>
-        <p>Neighbours trade there, and quarrel. A war drains the economy, which weakens the settlement, which pushes it back towards peace. No named character dies of it.</p>
+        <p>On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run and read what changed and why. Burn the granary there and food runs shorter, and so does trust in the council.</p>
+        <p>Neighbours trade there, and quarrel. A war drains the economy, which weakens the settlement, which pushes it back towards peace. No named character dies of it: that story is yours to tell.</p>
         <p>All of this comes with <A href="/pricing">Cartographer</A>, the paid plan. So do gods, guilds and goods of your own, and the Surveyor, the AI you ask about a settlement. The <A href="/roadmap">Roadmap</A> says what else is being built.</p>
       </Band>
 

@@ -51,29 +51,24 @@ function emit() {
 // not saved sets one guard, which navigate and navigatePath ask before they move. The guard is handed the move; it answers
 // false to hold it (and makes the move itself later, once its question is answered, after clearing itself), anything else
 // to let it go now. With no guard set, both behave exactly as before.
-// THE LAST ONE SET IS ASKED, and where it is cleared the one set before it stands again (2026-12-25): a town not saved on Create
-// keeps its guard under the one of a page opened in it. The guard is told the address the move goes to, as well.
-/** @typedef {((go: () => void, url?: string) => unknown) & { stays?: boolean }} LeaveGuard */
-/** @type {LeaveGuard[]} */
-let leaveGuards = [];
+/** @type {((go: () => void) => unknown) | null} */
+let leaveGuard = null;
 
 /**
- * Set a leave guard over any that stands; returns the function that clears it (and only it).
- * @param {LeaveGuard} guard
+ * Set the one leave guard; returns the function that clears it (and only it).
+ * @param {(go: () => void) => unknown} guard
  */
 export function setLeaveGuard(guard) {
-  if (typeof guard !== 'function') return () => {};
-  leaveGuards = [...leaveGuards.filter((g) => g !== guard), guard];
-  return () => { leaveGuards = leaveGuards.filter((g) => g !== guard); };
+  leaveGuard = typeof guard === 'function' ? guard : null;
+  return () => { if (leaveGuard === guard) leaveGuard = null; };
 }
 
 /** The guard that stands, for a move inside a page (hooks/useScreenSteps.js). */
-export const leaveGuardNow = () => leaveGuards.at(-1) ?? null;
+export const leaveGuardNow = () => leaveGuard;
 
-/** Whether the guard holds this move. @param {() => void} go @param {string} url */
-function heldByGuard(go, url) {
-  const guard = leaveGuardNow();
-  return !!guard && guard(go, url) === false;
+/** Whether the guard holds this move. @param {() => void} go */
+function heldByGuard(go) {
+  return !!leaveGuard && leaveGuard(go) === false;
 }
 
 /**
@@ -89,9 +84,9 @@ function heldByGuard(go, url) {
  */
 export function navigate(view, opts = {}) {
   if (typeof window === 'undefined') return;
+  if (heldByGuard(() => navigate(view, opts))) return;
   const { params, replace = false, search = '', hash = '', scroll = true } = opts;
   const url = viewToPath(view, params) + search + hash;
-  if (heldByGuard(() => navigate(view, opts), url)) return;
   if (url === currentHref() && !replace) return; // don't stack identical entries
   if (replace) window.history.replaceState(window.history.state, '', url);
   else window.history.pushState(null, '', url);
@@ -106,7 +101,7 @@ export function navigate(view, opts = {}) {
  */
 export function navigatePath(path, opts = {}) {
   if (typeof window === 'undefined') return;
-  if (heldByGuard(() => navigatePath(path, opts), path)) return;
+  if (heldByGuard(() => navigatePath(path, opts))) return;
   if (!isSafeNextPath(path)) { navigate('generate', opts); return; }
   const { replace = false, scroll = true } = opts;
   if (replace) window.history.replaceState(window.history.state, '', path);

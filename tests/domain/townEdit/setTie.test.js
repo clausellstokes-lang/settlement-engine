@@ -143,11 +143,7 @@ describe('what a choice writes', () => {
         const row = after.relationships[s.relationships.indexOf(tie)];
         held(after, row, from, tie.to, tie.archetypeKey);
         expect(row.id, 'an id of a count of its own').toBe('tie_made_1');
-        // SET TO THE NEW TRUTH (the owner's word of 2026-12-25, peace ends a conflict): where the two who were at odds no longer are, and nobody else is across
-        // their powers, the conflict's address goes with the tie's (it held the tie's address alone)
-        const atPeace = s.conflicts.filter((c) => !after.conflicts.some((x) => cardPartAddress('conflict', x) === cardPartAddress('conflict', c))).map((c) => cardPartAddress('conflict', c));
-        expect(addressesGone(done.delta).sort()).toEqual([cardPartAddress('relationship', tie), ...atPeace].sort());
-        for (const address of atPeace) expect(done.delta.some((l) => l.op === 'remove' && l.thing.kind === 'quarrel' && `card:conflict:${l.thing.id}` === address && l.cause === 'peace_made')).toBe(true);
+        expect(addressesGone(done.delta)).toEqual([cardPartAddress('relationship', tie)]);
         expect(after.townEditCounters.tie).toBe(2);
         first += 1;
       }

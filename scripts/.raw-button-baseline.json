@@ -4,6 +4,7 @@
   "src/components/EntityPicker.jsx",
   "src/components/HomeHero.jsx",
   "src/components/PipelineRail.jsx",
+  "src/components/PrivacySettings.jsx",
   "src/components/StaleNarrativeModal.jsx",
   "src/components/TradeDynamicsPanel.jsx",
   "src/components/auth/AuthPanel.jsx",

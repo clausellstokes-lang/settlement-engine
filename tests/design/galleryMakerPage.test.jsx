@@ -196,7 +196,7 @@ describe('a person\'s settlements: the page in the form of a collection', () => 
     mocks.rpc.mockResolvedValue({ data: null, error: null });
     render(<GalleryMakerPage routeMaker="No_Such_Name" />);
     const none = await screen.findByRole('heading', { level: 1, name: 'Page not found' });
-    expect(none.closest('.sg > .sg-sheet > .sg-head')).toBeTruthy(); // one paper for every page (the owner, 2026-12-25)
+    expect(none.closest('.sg > .sg-sheet.sg-sheet--reading > .sg-head')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Go to the Gallery' }).closest('.sg-actions')).toBeTruthy();
     expect(mocks.rpc).toHaveBeenCalledTimes(1);
   });

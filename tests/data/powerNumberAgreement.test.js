@@ -260,13 +260,13 @@ describe('the crisis secrets (stressInstitutionEffects.js, filled as npcGenerato
   it('a plural power takes the plural verb, wherever it stands', () => {
     const t = fills(MANY);
     expect(t.flatMap((x) => wrongVerb(x, MANY, true)).filter((x) => !/considers/.test(x))).toEqual([]); // "considers" right after the name: NAMES-2's withPowerVerb, after the fill
-    expect(t.join('\n')).toContain(`that the ${MANY} helped cause the trouble the newcomers are fleeing, and ${powerVerb(MANY, 'has', 'have')} been concealing it`);
-    expect(t.join('\n')).toContain(`The ${MANY} ${powerVerb(MANY, 'is', 'are')} about to make their own count of the sick`);
+    expect(t.join('\n')).toContain(`that the ${MANY} helped cause and ${powerVerb(MANY, 'has', 'have')} been concealing`);
+    expect(t.join('\n')).toContain(`The ${MANY} ${powerVerb(MANY, 'is', 'are')} about to do their own independent count`);
   });
   it('a singular power takes the singular verb, and its "they"/"their" stand (CV7)', () => {
     const t = fills(ONE);
     expect(t.flatMap((x) => wrongVerb(x, ONE, false))).toEqual([]);
-    expect(t.join('\n')).toContain(`The ${ONE} is about to make their own count of the sick`);
+    expect(t.join('\n')).toContain(`The ${ONE} is about to do their own independent count`);
     expect(t.join('\n')).toMatch(new RegExp(`The ${ONE} suspects it\\. They've been watching`));
   });
   it('NAMES-4: every secret and stake, its power in both numbers, differs only by number, the right way round, and every form differs', () => {
@@ -335,7 +335,7 @@ describe('the crisis secrets (stressInstitutionEffects.js, filled as npcGenerato
 
 describe('the pressure sentences (narrativeText.js)', () => {
   /** the two rows whose agreeing word stands inside a literal the presumed-things walker banks (named in the hand-back) */
-  const BANKED = [new RegExp(` ${'controls'} one district and the institutions inside it`), new RegExp(`can still ${'meet'}, but nothing decided there stands`)];
+  const BANKED = [new RegExp(` ${'controls'} one district and the institutions inside it`), new RegExp(`still ${'meets'}, but nothing it decides stands`)];
   const rows = (top, gov) => (setActiveRng(createPRNG('names-3')), Object.values(PRESSURE_SENTENCES))
     .flatMap((f) => f({ name: 'Easford', topFaction: top, govFaction: gov, powerCount: 3, topNPCName: 'Ada Vell', topNPCRole: 'elder' }))
     .map((r) => (typeof r === 'string' ? r : r.text)).filter((t) => !BANKED.some((b) => b.test(t)));
@@ -348,7 +348,7 @@ describe('the pressure sentences (narrativeText.js)', () => {
     const t = rows(ONE, ONE).join('\n');
     expect(rows(ONE, ONE).flatMap((x) => wrongVerb(x, ONE, false))).toEqual([]);
     expect(t).toContain(`and now ${powerVerb(ONE, 'finds', 'find')} that`);
-    expect(t).toContain(`Either ${'they are'} bad at it`);
+    expect(t).toContain(`which either means ${"they're"} incompetent`);
   });
   it('NAMES-4: every row on every branch, its leading and its governing power each in both numbers, differs only by number, the right way round', () => {
     // every branch a row takes on the record: the insurgency's two arms (a force or none; a thorp or larger), the migration's

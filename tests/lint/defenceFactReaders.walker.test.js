@@ -158,7 +158,7 @@ describe('the palisade, the prison, the hospital and the healer have one reader 
     expect(readsAtoms('hasPrison: home.hasPrison,')).toBe(false);
     expect(readsAtoms('hasHospital: home.hasHospital || home.hasHealer,')).toBe(false);
     expect(readsAtoms("&& ['healer', 'religious'].includes(state.roleArchetype),")).toBe(false);
-    expect(readsAtoms("if (out.includes('among pastures and earthworks') && !factsOf(source).defence.walls) {")).toBe(false);
+    expect(readsAtoms("if (out.includes('on pasture and earthwork') && !factsOf(source).defence.walls) {")).toBe(false);
     expect(Object.keys(counted(readsAtoms)).length).toBeGreaterThan(5);
   });
   test('every file reads exactly its banked count, and no file reads outside the register', () => {

@@ -5,9 +5,9 @@
  * The cards render the Mossgate / Black Crag / Cnocby sample trio (imported
  * from src/data/sampleSettlements.js — the same source the Library empty-state
  * uses), and 'Visit <name>' (the owner's copy, 2026-10-30) drives the SAME fork wiring as the Library
- * (hooks/useSampleFork.js): the sample's config loaded WITHOUT its seed, then
- * generateSettlement(seed) with the sample's own seed, then navigate. (Walk W1, owner
- * order 2026-07-21, ledger 13da1e95; the seed the same for everybody since the owner's word of 2026-12-25.) The seed left the config patch on 2026-09-16:
+ * (SettlementsPanel.forkSample): the sample's config loaded WITHOUT its seed, then
+ * generateSettlement(seed) with a user-suffixed seed, then navigate. (Walk W1, owner
+ * order 2026-07-21, ledger 13da1e95.) The seed left the config patch on 2026-09-16:
  * a `seed` in the persisted config made the pipeline refuse every later generation
  * in that browser (tests/store/generateStrayConfigSeed.test.js runs the real path).
  *
@@ -22,9 +22,8 @@
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
+import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 import { REFUSAL_SURFACES } from '../../src/lib/refusalReasons.js';
-import { fixture } from '../../src/components/home/landingFixture.js';
 
 const actions = {
   generateSettlement: vi.fn(() => Promise.resolve({ name: 'x', tier: 'town' })),
@@ -64,26 +63,32 @@ describe('FoundingWorlds', () => {
     for (const s of SAMPLE_SETTLEMENTS) {
       expect(screen.getByText(s.name)).toBeTruthy();
     }
-    expect(screen.getAllByRole('button', { name: /^Visit / })).toHaveLength(SAMPLE_SETTLEMENTS.length);
+    expect(screen.getAllByRole('button', { name: /^Forge your own /i })).toHaveLength(SAMPLE_SETTLEMENTS.length);
   });
 
-  test('visiting a sample opens its own settlement: the village of the home page, by its seed and its settings', async () => {
+  test('forking a sample drives the library fork path with the user-suffixed seed', async () => {
     installMatchMedia();
     const onNavigate = vi.fn();
     const FoundingWorlds = await load();
-    const { SAMPLE_SETTLEMENTS } = await import('../../src/data/sampleSettlements.js');
+    const { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } = await import('../../src/data/sampleSettlements.js');
+    const { migrateConfig } = await import('../../src/components/settlements/helpers.js');
     const first = SAMPLE_SETTLEMENTS[0];
 
     render(<FoundingWorlds onNavigate={onNavigate} />);
-    const forkButtons = screen.getAllByRole('button', { name: /^Visit / });
+    const forkButtons = screen.getAllByRole('button', { name: /^Forge your own /i });
     fireEvent.click(forkButtons[0]);
 
-    // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): was a seed
-    // suffixed by who pressed. Cnocby's is the home page's own, with that page's recorded settings.
-    expect(first.name).toBe('Cnocby');
-    const seed = fixture.seed;
+    // No auth.user in the mock, so the door resolves the suffix through
+    // forkIdentity and gets THIS VISITOR'S salt (lib/anonForkSalt.js). It used to
+    // get the constant 'anon', which is the same constant in every browser — two
+    // anonymous visitors forked byte-identical worlds (REVIEW-P F1, ODQ §934.63).
+    // Recomputed here through the same seam rather than pinned to a literal: the
+    // salt is minted, and both sides read it from the one jsdom localStorage.
+    const { forkIdentity } = await import('../../src/lib/anonForkSalt.js');
+    const seed = forkSeedFor(first, forkIdentity(undefined));
+    expect(seed).not.toBe(`${first.config.seed}-anon`);
     // RE-AIMED (MEND 2 (A)): OLD the sample's config was a patch of the stored form; NEW it is the forge's own argument.
-    const config = { ...fixture.forge.config, _forkedFromSample: first.id };
+    const config = { ...migrateConfig(forkConfigFor(first)), _forkedFromSample: first.id };
     await waitFor(() => expect(actions.generateSettlement).toHaveBeenCalled());
     expect(actions.updateConfig).not.toHaveBeenCalled();
     // The seed is the generation ARGUMENT and never rides the config.
@@ -94,7 +99,7 @@ describe('FoundingWorlds', () => {
     // curated-seed intent, ODQ §934.24(b)) and WHERE they clicked (REVIEW-P F12, so
     // this strip and the hero beside it stop painting one refusal twice).
     await waitFor(() => expect(actions.generateSettlement)
-      .toHaveBeenCalledWith(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config, forkPriorities: FORK_PRIORITIES_ROLLED, at: REFUSAL_SURFACES.FOUNDING_WORLDS }));
+      .toHaveBeenCalledWith(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config, at: REFUSAL_SURFACES.FOUNDING_WORLDS }));
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
   });
 });
@@ -102,7 +107,7 @@ describe('FoundingWorlds', () => {
 describe('FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08)', () => {
   // RE-AIMED (CURES AFTER 18, unit (R18)): the blot's ink is read from `--blot-ink`; the box's own fill is empty at
   // first paint by `f06cdb496a` (BLOT EACH 1 (B1), the owner's words of 2026-12-19: no button shows its box).
-  const faces = () => screen.getAllByRole('button', { name: /^Visit / }).map((b) => b.style.getPropertyValue('--blot-ink'));
+  const faces = () => screen.getAllByRole('button', { name: /^Forge your own / }).map((b) => b.style.getPropertyValue('--blot-ink'));
   test('/create (no prop): the three Visit buttons stay the gold primary', async () => {
     installMatchMedia();
     const FoundingWorlds = await load();
@@ -118,27 +123,28 @@ describe('FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08)'
   });
 });
 
-// RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): the button reads "Visit <name>"
-// and opens the sample's own settlement; was "Forge your own <name>", a new draft under the presser's own seed (row 33).
-describe('FoundingWorlds: "Visit <name>" names the act', () => {
+// THE CHAIR'S RULING ON ROW 33 OF THE STRICT PASS'S UNIT A (2026-12-15): THE CONTROL NAMES ITS ACT. Each card's one
+// button forges a NEW draft from the sample's settings under the presser's own seed (forkSeedFor), named as the sample
+// (its `customName`), so it reads "Forge your own <name>" on both faces, its spoken name equal to its printed words.
+describe('FoundingWorlds: "Forge your own <name>" names the act (the strict pass, unit A, row 33)', () => {
   for (const face of ['create', 'landing']) {
-    test(`${face}: each button reads "Visit <name>" and opens that sample's own seed, named as the sample`, async () => {
+    test(`${face}: each button reads "Forge your own <name>" and forges a new draft under the presser's seed, named as the sample`, async () => {
       installMatchMedia();
+      actions.updateConfig.mockClear();
+      actions.generateSettlement.mockClear();
       const FoundingWorlds = await load();
-      const { SAMPLE_SETTLEMENTS } = await import('../../src/data/sampleSettlements.js');
+      const { SAMPLE_SETTLEMENTS, forkSeedFor } = await import('../../src/data/sampleSettlements.js');
+      const { forkIdentity } = await import('../../src/lib/anonForkSalt.js');
       render(<FoundingWorlds onNavigate={() => {}} face={face} />);
-      const buttons = screen.getAllByRole('button', { name: /^Visit / });
-      expect(buttons.map((b) => b.textContent)).toEqual(['Visit Cnocby', 'Visit Mossgate', 'Visit Black Crag']);
-      expect(screen.queryAllByRole('button', { name: /forge/i })).toHaveLength(0);
-      for (const sample of SAMPLE_SETTLEMENTS) {
-        actions.generateSettlement.mockClear();
-        fireEvent.click(await screen.findByRole('button', { name: `Visit ${sample.name}` }));
-        await waitFor(() => expect(actions.generateSettlement).toHaveBeenCalledTimes(1));
-        const [seed, options] = actions.generateSettlement.mock.calls[0];
-        expect(seed).toBe(sample.name === fixture.town.name ? fixture.seed : sample.config.seed);
-        expect(options.config.customName).toBe(sample.name);
-        await waitFor(() => expect(screen.getByRole('button', { name: `Visit ${sample.name}` })).toBeTruthy()); // the press has ended
-      }
+      const buttons = screen.getAllByRole('button', { name: /^Forge your own / });
+      expect(buttons.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`));
+      expect(screen.queryAllByRole('button', { name: /^Visit / })).toHaveLength(0);
+      const sample = SAMPLE_SETTLEMENTS[0];
+      fireEvent.click(screen.getByRole('button', { name: `Forge your own ${sample.name}` }));
+      const seed = forkSeedFor(sample, forkIdentity(undefined));
+      expect(seed).not.toBe(sample.config.seed);
+      await waitFor(() => expect(actions.generateSettlement).toHaveBeenCalledWith(seed, expect.anything()));
+      expect(actions.generateSettlement.mock.calls.at(-1)[1].config.customName).toBe(sample.name);
     });
   }
 });

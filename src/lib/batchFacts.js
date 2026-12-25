@@ -64,7 +64,7 @@ export function accountKind(auth, staff = false) {
 const PAGES = new Set([
   '/', '/home', '/forge', '/settlements', '/realm', '/map', '/compendium', '/gallery', '/gallery/at-war', '/gallery/most-alive', '/workshop',
   '/about', '/about/what-this-is', '/about/guide', '/how-to', '/account', '/admin', '/pricing', '/founders', '/first-hundred', '/roadmap',
-  '/terms', '/privacy', '/refunds', '/feedback', '/search', '/covenant', '/bounty', '/screen',
+  '/terms', '/privacy', '/refunds', '/feedback', '/covenant', '/bounty', '/screen',
   '/compare', '/compare/chatgpt', '/compare/worldographer', '/compare/kanka',
   '/signin', '/register', '/reset-password', '/set-new-password', '/verify-email', '/confirm-email', '/checkout/success',
 ]);

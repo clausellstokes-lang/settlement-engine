@@ -17,7 +17,7 @@ import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
 /** [seed, what must NOT print, what the line prints] */
 const ROWS = /** @type {ReadonlyArray<[string, string[], string]>} */ ([
   // a desert thorp, no market, a headwoman
-  ['r2r-thorp-4', ['hillside', 'market', 'court'], 'built of round thatched houses in the desert.'],
+  ['r2r-thorp-4', ['hillside', 'market', 'court'], 'built of round thatched houses on desert ground.'],
   // a hamlet of the plains, no market, a feudal stewardship: the court stays, the market and the hillside go
   ['r2r-hamlet-0', ['hillside', 'market'], 'built of round thatched houses on the open plain, around a court that travels.'],
   // a hamlet, no market, a household council

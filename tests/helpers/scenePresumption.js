@@ -129,14 +129,14 @@ export const PRESUMES = Object.freeze({
 export const SENSE_PRESUMES = Object.freeze({
   'The smell of sawn timber is everywhere in {name}, and so is the sawdust.': ['timber reaches the saws'],
   'Stacks of seasoning planks line the road in, taller than the carts that wait for them.': ['timber reaches the saws'],
-  'You hear saws in one yard after another all day.': ['timber reaches the saws'],
-  'Drovers push their herds along the road, and the pens stink.': ['herds live'],
+  'The rasp of the saws carries from yard to yard all through the day.': ['timber reaches the saws'],
+  'Drovers push their herds along the road, and the whole place smells of the pens.': ['herds live'],
   'The lowing of penned cattle carries across {name} at every hour.': ['herds live'],
   'Hurdles and holding pens crowd the edge of the settlement, full and noisy.': ['herds live'],
   'Magic is a trade in {name} like any other: signs offer enchanting and identification by the hour.': ['enchanting'],
   'Stallholders call their wares over the noise of the market.': ['market open'],
   'The market is loud with haggling long before noon.': ['market open'],
-  'A knot of buyers is arguing over a price with a seller who is enjoying it.': ['market open'],
+  'A knot of buyers argues over a price, and the seller enjoys every word of it.': ['market open'],
   'A child weaves between the stalls with a basket bigger than she is.': ['market open'],
   'Pilgrims crowd the road in, and every second stall sells candles, tokens or someone\'s blessing.': ['market open'],
   'Spice and drying herbs scent every lane, and the stalls are piled with them.': ['market open'],
@@ -152,7 +152,7 @@ export const GENERAL_PRESUMES = Object.freeze({
   'No guild keeps a house at {settlement}\'s market: the town\'s own hold on trade there is the stall fee.': ['market open'],
   'Buying and selling at {settlement} is done face to face at the market with no guild between seller and buyer.': ['market open'],
   'A stranger can set up and sell at {settlement} on the next market day with nobody\'s leave but the stall-keeper\'s.': ['market open'],
-  'The guilds are a power at {settlement}, and anyone trading at its market reckons with them.': ['market open'],
+  'The guilds are a power at {settlement} all the same, and anyone trading at its market reckons with them.': ['market open'],
   'Anyone new to {settlement} who needs a meal or a bed is sent to the monks.': ['monks lodge'],
 });
 
@@ -160,10 +160,9 @@ const LONG_PRESENCE = 'it shows the long presence of the trade, not the work of 
 /** NAMED EXCLUSIONS: a (line, presumption) the detector finds and judges TRUE, with its reason; `line` is the template (`{name}` for the settlement). */
 export const EXCLUDED = Object.freeze(/** @type {ReadonlyArray<{ line: string, presumes: string, why: string }>} */ ([
   { line: 'Soot from the forges has darkened the house fronts of {name} nearest the smithies.', presumes: 'house at work', why: LONG_PRESENCE },
-  // 5645ad2bd6 put this line in the place of the burn-scarred hands, which stood here with the same judgement; the list had not followed it
-  { line: 'Years of cinders from the forges are trodden into the lanes outside their doors.', presumes: 'house at work', why: LONG_PRESENCE },
+  { line: 'More than one person you pass has the burn-scarred hands of someone who works at a forge.', presumes: 'house at work', why: LONG_PRESENCE },
   { line: 'Old horseshoes and broken tools lie in a pile behind a smithy, waiting to go back into the fire.', presumes: 'house at work', why: LONG_PRESENCE },
-  { line: 'The lane is all hoofprints and dung, and you have to watch where you step.', presumes: 'house at work', why: 'a few animals leave as much, and a house short of livestock keeps some' },
+  { line: 'Hoofprints and dung mark the lane, and you learn quickly to watch where you step.', presumes: 'house at work', why: 'a few animals leave as much, and a house short of livestock keeps some' },
 ]));
 
 /** Every sense line, with its key and its declared presumptions. */

@@ -48,10 +48,7 @@
    width; under it, or where the line has no room for it, that row stands above the pair, far enough from it that two blots never meet. */
 .sg .lib-acts { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-4); }
 .sg .lib-acts__row { display: flex; align-items: center; gap: var(--space-4); }
-.sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 72px; }
-/* the two of one size by their columns, never by their letters: each as wide as the wider word asks (LAST CHECKS 1; on a tablet
-   "Delete" was as wide as the least width allowed, and with a wider letter wider than "Visit") */
-.sg .lib-pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-4); }
+.sg .lib-acts__row > .sf-btn { min-width: 72px; }
 .sg .lib-acts--many { flex-direction: column; align-items: flex-end; }
 @media (max-width: 1100px) { .sg .lib-acts { flex-direction: column; align-items: flex-end; } }
 
@@ -59,9 +56,9 @@
 @media (max-width: 1000px) {
   .sg .lib-table td, .sg .lib-table th { padding-left: 14px; }
   .sg .lib-size > span, .sg .lib-health > span { min-width: 0; }
-  .sg .lib-acts__row, .sg .lib-pair { gap: var(--space-3); }
+  .sg .lib-acts__row { gap: var(--space-3); }
   .sg .lib-acts__row--changes { flex-wrap: wrap; justify-content: flex-end; }
-  .sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 62px; }
+  .sg .lib-acts__row > .sf-btn { min-width: 62px; }
 }
 
 .sg .lib-flush { margin-left: -9px; } /* a press drawn as words stands with its words on the edge of the lines it belongs to */
@@ -91,7 +88,6 @@
 
 /* in "Select" the mark stands before the picture */
 .sg .lib-table td.lib-tally { width: 1%; white-space: nowrap; }
-.sg .lib-tally input:focus-visible + span { outline: 3px solid var(--sf-focus); outline-offset: 2px; } /* the ring of the mark that is drawn */
 .sg .lib-table td.lib-tally + td { padding-left: var(--space-2); }
 
 /* the date keeps its one line wherever there is room for it; on a tablet, in a folder's line in "Select", there may be none */
@@ -106,30 +102,5 @@
   .sg .lib-words h3 { font-size: 17px; } /* one step under the desk's 18, so that a name of twenty letters keeps its one line beside the picture */
   .sg .lib-acts { flex-flow: row wrap; justify-content: flex-start; margin-top: var(--space-3); }
   .sg .lib-acts__row { display: contents; } /* every press of the line in one row that wraps */
-  .sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 76px; }
-  .sg .lib-pair { gap: var(--space-4); }
+  .sg .lib-acts__row > .sf-btn { min-width: 76px; }
 }
-
-/* THE LIST AT A SETTLEMENT'S ADDRESS stands on a settlement's ground until the Library has said that it does not hold that settlement; from then on
-   it has the Library's own ground and paper (App.jsx, `listAtItsAddress`), and nothing here. A settlement's ground draws no paper of its own (siteWash.css, section 6): the
-   sheet carries that ground's paper itself, so that no word stands on the painting. The paper is placed from the sheet (that ground's
-   own is placed from the box round it, which here is the window's width) and lies about it as every page's does: its head band above the
-   box, its foot begun inside the box's own foot room (`--foot-lap` of the other pages, 52 px), nothing under it but the ground's room. */
-.page-wash[data-sheet="dossier"] .sg.lib-sheet:has(> .lib-sheet__paper) { padding: var(--wash-dt, 34px) 0 0; }
-.page-wash[data-sheet="dossier"] .sg .sg-sheet.lib-sheet__paper { position: relative; isolation: isolate; background: var(--dossier-ground-paint, var(--sem-page-bg)); }
-.page-wash[data-sheet="dossier"][data-paper] .sg .sg-sheet.lib-sheet__paper.dossier-ground::after {
-  top: calc(0px - var(--wash-dt));
-  bottom: calc(52px - var(--wash-db));
-  mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
-    var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
-}
-@media (max-width: 600px) {
-  /* the whole window, as every page's paper on a phone, whose ground is the paper's own tone down to the footer */
-  .page-wash[data-sheet="dossier"] .sg .sg-sheet.lib-sheet__paper { margin-inline: calc((100% - 100vw) / 2); padding-top: var(--space-3); }
-  .page-wash[data-sheet="dossier"][data-paper] .sg .sg-sheet.lib-sheet__paper.dossier-ground::after {
-    bottom: -40px;
-    mask-size: 100% 100%, var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
-  }
-}
-/* from 601 to 639 px main's own room is 12 px (App.jsx), and the paper stands 24 px in at every width */
-@media (min-width: 601px) and (max-width: 639.98px) { .page-wash[data-sheet="dossier"] .sg.lib-sheet:has(> .lib-sheet__paper) { padding-inline: var(--space-3); } }

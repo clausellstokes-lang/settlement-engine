@@ -21,3 +21,13 @@ export async function loadSettlementDoor() {
 export function foldNow(settlement, options) {
   return door && settlement ? door.foldSeat(settlement, options) : settlement;
 }
+
+/**
+ * An imported place's narrated copy and events, opened beside its settlement (`openSave`); as they are until the door is loaded.
+ * @param {Record<string, unknown>} settlement as the file held it @param {{ aiData: any, campaignState: any }} lifecycle
+ * @returns {{ aiData: any, campaignState: any }}
+ */
+export function openedLifecycleNow(settlement, { aiData, campaignState }) {
+  const open = door ? door.openSave({ settlement, aiData, campaignState }) : { aiData, campaignState };
+  return { aiData: open.aiData, campaignState: open.campaignState };
+}

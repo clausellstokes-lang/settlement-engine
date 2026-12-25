@@ -28,8 +28,8 @@ export const TEXT_FLOOR = 14;
 
 const LOOP_LABEL = 'The loop: from conditions to people, and back';
 
-/** THE PHONE'S OWN PROPORTIONS (CURES LOOK 4, unit (j); the chair's order of 13:31 UTC on 2026-12-16): at a phone (and, since
- *  2026-12-25, under 768 px: styles/aboutPage.css) each schematic is drawn with the same pieces stacked from top to bottom on a viewBox this wide,
+/** THE PHONE'S OWN PROPORTIONS (CURES LOOK 4, unit (j); the chair's order of 13:31 UTC on 2026-12-16): at a phone (600 px and
+ *  under, styles/aboutPage.css) each schematic is drawn with the same pieces stacked from top to bottom on a viewBox this wide,
  *  so that its words render at 14 CSS px or more on a 390 screen (its column about 342 px: a scale of about 1.14). The desk
  *  drawing is unchanged. Same words, inks and strokes. @enforced-by e2e/about-schematics-phone.spec.js */
 export const PHONE_W = 300;

@@ -246,7 +246,7 @@ describe('BAR8-DESKS-ECO · item 5: the brewer\'s tavern secret', () => {
 // declares `no trade at work: building` (`tradeAtWork.js :: BUILDING_HOUSE_IDS`, by catalogue id): refused where a building
 // house stands and is not short; the atom FALSE, never unanswered, where none stands. The anchors: bar0-city-wartime-rand-38
 // (K's 15e of the 150: its Carpenters (5-15)) and bar0-town-occupied-rand-47 (the thirty's: its Brickmaker, whose own card
-// "Can tell you who is building what, and where"), beside two towns of the thirty and the 150 with no building house.
+// "knows every new wall going up"), beside two towns of the thirty and the 150 with no building house.
 describe('BAR8-DESKS-2 · 15e: `trade at work: building`, read the same on every form', () => {
   it('the building towns refuse "nothing new goes up"; the towns with none admit it; never unanswered', () => {
     const { line: v3, admits } = deskLine('economy', 'DS-ECO-8', 'POOR', 3, 0);

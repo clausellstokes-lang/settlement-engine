@@ -33,7 +33,7 @@ import { ROUTES } from '../src/lib/routes.js';
 import { GALLERY_HUBS } from '../src/lib/galleryHubs.js';
 import { COMPENDIUM_INDEX } from '../src/domain/compendium/searchIndex.js';
 import { COMPENDIUM_SECTIONS } from '../src/lib/compendiumSections.js';
-import { compendiumOperationsShown, compendiumCalamityShown } from '../src/lib/compendiumOperationsGate.js';
+import { compendiumOperationsShown } from '../src/lib/compendiumOperationsGate.js';
 import { compendiumEntryPath } from '../src/lib/seoCompendium.js';
 import { NOINDEX_VIEWS } from '../src/lib/seo.js';
 import { firstHundredShown } from '../src/lib/launchGate.js';
@@ -83,7 +83,6 @@ const COMPENDIUM_SECTION_PATHS = COMPENDIUM_SECTIONS
   .filter((s) => s.tab !== 'custom')
   // The Operations section is listed only while the build draws it (lib/compendiumOperationsGate.js; CURES AFTER 16, item (32)).
   .filter((s) => s.tab !== 'operations' || compendiumOperationsShown())
-  .filter((s) => s.tab !== 'calamity' || compendiumCalamityShown()) // the owner, 2026-12-25
   .map((s) => `/compendium/${s.slug}`);
 
 /** Is this ROUTES entry an indexable public content route? */

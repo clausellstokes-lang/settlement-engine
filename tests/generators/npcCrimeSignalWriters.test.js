@@ -42,7 +42,7 @@ describe('the NPC writers read the crime signal', () => {
     const { settlement } = birth(86);
     expect(settlement.powerStructure.factions.some((f) => f.category === 'criminal')).toBe(false);
     expect(npcsNaming(settlement, 'secret').map((n) => n.secret.what)).toEqual([]);
-    expect(settlement.npcs.some((n) => n.secret?.what === 'On the payroll of a powerful outside interest, and tells it what they hear')).toBe(true);
+    expect(settlement.npcs.some((n) => n.secret?.what === 'On the payroll of a powerful outside interest as a silent informant')).toBe(true);
   });
 
   // 2026-11-07 PEOPLE-1 CAST: re-keyed by identity 531 -> 20 and 248 -> 5 (the cast draws different goals on the

@@ -14,9 +14,6 @@ const HEAD = [
 const BACKGROUND = ['Background crime', 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization: just the steady pressure of too many people with too little, and too few consequences for taking.…'];
 const SURVIVAL = ['Survival crime', 'Theft driven by economic desperation rather than organization. No criminal infrastructure: just too many people with too little, doing what they must to survive.'];
 const FRAUD = ['religious fraud', 'False conversion declarations sold or arranged for a fee.'];
-// the same two patterns as they print since the pass over every sentence (2026-12-25); the rows above are pages of the soak and stay
-const BACKGROUND_NOW = ['Background crime', 'Petty theft, small frauds and chance violence go on all the time. No single dominant organization is behind them, only people who have too little.…'];
-const FRAUD_NOW = ['religious fraud', 'False declarations of conversion are sold, and so are forged certificates. Some priests take money to record conversions that never took place.'];
 const DENIAL = 'Drumburn\'s books record no gang, guild or racket: what wrongdoing the village has, people do on their own account.';
 const TAIL = 'Armed Forces & Fortifications 1 wall 1 force ▲';
 const tab = (...rows) => [...HEAD, ...rows.flat(), DENIAL, TAIL].join('\n');
@@ -33,12 +30,6 @@ describe('A-06 mirrors R-E1: patterns that deny organisation are no crime the de
 
   it('Background crime beside any other pattern is still a finding', () => {
     const t = tab(BACKGROUND, FRAUD);
-    expect(crimeAbsentAndOrganised(t, t)).toMatch(/crime patterns/);
-  });
-
-  it('the words of today are read alike: the pattern that denies organisation is no finding, any other beside it is', () => {
-    for (const t of [tab(BACKGROUND_NOW), tab(BACKGROUND_NOW, SURVIVAL)]) expect(crimeAbsentAndOrganised(t, t)).toBeNull();
-    const t = tab(BACKGROUND_NOW, FRAUD_NOW);
     expect(crimeAbsentAndOrganised(t, t)).toMatch(/crime patterns/);
   });
 });

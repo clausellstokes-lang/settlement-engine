@@ -85,7 +85,7 @@ const CLAIMS = Object.freeze([
   { claim: 'very little street violence', re: /\bvery little street violence\b/, family: 'unrest' },
   { claim: 'random violence is put down', re: /\brandom violence is put down\b/, family: 'unrest' },
   // crisis: any active crisis
-  { claim: 'nothing to remark on', re: /\bcondition asks to be remarked on\b|(?<!\bThe town )\bpays its own way and has a little in hand\b/, family: 'crisis' },
+  { claim: 'nothing to remark on', re: /\bcondition asks to be remarked on\b/, family: 'crisis' },
   { claim: 'nothing striking either way', re: /\bnothing striking about \S.{0,80}? condition in either direction\b/, family: 'crisis' },
   { claim: 'things are fine', re: /^Things are fine\./, family: 'crisis' },
   // migration (an influx): a page that says families are leaving

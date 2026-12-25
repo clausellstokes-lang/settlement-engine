@@ -357,7 +357,7 @@ describe('the scene on real settlements', () => {
 });
 
 describe('THE SIGHT AGREES WITH THE MARKET SENTENCE (chair ruling T1-12, 2026-10-30; ODQ §934.101)', () => {
-  const MARKET_SIGHT = 'market arcades run round the principal square';
+  const MARKET_SIGHT = 'arcaded market fronts define the principal square';
   const WORD = /\b(?:market\w*|fairs?|bazaars?|stalls?|agora)\b/i;
 
   it('a town with no market-class institution is never shown a market in its SIGHT', async () => {
@@ -393,7 +393,7 @@ describe('THE SIGHT AGREES WITH THE MARKET SENTENCE (chair ruling T1-12, 2026-10
 
   it('a town that holds a market keeps its market-worded SIGHT, with no extra draw', () => {
     const town = base({ culturalIdentity: { architecturalDetail: MARKET_SIGHT }, institutions: [{ name: 'Weekly market', category: 'Economy' }] });
-    expect(scene(town, 't12-held')).toContain('Market arcades run round the principal square.');
+    expect(scene(town, 't12-held')).toContain('Arcaded market fronts define the principal square.');
   });
 
   it('the generator\'s market predicate IS DS-GEN-13\'s, over real generated towns and the ruin filter', async () => {

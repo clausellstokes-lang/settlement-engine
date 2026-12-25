@@ -5,7 +5,7 @@
  * and under its 73 px head room, so on both pages (the visitor's, a gone page's) the picture was a card of 366 px from (12, 73) whose
  * top and sides read as straight edges. Now the box runs from 0 to the window's width, from the top of the page under the site's header.
  * At 390 by 844 on both pages: left 0, right the window's width, top at the page's head (the painted wrapper's own top); the height
- * stays 75vw. ON THE GONE PAGE the dissolve is the page's paper, drawn from the wash's box, which stood 12 px in from each side (main's padding), so the
+ * stays 75vw. ON THE GONE PAGE the dissolve is the page's paper, drawn from the wash's box 12 px in from each side (main's padding), so the
  * picture's outer 12 px stayed unveiled and met the paper's side as a straight line: the paper's opaque part now begins at the window's edge
  * (the case reads main's padding at run time and compares; it copies no number). Above 600 px nothing moves (held by the crops of the unit's message, and by tests/build/paperEdge.test.js's reading of the sheet).
  */
@@ -66,11 +66,8 @@ test('gone page at 390: the paper over the picture is opaque from the window\'s 
   });
   expect(g.boxL, 'the page\'s box, which clips the paper\'s side bands, stands at the window\'s left edge').toBeCloseTo(0, 0);
   expect(g.boxR, 'and its right').toBeCloseTo(g.w, 0);
-  // RE-AIMED to the one paper of every page (the owner, 2026-12-25): its box stood at main's padding, 12 px in, its words 32 px from the
-  // window's edge; it stands at the window's edge now, its words 20 px in, as on every other page.
-  expect(Math.min(g.padL, g.padR), 'presence control: main has room at its sides, which the paper takes').toBeGreaterThan(0);
-  expect(g.washL, 'the paper\'s box stands at the window\'s left edge').toBeCloseTo(0, 0);
-  expect(g.washR, 'and its right').toBeCloseTo(g.w, 0);
+  expect(g.washL, 'presence control: the paper\'s box stands at main\'s padding (read at run time)').toBeCloseTo(g.padL, 0);
+  expect(g.w - g.washR).toBeCloseTo(g.padR, 0);
   expect(g.opaqueFrom, 'the paper is opaque from the window\'s left edge').toBeLessThanOrEqual(0.5);
   expect(g.opaqueTo, 'to the window\'s right edge').toBeGreaterThanOrEqual(g.w - 0.5);
 });

@@ -12,7 +12,6 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
   (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { render, cleanup, fireEvent, screen } from '@testing-library/react';
-import { flip } from '../helpers/onOff.js';
 
 afterEach(cleanup);
 
@@ -42,7 +41,7 @@ describe('AccountPreferencesSection — persistence', () => {
   it('narrate-by-default persists via setProductPref', () => {
     render(<AccountPreferencesSection />);
     // Label moved to the house voice ("Narrate ...", never "AI"); the pref key is unchanged.
-    flip('Narrate new settlements by default');
+    fireEvent.click(screen.getByLabelText('Narrate new settlements by default'));
     expect(setProductPref).toHaveBeenCalledWith('aiPolishDefault', true);
   });
 
@@ -54,7 +53,7 @@ describe('AccountPreferencesSection — persistence', () => {
 
   it('campaign map autosave persists via setProductPref', () => {
     render(<AccountPreferencesSection />);
-    flip('Auto-save campaign map edits');
+    fireEvent.click(screen.getByLabelText('Auto-save campaign map edits'));
     expect(setProductPref).toHaveBeenCalledWith('campaignMapAutosave', false);
   });
 

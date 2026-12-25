@@ -47,14 +47,6 @@ const SERVICE_INDEX = (() => {
   return Object.freeze(index);
 })();
 
-/** An institution and its row (lower case, "institution: row") → families, for a row that sells more at that institution than its name says. */
-const HOUSE_ROW_INDEX = (() => {
-  /** @type {Record<string, ReadonlyArray<string>>} */
-  const index = {};
-  for (const family of OFFER_FAMILY_KEYS) for (const [house, names] of Object.entries(OFFER_FAMILIES[family].at ?? {})) for (const name of names) addTo(index, `${house}: ${name}`, family);
-  return Object.freeze(index);
-})();
-
 /** Chain output / trade good / export label (lower case) → families, in the table's family order. */
 const LABEL_INDEX = (() => {
   /** @type {Record<string, ReadonlyArray<string>>} */
@@ -67,15 +59,12 @@ const LABEL_INDEX = (() => {
 const NONE = Object.freeze(/** @type {never[]} */ ([]));
 
 /**
- * The families a Services-menu row sells, by its name, and by the institution that sells it where the table says more of it there.
- * @param {unknown} name @param {unknown} [institution] the row's institution, by its catalogue name
+ * The families a Services-menu row sells, by its name.
+ * @param {unknown} name
  * @returns {ReadonlyArray<string>}
  */
-export function offerFamiliesOfService(name, institution) {
-  if (typeof name !== 'string') return NONE;
-  const row = name.trim().toLowerCase(), own = SERVICE_INDEX[row] || NONE;
-  const there = typeof institution === 'string' ? HOUSE_ROW_INDEX[`${institution.trim().toLowerCase()}: ${row}`] || NONE : NONE;
-  return there.length > 0 ? [...own, ...there] : own;
+export function offerFamiliesOfService(name) {
+  return typeof name === 'string' ? SERVICE_INDEX[name.trim().toLowerCase()] || NONE : NONE;
 }
 
 /**
@@ -112,7 +101,7 @@ function storedOffersOf(services) {
         desc: str(r.desc),
         institution: str(r.institution),
         category: str(category),
-        families: offerFamiliesOfService(name, r.institution),
+        families: offerFamiliesOfService(name),
         derived: false,
       }));
     }

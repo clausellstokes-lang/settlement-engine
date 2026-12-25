@@ -141,7 +141,7 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
     const spices = { chainId: 'spices_dyes', status: 'running', entrepot: true, resource: null, processingInstitutions: ['Merchant guilds (3-8)', 'Luxury goods quarter', 'Annual fair'],
       outputs: ['Rare spices and exotic dyes'] };
     /** @param {string[]} houses @param {object} [extra] */
-    const held = (houses, extra = {}) => ({ name: 'Testford', tier: 'town', config: { settType: 'town', tradeRouteAccess: 'port' }, institutions: houses.map((name) => ({ name })), economicState: { activeChains: [spices],
+    const held = (houses, extra = {}) => ({ name: 'Testford', tier: 'town', config: { settType: 'town' }, institutions: houses.map((name) => ({ name })), economicState: { activeChains: [spices],
       primaryExports: ['Rare spices and exotic dyes (transit)'], localProduction: ['Rare spices and exotic dyes'] }, ...extra });
     for (const h of ['Merchant guilds (3-8)', 'Luxury goods quarter', 'Major annual fairs']) {
       expect(chainOutputsShown(spices, held([h])), `${h} carries the spices`).toEqual(['Rare spices and exotic dyes']);
@@ -203,9 +203,6 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
     const t = tabText(hamlet);
     for (const o of ['Education (basic)', 'Poor relief']) expectAbsentWithAnchor(t, o, 'Outputs', 'a church reached by an access row');
     const city = birthApp('rww-metropolis-calm-1');
-    // RE-KEYED (the economics-true order, E2): the church's card names what Services sells there; no school stands on that list, so none is named
-    expect(tabText(city)).toContain('Religious services');
-    expect(Object.values(servicesShownOf(city)).flat().map((/** @type { name?: unknown } */ r) => String(r.name)).filter((n) => /^education|^educational/i.test(n))).toEqual([]);
-    expectAbsentWithAnchor(tabText(city), 'Education (basic)', 'Religious services', 'a church that teaches nobody');
+    expect(tabText(city)).toContain('Education (basic)');
   }, 60000);
 });

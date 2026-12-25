@@ -61,7 +61,7 @@ export const choicesForged = () => counted.clear();
 
 /** The pages of the site, by their views (lib/routes.js). */
 const ROUTE_PAGES = Object.freeze(['generate', 'home', 'settlements', 'realm', 'map', 'compendium', 'about', 'about_what_this_is', 'about_guide',
-  'howto', 'workshop', 'account', 'admin', 'pricing', 'gallery', 'founders', 'first_hundred', 'roadmap', 'terms', 'privacy', 'refunds', 'feedback', 'search',
+  'howto', 'workshop', 'account', 'admin', 'pricing', 'gallery', 'founders', 'first_hundred', 'roadmap', 'terms', 'privacy', 'refunds', 'feedback',
   'covenant', 'bounty', 'screen', 'compare', 'compare_chatgpt', 'compare_worldographer', 'compare_kanka', 'signin', 'register', 'reset_password',
   'set_new_password', 'verify_email', 'confirm_email', 'dossier_success', 'not_found', 'other']);
 /** @param {string} view */

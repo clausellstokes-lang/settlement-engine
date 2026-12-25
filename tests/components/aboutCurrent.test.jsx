@@ -60,7 +60,7 @@ describe('ABOUT-CURRENT — the Navigation list left the Guide', () => {
     // "Campaigns" row, the last "<label> tab", was said twice and left; and again with the long pages): "in the <label>".
     expectAbsentWithAnchor(container.textContent, 'Settlements tab', `in the ${library}`, 'rendered Guide');
     const src = read('src/components/HowToUse.jsx');
-    expectAbsentWithAnchor(src, 'Settlements tab', 'beside a saved one in the Library', 'Guide source'); // SAVED ON CREATE: that sentence of the Guide now names the save on Forge too
+    expectAbsentWithAnchor(src, 'Settlements tab', 'beside the settlement in the Library', 'Guide source');
     // Its liveness anchor re-aimed (PLAIN LAST 2, unit C section 2; STRICT I 1): the Guide names a control in quotation
     // marks now, through its <Q> part, and no longer in bold; a control it still quotes keeps the source collection live.
     expectAbsentWithAnchor(src, 'Settlements</Q> tab', '<Q>Export PDF</Q>', 'Guide source, quoted');

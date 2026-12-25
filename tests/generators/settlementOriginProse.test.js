@@ -53,18 +53,18 @@ afterEach(() => clearActiveRng());
 /** The pre-RR sentence of every arm, transcribed from narrativeGenerator.js at
  *  0ab5e03e. Independent of the module under test on purpose (law 1). */
 const PRE_RR_BODY = {
-  road: 'Established along a road route. Trade and travellers both come through it.',
+  road: 'Established along a road route. Trade flows in, goods flow out, people pass through.',
   // STYLE-2 FIRST-IMPRESSIONS (A·O16, 2026-11-09): the crossroads aphorism became the plain fact, one
   // cause; the ground arm is new with that cause and opens on its own first sentence.
   crossroads: 'Built at a major crossroads, and trade comes in on every road.',
   // R2-CODE-A-4 (#237, the chair's ruling): the route is the home of "this is a port"; no row denies the docks.
   ground: ORIGIN_POOLS.ground[0], // a new arm since STYLE-2: index 0 is its own (re-keyed by #237)
-  river: 'Built along the river, and most of its business depends on the water.',
-  'port.generic': 'A port settlement on navigable water, built round its wharves.',
-  'port.riverside': 'A river port on navigable inland water. In the season, barges come to its wharves.',
-  'port.coastal': 'A coastal seaport that depends on the sea for nearly everything.',
-  'isolated.sustained': 'Isolated from major trade routes, so it has to live on what it grows and makes itself.',
-  'isolated.deficit': `Isolated from major trade routes. The settlement cannot fully feed itself, and the rest has to come through ${CHANNELS_TOKEN}. It is expensive, and sometimes it does not come.`,
+  river: 'Built along the river: water access shapes every economic decision.',
+  'port.generic': 'A port settlement whose wharves and navigable water define its trade.',
+  'port.riverside': 'A river port built around navigable inland water; barges, wharves, and seasonal river traffic shape its economy.',
+  'port.coastal': 'A coastal seaport whose existence is inseparable from the sea.',
+  'isolated.sustained': 'Isolated from major trade routes. Self-sufficiency is not an aspiration here; it is a constraint.',
+  'isolated.deficit': `Isolated from major trade routes. The settlement cannot fully feed itself; what the land does not give arrives expensively — through ${CHANNELS_TOKEN} — or not at all.`,
   // R2-CODE-A-4 (round three #7): a new arm, the shortfall the food record brings nothing in for; it opens on its own first sentence.
   'isolated.unsupplied': ORIGIN_POOLS['isolated.unsupplied'][0], // no pre-RR sentence: index 0 is its own (proseDrawnAnchors: no literal state prose in a test)
   // R2-CODE-A-4 (round two #215): a new arm, the shortfall under a siege in force; it opens on its own first sentence.
@@ -279,7 +279,6 @@ describe('RR law 3 — every variant of every pool is reachable', () => {
     // repair is "make the list's end visible", not "ban commas".
     expect(CLOSES_THE_LIST.test(', and the arrangement is renegotiated every season.')).toBe(true);
     expect(CLOSES_THE_LIST.test(' — at a price the settlement feels.')).toBe(true);
-    expect(CLOSES_THE_LIST.test('. The settlement pays dearly for it.'), 'the line that took its place closes the list too').toBe(true);
     // LIVENESS: the loop must actually have examined continuations.
     const examined = ORIGIN_POOLS['isolated.deficit']
       .filter((b) => b.split(CHANNELS_TOKEN).slice(1).join('').trim()).length;

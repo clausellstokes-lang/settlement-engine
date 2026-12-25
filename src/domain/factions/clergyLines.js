@@ -5,10 +5,10 @@
  * births' own settler without the generator's tables. Draw-free.
  */
 
-export const CLERGY_AT_MARGINS = 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.';
+export const CLERGY_AT_MARGINS = 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
 /** TAIL-POWERS-B-4 (the chair's P31 (1), vetoable by the owner; batch 6a's form): "at the margins ... leverage is limited" is false
  * of a faith that stands level with or above the seat on the final roster, or at Significant or above; there it takes this twin. */
-export const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but people respect it, and its word counts in politics here.';
+export const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
 /** @type {Readonly<Record<string, number>>} */
 export const LABEL_RANK = Object.freeze({ Suppressed: 0, Minor: 1, Significant: 2, Strong: 3, Dominant: 4 });
 

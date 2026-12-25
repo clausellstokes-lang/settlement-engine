@@ -6,7 +6,7 @@
 import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FOUNDER_KIND, FOUNDER_KINDS, FOUNDER_KIND_SAID_BEFORE, founderOf } from '../../../src/domain/facts/founder.js';
+import { FOUNDER_KIND, FOUNDER_KINDS, founderOf } from '../../../src/domain/facts/founder.js';
 import { leaderLeadOf, leaderLeadOfRecord } from '../../../src/domain/facts/leaderLead.js';
 import { foldHouseName, houseHere } from '../../../src/domain/facts/presence.js';
 import { beastsReadinessOf } from '../../../src/domain/facts/beastsReadiness.js';
@@ -17,27 +17,17 @@ describe('the founder (pattern 7a: one founder, the "Founded by" row is its home
   test('the kind table classes EVERY line of the founder tables, and nothing else', () => {
     const src = readFileSync(join(process.cwd(), 'src/generators/narrativeGenerator.js'), 'utf8');
     const block = src.slice(src.indexOf('const FOUNDERS_BY_TIER = {'), src.indexOf('};', src.indexOf('const FOUNDERS_BY_TIER = {')));
-    const lines = [...block.matchAll(/^\s+'((?:[^'\\]|\\.)+)',$/gm)].map((m) => m[1].replace(/\\'/g, "'")); // a line may hold an apostrophe (2026-12-25)
+    const lines = [...block.matchAll(/^\s+'([^']+)',$/gm)].map((m) => m[1]);
     expect(lines.length).toBeGreaterThan(20);
     expect(Object.keys(FOUNDER_KIND).sort()).toEqual([...new Set(lines)].sort());
     for (const kind of Object.values(FOUNDER_KIND)) expect(FOUNDER_KINDS).toContain(kind);
   });
   test('the record\'s founder and its kind; an unknown line reads as other; no founder is null', () => {
-    expect(founderOf({ history: { founding: { foundedBy: 'military veterans who were granted land here and brought their skills with them' } } }))
-      .toEqual({ text: 'military veterans who were granted land here and brought their skills with them', kind: 'military' });
+    expect(founderOf({ history: { founding: { foundedBy: 'military veterans given land grants who brought their skills with them' } } }))
+      .toEqual({ text: 'military veterans given land grants who brought their skills with them', kind: 'military' });
     expect(founderOf({ history: { founding: { foundedBy: 'a wandering bard' } } })).toEqual({ text: 'a wandering bard', kind: 'other' });
     expect(founderOf({ history: {} })).toBeNull();
     expect(founderOf(null)).toBeNull();
-  });
-  test('a settlement saved before the wording pass of 2026-12-25 keeps its founder\'s kind, by the old sentence as by the new', () => {
-    const kindOf = (/** @type {string} */ foundedBy) => founderOf({ history: { founding: { foundedBy } } })?.kind;
-    expect(kindOf('royal decree and a century of forced investment')).toBe('crown');
-    expect(kindOf('royal decree, and a century of money forced into the place')).toBe('crown');
-    expect(Object.keys(FOUNDER_KIND_SAID_BEFORE)).toHaveLength(21);
-    for (const [was, kind] of Object.entries(FOUNDER_KIND_SAID_BEFORE)) {
-      expect(FOUNDER_KINDS, was).toContain(kind);
-      expect([kindOf(was), FOUNDER_KIND[was]], was).toEqual([kind, undefined]);
-    }
   });
 });
 

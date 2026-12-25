@@ -6,7 +6,6 @@
  * Save renames, and the Power tab and the saved town carry the new name.
  */
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MAKER = {
   user: { id: 'mock-town-powers', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -24,7 +23,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     const more = page.locator('.lk-dr-row__more');
     if (await more.isVisible()) await more.locator('summary').click();
     await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-    await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 15_000 });
     const savedTown = () => page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).settlement || null);
     const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
     expect(id, 'positive control: the town was saved').toBeTruthy();

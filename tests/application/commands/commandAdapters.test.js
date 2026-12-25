@@ -3,6 +3,7 @@ import { createCommandExecutor } from '../../../src/application/commands/execute
 import { standardCommandRegistry } from '../../../src/application/commands/standardCommandRegistry.js';
 import { canonEventCommand } from '../../../src/application/commands/adapters/canonEventApply.js';
 import { partyImpactCommand } from '../../../src/application/commands/adapters/partyImpactRecord.js';
+import { importReconciliationCommand } from '../../../src/application/commands/adapters/importReconciliationApply.js';
 
 function executor() {
   return createCommandExecutor({ registry: standardCommandRegistry });
@@ -147,4 +148,44 @@ describe('command provenance parity', () => {
     expect(after.commandId).not.toBe(before.commandId);
   });
 
+  test('a reviewed import draft reaches only the narrow atomic writer', async () => {
+    const applyImportReconciliationCommand = vi.fn(() => ({
+      ok: true,
+      status: 'applied',
+      persistenceState: 'confirmed',
+      result: { mode: 'server-atomic', projection: 'applied' },
+    }));
+    const draft = {
+      draftId: 'ird:one',
+      proposalId: 'proposal:one',
+      kind: 'import.campaign.attach-existing',
+      targets: { campaignId: 'campaign-1', saveId: 'save-1' },
+      expected: {
+        sourceChecksum: 'sf-import-v1:source',
+        membershipCampaignIds: ['campaign-old'],
+      },
+      params: {
+        preserveExistingSettlement: true,
+        membershipPolicy: 'exclusive-rehome',
+      },
+    };
+    const command = importReconciliationCommand(draft, {
+      accountId: 'owner-1',
+      importSessionId: 'irs:source:target',
+    });
+    const receipt = await executor().execute(command, {
+      ownerId: 'owner-1',
+      campaignId: 'campaign-1',
+      saveId: 'save-1',
+      sourceFingerprint: 'sf-import-v1:source',
+      actions: { applyImportReconciliationCommand },
+    });
+
+    expect(applyImportReconciliationCommand).toHaveBeenCalledWith(command);
+    expect(receipt).toMatchObject({
+      status: 'applied',
+      persistence: { state: 'confirmed' },
+      result: { mode: 'server-atomic' },
+    });
+  });
 });

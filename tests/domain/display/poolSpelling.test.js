@@ -37,7 +37,7 @@ describe('a line stored in the older spelling is found as the line of today', ()
 
   it('a house\'s and a service\'s older line is known and prints as today\'s', () => {
     const known = LINES.filter(([, is]) => isKnownDescLine(is, ''));
-    expect(known.length).toBeGreaterThan(42); // 43 since 2026-12-25: the pass over every sentence gave the other lines new words, so their older spelling is no line of today's
+    expect(known.length).toBeGreaterThan(50);
     expect(known.filter(([was]) => !isKnownDescLine(was, ''))).toEqual([]);
     const was = 'Personal protection for merchants, officials, and travelers.';
     expect(serviceLinePrinted(was)).toBe('Personal protection for merchants, officials, and travellers.');
@@ -45,16 +45,14 @@ describe('a line stored in the older spelling is found as the line of today', ()
   });
 
   it('a founder, an origin, a hook and a tension of before', () => {
-    const by = 'religious authorities, as a center for the region'; // 2026-12-25: a line of today in its older spelling (the traders' line holds no such word now)
-    expect(founderOf({ history: { founding: { foundedBy: by } } })).toEqual({ text: by, kind: 'religious' });
-    expect(founderAgrees('developed around a sacred grove where the faithful came to live', by)).toBe(true);
+    const by = 'merchants recognising economic potential before anyone else did';
+    expect(founderOf({ history: { founding: { foundedBy: by } } })).toEqual({ text: by, kind: 'trade' });
     const reason = 'began when a merchant realised the local sheep produced finer wool than anything available on the open market';
-    expect(founderAgrees(reason, 'merchants who saw before anyone else that there was money to be made here')).toBe(true);
-    expect(founderAgrees(reason, by)).toBe(false);
+    expect(founderAgrees(reason, by)).toBe(true);
     expect(founderAgrees(reason, 'a disbanded company')).toBe(false);
-    expect(themeOfText('Two neighbors in dispute both want them as a witness.')).not.toBe(UNTYPED);
+    expect(themeOfText('Everyone in the settlement is behaving slightly differently toward a visitor from outside. Not unfriendly, careful.')).not.toBe(UNTYPED);
     const told = (/** @type {string} */ description) => /** @type {any} */ (withHistoryShown({ history: { currentTensions: [{ type: 'succession_crisis', description }] } })).history.currentTensions[0].description;
-    const now = 'The ruler of the time was ageing or ill, and several people hoped to come next';
+    const now = 'The ruler of the time was ageing or ill, and potential heirs jockeyed for position';
     expect(told(now)).not.toBe(now); // a past sentence is told in the present
     expect(told(now.replace('ageing', 'aging'))).toBe(told(now));
   });

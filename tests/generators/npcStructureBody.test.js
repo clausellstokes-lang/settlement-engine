@@ -50,10 +50,10 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('every reader\'s town prints none of its cured rows', () => {
     expectNoSeedFailures(collectSeedFailures([
-    ['rpf-hamlet-famine-13', 'Heads an old family. Its name counts for more now that the seat is failing.'],
+    ['rpf-hamlet-famine-13', 'Heads an old family while the seat fails'],
     // 2026-12-23 (every major power for every settlement, 81215189b0): the village lists its Manor today, whose lady heads an old family in truth; the
     // row reads the law before the grid of governments, and the town of today is read by the sweep below under its own row
-    ['rpf-village-succession_void+famine-13', 'Heads an old family. Its name counts for more now that the seat is failing.', { _seatLawVersion: 2 }],
+    ['rpf-village-succession_void+famine-13', 'Heads an old family while the seat fails', { _seatLawVersion: 2 }],
     ['rpf-village-succession_void+famine-13', 'Belongs to a lesser family behind the leading one while the seat fails.'],
     ['rpf-city-occupied-13', "Holds an office whose purse shrinks with everyone else's."],
     ['rpf-village-occupied-13', "Holds an office whose purse shrinks with everyone else's."],
@@ -62,7 +62,7 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
     ['rpf-town-politically_fractured-13', 'Belongs to a lesser family behind the leading one while the seat fails.'],
     ['rpf-metropolis-politically_fractured-13', 'Leads a squad whose members are being pulled toward one side'],
     ['rpf-thorp-succession_void-13', "Holds a place under the crew's boss while the seat fails."],
-    ['rpf-town-calm-13', 'Leads a squad on routine work in quiet times.'],
+    ['rpf-town-calm-13', 'Leads a squad in quiet times, where the work is routine and the risks are low.'],
     ['rpf-town-calm-13', 'Belongs to a lesser old family, behind the leading one.'],
     ['rpf-metropolis-wartime-13', 'Leads a squad whose members are being pulled toward one side'],
   ], ([seed, line, laws]) => {

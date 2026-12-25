@@ -41,7 +41,7 @@
         },
         {
           "lineId": "SCOPE_PHRASE.celtic",
-          "text": "built around kin districts and an assembly ground, among pastures and earthworks",
+          "text": "built around kin districts and an assembly ground, on pasture and earthwork",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -53,7 +53,7 @@
         },
         {
           "lineId": "SCOPE_PHRASE.arabic",
-          "text": "built around courtyards and waterworks, living on endowments and the caravan road",
+          "text": "built around courtyards and waterworks, on endowed institutions and the caravan road",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -91,7 +91,7 @@
         },
         {
           "lineId": "SCOPE_PHRASE.east_asian",
-          "text": "built in wards and courtyards, kept in order by officials and old families",
+          "text": "built in wards and courtyards, ordered by bureau and lineage",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -102,7 +102,7 @@
         },
         {
           "lineId": "SCOPE_PHRASE.mesoamerican",
-          "text": "built around a plaza for rites and public business, on tribute, a market and waterworks",
+          "text": "built around a civic-ritual plaza, tribute, and market-and-waterworks",
           "needs": [
             "market"
           ],
@@ -129,7 +129,7 @@
         },
         {
           "lineId": "SCOPE_PHRASE.steppe",
-          "text": "built for a herding life half settled and half on the move, held by clan and caravan",
+          "text": "built for a pastoral life half-settled and half-moving, held by clan and caravan",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -199,7 +199,7 @@
       ],
       "twins": [
         {
-          "text": "built around a plaza for rites and public business, on tribute and the ritual calendar",
+          "text": "built around a civic-ritual plaza, on tribute and the ritual calendar",
           "needs": [],
           "excludes": [],
           "crisis": "any",
@@ -233,7 +233,7 @@
       "lines": [
         {
           "lineId": "FOOD_SECURITY_CLAUSE[\"deficit - active famine\"]",
-          "text": "there is not enough food, and famine has set in",
+          "text": "food is in deficit and famine is active",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -258,7 +258,7 @@
       "lines": [
         {
           "lineId": "FOOD_SECURITY_CLAUSE[\"deficit\"]",
-          "text": "there is not enough food",
+          "text": "food is in deficit",
           "needs": [],
           "excludes": [],
           "crisis": null,

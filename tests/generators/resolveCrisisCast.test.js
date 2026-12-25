@@ -128,7 +128,8 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     expect(lever.kind).toBe('npc');
     expect(plague.crisisHook).toBe(STRESS_TYPE_MAP.plague_onset.crisisHook);
     expect(crisisHookFor(s, plague)).toBe(STRESS_TYPE_MAP.plague_onset.crisisHook
-      .replace('The healer who identified the outbreak first', `${lever.name}, the healer who first named the outbreak,`)); // 2026-12-25: the stored sentence is plain itself now, so the page prints it as it is stored
+      .replace('The healer who identified the outbreak first', `${lever.name}, the healer who first named the outbreak,`)
+      .replace('Accessing them means navigating', 'Reaching them means crossing')); // second pass, row 1281: the stored sentence stays, the page prints it so
     const m = gen('slot-migration-0', 'town', ['mass_migration']);
     // W4 PEOPLE second seat 2026-11-07 (#8, WAVE-RULINGS item 8): a migration entry stores the hook its
     // own direction names (stressNarrative.js :: MIGRATION_HOOK_BY_DIRECTION, arrivals at birth), not the
@@ -158,7 +159,7 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     const plague = entriesOf(t)[0];
     // re-keyed at the landing (the chair, 13:38): this town keeps no healer HOUSE, so it stores the slot-less twin; the
     // apothecary on its roster is a healer and is still named, in the twin's own words
-    expect(plague.crisisHook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.');
+    expect(plague.crisisHook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural. Reaching them means crossing a quarantine that is not being enforced consistently.');
     const first = plague.cast.roles.find((r) => r.role === 'lever');
     const healer = t.npcs.find((n) => !n.temporary && n.name && n.name !== first.name && heals.test(titleWordKey(String(n.role)))); // 127-17 (3): the office asked through the title door, as the product's slot asks it (a hospitaller prints "the keeper of the sick")
     applyUserEdit(plague, CAST_EDIT_PATH, formatCastRoles([{ role: 'lever', kind: 'npc', id: healer.id || healer.name }]), { editedAt: '2026-11-04T00:00:00Z' });

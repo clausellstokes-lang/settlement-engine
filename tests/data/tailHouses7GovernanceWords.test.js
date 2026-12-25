@@ -46,9 +46,9 @@ const RED = [
   ['r2r-city-8', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2r-city-4', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2r-city-7', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
-  ['r2s-monster_pressure-city-3', ADMIN, 'less formally constituted than a council', 'stays in place when its rulers change'],
-  ['r2r-metropolis-52', ADMIN, 'less formally constituted than a council', 'stays in place when its rulers change'],
-  ['r2r-metropolis-70', ADMIN, 'less formally constituted than a council', 'stays in place when its rulers change'],
+  ['r2s-monster_pressure-city-3', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
+  ['r2r-metropolis-52', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
+  ['r2r-metropolis-70', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
   ['r2s-succession_void-town-0', APPOINTEE, "A man of the lord's choosing", "One of the lord's choosing"],
   ['r2r-town-59', APPOINTEE, "A man of the lord's choosing", "One of the lord's choosing"],
 ];

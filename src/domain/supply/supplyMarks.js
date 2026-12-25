@@ -7,8 +7,7 @@
  * stopped only where nothing it makes can be made. What a house without such wares can't work without stops it. But a wall stands without new
  * stone, and a watch, a court or a midwife goes on with less: whoever does such work is short of a thing and never stopped for it, nor does
  * it live by what the road brings. A workshop does, where most of what
- * goes into its wares comes from outside: a smithy that buys its iron, not one that buys its charcoal. And whoever still offers something that
- * can be done without the ware is short of it and not stopped (supplyMarksOf): a mint without silver still weighs a coin.
+ * goes into its wares comes from outside: a smithy that buys its iron, not one that buys its charcoal.
  *
  * A house that wins from the ground is asked about its grounds, never about buying what it wins itself. Where every one of them is used up it
  * is short of what they gave only if the place is: where enough is there and most of it comes from outside the house lives by the road, and
@@ -47,9 +46,6 @@ const GOES_ON = new Set(['defence', 'governance', 'justice', 'worship', 'teachin
 
 /** The wares these goods count as, each once. @param {ReadonlyArray<string>} goods @returns {string[]} */
 const waresOf = (goods) => [...new Set(goods.flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
-
-/** The wares an institution makes, to order too. @param {string} id the catalogue's @returns {string[]} */
-export const waresMadeBy = (id) => waresOf([...(SUPPLY_RECIPES[id]?.makes || []), ...(SUPPLY_RECIPES[id]?.toOrder || [])]);
 
 /** @param {{ asked: number, there: number, brought: number }} line @returns {SupplyState | null} */
 function stateOf({ asked, there, brought }) {
@@ -101,7 +97,7 @@ function lacksOf(account, grounds, id) {
   if (!recipe) return [];
   const wins = recipe.wins || [];
   const won = waresOf(wins.flatMap((ground) => SUPPLY_GROUNDS[ground]?.gives || []));
-  const made = waresMadeBy(id);
+  const made = waresOf([...recipe.makes, ...(recipe.toOrder || [])]);
   /** @type {Lack[]} */
   const lacks = [];
   const goesOn = id in MANY_CRAFTS || recipe.makes.some((work) => GOES_ON.has(work));
@@ -168,17 +164,11 @@ export function lacksByHouse(account, town) {
   return byHouse;
 }
 
-/**
- * The stored rows, in the order of the roster. An institution of which something still goes on is short of what it has none of, and not stopped; the
- * line it works stands still all the same (`settleLineSupply` reads what is lacking and not the mark).
- * @param {Map<string, Lack[]>} byHouse @param {any} record @param {(house: string) => boolean} [goesOn] whether anything it offers goes on @returns {SupplyMark[]}
- */
-export function supplyMarksOf(byHouse, record, goesOn = () => false) {
+/** The stored rows, in the order of the roster. @param {Map<string, Lack[]>} byHouse @param {any} record @returns {SupplyMark[]} */
+export function supplyMarksOf(byHouse, record) {
   const names = [...new Set(liveInstitutions(record).map(({ name }) => String(name ?? '')))];
   return names.flatMap((house) => {
-    const lacks = byHouse.get(house) || [];
-    const on = lacks.some(({ state }) => state === 'stopped') && goesOn(house);
-    const worst = worstOf(on ? lacks.map(({ ware, state }) => ({ ware, state: state === 'stopped' ? 'short' : state })) : lacks);
+    const worst = worstOf(byHouse.get(house) || []);
     return worst ? [{ house, ...worst }] : [];
   });
 }

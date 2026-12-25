@@ -72,11 +72,14 @@ export function crisisPriceRows(crisis) {
     .filter(([, words]) => words);
 }
 
-/**
- * What the resources of the land give, in words alone: the figures stay in the goods table (`GOODS_NUMBERS.yields`), and a table that
- * no longer bears the words out stops the generator. @param {{ rich: number, spent: number }} [yields] @returns {string}
- */
-export const landYieldText = ({ rich, spent } = GOODS_NUMBERS.yields) => {
-  if (!(rich > 1 && spent < 1)) throw new Error(`crisisPrices.js: the words on the land's yield don't hold at ${rich} and ${spent}`);
-  return 'What the land around a settlement gives. An abundant resource gives more than an available one. A depleted one gives less, and little of it is sold.';
+/** A part of the usual yield in words. */
+const PART_WORDS = Object.freeze(/** @type {Record<string, string>} */ ({
+  0.25: 'a quarter', 0.5: 'half', 0.75: 'three quarters', 1.25: 'a quarter as much again', 1.5: 'half as much again', 2: 'twice as much',
+}));
+const partInWords = (/** @type {number} */ part) => {
+  if (!PART_WORDS[part]) throw new Error(`crisisPrices.js: no words for a yield of ${part}`);
+  return PART_WORDS[part];
 };
+/** What the resources of the land give, the two figures from the goods table. @param {{ rich: number, spent: number }} [yields] @returns {string} */
+export const landYieldText = ({ rich, spent } = GOODS_NUMBERS.yields) =>
+  `What the land around a settlement gives. An abundant resource gives ${partInWords(rich)} as an ordinary one; a depleted one gives at most ${partInWords(spent)} as much, and nothing of it is sold.`;

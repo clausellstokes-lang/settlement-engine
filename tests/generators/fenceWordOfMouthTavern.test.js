@@ -12,8 +12,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
-const TAVERN = 'Ask at the right tavern, and someone will move goods for you without questions.';
-const QUIET = 'Ask around, but not loudly. Someone here will move goods without questions.';
+const TAVERN = 'Ask around at the right tavern. Someone moves goods without questions.';
+const QUIET = 'Ask around quietly. Someone moves goods without questions.';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
 /** The fence's word-of-mouth lines a born town stores. */

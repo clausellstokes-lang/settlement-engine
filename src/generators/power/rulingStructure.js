@@ -456,15 +456,15 @@ export const generatePowerStructure = (
           ? 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.'
           : merchantAdjPower >= 26
             ? supportsMaritimeTrade
-              ? 'International merchant houses controlling port licences and import flows; their hold on politics does not come from money alone.'
+              ? 'International merchant houses controlling port licences and import flows; their political leverage is structural, not merely financial.'
               : isCrossroads
                 ? 'Dominant commercial class at a trade nexus; they set prices, control warehousing, and fund the council.'
                 : 'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.'
             : merchantAdjPower >= 18
               ? supportsMaritimeTrade
-                ? 'Maritime traders and factor houses that control the imports and exports; they are rich and well connected.'
+                ? 'Maritime traders and factor houses controlling import and export flows; prosperous, well-connected, and aware of both.'
                 : isCrossroads
-                  ? "Market merchants who profit from the settlement's position; they buy from one direction and sell to another, and speak up for both."
+                  ? "Market merchants who profit from the settlement's position; buy from one direction, sell to another, lobby for both."
                   : 'The established merchants fund civic works and expect council access in return.'
               : merchantAdjPower >= 10
                 ? 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.'
@@ -518,7 +518,7 @@ export const generatePowerStructure = (
               ? 'Old landed families being systematically displaced by merchant wealth; they retain hereditary title but little real leverage. A dangerous combination of pride and declining power.'
               : 'Landed families increasingly outpaced by merchant capital; they compete for council seats, marriage alliances, and royal appointments to maintain relevance.'
             : tier === 'hamlet' || tier === 'village'
-              ? "The local lord's household; the land and the old duties owed on it give them a claim to rule, though other powers have more say day to day."
+              ? "The local lord's household; land rights and feudal obligation give them a formal claim to authority, though other powers hold more practical influence day to day."
               : hasNobleInst && governingFaction && governingFaction.includes('Royal Authority')
                 ? noblePower > 25
                   ? "The great noble houses are the crown's military and fiscal foundation, and they know it. Royal policy is negotiated with them as much as decreed over them."
@@ -556,10 +556,10 @@ export const generatePowerStructure = (
             : 'Significant military presence; officers hold political influence disproportionate to formal civic rank.'
           : priorityToCategory(priorities.military) === 'low'
             ? ['hamlet', 'village', 'thorp'].includes(tier)
-              ? 'Part-time armed volunteers with little organization; people listen to them out of respect.'
-              : crisisNow.includes('wartime') ? 'Kept small before the war, and the war has put more on it than it was built to carry.' : Number(projection.militaryGate) >= 1 ? 'Small for a place of this size; it cannot enforce the law everywhere at once.' : 'Undermanned and underfunded; it enforces the law when it has the people to spare.' // BAR3-POWERS (C11669): no "undermanned" under a war (the stress entries line 672 reads), no "underfunded" where PP11's gate (on the replay) reads 1; the draw not moved
+              ? 'Part-time armed volunteers with limited organization; authority is moral rather than institutional.'
+              : crisisNow.includes('wartime') ? 'Kept small before the war, and the war has put more on it than it was built to carry.' : Number(projection.militaryGate) >= 1 ? 'Small for a place of this size; it cannot enforce the law everywhere at once, and it knows it.' : 'Undermanned and underfunded; unable to enforce law consistently and aware of it.' // BAR3-POWERS (C11669): no "undermanned" under a war (the stress entries line 672 reads), no "underfunded" where PP11's gate (on the replay) reads 1; the draw not moved
             : ['thorp', 'hamlet', 'village'].includes(tier)
-              ? "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent."
+              ? "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical."
               : tier === 'town'
                 ? 'Town watch; it enforces ordinances, manages disorder, and reports to the council.'
                 : militaryPower > 18
@@ -593,9 +593,9 @@ export const generatePowerStructure = (
   if (religiousPower > 5 && religiousGate) {
     const religiousDesc =
       priorities.criminal > 70 && priorities.religion < 35 && instFlags.criminalEffective > 60 && ['organized', 'semi-organized'].includes(factsOf({ institutions: nativeInstitutions, economicState }).crime) // BAR4-SAFETY (F3, SF1 d): organised crime only where the crime key reads an organisation
-        ? 'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.'
+        ? 'Clergy operate here but the church holds little civic authority; organized crime has crowded out most formal moral influence.'
         : governingFaction && governingFaction.includes('Theocratic Council')
-          ? 'Religious law is the law here; the clergy run the place as well as its worship, and the faith decides what is allowed.'
+          ? 'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.'
           : governingFaction && governmentMatchName(governingFaction).includes('Church Council') // CULTURE-TRUE 127 (127-19): the name through the one door ("Temple Council" reads as "Church Council"; the High one does not)
             ? 'Church authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction.'
             : religiousPower > 24
@@ -604,15 +604,15 @@ export const generatePowerStructure = (
                 : "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight."
               : religiousPower > 17
                 ? ['city', 'metropolis'].includes(tier)
-                  ? (defenseFactsOf({ institutions: nativeInstitutions }).hasHospital ? 'Major church institutions hold structural influence. Land grants, hospitals and moral authority give them a say in most public matters.' : 'Major church institutions hold structural influence. Land grants, charity and moral authority give them a say in most public matters.')
+                  ? (defenseFactsOf({ institutions: nativeInstitutions }).hasHospital ? 'Major church institutions hold structural influence. Land grants, hospital networks, and moral authority give them leverage across multiple civic domains.' : 'Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across multiple civic domains.')
                   : ['hamlet', 'village'].includes(tier)
-                    ? 'The village priest is the most educated person for miles; in a place this small, people follow the priest in practical matters too.'.replace('village', tier) // a hamlet's is the hamlet's
-                    : 'The faith has a settled place in public life; its leaders are asked about appointments, taxes and laws, and are usually listened to.'
+                    ? 'The village priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.'.replace('village', tier) // a hamlet's is the hamlet's
+                    : 'Church institutions are well-embedded in civic life; their opinion on appointments, taxation, and law is sought and usually influential.'
                 : religiousPower > 10
                   ? ['hamlet', 'village', 'thorp'].includes(tier)
                     ? 'The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected.'
                     : 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.'
-                  : 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.';
+                  : 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
     factions.push({
       faction: 'Religion',
       power: religiousPower,
@@ -628,11 +628,11 @@ export const generatePowerStructure = (
         desc:
           craftPower > 16
             ? ['city', 'metropolis'].includes(tier)
-              ? 'Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses have to bargain with.'
+              ? 'Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negotiate with, not ignore.'
               : 'Craft masters controlling production standards and apprenticeships; present in every civic dispute over prices and supply.'
             : craftPower > 10
               ? 'Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.'
-              : 'Artisan guilds maintaining standards in a thin economy; while trade is this poor they have little say.',
+              : 'Artisan guilds maintaining standards in a thin economy; not politically weak by choice, but by circumstance.',
       }),
     criminalPower > 5)
   ) {

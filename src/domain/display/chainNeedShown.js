@@ -14,7 +14,7 @@
  *   · the services: that house's own (`dependency.affectedServices`, its row of `data/economicData.js ::
  *     TRADE_DEPENDENCY_NEEDS`), the first three, as the card printed them;
  *   · the goods: the parts of the need the record's imports bring (`importsAsPrinted(s).arriving`, matched as a need is,
- *     `needMetBy`; by its wares where the record keeps an account of goods, and nothing where the house is stopped for want of one); a part that is no good (trade access, capital, a harbour, water power, knowledge, a ley line) or that
+ *     `needMetBy`); a part that is no good (trade access, capital, a harbour, water power, knowledge, a ley line) or that
  *     the record does not import is not said to come in; where no part is left, nothing is printed;
  *   · the consequence, by the town's state, said of the supply and never of how far the services fall (the record's
  *     "Operating at minimal capacity or shut down" is one word for every house, a cathedral's stone and a tavern's grain
@@ -38,8 +38,6 @@ import { churchWordsHeld } from './churchWordCultures.js';
 import { liveHouseOf } from '../facts/presence.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { rowMarkText } from './supplyShown.js';
-import { storedStopped } from './crisisStoppedRow.js';
-import { bringsWareOf } from '../supply/goodsTownInputs.js';
 
 /**
  * CL-2 (the chair's ruling of 2026-12-05 on the owner's word; M1-CULTURE-LEAKS.md S2): A NEED'S SERVICE LABEL FOLLOWS THE TOWN'S
@@ -66,18 +64,12 @@ const listed = (xs, last) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).
 /**
  * The need's goods the record brings in, in plain words ("Iron + fuel" → ["iron"] where only iron is imported; "Wool /
  * flax" → ["wool or flax"]; "Timber/rags (paper)" → ["timber or rags for paper"]).
- * A settlement that keeps an account of goods is asked by its wares (supply/goodsTownInputs.js :: bringsWareOf): "stone" is not met by gemstones, nor
- * precious metals by iron. Only for a part that names no ware are the words compared as before, and whole words then.
- * @param {string} need the dependency's need label @param {ReadonlyArray<string>} arriving the imports as printed @param {string | null} house whose need it is, where the record keeps an account
+ * @param {string} need the dependency's need label @param {ReadonlyArray<string>} arriving the imports as printed
  * @returns {string[]}
  */
-function goodsBroughtIn(need, arriving, house) {
-  /** @param {string} p @param {string} imp */
-  const byWord = (p, imp) => { const [word] = p.toLowerCase().split(/[\s/]/); return house ? imp.toLowerCase().split(/[^a-z]+/).includes(word) : imp.toLowerCase().includes(word); };
-  /** @param {string} p @param {string} imp */
-  const met = (p, imp) => (house ? bringsWareOf(p, imp, house) : null) ?? (needMetBy(p, imp) || byWord(p, imp));
+function goodsBroughtIn(need, arriving) {
   return need.split(/\s*\+\s*/).map((p) => p.trim()).filter((p) => p && !NOT_BROUGHT.test(p))
-    .filter((p) => arriving.some((imp) => met(p, imp)))
+    .filter((p) => arriving.some((imp) => needMetBy(p, imp) || imp.toLowerCase().includes(p.toLowerCase().split(/[\s/]/)[0])))
     .map((p) => p.toLowerCase().replace(/\s*\/\s*/g, ' or ').replace(/\s*\(([^)]*)\)/g, ' for $1'));
 }
 
@@ -97,8 +89,6 @@ export function chainNeedLine(chain, record, first = true) {
   const house = String(dep.institution ?? '');
   if (!house || ACCESS_ONLY.test(house) || !liveInstitutionNames(/** @type {Parameters<typeof liveInstitutionNames>[0]} */ (record)).includes(house)) return '';
   if (!houseDoesChainsWork(c, house)) return '';
-  const account = hasGoodsAccount(/** @type {object} */ (record));
-  if (account && storedStopped(record, house)) return ''; // nothing it needs comes in: its mark says so
   // TAIL-DISPLAY-ECON-2 (12560, 12562): a service the town has no house for is not named: "gate control" only where a
   // gate stands; the watch's other work stays. TAIL-CLOSE-SRC-2: the home answers it (`facts/defence.js ::
   // defenceKeepsService`, over the one reader of the defence atoms), and its gate is the law: a palisade alone keeps none.
@@ -106,7 +96,7 @@ export function chainNeedLine(chain, record, first = true) {
     .filter((x) => defenceKeepsService(/** @type {Parameters<typeof defenceKeepsService>[0]} */ (record), x))
     .map((x) => chainServiceShown(x, /** @type {Parameters<typeof chainServiceShown>[1]} */ (record))); // CL-2
   if (services.length === 0) return '';
-  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null); // the arrivals alone: a page asks this once a card, and the needs are dear
+  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record))); // the arrivals alone: a page asks this once a card, and the needs are dear
   if (goods.length === 0) return '';
   // Row 568: a service that already joins two ("bread and pastry") is opened before the list is joined, so it says "and" once.
   const svcs = listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);
@@ -114,7 +104,7 @@ export function chainNeedLine(chain, record, first = true) {
   const name = typeof r.name === 'string' && r.name ? r.name : 'the town';
   if (tradeStoppedHere(record)) {
     // where the settlement keeps an account of goods, an institution that has all it needs has lost nothing to the siege
-    const row = account ? liveHouseOf(record, house) : null;
+    const row = hasGoodsAccount(/** @type {object} */ (record)) ? liveHouseOf(record, house) : null;
     if (row && !rowMarkText(record, 'house', row)) return '';
     // W2-C-LEAVES-9 (the chair's ruling of 2026-11-14 05:28 (1)): the siege form names the siege, so it is DECLARED through
     // the list door: it prints only where the vocabulary's own reader holds a siege in force (the same home

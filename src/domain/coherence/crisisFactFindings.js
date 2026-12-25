@@ -145,7 +145,7 @@ export function famineStoresFindings(settlement, text) {
 // ── migration-direction ──────────────────────────────────────────────────────────────────
 
 /** A sentence telling this place's people leaving. */
-const EXODUS = /\b(?:families|households|people) (?:left|have left|are leaving|leaving)\b|\bThe departure is\b|\bDeparture Committee\b|\bThe Emigrants\b|\bemigration crisis\b|\bthose who fled\b|\bnumbers here (?:are|keep) falling\b/i;
+const EXODUS = /\b(?:families|households|people) (?:left|have left|are leaving|leaving)\b|\bThe departure is\b|\bDeparture Committee\b|\bThe Emigrants\b|\bemigration crisis\b|\bthose who fled\b|\bnumbers here are falling\b/i;
 /** A sentence telling people arriving. */
 const INFLUX = /\bnew arrivals\b|\bnewcomers?\b|\breceiving more people\b|\btaking in more people\b|\bhave arrived\b|\barrived this year\b/i;
 
@@ -202,7 +202,7 @@ export function crisisCastSenseFindings(settlement, surfaces = {}) {
   };
 
   if (entries.length) {
-    const sheet = composeTonightSheet(settlement, { audience: 'owner' }); // the maker's own page: the whole cast is voiced there
+    const sheet = composeTonightSheet(settlement);
     // want_not_own / want_not_role: every cast-voiced person's want. ROUND THREE (the chair's ruling: one home for what
     // a person wants, the card's own goal): a person whose card carries a goal wants that goal, never a role's line
     // (want_not_own); a person with none wants their role's line, re-derived through the writer's own fill (the role,

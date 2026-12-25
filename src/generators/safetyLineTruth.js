@@ -192,15 +192,15 @@ export function manyForce(lawRef) {
 
 // ─── TAIL-DEFECON (2026-11-14): the READ-ALL worklist's safety rows, the safety profile's twins held here ───
 /** #B14103: the small-place no-watch line under an occupation (the occupiers keep order; no one of the place is paid to). */
-export const NO_WATCH_OCCUPIED = lineText({ text: 'Nobody from here is paid to keep order; the occupiers see to that themselves. A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', needs: ['crisis: occupation'] });
+export const NO_WATCH_OCCUPIED = lineText({ text: 'No one of the place is paid to keep order; the occupiers keep their own. A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', needs: ['crisis: occupation'] });
 /** #16495: a religious house of the roster (a church "within reach" is not one: `Access to parish church`). */
 export const RELIGIOUS_HOUSE = /church|cathedral|temple|monaster|friary|shrine|abbey|chapel/i;
 /** #15308: the criminal-governance line's claim, and its twin where no criminal seat governs. */
 const VACUUM = ' has filled the power vacuum left by absent or failed civil authority. It provides a form of order and extracts a price for it.';
 const VACUUM_TWIN = " keeps its own order where the civil authority's reach fails, and extracts a price for it.";
 /** #14654: the background-crime line's lead, and its twin beside a criminal power. */
-const NO_DOMINANT = 'Petty theft, small frauds and chance violence go on all the time. No single dominant organization is behind them, only people who have too little.';
-const NO_DOMINANT_TWIN = 'Petty theft, small frauds and chance violence go on all the time, mostly the work of people who have too little.';
+const NO_DOMINANT = 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization: just the steady pressure of too many people with too little, and too few consequences for taking.';
+const NO_DOMINANT_TWIN = 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little, and too few consequences for taking.';
 
 /**
  * The crime lines that read the FINAL power roster (`safetyProfile.js :: settleCrimeLinesToSignal`, at assembly):
@@ -221,12 +221,12 @@ export function settleRosterCrimeLines(entries, seats, powers) {
 }
 
 /** The deserter lines (TAIL-DEFECON's small-place line and the full one; `safetyProfile.js`, wartime). */
-export const DESERTERS_FED_TINY = 'Deserters passing through need food and silence, and some people here give both, though it counts as harbouring criminals.';
-export const DESERTERS_FED = 'Some people here make a living by feeding deserters, forging papers for them and keeping quiet about it. It counts as harbouring criminals.';
+export const DESERTERS_FED_TINY = 'Deserters passing through need food and discretion, and some here give both. Officially classified as harbouring criminals.';
+export const DESERTERS_FED = 'Deserters passing through require food, forged papers, and discretion. A small industry has emerged to provide all three. Officially classified as harbouring criminals.';
 /** @type {Readonly<Record<string, string>>} */
 const DESERTERS_UNFED = Object.freeze({
-  [DESERTERS_FED_TINY]: 'Deserters passing through need shelter and silence, and some people here give both, though it counts as harbouring criminals.',
-  [DESERTERS_FED]: 'Some people here make a living by sheltering deserters, forging papers for them and keeping quiet about it. It counts as harbouring criminals.',
+  [DESERTERS_FED_TINY]: 'Deserters passing through need shelter and discretion, and some here give both. Officially classified as harbouring criminals.',
+  [DESERTERS_FED]: 'Deserters passing through require shelter, forged papers, and discretion. A small industry has emerged to provide all three. Officially classified as harbouring criminals.',
 });
 
 /**
@@ -251,10 +251,10 @@ export { footholdWord } from '../domain/facts/beneathTheWalls.js'; // GUARD-LINE
 export { beneathTheWalls, criminalGovernanceLead, GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, verySafeGatesClause } from '../domain/facts/beneathTheWalls.js'; // GUARD-LINE: their home
 /** C55188: "keeps the guard exceptionally well-drilled" where no garrison or watch stands, only volunteers or no one (8 of its
  * 13 towns): the threat, and no drill claimed. */
-export const MONSTER_THREAT_NO_DRILL = ' There are always monsters about, and everyone here is on their guard.';
+export const MONSTER_THREAT_NO_DRILL = ' The constant monster threat keeps everyone here on their guard.';
 /** C14930: the religious-fraud line where the place has no church of its own (`facts/institutions.js :: hasInstitution(record,
  * 'temple')`; an "Access to parish church" row is a neighbour's): no cover of its own church, no clergy of its own. */
-export const RELIGIOUS_FRAUD_NO_CHURCH = 'Fake relics and forged grants are sold here in the faith\'s name, by people who are in it for the money.';
+export const RELIGIOUS_FRAUD_NO_CHURCH = 'Fake relics and forged dispensations are sold here in the faith\'s name, by people who treat it as a commercial opportunity.';
 
 const SETTLED_BEFORE_BLOWS = 'and most are settled before they come to blows.';
 /**

@@ -68,7 +68,7 @@ describe('W2-FIX-DATA-13: the measured rows in the data lane\'s files', () => {
     const guardTown = bornCensus('r2r-town-2');
     expect(guardTown.tier, 'premise: the guard is a town').toBe('town');
     const guard = JSON.stringify(guardTown.history);
-    expect(guard).toContain('Newcomers and old families still live in different districts');
+    expect(guard).toContain('Newcomer and old-family districts remain socially distinct');
     expect(guard).toContain("The merchant quarter and the labourers' quarter remain walled apart");
   }, 120_000);
 

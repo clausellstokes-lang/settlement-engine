@@ -35,8 +35,8 @@ describe('an old record, printed in the new words', () => {
   it('rows 1129 and 1130: every note the step writes is printed as a whole sentence', () => {
     for (const note of Object.keys(MAGIC_NOTE_TRADITION)) expect(noteSentence(note), note).toMatch(/^[A-Z].*\.$/);
     expect(noteSentence('Temple stores supplement grain shortage')).toBe('The temple\u2019s stores make up part of the grain that is short.');
-    expect(noteSentence('Druidic care brings the cleared woodland back sooner'))
-      .toBe('Druidic care brings the cleared woodland back sooner.');
+    expect(noteSentence('Druidic forest management speeds the regrowth of the cleared woodland'))
+      .toBe('Druidic forest management speeds the regrowth of the cleared woodland.');
   });
   it('row 1134: the stored keys of Control, Price and Religion', () => {
     expect(magicFacetShown('institutionalControl', 'guild_controlled')).toBe('Guild');

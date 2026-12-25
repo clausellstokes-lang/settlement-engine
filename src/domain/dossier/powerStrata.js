@@ -650,8 +650,7 @@ export const KIND_CLAIM_LINES = Object.freeze(/** @type {Readonly<Record<string,
  * @returns {string}
  */
 export function powerDescShownOf(settlement, faction, text) {
-  const written = text && text === /** @type {{ desc?: unknown } | null | undefined} */ (faction)?.desc ? writtenFor(faction, 'desc') : undefined;
-  return written ?? churchLineShown(powerDescClaimShown(settlement, faction, text), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(powerDescClaimShown(settlement, faction, text), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** D-1's reading of the description, before its words are read in the town's culture. @param {unknown} settlement
@@ -691,4 +690,3 @@ export function claimedKindsOf(desc) {
 export function ofClaimedKind(card, kinds) {
   return !!kinds && kinds.includes(String(/** @type {{ category?: unknown }} */ (card || {}).category));
 }
-import { writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS: a text written for a power is printed as written

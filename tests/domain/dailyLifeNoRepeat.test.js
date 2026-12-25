@@ -140,7 +140,7 @@ function readSlot(rec, slot, text, house) {
     .filter((p, _, all) => !all.some((q) => q !== p && q.at <= p.at && q.at + q.said.length >= p.at + p.said.length && q.said.length > p.said.length));
   let rest = text;
   for (const p of kept) rest = rest.split(p.said).join(' ');
-  if (slot === 'child_warnings') rest = rest.replace(/^\s*(?:Children are warned about|Parents here warn their children about|The warning children hear most is about|The two warnings children hear most are about) /, '').replace(/\s*, and about /g, ' ').replace(/\.\s*$/, '');
+  if (slot === 'child_warnings') rest = rest.replace(/^\s*Children are warned about /, '').replace(/\s*, and about /g, ' ').replace(/\.\s*$/, '');
   return { parts: kept, uncovered: rest.replace(/\s+/g, '') };
 }
 

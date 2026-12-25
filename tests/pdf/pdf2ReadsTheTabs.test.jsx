@@ -20,7 +20,6 @@
  * 18, 18, 0. At the seat's tip: 0 each. Negatives stand beside the positive anchors: towns that print none of these, and
  * agree.
  */
-import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 
 vi.mock('../../src/store/index.js', () => {
@@ -164,7 +163,7 @@ beforeAll(async () => {
 const town = (seed) => /** @type {Town} */ (towns.get(seed));
 /** The record's chain a card was handed (the record's own, or the tab's copy of it). @param {Town} x @param {Card} card */
 const recordOf = (x, card) => {
-  const recs = chainsOnPage(x.t); // RE-KEYED (the economics-true order, E5): the chains a page prints
+  const recs = x.t?.economicState?.activeChains || [];
   return recs.find((/** @type {any} */ c) => c === card.chain) || recs.find((/** @type {any} */ c) => c?.chainId && c.chainId === card.chain?.chainId) || null;
 };
 /** @param {Town} x */
@@ -249,7 +248,7 @@ describe('PDF-2 item 6: the chain\'s state word is the tab card\'s on the PDF\'s
         if (low(card.statusLabel) !== low(tabWord(x.t, rec))) bad.push(`words ${rec.chainId}: "${card.statusLabel}" / the tab's "${tabWord(x.t, rec)}"`);
         if (String(card.chain?.status ?? '') !== String(T?.status ?? '')) bad.push(`flow ${rec.chainId}: ${card.chain?.status} / the tab's ${T?.status}`);
       }
-      const recs = chainsOnPage(x.t); // RE-KEYED (the economics-true order, E5): the chains a page prints
+      const recs = x.t?.economicState?.activeChains || [];
       for (const l of (econPage(x).split('## Supply chains')[1] || '').split('\n## ')[0].split('\n').filter((r) => r.startsWith('- **'))) {
         const m = /^- \*\*(.+?)\*\*(?: \*\(([^)]*)\)\*)?/.exec(l); if (!m) continue;
         const rec = recs.find((/** @type {any} */ c) => esc(chainPrintName(c, x.t).label) === m[1]);

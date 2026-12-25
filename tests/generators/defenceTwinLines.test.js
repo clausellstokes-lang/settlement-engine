@@ -71,7 +71,7 @@ describe('F10 unit 4 · the three soak seeds', () => {
     const { settlement, text } = BIRTHS[452];
     const f = defenseFactsOf(settlement);
     expect(f.hasGarrison || f.hasMercenary).toBe(false);
-    expect(text.filter((s) => /who is paying them extra/.test(s))).toEqual([]);
+    expect(text.filter((s) => /paying their soldiers/.test(s))).toEqual([]);
   });
 
   it('soak1k-21 keeps its public works without the walls it lacks', () => {
@@ -107,13 +107,13 @@ describe('F11 unit 2 · the reserve line', () => {
     const s = birth(3051).settlement;
     expect(defenseFactsOf(s).hasWalls).toBe(false);
     const line = s.history.historicalCharacter;
-    expect(line).toContain('granaries a little too large, stores a little too deep. It has done so since the ');
+    expect(line).toContain('granaries a little too large, stores a little too deep. The ');
     expect(defenseWordsFindings(s, line)).toEqual([]);
   });
   it('a walled place keeps the line to the byte, sentence by sentence', () => {
-    const line = 'The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. It has done so since the Flood';
+    const line = 'The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. The Flood is the reason.';
     expect(resolveSiblingSentences(line, POLITICAL_FLAVOR_SIBLINGS, OPTS(factsOf({ institutions: [{ name: 'Massive Walls', category: 'Defense' }] })))).toBe(line);
-    expect(resolveSiblingSentences(line, POLITICAL_FLAVOR_SIBLINGS, OPTS(factsOf({ institutions: [] })))).toBe('The settlement keeps more in reserve than its size explains: granaries a little too large, stores a little too deep. It has done so since the Flood');
+    expect(resolveSiblingSentences(line, POLITICAL_FLAVOR_SIBLINGS, OPTS(factsOf({ institutions: [] })))).toBe('The settlement keeps more in reserve than its size explains: granaries a little too large, stores a little too deep. The Flood is the reason.');
   });
 });
 

@@ -67,7 +67,7 @@ const NOT = /** @type {const} */ ([
   ['r2s-under_siege-town-0', 'economics', 'Stores: a granary, about six months of grain.', 'Stores: a granary, about six months of grain, and the siege is eating into them.', 'Stores: a granary, about six months of grain, and the siege is eating into them.'],
   ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'guild_controlled', 'Control:Guild', 'Control:Guild'],
-  ['r2r-city-57', 'magic', 'Timber & lumber: druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic care brings the cleared woodland back sooner', 'druidic care brings the cleared woodland back sooner.'],
+  ['r2r-city-57', 'magic', 'Timber & lumber: druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic forest management speeds the regrowth of the cleared woodland', 'druidic forest management speeds the regrowth of the cleared woodland.'],
   ['r2s-under_siege-metropolis-75', 'magic', 'the grove keepers\' tending speeds the regrowth of the depleted ground.', 'silent: the reed bed lies beyond the walls and the siege stops it, magic or none (the owner\'s number 124)', 'Control:'],
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
@@ -75,7 +75,7 @@ const TWIN = /** @type {const} */ ([
   ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 14 months of grain, and the siege is eating into them.'],
   ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'Control:Guild'],
-  ['r2r-city-57', 'magic', 'druidic care brings the cleared woodland back sooner.'],
+  ['r2r-city-57', 'magic', 'druidic forest management speeds the regrowth of the cleared woodland.'],
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([

@@ -81,9 +81,7 @@ describe('SPELLING 3 (B): a house\'s description prints British at the one reade
 
   it('ARM 1: every line the tables hold prints with no American form (not vacuous: the older lines hold them)', () => {
     const stored = lines.filter((l) => americanIn(l).length);
-    // 60 -> 40 on 2026-12-25 (the chair's ruling): an older line whose words the pass over every sentence replaced is no line of the
-    // tables any more, and nothing has shipped that holds one; the lines that moved in spelling alone are still found and turned.
-    expect(stored.length).toBeGreaterThan(40);
+    expect(stored.length).toBeGreaterThan(60);
     const left = [...walked].filter(([, shown]) => americanIn(shown).length).map(([l, shown]) => `${americanIn(shown).join(',')} :: ${shown}`);
     expect(left).toEqual([]);
   });

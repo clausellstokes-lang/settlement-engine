@@ -47,16 +47,16 @@ export function storesMonths(T) {
 }
 
 /** the page's own lines that say the food falls short */
-const FOOD_SHORT = /\b(falls (?:a little |well )?short of the food it needs|Most households go short|hunger is already here|still go short and are hungry|Short: [\d,]+ lbs\/day|go short of food)\b/;
+const FOOD_SHORT = /\b(falls (?:a little |well )?short of the food it needs|Most households go short|hunger is already here|Short: [\d,]+ lbs\/day|go short of food)\b/;
 
 // ---------------------------------------------------------------- 9g · plenty, margin and level words
 // (a) past subsistence (C18905), against the economy's own label
-const PAST_SUBSIST = /\b(bring in well over what it needs to live|plainly past subsistence|well past subsistence|past subsistence)\b/;
+const PAST_SUBSIST = /\b(plainly past subsistence|well past subsistence|past subsistence)\b/;
 const SUBSIST_LABEL = /^(Subsistence economy|Subsistence — survival economy)$/;
 // (b) stores beyond the season, against the stores the page prints (a season is three months)
-const STORES_DEEP = /\b(the stores are more than the season needs|reach past the turn of the year with room to spare|with more in them than the season needs|There is little room left in the granary|The stores go into \w+ deep|its stores are deep|reserves deep enough to ride out)\b/;
+const STORES_DEEP = /\b(the stores are more than the season needs|reach past the turn of the year with room to spare|The stores go into \w+ deep|its stores are deep|reserves deep enough to ride out)\b/;
 // (c) food enough for a hard year (C41011), against the food word or the page's own shortfall line
-const FOOD_PLENTY = /\b(more than enough to get through a hard year|keeps itself supplied|eats well below what it raises|grows more food than it eats|With food to spare|reach past the turn of the year with room to spare|with more in them than the season needs|There is little room left in the granary)\b/;
+const FOOD_PLENTY = /\b(more than enough to get through a hard year|keeps itself supplied|eats well below what it raises|grows more food than it eats|With food to spare|reach past the turn of the year with room to spare)\b/;
 const FOOD_SOFT = /\b(nobody looks hungry|eats well enough and does not talk about it|nobody goes hungry|never goes hungry)\b/;
 // (d) the money margin (C15153; negatives C12371 C27960), against the page's own lines that the purse is thin
 const MONEY_UP = /\b(closes every year ahead|there are reserves behind it|ends each year with money to spare|has reserves deep enough to ride out|With a little left over each year|pays its own way and has a little in hand|treasury takes in a little more than it pays out)\b/;
@@ -155,7 +155,7 @@ function rules9h(T) {
 }
 
 // ---------------------------------------------------------------- 9i · crime's prose against the safety word
-const TURF_WAR = /\b(Rival crews at .+? are fighting over who runs the streets|fighting over who runs the streets|people pay both the cut and the brawling|people pay the cut and put up with the brawling|open war between the gangs|the gangs are at war)\b/;
+const TURF_WAR = /\b(Rival crews at .+? are fighting over who runs the streets|fighting over who runs the streets|people pay both the cut and the brawling|open war between the gangs|the gangs are at war)\b/;
 const SAFE_LINE = /\b(Visitors can walk anywhere at any hour|there is little crime|Nothing much happens to people at|Thieves are scarce now|nobody is out after curfew|organized crime has found no foothold)\b/;
 function rules9i(T, W) {
   const hits = findAll(T, TURF_WAR);

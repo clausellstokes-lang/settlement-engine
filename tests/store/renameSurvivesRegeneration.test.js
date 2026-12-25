@@ -44,6 +44,8 @@ import { migrateConfig, renameDetailSettlement } from '../../src/components/sett
 import { PUBLIC_TOPLEVEL_KEYS, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.js';
+import { buildAccountExport } from '../../src/lib/accountData.js';
+import { ensureNormalizeLoaded, prepareSettlementEntry } from '../../src/lib/accountImport.js';
 import { fetchDossierForImport } from '../../src/lib/gallery.js';
 import { importGallerySettlementImpl } from '../../src/store/galleryImportSettlement.js';
 import * as importScrub from '../../src/lib/importScrub.js';
@@ -192,8 +194,9 @@ describe('(i) the owner\'s mark: no shared road carries it, and every owner road
       expect(full.nameSetByOwner === full.name, `${k}: the DM-full share: the mark, equal to the name it prints`).toBe(true);
     }
   });
-  it('it survives save, reload and normalize', async () => {
+  it('it survives save, reload, normalize, the account export and its import', async () => {
     await loadGenerationLawPayloads();
+    await ensureNormalizeLoaded();
     for (const k of Object.keys(WORLDS)) {
       saves.update.mockClear();
       const store = makeStore(WORLDS[k]);
@@ -205,7 +208,13 @@ describe('(i) the owner\'s mark: no shared road carries it, and every owner road
       expect(reloaded.nameSetByOwner, `${k}: reload`).toBe(NEW);
       const normalized = normalizeSettlement(reloaded);
       expect(normalized.nameSetByOwner, `${k}: normalize`).toBe(NEW);
-      expect(ownerSetNameOf(normalized), `${k}: the reader reads it after all three`).toBe(NEW);
+      const save = store.getState().savedSettlements[0];
+      const exported = JSON.parse(JSON.stringify(buildAccountExport({ auth: { user: { id: 'u-1', email: 'dm@example.test' }, displayName: 'DM', tier: 'premium' }, savedSettlements: [{ ...save, user_id: 'u-1' }], campaigns: [] })));
+      expect(exported.settlements[0].settlement.nameSetByOwner, `${k}: the account export`).toBe(NEW);
+      const imported = prepareSettlementEntry(exported.settlements[0]);
+      expect(imported.ok, `${k}: the import admits the entry`).toBe(true);
+      expect(imported.entry.settlement.nameSetByOwner, `${k}: the account import`).toBe(NEW);
+      expect(ownerSetNameOf(imported.entry.settlement), `${k}: the reader reads it after the import`).toBe(NEW);
     }
   }, 600_000);
   it('THE GUARD: one writer writes the mark (renameTownInRecord), and the town renames that reach it are the four, by source', () => {
@@ -327,8 +336,9 @@ describe('(j) THE GALLERY IMPORT SCRUBS THE OWNER\'s MARK (the twelfth chair\'s 
       expect(settlementsHelpers.applySavedConfigOf({ settlement, config: column })?.customName, `${k}: the form, the column as stored`).toBe(column?.customName);
     }
   });
-  it('by source: both gallery roads call the scrub', () => {
+  it('by source: both gallery roads call the scrub, and the account import does not (it keeps the mark: test (i))', () => {
     const src = (rel) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../src', rel), 'utf8');
     for (const rel of ['store/galleryImportSettlement.js', 'store/galleryImportMap.js']) expect((src(rel).match(/scrubGalleryImportOwnerMark\(/g) || []).length, rel).toBe(1);
+    expect(src('lib/accountImport.js').includes('scrubGalleryImportOwnerMark'), 'lib/accountImport.js').toBe(false);
   });
 });

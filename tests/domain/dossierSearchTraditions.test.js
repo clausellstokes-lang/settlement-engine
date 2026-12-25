@@ -22,7 +22,7 @@ import { deriveFoundingTraditions } from '../../src/domain/traditions/genesis.js
 import { shownTraditionsOf } from '../../src/domain/traditions/shownTraditions.js';
 import { describeTradition } from '../../src/domain/traditions/traditionDescription.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
-import { enumerateDossierObjects, searchDossier, foldSearchText, MATCH } from '../../src/domain/dossier/dossierSearch.js';
+import { enumerateDossierObjects, searchDossier, foldSearchText } from '../../src/domain/dossier/dossierSearch.js';
 
 const partyLink = (record) => projectShareVeil(toPublicSafe(record), writeShareVeil(null, []));
 const born = (settType, culture, seed) => generateSettlementPipeline(
@@ -77,12 +77,8 @@ describe('THE PUBLIC SEARCH reads only the rows the owner\'s save drew', () => {
     const derivedOnly = deriveFoundingTraditions(servedOld).map((r) => r.name).filter((n) => !shownOld.has(n));
     expect(derivedOnly.length).toBeGreaterThan(0); // the derivation the shared page must not make differs here
     for (const name of derivedOnly) {
-      const hits = traditionHits(searchDossier(servedOld, name, { publicDossier: true }));
-      // since 2026-12-25 a name no thing bears is read word by word (S1), so a SERVED rite that holds each of its words may answer:
-      // never the rite the derivation alone holds, and never as a name that was found
       // anchored: the first arm above finds a served row by a word of its description on this same page
-      expect(hits.map((o) => o.names[0]).filter((n) => !shownOld.has(n)), name).toEqual([]);
-      for (const hit of hits) expect(hit.score, `${name}: ${hit.names[0]}`).toBeLessThan(MATCH.WORD);
+      expect(traditionHits(searchDossier(servedOld, name, { publicDossier: true })).map((o) => o.names[0]), name).toEqual([]);
     }
   };
   it('searching the name of a rite the id-derived set holds but the owner\'s set does not finds nothing', () => {

@@ -57,6 +57,12 @@ const AVATAR_READERS = Object.freeze({
     'Passes the signed-in member\'s own pointer from the store to the header\'s account menu; it draws nothing itself.',
   'src/components/AccountMenu.jsx':
     'The account menu\'s own circle: the signed-in member\'s self-view, rendered through PublicAvatar.',
+  'src/lib/accountData.js':
+    'THE DATA-RIGHTS EXPORT (§4). Deliberately NOT routed through publicIdentityOf: '
+    + 'an export is the user asking for their OWN data, so it must carry their image '
+    + 'whether or not they consented to show it PUBLICLY. Running it through the '
+    + 'public resolver would blank the field for exactly the privacy-minded user most '
+    + 'likely to request an export — the opposite of what a data right is for.',
 });
 
 /** Files allowed to build an <img> from an avatar source. Exactly one. */

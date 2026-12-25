@@ -433,7 +433,8 @@ function ChangeDock({ readOnly = false }) {
     <section
       aria-labelledby="settlement-workbench-dock-title"
       style={{
-        margin: `${SP.md}px 0 0`,
+        margin: `${SP.md}px auto 0`,
+        maxWidth: 760,
         border: `1px solid ${BORDER}`,
         background: PAPER,
         fontFamily: sans,

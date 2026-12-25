@@ -259,8 +259,7 @@ describe('the take-down on the Account page', () => {
       // ACCOUNT SHEET 1 took out the two size helpers' imports: its small print is 14 px on every width.
       // LISTS 200: the one sorting helper; it reads no feature, open or closed.
       '../../copy/accountShares.js', '../../design/organic/lookOrder.js',
-      // 2026-12-25: Account's own sizes, which grow with the paper; that file reads the theme alone.
-      '../../lib/galleryUnlisted.js', '../primitives/Button.jsx', '../theme.js', './accountTheme.js', 'react',
+      '../../lib/galleryUnlisted.js', '../primitives/Button.jsx', '../theme.js', 'react',
     ]);
     // The gallery's module is taken lazily, exactly once, at the person's first confirmed removal (T-4 (a)).
     expect(src.match(/import\('\.\.\/\.\.\/lib\/gallery\.js'\)/g)).toHaveLength(1);

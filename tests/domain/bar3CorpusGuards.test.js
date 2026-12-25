@@ -53,31 +53,31 @@ const KEEP = [
 const REWORDED = [
   // C1: the gates where a house moves goods beneath the walls, or the town is not its own master
   { batch: 1, pool: 'DS-DEF-5::FIXTURE: gates', vid: 1, gone: /anyone arriving is first seen/, now: /anyone arriving by road/, rows: 'C1 class: smugglers beneath the walls' },
-  { batch: 1, pool: 'DS-DEF-5::FIXTURE: gates', vid: 3, gone: /^You come into \{settlement\} by a gate/, now: /^If you arrive at \{settlement\} by road/, rows: 'C20265: smugglers beneath the walls, a port' },
+  { batch: 1, pool: 'DS-DEF-5::FIXTURE: gates', vid: 3, gone: /^You come into \{settlement\} by a gate/, now: /^Come to \{settlement\} by the road/, rows: 'C20265: smugglers beneath the walls, a port' },
   { batch: 1, pool: 'DS-DEF-5::FIXTURE: gates', vid: 4, gone: /the town can close them/, now: /the gates can be closed/, rows: 'C31292: an occupied town' },
   { batch: 1, pool: 'DS-DEF-5::walls PRESENT', vid: 2, gone: /every arrival goes through a gate|trouble can only get in/, now: /every arrival by road/, rows: 'C51362: smugglers beneath the walls' },
   { batch: 1, pool: 'DS-DEF-5::walls PRESENT', vid: 1, gone: /a stranger enters where the town intends him/, now: /a stranger who comes by the road/, rows: 'C51362\'s class' },
   // C2: the supply clauses claim the chain's own state (vulnerable or worse), never "failing" where only vulnerable
-  { batch: 1, pool: 'DS-DEF-2::CHAIN: defence short', vid: 1, gone: /runs short|are failing/, now: /defenders are unsteady/, rows: 'C20202: vulnerable chains only' },
+  { batch: 1, pool: 'DS-DEF-2::CHAIN: defence short', vid: 1, gone: /runs short|are failing/, now: /not on a sure footing/, rows: 'C20202: vulnerable chains only' },
   { batch: 1, pool: 'DS-DEF-2::CHAIN: defence short', vid: 2, gone: /are struggling/, now: /are not secure/, rows: 'C20202\'s class' },
-  { batch: 1, pool: 'DS-DEF-2::CHAIN: defence short', vid: 3, gone: /are failing/, now: /cannot always be relied on/, rows: 'C17450: vulnerable chains only' },
+  { batch: 1, pool: 'DS-DEF-2::CHAIN: defence short', vid: 3, gone: /are failing/, now: /not on a sure footing/, rows: 'C17450: vulnerable chains only' },
   { batch: 1, pool: 'DS-DEF-2::CHAIN: defence short', vid: 4, gone: /keep failing/, now: /not on a sure footing/, rows: 'C17450\'s class' },
   // CLOSE-DOORS-1A (2026-11-18, re-keyed by identity, by its TEXT): vid 3 -> 4. BAR6-DEFDESK (be3585040, LAWS 6, 7, 9; JOIN-17 point 4)
   // placed the stores-deep ledger twin at v2, so the guarded `[unfolding]` line ("… would miss if it were cut off") now holds v4.
-  { batch: 1, pool: 'DS-DEF-2::CHAIN: food trades failing', vid: 4, gone: /each season they fail/, now: /it would miss the food its failing trades are not putting by/, rows: 'C23072 C31251: stores secure and deep' },
+  { batch: 1, pool: 'DS-DEF-2::CHAIN: food trades failing', vid: 4, gone: /each season they fail/, now: /would miss if it were cut off/, rows: 'C23072 C31251: stores secure and deep' },
   // C3: the income lines read the income record, not a count or an influence score
   { batch: 1, pool: 'DS-ECO-12::INCOME MIX: two or three sources between them', vid: 1, gone: /two or three trades/, now: /biggest trade earns a real portion/, rows: 'C40450 C47266: twelve or thirteen sources' },
-  { batch: 1, pool: 'DS-ECO-12::INCOME MIX: two or three sources between them', vid: 2, gone: /two or three trades/, now: /lives on more than one trade\.$/, rows: 'C40450\'s class' },
+  { batch: 1, pool: 'DS-ECO-12::INCOME MIX: two or three sources between them', vid: 2, gone: /two or three trades/, now: /more than one trade named/, rows: 'C40450\'s class' },
   { batch: 1, pool: 'DS-ECO-12::INCOME WEIGHT: the religious houses', vid: 1, gone: /in \{settlement\}'s money|large part of the town's business/, now: /whatever their own share of its money/, rows: 'C3145 C30428: tithes at four to six in a hundred' },
   { batch: 1, pool: 'DS-ECO-12::INCOME WEIGHT: the religious houses', vid: 2, gone: /biggest buyers and employers/, now: /heard in its dealings/, rows: 'C3145\'s class' },
-  { batch: 1, pool: 'DS-ECO-12::INCOME WEIGHT: the practice of magic', vid: 1, gone: /in \{settlement\}'s money|large part of its business/, now: /dealings take account of what it can do\.$/, rows: 'C0943 C21200: magic at two to five in a hundred' },
+  { batch: 1, pool: 'DS-ECO-12::INCOME WEIGHT: the practice of magic', vid: 1, gone: /in \{settlement\}'s money|large part of its business/, now: /whatever its own share of the town's money/, rows: 'C0943 C21200: magic at two to five in a hundred' },
   // C4: the Dangerous rung claims the crime's weight, never its organisation (a mark there would read the crime key above the pool's layer)
   { batch: 1, pool: 'DS-DEF-3::Dangerous', vid: 2, gone: /Organized criminals/, now: /^Crime at \{settlement\} now outweighs the law outright/, rows: 'C25344: unorganised crime' },
   // C5: one voice of government: the seat's lines claim the speed of the seat, never one person or no appeal
-  { batch: 1, pool: 'DS-POW-5::autocrat', vid: 1, gone: /^One person decides/, now: /^Decisions come quickly from the \{seat\} at \{settlement\}/, rows: 'C29755\'s class: a ruling body of three (4 of 7 printing towns)' },
+  { batch: 1, pool: 'DS-POW-5::autocrat', vid: 1, gone: /^One person decides/, now: /^Decisions at \{settlement\} come quickly/, rows: 'C29755\'s class: a ruling body of three (4 of 7 printing towns)' },
   { batch: 1, pool: 'DS-POW-5::autocrat', vid: 2, gone: /one person gives the answer|nobody to ask/, now: /asking again seldom gets a different one/, rows: 'C29755: a ruling body (8 of 10)' },
   { batch: 1, pool: 'DS-POW-5::autocrat', vid: 3, gone: /answers to one person/, now: /^If the \{seat\} at \{settlement\} falls/, rows: 'C29755\'s class (4 of 7)' },
-  { batch: 1, pool: 'DS-POW-5::autocrat', vid: 4, gone: /nobody to appeal to/, now: /^One audience with the \{seat\} at \{settlement\} is enough to get a decision/, rows: 'C31154: an occupier who vetoes; a ruling body (8 of 10)' },
+  { batch: 1, pool: 'DS-POW-5::autocrat', vid: 4, gone: /nobody to appeal to/, now: /and it comes quickly/, rows: 'C31154: an occupier who vetoes; a ruling body (8 of 10)' },
   // C3: what the town lives on, read by the rung and the hall it names
   { batch: 1, pool: 'DS-ECO-8::MODERATE', vid: 2, gone: /^Things are fine/, now: /^Money at \{settlement\} is neither comfortable nor tight/, rows: 'C25445: a Dangerous, tense thorp (the rung is the purse\'s, not the town\'s)' },
   { batch: 1, pool: 'DS-ECO-12::INCOME WEIGHT: the practice of magic', vid: 2, gone: /biggest buyers and employers/, now: /^Magic is reckoned with in/, rows: 'C0943\'s class' },
@@ -87,11 +87,11 @@ const REWORDED = [
   { batch: 2, pool: 'DS-DEF-9::magicDependency true, with a NAMED dependent chain', vid: 1, gone: /part of the shortfall is made up/, now: /the trade that makes it now leans on help beyond ordinary work/, rows: 'C23179 C31319: the chain leans on magic, the food record\'s magic share is 0' },
   { batch: 2, pool: 'DS-DEF-9::magicDependency true, with a NAMED dependent chain', vid: 2, gone: /would fall further short than it already does/, now: /would yield less than it does now/, rows: 'C23179\'s class: imports close the gap' },
   { batch: 2, pool: 'DS-FTH-4::FLAG: crusaderSynthesis', vid: 1, gone: /act as one/, now: /the temple has the garrison at its side/, rows: 'C8630: the garrison and the clergy each wish the other quieter (factionStanding)' }, // the quoted words follow the line as ruling AR-8 re-worded it (the fifteenth chair, 2026-12-04): "the church" -> "the temple"
-  { batch: 2, pool: 'DS-DEF-2::Beasts & Monsters: frontier, force without a perimeter', vid: 3, gone: /can drive off what attacks/, now: /^Every season \{settlement\} loses something before its fighters can get there/, rows: 'C37257: a watch alone under a critical monster bar' },
+  { batch: 2, pool: 'DS-DEF-2::Beasts & Monsters: frontier, force without a perimeter', vid: 3, gone: /can drive off what attacks/, now: /cannot stop what attacks from arriving/, rows: 'C37257: a watch alone under a critical monster bar' },
   { batch: 2, pool: 'DS-GEN-13::COMMERCE: a market, no guild', vid: 5, gone: /none keeps a house at its market/, now: /anyone trading at its market reckons with them/, rows: 'C54259: the Merchant Guilds list the market among their houses' },
   // BAR3-CORPUS-3 · C4: the organised-crime lines claim what the crime key bears, never a quiet street or an unrobbed visitor under a crime wave
-  { batch: 3, pool: 'DS-DEF-4::structure organized', vid: 4, gone: /very little street violence/, now: /they decide what is allowed in the town before the law does/, rows: 'C12393\'s class: organised crime under a crime-wave tension ("Crime is rising faster than those in charge can answer it")' },
-  { batch: 3, pool: 'DS-DEF-4::structure organized', vid: 3, gone: /are not robbed/, now: /is soon taken aside and told how things are run here/, rows: 'C12393\'s class: a crime wave beside "visitors are not robbed"' },
+  { batch: 3, pool: 'DS-DEF-4::structure organized', vid: 4, gone: /very little street violence/, now: /what is allowed in the town is theirs to say first/, rows: 'C12393\'s class: organised crime under a crime-wave tension ("Crime is rising faster than those in charge can answer it")' },
+  { batch: 3, pool: 'DS-DEF-4::structure organized', vid: 3, gone: /are not robbed/, now: /soon has someone quietly explain/, rows: 'C12393\'s class: a crime wave beside "visitors are not robbed"' },
 ];
 
 /** @type {Record<string, any>} */ const CORPUS = {};

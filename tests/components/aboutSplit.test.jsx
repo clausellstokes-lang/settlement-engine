@@ -609,18 +609,15 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
     }
   });
 
-  it('each nav label is the manifest\'s name for the section it points at (no second truth)', async () => {
+  it('each nav label is the heading of the section it points at (no second truth)', async () => {
     // The nav introduces a SECOND place the section's name is written. Bind the two
-    // so a renamed heading cannot leave a stale label in the table of contents. RE-AIMED (2026-12-25): a button holds one to three words, so
-    // a longer heading has its true shorter name in the manifest (`short`), beside the heading it stands for.
+    // so a renamed heading cannot leave a stale label in the table of contents.
     const { container } = await renderGuide();
     for (const a of navLinks(container)) {
       const id = a.getAttribute('href').slice(1);
       const heading = container.querySelector(`#${id}`).querySelector('h2');
       expect(heading, `#${id} has no h2 to label`).toBeTruthy();
-      const unit = publishedUnitsForView(ABOUT_GUIDE_VIEW).find((u) => u.anchor === id);
-      expect(heading.textContent, `#${id}: the section prints the manifest's heading`).toBe(unit.heading);
-      expect(a.textContent, `nav label for #${id}`).toBe(unit.short || heading.textContent);
+      expect(a.textContent, `nav label for #${id}`).toContain(heading.textContent);
     }
   });
 
@@ -630,14 +627,13 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
    * it said the heading again. The two pins that held that table moved with it: the link's whole text is its section's
    * heading, for every published unit, and the row carries no second line. navLinks() proves the rows exist first.
    */
-  it('each button is its section\'s name, exactly, for every unit of the guide\'s manifest', async () => {
+  it('each index row is its section\'s heading, exactly, for every unit of the guide\'s manifest', async () => {
     const { container } = await renderGuide();
     const byAnchor = new Map(publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => [u.anchor, u]));
     for (const a of navLinks(container)) {
       const unit = byAnchor.get(a.getAttribute('href').slice(1));
       expect(unit, `index row ${a.getAttribute('href')} is not a manifest unit`).toBeTruthy();
-      expect(a.textContent, `#${unit.anchor} index row`).toBe(unit.short || unit.heading);
-      expect(a.textContent.split(' ').length, `#${unit.anchor}: one to three words`).toBeLessThanOrEqual(3);
+      expect(a.textContent, `#${unit.anchor} index row`).toBe(unit.heading);
     }
   });
 
@@ -645,10 +641,8 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
     const { container } = await renderGuide();
     for (const a of navLinks(container)) {
       expect(a.children.length, `${a.getAttribute('href')} carries a second line`).toBe(0);
+      expect(a.parentElement.textContent, `${a.getAttribute('href')} row`).toBe(a.textContent);
     }
-    // RE-AIMED (2026-12-25): the buttons stand in one row, which holds them and nothing else.
-    const row = container.querySelector('nav .sg-jump-row');
-    expect(row.textContent).toBe(navLinks(container).map((a) => a.textContent).join(''));
   });
 
   it('the nav lands its target CLEAR of the sticky header, the way the Compendium does', async () => {

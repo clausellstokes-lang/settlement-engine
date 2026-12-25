@@ -111,10 +111,10 @@ describe('the landing prose quotes the fixture it is about', () => {
   // and no span, so nothing in it can disagree with the card; the card prints the weeks. Was: "the realm body names
   // the town and the span the advance card shows".
   it('the realm line names no town and no span the advance card could contradict', () => {
-    expect(landing.realm.body1).toBe('Advance time, and its Chronicle says what changed.'); // 2026-12-25: the words of the pass over every sentence
+    expect(landing.realm.body1).toBe('It keeps a chronicle. Advance time and it answers.');
     // X-3 4 (a) (ii): the line takes the product's own word for the act. RE-AIMED by CURES LOOK 4 (h1)(c): the plate's dummy
     // control (`realm.clockCta`) left the landing with its key; the word is the Realm's own control's, "Advance time".
-    expect(landing.realm.body1).toContain('Advance time, and its Chronicle says');
+    expect(landing.realm.body1).toContain('Advance time and it answers.');
     // anchored: the same line is asserted word for word above
     expect(landing.realm.body1).not.toContain(fixture.town.name);
     // anchored: the same line is asserted word for word above
@@ -285,8 +285,8 @@ describe('the landing prose quotes the fixture it is about', () => {
     expect(body, 'the road clause lost its receipt').toContain('road');
     expect(receipts.route, 'the fixture town is no longer road-reached').toContain('road');
     // RE-AIMED (the strict pass, unit A, ruled line 9): the smith's clause left the paragraph; its felled-wood clause
-    // is the timber receipt's: "what was cut down and never grew back" until 2026-12-25, "how much timber is left" since.
-    expect(body, 'the timber clause lost its receipt').toContain('how much timber is left');
+    // ("what was cut down and never grew back") is the timber receipt's. Was: the smith clause and the blacksmith.
+    expect(body, 'the felled-wood clause lost its receipt').toContain('cut down and never grew back');
     expect(receipts.resource, 'the fixture timber is no longer depleted').toContain('present but depleted');
   });
 
@@ -355,9 +355,8 @@ describe('the keys the rewrite retired stay retired', () => {
     // them can pass because a whole copy block was emptied or renamed — which is
     // exactly how a "the key is gone" assertion outlives the thing it guards.
     expectAbsentWithAnchor(Object.keys(landing.realm), 'whyTraceTag', 'whyTraceTitle', 'landing.realm copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'visit', 'landing.brief copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'visit', 'landing.brief copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'forgeExact', 'visit', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'forgeExact', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'forgeExact', 'landing.brief copy block');
     expectAbsentWithAnchor(Object.keys(landing.forge), 'cta', 'waypoint', 'landing.forge copy block');
     expectAbsentWithAnchor(Object.keys(landing.commons), 'cta', 'waypoint', 'landing.commons copy block');
     // The two "Read on" hand-offs were cut as signposts (RULED-1 L7, 2026-12-08), keys and links together.

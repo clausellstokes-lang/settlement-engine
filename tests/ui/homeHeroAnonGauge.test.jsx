@@ -122,7 +122,7 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
   const renderedLine = (container) => {
     const hit = [...container.querySelectorAll('p')]
       .map((el) => el.textContent)
-      .find((txt) => /kept only if you save it\.$/.test(txt || ''));
+      .find((txt) => /kept in this browser for 24 hours\.$/.test(txt || ''));
     return hit || '';
   };
 
@@ -131,7 +131,7 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
   // day's forge the cap's block stands in its place.
   it('a fresh visitor is told the day\'s allowance, never "3 of 3"', () => {
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept only if you save it.');
+    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept in this browser for 24 hours.');
     // ⛔ THE DEFECT: the sum of the two caps, rendered as one interchangeable
     // allowance. Anchored by the live assertion above, which reads the same node.
     expect(screen.queryByText(/3 of 3 free today/)).toBeNull();
@@ -141,7 +141,7 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     anonLeft.full = 2;
     anonLeft.reroll = 1;
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept only if you save it.');
+    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept in this browser for 24 hours.');
   });
 
   it('the note: "sign in" is a link inside "To choose any size, sign in." and opens the sign-in pop-up', () => {

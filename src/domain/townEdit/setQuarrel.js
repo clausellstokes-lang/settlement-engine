@@ -193,13 +193,6 @@ function goalsFollow(settlement, old, next, stream) {
   return { delta, left };
 }
 
-/**
- * The goals that spoke of a conflict that is gone (peaceEnds.js): each such part dealt again from its own options, as where its holder's power is
- * no longer a party. @param {Rec} settlement written in place @param {Rec} old the conflict that went @param {Parameters<typeof goalsFollow>[3]} stream
- * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
- */
-export const goalsOfQuarrelGone = (settlement, old, stream) => goalsFollow(settlement, old, { parties: [], issue: '' }, stream);
-
 /** @param {Rec} settlement @param {Rec} change */
 function apply(settlement, change) {
   const found = quarrelAt(settlement, change.id);

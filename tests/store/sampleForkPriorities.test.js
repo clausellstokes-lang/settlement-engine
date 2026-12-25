@@ -102,12 +102,10 @@ describe('a Founding World fork keeps the card\'s five priorities', () => {
     expect(resolvedOf(ordinary)).not.toEqual(cardDials(sample));
   });
 
-  // RE-AIMED 2026-12-25: the Library's cards run the one act of every set (hooks/useSampleFork.js); was a second forge call of its own.
-  test('the one act of every sample card passes the sample-fork intent, and the Library runs it', () => {
+  test('both fork doors pass the sample-fork intent (the condition is reached from each)', () => {
     const read = (/** @type {string} */ rel) => codeOnly(readFileSync(join(process.cwd(), rel), 'utf8'));
     const library = read('src/components/SettlementsPanel.jsx');
-    expect(library).toMatch(/=\s*useSampleFork\(/);
-    expect(library).not.toMatch(/generateSettlement/); // anchored: the Library's act is asserted on the line above
+    expect(library).toMatch(/generateSettlement\(seed,\s*\{\s*intent:\s*GENERATION_INTENT_SAMPLE_FORK,\s*config:\s*forkedConfig\s*\}\)/);
     const create = read('src/hooks/useSampleFork.js') // the act moved here from generate/FoundingWorlds.jsx (ruling 1, 2026-12-08);
     expect(create).toMatch(/generate\(seed,\s*\{\s*intent:\s*GENERATION_INTENT_SAMPLE_FORK,/);
   });

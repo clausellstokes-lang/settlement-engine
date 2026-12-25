@@ -45,9 +45,9 @@ describe('the Library\'s sample card: the mark a word, the stripe gone, the hair
 
       // Every word and the one control stay.
       expect(screen.getByRole('heading', { name: sample.name })).toBeTruthy();
-      // RE-AIMED BY STRICT F 1 (row 30): the act is Create's; since 2026-12-25 it is a visit (the owner).
-      // This render is a visitor's: every sample is open to one, the city too (RE-AIMED 2026-12-25, the owner; it was refused from 2026-12-22).
-      expect(screen.getByRole('button', { name: `Visit ${sample.name}` })).toBeTruthy();
+      // RE-AIMED BY STRICT F 1 (row 30): the act is Create's, as the chair ruled it there.
+      // RE-AIMED (the second pass, sheet 8, row 777): this render is a visitor's, and a city is refused one.
+      expect(screen.getByRole('button', { name: sample.tier === 'city' ? `Sign in to forge ${sample.name}` : `Forge your own ${sample.name}` })).toBeTruthy();
       // RE-AIMED BY LIBRARY SHEET 1 (unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): the tags are one line of
       // plain words parted by a dot, as the Gallery's line of tags; every word kept, no box and no capitals by style.
       const line = screen.getByTestId('sample-tags');

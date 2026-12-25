@@ -73,11 +73,11 @@ const NO_STANDING_CRIME = 'Criminal network operating in shadows; controls illic
 const LINES = Object.freeze({
   Nobility: LANDED,
   Gentry: LANDED,
-  Manor: "The local lord's household; the land and the old duties owed on it give them a claim to rule, though other powers have more say day to day.",
-  Merchants: 'The traders of the place; they speak up on prices and tolls and carry little weight beyond them.',
+  Manor: "The local lord's household; land rights and feudal obligation give them a formal claim to authority, though other powers hold more practical influence day to day.",
+  Merchants: 'Those who live by buying and selling here; they speak up on prices and tolls and carry little weight beyond them.',
   Artisans: 'Those who make and mend things here; they are asked about work and prices, and seldom about anything else.',
   Military: 'Those who carry arms here, paid or sworn; they are listened to when trouble comes and seldom before.',
-  Religion: 'The faithful here, with or without a priest of their own; they settle quarrels more often than they give orders.',
+  Religion: 'Those who keep the faith here, with or without a priest of their own; they settle quarrels more often than they give orders.',
   Arcane: 'Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly resented.',
   'Organized Crime': NO_STANDING_CRIME,
 });

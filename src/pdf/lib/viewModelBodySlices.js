@@ -59,7 +59,7 @@ export function economicsSlice(active) {
   // Economic flows / chains
   // UPKEEP-14 (j): the name is the record's label as the page prints it (`chainPrintName`), never a stand-in; a chain
   // with no name is not printed (the Foundry journal prints each row's name: "- **Chain**" named none of them).
-  const chains = chainsOnPage(s).filter((c) => chainPrintName(c, s).label).map(c => ({
+  const chains = (ec?.activeChains || []).filter((c) => chainPrintName(c, s).label).map(c => ({
     name: String(printedName(chainPrintName(c, s).label)),
     status: c?.status || 'productive',
     processingInstitutions: c?.processingInstitutions || c?.processing || [],
@@ -94,7 +94,7 @@ export function economicsSlice(active) {
     localProduction:    ec.localProduction || [],
     tradeDependencies:  ec.tradeDependencies || [],
     necessityImports:   Array.isArray(ec.necessityImports) ? ec.necessityImports.length > 0 : !!ec.necessityImports, // row 1513: an empty list is no necessity
-    isEntrepot:         pageSaysEntrepot(chainsOnPage(s).filter((c) => c.passes === true)), // TAIL-EXPORTS-PDF-3 (ruling E21): the tag where a chain on the page is an entrepôt, as the Economics tab's flows say it
+    isEntrepot:         pageSaysEntrepot(ec.activeChains), // TAIL-EXPORTS-PDF-3 (ruling E21): the tag where a chain on the page is an entrepôt, as the Economics tab's flows say it
     safetyHooks:        sp?.plotHooks || [],
     // pdf-6: the COMPLEMENT of the Viability filter — only the dependency/
     // resource-chain/opportunity/food issues belong on the Economics chapter, so
@@ -123,7 +123,7 @@ export function economicsSlice(active) {
     })(),
     // TAIL-EXPORTS-PDF batch 1 (ruling E1): the exports as the tab prints them, and whether a siege stops trade
     // (tradeListDisplay.js :: tradeListsAsPrinted), for the headline that names what the place sells.
-    exportsShown:       tradeListsAsPrinted(s, { audience: 'owner' }).exports,
+    exportsShown:       tradeListsAsPrinted(s).exports,
     tradeStopped:       tradeListsAsPrinted(s).tradeStopped,
     criticalImports:    ra?.imports?.critical || [],
     chains,
@@ -143,7 +143,7 @@ export function economicsSlice(active) {
         econ: criminalOpEcon(name),
       })),
       // Criminal supply chains = the criminal-economy category of active chains.
-      criminalChains: chainsOnPage(s)
+      criminalChains: (ec?.activeChains || [])
         .filter((c) => c?.needKey === 'criminal_economy')
         .map((c) => `${String(c?.chainId || '').replace(/_/g, ' ')} · ${c?.status || 'active'}`.trim()),
       crimeTypes: sp?.crimeTypes || shadow?.crimeTypes || [],
@@ -489,4 +489,3 @@ function exploitationEntriesOf(s) {
     };
   }), (e) => e.name));
 }
-import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints

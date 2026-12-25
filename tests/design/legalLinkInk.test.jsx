@@ -34,9 +34,7 @@ const PAGES = [
   // (legal-terms.txt, "What is not allowed"). Before: a35a816f…2bdd.
   // Re-pinned (the words, 2026-12-24): an address is confirmed only where the account is made with one (legal-terms.txt line 9).
   // Before: 1058b075…50e9.
-  // Re-pinned (the owner's word, 2026-12-25): the account's file is gone, so the Terms no longer offer it (docs/chair/2026-12-25/account/STATE.md).
-  // Before: 33154f64…50d8.
-  ['Terms', TermsPage, '4a5a23dc8dd11399d454f9937bbe45ce26408cab9c4433d47b8bfd367f961c41'],
+  ['Terms', TermsPage, '33154f6443700c3d58e1b4ba9462a844ecb437f92086dd6de660c43e4e7e50d8'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
@@ -60,13 +58,7 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the forwarded words a ticket's copy also holds, and for when private messages
   // stop once a deletion is asked for (legal-privacy.txt, "Private messages", "Deleting your account"). Before: a8cb834d…f6f9.
   // The two sets of words joined on one page (JOIN 1, 2026-12-23): neither changed a line of the other's. Before: ba72dfad…5998 and c14a2b55…a4e5.
-  // Re-pinned (the owner's word, 2026-12-25): the two researches are on until turned off and never run without an account; a copy comes
-  // from Support (docs/chair/2026-12-25/account/STATE.md). Before: 61637020…cc37.
-  // Re-pinned the same day for one more sentence: on an account older than version 3 both kinds of research are off. Before: 2597b803…1ef2.
-  // Re-pinned the same day: nothing makes or reads the code of a sample settlement any more, so the page says it no more. Before: 1d0227ec…18e1.
-  // Re-pinned on the joined copy (2026-12-25): with the sentence on pictures sent to Support, and the two lines on a settlement not saved,
-  // and the pictures named where an account is deleted.
-  ['Privacy', PrivacyPage, '5a00e6919bddddf89e7f3d3cfb82afc0a4c331bc3ff2fda5d55a27bd1a5dff71'],
+  ['Privacy', PrivacyPage, '61637020d0e257670785942ba5ce20320e5b20f7bcc5ebfd2d2a2686e9bdcc37'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
@@ -76,23 +68,13 @@ function rgbOf(hex) {
   return probe.style.color;
 }
 
-/** The page without its row of ways to the sections (nav/JumpTo.jsx, 2026-12-25): buttons, not a word of the legal text. Their words are held
- *  by tests/components/jumpTo.test.jsx. */
-const legalText = (container) => {
-  const rows = container.querySelectorAll('nav.sg-jump');
-  expect(rows.length, 'one row of ways').toBe(1);
-  rows[0].remove();
-  return container.textContent;
-};
-
 describe('P1: links on the legal pages are the body ink, underlined', () => {
   afterEach(() => cleanup());
 
   for (const [name, Page] of PAGES) {
     it(`${name}: every link draws in the body ink with an underline`, () => {
       const { container } = render(<Page />);
-      // the buttons of the row "Jump to" (2026-12-25) are not links in running text: they carry the ink blot's own colours
-      const links = [...container.querySelectorAll('a[href]:not(.sg-jump a)')];
+      const links = [...container.querySelectorAll('a[href]')];
       expect(links.length).toBeGreaterThan(0);
       for (const a of links) {
         expect(a.style.color, a.textContent).toBe(rgbOf(BODY));
@@ -104,7 +86,7 @@ describe('P1: links on the legal pages are the body ink, underlined', () => {
   for (const [name, Page, hash] of PAGES) {
     it(`${name}: not one character of the legal text changes`, () => {
       const { container } = render(<Page />);
-      const digest = createHash('sha256').update(legalText(container), 'utf8').digest('hex');
+      const digest = createHash('sha256').update(container.textContent, 'utf8').digest('hex');
       expect(digest).toBe(hash);
     });
   }

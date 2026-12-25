@@ -62,7 +62,7 @@ const gainerRows = (s) => castEntries(s).flatMap((e) => {
 const firstOfAGainer = (s, id, gains) => gains.some((p) => { const top = membersByRank(s.npcs || [], p)[0]; return !!top && (top.id || top.name) === id; });
 
 const OLD_SLAVIC = /Shared ovens, bathhouses, wells, and seasonal work/;
-const NEW_SLAVIC = /With shared water and shared work in season, people have little private life\./;
+const NEW_SLAVIC = /Shared water and seasonal work make private life unusually communal\./;
 
 describe('BAR2-PLACES-2: the rows read the town', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
@@ -96,13 +96,13 @@ describe('BAR2-PLACES-2: the rows read the town', () => {
       expectNoSeedFailures(collectSeedFailures(['r2r-thorp-23', 'r2s-wartime-metropolis-1', 'r2s-under_siege-thorp-33'], (seed) => {
         const s = born(seed);
         expect(s.culturalIdentity?.socialTexture).toMatch(NEW_SLAVIC);
-        expectAbsentWithAnchor(JSON.stringify(s), OLD_SLAVIC.source, 'With shared water and shared work in season, people have little private life.', `${seed}: the old slavic texture is gone, its rewording prints`);
+        expectAbsentWithAnchor(JSON.stringify(s), OLD_SLAVIC.source, 'Shared water and seasonal work make private life unusually communal.', `${seed}: the old slavic texture is gone, its rewording prints`);
       }), 'every CURED town');
     });
     it('KEEP r2r-thorp-10: the pool\'s true sibling (row 0) still prints where it was drawn: the slot keeps its draw', () => {
       const s = born('r2r-thorp-10');
       expect(s.culturalIdentity?.key).toBe('slavic');
-      expect(s.culturalIdentity?.socialTexture).toBe('Anyone who skips their share of the common work hears of it from the neighbours, the assembly, and the officers.');
+      expect(s.culturalIdentity?.socialTexture).toBe('Household and communal labour obligations are enforced through reputation, assembly, and local office.');
     });
   });
 });

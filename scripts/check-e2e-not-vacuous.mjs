@@ -124,8 +124,7 @@ function listSpecs(playwrightArgs) {
   const out = execFileSync(
     'npx',
     ['playwright', 'test', ...playwrightArgs, '--list', '--reporter=json'],
-    // the list of every browser test is longer than a megabyte, Node's own bound for a child's output
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024 },
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] },
   );
   return JSON.parse(out);
 }

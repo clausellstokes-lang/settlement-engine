@@ -73,7 +73,6 @@ export async function stubGalleryBackend(page, st) {
     if (fn === 'list_gallery_dossiers') body = names.map((_, i) => tile(i));
     else if (fn === 'get_gallery_dossier') body = pd.dossier_slug === 'dunham' ? [tile(0)] : [];
     else if (fn === 'get_unlisted_dossier') body = pd.p_slug === 'party-dunham' ? { id: 'srv-0', name: 'Dunham', tier: 'town', slug: 'party-dunham', dossier: st, author_name: 'A game master', is_owner: false, live: false } : null;
-    else if (fn === 'list_gallery_by_maker_name') body = { maker_name: pd.maker_name, settlement_count: names.length, settlements: names.map((_, i) => ({ ...tile(i), author_name: pd.maker_name })), takes_messages: false };
     else if (/^get_/.test(fn)) body = null;
     await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
   });
@@ -285,10 +284,10 @@ const byRole = (page, role, name) => page.getByRole(role, { name }).first();
 
 /** The named steps a page's row may take after it settles (`action`). */
 export const ACTIONS = {
-  async modeBasic(page) { await byRole(page, 'button', /^Builder mode$/).click({ timeout: 8000 }); },
+  async modeBasic(page) { await byRole(page, 'button', /^Designer mode$/).click({ timeout: 8000 }); },
   async modeAdvanced(page) {
     await ACTIONS.modeBasic(page);
-    await page.getByRole('group', { name: 'Builder mode' }).getByRole('button', { name: /^Advanced$/ }).click({ timeout: 8000 });
+    await page.getByRole('group', { name: 'Designer mode' }).getByRole('button', { name: /^Advanced$/ }).click({ timeout: 8000 });
   },
   async forgeTown(page) {
     await byRole(page, 'button', /^(Forge|Generate) a /).click({ timeout: 8000 });

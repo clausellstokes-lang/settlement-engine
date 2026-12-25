@@ -27,12 +27,12 @@
  *
  * ⛔ AND THE PROMISE IS TO THE VISITOR'S TOWN, NOT ONLY THE CANONICAL ONE (the chair's
  * ruling N8, 2026-11-10, on the owner's word of that day: "regeenrate mossgate, cnocby,
- * and black crag vwith the updated system"). "Visit" then forked with a seed suffixed by
- * who was forking; since 2026-12-25 (the owner) it opens the sample's own settlement, the
- * same for everybody (lib/sampleVisit.js). The line stands for both. Every clause of a teaser and every tag holds in at least 19 of
+ * and black crag vwith the updated system"). "Visit" forks with a seed suffixed by who
+ * is forking, so a clause the canonical seed carries and the forks do not is broken for
+ * nearly every visitor. Every clause of a teaser and every tag holds in at least 19 of
  * 20 forks at the card's own dials, or is pinned by a real wizard dial, or leaves the
- * card. tests/data/foundingWorldBones.test.js generates the settlement each card's button
- * opens, the canonical seed and twenty forks, and holds every promise to that line.
+ * card. tests/data/foundingWorldBones.test.js generates the canonical seed and twenty
+ * forks of each card and holds every promise to that line.
  *
  * Each sample carries:
  *   - id        — stable identifier (used by the fork action)
@@ -54,9 +54,10 @@
  *                 state (Black Crag marks iron `depleted`, Cnocby its mountain
  *                 timber) when a defining resource trait must survive the
  *                 per-user fork suffix rather than ride the random depletion
- *                 roll. Plus the sample's own seed: with it "Visit" opens the
- *                 same settlement for everybody (Cnocby's is the home page's:
- *                 lib/sampleVisit.js).
+ *                 roll. Plus a seed so forks are reproducible within a session
+ *                 — each user still gets a different SETTLEMENT because the
+ *                 seed is suffixed with the user id at fork time (they share
+ *                 the card's name, not its people or history).
  */
 
 export const SAMPLE_SETTLEMENTS = Object.freeze([
@@ -65,7 +66,7 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     name:    'Cnocby',
     tier:    'village',
     terrain: 'mountain',
-    teaser:  'A mountain village on a through road. The good timber was cut faster than it could grow back, and the village lives by its farms, common grazing and mill.',
+    teaser:  'A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, the common grazing and the mill keep the place.',
     tags:    ['Mountain road', 'Exhausted timber', 'Farms and grazing'],
     config: {
       settType:         'village',
@@ -103,7 +104,7 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     // are both among the three strongest powers in 100, "Iron" stands among what is bought in in 100, and none has any
     // iron of its own. Bars of iron are not promised: about one town in seven has a Smelter that works bought ore. The tag
     // "Merchant guilds" left: the guild house of that name stands in 78 of 100 and the power's name is "Merchants".
-    teaser:  'The merchants and the church hold power in this harbour town. It has docks and a harbour master, and all its iron comes from elsewhere.',
+    teaser:  'A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes from elsewhere.',
     tags:    ['Coastal trade', 'Merchants and church', 'Imported iron'],
     config: {
       settType:         'town',
@@ -179,10 +180,11 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
   // the door meant the first forkable thing in the product was a place they had
   // never heard of, while the place they HAD just read about was unreachable.
   //
-  // ⚠ THIS IS A CURATED SEED, NOT A COPY OF THE FIXTURE. Since 2026-12-25 "Visit
-  // Cnocby" opens the fixture's own settlement (lib/sampleVisit.js) and this seed is
-  // read by no button; before, forkSeedFor() suffixed it with whoever was forking.
-  // What the card shares with that settlement is the CHARACTER, which lives in the dials. These dials are lf-033's own RESOLVED
+  // ⚠ THIS IS A CURATED SEED, NOT A COPY OF THE FIXTURE, and the difference is
+  // the fork: forkSeedFor() suffixes every fork with whoever is forking, so no
+  // sample ever re-derives its canonical settlement (that is the whole design — "they
+  // share the card's name, not their people or history"). What travels is the
+  // CHARACTER, which lives in the dials. These dials are lf-033's own RESOLVED
   // config, read off the fixture run: a celtic mountain village the road reaches,
   // heartland threat, and the criminal dial the highest of the five.
   //

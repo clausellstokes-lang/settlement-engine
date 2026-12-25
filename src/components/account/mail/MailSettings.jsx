@@ -3,8 +3,7 @@ import Button from '../../primitives/Button.jsx';
 import Section from '../AccountSection.jsx';
 import { MAIL_WORDS as W, whoLine } from '../../../copy/privateMessages.js';
 import { usedTool } from '../../../lib/usage.js';
-import { Choice } from '../OnOff.jsx';
-import { Said } from './MailParts.jsx';
+import { Choice, Said, TALL } from './MailParts.jsx';
 
 const WHO = /** @type {const} */ (['anyone', 'id', 'nobody']);
 
@@ -59,14 +58,14 @@ export default function MailSettings({ settings, failed, retry, onChoose, blocks
             {bad === 'who' && fault}
           </>
         ) : failed ? (
-          <div role="alert" className="mail-acts mail-said--bad"><span>This setting did not load.</span><Button variant="secondary" onClick={retry}>{W.retry}</Button></div>
+          <div role="alert" className="mail-acts mail-said--bad"><span>This setting did not load.</span><Button variant="secondary" onClick={retry} style={TALL}>{W.retry}</Button></div>
         ) : null}
       </Section>
       {settings?.accountId && (
         <Section part title={W.yourId}>
           <div className="mail-id">
             <span data-allow-copy className="mail-id__text">{settings.accountId}</span>
-            <Button variant="secondary" onClick={copy}>{copied ? W.copied : W.copy}</Button>
+            <Button variant="secondary" onClick={copy} style={TALL}>{copied ? W.copied : W.copy}</Button>
           </div>
         </Section>
       )}
@@ -76,7 +75,7 @@ export default function MailSettings({ settings, failed, retry, onChoose, blocks
             {blocks.map((b) => (
               <li key={b.id}>
                 <span>{b.name}</span>
-                <Button variant="secondary" disabled={busy} aria-label={`${W.unblock} ${b.name}`} onClick={() => run('block', async () => { await onUnblock(b.id); usedTool('messages', 'unblocked'); })}>{W.unblock}</Button>
+                <Button variant="secondary" disabled={busy} aria-label={`${W.unblock} ${b.name}`} onClick={() => run('block', async () => { await onUnblock(b.id); usedTool('messages', 'unblocked'); })} style={TALL}>{W.unblock}</Button>
               </li>
             ))}
           </ul>

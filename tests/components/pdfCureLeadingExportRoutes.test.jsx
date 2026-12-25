@@ -32,7 +32,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
-const bornWith = birthConfigWith(['pdfcure-thorp-47', 'pdfcure-thorp-82', 'pdfcure-hamlet-1528', 'pdfcure-metropolis-77', 'd13-create-240']);
+const bornWith = birthConfigWith(['pdfcure-thorp-47', 'pdfcure-thorp-82', 'pdfcure-hamlet-21', 'pdfcure-metropolis-77', 'd13-create-438']);
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
@@ -54,8 +54,7 @@ const MOVED = /** @type {Array<[string, string, string, string]>} */ ([
   // the page prints no export: the line keeps no export clause
   ['pdfcure-thorp-82', 'thorp', 'Transit trade', 'The economy is struggling; the food supply is under pressure.'],
   // the page's mark rides with the good: it passes through, it is not made here
-  // RE-KEYED (the economics-true order, E7 d: what passes through is drawn now): was pdfcure-hamlet-21, whose furs are not drawn; the lowest hamlet whose first export passes through behind another in the record
-  ['pdfcure-hamlet-1528', 'hamlet', 'Transit trade', 'The economy is comfortable; the food supply is secure. Its leading export is contraband goods (transit).'],
+  ['pdfcure-hamlet-21', 'hamlet', 'Furs and pelts', 'The economy is comfortable; the food supply is under pressure. Its leading export is furs and pelts (transit).'],
   // RE-AIMED (FIX 1): the food clause moved "secure" -> "under pressure" at join 27 (9dfdb81e1, the powers and the economy,
   // the owner's ordered rule); the export clause, this unit's subject, is the same
   ['pdfcure-metropolis-77', 'metropolis', 'Toll revenue', 'The economy is comfortable; the food supply is under pressure. Its leading export is healing waters (bottled).'],
@@ -64,7 +63,7 @@ const MOVED = /** @type {Array<[string, string, string, string]>} */ ([
 describe('MS-1 ROUTES 2: the leading export is the first export the page prints', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('the quick guide: Qaratala, Buyancaravansarai (no export printed), Naglum, Dharmanand', () => {
+  test('the quick guide: Qaratala, Buyancaravansarai (no export printed), Nahrsaray, Dharmanand', () => {
     const failures = collectSeedFailures(MOVED, ([seed, size, raw, line]) => {
       const town = birth(seed, size);
       expect(town.economicState.primaryExports[0], `${seed}: the record's first export (non-vacuity)`).toBe(raw);
@@ -90,9 +89,8 @@ describe('MS-1 ROUTES 2: the leading export is the first export the page prints'
     expectNoSeedFailures(failures, 'one leading export');
   }, 120000);
 
-  test('the players\' page: the guide reads the page\'s own printed list (Rhodostoon\'s contraband transit is not named there)', () => {
-    // RE-KEYED (the economics-true order, E7 d: what passes through is drawn now): was d13-create-438 (Nektarrema), whose contraband is not drawn; Rhodostoon is the lowest thorp whose only export it is
-    const owner = birth('d13-create-240', 'thorp');
+  test('the players\' page: the guide reads the page\'s own printed list (Nektarrema\'s contraband transit is not named there)', () => {
+    const owner = birth('d13-create-438', 'thorp');
     const page = projectShareVeil(toPublicSafe(withPublicProse(owner, composePublicProse(owner))), writeShareVeil({}, []));
     expect(exportsAsPrinted(owner), 'the owner prints it (non-vacuity)').toEqual(['Contraband goods (transit)']);
     expect(livesLine(owner), 'the owner\'s guide names it').toMatch(/Its leading export is contraband goods \(transit\)\.$/);

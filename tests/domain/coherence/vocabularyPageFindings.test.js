@@ -110,7 +110,7 @@ describe('F1 — the generated vocabulary', () => {
   test('planted: each family is a finding where the town makes it false, and none where it is true', () => {
     // the house and resource families left the page list at the third seat's precision read (item 1; the walker still reads them)
     // F7 of the second read: DS-DEF-5's "comes from its alchemists" is the kept alchemist phrase, false in a hamlet with
-    // no alchemist (the cold list's c26 and c30 lines); since C28 the income line's "the local alchemist" carries it
+    // no alchemist (the cold list's c26 and c30 lines); since C28 the income line's "The local alchemist" carries it
     // re-keyed at the sixth seat (REVIEW-W2B-3, finding 1): `smith` left the page list with the seven role words (read 7
     // of 19), so "Iron ore deposits feed the forges here." is the walker's, no longer a page finding
     // re-keyed again by the chair's ruling on the third read (the role family withdrawn WHOLE): `clergy` and `armedForce`
@@ -425,8 +425,8 @@ describe('F7 (second read) — the market phrase and the alchemist phrase are on
     expect(words(place([]), 'Grain goes to the market in the next valley each autumn.')).toEqual([]);
   });
   test('the alchemist phrase where no alchemist stands; the bare word stays withdrawn', () => {
-    expect(words(place([{ name: 'Herbalist' }]), 'Herbal remedies and a few potions, made and sold by the local alchemist.')).toEqual(['house: alchemist']);
-    expect(words(place([{ name: 'Alchemist shop' }]), 'Herbal remedies and a few potions, made and sold by the local alchemist.')).toEqual([]);
+    expect(words(place([{ name: 'Herbalist' }]), 'The local alchemist supplements conventional trade.')).toEqual(['house: alchemist']);
+    expect(words(place([{ name: 'Alchemist shop' }]), 'The local alchemist supplements conventional trade.')).toEqual([]);
     expect(words(place([{ name: 'Herbalist' }]), 'Not to be confused with the alchemist.')).toEqual([]);
   });
 });
@@ -444,7 +444,7 @@ describe('R1 (third read, finding 1) — the role words leave the page list', ()
   const hamlet = { tier: 'hamlet', population: 60, config: {}, stress: [], institutions: [{ name: 'Charcoal burner' }], powerStructure: { factions: [{ faction: 'Elder Council' }] } };
   const page = { 'Systems/Economics': [
     'Essential intermediate step between forest and forge.',
-    'Somebody wants to silence a prisoner in their custody who knows something valuable.',
+    'A prisoner in their custody knows something valuable.',
     'Weapons from the armoury have been disappearing for a month.',
     'The physician is called up from the valley twice a year.',
     'A guard captain keeps the gate at night with two men.',

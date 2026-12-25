@@ -7,6 +7,14 @@ import { cleanMessage } from '../../../lib/messageHtml.js';
 import { REPORT_REASON_OPTIONS } from '../../gallery/galleryUtils.js';
 import { LINE_FIELD, PART_NAME } from '../accountTheme.js';
 
+/** Every press of the page is a finger's height. */
+export const TALL = Object.freeze({ minHeight: 44 });
+
+/** One choice of a row: the shared Button's black blot while chosen. @param {{ on: boolean, onClick: () => void, children: any, label?: string }} props */
+export function Choice({ on, onClick, children, label }) {
+  return <Button variant="secondary" aria-pressed={on} aria-label={label} onClick={onClick} style={TALL}>{children}</Button>;
+}
+
 /** A failure, or a result that would not be seen: one plain line. @param {{ said: null|{ words: string, bad?: boolean } }} props */
 export function Said({ said }) {
   if (!said) return null;
@@ -20,7 +28,7 @@ export function Paused({ ticket, onTicket }) {
     <div className="mail-acts">
       {/* the ticket's number is never broken in two at its hyphen */}
       <p role="status" className="mail-said">{before}<span style={{ whiteSpace: 'nowrap' }}>{ticket}</span>{after}</p>
-      <Button variant="secondary" onClick={onTicket}>{W.openTicket}</Button>
+      <Button variant="secondary" onClick={onTicket} style={TALL}>{W.openTicket}</Button>
     </div>
   );
 }
@@ -68,7 +76,7 @@ export function ReportMessage({ send, onCancel }) {
       onKeyDown={(e) => { if (e.key === 'Escape' && !busy) { e.stopPropagation(); onCancel(); } }}>
       <label htmlFor={`${id}-r`} className="mail-field" style={PART_NAME}>{W.reason}
       {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press, at its first field, as a settlement's report does */}
-      <select id={`${id}-r`} aria-label={W.reason} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} style={LINE_FIELD}>
+      <select id={`${id}-r`} aria-label={W.reason} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} style={{ ...LINE_FIELD, ...TALL }}>
         {REPORT_REASON_OPTIONS.map(([key, words]) => <option key={key} value={key}>{words}</option>)}
       </select>
       </label>
@@ -77,8 +85,8 @@ export function ReportMessage({ send, onCancel }) {
       </label>
       <Said said={fault ? { words: fault, bad: true } : null} />
       <div className="mail-acts">
-        <Button type="submit" variant="primary" busy={busy} disabled={busy}>{W.sendReport}</Button>
-        <Button variant="secondary" onClick={onCancel} disabled={busy}>{W.cancel}</Button>
+        <Button type="submit" variant="primary" busy={busy} disabled={busy} style={TALL}>{W.sendReport}</Button>
+        <Button variant="secondary" onClick={onCancel} disabled={busy} style={TALL}>{W.cancel}</Button>
       </div>
     </form>
   );

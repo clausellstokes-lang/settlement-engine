@@ -14,8 +14,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
-const ELSEWHERE = /After a poor harvest somewhere else/;
-const ELSEWHERE_WORDS = 'After a poor harvest somewhere else'; // ELSEWHERE as a substring (a plain literal: exactly equivalent)
+const ELSEWHERE = /A poor harvest somewhere else/;
+const ELSEWHERE_WORDS = 'A poor harvest somewhere else'; // ELSEWHERE as a substring (a plain literal: exactly equivalent)
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** a seed of the census's corpus (its own dials) or of the reviewer's twenty (the app's shape) @param {string} seed */
 function born(seed) {

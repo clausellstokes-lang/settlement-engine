@@ -85,7 +85,7 @@ describe('ruling 1 — where magic does not work, no magic-grade row prints', ()
       const { overview, foundations, magic } = renderedText(settlement);
       // The rows around the magic rows still render: the sections are live.
       if (!overview.includes('Economic resilience') || !foundations.includes('Social trust')
-        || !magic.includes('There is no magic here.')) dark.push(seed);
+        || !magic.includes('There is no magic in this world.')) dark.push(seed);
       if (/Magical capability|Reliance on magic/.test(overview)
         || /Magical stability|Reliance on magic/.test(foundations)
         || /Economy:|Defence:|Healing:|Infrastructure:|Reliance on magic/.test(magic)) graded.push(seed);

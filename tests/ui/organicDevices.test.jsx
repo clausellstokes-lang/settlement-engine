@@ -145,8 +145,6 @@ describe('6 · the schedule and its phone form', () => {
 
 describe('7 · the roll and the comma line; 8 · marks with their key', () => {
   it('prints each name once, a mark beside it, and the key where the mark is used', () => {
-    // a list that is a row of the field list says its label with the owner's colon (2026-12-25, one rule for labels)
-    expect(text(<Roll beside label="Available" items={['Clay', 'Peat']} />)).toBe('Available: Clay Peat');
     expect(text(<Roll label="Exports" items={['flour', { name: 'salt', mark: '†' }]} />)).toBe('Exports flour salt †');
     expect(html(<CommaLine items={['a', 'b']} />)).toBe('<p class="lk-comma"><span class="lk-comma__item">a</span><span class="lk-comma__item">b</span></p>');
     expect(html(<CommaLine inLine items={['a', 'b']} />), 'inside a line that is a paragraph already').toBe('<span class="lk-comma"><span class="lk-comma__item">a</span><span class="lk-comma__item">b</span></span>');

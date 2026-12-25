@@ -30,9 +30,8 @@ describe('the Library detail without "Apply Saved Configuration & Regenerate"', 
   it('the other verbs stay, each printed by its file', () => {
     // RE-AIMED (TOWN SECOND 3, STEP 4 (ii) and (iii); the owner's order of 03:29 UTC on 2026-12-20): the History tab's and the
     // people's rolls stand as the die, spoken "Regenerate history" and "Regenerate NPCs", the same press
-    // RE-AIMED (SAVED ON CREATE, 2026-12-25): both dice rest while a save is out, so each carries `disabled` too
-    expect(src('src/components/new/tabs/HistoryTab.jsx')).toMatch(/<DieMark label="Regenerate history" onPress=\{onReroll\} disabled=\{rerollRests\} \/>/);
-    expect(src('src/components/new/tabs/NPCsTab.jsx')).toMatch(/<DieMark label="Regenerate NPCs" onPress=\{onRerollNPCs\} disabled=\{rerollRests\} \/>/);
+    expect(src('src/components/new/tabs/HistoryTab.jsx')).toMatch(/<DieMark label="Regenerate history" onPress=\{onReroll\} \/>/);
+    expect(src('src/components/new/tabs/NPCsTab.jsx')).toMatch(/<DieMark label="Regenerate NPCs" onPress=\{onRerollNPCs\} \/>/);
     expect(src('src/components/generate/WizardOutputToolbar.jsx')).toMatch(/'Forge again'/);
     // RE-AIMED 2026-12-22 (RUN 2, WORDS 2 group A, 6597eeb003): the rail's answer is "Narrate again"; was "Regenerate"
     for (const [f, words] of [['src/components/dossier/DossierAiConfirms.jsx', 'Regenerate'], ['src/components/settlement/NextActionRail.jsx', 'Narrate again']]) {

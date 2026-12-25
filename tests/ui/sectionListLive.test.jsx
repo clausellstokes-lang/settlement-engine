@@ -34,7 +34,7 @@ import { VoicesAudience, loadVoices } from '../../src/components/primitives/Card
 import EconomicsLedger, { LEDGER_HEADS } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { SectionHead, GroupLabel } from '../../src/components/organic/Devices.jsx';
-import SectionList, { TOP_LABEL, TOP_HREF, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf, downThePage } from '../../src/components/organic/SectionList.jsx';
+import SectionList, { JUMP_LABEL, TOP_LABEL, TOP_HREF, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf, downThePage } from '../../src/components/organic/SectionList.jsx';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { MARK_SOURCE } from '../../src/components/organic/samples/look/LookSectionList.jsx';
 import { FACE_STATES, pagesOf } from './lookPatternGuard.js';
@@ -172,8 +172,13 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     const top = container.querySelector('nav.lk-sl-list ol > li:first-child a');
     // RE-AIMED BY EDIT TABS 3, unit J5 (the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages"): the first entry reads "Pages" (was 'Top')
     expect([top.textContent, top.getAttribute('href'), top.getAttribute('aria-current')]).toEqual(['Pages', TOP_HREF, null]);
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the list is the one place that names the sections; a list alone has no row
-    expect(container.querySelectorAll('.lk-sl-jump, select').length).toBe(0);
+    const jumps = container.querySelectorAll('.lk-sl-jump');
+    expect(jumps.length).toBe(1);
+    expect(jumps[0].querySelector('label .lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
+    expect([...jumps[0].querySelectorAll('option')].map((o) => o.textContent)).toEqual([TOP_LABEL, ...list.map((e) => e.words)]);
+    expect(jumps[0].querySelector('select').value).not.toBe(TOP_HREF);
+    expect(jumps[0].textContent).toBe(JUMP_LABEL + TOP_LABEL + list.map((e) => e.words).join(''));
+    expect(JUMP_LABEL).toBe('Jump to'); // the sample's words, on the owner's veto list since DOSSIER-LOOK 6
   });
 
   test('R1, R2, R9, R12 · on every F3 page\'s column the live list is the sample\'s list, entry for entry, word for word', async () => {
@@ -212,7 +217,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     for (const [what, page, n] of cases) {
       const { container } = await mount(<SectionList name="Hand">{page}</SectionList>);
       expect(listOf(container).length, what).toBe(n);
-      expect(container.querySelectorAll('.lk-sl-jump').length, what).toBe(0); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): no row for a list
+      expect(container.querySelectorAll('.lk-sl-jump').length, what).toBe(n ? 1 : 0);
       cleanup();
     }
     const { container } = await mount(<SectionList name="Hand"><div className="lk-page"><Heads n={3} /><Groups n={4} /></div></SectionList>);
@@ -238,9 +243,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     cleanup();
     const none = (await mount(<Rail name="Hand" save={null} handlers={{}} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
     expect([...none.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the row holds "Actions" alone, so a page with no action has none
-    expect(none.querySelectorAll('.lk-dr').length, 'the rail').toBe(1);
-    expect(none.querySelectorAll('.lk-sl-jump').length, 'no row').toBe(0);
+    expect(none.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
   });
 
   test('R11 · the rule is general: on every look page the live readers find what the sample\'s readers find', () => {
@@ -308,21 +311,16 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     expect(container.querySelectorAll('nav.lk-sl-list, .lk-sl-jump, select').length).toBe(0);
   });
 
-  // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the row stands for what it is handed, "Actions", and holds nothing else
-  test('R5 · narrower: one row for what it is handed, at the head of the tab, in the flow, docking alone under the header; opaque, one hairline; a head lands below it', async () => {
-    const { container } = await mount(<SectionList name="Hand" more={<b>Actions</b>}><div className="lk-page"><Heads n={4} /></div></SectionList>);
-    expect(container.querySelectorAll('select').length).toBe(0);
-    expect(container.querySelector('.lk-sl-jump').textContent).toBe('Actions');
+  test('R5 · narrower: one "Jump to" row at the head of the tab, in the flow, docking alone under the header; opaque, one hairline; a head lands below it', async () => {
+    const { container } = await mount(<SectionList name="Hand"><div className="lk-page"><Heads n={4} /></div></SectionList>);
+    expect(container.querySelectorAll('select').length).toBe(1);
     expect(container.querySelector('.lk-sl-jump').nextElementSibling.className).toBe('lk-sl-column'); // at the head of the tab
     const r = block('.lk-sl-jump');
     expect(r).toMatch(/position: sticky; top: var\(--lk-sl-dock\);/);
     expect(r).toMatch(/height: var\(--lk-sl-row\);/);
     expect(r).toMatch(/background-color: var\(--_ground\);/);
     expect(r).toMatch(/border-bottom: 1px solid var\(--_hairline\);/);
-    // LIFTED (the owner's words of 2026-12-25 on the space of a page): on a page with a search the row takes no line: what it moves up it gives back
-    // under it, and at rest it has no ground, no rule and lets the presses beside its word through; docked, the rules above stand
-    expect(block('.lk-sl-jump[data-lifted]')).toMatch(/margin-block: calc\(0px - var\(--lk-row-up\)\) calc\(var\(--lk-row-up\) - var\(--lk-sl-row\)\);/);
-    expect(block('.lk-sl-jump[data-lifted]:not([data-docked])')).toMatch(/background-color: transparent; border-bottom-color: transparent; pointer-events: none;/);
+    expect(block('.lk-sl-select')).toMatch(/border: 0;/);
     expect(block('.lk-sl .lk-sl-column [id]')).toMatch(/scroll-margin-top: calc\(var\(--lk-sl-dock\) \+ var\(--lk-sl-row\) \+ 0\.75rem\);/);
     expect(desk()).toMatch(/\.lk-sl \.lk-sl-column \[id\] \{ scroll-margin-top: calc\(var\(--lk-sl-dock\) \+ 0\.75rem\); \}/);
     // anchored: the sheet's positions are read whole; its two sticky ones (the row, the desk list) are counted here
@@ -330,7 +328,7 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     expect(CSS.match(/position: sticky/g)).toHaveLength(1); // the row; the desk list's pin moved to the rail (unit R1)
   });
 
-  test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control, "Actions", where actions stand', async () => {
+  test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control "Actions" at its right where actions stand, and "Jump to" at its left', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
     // RE-AIMED (CURES LOOK 4, unit (k)): the action handed was Share (was Export, now hidden while exports wait for launch)
@@ -338,7 +336,7 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     // `e9741f017d`), so the action handed is Session mode, a line that still stands there. The row's shape asserted below is unchanged.
     const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
     const row = container.querySelector('.lk-sl-jump');
-    expect(row.children).toHaveLength(1); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
+    expect(row.querySelector('.lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
     expect(row.lastElementChild.matches('details') && row.lastElementChild.querySelector('summary').textContent).toBe('Actions');
   });
 
@@ -351,6 +349,7 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     // Every dock (each sticky top, each landing) is the one property's: no other length stands for a header.
     const rules = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of rules.matchAll(/(top|scroll-margin-top|max-height): ([^;]+);/g)) {
+      if (m[1] === 'top' && m[2] === '50%') continue; // the select's caret, inside its field
       expect(m[2], m[0]).toMatch(/var\(--lk-sl-dock\)/);
     }
     // anchored: the loop above proves rules holds the dock's reads
@@ -367,16 +366,18 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
 
   // RE-AIMED BY FIXES 4, unit (BK3) (the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark ink blots at all", and the
   // twenty-third chair's order: "The current section gets NO visible mark"): the current entry is still marked as the reader scrolls
-  // (`aria-current`), and the sheet draws nothing for it; it was the names' ink, bold
+  // (`aria-current`, the select's value), and the sheet draws nothing for it; it was the names' ink, bold
   test('R4 · the current section\'s entry is marked as the reader scrolls (aria-current), in the names\' ink, bold (FIXES 6, (BK4))', async () => {
     places(LONG);
-    const { container } = await mount(<SectionList name="Hand" more={<b>Actions</b>}><div className="lk-page"><Heads n={5} /></div></SectionList>); // the row stands: its foot is the dock's
+    const { container } = await mount(<SectionList name="Hand"><div className="lk-page"><Heads n={5} /></div></SectionList>);
     await scrollTo(0);
     const current = () => listOf(container).filter((e) => e.current === 'location').map((e) => e.href);
     expect(current()).toEqual(['#hand-head-1']);
+    expect(container.querySelector('select').value).toBe('#hand-head-1');
     places({ 'hand-head-0': -1500, 'hand-head-1': -900, 'hand-head-2': -50, 'hand-head-3': 50, 'hand-head-4': 900 });
     await scrollTo(0);
     expect(current()).toEqual(['#hand-head-3']); // 50 px is at or above the line: the dock's foot and 96 px
+    expect(container.querySelector('select').value).toBe('#hand-head-3');
     for (const [top, want] of [[130, '#hand-head-4'], [137, '#hand-head-4'], [138, '#hand-head-3']]) {
       places({ 'hand-head-0': -2500, 'hand-head-1': -1900, 'hand-head-2': -1050, 'hand-head-3': -300, 'hand-head-4': top });
       await scrollTo(0);
@@ -390,7 +391,7 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|::before|box-shadow: (?!none)|border-radius: (?!0)/i);
   });
 
-  test('R6 · each entry is a link to the head; it opens a shut fold and moves focus there; the pick holds where the jump left the page', async () => {
+  test('R6 · each entry is a link to the head; it opens a shut fold and moves focus there; the select jumps; the pick holds where the jump left the page', async () => {
     places({});
     const { container } = await mount(<SectionList name="Hand"><Long /></SectionList>);
     await scrollTo(0);
@@ -401,8 +402,8 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
     expect(fold.open).toBe(true);
     expect(document.activeElement).toBe(container.querySelector('#hand-head-5'));
     expect(window.location.hash).toBe('#hand-head-5');
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the pick is a press of the list's own entry
-    const choose = async (id) => { await act(async () => { container.querySelector(`nav.lk-sl-list a[href="#${id}"]`).click(); await new Promise((r) => setTimeout(r, 5)); }); };
+    const select = container.querySelector('select');
+    const choose = async (id) => { await act(async () => { select.value = `#${id}`; select.dispatchEvent(new window.Event('change', { bubbles: true })); }); };
     await choose('hand-head-2');
     expect(window.location.hash).toBe('#hand-head-2');
     expect(document.activeElement).toBe(container.querySelector('#hand-head-2'));
@@ -411,7 +412,8 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
     places({ 'hand-head-0': 100, 'hand-head-1': 600, 'hand-head-2': 1400, 'hand-head-3': 2200, 'hand-head-4': 3000, 'hand-head-5': 3800 }, { relative: true });
     await scrollTo(0);
     await choose('hand-head-2');
-    expect(marked()).toBe('#hand-head-2');
+    expect([marked(), select.value]).toEqual(['#hand-head-2', '#hand-head-2']);
+    expect(window.intoView).toBe('hand-head-2'); // the address was already the head's: moved to it all the same
     await scrollTo(700); expect(marked()).toBe('#hand-head-2'); // on its way: the jump's own motion
     await scrollTo(1400); expect(marked()).toBe('#hand-head-2'); // where the jump left it
     await scrollTo(1400); expect(marked()).toBe('#hand-head-2');
@@ -481,14 +483,20 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
 });
 
 describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not)', () => {
-  test('R7 · a named nav, aria-current on one entry; two lists, two names', async () => {
+  test('R7 · a named nav, aria-current on one entry, the select labelled and held by its label; two lists, two selects\' names', async () => {
     const { container } = await mount(<><SectionList name="Economics"><div className="lk-page"><Heads n={4} prefix="a" /></div></SectionList><SectionList name="Overview"><div className="lk-page"><Heads n={4} prefix="b" /></div></SectionList></>);
     const navs = container.querySelectorAll('nav.lk-sl-list');
     expect([...navs].map((n) => n.getAttribute('aria-label'))).toEqual(['Economics', 'Overview']);
     for (const nav of navs) expect(nav.querySelectorAll('a[aria-current="location"]')).toHaveLength(1);
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): no select stands beside the two navs, and the sheet names one size
-    expect(container.querySelectorAll('select')).toHaveLength(0);
-    expect([...CSS.matchAll(/font-size: ([^;]+);/g)].map((m) => m[1])).toEqual(['var(--lk-t5)']);
+    const selects = [...container.querySelectorAll('select.lk-sl-select')];
+    expect(new Set(selects.map((s) => s.id)).size).toBe(2);
+    for (const s of selects) {
+      const label = container.querySelector(`label[for="${s.id}"]`);
+      expect(label.contains(s)).toBe(true);
+      expect(label.querySelector('.lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
+    }
+    expect(CSS).toMatch(/\.lk-sl-select \{[^}]*font-size: 16px;/);
+    for (const m of CSS.matchAll(/font-size: ([^;]+);/g)) expect(['var(--lk-t5)', '16px']).toContain(m[1]);
     expect(block('.lk-sl')).toMatch(/--lk-t5: var\(--oc-type-uiS\);/); // the kit's ui step, never below the chrome floor
   });
 
@@ -558,8 +566,9 @@ function listFaultsOn(container, ownerHeads) {
   const printed = [...container.querySelectorAll('.lk-sl-column h2.lk-sechead__text[id]')].map((h) => h.id);
   const want = printed.length >= LIST_MIN ? printed.map((i) => `#${i}`) : [];
   const list = listOf(container);
+  const options = [...container.querySelectorAll('.lk-sl-jump option')].map((o) => o.value).filter((v) => v !== TOP_HREF);
   if (JSON.stringify(list.map((e) => e.href)) !== JSON.stringify(want)) faults.push(`entries ${JSON.stringify(list.map((e) => e.href))}, the page's heads ${JSON.stringify(want)}`);
-  if (container.querySelector('.lk-sl-jump, select')) faults.push('a row or a field stands beside the list'); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
+  if (JSON.stringify(options) !== JSON.stringify(want)) faults.push(`options ${JSON.stringify(options)}, the page's heads ${JSON.stringify(want)}`);
   for (const e of list) {
     const n = container.querySelectorAll(`[id="${e.href.slice(1)}"]`).length;
     if (n !== 1) faults.push(`${e.href} is printed ${n} times`);

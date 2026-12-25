@@ -3,11 +3,10 @@
  * 'temperament', { part })`, the part 'temperament' (the card's `personality.dominant`, printed "Temperament") or 'flaw'
  * (printed "Flaw"); the modifier is printed nowhere and is not offered. The temperament's options are the birth's pool
  * (`NPC_PERSONALITY_TRAITS.positive`) less any the simulator would make yield (to the flaw, to the secret); the flaw's
- * the birth's pool (`.negative`). RE-AIMED (TRAIT CHOICES, the owner's words of 2026-12-25): neither offers what is contrary to a word that stands
- * on either line, and a flaw chosen never moves the temperament. On the fourteen towns, every fifth
+ * the birth's pool (`.negative`), any of them (the temperament yields to it). On the fourteen towns, every fifth
  * person: listed drawing nothing (twice the same), the person's own left out; a chosen option and an ask change the
- * personality and what follows only (R1); a goal of the personality's family
- * stands under a chosen word's cluster or is dealt again; a "How they deal" line keyed to the traits follows them;
+ * personality and what follows only (R1); after a flaw, the temperament admits it; a goal of the personality's family
+ * stands under the person's new cluster or is dealt again; a "How they deal" line keyed to the traits follows them;
  * the same ask twice the same; history and the tick untouched (TC-6).
  */
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -17,11 +16,10 @@ const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { personAttributeOptions } = await import('../../../src/domain/townEdit/personAttribute.js');
 const { NPC_PERSONALITY_TRAITS, FLAWS_DENIED_BY_TEMPERAMENT, dealingLineFor, temperamentYieldsToSecret } = await import('../../../src/data/npcData.js');
-const { contraryToAny } = await import('../../../src/data/people/contraryTraits.js');
 const { PERSONALITY_CLUSTER_OF } = await import('../../../src/data/people/goalFamilies.js');
 
 /** @param {any} p */
-const clustersOf = (p) => [p?.flaw, p?.dominant].map((w) => PERSONALITY_CLUSTER_OF[String(w ?? '').toLowerCase()]).filter(Boolean);
+const clusterOf = (p) => [p?.flaw, p?.dominant, p?.modifier].map((w) => PERSONALITY_CLUSTER_OF[String(w ?? '').toLowerCase()]).find(Boolean) ?? null;
 /** @param {string | null} t @param {string | null} flaw */
 const deniesFlaw = (t, flaw) => !!(t && flaw && (FLAWS_DENIED_BY_TEMPERAMENT[t] || []).includes(flaw));
 
@@ -56,7 +54,7 @@ describe('town editor: a person\'s temperament and flaw, another option', () => 
   });
 
   test('listed drawing nothing; a chosen option and an ask change the personality and what follows only', () => {
-    let offered = 0; let beside = 0; let goals = 0; let dealing = 0;
+    let offered = 0; let yielded = 0; let goals = 0; let dealing = 0;
     for (const town of towns) {
       const save = frozenSave(town.settlement);
       const s = save.settlement;
@@ -80,8 +78,7 @@ describe('town editor: a person\'s temperament and flaw, another option', () => 
               expect(temperamentYieldsToSecret(scratch).personality.dominant, `${label}: ${option} yields to the secret`).toBe(option);
             }
           }
-          // every one but the person's own and what is contrary to a word that stands
-          if (part === 'flaw') expect(first.options, label).toEqual(pool.filter((f) => f !== first.current && !contraryToAny(f, [p.dominant, p.flaw])));
+          if (part === 'flaw') expect(first.options.length, label).toBe(pool.filter((f) => f !== first.current).length);
           if (!first.options.length) continue;
           offered += 1;
           for (const change of [{ value: first.options[first.options.length - 1] }, { ask: 3 }]) {
@@ -97,14 +94,14 @@ describe('town editor: a person\'s temperament and flaw, another option', () => 
             expect(after.personality.tell ?? null, `${label}: the tell kept`).toBe(p.tell ?? null);
             expect(after.personality.speech ?? null, `${label}: the speech kept`).toBe(p.speech ?? null);
             if (part === 'flaw') {
-              expect(after.personality.dominant ?? null, `${label}: the temperament is never moved by it`).toBe(p.dominant ?? null);
-              if (p.dominant) { beside += 1; expect(contraryToAny(after.personality.flaw, [p.dominant]), `${label}: nor contrary to it`).toBe(false); }
+              expect(deniesFlaw(after.personality.dominant ?? null, after.personality.flaw), `${label}: the temperament admits the flaw`).toBe(false);
+              if ((after.personality.dominant ?? null) !== (p.dominant ?? null)) { yielded += 1; expect(out.delta.some((/** @type {any} */ l) => l.cause === 'temperament_yields'), label).toBe(true); }
             } else expect(after.personality.flaw ?? null, label).toBe(p.flaw ?? null);
-            // a goal of the personality's family stands under a chosen word's cluster, else it was dealt again, else it is listed
-            const clusters = clustersOf(after.personality);
+            // a goal of the personality's family stands under the new cluster, else it was dealt again, else it is listed
+            const cluster = clusterOf(after.personality);
             for (const gp of ['short', 'long']) {
               const it = after.goal?.intent?.[gp];
-              if (it?.family === 'PERSONALITY' && !clusters.includes(it.kind)) expect(out.left.some((/** @type {any} */ l) => l.cause === 'goal_unfit'), `${label}: ${gp} left unfit`).toBe(true);
+              if (it?.family === 'PERSONALITY' && it.kind !== cluster) expect(out.left.some((/** @type {any} */ l) => l.cause === 'goal_unfit'), `${label}: ${gp} left unfit`).toBe(true);
             }
             if (out.delta.some((/** @type {any} */ l) => l.cause === 'temperament_goal_redealt')) goals += 1;
             if (out.delta.some((/** @type {any} */ l) => l.cause === 'temperament_dealing_redealt')) { dealing += 1; expect(after.presentation.behaviour, label).not.toBe(card.presentation.behaviour); }
@@ -117,7 +114,7 @@ describe('town editor: a person\'s temperament and flaw, another option', () => 
       });
     }
     expect(offered, 'some person is offered another temperament or flaw').toBeGreaterThan(40);
-    expect(beside, 'some flaw is chosen beside a temperament').toBeGreaterThan(0);
+    expect(yielded, 'some temperament yields to a new flaw').toBeGreaterThan(0);
     expect(goals, 'some goal of the personality is dealt again').toBeGreaterThan(0);
     expect(dealing, 'some "How they deal" line follows the traits').toBeGreaterThan(0);
   }, 600_000);

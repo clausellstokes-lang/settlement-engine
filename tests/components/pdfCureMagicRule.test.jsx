@@ -15,7 +15,6 @@
  * RULING 4, A NAMED LIMIT: the rule never empties a list or a card that prints something; such a card prints as it did
  * (62 cards in 58 towns at BH-1, e.g. a herbalism card whose one output is "Potions and elixirs"); no export list.
  */
-import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 
 vi.mock('../../src/store/index.js', () => {
@@ -151,28 +150,23 @@ describe('MS-1, the rule: a magical good is named only where the town offers it'
 
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-7's alchemy card is empty before the rule reads it; town-53 is the lowest pdfcure-town whose
   // alchemy card the rule would empty (was pdfcure-town-7, Collecastra)
-  // RE-KEYED (the economics-true order, E2 and E3, which take ruling 4's place): the rule may empty a line. A card then names what its own
-  // institutions sell, as Services names it, or nothing; an export list the rule empties prints nothing.
-  test('A CARD THE RULE EMPTIES names what its own institutions sell, never the good nobody sells (Qingyuan, Caputium, Weiba)', () => {
+  test('RULING 4, A NAMED LIMIT: a card the rule would empty prints as it did (Qingyuan, Caputium, Weiba)', () => {
     const cases = /** @type {Array<[string, string, string]>} */ ([['pdfcure-village-48', 'village', 'herbalism'], ['pdfcure-town-53', 'town', 'alchemy'], ['pdfcure-town-72', 'town', 'magical_goods']]);
     const failures = collectSeedFailures(cases, ([seed, size, id]) => {
       const t = birth(seed, size);
-      const withheld = chainOutputsShown(chainOf(t, id), t, { magicRule: false }).filter((x) => !magicalGoodOfferedHere(x, t));
-      expect(withheld.length, `${seed} ${id}: the record names a good nobody sells (non-vacuity)`).toBeGreaterThan(0);
       const card = chainOutputsOnCard(chainOf(t, id), t);
       expect(card.length, `${seed} ${id}: the card prints`).toBeGreaterThan(0);
-      expect(card.filter((x) => withheld.includes(x)), `${seed} ${id}: none of them is named`).toEqual([]);
+      expect(card.every((x) => !magicalGoodOfferedHere(x, t)), `${seed} ${id}: every output is one the rule would withhold (non-vacuity)`).toBe(true);
     });
-    expectNoSeedFailures(failures, 'the card names what is sold');
+    expectNoSeedFailures(failures, 'the rule never empties a card');
+    // the rule's own guard, on the lists beneath the card: a chain list it would empty, and an export list
     for (const [seed, size, id] of /** @type {Array<[string, string, string]>} */ ([['pdfcure-town-53', 'town', 'alchemy'], ['pdfcure-town-72', 'town', 'magical_goods']])) {
       const t = birth(seed, size);
-      expect(chainOutputsShown(chainOf(t, id), t), `${seed} ${id}: the list beneath the card`).toEqual([]);
-      const rows = Object.values(servicesShownOf(t)).flat().map((/** @type {{ name?: unknown }} */ r) => String(r.name));
-      expect(chainOutputsOnCard(chainOf(t, id), t).filter((x) => !rows.includes(x)), `${seed} ${id}: each is a row of Services`).toEqual([]);
+      expect(chainOutputsShown(chainOf(t, id), t), `${seed} ${id}: the list as it was`).toEqual(chainOutputsShown(chainOf(t, id), t, { magicRule: false }));
     }
     const t0 = birth('pdfcure-village-8', 'village');
     const onlyPotions = { ...t0, economicState: { ...t0.economicState, primaryExports: ['Potions and elixirs'] } };
-    expect(exportsAsPrinted(onlyPotions), 'an export list the rule empties prints nothing').toEqual([]);
+    expect(exportsAsPrinted(onlyPotions), 'an export list the rule would empty prints as it did').toEqual(['Potions and elixirs']);
   }, 120000);
 
   test('THE PLAYERS\' PAGE: a good offered only by a house the page hides is withheld there (Caerby, built)', () => {

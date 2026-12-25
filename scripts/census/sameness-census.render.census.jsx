@@ -268,7 +268,7 @@ for (const row of PLAN) {
     for (const variant of ['canon_dossier', 'draft_brief', 'timeline_packet']) {
       try { surfaces[`pdf:${variant}`] = pdfLines(variant, town); } catch (e) { surfaces[`pdf:${variant}`] = [[`[PDF THREW] ${String(e?.message || e).slice(0, 200)}`, '']]; }
     }
-    try { surfaces.session = sheetLines(composeTonightSheet(town, { audience: 'owner' })); } catch (e) { surfaces.session = [[`[SHEET THREW] ${String(e?.message || e).slice(0, 200)}`, '']]; }
+    try { surfaces.session = sheetLines(composeTonightSheet(town)); } catch (e) { surfaces.session = [[`[SHEET THREW] ${String(e?.message || e).slice(0, 200)}`, '']]; }
     const masked = Object.fromEntries(Object.entries(surfaces).map(([k, v]) => [k, v.map(([l, h, q, c]) => [mask(l), mask(h), mask(q || ''), c || ''])]));
     if (TEXT) writeFileSync(`${TEXT}/${row.seed}.txt`, textOf(surfaces));
     writeFileSync(`${OUT}/${row.seed}.json`, JSON.stringify({ seed: row.seed, size: row.size, ms: Date.now() - t0, surfaces: masked, stored: storedIndex(town, mask) }));

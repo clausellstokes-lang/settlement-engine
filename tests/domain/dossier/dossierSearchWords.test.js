@@ -7,18 +7,13 @@
  *   (W3) from the top: the typed word in a NAME (today's four steps); an own word in a NAME or a person's role, title
  *        or office; the typed word in the text; an own word in the text. What the typed word finds today keeps its order;
  *   (W4) either spelling finds both: a twin is matched as the query itself;
- *   (W1) the table's own words are words the source can print, and no common word stands twice.
- * RE-AIMED 2026-12-25 (the lane SEARCH WORDS, S1, S3, S5), each case the new truth of the order: a thing found by the table stands with
- * the things found by name, under a whole word of a name and over a text; a word counts from its start; "forge" is the smiths' word.
- * The steps themselves stand in tests/domain/dossier/dossierSearchMatch.test.js.
+ *   (W1) the table's own words are words the catalogue can print, and no common word is one its own words already hold.
  * The guarantee for every reader, and the held rows, stand in tests/security/dossierSearchWords.test.js.
  */
 import { describe, it, expect } from 'vitest';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { searchDossier, enumerateDossierObjects, rankDossierObjects, matchScore, MATCH, foldSearchText, wholeWordsTier, searchQueryTwins, searchOwnWordsFor } from '../../../src/domain/dossier/dossierSearch.js';
 import { SEARCH_WORD_GROUPS } from '../../../src/domain/dossier/dossierSearchWords.js';
-import { STEP, patternOf } from '../../../src/domain/dossier/dossierSearchMatch.js';
 import { SEARCH_SPELLING_PAIRS } from '../../../src/domain/dossier/dossierSearchSpellings.js';
 import { institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
@@ -32,17 +27,14 @@ import { resourceDisplayName } from '../../../src/domain/display/resourceDisplay
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-// born as the Forge button bears a settlement: under the laws of a birth, their content loaded once
-await loadGenerationLawPayloads();
 const born = (settType, culture, seed) => generateSettlementPipeline(
-  birthConfig({ settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' }),
+  { settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' },
   null, { seed, customContent: {} },
 );
 
 /** Every found object of one search, best first, as `type:name@score`. */
 const found = (result) => result.groups.flatMap((g) => g.objects.map((o) => `${o.type}:${o.names[0]}@${o.score}`));
-/** The score of a thing found by an own word of the table in its name, its office or its kind: under any whole word of a name, over any text. */
-const byTable = (score) => score < STEP.NOUN && score > MATCH.NAME;
+const OWN_EXACT = MATCH.TEXT + MATCH.EXACT / 10;
 
 describe('SEARCH 1 (W2, W3): the owner\'s own example, "forger" finds the scriveners', () => {
   // a village of the latin culture that holds the Village scribe and its face, the scribe (seed found by a sweep of
@@ -61,13 +53,11 @@ describe('SEARCH 1 (W2, W3): the owner\'s own example, "forger" finds the scrive
   });
 
   it('"forger" finds the Village scribe, its services and its face, which the typed word alone does not reach', () => {
-    const hits = searchDossier(town, 'forger').groups.flatMap((g) => g.objects);
+    const hits = found(searchDossier(town, 'forger'));
+    expect(hits).toContain(`institution:Village scribe@${OWN_EXACT}`);
+    expect(hits.some((h) => h.startsWith('service:Letter writing@'))).toBe(true);
     const face = town.npcs.find((n) => n.title === 'the scribe');
-    for (const [type, name] of [['institution', 'Village scribe'], ['service', 'Letter writing'], ['npc', face.name]]) { // a person found by role stands with the names
-      const hit = hits.find((o) => o.type === type && o.names.includes(name));
-      expect(hit, name).toBeTruthy();
-      expect(byTable(hit.score), `${name}@${hit.score}`).toBe(true);
-    }
+    expect(hits).toContain(`npc:${face.name}@${OWN_EXACT}`); // a person found by role stands with the names
   });
 
   it('the scriveners stand above a thing that holds "forger" only in its text, and the page leads with them', () => {
@@ -82,9 +72,7 @@ describe('SEARCH 1 (W2, W3): the owner\'s own example, "forger" finds the scrive
   });
 
   it('a thing found by a common word alone never opens as a typed name does (never MATCH.EXACT)', () => {
-    const hits = searchDossier(town, 'forger').groups.flatMap((g) => g.objects);
-    expect(hits.length).toBeGreaterThan(0);
-    for (const o of hits) expect(o.score, o.names[0]).toBeLessThan(STEP.NOUN); // under every whole word of a name, so under EXACT
+    for (const o of searchDossier(town, 'forger').groups.flatMap((g) => g.objects)) expect(o.score).toBeLessThan(MATCH.NAME);
   });
 });
 
@@ -93,35 +81,30 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
   const town = {
     name: 'Testford', tier: 'town',
     institutions: [
-      house('Old Notary Hall'), // own word in the name
-      house('Wool Yard', 'Kept by a scrivener.'), // own word in the text
-      house('Village scribe'), // own word in the name, the first of its row
+      house('Old Notary Hall'), // own word, a word of the name: 1.3
+      house('Wool Yard', 'Kept by a scrivener.'), // own word in the text: 0.5
+      house('Village scribe'), // own word, the whole name: 1.5
       house('Rope Walk', 'They say the rope-maker is a forger.'), // typed word in the text: 1
-      house('Notary Lane', 'A forger once lived here.'), // typed word in the text and an own word in the name: the name's place
-      house('Brightforgery'), // typed word inside a longer word, at no end of it: not found (S3)
-      house('Notary Row'), // own word in the name
+      house('Notary Lane', 'A forger once lived here.'), // typed word in the text and an own word in the name: the typed word's place, 1
+      house('Brightforgery'), // typed word anywhere in a name: 2
+      house('Notary Row'), // own word, the name's beginning: 1.4
       house('The Forger Arms'), // typed word, a word of the name: 3
       house('Notaryhouse'), // the own word inside a longer word: not found
-      house('Forgerwick'), // the beginning of a word of the name: 2.2
+      house('Forgerwick'), // typed word, the name's beginning: 4
       house('Forger'), // typed word, the whole name: 5
       house('Mill', 'Nothing here.'), // found by neither
     ],
-    npcs: [{ id: 'n1', name: 'Tullia Pen', title: 'the clerk', role: 'Notary/Scrivener' }], // own word in a person's role
+    npcs: [{ id: 'n1', name: 'Tullia Pen', title: 'the clerk', role: 'Notary/Scrivener' }], // own word beginning a person's role: 1.4
   };
 
-  it('the typed word whole in a name, then an own word in a name or a role by its place in its row, then the beginning of a word, then the typed word in the text, then an own word in the text', () => {
+  it('the typed word in a name (four steps), then an own word in a name or a role, then the typed word in the text, then an own word in the text', () => {
     const group = searchDossier(town, 'forger').groups.find((g) => g.tab === 'institutions');
-    expect(group.objects.map((o) => o.names[0])).toEqual([
-      'Forger', 'The Forger Arms', 'Village scribe', 'Old Notary Hall', 'Notary Lane', 'Notary Row', 'Forgerwick', 'Rope Walk', 'Wool Yard',
+    expect(group.objects.map((o) => `${o.names[0]}@${o.score}`)).toEqual([
+      'Forger@5', 'Forgerwick@4', 'The Forger Arms@3', 'Brightforgery@2',
+      'Village scribe@1.5', 'Notary Row@1.4', 'Old Notary Hall@1.3',
+      'Rope Walk@1', 'Notary Lane@1', 'Wool Yard@0.5',
     ]);
-    const score = (name) => group.objects.find((o) => o.names[0] === name).score;
-    expect(score('Forger')).toBe(MATCH.EXACT);
-    expect(score('The Forger Arms')).toBe(MATCH.PREFIX); // "the" is no word of the name's beginning
-    for (const name of ['Village scribe', 'Old Notary Hall', 'Notary Lane', 'Notary Row']) expect(byTable(score(name)), name).toBe(true);
-    expect(score('Forgerwick')).toBe(STEP.PART);
-    expect(score('Rope Walk')).toBe(MATCH.TEXT);
-    expect(score('Wool Yard')).toBeLessThanOrEqual(STEP.OWN_TEXT);
-    expect(byTable(searchDossier(town, 'forger').groups.flatMap((g) => g.objects).find((o) => o.names[0] === 'Tullia Pen').score)).toBe(true);
+    expect(found(searchDossier(town, 'forger'))).toContain('npc:Tullia Pen@1.4');
   });
 
   it('A QUERY NAMES A GROUP ONLY AS A WHOLE COMMON WORD, OR ONE WITH AN "s" ADDED (the chair\'s rulings of about 00:56 and 01:14 UTC); a beginning names none, at any length, nor a common word with its last "s" taken off', () => {
@@ -132,8 +115,6 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
     expect(searchOwnWordsFor('doctor').length).toBeGreaterThan(0);
     for (const q of ['fo', 'for', 'forg', 'pu', 'lodg', 'sorcer', 'new', 'pres']) expect(searchOwnWordsFor(q), q).toEqual([]);
     expect(searchOwnWordsFor('news').length).toBeGreaterThan(0);
-    expect(searchOwnWordsFor('hire')).not.toContain('plot hook'); // to hire is no plot hook; "work" and "quest" are
-    expect(searchOwnWordsFor('quest')).toContain('plot hook');
     expect(searchOwnWordsFor('press').length).toBeGreaterThan(0);
     expect(searchOwnWordsFor('pub').length).toBeGreaterThan(0);
   });
@@ -142,9 +123,7 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
     const names = searchDossier(town, 'forge').groups.flatMap((g) => g.objects.map((o) => o.names[0]));
     expect(names).toContain('Forger'); // the typed word\'s own steps stay as they are
     expect(names).not.toContain('Village scribe'); // anchored: the same names are found to hold "Forger" on the line above
-    // "forge" is a word of the smiths' row since 2026-12-25 (S1), and of no scribe's
-    expect(searchOwnWordsFor('forge')).toContain('blacksmith');
-    expect(searchOwnWordsFor('forge').filter((w) => /scribe|scriv|notary/.test(w))).toEqual([]);
+    expect(searchOwnWordsFor('forge')).toEqual([]);
   });
 
   it('a query that is no common word and begins none finds what it found before, and nothing by the table', () => {
@@ -159,12 +138,11 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
       for (const q of queries) {
         const typed = searchQueryTwins(q);
         const todayKeys = new Set(page.objects.filter((o) => typed.some((v) => matchScore(o, v) !== MATCH.NONE)).map((o) => o.key));
-        // the seat stays in the page: who rules is read off the record (S2), and "lord" asks for it where a council sits too
-        const before = rankDossierObjects({ ...page, objects: page.objects.filter((o) => todayKeys.has(o.key) || o.type === 'seat') }, q);
+        const before = rankDossierObjects({ ...page, objects: page.objects.filter((o) => todayKeys.has(o.key)) }, q);
         const after = rankDossierObjects(page, q);
         for (const g of before.groups) {
           const kept = after.groups.find((a) => a.tab === g.tab).objects.filter((o) => todayKeys.has(o.key)).map((o) => o.key);
-          expect(kept, `${t.name} "${q}" ${g.tab}`).toEqual(g.objects.map((o) => o.key).filter((key) => todayKeys.has(key)));
+          expect(kept, `${t.name} "${q}" ${g.tab}`).toEqual(g.objects.map((o) => o.key));
         }
       }
     }
@@ -187,9 +165,8 @@ describe('SEARCH 1 (ruling 3): an own word counts only as whole words', () => {
   });
 
   it('on a town, an own word inside a longer word finds nothing by the table', () => {
-    const town = { name: 'Testford', tier: 'town', institutions: [{ name: 'Skinner Yard', category: 'Crafts', desc: 'A spinner and an innless beginning.' }, { name: 'Wayside inn', category: 'Economy', desc: '' }] };
-    // the text's "inn-less" was written "innless" here: a hyphen parts two words ("the coaching-inn keeper" is found by the inn)
-    expect(searchDossier(town, 'hotel').groups.flatMap((g) => g.objects.map((o) => o.names[0]))).toEqual(['Wayside inn']);
+    const town = { name: 'Testford', tier: 'town', institutions: [{ name: 'Skinner Yard', category: 'Crafts', desc: 'A spinner and an inn-less beginning.' }, { name: 'Wayside inn', category: 'Economy', desc: '' }] };
+    expect(found(searchDossier(town, 'hotel'))).toEqual([`institution:Wayside inn@${OWN_EXACT}`]);
   });
 });
 
@@ -259,24 +236,10 @@ describe('SEARCH 1 (W1): the table is measured by the catalogue', () => {
     expect(printableAs('forger')).toBe(false);
   });
 
-  it('every own word of every group is a word the pages can print: the catalogue\'s, or one the data, the generators or the domain write', () => {
-    // since 2026-12-25 the table also names ties, crises, tensions, events, offices and the heads of the lists (S1, S4), whose words stand
-    // in the source and in no one table of it: each own word is looked for in the source's own strings, comments and the search apart
-    let source = '';
-    const walk = (d) => {
-      for (const f of readdirSync(d)) {
-        const p = join(d, f);
-        if (statSync(p).isDirectory()) walk(p);
-        else if (/\.(js|jsx|json)$/.test(f) && !/earchWords|dossierSearch/.test(f)) source += `\n${readFileSync(p, 'utf8').split('\n').filter((l) => !/^\s*(\*|\/\/|\/\*)/.test(l)).join('\n')}`;
-      }
-    };
-    ['src/data', 'src/generators', 'src/domain', 'src/components/new/tabs'].forEach(walk);
-    const said = foldSearchText(source.replace(/\\'/g, "'").replace(/_/g, ' '));
-    const inSource = (w) => patternOf(w).whole.test(said);
-    expect(inSource('forger') && inSource('no such word of any page')).toBe(false); // not vacuous
-    const stray = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.own))].filter((w) => !printableAs(foldSearchText(w)) && !inSource(foldSearchText(w)));
+  it('every own word of every group is a word the catalogue can print', () => {
+    const stray = SEARCH_WORD_GROUPS.flatMap((g) => g.own.filter((w) => !printableAs(foldSearchText(w))));
     expect(stray).toEqual([]);
-  }, 60_000);
+  });
 
   it('THE COUNT: how many kinds of house and how many services hold at least one common word (an own word of a row stands as whole words in its name)', () => {
     const own = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.own.map(foldSearchText)))];
@@ -285,13 +248,12 @@ describe('SEARCH 1 (W1): the table is measured by the catalogue', () => {
     for (const tier of Object.values(institutionalCatalog)) for (const shelf of Object.values(tier)) for (const name of Object.keys(shelf)) houses.add(name);
     const services = new Set(Object.values(INSTITUTION_SERVICES).flatMap((menu) => Object.keys(menu)));
     expect({ rows: SEARCH_WORD_GROUPS.length, houses: houses.size, housesHeld: [...houses].filter(holds).length, services: services.size, servicesHeld: [...services].filter(holds).length })
-      .toEqual({ rows: 320, houses: 282, housesHeld: 278, services: 854, servicesHeld: 743 }); // 2026-12-25 (S1): was 113 rows, 251 houses, 220 services
+      .toEqual({ rows: 113, houses: 282, housesHeld: 251, services: 854, servicesHeld: 220 });
   });
 
-  it('an own word that holds the typed word is left to the typed word, and no common word stands twice', () => {
-    // a player also types what a page prints ("repair", "tax"), so a common word may stand in an own word of its row (S1): the table then
-    // adds the row's other words alone
-    for (const g of SEARCH_WORD_GROUPS) for (const c of g.common) expect(searchOwnWordsFor(foldSearchText(c)).filter((w) => patternOf(foldSearchText(c)).whole.test(w)), c).toEqual([]);
+  it('no common word is one its group\'s own words already hold, and none stands twice', () => {
+    const held = SEARCH_WORD_GROUPS.flatMap((g) => g.common.filter((c) => g.own.some((w) => foldSearchText(w).includes(foldSearchText(c)))));
+    expect(held).toEqual([]);
     const all = SEARCH_WORD_GROUPS.flatMap((g) => g.common.map(foldSearchText));
     expect(all.filter((c, i) => all.indexOf(c) !== i)).toEqual([]);
   });

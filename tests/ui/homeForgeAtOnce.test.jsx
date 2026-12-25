@@ -132,16 +132,15 @@ describe('the Forge page on arrival', () => {
     expect(takeForgeAtOnce(), 'the intent was spent by the arrival').toBe(false);
   });
 
-  // set to the new truth on 2026-12-25: the copy of an interrupted save is its owner's alone (lib/pendingSaveDraft.js), so a visitor is not shown
-  // it and it keeps nobody from forging; until then the page showed it to whoever came
-  test('(c) a copy another account left: the visitor is not shown it, the town is forged, and the copy stays its owner\'s', async () => {
-    const draft = JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', owner: 'u9', savedAt: Date.now() });
+  test('(c) a kept draft: the Forge page shows it, unchanged, and forges nothing', async () => {
+    const draft = JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', savedAt: Date.now() });
     localStorage.setItem(KEY, draft);
     S.state = state(VISITOR);
     requestForgeAtOnce();
     const { container } = arrive();
-    expect(container.querySelector('[role="note"]')).toBeNull();
-    await vi.waitFor(() => expect(S.state.generateSettlement).toHaveBeenCalledTimes(1));
+    expect(container.querySelector('[role="note"]')?.textContent).toContain('Mossgate');
+    await new Promise((r) => setTimeout(r, 20));
+    expect(S.state.generateSettlement).not.toHaveBeenCalled();
     expect(localStorage.getItem(KEY)).toBe(draft);
   });
 

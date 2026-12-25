@@ -19,8 +19,10 @@
  * The mechanics live in the schema wall (domain/tableEvents.js) and the resumable
  * session (lib/campaignImport.js); this component is presentation + the confirm gate.
  */
-import { useEffect, useState, useRef } from 'react';
-import { Upload, Check, X, Plus, Trash2, ScrollText } from 'lucide-react';
+import {
+  lazy, Suspense, useEffect, useState, useRef,
+} from 'react';
+import { Upload, Check, X, Plus, Trash2, ScrollText, FileJson } from 'lucide-react';
 import {
   INK, BODY, MUTED, BORDER, CARD, GOLD, RED,
   sans, serif_, FS, SP,
@@ -39,6 +41,13 @@ import {
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
+
+// Structured reconciliation pulls in hostile JSON admission and the settlement
+// migration seam. Keep that graph behind its own user action; opening the notes
+// importer should not pay for a workflow the user did not choose.
+const StructuredCampaignReconciliation = lazy(
+  () => import('./StructuredCampaignReconciliation.jsx'),
+);
 
 // Rule-framed, not rounded (the house plate idiom): no radius, no tint fills.
 const fieldStyle = (mobile) => ({
@@ -129,7 +138,10 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
 export default function CampaignImportPanel({ campaign, settlements = [], onClose }) {
   const mobile = useIsMobile();
   const importTableEvents = useStore(s => s.importTableEvents);
-  const [step, setStep] = useState('paste'); // paste | review | done
+  // Notes and structured exports share the same campaign entry point but keep
+  // separate trust models: notes propose table events; reconciliation admits
+  // only a structured SettlementForge export and never infers prose mechanics.
+  const [step, setStep] = useState('paste'); // paste | review | done | reconcile
   const [notes, setNotes] = useState('');
   const [session, setSession] = useState(null);
   const [committed, setCommitted] = useState(0);
@@ -202,7 +214,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
   return (
     <section ref={regionRef} aria-label="Import notes" data-import-notes=""
       tabIndex={-1}
-      style={{ outline: 'none' }}>
+      style={{ maxWidth: 760, outline: 'none' }}>
         <header style={{ display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.md}px 0` }}>
           <ScrollText size={18} color={GOLD} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -238,7 +250,38 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                 </Button>
               </div>
               {fileError && <div role="alert" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: RED, fontFamily: sans }}>{fileError}</div>}
+              <div style={{
+                borderTop: `1px solid ${BORDER}`,
+                paddingTop: SP.md,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                gap: SP.sm,
+              }}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon={<FileJson size={12} />}
+                  onClick={() => setStep('reconcile')}
+                >
+                  Add settlements from an export file
+                </Button>
+              </div>
             </div>
+          )}
+
+          {step === 'reconcile' && (
+            <Suspense fallback={(
+              <div role="status" style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
+                Preparing to read an export file…
+              </div>
+            )}>
+              <StructuredCampaignReconciliation
+                campaign={campaign}
+                existingSettlements={members}
+                onBack={() => setStep('paste')}
+              />
+            </Suspense>
           )}
 
           {step === 'review' && session && (

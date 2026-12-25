@@ -22,8 +22,8 @@ const TOWN = generateSettlementPipeline({ settType: 'town', culture: 'germanic' 
 const TWO_HOOKS = {
   name: 'Xindao',
   npcs: [
-    { name: 'Fenghua Guo', role: 'Mayor', plotHooks: ['They have been meeting privately with someone from outside the settlement.', 'They know that one of their loudest supporters is paid by someone who opposes them.'] },
-    { name: 'Zhen Li', role: 'Guard Captain', plotHooks: ['A recruit they turned away is now paid by another company to spy on them.'] },
+    { name: 'Fenghua Guo', role: 'Mayor', plotHooks: ['They have been meeting privately with someone from outside the settlement.', 'Someone who publicly supports them is being paid by someone who opposes them.'] },
+    { name: 'Zhen Li', role: 'Guard Captain', plotHooks: ['A recruit they turned away has since joined a different outfit.'] },
   ],
 };
 

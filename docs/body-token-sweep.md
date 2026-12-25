@@ -1,7 +1,5 @@
 # BODY Token Sweep — Tier 7.19
 
-History, kept for its reasons. The rules in force stand in [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md).
-
 ## What the sweep does
 
 Replace hard-coded body-copy color values (mostly `'#6b5340'`) with a

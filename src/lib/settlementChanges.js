@@ -74,6 +74,25 @@ export async function listChanges(saveId, { kind = null, from = null, to = null,
   return { entries: rows.map(headOf).filter((e) => e !== null), next: last ? { at: String(last.at), id: String(last.entry_id) } : null };
 }
 
+/** A read of everything takes this many rows at a time, no more than the server gives in one answer. */
+const EVERYTHING = 1000;
+/** Every entry of every settlement of the signed-in maker, for their own data file, each settlement's newest first. @param {ReadonlyArray<string>} saveIds @returns {Promise<Map<string, Head[]>>} */
+export async function allChanges(saveIds) {
+  /** @type {Map<string, Head[]>} */
+  const by = new Map(saveIds.map((id) => [id, []]));
+  const take = (/** @type {string} */ id, /** @type {any} */ row) => { const head = headOf(row); if (head) by.get(id)?.push(head); };
+  if (!isConfigured || !supabase) {
+    for (const id of saveIds) for (const r of localRows(id).sort(newestFirst)) take(id, { ...r, entry_id: r.id });
+    return by;
+  }
+  for (let from = 0; ; from += EVERYTHING) {
+    const { data, error } = await supabase.from('settlement_changes').select('settlement_id, entry_id, at, kinds, head').order('settlement_id').order('at', { ascending: false }).order('entry_id', { ascending: false }).range(from, from + EVERYTHING - 1);
+    if (error) { if (notThereYet(error)) return by; throw error; }
+    for (const row of data || []) take(String(row.settlement_id), row);
+    if ((data || []).length < EVERYTHING) return by;
+  }
+}
+
 /** One entry's own row: its head, and what it opens to, null while that is still being read. @param {string} saveId @param {string} id @returns {Promise<Entry | null>} */
 export async function readChange(saveId, id) {
   /** @type {any} */

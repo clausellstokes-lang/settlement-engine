@@ -14,9 +14,9 @@
  *   • `entry`   (gold)    — the illuminated entry point / litterae notabiliores:
  *     the one lead-in mark that says "begin here". Rationed to at most one per view.
  *
- * ONE RED ON THE SITE (docs/BRAND_AND_STYLE.md): the destructive `red-600` of
- * tokens.js is this same oxblood. A label, a warning, an error and a deletion are
- * told apart by their place and their words, not by a second red.
+ * DELIBERATELY NOT the destructive `red-600` (#A23434): that hue already owns a
+ * semantic (errors / destroy). Rubric is a distinct, deeper oxblood so the two
+ * channels never collapse — the apparatus voice must not read as an error.
  *
  * Applied ONLY from these tokens (the rubricator worked from the scribe's spec,
  * never ad hoc). Both tones clear WCAG AA as text on every parchment ground; the

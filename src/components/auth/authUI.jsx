@@ -8,7 +8,7 @@
  */
 import { useState, useId } from 'react';
 import {
-  GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, BORDER_STRONG, CARD, RED, sans, serif_,
+  GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, BORDER_STRONG, CARD, sans, serif_,
   SP, FS, swatch, SLATE, SLATE_BG, FORM_MAX,
 } from '../theme.js';
 import DSButton from '../primitives/Button.jsx';
@@ -229,7 +229,7 @@ export function Checkbox({ checked, onChange, label }) {
         aria-label={label}
         checked={checked}
         onChange={e => onChange(e.target.checked)}
-        style={{ cursor: 'pointer' }}
+        style={{ accentColor: GOLD, width: 16, height: 16, cursor: 'pointer' }}
       />
       {label}
     </label>
@@ -262,7 +262,7 @@ export function Button({ onClick, children, variant = 'primary', disabled, style
 
 export function Alert({ type, children }) {
   const colors = {
-    error:   { bg: '#fdf4f4', border: '#e8b0b0', text: RED },
+    error:   { bg: '#fdf4f4', border: '#e8b0b0', text: '#8b1a1a' },
     success: { bg: '#f0faf2', border: '#a8d8b0', text: INK },
     info:    { bg: '#fef9ee', border: GOLD, text: SECOND },
   };

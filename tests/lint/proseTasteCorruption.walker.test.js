@@ -111,10 +111,8 @@ describe('the corruption closure is re-measured, and refused above the precedent
     // THE ONE GROUND (2026-12-22): the governments' and the shares' work put three small homes behind the import (powerBands.js,
     // seat/governmentRecord.js, display/wholeShares.js), and the desk ships all three itself. The leaf's cost is 201,597 B and the
     // desk's 47,936 B, both under the precedent (the byte arms, unmoved).
-    // TRAIT CHOICES (2026-12-25): corruption.js reads a trait's line by its words (data/people/traitWords.js, no imports), which the desk ships by its own roads.
     expect(leaf.filter((f) => !desk.includes(f)), 'what the desk already ships').toEqual([
       'src/data/entityTags.js',
-      'src/data/people/traitWords.js',
       'src/domain/display/wholeShares.js',
       'src/domain/factions/powerBands.js',
       'src/domain/people/membership.js',

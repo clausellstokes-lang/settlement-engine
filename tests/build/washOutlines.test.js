@@ -10,7 +10,6 @@
  * with the committed tool `docs/chair/2026-12-08/seventeenth/site-ground/tools/compareOutlines.mjs`), and holds
  * each outline to the stylesheet law: its every selector is the wrapper's own, no `!important`, and no colour but
  * the mask's own white inside its data URI (a paper outline's, `dossier`, the paper's own colour inside its data URI).
- * The ribbon's torn head for a page with no paper (src/styles/footerStripMask.css, 2026-12-25) is held to the same.
  */
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
@@ -18,7 +17,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { outline, drift, OUT_DIR, STRIP_FILE, footerStrip, fnv, SETTINGS } from '../../scripts/generate-wash-outlines.mjs';
+import { outline, drift, OUT_DIR, fnv, SETTINGS } from '../../scripts/generate-wash-outlines.mjs';
 import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -231,21 +230,6 @@ describe('the seamless fade: every outline eases its alpha after the clamp, by o
       expect(ends.every(([a, b]) => a === 0 && b === 1), JSON.stringify(ends)).toBe(true);
     });
   }
-  it('footerStripMask.css: the ribbon\'s head on a page with no paper is the generator\'s own, and as deep as every paper\'s', () => {
-    const css = readFileSync(STRIP_FILE, 'utf8');
-    expect(css).toBe(footerStrip());
-    const images = [...css.matchAll(/data:image\/svg\+xml,([^"]*)/g)].map((m) => decodeURIComponent(m[1]));
-    expect(images).toHaveLength(1);
-    const t = table(images[0]);
-    expect([t[0], t[t.length - 1]]).toEqual([0, 1]);
-    expect(css.replace(/\/\*[\s\S]*?\*\//g, '').match(/[^{}]+(?=\{)/g).map((x) => x.trim()), 'its one selector').toEqual(['.page-strip']);
-    const depth = (text) => /--wash-strip-dt:\s*(\d+)px/.exec(text)[1];
-    for (const name of WASH_NAMES) {
-      const own = readFileSync(join(OUT_DIR, `wash-${name}.css`), 'utf8');
-      if (own.includes('--wash-strip-dt')) expect(depth(own), name).toBe(depth(css));
-    }
-    expect(readFileSync(join(OUT_DIR, 'wash-terms.css'), 'utf8'), 'presence control: a paper\'s file names the depth').toContain('--wash-strip-dt');
-  });
   it('one profile: slope 0.7, amplitude 0.9, the frequency 0.28 over the mean side band, the side band about 95', () => {
     for (const name of WASH_NAMES.filter((n) => !OWN_PROFILE[n])) {
       const p = outline(name).params;

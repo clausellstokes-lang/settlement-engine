@@ -62,12 +62,6 @@ function rulerOf(s) {
   return name ? [String(name), rulerWordsOf(s, String(name))].filter(Boolean).join(', ') : '';
 }
 
-/** Whether the same person rules under the same words, by another name alone (a new name is told on their card). @param {any} before @param {any} after */
-function rulerRenamed(before, after) {
-  const [was, now] = [before, after].map((s) => seatCandidatesOf(s)[0]);
-  return !!was?.id && was.id === now?.id && rulerWordsOf(before, String(was.name)) === rulerWordsOf(after, String(now.name));
-}
-
 /**
  * Who rules, by what government, and in whose person, old and new, where a change moves one.
  * @param {any} before @param {any} after @returns {Array<[string, string, string]>} the page's label, what was, what is
@@ -77,7 +71,7 @@ export function rulersMoved(before, after) {
   const pairs = /** @type {Array<[string, string, string]>} */ ([
     [W.whoRules, seatPowerOf(before), seatPowerOf(after)],
     [W.governmentLabel, String(printedGovernmentName(governmentNameOf(before)) || ''), String(printedGovernmentName(governmentNameOf(after)) || '')],
-    [W.rulerLabel, rulerOf(before), rulerRenamed(before, after) ? rulerOf(before) : rulerOf(after)],
+    [W.rulerLabel, rulerOf(before), rulerOf(after)],
   ]);
   return pairs.filter(([, was, now]) => now && was !== now);
 }

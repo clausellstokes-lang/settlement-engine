@@ -54,7 +54,7 @@ const HEADING_OF = Object.freeze({
   'power.legitimacyBanner': 'Public legitimacy',
   'power.stabilityHeader': 'Stability',
   'power.criminalUnderside': 'Crime and the hall',
-  'power.rulingStructure': 'How it is governed',
+  'power.rulingStructure': 'The shape of authority',
   'power.succession': 'Rule and succession',
   'defense.postureHeader': 'Guard assessment',
   'defense.threatAssessment': 'Threat assessment',
@@ -74,11 +74,11 @@ const HEADING_OF = Object.freeze({
   'economics.tradeFlow': 'Live trade flow',
   'resources.groundAndWorkings': 'Resource exploitation',
   'history.founded': 'Founding',
-  'history.identity': 'Past and character',
-  'relationships.network': 'Ties with neighbours',
+  'history.identity': 'What the years have made of it',
+  'relationships.network': 'The neighbours it keeps',
   'faith.patronSeat': 'The patron seat',
   'faith.creedStanding': 'The creed\'s standing',
-  'faith.templeGround': 'The faith and the other powers',
+  'faith.templeGround': 'The faith and the town\'s other powers',
 });
 
 /**

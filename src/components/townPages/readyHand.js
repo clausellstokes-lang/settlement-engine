@@ -39,10 +39,9 @@ export const keepHand = (hand, dealt) => ({ hand, seen: [...new Set([...(dealt?.
  * The die pressed: five others. Null where every one that is not in use stands already.
  * @param {ReadonlyArray<string>} pool @param {string | null} inUse @param {Dealt | undefined} dealt @returns {Dealt | null}
  */
-export const otherHand = (pool, inUse, dealt) => othersThan(keepHand(handNow(pool, inUse, dealt), dealt), inUse === null ? pool : less(pool, [inUse]));
-
-/** Five others than those that stand. @param {Dealt} stands @param {ReadonlyArray<string>} all every one that may stand @returns {Dealt | null} */
-function othersThan({ hand, seen }, all) {
+export function otherHand(pool, inUse, dealt) {
+  const { hand, seen } = keepHand(handNow(pool, inUse, dealt), dealt);
+  const all = inUse === null ? pool : less(pool, [inUse]);
   const free = less(all, hand);
   if (!free.length) return null;
   const next = evenly(less(free, seen), HAND);
@@ -50,22 +49,3 @@ function othersThan({ hand, seen }, all) {
   for (const from of [free, all]) next.push(...evenly(less(from, next), HAND - next.length));
   return { hand: next, seen: over ? [...next] : [...seen, ...next] };
 }
-
-/**
- * A LINE THAT HOLDS SEVERAL WORDS (a temperament, a flaw; the owner's words of 2026-12-25: "the button choices should allow several to be chosen at
- * once"): the five that stand, those of the line among them. At first the line's own come first, in its order. From then on NO PLACE MOVES: a word chosen
- * or taken out stays where it stands, and one that is offered no more (contrary to a word chosen since) gives its very place to another.
- * @param {ReadonlyArray<string>} offered every word that may be chosen now @param {ReadonlyArray<string>} chosen those of the line @param {Dealt | undefined} dealt @returns {string[]}
- */
-export function handOfWords(offered, chosen, dealt) {
-  if (!dealt) { const own = chosen.slice(0, HAND); return [...own, ...evenly(offered, HAND - own.length)]; }
-  const places = Array.from({ length: HAND }, (_, i) => dealt.hand[i]).map((x) => (offered.includes(x) || chosen.includes(x) ? x : null));
-  const free = less(offered, places.flatMap((x) => x ?? []));
-  const open = places.filter((x) => x === null).length;
-  const next = evenly(less(free, dealt.seen), open);
-  next.push(...evenly(less(free, next), open - next.length));
-  return places.flatMap((x) => x ?? next.shift() ?? []);
-}
-
-/** The die pressed over such a line: five others, none of the line's among them. @param {ReadonlyArray<string>} offered @param {ReadonlyArray<string>} chosen @param {Dealt | undefined} dealt @returns {Dealt | null} */
-export const otherWords = (offered, chosen, dealt) => othersThan(keepHand(handOfWords(offered, chosen, dealt), dealt), offered);

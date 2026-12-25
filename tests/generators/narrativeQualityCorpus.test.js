@@ -179,11 +179,11 @@ describe('sentence boundaries and relationship rumors remain grammatical', () =>
   };
 
   test.each([
-    ['religious_tension', {}, /The town council will not take sides/],
-    ['guild_conflict', {}, /The merchant league had the upper hand/],
+    ['religious_tension', {}, /The town council has avoided/],
+    ['guild_conflict', {}, /The merchant league has held/],
     ['external_threat', {}, /The reeve knows, and has told nobody/], // W3 POW (2026-11-08): the four anchors below re-keyed to the style law's words
     ['external_threat', { neighbor: 'Stoneford' }, /The town council and the town watch/],
-    ['resource_scarcity', {}, /The merchant league could give the real figure\. The town council got a different one/],
+    ['resource_scarcity', {}, /The merchant league knows.*The town council has/s],
     ['resource_scarcity', { commodity: null }, /the town council decides who gets what is left/],
     ['magical_controversy', {}, /The town council is being pushed to ban or license it/],
     ['disputed_land', {}, /The town council keeps putting off a ruling/],
@@ -277,8 +277,8 @@ describe('safety prose agrees in number and respects settlement scale', () => {
     // The city-scale wording is the liveness anchor: it fails first if the description
     // drifts, empties, or is re-keyed, so "no metropolis wording" can never pass over
     // an absent description.
-    expect(marketTaxes.desc).toMatch(/goods sold in each district/i);
-    // anchored: the goods-sold-in-each-district toMatch directly above proves this description is live and city-scaled.
+    expect(marketTaxes.desc).toMatch(/urban districts/i);
+    // anchored: the urban-districts toMatch directly above proves this description is live and city-scaled.
     expect(marketTaxes.desc).not.toMatch(/metropolis scale/i);
   });
 
@@ -353,8 +353,8 @@ describe('safety prose agrees in number and respects settlement scale', () => {
     expect(authoritarian.flags.stateCrime).toBe(true);
     expectAbsentWithAnchor(
       authoritarian.safetyDesc,
-      'The garrison are everywhere',
-      'The garrison is everywhere',
+      'The garrison are visible',
+      'The garrison is visible everywhere',
       'state-control branch — singular predicate',
     );
 
@@ -376,8 +376,8 @@ describe('safety prose agrees in number and respects settlement scale', () => {
     expect(fraud.flags.religiousFraud).toBe(true);
     expectAbsentWithAnchor(
       fraudDesc,
-      'trust in the church are cover',
-      "People's trust in the church is cover for fraud",
+      'authority provide cover',
+      "The church's moral authority provides cover",
       'religious-fraud branch — singular predicate',
     );
   });

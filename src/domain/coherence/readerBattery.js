@@ -77,7 +77,7 @@ export const hasNavigableWater = (s) => waterOf(s).navigable;
 
 // ───────────────────────── 1. validation-on-page ─────────────────────────
 
-const REQUIRES_ACCESS = /\brequires? ([a-z ]+?) access\b|\bneeds (the sea)\b|\bonly where busy markets or (a port) bring\b|\bcan only come in from (the sea or up a navigable river)\b/; // or the same said in the plain words of 2026-12-25 (data/spatialData.js); a group is what is needed
+const REQUIRES_ACCESS = /\brequires? ([a-z ]+?) access\b/;
 const NOT_COMPATIBLE = /\bis not compatible with\b/;
 const LACKS_ACCESS = /\bexists but lacks access to\b/;
 /** A gap line in either voice: the generator's ("X exists but lacks access to Y") or the page's ("Short of Y: the X.", "Stopped for lack of Y: the X."). */
@@ -128,7 +128,7 @@ export function validationOnPageFindings(s, surfaces) {
     const onWater = lines.find((x) => {
       const m = x.match(REQUIRES_ACCESS);
       if (!m) return false;
-      const need = str(m[1] ?? m[2] ?? m[3] ?? m[4]).toLowerCase();
+      const need = m[1].toLowerCase();
       return (/river/.test(need) && /river/i.test(terrain)) || (/coast|sea|port/.test(need) && /coast/i.test(terrain)) || (/lake/.test(need) && /lake/i.test(terrain));
     });
     if (onWater) out.push({ surface, quote: onWater, detail: `[requires-on-water] terrain ${terrain}, route ${routeOf(s)}` });

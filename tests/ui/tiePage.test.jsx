@@ -93,7 +93,6 @@ test('both NPCs and the kinds stand over the words; the page opens at its head; 
   expect(kinds).toEqual(orderByName(kinds, (k) => k));
   expect(document.getElementById('ek-kind')?.querySelectorAll('[aria-pressed="true"]')).toHaveLength(1);
   expect([words().textContent, line('Tension').textContent]).toEqual([tie.description, tie.tension]);
-  expect(document.querySelector('.ek-page__side')?.textContent, 'before a choice').toBe('What changesNothing changes yet.');
 });
 
 test('another second NPC, found by typing: the heading, the forged words and the told changes follow; Save writes the record alone', async () => {
@@ -103,11 +102,6 @@ test('another second NPC, found by typing: the heading, the forged words and the
   expect([line('Second NPC').value, heading()]).toEqual([third, `${first} and ${third}`]);
   expect(words().textContent).not.toBe(was);
   expect(words().textContent).toMatch(/\S/);
-  // WHAT CHANGES (2026-12-25): told in the page's right column, the tie that comes and the one that goes
-  const column = /** @type {HTMLElement} */ (document.querySelector('.ek-page__side .tp-follows'));
-  expect(column.querySelector('[data-town-follows="ties-new"]')?.textContent).toContain(`${first} and ${third}: `);
-  expect(column.querySelector('[data-town-follows="ties-ended"]')?.textContent).toContain(`${first} and ${second}: `);
-  expect(document.querySelectorAll('.tp-changes__head')).toHaveLength(1);
   expect(words().textContent).not.toContain(second); // anchored: the same words are found to hold text on the line above
   await act(async () => { fireEvent.click(pressOf('Save')); });
   await waitFor(() => expect(screen.getByText('closed')).toBeTruthy(), { timeout: 30_000 });

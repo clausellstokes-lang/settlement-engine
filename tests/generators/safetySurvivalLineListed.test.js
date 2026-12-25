@@ -28,8 +28,8 @@ const DESPERATION = 'Hunger-driven theft of food, livestock, and stored goods. E
 const THEFT_NETWORK = 'Theft of food, livestock, and stored goods by people with too little. Enforcement struggles to distinguish survival crime from organised theft.';
 const networkLineOf = (s) => (hungerIn(s.economicState) ? DESPERATION : THEFT_NETWORK);
 const NO_NETWORK = 'Theft driven by economic desperation rather than organization. No criminal infrastructure: just too many people with too little, doing what they must to survive.';
-const DEBT_FULL = 'Debtors run, sign their goods over to others, or use criminals to hold off the collectors.';
-const DEBT_PLAIN = 'Debtors run, or sign their goods over to others before the collectors come.';
+const DEBT_FULL = 'Residents fleeing creditor obligations, transferring assets fraudulently, or using criminal networks to avoid collection.';
+const DEBT_PLAIN = 'Residents fleeing creditor obligations or transferring assets fraudulently to avoid collection.';
 
 describe('the survival line reads the block\'s own operations list', () => {
   beforeAll(async () => { await ensureLaws(); });

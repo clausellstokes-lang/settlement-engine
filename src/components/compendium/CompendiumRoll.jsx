@@ -1,11 +1,10 @@
 // The Compendium's section body in the site grammar (the accepted sample's `section-new.html`):
 // built ONCE here for every section that takes it. A section page is an index by class (`SectionIndex`),
 // one h2 per class with its anchor (`RollGroup`), and its entries as anchored rows of a ruled roll
-// (`RollRow`), each name above its text (an institution's row alone folds its text); an entry's facts are a field
+// (`RollRow`), each name with its text beside it (an institution's row alone folds its text); an entry's facts are a field
 // list (`RollFacts`).
 // The look is `src/styles/compendiumPage.css` (rule C); no element here carries a style of its own.
 import { Fragment } from 'react';
-import JumpTo from '../nav/JumpTo.jsx';
 import { classAnchor } from '../../domain/compendium/sectionLists.js';
 import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { searchLetters } from '../../lib/searchLetters.js';
@@ -27,19 +26,20 @@ export function searchHolder(search) {
 /**
  * The index: one link to each class's heading, in the page's order. An item's `count` (a figure the
  * section computes from its rows, never a literal) prints beside its link, as the sample prints it.
- * It is the site's own row of ways to a page's sections (nav/JumpTo.jsx). Its items narrow with the search, so it is kept by the
- * panel's in-place filter (`data-filter-keep`): its links and counts are already the search's. A part the search has emptied to its
- * bare heading (`count` 0) is not offered; one whose line is left without its rows is, with no count (`countLeft`). With fewer
- * than two it draws nothing.
+ * It is spoken "Jump to", as the same list on a settlement's page is. Its items narrow with the search, so it is kept by the
+ * panel's in-place filter (`data-filter-keep`): its links and counts are already the search's. With no items it is not
+ * kept, and the filter hides it as before.
  */
 export function SectionIndex({ items }) {
   return (
-    <JumpTo items={items.filter(({ count }) => count !== 0)} data-filter-keep="" />
+    <nav className="sg-index" aria-label="Jump to" data-filter-keep={items.length ? '' : undefined}>
+      {items.map(({ id, word, count }) => (
+        <span key={id} className="cx-ix"><a href={`#${id}`}>{word}</a>
+          {count != null && <span className="cx-count">{count}</span>}</span>
+      ))}
+    </nav>
   );
 }
-
-/** The count of a part that has a line of its own: its rows, or none where the search has left the line alone. @param {unknown[]} rows */
-export const countLeft = (rows) => rows.length || null;
 
 /**
  * One class: its heading (anchored) and its ruled roll of rows. `head` is the word over the rows' fact
@@ -62,8 +62,8 @@ export function RollGroup({ id, heading, head, children }) {
 /**
  * One entry of a roll. A row with a `fact` (`{ label, value }`: an institution and its size) folds its text under its name: its summary
  * carries the name, the Core mark with its title, and the fact, spoken "<name>, core. <label>: <value>"; `open` opens the fold (a
- * search in progress, so what matched is shown). Every other row prints its name above its text, as Size and
- * region does, with nothing to press. A name with no text of its own is a plain row. `mark`: a closed door's two words, after the name and its word.
+ * search in progress, so what matched is shown). Every other row prints its text beside its name, in two columns as Size and
+ * region has them (above it on a phone), with nothing to press. A name with no text of its own is a plain row. `mark`: a closed door's two words, after the name and its word.
  */
 export function RollRow({ id, name, core, coreTitle, mark, open, fact, children }) {
   const word = core && <><span className="sr-only">{`, ${fact ? core.toLowerCase() : core}`}</span><span aria-hidden="true" className="cx-core" title={coreTitle}>{core}</span></>;
@@ -143,8 +143,17 @@ export function landOn(anchor) {
   if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/** The frame's per-section settings for a section rebuilt in this form: its deck. */
+/** The frame's per-section settings for a section rebuilt in this form: its sheet and its deck. */
 export const REBUILT_SECTIONS = {
-  institutions: { deck: 'Every institution a settlement can hold, with the powers it backs, the services it can offer, and what it needs and makes.' },
-  economy: { deck: 'How a settlement makes its living, feeds itself, and trades.' },
+  institutions: { reading: true, deck: 'Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.' },
+  tiers: { reading: true },
+  economy: { reading: true, deck: 'How a settlement makes its living, feeds itself, and trades.' },
+  powers: { reading: true },
+  'magic-and-religion': { reading: true },
+  stress: { reading: true },
+  calamity: { reading: true },
+  neighbours: { reading: true },
+  operations: { reading: true },
+  'living-world': { reading: true },
+  'a-z': { reading: true },
 };

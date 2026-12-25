@@ -30,7 +30,7 @@
     },
     {
       "id": "#2",
-      "text": "very soft hands",
+      "text": "surprisingly soft hands",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -46,7 +46,7 @@
     },
     {
       "id": "#4",
-      "text": "a clenched jaw",
+      "text": "a jaw set permanently as if biting back words",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -62,7 +62,7 @@
     },
     {
       "id": "#6",
-      "text": "an old injury that makes them limp",
+      "text": "an old injury that affects their gait",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -102,7 +102,7 @@
     },
     {
       "id": "#11",
-      "text": "several metal teeth",
+      "text": "teeth that have been replaced with metal",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -110,7 +110,7 @@
     },
     {
       "id": "#12",
-      "text": "a false hand, very well made",
+      "text": "a prosthetic hand, finely crafted",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -118,7 +118,7 @@
     },
     {
       "id": "#13",
-      "text": "heavy-lidded eyes",
+      "text": "heavy-lidded eyes that suggest either wisdom or exhaustion",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -126,7 +126,7 @@
     },
     {
       "id": "#14",
-      "text": "small scars all over their knuckles",
+      "text": "a network of small scars on their knuckles",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -150,7 +150,7 @@
     },
     {
       "id": "#17",
-      "text": "skin browned by a life outdoors",
+      "text": "sun-darkened skin that suggests a life outdoors",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -158,7 +158,7 @@
     },
     {
       "id": "#18",
-      "text": "a half-smile at almost everything",
+      "text": "a perpetual half-smile",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -166,7 +166,7 @@
     },
     {
       "id": "#19",
-      "text": "a cough they try to hold back",
+      "text": "a cough they suppress with visible effort",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -190,7 +190,7 @@
     },
     {
       "id": "#22",
-      "text": "a full beard, very neatly trimmed",
+      "text": "a full beard maintained with military precision",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -206,7 +206,7 @@
     },
     {
       "id": "#24",
-      "text": "tattoos that show at the collar and cuffs",
+      "text": "ink-work visible at the collar and cuffs",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -318,7 +318,7 @@
     },
     {
       "id": "#38",
-      "text": "close-set eyes",
+      "text": "eyes set a little too close together",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -326,7 +326,7 @@
     },
     {
       "id": "#39",
-      "text": "a habit of screwing up their eyes",
+      "text": "a squint, as if always facing the sun",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -342,7 +342,7 @@
     },
     {
       "id": "#41",
-      "text": "a rough, smoky voice",
+      "text": "a voice roughened as if by old smoke",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -366,7 +366,7 @@
     },
     {
       "id": "#44",
-      "text": "a crooked smile",
+      "text": "a crooked smile that favours one side",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -398,7 +398,7 @@
     },
     {
       "id": "#48",
-      "text": "a stiff shoulder that they keep rolling",
+      "text": "a stiff shoulder they roll when they think no one is looking",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -454,7 +454,7 @@
     },
     {
       "id": "#55",
-      "text": "a walking stick they lean on heavily",
+      "text": "a walking stick they lean on more than they admit",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -470,7 +470,7 @@
     },
     {
       "id": "#57",
-      "text": "a split lip that healed crooked",
+      "text": "a split lip long since healed crooked",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -526,7 +526,7 @@
     },
     {
       "id": "#64",
-      "text": "eyes that look slightly past whoever they face",
+      "text": "a gaze that settles a little to one side of whoever they face",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -614,7 +614,7 @@
     },
     {
       "id": "#75",
-      "text": "a habit of blinking hard",
+      "text": "a habit of blinking hard, as if clearing dust",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -686,7 +686,7 @@
     },
     {
       "id": "#84",
-      "text": "a smell of woodsmoke",
+      "text": "a smell of woodsmoke that follows them",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -702,7 +702,7 @@
     },
     {
       "id": "#86",
-      "text": "a head held to one side",
+      "text": "a head held a little to one side, as if listening",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -726,7 +726,7 @@
     },
     {
       "id": "#89",
-      "text": "a very firm grip",
+      "text": "a grip that is firmer than it needs to be",
       "needs": [],
       "excludes": [],
       "crisis": [],

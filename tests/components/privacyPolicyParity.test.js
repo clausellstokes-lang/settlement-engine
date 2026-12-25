@@ -56,15 +56,13 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     for (const title of titles) expect(printed).toContain(`'“${title}” is `);
   });
 
-  // RE-POINTED (the owner's word of 2026-12-25): both kinds of research start on with an account, and neither runs without one.
-  it('the market-research licensing tier is disclosed, with its default', () => {
+  it('the market-research licensing tier is disclosed, with its opt-in default', () => {
     // The settings toggle says the data may be shared with the worldbuilding market or licensed to it
     // (NEW WORDS 13, row 987) — the policy must carry the same disclosure.
     expect(settings).toContain('It may be shared with the worldbuilding market or licensed to it, only as totals across many people.');
-    expect(printed).toContain('“Market research” is on until you turn it off.');
-    expect(printed).toContain('may be shared with the worldbuilding market or licensed to it');
-    expect(printed).toContain('“Forge research” is on until you turn it off.');
-    expect(printed).toContain('Without an account, your browser’s Do Not Track signal turns the events off, and neither research runs.');
+    expect(printed).toContain('“Market research” is off until you turn it on.');
+    expect(printed).toContain('may then be shared with the worldbuilding market or licensed to it');
+    expect(printed).toContain('“Forge research” is off until you turn it on.');
     expect(printed).toContain('We do not sell your personal data');
   });
 
@@ -114,7 +112,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(printed).toContain('as your consent history');
     expect(printed).toContain('We put no tracking pixels in the notices and announcements we email you');
     expect(printed).toContain('what a message says never enters analytics');
-    expect(printed).toContain('The notices sent to you alone, your message receipts, your consent history, the versions and Chronicles of your settlements, the pictures you sent to Support, and the usage events tied to your account go too.'); // 268: the pictures go too
+    expect(printed).toContain('The notices sent to you alone, your message receipts, your consent history, the versions and Chronicles of your settlements, and the usage events tied to your account go too.');
   });
 
   it('what it says of private messages is what 263 does (the owner\'s orders of 2026-12-23)', () => {

@@ -145,7 +145,7 @@ describe('BAR7-LINES: seven single writers, each in its own words', () => {
     expect(iron.filter((t) => /\blord\b/i.test(t))).toEqual([]);
     const hooks = HISTORICAL_EVENTS_DATA.flatMap((e) => e.plotHooks || []).map((h) => (typeof h === 'string' ? h : /** @type {any} */ (h).text));
     expect(hooks.filter((h) => /the reformers are being used/.test(String(h)))).toEqual([]);
-    expect(hooks.some((h) => /corruption goes higher than anyone suspects, and the people trying to expose it are being used/.test(String(h))), 'POSITIVE: the hook stands').toBe(true);
+    expect(hooks.some((h) => /corruption goes higher than anyone yet suspects/.test(String(h))), 'POSITIVE: the hook stands').toBe(true);
   });
 
   it('design: a siege\'s food hook names its channel; the importer holds what comes in', () => {

@@ -37,24 +37,24 @@ export const INSTITUTION_SPATIAL = [
   {
     institution: "Major port",
     requiredAccess: ["port"],
-    reason: "A major port needs the sea, or deep water along the coast.",
+    reason: "A major port requires ocean or deep-water coastal access.",
     note: "A river settlement can have docks but not a major seaport."
   },
   {
     institution: "Navy (if coastal)",
     requiredAccess: ["port"],
-    reason: "A navy needs the sea. A place on a river can keep patrol boats, but they are not a navy."
+    reason: "A navy requires ocean access. River communities can have patrol boats, not a navy."
   },
   {
     institution: DOCKS_PORT_FACILITIES,
     requiredAccess: ["port", "river"],
     exception: AIRSHIP_DOCKING_HIGH_MAGIC,
-    reason: "Docks need the sea or a river that ships can use."
+    reason: "Dock facilities require navigable water: ocean coast or navigable river."
   },
   {
     institution: "Fishmonger",
     requiredAccess: ["port", "river", "crossroads", "road"],
-    reason: "A fishmonger needs fresh fish, from the coast, from a river or brought in by trade."
+    reason: "A fishmonger requires access to fresh fish: coastal, river, or trade route supply."
   }
 ];
 
@@ -68,13 +68,13 @@ export const GATE_FEATURES = {
   "Gates (if walled)": {
     suggestionOnly: true,
     requires: ["Town walls", CITY_WALLS_AND_GATES, MASSIVE_WALLS_AND_FORTIFICATIONS],
-    reason: "Gates go in a wall, and the wall has to be there first."
+    reason: "Gates are entry points in walls. Walls must exist first."
   },
   Citadel: {
     // 'Town walls' added 2026-09-30: a castle town's citadel stands inside town walls, and
     // without it every town citadel the registry now rolls was deleted as unsupported.
     requires: ["Town walls", CITY_WALLS_AND_GATES, MASSIVE_WALLS_AND_FORTIFICATIONS],
-    reason: "The inner fortress needs outer defences around it."
+    reason: "Inner fortress requires outer defences."
   },
   Garrison: {
     reason: "A garrison provides its own quarters and replaces the citizen militia."
@@ -82,265 +82,265 @@ export const GATE_FEATURES = {
   "Navy (if coastal)": {
     requires: [DOCKS_PORT_FACILITIES],
     requiresAccess: ["port"],
-    reason: "A navy needs a port to sail from. A river militia is not a navy.",
+    reason: "Naval forces require port infrastructure. A river militia is not a navy.",
     accessViolationReason: "A navy requires coastal or ocean access. This settlement is landlocked. It can have river patrols but not a navy."
   },
   "Multiple garrisons": {
     minTier: "city",
     requires: ["Garrison", "Barracks", PROFESSIONAL_CITY_WATCH],
-    reason: "Only a city has the people and the money for several garrisons."
+    reason: "Multiple garrison facilities require a city's population and military investment."
   },
   [PROFESSIONAL_CITY_WATCH]: {
     minTier: "city",
     requires: ["Garrison", "Barracks", "Town watch"],
-    reason: "Hundreds of professional guards grow out of a smaller force."
+    reason: "Hundreds of professional guards require established military infrastructure."
   },
   "Mercenary quarter": {
     minTier: "city",
     requires: ["Hireling hall"],
-    reason: "A mercenary quarter needs a military presence and a constant demand for hired swords."
+    reason: "Sellsword district requires military infrastructure and sustained demand."
   },
   [AQUEDUCT_OR_WATER_SYSTEM]: {
     minTier: "city",
-    reason: "A water system costs so much that only a crowded city builds one."
+    reason: "Engineered water supply requires population density to justify the massive cost."
   },
   [ADVANCED_WATER_INFRASTRUCTURE]: {
     minTier: "metropolis",
-    reason: "Only a metropolis has the people and the means to pipe water all over the city."
+    reason: "Complex multi-district water distribution requires the population and resources of a metropolis."
   },
   "Sewage system": {
     minTier: "city",
     requires: [AQUEDUCT_OR_WATER_SYSTEM, ADVANCED_WATER_INFRASTRUCTURE, MULTIPLE_WATER_SOURCES],
-    reason: "Sewers have to be flushed, and that takes a good water supply."
+    reason: "Sewage infrastructure requires engineered water supply for flushing and drainage."
   },
   Tanners: {
     requires: ["Water source", MULTIPLE_WATER_SOURCES, AQUEDUCT_OR_WATER_SYSTEM],
-    reason: "Tanning takes a great deal of water."
+    reason: "Tanning requires massive amounts of water for hide processing."
   },
   "Market square": {
     minTier: "village",
-    reason: "In a village the market square is the cleared ground where the weekly market meets. A town has a proper paved square, with a charter."
+    reason: "In a village the market square is the cleared ground where the weekly market meets. A town gets a formal paved square with a royal charter."
   },
   "Weekly market": {
     minTier: "village",
     requires: ["Market square", COMMON_GRAZING_LAND],
-    reason: "A weekly market has to have a square or a common to stand on."
+    reason: "Regular markets require a designated space. Cannot hold a weekly market without a square."
   },
   [MULTIPLE_MARKET_SQUARES]: {
     minTier: "city",
     requires: ["Market square", "Daily markets"],
-    reason: "Only a city has trade enough for several market squares."
+    reason: "Multiple permanent market squares require the trade of a city."
   },
   "Daily markets": {
     minTier: "city",
     requires: ["Market square", "Weekly market"],
-    reason: "Daily trading needs a good number of merchants living in the place."
+    reason: "Daily trading requires a substantial permanent merchant class."
   },
   [DISTRICT_MARKETS_5_10]: {
     minTier: "metropolis",
     requires: [MULTIPLE_MARKET_SQUARES, "Daily markets"],
-    reason: "District markets for single trades grow up once a city has general markets in several places."
+    reason: "Specialized district markets emerge from growth of general markets across multiple city districts."
   },
   [MERCHANT_GUILDS_3_8]: {
     minTier: "town",
     requires: ["Weekly market", "Annual fair", "Market square"],
-    reason: "Merchants form guilds where there is regular trade."
+    reason: "Merchant guilds require regular trade to justify organization."
   },
   [MERCHANT_GUILDS_15_40]: {
     minTier: "city",
     requires: [MERCHANT_GUILDS_3_8, "Daily markets"],
-    reason: "So many guilds grow up only around daily trading and an old merchant class."
+    reason: "Large guild networks require established merchant class and daily trading."
   },
   "Merchant guilds (50-100+)": {
     minTier: "metropolis",
     requires: [MERCHANT_GUILDS_15_40, DISTRICT_MARKETS_5_10],
-    reason: "Only the trade of a metropolis keeps this many guilds going."
+    reason: "Extreme specialization requires the trade of a metropolis."
   },
   [WAREHOUSE_DISTRICT]: {
     minTier: "city",
     requires: ["Daily markets", DOCKS_PORT_FACILITIES, "Market square"],
-    reason: "Goods are stored in bulk only where busy markets or a port bring them in."
+    reason: "Bulk storage requires major trade volume from markets or port access."
   },
   "International trade center": {
     minTier: "metropolis",
     requires: [WAREHOUSE_DISTRICT, "Banking houses"],
-    reason: "Trade with the whole world needs banks, and a port or long roads overland."
+    reason: "Global trade requires major trade infrastructure: port access or substantial overland networks, with banking."
   },
   [DOCKS_PORT_FACILITIES]: {
     requiresAccess: ["port", "river"],
-    reason: "Ships can only come in from the sea or up a navigable river.",
+    reason: "Docking facilities require waterfront access: ocean port or navigable river.",
     accessViolationReason: "Docks require water access. This settlement has no river or coastal access."
   },
   "Major port": {
     requiresAccess: ["port"],
     requires: [DOCKS_PORT_FACILITIES],
-    reason: "A major port needs the sea, and docks to begin with.",
+    reason: "A major port requires both ocean access and existing dock infrastructure.",
     accessViolationReason: "A major port requires coastal ocean access. River docks serve river trade only. They cannot become a major port."
   },
   "Money changers": {
     minTier: "town",
     requires: ["Weekly market", "Annual fair", "Market square"],
-    reason: "Changing money is a living only where merchants come through regularly."
+    reason: "Currency exchange requires regular merchant traffic."
   },
   "Banking houses": {
     minTier: "city",
     requires: ["Money changers", MERCHANT_GUILDS_3_8, MERCHANT_GUILDS_15_40],
-    reason: "Banks grow out of money changing and the business of merchants."
+    reason: "Formal banking grows from established money-changing and merchant activity."
   },
   "Banking district": {
     minTier: "metropolis",
     requires: ["Banking houses"],
-    reason: "It takes an enormous amount of trade to keep so many banks going."
+    reason: "Concentration of banks requires enormous trade volume."
   },
   "Priest (resident)": {
     minTier: "hamlet",
-    reason: "Only a place of some size can keep a priest of its own."
+    reason: "A resident priest requires a community large enough to support one."
   },
   "Parish church": {
     minTier: "village",
-    reason: "A village has a congregation of its own by law. Hamlets share a priest who travels round."
+    reason: "Villages are legally defined by a congregation. Hamlets rely on circuit priests."
   },
   [PARISH_CHURCHES_2_5]: {
     minTier: "town",
     requires: ["Parish church", "Priest (resident)"],
-    reason: "Only a town has people enough for more than one congregation."
+    reason: "Multiple congregations require town-scale population."
   },
   [PARISH_CHURCHES_10_30]: {
     minTier: "city",
     requires: [PARISH_CHURCHES_2_5],
-    reason: "Only a city has people enough to fill this many of them."
+    reason: "An extensive network of them requires a city's population."
   },
   [PARISH_CHURCHES_50_100]: {
     minTier: "metropolis",
     requires: [PARISH_CHURCHES_10_30],
-    reason: "It takes tens of thousands of people to fill this many of them."
+    reason: "A metropolitan network of them requires tens of thousands of residents."
   },
   [MONASTERY_OR_FRIARY]: {
     minTier: "village",
-    reason: "A monastery needs enough people living around it to support it."
+    reason: "Monastic communities require enough surrounding population to support them."
   },
   [MULTIPLE_MONASTERIES]: {
     minTier: "city",
     requires: [MONASTERY_OR_FRIARY],
-    reason: "Only a city has the people and the money for several religious houses."
+    reason: "Multiple religious houses require a city's wealth and population."
   },
   "Major monasteries (5-10)": {
     minTier: "metropolis",
     requires: [MULTIPLE_MONASTERIES],
-    reason: "Only a metropolis can support this many great religious houses."
+    reason: "Concentration of major religious houses requires metropolis resources."
   },
   "Small hospital": {
     requires: ["Parish church", MONASTERY_OR_FRIARY, "Priest (resident)"],
-    reason: "Hospitals are run by religious orders as acts of charity."
+    reason: "Medieval hospitals were run by religious orders as acts of charity."
   },
   "Major hospital": {
     minTier: "city",
     requires: [CATHEDRAL_10_000_ONLY, MULTIPLE_MONASTERIES, PARISH_CHURCHES_2_5],
-    reason: "A hospital this size is paid for by several religious orders together."
+    reason: "Large hospitals require wealthy religious backing and multiple orders."
   },
   "Hospital network": {
     minTier: "metropolis",
     requires: ["Major hospital", "Great cathedral", MULTIPLE_MONASTERIES],
-    reason: "A network of hospitals needs a cathedral to direct it and several orders to staff it."
+    reason: "Network of facilities requires central cathedral authority and multiple orders."
   },
   [CATHEDRAL_10_000_ONLY]: {
     minTier: "city",
     requires: [PARISH_CHURCHES_2_5, PARISH_CHURCHES_10_30],
-    reason: "A bishop's seat needs 10,000 people or more, and congregations that are already established."
+    reason: "A bishop's seat requires 10,000+ population and an established congregational structure."
   },
   "Great cathedral": {
     minTier: "metropolis",
     requires: [CATHEDRAL_10_000_ONLY, PARISH_CHURCHES_10_30, PARISH_CHURCHES_50_100],
-    reason: "Building on this scale takes the money and the people of a metropolis, and a faith with deep roots there."
+    reason: "Architectural marvel requires massive wealth, metropolitan population, and deep congregational roots."
   },
   "Great library": {
     minTier: "city",
     requires: ["Sage's quarter", CATHEDRAL_10_000_ONLY, MULTIPLE_MONASTERIES],
-    reason: "It takes rich patrons, of the faith or of the city, to buy a great collection."
+    reason: "Major collections require wealthy religious or civic patronage to fund acquisition."
   },
   "Sage's quarter": {
     minTier: "city",
     requires: ["Great library", "Bardic college"],
-    reason: "Scholars settle where there is somewhere to study already."
+    reason: "Concentration of scholars requires educational infrastructure to attract them."
   },
   "Bardic college": {
     minTier: "city",
     requires: ["Theaters", "Great library"],
-    reason: "Bards are formally taught only where the arts are already at home."
+    reason: "Formal bardic training requires cultural infrastructure."
   },
   "Town hall": {
     minTier: "town",
-    reason: "A place needs a town hall once it is the size of a town."
+    reason: "Formal civic administration begins at the size of a town."
   },
   "City hall": {
     minTier: "city",
-    reason: "A city hall is for running a whole city."
+    reason: "City-scale civic administration."
   },
   Courthouse: {
     minTier: "town",
     requires: ["Town hall", "Mayor and council", "Village reeve"],
-    reason: "A court needs somebody with the authority to enforce its judgements."
+    reason: "Formal courts require civic authority to enforce judgements."
   },
   [MULTIPLE_COURT_BUILDINGS]: {
     minTier: "city",
     requires: ["Courthouse", "City hall"],
-    reason: "Only a large city has enough lawsuits to fill several courts."
+    reason: "Specialized courts require large population and complex legal needs."
   },
   "Large prison": {
     requires: ["Courthouse", "City hall"],
-    reason: "It takes working courts to lock up this many people."
+    reason: "Large-scale incarceration requires an active judicial system."
   },
   "Massive prison": {
     minTier: "metropolis",
     requires: ["Large prison", MULTIPLE_COURT_BUILDINGS],
-    reason: "Only the courts of a metropolis could fill a prison this size."
+    reason: "Vast prisons require the courts and justice system of a metropolis."
   },
   "Palace/government complex": {
     minTier: "metropolis",
-    reason: "A palace like this takes the wealth of a metropolis and centuries of government."
+    reason: "Grand civic architecture requires metropolitan resources and centuries of institutional development."
   },
   [CRAFT_GUILDS_5_15]: {
     minTier: "town",
     requires: ["Weekly market", "Market square"],
-    reason: "Craftsmen form guilds where there is regular trade."
+    reason: "Craft guilds require regular trade to justify organization."
   },
   [CRAFT_GUILDS_30_80]: {
     minTier: "city",
     requires: [CRAFT_GUILDS_5_15, "Daily markets"],
-    reason: "This many guilds grow out of a few that have been there for a long time."
+    reason: "Large craft networks require established guild tradition."
   },
   "Craft guilds (100-150+)": {
     minTier: "metropolis",
     requires: [CRAFT_GUILDS_30_80],
-    reason: "Only a metropolis has people enough for every trade there is."
+    reason: "Every conceivable trade requires the population of a metropolis."
   },
   "Specialized metalworkers": {
     requires: ["Blacksmiths (3-10)", CRAFT_GUILDS_30_80, CRAFT_GUILDS_5_15],
-    reason: "Specialists appear where metal has been worked for a long time."
+    reason: "Specialization emerges from established metalworking tradition."
   },
   "Printing house": {
     minTier: "town",
     requires: ["Great library", CRAFT_GUILDS_30_80, CRAFT_GUILDS_5_15],
-    reason: "A printer needs paper, skilled hands and customers who can read."
+    reason: "Printing requires paper supply, literate market, and skilled craft workers."
   },
   Glassmakers: {
     minTier: "city",
     requires: [CRAFT_GUILDS_30_80, CRAFT_GUILDS_5_15],
-    reason: "Few people know how to make glass, and it takes very hot kilns."
+    reason: "Glassmaking requires high-temperature kilns and specialized knowledge."
   },
   Mill: {
     minTier: "village",
     requires: ["Farmland", SUBSISTENCE_FARMING, "Market square", "Weekly market"],
-    reason: "A miller needs grain, from nearby farmland or from a market."
+    reason: "A miller needs grain: either from local farmland or via market access."
   },
   "Mills (2-5)": {
     minTier: "town",
     requires: ["Mill", "Market square"],
-    reason: "It takes a steady supply of grain to keep several mills turning."
+    reason: "Multiple mills require established grain supply chain."
   },
   "Weavers/Textile workers": {
     requires: ["Farmland", SUBSISTENCE_FARMING, "Weekly market", "Market square"],
-    reason: "Weavers need wool or flax, from farms nearby or from a market."
+    reason: "Weavers need wool or flax from local pastoral farming or market imports."
   },
   Sawmill: {
     requiresAny: [
@@ -353,77 +353,77 @@ export const GATE_FEATURES = {
       SUBSISTENCE_FARMING,
       COMMON_GRAZING_LAND
     ],
-    reason: "A sawmill needs timber, cut nearby or bought in bulk."
+    reason: "A sawmill needs timber access: local forest, a market, or an agricultural economy to source bulk timber commercially."
   },
   Theaters: {
     // town since 2026-09-30: the urban band lets a prosperous town keep a small playhouse
     // (the registry rolls it at 0.15 there); the gate floor may not sit above the catalog.
     minTier: "town",
-    reason: "Professional players need an audience with money and a taste for plays."
+    reason: "Professional performance requires wealthy audience and cultural sophistication."
   },
   "Multiple theaters": {
     minTier: "metropolis",
     requires: ["Theaters"],
-    reason: "It takes an enormous number of people to fill so many seats."
+    reason: "Multiple venues require enormous population to sustain."
   },
   "Opera house": {
     minTier: "metropolis",
     requires: ["Multiple theaters", "Bardic college"],
-    reason: "Opera needs very rich patrons and a long training in music."
+    reason: "Opera requires extremely wealthy patronage and professional musical tradition."
   },
   "Colosseum/arena": {
     minTier: "metropolis",
     // The gladiatorial school "feeds the arena circuit" (its own row) and the subsumption pass
     // absorbs fighting pits into it, so a school must satisfy the arena on its own.
     requires: ["Fighting pits", "Gladiatorial school"],
-    reason: "An arena like this is enormously expensive, and only a great crowd fills it."
+    reason: "Colosseum-scale entertainment requires enormous investment and audience."
   },
   "Gambling district": {
     minTier: "metropolis",
     requires: ["Gambling halls", "Gambling den"],
-    reason: "A gambling district grows up around gambling houses that are there already."
+    reason: "A district requires concentrated and institutionalized gambling infrastructure."
   },
   "Gambling halls": {
     minTier: "city",
     requires: ["Gambling den", "Ale house"],
-    reason: "Gambling halls grow out of smaller games in back rooms."
+    reason: "Organized gambling halls grow from informal establishments."
   },
   "Street gang": {
     minTier: "town",
-    reason: "A gang needs a crowded place before it can hold a territory."
+    reason: "Organized territorial gangs require enough population density to establish territory."
   },
   [THIEVES_GUILD_CHAPTER]: {
     minTier: "city",
     requires: ["Street gang", "Black market", "Gambling den", "Front businesses"],
-    reason: "There has to be crime already before anyone can organize it."
+    reason: "Organized guild structure requires criminal infrastructure to coordinate."
   },
   [THIEVES_GUILD_POWERFUL]: {
     minTier: "metropolis",
     requires: [THIEVES_GUILD_CHAPTER, MULTIPLE_CRIMINAL_FACTIONS, "Black market"],
-    reason: "A guild this powerful grows out of crime that is already well organized."
+    reason: "Powerful criminal organization requires extensive existing criminal infrastructure."
   },
   [MULTIPLE_CRIMINAL_FACTIONS]: {
     minTier: "city",
     requires: ["Street gang", THIEVES_GUILD_CHAPTER, SMUGGLING_OPERATION],
-    reason: "Only a city has people enough for several criminal organizations to compete over."
+    reason: "Multiple competing criminal organizations require a city's population."
   },
   "Black market bazaar": {
     minTier: "city",
     requires: ["Black market", MULTIPLE_CRIMINAL_FACTIONS, "Underground city"],
-    reason: "Only a great many criminals, with places to hide, can keep an illegal market this large."
+    reason: "Large-scale illegal market requires extensive criminal networks and hidden spaces."
   },
   "Underground city": {
     minTier: "city",
-    reason: "Tunnels like these lie under old cities with a great many people."
+    reason: "Extensive underground networks require large population and old infrastructure."
   },
   "Assassins' guild": {
     minTier: "metropolis",
     requires: [THIEVES_GUILD_POWERFUL, "Underground city"],
-    reason: "Killing for hire needs a metropolis, or work from the whole region."
+    reason: "Contract killing organizations require 50,000+ population or regional operations."
   },
   [SMUGGLING_OPERATION]: {
     minTier: "town",
-    reason: "Smugglers need enough honest trade to hide their goods in."
+    reason: "Organized smuggling requires sufficient trade volume to hide contraband within."
   },
   "Smuggling network": {
     minTier: "city",
@@ -433,29 +433,29 @@ export const GATE_FEATURES = {
   "Front businesses": {
     minTier: "town",
     requires: ["Street gang", "Gambling den", "Black market"],
-    reason: "A front business needs a crime to hide."
+    reason: "Criminal fronts require existing criminal operation to launder."
   },
   [ADVENTURERS_CHARTER_HALL]: {
     minTier: "hamlet",
-    reason: "A charter hall works under a regional authority, and even a small settlement can have one, above all on a dangerous frontier."
+    reason: "A charter hall operates under regional authority and can exist in smaller settlements, especially on dangerous frontiers."
   },
   [MULTIPLE_ADVENTURERS_GUILDS]: {
     minTier: "city",
     requires: [ADVENTURERS_CHARTER_HALL],
-    reason: "Competing guilds need the adventuring trade of a city."
+    reason: "Competing guilds need the adventuring trade of a metropolis."
   },
   "Dungeon delving supply district": {
     minTier: "city",
     requires: [ADVENTURERS_CHARTER_HALL, MULTIPLE_ADVENTURERS_GUILDS],
-    reason: "Shops for adventurers' gear open where adventurers gather."
+    reason: "Specialized gear suppliers follow adventurer concentration."
   },
   "Traveling hedge wizard": {
     minTier: "thorp",
-    reason: "A travelling wizard calls wherever there are people enough to pay."
+    reason: "A travelling practitioner needs only a large enough community to offer services."
   },
   "Hedge wizard": {
     minTier: "village",
-    reason: "A place smaller than a village cannot keep a hedge wizard of its own."
+    reason: "A resident hedge wizard requires a village large enough to support one."
   },
   "Wizard's tower": {
     minTier: "town",
@@ -464,77 +464,77 @@ export const GATE_FEATURES = {
   "Alchemist shop": {
     minTier: "town",
     requires: ["Weekly market", "Market square"],
-    reason: "An alchemist buys ingredients from regular trade."
+    reason: "An alchemist requires reagent supply from regular trade."
   },
   "Scroll scribe": {
     minTier: "town",
     requires: ["Wizard's tower", "Hedge wizard", "Alchemist shop"],
-    reason: "Scrolls have to be made under the eye of someone who practises magic."
+    reason: "Professional scroll production requires a magical practitioner to supervise."
   },
   "Enchanter's shop": {
     minTier: "city",
     requires: ["Wizard's tower", "Alchemist shop"],
-    reason: "Enchanters settle where magic is already a trade."
+    reason: "Enchantment services require established arcane infrastructure."
   },
   "Mages' guild": {
     // town since 2026-09-30: a chapter needs 2,000+ people (its row's minPopulation), which
     // the larger towns reach; the gate floor may not sit above the catalog.
     minTier: "town",
     requires: ["Wizard's tower"],
-    reason: "Mages form a guild only where some are already at work."
+    reason: "Organized magical guild requires established tower infrastructure."
   },
   "Academy of magic": {
     minTier: "city",
     requires: ["Mages' guild", "Mages' district"],
-    reason: "A school of magic grows out of a guild and the district around it."
+    reason: "Formal magical education requires organized guild and district infrastructure."
   },
   "Mages' district": {
     minTier: "city",
     requires: ["Wizard's tower", "Mages' guild"],
-    reason: "A mages' district is where many mages and their guild have settled."
+    reason: "A mages' district requires concentration of practitioners and guild organization."
   },
   [TELEPORTATION_CIRCLE]: {
     minTier: "town",
-    reason: "A permanent circle takes a great deal of magic, and 18,250 in gold."
+    reason: "Permanent teleportation requires substantial magical investment. Cost: 18,250 in gold to create."
   },
   "Golem workforce": {
     minTier: "city",
     requires: ["Academy of magic", "Mages' guild"],
-    reason: "Golems need masters of high magic to build them, and someone to answer for them."
+    reason: "Construct creation requires high-level magical expertise and institutional oversight."
   },
   "Undead labor": {
     minTier: "city",
     requires: ["Mages' guild", "Academy of magic"],
-    reason: "The undead can only be put to work where there are enough mages to keep them under control."
+    reason: "Necromantic labour requires organized magical community for control and containment."
   },
   "Dream parlors (high magic)": {
     minTier: "metropolis",
     requires: ["Mages' district", "Academy of magic"],
-    reason: "Dream parlours need powerful casters and the custom of a metropolis."
+    reason: "Dream-walking magic services require metropolis population (25,000+) and powerful casters."
   },
   [AIRSHIP_DOCKING_HIGH_MAGIC]: {
     minTier: "metropolis",
     requires: ["Mages' guild", "Academy of magic"],
-    reason: "Without a mages' guild or academy there is nobody to keep up an airship's mooring fields or hold off the weather."
+    reason: "Airship docking requires major magical infrastructure to operate. Without a mages' guild or academy, there is no magical expertise to maintain the mooring fields or weather protection."
   },
   "Message network (high magic)": {
     minTier: "metropolis",
     requires: ["Mages' guild", "Banking houses"],
-    reason: "Speaking Stones need somebody to run the network, and each station costs from 250 to 10,000 in gold."
+    reason: "Speaking Stone networks require institutional coordination and 250\u201310,000 in gold per station."
   },
   "Planar embassy": {
     minTier: "metropolis",
     requires: [TELEPORTATION_CIRCLE],
-    reason: "An embassy from another plane needs a permanent teleportation circle to keep it in touch."
+    reason: "Stable planar contact requires a permanent teleportation circle. No circle, no embassy."
   },
   "Planar traders": {
     minTier: "metropolis",
     requires: [TELEPORTATION_CIRCLE],
-    reason: "Goods from other planes come in through a permanent teleportation circle, and there is no other way."
+    reason: "Extraplanar commerce arrives through a permanent teleportation circle. No circle, no planar trade."
   },
   "Dragon resident": {
     minTier: "metropolis",
-    reason: "Only the largest and richest cities can bargain with a dragon, or survive one."
+    reason: "Only the largest, wealthiest cities can negotiate with or survive the presence of a dragon."
   }
 };
 

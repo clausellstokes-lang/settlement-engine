@@ -8,7 +8,6 @@ import { test, expect } from '@playwright/test';
 import { bare, EXPLAINS, missingFrom, withLabels } from '../tests/helpers/textsBeyond.js';
 import { settle } from './support/pageProof.js';
 import { keepVersions } from './support/versionsKept.js';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MAKER = {
   user: { id: 'mock-chronicle', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -97,7 +96,7 @@ test('five changes, and every text that differs stands with the change that made
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 60_000 });
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 30_000 });
   const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });

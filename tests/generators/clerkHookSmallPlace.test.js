@@ -14,11 +14,11 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
-const CLERK = /^Letters copied at night by a clerk in their office|^One of their staff, already moved to other work twice|^The unsigned notes left in their office|^Three orders went out under a forged copy of their seal|^People have begun going to their deputy/;
+const CLERK = /^A clerk in their office has been copying letters at night|^One of their staff has started asking|^Someone has been leaving anonymous notes in their office|^Someone has forged their seal well enough to fool their own staff|^Their deputy has started answering/;
 /** the advisor and the official story: an office too (the first resolution printed it in four thorps) */
-const ADVISOR = /^Nobody has seen their closest adviser for four days/;
+const ADVISOR = /^Their most trusted advisor hasn't been seen/;
 /** a district, a size error below the middling band (the chair's ruling (f)) */
-const DISTRICT = /^They are buying up property in a district/;
+const DISTRICT = /^They've been quietly buying up property in a district/;
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @param {string} seed */
 function born(seed) {

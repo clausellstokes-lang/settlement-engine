@@ -11,21 +11,19 @@
  * moment and the event/AI rungs through enter-edit + scroll-focus.
  */
 
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import DetailErrorBoundary from './DetailErrorBoundary.jsx';
 import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
 import { paidReturnLine, usePaidReturn } from '../../lib/paidReturn.js';
 import ExportUnlockDialog from '../dossier/ExportUnlockDialog.jsx';
 import { useStore } from '../../store/index.js';
-import { swatch } from '../theme'; import { DOSSIER_MAX } from '../dossier/dossierMax.js';
+import { PAGE_MAX, swatch } from '../theme';
 import { makerCommunityPages } from '../gallery/MakerCommunity.jsx';
-import { writtenSampleOf } from '../dossier/useSampleWords.js';
-import { askForWords } from '../../lib/sampleWordsLoad.js';
 
 // Lazy exactly as in SettlementDetail: the PDF-dragging OutputContainer loads only
 // when its surface renders, never on first paint (tests/build/vendorPdfLazy.test.js).
-import { OutputContainer } from '../dossier/outputContainerLazy.js';
+const OutputContainer = lazy(() => import('../OutputContainer'));
 
 export default function SettlementDossierHero({
   detail,
@@ -71,10 +69,6 @@ export default function SettlementDossierHero({
     openSessionMode, exportImage, openShare,
   });
 
-  // SAMPLE WORDS: what is written for a sample settlement is asked for as its page opens, beside the dossier's own code and not after it
-  const written = useMemo(() => writtenSampleOf(settlement), [settlement]);
-  useEffect(() => { if (written) void askForWords(written); }, [written]);
-
   if (!settlement) return null;
   const community = editMode ? null : makerCommunityPages({ save: listing, saveId, auth, settlement });
 
@@ -90,7 +84,7 @@ export default function SettlementDossierHero({
     ...(opensOn ? { arrive: opensOn } : null),
   } : null;
   const body = (
-    <div>
+    <div style={{ marginBottom: 12 }}>
       <DetailErrorBoundary>
         <Suspense fallback={<div style={{ padding: 20, textAlign: 'center', color: swatch['#6B5340'] }}>Opening the settlement…</div>}>
           <OutputContainer
@@ -108,7 +102,7 @@ export default function SettlementDossierHero({
     <>
       {/* One dossier is one sheet wherever it is opened (the twentieth chair's ruling on the ground): the saved page's
           card takes the made page's own cap, centred, in read mode as in edit mode. */}
-      <div style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', width: '100%' }}>
+      <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', ...(!editMode && { marginBottom: 24 }) }}>
         {body}
       </div>
 

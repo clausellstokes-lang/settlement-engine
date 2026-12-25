@@ -116,8 +116,8 @@ describe('ServicesTogglePanel toggle-key contract', () => {
       .filter((el) => /^\d+ forced$/.test(el.textContent || ''));
     expect(forcedBadges, 'the row header says its forced count more than once').toHaveLength(1);
     fireEvent.click(rowHeader);
-    // 'Price discovery' (shown as "Comparing prices") is a Market service registered as information.
-    const card = screen.getByText('Comparing prices').closest('.svc-card-row');
+    // 'Price discovery' is a Market service registered as information.
+    const card = screen.getByText('Price discovery').closest('.svc-card-row');
     expect(card, 'the Market row did not expand to its services').toBeTruthy();
     expect(card.textContent).toContain('Information');
 

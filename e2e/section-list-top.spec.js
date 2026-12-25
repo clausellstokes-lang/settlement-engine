@@ -2,7 +2,7 @@
  * "TOP", THE SECTION LIST'S FIRST ENTRY (the owner's words of 2026-12-15, X-2 point 3 (b) (ii); DRAFT ACTIONS 7, unit (a)). ITS WORDS
  * READ "Pages" (EDIT TABS 3, unit J5, the owner's word of 2026-12-19, "Tabs should be renamed to pages"; was "Top"): the three
  * pins of its words below are re-aimed; nothing else of the file changed.
- * The list gains a first entry, "Top", in the box, drawn as the other entries. Pressed, the page
+ * The list gains a first entry, "Top", in the box and in the phone's "Jump to" menu, drawn as the other entries. Pressed, the page
  * goes to its very top as the list's own jumps move, and the keyboard's focus goes to the selected tab; it is never the current
  * entry (the mark and the menu's value stay on a section). Where no list is drawn, none is added (held by
  * tests/ui/sectionListLive.test.jsx, unchanged).
@@ -36,7 +36,7 @@ async function madeDraftWithList(page) {
       document.querySelector('.lk-sl-column').append(lay);
     });
   }
-  await expect(page.locator('nav.lk-sl-list').first()).toBeAttached({ timeout: 10_000 });
+  await expect(page.locator('.lk-sl-select, nav.lk-sl-list').first()).toBeAttached({ timeout: 10_000 });
 }
 
 const focusIsSelectedTab = (page) => page.evaluate(() => {
@@ -78,24 +78,19 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     await expect(list.locator('a[aria-current]')).toHaveCount(1);
   });
 
-  // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): a phone has no list and no field, so no
-  // "Pages"; what stands there is "Actions", at the end of the search's line at rest and docked under the site's header as one reads on
-  test('at 390 there is no list and no field; "Actions" stands on the search\'s line and stays in reach while the page scrolls', async ({ page }) => {
+  test('at 390 the "Jump to" menu opens with "Pages"; chosen, the index of pages comes to the window\'s top, focus to the selected tab, the value on a section', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await madeDraftWithList(page);
-    await expect(page.locator('.lk-sl-jump select')).toHaveCount(0);
-    await expect(page.locator('nav.lk-sl-list')).toBeHidden();
-    const actions = page.locator('.lk-sl-jump .lk-dr-row__ctl');
-    await expect(actions).toBeVisible();
-    await expect(page.getByRole('searchbox', { name: 'Search this dossier' })).toBeVisible({ timeout: 20_000 }); // its code comes after the page's
-    const middles = () => page.evaluate(() => ['.lk-sl-jump .lk-dr-row__ctl', '[role="search"] input'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return (r.top + r.bottom) / 2; }));
-    await expect.poll(async () => { const [a, field] = await middles(); return Math.abs(a - field); }, 'on the line of the search').toBeLessThanOrEqual(3);
+    const select = page.locator('.lk-sl-jump select.lk-sl-select');
+    await expect(select).toBeVisible();
+    await expect(select.locator('option').first()).toHaveText('Pages');
+    const before = await select.inputValue();
+    expect(before).not.toBe('#top');
     await page.evaluate(() => window.scrollTo(0, 1500));
     await expect.poll(async () => (await indexAt(page)).under, 'positive control: read on, the index has left the window').toBeLessThan(-100);
-    const under = await page.evaluate(() => document.querySelector('.lk-sl-jump').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom);
-    expect(Math.abs(under), 'docked under the site\'s header').toBeLessThanOrEqual(12);
-    await expect(page.locator('.lk-sl-jump')).toHaveAttribute('data-docked', '');
-    await actions.click();
-    await expect(page.locator('.lk-dr-row__menu .lk-act__press').first(), 'its lines unfold in view').toBeInViewport();
+    await select.selectOption({ label: 'Pages' });
+    await expect.poll(() => indexAt(page), { timeout: 5_000 }).toEqual({ under: 0, seen: true });
+    expect(await focusIsSelectedTab(page)).toBe(true);
+    await expect.poll(() => select.inputValue()).not.toBe('#top');
   });
 });

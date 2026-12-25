@@ -45,10 +45,9 @@ describe('MagicTab — the 10-facet magic profile', () => {
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(6);
     // 4 role lines.
     expect(container.querySelectorAll('[data-role-line]')).toHaveLength(4);
-    // RE-AIMED 2026-12-25 (the owner: "it is not for us to decide magic in the world at large just for the settlement"): the read-model has no line of
-    // its own for a settlement with magic, and the page draws none.
-    expect(deriveMagicPosture(liveMagicTown).display).toBeNull();
-    expect(container.querySelector('.lk-magic-display')).toBeNull();
+    // The display string matches the read-model verbatim.
+    const posture = deriveMagicPosture(liveMagicTown);
+    expect(container.textContent).toContain(posture.display);
   });
 
   test('the row "Price" stands only in a settlement that states no price on Services', () => {
@@ -63,19 +62,19 @@ describe('MagicTab — the 10-facet magic profile', () => {
     expect(rowsOf({ [FORTUNE_LAW_CONFIG_KEY]: GOODS_ACCOUNT_LAW_VERSION })).toEqual(older.filter((label) => label !== 'Price'));
   });
 
-  // RE-AIMED 2026-12-25 (the owner: "it is not for us to decide magic in the world at large just for the settlement"): the headline, the word
-  // for the world's magic under its caption, is gone; the page opens with the settlement's own. T2-26's other half stands.
-  test('the page opens with the settlement\'s own magic, no line over it, and does not restate the envelope', () => {
+  test('UX consolidation (T2-26): the headline is the posture word and does not restate the envelope', () => {
     const { container } = render(<MagicTab settlement={liveMagicTown} />);
-    expect(container.querySelector('[data-testid="magic-tab"] > p')).toBeNull();
-    expect(container.querySelector('[data-testid="magic-tab"] h2, [data-testid="magic-tab"] h3').textContent).toBe('Magic in this settlement');
+    const posture = deriveMagicPosture(liveMagicTown);
+    const headline = container.querySelector('[data-testid="magic-tab"] > p');
+    expect(headline.textContent.trim()).toBe(`In the world at large: ${posture.display}`);
+    expect(posture.display.split(/\s+/)).toHaveLength(1);
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(6);
     expect(container.textContent).not.toMatch(/services, \w+ risk/); // anchored: the six facets are asserted on this render above
   });
 
   test('a dead-magic world says so and shows no envelope/roles', () => {
     const { container } = render(<MagicTab settlement={deadMagicTown} />);
-    expect(container.textContent).toMatch(/There is no magic here\./);
+    expect(container.textContent).toMatch(/There is no magic in this world\./);
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(0);
   });
 
@@ -116,7 +115,7 @@ describe('MagicTab — the dependence block arrives as the Roles framing (UX con
 
   test('a dead-magic world renders no dependence block', () => {
     const { container } = render(<MagicTab settlement={{ ...deadMagicTown, defenseProfile: { magicDependency: true } }} />);
-    expect(container.textContent).toMatch(/There is no magic here\./);
+    expect(container.textContent).toMatch(/There is no magic in this world\./);
     expect(container.querySelector('[data-testid="magic-dependence"]')).toBeNull();
   });
 });

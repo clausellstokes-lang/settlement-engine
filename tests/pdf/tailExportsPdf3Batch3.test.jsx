@@ -78,7 +78,7 @@ const NOT = [
   // up, nothing bought) and r2r-metropolis-58 (its salt works idle on its spent pans); each house card opens with that town's
   // own description of the house (a hamlet's burner: "Turf-covered kilns ..."; a metropolis's salt works: "Evaporation pans ...")
   ['E22/house 14345', 'r2s-religious_conversion-hamlet-2', 'institutions', /^Turf-covered kilns for burning wood/m, [/^Short of timber\. Turf-covered kilns for burning wood/m, SUPPLIED]],
-  ['E22/service', 'r2s-religious_conversion-hamlet-2', 'institutions', /^: Charcoal for smithing/m, /^: Short of timber\. Charcoal for smithing/m],
+  ['E22/service', 'r2s-religious_conversion-hamlet-2', 'institutions', /^: Produce and sell charcoal/m, /^: Short of timber\. Produce and sell charcoal/m],
   ['E22/pill', 'r2s-religious_conversion-hamlet-2', 'services', /^Charcoal supply$/m, [/^Charcoal supply \(short\)$/m, SUPPLIED]],
   ['E22/house 23255', 'r2r-metropolis-58', 'institutions', /^Evaporation pans and brine-works/m, /^Short of salt\. Evaporation pans and brine-works/m],
   // E21: ENTREPÔT where a chain on the page is an entrepôt; a thorp whose record flags isEntrepot with no such chain
@@ -96,10 +96,9 @@ const NOW = [
 ];
 // [seed, surface, must still print]
 const KEEP = [
-  // RE-KEYED (the economics-true order, E7 d): was r2r-hamlet-17, whose passing trade is not drawn; the lowest hamlet of the family whose is
-  ['r2r-hamlet-54', 'economics', /^ · Transit$/m], // the flag and an entrepôt chain both
+  ['r2r-hamlet-17', 'economics', /^ · Transit$/m], // the flag and an entrepôt chain both
   ['r2r-metropolis-24', 'institutions', /^Charcoal burner$/m],
-  ['r2s-famine-city-3', 'institutions', /^: Scarce in the famine\. Daily bread, which most people live on\./m], // the first cause stands
+  ['r2s-famine-city-3', 'institutions', /^: Scarce in the famine\. Daily bread\./m], // the first cause stands
 ];
 // A town no house of which the page says is short prints no short mark and no supplied line.
 // BAR4-CLOSE-SWEEP (2026-11-16, the chair's word of 15:50): re-keyed by identity from r2s-religious_conversion-hamlet-2, whose

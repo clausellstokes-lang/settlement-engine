@@ -22,7 +22,7 @@ export function handLines(hand) {
     ...(hand.hidden || []).filter((x) => still[x.kind]).map((x) => still[x.kind](x.name)),
     ...(hand.showingsTaken || []).map((x) => `No longer shown: ${x.name}'s secret`),
     ...(hand.wordsStand || []).map((x) => `Your edit kept: ${x.name}`),
-    ...(hand.wordsGone || []).map((x) => `Your edit waits: ${x.name} is gone. If it comes back, so does your edit.`),
+    ...(hand.wordsGone || []).map((x) => `Your edit waits: ${x.name} is gone. It returns if it does.`),
   ];
 }
 

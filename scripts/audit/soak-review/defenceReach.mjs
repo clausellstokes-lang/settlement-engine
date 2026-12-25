@@ -38,7 +38,6 @@ const POSSESSIVE_BEFORE = /\b(?:its|their)\s+(?:own\s+)?(?:[\w-]+\s+)?$/i;
 /** One soldier, or soldiers past or out of service: people, not a standing force. */
 const SOLDIER_PERSON_BEFORE = /\b(?:a|an|one|any|each|every|retired|old|former|discharged|veteran|wounded|failed|ex-)\s*$/i;
 /** Soldiers named as a trade's customers ("for soldiers and servants", "serving merchants, soldiers, and travellers"). */
-const CUSTOMER_AFTER = /^,?\s+(?:and\s+(?:travellers|riders)\s+)?(?:look here for|use it)\b/i; // "Merchants, soldiers, and travellers look here for a fresh mount", "Merchants and soldiers use it"
 const CUSTOMER_BEFORE = /\b(?:for|serving|outfits|supplies|supply(?:ing)?\s+(?:\w+\s+){0,4}to)\s+(?:[\w'-]+,\s+)*$/i;
 /** A garrison named as a hired company's or a supplier's work, not as the place's force. */
 const GARRISON_TRADE_AFTER = /^\s+(?:duty|work|contracts?)\b/i;
@@ -64,7 +63,6 @@ const RULES = Object.freeze({
       || /^soldier$/i.test(word) && !/\bthe\s*$/i.test(before) // one soldier is a person
       || SOLDIER_PERSON_BEFORE.test(before)
       || CUSTOMER_BEFORE.test(before)
-      || /\bmerchants(?:,| and)\s*$/i.test(before) && CUSTOMER_AFTER.test(after)
       || /^\s+(?:and|or)\s+(?:servants|travellers|travelers|sellswords|mercenaries)\b/i.test(after) && /\b(?:for|retired|old)\s*$/i.test(before)
     ),
   },

@@ -111,14 +111,14 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
 export function shadowOf(s) {
   const sp = s?.economicState?.safetyProfile;
   const bmc = shadowCaptureShown(sp) ?? 0;
-  const dragDesc = writtenFor(sp, 'economicDragDesc') ?? sp?.economicDragDesc;
-  const crimChains = chainsOnPage(s).filter(c => c.needKey === 'criminal_economy');
+  const dragDesc = sp?.economicDragDesc;
+  const crimChains = (s?.economicState?.activeChains || []).filter(c => c.needKey === 'criminal_economy');
   if (!sp || !bmc) return null;
   const scaleNote = bmc >= 30
     ? 'Much of the trade here is never taxed, so the duties come in far short and those who pay their dues are undersold by traders who pay none.'
     : bmc >= 15
       ? 'A good part of the trade here goes unrecorded, and merchants who pay their duties and guild fees are undersold by those who do not.'
-      : 'Some petty theft goes on here, and some trading without a licence.';
+      : 'Some petty theft goes on here, and some trading without a licence. It is a nuisance, nothing more.';
   return { bmc, dragDesc, crimChains, scaleNote };
 }
 
@@ -189,12 +189,7 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
     tradeStopped: tradeStoppedHere(s),
     fb, tradeLabel: tradeLabelOf(eco),
     custom: customChainsOf(eco),
-    shadow: shadowOf(s), offerAudience, chains: chainsOnPage({ ...s, economicState: eco }),
+    shadow: shadowOf(s),
     granary: deriveGranaryOutlook(s), treasury: deriveTreasuryGlance(s),
   };
 }
-/** The goods traded with neighbours, less a service this settlement's Services page does not sell (E2). @param {any[]} links @param {any} s @param {'player'|'owner'} audience */
-export const neighbourLinksShown = (links, s, audience) => (links || []).filter((l) => l.direction === 'import' || magicalGoodOfferedHere(l.good, s, { audience }));
-import { chainsOnPage } from '../../../domain/display/chainsOnPage.js';
-import { magicalGoodOfferedHere } from '../../../domain/display/tradeListDisplay.js';
-import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

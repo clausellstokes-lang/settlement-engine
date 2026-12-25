@@ -59,15 +59,15 @@ const HOLDS = /Holds the seat\b/;
  * senior (COHERENCE-POWERS-6, item 4; REVIEW-POWERS-2 G1). The first group is the opening word of every subordinate position
  * the pools carry (data/npcStructure NPC_STRUCTURE, the `subordinate` rows); the second is the subordinating MARKER a clause
  * may carry wherever it sits (a position, a constraint or a goal), drawn from the same pools' tails ("under its leaders",
- * "behind the leading", "counts for less now", "without the seniors' leave") and widened to the plants in §G1. None
+ * "behind the leading", "only as strong as the seat", "without the seniors' leave") and widened to the plants in §G1. None
  * of the six government-dominant holder triples (position, constraint, goal) matches it (proved by the plant arm's control).
  */
 const SUBORDINATE = new RegExp([
-  'Heads an old family(?:, whose old duties|\\. Its name counts)', 'Serves the faith under its leaders', 'Belongs to a lesser', 'Runs a smaller house',
+  'Heads an old family while the seat', 'Serves the faith under its leaders', 'Belongs to a lesser', 'Runs a smaller house',
   'Leads a squad', 'Works spells under', 'Holds an office', 'Holds a place',
   'under (its|the|a) (leaders|senior casters|seat|crew)', 'behind the leading', 'a lesser (old )?family', 'smaller house',
-  'takes orders from', 'counts for less now that fewer people obey the seat', 'without the seniors\'? leave', 'has little say',
-  'decides? what it (may|can) do', 'fewer people wait for', 'passing to the seat\'s offices', 'truly runs? the seat', 'say (slowly )?shrinks',
+  'takes orders from', 'only as strong as the seat', 'without the seniors\'? leave', 'has little say',
+  'decides? what it (may|can) do', 'offices that run things', 'truly runs? the seat', 'say (slowly )?shrinks',
 ].join('|'));
 
 /**
@@ -145,7 +145,7 @@ describe('COHERENCE-POWERS-5 — the seat-holder on the rendered page (the guard
   // widened guard (holderStructuralLines + the subordinating markers) catches each. The control (no plant) stays green.
   const PLANTS = Object.freeze([
     { field: 'structuralPosition', line: 'Holds the seat, though the guild masters decide what it may do.' },
-    { field: 'activeConstraint', line: 'Each year fewer people wait for the family\'s word.' },
+    { field: 'activeConstraint', line: 'The family\'s say slowly shrinks beside the offices that run things.' },
     { field: 'goal', line: 'Keep their place in the good graces of the guild masters who truly run the seat.' },
   ]);
   /** The holder card's subordinate misses on the rendered page, with the holder's structural field overwritten. @param {any} s @param {string} key @param {{field: string, line: string} | null} plant */

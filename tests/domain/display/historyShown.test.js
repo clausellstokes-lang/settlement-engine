@@ -4,15 +4,14 @@
  * tension of today as of today, and spells as the site spells.
  */
 import { describe, it, expect } from 'vitest';
-import { withHistoryShown, FRICTION_TODAY, EVENT_SAID_BEFORE, EVENT_TOLD_AS_PAST } from '../../../src/domain/display/historyShown.js';
+import { withHistoryShown, FRICTION_TODAY, EVENT_TOLD_AS_PAST } from '../../../src/domain/display/historyShown.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { eventIdFor } from '../../../src/domain/dossier/entityLinks.js';
 import { HISTORICAL_EVENTS_DATA } from '../../../src/data/historyData.js';
-import { historyDescsBefore } from '../../../src/data/historyDescBefore.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
 
 const event = (over) => ({ name: 'The Migration', type: 'demographic', templateType: 'population_friction', yearsAgo: 92, severity: 'major',
-  description: 'Newcomers and long-settled residents disliked each other for years without coming to blows', lastingEffects: [], plotHooks: [], ...over });
+  description: 'Newcomers and long-settled residents settled into a slow, grinding antagonism that never quite boiled over', lastingEffects: [], plotHooks: [], ...over });
 const town = (history) => ({ id: 's1', name: 'Ford', tier: 'town', history: { age: 200, founding: null, historicalEvents: [], currentTensions: [], eventsTimeline: [], legacyAnnotations: [], ...history } });
 
 describe('an old record, its names and sentences put right where they are printed', () => {
@@ -21,15 +20,15 @@ describe('an old record, its names and sentences put right where they are printe
     historicalCharacter: "Older residents still distinguish. The Plague Years is where that line falls",
     historicalEvents: [
       event({ name: 'The Plague Years', templateType: 'plague_years', type: 'disaster', description: 'The pestilence lingered 2 seasons, thinning the families it reached' }),
-      event({ name: 'The Heresy Trials', templateType: 'heresy_trial', type: 'religious', description: 'First the faithful and then the secular powers took sides when a well-known figure was charged with heresy' }),
-      event({ name: 'The Economic Divide', templateType: 'economic_disparity', type: 'economic', description: 'Common labourers are bitter that the merchants prosper while they fall behind' }),
+      event({ name: 'The Heresy Trials', templateType: 'heresy_trial', type: 'religious', description: 'A charge of heresy' }),
+      event({ name: 'The Economic Divide', templateType: 'economic_disparity', type: 'economic', description: 'The merchant class prospers while common laborers fall behind, and the bitterness spreads' }),
       event({}),
     ],
     eventsTimeline: [{ name: 'The Plague Years', type: 'disaster', yearsAgo: 92 }],
     legacyAnnotations: [{ eventName: 'The Heresy Trials', yearsAgo: 92, annotation: 'the Heresy Trials (92 years ago) set up ways of doing things' }],
     currentTensions: [
-      { type: 'population_friction', description: 'Newcomers and long-settled residents disliked each other for years without coming to blows', factions: ['a'], plotHooks: [] },
-      { type: 'economic_disparity', description: 'Common labourers are bitter that the merchants prosper while they fall behind', factions: ['a'], plotHooks: [] },
+      { type: 'population_friction', description: 'Newcomers and long-settled residents settled into a slow, grinding antagonism that never quite boiled over', factions: ['a'], plotHooks: [] },
+      { type: 'economic_disparity', description: 'The merchant class prospers while common laborers fall behind, and the bitterness spreads', factions: ['a'], plotHooks: [] },
     ],
   });
   const before = JSON.stringify(old);
@@ -46,9 +45,9 @@ describe('an old record, its names and sentences put right where they are printe
     expect(eventIdFor(h.eventsTimeline[0])).toBe(eventIdFor(old.history.eventsTimeline[0]));
   });
   it('a past event is told as past; a tension of today keeps, or takes, the present', () => {
-    expect(h.historicalEvents[2].description).toBe('Common labourers were bitter that the merchants prospered while they fell behind');
-    expect(h.currentTensions[1].description).toBe('Common labourers are bitter that the merchants prosper while they fall behind');
-    expect(h.currentTensions[0].description).toBe('Newcomers and long-settled residents dislike each other, though it has not come to blows');
+    expect(h.historicalEvents[2].description).toBe('The merchant class prospered while common labourers fell behind, and the bitterness spread');
+    expect(h.currentTensions[1].description).toBe('The merchant class prospers while common labourers fall behind, and the bitterness spreads');
+    expect(h.currentTensions[0].description).toBe('Newcomers and long-settled residents have settled into a slow, grinding antagonism that has never quite boiled over');
     expect(h.historicalEvents[3].description).toBe(old.history.historicalEvents[3].description);
   });
   it('the spelling, and a small number in words', () => {
@@ -67,28 +66,6 @@ describe('an old record, its names and sentences put right where they are printe
     const mine = 'The merchant class prospers while common laborers fall behind, and the bitterness spreads';
     const edited = town({ historicalEvents: [event({ description: mine, _userEdits: { description: { original: 'x', value: mine } } })] });
     expect(withHistoryShown(edited)).toBe(edited);
-  });
-});
-
-describe('a settlement saved before the wording pass of 2026-12-25', () => {
-  const OLD = 'The merchant class prospers while common labourers fall behind, and the bitterness spreads';
-  const NOW = 'Common labourers are bitter that the merchants prosper while they fall behind';
-  const pastOf = (description) => withHistoryShown(town({ historicalEvents: [event({ description })] })).history.historicalEvents[0].description;
-  const todayOf = (type, description) => withHistoryShown(town({ currentTensions: [{ type, description, factions: [], plotHooks: [] }] })).history.currentTensions[0].description;
-  it('its past event is told as past, in the words of today', () => { expect(pastOf(OLD)).toBe(EVENT_TOLD_AS_PAST[NOW]); });
-  it('one that holds the new sentence is told the same', () => { expect(pastOf(NOW)).toBe(EVENT_TOLD_AS_PAST[NOW]); });
-  it('every old sentence leads to a key of the table, and is itself no key', () => {
-    expect(Object.keys(EVENT_SAID_BEFORE).length).toBeGreaterThan(5);
-    for (const [was, now] of Object.entries(EVENT_SAID_BEFORE)) { expect(EVENT_TOLD_AS_PAST[now], was).toBeTypeOf('string'); expect(EVENT_TOLD_AS_PAST[was], was).toBeUndefined(); }
-  });
-  it('a tension of today that holds an old past sentence takes the present, for every old sentence of every kind that has one', () => {
-    let seen = 0;
-    for (const e of HISTORICAL_EVENTS_DATA) {
-      const live = e.type === 'population_friction' ? FRICTION_TODAY : e.byMemory?.unanchored?.description;
-      if (!live) continue;
-      for (const line of historyDescsBefore(e.type)) { seen += 1; expect(todayOf(e.type, line.replace(/\{\w+\}/g, 'grain')), `${e.type}: ${line}`).toBe(live.replace(/\{\w+\}/g, 'grain')); }
-    }
-    expect(seen).toBeGreaterThan(40);
   });
 });
 

@@ -64,7 +64,6 @@ import {
 import { DESK_CHROME_FLOOR, PHONE_PROSE_FLOOR, chromeFontSize, proseFontSize } from '../../src/design/proseScale.js';
 import { legacy } from '../../src/design/tokens.js';
 import { layoutArrow, padTarget, slipFont } from '../../src/components/nav/arrowGeometry.js';
-import { customPropertiesOf, everySheetUnderSrc, resolveLength } from '../helpers/sheetReader.js';
 
 const ROOT = process.cwd();
 
@@ -93,8 +92,7 @@ const ROSTER = Object.freeze({
     surface: "the /create pricing cards shown once an anonymous visitor is capped — the Founder card's own defect line",
     // chrome 2 → 1, prose 2 → 0 (FIXES 1, rows i-23, i-16 and i-37; the chair's ruling of 12:59 UTC on 2026-12-19): the
     // unit beside a price, the tagline and the list now draw at 14 px at every width, above the floor.
-    // chrome 1 → 0 (2026-12-25): so does the strip's label.
-    chrome: 0, prose: 0, ruled: 0,
+    chrome: 1, prose: 0, ruled: 0,
   },
   'src/components/generate/WizardEmptyState.jsx': {
     surface: 'the /create landing frame that mounts the hero and the mode picker',
@@ -106,8 +104,7 @@ const ROSTER = Object.freeze({
   },
   'src/components/generate/ClerkNote.jsx': {
     surface: 'the rubric-headed notice every Create surface raises for a failure or a refusal',
-    // 1 -> 0 (ONE LOOK, 2026-12-25): its label is 14 px at a desk and 12 px on a phone, still through the helper.
-    chrome: 0, prose: 0, ruled: 0,
+    chrome: 1, prose: 0, ruled: 0,
   },
   'src/components/generate/FoundingWorlds.jsx': {
     surface: 'the /create sample strip: each card name, its size·terrain meta, its teaser and its tags',
@@ -219,13 +216,11 @@ const PROSE_FLOOR_STYLESHEETS = Object.freeze({
 });
 
 /** Every `font-size` a stylesheet declares (comments stripped): its figure in px, or null if not px. */
-const PROPERTIES = customPropertiesOf(everySheetUnderSrc());
 function sizesOfStylesheet(css) {
   const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
   return [...body.matchAll(/font-size\s*:\s*([^;}]+)/g)].map((m) => {
     const px = /^\s*(\d+(?:\.\d+)?)px\s*(?:!important)?\s*$/.exec(m[1]);
-    // a size that grows with the paper (THE LAW OF SPACE, the owner, 2026-12-25) is read at this census's phone
-    return { decl: m[1].trim(), px: px ? Number(px[1]) : resolveLength(m[1], 375, PROPERTIES) };
+    return { decl: m[1].trim(), px: px ? Number(px[1]) : null };
   });
 }
 
@@ -318,8 +313,7 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
     // 9 → 8 (STRICT C, row M8): the one site that went with WelcomeBackCard's small head (above). No other.
     // 8 → 5 (FIXES 1, rows i-16, i-23 and i-37; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
     // three sites of AnonTierTeaser.jsx that now draw at 14 px at every width, above the floor (below). No other.
-    // 5 → 3 on the joined copy (2026-12-25): its label too, and ClerkNote.jsx's label, 14 px at a desk (above).
-    ).toBeGreaterThanOrEqual(3);
+    ).toBeGreaterThanOrEqual(5);
   });
 
   test('every sub-floor size on these surfaces passes through a helper or carries a ruling', () => {

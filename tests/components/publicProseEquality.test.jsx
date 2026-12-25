@@ -174,26 +174,13 @@ function proseLines(element) {
   return lines;
 }
 
-/**
- * THE MAGIC PAGE'S OWN WORDS JOIN ITS PROSE (RE-AIMED 2026-12-25, the owner's order that a settlement's page say nothing of the wider world's
- * magic): seven of the twelve have none, and their one sentence, "There is no magic here.", is five words, under the six a line of prose
- * is counted from; it was seven. So that sentence is read there by its place, and the facets and the uses of magic with it.
- */
-const magicWords = (element) => {
-  const { container, unmount } = render(element);
-  const words = [...container.querySelectorAll('.lk-magic-display, [data-facet], [data-role-line]')].map((r) => (r.textContent || '').replace(/\s+/g, ' ').trim());
-  unmount();
-  return words;
-};
-const linesFor = (tab, element) => [...proseLines(element), ...(tab === 'magic' ? magicWords(element) : [])];
-
 describe('the shared page prints the owner\'s player view, line for line', () => {
   for (const tab of COMPLETE) {
     it.each(TOWNS)(`${tab}, soak1k-%i: every owner player-view line is on the shared page`, (i) => {
       const { owner, shared } = towns[i];
       const veiled = VEILED[tab] ?? (() => false);
-      const a = linesFor(tab, TABS[tab](owner, { playerView: true })).filter((line) => !veiled(line, owner));
-      const b = new Set(linesFor(tab, TABS[tab](shared, { publicDossier: true, playerView: true })));
+      const a = proseLines(TABS[tab](owner, { playerView: true })).filter((line) => !veiled(line, owner));
+      const b = new Set(proseLines(TABS[tab](shared, { publicDossier: true, playerView: true })));
       expect(a.length).toBeGreaterThan(0);
       const counted = incomeMixCountedOnThePage(owner, shared); // D-13b: the line counted from the page's own rows
       expect(a.filter((line) => !b.has(line) && !(counted && line.includes(counted[0]) && b.has(line.replace(counted[0], counted[1]))))).toEqual([]);

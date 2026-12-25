@@ -137,6 +137,7 @@ const DEFERRED_DELEGATING_ACTIONS = Object.freeze([
   'previewCustomContentEnvironmentMigration',
   'migrateCustomContentEnvironment',
   'resetCustomContentEnvironmentToVanilla',
+  'exportCustomContentArchive',
 ]);
 
 export const createCustomContentSlice = (set, get) => {
@@ -197,6 +198,9 @@ export const createCustomContentSlice = (set, get) => {
     ),
     loadCustomContentEnvironments: (...args) => (
       invokeDeferredAction('loadCustomContentEnvironments', set, get, args)
+    ),
+    importCustomContentArchive: (...args) => (
+      invokeDeferredAction('importCustomContentArchive', set, get, args)
     ),
     migrateLocalCustomContentToCloud: (...args) => (
       invokeDeferredAction('migrateLocalCustomContentToCloud', set, get, args)

@@ -62,11 +62,11 @@ test.describe('at 390 by 844', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await context.close();
   });
-  test('the Forge page\'s Builder mode field (not drawn on a phone: at the desk, 1440 by 900) fits whole', async ({ browser }) => {
+  test('the Forge page\'s Designer field (not drawn on a phone: at the desk, 1440 by 900) fits whole', async ({ browser }) => {
     test.setTimeout(120_000);
     const { context, page } = await open(browser, '/create', 'body');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.getByRole('button', { name: 'Builder mode', exact: true }).click({ timeout: 15_000 });
+    await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15_000 });
     const field = page.getByRole('textbox', { name: 'Search this section' });
     await field.waitFor({ timeout: 20_000 });

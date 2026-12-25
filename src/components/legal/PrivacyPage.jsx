@@ -1,7 +1,7 @@
 /**
  * legal/PrivacyPage.jsx — /privacy. Describes the ACTUAL data model: usage events
- * without cookies, the two kinds of research (consent model v4, each on until it is
- * turned off, and neither without an account), what is never collected, and how to control or delete your data. Not
+ * without cookies, the two kinds of research (consent model v3, each off until it is
+ * turned on), what is never collected, and how to control or delete your data. Not
  * yet reviewed legal text (see the note under the head).
  */
 import '../../styles/siteGrammar.css';
@@ -12,9 +12,12 @@ import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPa
 import { supportMailto } from '../../copy/support.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../config/entitlementLadder.js';
+import { ANON_DRAFT_TTL_MS } from '../../store/persistMerge.js';
 import { humanCheckOn } from '../../lib/humanCheck.js';
 import { engineRemoteOpen } from '../../lib/engineRemote.js';
 
+/** The unsaved draft's life, printed in hours; the number is the store's own. */
+const ANON_DRAFT_HOURS = ANON_DRAFT_TTL_MS / (60 * 60 * 1000);
 /** The days before a deletion asked for is carried out: the default of the server's own setting of this name
  *  (supabase/functions/account-actions), held to it by tests/components/privacyPolicyParity.test.js. */
 const DELETION_GRACE_DAYS = 7;
@@ -26,9 +29,9 @@ export default function PrivacyPage() {
       title="Privacy policy"
       subtitle="What SettlementForge keeps about you and why, what it leaves out, and how you change or end it."
     >
-      <LegalSection heading="Your account and your work" short="Account and work" id="privacy-collect">
+      <LegalSection heading="Your account and your work" id="privacy-collect">
         <LegalP>
-          We deliberately collect little. If you create an account, we keep:
+          We collect little, on purpose, and we tell you what. If you create an account, we keep:
         </LegalP>
         <LegalList items={[
           'Your email address and your account settings.',
@@ -68,13 +71,9 @@ export default function PrivacyPage() {
           Chronicle lists every change you make, with what stood there before, for as long as the settlement does.
           So what you remove from a settlement stays in them. On the site, only you can open them.
         </LegalP>
-        <LegalP>
-          Pictures you send to Support are kept with your ticket until your account is deleted. Only you and Support
-          can open them. If a message fails to send, its pictures are deleted after about a day.
-        </LegalP>
       </LegalSection>
 
-      <LegalSection heading="How you use the site" short="Usage" id="privacy-usage">
+      <LegalSection heading="How you use the site" id="privacy-usage">
         <LegalP>
           We record which features are used and where people get stuck. That includes which pages you open and
           for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event;
@@ -124,20 +123,17 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="What you can turn on and off" short="Your choices" id="privacy-consent">
+      <LegalSection heading="What you can turn on and off" id="privacy-consent">
         <LegalP>
           Three switches on your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”,
           control these events and our research. You can change them whenever you like, once you are signed in.
-          Without an account, your browser’s Do Not Track signal turns the events off, and neither research runs.
+          Without an account, your browser’s Do Not Track signal turns the events off.
         </LegalP>
         <LegalList items={[
           '“Product analytics” is on until you turn it off. It records the usage events above.',
-          '“Forge research” is on until you turn it off. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.',
-          '“Market research” is on until you turn it off. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.',
+          '“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.',
+          '“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may then be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.',
         ]} />
-        <LegalP>
-          On an account older than version 3 of this policy, both kinds of research are off until you turn them on.
-        </LegalP>
         <LegalP>
           If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research,
           whatever the switches say.
@@ -168,14 +164,14 @@ export default function PrivacyPage() {
         )}
       </LegalSection>
 
-      <LegalSection heading="What usage and research leave out, and what we do not sell" short="What stays out" id="privacy-never">
+      <LegalSection heading="What usage and research leave out, and what we do not sell" id="privacy-never">
         <LegalP>
           Usage events and research never include your private campaign text, your NPCs’ secrets, your personal
           notes or your private messages. We do not sell your personal data.
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="What goes to an AI" short="AI" id="privacy-ai">
+      <LegalSection heading="What goes to an AI" id="privacy-ai">
         <LegalP>
           When you use an AI feature, such as narration, the content it works on goes to the AI provider that
           writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so
@@ -186,7 +182,7 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Who else handles your data" short="Other companies" id="privacy-services">
+      <LegalSection heading="Who else handles your data" id="privacy-services">
         <LegalP>
           Other companies do some of the work:
         </LegalP>
@@ -283,7 +279,7 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Cookies and your browser" short="Cookies" id="privacy-cookies">
+      <LegalSection heading="Cookies and your browser" id="privacy-cookies">
         <LegalP>
           Our analytics use no cookies. The site keeps these in your browser:
         </LegalP>
@@ -291,9 +287,8 @@ export default function PrivacyPage() {
           'Your sign-in, so that you stay signed in.',
           'Your settings, such as your choices on usage and research, and the notices you have already seen.',
           'The time of your last visit and, without an account, how often you forged that day.',
-          'Without an account, also a note that you have forged here before.',
-          'Without an account, a settlement you have not saved, until you leave its page or close the tab.',
-          'A settlement whose saving was interrupted, for up to 24 hours.',
+          'Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get.',
+          `Work you have not saved to an account, for up to ${ANON_DRAFT_HOURS} hours.`,
           'Changes to your saved work that have not reached our server yet, until they do, even after you sign out.',
           'Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.',
           'A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.',
@@ -302,11 +297,12 @@ export default function PrivacyPage() {
         ]} />
       </LegalSection>
 
-      <LegalSection heading="A copy of your data, and deleting it" short="Copying and deleting" id="privacy-export">
+      <LegalSection heading="Exporting and deleting your data" id="privacy-export">
         <LegalP>
-          If you want a copy of the data we keep about you,{' '}
-          <LegalLink href={supportMailto('Privacy question')}>email Support</LegalLink> from your account’s address. You
-          get it within a month, at no charge.
+          You can export your saved work on your <LegalLink href="/account">Account page</LegalLink>, under
+          “Data and privacy”. The export also holds the Chronicle of each settlement, our messages to you with
+          their receipts, your private messages, the people you have blocked and your consent history. It leaves
+          out versions.
         </LegalP>
         <LegalP>
           At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing”
@@ -335,8 +331,7 @@ export default function PrivacyPage() {
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are
           removed. The notices sent to you alone, your message receipts, your consent history, the versions and
-          Chronicles of your settlements, the pictures you sent to Support, and the usage events tied to your
-          account go too. The totals made from
+          Chronicles of your settlements, and the usage events tied to your account go too. The totals made from
           those events stay. The profile is locked, and can never be signed in to or changed again.
         </LegalP>
         <LegalP>
@@ -356,11 +351,11 @@ export default function PrivacyPage() {
         ]} />
       </LegalSection>
 
-      <LegalSection heading="If a paid plan ends" short="When plans end" id="privacy-lapse">
+      <LegalSection heading="If a paid plan ends" id="privacy-lapse">
         <LegalP>
           Every settlement you have saved is then frozen, and you can reactivate up to {FREE_SAVE_LIMIT} of
-          them. The rest are kept for {RETENTION_MONTHS} months: export each as a PDF in that time, or subscribe
-          again to keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is
+          them. The rest are kept for {RETENTION_MONTHS} months: export them in that time, or subscribe again to
+          keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is
           kept. Your campaigns are frozen as well, and are deleted after the same {RETENTION_MONTHS} months
           unless you subscribe again.
         </LegalP>

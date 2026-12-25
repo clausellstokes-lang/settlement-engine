@@ -362,60 +362,6 @@ describe('the question\'s title and type (cures 6 and 15)', () => {
 
 /** THE CHAIR'S CURES 9 AND 10 (money): "Regenerate the narrative?" does not come back unasked when a page that handed its own
  *  actions closes, and is put away when the narration turns busy (its progress words show; no press into a no-op). */
-describe('the question with one answer (the owner\'s order of 2026-12-25, a town left without saving)', () => {
-  const open = async (over = {}) => {
-    const { default: InPlaceQuestion } = await import('../../src/components/primitives/InPlaceQuestion.jsx');
-    const Host = ({ asks }) => (<>
-      <button type="button" id="before">before</button><button type="button" id="other">other</button>
-      {asks && <InPlaceQuestion title="Leave without saving?" body="Ashford is lost if you leave now." cancelLabel={null} confirmLabel="Discard" {...over} />}
-    </>);
-    const view = render(<Host asks={false} />);
-    document.getElementById('before').focus();
-    view.rerender(<Host asks />);
-    return { ...view, away: () => { view.rerender(<Host asks={false} />); } };
-  };
-  const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 10)); });
-
-  test('draws the one answer, in red, and the mark goes to it; it answers, Escape does not', async () => {
-    const onConfirm = vi.fn(); const onCancel = vi.fn();
-    await open({ onConfirm, onCancel });
-    const group = screen.getByRole('group', { name: 'Leave without saving?' });
-    const only = within(group).getAllByRole('button');
-    expect(only.map((b) => b.textContent)).toEqual(['Discard']);
-    expect(document.activeElement).toBe(only[0]);
-    fireEvent.keyDown(only[0], { key: 'Escape' });
-    expect(onCancel).toHaveBeenCalledTimes(1);
-    expect(onConfirm).not.toHaveBeenCalled();
-    fireEvent.click(only[0]);
-    expect(onConfirm).toHaveBeenCalledTimes(1);
-  });
-
-  test('its sentence is told with the group and with the answer; a key held from the press before does nothing until it is let go', async () => {
-    const onConfirm = vi.fn();
-    await open({ onConfirm });
-    const only = screen.getByRole('button', { name: 'Discard' });
-    for (const el of [only, screen.getByRole('group')]) expect(document.getElementById(el.getAttribute('aria-describedby') ?? '')?.textContent).toBe('Ashford is lost if you leave now.');
-    // false: the browser is kept from pressing the button
-    expect(fireEvent.keyDown(only, { key: 'Enter', repeat: true })).toBe(false);
-    expect(fireEvent.keyDown(only, { key: ' ', repeat: true })).toBe(false);
-    expect(fireEvent.keyDown(only, { key: 'Enter' })).toBe(true);
-    expect(onConfirm).not.toHaveBeenCalled();
-  });
-
-  test('going, it hands the mark back to what held it, and leaves it alone where the person has set it elsewhere', async () => {
-    const first = await open();
-    first.away();
-    await settle();
-    expect(document.activeElement?.id).toBe('before');
-    cleanup();
-    const second = await open();
-    document.getElementById('other').focus();
-    second.away();
-    await settle();
-    expect(document.activeElement?.id).toBe('other');
-  });
-});
-
 describe('the regenerate question is put away (cures 9 and 10)', () => {
   const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
   const SAVE = { id: 'q-save', name: 'Dunham', aiData: {} };

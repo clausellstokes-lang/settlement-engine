@@ -95,7 +95,7 @@ export function law3(T, town) {
     const f = res[failedIdx].replace(/^Failed this year · /, '').trim().toLowerCase();
     const re = FAILED_FOOD[f] || new RegExp(`\\b${f}\\b`, 'i');
     const ag = { tab: 'Systems/Resources', i: failedIdx, line: res[failedIdx] };
-    const ca = res.findIndex((l) => l === 'Raw commodities:');
+    const ca = res.findIndex((l) => l === 'Raw commodities');
     if (ca >= 0) for (let i = ca + 1; i < res.length && !/[▲▾]$/.test(res[i]); i++) {
       // BAR5-FOOD (tightened): read item by item (a row's cells are joined by ` · `): one marked chip does not mark the
       // row's others; a chip's `(failed)` is the failed food's own mark (`display/commoditiesShown.js`).
@@ -110,7 +110,7 @@ export function law3(T, town) {
   const fishStopped = T.all.find((x) => /^Fish & maritime produce Stopped by|Fresh fish \(stopped/.test(x.text) || (/Fresh fish \(stopped/.test(x.text)));
   const huntStopped = T.all.find((x) => /^Hunting[^·]* Stopped by|Game meat \(stopped|Fresh game \(stopped/.test(x.text));
   for (const x of T.all) {
-    if (!/puts on the table itself is|^It puts .+ on its own table/.test(x.text) || MARK_LEAD.test(x.text)) continue;
+    if (!/puts on the table itself is/.test(x.text) || MARK_LEAD.test(x.text)) continue;
     if (fishStopped && /day's catch|fish from the local waters|salted fish|fresh fish/.test(x.text)) push('L3.foodLineStopped', x.tab, x.i, x.text, { tab: fishStopped.tab, i: fishStopped.i, line: fishStopped.text }, 'the food line puts the catch on the table; the page marks the fishing stopped');
     if (huntStopped && /hunters' game/.test(x.text)) push('L3.foodLineStopped', x.tab, x.i, x.text, { tab: huntStopped.tab, i: huntStopped.i, line: huntStopped.text }, "the food line puts the hunters' game on the table; the page marks the hunting stopped");
   }
@@ -122,7 +122,7 @@ export function law3(T, town) {
   // source but grain; a line that names grain, the fields' grain (`foodways.js :: FRAMES.oneFarmed`, its clause) or the
   // holdings' own table (`FRAMES.oneTilled`) does not.
   if (farm) for (const x of T.all) {
-    if (/^(Its own food is|What it puts on the table itself is|It puts .+ on its own table|.* anchor the table|People here live on |The table is )/.test(x.text) && !/\b(grain|grains|breads?|barley|rye|wheat|millet|rice|porridge|pottage|flour|mill)\b|What each holding grows|Each holding (?:grows|eats what it grows)|Its own fields give it grain/i.test(x.text))
+    if (/^(Its own food is|What it puts on the table itself is|.* anchor the table|The table is )/.test(x.text) && !/\b(grain|grains|breads?|barley|rye|wheat|millet|rice|porridge|pottage|flour|mill)\b|What each holding grows|Each holding grows|Its own fields give it grain/i.test(x.text))
       push('L3.foodModel', x.tab, x.i, x.text, { tab: 'Systems/Institutions', i: farm.chipIdx, line: `${farm.head} / ${farm.chipLine}` }, 'the food line names another food as the table\'s own, beside a farmland house that sells its own grain');
   }
 

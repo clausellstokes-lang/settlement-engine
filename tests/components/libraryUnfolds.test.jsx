@@ -32,7 +32,7 @@ beforeAll(async () => { await preloadCampaignRuntimeForStore(useStore); });
 afterEach(() => { cleanup(); M.narrow = false; vi.clearAllMocks(); });
 
 const REALMS = [{ id: 'c1', name: 'Zq Reach' }, { id: 'c2', name: 'Zq Marches' }];
-const bulk = () => ({ selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(),
+const bulk = () => ({ selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), exportBulk: vi.fn(),
   setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null });
 const town = (id, name) => ({ id, name, tier: 'town', settlement: { id, name, tier: 'town', npcs: [], factions: [], neighbourNetwork: [] } });
 const folder = (settlements) => render(<CampaignFolder campaign={{ id: 'c1', name: 'Zq Realm', accessState: 'active', collapsed: true, settlementIds: [] }} settlements={settlements}

@@ -50,7 +50,7 @@ export default function DossierHeaderRow({
     }
   };
   return (
-          <div style={{ padding: '14px 20px', background: 'linear-gradient(135deg, #1b1408 0%, #2d1f0e 60%, #1b1408 100%)', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', borderBottom: '1px solid rgba(196,154,60,0.2)' }}>
+          <div style={{ padding: '14px 20px', background: 'linear-gradient(135deg, #1c1409 0%, #2d1f0e 60%, #1c1409 100%)', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', borderBottom: '1px solid rgba(196,154,60,0.2)' }}>
             {/* The settlement's seeded medallion — its own mark on its own dossier
                 (same seed slot as the foot colophon's counterseal, so header and
                 foot carry ONE mark). Decorative; dim-palette for the ink band. */}

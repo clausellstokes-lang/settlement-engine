@@ -18,7 +18,7 @@
 
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RollRow, classAnchor, countLeft, searchHolder } from './CompendiumRoll.jsx';
+import { SectionIndex, RollRow, classAnchor, searchHolder } from './CompendiumRoll.jsx';
 import { orderByName } from '../../design/organic/lookOrder.js'; import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx'; import { DOOR } from '../../lib/underDevelopment.js';
 import { CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, cap } from '../../domain/compendium/sectionLists.js';
 
@@ -43,12 +43,12 @@ export function CalamityHub({ search = '' }) {
       <div className="sg-prose cx-note">
         <p>
           A calamity is a rare disaster. It ruins a few of a settlement’s lesser institutions, kills some of its people, and
-          drives others away. The land decides its kind, but a flood and a fire do the same harm.
+          drives others away. The land decides its kind, which changes only the telling: a flood and a fire do the same harm.
         </p>
         {/* only the Realm brings one */}
         <UnderDevelopmentMark doors={DOOR.REALM} block />
       </div>
-      <SectionIndex items={classes.map((k) => ({ id: k.id, word: k.head, count: k.note ? countLeft(k.rows) : k.rows.length }))} />
+      <SectionIndex items={classes.map((k) => ({ id: k.id, word: k.head, count: k.rows.length }))} />
       {classes.map((k) => (
         <section key={k.id}>
           <h2 id={k.id}>{k.head}</h2>

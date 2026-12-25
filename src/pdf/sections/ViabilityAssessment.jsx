@@ -74,7 +74,7 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
             Reliance on magic
           </Text>
           {magicChains ? (
-            <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{`Supply chains that run on magic: ${magicChains}.`}</Text>
+            <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{`These supply chains run on magic: ${magicChains}.`}</Text>
           ) : null}
           {magicProse ? (
             <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{proseToPlainText(magicProse)}</Text>

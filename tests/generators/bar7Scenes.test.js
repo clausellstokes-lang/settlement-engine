@@ -70,7 +70,7 @@ describe('BAR7-SCENES item 1 (8k.trade): the generic kilns key is answered by a 
     expect(short.has('Glassmakers')).toBe(false);
     expect(tradeAtWorkOf(s, 'kilns')).toBe(false);
     const pool = sense('kilns').dominant;
-    const lit = rowOf(pool, /^The kilns are lit all day/);
+    const lit = rowOf(pool, /^The kilns are lit all through the day/);
     const cold = rowOf(pool, /are lit only now and then, and most days the lanes are cold/);
     expect(admits(lit, s)).toBe(false);
     expect(admits(cold, s)).toBe(true); // its twin keeps the slot
@@ -98,7 +98,7 @@ describe('BAR7-SCENES item 2 (8k.market): no busy market under the crises that s
     // the slot prints the stable pool's admitted argmax
     // BAR8-SCENES (2026-11-17, K's 12c; re-keyed by identity): the anchor was the stable pool's "… travellers remember the place kindly"
     // row, which the famine now refuses ("long and steady" under a live hard crisis); the slot prints the pool's next admitted argmax
-    expectAbsentWithAnchor(String(s.history?.historicalCharacter || ''), 'busy market', 'Nothing big has ever happened here', 'the history character slot');
+    expectAbsentWithAnchor(String(s.history?.historicalCharacter || ''), 'busy market', 'No great event marks this place', 'the history character slot');
     expect(admits(row(), s)).toBe(false);
   });
   test('planted: refused under a famine, a siege and an outbreak; admitted in a calm town with a market', () => {
@@ -157,7 +157,7 @@ describe('BAR7-SCENES item 5: the arrival pools the seam left', () => {
     expect(admits(twin, weavers)).toBe(true);
   });
   test('(b) the tanners\' dominant twin says no tier noun (a hamlet\'s tanner reaches the pool)', () => {
-    const twin = rowOf(sense('tanners').dominant, /^The drying frames along the lanes are nearly all bare/);
+    const twin = rowOf(sense('tanners').dominant, /^Hardly a hide hangs drying/);
     expect(textOfLine(twin)).not.toMatch(/\b(thorp|hamlet|village|town|city|metropolis)\b/); // anchored: the row was found by its own words through rowOf, which asserts it, so the text is live
     const hamlet = { tier: 'hamlet', institutions: [{ name: 'Tanner' }], economicState: { primaryExports: [] } };
     expect(tradeAtWorkOf({ ...hamlet, institutions: [{ name: 'Saddler' }] }, 'leather')).toBe(false);

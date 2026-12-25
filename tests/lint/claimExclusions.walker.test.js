@@ -41,13 +41,13 @@ const ALLOWED = Object.freeze({
   'DS-DEF-8::override: UNDER TRIBUTE#3 place debt a': 'keyed on the indebted crisis (defenseStateProse.js: `indebted: \'override: UNDER TRIBUTE\'`): the pool key is the debt in force',
   'DS-DEF-8::override: UNDER TRIBUTE#4 place debt a': 'keyed on the indebted crisis (defenseStateProse.js: `indebted: \'override: UNDER TRIBUTE\'`): the pool key is the debt in force',
   'DS-STR-1::INDEBTED TO AN OUTSIDE POWER#2 place debt a': 'keyed on the indebted stress itself (the stressors desk\'s pool for that stress): the pool key is the debt in force',
-  // #1 of this pool left on 2026-12-25: its new words name the creditors and what they are owed, and no longer say that the place is in debt
+  'DS-STR-2::SYNERGY: market_shock × indebtedness#1 place debt a': 'keyed on the market shock beside the indebted stress (the synergy pool): the pool key holds the debt in force',
   'DS-STR-2::SYNERGY: market_shock × indebtedness#2 place debt a': 'keyed on the market shock beside the indebted stress (the synergy pool): the pool key holds the debt in force',
   'DS-GEN-1::outside_debt#1 place debt a': 'keyed on the outside_debt tension, one of `place debt`\'s two legs (`solvencyShown.js :: owesDebtShown`): the pool key is the debt',
   // ── SURVEY S-B-4: words of debt that are not the PLACE owing now (a person's, a faction's, two places', a heading, a "would") ──
   'DS-GEN-3::prosperity: Struggling / Poor#2 place debt a': '"…one bad month would put it in debt": it says the place is NOT in debt (a would, its claim side b, S-D\'s; prints on no page, S-D-MONEY §5)',
-  'DS-GEN-10::PRINT-NATIVE CHAPTER OPENERS: economics#1 place debt a': '"What {settlement} earns, eats and owes.": a chapter\'s heading naming the topics, no debt asserted',
-  'DS-GEN-9::event type: exile_return#1 place debt a': '"…what it owes them and what they owe it": a grievance between the town and its returned exiles, no money owed to a creditor',
+  'DS-GEN-10::PRINT-NATIVE CHAPTER OPENERS: economics#1 place debt a': '"What {settlement} earns, what it eats, and what it owes, in that order.": a chapter\'s heading naming the topics, no debt asserted',
+  'DS-GEN-9::event type: exile_return#1 place debt a': '"…what it owes them or what they owe it": a grievance between the town and its returned exiles, no money owed to a creditor',
   'DS-POW-2::recentConflict present#2 place debt a': '"The side that lost … still owes the {seat} its…": a faction\'s obligation to the seat, not the place\'s debt',
   'DS-POW-6::GM ADVISORY: officials with criminal arrangements#1 place debt a': '"each owes it something different": officials\' obligations to a faction (persons), not the place\'s debt',
   'DS-WAR-2::economic · honored#2 place debt a': 'keyed on a STATE IN FORCE: an economic treaty term on the record, honored (`warFaithStateProse.js :: treatyTermPoolKey`, `economic · honored`), which makes the debt true; it does not join `place debt` (RULING of 16:35 UTC: the atom stays the stress or the tension)',

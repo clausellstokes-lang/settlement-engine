@@ -31,7 +31,7 @@ import { pickKeyOf } from '../../src/domain/display/pickKey.js'; // point 124: t
 
 const WAR_LINE = 'With men called away to the war, {name} has fewer hands than before to see to its own safety.';
 const OCCUPIERS_LINE = 'Everything sold in {name} pays the occupiers their due first, and those who sell keep their prices and their opinions to themselves.';
-const DEFENDERS_LINE = 'Embattled region. The settlement will not hold: its defences are barely maintained and the defenders are few, because so little is spent on them.';
+const DEFENDERS_LINE = 'Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained and the defenders are few. This settlement will fall.';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const SURFACES = /** @type {const} */ (['cover', 'overview', 'defence', 'tonight']);
@@ -75,7 +75,7 @@ describe('the re-keyed vantage lines print only under their own crisis', () => {
     }
     expect(seen.length).toBeGreaterThan(0);
     // anchored: the famine column draws the very vantage the war line would sit in, so a war line planted there reds above
-    const FAMINE_OFFICIAL = "{name}'s leaders spend their days settling quarrels over food";
+    const FAMINE_OFFICIAL = 'Those who answer for {name} spend their days settling quarrels over food';
     expect(towns.filter((s) => vantagePrints(s).some((p) => p.kind === 'famine' && p.surface === 'defence'
       && String(p.text).startsWith(FAMINE_OFFICIAL.replace('{name}', s.name)))).length).toBeGreaterThan(0);
   });

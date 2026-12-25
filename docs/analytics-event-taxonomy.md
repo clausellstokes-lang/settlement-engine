@@ -210,12 +210,8 @@ statuses: `queued | applied | ignored | expired | resolved`.
 > Consent changes are deliberately absent from the analytics registry. Signed-in
 > changes write a durable SERVICE-class compliance record containing the changed
 > purpose, prior/new booleans, source, and timestamp. That record persists
-> independently of telemetry choices; a person gets a copy of it from Support.
+> independently of telemetry choices and is available through the account export.
 
-> **Consent model v4 (2026-12-25)** stands in `src/lib/consent.js` and migration 267: all three
-> switches are on with an account until turned off, research and market are off without one, and an
-> account opened before 267 keeps them off. What follows is the record of v2.
->
 > **Consent model v2 (research opt-out).** `research` flipped from opt-IN (default
 > false) to opt-OUT (default `!dntEnabled()`). CONSENT_KEY is preserved: prior
 > explicit choices are honored via `updatedAt` provenance (updatedAt>0 ⇒ user

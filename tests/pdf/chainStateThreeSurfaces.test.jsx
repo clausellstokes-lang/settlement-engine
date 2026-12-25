@@ -35,7 +35,6 @@ import { printedName } from '../../src/domain/display/printedNames.js';
 /** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
 const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
-import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -78,7 +77,7 @@ const tabCard = (c, town) => chainCardUnderCrisis(town, c, chainAsShown(c, town)
  * the claim and its form are kept. @param {any} town */
 const disagreements = (town) => {
   const vm = buildViewModel({ settlement: town });
-  const chains = chainsOnPage(town); // the economics-true order, E5: the tab, the PDF and the journal print the chains that stand on something
+  const chains = town.economicState.activeChains;
   const tab = chains.map((/** @type {any} */ c) => ({ label: chainPrintName(c, town).label, key: String(tabCard(c, town).status ?? ''), need: c.needKey || 'other', raw: c.status, word: chainLineShown(town, c).word }));
   const byLabel = new Map(tab.map((/** @type {any} */ t) => [t.label, t]));
   /** @type {string[]} */ const out = [];
@@ -113,7 +112,7 @@ const outputDisagreements = (town) => {
   const f = (/** @type {unknown} */ x) => String(x).toLowerCase().trim();
   // RE-KEYED BY IDENTITY (PDF-2 item 5, BRIEF-BAR8, 2026-11-17; rule R8): the tab's card hands `chainOutputsOnCard` the chain it
   // renders (`tabCard`), not the stored chain; the claim and its form are kept.
-  const tab = new Map(chainsOnPage(town).map((/** @type {any} */ c) => [chainPrintName(c, town).label, chainOutputsOnCard(tabCard(c, town), town, { audience: 'owner' }).slice(0, 3).map((/** @type {any} */ o) => f(printedName(goodNamePrinted(o))))])); // the tab's own last reader (row 618) // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
+  const tab = new Map(town.economicState.activeChains.map((/** @type {any} */ c) => [chainPrintName(c, town).label, chainOutputsOnCard(tabCard(c, town), town).slice(0, 3).map((/** @type {any} */ o) => f(printedName(goodNamePrinted(o))))])); // the tab's own last reader (row 618) // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
   /** @type {string[]} */ const out = [];
   for (const row of find(EconomicsTrade({ settlement: town, narrativeMode: false, vm, stateProse: null }), (n) => typeof n.type === 'function' && n.type.name === 'ChainRow')) {
     const label = chainPrintName(row.props.chain, town).label; const want = tab.get(label) || [];

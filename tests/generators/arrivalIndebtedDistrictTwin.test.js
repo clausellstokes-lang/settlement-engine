@@ -61,21 +61,21 @@ const born = (seed) => {
 };
 const DISTRICT = 'The merchant district of';
 /** The twin's own sentence, under the town's whole name (2026-12-22: a town's name may be two words). @param {string} name */
-const twinOf = (name) => new RegExp(`^The best-kept street of ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} looks prosperous\\. The rest of the settlement, further in, has been waiting some years for its share\\. `);
+const twinOf = (name) => new RegExp(`^The best-kept street of ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} looks prosperous\\. The rest of the settlement, visible further in, looks like it has been waiting for that street's prosperity to reach it for some years\\. `);
 /** The base's scenes after the hook (560d1687c → 21032205a: the lane before this cure), beat for beat. */
 const REST = {
   // BAR2-PLACES (PL1, 2026-11-15; re-keyed by identity): the slavic oven line's reword, same slot
   // RE-KEYED BY ITS TEXT 2026-11-20 (L2, the chair's word of 15:35): the arrival pools APPENDED moved the later beats' draws (the
   // sense and the people line); the claim (the twin keeps the slot and spends no redraw) is unchanged, its beats read at the cure
   // RE-KEYED BY IDENTITY (PORTS 1, 2026-12-22): port-0 now holds fishing grounds and a fish market, so its district stands; port-41 has no market
-  'rr3-village-indebted-port-41': 'Barrels of salt fish are stacked by the water, with gulls sitting on them. A household is feeding passing travellers at its door, where everyone can see.',
+  'rr3-village-indebted-port-41': 'Barrels of salt fish stand stacked by the water, and the gulls have opinions about every one. A household feeds passing travellers at its door, and makes sure everyone sees it doing so.',
   // re-keyed by its text (BAR3-PLACES, 2026-11-15: the cloth line claims the yards, not every yard)
   // RE-KEYED BY ITS TEXT 2026-11-20 (L2): the people line's draw moved to an appended line; the cloth line stands
   'rr3x-village-indebted-mountain_pass-2': 'Bolts of cloth hang drying in long bright strips across the yards. The scrape of a grinding stone comes from a doorway, where someone is making the day\'s maize dough.',
   // TAIL-HISTORY-3 (the chair's Y14; re-keyed by identity): r2r-village-47 is isolated, so its herb sacks no longer fill carts (the line's reword, same slot)
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): BAR6-SCENES (LAW 6 rule 6b) made the herb sacks declare `trade at work: spice`;
   // r2r-village-47 holds none (no spice made, sold or brought in), so the same slot takes the line's declared twin (its Apothecary)
-  'r2r-village-47': 'Here and there a doorway sells remedies, bitter ones by the smell. People are drawing water in turn, in an order they all know.',
+  'r2r-village-47': 'A doorway here and there sells remedies, and the bitter smell of them reaches the lane. People draw water in an order nobody needs to explain.',
 };
 
 describe('the indebted merchant district needs a market; its slot takes a twin (s2)', () => {

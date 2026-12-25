@@ -14,7 +14,7 @@ import '../../styles/organicDevices.css';
 import '../../styles/organicVersions.css';
 import { useStore } from '../../store/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { useOpenPreview } from '../settlementDetail/savedPlace.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { VERSIONS as W, VERSION_REFUSALS } from '../../copy/versions.js';
 import { flag } from '../../lib/flags.js';
 import { usedTool } from '../../lib/usage.js';
@@ -65,7 +65,6 @@ function VersionsOf({ saveId }) {
   const pick = useCallback((/** @type {string} */ id) => { setChosen(id); setRefusal(null); }, []);
 
   const refused = useCallback((/** @type {string} */ on, /** @type {string} */ words) => { setBusy(null); setRefusal({ on, words }); usedTool('versions', 'failed'); }, []);
-  const showPreview = useOpenPreview();
   const preview = useCallback(async () => {
     if (!version) return;
     setBusy('opening');
@@ -78,9 +77,9 @@ function VersionsOf({ saveId }) {
       if (!live.current) return; // the page was left meanwhile: no preview comes after its maker
       usedTool('versions', 'preview');
       enterVersion({ saveId, version, copy, state });
-      showPreview(saveId, 'version');
+      navigate('settlements', { params: { id: saveId, version: true } });
     } catch { refused('preview', VERSION_REFUSALS.not_opened); }
-  }, [version, saveId, refused, showPreview]);
+  }, [version, saveId, refused]);
   const take = useCallback(async () => {
     setBusy('taking');
     setRefusal(null);

@@ -31,12 +31,11 @@ const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 /**
  * Stash a save payload before attempting the network save.
  * @param {{ name?: string, tier?: string, settlement: any, config?: any }} payload
- * @param {string | null | undefined} owner whose it is: the id of the account that pressed the save
  */
-export function writeDraft(payload, owner) {
+export function writeDraft(payload) {
   try {
-    if (!payload?.settlement || !owner) return;
-    const json = JSON.stringify({ ...payload, owner, savedAt: Date.now() });
+    if (!payload?.settlement) return;
+    const json = JSON.stringify({ ...payload, savedAt: Date.now() });
     if (json.length > MAX_BYTES) return; // too big to stash safely
     localStorage.setItem(KEY, json);
   } catch { /* storage unavailable / quota — a best-effort net never throws */ }
@@ -44,12 +43,10 @@ export function writeDraft(payload, owner) {
 
 /**
  * Read a recoverable draft, or null if none / stale / malformed. Self-healing:
- * a malformed or expired record is cleared on read so it can't linger. Another account's is
- * never offered, and stays for its owner until its day is over or they sign out (authSlice.js).
- * @param {string | null | undefined} owner the account that asks
+ * a malformed or expired record is cleared on read so it can't linger.
  * @returns {{ name?: string, tier?: string, settlement: any, config?: any, savedAt?: number } | null}
  */
-export function readDraft(owner) {
+export function readDraft() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
@@ -59,7 +56,6 @@ export function readDraft(owner) {
       clearDraft();
       return null;
     }
-    if (!owner || record.owner !== owner) return null;
     return record;
   } catch {
     return null;

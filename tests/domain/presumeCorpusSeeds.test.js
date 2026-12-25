@@ -27,7 +27,7 @@ const CASES = [
   ['The garrison commander is a political actor', 'garrison', 'presume-town-111'],
   ['knows the watch rota', 'watch', 'presume-village-48'],
   ['A money changer sits', 'bank', 'presume-town-111'],
-  ['a new stone counting house that belongs to nobody local', 'bank', 'presume-city-41'],
+  ['a counting house, its brass', 'bank', 'presume-city-41'],
   ['merchant stalls, money changers', 'bank', 'presume-town-0'],
   ['at the market cross', 'market', 'presume-village-12'],
   ['The Watch Captain', 'watch', 'presume-village-0'],
@@ -41,16 +41,16 @@ const CASES = [
   ['Regulated markets, guild broke', 'granary', 'presume-village-28'],
   ['a hall-and-market axis organiz', 'market', 'presume-village-38'],
   ['a raised ceremonial precinct o', 'market', 'presume-village-53'],
-  ['each trade has its quarter, built round a shared well', 'market', 'presume-village-32'],
+  ['occupational quarters cluster', 'market', 'presume-village-32'],
   ['the market street terminates a', 'market', 'presume-village-27'],
   ['A palisaded core is surrounded', 'market', 'presume-village-41'],
   ['A planned civic axis links gat', 'market', 'presume-village-43'],
   ['A temple, court, or fortified', 'market', 'presume-village-39'],
-  ['Between the close-built stone houses are caravan yards', 'market', 'presume-village-59'],
-  ['The houses open onto courtyards inside, and shaded lanes', 'market', 'presume-village-4'],
-  ['Timber-framed houses stand round a central green', 'market', 'presume-village-1'],
+  ['Dense masonry quarters open on', 'market', 'presume-village-59'],
+  ['Shaded lanes connect inward-lo', 'market', 'presume-village-4'],
+  ['Timber-framed street houses cl', 'market', 'presume-village-1'],
   ['Judges, market officers, endow', 'market', 'presume-village-4'],
-  ['Caravans, brokers, and lenders keep the region\'s trade', 'market', 'presume-village-17'],
+  ['Caravan organization, brokerag', 'market', 'presume-village-17'],
   ['Contract, warehousing, market', 'market', 'presume-village-12'],
   ['Estate dues, weekly markets, a', 'market', 'presume-village-1'],
   ['Landing places and halls serve', 'market', 'presume-village-13'],
@@ -68,7 +68,7 @@ const CASES = [
   // the one reported row (the hand-back's §3 item 4): narrativeText's mass-migration line
   ['share the streets and the market', 'market', 'presume-village-38'],
   // COHERENCE-POWERS-2 item 2: the creditor tie's counting-house, drawn by a council of a kind's Merchant Council
-  ['\'s chamber, but the money is', 'bank', 'presume-town-72'],
+  ['approved in', 'bank', 'presume-town-72'],
 ];
 
 /** @param {string} seed */

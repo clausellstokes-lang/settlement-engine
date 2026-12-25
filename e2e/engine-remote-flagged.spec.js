@@ -18,7 +18,7 @@
  * Pins, in Chromium:
  *   (a) a visitor's forge produces a dossier;
  *   (b) a signed-in account's metropolis does;
- *   (c) a sample settlement's "Visit" does;
+ *   (c) a sample settlement's "Forge your own" does;
  *   (d) a 429 from the function prints the limit's own sentence, not "Try once more".
  * Every arm asserts the function answered (status and op), so a dossier made any other way
  * cannot pass.
@@ -117,14 +117,14 @@ test.describe('the flagged client (VITE_ENGINE_REMOTE=true) against the real eng
     expect(replies.filter((r) => r.op === 'generate' && r.status === 200)).toHaveLength(1);
   });
 
-  test('(c) a sample settlement\'s "Visit" produces a dossier, made by the function', async ({ page }) => {
+  test('(c) a sample settlement\'s "Forge your own" produces a dossier, made by the function', async ({ page }) => {
     await page.addInitScript((auth) => {
       try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
     }, MOCK_FREE_AUTH);
     const replies = await serveFunction(page);
     await page.goto('/create');
     const worlds = page.getByRole('region', { name: 'Sample settlements' });
-    const visit = worlds.getByRole('button', { name: /^Visit / }).first();
+    const visit = worlds.getByRole('button', { name: /^Forge your own / }).first();
     await expect(visit).toBeVisible({ timeout: 15_000 });
     await visit.click();
     await waitForDossier(page);

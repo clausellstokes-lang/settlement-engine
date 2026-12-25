@@ -9,8 +9,8 @@
  * sides' bands left out), the contour of the paper's strength at 15, 50 and 85 per cent is read row by row (column by column
  * for the head). THE FIGURE is the longest run, in px, in which one contour stays inside a band 4 px wide. A run of 200 px
  * or more reads as a straight line: every figure stays under it.
- * THE LONG FADE (PAPER 2, P5; the owner's "seamlessly, not rushed"): on every page each side fades from 2 to 98 per cent
- * of the paper's strength over at least FADE_FLOOR px, at five heights.
+ * THE LONG FADE (PAPER 2, P5; the chair's order of 06:44 UTC): on these reading pages each side fades from 2 to 98 per cent
+ * of the paper's strength over at least 150 px, at five heights.
  * THE RELOAD CASE: the same page loaded again paints the same edge, pixel for pixel; two pages paint different edges.
  * Each read carries its presence control. The desk only: at a phone a page's paper runs edge to edge past the window.
  */
@@ -26,10 +26,7 @@ const BAND = 4;
 const STRAIGHT = 200;
 const W = 1440;
 const H = 2000;
-// The long fade takes the room beside the one wide paper (siteWash.css, THE LONG FADE): at 1,440 px that is 200 px a side, and
-// the sides fade over some 95 to 165 of them; at 1,920 px, where the room is 345 px, over more (FADE_FLOOR_WIDE).
-const FADE_FLOOR = 90;
-const FADE_FLOOR_WIDE = 130;
+const FADE_FLOOR = 150;
 
 const INK = `
   html, body, .page-wash, main#main-content { background: #fff !important; }
@@ -41,8 +38,8 @@ const INK = `
 `;
 
 /** Loads the page, inks its sheet and returns the pixels with the sheet's paper box and bands. */
-async function inked(browser, path, width = W) {
-  const ctx = await browser.newContext({ viewport: { width, height: H }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+async function inked(browser, path) {
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   const st = await makeSettlement(process.cwd());
   await prepare(page, { path, server: 'e2e' }, st, `paper-edge@${path}`);
@@ -54,15 +51,16 @@ async function inked(browser, path, width = W) {
     const sg = document.querySelector('.page-wash main#main-content .sg:not(.sg .sg)');
     if (!wrap || !sg) return null;
     const b = sg.getBoundingClientRect(), cs = getComputedStyle(sg, '::before');
-    const px = (v) => parseFloat(v) || 0;
-    // the bands as the browser resolved them: the four strips' own sizes in the mask, left, right, head, foot
-    const strips = cs.maskSize.split(',').map((s) => s.trim().split(/\s+/).map(px));
+    // a custom property keeps its calc() unresolved: a sum of px is added up here
+    const px = (v) => (/^calc\(/.test(v.trim()) ? (v.match(/-?[\d.]+px/g) || []).reduce((a, n) => a + parseFloat(n), 0) : parseFloat(v) || 0);
     const left = b.left + px(cs.left), top = b.top + px(cs.top);
     return {
       paper: wrap.hasAttribute('data-paper'),
       offsets: ['--paper-ol', '--paper-or', '--paper-ot', '--paper-ob'].map((k) => wrap.style.getPropertyValue(k).trim()),
       box: { l: left, t: top, r: left + px(cs.width), b: top + px(cs.height) },
-      dl: strips[1]?.[0], dr: strips[2]?.[0], dt: strips[3]?.[1], db: strips[4]?.[1],
+      dl: px(cs.getPropertyValue('--paper-dl')) || px(cs.getPropertyValue('--wash-dl')),
+      dr: px(cs.getPropertyValue('--paper-dr')) || px(cs.getPropertyValue('--wash-dr')),
+      dt: px(cs.getPropertyValue('--wash-dt')), db: px(cs.getPropertyValue('--wash-db')),
     };
   });
   await page.addStyleTag({ content: INK });
@@ -115,34 +113,23 @@ function figures({ g, data, info }) {
   return out;
 }
 
-/** The long fade: at five heights, the px from 2 to 98 per cent of the paper's strength on each side. */
-const fades = (f) => [0, 1, 2, 3, 4].flatMap((i) => {
-  const at = Math.floor(f['left@0.02'].contour.length * (i + 0.5) / 5);
-  return [Math.abs(f['left@0.98'].contour[at] - f['left@0.02'].contour[at]), Math.abs(f['right@0.02'].contour[at] - f['right@0.98'].contour[at])];
-});
-
-test('/terms at 1920: with more room beside the paper each side fades over more of it', async ({ browser }) => {
-  test.setTimeout(150_000);
-  const a = await inked(browser, '/terms', 1920);
-  expect(a.g?.paper, 'presence control: the page carries its own number').toBe(true);
-  const widths = fades(figures(a));
-  expect(widths.every(Number.isFinite), 'presence control: the fade is read at five heights').toBe(true);
-  for (const w of widths) expect(w, `/terms at 1920: each side fades over at least ${FADE_FLOOR_WIDE} px (${widths.join(', ')})`).toBeGreaterThanOrEqual(FADE_FLOOR_WIDE);
-});
-
 for (const path of PAGES) {
   test(`${path} at ${W}: no side of the page's paper reads as a straight line, and a reload paints the same edge`, async ({ browser }) => {
     test.setTimeout(150_000);
     const a = await inked(browser, path);
     expect(a.g, 'presence control: the page has its sheet').not.toBeNull();
     expect(a.g.paper, 'presence control: the page carries its own number').toBe(true);
-    expect([a.g.dl, a.g.dr, a.g.dt, a.g.db].every((v) => v > 0), `presence control: the four bands are read (${[a.g.dl, a.g.dr, a.g.dt, a.g.db].join(', ')})`).toBe(true);
     const f = figures(a);
     for (const [k, v] of Object.entries(f).filter(([key]) => LEVELS.some((L) => key.endsWith(`@${L}`)))) {
       expect(v.read, `presence control: ${path} ${k} is read along most of its length`).toBeGreaterThan(300);
       expect(v.run, `${path} ${k}: longest run inside ${BAND} px`).toBeLessThan(STRAIGHT);
     }
-    const widths = fades(f);
+    // the long fade: at five heights, from 2 to 98 per cent on each side
+    const fade = (L0, L1) => [0, 1, 2, 3, 4].map((i) => {
+      const at = Math.floor(f[`left@${L0}`].contour.length * (i + 0.5) / 5);
+      return [Math.abs(f[`left@${L1}`].contour[at] - f[`left@${L0}`].contour[at]), Math.abs(f[`right@${L0}`].contour[at] - f[`right@${L1}`].contour[at])];
+    }).flat();
+    const widths = fade(0.02, 0.98);
     expect(widths.every(Number.isFinite), `presence control: ${path} fade read at five heights`).toBe(true);
     for (const w of widths) expect(w, `${path}: each side fades over at least ${FADE_FLOOR} px (${widths.join(', ')})`).toBeGreaterThanOrEqual(FADE_FLOOR);
     const b = await inked(browser, path);
@@ -152,7 +139,8 @@ for (const path of PAGES) {
 }
 
 // THE FORGE'S PAGE (PAPER 3; the twenty-third chair's word of 09:30 UTC: its head read 221 px at 15 per cent on the combined
-// copy at 8b5130350a1a): no side of it, its head first, reads as a straight line.
+// copy at 8b5130350a1a): a working sheet, so its sides keep their own short fade (no floor of the reading pages'), and no
+// side of it, its head first, reads as a straight line.
 test(`/forge at ${W}: no side of the page's paper reads as a straight line, its head first`, async ({ browser }) => {
   test.setTimeout(150_000);
   const a = await inked(browser, '/forge');
@@ -230,17 +218,14 @@ test('two Compendium pages (one kind, one outline before each page took its numb
   expect(differ, 'the two left sides part by more than 2 px along a quarter of their first 400 rows').toBeGreaterThan(100);
 });
 
-// THE THREE PAPERS THAT READ STRAIGHT (PAPER 8, (5); the twenty-third chair's Z-34 point 8, ordered again by the
+// THE THREE PAPERS THAT STILL READ STRAIGHT (PAPER 8, (5); the twenty-third chair's Z-34 point 8, ordered again by the
 // twenty-fourth chair on 2026-12-19): by the last contact sheet's inker (PAPER 7, (4)) the landing's first and fourth sheets
 // read 224 and 257 px at their foot and the Guide's page sheet 234 px at its head, on merge 19 and on the lane's tip. Each is
 // read here as that inker reads it: the one paper's layer alone, black on white, at 1,440; per side the contour at 15, 50 and
 // 85 per cent strength from outside, the corners' 12 per cent of the paper's own box left out; every side in the window read.
 const THREE = [
   { name: 'the landing\'s first sheet', path: '/home', sel: '.sf-home-sheet', nth: 0, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
-  { name: 'the landing\'s fourth sheet, as tall as its words', path: '/home', sel: '.sf-home-sheet', nth: 3, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
-  // THE SAME SHEET AT OTHER HEIGHTS (LAST CHECKS 1): its words make its height, and by the height alone its foot read 160 to 276 px;
-  // its foot is measured from the paper's own foot since, so it reads alike at each
-  ...[480, 570, 620].map((tall) => ({ name: `the landing\'s fourth sheet, ${tall} px tall`, path: '/home', sel: '.sf-home-sheet', nth: 3, h: 1200, sides: ['foot'], tall })),
+  { name: 'the landing\'s fourth sheet', path: '/home', sel: '.sf-home-sheet', nth: 3, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
   // the Guide's sheet runs past a 2,000 px window, its foot below it and its sides' fade past its edges: its head is read
   { name: 'the Guide\'s page sheet', path: '/about/guide', sel: 'main#main-content .sg:not(.sg .sg)', nth: 0, h: 2000, sides: ['head'] },
 ];
@@ -254,7 +239,6 @@ for (const P of THREE) {
     await page.goto(P.path, { waitUntil: 'load', timeout: 45_000 });
     await settle(page);
     await page.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length > n, [P.sel, P.nth], { timeout: 30_000 }).catch(() => {});
-    if (P.tall) await page.addStyleTag({ content: `#commons .sf-home-sheet { height: ${P.tall}px !important; overflow: visible; }` });
     const found = await page.evaluate(([sel, n]) => {
       const e = document.querySelectorAll(sel)[n];
       if (!e) return false;

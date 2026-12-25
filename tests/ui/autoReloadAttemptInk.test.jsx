@@ -40,7 +40,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-const DANGER = 'rgb(139, 46, 46)'; // the site's one red, #8B2E2E (docs/BRAND_AND_STYLE.md)
+const DANGER = 'rgb(139, 26, 26)';
 const lineOf = async (re) => (await screen.findByText(re));
 
 describe("the open reload's line carries its state in its ink", () => {

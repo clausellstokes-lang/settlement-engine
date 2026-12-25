@@ -6,7 +6,7 @@
 import { useLayoutEffect, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { useScreenSteps, backToFirstScreen, nextEntry, onTownEntry, screenHere, walkingBack } from '../../src/hooks/useScreenSteps.js';
+import { useScreenSteps, backToFirstScreen, nextEntry, screenHere } from '../../src/hooks/useScreenSteps.js';
 
 /** @type {any} */ let page;
 function Page({ first = 'one', only = null, ...rest }) {
@@ -148,10 +148,10 @@ describe('beside the others who keep entries', () => {
   });
 
   test('back over every screen of the page to its first, then what is to be done; at once where none was added', async () => {
-    // the entry the page's screens stand on holds another slot's screen: the walk is not carried past it
+    // the entry the page's screens stand on holds another slot's screen: the walk is not carried past it, though the page is alone
     window.history.replaceState({ screens: { form: { of: '', at: '', n: 0 } } }, '');
     window.history.pushState({ screens: { form: { of: '', at: 'basic', n: 1 } } }, '');
-    render(<Page />);
+    render(<Page alone />);
     const then = vi.fn(() => page.setAt('gone'));
     backToFirstScreen(['page', 'none'], then);
     expect(then).toHaveBeenCalledTimes(1);
@@ -163,36 +163,5 @@ describe('beside the others who keep entries', () => {
     expect(then).toHaveBeenCalledTimes(2);
     expect(shown()).toBe('gone');
     expect(screenHere('form')).toMatchObject({ at: '', n: 0 });
-  });
-
-  test('a town\'s entries lie over the screen it was forged from: one step more, and a link inside it keeps the mark', async () => {
-    window.history.replaceState({ screens: { form: { of: '', at: 'basic', n: 0 } } }, '');
-    window.history.pushState(nextEntry({ town: true }), '');
-    render(<Page />);
-    go('two');
-    expect(onTownEntry()).toBe(true);
-    window.history.pushState(null, '', '#part'); // what the browser does for a link to a part
-    window.dispatchEvent(new PopStateEvent('popstate'));
-    expect(onTownEntry()).toBe(true);
-    expect(screenHere('page')).toMatchObject({ at: 'two', n: 2 });
-    const then = vi.fn();
-    const steps = vi.spyOn(window.history, 'go');
-    backToFirstScreen(['dossier'], then);
-    expect(steps, 'the town alone, its dossier\'s own screens not opened').toHaveBeenCalledWith(-1);
-    steps.mockRestore();
-    await settle();
-    expect(then).toHaveBeenCalledTimes(1);
-  });
-
-  test('a history shorter than the steps asked of it still ends the walk', async () => {
-    window.history.replaceState({ screens: { page: { of: '', at: 'three', n: 9 } } }, '');
-    const go_ = vi.spyOn(window.history, 'go').mockImplementation(() => {});
-    const then = vi.fn();
-    backToFirstScreen(['page'], then);
-    expect(walkingBack()).toBe(true);
-    await new Promise((r) => { setTimeout(r, 900); });
-    expect(then).toHaveBeenCalledTimes(1);
-    expect(walkingBack()).toBe(false);
-    go_.mockRestore();
   });
 });

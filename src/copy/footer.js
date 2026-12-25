@@ -41,7 +41,6 @@ export const footer = {
   terms:    'Terms',
   refunds:  'Refunds',
   contact:  'Support',
-  search:   'Search',
   copyright: '© {year} SettlementForge.',
 };
 // DELETED 2026-09-18 with the orphan-route sweep: `tagline`, `compendium`,

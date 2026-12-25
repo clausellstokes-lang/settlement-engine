@@ -252,7 +252,7 @@ export default function ImageCropper({
           Cancel
         </Button>
         <Button
-          variant="primary"
+          variant="gold"
           size="sm"
           onClick={commit}
           busy={busy}

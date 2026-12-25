@@ -56,7 +56,7 @@ export const STRESSOR_SPINE_PHRASES = Object.freeze({
   },
   famine: {
     strain: 'famine',
-    fear: 'another hungry season',
+    fear: 'a second failed harvest on top of the first',
   },
   occupied: {
     strain: 'a foreign occupation',
@@ -64,19 +64,19 @@ export const STRESSOR_SPINE_PHRASES = Object.freeze({
   },
   politically_fractured: {
     strain: 'a governing council that no longer meets',
-    fear: 'the quarrel turning bloody',
+    fear: 'the quarrel turning into something with blood in it',
   },
   indebted: {
     strain: 'debt to an outside power',
     fear: 'the creditor calling in the whole of what is owed',
   },
   recently_betrayed: {
-    strain: 'a betrayal that is still doing harm',
+    strain: 'a betrayal still working its way through the town',
     fear: 'that whoever did it is still living among them',
   },
   infiltrated: {
-    strain: 'outsiders who have worked their way in unnoticed',
-    fear: 'finding out who has been listening',
+    strain: 'quiet penetration by an outside interest',
+    fear: 'learning at last who has been listening',
   },
   plague_onset: {
     strain: 'a disease outbreak',
@@ -87,7 +87,7 @@ export const STRESSOR_SPINE_PHRASES = Object.freeze({
     fear: 'the wrong claimant reaching that seat first',
   },
   monster_pressure: {
-    strain: 'beasts and raiders from the country around it',
+    strain: 'beast and raider pressure out of the surrounding country',
     fear: 'whatever is out there working its way closer',
   },
   insurgency: {
@@ -95,7 +95,7 @@ export const STRESSOR_SPINE_PHRASES = Object.freeze({
     fear: 'being made to choose a side in the open',
   },
   religious_conversion: {
-    strain: 'a change of faith that not everyone accepts',
+    strain: 'a change of faith the community did not choose',
     fear: 'the old observances being forbidden outright',
   },
   slave_revolt: {
@@ -107,13 +107,13 @@ export const STRESSOR_SPINE_PHRASES = Object.freeze({
     fear: 'the next levy taking the rest of their sons',
   },
   mass_migration: {
-    strain: 'more newcomers than it has room for',
+    strain: 'an arrival of people it was never built to hold',
     fear: 'there not being enough to go round',
     // WIRING-W0 (2026-11-07, R-W7 e): the phrases above are the ARRIVALS direction, the one a
     // drawn migration carries at birth; a record whose `stress[].direction` is 'departures' reads
     // these instead (simulationSpine.js :: strainPhraseOf / fearPhraseOf; domain/migrationDirection.js).
     departures: {
-      strain: 'the loss of people it cannot spare',
+      strain: 'a departure of people it cannot spare',
       fear: 'being among the last ones left',
     },
   },

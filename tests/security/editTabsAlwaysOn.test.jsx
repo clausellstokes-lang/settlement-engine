@@ -12,7 +12,7 @@ import React from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, renderHook, act } from '@testing-library/react';
 // THE PAID EDITOR'S LINE OPENED here (config/bookmarkLines.js, closed for release), so that the bookmark holds a line to read
-vi.mock('../../src/config/bookmarkLines.js', async (original) => ({ ...(await original()), CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: true }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({ CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: true }));
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { useEditKitState } from '../../src/components/editKit/editKitState.js';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';

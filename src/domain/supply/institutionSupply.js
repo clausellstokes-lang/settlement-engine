@@ -6,10 +6,8 @@
  *
  *   needs      its recipe's `needs`, and for one that works a deposit the grounds it can work. Not its `wants` and not its `uses`:
  *              nothing is short for lack of those.
- *   makes      the goods it makes that can be carried: its `makes` and `toOrder`, and what the grounds it works give; where a ground
- *              gives more than the institution's own work is, its own goods alone (`OWN_WORK`)
- *   flowsInto  the institutions that need, want or use one of those goods and can stand beside it: of each kind the form that stands at
- *              one of its own sizes, and none that shares no size with it
+ *   makes      the goods it makes that can be carried: its `makes` and `toOrder`, and what the grounds it works give
+ *   flowsInto  the institutions that need, want or use one of those goods, the sizes of one kind once
  *
  * Each part is a list of alternatives: what stands in one list can stand in for each other there.
  *
@@ -23,7 +21,6 @@ import { goodNamePrinted } from '../display/goodNamesPrinted.js';
 import { institutionHouseLabel } from '../display/institutionDisplayName.js';
 import { orderByName } from '../display/nameOrder.js';
 import { resourceDisplayName } from '../display/resourceDisplayName.js';
-import { institutionSizes } from '../townEdit/institutionSizes.js';
 
 /** @typedef {import('../../data/supplyRecipes.js').SupplyRecipe} SupplyRecipe */
 /** @typedef {{ name: string, printed: string }} Taker a stored name and the name the pages print for it */
@@ -43,21 +40,6 @@ const isCarried = (key) => CARRIED_KINDS.includes(SUPPLY_GOODS[key]?.kind);
 export const goodsOfGround = (ground) => orderByName((GROUNDS[ground]?.gives ?? []).filter(isCarried).map(goodPrinted), (w) => w);
 
 /**
- * WHAT AN INSTITUTION'S OWN WORK IS, where the ground it works gives more than that: a marsh gives peat, reeds, herbs and waterfowl, and
- * the peat cutter cuts peat. The forge's account of supply keeps every good of the ground (`supplyAccount.js`); this is what a page prints.
- * `some`: it makes one or another of them, by the ground. @type {Readonly<Record<string, Readonly<{ always: readonly string[], some?: readonly string[] }>>>}
- */
-export const OWN_WORK = Object.freeze({
-  'Peat cutter': { always: ['peat'] },
-  Wildfowler: { always: ['feathers', 'game_meat', 'waterfowl'] },
-  Beekeeper: { always: ['beeswax', 'honey'] },
-  Shepherd: { always: ['livestock', 'raw_hides', 'wool'] },
-  'Shepherd collective': { always: ['livestock', 'raw_hides', 'wool'] },
-  'Mine (open cast)': { always: [], some: ['coal', 'gems', 'iron_ore', 'precious_ore', 'stone'] },
-  Mine: { always: [], some: ['coal', 'gems', 'iron_ore', 'precious_ore', 'stone'] },
-});
-
-/**
  * The carried goods a recipe makes, and those of which it makes one or another, by the ground it works. One that works a deposit makes
  * what its ground gives; one that works the living land, what its home ground gives, the first it names (supplyRecipes.js, the K-rulings).
  * @param {Readonly<SupplyRecipe>} recipe
@@ -75,16 +57,15 @@ function goodsMade(recipe) {
 const goodsTaken = (recipe) => new Set([...recipe.needs, ...(recipe.wants ?? []), ...(recipe.uses ?? [])].flat());
 
 /**
- * Who takes any of some goods beside a maker that stands at these sizes, by printed name, A to Z. Of one kind the smallest form that takes
- * one and stands at one of the maker's sizes ("Blacksmiths" for a town's smelter); a kind that shares no size with it is not named.
- * @param {ReadonlyArray<string>} goods @param {ReadonlyArray<string>} sizes @returns {Taker[]}
+ * Who takes any of some goods, by printed name, A to Z. The sizes of one kind are told once, by the smallest that takes one ("Mill",
+ * not "Mill" and "Mills").
+ * @param {ReadonlyArray<string>} goods @returns {Taker[]}
  */
-function takersOf(goods, sizes) {
+function takersOf(goods) {
   /** @type {Map<string, Taker>} */
   const byPrinted = new Map();
   for (const family of INSTITUTION_FAMILIES) {
-    const taker = familyNamesByTier(family).find(({ tier, name }) => {
-      if (!sizes.includes(tier) || !institutionSizes(name)?.sizes.includes(tier)) return false;
+    const taker = familyNamesByTier(family).find(({ name }) => {
       const recipe = RECIPES[catalogIdForName(name) ?? ''];
       const taken = recipe && goodsTaken(recipe);
       return !!taken && goods.some((good) => taken.has(good));
@@ -108,8 +89,7 @@ export function institutionSupply(name) {
   if (!id || !recipe) return null;
   const read = READ.get(id);
   if (read) return read;
-  const own = Object.hasOwn(OWN_WORK, name) ? OWN_WORK[name] : null;
-  const { always, some } = own ? { always: own.always, some: own.some ?? [] } : goodsMade(recipe);
+  const { always, some } = goodsMade(recipe);
   const supply = {
     needs: [
       ...(recipe.deposit ? [(recipe.wins ?? []).map((ground) => resourceDisplayName(ground))] : []),
@@ -119,7 +99,7 @@ export function institutionSupply(name) {
       ...orderByName(always.map(goodPrinted), (w) => w).map((w) => [w]),
       ...(some.length ? [orderByName(some.map(goodPrinted), (w) => w)] : []),
     ],
-    flowsInto: takersOf([...always, ...some], institutionSizes(name)?.sizes ?? []),
+    flowsInto: takersOf([...always, ...some]),
   };
   READ.set(id, supply);
   return supply;

@@ -106,7 +106,7 @@ export function traitWordsOf(npc) {
   if (typeof p === 'string') return [p.toLowerCase()];
   if (Array.isArray(p)) return p.filter((x) => typeof x === 'string').map((x) => String(x).toLowerCase());
   const o = asObject(p);
-  return [o.dominant, o.flaw, o.modifier].flatMap(traitWords);
+  return [o.dominant, o.flaw, o.modifier].filter((x) => typeof x === 'string').map((x) => String(x).toLowerCase());
 }
 const hasAny = (/** @type {string[]} */ traits, /** @type {Set<string>} */ set) => traits.some((t) => set.has(t));
 
@@ -848,4 +848,3 @@ function contestSupportBeat(sid, townName, nid, patronNid, phase, tick, now) {
     tags: ['world_pulse', 'npc_support', phase], reasons: [],
   };
 }
-import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

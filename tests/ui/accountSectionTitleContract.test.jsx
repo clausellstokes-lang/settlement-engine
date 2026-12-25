@@ -46,6 +46,7 @@ const storeState = {
   removeSavedSettlement: vi.fn(),
   clearSavedSettlements: vi.fn(),
   deleteCampaign: vi.fn(),
+  importAccountData: vi.fn(),
   productPrefs: {},
   setProductPref: vi.fn(),
   setAuth: vi.fn(),

@@ -159,7 +159,7 @@ describe('describeTradition — a cause only on the two marked pairings (CTR2)',
 
   it('A RITE OF THE DEAD carries the siege the record holds, by its name and year, and nothing of who won or what it cost', () => {
     const d = describeTradition(rite(1, 'the-dead', 'offering'), town(), { audience: 'owner' });
-    expect(d.text).toMatch(/(?:in memory of|kept ever since) the Siege, 40 years ago/);
+    expect(d.text).toMatch(/in memory of the Siege(?: since then)?, 40 years ago/);
     // anchored: this arm asserts this same text carries the Siege by name and year
     expect(d.text).not.toMatch(/\b(won|lost|fell|held|killed|dead of|died|victory|defeat)\b/i);
     expect(d.named.events).toEqual(['The Siege']);
@@ -172,7 +172,7 @@ describe('describeTradition — a cause only on the two marked pairings (CTR2)',
       { name: 'The Purge', templateType: 'infiltration_fear', yearsAgo: 3 },
     ] } });
     const d = describeTradition(rite(1, 'the-dead', 'vigil'), t, { audience: 'owner' });
-    expect(d.text).toMatch(/It has been kept ever since the Flood, 12 years ago/); // point 121: the dead frame this rite now draws
+    expect(d.text).toMatch(/in memory of the Flood since then, 12 years ago/); // point 121: the dead frame this rite now draws
     // anchored: this arm asserts this same text carries the Flood by name and year
     expect(d.text).not.toMatch(/Purge|Great Fire/);
   });
@@ -472,19 +472,19 @@ describe('describeTradition — the kinds\' totality, fail-closed (TRAD-4 unit 5
       const rec = rite(1, 'the-dead', 'offering');
       const owner = planted(rec, risen(), { audience: 'owner' });
       // anchored: the planted kind IS eligible: the owner's page keeps the rite in memory of the event, by its name
-      expect(owner.text).toMatch(/(?:in memory of|kept ever since) the Rising of the Commons, 30 years ago/);
+      expect(owner.text).toMatch(/in memory of the Rising of the Commons(?: since then)?, 30 years ago/);
       expect(owner.parts.origin).toBe('cause');
       const reader = planted(rec, risen(), { audience: 'reader' });
       expect(reader.parts.origin).not.toBe('cause');
       expect(reader.named.events).toEqual([]);
       // anchored: the owner's text above, from this same planted table and town, names the event and its years
-      expect(reader.text).not.toMatch(/in memory of|kept ever since|undefined|null|Rising|Commons|years ago/);
+      expect(reader.text).not.toMatch(/in memory of|undefined|null|Rising|Commons|years ago/);
       // and the reader's clause stands as soon as the kind has its phrase (the omission is the missing phrase's alone)
       const phrased = await leafOver((t) => ({
         DEAD_EVENT_TYPES: Object.freeze([.../** @type {string[]} */ (t.DEAD_EVENT_TYPES), 'popular_uprising']),
         DEAD_EVENT_PHRASES: Object.freeze({ .../** @type {Record<string, string>} */ (t.DEAD_EVENT_PHRASES), popular_uprising: 'the rising' }),
       }));
-      expect(phrased(rec, risen(), { audience: 'reader' }).text).toMatch(/(?:in memory of|kept ever since) the rising, 30 years ago/);
+      expect(phrased(rec, risen(), { audience: 'reader' }).text).toMatch(/in memory of the rising(?: since then)?, 30 years ago/);
     } finally {
       vi.resetModules();
     }
@@ -700,7 +700,7 @@ describe('the reader\'s dead-cause word rule (TRAD-4 unit 7, the chair\'s ruling
     });
     expect(describeTradition(rite(1, 'the-dead', 'vigil'), t, { audience: 'owner' }).text).toMatch(/the Rookery Fire(?: since then)?, 2 years ago/);
     const reader = describeTradition(rite(1, 'the-dead', 'vigil'), t, { audience: 'reader' }).text;
-    expect(reader).toMatch(/(?:in memory of|kept ever since) the siege, 40 years ago/);
+    expect(reader).toMatch(/in memory of the siege(?: since then)?, 40 years ago/);
     // anchored: the line above asserts the reader's cause stands, on the older siege
     expect(reader).not.toMatch(/great fire|2 years ago/);
   });
@@ -738,7 +738,7 @@ describe('the word rule RE-STATED (ADDENDUM 1, the chair, 15:10 UTC): a word is 
   it('CONTROL THAT MUST KEEP ITS CAUSE: a held possessive against an event that only begins with s ("People\'s Council" / "The Siege")', () => {
     expect(holdsAName('The Siege', ["People's Council", "Cobbler's guild", "Tailor's guild"])).toBe(false);
     const t = town({ powerStructure: { factions: [...town().powerStructure.factions, { faction: "People's Council", category: 'government', power: 5 }] } });
-    expect(describeTradition(rite(1, 'the-dead', 'vigil'), t, { audience: 'reader' }).text).toMatch(/(?:in memory of|kept ever since) the siege, 40 years ago/);
+    expect(describeTradition(rite(1, 'the-dead', 'vigil'), t, { audience: 'reader' }).text).toMatch(/in memory of the siege(?: since then)?, 40 years ago/);
   });
 });
 
@@ -772,22 +772,18 @@ describe('ONE TOWN, NO SENTENCE TWICE (TRAD-4 unit 10; the chair, reading the ow
     expect(found).toEqual([]);
   });
 
-  it('THE PAYER IS NAMED ONCE: of four rites that pay alike the first names the income and the others leave the payer sentence out; each rite alone reads as today', () => {
+  it('THE PAYER RUNS OUT: four rites that pay alike take the three wordings in order and the fourth leaves the payer sentence out; each rite alone reads as today', () => {
     // no house, no power: every rite's second sentence is its payer (Market Taxes, the chief income)
     const t = town({ institutions: [], npcs: [], powerStructure: { factions: [] } });
     const recs = [1, 2, 3, 4].map((i) => rite(i, 'market', 'fair'));
     const alone = recs.map((rec) => describeTradition(rec, t, { audience: 'owner' }));
-    // not vacuous: alone, all four print a payer sentence, all four of the one income
+    // not vacuous: alone, all four print a payer sentence, and four rites cannot print three wordings without a repeat
     for (const d of alone) expect(d.parts.origin).toBe('economy');
     const inSet = recs.map((rec) => describeTradition(rec, t, { audience: 'owner', set: recs }));
     expect(inSet[0].text).toBe(alone[0].text);
-    // SET TO THE NEW RULE 2026-12-25 (the wording pass): an income is named ONCE in a set (`taken`, `income:<source>`), so the first rite
-    // alone says what the town lives by and every later one leaves it out (it was: three wordings in turn, then silence)
-    expect(inSet.map((d) => d.parts.origin)).toEqual(['economy', null, null, null]);
-    expect(inSet[0].text).toMatch(/market taxes/i);
-    // anchored: the first rite of the same set names the income on the line above, and each of these named it alone
-    for (const d of inSet.slice(1)) expect(d.text).not.toMatch(/market taxes/i);
-    for (const d of alone.slice(1)) expect(d.text).toMatch(/market taxes/i);
+    expect(inSet.slice(0, 3).map((d) => d.parts.origin)).toEqual(['economy', 'economy', 'economy']);
+    expect(new Set(inSet.slice(0, 3).map((d) => sentences(d.text).at(-1))).size).toBe(3);
+    expect(inSet[3].parts.origin).toBeNull();
     // the payer sentences (the slot this arm rotates): S1 is no rotated slot, and four rites of one motif may share a lead
     // (TRAD-4 unit 11's mixed pick: these four keys take leads 1, 3, 0, 1; FNV's low bits had made them a permutation)
     expect(twice(inSet.map((d) => (d.parts.origin === 'economy' ? sentences(d.text).at(-1) : '')))).toEqual([]);

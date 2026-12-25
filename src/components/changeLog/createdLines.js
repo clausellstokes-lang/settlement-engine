@@ -1,8 +1,7 @@
 /**
  * changeLog/createdLines.js: WHAT STANDS BENEATH "Created the settlement." (CHRONICLE 2): where it came from, and, of one forged on the Create page, every
  * choice made there, by that page's own labels and words. What was left to chance, or as the page set it, is no choice and is not told. Read from the
- * configuration the settlement was forged with (`_config`), which holds the page's fields and its three lists as they stood. A visited sample is saved as
- * any other settlement is; it is known by its seed and its mark (lib/sampleVisit.js), and its settings are nobody's choices. Pure.
+ * configuration the settlement was forged with (`_config`), which holds the page's fields and its three lists as they stood. Pure.
  *
  * @typedef {import('../../domain/changeLog/changeLog.js').Line} Line
  * @typedef {'forged' | 'sample' | 'gallery' | 'file'} Source
@@ -15,7 +14,6 @@ import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 import { priorityBandLabel } from '../../domain/priorityBands.js';
-import { sampleOf } from '../../lib/sampleVisit.js';
 import { ROUTE_WORD, TERRAIN_WORD, THEME_WORD, THREAT_WORD, typedYears } from '../generate/choiceWords.js';
 import { ARCHETYPES, activeArchetypeKey } from '../generate/characterPresets.js';
 import { houseNamePrinted, serviceNamePrinted } from '../generate/formNames.js';
@@ -82,8 +80,6 @@ export function createdLines(from, settlement, name = '') {
   if (from === 'sample') return [{ now: `From the sample settlement ${name}.`, op: 'add' }];
   if (from === 'gallery') return [{ now: name ? `Imported from the Gallery, made by ${name}.` : 'Imported from the Gallery.', op: 'add' }];
   if (from === 'file') return [{ now: 'From a data file.', op: 'add' }];
-  const sample = sampleOf(settlement);
-  if (sample) return createdLines('sample', null, sample.name);
   return [...choicesOf(settlement?._config || {}),
     ...(settlement?.neighborRelationship?.name ? chose('Neighbour', String(settlement.neighborRelationship.name)) : [])];
 }

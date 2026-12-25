@@ -107,7 +107,7 @@ export default function FoundersHallPage({ onNavigate }) {
   return (
     <>
       <div className="sg sg-hall">
-        <div className="sg-sheet">
+        <div className="sg-sheet sg-sheet--reading">
           <div className="sg-head">
             {/* The house seal at the head of the roll — the same painted wax the tab
                 icon and the dossier cover carry (ODQ §934.17). Decorative: the title

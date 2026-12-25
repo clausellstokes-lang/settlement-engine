@@ -40,7 +40,7 @@ export const deityAuthoring = {
     // Portfolio (free-text flavor, ZERO mechanics).
     portfolioLabel: 'Portfolio',
     portfolioHint:  'What the god is “of”, in your own words, with its myths and the tone of its worship. It is shown with the god and changes nothing else.',
-    portfolioPlaceholder: 'Such as “rivers, and those who drown in them”',
+    portfolioPlaceholder: 'Such as “sunrise oaths, honest courts, and the first seed of spring”',
     // Domain (short display sphere).
     domainLabel:    'Domain',
     domainHint:     'One word for what the god rules over, such as “sun”. It is shown with the god and changes nothing else.',

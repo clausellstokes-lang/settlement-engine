@@ -59,12 +59,12 @@ const RED = [
   ['r2r-village-18', VE, 'in the absence of formal authority', VE_POOL[0]],
   ['r2r-village-15', VE, 'Where no formal authority exists', VE_POOL[2]],
   ['r2r-village-19', VE, 'In the want of any formal power', VE_POOL[1]],
-  ['r2r-city-0', MC, 'An elected council', 'A civic council with a full staff of officials'],
-  ['r2r-city-12', MC, 'An elected council', 'A civic council with a full staff of officials'],
-  ['r2r-city-14', MC, 'Elected civic council', 'A civic council, with clerks and officers for all its business'],
-  ['r2r-city-45', MC, 'Elected civic council', 'A civic council, with clerks and officers for all its business'],
-  ['r2r-metropolis-74', MC, 'put in by vote', 'governed by a civic council, with a full set of offices beneath it'],
-  ['r2r-metropolis-79', MC, 'put in by vote', 'governed by a civic council, with a full set of offices beneath it'],
+  ['r2r-city-0', MC, 'An elected council', 'A civic council backed by a complete administrative staff'],
+  ['r2r-city-12', MC, 'An elected council', 'A civic council backed by a complete administrative staff'],
+  ['r2r-city-14', MC, 'Elected civic council', 'Civic council with full administrative apparatus'],
+  ['r2r-city-45', MC, 'Elected civic council', 'Civic council with full administrative apparatus'],
+  ['r2r-metropolis-74', MC, 'put in by vote', 'A civic council with the full apparatus of office beneath it'],
+  ['r2r-metropolis-79', MC, 'put in by vote', 'A civic council with the full apparatus of office beneath it'],
 ];
 
 // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):

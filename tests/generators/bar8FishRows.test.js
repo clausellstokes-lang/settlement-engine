@@ -19,7 +19,7 @@ import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds the row's own story: BOUGHT r2r-town-29 -> 3, r2r-city-6 -> 6, bar0-metropolis-calm-rand-8 -> 11; IDLE r2r-metropolis-45 -> 11, r2s-recently_betrayed-metropolis-0 -> 46 (the one of 60). THE THIRTY holds three bought markets where its floor asks four: the floor stands and the sample takes the next seed of each shape (48), forty towns
 
 const CATCH_ROW = 'Fresh fish retail';
-const CATCH_DESC = 'Fish sold daily from the morning catch. What there is depends on the season.';
+const CATCH_DESC = 'Fish sold daily from the morning catch. Selection varies by season.';
 const PRESERVED = 'Preserved fish';
 const PRESERVED_DESC = 'Smoked, dried, and salt-preserved fish for storage and inland trade.';
 
@@ -136,7 +136,7 @@ describe('BAR8-FISH-ROWS: the fish market\'s catch row reads the fish story the 
 // roll makes): (a) a later row of the Fish market already bearing "Preserved fish", (b) a CUSTOM row named "Fresh fish
 // retail" under the Fish market, (c) the Fishmonger's "Fresh fish" and its later "Salted fish".
 const FISHMONGER_FRESH = { name: 'Fresh fish', desc: "Today's catch. Buy early.", institution: 'Fishmonger' };
-const FISHMONGER_SALTED = { name: 'Salted fish', desc: 'Salt-cured fish that keeps for weeks.', institution: 'Fishmonger' };
+const FISHMONGER_SALTED = { name: 'Salted fish', desc: 'Salt-cured fish. Weeks of shelf life.', institution: 'Fishmonger' };
 const LATER_PRESERVED = { name: PRESERVED, desc: PRESERVED_DESC, institution: 'Fish market' };
 const CUSTOM_CATCH = { name: CATCH_ROW, desc: 'A custom catch row of the owner\'s own.', institution: 'Fish market', custom: true, source: 'custom', localUid: 'bar8-fish-rows-custom' };
 /** @type {Map<string, any[]>} the food rows each constructed birth stores, keyed `<seed>` */

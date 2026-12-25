@@ -207,9 +207,9 @@ export const DEITY_TEMPER_KEYS = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ DEITY
 // Rank/scale — major / minor / cult. Scales how strongly the deity lifts
 // religious_authority (a major pantheon-head outweighs a fringe cult).
 export const DEITY_TIER = Object.freeze([
-  { key: 'major', label: 'Major' },
-  { key: 'minor', label: 'Minor' },
-  { key: 'cult',  label: 'Cult' },
+  { key: 'major', label: 'Major — a pillar of the pantheon' },
+  { key: 'minor', label: 'Minor — a lesser god' },
+  { key: 'cult',  label: 'Cult — a fringe or secret following' },
 ]);
 export const DEITY_TIER_KEYS = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ DEITY_TIER.map((r) => r.key));
 
@@ -220,8 +220,8 @@ export const DEITY_TIER_KEYS = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ DEITY_T
 // `neutral` is the back-compat default: a 3-axis deity authored before this axis
 // existed is tolerated as lawAxis === 'neutral' (no law_order term).
 export const DEITY_LAW = Object.freeze([
-  { key: 'lawful',  label: 'Lawful' },
-  { key: 'chaotic', label: 'Chaotic' },
+  { key: 'lawful',  label: 'Lawful — upholds order and oaths' },
+  { key: 'chaotic', label: 'Chaotic — erodes order, tolerates corruption' },
   { key: 'neutral', label: 'Neutral' },
 ]);
 export const DEITY_LAW_KEYS = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ DEITY_LAW.map((l) => l.key));

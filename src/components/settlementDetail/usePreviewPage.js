@@ -7,20 +7,22 @@
  * settlement's own.
  */
 import { useEffect, useRef, useState } from 'react';
-import { usePreviewPlace } from './savedPlace.js';
+import { useRoute, replacePath } from '../../hooks/useRoute.js';
+import { viewToPath } from '../../lib/routes.js';
 import { usePreviewShown, leavePreview, formWaits } from '../gallery/readerPreview.js';
 
 /** @param {string | null} saveId */
 export function usePreviewPage(saveId) {
-  const { asked, leave } = usePreviewPlace(saveId, 'preview'); // the Library's address, or Create's own (savedPlace.js)
+  const route = useRoute();
+  const asked = route?.view === 'settlements' && route?.params?.preview === true;
   const shown = usePreviewShown(saveId);
   // a load of the preview address with no preview standing: the page opens on the Sharing form
   const [loadedAsked] = useState(() => asked && !shown);
   const seen = useRef(false);
   if (shown && asked) seen.current = true;
   useEffect(() => {
-    if (saveId && asked && !shown) leave();
-  }, [saveId, asked, shown, leave]);
+    if (saveId && asked && !shown) replacePath(viewToPath('settlements', { id: saveId }));
+  }, [saveId, asked, shown]);
   // (V9) 2: THE PREVIEW NEVER STANDS FROM AN OLDER ANSWER: when this page is left, or another town's page stands, the answer goes
   useEffect(() => () => { leavePreview(); }, [saveId]);
   useEffect(() => {
@@ -31,6 +33,6 @@ export function usePreviewPage(saveId) {
     preview: shown && asked ? shown : null,
     toSharing: loadedAsked || formWaits(saveId),
     // (V9) 1: "Exit preview" leaves in one press, whatever was pressed inside: the answer goes, the settlement's own address in place
-    exit: () => { seen.current = false; leavePreview(); leave(); },
+    exit: () => { seen.current = false; leavePreview(); if (saveId) replacePath(viewToPath('settlements', { id: saveId })); },
   };
 }

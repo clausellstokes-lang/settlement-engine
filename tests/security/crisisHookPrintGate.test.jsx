@@ -45,7 +45,7 @@ beforeEach(() => useStore.__reset());
 afterEach(() => cleanup());
 
 const STORED = STRESS_TYPE_MAP.religious_conversion.crisisHook;
-const TWIN = 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone means to use that.';
+const TWIN = 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is about to exploit that.';
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
   const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });

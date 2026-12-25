@@ -23,7 +23,6 @@ import {
   enumerateDossierObjects,
   MATCH,
 } from '../../../src/domain/dossier/dossierSearch.js';
-import { STEP } from '../../../src/domain/dossier/dossierSearchMatch.js';
 import {
   linkMentions,
   mentionScopeFor,
@@ -451,16 +450,17 @@ describe('dossierSearch (X-19b): the one-stop shop of the dossier\'s own objects
     const order = (result, tab) => result.groups.find(g => g.tab === tab)?.objects.map(o => o.names[0]);
 
     // "mara": no exact name. Two prefixes (the HIGH-influence Voskov before the low Voss),
-    // then a whole word of an office (a title says who a person is, S5 of 2026-12-25), then the beginning of a word of a name.
+    // then a word in a name (Marabel's surname starts it), then a text match (a title).
     const mara = searchDossier(searchTown(), 'mara');
-    expect(order(mara, 'npcs')).toEqual(['Mara Voskov', 'Mara Voss', 'Odo Penn', 'Tomas Marabel']);
+    expect(order(mara, 'npcs')).toEqual(['Mara Voskov', 'Mara Voss', 'Tomas Marabel', 'Odo Penn']);
     expect(mara.groups.find(g => g.tab === 'npcs').objects.map(o => o.score))
-      .toEqual([MATCH.PREFIX, MATCH.PREFIX, STEP.KIND, STEP.PART]);
+      .toEqual([MATCH.PREFIX, MATCH.PREFIX, MATCH.WORD, MATCH.TEXT]);
 
-    // An exact name: the person's own card leads its group. The tie names her exactly too, so the two groups run in the strip's
-    // own tab order; the hook stands under the person it is about (S5 of 2026-12-25: a plot hook never before who it is about).
+    // An exact name: the person's own card leads its group. The tie and the hook name her
+    // exactly too, so the three groups tie and run in the strip's own tab order (chair ruling
+    // X-25c: SEARCH_TAB_ORDER follows TAB_GROUPS, Summary's Plot Hooks before World's NPCs).
     const exact = searchDossier(searchTown(), 'Mara Voss');
-    expect(exact.groups.map(g => g.tab)).toEqual(['npcs', 'relationships', 'plot_hooks', 'rumors']); // and a rumour that names her (S4)
+    expect(exact.groups.map(g => g.tab)).toEqual(['plot_hooks', 'npcs', 'relationships']);
     const people = exact.groups.find(g => g.tab === 'npcs');
     expect(people.objects[0].raw).toBe(exact.settlement.npcs[0]);
     expect(people.objects[0].score).toBe(MATCH.EXACT);

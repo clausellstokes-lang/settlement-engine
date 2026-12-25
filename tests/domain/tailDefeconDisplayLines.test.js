@@ -46,8 +46,8 @@ const GONE = [
   ['14075', 'r2s-plague_onset-village-28', 'Much of what', 'eats is brought in from outside; its own land does not produce enough.'], // point 124 (the keys stand on the town's id): re-keyed by identity from r2s-plague_onset-village-11, probed
   ['01134', 'r2s-slave_revolt-town-5', 'keeps order and pays its way', 'eats is brought in by road; its own land does not produce enough.'],
   ['B13779', 'r2s-plague_onset-thorp-0', 'the sick are tended by their own families', "No healer's house stands here; the sick are tended by one of the place's own."],
-  ['B02441', 'r2r-city-2', 'A criminal operation with a hold on part of the place or its trade.', 'A quarter given over to pleasure, some of it barely legal.'],
-  ['B00162', 'r2s-occupied-town-16', 'criminal ring decides what crime is allowed', 'The money from crime here passes through shops that look honest, and whoever runs it keeps out of sight.'],
+  ['B02441', 'r2r-city-2', 'A criminal operation with a hold on part of the place or its trade.', 'A quarter given over to pleasure: a trade that runs at the edge of the law.'],
+  ['B00162', 'r2s-occupied-town-16', 'criminal ring decides what crime is allowed', 'Crime here is run as a business: its money passes through shops that look honest, and whoever runs it keeps out of sight.'],
   ['B11428', 'r2s-plague_onset-town-65', 'It keeps the streets quiet', 'One criminal ring decides what crime is allowed here.'], // point 121: the next vantage in rank (RING-2 > RING-4 > …) // point 124: under the id RING-2 still heads the rank (refused: streets not quiet) and the next is RING-1 (it was RING-4)
   ['09264', 'r2s-plague_onset-thorp-0', 'for about two months at full rations', 'household stores would carry the thorp for about a month and a half at full rations'],
 ];

@@ -47,7 +47,7 @@ describe('the tail re-runs the draw-free word-writers where the word moved', () 
     const { factionRelationships } = withCaptureRelations({ factions, factionRelationships: pairs.map((pair) => ({ pair, captureState: 'adversarial' })) }, 'adversarial');
     expect(factionRelationships.map((/** @type {any} */ r) => r.pair)).toEqual(pairs);
     expect(factionRelationships[0].narrative).toMatch(/^The Officials (?:is|are) hunting .*Thieves/);
-    expect(factionRelationships[1].narrative).toMatch(/^The (?:Military|Guard|Military\/Guard) (?:is|are) making real arrests in the hunt for .*Thieves/);
+    expect(factionRelationships[1].narrative).toMatch(/^The (?:Military|Guard|Military\/Guard) (?:is|are) hunting .*Thieves/);
   });
 
   test('the seat\'s line under a crisis: a village carried from Contested to Legitimacy Crisis takes its twin', () => {

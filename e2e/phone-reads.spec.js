@@ -20,7 +20,6 @@
  */
 import { test, expect } from '@playwright/test';
 import { makeSettlement, prepare, settle } from './support/pageProof.js';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const TREE = process.cwd();
 const PHONE = { width: 390, height: 844 };
@@ -179,7 +178,7 @@ test.describe('at a phone\'s width a fresh town is not rolled again', () => {
       const more = page.locator('.lk-dr-row__more');
       if (await more.isVisible() && !(await more.evaluate((d) => d.open))) await more.locator('summary').click();
       await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-      await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });
+      await expect(page.getByRole('button', { name: /Saved to Library/ }).first()).toBeAttached({ timeout: 15_000 });
       expect(await rolls(), 'no roll once the town is saved').toBe(0);
     });
   }

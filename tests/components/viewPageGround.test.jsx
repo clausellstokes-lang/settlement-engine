@@ -79,9 +79,6 @@ vi.mock('../../src/components/pricing/PricingMomentCard.jsx', () => ({
 vi.mock('../../src/components/GalleryPage.jsx', () => ({
   default: () => <div data-testid="gallery-view">gallery</div>,
 }));
-vi.mock('../../src/components/SettlementsPanel.jsx', () => ({
-  default: () => <div data-testid="library-view">library</div>,
-}));
 vi.mock('../../src/components/GenerateWizard.jsx', () => ({
   default: () => <div data-testid="generate-view">generate</div>,
 }));
@@ -181,25 +178,5 @@ describe('the first render gives each page of `generate` its own ground (unit 1b
         for (const r of H.calls) expect(r.ground).toBe(H.calls[0].ground);
       });
     }
-  }
-});
-
-describe('an address of a settlement that is not in the Library stands on the Library\'s own sheet', () => {
-  const held = { id: 'held', name: 'Held' };
-  const shut = { id: 'shut', name: 'Shut', accessState: 'inactive_plan' };
-  for (const [label, id, store, wash, sheet] of [
-    ['a settlement that is held: a dossier', 'held', { savedSettlementsLoaded: true, savedSettlements: [held] }, 'dossier', 'dossier'],
-    ['not held: the list, which is what the page shows', 'nobody', { savedSettlementsLoaded: true, savedSettlements: [held] }, 'library', 'working'],
-    ['held, but not open on this plan: the list too', 'shut', { savedSettlementsLoaded: true, savedSettlements: [held, shut] }, 'library', 'working'],
-    ['the Library not read yet: a dossier, so that a settlement that opens never changes its ground', 'nobody', { savedSettlementsLoaded: false }, 'dossier', 'dossier'],
-  ]) {
-    test(label, () => {
-      H.route = { view: 'settlements', params: { id }, legacy: false, notFound: false };
-      H.storeState = makeState(store);
-      window.history.replaceState(null, '', `/settlements/${id}`);
-      const w = wrapperOf(render(<App />).container);
-      expect(w.getAttribute('data-wash')).toBe(wash);
-      expect(w.getAttribute('data-sheet')).toBe(sheet);
-    });
   }
 });

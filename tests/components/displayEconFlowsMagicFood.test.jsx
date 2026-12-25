@@ -64,19 +64,19 @@ const NOT = /** @type {const} */ ([
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-11; its food record credits a provision now; the lowest of the family that shows it, the same anchor beside it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2r-metropolis-62', 'economics', 'Blessed stores fill the gap.', 'silent: the food record credits no provision', 'Magic makes some of the goods without the usual materials.'],
   ['r2r-town-9', 'economics', 'Blessed stores fill the gap.', 'Blessed stores ease the shortfall.', 'Blessed stores ease the shortfall.'],
-  ['r2s-famine-city-2', 'economics', 'Druids help the worn-out farmland to yield more.', 'Grove keepers help the worn-out ground to yield more.', 'Grove keepers help the worn-out ground to yield more.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
+  ['r2s-famine-city-2', 'economics', 'Druids help the worn-out farmland to bear.', 'Grove keepers help the worn-out ground to bear.', 'Grove keepers help the worn-out ground to bear.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
   // BAR2-LABELS LB1 (2026-11-15): the reliance rested on this very note, which the card does not print (no provision): re-keyed to the reading the page now bears
   ['r2r-village-25', 'magic', 'Blessed stores fill the gap.', 'silent: the card\'s own note, none', 'Reliance on magicNone'],
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
   ['r2r-town-9', 'economics', 'Blessed stores ease the shortfall.'],
-  ['r2s-famine-city-2', 'economics', 'Grove keepers help the worn-out ground to yield more.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
+  ['r2s-famine-city-2', 'economics', 'Grove keepers help the worn-out ground to bear.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-37; its farmland is not worn out now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-metropolis-80', 'economics', 'Druids help the worn-out farmland to yield more.'],
+  ['r2r-metropolis-80', 'economics', 'Druids help the worn-out farmland to bear.'],
   ['r2r-thorp-0', 'magic', 'Reliance on magicNone'],
   ['r2r-village-25', 'magic', 'Reliance on magicNone'], // BAR2-LABELS LB1 (2026-11-15): re-keyed, as above
 ]);

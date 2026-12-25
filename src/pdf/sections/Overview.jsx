@@ -225,7 +225,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
                 <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>
                   {safe(c.description)}
                 </Text>
-              )}{c.pointPeople ? <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>{safe(c.pointPeople)}</Text> : null}
+              )}
               {c.stakes && (
                 <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], fontStyle: 'italic', marginTop: 1 }}>
                   At stake: {safe(c.stakes)}

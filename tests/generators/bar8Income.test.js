@@ -161,12 +161,9 @@ describe('BAR8 J-INCOME item 5 (K\'s 15c): a chain card\'s outputs are the ones 
   const chain = (/** @type {string} */ house) => ({ chainId: 'adventuring_escort', label: 'Adventuring & Escort', status: 'operational', resourceInputKey: null, entrepot: false,
     processingInstitutions: [house], outputs: ['Armed escort', 'Monster hunting services', 'Dungeon clearance'] });
   const at = (/** @type {string} */ house) => ({ institutions: [{ name: house }], economicState: { activeChains: [chain(house)] } });
-  // RE-KEYED (the economics-true order, E2): a card names a service only where Services sells it, so this claim, what the houses bear
-  // out, is asked without that rule (`magicRule: false`); tests/domain/display/chainsOnPage.test.js holds the rule itself.
-  const borneOut = (/** @type {any} */ c, /** @type {any} */ s) => chainOutputsShown(c, s, { magicRule: false });
   it('a veteran\'s lodge bears out armed escort only; an adventurers\' guild, its monster hunting too', () => {
-    expect(borneOut(chain("Veteran's lodge"), at("Veteran's lodge"))).toEqual(['Armed escort']);
-    expect(borneOut(chain("Adventurers' guild"), at("Adventurers' guild"))).toEqual(['Armed escort', 'Monster hunting services', 'Dungeon clearance']);
+    expect(chainOutputsShown(chain("Veteran's lodge"), at("Veteran's lodge"))).toEqual(['Armed escort']);
+    expect(chainOutputsShown(chain("Adventurers' guild"), at("Adventurers' guild"))).toEqual(['Armed escort', 'Monster hunting services', 'Dungeon clearance']);
   });
   it('the towns of the sample: no card through a veteran\'s lodge alone prints monster hunting or dungeon clearance', () => {
     expectNoSeedFailures(collectSeedFailures(seedsOf('hunt'), (seed) => {
@@ -175,8 +172,8 @@ describe('BAR8 J-INCOME item 5 (K\'s 15c): a chain card\'s outputs are the ones 
       expect(cards.length, `${seed} still works the escort chain`).toBeGreaterThan(0);
       for (const c of cards) {
         const via = (c.processingInstitutions || []).filter((/** @type {string} */ h) => (s.institutions || []).some((/** @type {any} */ i) => i?.name === h));
-        if (via.every((/** @type {string} */ h) => /veteran/i.test(h))) expect(borneOut(c, s).filter((o) => /monster|dungeon/i.test(o)), seed).toEqual([]);
-        expect(borneOut(c, s), `${seed} keeps its armed escort`).toContain('Armed escort');
+        if (via.every((/** @type {string} */ h) => /veteran/i.test(h))) expect(chainOutputsShown(c, s).filter((o) => /monster|dungeon/i.test(o)), seed).toEqual([]);
+        expect(chainOutputsShown(c, s), `${seed} keeps its armed escort`).toContain('Armed escort');
       }
     }));
   });

@@ -78,22 +78,22 @@ const RIVAL_LIKE = new Set(['rival', 'cold_war']);
 // §9 the predatory (leverage) governing archetype — the generosity §2.1 leverage-seat read
 const PREDATORY_ARCHETYPE = /militar|expansion|imperial|warlord|tyran|merc|ambit|opportun|criminal|raid|conquer|hegemon/i;
 
-/** @param {unknown} npc @returns {{ dominant: string[], flaw: string[] }} personality read, every word of each line (lowercased). Pure. */
+/** @param {unknown} npc @returns {{ dominant: string, flaw: string }} personality read (lowercased). Pure. */
 function personaOf(npc) {
   const p = asObject(asObject(npc).personality);
-  return { dominant: traitWords(p.dominant), flaw: traitWords(p.flaw) };
+  return { dominant: String(p.dominant || '').toLowerCase(), flaw: String(p.flaw || '').toLowerCase() };
 }
 /** Does the captive bear a refusing trait (proud/loyal/principled/zealous/pious)? Pure. @param {unknown} npc @returns {boolean} */
 export function hasRefusingTrait(npc) {
   const { dominant, flaw } = personaOf(npc);
-  return [...dominant, ...flaw].some((w) => REFUSE_TRAITS.has(w));
+  return REFUSE_TRAITS.has(dominant) || REFUSE_TRAITS.has(flaw);
 }
 /** Does the captive bear an accepting trait (pragmatic/ambitious/opportunistic) OR a corruptible
  *  flaw? Pure. @param {unknown} npc @param {Set<string>|readonly string[]} corruptibleFlaws @returns {boolean} */
 export function hasAcceptingTrait(npc, corruptibleFlaws) {
   const { dominant, flaw } = personaOf(npc);
   const set = corruptibleFlaws instanceof Set ? corruptibleFlaws : new Set(Array.isArray(corruptibleFlaws) ? corruptibleFlaws : []);
-  return [...dominant, ...flaw].some((w) => ACCEPT_TRAITS.has(w)) || flaw.some((w) => set.has(w));
+  return ACCEPT_TRAITS.has(dominant) || ACCEPT_TRAITS.has(flaw) || set.has(flaw);
 }
 
 /**
@@ -426,4 +426,3 @@ export function persistThirdPartyLedgers(worldState, deposits, weekClock, deposi
   }
   return { worldState: ws, changed };
 }
-import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

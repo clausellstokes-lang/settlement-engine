@@ -1,12 +1,14 @@
 /**
- * PrivacySettings.jsx: the three switches of the Account page (lib/consent.js, model v4).
+ * PrivacySettings.jsx — three plain-language consent toggles (doc §3).
  *
- * essential: "Product analytics". Cookieless, pseudonymous usage events.
- * research:  "Forge research". The structure of settlements and their seeds, no names, prose or secrets.
- * market:    "Market research". The account's usage in totals across many people, which may be shared or licensed.
- * Each is on until it is turned off (the owner's word of 2026-12-25). An account opened before migration 267 was told
- * "off until you turn it on" of the last two: its row says so, consentSync reads it, and the switches here show it.
- * "Do Not Track" has all three off. tests/components/privacyPolicyParity.test.js holds the policy to this roster.
+ * essential — product telemetry (default on unless DNT/opt-out). Cookieless,
+ *             pseudonymous; powers funnels that tune the app.
+ * research  — contribute anonymous STRUCTURAL data (no names/prose/secrets) to
+ *             improve the generator. Consent model v3: OFF by default (opt-IN,
+ *             lib/consent.js), one click to turn on or off; DNT is a hard override.
+ * market    — opt-IN (default off): include usage in aggregate anonymous market
+ *             research that may be shared/licensed. Disclosed in the privacy
+ *             policy (privacyPolicyParity.test.js pins policy ↔ this roster).
  *
  * The reserved fourth, `ai_prose`, left the page (row 988, 2026-12-22): it gated nothing. What an account
  * chose before stays in its stored record (lib/consent.js) and no page reads it.
@@ -16,25 +18,30 @@
  * prior/new service record is the audit trail. Stamp-at-write downgrades apply going
  * forward; full erasure goes through the account-deletion path.
  *
- * The mirror (consentSync.js) carries the choice to the account's other devices and to the
- * server's clamp. Fire-and-forget by design: localStorage is written first and
+ * The write is ALSO mirrored to profiles.telemetry_consent (consentSync.js) so the choice
+ * follows the account to the user's other devices and the server clamp finally has a real
+ * value to clamp against. Fire-and-forget by design: localStorage is written first and
  * remains the offline source of truth, so a failed mirror surfaces as a live-region notice
  * under the toggles and NOTHING reverts. A toggle that silently sprang back would be a
  * worse answer than a stale mirror.
  *
- * There is no pop-up and no first-run notice: the sign-up form says it in one sentence, and this
- * section and the Privacy policy are the disclosure.
+ * The research choice is SILENT — there is no pop-up or first-run notice. This
+ * section IS the disclosure surface: the owner's copy explains, in plain language,
+ * that anonymous settlement structure is studied (never names/prose/secrets), it's
+ * off by default, and it can be turned on or off here at any time.
  *
- * ⛔ THE WORDS FOLLOW THE STORED DEFAULT (P9, 2026-12-06): tests/ui/privacyDefaultWordsContract.test.jsx.
+ * ⛔ THE WORDS FOLLOW THE STORED DEFAULT (P9, 2026-12-06). v3 turned research off
+ * by default, and this section still said "on by default" twice beside a switch
+ * drawn off; tests/ui/privacyDefaultWordsContract.test.jsx.
  */
 import { useEffect, useRef, useState } from 'react';
-import { consentShown, heldOff, setConsent, onConsentChange, dntEnabled } from '../lib/consent.js';
+import { getConsent, setConsent, dntEnabled } from '../lib/consent.js';
 import { pushTelemetryConsent } from '../lib/consentSync.js';
 import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent } from '../lib/authSessionFence.js';
 import { useStore } from '../store/index.js';
-import { SettingRow } from './account/OnOff.jsx';
-import { INK, BODY, MUTED, BORDER, CARD, sans, serif_, FS, SP } from './theme.js';
-import { PHONE_PROSE_FLOOR, PRESSED_FLOOR } from '../design/proseScale.js';
+import { GOLD, INK, BODY, MUTED, BORDER, CARD, sans, serif_, FS, SP } from './theme.js';
+import useIsMobile from '../hooks/useIsMobile.js';
+import { chromeFontSize, PHONE_PROSE_FLOOR, PRESSED_FLOOR } from '../design/proseScale.js';
 
 // THE NOTES STAND AT THE WORDS' FLOOR FOR BODY TEXT, 14 PX, AT THE DESK AS ON A PHONE (CURES LOOK 3; the chair's ruling of
 // 04:10 UTC on 2026-12-16): size only, every word, control and behaviour unchanged.
@@ -43,9 +50,45 @@ const NOTE_SIZE = PHONE_PROSE_FLOOR;
 // 2026-12-16), so no title stands smaller than its note: size only, weight and ink kept.
 const TITLE_SIZE = PRESSED_FLOOR;
 
-/** One of the three: the Account's own line of a setting, "On" and "Off" (account/OnOff.jsx). */
-function Row({ id, title, desc, on, disabled, onToggle }) {
-  return <SettingRow title={title} desc={desc} on={on} disabled={disabled} onChange={(next) => onToggle(id, next)} />;
+function Toggle({ on, disabled, onClick, label }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      style={{
+        flexShrink: 0, width: 42, height: 24, position: 'relative',
+        border: `1px solid ${on ? GOLD : BORDER}`, background: on ? GOLD : '#e8dcc8',
+        cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1, transition: 'background 120ms',
+      }}
+    >
+      <span style={{
+        position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18,
+        background: CARD, transition: 'left 120ms',
+      }} />
+    </button>
+  );
+}
+
+// Rows group by vertical padding alone — the per-row borderBottom drew a false
+// floor on every row (including the last), the same anti-pattern the sibling
+// AccountPreferencesSection's PrefRow already removed. Matching it keeps the two
+// on-page toggle lists consistent (P5).
+function Row({ id, title, desc, on, disabled, note, onToggle }) {
+  const mobile = useIsMobile();
+  return (
+    <div style={{ display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0` }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK }}>{title}</div>
+        <div style={{ fontSize: NOTE_SIZE, color: BODY, marginTop: 2, lineHeight: 1.45 }}>{desc}</div>
+        {note && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginTop: 2, fontStyle: 'italic' }}>{note}</div>}
+      </div>
+      <Toggle on={on} disabled={disabled} onClick={() => onToggle(id, !on)} label={title} />
+    </div>
+  );
 }
 
 /**
@@ -61,26 +104,15 @@ export default function PrivacySettings({ bare = false }) {
   const auth = useStore(state => state.auth);
   const ownerId = auth?.user?.id || null;
   const sessionIdentity = authSessionIdentity(auth);
-  const [consent, setLocal] = useState(consentShown);
+  const [consent, setLocal] = useState(getConsent);
   const [syncError, setSyncError] = useState(false);
   const syncQueue = useRef(Promise.resolve());
   const syncRevision = useRef(0);
   const pendingSyncs = useRef(0);
   const previousOwner = useRef(ownerId);
-  // The switches moved here, sent word for word; the others are held to what the account has off (consentSync.js).
-  // Each goes once a push has taken it: from then on what another device turned off counts here too.
-  const moved = useRef(new Map());
   const dnt = dntEnabled();
 
-  // The account's own "off" arrives after the sign-in, and may arrive after this page has opened.
   useEffect(() => {
-    const read = () => setLocal(consentShown());
-    read();
-    return onConsentChange(read);
-  }, [ownerId]);
-
-  useEffect(() => {
-    if (previousOwner.current !== ownerId) moved.current = new Map();
     // Invalidate UI callbacks for an account that has just signed out or been
     // replaced. Already-issued RPCs remain scoped by their captured JWT.
     syncRevision.current += 1;
@@ -94,25 +126,22 @@ export default function PrivacySettings({ bare = false }) {
 
   const update = (key, value) => {
     const sessionFence = captureAuthSessionFence(useStore.getState().auth);
-    const mine = moved.current;
     const next = setConsent({ [key]: value });
     setLocal(next);
     // Mirror to the account in click order. The choice is already stored locally
     // and in force, but an older opt-in must not arrive after a newer opt-out.
     const revision = ++syncRevision.current;
-    mine.set(key, revision);
     setSyncError(false);
     const write = syncQueue.current.catch(() => {}).then(() => {
       if (!isAuthSessionFenceCurrent(sessionFence, useStore.getState().auth)) {
         return { ok: true, skipped: true, staleSession: true };
       }
-      return pushTelemetryConsent(next, sessionFence.ownerId, mine);
+      return pushTelemetryConsent(next, sessionFence.ownerId);
     });
     pendingSyncs.current += 1;
     syncQueue.current = write;
     write
       .then((result) => {
-        if (result?.ok && !result.skipped) for (const [tier, at] of mine) if (at <= revision) mine.delete(tier);
         if (isAuthSessionFenceCurrent(sessionFence, useStore.getState().auth)
           && syncRevision.current === revision) setSyncError(!result?.ok);
       })
@@ -122,11 +151,6 @@ export default function PrivacySettings({ bare = false }) {
       })
       .finally(() => { pendingSyncs.current = Math.max(0, pendingSyncs.current - 1); });
   };
-
-  // Where the browser sends "Do Not Track" the switches are off, so the last sentence is left out (NEW WORDS 13, row 985).
-  // Nor does it stand beside a switch that the row of an account opened before migration 267 has off: that one is not on.
-  const held = heldOff();
-  const onUntil = (tier) => (dnt || held.includes(tier) ? '' : ' It is on until you turn it off.');
 
   const sectionStyle = bare
     ? { marginTop: 0 }
@@ -139,7 +163,7 @@ export default function PrivacySettings({ bare = false }) {
     <section aria-label="Privacy and analytics" style={sectionStyle}>
       {bare ? (
         // Inline keyword-row title — sits level with the sibling sub-group
-        // headers ("Delete content" and the like) in
+        // headers ("Export my data" / "Delete content") in
         // AccountDataPrivacySection so the embedded instance reads as one more
         // sub-group, not a second concentric card (P5 anti-box-soup).
         <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK }}>
@@ -165,19 +189,20 @@ export default function PrivacySettings({ bare = false }) {
 
       <Row
         id="essential" title="Product analytics"
-        desc={`Which features and settings are used, which kinds of settlement are made, and where people get stuck, under a pseudonym and without cookies.${onUntil('essential')}`}
+        // Where the browser sends "Do Not Track" the switch is off, so the last sentence is left out (NEW WORDS 13, row 985).
+        desc={`Which features and settings are used, which kinds of settlement are made, and where people get stuck, under a pseudonym and without cookies.${dnt ? '' : ' It is on until you turn it off.'}`}
         on={consent.essential} disabled={dnt}
         onToggle={update}
       />
       <Row
         id="research" title="Forge research"
-        desc={`SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write.${onUntil('research')}`}
+        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write. It is off until you turn it on."
         on={consent.research} disabled={dnt}
         onToggle={update}
       />
       <Row
         id="market" title="Market research"
-        desc={`Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people.${onUntil('market')}`}
+        desc="Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people. It is off until you turn it on."
         on={consent.market} disabled={dnt}
         onToggle={update}
       />

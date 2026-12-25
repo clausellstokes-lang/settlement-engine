@@ -493,7 +493,7 @@ function deriveGatheringPlaces(s, ctx) {
 // unrest needs a live trouble, economic collapse prosperity struggling or poor or a real stress); a kind with no pool
 // (corruption and cult among them) is `default` (D0); no real kind, the `none` pool's whole sentence. Each kind's pool
 // (`data/dailyLife/childWarnings.js :: CHILD_WARNINGS`) goes by THE ROUTE (`pickNameable`), keyed by its kind; two kinds
-// join "Children are warned about A, and about B." (one of WARNING_FRAMES). No line true: the EMPTY string (ruling 3).
+// join "Children are warned about A, and about B.". No line true: the EMPTY string (ruling 3).
 
 /** LINES-1b § 1: the tension types that are a live trouble (`history.currentTensions[].type`, the field `facts/uprising.js`
  * reads); crime_wave, corruption_scandal and infiltration_fear are left out (rule 6). */
@@ -503,13 +503,6 @@ const CIVIL_TENSIONS = Object.freeze(['popular_uprising', 'succession_crisis', '
 const ECON_TENSIONS = Object.freeze(['trade_collapse', 'market_crash', 'outside_debt', 'resource_scarcity']);
 /** The threats the defence profile's ratings raise (`threatProfile.js` step 2): a rating alone, no trouble held. */
 const RATING_SURFACE = 'defenseProfile';
-
-/** The words before what children are warned of, one warning or two: the place's own by its name, so that not every page opens alike. */
-const WARNING_FRAMES = Object.freeze([
-  { id: 'W0', one: 'Children are warned about', two: 'Children are warned about' },
-  { id: 'W1', one: 'Parents here warn their children about', two: 'Parents here warn their children about' },
-  { id: 'W2', one: 'The warning children hear most is about', two: 'The two warnings children hear most are about' },
-]);
 
 /** @param {DailyLifeSettlement} s @returns {string[]} the record's live tension types */
 function tensionTypes(s) {
@@ -563,8 +556,7 @@ function deriveChildWarnings(s, ctx) {
       refs.push({ id: t.id, label: t.label, type: 'threat' });
       parts.push(said);
     }
-    const frame = parts.length ? pickRendezvous(WARNING_FRAMES, pickKey(s, 'child_warnings', 'frame'), (f) => f.id) : null;
-    text = frame ? `${parts.length > 1 ? frame.two : frame.one} ${parts.join(', and about ')}.` : '';
+    text = parts.length ? `Children are warned about ${parts.join(', and about ')}.` : '';
   }
 
   return slot('child_warnings', text, 'top threats by severity', refs);

@@ -69,8 +69,8 @@ describe('faithPanelModel', () => {
     // A latent record alone is NOT an embed — the model never reads it.
     const latent = faithPanelModel({ config: { latentPantheon: { patron: { name: 'Secret' } } } });
     expect(latent).toMatchObject({ hasEmbed: false, reading: { deity: null } });
-    expect(latent.line.join(' ')).toMatch(/People here worship in their own way\. They share no creed/);
-    expect(JSON.stringify(latent)).not.toMatch(/Secret/); // anchored: the own-way line is asserted on the same model above
+    expect(latent.line.join(' ')).toMatch(/quiet observances/);
+    expect(JSON.stringify(latent)).not.toMatch(/Secret/); // anchored: the quiet-observances line is asserted on the same model above
   });
 
   it('builds a static (day-one) model from embeds alone, with the effects disclosure', () => {

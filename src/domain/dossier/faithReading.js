@@ -369,7 +369,7 @@ export function faithHasChurchEvidence(reading) {
 export const FAITH_YOURS_LINE = 'The faith’s god and the name of its house of worship are yours to set.'; // CULTURE-TRUE 127 (C1)
 
 /** The quiet-observances line, carried verbatim from the teaser it replaces. */
-export const QUIET_OBSERVANCES_LINE = 'People here worship in their own way. They share no creed, and the shrines name no god.';
+export const QUIET_OBSERVANCES_LINE = 'The people keep their own quiet observances. No single creed holds sway, and the shrines answer to no named god.';
 
 /** @param {string} s @returns {string} */
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -389,17 +389,17 @@ function observanceOf(dial, kept = null) {
   if (kept) {
     // the siege is named by the access line printed before this one; here the road it bars is enough
     const clause = kept === 'quarantine' ? 'while the quarantine holds' : 'while the road is barred';
-    if (dial <= 15) return `Few people keep the rites beyond weddings and burials, and ${clause} even those are small.`;
-    if (dial <= 40) return `People go to the rites on the great feast days, but ${clause} they keep them at home.`;
-    if (dial <= 60) return `Most people go to the rites all through the year, but ${clause} they keep them at home.`;
-    if (dial <= 85) return `People here are devout, but ${clause} they keep the rites at home.`;
-    return `Faith is part of everything people do here; ${clause} the rites are kept at home, and few miss one.`;
+    if (dial <= 15) return `Few folk keep the rites beyond weddings and burials, and ${clause} even those are kept small.`;
+    if (dial <= 40) return `In better times folk attend on the great feast days; ${clause} they keep the rites at home.`;
+    if (dial <= 60) return `In better times most folk attend the rites through the year; ${clause} they keep them at home.`;
+    if (dial <= 85) return `Devotion runs deep, but ${clause} the rites are kept at home, not together.`;
+    return `Devotion runs through every part of life here; ${clause} the rites are kept at home, and few miss one.`;
   }
-  if (dial <= 15) return 'Few people keep the rites beyond weddings and burials.';
-  if (dial <= 40) return 'People go to the rites on the great feast days and keep the lesser ones at home.';
-  if (dial <= 60) return 'Most people go to the rites all through the year.';
-  if (dial <= 85) return 'People here are devout, and go to the rites every week.';
-  return 'Faith is part of everything people do here, and few miss a rite.';
+  if (dial <= 15) return 'Few folk keep the rites beyond weddings and burials.';
+  if (dial <= 40) return 'Folk attend on the great feast days and keep the lesser rites at home.';
+  if (dial <= 60) return 'Most folk attend the rites through the year.';
+  if (dial <= 85) return 'Devotion runs deep, and the rites set the rhythm of the week.';
+  return 'Devotion runs through every part of life here, and few miss a rite.';
 }
 
 /**
@@ -421,13 +421,13 @@ export function observancePhraseOf(dial) {
 /** @param {number} dial @returns {string} the quiet line, banded by the dial */
 function quietOf(dial, shrine = true) {
   const line = dial <= 25
-    ? 'People here worship now and then, each in their own way. They share no creed, and the shrines name no god.'
+    ? 'The people keep their own quiet observances, seldom and lightly. No single creed holds sway, and the shrines answer to no named god.'
     : dial >= 75
-      ? 'People here worship faithfully, each in their own way. They share no creed, and the shrines name no god.'
+      ? 'The people keep their own quiet observances, and keep them faithfully. No single creed holds sway, and the shrines answer to no named god.'
       : QUIET_OBSERVANCES_LINE;
   // R2-CODE-B item 6: "the shrines" presumes a shrine the roster holds (the reading's own `shrine`); where it
   // holds none, the line keeps its creed and names no shrine.
-  return shrine ? line : line.replace(', and the shrines name no god.', ', and no god is named here.');
+  return shrine ? line : line.replace(', and the shrines answer to no named god.', ', and no god is named here.');
 }
 
 /** @param {SeniorCleric} c @returns {string} */
@@ -454,9 +454,9 @@ function factionLineSaid(f, place) {
   // TAIL-CRISIS batch 4 (READ-ALL 03046: "A small voice in the metropolis’s affairs belongs to the New Faith Community" where
   // the record stands it Suppressed): a suppressed power has no voice in the place's affairs; the twin says its standing.
   if (f.suppressed) return `The ${f.name} ${pluralPowerName(f.name) ? 'are' : 'is'} suppressed in ${place}.`;
-  if (f.power >= 30 && !f.anotherGoverns) return `Much of the real power here is with the ${f.name}.`;
-  if (f.power >= 15) return `People listen to the ${f.name} in ${place}’s affairs.`;
-  return `People listen now and then to the ${f.name} in ${place}’s affairs.`;
+  if (f.power >= 30 && !f.anotherGoverns) return `Real political weight rests with the ${f.name}.`;
+  if (f.power >= 15) return `A voice in ${place}’s affairs belongs to the ${f.name}.`;
+  return `A small voice in ${place}’s affairs belongs to the ${f.name}.`;
 }
 
 /**
@@ -478,15 +478,15 @@ export function faithLinesOf(reading, { tierNoun = null } = {}) {
     if (cleric) out.push(clericLead(cleric));
   } else if (reading.accessOnly) {
     out.push(reading.roadBarred
-      ? `${cap(place)} has no house of worship of its own, and the siege keeps its people from the one in the next village.`
+      ? `${cap(place)} has no house of worship of its own, and the siege keeps its people from the next village’s house of worship.`
       // TAIL-CRISIS K2 (READ-ALL B19735 B21207): no walk to a neighbour's church while the quarantine holds.
       : reading.quarantined
-        ? `The people of ${place} walk to the next village for the rites, but the quarantine has stopped that.`
-        : `${cap(place)} has no house of worship of its own, so its people walk to the one in the next village for the rites.`);
+        ? `In better times ${place}’s people walk to the next village for the rites; while the quarantine holds, they do not.`
+        : `${cap(place)} has no house of worship of its own; its people walk to the next village’s house of worship for the rites.`);
     const clericNoun = String(cleric?.role || '').replace(/^the\s+/i, ''); // M-1b: the role carries its article
     if (cleric) out.push(cleric.name ? `${cleric.name}, the ${clericNoun}, lives here.` : `A ${clericNoun} lives here.`);
   } else if (faithHasChurchEvidence(reading)) {
-    out.push(`There is no house of worship in ${place}, but the faith is organized here.`);
+    out.push(`No house of worship stands in ${place}, but the faith is organized here.`);
     if (cleric) out.push(clericLead(cleric));
   } else {
     return Object.freeze([quietOf(reading.dial, reading.shrine)]);

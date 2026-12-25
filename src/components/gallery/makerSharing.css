@@ -1,34 +1,33 @@
 /* makerSharing.css: THE COMMUNITY TAB'S "Sharing" (EDIT PAGE 1, unit U2). On the paper, no boxes: labels in the kit's small
    capitals at the 14 px floor, the two choices close together (the chosen one the black blot, drawn by the shared Button's aria-pressed), the
    address shortened with an ellipsis so that its copy mark always shows. Look choices are listed in the lane's STATE. */
-.ms-form { scroll-margin-top: 6rem; display: grid; gap: 1.25rem; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-body); }
+.ms-form { scroll-margin-top: 6rem; display: grid; gap: 1.25rem; max-width: 40rem; padding-bottom: 3rem; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-body); }
 .ms-group, .ms-field { display: grid; gap: 0.4rem; min-width: 0; }
-.ms-field:has(> input.ms-input) { max-width: 40rem; } /* a title is a short answer; every other line and field runs the paper's length */
-.ms-label { font-size: 0.875rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-deepest); }
+.ms-label { font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-deepest); }
 /* EDIT PAGE 5: a part's label holds the focus after a pick, as a tab's section head does, so it is as wide as its words */
 .ms-label { justify-self: start; }
 .ms-picks { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.ms-hint { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--oc-ink-secondary); }
+.ms-hint { margin: 0; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary); }
 .ms-address { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .ms-address { flex-wrap: wrap; }
-.ms-address__text { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem;
+.ms-address__text { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
   color: var(--oc-ink-body); }
 .ms-copy { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
   padding: 0; border: 0; background: transparent; color: var(--oc-ink-deepest); cursor: pointer; }
 .ms-input { min-height: 2.25rem; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--oc-ink-hairline);
-  background: transparent; color: var(--oc-ink-deepest); font: inherit; font-size: 0.9375rem; }
-.ms-count { justify-self: end; font-size: 0.875rem; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums; }
+  background: transparent; color: var(--oc-ink-deepest); font: inherit; font-size: 15px; }
+.ms-count { justify-self: end; font-size: 14px; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums; }
 .ms-summary { resize: none; field-sizing: content; min-height: 3.2rem; }
 .ms-public { display: grid; gap: 1.25rem; }
 .ms-public[hidden] { display: none; }
-.ms-status { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--oc-ink-deepest); }
-.ms-error { margin: 0; font-size: 0.875rem; color: var(--oc-rubric); } /* the alert lines' house ink (signinSheet.css :: the sign-in's error note) */
+.ms-status { margin: 0; font-size: 14px; font-weight: 700; color: var(--oc-ink-deepest); }
+.ms-error { margin: 0; font-size: 14px; color: var(--oc-rubric); } /* the alert lines' house ink (signinSheet.css :: the sign-in's error note) */
 .ms-presses { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
 .ms-preview { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--oc-ink-hairline); }
 /* U2i: a question asked in place of its press, after the Account page's take-down (the question in the alert lines' ink,
    written on the paper: no box round it and no rule at its left); it takes its own line in the row it stands in */
 .ms-ask { flex: 1 1 100%; display: grid; gap: 0.5rem; } /* on the paper, no side bar (CARDS 1, AA-9 point 4) */
-.ms-ask__q { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--oc-rubric); }
+.ms-ask__q { margin: 0; font-size: 14px; font-weight: 700; color: var(--oc-rubric); }
 /* UNIT D (EDIT PAGE 3): the Description on the paper. No box: the tools on one row with one rule under them, the writing area
    with one rule beneath (the form's own), both rules running the field's width; the count in the Summary's count's form */
 .ms-desc { display: grid; gap: 0.4rem; min-width: 0; }
@@ -36,8 +35,8 @@
 /* a row that can scroll cuts a pressed tool's blot flat, so it scrolls only where large text makes it wider than the field */
 @media (max-width: 18em) { .ms-desc__tools { overflow-x: auto; } }
 .ms-desc__link { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
-.ms-desc__url { border: 0; border-bottom: 1px solid var(--oc-ink-hairline); background: transparent; inline-size: 14rem; max-inline-size: 100%; padding: 0.35rem 0; font: inherit; font-size: 0.9375rem; color: var(--oc-ink-deepest); }
-.ms-desc__area { border: 0; border-bottom: 1px solid var(--oc-ink-hairline); background: transparent; max-height: 14rem; overflow-y: auto; padding: 0.35rem 0; color: var(--oc-ink-deepest); font-size: 0.9375rem; line-height: 1.5; }
+.ms-desc__url { border: 0; border-bottom: 1px solid var(--oc-ink-hairline); background: transparent; inline-size: 14rem; max-inline-size: 100%; padding: 0.35rem 0; font: inherit; font-size: 15px; color: var(--oc-ink-deepest); }
+.ms-desc__area { border: 0; border-bottom: 1px solid var(--oc-ink-hairline); background: transparent; max-height: 14rem; overflow-y: auto; padding: 0.35rem 0; color: var(--oc-ink-deepest); font-size: 15px; line-height: 1.5; }
 /* AT REST FOUR LINES TALL (the chair, 00:10 UTC): the site's floor for a focusable thing ([tabindex], a11y.css) outranks one
    class, so the least height is set through the form and the field; it grows with the words to its own scroll. In use it
    takes the thick line of every field you write in (blot.css), no box. */

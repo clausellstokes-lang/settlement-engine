@@ -410,7 +410,7 @@ describe('8 (c) · the standing names courts only where a court sits (FR25 (c))'
     const n = standings(t).find((x) => x.includes('keeps enough rights of its own'));
     expect(n, 'the standing stands').toBeTruthy();
     expectAbsentWithAnchor(String(n), WITH, TWIN, 'the standing');
-    expect(String(n).replace(TWIN, WITH)).toMatch(/keeps enough rights of its own \(land, courts, levies\) to bargain\.$/);
+    expect(String(n).replace(TWIN, WITH)).toMatch(/keeps enough rights of its own \(land, courts, levies\) to bargain, not simply obey\.$/);
   });
   it('NEGATIVE: beside a courthouse (bar0-metropolis-calm-rand-2) the standing keeps its courts', () => {
     const t = BORN.get('bar0-metropolis-calm-rand-2');

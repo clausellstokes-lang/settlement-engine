@@ -395,10 +395,10 @@ describe('the denial side (the chair\'s ruling A of 2026-11-11)', () => {
     expect(deniesExistence('There is no official recourse here.', THINGS.law.words)).toBe(true);
     expect(deniesExistence('Fragile (private security, no public law)', THINGS.law.words)).toBe(true);
     expect(deniesExistence('It has no wharf of its own.', THINGS.docks.words)).toBe(true);
-    expect(deniesExistence('It is not a prison, but it is run much like one.', THINGS.prison.words)).toBe(false);
+    expect(deniesExistence('It is not a prison, though the distinction is thin.', THINGS.prison.words)).toBe(false);
     expect(deniesExistence('no single barracks could secure a city this size.', THINGS.garrison.words)).toBe(false);
     expect(deniesExistence('The adventurers\' charter hall handles threats the watch cannot.', THINGS.watch.words)).toBe(false);
-    expect(deniesExistence('The owners would not bother with the law', THINGS.law.words)).toBe(false);
+    expect(deniesExistence('The owners would not call the law;', THINGS.law.words)).toBe(false);
     expect(deniesExistence('stalls that pay no market dues.', THINGS.market.words)).toBe(false);
     expect(deniesExistence('services no law permits.', THINGS.law.words)).toBe(false);
   });

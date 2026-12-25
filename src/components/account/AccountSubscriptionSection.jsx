@@ -13,7 +13,7 @@ import { getTierDisplayName } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
 import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
 import { t } from '../../copy/index.js';
-import { BODY, MUTED, serif_, SP, swatch, AMBER } from '../theme.js'; import { FS } from './accountTheme.js';
+import { BODY, MUTED, serif_, SP, FS, swatch, AMBER } from '../theme.js';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -162,7 +162,7 @@ export default function AccountSubscriptionSection({
         <div style={{ marginTop: SP.lg }}>
           <Button
             variant={founderTileShowing ? 'secondary' : 'primary'}
-            size="md"
+            size="lg"
             onClick={onNavigatePricing}
             disabled={!purchasesAreOpen || authLoading}
             style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}

@@ -101,7 +101,7 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
       }
     }), 'a secret past has no roots told and no line');
     // the reading's positive anchor: a fabricated identity is the person's past
-    expect(secretIsPast({ secret: { what: 'Ran from a former life, and made up the name they go by', stakes: '' } })).toBe(true);
+    expect(secretIsPast({ secret: { what: 'Their identity is fabricated. They fled a different life entirely', stakes: '' } })).toBe(true);
     expect(secretIsPast({ secret: { what: 'Hides a deserter in the lodge\'s back rooms', stakes: 'both will hang' } })).toBe(false);
   });
 

@@ -79,7 +79,7 @@ function balanceWarnings(campaign, members) {
   // Stalemate? everyone net-zero (no decisive outcomes).
   if (members.length >= 3 && standings.length === 0 && sieges > 0) out.push({ level: 'info', text: 'Active sieges but no realm contest record yet. Outcomes may be slow to resolve.' });
 
-  if (!out.length) out.push({ level: 'good', text: 'No balance warnings.' });
+  if (!out.length) out.push({ level: 'good', text: 'No balance warnings. The realm looks well-tuned.' });
   return out;
 }
 

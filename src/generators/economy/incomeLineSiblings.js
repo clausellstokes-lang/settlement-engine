@@ -16,13 +16,13 @@ export { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, I
 
 /** The grain line that sells a surplus, and its twin for a town whose own fields do not cover what it eats. */
 
-export const GRAIN_SURPLUS_LINE = 'Surplus from local harvest, sold to nearby settlements and passing merchants. How much there is depends on the season.';
-export const GRAIN_OWN_FIELDS_LINE = 'Grain from local fields, all sold here. The settlement eats more than it grows, so none is left to sell elsewhere.';
+export const GRAIN_SURPLUS_LINE = 'Surplus from local harvest sold to nearby settlements and passing merchants: steady income tied to the growing season.';
+export const GRAIN_OWN_FIELDS_LINE = 'Grain from local fields sold within the settlement: it eats more than it grows, so none is left to sell to other settlements.';
 
 /** Its twin where the roster holds no forge house (COHERENCE-AGREE-8, REVIEW-AGREE-3 T3). UPKEEP-10 (the row banked at
  * point 49, `after-base: defence`): it names no forge, here or elsewhere; it says what its gate makes true (coal among
  * the exports, no siege: `trueIncomeDesc`). */
-export const LOCAL_COAL_SOLD_LINE = 'Coal is dug here and sold to other towns, so what it earns depends on the trade route.';
+export const LOCAL_COAL_SOLD_LINE = 'Coal is dug here and sold on to other towns, so what it earns depends on the trade route.';
 
 export const INCOME_LINE_SIBLINGS = Object.freeze({
   // F7 (REVIEW-AGREE): "surplus" only where the food record holds one — the site's gate is
@@ -50,16 +50,16 @@ export const INCOME_LINE_SIBLINGS = Object.freeze({
 // where no true line is held (the row prints its source and share alone: silence is not a false sentence).
 // BAR4-CORPUS-ECO (REVIEW-BAR-4 C38176, WEAK: one word): "thriving" said of the smallest income share in every one of the 70
 // towns of the census's 720 that print the line (8aef8e7d4): the degree word goes, the trade and its customers stay.
-export const ALCHEMY_TRADE_LINE = 'Reagents, remedies, and healing potions. People come from nearby settlements to buy them.';
-export const ALCHEMIST_SUPPLEMENTS_LINE = 'Herbal remedies and a few potions, made and sold by the local alchemist.';
-export const ALCHEMY_UNDER_SIEGE_LINE = 'Remedies and healing potions, sold only to the people inside while the siege keeps others out.';
-export const REMEDIES_LINE = 'A small trade in remedies and simple preparations, made here.';
-export const REMEDIES_SHORT_LINE = 'Herbs and reagents are running short, so few remedies are made here.';
-export const GRAIN_BOUGHT_LINE = 'Grain bought in farming country, to be sold again or made into other goods here. It earns only while supplies keep coming.';
-export const WOOL_LOCAL_LINE = 'Local flocks give the wool. Weavers and fullers here turn it into cloth that sells across the region.';
+export const ALCHEMY_TRADE_LINE = 'An alchemical trade in reagents, preparations, and curative potions draws customers from surrounding settlements.';
+export const ALCHEMIST_SUPPLEMENTS_LINE = 'Herbal remedies, minor alchemical preparations, and potion sales. The local alchemist supplements conventional trade.';
+export const ALCHEMY_UNDER_SIEGE_LINE = 'Alchemical preparations and curative potions, sold only to the people inside while the siege keeps outside customers away.';
+export const REMEDIES_LINE = 'Remedies and simple preparations, made and sold here: a modest trade.';
+export const REMEDIES_SHORT_LINE = 'Remedies and preparations are made here, but few, while the herbs and reagents they need run short.';
+export const GRAIN_BOUGHT_LINE = 'Grain purchased from farming regions and resold or processed locally; margin depends on stable supply routes.';
+export const WOOL_LOCAL_LINE = 'Local flocks provide raw wool; weavers and fullers convert it to cloth sold across the region.';
 export const WOOL_LOCAL_WORKED_LINE = 'Local flocks provide raw wool, and cloth is woven or finished here.';
-export const WOOL_BOUGHT_LINE = 'Cloth made here from wool that is bought in sheep country. The work stops when the wool does not come.';
-export const FISH_EXPORT_LINE = 'Catch landed and sold fresh or preserved. Much of the salt fish goes to other settlements in the region.';
+export const WOOL_BOUGHT_LINE = 'Wool is bought from sheep country and made into cloth here; the trade lasts only while the wool keeps coming.';
+export const FISH_EXPORT_LINE = 'Catch landed and sold fresh or preserved; salt fish are a major regional export commodity.';
 export const FISH_LANDED_LINE = 'Catch landed here and sold fresh or preserved.';
 export const FISH_SOLD_LINE = 'Fish is sold here, fresh or preserved.';
 /** The fish lines' twin where every fishery near the place is fished out and salted fish is bought in (D5; #77). */
@@ -69,29 +69,29 @@ export const FISH_BOUGHT_LINE = 'The fishery here is fished out; the fish sold n
 export const FISH_RITES_LINE = 'The waters here are worked thin; rites keep the catch coming, and it is landed and sold here.';
 /** The entrepôt row's line (tradeGoods.js prints it) and its twin where no warehouse, toll, customs or caravan house
  * stands (TAIL-DEFECON-3, #07231, X9 29522): goods still pass through the crossroads; no house collects a duty on them. */
-export const ENTREPOT_LINE = 'Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on.';
+export const ENTREPOT_LINE = 'Transit duties, warehouse fees, and re-export premiums from goods passing through the crossroads.';
 export const ENTREPOT_PLAIN_LINE = 'Goods passing through the crossroads, and what their traders spend while they stop.';
-export const QUARRY_LINE = 'Local quarry provides dressed stone to builders nearby, and the income is steady.';
+export const QUARRY_LINE = 'Local quarry provides dressed stone to regional builders: a steady income, as the stone has not far to go.';
 /** The quarry line's twin where the place sells no stone (TAIL-DEFECON-3, #18655): the quarry stands, its stone stays. */
 export const QUARRY_OWN_LINE = 'Stone is quarried here for the place\'s own building.';
-export const MASONS_LINE = 'Masons here work stone brought in from elsewhere and are paid for the work alone.';
+export const MASONS_LINE = 'Stone masons work stone brought in from elsewhere, and what they earn is for the work, not for the stone.';
 /** The tithes line declared on its own text (it names the faith's house), then its constant. */
 const TITHES_RENTS_SET = Object.freeze([
-  Object.freeze({ text: 'Mandatory tithes, and rents from land the faith owns. No other income here is larger.', needs: Object.freeze(['sacredHouse']) }),
+  Object.freeze({ text: 'Mandatory tithes plus rent income from church-owned land dominating the local economy.', needs: Object.freeze(['sacredHouse']) }),
 ]);
 export const TITHES_RENTS_LINE = TITHES_RENTS_SET[0].text;
 export const TITHES_RENTS_PLAIN_LINE = 'Mandatory tithes, and rents from land the faith owns.';
 // The census's lines in this family (CENSUS-2, the chair's message of 2026-11-13): sawmilling where no sawmill stands;
 // trade by road, by sea or in transit under a siege.
-export const TIMBER_LINE = 'Local forest is managed so that it can be felled every year, and the logs are cut into planks here.';
-export const TIMBER_MANAGED_LINE = 'Local forest is managed so that it can be felled every year.';
-export const TIMBER_BOUGHT_LINE = 'Timber bought from forests farther away and sold again or worked here, as long as the trade route is open.';
+export const TIMBER_LINE = 'Local forest provides sustainable timber revenue; managed felling and sawmilling keep production consistent.';
+export const TIMBER_MANAGED_LINE = 'Local forest provides sustainable timber revenue; managed felling keeps production consistent.';
+export const TIMBER_BOUGHT_LINE = 'Timber sourced from more distant forests and resold or processed locally: trade route dependent.';
 /** The market-day line, declared on its own text (it names the market; economicState.js prints its literal, registered there). */
-const MARKET_DAY_SET = Object.freeze([Object.freeze({ text: 'Market day stall fees, and a toll on goods brought into the market.', needs: Object.freeze(['market']), excludes: Object.freeze(['crisis: under_siege']) })]);
+const MARKET_DAY_SET = Object.freeze([Object.freeze({ text: 'Market day stall fees and toll collection on goods entering the market.', needs: Object.freeze(['market']), excludes: Object.freeze(['crisis: under_siege']) })]);
 export const MARKET_DAY_LINE = MARKET_DAY_SET[0].text;
 // TAIL-DEFECON-2 (D10, the chair's ruling of 2026-11-15): a small place that stands no lord's steward or reeve pays no
 // rent to anyone: its row is its own harvest (the name and the line claim no rent and no tenant).
-export const OWN_HARVEST_LINE = 'What the households grow and raise on their holdings. Most people here live by it.';
+export const OWN_HARVEST_LINE = 'What the households grow and raise on their holdings; the main living at this scale.';
 // TAIL-DEFECON-2 (D14, the chair's ruling of 2026-11-15): pilgrims come to a house of pilgrimage: a shrine, a cathedral,
 // a monastery or an abbey, not to a parish church alone. Pilgrim Trade stands only where one does.
 export const PILGRIM_HOUSE_WORDS = Object.freeze(['shrine', 'cathedral', 'monaster', 'abbey', 'relic']);
@@ -164,11 +164,11 @@ export const INCOME_STATE_SIBLINGS = Object.freeze({
  * @param {string} desc the line the branch printed
  * @param {{ roster: ReadonlyArray<string>, besieged: boolean, imports: ReadonlyArray<unknown>, exports: ReadonlyArray<unknown>,
  *   chains: ReadonlyArray<{ chainId?: unknown, status?: unknown }>, top: boolean, source?: string, managedForest?: boolean,
- *   grainFailed?: boolean, fishFailed?: boolean, fisheryExhausted?: boolean, struck?: ReadonlyArray<string> }} f the roster's names lower-cased; the siege; the final trade lists; the chains with their
+ *   grainFailed?: boolean, fishFailed?: boolean, fisheryExhausted?: boolean }} f the roster's names lower-cased; the siege; the final trade lists; the chains with their
  *   states; whether the row is the largest source; its source label; whether the felling is managed (a managed forest,
  *   or a shipbuilding stand a woodcutter works: UPKEEP-16, the chair's ruling (b));
  *   whether the food record names grain as the source a famine failed; the same of fish; whether every fishery near
- *   the place is depleted; the wares the maker took off the imports
+ *   the place is depleted
  * @returns {string}
  */
 /** The chains of the metal trade and of the timber trade, by id (BAR7-ECON item 1). */
@@ -179,7 +179,6 @@ export function trueIncomeDesc(desc, f) {
   const forge = FORGE_HOUSE_WORDS.some((w) => f.roster.some((n) => n.includes(w)));
   // the first ten only: the economy's reconcile pass caps the import list at ten after this (steps/economyReconcilePass.js)
   const bought = (/** @type {RegExp} */ re) => f.imports.slice(0, 10).some((x) => re.test(String(x)));
-  const left = (/** @type {ReadonlyArray<string>} */ wares, /** @type {RegExp} */ re) => wares.some((w) => f.struck?.includes(w)) && !f.imports.some((/** @type {unknown} */ x) => re.test(String(x)));
   const sold = (/** @type {RegExp} */ re) => f.exports.some((x) => re.test(String(x)));
   const impaired = (/** @type {ReadonlyArray<string>} */ ids) => f.chains.some((c) => ids.includes(String(c?.chainId ?? '')) && c?.status === 'impaired'); // by the chain's id, not its printed name
   if (f.besieged && SIEGE_CLOSED_SOURCES.includes(String(f.source ?? ''))) return '';
@@ -223,16 +222,13 @@ export function trueIncomeDesc(desc, f) {
     case ENTREPOT_LINE: return has(/warehouse|toll|customs|caravan|depot/) ? desc : ENTREPOT_PLAIN_LINE;
     // TAIL-DEFECON-3 (#18655, X9 15745): "to regional builders" only where the place sells stone; else its own building.
     case QUARRY_LINE: return !has(/quarr/) || f.besieged ? '' : sold(/stone|marble|granite|slate/i) ? desc : QUARRY_OWN_LINE;
-    case MASONS_LINE: return has(/mason|stonecut/) && !f.besieged && bought(/\b(?:stone|masonry|marble)\b/i) ? desc : '';
+    case MASONS_LINE: return has(/mason|stonecut/) && !f.besieged && bought(/stone|masonry|marble/i) ? desc : '';
     case TITHES_RENTS_LINE: return f.top ? desc : TITHES_RENTS_PLAIN_LINE;
     // BAR2-LABELS LB6 (C16557): "managed felling" only where the managed woodland stands (the sibling's form); a sawmill
     // without it saws the timber and claims no sustained yield.
     // BAR7-ECON item 1 (8f.chain): an impaired timber chain is not described as working
     case TIMBER_LINE: return impaired(TIMBER_CHAINS) ? TIMBER_SHORT_LINE : has(/sawmill|lumber/) ? (f.managedForest ? desc : TIMBER_SAWN_LINE) : f.managedForest ? TIMBER_MANAGED_LINE : TIMBER_PLAIN_LINE;
-    // a ware the maker took off the imports is bought in no more, unless another of them names it still
-    case FISH_BOUGHT_LINE: return f.besieged || left(['salted_fish'], /\bsalt(?:ed)? fish\b/i) ? '' : desc;
-    case TIMBER_BOUGHT_LINE: return f.besieged || left(['timber', 'sawn_timber'], /\b(?:timber|lumber)\b/i) ? '' : desc;
-    case MARKET_DAY_LINE: return f.besieged ? '' : desc;
+    case TIMBER_BOUGHT_LINE: case MARKET_DAY_LINE: return f.besieged ? '' : desc;
     default: return desc;
   }
 }
@@ -249,10 +245,10 @@ export const HOUSE_OF_WORK_LABEL = 'Local Trades';
 /** The houses of work and each trade's own sentence; the first such house on the roster speaks. */
 export const HOUSE_OF_WORK_LINES = Object.freeze([
   Object.freeze({ re: /\bfisher|\bfishing\b/, text: 'What the fishers land is sold here.' }),
-  Object.freeze({ re: /\bwoodcutter/, text: 'The woodcutters sell their wood here.' }),
-  Object.freeze({ re: /\bhunter/, text: 'Hunters bring in game and hides and sell them here.' }),
+  Object.freeze({ re: /\bwoodcutter/, text: 'The wood the woodcutters cut is sold here.' }),
+  Object.freeze({ re: /\bhunter/, text: 'The game and hides the hunters bring in are sold here.' }),
   Object.freeze({ re: /\bmine\b/, text: 'What the miners dig is sold here.' }),
-  Object.freeze({ re: /\bquarr/, text: 'The quarrymen\'s stone is sold here.' }),
+  Object.freeze({ re: /\bquarr/, text: 'The stone the quarrymen cut is sold here.' }),
 ]);
 
 /**

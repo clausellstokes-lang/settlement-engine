@@ -18,11 +18,11 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 describe('the rows read the roster and the seat', () => {
   it('the bakers only where a bakery stands', () => {
     expect(PRESSURE_SENTENCES.famine({ name: 'X', hasBakery: true })[3]).toMatch(/^The bakers of X/);
-    expect(PRESSURE_SENTENCES.famine({ name: 'X', hasBakery: false })[3]).toBe('People in X are stretching their food with things that are not food. Everyone can taste it and nobody has complained.');
+    expect(PRESSURE_SENTENCES.famine({ name: 'X', hasBakery: false })[3]).toBe('What people eat in X is being stretched with things that are not food; everyone can taste it, and the fact that nobody complains is the most alarming part.');
   });
   it('the siege\'s terms are the governing power\'s to decide', () => {
     expect(PRESSURE_SENTENCES.under_siege({ name: 'X', govFaction: 'the elder council', topNPCName: 'Khadija al-Aziz', topNPCRole: 'priest' })[0])
-      .toBe('X is surrounded and its supply lines are cut. People are losing heart, and the elder council is deciding whether to ask for terms or wait for relief that may not come.');
+      .toBe('X is surrounded. Supply lines are cut, morale is fracturing, and the elder council is deciding whether to negotiate terms or hold out for relief that may not be coming.');
   });
 });
 

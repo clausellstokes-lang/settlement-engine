@@ -3,7 +3,7 @@ import React from 'react'; import { usedTool } from '../../lib/usage.js';
 import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { t } from '../../copy/index.js';
 import {
-  BODY, FS, sans } from '../theme.js'; import { DOSSIER_MAX } from '../dossier/dossierMax.js';
+  BODY, FS, MUTED, PAGE_MAX, SP, sans } from '../theme.js';
 import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { tagWords } from './listingWords.js';
 import { useStore } from '../../store/index.js';
@@ -33,7 +33,6 @@ import ReadersSay from './ReadersSay.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
 import '../../styles/wash/wash-gallery.css';
-import '../../styles/wash/wash-dossier.css'; // the page where a settlement does not open keeps the footer's torn head too, though no dossier loads there
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 
@@ -49,29 +48,6 @@ const COMMENTS_ID = 'gallery-comments';
 /** What a press came to, plain on the paper with no box (NEW WORDS 4, row 256): a failure in red and at once, a result in the ink. */
 function Said({ failed = false, children }) {
   return <p role={failed ? 'alert' : 'status'} aria-live={failed ? 'assertive' : 'polite'} className={failed ? 'gv-said gv-said--bad' : 'gv-said'}>{children}</p>;
-}
-
-/** The site's paper on the Gallery's own painting (the chair's ruling of 13:05 UTC, choice 53 struck): the Gallery's own generated outline,
- *  drawn as the wash draws its paper on every page that stands on a painting. `within`: on a page that already shows a painting.
- *  @param {{ role?: string, within?: boolean, children: React.ReactNode }} props */
-function GonePaper({ role, within = false, children }) {
-  return (
-    <div className={within ? 'sg gv-gone gv-gone--within' : 'gv-page sg gv-gone'}>
-      {!within && <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />}
-      <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading">
-        <div className="sg-sheet gv-gone__sheet" role={role}>{children}</div>
-      </div>
-    </div>
-  );
-}
-
-/** The wait is one plain line, announced politely, on the same paper as a settlement that does not open: no word stands on a painting. */
-function Opening({ within = false }) {
-  return (
-    <GonePaper within={within}>
-      <p role="status" aria-live="polite" style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'] }}>Opening the settlement…</p>
-    </GonePaper>
-  );
 }
 
 export default function GalleryDetail({
@@ -130,7 +106,12 @@ export default function GalleryDetail({
   }, [tabTitle]);
 
   if (loading) {
-    return <Opening />;
+    // The wait is one plain line, announced politely (the bordered plate that stood over it is gone: the site draws no boxed panels).
+    return (
+      <p role="status" aria-live="polite" style={{ maxWidth: PAGE_MAX, margin: '0 auto', padding: SP.lg, color: BODY, fontFamily: sans, fontSize: FS['14'], textAlign: 'center' }}>
+        Opening the settlement…
+      </p>
+    );
   }
 
   // A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55) and (56); the chair's orders of 12:21 and 12:38 UTC on 2026-12-16): one
@@ -141,14 +122,21 @@ export default function GalleryDetail({
     const failed = error === READ_FAILED_TITLE; // the read failed: nothing is known of its maker
     const line = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : NOT_OPEN_WHY;
     return (
-      <GonePaper role="alert">
+      <div className="gv-page sg gv-gone">
+        <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />
+        {/* the site's paper (the chair's ruling of 13:05 UTC, choice 53 struck): the Gallery's own generated outline, drawn as the
+            wash draws its paper on every page that stands on a painting */}
+        <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading">
+        <div className="sg-sheet gv-gone__sheet" role="alert">
           <h1 className="gv-gone__title">{failed ? READ_FAILED_TITLE : NOT_OPEN_TITLE}</h1>
           {!failed && <p className="gv-gone__line">{line}</p>}
           <p className="gv-gone__acts">
             <Button variant="primary" onClick={onBack}>Go to the Gallery</Button>
             <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>
           </p>
-      </GonePaper>
+        </div>
+        </div>
+      </div>
     );
   }
 
@@ -173,7 +161,7 @@ export default function GalleryDetail({
   // title, the author's name, the dossier in the player view and a quiet Report.
   if (dossier.unlisted) {
     return (
-      <React.Suspense fallback={<Opening />}>
+      <React.Suspense fallback={<p role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>Opening the settlement…</p>}>
         <PartyLinkView dossier={dossier} auth={auth} onReport={onReport} reportBusy={reportBusy} said={saidAt('report')} notice={onPaper ? said : null} onSignIn={signIn} />
       </React.Suspense>
     );
@@ -298,9 +286,9 @@ export default function GalleryDetail({
     <div className="gv-page">
       <style>{GALLERY_RESPONSIVE_CSS}</style>
       <div className="gv-ground" aria-hidden="true" style={ground ? { backgroundImage: `url("${String(ground).replace(/"/g, '%22')}")` } : undefined} />
-      <div className="gv-body" style={{ maxWidth: DOSSIER_MAX }}>
+      <div className="gv-body" style={{ maxWidth: PAGE_MAX }}>
         <section style={{ minWidth: 0 }}>
-          <React.Suspense fallback={<Opening within />}>
+          <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
           </React.Suspense>
         </section>

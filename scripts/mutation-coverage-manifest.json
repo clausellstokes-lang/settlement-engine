@@ -17,7 +17,7 @@
     "new invariant with no entry REDS; stale entry REDS; label claims match the",
     "sweep script bidirectionally; uncovered count matches the baseline exactly."
   ],
-  "uncoveredBaseline": 185,
+  "uncoveredBaseline": 186,
   "rationales": {
     "close-head-214-mutants-executed-2026-12-02": "THE CLOSE's head migration 214 (the ledger-leak cure re-laid over the working line's sanitizer; the tie-role carry reading a directed tie's ends). Its catching power is EXECUTED: on the chain cut at 213 every arm's control holds the leak (the replaced words and the edit's time served; the tie roles unchanged), so no arm passes vacuously. Mutants run on the migration file (copied aside and restored byte-identical): the tie carry's two ends swapped -> 2 of 5 red (killed); the cure moved BEFORE the line's root pass -> 0 red, EQUIVALENT by reading (both orders read the already-sanitized document and the root pass's name mask walks every string either way; recorded in commit 25ecdc818). SUPERSEDED (CLOSE 2, the chair's ruling CL-2, 2026-12-04): the two orders are NOT equivalent (an independent reader executed the moved cure); 214 now runs the carries BEFORE the root pass, held by tests/security/closeCarryLikeWithLike.pglite.test.js (its own rationale below). CL-3 (2026-12-04): every head of the pending chain now holds 204's guarantee, so the chain cut at 213 no longer holds the leak; this file's two controls were re-keyed by identity (the replaced words' anchor is the stored record; at 213 the directed tie's roles are withheld by 204's carry).",
     "engine-cure-edge-client-ip-mutants-executed-2026-12-06": "ENGINE-CURE 1 (the sixteenth chair's cure 1 on engine-generate, 2026-12-06): `_shared/requestMeta.ts :: edgeClientIp` and its sentinel. Its catching power is EXECUTED: mutants run on requestMeta.ts (copied aside and restored byte-identical, sha256 checked), each with this file and tests/build/engineGenerateCallerBucket.test.js: x-forwarded-for and x-real-ip read after cf-connecting-ip -> 2 of 5 red here (killed); the shape check dropped -> 1 red (killed); IPv6 refused by the shape check -> 1 red (killed); the shared value not the literal 0.0.0.0 -> 1 red (killed); readRequestMeta's x-forwarded-for step dropped -> 1 red (killed). The mutation targets sit in an edge-function source the sweep's dirty-tree guard protects, so a standing plant adds churn without adding proof strength beyond the executed control.",
@@ -106,10 +106,6 @@
     "server-veil-units-2-4-red-first-2026-12-06": "SERVER-VEIL UNITS 2 AND 4 (the sixteenth chair's builder seat, 2026-12-06; migration 217 and its client twin). tests/security/hiddenPowerAnyCase.pglite.test.js holds, on the whole migration chain under PGlite beside 216, as anon through the gallery dossier and a shared map's member (tests/security/servedRecordPglite.js): no string of the served record or of the served chronicle names a hidden power in any letter case; the server's case fold equals the client's over U+0020..U+D7FF; the server's text mask equals the client's on a case set; an old save's hidden power (its roster keyed name) is masked in the record and the log; the client projects the server's record and masks the server's log; a town with nothing hidden and the owner's Reveal DM share are byte-equal to 216. tests/security/oldRosterShapeOnPlayersPage.test.jsx holds, on three served births turned to the old roster shape, that the players' Overview, History and Power tabs name the hidden power in no letter case and that a share not known prints no figure (no percent, no power figure, no row figure, no heading of shares), with a control in the current shape. WHY A RATIONALE: both files carry their witnesses in memory (constructed towns, births) and read the migration chain directly, so a regression reds them with no sweep plant, and a sweep plant's git-checkout revert is the shared-tree hazard of wf8a-faith-kind-pools-executed-2026-08-21. EXECUTED RED on the parent 8de420015: the chain file 6 of 7 (all but the byte-equal arm), the page file 2 of 4. PLANTS EXECUTED, each restored byte for byte (sha256 checked): 217's root mask back to the exact replace (4 red across the chain file and the History-tab file); 217's log mask back to the exact replace (2); the client's mask compared unfolded (2); the client reading faction only (1); 217's hidden names reading faction only (2); one Cyrillic capital dropped from 217's fold table (1); every share read as known (1); the roster row printing its raw figure (1); the bar's figure label kept for an unknown share (1); the heading's tail printed with no share known (1). SERVER-VEIL 2, UNIT 4 RULED (b) (2026-12-06): a power's name is read by ONE rule on both sides, the estate's one reader (src/domain/factionRefs.js :: factionDisplayNameOf; 217 :: _gallery_power_name: faction trimmed by JavaScript's trim, else name; a number's text). Four arms in the chain file: a padded hidden name and an empty or blank faction beside a name, on the three roads and the page; the client twin on those towns and a hidden number; the twin over every character of U+0001..U+FFFF at either end and inside a name; the twin over a sample of every form JSON.stringify writes for a finite number of size 1e-6 up to 1e21. EXECUTED RED on the parent 1f0a10cdb2: 4 of 11 (the two road arms by the leak; the two twin arms, the parent having no such reader). PLANTS EXECUTED, each restored byte for byte (sha256 checked): the client's names back to faction ?? name (2 red); the client's row drop reading faction (1); the client's log public names reading faction ?? name (1); 217's trim the database's default (3); 217's number read as no name (3); 217 with no fall-through to name (5); 217's row drop reading faction (2); 217's log public names reading faction (4). THE READER'S SIX PROOFS (the chair's message, 2026-12-06): the number's text made one rule on both sides (217 :: _gallery_js_number_text: the stored decimal's fewest digits that read back as the same double, printed by ECMAScript's Number::toString; an overflow no number, an underflow 0), pinned over every biased exponent of the double with both signs and subnormals and over stored texts JSON.stringify never writes; the trim and the fall for every kind of faction; ONE READER ON EVERY ROAD over a new, an old and a mixed roster (the server's names, the root pass, the log's mask and public names, the client's twins, the page on three roads). The file 13 of 13. PLANTS RE-EXECUTED on the 13 arms, each restored byte for byte: client names faction ?? name 3; client drop 1; client log public names 2; default trim 5; number as no name 4; number as the database prints it 1; number not shortened 1; number with no exponent form 1; no fall-through 8; SQL drop 2; SQL log public names 5. SERVER-VEIL 3, B0 (a reference to a power is read as a power's name is, on both sides): the arm 'A REFERENCE IS READ AS A NAME IS (B0)' red on the parent c4ccd047d1, green at a8f365044; seven plants each red and restored byte for byte (sha256): the client's conflicts, stakes and log target read as stored (3), the SQL's conflicts, stakes in one entry, stakes in an array and log target read as stored (4). SERVER-VEIL 3, B1 (no column of a served gallery row names a hidden power of its record, in any letter case): the arm 'THE COLUMNS OF A SERVED ROW (B1)' red on the parent a8f365044, green with the cure; five plants each red and restored byte for byte (sha256): a dossier column unmasked, a listings-only column unmasked, no hidden names read, the names read by another rule than the one reader (each the chain file), the tile rows' search_path left bare (tests/lint/migrationSearchPathPin.test.js)."
   },
   "invariants": {
-    "tests/security/conflictPeopleServed.test.js": {
-      "kind": "rationale",
-      "rationale": "WHO A READER'S PAGE NAMES FOR EACH POWER IN A CONFLICT (CONFLICT PEOPLE, 2026-12-25, lane/conflict-people-2026-12-25; domain/people/pointPeople.js :: readerPointPeopleOf). * WHAT IS GUARANTEED: over 36 forged settlements of the six sizes, two of each size under a crisis, as a reader is served them at rest, with the ties the maker may show shown, with a point person's card closed and with the tie between the two closed, the pair a reader's page names is the maker's own pair or nobody, each of the two is in the served record with the id, the name, the first place in the power and the tie, and the first in rank alone is never a reader's line. PLANTS EXECUTED on a scratch copy, each red, the files restored: (1) the reader's reading given the plain reading of the maker (any pair at odds the served record shows) reds four of its five cases, since a served record that leaves a tie out shows another pair than the maker's; (2) the line built for a reader by the maker's reading reds all five. WHY RATIONALE, NOT kind:'mutation': its catching power is executed in the test body against the product's own projections (publicSafe.js, galleryVeil.js) on generated records, and the sweep's single-file plants would repeat the two plants named here."
-    },
     "tests/domain/townEdit/placesAnew.test.js": {
       "kind": "rationale",
       "rationale": "EVERYBODY IN THEIR PLACE AFTER A CHANGE (RANKS B, C and D, 2026-12-24). Its catching power is EXECUTED in the test body: over twenty forged settlements of six sizes it takes one step of every kind through the editor's one door and reds where a place, a tie or a figure no longer holds or is changed and not listed, and takes an institution, a person, a crisis and a tie out and puts each back and reds where anybody stands elsewhere; the tie its maker worded is held beside the same tie unworded, which does move. Each member counts what it met and reds on none. Red at e04c00436d, where a step ranked by its own way or not at all."
@@ -553,6 +549,9 @@
     "tests/build/ciCheckParity.test.js": {
       "kind": "uncovered"
     },
+    "tests/components/covenantClaimsParity.test.js": {
+      "kind": "uncovered"
+    },
     "tests/components/handbookClaimsParity.test.js": {
       "kind": "uncovered"
     },
@@ -649,14 +648,6 @@
     "tests/design/roadmapGrammar.test.jsx": { "kind": "mutation", "label": "site-page-about each state of the Roadmap stands under the grammar rule" },
     "tests/copy/wordsBuildC.pins.test.js": { "kind": "mutation", "label": "words-build-c/RULED-7 S6 the reactivation refusal says Try again" },
     "tests/copy/livingWorldClaim.test.js": { "kind": "mutation", "label": "site-defects-c/P10 Pricing sells the living realm as the code runs it" },
-    "tests/data/contraryTraits.test.js": {
-      "kind": "rationale",
-      "rationale": "TRAIT CHOICES (2026-12-25): the list of the traits that do not go together (data/people/contraryTraits.js) against the forge's own two pools. Proved by hand: a word misspelt in the list and the pairs read one way alone each red this file."
-    },
-    "tests/data/traitWords.test.js": {
-      "kind": "rationale",
-      "rationale": "TRAIT CHOICES (2026-12-25): a trait's line read by its words (data/people/traitWords.js), and every rule that looks a trait up. Proved by hand: a line never split reds the whole file, and one reader (corruption.js) that takes the line whole reds the arm that names every reader."
-    },
     "tests/data/w2FixDataArrival.test.js": {
       "kind": "rationale",
       "rationale": "THE COLD LIST'S LINES (W2-FIX-DATA, 2026-11-13; the REVIEW-W2B cold list). Its catching power is EXECUTED in the test body: every member asserts BOTH cases of a line through the real draw site or door with the real fact readers, the town that makes it false (the line must not print) and the town where it is true (the line must still print), so a declaration dropped or a twin mis-keyed reds the one, and a declaration that refuses everywhere reds the other; every reworded line is asserted present before its old wording is asserted absent. Each member was RED at the commit before its cure and green at it (the commit bodies name them)."
@@ -827,11 +818,6 @@
     "tests/data/sampleSettlements.test.js": {
       "kind": "uncovered"
     },
-    "tests/data/sampleWords.test.js": {
-      "kind": "rationale",
-      "rationale": "WHAT IS WRITTEN FOR A SAMPLE CHANGES ITS WORDS AND NO FACT, AND IS LEFT OUT AS SOON AS IT IS NO LONGER TRUE (SAMPLE WORDS, 2026-12-25). Its catching power was EXECUTED red-first twice against src/lib/sampleWords.js: with `needs` ignored six cases red (an institution removed, one in ruins, a person renamed or gone, a row that moved up, time passed, a text without its needs); with `was` ignored one reds (a sentence the forge says otherwise now). The guard's thirty refusals are plants of their own, each a faulty file read by the same reader that passes the good one. WHY A RATIONALE RATHER THAN A STANDING SWEEP PLANT: the other half of the subject is the forge itself, which the three files are held against at every run.",
-      "kindNote": "rationale rather than a standing sweep plant: the forge and the three written files are the subject; the red-firsts are recorded here."
-    },
     "tests/data/stressTypeRegistration.test.js": {
       "kind": "uncovered"
     },
@@ -928,10 +914,6 @@
     },
     "tests/docs/architectureFreshness.test.js": {
       "kind": "uncovered"
-    },
-    "tests/docs/brandAndStyle.test.js": {
-      "kind": "mutation",
-      "label": "docs/the style guide says what the code holds"
     },
     "tests/docs/compendiumDataFreshness.test.js": {
       "kind": "uncovered"
@@ -6083,10 +6065,6 @@
       "kind": "rationale",
       "rationale": "THE SEARCH FIELD'S EXAMPLE NEVER SHOWS A READER WHAT THE READER IS NOT SERVED (the twenty-fifth chair's order of 2026-12-21, WORDS 3 unit 3, THE SECURITY CLASS). Introduced by commit 3027abe8ee (2026-12-21: \"words-d unit 3: the search field's example is a word found where it is shown\"); the lane's record names it (docs/chair/2026-12-21/twenty-fifth/words-d/STATE.md). WHY RATIONALE, NOT kind:'mutation': it forges real settlements and reads the finished record; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
     },
-    "tests/security/dossierSearchPages.test.jsx": {
-      "kind": "rationale",
-      "rationale": "S6 OF THE LANE SEARCH WORDS: the seat, the goods, the armed forces, the crisis and the rumours that the dossier's search finds betray nothing to a reader. Introduced on 2026-12-25 by the lane search-words (docs/chair/2026-12-25/search-words/STATE.md). WHY RATIONALE, NOT kind:'mutation': it forges twelve settlements, plants a hidden house, secrets, hooks and unshared rumours, renders the pages each reader is served and holds the search to their printed words, so a planted fault in one source line would only repeat what its four proofs read from the finished pages; its counts keep each of them from being empty."
-    },
     "tests/security/dossierSearchWords.test.js": {
       "kind": "rationale",
       "rationale": "SEARCH 1 (the chair's AA-2 point 8 (i)): THE GUARANTEE OF THE COMMON WORDS. Introduced by commit ccba81ccc9 (2026-12-20: \"SEARCH 1, push 1: the dossier's search finds by common words, in order of relevance\"); the lane's record names it (docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md). WHY RATIONALE, NOT kind:'mutation': it forges real settlements and reads the finished record; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
@@ -6655,10 +6633,6 @@
       "kind": "rationale",
       "rationale": "migration 265 on the WHOLE chain, called in the browser's own role: a change is written for the signed-in maker alone and read by the maker alone, what was kept is not rewritten, the time of a change is held to its bounds, nothing is cut, each bound for the hour and the day counts alone, each refusal has a code of its own. Introduced by TABLES (2026-12-24, lane/tables-2026-12-24); the plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
     },
-    "tests/security/consentAllOnDefault.pglite.test.js": {
-      "kind": "rationale",
-      "rationale": "migration 267 on the WHOLE chain: an account made by the sign-up after it has all three switches on with no stamp and no history; every row that stood before, chosen or not, is letter for letter what it was; the printed rollback sets the default of before. Introduced by ACCOUNT (2026-12-25, lane/account-2026-12-25). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and the boot is heavy; no standing plant for it stands in the sweep."
-    },
     "tests/security/settlementVersions.pglite.test.js": {
       "kind": "rationale",
       "rationale": "migration 266 on the WHOLE chain, called in the browser's own role: a version on every day a settlement changed, at nine in New York, and one for each snapshot, read by the maker alone and gone after 30 days; a restore, its undo and its redo give back letter for letter what stood, and what is closed stays closed. Introduced by TABLES (2026-12-24, lane/tables-2026-12-24); the plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
@@ -6666,10 +6640,6 @@
     "tests/security/settlementRestoreEyes.pglite.test.js": {
       "kind": "rationale",
       "rationale": "migration 266 on the WHOLE chain, called in the browser's own role: what a restore leaves open to readers is only what stands open today in the same words, or was open in that version while nothing of its kind has been hidden by hand since; Undo and Redo give the list of hides back letter for letter; a hide is written with its number or not at all. Introduced on 2026-12-24 (lane/versions-closed-2026-12-24); the plants made on scratch copies are in tables/STATE.md. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
-    },
-    "tests/security/supportPictures.pglite.test.js": {
-      "kind": "rationale",
-      "rationale": "migration 268 on the WHOLE chain, called in the browser's own role and the server's: a message to Support and its pictures are written together or not at all, a picture is of one message of its own account, no client reads or changes a file, whoever may read the ticket is told of its pictures and nobody else, a day holds 24 of them and 36 MB, and they go with the ticket and with the account. Introduced by SUPPORT PICTURES (2026-12-25, lane/support-pictures-2026-12-25); eighteen plants made on scratch copies, each caught, are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
     },
     "tests/ui/compendiumEntryCensus.test.jsx": {
       "kind": "rationale",

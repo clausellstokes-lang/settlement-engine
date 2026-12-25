@@ -1,15 +1,15 @@
 /**
  * @vitest-environment jsdom
  *
- * compendiumLongOrNarrow.test.jsx: EVERY COMPENDIUM PAGE IS LONG (the owner, 2026-12-25: every page but a settlement's on the wide paper, its text over
- * the paper's full length). RE-AIMED: until then a section and an entry stood on a narrow sheet (the owner's rule of 2026-12-19).
+ * compendiumLongOrNarrow.test.jsx: EVERY COMPENDIUM PAGE IS LONG OR NARROW, NEVER NARROW TEXT ON WIDE PAPER (the owner,
+ * 2026-12-19: "We should have each page in long format or narrow"; the chair's unit C1 of 03:33 UTC).
  *
- * (1) The front page, a section page and an entry page stand on the one wide sheet, and no rule of the Compendium's own sheet caps
- *     a line of text, a list or the search field.
- * (2) An address whose entry is not in the index shows the front page, and is replaced by /compendium.
+ * (1) The front page stands on the long sheet; a section page and an entry page on the narrow (reading) sheet, as About
+ *     does; the custom content page keeps its own ground.
+ * (2) Since an entry's address now takes the narrow sheet, an address whose entry is not in the index (it shows the front
+ *     page) is replaced by /compendium, so the front page never stands on the narrow sheet.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { render, cleanup } from '@testing-library/react';
 
 import { resolveViewBackground } from '../../src/config/pageBackgrounds.js';
@@ -32,19 +32,12 @@ const widthAt = (path) => {
   return { loc, bg: resolveViewBackground({ view: loc.view, params: loc.params || null, search: window.location.search }) };
 };
 
-describe('the Compendium: every page long', () => {
-  it('the front page, a section and an entry stand on the one wide sheet', () => {
+describe('the Compendium: long or narrow', () => {
+  it('the front page is long; a section and an entry are narrow, as About is', () => {
     expect(widthAt('/compendium').bg.width).toBe('working');
     for (const path of ['/compendium/institutions', '/compendium/a-z', '/compendium/economy', '/compendium/tier-thorp']) {
-      expect(widthAt(path).bg.width, path).toBe('working');
+      expect(widthAt(path).bg.width, path).toBe('reading');
     }
-  });
-
-  it('no rule of its sheet caps a text, a list or the search field', () => {
-    const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    const capped = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) => /(?:^|[;\s])max-width:/.test(body)).map(([, sel]) => sel.trim());
-    // the mark under a tile keeps inside its tile; the seven sizes wrap evenly on a narrow paper
-    expect(capped).toEqual(['.sg .cx-tile-pill', '.sg .cx-filters:has(> :nth-child(7):last-child)']);
   });
 
   it('an address whose entry is not in the index is replaced by /compendium (the front page never on the narrow sheet)', async () => {
@@ -55,7 +48,7 @@ describe('the Compendium: every page long', () => {
       const { container } = render(<CompendiumPanel standalone routeEntry={loc.params.entry} />);
       expect(container.querySelector('nav[aria-label="Compendium sections"]'), 'the front page is drawn').not.toBeNull();
       expect(here(), 'the dead address is replaced').toBe('/compendium');
-      expect(widthAt(here()).bg.width, 'and stands on the wide sheet').toBe('working');
+      expect(widthAt(here()).bg.width, 'and stands on the long sheet').toBe('working');
       cleanup();
       // control: a real entry keeps its address
       const real = widthAt('/compendium/tier-thorp').loc;

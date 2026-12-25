@@ -5,7 +5,6 @@
  * asked of the server, and each was in the record it answered.
  */
 import { test, expect } from '@playwright/test';
-import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MAKER = {
   user: { id: 'mock-changes-kept', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -43,7 +42,7 @@ test('an institution, a crisis and a trade good are added, saved, and stand afte
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 60_000 });
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 30_000 });
   const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });

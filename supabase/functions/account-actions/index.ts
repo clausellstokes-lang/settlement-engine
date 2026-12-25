@@ -59,7 +59,6 @@ import {
 // role gating + botGuard, but a misconfigured deploy must not silently allow any
 // origin. The shared module honors ALLOWED_ORIGINS / CLIENT_URL.
 import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
-import { picturesAsked, threadWithPictures } from "../_shared/supportPictures.ts";
 
 function corsHeadersFor(req: Request): Record<string, string> {
   return sharedCorsHeaders(req);
@@ -252,7 +251,7 @@ export async function handleAccountActions(
     const {
       action, graceDays: graceOverride, confirm,
       // A5 ticket params (user-facing self-service path).
-      subject, message, category, priority, links, ticketId, body, metadata, pictures: picturesNamed,
+      subject, message, category, priority, links, ticketId, body, metadata,
       // Dossier retro-claim, same-device token params (108).
       sessionId, checkoutToken, saveId,
     } = payload;
@@ -288,17 +287,6 @@ export async function handleAccountActions(
       }
     }
 
-    // The pictures a ticket or a reply carries (268), by their files' names. The database keeps them with the message or refuses both.
-    const pictures = picturesAsked(picturesNamed);
-    if (pictures === null) return json({ error: "A message carries four pictures at most." }, 400);
-    // Where the database refused a message with pictures nothing was written, and the page may send the same files again (422). A picture of
-    // another message already, or one that is there no more, asks for new ones; where the database gave no answer it is not known: both 500.
-    const writeFailed = (error: { message: string; code?: string }) => {
-      logError("account-actions", callingUser.id, `db error: ${error.message}`);
-      const refused = pictures.length > 0 && !!error.code && !["23505", "22023"].includes(error.code);
-      return json({ error: "The request could not be completed. Please try again." }, refused ? 422 : 500);
-    };
-
     switch (action) {
       // ── A5: create_ticket — the CALLER files their OWN ticket. The user_id is
       // taken from the verified JWT (forwarded as p_actor), never the body, so a
@@ -319,7 +307,7 @@ export async function handleAccountActions(
         if (message.trim().length > MAX_MESSAGE_CHARS) {
           return json({ error: `A message must be ${MAX_MESSAGE_CHARS} characters or fewer.` }, 400);
         }
-        const ticketArgs = {
+        const { data, error } = await adminClient.rpc("create_ticket", {
           p_actor: callingUser.id,
           p_subject: subject.trim(),
           p_message: message.trim(),
@@ -328,11 +316,8 @@ export async function handleAccountActions(
           p_priority: typeof priority === "string" ? priority : "normal",
           p_links: links && typeof links === "object" ? links : {},
           p_metadata: metadata && typeof metadata === "object" ? metadata : {},
-        };
-        const { data, error } = pictures.length
-          ? await adminClient.rpc("create_ticket_with_pictures", { ...ticketArgs, p_pictures: pictures })
-          : await adminClient.rpc("create_ticket", ticketArgs);
-        if (error) return writeFailed(error);
+        });
+        if (error) { logError("account-actions", callingUser.id, `db error: ${error.message}`); return json({ error: "The request could not be completed. Please try again." }, 500); }
         const ticket = (data ?? {}) as Record<string, unknown>;
         const notified = await sendEmail(
           callingUser.email ?? null,
@@ -363,8 +348,7 @@ export async function handleAccountActions(
         }
         const { data, error } = await userClient.rpc("list_ticket_thread", { p_id: ticketId });
         if (error) { logError("account-actions", callingUser.id, `db error: ${error.message}`); return json({ error: "The request could not be completed. Please try again." }, 500); }
-        const events = await threadWithPictures(userClient, adminClient.storage, ticketId, data, (m) => logError("account-actions", callingUser.id, m));
-        return json({ success: true, events });
+        return json({ success: true, events: data || [] });
       }
 
       // ── A5: reply_ticket — the OWNER posts a user-visible reply to their OWN
@@ -380,11 +364,10 @@ export async function handleAccountActions(
         if (body.trim().length > MAX_MESSAGE_CHARS) {
           return json({ error: `A reply must be ${MAX_MESSAGE_CHARS} characters or fewer.` }, 400);
         }
-        const replyArgs = { p_actor: callingUser.id, p_id: ticketId, p_body: body.trim() };
-        const { data, error } = pictures.length
-          ? await adminClient.rpc("post_ticket_reply_with_pictures", { ...replyArgs, p_pictures: pictures })
-          : await adminClient.rpc("post_ticket_reply", { ...replyArgs, p_visibility: "user" });
-        if (error) return writeFailed(error);
+        const { data, error } = await adminClient.rpc("post_ticket_reply", {
+          p_actor: callingUser.id, p_id: ticketId, p_body: body.trim(), p_visibility: "user",
+        });
+        if (error) { logError("account-actions", callingUser.id, `db error: ${error.message}`); return json({ error: "The request could not be completed. Please try again." }, 500); }
         return json({ success: true, event: data });
       }
       // ── claim_dossier_purchase — same-device token retro-claim (108) ────────

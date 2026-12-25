@@ -35,7 +35,6 @@ const THROUGH = Object.freeze([
   // TOWN PAGES 6 (THE CHAIR's yes of 17:47 UTC on 2026-12-19, for the merger): a person's editing page, the maker's own, whose two
   // goal lines show the person's present goal through the door
   'src/components/townPages/TownPersonPage.jsx',
-  'src/components/townPages/followsTold.js', // WHAT CHANGES (2026-12-25): whether a want moved, through the one reader; no word of it is printed
   // CHRONICLE 2 (2026-12-24, signed by the seat): the maker's own Chronicle, what a person's goal said before and says now, through the door
   'src/components/changeLog/changeFacts.js',
 ]);
@@ -85,7 +84,7 @@ describe('every print site of a person\'s goal goes through npcGoalShownOf (D-3b
   test('the readers of `.goal` in the print code are exactly the pinned ones', () => {
     const readers = files.filter((f) => /\.goal\b/.test(code(f.src))).map((f) => f.rel).sort();
     expect(readers).toEqual([...THROUGH, DOOR, HELPER_HOME, ...Object.keys(NOT_PRINTED)].sort());
-    expect(readers.length, 'the pinned count').toBe(19); // 18 -> 19, WHAT CHANGES' THROUGH row (townPages/followsTold.js: which of a card's wants a change moved, by the shown goal, never its words); 17 -> 18, CHRONICLE 2's THROUGH row; 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), signed by the chair (E-111 point 5 (a)); 16 -> 17, TOWN PAGES 6's THROUGH row (the person's editing page), THE CHAIR's yes of 17:47 UTC on 2026-12-19
+    expect(readers.length, 'the pinned count').toBe(18); // 17 -> 18, CHRONICLE 2's THROUGH row; 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), signed by the chair (E-111 point 5 (a)); 16 -> 17, TOWN PAGES 6's THROUGH row (the person's editing page), THE CHAIR's yes of 17:47 UTC on 2026-12-19
   });
 
   test('each THROUGH file calls the door', () => {

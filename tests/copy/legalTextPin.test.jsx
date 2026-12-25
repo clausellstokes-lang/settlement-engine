@@ -23,15 +23,6 @@ import { firstDifference, PIN_DIR, printedLines, readOrWritePin } from './printe
 
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
-/** The page without its row of ways to the sections (nav/JumpTo.jsx, 2026-12-25): buttons, not a word of the legal text. Their words are held
- *  by tests/components/jumpTo.test.jsx. */
-const legalText = (container) => {
-  const rows = container.querySelectorAll('nav.sg-jump');
-  expect(rows.length, 'one row of ways').toBe(1);
-  rows[0].remove();
-  return container;
-};
-
 const PAGES = [
   ['the Terms', 'legal-terms.txt', () => <TermsPage />],
   ['the Privacy page', 'legal-privacy.txt', () => <PrivacyPage />],
@@ -43,7 +34,7 @@ describe('the legal text is pinned to the character', () => {
   for (const [name, pin, make] of PAGES) {
     test(`${name} prints exactly its pin (${pin})`, () => {
       const { container } = render(make());
-      const lines = printedLines(legalText(container));
+      const lines = printedLines(container);
       expect(lines.length, `${name} printed nothing`).toBeGreaterThan(20);
       const actual = `${lines.join('\n')}\n`;
       const { pinned, wrote } = readOrWritePin(pin, actual);

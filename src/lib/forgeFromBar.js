@@ -8,10 +8,7 @@
  */
 export const FORGE_FROM_BAR = 'sf:forge-from-bar';
 
-/**
- * Called by the site bar's Forge when Forge is already the page.
- * @returns {boolean} false where the page answers the press itself: a town not saved is left by the page's own road, a saved one with work not saved asks first
- */
+/** Called by the site bar's Forge when Forge is already the page. */
 export function sendForgeFromBar() {
-  return typeof window === 'undefined' || window.dispatchEvent(new Event(FORGE_FROM_BAR, { cancelable: true }));
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(FORGE_FROM_BAR));
 }
