@@ -190,8 +190,9 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
     // Weak Economic Survival row stands the savings line down; its pays-its-way line may print again
     ['dp-thorp-42', 'Economic Survival Weak (a past Debt Crisis is not owing)', [['DS-ECO-8', 'COMFORTABLE', 2]]],
     // dp-thorp-99 to -264 and dp-village-141 to -295 (RUN 21): neither holds the tension now
-    ['dp-thorp-264', 'the outside_debt tension', [['DS-ECO-1', 'COMBINATION C3: the middle rungs', 2]]],
-    ['dp-village-295', 'the outside_debt tension', [['DS-ECO-8', 'COMFORTABLE', 1]]],
+    // RE-KEYED 2026-12-25: dp-thorp-264 -> dp-town-52, dp-village-295 -> dp-city-27, why: neither holds the tension now; the lowest C places that hold it and would draw the line with its cure taken off
+    ['dp-town-52', 'the outside_debt tension', [['DS-ECO-1', 'COMBINATION C3: the middle rungs', 2]]],
+    ['dp-city-27', 'the outside_debt tension', [['DS-ECO-8', 'COMFORTABLE', 1]]],
     // RULING 122-B-2 (F6, UNIT 2 (c)): the MODERATE row and the CRITICAL band, each held by a town its removal moves (the
     // measure at this tip: without the MODERATE row these print v3, "pays its own way and has a little in hand"; with
     // CRITICAL not counted as nothing laid by, dp-thorp-107 prints COMFORTABLE v2, "put things by")
@@ -236,15 +237,16 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
   // RULING 122-B-1 (i), the chair, 2026-11-27: the timeline's outside_debt event is the place owing only where its page says
   // the creditor is collecting NOW, its hook printed on the Plot Hooks tab (`collectPlotHooks`). An old Debt Crisis whose
   // event carries no hook prints only its past in the History timeline: there "pays its way" still prints.
-  test('C dp-thorp-4 and dp-town-99 (an old Debt Crisis, no hook printed): "pays its way" still prints', () => {
-    const thorp = c('dp-thorp-4');
+  // RE-KEYED 2026-12-25: dp-thorp-4 -> dp-hamlet-138, dp-town-99 -> dp-town-6, why: ea2fd379bd (what a place sells and buys) moved what the places earn; the lowest C place with an old, hookless Debt Crisis that draws the first line, and the lowest C town that draws the second
+  test('C dp-hamlet-138 and dp-town-6 (an old Debt Crisis, no hook printed): "pays its way" still prints', () => {
+    const thorp = c('dp-hamlet-138');
     const ev = (thorp.history.historicalEvents || []).filter((/** @type {any} */ e) => e.templateType === 'outside_debt');
-    expect(ev.map((/** @type {any} */ e) => [e.yearsAgo, (e.plotHooks || []).length])).toEqual([[83, 0]]);
+    expect(ev.map((/** @type {any} */ e) => [e.yearsAgo, (e.plotHooks || []).length])).toEqual([[100, 0]]);
     // point 124 (the keyed draw stands on the town's id): the pays-its-way row drawn is now SS5 (gate `paysItsWay` as SS1's), not SS1
     expect(String(deriveViability(thorp).summary)).toMatch(/what it spends it earns; some of what it uses is bought in\./);
     // point 124 (the desk keys on the town's id): dp-town-120 no longer draws C3 v2; dp-town-99 (an old Debt Crisis 178 years ago,
     // no hook) is the first C town of the case that does (probed dp-town-0..149)
-    const town = c('dp-town-99');
+    const town = c('dp-town-6');
     expect(printed(town).includes(words('DS-ECO-1', 'COMBINATION C3: the middle rungs', 2, town))).toBe(true);
   }, 120000);
   test('DS-POW-6 "operation role unlicensed revenue" v2 no longer says the town owes (re-worded in place, its vid kept)', () => {
@@ -358,7 +360,9 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
   test('the comfortable towns whose standing tile was EMPTY now speak (their rung is drawn)', () => {
     // RE-KEYED (RUN 21): C dp-village-5 and -13 are not comfortable now, and no C village of four hundred shows the case: C dp-thorp-306 and
     // dp-hamlet-190 are the first of the other sizes whose tile is empty without the fill lines
-    const EMPTIED = ['C:dp-thorp-306', 'C:dp-hamlet-190', 'V:dp-thorp-107', 'V:dp-thorp-129', 'V:dp-village-6', 'V:dp-city-2'];
+    // RE-KEYED 2026-12-25: C dp-thorp-306 and dp-hamlet-190 -> C dp-city-9 and dp-metropolis-14, V dp-thorp-107 -> -68, V dp-village-6 -> -27, V dp-city-2 -> V dp-hamlet-9, why: ea2fd379bd (what a place sells and buys) moved what the places earn;
+    // the lowest places of C and V whose tile is empty without the fill lines (no C place under a city is one now)
+    const EMPTIED = ['C:dp-city-9', 'C:dp-metropolis-14', 'V:dp-thorp-68', 'V:dp-thorp-129', 'V:dp-village-27', 'V:dp-hamlet-9'];
     expect(EMPTIED.map((key) => { const r = slots(born(key)).rung; return [key, /^COMFORTABLE#/.test(r)]; })).toEqual(EMPTIED.map((key) => [key, true]));
   }, 240000);
   // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
@@ -367,11 +371,11 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
   // alone that prints MODERATE v1, the line's own pick for RULING 122-B-2's edge (K2-7). dp-hamlet-84's Economic Survival row moves
   // ADEQUATE v2 -> v3 by the same key; its header and tile hold.
   test('THE EDGE: nothing laid by ALONE may still print the margin line (MODERATE v1); a town with neither prints what it printed', () => {
-    const edge = born('C:dp-thorp-24'); // RE-KEYED (RUN 21): dp-thorp-13 is comfortable now
+    const edge = born('C:dp-thorp-13'); // RE-KEYED (RUN 21): dp-thorp-13 is comfortable now; RE-KEYED 2026-12-25: back from -24, which struggles now, to -13, the first C town that shows the edge again
     expect([owesDebtShown(edge), nothingLaidByShown(edge), slots(edge).rung]).toEqual([false, true, 'MODERATE#1']);
-    const innocent = born('C:dp-hamlet-84');
+    const innocent = born('C:dp-village-82'); // RE-KEYED 2026-12-25: was C dp-hamlet-84, which has nothing laid by now; the lowest C place with neither fact that prints both margin lines
     expect([owesDebtShown(innocent), nothingLaidByShown(innocent), slots(innocent)]).toEqual([false, false,
-      { header: 'COMBINATION C3: the middle rungs#1', rung: 'MODERATE#4', survival: 'Economic Survival: ADEQUATE#3' }]);
+      { header: 'COMBINATION C3: the middle rungs#1', rung: 'MODERATE#1', survival: 'Economic Survival: ADEQUATE#3' }]);
   }, 120000);
 });
 
@@ -414,9 +418,11 @@ describe('RULING 122-B-2: no yearly-surplus line beside a place debt in force', 
   };
   // [seed, the slot's pool at the tip, the slot]: each printed a refused vid beside a place debt at 003fd3b07
   const OWES = /** @type {Array<[string, 'header'|'rung']>} */ ([
-    ['dp-thorp-0', 'header'], ['dp-thorp-0', 'rung'], ['dp-thorp-29', 'rung'], ['dp-metropolis-0', 'header'], ['dp-town-13', 'header'], // RE-KEYED (RUN 21): dp-metropolis-138 and dp-town-83 owe no one now
+    // RE-KEYED 2026-12-25: were dp-thorp-0 (both slots), dp-thorp-29, dp-metropolis-0 and dp-town-13 (the header), why: ea2fd379bd (what a place sells and buys) moved what the places earn; each the lowest C place of its size that owes and would draw a refused
+    // line with its cure taken off
+    ['dp-village-2', 'header'], ['dp-thorp-34', 'rung'], ['dp-town-13', 'rung'], ['dp-metropolis-75', 'header'], ['dp-town-23', 'header'], // RE-KEYED (RUN 21): dp-metropolis-138 and dp-town-83 owe no one now
   ]);
-  test('C dp-thorp-0, dp-thorp-29, dp-metropolis-0, dp-town-13 (a place debt in force): no C3 v1/v2 header, no MODERATE v1/v3 tile', () => {
+  test('C dp-village-2, dp-thorp-34, dp-town-13, dp-metropolis-75, dp-town-23 (a place debt in force): no C3 v1/v2 header, no MODERATE v1/v3 tile', () => {
     /** @type {Array<[string, string, boolean, boolean]>} */ const got = [];
     for (const [seed, slot] of OWES) {
       const s = c(seed);
@@ -433,8 +439,9 @@ describe('RULING 122-B-2: no yearly-surplus line beside a place debt in force', 
   // same meaning, that the cure still lets v1 print beside "nothing laid by" alone. A mutant (the v1 refusal widened to
   // `nothingLaidBy`) reds it.
   // RE-KEYED (RUN 21): dp-thorp-13 is comfortable now; dp-thorp-24 is the first C town that shows the edge
-  test('the edge: C dp-thorp-24 (nothing laid by alone) still prints MODERATE v1', () => {
-    const s = c('dp-thorp-24');
+  // RE-KEYED 2026-12-25: dp-thorp-24 -> dp-thorp-13, why: 24 struggles now; 13 is the first C town that shows the edge again
+  test('the edge: C dp-thorp-13 (nothing laid by alone) still prints MODERATE v1', () => {
+    const s = c('dp-thorp-13');
     expect([owesDebtShown(s), nothingLaidByShown(s), slots(s).rung]).toEqual([false, true, ['MODERATE', 1]]);
   }, 120000);
   // RE-KEYED (RUN 21): dp-village-19 has nothing laid by now; dp-village-82 is the lowest with neither fact that prints both
@@ -499,12 +506,14 @@ describe('SURVEY S-B-4: each of S-B2\'s five debt lines prints where the place o
   // STRONG v14 dp-town-83 -> dp-town-16, COMFORTABLE v5 dp-village-39 -> dp-village-141, C3 v4 dp-thorp-106 -> dp-thorp-0, each the first
   // C town of the old town's size (0..149) that owes and prints the line on the join (scanned); the three others hold.
   // RE-KEYED (RUN 21): STRONG v14 dp-town-16 to -52, COMFORTABLE v5 dp-village-141 to -9, C3 v5 dp-thorp-99 to -6, which owe no one now.
+  // RE-KEYED 2026-12-25: COMFORTABLE v5 dp-village-9 -> dp-city-9, C3 v4 dp-thorp-0 -> dp-village-13, C3 v5 dp-thorp-6 -> -34, MODERATE v5 dp-thorp-29 -> -34 (clean: -19 -> -5), why: ea2fd379bd (what a place sells and buys) moved what the places earn;
+  // each the first C place that owes and prints the line
   const FIVE = /** @type {const} */ ([
     ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-52', 'dp-town-2'],
-    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-village-9', 'dp-thorp-2'],
-    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-thorp-0', 'dp-thorp-2'],
-    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-6', 'dp-thorp-2'],
-    ['DS-ECO-8', 'MODERATE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-thorp-29', 'dp-thorp-19'],
+    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-city-9', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-village-13', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-34', 'dp-thorp-2'],
+    ['DS-ECO-8', 'MODERATE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-thorp-34', 'dp-thorp-5'],
   ]);
   for (const [block, key, vid, slot, owes, clean] of FIVE) {
     test(`${block}::${key}#${vid}: printed on C ${owes} (owes), refused by \`place debt\` on C ${clean} (owes nothing)`, () => {
@@ -563,13 +572,15 @@ describe('S-D U2: the money lines of the high rungs stand down beside a place de
   // small sizes' four hundred, none of the large ones' hundred and fifty); C1 v7 C dp-thorp-17 -> C dp-hamlet-19; PROSPEROUS v5 C dp-village-94
   // -> -299; v7 and v3 (the debt side) C dp-village-94 -> C dp-town-141 (no C village); WEALTHY v1 V dp-metropolis-121 -> -85.
   const MOVED = /** @type {const} */ ([
-    [/^DS-ECO-1::/, `${C1}#2`, 'V:dp-village-94'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-hamlet-19'],
-    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'C:dp-thorp-5'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-thorp-17'],
-    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-village-299'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-town-141'],
+    // RE-KEYED 2026-12-25, by the same method (each line's cure taken off in scratch, the lowest place where it is then drawn): C1 v7 C dp-hamlet-19 -> V dp-city-7, PROSPEROUS v1 C dp-thorp-5 -> V dp-thorp-62,
+    // v3 C dp-thorp-17 -> V dp-hamlet-74, v7 C dp-town-141 -> V dp-city-7, v3 beside a debt C dp-town-141 -> C dp-metropolis-44, why: ea2fd379bd (what a place sells and buys) moved what the places earn; the four others still bite
+    [/^DS-ECO-1::/, `${C1}#2`, 'V:dp-village-94'], [/^DS-ECO-1::/, `${C1}#7`, 'V:dp-city-7'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'V:dp-thorp-62'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'V:dp-hamlet-74'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-village-299'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'V:dp-city-7'],
     // S-E-6 (the chair's ruling of 19:55 UTC on the reader's ruling-check): PROSPEROUS v3 and WEALTHY v1 beside a debt in force (C 2,
     // V 1). Built in U2 (4ff4979d7) before the ruling, so this case lands GREEN: the place-debt side of PROSPEROUS v3 at C dp-village-94
     // (dp-town-141 since RUN 21).
-    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-town-141'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-metropolis-44'],
     [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-metropolis-85'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-118'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-138'],
   ]);
   for (const [slot, line, key] of MOVED) {
@@ -633,8 +644,10 @@ describe('S-D U2-b: every money-in-hand line of the high rungs stands down besid
   // Each row RE-MEASURED on the join both ways, U2-b's three exclusions taken out (a scratch probe) and in: C dp-thorp-10 draws v2
   // either way, so it leaves the case for C dp-thorp-18 (v5 -> v6); C dp-thorp-5 v7 -> v6, V dp-thorp-39 v7 -> v4, V dp-thorp-11 v5 -> v4.
   const MOVED = /** @type {const} */ ([
-    ['C:dp-thorp-18', 'PROSPEROUS#5', 'PROSPEROUS#6'], ['C:dp-thorp-5', 'PROSPEROUS#7', 'PROSPEROUS#6'],
-    ['V:dp-thorp-39', 'PROSPEROUS#7', 'PROSPEROUS#4'], ['V:dp-thorp-11', 'PROSPEROUS#5', 'PROSPEROUS#4'],
+    // RE-KEYED 2026-12-25: were C dp-thorp-18 and -5, V dp-thorp-39 and -11, none of them prosperous now (ea2fd379bd (what a place sells and buys) moved what the places earn); re-measured both ways, the exclusions out and in. NO TILE IS EMPTY:
+    // of 6600 births 76 thorps, hamlets and villages are prosperous with nothing laid by, and each prints a line
+    ['V:dp-thorp-131', 'PROSPEROUS#5', 'PROSPEROUS#4'], ['V:dp-hamlet-74', 'PROSPEROUS#7', 'PROSPEROUS#6'],
+    ['C:dp-village-37', 'PROSPEROUS#7', 'PROSPEROUS#6'], ['C:dp-village-36', 'PROSPEROUS#5', 'PROSPEROUS#4'],
   ]);
   for (const [key, was, now] of MOVED) {
     test(`${key}: nothing laid by, so ${was} gives way to ${now}`, () => {
@@ -646,7 +659,7 @@ describe('S-D U2-b: every money-in-hand line of the high rungs stands down besid
   // A PLANTED record: V dp-town-6 is Wealthy, holds `stores: ≥ 3` and prints v1; its Economic Survival score is set into the Weak
   // band, so `nothing laid by` holds beside the food stores. v1 is refused, and the tile still speaks (v4, the fill for that case).
   test('WEALTHY#1 ("reserves deep enough") is refused by `nothing laid by` on a planted Wealthy town with stores of three months', () => {
-    const born = bornAt('V:dp-town-6');
+    const born = bornAt('V:dp-town-70'); // RE-KEYED 2026-12-25: was V dp-town-6, which is not Wealthy now; the lowest V place that prints v1 beside neither fact
     const line = ECO['DS-ECO-8'].pools.WEALTHY.find((/** @type {any} */ x) => x.vid === 1);
     expect([atomHolds('nothing laid by', factsAnswered(born, {}).facts), atomHolds('stores: ≥ 3', factsAnswered(born, {}).facts), tile(born, 'WEALTHY')]).toEqual([false, true, 'WEALTHY#1']);
     const planted = { ...born, defenseProfile: { ...born.defenseProfile, scores: { ...born.defenseProfile.scores, economic: 25 } } };

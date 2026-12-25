@@ -22,6 +22,7 @@ import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { deriveViability } from '../../src/domain/display/dossierViewModel.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birth as soakBirth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 
 /** The lines that say the place grows its own food (L1 to L5: what the Economics tab's pounds brought in deny). */
@@ -55,15 +56,28 @@ describe('V1: no line says the place pays its way or owes no one beside a debt t
   // RE-KEYED on 2026-12-23 (RUN 21; 3f08e515fe, the past): the six hold no such tension now. soak1k-361 to -326; C dp-thorp-17, -99, -106,
   // -113, -145 to -6, -23, -41, -203, -244: the lowest that hold the tension and no `indebted` stress, and whose line says the place pays its
   // way once the tension is taken off the record.
+  // RE-KEYED 2026-12-25: the six hold no such tension now (the past was dealt again with ea2fd379bd (what a place sells and buys)). Three births of some 3500 show the case: soak1k-842, C dp-metropolis-14 and V dp-village-94. The other
+  // three are the lowest C places that pay their way and owe no one, with dp-thorp-98's own tension LAID on the record: without it the line says so (the premise, asked below).
+  const v = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: seed.split('-')[1], _randomizePriorities: true }), null, { seed, customContent: {} });
+  /** @param {string} seed */
+  const laid = (seed) => {
+    const s = structuredClone(c(seed));
+    const debt = c('dp-thorp-98').history.currentTensions.find((/** @type {any} */ t) => t.type === 'outside_debt');
+    s.history.currentTensions = [...s.history.currentTensions, structuredClone(debt)];
+    return s;
+  };
   const NAMED = /** @type {Array<[string, () => any]>} */ ([
-    ['soak1k-326', () => soakBirth(326).settlement],
-    ...['dp-thorp-6', 'dp-thorp-23', 'dp-thorp-41', 'dp-thorp-203', 'dp-thorp-244'].map((seed) => /** @type {[string, () => any]} */ ([`C ${seed}`, () => c(seed)])),
+    ['soak1k-842', () => soakBirth(842).settlement], ['C dp-metropolis-14', () => c('dp-metropolis-14')], ['V dp-village-94', () => v('dp-village-94')],
+    ...['dp-thorp-43', 'dp-hamlet-52', 'dp-hamlet-138'].map((seed) => /** @type {[string, () => any]} */ ([`C ${seed} with the tension laid`, () => laid(seed)])),
   ]);
   for (const [name, born] of NAMED) {
     test(`${name}: the page prints the debt (the tension's line), and the viability line does not say it pays its way`, () => {
       const s = born();
       expect([s.history.currentTensions.some((/** @type {any} */ t) => t.type === 'outside_debt'), JSON.stringify(s.stress || []).includes('indebted')], 'premise: the tension alone says it').toEqual([true, false]);
       expect(debtPrinted(s)).toBe(true); // not vacuous: the rendered page says the place owes
+      const without = structuredClone(s);
+      without.history.currentTensions = without.history.currentTensions.filter((/** @type {any} */ t) => t.type !== 'outside_debt');
+      expect(String(deriveViability(without).summary), 'premise: without the tension the line says it pays its way').toMatch(PAYS);
       const summary = String(deriveViability(s).summary);
       expect(summary).toMatch(/VIABLE/);
       expect(summary).not.toMatch(PAYS); // anchored: the summary is proved a printed VIABLE line on the line above
