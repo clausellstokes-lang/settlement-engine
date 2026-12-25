@@ -14,6 +14,9 @@ Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b
 - NO DRAW MOVES: 330 births (40 of each size, 15 more of each under the crises) have the same people, houses, goods, figures and past, in the same order. Two
   things beside words follow the cures: the waverer of a crisis may be another person, and a trouble's hook may be another line of its table.
 
+## What is next
+Nothing of this order is left open. The joining takes the recorded settlements, the shrinking lists and the engine bundle.
+
 ## Each number
 Cured, with the place:
 - 12, 41 the tie names who governs, no offices (`factionDynamics.js`). 19 the small ring's own line says nothing of being tolerated (`claimStanding.js`, `rulingStructure.js`, `majorPowers.js`).
@@ -45,6 +48,11 @@ Of the tests nearest to the files (some 600 files run by name against dbfc1785 a
 - Set to the new truth, with the reason in the file: `houseNameCells.data.js`, `samenessHideable.houseReadings.json` (four rows), `trouble-hooks-pools.snapshot.json` (two lines), and the cases that quoted
   an old line. `docs/content/wiring-census.json` is taken anew, as the prose's own door asks.
 - `supabase/functions/_shared/engineBundle.js` is built from the forge; it is for the joining to build again.
+
+- The build stands and boots; the first page's limit holds. Two limits of late parts are over, here and at dbfc1785 alike (`vendorPdfLazy.test.js`: the engine's part and the
+  data's); this lane adds 366 bytes to the data's.
+- The spies' fence is green, its number as it was. Types, strict types and lint are green by the push hook.
+- The twelve settlements of the list were forged again on the merged tree, their pages printed and the place of each number read; Mossgate and Black Crag were read by their records and lines.
 
 ## How to run the proof again
 - `npx vitest run tests/domain/coherence/slipsPower.test.js`: forty-two births, forty pairs, about 15 seconds. On the start commit 38 of the pairs are red; 79 and 267 have no
