@@ -26,6 +26,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { deriveDailyLife } from '../../src/domain/dailyLife.js';
 import { deriveAllThreatProfiles } from '../../src/domain/threatProfile.js';
 import { deriveAllCapacities, CAPACITY_NAMES, VISIBLE_CAPACITY_LENSES } from '../../src/domain/capacityModel.js';
+import { deriveCausalState } from '../../src/domain/causalState.js';
+import { foundationBandShown } from '../../src/domain/display/foundationBandShown.js';
 import { deriveAllFactionProfiles } from '../../src/domain/factionProfile.js';
 import { deriveAllActiveConditions } from '../../src/domain/activeConditions.js';
 import { deriveHistoryBeats } from '../../src/domain/historyBeats.js';
@@ -197,7 +199,9 @@ function expected(rec, P) {
   const yields = (branch, st) => st.has(P.OUTSIDER_IMPRESSIONS_DOES?.[branch]?.states);
   const top = deriveAllFactionProfiles(rec).slice().sort((a, b) => (b.power || 0) - (a.power || 0))[0];
   const row = top && (rec.powerStructure?.factions || []).find((/** @type {any} */ f) => f.faction === top.name);
-  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => BAD.includes(caps.bands[n])).map((n) => `services.${n}`);
+  // the healing lens is admitted only where the word the Foundations print for healing falls short too: beside "adequate" no traveller finds ill care
+  const healingShort = BAD.includes(foundationBandShown(rec, 'healing_capacity', deriveCausalState(rec).bands.healing_capacity));
+  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => BAD.includes(caps.bands[n]) && (n !== 'healing' || healingShort)).map((n) => `services.${n}`);
   const strained = CAPACITY_NAMES.filter((n) => BAD.includes(caps.bands[n])).length;
   /** @param {Set<string>} st @returns {{ parts: string[], real: boolean }} */
   const outsiderWith = (st) => {

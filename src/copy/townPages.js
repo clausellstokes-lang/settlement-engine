@@ -313,6 +313,10 @@ export const standsNowLine = (name, power, issue) => `${name} now stands for ${p
 export const conflictEndsLine = (one, other) => `The conflict between ${one} and ${other} ends.`;
 /** How many of the NPCs an institution has. @param {string} house @param {number} a @param {number} b */
 export const peopleInLine = (house, a, b) => `${house}: from ${a} to ${b} ${b === 1 ? 'NPC' : 'NPCs'}`;
+/** What institutions lack now, in the words of their mark ("Stopped for lack of iron"), and which they are. @param {string} words @param {string} houses */
+export const lackingLine = (words, houses) => `${words}: ${houses}`;
+/** The same of those that lack it no longer. @param {string} words @param {string} houses */
+export const lackingNoMoreLine = (words, houses) => `No longer ${words.charAt(0).toLowerCase()}${words.slice(1)}: ${houses}`;
 /** A place in a power ("first", "second", "third", or none of them). @param {string} word */
 const placeWord = (word) => (word === 'member' ? 'a member' : word);
 /** One person's place in one power: what comes, what moves, what goes. @param {string} power as a sentence names it @param {string | null} was @param {string | null} now */

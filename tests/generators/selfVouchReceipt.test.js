@@ -43,8 +43,9 @@ describe('the self-vouch line follows the receipt\'s battery judgment', () => {
   // passes. Re-pointed to the first seed of the 1,000 with no critical issue whose battery still finds a contradiction
   // the check keeps (probed 0..119 at the MATCHER tip): soak1k-8, a village whose stored record says "town"
   // (`battery.tier-noun`, "town" for a village). Its findings are re-measured EXACTLY, as before.
-  it('soak1k-176: the battery finds the contradiction and the page does not vouch', () => {
-    const { settlement } = birth(176);
+  // RE-KEYED 2026-12-25: soak1k-176 -> 67, the first seed with no critical issue whose battery still finds the same kind (the stored "town" of a hamlet's stake; the page prints "hamlet"): 176 passes now
+  it('soak1k-67: the battery finds the contradiction and the page does not vouch', () => {
+    const { settlement } = birth(67);
     expect(settlement.economicViability.metrics.criticalIssueCount).toBe(0);
     const judgment = battery(settlement);
     expect(judgment.status).toBe('needs_review');

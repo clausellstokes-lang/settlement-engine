@@ -305,5 +305,9 @@ Fifteen points of the chair, each cured with a test that is red on the first rou
 15. Done: the sweep reads the Defence desk's force lines, the PDF's prose and a shared page's lines of its institutions.
 Not touched: the feast names of genesis.js, and the two names one institution can have on one page.
 
+Proof of the second round, on the joined copy at d64e82af: the named tests hold no red that is not red there too. `presumedThings.walker` and `presumptionClasses.walker` are
+red there and carry a few rows of this round (the reworded lines of points 3 and 7, the two offices' names); their registers are closed by the chair. Types 167, strict types 1113, lint, build and
+smoke are green; the dormancy fence is green and its number unmoved. The settlements of the list were forged and printed again, and every number still reads as its row says.
+
 ## What is next
 Nothing is open on this lane.

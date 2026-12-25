@@ -44,6 +44,7 @@ import { deriveAllCapacities, CAPACITY_NAMES, VISIBLE_CAPACITY_LENSES } from './
 import { deriveHistoryBeats } from './historyBeats.js';
 import { deriveCausalState } from './causalState.js';
 import { fillAgreement, powerNameWithArticle } from './display/powerSentenceName.js';
+import { foundationBandShown } from './display/foundationBandShown.js';
 import { GATHERING_NAMED, GATHERING_PLAIN, GATHERING_DOES } from '../data/dailyLife/gatheringPlaces.js';
 import { DAWN_WORK, DAWN_WORK_DOES } from '../data/dailyLife/dawnWork.js';
 import { CHILD_WARNINGS, CHILD_WARNINGS_DOES } from '../data/dailyLife/childWarnings.js';
@@ -804,7 +805,9 @@ function outsiderParts(s, ctx, stated) {
   }
 
   // R24-A2: the food lens is strained as the fare band says (the band the page prints, where it prints the place fed)
-  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => STRAINED_BANDS.includes(n === 'food_production' ? fareBandOf(s, ctx) : ctx.capacities.bands[n]));
+  // the healing lens as the Foundations print "Healing capacity": where the page calls it adequate, no traveller finds the sick ill cared for
+  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => STRAINED_BANDS.includes(n === 'food_production' ? fareBandOf(s, ctx) : ctx.capacities.bands[n])
+    && (n !== 'healing' || STRAINED_BANDS.includes(foundationBandShown(s, 'healing_capacity', ctx.causal.bands.healing_capacity))));
   const strained = CAPACITY_NAMES.filter((n) => STRAINED_BANDS.includes(ctx.capacities.bands[n])).length;
   /** @type {Array<{ branch: keyof typeof OUTSIDER_IMPRESSIONS, lens: string|null, lines: ReadonlyArray<{ id: string, text: string }> }>} */
   const options = [];

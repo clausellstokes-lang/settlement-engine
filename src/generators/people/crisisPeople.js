@@ -27,13 +27,14 @@ import { structuralStandingOf } from '../../domain/people/membership.js';
 import { RAISED_VOICES, raisedVoiceOf } from '../../domain/crisis/crisisCast.js';
 import { seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { factionArchetype } from '../../domain/factionArchetypes.js';
+import { crimeFactionNameOf, crimeSignalOf, withTownsOwnUnderworld } from '../../domain/crimeSignal.js';
 import { createPRNG } from '../../kernel/prng.js';
 import { resolveGenerationWorldLaw } from '../generationContext.js';
 import { getInstFlags } from '../helpers.js';
 import { warGoesWell } from '../power/stressFactions.js';
 import { wartimeGoesWell } from '../stressNarrative.js';
 import { boundReflexives } from '../../data/people/personMention.js';
-import { raiseToOfficeBand } from './castPowers.js';
+import { CarriedSecrets, raiseToOfficeBand } from './castPowers.js';
 import { dealGoals, refuseWantsBesideSecrets } from './goals.js';
 import { seatPoolFor } from './poolMap.js';
 import { drawCardHooks, mintPowerFace, onStream } from './representatives.js';
@@ -90,12 +91,13 @@ export function peopleOfTheCrises(settlement, crises, people, seed, held = false
   const govSeat = governingSeatOf(culture, governing, undefined, seed);
   const names = townNameLedger([...people], govSeat ? [govSeat] : []);
   const texts = (/** @type {(card: any) => any} */ of) => new Set(people.map(of).flat().filter(Boolean));
+  const carried = (/** @type {string} */ text) => withTownsOwnUnderworld(text, crimeSignalOf({ seats: factions, estate: institutions }), crimeFactionNameOf(factions)); // no thieves' guild the place lacks, as every other card's
   const mintCtx = {
     tier, culture, config, economicState: settlement.economicState, powerStructure: settlement.powerStructure, institutions,
     worldLaw: resolveGenerationWorldLaw(null, config),
     hookRegistry: {
       titles: texts((c) => c?.plotHooks || []), themes: new Set(), tells: texts((c) => c?.personality?.tell), speech: texts((c) => c?.personality?.speech),
-      features: texts((c) => c?.physical?.feature), goals: texts((c) => c?.goal?.short), secrets: texts((c) => c?.secret?.what),
+      features: texts((c) => c?.physical?.feature), goals: texts((c) => c?.goal?.short), secrets: new CarriedSecrets(texts((c) => c?.secret?.what), carried),
     },
   };
   /** the hooks the town already tells, by their words */
@@ -124,6 +126,7 @@ export function peopleOfTheCrises(settlement, crises, people, seed, held = false
         lordSeat: lordSeatOf(governing, govSeat), townName: settlement.name ?? null, takenNames: names.takenNames, takenGivens: names.takenGivens, heldSeats: names.heldSeats, birth: seed,
       };
       const card = /** @type {any} */ (onStream(createPRNG(seed).fork('crisis-people').fork(slug), () => mintPowerFace(brought.face, mintCtx, { naming })));
+      if (card.secret?.what) card.secret = { ...card.secret, what: carried(card.secret.what) };
       temperamentYieldsToSecret(card); // 10e-temper: as every other card's
       card.id = id;
       // one hook a card and none told twice (`drawCardHooks`, the cast's one writer): a line the town already tells is drawn again

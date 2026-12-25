@@ -57,10 +57,12 @@ const GONE_A = [
   // RE-KEYED BY IDENTITY (SEAM-ECON item 6, 2026-11-17; BRIEF-BAR6-SEAM rule S5): BAR6-RECORD's declared cure (b) lists the
   // leatherworkers' goods only beside a cobbler, so this town (a tanner, no cobbler) no longer makes its sibling 'Leather
   // goods'; the same town and the same unmade good are kept, beside a good it still makes (its cooper's).
-  ['r2r-town-21', 'Arrows (sheaf)', 'Barrels and containers'],          // no bowyer
+  // RE-KEYED 2026-12-25 to the lowest that lists the good once the rule is lifted: town-21 -> 47 (bowyers stand in 21), town-19 -> 49 (no tailor in 19), village-14 -> 130
+  // (an inn stands in 14); KEEP village-55 -> 297 (no dyer in 55)
+  ['r2r-town-47', 'Arrows (sheaf)', 'Barrels and containers'],          // no bowyer
   ['r2r-village-6', 'Dyed cloth', 'Preserved foods'],                   // a Tailor, no dyer
-  ['r2r-town-19', 'Dyed cloth', 'Finished clothing'],                   // Weavers and a Tailor's guild, no dyer
-  ['r2r-village-14', 'Hospitality for travellers', 'Salted fish'],      // no inn, tavern, alehouse, bath, waystation
+  ['r2r-town-49', 'Dyed cloth', 'Finished clothing'],                   // Weavers and a Tailor's guild, no dyer
+  ['r2r-village-130', 'Hospitality for travellers', 'flour'],      // no inn, tavern, alehouse, bath, waystation
   ['r2r-village-26', 'Hospitality for travellers', 'Medical care (basic)'], // a divine Healer, no inn
   ['r2r-hamlet-6', 'Quality tools and weapons', 'iron'],                // no smith or metalworker
   ['r2r-hamlet-40', 'Advanced weapons and armor', 'Honey and beeswax'], // no smith or metalworker
@@ -72,7 +74,7 @@ const GONE_A = [
 const KEEP_A = [
   ['r2r-village-104', 'Barrels and containers', 'Cooper'],
   ['r2r-village-29', 'Bows and crossbows', 'Bowyer'],
-  ['r2r-village-55', 'Dyed cloth', 'Dyer'],
+  ['r2r-village-297', 'Dyed cloth', 'Dyer'],
 ];
 
 /** (b) (seed, the raw the record names unexploited, a good the town still makes) */
