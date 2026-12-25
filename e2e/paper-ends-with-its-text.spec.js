@@ -152,7 +152,8 @@ for (const [name, how] of [['1440 by 900', DESK], ['390 by 844', PHONE]]) {
         const at = new URL(page.url()).pathname;
         if (seen.has(at)) continue;
         seen.add(at);
-        if (NO_PAPER.has(at)) { expect(await page.evaluate(() => !document.querySelector('.page-wash')), `${at} stands on no paper`).toBe(true); continue; }
+        // no paper in the whole document; of the home page its own ground alone is asked (App.jsx's wrapper), for its lower scenes come late, on sheets of their own
+        if (NO_PAPER.has(at)) { expect(await page.evaluate((s) => !document.querySelector(s), at === '/home' ? '.parchment-bg.page-wash' : '.page-wash'), `${at} stands on no paper`).toBe(true); continue; }
         const w = await wrongAt(page, how, path); read += 1;
         if (w) wrong.push(w);
       }

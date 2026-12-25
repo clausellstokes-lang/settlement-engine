@@ -559,7 +559,7 @@ export const generatePowerStructure = (
               ? 'Part-time armed volunteers with little organization; people listen to them out of respect.'
               : crisisNow.includes('wartime') ? 'Kept small before the war, and the war has put more on it than it was built to carry.' : Number(projection.militaryGate) >= 1 ? 'Small for a place of this size; it cannot enforce the law everywhere at once.' : 'Undermanned and underfunded; it enforces the law when it has the people to spare.' // BAR3-POWERS (C11669): no "undermanned" under a war (the stress entries line 672 reads), no "underfunded" where PP11's gate (on the replay) reads 1; the draw not moved
             : ['thorp', 'hamlet', 'village'].includes(tier)
-              ? "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent."
+              ? "Able-bodied residents who take up arms; they are the first to be called when a quarrel turns violent."
               : tier === 'town'
                 ? 'Town watch; it enforces ordinances, manages disorder, and reports to the council.'
                 : militaryPower > 18

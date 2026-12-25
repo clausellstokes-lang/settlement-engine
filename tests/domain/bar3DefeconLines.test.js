@@ -92,7 +92,7 @@ describe('BAR3-DEFECON batch 1: the safety and food lines read the town they pri
     // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-1, which prints no background-crime line now
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-occupied-town-199; no occupied town of 400 prints a background-crime line now, and r2r-town-58 is the lowest r2r-town that prints it beside the one ring
     const lines = crimeLines(town('r2r-town-58'));
-    const background = lines.find((l) => l.startsWith('Petty theft, small frauds and chance violence go on all the time'));
+    const background = lines.find((l) => l.startsWith('Petty theft and small frauds go on all the time')); // SLIPS (2026-12-25): the ring puts down chance violence, so the line names none
     expect(background, 'the background-crime line prints').toBeTypeOf('string');
     expect(String(background).startsWith(NO_DOMINANT), 'its no-dominant lead').toBe(false);
     expect(String(background)).toContain('mostly the work of people who have too little');

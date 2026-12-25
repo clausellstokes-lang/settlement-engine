@@ -105,6 +105,8 @@ test.describe('on the build that talks to a server', () => {
     await page.goto('/gallery');
     await page.locator('#gallery-search').fill('heist');
     await expect.poll(() => asked.at(-1)?.search_query, LONG).toBe('heist');
+    // the first question does not wait for the plain words (their table comes late); it is asked again with them
+    await expect.poll(() => [...(asked.at(-1)?.filters?.words ?? []), ...(asked.at(-1)?.filters?.related ?? [])].length, LONG).toBeGreaterThan(0);
     const body = asked.at(-1);
     const rest = asked[0];
     expect(Object.keys(body).sort(), 'no field beside those of a list without a search').toEqual(Object.keys(rest).sort());
