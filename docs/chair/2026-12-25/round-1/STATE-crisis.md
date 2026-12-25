@@ -1,6 +1,8 @@
 # Round 1, what a crisis says and whom it names: STATE
 
-Lane lane/r1-crisis-2026-12-25, cut from 686072c3. The list is crisis.md beside this file, nineteen classes.
+Lane lane/r1-crisis-2026-12-25, cut from 686072c3. The list is crisis.md beside this file, nineteen classes, and since the second reading two more:
+../round-2/again-crisis.md on lane/r2-after-2026-12-25. The joined copy and lane/slips-defence-2026-12-25 (at 4edfd825) are merged in; the walls and the arms are
+that lane's files.
 
 ## What stands
 
@@ -46,6 +48,21 @@ Lane lane/r1-crisis-2026-12-25, cut from 686072c3. The list is crisis.md beside 
 18. Cured. `powerOfReason.js`, read where the hook is said, so a settlement saved before is right too.
 19. Cured in words. The price stands and gives no reason (`priceReasons.js`). The figure in `crisisServices.js` would move a price, and no word of the chair's
     allows that.
+
+## The two classes of the second reading
+
+A. The house or wall stands, and its stated want is not read. Cured, in the lines alone. The two questions stand in `defenceTruths.js`: `worksWantRepair` (the upkeep is
+   not paid in full, or a split between the powers puts repairs off) and `armsShortHere` (a garrison, a watch, a militia or a hired company whose own entry on Institutions
+   says that it is short of arms or of iron). The lines that ask them are named in `defenceLineDisqualifiers.js`; the guard's line, the row on an invasion and the reason
+   for an embattled place are said at the print (`guardLineUnderTheLaw.js`, `threatAssessment.js`). The pool that a short upkeep chooses has new words, and
+   their six rows stand in the numbering guard's own list (`scripts/generate-dossier-state-prose.mjs`). The strong posture says nothing where the force is short of
+   arms, as it already did where the defenders go short of supply. No mark is new and no figure moves. The issue "Set on arms without defences" is worded so that it
+   holds whether or not the arms are there.
+B. A quarrel's matter is asked of one side only. Cured in the table alone (`conflictIssues.js`): every matter that somebody holds asks both of the two powers whether they
+   could claim it, the workshops are a kind of their own (`craft`), and stolen goods are sold openly only where a black market stands. More rows than the list names had
+   the same fault (the tolls, the docks, the walls, the roads, the war supplies and others); each has its second side now. One draw a matter, as before: over the births of
+   this lane nothing else in the record moved but the matter, its stakes, its hook, and the two places that repeat the matter (the note between two powers,
+   and a person's wish that is about the quarrel). A quarrel that is already saved stays as it is.
 
 ## Every new sentence
 
@@ -95,6 +112,23 @@ Lane lane/r1-crisis-2026-12-25, cut from 686072c3. The list is crisis.md beside 
     any answer that lasts", "Households that want somebody else"; from a village up "Those who want somebody else".
 39. "Some households here still keep an eye on the others" and "Nobody here has forgotten who denounced whom" History, lasting effects in a small place.
 
+40. "{settlement} keeps its {defwork} standing as far as the money goes, and too few people man the defences." Defence, why the wall.
+41. "Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, and keeps its {defwork} standing as far as the money goes." The same.
+42. "{settlement} keeps its {defwork} standing as far as the money goes, and pays nobody to stand guard there." The same.
+43. "Manning the defences is nobody's work at {settlement}, and the town keeps its {defwork} standing only as far as the money goes." The same.
+44. "Only {settlement}'s own people would stand on the defences, and the town keeps its {defwork} standing as far as the money goes." The same.
+45. "Fewer are kept on {settlement}'s defences each season, and the town keeps its {defwork} standing as far as the money goes." The same.
+46. "The {force} is well paid and patrols properly, but short of arms." Defence, the guard.
+47. "The {force} is well paid but short of arms, and" The same; the end of the sentence stands.
+48. "The {force} is disciplined and paid in full, but short of arms. Vulnerable to sustained corruption." The same.
+49. "The {force} patrols properly, though arms are short and the pay for keeping order is being cut." The same.
+50. "The {force} is short of arms and of pay, and" The same; the end of the sentence stands.
+51. "The {force} is disciplined, though arms are short and the pay for keeping order is being cut. Vulnerable to sustained corruption." The same.
+52. "The defenders are short of arms." Defence, Invasion and war, after the row's line.
+53. "Those who would stand here might turn away raiders, but not an army." The same.
+54. "Embattled region. Fortification stands, but the pressure on it never lets up." Defence, the weak points.
+55. "without them, being set on arms buys little safety." The outlook, set on arms without defences.
+
 ## What is next
 
 The named tests of the touched files against the start commit, the join, the build and the boot.
@@ -105,9 +139,11 @@ Being read.
 
 ## A slip of this lane's own
 
-Three searches for the names of tests to run, made with grep, read the nine closed files too: an exclusion that stands before an `--include` is overridden by it. They
-gave back file names and nothing else. None of the nine was run or changed. The exclusion stands last now, and the runner refuses a list that names one of the nine.
+Four searches for the names of tests to run, made with grep, read the nine closed files too: in three an exclusion stood before an `--include`, which overrides it, and
+in the fourth the exclusions were built wrongly. They gave back file names and nothing else, and none of the nine by its content. None of the nine was run or
+changed. One search helper is used now, with the exclusion last, and the runner refuses a list that names one of the nine.
 
 ## How to run the proof again
 
 npx vitest run tests/domain/coherence/round1CrisisForces.test.js tests/domain/coherence/round1CrisisCast.test.js tests/domain/coherence/round1CrisisLines.test.js
+npx vitest run tests/domain/coherence/round1CrisisQuarrels.test.js tests/domain/coherence/round1CrisisWalls.test.js
