@@ -1,0 +1,158 @@
+/**
+ * sampleWords.js: A SAMPLE'S OWN SETTLEMENT WITH ITS WRITTEN WORDS LAID ON (SAMPLE WORDS, 2026-12-25).
+ *
+ * `src/data/samples/<name>.words.json` holds what was written by hand for the settlement "Visit <name>" opens:
+ *   words            [{ path, was, text }]: `path` the field's place in the record, dotted; `was` the forge's own text there
+ *   thesis, notes, dailyLife, identityMarkers, frictionPoints, connectionsMap, dmCompass: in the shapes the narration service returns
+ *   needs            { <text's own key>: [<thing>, ...] }: the things of the settlement each text speaks of, written by scripts/sample-words.mjs
+ *
+ * A VISITOR'S SETTLEMENT IS THEIRS TO CHANGE, so a text is laid on only while it is still true of what stands: its `was` is letter for letter
+ * what the record says at that place, and every thing it needs still stands. What speaks of something that has gone is left out.
+ * The record is never touched, and the copy is for the page alone: no rule reads it (domain/simulatedRecord.js), nothing stores or sends it.
+ *
+ * What a file may hold is held by tests/data/sampleWords.test.js. Pure, and without an import: the script, the tests and the page read it.
+ */
+
+const isText = (/** @type {unknown} */ v) => typeof v === 'string' && v.trim().length > 0;
+const isObject = (/** @type {unknown} */ v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v : []);
+
+/**
+ * The string at `path`, and the record that carries it. Null where the path leads to no string.
+ * @param {any} record @param {unknown} path @returns {{ holder: any, key: string, text: string } | null}
+ */
+export function textAt(record, path) {
+  if (typeof path !== 'string' || !path) return null;
+  const keys = path.split('.');
+  const key = /** @type {string} */ (keys.pop());
+  let holder = record;
+  for (const k of keys) {
+    if (!holder || typeof holder !== 'object' || !Object.hasOwn(holder, k)) return null;
+    holder = holder[k];
+  }
+  if (!holder || typeof holder !== 'object' || !Object.hasOwn(holder, key)) return null;
+  return typeof holder[key] === 'string' ? { holder, key, text: holder[key] } : null;
+}
+
+/** What a text of the lists says, as one string: a grievance's party and matter, a connection's four parts. @param {any} v @returns {string} */
+const said = (v) => (typeof v === 'string' ? v : isObject(v) ? Object.values(v).filter(isText).join('\n') : '');
+
+/**
+ * Every text of a words file, by its own key: the key its `needs` stand under.
+ * @param {any} words @returns {{ key: string, text: string, path?: string }[]}
+ */
+export function textsOf(words) {
+  const file = isObject(words) ? words : {};
+  const compass = isObject(file.dmCompass) ? file.dmCompass : {};
+  const under = (/** @type {string} */ part, /** @type {any} */ v) => Object.keys(isObject(v) ? v : {}).map((k) => ({ key: `${part}.${k}`, text: said(v[k]) }));
+  const rows = (/** @type {string} */ part, /** @type {unknown} */ v) => list(v).map((row, i) => ({ key: `${part}.${i}`, text: said(row) }));
+  return [
+    ...list(file.words).map((w) => ({ key: `words.${w?.path}`, text: said(w?.text), path: String(w?.path) })),
+    { key: 'thesis', text: said(file.thesis) },
+    ...under('notes', file.notes),
+    ...under('dailyLife', file.dailyLife),
+    ...rows('identityMarkers', file.identityMarkers),
+    ...rows('frictionPoints', file.frictionPoints),
+    ...rows('connectionsMap', file.connectionsMap),
+    ...rows('dmCompass.hooks', compass.hooks),
+    ...rows('dmCompass.redFlags', compass.redFlags),
+    { key: 'dmCompass.twist', text: said(compass.twist) },
+  ].filter(({ text }) => isText(text));
+}
+
+/** Whether anything is written at all: an empty file changes nothing anywhere. @param {any} words @returns {boolean} */
+export const hasSampleWords = (words) => textsOf(words).length > 0;
+
+const GONE = new Set(['dead', 'departed', 'removed', 'destroyed', 'exiled', 'missing', 'hostage', 'captured', 'imprisoned']);
+const here = (/** @type {any} */ x) => !!x && !GONE.has(String(x.status ?? '').toLowerCase()) && !x._worldPulseInactive && x.whereabouts?.state !== 'hostage';
+const nameOf = (/** @type {any} */ x) => (typeof x === 'string' ? x : x?.name ?? x?.faction ?? x?.good ?? '');
+
+/** The rows whose place a path counts by number: the row that stands there is named, so a text is never laid on its neighbour's. */
+const ROWS = /** @type {const} */ ([
+  ['institutions', (/** @type {any} */ s) => s.institutions],
+  ['npcs', (/** @type {any} */ s) => s.npcs],
+  ['powerStructure.factions', (/** @type {any} */ s) => s.powerStructure?.factions],
+  ['history.historicalEvents', (/** @type {any} */ s) => s.history?.historicalEvents],
+]);
+
+/** The row a path stands in, as a thing, or null where it stands in none. @param {any} record @param {string} path @returns {string | null} */
+export function rowOf(record, path) {
+  for (const [at, rows] of ROWS) {
+    const [, i] = path.startsWith(`${at}.`) ? path.slice(at.length).split('.') : [];
+    if (i !== undefined && list(rows(record))[Number(i)]) return `row:${at}.${i}:${nameOf(list(rows(record))[Number(i)])}`;
+  }
+  return null;
+}
+
+/**
+ * Every thing that stands in a settlement now, by its stored name, each as `kind:name`. The kinds: `settlement`, `tier`, `population`,
+ * `institution`, `person`, `role` (who holds what), `power`, `resource` (with its state), `export`, `import`, `product`, `service`, `tie`,
+ * `neighbour`, `crisis`, and `row` (which one stands at a numbered place).
+ * @param {any} record @returns {Set<string>}
+ */
+export function thingsOf(record) {
+  const out = new Set();
+  if (!record || typeof record !== 'object') return out;
+  const add = (/** @type {string} */ kind, /** @type {unknown} */ name) => { if (name != null && name !== '') out.add(`${kind}:${name}`); };
+  add('settlement', record.name);
+  add('tier', record.tier);
+  add('population', record.population);
+  for (const x of list(record.institutions)) if (here(x)) add('institution', nameOf(x));
+  for (const x of list(record.npcs)) if (here(x)) { add('person', nameOf(x)); if (isText(x.role)) add('role', `${nameOf(x)}, ${x.role}`); }
+  for (const x of list(record.powerStructure?.factions)) if (here(x)) add('power', x.faction ?? x.name);
+  for (const x of list(record.resourceAnalysis?.resourceConditions)) add('resource', `${x?.key}, ${x?.condition}`);
+  const economy = record.economicState || {};
+  for (const x of list(economy.primaryExports)) add('export', nameOf(x));
+  for (const x of [...list(economy.primaryImports), ...list(economy.necessityImports)]) add('import', nameOf(x));
+  for (const x of list(economy.localProduction)) add('product', nameOf(x));
+  for (const group of Object.values(record.availableServices || {})) for (const x of list(group)) add('service', nameOf(x));
+  for (const x of list(record.relationships)) if (x?.npc1Name && x?.npc2Name) add('tie', `${x.npc1Name} and ${x.npc2Name}, ${x.typeName ?? x.type}`);
+  for (const x of [record.neighborRelationship, ...list(record.neighbourNetwork)]) add('neighbour', x?.name ?? x?.neighbourName);
+  for (const x of [record.stress].flat()) add('crisis', x?.label ?? x?.type);
+  for (const [at, rows] of ROWS) list(rows(record)).forEach((x, i) => add('row', `${at}.${i}:${nameOf(x)}`));
+  return out;
+}
+
+/**
+ * The narrated copy: the whole record again, with every text that is still true of it laid on. The hours stand on it as `narratedDay`,
+ * the notes as `narrativeNotes`, the other parts by the names the pages read. Null where nothing is left to lay on.
+ * @param {any} record @param {any} words @returns {any}
+ */
+export function narratedSample(record, words) {
+  if (!record || typeof record !== 'object' || !hasSampleWords(words)) return null;
+  const things = thingsOf(record);
+  const stands = (/** @type {string} */ key) => {
+    const needs = Object.hasOwn(words.needs || {}, key) ? words.needs[key] : null;
+    return Array.isArray(needs) && needs.every((thing) => things.has(thing));
+  };
+  const written = new Set(textsOf(words).map(({ key }) => key).filter(stands));
+  const kept = (/** @type {string} */ part, /** @type {any} */ v) => (Array.isArray(v)
+    ? v.filter((_, i) => written.has(`${part}.${i}`))
+    : Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k]) => written.has(`${part}.${k}`))));
+
+  const copy = structuredClone(record);
+  let laid = 0;
+  for (const { path, was, text } of list(words.words)) {
+    const at = written.has(`words.${path}`) ? textAt(copy, path) : null;
+    if (at && at.text === was && textAt(record, path)?.text === was) { at.holder[at.key] = text; laid += 1; }
+  }
+  /** @type {Record<string, any>} */
+  const parts = {
+    thesis: written.has('thesis') ? words.thesis : '',
+    narrativeNotes: kept('notes', words.notes),
+    narratedDay: kept('dailyLife', words.dailyLife),
+    identityMarkers: kept('identityMarkers', list(words.identityMarkers)),
+    frictionPoints: kept('frictionPoints', list(words.frictionPoints)),
+    connectionsMap: kept('connectionsMap', list(words.connectionsMap)),
+  };
+  const compass = {
+    hooks: kept('dmCompass.hooks', list(words.dmCompass?.hooks)),
+    redFlags: kept('dmCompass.redFlags', list(words.dmCompass?.redFlags)),
+    twist: written.has('dmCompass.twist') ? words.dmCompass.twist : '',
+  };
+  if (compass.hooks.length || compass.redFlags.length || compass.twist) parts.dmCompass = compass;
+  for (const [key, part] of Object.entries(parts)) {
+    if (key === 'dmCompass' || (typeof part === 'string' ? part : Object.keys(part).length)) { copy[key] = part; laid += 1; }
+  }
+  return laid > 0 ? copy : null;
+}
