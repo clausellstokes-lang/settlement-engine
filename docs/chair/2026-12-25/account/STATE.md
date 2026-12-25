@@ -11,11 +11,12 @@ Three wishes of the owner for the account page: A the three switches on by defau
 
 ## NEXT
 
-- The look at both sizes, the breaker, the last gates.
+- The breaker's findings, the last gates.
 
 ## RED, AND WHY
 
-- Old, by the same names over the start commit e604dbd5 (second worktree): copy/wordsBuildC RULED-7 V7; copy/landingClaimsParity 1; copy/landingProseGrounding 1; edgeFunctions/analyticsEventsBundle.freshness 2 (the committed bundle lags two events); lint/appVoice 1; lint/contractTestAntiVacuity 1; lint/entropyRootCensus 1 (the createPRNG figure); lint/mutationCoverageManifest 2; lint/observedShapeReaders 8; lint/oneList 1; lint/presumedThings 4; lint/sourceCitationIntegrity 2; lint/sovereigntyLightingContract 2; ui/dossierBookmarksSide 1; ui/homeLanding 7; ui/libraryLivingSurface 2; ui/newCampaignSwitch 1; ui/safetyReaderBytes 1; ui/offerStepsServed 5.
+- Old, by the same names over the start commit e604dbd5 (second worktree): copy/wordsBuildC RULED-7 V7; copy/landingClaimsParity 1; copy/landingProseGrounding 1; edgeFunctions/analyticsEventsBundle.freshness 2 (the committed bundle lags two events); lint/appVoice 1; lint/contractTestAntiVacuity 1; lint/entropyRootCensus 1 (the createPRNG figure); lint/mutationCoverageManifest 2; lint/observedShapeReaders 8; lint/oneList 1; lint/presumedThings 4; lint/sourceCitationIntegrity 2; lint/sovereigntyLightingContract 2; ui/dossierBookmarksSide 1; ui/homeLanding 7; ui/libraryLivingSurface 2; ui/newCampaignSwitch 1; ui/safetyReaderBytes 1; domain/display/offerStepsServed 5; components/adminMobileGate 1 ("a refused resync ...").
+- scripts/.observed-shape-readers-baseline.json still holds rows of files that are gone. Its own door (`node scripts/check-observed-shape-readers.mjs --write`) refuses in a shallow checkout ("genesis is not a committed ancestor"); the test was red before.
 - lint/sovereigntyLightingContract: its count of test files was far off before; my deletions move it further. Its figures are not touched here.
 - FOR THE CHAIR: tests/lint/negativeAssertionAnchor.walker.test.js (closed to this lane) holds inventory rows of test files that went with the feature (tests/lib/accountImport, tests/lib/importReconciliation, tests/lib/importReconciliationRecovery, tests/store/importReconciliationRpcProjection). It was not run; it may ask for those rows to go.
 
@@ -36,6 +37,16 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - One switch turned does not write this browser's default over what the account has off: the push reads the row first and sends word for word only the switches the person moved. Where the row cannot be read nothing is sent, and the page says "Saved on this device only".
 - An "off" that the browser cannot store (storage full or blocked) holds for the visit.
 - The client may go out before or after 267: until 267 is applied a new account's row says off, and page and server follow it.
+
+## WHAT WAS SEEN (Chromium, `npx vite --mode e2e`, the stand-in account, 1440x900 and 390x844)
+
+- Account, "Data and privacy": the three switches stand on, each row ends "It is on until you turn it off."; no part of import or export; after "Market research" comes "Delete content". Nothing is wider than the window at either size.
+- Account, "Security": Discord's and Google's marks before their names, both names on one left edge; "Email and password" has none.
+- Sign-up form (the client with the check of a person, which is the taller one; old measured beside new): at 1440x900 the form needs no scroll, 139 to 761 (it was 149 to 751), and 70 to 830 when the check asks the person to act. At 390x844 "Create account" stands at 591 to 636, in view; without the check's box the form needs no scroll. Only at 390, and only while the check asks the person to act, the form scrolls by 34 px; the press is in view then too (678 to 723).
+- Privacy policy: the heading, the sentence with its mail link, the two list items, "Version 3", 25 December 2026. The address /privacy#privacy-export still lands on its heading.
+- Terms, "Your content", and the Guide's "Delete a settlement" and "If your plan ends": as in the list below; "Keep a copy" is gone.
+- Library, "Select" at 1440: "Add to campaign", "Delete", "Done"; no gap where the export stood. At 390 the Library has no "Select", as before.
+- Pricing: the table has "Dossier PDF" alone under "Exports". The changed answer (14) was opened and read under "Questions". The two plan lists (15) are not drawn on this page today; they were read in the source, not seen.
 
 ## TESTS THAT WENT WITH THE FEATURE (B)
 
@@ -74,7 +85,7 @@ The marks are plain here; the pages have curly quotes.
 10. Terms, "Your content": old "On your Account page, under 'Data and privacy', you can export your saved work as one file, and import such a file within your plan's limits. There you can also delete your saved work." New "You can delete your saved work, in your Library or on your Account page under 'Data and privacy'."
 11. Guide, "Keep a copy": gone whole.
 12. Guide, "Delete a settlement": old "Without a copy nothing brings it back, and what you shared of it goes too." New "Nothing brings it back, and what you shared of it goes too."
-13. Guide, "If your plan ends": old "The rest can be exported for 12 months ..." New "The rest can be exported as a PDF for 12 months ..." (the figure is the code's).
+13. Guide, "If your plan ends": old "The rest can be exported for 3 months ..." New "The rest can be exported as a PDF for 3 months ..." (the figure is the code's).
 14. Pricing, the answer on what happens when a plan ends: the same change as 13.
 15. Pricing, two plans' lists: old "Unlimited PDF and JSON export of every settlement". New "Unlimited PDF export of every settlement".
 16. The mail when a plan has ended: old "export them:". New "export each as a PDF:".

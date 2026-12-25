@@ -53,9 +53,6 @@ export const READERS = Object.freeze({
   'src/store/settlementContentRuntime.js': [DRAW, 'a generation and a re-roll'],
   'src/store/settlementDeityHelpers.js': [DRAW, 'a deity given to a town'],
   'src/lib/customContentDraw.js': [DRAW, "the library's traditions a town's pages show"],
-  // DISPLAY — what is stored, or what a town carries
-  'src/components/account/AccountDataPrivacySection.jsx': [DISPLAY, "the account's data export"],
-  'src/lib/accountData.js': [DISPLAY, "the account's data count and export"],
   // CLOSED — the closed page's own files and its domain code
   'src/components/EntityPicker.jsx': [CLOSED, 'mounted by compendium/Dependencies.jsx'],
   'src/components/compendium/ContentPackBar.jsx': [CLOSED, 'the page'],
@@ -79,7 +76,6 @@ export const READERS = Object.freeze({
   'src/store/campaignAdvanceSession.js': [MEASURED, "a campaign's advance"],
   'src/store/campaignContentBindingModel.js': [MEASURED, "a campaign's content binding"],
   'src/store/campaignContentBindingSession.js': [MEASURED, "a campaign's content binding"],
-  'src/store/campaignImportedCreation.js': [MEASURED, "a campaign's birth"],
   'src/store/campaignLoadSession.js': [MEASURED, "a campaign's load"],
   'src/store/instantWorldBody.js': [MEASURED, 'Instant World'],
   'src/components/surveyor/CustomContentPanel.jsx': [MEASURED, 'not held by this lane'],

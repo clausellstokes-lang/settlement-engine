@@ -1,5 +1,9 @@
 # Existing-campaign import and reconciliation
 
+> Taken out of the site on 2026-12-25 by the owner's word, with the account's own file
+> (docs/chair/2026-12-25/account/STATE.md). What follows is the record of how it stood;
+> migration 184 and its functions stand.
+
 **Status:** deterministic settlement-review and production command vertical
 implemented; migration 184 deployment and live operational proof remain external
 
