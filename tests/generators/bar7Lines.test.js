@@ -37,6 +37,7 @@ const TOWNS = Object.freeze({
   // family that does (of 400), r2r-town-58 the lowest r2r-town
   'bar0-town-calm-rand-257': ['agree'],
   'r2r-town-58': ['agree'],
+  'bar0-city-under_siege+famine-rand-50': ['mention'], // a tie whose second person's name opens with "al-"
 });
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
@@ -131,6 +132,17 @@ describe('BAR7-LINES: seven single writers, each in its own words', () => {
     });
     expectNoSeedFailures(failures, 'a plural cause takes a plural verb in every town of the sample');
     expect(accounts.filter(({ text }) => /\bWeak defences\b/.test(text)).length, 'POSITIVE: the plural cause is still named in the sample').toBeGreaterThan(0);
+  });
+
+  // 2026-12-25, a real fault cured (`personMention.js :: SENTENCE_BREAK`): a name that opens with the article ("al-Malika Samīha") was not read as the head of a new sentence, so the
+  // second sentence of her tie named her "her": "... before taking them to anyone else. her answers plainly and charges nothing."
+  it('a name that opens with "al-" heads its sentence as any other does', () => {
+    const lines = (BORN.get('bar0-city-under_siege+famine-rand-50').relationships || []).map((/** @type {any} */ r) => String(r.description));
+    const tie = lines.filter((/** @type {string} */ l) => / takes hard questions to al-Malika Samīha /.test(l));
+    expect(tie).toEqual(['Muqallad al-Tallī takes hard questions to al-Malika Samīha before taking them to anyone else. al-Malika Samīha answers plainly and charges nothing.']);
+    const headed = [...BORN.values()].flatMap((t) => (t.relationships || []).flatMap((/** @type {any} */ r) => [String(r.description), String(r.tension ?? '')]));
+    expect(headed.length, 'the ties of the sample are read').toBeGreaterThan(100);
+    expect(headed.filter((l) => /[.!?] (?:her|him|his|she|he|they|them|their)\b/.test(l)), 'no sentence opens on a small pronoun').toEqual([]);
   });
 
   it('low.generation: forty to sixty years is two generations; the band keeps its id', () => {
