@@ -75,6 +75,15 @@ describe('at a birth', () => {
 
 describe('a settlement that was saved before', () => {
   const stored = (/** @type {Record<string, any>} */ over) => ({ id: 'save-1', name: 'Ashby', tier: 'city', npcs: [], relationships: [], institutions: [], powerStructure: { factions: [] }, ...over });
+  test('a want to be heard, held by one who leads another power, gives way on the page; one who leads nothing keeps it', () => {
+    const want = 'Be asked for an opinion by those who lead the Merchants, if only once.';
+    const wants = (/** @type {number | null} */ rank) => printRecordOf(stored({ npcs: [{ id: 'npc-1', name: 'Ada', category: 'government', personality: { dominant: 'cautious', flaw: 'stubborn' },
+      memberships: [{ power: 'Officials', rank }, { power: 'Merchants', rank: null }],
+      goal: { short: want, long: 'Rest.', intent: { short: { family: 'RANK', kind: 'enter', key: 'x', target: { kind: 'power', id: 'Merchants' } } } } }] }), { audience: 'owner' }).npcs[0].goal.short;
+    expect(wants(null)).toBe(want);
+    expect(wants(1)).not.toBe(want);
+    expect(wants(1).length).toBeGreaterThan(10);
+  });
   test('one event with two sets of words is told with one', () => {
     const printed = printRecordOf(stored({ history: { age: 300, historicalEvents: [{ name: 'The Uprising', templateType: 'popular_uprising', yearsAgo: 20, description: 'The common people rose against the ruling powers over better wages, and people here still bring it up' },
       { name: 'The Tyranny', templateType: 'tyranny', yearsAgo: 200, description: 'One person seized power through armed negotiation and ruled unchecked for a time, and people here still think of it before they trust anyone with authority' }],

@@ -256,7 +256,7 @@ export const WAR_RECEIPTS = Object.freeze({
     (x) => `The reeve has begun measuring the seed ${x.good}, which is the last measure before hunger.`,
     'The war eats first and the town eats after; that order is written in the stores.',
     'The campaign continues while the stores remain low.',
-    'There is bread enough for the season, and the season is not the question.',
+    'There is food enough for the season, and the season is not the question.',
   ],
   home_front_hands: [
     (x) => `${x.settlement} has sent ${x.band} of its hands to the field, and the work at home has noticed.`,
@@ -282,7 +282,7 @@ export const WAR_RECEIPTS = Object.freeze({
   winning_abroad_losing_at_home: [
     (x) => `${x.settlement}'s banners stand on ${x.counterpart}'s walls and its own granaries hold ${x.band}.`,
     'The couriers bring victories and the reeve brings the accounts; only one of them is believed in the market.',
-    'The victory dispatch is read out in the market square, where the price of bread answers it.',
+    'The victory dispatch is read out in the market square, where the price of food answers it.',
     'Every field taken has been paid for with a road, a craftsman, and a market.',
     'The gains abroad are real. So is the strain at home, and home is nearer.',
   ],

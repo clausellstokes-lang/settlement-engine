@@ -11,7 +11,7 @@ import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { personOf } from '../../../src/components/new/tabs/peopleView.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
-import { slipsOfPersons } from '../../helpers/round2Persons.js';
+import { slipsOfPersons, wantsOfPersons } from '../../helpers/round2Persons.js';
 import { bornAsTheButtonDoes } from '../../helpers/round2PersonsBirths.js';
 
 const other = (/** @type {any[]} */ rows) => rows.filter((r) => !r.on).at(-1)?.id;
@@ -56,6 +56,9 @@ describe('after a change', () => {
   });
   test.each([1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13])('class %i: no two lines that cannot both be true', (n) => {
     expect(slips.filter((x) => x.class === n).map(({ change, slip, of }) => `${change}: ${slip}: ${of}`)).toEqual([]);
+  });
+  test('class 9: whoever is first in one power does not hope to be heard in another', () => {
+    expect(changed.flatMap(({ change, record }) => wantsOfPersons(printRecordOf(record, { audience: 'owner' })).map((want) => `${change}: ${want}`))).toEqual([]);
   });
   test('class 7: a post is said once on the line of a card', () => {
     const twice = changed.flatMap(({ change, record }) => {
