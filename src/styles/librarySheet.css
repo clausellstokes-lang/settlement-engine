@@ -106,7 +106,24 @@
 }
 
 /* THE LIST AT A SETTLEMENT'S ADDRESS stands on a settlement's ground, which draws no paper of its own (siteWash.css, section 6): the
-   sheet carries that ground's paper itself, so that no word stands on the painting, and is as wide as the paper of every page. */
-.sg .sg-sheet.lib-sheet__paper { border: 1px solid transparent; background: var(--dossier-ground-paint, var(--sem-page-bg)); margin-bottom: var(--space-9); }
-@media (max-width: 600px) { .sg .sg-sheet.lib-sheet__paper { margin-inline: calc((100% - 100vw) / 2); } } /* the whole window, as every page's paper on a phone */
-@media (min-width: 640px) { .sg.lib-sheet:has(> .lib-sheet__paper) { padding-inline: 0; } }
+   sheet carries that ground's paper itself, so that no word stands on the painting. The paper is placed from the sheet (that ground's
+   own is placed from the box round it, which here is the window's width) and lies about it as every page's does: its head band above the
+   box, its foot begun inside the box's own foot room (`--foot-lap` of the other pages, 52 px), nothing under it but the ground's room. */
+.sg.lib-sheet:has(> .lib-sheet__paper) { padding: var(--wash-dt, 34px) 0 0; }
+.sg .sg-sheet.lib-sheet__paper { position: relative; isolation: isolate; background: var(--dossier-ground-paint, var(--sem-page-bg)); }
+.page-wash[data-sheet="dossier"][data-paper] .sg .sg-sheet.lib-sheet__paper.dossier-ground::after {
+  top: calc(0px - var(--wash-dt));
+  bottom: calc(52px - var(--wash-db));
+  mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+    var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+}
+@media (max-width: 600px) {
+  /* the whole window, as every page's paper on a phone, whose ground is the paper's own tone down to the footer */
+  .sg .sg-sheet.lib-sheet__paper { margin-inline: calc((100% - 100vw) / 2); padding-top: var(--space-3); }
+  .page-wash[data-sheet="dossier"][data-paper] .sg .sg-sheet.lib-sheet__paper.dossier-ground::after {
+    bottom: -40px;
+    mask-size: 100% 100%, var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+  }
+}
+/* from 601 to 639 px main's own room is 12 px (App.jsx), and the paper stands 24 px in at every width */
+@media (min-width: 601px) and (max-width: 639.98px) { .sg.lib-sheet:has(> .lib-sheet__paper) { padding-inline: var(--space-3); } }

@@ -187,6 +187,7 @@
 /* THE ONE PAPER'S WIDTH in a window narrower than the paper (the owner, 2026-12-25): this box stood inside main's side room and the
    grammar's own, so the paper was twice as far from the window's edge as every other page's. It takes main's room (24 px, App.jsx) for its own. */
 @media (min-width: 640px) { .sg.gv-gone { margin-inline: calc(0px - var(--space-6)); padding-inline: var(--space-6); } }
+@media (min-width: 601px) and (max-width: 639.98px) { .sg.gv-gone { margin-inline: calc(0px - var(--space-3)); padding-inline: var(--space-6); } } /* there main's room is 12 px */
 .gv-gone__wash::before {
   left: calc(0px - var(--gone-dl) - var(--gone-dx, 0px)); right: calc(0px - var(--gone-dr) - var(--gone-dx, 0px));
   -webkit-mask: none;
@@ -199,6 +200,7 @@
   mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
   mask-composite: subtract, add, add, add, add;
 }
+.sg.gv-gone.gv-gone--within { margin-inline: 0; padding-inline: 0; overflow-x: visible; } /* inside a shared settlement's page: main clips the paper's sides there */
 .sg.gv-gone .gv-gone__sheet { max-width: none; background: transparent; }
 .gv-gone__ground::after { background: color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 35%, transparent); }
 .sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: calc(2 * var(--sg-text)); line-height: 1.2; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }

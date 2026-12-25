@@ -4,11 +4,12 @@
  * (with the exception of the dossier which is appropriate for its tasks)"; "it should scale with either zoom, screen dimensions, etc".
  *
  * Every public address of the site (the site map's own list, scripts/generate-sitemap.mjs), the pages the site map leaves out that stand
- * on the paper, and the Library and Account signed in by the site's mock, at 320, 768, 1440 and 2560 px:
+ * on the paper, and the Library and Account signed in by the site's mock, at 320, 620, 768, 1440 and 2560 px:
  * - THE PAPER is the law's: 1040 px, or 64 hundredths of a wider window, 1480 px at the most; in a window narrower than that, the
  *   window less 24 px on each side; at a phone's width the whole window;
  * - NO SIDEWAYS SCROLL;
  * - EVERY LINE GOES TO THE PAPER'S END: no text of two lines or more ends short of it with nothing beside it (support/paperSpace.js).
+ * And THE PAPER THAT IS PAINTED lies about its sheet (the last cases): the measures above read the sheet's box, not the layer drawn for it.
  * A settlement's page is not here: its paper is the dossier's own.
  *
  * IT STANDS IN PLACE OF e2e/page-widths-rule.spec.js, which held the rule of 2026-12-19 of two widths (a reading sheet of 666 px, a
@@ -20,7 +21,7 @@ import { staticUrls, galleryHubUrls, compendiumEntryUrls } from '../scripts/gene
 import { AUTH, stubGalleryBackend } from './support/pageProof.js';
 import { shortLines } from './support/paperSpace.js';
 
-const WIDTHS = [[320, 568], [768, 1024], [1440, 900], [2560, 1440]];
+const WIDTHS = [[320, 568], [620, 900], [768, 1024], [1440, 900], [2560, 1440]];
 const PAPER = '.sg-sheet, .sf-home-sheet';
 
 /** Pages other builders are still fitting, each with its reason. The list is emptied when their work is joined. */
@@ -145,6 +146,53 @@ test.describe('every page of the Gallery uses its paper', () => {
       await stubGalleryBackend(page, {});
       await open(page, path);
       expect(await faults(page, path)).toEqual([]);
+    });
+  }
+});
+
+test.describe('a shared settlement on its way stands on the paper', () => {
+  test.use({ baseURL: 'http://localhost:5174' });
+  test('the wait, at every width', async ({ page }) => {
+    test.setTimeout(120_000);
+    await stubGalleryBackend(page, {});
+    await page.route('**/rpc/get_gallery_dossier*', () => { /* never answered */ });
+    await open(page, '/gallery/dunham');
+    await expect(page.locator(PAPER).getByText('Opening the settlement…')).toBeVisible();
+    expect(await faults(page, '/gallery/dunham')).toEqual([]);
+  });
+});
+
+/** In the page: how far the painted paper reaches past its sheet's box on each side (negative: it ends inside the box); null if none is painted. */
+function painted(sel) {
+  const sheet = document.querySelector(sel); const s = sheet.getBoundingClientRect();
+  for (let e = sheet; e && e.id !== 'root'; e = e.parentElement) {
+    for (const q of ['::before', '::after']) {
+      const c = getComputedStyle(e, q);
+      if (c.content === 'none' || c.position !== 'absolute' || c.maskImage === 'none') continue;
+      let from = e; while (getComputedStyle(from).position === 'static') from = from.parentElement;
+      const r = from.getBoundingClientRect(); const f = getComputedStyle(from); const px = parseFloat;
+      const left = r.left + px(f.borderLeftWidth) + px(c.left); const top = r.top + px(f.borderTopWidth) + px(c.top);
+      return { left: s.left - left, right: left + px(c.width) - s.right, head: s.top - top, foot: top + px(c.height) - s.bottom };
+    }
+  }
+  return null;
+}
+test.describe('the painted paper lies about its sheet: its torn sides run past the box and end there', () => {
+  // an ordinary page, and the Library's list at an address it does not hold, whose ground is a settlement's; a torn side is 130 px at the most
+  for (const path of ['/pricing', '/settlements', '/settlements/not-held-here']) {
+    test(path, async ({ page }) => {
+      test.setTimeout(120_000);
+      await signIn(page, AUTH.paid, ['Ashford', 'Brindle']);
+      await open(page, path);
+      for (const [width, height] of WIDTHS) {
+        await page.setViewportSize({ width, height });
+        await arrive(page);
+        await expect.poll(() => page.evaluate(painted, PAPER), { message: `${path} at ${width}: a paper is painted` }).not.toBeNull();
+        for (const [side, past] of Object.entries(await page.evaluate(painted, PAPER))) {
+          expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeGreaterThan(0);
+          expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeLessThanOrEqual(130);
+        }
+      }
     });
   }
 });
