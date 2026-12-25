@@ -4,7 +4,7 @@
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "e5f07200abcc9735b8b9f8dd18a8a1cced4aa6ed6752eb3780e96a2f5cd47a7e",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
-      "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
+      "src/domain/display/stateProse/economyStateProse.js": "13e813e3c27095b78b3dfd151bc11e6c0c97620dd1eb5a28d39f4a7a7454b58d",
       "src/domain/display/stateProse/defenseStateProse.js": "27d46158e130699a99ba5c55ac7b374d997d776482c9fad28bd46973c13991e3",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1896
+    "producerIndexFiles": 1897
   },
   "totals": {
     "pools": 861,
@@ -26,14 +26,14 @@
     "variants": 3214,
     "resolved": 492,
     "unresolved": 369,
-    "resolvedWithPredicate": 321,
-    "resolvedWithCleanPredicate": 321,
+    "resolvedWithPredicate": 322,
+    "resolvedWithCleanPredicate": 322,
     "keyFunctions": 151,
     "keyFunctionsConsulted": 151,
     "keyTables": 40,
     "slotless": 69,
     "bagless": 129,
-    "predicatesOverUnreadFields": 112,
+    "predicatesOverUnreadFields": 113,
     "syntheticTableFields": 178,
     "tiers": {
       "MISSING": 35,
@@ -51,7 +51,7 @@
     "absent": {
       "measured": 606,
       "default": 3,
-      "not-produced": 49,
+      "not-produced": 50,
       "method-call": 18
     },
     "zeroK": 86,
@@ -19973,7 +19973,8 @@
       "fieldsRead": [
         "eco.safetyProfile.compound",
         "eco.safetyProfile.compound.magicInfluence",
-        "eco.safetyProfile.compound.religionInfluence"
+        "eco.safetyProfile.compound.religionInfluence",
+        "magicIsPlenty"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -20042,16 +20043,24 @@
       "hasBag": true,
       "variants": 6,
       "grammars": 1,
-      "predicate": [],
+      "predicate": [
+        {
+          "field": "magicIsPlenty",
+          "op": "truthy",
+          "value": "(no literal)"
+        }
+      ],
       "branchReads": [
         "eco.safetyProfile.compound",
         "eco.safetyProfile.compound.magicInfluence",
-        "eco.safetyProfile.compound.religionInfluence"
+        "eco.safetyProfile.compound.religionInfluence",
+        "magicIsPlenty"
       ],
       "fieldsRead": [
         "eco.safetyProfile.compound",
         "eco.safetyProfile.compound.magicInfluence",
-        "eco.safetyProfile.compound.religionInfluence"
+        "eco.safetyProfile.compound.religionInfluence",
+        "magicIsPlenty"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -20060,14 +20069,16 @@
       "reads": [
         "eco.safetyProfile.compound",
         "eco.safetyProfile.compound.magicInfluence",
-        "eco.safetyProfile.compound.religionInfluence"
+        "eco.safetyProfile.compound.religionInfluence",
+        "magicIsPlenty"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
         "eco.safetyProfile.compound": "measured",
         "eco.safetyProfile.compound.magicInfluence": "measured",
-        "eco.safetyProfile.compound.religionInfluence": "measured"
+        "eco.safetyProfile.compound.religionInfluence": "measured",
+        "magicIsPlenty": "not-produced"
       },
       "covert": false,
       "objectClasses": [],
@@ -20076,7 +20087,7 @@
         "economics.commercialProfile"
       ],
       "attach": [],
-      "k": 0,
+      "k": -1,
       "rateBp": null,
       "departure": null,
       "source": {
@@ -20087,7 +20098,8 @@
         "fields": {
           "eco.safetyProfile.compound": "watch",
           "eco.safetyProfile.compound.magicInfluence": "watch",
-          "eco.safetyProfile.compound.religionInfluence": "watch"
+          "eco.safetyProfile.compound.religionInfluence": "watch",
+          "magicIsPlenty": ""
         },
         "holder": null,
         "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
@@ -54734,6 +54746,7 @@
       "lines": 420,
       "declares": [],
       "lineDeclares": {
+        "caster": 1,
         "church": 3,
         "colour": 5,
         "crisis: any": 70,
@@ -56497,6 +56510,17 @@
       ]
     },
     {
+      "fact": "magicIsPlenty",
+      "pools": [
+        "DS-ECO-12 :: INCOME WEIGHT: the practice of magic"
+      ],
+      "variants": 6,
+      "grammars": 1,
+      "blocks": [
+        "DS-ECO-12"
+      ]
+    },
+    {
       "fact": "marker.yearsAgo",
       "pools": [
         "DS-GEN-9 :: recency framing: Recent",
@@ -57584,6 +57608,15 @@
         "mountsModifier": 0,
         "spineTabs": [
           "viability"
+        ],
+        "modifierMounts": []
+      },
+      {
+        "field": "magicIsPlenty",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "economics"
         ],
         "modifierMounts": []
       },
@@ -60008,9 +60041,9 @@
     {
       "block": "DS-ECO-12",
       "spines": 14,
-      "facts": 16,
+      "facts": 17,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7857
+      "meanReachBp": 7941
     },
     {
       "block": "DS-ECO-2",
@@ -62036,9 +62069,9 @@
     {
       "block": "DS-ECO-12",
       "spines": 14,
-      "facts": 16,
+      "facts": 17,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7857,
+      "meanReachBp": 7941,
       "byFact": [
         {
           "field": "criticalRow",
@@ -62294,6 +62327,24 @@
             "CRITICAL IMPORT: the land cannot give it",
             "INCOME WEIGHT: the religious houses",
             "INCOME WEIGHT: the practice of magic"
+          ]
+        },
+        {
+          "field": "magicIsPlenty",
+          "attach": [
+            "INCOME MIX: one source carries the town",
+            "INCOME MIX: two or three sources between them",
+            "INCOME MIX: a broad spread, no leader",
+            "INCOME MIX: a criminal line is present",
+            "INCOME MIX: the criminal line leads",
+            "TRADE PROFILE: exports and imports both present",
+            "TRADE PROFILE: no significant exports",
+            "TRADE PROFILE: imports only, nothing outward",
+            "TRADE PROFILE: local production listed",
+            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
+            "CRITICAL IMPORT: a house needs what the land lacks",
+            "CRITICAL IMPORT: the land cannot give it",
+            "INCOME WEIGHT: the religious houses"
           ]
         }
       ]
@@ -64722,11 +64773,11 @@
       ],
       [
         -1,
-        16
+        17
       ],
       [
         0,
-        44
+        43
       ],
       [
         1,
@@ -64770,11 +64821,11 @@
         ],
         [
           -1,
-          16
+          17
         ],
         [
           0,
-          44
+          43
         ],
         [
           1,
@@ -64806,7 +64857,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 854,
+      "readPaths": 855,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -64889,11 +64940,11 @@
         ],
         [
           -1,
-          39
+          41
         ],
         [
           0,
-          85
+          83
         ],
         [
           1,
@@ -64928,7 +64979,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 1155,
+      "readPaths": 1157,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -65328,7 +65379,7 @@
       "fields": {
         "LICENSED": 233,
         "OFFICE": 5,
-        "SOURCE-UNRESOLVED": 860
+        "SOURCE-UNRESOLVED": 861
       },
       "byKind": [
         [
@@ -65373,7 +65424,7 @@
         ]
       ],
       "unresolvedGrounds": {
-        "no-mapping": 860,
+        "no-mapping": 861,
         "no-institution-in-roster": 0
       },
       "twoSourceRows": 10,
@@ -66764,8 +66815,8 @@
       "leafBoth": 0,
       "leafEither": 3,
       "leafRows": [],
-      "deskRoots": 111,
-      "deskSegments": 278
+      "deskRoots": 112,
+      "deskSegments": 279
     }
   },
   "ratifiedAliases": {
@@ -67049,6 +67100,11 @@
       "muster",
       "roll",
       "rolls"
+    ],
+    "magicIsPlenty": [
+      "roll",
+      "rolls",
+      "watch"
     ],
     "marker.yearsAgo": [
       "memory",
@@ -70332,7 +70388,9 @@
       "tier": "THIN",
       "block": "DS-ECO-12",
       "subject": "INCOME WEIGHT: the practice of magic",
-      "fields": [],
+      "fields": [
+        "magicIsPlenty"
+      ],
       "readingFunction": "incomeWeightPoolKey",
       "count": "6 variant(s) · 1 grammar(s) · slots {settlement}"
     },

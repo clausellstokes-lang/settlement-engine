@@ -1164,7 +1164,7 @@ register and stand as canonical-at-zero for the two lower tiers (R-DST-C).
 **FLAG: arcaneBlackMarket**
 1. `[ledger · dm-only · colour]` Spell components, charms and stolen scrolls change hands at {settlement} under the counter, sold by the same people who run the town's other quiet trade.
 2. `[street · dm-only · colour]` The right person at {settlement} can get a charm or a rare reagent by nightfall, with no licence and no word of where it came from.
-3. `[visitor · dm-only · colour]` A visitor after arcane goods finds them here more easily than they should: the town's thieves and its mages do business with each other.
+3. `[visitor · dm-only · colour]` A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic.
 
 **FLAG: theocraticEconomy**
 1. `[ledger · dm-only · colour]` Much of {settlement}'s business is done on the terms of its religious houses, which carry more weight in it than the merchants do.

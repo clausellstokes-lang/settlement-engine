@@ -705,11 +705,12 @@ const INFLUENCE_WEIGHS_FROM = 60;
  * DS-ECO-12's income-weight lens (construction C10): the compound's religion and magic
  * influence scores, read where the income lines rest on them. Faith first when both weigh.
  * @param {{religionInfluence?: unknown, magicInfluence?: unknown}|null|undefined} compound
+ * @param {boolean} [magicIsPlenty] the score rests on what the world allows; magic weighs on a place's dealings where much of it is at hand
  * @returns {string|null}
  */
-export function incomeWeightPoolKey(compound) {
+export function incomeWeightPoolKey(compound, magicIsPlenty = true) {
   if (share(compound?.religionInfluence) >= INFLUENCE_WEIGHS_FROM) return 'INCOME WEIGHT: the religious houses';
-  if (share(compound?.magicInfluence) >= INFLUENCE_WEIGHS_FROM) return 'INCOME WEIGHT: the practice of magic';
+  if (magicIsPlenty && share(compound?.magicInfluence) >= INFLUENCE_WEIGHS_FROM) return 'INCOME WEIGHT: the practice of magic';
   return null;
 }
 
@@ -1207,7 +1208,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const conditionKey = resourceConditionPoolKey(depletedRow);
   const criticalRow = criticalImportRow(analysis?.imports);
   const criticalKey = criticalImportPoolKey(criticalRow);
-  const weightKey = incomeWeightPoolKey(eco.safetyProfile?.compound);
+  const weightKey = incomeWeightPoolKey(eco.safetyProfile?.compound, magicAtHandOf(settlement) === 'plenty');
   const upstreamNoun = weakUpstreamNoun(eco.activeChains);
   const upstreamKey = upstreamWeakPoolKey(upstreamNoun);
   // Each lens's own slot bag (the R-DST-ROLE rule the exploitation lens set): the slot means
@@ -1322,7 +1323,7 @@ export function partialUnderNoExport(key, settlement) {
 /** The twin pool's key in DS-ECO-11 (the annex). */
 export const PARTIAL_NO_EXPORT_KEY = 'EXPLOITATION: partiallyExploited, nothing exported';
 import { tradeListsAsPrinted, exportsAsPrinted } from '../tradeListDisplay.js';
-import { waresPassHere } from '../chainsOnPage.js';
+import { waresPassHere } from '../chainsOnPage.js'; import { magicAtHandOf } from '../../magicAtHand.js';
 /**
  * DS-ECO-10's {good} IS AN EXPORT THE PAGE PRINTS (PDF-CURE D-8, the fifteenth chair's ruling, 2026-12-05; CLOSE 2's
  * finding at AR-2b). The posture's pool is chosen by the count of exports the page prints (`economyDeskRead.js ::

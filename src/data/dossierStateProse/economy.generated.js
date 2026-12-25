@@ -2470,7 +2470,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "A visitor after arcane goods finds them here more easily than they should: the town's thieves and its mages do business with each other.",
+          "text": "A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic.",
           "slots": [],
           "vid": 3
         }
@@ -7998,7 +7998,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           5,
           6
         ],
-        "readsCount": 3,
+        "readsCount": 4,
         "attach": []
       }
     }

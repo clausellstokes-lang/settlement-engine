@@ -6,6 +6,7 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { economyDeskRead } from '../../../src/components/new/economyDeskRead.js';
 import { magicOf, facetValueOf, facetWordOf, roleLinesOf } from '../../../src/components/new/tabs/magicView.js';
 import { deriveSupportingCapabilities } from '../../../src/domain/display/defenseDisplay.js';
 import { crimeKindsShown } from '../../../src/domain/display/crimeKindsShown.js';
@@ -58,6 +59,7 @@ function pagesOf(s) {
     several: casters.length + s.institutions.filter((/** @type {any} */ i) => /alchemist/i.test(i.name)).length > 1 || [...casters, ...s.institutions.map((/** @type {any} */ i) => i.name)].some((h) => MANY.test(h)),
     forces: PICKS.flatMap((p) => sentencesOf(defenseForcesProse(own(p), { seed: p }))).join('\n'),
     leans: PICKS.flatMap((p) => sentencesOf(defenseMagicDependencyProse(own(p), { seed: p }))).join('\n'),
+    trade: PICKS.flatMap((p) => sentencesOf(economyDeskRead(own(p), { tier: s.tier, publicDossier: false }))).join('\n'),
     outsider: PICKS.map((p) => deriveDailyLife(own(p)).slots.outsider_impressions?.text || '').join('\n'),
     history: JSON.stringify(withHistoryShown(s).history?.historicalEvents ?? []),
     outlook: JSON.stringify(outlookOf(s, s.economicViability || {}, false)),
@@ -127,6 +129,12 @@ describe('one reading of the magic at hand', () => {
   test('the first sight of a place says much magic only where there is much', () => {
     const MUCH = /air prickles|spells as plainly as about the weather|Magic is a trade in .* like any other/;
     expect(failing((p) => MUCH.test(String(p.s.arrivalScene)) && !PLENTY.test(p.word('availability')), (p) => p.works)).toEqual([]);
+  });
+  test('a scene speaks of magic worked in its houses only where somebody works it', () => {
+    expect(failing((p) => /What magic is worked here is worked inside its own houses/.test(String(p.s.arrivalScene)) && !p.casters.length)).toEqual([]);
+  });
+  test('magic weighs on the trade of a place where there is much of it', () => {
+    expect(failing((p) => /Magic carries real weight|Magic is reckoned with|take magic into account|what magic could add to it/.test(p.trade) && !PLENTY.test(p.word('availability')))).toEqual([]);
   });
   test('healing by magic is a use of magic', () => {
     const heals = (/** @type {any} */ p) => p.works && (/\bpotions?\b|Divine healing|Basic divine/i.test(p.services) || /clergy at .* heal and ward by prayer|priests who heal its wounded/.test(p.forces));
