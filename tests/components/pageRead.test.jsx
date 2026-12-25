@@ -61,8 +61,9 @@ it('a mark on a name of a list says what the list\'s own key says of it, and the
 });
 it('the lines that explain a page to its reader are left out, and what stands beside them is read', () => {
   expect(read(<>
-    <p className="lk-dailylife-caption">For the DM only. Readers never see it.</p><p>Bread is dear.</p>
-    <div data-layer="dm"><p className="lk-power-caption">For the DM only. Readers never see it.</p></div>
+    <p className="lk-dailylife-caption">The clerk’s own inference, kept out of the record.</p><p>Bread is dear.</p>
+    <div data-layer="dm"><p className="lk-power-caption">The clerk’s own inference, kept out of the record.</p></div>
+    <section data-testid="war-beliefs"><p className="lk-war-note">The clerk’s own inference, kept out of the record.</p></section>
     <p className="lk-power-caption">No powers recorded.</p>
     <p data-testid="services-ordinary-times">The descriptions here are of ordinary times.</p>
     <p data-testid="substrate-conditions-note">This reading includes the current crisis: famine.</p>
@@ -84,8 +85,8 @@ it('a line is read with its place on the card only where it is asked for', () =>
 });
 it('a quotation and who says it are one line; the DM\'s word on it is another', () => {
   const page = document.createElement('div');
-  page.innerHTML = `<section class="lk-entry"><p><span class="lk-entry__name">Elders</span></p><div data-testid="card-voice"><span>“People who cross them don’t get much help.”</span><div data-testid="card-voice-by"><span>Moritz Kern</span>, the priest</div><div data-testid="card-voice-dm"><span>DM</span> In truth, he lies.</div></div></section>`;
-  expect(blocksRead(page)[0].lines).toEqual([{ words: '“People who cross them don’t get much help.” Moritz Kern, the priest', of: '“' }, { words: 'DM In truth, he lies.' }]);
+  page.innerHTML = `<section class="lk-entry"><p><span class="lk-entry__name">Elders</span></p><div data-testid="card-voice"><span>“People who cross them don’t get much help.”</span><div data-testid="card-voice-by"><span>Moritz Kern</span>, the priest</div><div data-testid="card-voice-dm">Off the record, he lies.</div></div></section>`;
+  expect(blocksRead(page)[0].lines).toEqual([{ words: '“People who cross them don’t get much help.” Moritz Kern, the priest', of: '“' }, { words: 'Off the record, he lies.' }]);
 });
 it('every line of one sort under a heading of a card carries it, with whom it is about', () => {
   const page = document.createElement('div');

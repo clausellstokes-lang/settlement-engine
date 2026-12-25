@@ -66,7 +66,7 @@ describe('what is so of a rumour', () => {
     for (const face of [{ publicDossier: true }, { playerView: true }]) {
       const text = render(<RumorsTab settlement={stamped} saveId="s" {...face} />).container.textContent;
       for (const r of rows) { expect(text).toContain(r.telling); expect(text).not.toContain(r.so); } // anchored: the telling on the same line
-      expect(text).not.toMatch(/\b(True|False|Half right)\.|DM truth/); // anchored: every telling is on this render
+      expect(text).not.toMatch(/\b(True|False|Half right)\.|DM truth|Off the record/); // anchored: every telling is on this render. The label's old words and its new ones
       cleanup();
     }
   });

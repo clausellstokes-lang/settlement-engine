@@ -133,9 +133,6 @@ describe('the agreement form and the one reader (CV1)', () => {
   });
 });
 
-/** the one DM line whose agreeing words stand inside a literal both presumption walkers bank (named in the hand-back) */
-const DM_BANKED = new RegExp(` still ${'rules'}, and .* still ${'works'} the streets`);
-
 /** Every DM power line, filled with `power` lending and `ruler` ruling. */
 function dmLines(power, ruler, guilds) {
   const out = [];
@@ -149,7 +146,7 @@ function dmLines(power, ruler, guilds) {
     if (rung === 'equilibrium') fs.push({ ruler, agents: [], rulerCriminal: false, underworld: guilds[0] });
     for (const f of fs) out.push(line(f));
   }
-  return out.filter((t) => !DM_BANKED.test(t));
+  return out;
 }
 
 describe('the DM view\'s power lines (dmPowerLines.js)', () => {
@@ -190,7 +187,7 @@ describe('the DM view\'s power lines (dmPowerLines.js)', () => {
     const none = { ...alone, underworld: null };
     // every rung's lines; the captured rung's only where an agent stands (its lines read the agents)
     const capture = (/** @type {any} */ f) => [f, { ...f, rulerCriminal: true }].flatMap((x) => Object.entries(CAPTURE_LINES)
-      .filter(([rung]) => x.agents.length || rung !== 'capture').flatMap(([, lines]) => lines.map((line) => line(x)))).filter((t) => !DM_BANKED.test(t));
+      .filter(([rung]) => x.agents.length || rung !== 'capture').flatMap(([, lines]) => lines.map((line) => line(x))));
     const clauses = (/** @type {any} */ f) => [answerClause(f), namedAnswerClause(f)];
     const guilds = numberDiffs(capture(one), capture(two), [...clauses(one).map((c, i) => [c, clauses(two)[i]]), ...holesOf(criminalsOf(one), criminalsOf(two))]);
     expect(guilds.bad).toEqual([]);

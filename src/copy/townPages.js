@@ -9,6 +9,7 @@
 
 import { SHARING } from './sharing.js';
 import { formatCount } from '../domain/formatNumber.js';
+import { OFF_THE_RECORD } from './offTheRecord.js';
 
 /** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
 export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
@@ -122,7 +123,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   rumourSaid: 'What people say',
   rumourHeard: 'Heard at',
   nowhere: 'Nowhere in particular', // where a rumour is heard, while no institution is chosen
-  rumourTruth: 'DM truth',
+  rumourTruth: OFF_THE_RECORD, // what is so, as the page of rumours marks it
   added: 'Added',
   changed: 'Changed',
   removed: 'Removed',

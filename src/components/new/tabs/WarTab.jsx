@@ -295,7 +295,7 @@ function UnitEntry({ unit, includeGroundTruth, armyStatus = null }) {
       </p>
       {includeGroundTruth && (
         <div className="lk-war-truth">
-          <Unfolded summary="DM truth">
+          <Unfolded summary={OFF_THE_RECORD}>
             <div data-testid="war-unit-truth">
               <p><strong className="lk-war-strong">Where it truly stands:</strong> {trueAt.name}.</p>
               {trueAt.name !== believedAt.name ? (
@@ -319,7 +319,8 @@ function UnitEntry({ unit, includeGroundTruth, armyStatus = null }) {
 function BeliefsBlock({ beliefs }) {
   return (
     <section data-testid="war-beliefs" className="lk-war-block">
-      <SectionHead id="war-beliefs">DM · what this town believes of its neighbours</SectionHead>
+      <SectionHead id="war-beliefs">What this town believes of its neighbours</SectionHead>
+      <p className="lk-war-note">{CLERKS_INFERENCE}</p>
       {beliefs.map((b) => {
         // BOTH OF THESE ARE BAND WORDS, and they are named as words here.
         // settlementBeliefs returns `confidence`/`staleness` already banded
@@ -665,3 +666,4 @@ export default function WarTab({ settlement, saveId = null, playerView = false, 
     </Surface>
   );
 }
+import { CLERKS_INFERENCE, OFF_THE_RECORD } from '../../../copy/offTheRecord.js';

@@ -175,10 +175,6 @@
   "count": 3,
   "reason": "another lane's: the search's old cards (DossierSearchResults)"
  },
- "components/new/tabs/WhoRunsThisTownPanel.jsx": {
-  "count": 1,
-  "reason": "dead: no page draws it"
- },
  "components/new/tabs/power/PowerStrata.jsx": {
   "count": 4,
   "reason": "two dead (ThePowers, TheWeb) and two the search's old cards (FactionRow)"

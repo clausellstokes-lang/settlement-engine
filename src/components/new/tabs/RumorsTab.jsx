@@ -38,6 +38,7 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, Entry, GroupLabel } from '../../organic/Devices.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
+import { OFF_THE_RECORD } from '../../../copy/offTheRecord.js';
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
 import {
   settlementRumors,
@@ -54,11 +55,11 @@ const CONFIDENCE_LABEL = {
 const FRESHNESS_LABEL = { fresh: 'fresh', recent: 'recent', old: 'old news' };
 
 /** O1 (the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): a rumour's DM truth stands open
- *  under it, its "DM truth" a quiet label and never a toggle; no box, no border. @param {{ children: React.ReactNode }} props */
+ *  under it, its "Off the record" a quiet label and never a toggle; no box, no border. @param {{ children: React.ReactNode }} props */
 function DmTruth({ children }) {
   return (
     <>
-      <div className="lk-rumors-truth__label" data-dm-truth-label="">DM truth</div>
+      <div className="lk-rumors-truth__label" data-dm-truth-label="">{OFF_THE_RECORD}</div>
       <div className="lk-rumors-truth__body">{children}</div>
     </>
   );

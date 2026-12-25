@@ -21,6 +21,7 @@
  * @enforced-by tests/components/CardVoice.test.jsx
  */
 import { MentionText } from '../ProseParagraph.jsx';
+import { OFF_THE_RECORD } from '../../copy/offTheRecord.js';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 /** @typedef {{ audience: string, settlement?: unknown, customTraditions?: unknown }} VoicesAudienceValue */
@@ -56,13 +57,12 @@ export function useVoicesModule(active) {
  * THE NEW LOOK (LOOK PANELS 3, unit 2; T-45 point 1 (b)): the slot draws as the look's sample draws a card's quote
  * (`organic/samples/look/look-voice.css`): the site's serif, italic, at the kit's detail size (`--oc-type-uiL`, a clamp the
  * same at every width and above every tab's floor of writing) in the page's body ink; the byline upright in the secondary
- * ink at the same size; the liar's DM note with no stripe, its mark in the site's sans at the label size. Inline rules
+ * ink at the same size; what the speaker hides with no stripe, in the clerk's words off the record. Inline rules
  * reading the root's variables (`organicVars.css`): no sheet is added. Pinned in tests/components/lookPanelsCardVoice.test.jsx.
  */
 const VOICE = Object.freeze({ marginTop: '0.35rem', fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-uiL)', lineHeight: 1.5, color: 'var(--oc-ink-body)' });
 const UPRIGHT = Object.freeze({ fontStyle: 'normal', color: 'var(--oc-ink-secondary)' });
 const DM_LINE = Object.freeze({ ...UPRIGHT, marginTop: '0.25rem' });
-const DM_MARK = Object.freeze({ fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 'var(--oc-type-uiS)', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--oc-ink-secondary)' });
 /** The roots and bond lines: the page's plain voice at the same detail size, upright, in the body ink. */
 const ROOTS = Object.freeze({ marginTop: '0.35rem', fontSize: 'var(--oc-type-uiL)', lineHeight: 1.5, color: 'var(--oc-ink-body)' });
 
@@ -92,7 +92,7 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
       {byline && <div data-testid="card-voice-by" style={UPRIGHT}><MentionText text={name} structural />{role ? `, ${role}` : ''}</div>}
       {quote.liar && (
         <div data-testid="card-voice-dm" data-layer="dm" style={DM_LINE}>
-          <span style={DM_MARK}>DM</span>{' In truth, '}<MentionText text={quote.liar.inTruth} />{'.'}
+          {`${OFF_THE_RECORD}, `}<MentionText text={quote.liar.inTruth} />{'.'}
         </div>
       )}
     </div>

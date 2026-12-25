@@ -4,8 +4,9 @@
  * 1 (b) of the twentieth chair). The one quote slot of a card draws as the look's sample draws a card's quote
  * (`organic/samples/look/look-voice.css`): the site's serif, italic, at the kit's detail size (`--oc-type-uiL`, a clamp
  * the same at every width, never under a tab's floor of writing) in the page's body ink; the byline upright in the
- * secondary ink; the liar's DM note with no stripe, its mark in the site's sans at the label size; the roots and bond
- * lines at the detail size, upright. No pixel size of its own. NO WORD MOVES: the words are the base's, letter for letter.
+ * secondary ink; what a liar hides with no stripe, in the byline's own lettering and in the clerk's words off the record
+ * (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"; it was a mark
+ * "DM" in the site's sans); the roots and bond lines at the detail size, upright. No pixel size of its own.
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -51,7 +52,7 @@ describe('LOOK PANELS 3: the quotation\'s part in the new look', () => {
     expect(by.style.color).toBe('var(--oc-ink-secondary)');
   });
 
-  it('the liar\'s DM note: no stripe, no box; the mark in the site\'s sans at the label size; the words unchanged', async () => {
+  it('what the liar hides: no stripe, no box, no mark; the byline\'s lettering, and the clerk\'s words off the record', async () => {
     const liar = quotes().find((x) => x.liar);
     expect(liar, 'the city holds a liar').toBeTruthy();
     mount(<CardVoice settlement={town} kind={liar.kind} id={liar.id} />);
@@ -59,11 +60,11 @@ describe('LOOK PANELS 3: the quotation\'s part in the new look', () => {
     expect(dm.style.borderLeft).toBe('');
     expect(dm.style.paddingLeft).toBe('');
     expect(dm.style.background).toBe('');
-    const mark = /** @type {HTMLElement} */ (dm.firstElementChild);
-    expect(mark.style.fontFamily).toMatch(/^["']?Nunito["']?,/);
-    expect(mark.style.fontSize).toBe('var(--oc-type-uiS)');
-    expect(mark.style.color).toBe('var(--oc-ink-secondary)');
-    expect(dm.textContent).toBe(`DM In truth, ${liar.liar.inTruth}.`);
+    expect(dm.style.fontStyle).toBe('normal');
+    expect(dm.style.fontSize, 'the size of the quote, none of its own').toBe('');
+    expect(dm.style.color).toBe('var(--oc-ink-secondary)');
+    expect(dm.innerHTML.startsWith('Off the record, '), 'no mark stands before the words').toBe(true);
+    expect(dm.textContent).toBe(`Off the record, ${liar.liar.inTruth}.`);
   });
 
   it('no pixel size anywhere in the slot: the quote, the byline, the DM note', async () => {

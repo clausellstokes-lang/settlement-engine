@@ -199,17 +199,22 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
     const { createElement } = await import('react');
     const { renderToStaticMarkup } = await import('react-dom/server');
     const { default: PowerTab } = await import('../../src/components/new/tabs/PowerTab.jsx');
+    const { agentWords, whoRunsShownOf } = await import('../../src/domain/display/whoRunsShown.js');
     await ensureLaws();
     const towns = [...records, birth(785).settlement];
     let answering = 0;
-    /** an agent's line on the DM's part of the page, in both its forms: the power's name bare, and with its article @param {any} f */
+    /** whom an agent answers to, as a sentence of the hall's line or a goal would tell it: the power's name bare, and with its article @param {any} f */
     const answersOf = (f) => [`answers to ${f.answersTo.guild}`, `answers to ${powerNameWithArticle(f.answersTo.guild)}`];
-    /** @param {any} v */
-    const dmStrings = (v) => (v ? [
+    /** the same as the maker's page tells it since 2026-12-25: the criminal power's name, and beneath it the person with their place in the ruling power @param {any} v @param {any} rec */
+    const rowsOf = (v, rec) => (whoRunsShownOf(v, rec)?.answers || []).flatMap((g) => g.handled.flatMap((h) => h.agents.map((a) => ({ guild: g.guild, strength: g.strength, agent: a }))));
+    /** @param {any} v @param {any} rec */
+    const dmStrings = (v, rec) => (v ? [
       ...v.boosts.filter((b) => b.hidden).map((b) => b.line),
       ...v.rulingThree.flatMap((f) => f.lends.filter((l) => l.kind === 'hidden').map((l) => l.line)),
       ...v.rulingThree.filter((f) => f.answersTo).flatMap(answersOf),
       ...(v.rulingThree.some((f) => f.answersTo) ? [v.hall.line] : []),
+      // the rows of the page's own part: a person with their place, what they bring and why, and how much their power gains
+      ...rowsOf(v, rec).flatMap(({ guild, strength, agent }) => [agent.place && `${agent.name}, ${agent.place}`, agentWords(agent), strength && `${guild} · ${strength}`]).filter(Boolean),
     ] : []);
     let hiddenBoosts = 0;
     let checked = 0;
@@ -218,18 +223,23 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
       const view = dmPowerViewOf(rec);
       expect(JSON.stringify(rec), 'the DM view stores nothing').toBe(before);
       hiddenBoosts += view ? view.boosts.filter((b) => b.hidden).length : 0;
-      const secrets = dmStrings(view);
+      const secrets = dmStrings(view, rec);
       checked += secrets.length;
       const pub = [JSON.stringify(toPublicSafe(rec)), JSON.stringify(await sanitize(rec))];
       // each string is looked for as the maker reads it and as a page would tell it, the seat's power by the name the page gives it
       const own = String(rec.powerStructure.governingName); const told = (/** @type {string} */ x) => x.replaceAll(own, String(/** @type {any} */ (toPublicSafe(rec)).powerStructure.governingName));
       // anchored: the control just below plants these strings on a public row and counts them on both projections
       for (const x of secrets) for (const text of pub) for (const form of [x, told(x)]) expect(text, form).not.toContain(form);
-      // the control: the maker's own page of the same settlement says it in one of the two forms, so this arm cannot go empty
+      // the control: the maker's own page of the same settlement names each under the power they answer to, with their place, so this arm cannot go empty
       const agents = view ? view.rulingThree.filter((f) => f.answersTo) : [];
       if (agents.length) {
         const ownPage = renderToStaticMarkup(createElement(PowerTab, { powerStructure: rec.powerStructure, settlement: rec })).replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
-        for (const f of agents) expect(answersOf(f).some((x) => ownPage.includes(x)), `${answersOf(f)[0]}: the maker's own page`).toBe(true);
+        const groups = ownPage.split('data-testid="dm-answers-group"').slice(1).map((html) => html.replace(/<[^>]*>/g, ''));
+        for (const f of agents) {
+          const told = groups.filter((text) => text.includes(f.name));
+          expect(told, `${f.name} answers to ${f.answersTo.guild}: the maker's own page`).toHaveLength(1);
+          expect(told[0], f.name).toContain(f.answersTo.guild);
+        }
         answering += agents.length;
       }
       // the control: the same strings planted on a public row are counted on both projections

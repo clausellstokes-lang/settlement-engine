@@ -54,7 +54,7 @@ import { bare, missingFrom, withLabels } from '../helpers/textsBeyond.js';
 
 const OUT = process.env.CHRONICLE_ENTRIES || '';
 /** The lines that explain a page. */
-const SAYS_THE_PAGE = /For the DM only|Readers never see|What the .{1,40} touches is marked|This reading includes the current|The land gives too little of it$|Custom content/;
+const SAYS_THE_PAGE = /The clerk’s own inference, kept out of the record|What the .{1,40} touches is marked|This reading includes the current|The land gives too little of it$|Custom content/;
 
 beforeEach(() => { localStorage.clear(); setOutboxClock(() => 1_000_000); setOutboxScheduler(null); resetOutbox(); activateOutboxOwner('test-owner'); forgetWaiting(); forgetHeld(); });
 

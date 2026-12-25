@@ -60,7 +60,6 @@
 .lk-history-page .lk-history-voice p + p { margin-top: 0; }
 .lk-history-page .lk-history-voice-by, .lk-history-page .lk-history-voice-dm { font-style: normal; color: var(--_ink-secondary); }
 .lk-history-page .lk-history-voice-dm { margin-top: 0.25rem; }
-.lk-history-page .lk-history-voice-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* Two italic sentences in a row stand as the sample sets the lines of one block: 0.4em apart. */
 .lk-history-page .lk-history-prose + .lk-history-prose { margin-top: 0.4em; }

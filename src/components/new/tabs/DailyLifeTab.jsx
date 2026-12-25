@@ -12,6 +12,7 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 import { MentionText } from '../../ProseParagraph.jsx';
 import { foodWordShown } from '../../../domain/display/foodWordShown.js'; // the food label's one home (ROUND THREE item 2b)
 import { anchorFactsOf, foodLabelOf, formatDailyLifeResult, printable } from './dailyLifeView.js';
+import { CLERKS_INFERENCE } from '../../../copy/offTheRecord.js';
 
 /**
  * tabs/DailyLifeTab.jsx: THE DAILY LIFE TAB, SET IN THE KIT'S DEVICES (LOOK WORLD A 2, 2026-12-15; the owner's order of
@@ -125,13 +126,13 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
           (each sentence names its own subject); where every line is empty the column is absent. Each
           public line is a `p` of the column. THE OWNER-ONLY LINE, on the owner's read alone, stands
           right after the public resentment's place in the dossier's owner-only mark (`data-layer="dm"`,
-          "For the DM only.", the caption the rebuilt Power tab prints over its owner-only block): a
+          the clerk's own inference, the caption the Power tab prints over its owner-only block): a
           `div`, so the column's `p` lines stay the public lines the PDF chapter prints. */}
       {engineLines.length > 0 && (
         <div data-testid="daily-life-engine" className="lk-prose lk-dailylife-lines">
           {engineLines.map((line) => (line.ownerOnly ? (
             <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" className="lk-dailylife-dm">
-              <div className="lk-dailylife-caption">For the DM only. Readers never see it.</div>
+              <div className="lk-dailylife-caption">{CLERKS_INFERENCE}</div>
               <div className="lk-dailylife-line"><MentionText text={line.sentence} /></div>
             </div>
           ) : (

@@ -3,8 +3,10 @@
  * tests/components/rumorsTabNoFold.test.jsx: NO FOLD ON THE RUMOURS TAB (the owner's words of 2026-12-21, about 20:55 UTC: "Remember
  * there are no collapsible in the dossier."; LIFT 2, unit O1).
  *
- * Guaranteed: on the maker's own page each rumour's DM truth stands open under it, the town's own and the realm's alike, its
- * "DM truth" label a quiet label and never a toggle: no details, no summary, no button in a rumour. The same words, in order.
+ * Guaranteed: on the maker's own page what is so of each rumour stands open under it, the town's own and the realm's alike, its
+ * label a quiet label and never a toggle: no details, no summary, no button in a rumour. The same words, in order. The label is the
+ * clerk's, "Off the record" (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language";
+ * it was "DM truth").
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -30,7 +32,7 @@ beforeAll(async () => {
 afterEach(cleanup);
 
 describe('the maker\'s own page: every truth open, no toggle', () => {
-  test('the town\'s rumours and the realm\'s: no details, no summary; each truth stands under its rumour after a quiet "DM truth"', () => {
+  test('the town\'s rumours and the realm\'s: no details, no summary; each truth stands under its rumour after a quiet "Off the record"', () => {
     useStore.setState({ campaigns: [{ id: 'c-1', settlementIds: [String(town.id ?? 'zq')], worldState: { spatialLedgers: { rumorLedgers: {} } } }], savedSettlements: [] });
     const { container } = render(<RumorsTab settlement={town} saveId={String(town.id ?? 'zq')} />);
     const tab = screen.getByTestId('rumors-tab');
@@ -40,10 +42,10 @@ describe('the maker\'s own page: every truth open, no toggle', () => {
     expect(cards).toHaveLength(words.length);
     cards.forEach((card, i) => {
       const label = /** @type {HTMLElement} */ (card.querySelector('[data-dm-truth-label]'));
-      expect(label.textContent).toBe('DM truth');
+      expect(label.textContent).toBe('Off the record');
       expect(label.closest('button, summary, [role="button"]')).toBe(null);
       const text = card.textContent || '';
-      expect(text.indexOf('DM truth')).toBeLessThan(text.indexOf(`${words[i].kind}. ${words[i].so}`));
+      expect(text.indexOf('Off the record')).toBeLessThan(text.indexOf(`${words[i].kind}. ${words[i].so}`));
       expect(text).toContain(`${words[i].card.tab}: ${words[i].card.name}`);
     });
     expect(container.textContent).toContain(TRUTH.trueHeadline);

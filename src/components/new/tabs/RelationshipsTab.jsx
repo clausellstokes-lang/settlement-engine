@@ -321,7 +321,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
         {orderByName(mirrorLines,l=>l.counterpartName).map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
           <p>{l.line}</p>
-          {l.basis&&l.basis.length>0&&<Unfolded summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
+          {l.basis&&l.basis.length>0&&<Unfolded summary={HOW_THE_CLERK_KNOWS}><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
         </div>)}
       </SectionFold>}
 
@@ -338,3 +338,4 @@ export default React.memo(RelationshipsTab);
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people
 import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { HOW_THE_CLERK_KNOWS } from '../../../copy/offTheRecord.js'; // at the end of the file, so no cited line moves
