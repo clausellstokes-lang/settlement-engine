@@ -25,6 +25,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | tonight | 2d353a052c | nothing | |
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
+| chair-cures | bc8c1d2d09 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
 
 ## Cures that are the join's own
 
@@ -56,19 +57,20 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 - Looked at, at 1440x900, 820x1180, 390x844 and 2560x1440: home, Pricing, Guide, About, Terms, Privacy, Roadmap, Compendium front, section and entry,
   Search, Support, sign-in, page not found, Create (visitor, member, after the day's town, the long form), Library, Account (Profile, Data and
   privacy, Support), a forged town, saved, its Overview, NPCs, Economics, Services and Power, "Add NPC" and "Change institutions". Nothing cut, nothing over
-  another thing, no sideways scroll. The Gallery was seen to open, and is not yet looked at in pictures.
+  another thing, no sideways scroll. The Gallery, a shared settlement, one that is gone and
+  a maker who is not there were looked at afterwards at the same four sizes.
 
 ## What is next
 
-The lanes of point 15 as each ends: economics-true, conflict-people, chair-cures, trait-choices, then search-words last; cures h and j; then the wording pass.
+The lanes of point 15 as each ends: economics-true, conflict-people, trait-choices, then search-words last; cures h and j; then the wording pass.
 
 ## What is red and why
 
-- 22 cases of tests/ui/dossierRailLive, tests/ui/bookmarkLinesSwitch and tests/components/draftActionsInTheBox: named in last-checks' STATE;
-  lane/chair-cures-2026-12-25 sets them.
 - The reds that stood before are in docs/chair/2026-12-25/guidelines/OLD_REDS.txt. Beside them, red at e604dbd5d4 too:
   tests/design/organicHousesTowns (2), organicPeopleTowns (2), organicSamples (1), the sample settlements the chair renews at the end.
-- A wider run (556 files that name a file two lanes changed) is under way as this is written.
+- A wider run, 688 files that name a file two lanes changed, in ten parts: three are read. What it found is cured (the search in the table of doors) or was
+  chair-cures' to set; tests/domain/display/offerStepsServed is an old red whose case account renamed. The other seven parts are running.
+- Browser tests of the lanes that came after the first half are queued behind it.
 
 ## For the chair
 
