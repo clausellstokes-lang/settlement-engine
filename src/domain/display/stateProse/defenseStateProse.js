@@ -1534,12 +1534,9 @@ export function forceCorePoolKey(forces) {
  * DS-DEF-5 lens 3 — CONTRACTED FORCE. Present only. The corpus wrote no "hires nobody"
  * pool, and inventing silence-as-absence prose here would be the desk improvising past its
  * own corpus.
- *
- * R1 CRISIS, class 1: `stopped` is the crisis that stopped their work (`hiredAtWork.js`, the reading Services prints its mark by).
- * @param {Readonly<Record<string, {present: boolean}>>} forces @param {string|null} [stopped] @returns {string|null}
+ * @param {Readonly<Record<string, {present: boolean}>>} forces @returns {string|null}
  */
-export function contractedForcePoolKey(forces, stopped = null) {
-  if (forces.mercenary.present && stopped === 'occupied') return 'contracted forces STOPPED by the occupiers';
+export function contractedForcePoolKey(forces) {
   return forces.mercenary.present ? 'mercenary / contracted forces PRESENT' : null;
 }
 
@@ -1548,11 +1545,9 @@ export function contractedForcePoolKey(forces, stopped = null) {
  * ONE. The second half is why this lens takes the threat tier: "retains no specialists" is
  * only a finding about a town the country actually presses.
  * @param {Readonly<Record<string, {present: boolean}>>} forces @param {unknown} monsterThreat
- * @param {string|null} [stopped] the crisis that stopped the hall's work (`hiredAtWork.js`)
  * @returns {string|null}
  */
-export function charterPoolKey(forces, monsterThreat, stopped = null) {
-  if (forces.charter.present && stopped === 'under_siege') return 'charter hall STOPPED by the siege';
+export function charterPoolKey(forces, monsterThreat) {
   if (forces.charter.present) return 'charter hall PRESENT (specialist monster response)';
   return countryWarrantsCharter(monsterThreat)
     ? 'charter hall ABSENT where the country warrants one' : null;
@@ -1580,6 +1575,12 @@ export function charterPoolKey(forces, monsterThreat, stopped = null) {
 export function arcaneDefensePoolKey(forces, magicWorks) {
   if (magicWorks === false) return null;
   return forces.magicDef.present ? 'arcane defense PRESENT' : 'arcane defense ABSENT';
+}
+
+/** The desk's answers with the occupation left out of the record they are read from. @param {any} settlement @param {object} options */
+function hiresAnswered(settlement, options) {
+  const read = { ...settlement, ...Object.fromEntries(['stress', 'stressors', 'stresses'].filter((k) => settlement?.[k]).map((k) => [k, [settlement[k]].flat().filter((/** @type {any} */ e) => e?.type !== 'occupied')])) };
+  return factsAnswered(read, crisisAnswered(read, wallsAnswered(read, options)));
 }
 
 /**
@@ -1631,6 +1632,7 @@ export function arcaneDefensePoolKey(forces, magicWorks) {
  */
 export function defenseForcesProse(settlement, options = {}) {
   // F10 + F12: the walls and the five crisis dimensions answered once, from the defence and crisis readers (stateProseKernel law 5).
+  const given = options;
   options = factsAnswered(settlement, crisisAnswered(settlement, wallsAnswered(settlement, options)));
   const forces = standingDefenseForces(settlement);
   const slots = { settlement: properFill(text(settlement?.name)) };
@@ -1639,13 +1641,13 @@ export function defenseForcesProse(settlement, options = {}) {
   // THE FIXTURES (W2 DEF construction C9; R-W3 for the free company): each said beside its
   // own group's line, never alone, and only when the roster carries the fixture.
   /** @param {string|null} poolKey @param {string|null} fixtureKey */
-  const rungWith = (poolKey, fixtureKey) => {
+  const rungWith = (poolKey, fixtureKey, answered = options) => {
     if (!poolKey) return null;
     const unit = composeStateProse(CORPUS, 'DS-DEF-5', {
-      ...options, slots, spineKey: poolKey, candidates: defenseStateProseCandidates('DS-DEF-5', settlement),
+      ...answered, slots, spineKey: poolKey, candidates: defenseStateProseCandidates('DS-DEF-5', settlement),
     });
     const said = unit && fixtureKey
-      ? composeStateProse(CORPUS, 'DS-DEF-5', { ...options, slots, spineKey: fixtureKey })
+      ? composeStateProse(CORPUS, 'DS-DEF-5', { ...answered, slots, spineKey: fixtureKey })
       : null;
     return legibilityRung('', withSaid(unit, said), []);
   };
@@ -1653,16 +1655,20 @@ export function defenseForcesProse(settlement, options = {}) {
   // The free company's hall is not in the mercenary bucket (`defenseInstitutionBuckets.js`), so
   // its clause rides beside the contracted line where one speaks and beside the force line
   // otherwise — never twice.
+  // R1 CRISIS, class 1: where a crisis stopped their work (`hiredAtWork.js`, the reading Services prints its mark by) no fixture says that they are
+  // hired; a free company alone then takes the contracted line's own words for it. Where Services stops nothing (a record without prices), the
+  // lines are read as if the occupation were not there, so the two pages agree.
   const companyStopped = hireStoppedBy(settlement, 'company'), charterStopped = hireStoppedBy(settlement, 'charter');
-  const contractedKey = contractedForcePoolKey(forces, companyStopped);
-  const freeCompanyKey = freeCompanyFixturePoolKey(settlement?.economicState?.compound?.inst, companyStopped);
+  const working = companyStopped ? options : hiresAnswered(settlement, given);
+  const contractedKey = contractedForcePoolKey(forces);
+  const freeCompanyKey = freeCompanyFixturePoolKey(settlement?.economicState?.compound?.inst);
 
   // one charter hall or a city's several guilds: said here, for the page, the print and the shared copy alike
   return eachSaidOfMany(Object.freeze({
     fortification: rungWith(fortificationPoolKey(forces.walls.present), gatesFixturePoolKey(settlement?.economicState?.compound?.inst, forces.walls.present)),
-    force: rungWith(forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey),
-    contracted: rungWith(contractedKey, companyStopped ? null : freeCompanyKey),
-    charter: rungWith(charterPoolKey(forces, config.monsterThreat, charterStopped), charterStopped ? null : charterFixturePoolKey(settlement?.economicState?.compound?.inst, forces.charter.present)),
+    force: rungWith(forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey && companyStopped ? 'mercenary / contracted forces PRESENT' : freeCompanyKey),
+    contracted: rungWith(contractedKey, companyStopped ? null : freeCompanyKey, working),
+    charter: rungWith(charterPoolKey(forces, config.monsterThreat), charterStopped ? null : charterFixturePoolKey(settlement?.economicState?.compound?.inst, forces.charter.present)),
     arcane: rungWith(
       arcaneDefensePoolKey(forces, magicWorksAt({ settlement })),
       arcaneFixturePoolKey(settlement?.economicState?.compound?.inst, settlement?.defenseProfile?.traditions, forces.magicDef.present),
@@ -1714,10 +1720,9 @@ export function charterFixturePoolKey(inst, charter) {
   return null;
 }
 
-/** @param {{hasFreeCompany?: unknown}|null|undefined} inst @param {string|null} [stopped] the crisis that stopped its work @returns {string|null} */
-export function freeCompanyFixturePoolKey(inst, stopped = null) {
+/** @param {{hasFreeCompany?: unknown}|null|undefined} inst @returns {string|null} */
+export function freeCompanyFixturePoolKey(inst) {
   if (!inst || typeof inst !== 'object') return null;
-  if (inst.hasFreeCompany === true && stopped === 'occupied') return 'contracted forces STOPPED by the occupiers';
   if (inst.hasFreeCompany === true) return 'FIXTURE: free company';
   return null;
 }

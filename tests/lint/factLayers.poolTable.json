@@ -733,14 +733,6 @@
    "layer": 3,
    "src": "map:measured"
   },
-  "DS-DEF-5::charter hall STOPPED by the siege": {
-   "layer": 4,
-   "src": "lane:R1-CRISIS"
-  },
-  "DS-DEF-5::contracted forces STOPPED by the occupiers": {
-   "layer": 4,
-   "src": "lane:R1-CRISIS"
-  },
   "DS-DEF-5::garrison PRESENT": {
    "layer": 2,
    "src": "map:measured"

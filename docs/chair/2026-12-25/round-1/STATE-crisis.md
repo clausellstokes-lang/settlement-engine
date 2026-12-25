@@ -14,7 +14,8 @@ Lane lane/r1-crisis-2026-12-25, cut from 686072c3. The list is crisis.md beside 
 
 ## Each class
 
-1. Cured. `hiredAtWork.js`; DS-DEF-5 has a line for a company that the occupiers stopped and one for adventurers under a siege; the clause of the guard on
+1. Cured. `hiredAtWork.js`; the two pools of DS-DEF-5 have each a line for the crisis that stops the work, and their other lines ask that it is not there. (Two
+   pools of this lane's first push held them; they are gone, and the numbering guard was asked against the joined copy's file, where they never stood.) Beside it: the clause of the guard on
    hired swords, the safety line on a company, the Defence of the crisis page and of the Tonight sheet. Under an occupation the adventurers' own work is not
    stopped on Services, so their lines stand there.
 2. Cured. `crisisSummaryVantage.js` (`FORCE_TWINS`); the line on arms of DS-DEF-8 asks that no garrison stands. Every surface now has the facts read from the

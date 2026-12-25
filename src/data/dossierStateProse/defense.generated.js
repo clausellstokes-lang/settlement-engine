@@ -5698,6 +5698,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "mercenary / contracted forces PRESENT": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Some of those who defend {settlement} are hired. They know their work and stay loyal until the contract ends.",
           "slots": [
             "settlement"
@@ -5707,7 +5710,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "mercenary"
+            "mercenary",
+            "no crisis: occupied"
           ],
           "text": "The town pays for some of its soldiers and knows which ones, and treats them accordingly.",
           "slots": [],
@@ -5715,14 +5719,15 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The hired companies at {settlement} are doing the job they were paid for, and their contracts will run out one day.",
           "slots": [
             "settlement"
           ],
           "vid": 3
-        }
-      ],
-      "contracted forces STOPPED by the occupiers": [
+        },
         {
           "angle": "ledger",
           "marks": [
@@ -5732,12 +5737,15 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "slots": [
             "settlement"
           ],
-          "vid": 1
+          "vid": 4
         }
       ],
       "charter hall PRESENT (specialist monster response)": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: under_siege"
+          ],
           "text": "When ordinary arms are no use, {settlement} has people hired for the job under its charter for specialist work.",
           "slots": [
             "settlement"
@@ -5746,6 +5754,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
+          "marks": [
+            "no crisis: under_siege"
+          ],
           "text": "There is somewhere at {settlement} to take the problems that are no work for soldiers, and the town uses it more than it admits.",
           "slots": [
             "settlement"
@@ -5754,14 +5765,15 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
+          "marks": [
+            "no crisis: under_siege"
+          ],
           "text": "{settlement} keeps a chartered hall for trouble that ordinary arms cannot handle, and the hall is busy.",
           "slots": [
             "settlement"
           ],
           "vid": 3
-        }
-      ],
-      "charter hall STOPPED by the siege": [
+        },
         {
           "angle": "ledger",
           "marks": [
@@ -5771,7 +5783,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "slots": [
             "settlement"
           ],
-          "vid": 1
+          "vid": 4
         }
       ],
       "charter hall ABSENT where the country warrants one": [
@@ -6311,8 +6323,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       },
       "mercenary / contracted forces PRESENT": {
         "role": "spine",
-        "variantCount": 3,
+        "variantCount": 4,
         "faceCounts": [
+          1,
           1,
           1,
           1
@@ -6320,28 +6333,18 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         "vids": [
           1,
           2,
-          3
+          3,
+          4
         ],
-        "readsCount": 3,
+        "readsCount": 2,
         "attach": [],
         "colour": true
-      },
-      "contracted forces STOPPED by the occupiers": {
-        "role": "spine",
-        "variantCount": 1,
-        "faceCounts": [
-          1
-        ],
-        "vids": [
-          1
-        ],
-        "readsCount": 3,
-        "attach": []
       },
       "charter hall PRESENT (specialist monster response)": {
         "role": "spine",
-        "variantCount": 3,
+        "variantCount": 4,
         "faceCounts": [
+          1,
           1,
           1,
           1
@@ -6349,23 +6352,12 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         "vids": [
           1,
           2,
-          3
+          3,
+          4
         ],
-        "readsCount": 3,
+        "readsCount": 2,
         "attach": [],
         "colour": true
-      },
-      "charter hall STOPPED by the siege": {
-        "role": "spine",
-        "variantCount": 1,
-        "faceCounts": [
-          1
-        ],
-        "vids": [
-          1
-        ],
-        "readsCount": 3,
-        "attach": []
       },
       "charter hall ABSENT where the country warrants one": {
         "role": "spine",
@@ -6380,7 +6372,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           2,
           3
         ],
-        "readsCount": 3,
+        "readsCount": 2,
         "attach": [],
         "colour": true
       },
@@ -6482,7 +6474,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           1,
           2
         ],
-        "readsCount": 3,
+        "readsCount": 2,
         "attach": [],
         "colour": true
       },
