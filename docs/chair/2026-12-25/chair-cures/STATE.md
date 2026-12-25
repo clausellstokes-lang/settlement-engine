@@ -37,13 +37,30 @@ Six finished changes of the chair stand on this lane, each a commit of its own, 
 - supabase/functions/_shared/engineBundle.js is older than the function that reads it on this lane (four names missing), so the browser cases' engine server does not start from a
   fresh checkout until `npm run build:edge-shared` is run. It was run in a tree apart for the cases here; the bundle is not committed. The words of the forging's record change with it.
 
-## RED, AND NOT THIS LANE'S (red in the same words on lane/join-6-2026-12-24)
+## THE PROOF
 
-- tests/components/magicMeasuresApart.test.jsx, the 300: 27 towns, 28 written.
-- tests/ui/defenseTabFlow.test.js: "the magicDependency false reading DRAWS".
-- tests/components/dossierPhoneFloorAllViews.test.jsx: both counts (the Chronicle's page and the pools of a week; the same differences line for line).
-- e2e/bookmarks-one-spot.spec.js, a window of 360 px: the actions' foot 12 px past the box.
+- Tests by name: 489 files that name anything the chair or this lane changed, and 204 more walkers of tests/lint. Every red was run again on lane/join-6-2026-12-24: the red names that
+  are not red there were ten in three files: publicProseEquality (seven, the Magic page's one sentence is five words now), editTabsAlwaysOn (one) and editKitBookmarkLine (two;
+  stand-ins without the export's rule). All are cured: 437 pass in the three. ledgerCitationIntegrity is red on both trees, with the tree's own path in its name. No old red says anything else than it said there, but for the words the chair changed.
+- In the browser, one file at a time: the four new or rewritten files, and pinned-footer, footer-strip-fade, dossier-ground, paper-edge-straightness,
+  dossier-bookmarks-box, draft-actions-box, flow-d-export, gallery-ground-phone, dossier-no-sideways, link-sign-census, create-first-screen, arrow-header,
+  page-widths-rule, phone-horizontal-overflow, compendium-hash-fold, edit-mode-verbs-in-the-box, town-adding-actions, visual-polish, search-results-as-page, quills-beside-words,
+  saved-head-strip, notes-tab-column, section-list-top, town-backs-projection, change-settlement, dossier-bar-box-joint, dossier-box-outline: green. Four more cases were red once while
+  the machine was full and green when run alone: in dossier-bar-box-joint, dossier-box-outline, change-settlement and top-picture.
+- Unsteady: e2e/dossier-sheet-head.spec.js was red in two whole runs of four here, one case each time and never the same (made at 1920, the dark's columns; shared at 390, a
+  step back of 3.9 levels against 3); the shared case then passed five times of five alone. On the start commit two whole runs of two were green, so it is not proved old.
+- npm run lint, the type ratchet and the strict domain gate: green by the push hook.
+- The site was built: the budgets of the first page and of its sheet hold. verify:dist is red in rows of the engine alone (the stale bundle, the worker, the data chunk, the
+  landing's town); this lane touches none of them, but they were not run on the start commit.
+- Not run, because they read every file under tests/, the nine closed ones too: the walkers named in the other lanes' records (chainPrintSites, seedLoopTotality, testRatchet
+  and their kin). The negatives of the new tests carry their anchors by hand.
 
-## NEXT
+## RED, AND NOT THIS LANE'S (red in the same names on lane/join-6-2026-12-24)
 
-- The wide list of tests that name what was changed, the browser files that read the papers, lint and the type gates.
+- 213 names of the 8,477 cases of the wide run, all of them old. Among those the chair's list names: magicMeasuresApart (the 300: 27 towns, 28 written), defenseTabFlow ("the magicDependency
+  false reading DRAWS"), dossierPhoneFloorAllViews (both counts: the Chronicle's page and the pools).
+- e2e/bookmarks-one-spot.spec.js, a window of 360 px: the actions' foot 12 px past the box (red there too).
+- e2e/box-action-lines.spec.js, three cases (1440, 1920 and R3): "Change settlement" stands beside "Hide marks" on a saved page; the cases know one line (the orders 98 and 99 of
+  2026-12-24).
+- e2e/dossier-bookmarks.spec.js, the maker's saved page: scrolled down, the bookmark rides up to the header (its top at 89 px, not the 190 px where it rests); the same four numbers
+  there. Whether the case or the bookmark is right is the lane's that has the last checks of the bookmark.
