@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'r
 import {filterCatalogForMagic} from '../domain/magicFilter.js';
 import ControlsStrip from './ControlsStrip.jsx';
 import Button from './primitives/Button.jsx';
-import { GOLD as gold, BODY as body, FS, swatch, MUTED } from './theme.js';
+import { BODY as body, FS, swatch, MUTED } from './theme.js';
 import { useStore } from '../store/index.js';
 import { selectTierForGrid, selectCurrentCatalog, selectTierInstitutionNames, selectIsManualTier } from '../store/selectors.js';
 // Direct catalog imports keep the generator pipeline out of this
@@ -107,8 +107,6 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
                 tabIndex={0}
                 onClick={() => handleToggle(name, instDef)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleToggle(name, instDef); } }}
-                onFocus={(e) => { e.currentTarget.style.outline = `2px solid ${gold}`; e.currentTarget.style.outlineOffset = '2px'; }}
-                onBlur={(e) => { e.currentTarget.style.outline = 'none'; }}
                 style={{
                   display: 'flex', alignItems: 'flex-start', gap: 8,
                   padding: '5px 8px', cursor: 'pointer',
@@ -231,8 +229,6 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
       className={cls}
       onClick={handleClick}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleClick(e); } }}
-      onFocus={(e) => { e.currentTarget.style.outline = `2px solid ${gold}`; e.currentTarget.style.outlineOffset = '2px'; }}
-      onBlur={(e) => { e.currentTarget.style.outline = 'none'; }}
       title={
         reqOverridden           ? 'Excluded. Press to allow'
         : isOutOfTier && !req   ? 'From another size'

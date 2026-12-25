@@ -1,5 +1,5 @@
 import { useId } from 'react'; import { usedTool } from '../../lib/usage.js';
-import { GOLD, INK, BODY, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
+import { INK, BODY, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -28,7 +28,7 @@ export default function AccountBookmarksSideSection() {
         {CHOICES.map(([value, words]) => (
           <label key={value} htmlFor={`${name}-${value}`} style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, minHeight: 44, cursor: 'pointer', fontSize: FS['14'], color: INK }}>
             <input type="radio" id={`${name}-${value}`} aria-label={words} name={name} value={value} checked={side === value} onChange={() => { setSide(value); usedTool('account', 'bookmarks_side'); }}
-              style={{ accentColor: GOLD, width: 18, height: 18, cursor: 'pointer', margin: 0 }} />
+              style={{ cursor: 'pointer', margin: 0 }} />
             {words}
           </label>
         ))}

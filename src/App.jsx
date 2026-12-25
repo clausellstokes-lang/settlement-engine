@@ -25,7 +25,7 @@ import useIsMobile from './hooks/useIsMobile';
 import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
 import useChromeInsets from './hooks/useChromeInsets.js';
-import { useStore } from './store/index.js';
+import { useStore } from './store/index.js'; import { isSaveActive } from './lib/saveAccess.js';
 import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
@@ -185,6 +185,10 @@ export default function App() {
   // pulse writeback / AI overlay mutation. Subscribe to the boolean instead so
   // the shell only re-renders when the settlement toggles absent↔present.
   const hasSettlement = useStore(s => !!s.settlement);
+  // An address of a settlement that the Library does not hold, or cannot open, shows the Library's own list
+  // (SettlementsPanel): that page takes the list's sheet, not a dossier's, which would leave its words on the painting.
+  const listAtItsAddress = useStore(s => view === 'settlements' && params?.id != null && s.savedSettlementsLoaded === true
+    && !s.savedSettlements.some(row => String(row.id) === String(params.id) && isSaveActive(row)));
   const initAuth = useStore(s => s.initAuth);
   const onboardingNudge = useStore(s => s.onboardingNudge);
   const clearOnboardingNudge = useStore(s => s.clearOnboardingNudge);
@@ -646,7 +650,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view: routeFailed || staffOnly ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  const pageBg = resolveViewBackground({ view: routeFailed || staffOnly ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params: listAtItsAddress ? null : params, search: typeof window !== 'undefined' ? window.location.search : '' });
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
   // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
   // the same edge every time.
@@ -655,7 +659,7 @@ export default function App() {
   return (
     <>
       {/* Skip-to-content: the first focusable element in the DOM. Visually hidden
-          until focused (.skip-link in index.css), it lets keyboard/SR users jump
+          until focused (.skip-link in styles/a11y.css), it lets keyboard/SR users jump
           past the header/nav straight to <main id="main-content">. */}
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div

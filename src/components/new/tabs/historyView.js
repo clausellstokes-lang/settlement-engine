@@ -20,7 +20,7 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 // 884 births at aac79b808, every one); the event's kind is the thing itself ("Occupation", "Infiltration"), the tension's what it left (historyKindNames.js).
 export const ALL_EC = {
   ...EVENT_COLORS,
-  demographic: {color:'#1c1409',bg:'#faf8f4',border:'#e0d0b0',label:'Demographic'},
+  demographic: {color:'#1b1408',bg:'#faf8f4',border:'#e0d0b0',label:'Demographic'},
   exile_return: {color:'#7a4010',bg:'#faf4ec',border:'#d8c090',label:EVENT_KIND_NAMES.exile_return},
   occupation_infiltration: {color:'#3a1a6a',bg:'#f4f0fd',border:'#c0b0e0',label:EVENT_KIND_NAMES.occupation_infiltration},
 };

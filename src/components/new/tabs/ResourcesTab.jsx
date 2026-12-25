@@ -57,7 +57,7 @@ function DrawsOn({ deps, mobile }) {
 }
 
 // Value badge
-const valColor = v => v==='high'?'#1c1409':v==='medium'?'#a0762a':'#6b5340';
+const valColor = v => v==='high'?'#1b1408':v==='medium'?'#a0762a':'#6b5340';
 const valBg    = v => v==='high'?'transparent':v==='medium'?'#faf4e8':'#f0ead8';
 
 /**

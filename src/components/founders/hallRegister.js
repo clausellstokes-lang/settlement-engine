@@ -101,7 +101,7 @@ export const HALL_CEREMONY_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .sf-hall-plate { animation: none; opacity: 1; transform: none; }
 }
-.sf-hall-plate:focus-visible { outline: 2px solid ${HALL.goldSoft}; outline-offset: 3px; }
+.sf-hall-plate:focus-visible { outline-color: ${HALL.goldSoft}; }
 `;
 
 /** The per-plate reveal delay, capped so the thirtieth chair never straggles. */

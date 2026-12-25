@@ -91,6 +91,7 @@
 
 /* in "Select" the mark stands before the picture */
 .sg .lib-table td.lib-tally { width: 1%; white-space: nowrap; }
+.sg .lib-tally input:focus-visible + span { outline: 3px solid var(--sf-focus); outline-offset: 2px; } /* the ring of the mark that is drawn */
 .sg .lib-table td.lib-tally + td { padding-left: var(--space-2); }
 
 /* the date keeps its one line wherever there is room for it; on a tablet, in a folder's line in "Select", there may be none */

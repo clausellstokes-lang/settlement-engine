@@ -34,10 +34,11 @@ describe('the landing\'s four sheets, each its own edge', () => {
 
   // LAST CHECKS 1: the noise lies from an outline's head, so a sheet's height (its words') picked the stretch its foot fell on; the
   // fourth sheet's foot is measured up from the paper's own foot (e2e/paper-edge-straightness.spec.js reads it at four heights).
-  it('the fourth sheet\'s foot is drawn by itself, from the paper\'s own foot; the other three have none of their own', () => {
-    expect(Object.keys(SETTINGS['home-paper'].footOf)).toEqual(['commons']);
+  // The first and the second sheets' feet too, since the join at the one paper's widths (2026-12-25): they ran 207 and 261 px straight at 2560.
+  it('the first, second and fourth sheets\' feet are drawn by themselves, from the paper\'s own foot; the third has none of its own', () => {
+    expect(Object.keys(SETTINGS['home-paper'].footOf)).toEqual(['forge', 'voice', 'commons']);
     const own = SCENES.map((s) => { const svg = decodeURIComponent(image(s)); const b = /<linearGradient id="b"[^>]* y2="-([\d.]+)"/.exec(svg)[1]; return svg.includes(`<filter id="h" filterUnits="userSpaceOnUse" x="0" y="-${b}" width="100%" height="${b}"`) && svg.includes(`<svg y="100%" overflow="visible"><g filter="url(#h)">`); });
-    expect(own).toEqual([false, false, false, true]);
+    expect(own).toEqual([true, true, false, true]);
   });
 
   it('the same key gives the same outline; another key another', () => {

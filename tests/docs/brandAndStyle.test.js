@@ -1,0 +1,251 @@
+/**
+ * brandAndStyle.test.js: docs/BRAND_AND_STYLE.md against the code.
+ *
+ * The guide names colours, sizes, times, contrasts, files and the measures of pictures. Each stands in a table, and
+ * this test reads the tables and looks every value up where the code holds it. A value that moves in the code turns
+ * this red until the guide says the same, and the other way round. A token that the guide does not name turns it red too.
+ *
+ * Four kinds of table are read, by the words at their heads:
+ *   "Name in the code | Value"      a custom property or a constant, and its value; "Between" beside it, in px
+ *   "Text | On | Contrast"          two names, and the WCAG ratio, rounded down to two places
+ *   "What | Value | Rule | File"    a selector with its declarations (a style sheet), or the words as the file holds them
+ *   "File | Size"                   a picture, and its pixels
+ * Beside them, every path the guide names has to exist.
+ */
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import { describe, expect, it } from 'vitest';
+import * as tokens from '../../src/design/tokens.js';
+import { CHROME } from '../../src/components/theme.js';
+import { MODE_BACKGROUNDS, PAGE_BACKGROUNDS } from '../../src/config/pageBackgrounds.js';
+import { TIER_STOCK_IMAGES } from '../../src/domain/display/tierStockImage.js';
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const read = (rel) => readFileSync(resolve(REPO, rel), 'utf8');
+const oneLine = (s) => s.replace(/\s+/g, ' ').trim();
+const guide = read('docs/BRAND_AND_STYLE.md');
+
+// ── The tables of the guide ──────────────────────────────────────────────────
+const cellsOf = (line) => line.trim().slice(1, -1).split('|').map((c) => c.trim());
+
+/** @returns {Array<{ heads: string[], rows: Array<Record<string, string>> }>} */
+function tablesOf(text) {
+  const lines = text.split('\n');
+  const tables = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (!lines[i].startsWith('|') || !/^\|[-\s|:]+\|$/.test(lines[i + 1] || '')) continue;
+    const heads = cellsOf(lines[i]);
+    const rows = [];
+    for (i += 2; (lines[i] || '').startsWith('|'); i += 1) {
+      const cells = cellsOf(lines[i]);
+      rows.push(Object.fromEntries(heads.map((h, at) => [h, cells[at] ?? ''])));
+    }
+    tables.push({ heads, rows });
+  }
+  return tables;
+}
+const TABLES = tablesOf(guide);
+const rowsWith = (...heads) => TABLES.filter((t) => heads.every((h) => t.heads.includes(h))).flatMap((t) => t.rows);
+const ticked = (cell) => [...cell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+const numbersOf = (s) => (s.replace(/#[0-9a-f]{3,8}\b/gi, '').match(/\d+(?:\.\d+)?/g) || []).map(Number);
+
+// ── What the code holds ──────────────────────────────────────────────────────
+const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, ' ');
+const dashed = (k) => k.replace(/([A-Z])/g, '-$1').toLowerCase();
+
+/** Every name the guide may use, with its value as a string. */
+const HELD = new Map();
+for (const [k, v] of Object.entries(tokens.color)) HELD.set(`--color-${k}`, v);
+for (const [k, v] of Object.entries(tokens.semantic)) HELD.set(`--sem-${dashed(k)}`, v);
+for (const [k, v] of Object.entries(tokens.space)) HELD.set(`--${k}`, `${v}px`);
+for (const [k, v] of Object.entries(tokens.radius)) HELD.set(`--radius-${k}`, `${v}px`);
+for (const [k, v] of Object.entries(tokens.elevation)) HELD.set(`--elevation-${k}`, v);
+for (const [k, v] of Object.entries(tokens.PARCHMENT_STEPS)) HELD.set(`--parchment-step-${k}`, v);
+for (const [k, v] of Object.entries(tokens.type)) HELD.set(`type.${k}.size`, String(v.size));
+for (const [k, v] of Object.entries(tokens.layout)) HELD.set(`layout.${k}`, String(v));
+for (const [k, v] of Object.entries(CHROME)) HELD.set(`CHROME.${k}`, String(v));
+for (const [k, v] of Object.entries(tokens.MOTION)) {
+  if (v.durationMs !== null) HELD.set(`MOTION.${k}.durationMs`, String(v.durationMs));
+  if ('translateYPx' in v) HELD.set(`MOTION.${k}.translateYPx`, String(v.translateYPx));
+}
+const TOKEN_NAMES = [...HELD.keys()].filter((k) => !k.startsWith('CHROME.'));
+/** The sheets whose own properties the guide names. The first declaration of a name is the one that counts. */
+const PROPERTY_SHEETS = [
+  'src/styles/organicVars.css', 'src/styles/blot-inks.css', 'src/styles/a11y.css',
+  'src/components/organic/dossierBar.css', 'src/styles/organicDevices.css',
+];
+const INK_NAMES = [];
+for (const sheet of PROPERTY_SHEETS) {
+  for (const [, name, value] of withoutComments(read(sheet)).matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
+    if (HELD.has(name)) continue;
+    HELD.set(name, oneLine(value));
+    if (name.startsWith('--oc-')) INK_NAMES.push(name);
+  }
+}
+
+const same = (a, b) => oneLine(a).toLowerCase() === oneLine(b).toLowerCase();
+
+// ── Rules of a style sheet ───────────────────────────────────────────────────
+const sheetRules = new Map();
+function rulesOf(rel) {
+  if (!sheetRules.has(rel)) {
+    sheetRules.set(rel, [...withoutComments(read(rel)).matchAll(/([^{};]+)\{([^{}]*)\}/g)].map(([, heads, body]) => ({
+      heads: heads.split(/,(?![^(]*\))/).map(oneLine),
+      body: body.split(';').map(oneLine).filter(Boolean),
+    })));
+  }
+  return sheetRules.get(rel);
+}
+
+/** What of a "Rule" cell the file does not hold. */
+function missingFrom(rel, bits) {
+  const [first, ...rest] = bits;
+  if (rel.endsWith('.css')) {
+    const rules = rulesOf(rel).filter((r) => r.heads.includes(oneLine(first)));
+    if (rules.length && rest.length) {
+      return rest.filter((bit) => {
+        const wanted = bit.split(';').map(oneLine).filter(Boolean);
+        return !rules.some((r) => wanted.every((d) => r.body.includes(d)));
+      });
+    }
+  }
+  const text = oneLine(read(rel));
+  return bits.filter((bit) => !text.includes(oneLine(bit)));
+}
+
+/** Every number a "Rule" cell can stand for: as written, a rem in px, a space token in px, a share in per cent. */
+function saidBy(bits) {
+  const text = bits.join(' ');
+  const said = new Set(numbersOf(text.replace(/--[\w-]+/g, ' ')));
+  for (const [, n] of text.matchAll(/(\d*\.?\d+)rem\b/g)) said.add(Number(n) * 16);
+  for (const [, name] of text.matchAll(/var\((--space-\d+)\)/g)) said.add(parseFloat(HELD.get(name)));
+  for (const n of [...said]) if (n < 1) said.add(Math.round(n * 100));
+  return said;
+}
+
+// ── Contrast ─────────────────────────────────────────────────────────────────
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a, b) {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m);
+  return Math.floor(((x + 0.05) / (y + 0.05)) * 100) / 100;
+}
+
+/** The pictures inside an .ico, as "16 × 16". */
+function icoSizes(rel) {
+  const buf = readFileSync(resolve(REPO, rel));
+  return Array.from({ length: buf.readUInt16LE(4) }, (_, i) => `${buf[6 + i * 16] || 256} × ${buf[7 + i * 16] || 256}`);
+}
+
+describe('docs/BRAND_AND_STYLE.md says what the code holds', () => {
+  it('has the tables this test reads', () => {
+    expect(rowsWith('Name in the code', 'Value').length).toBeGreaterThan(100);
+    expect(rowsWith('Text', 'On', 'Contrast').length).toBeGreaterThan(30);
+    expect(rowsWith('What', 'Value', 'Rule', 'File').length).toBeGreaterThan(60);
+    expect(rowsWith('File', 'Size').length).toBeGreaterThan(25);
+  });
+
+  it('gives every named token its value', () => {
+    const wrong = [];
+    for (const row of rowsWith('Name in the code', 'Value')) {
+      const [name] = ticked(row['Name in the code']);
+      const value = row.Value.replace(/`/g, '');
+      if (!HELD.has(name)) wrong.push(`${name}: no such name in the code`);
+      else if (!same(HELD.get(name), value)) wrong.push(`${name}: the guide says ${value}, the code ${HELD.get(name)}`);
+    }
+    for (const row of rowsWith('Name in the code', 'Value')) {
+      if (!row.Between) continue;
+      const rems = [...row.Value.matchAll(/(\d*\.?\d+)rem(?=[,)])/g)].map((m) => Number(m[1]) * 16);
+      const ends = [rems[0], rems[rems.length - 1]].map((n) => Math.round(n * 10) / 10);
+      if (String(numbersOf(row.Between)) !== String(ends)) wrong.push(`${row['Name in the code']}: runs ${ends.join(' to ')} px, the guide says ${row.Between}`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('names every token and every ink the code holds', () => {
+    const missing = [...TOKEN_NAMES, ...INK_NAMES].filter((name) => !guide.includes(`\`${name}\``));
+    expect(missing).toEqual([]);
+  });
+
+  it('gives every pair its contrast, and allows words only where they can be read', () => {
+    const wrong = [];
+    for (const row of rowsWith('Text', 'On', 'Contrast')) {
+      const [text, on] = [row.Text, row.On].map((c) => HELD.get(ticked(c)[0]));
+      const ratio = contrast(text, on);
+      if (ratio.toFixed(2) !== row.Contrast) wrong.push(`${row.Text} on ${row.On}: ${ratio.toFixed(2)}, the guide says ${row.Contrast}`);
+      if (row['Good for'] === 'all words' && ratio < 4.5) wrong.push(`${row.Text} on ${row.On}: too pale for words`);
+      if (/^(large words|the )/.test(row['Good for']) && ratio < 3) wrong.push(`${row.Text} on ${row.On}: under 3 to 1`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('quotes rules that stand in the files it names, with the numbers they hold', () => {
+    const wrong = [];
+    for (const row of rowsWith('What', 'Value', 'Rule', 'File')) {
+      const bits = ticked(row.Rule);
+      const [file] = ticked(row.File);
+      const missing = missingFrom(file, bits);
+      if (!bits.length || missing.length) wrong.push(`${row.What}: ${file} does not hold ${missing.join(' / ')}`);
+      const said = saidBy(bits);
+      const loose = numbersOf(row.Value).filter((n) => ![...said].some((m) => Math.abs(m - n) < 0.001));
+      if (loose.length) wrong.push(`${row.What}: ${loose.join(', ')} is not in the rule it quotes`);
+      for (const hex of row.Value.match(/#[0-9a-f]{6}/gi) || []) {
+        if (!row.Rule.toLowerCase().includes(hex.toLowerCase())) wrong.push(`${row.What}: ${hex} is not in the rule it quotes`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('gives every picture its size', async () => {
+    const wrong = [];
+    for (const row of rowsWith('File', 'Size')) {
+      const [file] = ticked(row.File);
+      const said = row.Size.match(/\d+ × \d+/g) || [];
+      let real;
+      if (file.endsWith('.ico')) real = icoSizes(file);
+      else {
+        const { width, height } = await sharp(resolve(REPO, file)).metadata();
+        real = [`${width} × ${height}`];
+      }
+      if (String(said) !== String(real)) wrong.push(`${file}: ${real.join(', ')}, the guide says ${row.Size}`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('names every painting that lies under a page or stands for a size, within the weight it gives', () => {
+    const under = [...new Set([...Object.values(PAGE_BACKGROUNDS), ...Object.values(MODE_BACKGROUNDS)])].map((n) => `public/backgrounds/${n}.webp`);
+    const sizes = Object.values(TIER_STOCK_IMAGES).map((p) => `public${p}`);
+    expect([...under, ...sizes].filter((p) => !guide.includes(`\`${p}\``))).toEqual([]);
+    const [, page, size] = guide.match(/at most (\d+) KB as WebP\. The three of the sizes are at most (\d+) KB/);
+    const heavier = (list, kb) => list.filter((p) => statSync(resolve(REPO, p)).size > Number(kb) * 1000);
+    expect(heavier(under, page)).toEqual([]);
+    expect(heavier(sizes, size)).toEqual([]);
+  });
+
+  it('names only files that exist', () => {
+    const paths = ticked(guide.replace(/\n/g, ' ')).filter((bit) => /^(src|public|scripts|supabase|api|tests|docs|\.github)\/\S*$/.test(bit));
+    expect(paths.length).toBeGreaterThan(100);
+    expect([...new Set(paths)].filter((p) => !existsSync(resolve(REPO, p)))).toEqual([]);
+  });
+
+  it('names no colour that its tables do not hold', () => {
+    const held = new Set([...HELD.values()].map((v) => v.toLowerCase()));
+    for (const row of rowsWith('What', 'Value', 'Rule', 'File')) for (const h of row.Rule.match(/#[0-9a-f]{6}/gi) || []) held.add(h.toLowerCase());
+    const loose = (guide.match(/#[0-9a-f]{6}\b/gi) || []).filter((h) => !held.has(h.toLowerCase()));
+    expect(loose).toEqual([]);
+  });
+
+  it('is written as the site is: no long dash, British spelling', () => {
+    // Part one only: the part on words may have to show a wrong spelling.
+    const [look, voice] = guide.split('\n# Part two');
+    expect(voice).toBeTruthy();
+    expect(look.match(/[\u2013\u2014]/g)).toBeNull();
+    const words = look.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
+    expect(words.match(/\b(colors?|colored|gray|center(ed)?|organis\w+|recognis\w+)\b/gi)).toBeNull();
+  });
+});

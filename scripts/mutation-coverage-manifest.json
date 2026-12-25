@@ -915,6 +915,10 @@
     "tests/docs/architectureFreshness.test.js": {
       "kind": "uncovered"
     },
+    "tests/docs/brandAndStyle.test.js": {
+      "kind": "mutation",
+      "label": "docs/the style guide says what the code holds"
+    },
     "tests/docs/compendiumDataFreshness.test.js": {
       "kind": "uncovered"
     },

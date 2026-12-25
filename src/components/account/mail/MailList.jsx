@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from '../../primitives/Button.jsx';
 import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
-import { GOLD } from '../../theme.js';
 import { EMPTY_WORDS, MAIL_WORDS as W, deleteWords, noticeWords } from '../../../copy/privateMessages.js';
 import { accountDate } from '../../../lib/accountDates.js';
 import { viewToPath } from '../../../lib/routes.js';
@@ -10,7 +9,7 @@ import { Said, TALL } from './MailParts.jsx';
 
 /** A click the page's links take for themselves: the main button, no modifier key. */
 const plainClick = (/** @type {any} */ e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
-const TICK = Object.freeze({ accentColor: GOLD, width: 18, height: 18, margin: 0, cursor: 'pointer' });
+const TICK = Object.freeze({ margin: 0, cursor: 'pointer' });
 /** The shared button drawn as a row's words: no inset, at the left, in the row's own weight. */
 const ROW = Object.freeze({ display: 'block', width: '100%', padding: 0, border: 0, background: 'transparent', textAlign: 'left', whiteSpace: 'normal', fontWeight: 'inherit' });
 

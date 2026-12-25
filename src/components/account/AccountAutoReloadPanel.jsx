@@ -145,7 +145,6 @@ export default function AccountAutoReloadPanel({ auth }) {
               checked={form.enabled}
               disabled={!purchasesAreOpen && !form.enabled && !storedEnabled}
               onChange={(e) => patch('enabled', e.target.checked)}
-              style={{ width: 18, height: 18 }}
             />
           </Row>
           <Row label="When balance falls below (credits)" htmlFor="ar-threshold">

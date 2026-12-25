@@ -37,7 +37,7 @@
    scenes were dropped for the film read-through, so this is now a flat translucent tone
    applied to 01/02/03/04/06 alike.) */
 .sf-landing-scene-cream {
-  background-color: rgba(247, 240, 228, 0.9);
+  background-color: rgba(251, 245, 230, 0.9);
 }
 
 /* Closer 06 · Set out — dark scrim over the create scene, attachment scroll. */
@@ -423,7 +423,7 @@
 .page-wash[data-wash="home"] .sf-landing-scene-cream::before {
   top: calc(0px - var(--fog-bank) - var(--fog-slack));
   bottom: calc(0px - var(--fog-bank));
-  background-color: rgba(247, 240, 228, 0.9);
+  background-color: rgba(251, 245, 230, 0.9);
   -webkit-mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
           mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
   -webkit-mask-size: 100% var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), 100% calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
@@ -435,7 +435,7 @@
 .page-wash[data-wash="home"] .sf-landing-scene-cream::after {
   top: calc(0px - var(--fog-wisp));
   bottom: calc(0px - var(--fog-wisp));
-  background-color: rgba(247, 240, 228, 0.6);
+  background-color: rgba(251, 245, 230, 0.6);
   -webkit-mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
           mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
   -webkit-mask-size: 100% var(--fog-wisp);
@@ -562,7 +562,7 @@
     var(--sem-page-bg);
 }
 @media print {
-  .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(247, 240, 228, 0.9); }
+  .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(251, 245, 230, 0.9); }
   .page-wash[data-wash="home"] .sf-landing-scene-cream::before,
   .page-wash[data-wash="home"] .sf-landing-scene-cream::after,
   .page-wash[data-wash="home"] .sf-landing-scene-dark::before,

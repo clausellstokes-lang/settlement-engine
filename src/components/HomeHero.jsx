@@ -37,7 +37,7 @@ import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
+import { INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
 import {
   ANON_SIZES, SIZE_LADDER, signInUnlocksClause,
 } from '../config/tierFacts.js';
@@ -398,10 +398,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           perceivable without pointer state.
       */}
       <style>{`
-        .sf-gauge-station:focus-visible {
-          outline: 2px solid ${GOLD};
-          outline-offset: 2px;
-        }
         /* THE STAGE BACKDROP (C1r-c3). Faint, sepia-toned, masked top+bottom so
            it reads as a ground the strip sits ON, never a wash competing with the
            ink stations (opacity 0.13 keeps the INK labels + population figures AA

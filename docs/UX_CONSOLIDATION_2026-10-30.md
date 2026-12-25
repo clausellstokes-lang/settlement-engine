@@ -1,5 +1,7 @@
 # THE DOSSIER CONSOLIDATION PROGRAM (2026-10-30) — the rubric and every ruling, the record of ODQ §934.101
 
+History, kept for its reasons. The rules in force stand in [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md).
+
 The owner's four tasks of 2026-10-30 and the later words in the same chat are quoted in ODQ §934.101. This file is the one in-tree home of the judging rubric and the rulings the build lanes executed, INCLUDING every addendum the owner's later words produced the same day (X-7a..X-20, T1-13..T1-15, the War/Rumors teasers, Foundations, the hook marker, the search, the mention links, the level floor); the scratchpad briefs it was assembled from are session-local. Measurements cited here were taken over 1,000 generated settlements (then a corrected 1,000 with every trade route and only product terrains); the findings are summarised in §934.101.
 
 

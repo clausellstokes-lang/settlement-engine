@@ -64,7 +64,7 @@
   display: flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer;
   font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong);
 }
-.sg .sg-signin-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--color-gold-500); cursor: pointer; }
+.sg .sg-signin-check input { cursor: pointer; } /* its size, its room and its ink: styles/a11y.css */
 
 /* a plain action at its own width, at the column's start */
 .sg .sg-signin-aside { display: flex; justify-content: flex-start; }

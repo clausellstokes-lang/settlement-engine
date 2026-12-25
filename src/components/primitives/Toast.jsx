@@ -1,6 +1,6 @@
 import '../../styles/organicMotion.css';
 import {
-  BLUE, BLUE_BG, BORDER, CARD, FS, INK, RED, RED_BG, R, SP,
+  BLUE, BLUE_BG, BORDER, CARD, FS, INK, RED, RED_BG, SP,
   sans,
 } from '../theme.js';
 
@@ -52,12 +52,11 @@ export default function Toast({ toast, position = 'bottom' }) {
             maxWidth: 'min(92vw, 520px)',
             padding: `${SP.sm}px ${SP.lg}px`,
             border: `1px solid ${tone.border}`,
-            borderRadius: R.lg,
             background: tone.bg,
             color: tone.fg,
             fontFamily: sans,
             fontSize: FS.sm,
-            fontWeight: 900,
+            fontWeight: 800,
             // A slip is flat paper — no z-axis (organic craft §6). Kept as a
             // value-swap so the tolerance-0 kill-list stays exact; a would-be
             // burn-down deletion on the shadow ratchet.

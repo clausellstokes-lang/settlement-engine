@@ -106,7 +106,8 @@ const ROSTER = Object.freeze({
   },
   'src/components/generate/ClerkNote.jsx': {
     surface: 'the rubric-headed notice every Create surface raises for a failure or a refusal',
-    chrome: 1, prose: 0, ruled: 0,
+    // 1 -> 0 (ONE LOOK, 2026-12-25): its label is 14 px at a desk and 12 px on a phone, still through the helper.
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/generate/FoundingWorlds.jsx': {
     surface: 'the /create sample strip: each card name, its size·terrain meta, its teaser and its tags',
@@ -317,8 +318,8 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
     // 9 → 8 (STRICT C, row M8): the one site that went with WelcomeBackCard's small head (above). No other.
     // 8 → 5 (FIXES 1, rows i-16, i-23 and i-37; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
     // three sites of AnonTierTeaser.jsx that now draw at 14 px at every width, above the floor (below). No other.
-    // 5 → 4 (2026-12-25): its label too.
-    ).toBeGreaterThanOrEqual(4);
+    // 5 → 3 on the joined copy (2026-12-25): its label too, and ClerkNote.jsx's label, 14 px at a desk (above).
+    ).toBeGreaterThanOrEqual(3);
   });
 
   test('every sub-floor size on these surfaces passes through a helper or carries a ruling', () => {
