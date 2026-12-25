@@ -215,6 +215,9 @@ test('a sample settlement is found and its row visits it, by a press or by Enter
   await expect.poll(() => address(page), { timeout: 60_000 }).toBe('/forge');
   await expect(page.getByRole('heading', { name: /Cnocby/ }).first()).toBeVisible({ timeout: 60_000 });
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // SET TO THE NEW TRUTH 2026-12-25 (LEAVING CREATE): Back goes one screen at a time, from the settlement to the forge page and then to where the reader came from
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Sample settlements' })).toBeVisible({ timeout: 60_000 });
   await page.goBack();
   await expect(field(page)).toHaveValue('Cnocby', { timeout: 60_000 });
 });

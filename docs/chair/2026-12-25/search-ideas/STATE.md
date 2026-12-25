@@ -119,17 +119,10 @@ from data/sampleSettlements.js. No sign-in is built for Black Crag: where a visi
 
 ## RED, AND WHY
 Mine: `node scripts/check-migration-head.mjs` says the numbering has gaps at 267 and 268. Those numbers belong to other lanes; it is green once they are joined.
-Mine, AND THE CHAIR'S TO RULE ON: tests/lint/presumedThings.walker.test.js. It was red at the start commit (91 lines of other files, 6 strips) and is redder by this
-lane: it reads the search's word tables as if they were lines a page prints. They are matchers and no page prints them. Its own form for this is
-ARM1_INSTRUMENTS in presumedThings.shared.mjs, which only a ruling widens ("only these four are admitted"), so nothing was added there. What would
-be admitted, with the exact counts (src/domain/search/): searchListWords.js 40, searchGalleryWords.js 66, searchSlips.js 2, themes/crime.js 490, themes/home.js 580, themes/land.js 519,
-themes/power.js 566, themes/scenes.js 1281, themes/scenes2.js 1189, themes/scenes3.js 1244, themes/wonder.js 552.
-And three strip sites, where a list's own field is called `text`: compendiumSearchList.js (entries, heads) and searchWords.js (things); three of the
-same kind stand from the site-search lane (SearchPage.jsx, siteIndex.js, siteMatch.js).
-The same tables make tests/lint/presumptionClasses.walker.test.js redder (28 lines at the start commit, 1,297 now): the same ruling answers both.
-Two more were red at the start and count a little more by this lane: sovereigntyLightingContract (it counts the files of the tree) and
-observedShapeReaders (one reader more; its own script stops on its history at the start commit too, so the reader was not named; most likely
-librarySearch.js, which reads what the Library's filter read before).
+RULED by the chair (2026-12-25, 09:37 UTC): the search's word tables are matchers and no page prints them. The eleven files of src/domain/search/ that hold them stand in ARM1_INSTRUMENTS of
+tests/lint/presumedThings.shared.mjs with their exact counts (searchListWords.js 40, searchGalleryWords.js 66, searchSlips.js 2, themes: crime 490, home 580, land 519, power 566, scenes 1281, scenes2 1189,
+scenes3 1244, wonder 552) and in NOT_PAGE of presumptionClasses.shared.mjs, the form that test has (a name and a reason, no count). A pin beside it holds that only four of the search's own files import such a
+table; a printing file that does is red, and a planted one shows it. What stays red in both is the join's, line for line; the three strip sites of this lane and the three of the site-search lane are left for the chair.
 Red at the start commit too, by the same names AND the same messages (run there in a second worktree), and not touched:
 - tests/components: sectionSearch (3: its pin says 874 services and 265 menus, the catalogue holds 875 and 266), settlementsPanelLibraryLoad,
   silentRefusalSurfaces (3), bar3ServicesRows, crisisStoppedRows, doorSites.walker, foundingWorlds, freshSaveSharingPage
@@ -145,16 +138,18 @@ Red at the start commit too, by the same names AND the same messages (run there 
   heldKeyWriterCensus, noGreenWords, proseCorpusBytes, proseNumerics, proseWiringCensus, samenessHideable
 - tests/build: the engine files (the committed engine bundle is older than src), generationWorkerLazy (the worker is byte for byte the start
   commit's), landingChronicleTagCategory, landingFixtureFreshness
-At the last commit all 25 browser cases of the three specs below pass, and 74 of the 78 files of tests/build that do not name the engine.
-The whole suite was not run, by the order; more than 400 files were, by name.
+THE SECOND TURN is compared with the join's tip 94e40af3 and no longer with the start commit: 428 files were run by name on this lane, and every file with a red one on the tip too. 36 files hold a red test, and the same tests
+are red on the tip: 32 of them by the same messages, four of tests/build by the same names. They stand in the lists above or are red on the tip beside them (homeLanding, dossierSearchWords, dossierSearchPages, curlyMark, dmEditDefenseCopies, vendorPdfLazy, domainGeneratorsBoundary).
+Not seen to its end on either tree: tests/build/engineBundleReplay (it runs past its limit here). All 29 browser cases of search-ideas, site-search, create-search-echo and create-search-held pass.
+The whole suite was not run, by the order.
 
 ## TESTS SET TO THE NEW TRUTH (the reason stands in each)
 sectionSearch, compendiumGrammar, compendiumInstitutionSearch, compendiumSecondPass, compendiumPanel.smoke, compendiumSearchOffersWhatStands,
 compendiumSearchExamples, compendiumOneList, siteSearchProof, siteSearchIndex, siteSearchMatch, searchLetters, nameMarkPrinted, goodNamesPrinted,
-galleryListGuards, worldPulseFateTotality, phoneChromeFloor (one floored line: the refusal notice), houseNameCallers and houseDescReader (the matchers named with why), layeredConfigurationPanel and silentRefusalSurfaces (their stand-ins), e2e/create-search-echo, e2e/site-search.
+galleryListGuards, worldPulseFateTotality, phoneChromeFloor (one floored line: the refusal notice), houseNameCallers and houseDescReader (the matchers named with why), phantoms and phantomPromotion (the fifth reader), presumedThings and presumptionClasses (the ruling), layeredConfigurationPanel and silentRefusalSurfaces (their stand-ins), e2e/create-search-echo, e2e/site-search.
 
 ## EVERY NEW WORD A READER SEES
-One new word, `Related` (src/copy/searchPage.js :: RELATED_WORD). It stands:
+The second turn adds none. One new word, `Related` (src/copy/searchPage.js :: RELATED_WORD). It stands:
 1. on /search, over the related lines of a group
 2. in the Compendium, in the list under the front page's field
 3. in the Compendium, at the end of a section's page and of the A to Z, while words are typed
