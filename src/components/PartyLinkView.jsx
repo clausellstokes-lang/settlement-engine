@@ -15,7 +15,7 @@
  * GalleryDetail routes here when `dossier.unlisted` is set; the gallery's own
  * detail page is untouched for listed dossiers.
  */
-import React from 'react';
+import React from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js';
 
 import { t } from '../copy/index.js';
 import { FS, MUTED, SP, sans } from './theme.js'; import { DOSSIER_MAX } from './dossier/dossierMax.js';
@@ -24,7 +24,7 @@ import './gallery/galleryVisit.css';
 import GalleryReportDialog from './gallery/GalleryReportDialog.jsx';
 import MakerLink from './gallery/MakerLink.jsx';
 
-const PublicDossierView = React.lazy(() => import('./PublicDossierView.jsx'));
+const PublicDossierView = lazy(() => import('./PublicDossierView.jsx'));
 
 // `preview` (EDIT PAGE 6, unit (V)): the maker's preview of this page: its one action and the bar's word handed on, no report.
 export default function PartyLinkView({ dossier, auth, onReport, reportBusy, said = null, notice = null, preview = null, onSignIn = null }) {

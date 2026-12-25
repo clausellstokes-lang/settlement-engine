@@ -11478,7 +11478,7 @@ STANDING CONSTRAINT (recorded, not recommended on): **scene identity, canonical 
 - SettlementMapPane pan/zoom/session view state (transformRef) — ephemeral in-memory view state, no persistence, no ops; dispositioned only by this note.
 - PDF/Foundry export CONTENT pipeline (src/pdf/, liveWorld.js) — resolveExportSeam's consumers beyond the seam itself; another slice's population.
 - The Workbench/G-2a destination surfaces the `workbenchRef`s point at — mapped by the workbench slice, referenced here only as reach.
-- [added-by-verifier] src/components/settlementDetail/ residue: DetailErrorBoundary.jsx, SettlementDetailActions.jsx, SettlementDetailLinkNeighbourCard.jsx, SettlementDetailNetworkEffectsPanel.jsx, computeNetworkEcho.js, useNextActionRailHandlers.js. The mapper ran `ls src/components/settlementDetail/` as an enumeration command but rowed only 4 of the directory's 10 files; these 6 belong to the neighbour-link / actions-rail slices and are named here so they are not silently dropped.
+- [added-by-verifier] src/components/settlementDetail/ residue: SettlementDetailActions.jsx, SettlementDetailLinkNeighbourCard.jsx, SettlementDetailNetworkEffectsPanel.jsx, computeNetworkEcho.js, useNextActionRailHandlers.js. The mapper ran `ls src/components/settlementDetail/` as an enumeration command but rowed only 4 of the directory's 10 files; these 6 belong to the neighbour-link / actions-rail slices and are named here so they are not silently dropped.
 - [added-by-verifier] src/store/fogEditBody.js — the lazy body behind applyFogEdit (fogEditSlice.js:21-22). Cited by name in the fogSessions row's authority line but never read; the fog row's "PLAUSIBLE for the full chrome verb set" caveat stands and this file is where that proof lives.
 
 ---

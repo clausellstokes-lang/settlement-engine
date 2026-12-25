@@ -29,7 +29,7 @@
  * change, recorded for the owner's desk, not built here.)
  */
 
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { TIER_LABELS } from '../new/design.js';
 import CampaignStatePanel, { memberNamesOf, sectionHasContent } from './CampaignStatePanel.jsx';
 import Button from '../primitives/Button.jsx';

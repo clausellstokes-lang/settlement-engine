@@ -4,12 +4,12 @@
  * Gallery's dossier view for Public, the players' page for Private. Nothing is cut or added here: the readers' own
  * components draw what the server would send, so no eye, quill or mark of an edit or a hide can show (Y-6).
  */
-import React from 'react';
+import React from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { SHARING as W } from '../../copy/sharing.js';
 import { FS, MUTED, sans } from '../theme.js';
 
-const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
-const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
+const PublicDossierView = lazy(() => import('../PublicDossierView.jsx'));
+const PartyLinkView = lazy(() => import('../PartyLinkView.jsx'));
 
 /** @param {{ way: 'gallery' | 'link', dossier: any, auth?: any }} props */
 export default function SharingPreview({ way, dossier, auth = null }) {

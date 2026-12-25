@@ -6,7 +6,7 @@
  * mode. State, refs, and mode wiring live in the parent WorldMap.
  */
 
-import { Suspense, lazy } from 'react';
+import { Suspense } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { MAP_MODES } from '../../store/mapSlice.js';
 
 const AnnotateToolbar = lazy(() => import('./AnnotateToolbar.jsx'));
