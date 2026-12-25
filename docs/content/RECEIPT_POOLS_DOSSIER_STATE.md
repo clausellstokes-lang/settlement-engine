@@ -961,8 +961,8 @@ already in register and stand as index 0 of their pools, quoted below.
 
 **SURPLUS × trade-dependent**
 0. *(canonical)* `[market · no crisis: under_siege]` Caravans crowd the roads both ways, and the markets are busy.
-1. `[ledger · market]` More is moving through {settlement} than the town's own trade accounts for. Everything the market depends on arrives ahead of its need.
-2. `[street · market]` The yard is full most mornings and the market does well out of it. What the town cannot make, it can buy.
+1. `[ledger · market · no crisis: famine]` More is moving through {settlement} than the town's own trade accounts for. Everything the market depends on arrives ahead of its need.
+2. `[street · market · no crisis: famine]` The yard is full most mornings and the market does well out of it. What the town cannot make, it can buy.
 3. `[visitor · colour]` Visitors wait behind carts to get into {settlement}. The roads carry more than the town needs.
 
 **SURPLUS × not trade-dependent**

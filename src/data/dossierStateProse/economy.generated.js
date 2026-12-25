@@ -1182,7 +1182,8 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "market"
+            "market",
+            "no crisis: famine"
           ],
           "text": "More is moving through {settlement} than the town's own trade accounts for. Everything the market depends on arrives ahead of its need.",
           "slots": [
@@ -1193,7 +1194,8 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "market"
+            "market",
+            "no crisis: famine"
           ],
           "text": "The yard is full most mornings and the market does well out of it. What the town cannot make, it can buy.",
           "slots": [],
