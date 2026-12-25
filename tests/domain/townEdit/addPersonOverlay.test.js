@@ -32,7 +32,8 @@ const MODES = new Set(['dangerous_presents_safe', 'compromised_presents_professi
 let towns;
 // ONE TOWN MORE (RUN 21, 2026-12-23): with what stands where set again (3d53e4737e) no repeat is listed on the fourteen;
 // amend-m2-74 is the lowest further seed of the family that lists one
-beforeAll(() => { towns = [...forgeTowns(), forgeTownOf(74)]; }, 120_000);
+// RE-KEYED 2026-12-25: amend-m2-74 -> -100, by the same rule
+beforeAll(() => { towns = [...forgeTowns(), forgeTownOf(100)]; }, 120_000);
 
 describe('town editor: the political overlay, for the newcomer alone', () => {
   test('chained adds: some newcomer carries the overlay\'s secret and presentation; nothing the delta does not list changes', () => {

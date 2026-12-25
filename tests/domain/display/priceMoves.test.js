@@ -14,8 +14,11 @@ import { pricedTown } from '../../helpers/pricedTown.js';
 import { forgedTown, ofTheLawBefore } from '../../helpers/forgedForPrices.js';
 
 let town; let usual;
-beforeAll(async () => { town = await forgedTown(); usual = pricedTown(town); }, 60_000);
+// RE-KEYED 2026-12-25: where pastries are asked for, goods3-town-0 -> -77, the lowest of the family that sells them beside every other good asked for (the bakers of -0 sell none now)
+let baker; let bakerUsual;
+beforeAll(async () => { town = await forgedTown(); usual = pricedTown(town); baker = await forgedTown('goods3-town-77'); bakerUsual = pricedTown(baker); }, 60_000);
 const at = (services, offers) => pricedTown(town, { services: Object.entries(services).map(([name, step]) => ({ name, step })), offers });
+const atBaker = (services, offers) => pricedTown(baker, { services: Object.entries(services).map(([name, step]) => ({ name, step })), offers });
 
 test('every kind somebody pays for has a word, and no word is a kind nobody pays for', () => {
   const paid = Object.entries(SERVICE_KINDS).filter(([, kind]) => kind.priced).map(([name]) => name);
@@ -26,9 +29,9 @@ test('every kind somebody pays for has a word, and no word is a kind nobody pays
 
 describe('what costs more and what costs less', () => {
   test('a good by its ware and once, any other by its kind; the biggest move first, then the page\'s order', () => {
-    const after = at({ 'Fresh bread': 'double', Pastries: 'double', 'Wound treatment': 'triple', 'Fresh meat': 'quarter_more', 'Tool manufacture': 'quarter_less', 'Stabling': 'half', 'Preserved fish': 'quarter_more' });
-    expect(priceMovesOf(usual, after)).toEqual({ more: ['healers', 'bread', 'meat', 'salted fish'], less: ['stabling', 'tools'] });
-    expect(priceMovesOf(after, usual)).toEqual({ more: ['stabling', 'tools'], less: ['healers', 'bread', 'meat', 'salted fish'] });
+    const after = atBaker({ 'Fresh bread': 'double', Pastries: 'double', 'Wound treatment': 'triple', 'Fresh meat': 'quarter_more', 'Tool manufacture': 'quarter_less', 'Stabling': 'half', 'Preserved fish': 'quarter_more' });
+    expect(priceMovesOf(bakerUsual, after)).toEqual({ more: ['healers', 'bread', 'meat', 'salted fish'], less: ['stabling', 'tools'] });
+    expect(priceMovesOf(after, bakerUsual)).toEqual({ more: ['stabling', 'tools'], less: ['healers', 'bread', 'meat', 'salted fish'] });
   });
 
   test('an entry the page derives is told by its kind, and by its own name where it is of none', () => {
@@ -49,10 +52,10 @@ describe('what costs more and what costs less', () => {
   });
 
   test('told is only what stands with a price on both sides', () => {
-    const after = at({ 'Fresh bread': 'double', Pastries: 'double', 'Fresh meat': 'none' });
+    const after = atBaker({ 'Fresh bread': 'double', Pastries: 'double', 'Fresh meat': 'none' });
     for (const [kind, rows] of Object.entries(after.availableServices)) after.availableServices[kind] = rows.filter((r) => r.institution !== 'Bakers (5-15)');
-    expect(priceMovesOf(usual, after)).toEqual({ more: [], less: [] });
-    expect(priceMovesOf(after, at({ 'Fresh bread': 'double', 'Fresh meat': 'double' }))).toEqual({ more: [], less: [] });
+    expect(priceMovesOf(bakerUsual, after)).toEqual({ more: [], less: [] });
+    expect(priceMovesOf(after, atBaker({ 'Fresh bread': 'double', 'Fresh meat': 'double' }))).toEqual({ more: [], less: [] });
   });
 
   test('at most eight names a line, and never one in both lines', () => {

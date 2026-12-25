@@ -38,7 +38,8 @@ const TOWNS = Object.freeze([
 ]);
 /** Towns whose case is about a power of the seat law before the grid's (a government as a power, a seat split between two powers,
  *  a crisis's own body): each is born under that law. */
-const OLDER_LAW = new Set(['dp-city-23', 'dp-city-34', 'dp-hamlet-147', 'dp-hamlet-179', 'dp-thorp-110', 'dp-thorp-17', 'dp-thorp-320', 'dp-thorp-70', 'dp-thorp-95', 'dp-town-42', 'dp-town-467', 'dp-town-2', 'dp-village-119', 'dp-village-120', 'dp-village-60', 'dp-village-4', 'dp-village-55', 'dp-village-68', 'dp-village-83']);
+// RE-KEYED 2026-12-25: dp-city-117 joins them: under that law its chain has two links and a temper, which dp-city-34's has no more (V-6-b (ii))
+const OLDER_LAW = new Set(['dp-city-117', 'dp-city-23', 'dp-city-34', 'dp-hamlet-147', 'dp-hamlet-179', 'dp-thorp-110', 'dp-thorp-17', 'dp-thorp-320', 'dp-thorp-70', 'dp-thorp-95', 'dp-town-42', 'dp-town-467', 'dp-town-2', 'dp-village-119', 'dp-village-120', 'dp-village-60', 'dp-village-4', 'dp-village-55', 'dp-village-68', 'dp-village-83']);
 /** @param {string} seed */ const lawOf = (seed) => (OLDER_LAW.has(seed) ? { _seatLawVersion: 2 } : {});
 /** @type {Map<string, Record<string, any>>} */ const born = new Map();
 
@@ -1436,7 +1437,7 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
     expectNoSeedFailures(failures, 'every town: a seat card\'s speaker moves only earlier, the others only along a chain from it');
     expect(seatCards, 'seat cards with a speaker in the sample (the case has teeth)').toBeGreaterThan(3);
     expect(seatMoved + othersMoved, 'the added line moves some speaker (it is not inert)').toBeGreaterThan(0);
-    expect(longest, 'a chain of at least two links stands in the sample (dp-city-34 since point 124e U3: the seat card, then links by a mouth and a temper)').toBeGreaterThanOrEqual(2);
+    expect(longest, 'a chain of at least two links stands in the sample (dp-city-117: the seat card, then links by a temper and a mouth)').toBeGreaterThanOrEqual(2);
     // every link is of a named kind, and the sample holds a mouth and a temper (dp-city-34's chain since point 124e U3; dp-city-44's before it)
     for (const kind of linkKinds.keys()) expect(['mouth', 'cap', 'temper', 'line', 'floor'], kind).toContain(kind);
     expect(linkKinds.get('mouth') || 0, 'a mouth link stands').toBeGreaterThan(0);
