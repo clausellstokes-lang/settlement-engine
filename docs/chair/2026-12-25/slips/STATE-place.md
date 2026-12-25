@@ -1,6 +1,6 @@
 # SLIPS PLACE: STATE
 
-Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785. The list is place.md beside this file.
+Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785, and for the second round at d64e82af. The list is place.md beside this file.
 Numbers 16, 29, 31, 40 and 43 are lines of "What they say" and belong to another builder.
 
 ## What stands
