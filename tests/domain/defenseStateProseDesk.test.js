@@ -751,7 +751,7 @@ describe('DS-DEF-1 — the posture header, and a BLOCKER that had decayed', () =
     for (const name of TERRAIN_DEFENCE_NAMES) {
       const favourable = terrainDefencePoolKey(name) === 'terrain FAVOURABLE to the defender';
       const sv = svOf(name);
-      if (favourable) expect(sv, `${name}: ${sv}`).toMatch(/defensible|difficult to besiege/i);
+      if (favourable) expect(sv, `${name}: ${sv}`).toMatch(/defensible|difficult to besiege|easy to defend/i);
       else expect(sv, `${name}: ${sv}`).toMatch(/exposed|caravan/i);
     }
     expect(svOf('Coastal')).toMatch(/^High - /);

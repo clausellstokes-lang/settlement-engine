@@ -873,7 +873,7 @@ describe("HomeLanding: the Realm's paragraph is the ruled line (the strict pass,
   test('desk: the paragraph prints the ruled line, to the character, and the second paragraph is gone', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    const ruled = 'It keeps a chronicle. Advance time and it answers.';
+    const ruled = 'Advance time, and its Chronicle says what changed.';
     expect(landing.realm.body1).toBe(ruled);
     expect(screen.getByText(ruled).tagName).toBe('P');
     expect(landing.realm.body2).toBeUndefined();

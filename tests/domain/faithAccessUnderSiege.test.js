@@ -16,12 +16,12 @@ describe('the access line and the siege', () => {
     const lines = faithLinesOf(faithReadingOf(SIEGE), { tierNoun: 'thorp' }).join(' ');
     expect(lines).toContain('no house of worship of its own'); // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
     // the removal anchored by its own calm thorp: the same access row, the walk said there, struck here
-    expectPresentThenAbsent(faithLinesOf(faithReadingOf(THORP), { tierNoun: 'thorp' }).join(' '), lines, 'walk to the next village', 'the siege bars the walk');
-    expect(lines).toContain('the siege keeps its people from the next village’s house of worship');
+    expectPresentThenAbsent(faithLinesOf(faithReadingOf(THORP), { tierNoun: 'thorp' }).join(' '), lines, 'walk to the one in the next village', 'the siege bars the walk');
+    expect(lines).toContain('the siege keeps its people from the one in the next village');
   });
   test('the guard: in calm the walk is said', () => {
     const lines = faithLinesOf(faithReadingOf(THORP), { tierNoun: 'thorp' }).join(' ');
-    expect(lines).toContain('its people walk to the next village’s house of worship for the rites');
+    expect(lines).toContain('its people walk to the one in the next village for the rites');
   });
   test('item 6b reaches a thorp with no access row (rww-thorp-famine-1): no walk is said', () => {
     const lines = faithLinesOf(faithReadingOf({ tier: 'thorp', institutions: [{ name: 'Access to external mill' }] }), { tierNoun: 'thorp' }).join(' ');

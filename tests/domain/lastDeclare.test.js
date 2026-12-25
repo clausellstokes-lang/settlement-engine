@@ -33,15 +33,15 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
 /** The rows this seat cured: [file, thing, the literal's hash, the declaration's own text in the file (the negative strips it)]. */
 const CURED = [
-  ['src/data/institutionDescVariants.js', 'armedForce', 'a2cdeb4bcbf27797', 'needs: Object.freeze(["mercenary"]), excludes'],
-  ['src/data/institutionDescVariants.js', 'armedForce', '38ba15e3c2a308e4', 'needs: Object.freeze(["mercenary"]), crisis'],
-  ['src/data/institutionDescVariants.js', 'armedForce', '743cc96b12b6c45b', 'needs: Object.freeze(["mercenary"]), crisis'],
-  ['src/data/institutionDescVariants.js', 'armedForce', 'b50dee27dd04b260', 'needs: Object.freeze(["mercenary"]), crisis'],
+  ['src/data/institutionDescVariants.js', 'armedForce', 'b427ed746704cbd2', 'needs: Object.freeze(["mercenary"]), excludes'],
+  ['src/data/institutionDescVariants.js', 'armedForce', '31dda188e1902fdf', 'needs: Object.freeze(["mercenary"]), crisis'],
+  ['src/data/institutionDescVariants.js', 'armedForce', 'a82dc3e1866091a4', 'needs: Object.freeze(["mercenary"]), crisis'],
+  ['src/data/institutionDescVariants.js', 'armedForce', '9692e38119040a8d', 'needs: Object.freeze(["mercenary"]), crisis'],
   ['src/data/institutionDescVariants.js', 'armedForce', '155e4f2c957fbfd7', 'needs: Object.freeze(["guardPresence"]), crisis'],
   ['src/data/institutionDescVariants.js', 'armedForce', '5fc318df0e90ee72', 'needs: Object.freeze(["guardPresence"]), crisis'],
   ['src/data/institutionDescVariants.js', 'quarters', 'c6fded0acf9197fb', 'needs: Object.freeze(["population: ≥ middling"]), excludes'],
-  ['src/data/institutionDescVariants.js', 'quarters', '522f88620a90790f', 'needs: Object.freeze(["church","population: ≥ middling"]), crisis'],
-  ['src/data/institutionDescVariants.js', 'temple', '522f88620a90790f', 'needs: Object.freeze(["church","population: ≥ middling"]), crisis'],
+  ['src/data/institutionDescVariants.js', 'quarters', '946f4603f4f384f2', 'needs: Object.freeze(["church","population: ≥ middling"]), crisis'],
+  ['src/data/institutionDescVariants.js', 'temple', '946f4603f4f384f2', 'needs: Object.freeze(["church","population: ≥ middling"]), crisis'],
   ['src/data/institutionDescVariants.js', 'quarters', '5c421f2f763ebdb8', 'needs: Object.freeze(["church","population: ≥ middling"]), crisis'],
   ['src/data/institutionDescVariants.js', 'temple', '5c421f2f763ebdb8', 'needs: Object.freeze(["church","population: ≥ middling"]), crisis'],
   ['src/data/institutionDescVariants.js', 'temple', 'fc8262cb8594256b', 'needs: Object.freeze(["church"]), crisis'],
@@ -49,7 +49,7 @@ const CURED = [
   ['src/generators/safetyProfile.js', 'clergy', '26ba104371f73baf', "needs: Object.freeze(['garrison', 'church']) }"],
   ['src/generators/safetyProfile.js', 'clergy', 'ad2781f9cea24c20', "needs: Object.freeze(['church']), excludes"],
   ['src/generators/safetyProfile.js', 'streets', 'd0cb088496831e60', "needs: Object.freeze(['tier: ≥ village']) }"],
-  ['src/generators/narrative/settlementOriginProse.js', 'openTrade', '46a67ae06452f0b9', "excludes: Object.freeze(['crisis: under_siege']) }"],
+  ['src/generators/narrative/settlementOriginProse.js', 'openTrade', 'f77acea48f53977a', "excludes: Object.freeze(['crisis: under_siege']) }"],
   ['src/domain/display/guardLineUnderTheLaw.js', 'prison', '85fc61848472a7ad', ", needs: Object.freeze(['prison']) }"],
 ];
 
@@ -161,7 +161,7 @@ describe('LAST-DECLARE item 1: each declaration is the door\'s, and refuses wher
   });
 
   test('the court-and-prison twin needs the prison: printed under a collapsed law where it stands, the line kept where it does not', () => {
-    const key = ' A functioning court and prison mean crimes carry real consequences.';
+    const key = ' With a functioning court and a prison, criminals do get punished.';
     const twin = GUARD_LAW_SIBLINGS[key].find((l) => l.twinOf === key);
     expect(twin.text).toBe(' A court and a prison stand, but few offenders are ever brought to either.');
     const f = (prison) => ({ lawBand: 'collapsed', defence: { prison } });
@@ -178,7 +178,7 @@ describe('LAST-DECLARE item 1: each declaration is the door\'s, and refuses wher
 describe('LAST-DECLARE item 2: the sawyer\'s secret needs building at work', () => {
   const GREEN = 'Sells green planks as seasoned and the buildings made from them warp within a year';
   const town = (building) => ({ facts: { tradeAtWork: (k) => (k === 'building' ? building : undefined) }, boundaries: {}, held: null });
-  const card = () => ({ secret: { what: GREEN, stakes: 'The builders who used the wood would want their losses back, and their customers would want them first' } });
+  const card = () => ({ secret: { what: GREEN, stakes: 'The builders would be blamed for it first' } });
 
   test('declared on `trade at work: building`', () => {
     expect(TITLE_LINE_DECLARATIONS.secret[GREEN]?.needs).toEqual(['trade at work: building']);

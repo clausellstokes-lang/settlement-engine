@@ -67,7 +67,7 @@ const FALSE = [
   ['r2s-occupied-metropolis-2', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'],
   ['r2s-occupied-metropolis-3', 'under temple and guild', 'in quarters by trade, held, for now, by another power.'],
   ['r2r-thorp-1', 'run by patronage and law', 'Latin-inspired. Ask about the place and you are told it is held, for now, by another power.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-24, probed
-  ['r2r-thorp-27', 'run by civic association', 'built on riverside ground, held, for now, by another power.'],
+  ['r2r-thorp-27', 'run by civic association', 'built by the river, held, for now, by another power.'],
   ['r2s-occupied-metropolis-1', 'run by civic association', 'on hillside ground, held, for now, by another power.'],
   ['r2s-occupied-metropolis-0', 'run by civic association', 'in forest country, held, for now, by another power.'],
   // patronage and law under household consensus or elders: custom (12545 12542)
@@ -75,9 +75,9 @@ const FALSE = [
   ['r2s-religious_conversion-thorp-3', 'run by patronage and law', 'run by custom more than by law.'],
   // civic association under an elder, a headman or a household council (03984 10044 03987 10045 10072 10046)
   ['r2s-under_siege-thorp-2', 'run by civic association', 'built on hillside ground.'],
-  ['r2s-under_siege-village-2', 'run by civic association', 'built on mountain ground.'],
+  ['r2s-under_siege-village-2', 'run by civic association', 'built on the mountainside.'],
   ['r2s-recently_betrayed-thorp-0', 'run by civic association', 'built on the open plain.'],
-  ['r2s-famine-thorp-0', 'run by civic association', 'built on riverside ground.'],
+  ['r2s-famine-thorp-0', 'run by civic association', 'built by the river.'],
   ['r2r-hamlet-193', 'run by civic association', 'built in forest country.'],
   ['r2s-politically_fractured-hamlet-3', 'run by civic association', 'built on the open plain.'],
   // the harbour with no docks (10071 10054)

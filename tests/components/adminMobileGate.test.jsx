@@ -244,8 +244,11 @@ describe('AiPricingResyncPanel — cron status, toggle, dry run, refusal (T7 sur
     await act(async () => { utils = render(<Panel />); });
     await act(async () => { fireEvent.click(utils.getByRole('button', { name: /^(read|update) the prices$/i })); });
     const alerts = utils.getAllByRole('alert').map((n) => n.textContent);
-    expect(alerts.some((t) => /Insufficient privileges/.test(t))).toBe(true);
-    expect(alerts.some((t) => /Admin action failed/.test(t))).toBe(true);
+    // SET TO THE NEW TRUTH 2026-12-25: the page says its own line for each, and the server's words are never printed (admin/failedCall.js)
+    expect(alerts.some((t) => /The nightly run did not load\. Reload the page\./.test(t))).toBe(true);
+    expect(alerts.some((t) => /The run did not finish\. Reload the page before you try again\./.test(t))).toBe(true);
+    // anchored: both refusals stand in the same list, on the two lines above
+    expect(alerts.join(' ')).not.toMatch(/Insufficient privileges|Admin action failed/);
   });
 });
 

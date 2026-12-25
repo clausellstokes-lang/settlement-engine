@@ -84,7 +84,7 @@ describe('the people', () => {
   });
 
   test('1546: a secret and what would follow from it are two sentences', () => {
-    expect(secretSentences('On the payroll of an outside interest', 'Exposure would cost them their post')).toBe('On the payroll of an outside interest. Exposure would cost them their post.');
+    expect(secretSentences('On the payroll of an outside interest', 'Found out, they would lose their post and perhaps their life')).toBe('On the payroll of an outside interest. Found out, they would lose their post and perhaps their life.');
     expect(secretPrinted({ what: 'Owes the guild.', stakes: '' })).toBe('Owes the guild.');
   });
 });
@@ -149,7 +149,7 @@ describe('the outlook', () => {
     const quiet = { ...vm.viability, magicDependency: true, activeMagicChains: [] };
     expect(lines(ViabilityAssessment, { viability: quiet })).not.toContain('Reliance on magic'); // anchored: the next line prints it
     expect(lines(ViabilityAssessment, { viability: { ...quiet, activeMagicChains: [{ label: 'Spellcasting Services' }, { label: 'Magical Items & Enchanting' }] } }))
-      .toEqual(expect.arrayContaining(['Reliance on magic', 'These supply chains run on magic: Magical items & enchanting, Spellcasting services.']));
+      .toEqual(expect.arrayContaining(['Reliance on magic', 'Supply chains that run on magic: Magical items & enchanting, Spellcasting services.']));
     expect(lines(ViabilityAssessment, { viability: quiet }, { stateProse: { viability: { 'viability.magicDependency': 'The healers draw on it.' } } }))
       .toEqual(expect.arrayContaining(['Reliance on magic', 'The healers draw on it.']));
   });

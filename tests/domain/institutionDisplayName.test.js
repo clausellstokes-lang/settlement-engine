@@ -184,6 +184,8 @@ describe('institutionDisplayName — the enumeration is pinned to the catalogue'
     expect(others.filter((k) => SECOND_PASS.includes(k))).toEqual([...SECOND_PASS].sort());
     expect(others.filter((k) => !SECOND_PASS.includes(k))).toEqual([
       // rows 533, 535 and 393: nine houses more, a slash read as "and" and a capital on the first word alone
+      // the wording pass of 2026-12-25 (2c4ef51c3): seven services more, each printed in plain words
+      'Citywide religious infrastructure', 'Diverse programming', 'Low-level enforcement', 'Network coordination', 'Price discovery', 'Quest coordination', 'Trade facilitation',
       'Apprenticeship programs', 'Bakers (5-15)', 'Blacksmiths (3-10)', 'Butchers (3-8)', 'Carpenters (5-15)',
       'Cathedral (10,000+ only)', 'Colosseum/arena', 'Docks/port facilities', 'Dream Parlor', 'Dream parlors (high magic)', 'Druid Circle', 'Elder Grove Council', 'Full religious coverage',
       'Gates (if walled)', 'Gray market goods', 'Great cathedral', 'International trade center',

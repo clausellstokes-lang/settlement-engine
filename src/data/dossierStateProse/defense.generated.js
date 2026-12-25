@@ -5702,7 +5702,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "There is somewhere at {settlement} to take the problems that soldiers cannot solve, and the town uses it more than it admits.",
+          "text": "There is somewhere at {settlement} to take the problems that are no work for soldiers, and the town uses it more than it admits.",
           "slots": [
             "settlement"
           ],

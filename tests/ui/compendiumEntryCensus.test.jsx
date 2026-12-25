@@ -92,6 +92,14 @@ const REPLACED = Object.freeze({
   'arcane-magic-as-economic-buffer': [row('arcane-what-magic-can-make-up-for', 'What magic can make up for', 'magic-and-religion')],
   'xset-npc-contacts': [row('xset-contacts', 'Contacts', 'neighbours'), row('xset-conflicts', 'Conflicts', 'neighbours'),
     row('xset-renaming', 'Renaming', 'neighbours'), row('xset-ending-a-link', 'Ending a link', 'neighbours')],
+  // the wording pass of 2026-12-25: seven turns under their plain names; an address is made of the name (searchIndex.js), so each stands under a new one
+  'turn-crime-fills-the-vacuum': [row('turn-crime-in-charge', 'Crime in charge', 'powers')],
+  'turn-crusader-synthesis': [row('turn-faith-and-arms', 'Faith and arms', 'powers')],
+  'turn-magic-fills-the-void': [row('turn-mages-in-place-of-priests', 'Mages in place of priests', 'powers')],
+  'turn-magic-militarized': [row('turn-mages-under-orders', 'Mages under orders', 'powers')],
+  'turn-merchant-criminal-blur': [row('turn-merchant-crime', 'Merchant crime', 'powers')],
+  'turn-secular-brutalism': [row('turn-rule-by-force', 'Rule by force', 'powers')],
+  'turn-theocratic-economy': [row('turn-temple-economy', 'Temple economy', 'powers')],
 });
 const ADDED_AFTER = Object.freeze({ 'rel-neutral': [row('rel-vassal', 'Vassal', 'neighbours'), row('rel-criminal-network', 'Criminal network', 'neighbours')] });
 const kept = BASE.entries.filter((e) => !SHUT.has(e.id));

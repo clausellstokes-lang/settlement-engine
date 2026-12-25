@@ -45,8 +45,8 @@ function militaryCaptain(over = {}) {
       stakes: 'When the consequences emerge, the delay will be traced.',
     },
     plotHooks: [
-      'A weapons cache they were responsible for is smaller than it should be.',
-      'Someone is paying their soldiers more than their salary.',
+      'They have not reported that some of the weapons in their charge are missing.',
+      'Their soldiers will not say who is paying them extra.',
     ],
     ...over,
   };
@@ -221,7 +221,7 @@ describe('deriveNpcProfile()', () => {
   it('offerToPlayers takes the first two plot hooks', () => {
     const profile = deriveNpcProfile(militaryCaptain());
     expect(profile.offerToPlayers.length).toBe(2);
-    expect(profile.offerToPlayers[0]).toContain('weapons cache');
+    expect(profile.offerToPlayers[0]).toContain('some of the weapons in their charge');
   });
 
   it('returns null for nullish input', () => {

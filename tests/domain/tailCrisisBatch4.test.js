@@ -62,15 +62,15 @@ const FALSE = [
   ['r2s-mass_migration-city-2', 'Merchant oligarchy no stake yet', 'The Merchant oligarchy must answer for it · it governs here'], // 13370
   ['r2r-hamlet-32', "Creditor's Representative no stake yet", "The Creditor's Representative is split · it speaks for the creditor the hamlet owes"], // K12: the verb; re-keyed by identity, TAIL-CRISIS-6 (K25 (a)): the debt's own party has its stake
   ['r2r-village-57', 'Artisans no stake yet', 'The Merchants gain · a rival claim to govern gains by it'], // K12: the verb, agreeing; re-keyed by identity, TAIL-CRISIS-6 (K25 (c)): the untouched row is silent by design, the section's other rows print
-  ['r2s-religious_conversion-metropolis-12', 'A small voice in the metropolis’s affairs belongs to the New Faith Community.', 'The New Faith Community is suppressed in the metropolis.'], // 03046
-  ['r2r-town-21', 'A small voice in the town’s affairs belongs to Religion.', 'Religion is suppressed in the town.'], // 03046's shape (RE-AIMED 2026-12-21: "Religion" takes no article)
+  ['r2s-religious_conversion-metropolis-12', 'People listen now and then to the New Faith Community in the metropolis’s affairs.', 'The New Faith Community is suppressed in the metropolis.'], // 03046
+  ['r2r-town-21', 'People listen now and then to Religion in the town’s affairs.', 'Religion is suppressed in the town.'], // 03046's shape (RE-AIMED 2026-12-21: "Religion" takes no article)
 ];
 
 /** [seed, a true sibling that must still print] */
 const KEEP = [
   ['r2s-famine-town-1', 'The Merchant oligarchy loses · its own people feel the crisis first'], // a stake the record holds keeps its words
   ['r2s-famine-city-0', 'The Military gains · the people no longer follow the seat'],
-  ['r2r-town-1', 'A voice in the town’s affairs belongs to Religion.'], // a Minor faith keeps its voice (RE-AIMED 2026-12-21: "Religion" takes no article)
+  ['r2r-town-1', 'People listen to Religion in the town’s affairs.'], // a Minor faith keeps its voice (RE-AIMED 2026-12-21: "Religion" takes no article)
 ];
 
 describe('TAIL-CRISIS batch 4: the stakes say what the record bears; a suppressed faith has no voice', () => {

@@ -75,7 +75,7 @@ describe('the Compendium front page in the grammar', () => {
     expect(sheet, 'the page\'s root is .sg > .sg-sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-kicker'), 'the kicker is struck (STRICT E row 3)').toBeNull();
     expect(sheet.querySelector('.sg-head h1')?.textContent).toBe('Compendium');
-    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('How a settlement is forged, what it is made of, and how it runs.');
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('What a settlement is forged from, and what the words on its pages mean.');
   });
 
   it('its one search is the page\'s field, labelled as today', () => {
@@ -144,7 +144,7 @@ describe('the Institutions section in the sample\'s form', () => {
     expect(sheet, 'the sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
     expect(sheet.querySelector('[data-compendium-filter-root] > .cx-note')?.textContent)
-      .toBe('Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.');
+      .toBe('Every institution a settlement can hold, with the powers it backs, its services, and what it needs and makes.');
   });
 
   it('has an index by class whose every link lands on its class heading', () => {
@@ -235,17 +235,18 @@ describe('the Institutions section in the sample\'s form', () => {
     const pinned = JSON.parse(readFileSync('tests/ui/compendiumInstitutionsSearch.base.json', 'utf8')).rows;
     // Second pass, rows 1299 and 1306 to 1315: a text in new words holds a word it did not hold, or no longer holds one.
     // What an institution needs, makes and flows into finds it as well since 2026-12-24 ("trade access", "Shepherd", "Craft guilds").
+    // 2026-12-25 (every sentence said plainly): the cobbler, the commercial sawmill and the docks no longer say "trade", the bandits do; the cobbler no longer holds "rel"; the ropemaker holds "farm".
     const MOVED = {
-      trade: { gone: ['inst-salt-works', 'inst-craft-guilds-100-150', 'inst-black-market'],
-        come: ['inst-smuggling-waypoint', 'inst-annual-fair', 'inst-carriers-guild', 'inst-carriers-hiring-hall', 'inst-chroniclers-exchange', 'inst-common-grazing-land', 'inst-customs-house', 'inst-district-markets-5-10', 'inst-farmland', 'inst-harbour-master-s-office', 'inst-listening-post', 'inst-major-annual-fairs', 'inst-shepherd-collective', 'inst-slave-market-district', 'inst-stable-master', 'inst-subsistence-farming', 'inst-warehouse-district', 'inst-waystation', 'inst-multiple-court-buildings'] },
-      Rel: { gone: [],
+      trade: { gone: ['inst-salt-works', 'inst-craft-guilds-100-150', 'inst-black-market', 'inst-cobbler', 'inst-sawmill-commercial', 'inst-docks-port-facilities'],
+        come: ['inst-smuggling-waypoint', 'inst-annual-fair', 'inst-carriers-guild', 'inst-carriers-hiring-hall', 'inst-chroniclers-exchange', 'inst-common-grazing-land', 'inst-customs-house', 'inst-district-markets-5-10', 'inst-farmland', 'inst-harbour-master-s-office', 'inst-listening-post', 'inst-major-annual-fairs', 'inst-shepherd-collective', 'inst-slave-market-district', 'inst-stable-master', 'inst-subsistence-farming', 'inst-warehouse-district', 'inst-waystation', 'inst-multiple-court-buildings', 'inst-bandit-affiliate'] },
+      Rel: { gone: ['inst-cobbler'],
         come: ['inst-common-grazing-land', 'inst-farmland', 'inst-shepherd', 'inst-shepherd-collective', 'inst-stable-master', 'inst-subsistence-farming', 'inst-fighting-pits', 'inst-multiple-courthouses'] },
       Magic: { gone: [],
         come: ['inst-sage-s-quarter', 'inst-alchemist-quarter', 'inst-printing-house', 'inst-gambling-district', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
       Guild: { gone: ['inst-furrier-s-district'],
         come: ['inst-sage-s-quarter', 'inst-glassblower', 'inst-glassmakers', 'inst-printing-house', 'inst-smelter', 'inst-carriers-hiring-hall', 'inst-mine', 'inst-mine-open-cast', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
       farm: { gone: [],
-        come: ['inst-common-grazing-land', 'inst-shepherd', 'inst-shepherd-collective'] },
+        come: ['inst-common-grazing-land', 'inst-shepherd', 'inst-shepherd-collective', 'inst-ropemaker'] },
       // two lines that named a village are said for the settlement
       Village: { gone: ['inst-underground-network', 'inst-multiple-water-sources'], come: [] },
     };
@@ -254,7 +255,7 @@ describe('the Institutions section in the sample\'s form', () => {
       pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
     }
     expect(Object.keys(pinned)).toEqual(expect.arrayContaining(['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']));
-    expect(pinned.trade).toHaveLength(46);
+    expect(pinned.trade).toHaveLength(44);
     const c = page();
     const field = c.querySelector('input.cx-search');
     // LISTS 110: the pinned rows, each class A to Z by the name printed: in the order they stand in at rest (held below).
@@ -379,13 +380,14 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // LISTS 98 and 99: the routes and the lands A to Z, no word moved: the sha moves. The length 2,135 stood already on the ground
   // cb1d721e76, where this pin was red (old 2,134 and 20c63e48..., the ground f914ff80...).
   // The second pass (rows 1390 to 1401) rewrote the page's words: 2,135 characters became 2,100.
+  // 2026-12-25 (every sentence said plainly): the page's words moved and the length stood; the sha moves with them (old 71795a1a...).
   it('prints the words the pass ruled, to the character (2,100 characters)', () => {
     // The row "Jump to" (2026-12-25) is read above, in the case of the lists; every other word stands as it was, in its order.
     const root = entry().querySelector('[data-compendium-filter-root]');
     root.querySelector('nav.sg-jump').remove();
     const t = root.textContent;
     expect(t.length).toBe(2100);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('71795a1a273ff2268a152e87a45fc5fc24a847e52133d046def83d5729d248df');
+    expect(createHash('sha256').update(t).digest('hex')).toBe('5df72d08317ca01b6adff1362e982f78f5c026c56e674678797fb7c5087ba261');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {
@@ -574,12 +576,12 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
-      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial complicity', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
+      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial complicity', 'Mages in place of priests', 'Merchant army', 'Merchant crime', 'State crime', 'Temple economy'],
       military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Military', 'Ordered'],
-      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
+      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime in charge', 'Merchant crime', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
       legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis'],
-      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Crusader synthesis', 'Heresy suppression', 'Mage theocracy', 'Magic fills the void', 'Religious fraud', 'Secular brutalism', 'Theocratic economy'],
+      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Faith and arms', 'Heresy suppression', 'Mage theocracy', 'Mages in place of priests', 'Religious fraud', 'Rule by force', 'Temple economy'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -775,7 +777,7 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
     expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="calamity"]')).toHaveLength(1);
-    expect(root.querySelector('.sg-prose p').textContent).toBe('A calamity is a rare disaster. It ruins a few of a settlement’s lesser institutions, kills some of its people, and drives others away. The land decides its kind, which changes only the telling: a flood and a fire do the same harm.');
+    expect(root.querySelector('.sg-prose p').textContent).toBe('A calamity is a rare disaster. It ruins a few of a settlement’s lesser institutions, kills some of its people, and drives others away. The land decides its kind, but a flood and a fire do the same harm.');
     const ix = root.querySelector('nav.sg-jump');
     expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const heads = [...root.querySelectorAll('section > h2')];
@@ -1000,7 +1002,7 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     };
     // RE-AIMED (rows 1316 to 1355): every value of the same query, against the words the page prints now.
     check('food', P); // the pressures' block holds "food": all nine (the sixteen measures moved, row 1354)
-    check('strains', P); // the pressures' line opens "The strains that push"
+    check('pushes', P); // the pressures' line says "What pushes a settlement to act." (2026-12-25; it opened "The strains that push")
     check('ruin', ['New & lost steadings', 'The Great Calamity', 'Relic ruin']);
     check('seat', ['Secure office']);
     check('band', ['Abandoned site']);
