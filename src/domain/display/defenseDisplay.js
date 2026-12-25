@@ -929,7 +929,7 @@ function headedPowerAmongRivals(row, settlement) {
   if (!head.rivals) {
     return Object.freeze({ ...row, note: `${powerNameWithArticle(head.name, true)} answers to one head, but it is too weak to decide what crime is allowed here.` });
   }
-  const held = smallDealingOnly(settlement) ? 'does its business quietly' : head.seat.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
+  const held = head.seat.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
   return Object.freeze({ ...row, note: `${powerNameWithArticle(head.name, true)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
 }
 /** The one criminal power that does not govern, where a person of the roster holds its first seat, or null. @param {DefenseDisplaySettlement} settlement @returns {{ name: string, seat: { powerLabel?: unknown }, rivals: boolean } | null} */

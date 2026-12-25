@@ -5733,7 +5733,6 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "counterforce",
           "marks": [
             "militia",
-            "prosperity: ≥ moderate",
             "tier: ≥ village"
           ],
           "text": "{settlement} could keep soldiers and does not; the town has decided that arming itself when needed costs less than paying anybody to be armed all year.",
@@ -5745,10 +5744,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "counterforce",
           "marks": [
-            "militia",
-            "prosperity: ≤ poor"
+            "militia"
           ],
-          "text": "{settlement} cannot keep soldiers. When arms are needed, the households take them up themselves.",
+          "text": "{settlement} has no money for paid defenders. When arms are needed, the households take them up themselves.",
           "slots": [
             "settlement"
           ],
@@ -11433,7 +11431,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "force: paid",
+            "guardPresence",
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
@@ -11527,9 +11525,6 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "UNWALLED-LARGE": [
         {
           "angle": "counterforce",
-          "marks": [
-            "prosperity: ≥ moderate"
-          ],
           "text": "Places as big as {settlement} usually raise a wall of stone. This one never has, whether from confidence or thrift.",
           "slots": [
             "settlement"
@@ -11538,9 +11533,6 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "marks": [
-            "prosperity: ≥ moderate"
-          ],
           "text": "{settlement} spends nothing on a wall. The money a place its size would put into stone goes to other needs.",
           "slots": [
             "settlement"
@@ -11549,9 +11541,6 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "marks": [
-            "prosperity: ≤ poor"
-          ],
           "text": "{settlement} has no wall, and no money to raise one.",
           "slots": [
             "settlement"

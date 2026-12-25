@@ -14,6 +14,7 @@ import { crimeWaveStands } from '../facts/lawBand.js';
 import { tradeRouteOf } from '../facts/terrain.js';
 import { atomHolds } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
+import { orderForceOf } from '../facts/orderForce.js';
 import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
 import { rivalRingsOf } from '../corruption.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
@@ -174,10 +175,12 @@ export function someoneArmed(r) {
 // ── D2: WHY A PLACE IS LEFT ALONE, ONLY AS THE RECORD HOLDS IT ──
 /** Whether nothing says that the place is a prize: neither Prosperous nor better. @param {Rec} r @returns {boolean} */
 export const noPrizeHere = (r) => !holds(r, 'prosperity: \u2265 prosperous');
+/** Whether the page calls the place Poor or worse; a record that holds no word for it is not called poor. @param {Rec} r @returns {boolean} */
+export const poorHere = (r) => holds(r, 'prosperity: \u2264 poor');
 /** The reason the record holds for an army to pass the place by, as a clause, or ''. @param {Rec} r @returns {string} */
 export function whyPassedBy(r) {
   if (tradeRouteOf(r) === 'isolated') return ', but few would come this far';
-  if (holds(r, 'prosperity: \u2264 poor')) return ', but there is little here worth taking';
+  if (poorHere(r)) return ', but there is little here worth taking';
   return '';
 }
 
@@ -191,5 +194,5 @@ export function musterThins(r) {
 /** What the desks' table of struck lines asks (`stateProse/defenceLineDisqualifiers.js`). @param {Rec} r */
 export const defenceTruthsOf = (r) => ({
   lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
-  toll: tollTakenHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r),
+  toll: tollTakenHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r), poor: poorHere(r), paidForce: orderForceOf(r).paid,
 });
