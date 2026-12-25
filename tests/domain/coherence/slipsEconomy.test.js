@@ -10,6 +10,7 @@ import { chainHousesOf, chainSourceOf } from '../../../src/domain/display/chainH
 import { chainPrintName } from '../../../src/domain/display/chainPrintName.js';
 import { chainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
 import { chainOutputsOnCard } from '../../../src/domain/display/economicsCrisisMarks.js';
+import { magicNoteStanding } from '../../../src/domain/display/magicProvisionShown.js';
 import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { outputInWords } from '../../../src/domain/display/outputInWords.js';
 import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
@@ -42,7 +43,8 @@ function cardsOf(s) {
   const chains = chainsOnPage(s), names = s.institutions.map(nameOf);
   const { lineOf } = flowFiltersOf({ chains, institutionalServices: [], incomeSources: [], town: s, flowFilter: 'all' });
   return chains.map((c) => { const line = lineOf.get(c) ?? [...lineOf.values()].find((l) => l.chain.chainId === c.chainId && l.chain.needKey === c.needKey);
-    return { id: c.chainId, word: line?.word ?? '', mark: line?.mark ?? null, spent: c.resourceDepleted === true, from: chainSourceOf(line?.chain ?? c, chainPrintName(line?.chain ?? c, s)),
+    return { id: c.chainId, word: line?.word ?? '', mark: line?.mark ?? null, spent: c.resourceDepleted === true && !magicNoteStanding(c, s), // a ground that magic makes up for still gives
+      from: chainSourceOf(line?.chain ?? c, chainPrintName(line?.chain ?? c, s)),
       via: chainHousesOf(line?.chain?.processingInstitutions ?? c.processingInstitutions, names, { chain: c, town: s }).map((h) => h.name), outs: chainOutputsOnCard(line?.chain ?? c, s, { audience: 'owner' }).slice(0, 3) }; });
 }
 /** Every entry of Services with what the page says of its price. @param {any} s */

@@ -18,6 +18,7 @@ import { chainWorksResource } from '../facts/chainWorking.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
 import { isDugOut } from './supplyLack.js';
+import { magicNoteStanding } from './magicProvisionShown.js';
 import { chainOutputsShown, houseMakesGoodNamed } from './tradeListDisplay.js';
 import { offerFamiliesOfLabel, townOffersOf } from './townOffers.js';
 
@@ -114,7 +115,7 @@ function onItsGround(chain, town) {
  * @template {ChainRow} C @param {C} chain a row of `economicState.activeChains` @param {unknown} town the settlement @returns {C | null}
  */
 export function chainAsWorkedHere(chain, town) {
-  const id = String(chain.chainId ?? ''), kept = chain.status === 'magically_sustained';
+  const id = String(chain.chainId ?? ''), kept = chain.status === 'magically_sustained' || Boolean(magicNoteStanding(chain, town)); // magic keeps it up, and its card says so
   const spent = chain.resourceDepleted === true && !kept && chain.substituteActive !== true;
   if (spent && HARVESTS.has(id)) return null;
   const short = chain.status === 'impaired' || ['short', 'stopped'].includes(String(/** @type {{ state?: unknown } | undefined} */ (chain.supply)?.state ?? ''));

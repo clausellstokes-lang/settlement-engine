@@ -329,7 +329,7 @@ describe('PDF-2b item 4: the journal\'s chain row reads the record of its own ro
       const md = (buildJournalPages(buildViewModel({ settlement: t }), { settlement: t }).find((p) => p.name === 'Economics') || { markdown: '' }).markdown;
       /** @type {string[]} */ const bad = [];
       const rows = (md.split('## Supply chains')[1] || '').split('\n## ')[0].split('\n').filter((r) => r.startsWith('- **'));
-      expect(rows.length, `${seed}: anchored: the journal prints the named chains`).toBe(chains.filter((/** @type {any} */ c) => chainPrintName(c, t).label).length);
+      expect(rows.length, `${seed}: anchored: the journal prints the named chains`).toBe(chainsOnPage(t).filter((/** @type {any} */ c) => chainPrintName(c, t).label).length); // the chains a page prints: a worked-out harvest has no card (the slips list, 102)
       for (const l of rows) {
         const m = /^- \*\*(.+?)\*\*(?: \*\(([^)]*)\)\*)?/.exec(l); if (!m) continue;
         const rec = chains.find((/** @type {any} */ c) => esc(chainPrintName(c, t).label) === m[1]);
