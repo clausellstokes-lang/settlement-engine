@@ -1,0 +1,127 @@
+/**
+ * tests/build/edgeTurns.test.js: THE TWELVE EDGES OF EACH KIND, KEPT AND MEASURED (EDGES 1; the owner's order of 2026-12-25). The kept record
+ * (scripts/generate-edge-turns.mjs `--check`): the two generated files are the script's own, every image is the one that was measured, and no
+ * deal of any address of the site falls on a straight stretch at any turn or width; the check bites. And the turn itself (src/lib/edgeTurn.js):
+ * one a document, a number of its own a kind, another at the next load, a settlement's always its own, nothing written to the device.
+ */
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { drift, straightDeals, addresses, images, RECORD_FILE, ROOMS, SALTS, TURNS, RIBBON_STEP } from '../../scripts/generate-edge-turns.mjs';
+import { paperOffsets } from '../../src/design/paperNumber.js';
+import { RIBBON_STEP as SITE_STEP } from '../../src/lib/edgeTurn.js';
+import { turnSeeds } from '../../src/lib/edgeSeeds.js';
+
+const ROOT = join(import.meta.dirname, '../..');
+const record = JSON.parse(readFileSync(RECORD_FILE, 'utf8'));
+
+describe('the kept record', () => {
+  it('--check finds no fault: the files its own, the images the measured ones, no deal on a straight stretch', async () => {
+    expect((await addresses()).length, 'presence control: the pages of the site map are read').toBeGreaterThan(400);
+    expect(await drift()).toEqual([]);
+  });
+  it('the check bites: heads laid on the measured straight stretch are named', () => {
+    const bad = straightDeals('/compendium/economy', 'compendium', () => ({ l: 0, r: 0, t: 300, b: 1000 }), record);
+    expect(bad.length).toBeGreaterThan(0);
+    expect(bad[0]).toMatch(/^\/compendium\/economy turn 1 t at \d+ px: 2\d\d px straight$/);
+  });
+  it('twelve of each kind, the first the image as it stands, no two alike', () => {
+    for (const list of [SALTS.DARK_SALTS, SALTS.DARK_PHONE_SALTS, SALTS.FORGING_SALTS, SALTS.FOG_SALTS, ...Object.values(SALTS.HOME_SALTS)]) {
+      expect(list).toHaveLength(TURNS);
+      expect(list[0]).toBe(0);
+      expect(new Set(list.map((v) => JSON.stringify(v))).size).toBe(TURNS);
+    }
+    for (const at of [0, 1]) expect(new Set(SALTS.DARK_SALTS.slice(1).map((v) => v[at])).size).toBe(TURNS - 1);
+    expect(SITE_STEP, 'the ribbon moves by the measured step').toBe(RIBBON_STEP);
+  });
+  it('a turned image has the seeds moved and nothing else but a dark head\'s waves', () => {
+    const image = encodeURIComponent(images()['dark:desk']);
+    const plain = (s) => s.replace(/seed%3D%22\d+/g, '').replace(/baseFrequency%3D%220\.00\d+/g, '');
+    const dark = turnSeeds(image, SALTS.DARK_SALTS[1]);
+    expect(plain(dark)).toBe(plain(image));
+    const seeds = (s) => [...s.matchAll(/seed%3D%22(\d+)/g)].map((m) => +m[1]);
+    const [head, foot] = SALTS.DARK_SALTS[1];
+    expect(seeds(dark).map((v, i) => v - seeds(image)[i])).toEqual([head, head, foot]);
+    const sheet = encodeURIComponent(images()['home:forge']);
+    expect(turnSeeds(sheet, 7).replace(/seed%3D%22\d+/g, '')).toBe(sheet.replace(/seed%3D%22\d+/g, ''));
+    expect(seeds(turnSeeds(sheet, 7)).map((v, i) => v - seeds(sheet)[i])).toEqual(seeds(sheet).map(() => 7));
+  });
+});
+
+describe('a turned page', () => {
+  it('turn 0 is the edge every address had; the eleven others part from it and from one another, each inside its rooms', () => {
+    expect(paperOffsets('/terms', 0)).toEqual(paperOffsets('/terms'));
+    expect(paperOffsets('/terms')).toEqual({ l: 1528, r: 367, t: 1838, b: 2024 });
+    const all = Array.from({ length: TURNS }, (_, t) => paperOffsets('/terms', t));
+    for (const side of ['l', 'r', 't', 'b']) expect(new Set(all.map((o) => o[side])).size, side).toBeGreaterThanOrEqual(TURNS - 1);
+    const inside = (v, [a, b, c = b, d = b]) => (v >= a && v < b) || (v >= c && v < d);
+    for (let i = 0; i < 400; i++) {
+      const o = paperOffsets(`/settlements/${i}`, 1 + (i % 12), true);
+      expect(inside(o.l, ROOMS.BAND_LEFT) && inside(o.r, ROOMS.BAND_RIGHT) && inside(o.t, ROOMS.HEAD) && inside(o.b, ROOMS.FOOT), JSON.stringify(o)).toBe(true);
+    }
+  });
+});
+
+describe('the turn', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.resetModules(); });
+  /** The module as a document loaded at `at` (ms) has it. */
+  async function loadedAt(at, door = 'live', path = '/terms', search = '') {
+    vi.resetModules();
+    vi.stubGlobal('window', { __sfEdgeTurn: door, location: { pathname: path, search } });
+    vi.stubGlobal('performance', { timeOrigin: at });
+    return import('../../src/lib/edgeTurn.js');
+  }
+  const KINDS = ['page', 'ribbon', 'dossier', 'mark'];
+  const T0 = 1798200000000;
+  const four = async (at) => { const m = await loadedAt(at); return KINDS.map((k) => m.edgeTurn(k)); };
+
+  it('is 0 for every kind in a test build unless a test asks, and what it asks for when it does', async () => {
+    let m = await loadedAt(T0, null);
+    expect(KINDS.map((k) => m.edgeTurn(k))).toEqual([0, 0, 0, 0]);
+    expect(m.edgeTurn('dossier', '/settlements/a1')).toBe(0);
+    m = await loadedAt(T0, 7); expect(KINDS.map((k) => m.edgeTurn(k))).toEqual([7, 7, 7, 7]);
+    m = await loadedAt(T0, { ribbon: 3 }); expect(KINDS.map((k) => m.edgeTurn(k))).toEqual([0, 3, 0, 0]);
+  });
+  it('two loads 1 to 11 seconds apart part in every kind, and the four go round all 20,736', async () => {
+    const base = await four(T0);
+    for (let s = 1; s < 12; s++) (await four(T0 + s * 1000)).forEach((v, i) => expect(v, `${KINDS[i]} ${s} s later`).not.toBe(base[i]));
+    // the same arithmetic over the whole round: each moment another combination
+    const of = (n) => { let left = n, sum = 0; return KINDS.map(() => { sum += left % 12; left = Math.floor(left / 12); return sum % 12; }); };
+    expect(of(Math.floor(T0 / 1000)), 'presence control: the module\'s own').toEqual(base);
+    expect(new Set(Array.from({ length: 12 ** 4 }, (_, i) => of(i).join())).size).toBe(12 ** 4);
+  });
+  it('holds while the document stands, whatever the address', async () => {
+    const m = await loadedAt(T0);
+    const a = m.edgeStyle({ pathname: '/terms', search: '' }, true, false);
+    m.edgeStyle({ pathname: '/privacy', search: '' }, true, false);
+    expect(m.edgeStyle({ pathname: '/terms', search: '' }, true, false)).toEqual(a);
+    expect(Object.keys(a)).toEqual(['--ribbon-x', '--paper-ol', '--paper-or', '--paper-ot', '--paper-ob']);
+  });
+  it('a settlement keeps its own at every load, by its id or its slug, its previews with it; two part', async () => {
+    const sheet = async (at, pathname, search = '') => { const { '--ribbon-x': _, ...rest } = (await loadedAt(at)).edgeStyle({ pathname, search }, true, true); return rest; };
+    const a = await sheet(T0, '/settlements/7f3a');
+    expect(Object.keys(a)).toHaveLength(8);
+    for (const s of [1, 5, 900]) expect(await sheet(T0 + s * 1000, '/settlements/7f3a')).toEqual(a);
+    expect(await sheet(T0, '/settlements/7f3a/preview')).toEqual(a);
+    expect(await sheet(T0, '/settlements/7f3b')).not.toEqual(a);
+    const g = await sheet(T0, '/gallery/dunham');
+    expect(await sheet(T0 + 3000, '/gallery', '?slug=dunham')).toEqual(g);
+    expect(await sheet(T0 + 3000, '/gallery/dunham', '?ref=mail')).toEqual(g);
+    // a fresh one takes the load's
+    expect(await sheet(T0, '/forge')).not.toEqual(await sheet(T0 + 1000, '/forge'));
+  });
+  it('one saved from a draft keeps the draft\'s edge until the next load, then has its own', async () => {
+    const m = await loadedAt(T0, 'live', '/forge');
+    const at = (pathname) => m.edgeStyle({ pathname, search: '' }, true, true);
+    const draft = at('/forge'), own = at('/settlements/9c');
+    m.keepEdge('9c');
+    expect(at('/settlements/9c')).toEqual(draft);
+    expect(own).not.toEqual(draft);
+    expect((await loadedAt(T0 + 4000)).edgeStyle({ pathname: '/settlements/9c', search: '' }, true, true)).toMatchObject({ '--paper-ol': own['--paper-ol'], '--mark-ol': own['--mark-ol'] });
+  });
+  it('writes nothing on the device, asks no server and never asks who drives the browser', () => {
+    const src = ['src/lib/edgeTurn.js', 'src/lib/edgeSeeds.js'].map((f) => readFileSync(join(ROOT, f), 'utf8')).join('\n');
+    expect(src).toMatch(/performance\?\.timeOrigin/);
+    expect(src).not.toMatch(/localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|webdriver/); // anchored: the same source is found to read the moment of the load on the line above
+  });
+});

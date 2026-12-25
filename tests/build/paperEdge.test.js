@@ -104,7 +104,7 @@ describe('every page\'s sheet, its own edge', () => {
     const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
     // EDGES 1: the number goes through the document's turn (src/lib/edgeTurn.js), which deals it by the same paperOffsets
     expect(app).toContain("edgeStyle(window.location, paper, pageBg.width === 'dossier')");
-    expect(readFileSync(join(OUT_DIR, '..', '..', 'lib', 'edgeTurn.js'), 'utf8')).toContain("offsets('paper', at.pathname, edgeTurn('page'))");
+    expect(readFileSync(join(OUT_DIR, '..', '..', 'lib', 'edgeTurn.js'), 'utf8')).toContain('paperEdge(at.pathname)');
     expect(app).toContain("data-paper={paper ? '' : undefined}");
     const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
     expect(wash).toContain('mask-composite: subtract, add, add, add, add;');

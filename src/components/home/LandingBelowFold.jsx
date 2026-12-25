@@ -23,7 +23,7 @@ import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with 
 import '../../styles/wash/wash-home.css';
 import { edgeTurn } from '../../lib/edgeTurn.js';
 import { useTurnedEdges } from '../../lib/edgeSeeds.js';
-import { FOG_SHIFT, HOME_SALTS } from '../../design/edgeSalts.js';
+import { FOG_EDGES, FOG_SALTS, HOME_SALTS } from '../../design/edgeSalts.js';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -585,9 +585,9 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
   // The scroll-journey root: the film backdrop measures the `.leg` travel spacers
   // inside this container to drive its playhead (home/useScrollJourney).
   const rootRef = useRef(null);
-  // THIS LOAD'S EDGES (EDGES 1): each scene's sheet by the seeds of the turn, the fog moved along its own noise
+  // THIS LOAD'S EDGES (EDGES 1): each scene's sheet and every bank of its fog by the seeds of the turn
   const turn = edgeTurn('page');
-  useTurnedEdges(rootRef, Object.fromEntries(Object.entries(HOME_SALTS).map(([scene, salts]) => [`--paper-${scene}`, salts[turn]])));
+  useTurnedEdges(rootRef, Object.fromEntries([...Object.entries(HOME_SALTS).map(([scene, salts]) => [`--paper-${scene}`, salts[turn]]), ...FOG_EDGES.map((edge) => [`--fog-${edge}`, FOG_SALTS[turn]])]));
 
   return (
     <>
@@ -595,7 +595,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
           stops (zIndex 0). The stops + legs below sit at zIndex 1 over it. */}
       <WelcomeJourneyBackdrop rootRef={rootRef} />
       {/* `page-wash` and `data-wash` give the scenes' sheets Home's own outline (wash-home.css; no view's ground). */}
-      <div ref={rootRef} className="page-wash" data-wash="home" style={{ '--fog-x': `${FOG_SHIFT[turn]}px`, position: 'relative', zIndex: 1 }}>
+      <div ref={rootRef} className="page-wash" data-wash="home" style={{ position: 'relative', zIndex: 1 }}>
         {/* leg 1 · desk → thorp */}
         <div className="sf-welcome-leg" data-welcome-leg="0" aria-hidden="true" />
         {/* ══ 01 · Forge + the sample draft. Translucent cream

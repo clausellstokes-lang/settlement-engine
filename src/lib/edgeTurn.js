@@ -15,66 +15,63 @@
  */
 import { fnv, paperOffsets } from '../design/paperNumber.js';
 
-const KINDS = ['page', 'ribbon', 'dossier', 'mark'];
 /** How many px along its own noise the ribbon's head moves with each turn (measured: scripts/generate-edge-turns.mjs). */
 export const RIBBON_STEP = 390;
 
-/** What a test asks for; null: what a reader gets. */
+/** The document's four turns, for a reader. */
+const site = /** @type {Record<string, number>} */ ({});
+let left = Math.floor((globalThis.performance?.timeOrigin || Date.now()) / 1000), sum = 0;
+for (const kind of ['page', 'ribbon', 'dossier', 'mark']) { sum += left % 12; left = Math.floor(left / 12); site[kind] = sum % 12; }
+
+/** What a test asks for; undefined: what a reader gets, the one answer of every build but the tests' own. */
 const asked = () => {
-  if (import.meta.env.MODE !== 'e2e' && import.meta.env.MODE !== 'test') return null;
-  const door = typeof window === 'undefined' ? 0 : /** @type {any} */ (window).__sfEdgeTurn ?? 0;
-  return door === 'live' ? null : door;
+  if (import.meta.env.MODE === 'e2e' || import.meta.env.MODE === 'test') {
+    const door = typeof window === 'undefined' ? 0 : /** @type {any} */ (window).__sfEdgeTurn ?? 0;
+    return door === 'live' ? undefined : typeof door === 'number' ? { page: door, ribbon: door, dossier: door, mark: door } : door;
+  }
+  return undefined;
 };
-const born = Math.floor((globalThis.performance?.timeOrigin || Date.now()) / 1000);
 
 /** The number of one kind: the document's turn, or (`own`: a settlement's address) that settlement's own, always the same.
- *  @param {string} kind @param {string} [own] */
-export function edgeTurn(kind, own) {
+ *  @param {string} kind @param {string} [own] @returns {number} */
+export const edgeTurn = (kind, own) => {
   const test = asked();
-  if (test !== null) return typeof test === 'number' ? test : test[kind] ?? 0;
-  if (own) return fnv(`${own}:${kind}`) % 12;
-  let sum = 0;
-  for (let i = KINDS.indexOf(kind); i >= 0; i--) sum += Math.floor(born / 12 ** i) % 12;
-  return sum % 12;
-}
+  return test ? test[kind] ?? 0 : own ? fnv(`${own}:${kind}`) % 12 : site[kind];
+};
 
 /** The settlements saved from a draft since this document was loaded, each with the address the draft stood at: they keep the draft's
  *  edge until the next load, so no edge changes under a reader's eyes. */
-const saved = new Map();
+const saved = /** @type {Record<string, string>} */ ({});
 /** @param {string | number} id */
-export const keepEdge = (id) => { const at = `/settlements/${encodeURIComponent(id)}`; if (!saved.has(at)) saved.set(at, window.location.pathname); };
+export const keepEdge = (id) => { saved[`/settlements/${encodeURIComponent(id)}`] ??= window.location.pathname; };
 
-/** The settlement an address stands for: `/settlements/<id>` (its previews too) or `/gallery/<slug>` (also written `?slug=`); '' for none.
- *  @param {{ pathname: string, search: string }} at */
-export function settlementAt({ pathname, search }) {
-  const slug = pathname === '/gallery' && new URLSearchParams(search).get('slug');
-  return slug ? `/gallery/${slug}` : /^\/(settlements|gallery)\/[^/]+/.exec(pathname)?.[0] || '';
-}
+/** The settlement an address stands for: `/settlements/<id>` (its previews too) or `/gallery/<slug>` (also written `?slug=`); undefined for
+ *  none. @param {{ pathname: string, search: string }} at @returns {string | undefined} */
+export const settlementAt = ({ pathname, search }) => /^\/(settlements|gallery)\/[^/?]+/.exec(pathname + search.replace(/^.*[?&]slug=([^&]+).*/, '/$1'))?.[0];
 
-/** A settlement's sheet: the address its edges are dealt from, and `id`, whose number they take ('': the document's turn).
+/** A settlement's sheet: the address its edges are dealt from, and `id`, whose number they take (none: the document's turn).
  *  @param {{ pathname: string, search: string }} at */
 function sheetAt(at) {
-  const own = settlementAt(at), draft = asked() === null ? saved.get(own) : undefined;
-  return { address: draft || own || at.pathname, id: draft ? '' : own };
+  const own = settlementAt(at), draft = own && !asked() ? saved[own] : undefined;
+  return { address: draft || own || at.pathname, id: draft ? undefined : own };
 }
 
 /** Four offsets as the wrapper's own properties. @param {string} name @param {string} address @param {number} turn @param {boolean} [sheet] */
 const offsets = (name, address, turn, sheet) => Object.fromEntries(Object.entries(paperOffsets(address, turn, sheet)).map(([side, px]) => [`--${name}-o${side}`, `${px}px`]));
 
-/** The edge of a paper that stands inside a page (a pop-up, the page of a shared settlement that is gone), by its own name. @param {string} name */
+/** The edge of a paper the pages have in common: a page's, by its address, or one that stands inside a page (a pop-up, the page of a shared
+ *  settlement that is gone), by its own name. @param {string} name */
 export const paperEdge = (name) => offsets('paper', name, edgeTurn('page'));
 
 /** What the painted wrapper carries (src/styles/siteWash.css): the ribbon's shift on every page; where the page stands on paper, its four
  *  offsets; on a settlement's page the bookmark's four as well. `dossier`: a settlement stands on the page.
  *  @param {{ pathname: string, search: string }} at @param {boolean} paper @param {boolean} dossier */
 export function edgeStyle(at, paper, dossier) {
-  const ribbon = { '--ribbon-x': `${edgeTurn('ribbon') * RIBBON_STEP}px` };
-  if (!paper) return ribbon;
-  if (!dossier) return { ...ribbon, ...offsets('paper', at.pathname, edgeTurn('page')) };
   const { address, id } = sheetAt(at);
   // a settlement's own first number deals its offsets too, inside the measured rooms: what an address gives by itself was never measured
-  const dealt = (/** @type {string} */ kind) => edgeTurn(kind, id) || (id && asked() === null ? 12 : 0);
-  return { ...ribbon, ...offsets('paper', address, dealt('dossier'), true), ...offsets('mark', address, dealt('mark')) };
+  const dealt = (/** @type {string} */ kind) => edgeTurn(kind, id) || (id && !asked() ? 12 : 0);
+  return { '--ribbon-x': `${edgeTurn('ribbon') * RIBBON_STEP}px`,
+    ...(paper && (dossier ? { ...offsets('paper', address, dealt('dossier'), true), ...offsets('mark', address, dealt('mark')) } : paperEdge(at.pathname))) };
 }
 /** The number of the settlement's sheet that stands at the window's address: its paper's and its dark band's, one and the same. */
 export const sheetTurn = () => (typeof window === 'undefined' ? 0 : edgeTurn('dossier', sheetAt(window.location).id));
