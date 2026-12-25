@@ -74,17 +74,19 @@ export function goodsInPrice(kind, entry) {
 }
 
 /**
- * Where no road is open: the part of what the service can't do without that is here, of the good that is shortest, and which that is.
- * @param {GoodsAccount} account @param {string} kind @param {Record<string, number>} parts
+ * Where no road is open: the part of what the service can't do without that is here, of the good that is shortest, and which that is. Where one is
+ * open, or where a crisis leaves more hands than work, the same of what nothing brings any more (goodsAccount.js :: cut): what the road brings is at
+ * worst dear, and what nobody can work with is dear however few ask for it.
+ * @param {GoodsAccount} account @param {string} kind @param {Record<string, number>} parts @param {boolean} idle more hands than work
  */
-function partEquipped(account, kind, parts) {
+function partEquipped(account, kind, parts, idle) {
   let part = 1;
   /** @type {string | null} */ let ware = null;
   for (const good of SERVICE_SHARES[kind]?.needs || []) {
     const use = wareOfUse(good);
     if (use && parts[use] !== undefined && !(use === 'ale' && parts.bread !== undefined)) {
       const shortest = wareHere(account, use);
-      if (account.goods[shortest].there < part) { part = account.goods[shortest].there; ware = shortest; }
+      if ((account.goods[shortest].cut || (account.plan.open <= 0 && !idle)) && account.goods[shortest].there < part) { part = account.goods[shortest].there; ware = shortest; }
     }
   }
   return { part: Math.max(NUM.leastWork, part), ware };
@@ -157,7 +159,7 @@ export function pricedService(account, name, house) {
   const parts = goodsInPrice(kind, entry);
   let dearer = Object.entries(parts).reduce((sum, [use, part]) => sum + part * (priceOfUse(account, use) - 1), 0);
   if (act.want < act.hands) dearer = Math.min(0, dearer);
-  const equipped = act.want >= act.hands && plan.open <= 0 ? partEquipped(account, kind, parts) : { part: 1, ware: null };
+  const equipped = partEquipped(account, kind, parts, act.want < act.hands);
   const price = Math.min(NUM.dearest, Math.max(NUM.cheapest, act.want / (act.hands * (hands * equipped.part)) * (1 + dearer)));
   const moved = (/** @type {'want' | 'hands'} */ what) => crisisThatMoves(plan, name, house, what, act[what] > 1);
   const pushes = pushesOf([
