@@ -112,21 +112,21 @@ export const TIE_LINE_ASKS = Object.freeze({
     4: all(bothLongHere, elder(4)), 5: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 6: all(bothLongHere, elder(4)), 7: all(bothLongHere, elder(4)), 9: all(bothLongHere, elder(4)),
   }),
   old_debt: Object.freeze({
-    1: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 4: bothLongHere, 5: bothLongHere, 6: bothLongHere, 7: (r, _s, f) => !f.bornToIt(r), 9: bothLongHere,
+    1: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 4: bothLongHere, 5: bothLongHere, 6: bothLongHere, 7: all((r, _s, f) => !f.bornToIt(r)), 9: bothLongHere,
   }),
   family_complication: Object.freeze({
     0: namesApart,
     3: all(namesApart, (r, s, f) => !f.knowsBonds(r) || (f.everWed(r) && (yearsBetween(r, s) ?? 0) <= 10)), 4: namesApart,
-    5: (r, s, f) => Math.abs(yearsBetween(r, s) ?? 0) <= 18 && (f.fromHere(r) === null || f.fromHere(s) === null || f.fromHere(r) === f.fromHere(s)),
+    5: all((r, s, f) => Math.abs(yearsBetween(r, s) ?? 0) <= 18 && (f.fromHere(r) === null || f.fromHere(s) === null || f.fromHere(r) === f.fromHere(s))),
     6: namesApart, 7: all(bothLongHere, (r, s, f) => f.aged(s, 27) && f.aged(r, 24)),
   }),
   bitter_history: Object.freeze({
     0: all(bothLongHere, (r, s, f) => f.aged(r, 24) && f.aged(s, 24)), 1: bothLongHere, 2: all(bothLongHere, (r, s, f) => f.aged(r, 40) && f.aged(s, 40)), 5: bothLongHere,
   }),
-  wary_alliance: Object.freeze({ 2: bothLongHere, 5: bothLongHere, 6: (r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal' }),
+  wary_alliance: Object.freeze({ 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal') }),
   genuine_respect: Object.freeze({ 4: bothLongHere }),
   patron_favour: Object.freeze({ 1: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 5: bothLongHere }),
-  elder_counsel: Object.freeze({ 1: all(elder(4), bothLongHere), 4: (r, _s, f) => !f.isNew(r) }),
+  elder_counsel: Object.freeze({ 1: all(elder(4), bothLongHere), 4: all((r, _s, f) => !f.isNew(r)) }),
   shared_allegiance: Object.freeze({ 4: bothLongHere }),
   precedence_rivals: Object.freeze({ 6: all(placeExpected, placeAbove) }),
   long_acquaintance: Object.freeze({ 0: bothLongHere, 1: all(bothLongHere, (r, s) => Math.abs(yearsBetween(r, s) ?? 0) <= 8), 3: bothLongHere, 4: bothLongHere, 7: bothLongHere }),
@@ -136,12 +136,12 @@ export const TIE_LINE_ASKS = Object.freeze({
   mil_crim_suppression: Object.freeze({ 7: bothLongHere }),
   gov_mil_friction: Object.freeze({ 0: bothLongHere }),
   econ_mil_contract: Object.freeze({ 0: bothLongHere }),
-  handler_partnership: Object.freeze({ 1: bothLongHere, 3: (r, _s, f) => !f.bornToIt(r) }),
+  handler_partnership: Object.freeze({ 1: bothLongHere, 3: all((r, _s, f) => !f.bornToIt(r)) }),
   handler_patron: Object.freeze({ 1: all(bothLongHere, (r, s) => (yearsBetween(s, r) ?? 0) >= 0, (r, _s, f) => !f.bornToIt(r)), 2: all(bothLongHere, (r, s) => (yearsBetween(s, r) ?? 0) >= 0, (r, _s, f) => !f.bornToIt(r)), 5: all(bothLongHere, (r, s) => (yearsBetween(s, r) ?? 0) >= 0, (r, _s, f) => !f.bornToIt(r)) }),
   handler_cause: Object.freeze({ 1: bothLongHere }),
-  handler_leverage_debt: Object.freeze({ 2: (r, _s, f) => !f.knowsBonds(r) || f.wed(r) }),
+  handler_leverage_debt: Object.freeze({ 2: all((r, _s, f) => !f.knowsBonds(r) || f.wed(r)) }),
   handler_leverage_crime: Object.freeze({ 0: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 2: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 3: all(bothLongHere, (r, _s, f) => f.aged(r, 24)) }),
-  handler_leverage_loved: Object.freeze({ 0: (r, _s, f) => f.aged(r, 34) }),
+  handler_leverage_loved: Object.freeze({ 0: all((r, _s, f) => f.aged(r, 34)) }),
 });
 
 /** @type {Readonly<Record<string, any>>} */
@@ -252,6 +252,7 @@ export function hookFits(line, card, f) {
  * anybody. @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
  */
 function hooksThatFit(s, cards, f, facts) {
+  const homes = /** @type {Readonly<Record<string, ReadonlyArray<any>>>} */ (NPC_FACTION_LOYALTY);
   const held = new Set(cards.flatMap((c) => (Array.isArray(c.plotHooks) ? c.plotHooks : [])).filter((h) => typeof h === 'string'));
   return cards.map((card) => {
     if (!Array.isArray(card.plotHooks)) return card;
@@ -259,9 +260,9 @@ function hooksThatFit(s, cards, f, facts) {
     const hooks = card.plotHooks.map((/** @type {unknown} */ hook) => {
       if (typeof hook !== 'string' || hookFits(hook, card, f) || isMakersWords(s, hook) || isEdited(/** @type {never} */ (card), 'plotHooks')) return hook;
       const home = String(HOOK_HOME.get(hook));
-      const at = NPC_FACTION_LOYALTY[home].findIndex((/** @type {any} */ l) => lineText(l) === hook);
-      for (const pool of new Set([Object.hasOwn(NPC_FACTION_LOYALTY, card.category) ? card.category : 'other', 'other'])) {
-        const lines = NPC_FACTION_LOYALTY[pool];
+      const at = homes[home].findIndex((l) => lineText(l) === hook);
+      for (const pool of new Set([Object.hasOwn(homes, card.category) ? card.category : 'other', 'other'])) {
+        const lines = homes[pool];
         for (let k = 1; k <= lines.length; k += 1) {
           const row = lines[(at + k) % lines.length];
           const line = String(lineText(row));
@@ -308,14 +309,15 @@ const declared = (d, facts) => !d || (!d.topic && declarationAdmits(declarationO
  * @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
  */
 function secretsThatFit(s, cards, f, facts) {
+  const before = /** @type {Readonly<Record<string, string>>} */ (LINES_SAID_BEFORE.secrets);
   const held = new Set(cards.map((c) => text(c.secret?.what)).filter(Boolean));
   return cards.map((card) => {
     const what = text(card.secret?.what);
     if (!what || isMakersWords(s, card.secret.what) || isEdited(/** @type {never} */ (card), 'secret')) return card;
     const title = text(card.title);
     const trade = TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (title)] || [];
-    const tradeAt = trade.findIndex((/** @type {any} */ r) => r.secret === what || LINES_SAID_BEFORE.secrets[what] === r.secret);
-    const refusedByTown = tradeAt >= 0 && LINES_SAID_BEFORE.newlyDeclared.includes(trade[tradeAt].secret) && !declared(TITLE_LINE_DECLARATIONS.secret[trade[tradeAt].secret], facts);
+    const tradeAt = trade.findIndex((/** @type {any} */ r) => r.secret === what || before[what] === r.secret);
+    const refusedByTown = tradeAt >= 0 && LINES_SAID_BEFORE.newlyDeclared.includes(trade[tradeAt].secret) && !declared(/** @type {Record<string, any>} */ (TITLE_LINE_DECLARATIONS.secret)[trade[tradeAt].secret], facts);
     if (TRADE_NEWS.test(what)) {
       const power = f.tradePower(card);
       const own = power ? `Sold commercial information that ${powerNameWithArticle(power)} ${powerVerb(power, 'considers', 'consider')} confidential to a foreign merchant house, to cover an interest payment` : '';
