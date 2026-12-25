@@ -34,12 +34,6 @@ import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES } from '../../copy/townF
 // NAMED + a one-line reading). A tab pulls only the ladders routed to it.
 const laddersFor = (tab) => (CD.bandLadders || []).filter((l) => l.tab === tab);
 
-// What a row prints beside its entry's text, handed to "Search this section": what each resource needs and gives, what each crisis makes dear and cheap.
-const factWords = (rows) => (rows || []).flat().filter((x) => typeof x === 'string');
-const resourceFacts = (r) => [['Land', r.land], ['Gives', r.gives]];
-const RESOURCES_PRINTED = new Map(RESOURCES.map((r) => [r.id, factWords(resourceFacts(r))]));
-const CRISES_PRINTED = new Map(CRISES.map((c) => [`stress-${slug(c.id)}`, factWords(CD.crisisPrices[c.id])]));
-
 // ── Tab content ─────────────────────────────────────────────────────────────
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
@@ -86,13 +80,13 @@ export function TiersTab({ search='' }) {
 // sectionSearch) a scale is shown whole where it or one of its levels is found, a resource by itself, the best first; the index counts the
 // rows it shows; what only belongs to the words stands last (`RelatedRows`).
 export function EconomyTab({ search = '' }) {
-  const find = sectionSearch('economy', search, [], RESOURCES_PRINTED);
+  const find = sectionSearch('economy', search);
   const ladders = laddersFor('economy').filter(find.scale);
   const [eiHead, eiText] = EXPORTS_IMPORTS;
   const [gsHead, gsTexts] = GOODS_AND_SERVICES;
   // each resource by its own text, as an institution is kept; the head's line stays over them
   const resources = find.rows(RESOURCES, (r) => r.id)
-    .map((r) => ({ id: r.id, name: r.name, reading: <><p>{r.desc}</p><RollFacts rows={resourceFacts(r)} /></> }));
+    .map((r) => ({ id: r.id, name: r.name, reading: <><p>{r.desc}</p><RollFacts rows={[['Land', r.land], ['Gives', r.gives]]} /></> }));
   // The parts A to Z by heading, one list for the index and the page (LISTS 100). The states of a supply chain are kinds and no
   // scale: A to Z too (LISTS 101); every other ladder keeps its steps.
   const parts = orderByName([
@@ -145,10 +139,12 @@ const POWER_LISTS = () => [
   { head: 'How power changes hands', last: true, rows: CD.powerStructure.transferCauses.map((r) => ({ ...r, id: `transfer-${slug(r.id)}` })), note: CD.powerStructure.note, doors: [DOOR.REALM] },
 ].map((g) => ({ ...g, rows: [...orderByName(g.rows, (r) => r.label), ...(g.after || [])] }));
 
+/** What a government's row prints besides its names: each way of ruling, the sizes it holds for and when a crisis brings it. */
+const GOVERNMENT_PRINTED = new Map(CD.governments.rows.map((r) => [`government-${slug(r.id)}`, waysOf(r).flat()]));
+
 export function PowerTab_({ search='' }) {
   const all = useMemo(() => POWER_LISTS().map((g) => ({ ...g, entry: g.entry || `head-${slug(g.head)}` })), []);
-  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })),
-    new Map(all.flatMap((g) => g.rows).filter((x) => x.facts).map((x) => [x.id, x.facts.map(([way]) => way)]))); // a government's names are its entry's already
+  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })), GOVERNMENT_PRINTED);
   const ladders = laddersFor('power').filter(find.scale);
   const lists = all.map((g) => ({ ...g, id: g.id || classAnchor(g.head), rows: find.rows(g.rows, (r) => r.id) }))
     .filter((g) => g.rows.length || find.has(g.entry));
@@ -280,7 +276,7 @@ export function ArcaneTab({ search='' }) {
 // sixteen things themselves (second pass, rows 1272 and 1354), read from the list the engine keeps. UNDER A SEARCH a crisis and a
 // measure are shown by their own text, a scale whole by its text.
 export function StressTab({ search='' }) {
-  const find = sectionSearch('stress', search, [], CRISES_PRINTED);
+  const find = sectionSearch('stress', search);
   const shown = find.rows(CRISES, (c) => `stress-${slug(c.id)}`);
   const showCrises = shown.length > 0 || find.has('stress-crises');
   const measures = find.rows(orderByName(CD.causal.variableEntries, (v) => v.label), (v) => `measure-${slug(v.id)}`);
