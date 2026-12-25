@@ -5,7 +5,7 @@
  * read by e2e/top-picture.spec.js.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearFor, innerCanGoUp, mayPull, pullFor, slideFor, startTopPicture } from '../../src/lib/topPicture.js';
+import { PAUSE_MS, clearFor, innerCanGoUp, mayPull, pullFor, slideFor, startTopPicture } from '../../src/lib/topPicture.js';
 
 let still = false;
 let stop = () => {};
@@ -150,6 +150,77 @@ describe('one even slide, whatever the pause between the hand\'s words: the page
   });
 });
 
+describe('a scroll up that arrives at the top rests there (the owner\'s order of 2026-12-25)', () => {
+  /** The page goes up under the wheel and comes to its top; `said`: whether the browser has told of that scroll yet. */
+  const arrive = (said = true) => {
+    window.scrollY = 240; window.dispatchEvent(new Event('scroll')); wheel('#words', { deltaY: -100 }); run(48);
+    window.scrollY = 0; if (said) window.dispatchEvent(new Event('scroll'));
+  };
+  const rested = () => { expect([$('main').style.translate, $('.wash-clear')]).toEqual(['', null]); };
+  /** One hand turning on, a notch in 48 ms, for `ms`; `see` is called after each. */
+  const turnOn = (ms, see) => { for (let t = 0; t < ms; t += 48) { wheel('#words', { deltaY: -100 }); run(48); see(); } };
+
+  it('a run that arrives stands still for the whole pause, and going on after it begins from nothing', () => {
+    arrive();
+    turnOn(PAUSE_MS - 48, rested);
+    const at = []; turnOn(480, () => at.push(slide() || 0));
+    const first = at.find((v) => v > 0);
+    expect(first, 'the first turn after the pause carries what one turn carries, nothing of the run before it').toBeLessThanOrEqual(Math.ceil(slideFor(100, innerHeight, innerHeight * 1.2)));
+    expect(at.at(-1)).toBeGreaterThan(first * 4);
+    run(700); rested();
+  });
+  it('the turn that comes before the browser has told of the scroll is a run that arrives, too', () => {
+    arrive(false); wheel('#words', { deltaY: -100 }); run(48); rested();
+    turnOn(PAUSE_MS - 144, rested);
+  });
+  it('who stops before the pause ends moves nothing; a later turn moves the page at once', () => {
+    arrive(); turnOn(300, rested);
+    run(2000); rested();
+    wheel('#words', { deltaY: -100 }); run(96);
+    expect(slide()).toBeGreaterThan(0);
+  });
+  it('a page that opens at its top follows at once', () => { wheel('#words', { deltaY: -100 }); run(96); expect(slide()).toBeGreaterThan(0); });
+  it('a fling that is dying away for two seconds moves nothing; a hand that pushes again does', () => {
+    arrive();
+    let left = 120;
+    for (let t = 0; t < 2000; t += 16) { left *= Math.exp(-16 / 600); wheel('#words', { deltaY: -left }); run(16); rested(); }
+    for (let i = 0; i < 12; i += 1) { wheel('#words', { deltaY: -60 }); run(16); }
+    expect(slide()).toBeGreaterThan(5);
+  });
+  it('a finger set down after the arrival counts from where it is when the pause ends', () => {
+    arrive(); run(96);
+    touch('touchstart', '#words', 100, 100);
+    let y = 100;
+    for (let t = 96 + 48; t < PAUSE_MS; t += 32) { y += 12; touch('touchmove', '#words', 100, y); run(32); rested(); }
+    expect(y, 'positive control: far enough to slide the page').toBeGreaterThan(250);
+    run(64);
+    const whole = innerHeight * 0.5;
+    touch('touchmove', '#words', 100, y + 12); run(400); // 12 px of its own way since: 2 past the slop
+    expect(slide() || 0).toBeLessThanOrEqual(1);
+    touch('touchmove', '#words', 100, y + 112); run(400);
+    expect(Math.abs(slide() - slideFor(102, innerHeight, whole))).toBeLessThan(2);
+    touch('touchend', '#words'); run(700); rested();
+  });
+  it('a finger that is on its way when the page arrives never pulls in that same move', () => {
+    window.scrollY = 240; window.dispatchEvent(new Event('scroll'));
+    touch('touchstart', '#words', 100, 100); touch('touchmove', '#words', 100, 160);
+    window.scrollY = 0; window.dispatchEvent(new Event('scroll'));
+    for (let y = 180; y < 600; y += 20) { touch('touchmove', '#words', 100, y); run(64); rested(); }
+  });
+  it('a resize and an animation\'s end in mid-pull break nothing: the sheet goes on under the hand and comes back to rest', () => {
+    turnOn(384, () => {});
+    const at = slide(); expect(at).toBeGreaterThan(20);
+    vi.stubGlobal('innerHeight', innerHeight + 140);
+    window.dispatchEvent(new Event('resize'));
+    $('.lk-dr').dispatchEvent(new Event('animationend', { bubbles: true }));
+    wheel('#words', { deltaY: -100 }); run(48);
+    expect([slide() >= at, slide() < at * 2.5], 'no leap').toEqual([true, true]);
+    expect(document.querySelectorAll('.wash-clear')).toHaveLength(1);
+    run(700); rested();
+    expect([$('main').getAttribute('style') || '', queue.length]).toEqual(['', 0]);
+  });
+});
+
 describe('a Gallery settlement\'s page keeps a picture of its own, pinned inside main', () => {
   it('its body slides over a copy of that picture, also with the pointer beside the body; the picture itself is not touched', () => {
     $('main').innerHTML = '<div class="gv-page"><div class="gv-ground" style="position:fixed;background-image:url(&quot;a.webp&quot;)"></div><div class="gv-body"><p id="town">town</p></div></div>';
@@ -225,7 +296,7 @@ describe('nothing is ever prevented', () => {
     const add = vi.spyOn(window, 'addEventListener');
     stop = startTopPicture();
     const heard = add.mock.calls.map(([name, , o]) => [name, o?.passive]);
-    expect(heard.map(([n]) => n)).toEqual(expect.arrayContaining(['wheel', 'touchstart', 'touchmove', 'touchend', 'touchcancel']));
+    expect(heard.map(([n]) => n)).toEqual(expect.arrayContaining(['wheel', 'touchstart', 'touchmove', 'touchend', 'touchcancel', 'scroll']));
     expect(heard.filter(([, p]) => p !== true)).toEqual([]);
     const all = [wheel('#words', { deltaY: -100 }), touch('touchstart', '#words', 9, 9), touch('touchmove', '#words', 9, 90), touch('touchend', '#words')];
     expect(all.some((e) => e.defaultPrevented)).toBe(false);
