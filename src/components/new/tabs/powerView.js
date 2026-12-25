@@ -20,6 +20,7 @@
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 import { headIn } from '../../../design/organic/deviceChoices.js';
 import { CRAFT_SAID, kindOnPageOf } from '../../../domain/dossier/powerSupport.js';
+import { powerNameWithArticle } from '../../../data/people/powerSentenceName.js';
 import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 
 // ── 1 · PowerTab :: CAPTURE, its labels ──
@@ -74,9 +75,10 @@ export function kindWordOf(name, chip, row = null) {
 
 /** The mark on the power in the seat, by the page's own band (`PowerStrata.jsx :: rulerRiskOf`): how firmly it is held, in one mark (row 1098). */
 const SEAT_FIRMNESS = Object.freeze({ Uncontested: ', uncontested', Contested: ', contested', Critical: ', could lose it' });
-/** @param {{ role?: string | null, bound?: boolean }} p @param {{ label?: string } | null} [risk] @returns {string} */
-export function powerMarkOf(p, risk = null) {
-  if (p.role !== 'ruler') return p.bound ? 'Could contend' : 'Contender';
+/** One that could contend says why it does not: it is bound to the power that rules, by the name the page prints.
+ * @param {{ role?: string | null, bound?: boolean }} p @param {{ label?: string } | null} [risk] @param {string} [ruler] @returns {string} */
+export function powerMarkOf(p, risk = null, ruler = '') {
+  if (p.role !== 'ruler') return !p.bound ? 'Contender' : ruler ? `Could contend, bound to ${powerNameWithArticle(ruler, false)}` : 'Could contend';
   const band = String(risk?.label || '');
   return `Holds the seat${Object.hasOwn(SEAT_FIRMNESS, band) ? SEAT_FIRMNESS[/** @type {keyof typeof SEAT_FIRMNESS} */ (band)] : ''}`;
 }

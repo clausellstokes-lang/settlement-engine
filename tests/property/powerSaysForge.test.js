@@ -1,0 +1,44 @@
+/**
+ * tests/property/powerSaysForge.test.js: 300 forged settlements of all six sizes, read as the page reads them: every power says
+ * its rows (itself, the settlement, every other power, the ruler first), no row is without words and no sentence stands twice on
+ * a page. The forge itself is not touched by what the powers say: the record is the same before and after it is read.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { powerSaysOf } from '../../src/domain/display/powerSays.js';
+import { withoutRivalNotes } from '../../src/domain/display/rivalNotes.js';
+import { foldSeat } from '../../src/domain/seat/foldSeat.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { pageOrderOf } from '../../src/lib/powerSays.js';
+import { standInLines } from '../helpers/powerSaysStandIn.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+
+const LINES = standInLines(24);
+beforeAll(() => loadGenerationLawPayloads());
+
+describe('300 forged settlements', () => {
+  test.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('fifty of the size %s', (settType) => {
+    let rowsRead = 0;
+    const failures = collectSeedFailures(Array.from({ length: 50 }, (_, i) => `says-${settType}-${i}`), (seed) => {
+      const s = foldSeat(generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} }));
+      const before = JSON.stringify(s);
+      const order = pageOrderOf(s);
+      const says = powerSaysOf(s, LINES, { order });
+      expect([...says.keys()].sort(), 'every power of the page speaks').toEqual([...order].sort());
+      const ruler = s.powerStructure.factions.find((f) => f.isGoverning)?.faction;
+      const listed = [ruler, ...order.filter((name) => name !== ruler)].filter(Boolean);
+      for (const [name, rows] of says) {
+        expect(rows.slice(2).map((r) => r.of), `${name} speaks of every other, the ruler first`).toEqual(listed.filter((other) => other !== name));
+        expect(rows.slice(0, 2).map((r) => r.about)).toEqual(['self', 'place']);
+        for (const r of rows) { expect(r.text.trim(), `${name} of ${r.of}`).not.toBe(''); expect(r.text).not.toMatch(/[{}]|undefined|null/); }
+        rowsRead += rows.length;
+      }
+      const sentences = [...says.values()].flat().flatMap((r) => r.text.split(/(?<=[.!?])\s+/));
+      expect(sentences.filter((line, i) => sentences.indexOf(line) !== i), 'no sentence twice').toEqual([]);
+      for (const f of s.powerStructure.factions) expect(withoutRivalNotes(f.desc), 'a description keeps its own words').not.toBe('');
+      expect(JSON.stringify(s), 'nothing is written').toBe(before);
+    });
+    expectNoSeedFailures(failures, `the fifty of the size ${settType}`);
+    expect(rowsRead).toBeGreaterThan(500);
+  }, 120_000);
+});

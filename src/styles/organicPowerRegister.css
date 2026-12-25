@@ -33,3 +33,12 @@
    page, the entries' own (measured on the page's size of writing, so a smaller line runs no wider). Every heading after the first
    stands in the kit's section, which draws the one rule and the room over it. */
 .lk-power-page .lk-power-prose, .lk-power-page .lk-power-block .lk-secfold__body, .lk-power-page .lk-power-dm .lk-secfold__body { max-width: var(--lk-measure); }
+/* What a power says: whom each line is about in the label's column at the left, over the words on a phone; the words upright, one column to the paper's edge. */
+.lk-power-page .lk-power-says { margin: 0.6rem 0 0.4rem; }
+.lk-power-page .lk-power-says__rows { margin: 0; }
+.lk-power-page .lk-power-says__row { margin: 0 0 0.45rem; font-size: var(--lk-t4); line-height: 1.55; }
+.lk-power-page .lk-power-says__of { margin: 0; font-weight: 700; color: var(--_ink-strong); overflow-wrap: anywhere; }
+.lk-power-page .lk-power-says__words { margin: 0; color: var(--_ink-body); }
+@media (min-width: 640px) {
+  .lk-power-page .lk-power-says__row { display: grid; grid-template-columns: var(--lk-label) minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; margin-bottom: 0.3rem; }
+}

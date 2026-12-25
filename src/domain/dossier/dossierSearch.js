@@ -52,6 +52,8 @@ import { cardPowerNames, cardHouseOf } from '../people/cardPowers.js';
 import { searchLetters } from '../../lib/searchLetters.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 import { governmentNamesOf } from './governmentNames.js';
+import { withoutRivalNotes } from '../display/rivalNotes.js';
+import { isMakersWords } from '../display/makersWords.js';
 
 /**
  * @typedef {{ publicDossier?: boolean, playerView?: boolean }} SearchViewer
@@ -236,7 +238,8 @@ function eventNameKey(evt) {
  *
  * @param {unknown} settlement
  * @param {SearchViewer} [viewer]
- * @param {{ customTraditions?: unknown }} [options]
+ * @param {{ customTraditions?: unknown, powerSays?: ReadonlyMap<string, ReadonlyArray<{ text: string }>> | null }} [options]
+ *   powerSays: what each power says on this page (`lib/powerSays.js`), handed on the maker's page alone
  * @returns {SearchEnumeration}
  */
 export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
@@ -334,10 +337,11 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const factionList = asList(asRecord(view.powerStructure)?.factions);
   index.factions.forEach((/** @type {IndexEntry} */ entry, /** @type {number} */ i) => {
     const faction = asRecord(factionList[i]) || {};
+    const says = dmFieldsSearchable ? options.powerSays?.get(asText(faction.faction) || asText(faction.name)) || [] : [];
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
-      text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
+      text: [says.length && !isMakersWords(source, faction.desc) ? withoutRivalNotes(faction.desc) : faction.desc, ...says.map((row) => row.text), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       prominence: asNumber(faction.power),
       raw: faction, meta: {},
     });

@@ -7,6 +7,14 @@ Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586
 - src/domain/display/powerSays.js: the choosing. Pure; the lines are handed in.
 - tests/helpers/powerSaysStandIn.js: every cell that can be asked, and a stand-in that fills each.
 - tests/domain/display/powerSays.test.js: every combination, and one test for each rule.
+- src/lib/powerSays.js: the one door to the lines, loaded late. src/data/powerSays/index.js reads whatever speakers' files stand beside it; while there are none the page,
+  the print and the search are as they were.
+- src/components/new/tabs/power/PowerSays.jsx and PowerTab.jsx: the rows, for the maker alone. src/pdf/primitives/PowerSays.jsx: the same in the print.
+- src/domain/display/rivalNotes.js: the notes on one single rival, taken out of the description where the rows stand (the maker's page and print alone). Its test runs the
+  forge's own writer over every note, both ways.
+- "Could contend, bound to the Artisans" in the seat's list and in the power's row (powerView.js :: powerMarkOf).
+- The search finds a power by what it says, at the rank of a word of the text, on the maker's page alone: its law is that a thing is found by the strings its card shows.
+- tests/property/powerSaysForge.test.js: 300 forged settlements. tests/components/powerSaysRows.test.jsx: the page and the reader. tests/build/powerSaysLazy.test.js: the first paint and the worker.
 
 ## FOR WHOEVER WRITES THE LINES: how many a cell needs
 
@@ -25,7 +33,14 @@ Measured over 1200 forged settlements of all sizes: how often one page asks the 
 
 ## What is next
 
-The page, the print, the search, "Could contend, bound to ...", the notes on one rival, the built site, the 300 settlements, then the real lines.
+The wider tests, the built site, looking at the page at three sizes, then the real lines (ten files in src/data/powerSays/).
+
+## New words for a reader
+
+1. "What they say": the heading over the rows, on the maker's page Power and in the print.
+2. "Their own place": the label of the line a power says of itself, there too.
+3. "The village", "The town", "The city": the label of the line about the settlement, there too.
+4. "Could contend, bound to the Artisans": in the seat's list and in the power's row; the name is the ruler's.
 
 ## What is red and why
 
@@ -33,4 +48,4 @@ Nothing known.
 
 ## The proof, run again
 
-npx vitest run --maxWorkers=2 tests/domain/display/powerSays.test.js
+npx vitest run --maxWorkers=2 tests/domain/display/powerSays.test.js tests/domain/display/rivalNotes.test.js tests/components/powerSaysRows.test.jsx tests/build/powerSaysLazy.test.js tests/pdf/powerSaysPdf.test.jsx tests/property/powerSaysForge.test.js

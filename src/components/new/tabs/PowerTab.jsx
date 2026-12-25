@@ -151,7 +151,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader })
           const entry = (
             <Entry id={cardAnchorOf(p.name)} className="lk-power-card"
               name={<><EntityLink id={factionIdFromName(p.name)} type="faction" fallback={p.name} style={LOOK_LINK_STYLE} /><OwnName own={ownNameOf(settlement, p.name, { reader })} /></>}
-              word={powerMarkOf(p, showCoupChip ? risk : null)}
+              word={townPrinted(powerMarkOf(p, showCoupChip ? risk : null, rulerShownOf(powers, settlement)))}
               particulars={partsOf([
                 p.powerLabel && <ClerksWord>{p.powerLabel}</ClerksWord>,
                 kindShownOf(settlement, p.name, p.archetype, reader),
@@ -269,6 +269,9 @@ const jumpToPower = (name) => {
   el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
 };
 
+/** The power that rules, by the name this page prints. @param {ReadonlyArray<{ role?: string | null, name: string }>} powers @param {any} settlement @returns {string} */
+const rulerShownOf = (powers, settlement) => { const ruler = powers.find((p) => p.role === 'ruler'); return ruler ? houseNameShownOf(ruler.name, settlement) : ''; };
+
 const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
 
 /**
@@ -281,7 +284,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; its quill opens its description alone (QUILLS 1; its share is worked out),
   // and the powers' names, the ruler and the government change on the page "Change powers" of the bookmark's Actions (AddMark.jsx).
-  const { editing } = useEditKit(); const own = useOwnEdit();
+  const { editing } = useEditKit(); const own = useOwnEdit(); const says = usePowerSays(settlement, row.name); // `says`: on the maker's page alone
   if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard kind="faction" card={row.faction} className="lk-power-row" />;
   const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
   const members = membersByRank(settlement?.npcs || [], r.name);
@@ -289,12 +292,12 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
   const selfId = factionIdFromName(f.faction || r.name); // the power's own card: its own name there stays text
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   const leaderless = ranked.some((x) => x.rank === 1) ? '' : leaderlessLineOf(settlement, r.name); // nobody leads two powers: one may stand with members and no first
-  const [desc, crisisNote] = rowWordsOf(settlement, f).map((words) => withoutShownSentences(words, shownAbove));
+  const [desc, crisisNote] = rowWordsOf(settlement, says.stands && !isMakersWords(settlement, f.desc) ? { ...f, desc: withoutRivalNotes(f.desc) } : f).map((words) => withoutShownSentences(words, shownAbove));
   const holds = r.powerRole === 'ruler';
   const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
   const mine = own(address, ['desc']); // the maker's own words: no sentence of theirs is dropped for a likeness, no claim is read in them
   const described = mine ? !isTakenOut(mine) : !!desc;
-  const expandable = !!(described || crisisNote);
+  const expandable = !!(described || crisisNote || says.stands);
   const marks = address ? <PartMarks address={address} label={r.name} eye quill={typeof f.desc === 'string' && !!f.desc.trim()} /> : null;
   const entry = (
     <Entry className="lk-power-row" crisis={!!f.legitimacyCrisis}
@@ -302,7 +305,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
       particulars={<>
         {partsOf([
           r.isPower && !(noShare && !holds) && <Verb id={`power-jump-${i}`} onAction={() => onJump(r.name)}
-            hint={`Go to ${townPrinted(r.name)} in ${seatHead}`}>{powerMarkOf({ role: r.powerRole, bound: r.powerBound })}</Verb>,
+            hint={`Go to ${townPrinted(r.name)} in ${seatHead}`}>{townPrinted(powerMarkOf({ role: r.powerRole, bound: r.powerBound }, null, r.powerBound ? rulerShownOf(derivePowerStrata(settlement).powers, settlement) : ''))}</Verb>,
           shareKnown(row) && <><span className="lk-power-share">{r.power}</span>%</>,
           kindShownOf(settlement, r.name, r.archetype, reader),
         ])}
@@ -327,6 +330,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
         <Unfolded summary={entry}>
           {described && <p><FieldWords part={address} field={['desc']} selfId={selfId}><RegisterMentions text={desc} selfId={selfId} /></FieldWords></p>}
           {crisisNote && <p className="lk-i"><RegisterMentions text={crisisNote} selfId={selfId} /></p>}
+          <PowerSays rows={says.rows} nameShown={(name) => townPrinted(houseNameShownOf(name, settlement))} Words={RegisterMentions} />
         </Unfolded>
       ) : entry}
     </div>
@@ -556,3 +560,4 @@ import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/P
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { statusCase } from '../../../domain/display/labelCase.js'; import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { PowerSays, usePowerSays } from './power/PowerSays.jsx'; import { withoutRivalNotes } from '../../../domain/display/rivalNotes.js'; import { isMakersWords } from '../../../domain/display/makersWords.js'; // what each power says; at the end of the file, so no cited line moves
