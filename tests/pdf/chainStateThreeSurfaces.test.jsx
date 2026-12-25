@@ -29,14 +29,13 @@ import { FactLine } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { SUPPLY_WORDS, chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
-import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainPrintName as catalogueName } from '../../src/domain/display/chainPrintName.js';
 import { printedName } from '../../src/domain/display/printedNames.js';
 /** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
 const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
-import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
+import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -45,7 +44,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
-const bornWith = birthConfigWith(['r2r-hamlet-0']);
+const bornWith = birthConfigWith([]); // RE-KEYED 2026-12-25: r2r-hamlet-0 left the list; the lack its case reads is stored by the new law alone, and it stands there
 
 /** @param {string} seed */
 const birth720 = (seed) => {
@@ -70,8 +69,9 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
-/** The chain the tab's card renders (`EconomicsTab.jsx :: chains`: `chainCardUnderCrisis` over `chainAsShown`). @param {any} c @param {any} town */
-const tabCard = (c, town) => chainCardUnderCrisis(town, c, chainAsShown(c, town));
+/** The chain the tab's card renders. RE-AIMED 2026-12-25: `chainCardUnderCrisis` over `chainAsShown` -> the one reader the tab, the print and the journal ask since cdd74740ca (`economicsView.js`:
+ * `chainLineShown`), which also stops a chain whose institutions are stopped. @param {any} c @param {any} town */
+const tabCard = (c, town) => /** @type {any} */ (chainLineShown(town, c).chain);
 /** Every chain whose state a surface prints otherwise than the tab, as "<surface> <chain>: <printed> / <tab>". RE-KEYED BY
  * IDENTITY (PDF-2 item 6, BRIEF-BAR8, 2026-11-17; rule R8): "the tab" is the chain its card really renders (`tabCard`:
  * the card's word under a crisis that marks every house of the chain, EconomicsTab.jsx:119), not `chainAsShown` beneath it;

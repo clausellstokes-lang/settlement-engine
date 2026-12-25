@@ -40,9 +40,20 @@ const CASES = /** @type {const} */ ([['dp-town-134', 'Temple Council', 'Church C
 /** @param {string} line @param {string} name @returns {string} the line with the name, in every spelling, as one token */
 const canon = (line, name) => [name, name.toLowerCase(), name.toLowerCase().replace(/ /g, '_')]
   .reduce((x, n) => x.split(n).join('<GOV>'), line).replace(/\b[Aa]n? <GOV>/g, 'A <GOV>')
+  // RE-AIMED 2026-12-25: "the Council of Notables' right" beside "the Council of Aldermen's right", each right for its name, by 1eff59dd9b: the mark of what is theirs is part of the token
+  .replace(/<GOV>['\u2019]s?(?= )/g, '<GOV>\u2019s')
   // RE-AIMED 2026-12-22 (RUN 2; the owner's word on lists, 02:25 UTC): the powers a house backs and the sides of a quarrel stand A to Z by
   // their names, so the swapped name may take another place among the same ones: such a list is compared name by name, in one order.
   .replace(/^(Backs|Sides): (.*)$/, (_all, head, names) => `${head}: ${names.split(/, | \u00b7 /).sort().join(' | ')}`);
+/**
+ * RE-AIMED 2026-12-25: neighbours in the list of who gains and who loses share one line where they have one reason, by b4233b9ec0. The list stands A to Z, so the swapped name may stand between two of them:
+ * such a line is read as one line a power, each with its stake and its whole reason. @param {string} line @returns {string[]}
+ */
+const stakesApart = (line) => {
+  const m = /^(The .+?) (gains?|loses?|is split|are split): (.+)$/.exec(line);
+  const one = /** @type {Record<string, string>} */ ({ gain: 'gains', lose: 'loses', 'are split': 'is split' });
+  return m ? m[1].split(/, | and /).map((name) => `${name.replace(/^the /, 'The ')} ${one[m[2]] ?? m[2]}: ${m[3]}`) : [line];
+};
 /** @param {any} born @returns {Promise<Record<string, string[]>>} the owner's page, every tab walked */
 const pageOf = async (born) => {
   const town = withPublicProse(born, composePublicProse(born));
@@ -69,7 +80,7 @@ describe('127-13: a renamed government\'s town and its old-named twin print the 
       expect(JSON.stringify(a), 'anti-vacuity: the page prints the name').toContain(name);
       const differ = [];
       for (const tab of new Set([...Object.keys(a), ...Object.keys(b)])) {
-        const x = (a[tab] || []).map((l) => canon(l, name)); const y = (b[tab] || []).map((l) => canon(l, oldName));
+        const x = (a[tab] || []).flatMap((l) => stakesApart(canon(l, name))); const y = (b[tab] || []).flatMap((l) => stakesApart(canon(l, oldName)));
         const xs = new Set(x); const ys = new Set(y);
         for (const l of x) if (!ys.has(l)) differ.push(`[${tab}] new only: ${l.slice(0, 200)}`);
         for (const l of y) if (!xs.has(l)) differ.push(`[${tab}] old only: ${l.slice(0, 200)}`);

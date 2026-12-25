@@ -179,7 +179,9 @@ describe('DS-DEF-9 at viability.magicDependency — the registry\'s first cross-
     // would leave a third of an authored block permanently unreachable.
     // A settlement whose magic nothing depends on: the port with its supply chains set aside,
     // so the one reliance reading is not relied-upon and the desk reads the FALSE pool.
-    const unrelied = { ...port, economicState: { ...port.economicState, activeChains: [] } };
+    // RE-AIMED 2026-12-25: this port's food comes in some part by magic now, which it relies on beside its chains, so that part is set aside too
+    const food = port.economicState.foodSecurity;
+    const unrelied = { ...port, economicState: { ...port.economicState, activeChains: [], foodSecurity: { ...food, magicOffset: 0, magicSupplement: 0, magicNote: null, foodRecord: { ...food.foodRecord, magicPct: 0 } } } };
     expect(magicRelianceDeskSettlement(unrelied).defenseProfile.magicDependency).toBe(false);
     const drawn = defenseMagicDependencyProse(magicRelianceDeskSettlement(unrelied), opts(unrelied));
     expect(drawn.arcaneReliance.provenance.poolKey).toBe('magicDependency false');

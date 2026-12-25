@@ -208,6 +208,8 @@ describe('the names a Save adds and removes', () => {
     const other = /** @type {HTMLElement} */ (rule.querySelector('[data-town-choice][aria-pressed="false"]'));
     const name = String(other.textContent);
     fireEvent.click(other);
+    // RE-AIMED 2026-12-25: Save waits, on this page as on the others, until what follows is worked out
+    await waitFor(() => expect(pressed(container, 'Save').disabled).toBe(false), { timeout: 60_000 });
     fireEvent.click(pressed(container, 'Save'));
     await closed(container);
     expect(picked()).toEqual(expect.arrayContaining([{ kind: 'ruler', added: ['religion'], removed: ['merchants'] }]));

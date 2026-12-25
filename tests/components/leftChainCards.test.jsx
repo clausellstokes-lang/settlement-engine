@@ -106,7 +106,8 @@ const ON_ITS_ONLY_SPENT_GROUND = ['r2r-town-12', 'r2r-village-51'];
 /** L7's towns at the base (the row's five hamlets and the 150's town are fed since the supply rule's births). */
 // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): these three are the towns of the 900 with an idle forge beside a mine at
 // work today (r2s-monster_pressure-metropolis-2 left, r2s-mass_migration-metropolis-1 and r2s-monster_pressure-metropolis-0 came).
-const FORGE_IDLE = ['r2r-metropolis-24', 'r2s-mass_migration-metropolis-1', 'r2s-monster_pressure-metropolis-0'];
+// RE-KEYED 2026-12-25: r2s-monster_pressure-metropolis-0 left (a smith works there now); these are the towns of the 900 that show it, the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+const FORGE_IDLE = ['r2r-metropolis-24', 'r2s-mass_migration-metropolis-1'];
 const SMITH_WORKS = 'bar0-hamlet-calm-rand-29';
 /** L5's anchors: an output a maker printed bare bears out, which the fact's wider short set took off the card. */
 const L5_ANCHORS = [

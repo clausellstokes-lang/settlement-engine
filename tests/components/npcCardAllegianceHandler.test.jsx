@@ -69,7 +69,8 @@ describe('ROUND THREE · the reader\'s town (rr2s-city-under_siege+famine-rand-1
       const ofHouse = !!handler && (handler.institution?.key === house || (handler.memberships || []).some((m) => m.power === house));
       expect(line.includes(', through '), `${n.name}: ${line}`).toBe(ofHouse);
     }
-    for (const [name, house] of [['Teicuh', 'Black market'], ['Iyexoch', "Thieves' guild chapter"]]) {
+    // RE-KEYED 2026-12-25: Teicuh -> Chimalxochitl, in the same town: Teicuh's handler is of the Black market itself now, Chimalxochitl's is not; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+    for (const [name, house] of [['Chimalxochitl', 'Black market'], ['Iyexoch', "Thieves' guild chapter"]]) {
       expect(lines.find(({ n }) => n.name === name)?.line, name).toBe(`Hidden allegiance answers to ${house}`);
     }
   }, 300000);

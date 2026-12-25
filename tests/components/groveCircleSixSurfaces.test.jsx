@@ -88,7 +88,8 @@ describe('U1b (3), N-6: "Druid Circle" prints "Grove Circle" in a town of the fi
     // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): the archdruid of sa1r-village-hills is no longer of the
     // print's three full cards, the ones that name a house; of -0..511, -511 is the lowest whose archdruid is and whose six surfaces all print it
     // RE-KEYED 2026-12-23 (RUN 22): was sa1r-village-hills-511; its archdruid is of no full card of the print now; of -0..609 the lowest that all six surfaces print: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-    born = generateSettlementPipeline(cfg, null, { seed: 'sa1r-village-hills-609', customContent: {} });
+    // RE-KEYED 2026-12-25: sa1r-village-hills-609 -> -12; its archdruid is of no full card of the print now; of -0..399 the lowest that all six surfaces print, the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+    born = generateSettlementPipeline(cfg, null, { seed: 'sa1r-village-hills-12', customContent: {} });
   }, 300000);
 
   test('the fixture holds the house, and the record keeps its stored name', () => {

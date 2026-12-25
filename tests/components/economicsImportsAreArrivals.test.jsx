@@ -96,7 +96,7 @@ describe('the Imports line prints what trade brings; a need prints as a need (it
     expect(plainGoodName('Copper ore')).toBe('Copper ore');
     // the smallest and the largest towns that print the need, an occupation, a famine and a siege among them
     // RE-KEYED 2026-12-23 (RUN 22): was r2s-infiltrated-town-1; it shows no such import now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-    expectNoSeedFailures(collectSeedFailures(['r2s-infiltrated-town-21', 'r2s-famine-town-0', 'r2s-under_siege-city-0',
+    expectNoSeedFailures(collectSeedFailures(['r2s-infiltrated-town-21', 'r2s-famine-town-0', 'r2s-under_siege-city-3', // RE-KEYED 2026-12-25: r2s-under_siege-city-0 -> city-3; it lacks copper ore alone now; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
       // RE-KEYED 2026-12-23 (RUN 22): was r2s-mass_migration-metropolis-3; it shows no such import now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
       'r2s-occupied-metropolis-0', 'r2s-mass_migration-metropolis-26'], (seed) => {
       const town = birthDials(seed);

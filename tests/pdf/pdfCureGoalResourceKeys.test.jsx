@@ -65,7 +65,12 @@ describe('AR-25a: a person\'s motivation, on the PDF and in the Foundry journal'
   test('Golemiposad (pdfcure-town-249): the stored goal holds the key; no printed surface does', () => {
     // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): nobody at Palaiopetra (ACCEPT A w1-town-5) wants a raw good brought in now;
     // pdfcure-town-249 is the lowest pdfcure-town whose one such goal names a key of the table
-    const town = birth('pdfcure-town-249', 'town');
+    // RE-CAST 2026-12-25: a goal is written with the good's name since the trade lists hold names (b04432ed7a): none of pdfcure-town-0..853 stores a key. The case is a town saved
+    // before: today's birth of the same town, its master carpenter's goal as the record held it.
+    const born = birth('pdfcure-town-249', 'town');
+    expect(born.npcs.flatMap((n) => [...String(n?.goal?.long || '').matchAll(KEY)].filter((m) => known(m[0]))), 'a birth stores no key').toEqual([]);
+    const carpenter = born.npcs.find((n) => n.role === 'the master carpenter');
+    const town = { ...born, npcs: born.npcs.map((n) => (n === carpenter ? { ...n, goal: { ...n.goal, long: 'Open a lasting way to bring mountain_timber in for the work at the carpenters.' } } : n)) };
     const stored = (town.npcs || []).map((n) => n?.goal?.long || '').filter((g) => [...g.matchAll(KEY)].some((m) => known(m[0])));
     expect(stored).toEqual(['Open a lasting way to bring mountain_timber in for the work at the carpenters.']);
     const vm = buildViewModel({ settlement: town, dmView: true });

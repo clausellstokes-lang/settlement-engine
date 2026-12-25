@@ -85,8 +85,9 @@ const RELIANCE_NAMES = [
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [
-  ['r2r-village-13', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
-  ['r2r-town-44', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
+  // RE-KEYED 2026-12-25: r2r-village-13 (its faith is wary now) -> village-8, r2r-town-44 (no house of its faith supplies the magic now) -> town-16; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+  ['r2r-village-8', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
+  ['r2r-town-16', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
   ['r2r-town-1', 'Religion:Wary', "Religion:Wary outside the faith’s own houses"],
 ];
 const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religion:Hostile'], ['r2r-city-36', 'Religion:Hostile']]; // no religious supplier
