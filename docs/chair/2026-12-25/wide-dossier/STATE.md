@@ -12,7 +12,8 @@ Lane `lane/wide-dossier-2026-12-25`, cut from `lane/wide-pages-2026-12-25` at 95
    Gallery page and a party's link lost their own room at the sides, so their paper is as wide as the maker's. Print is not touched.
 2. No line of the dossier ends short with nothing beside it. Gone: the cap of `.lk-page`, of the Sharing form, of the session's column,
    of the panels of pending changes; the empty column at the right of the pages that edit words, an NPC and a rumour (the names found
-   while one writes take it only while they stand there); in Edit mode the room for marks on a part that holds none.
+   while one writes take it only while they stand there; an NPC's page got this after the first end of the lane, its column is never
+   wholly empty and the first rule missed it); in Edit mode the room for marks on a part that holds none.
 3. Under 1280 px "Actions" takes no row: its row is lifted to the line of the search, at the right end, or to the line of the heading
    on a page that edits, adds or changes (`liftRow` in `src/components/organic/DossierRail.jsx`; `sectionList.css`, `organicChrome.css`,
    `editKitPage.css`). While the page scrolls it docks under the site's header on its own paper, as before; its lines unfold in the
@@ -35,7 +36,10 @@ Lane `lane/wide-dossier-2026-12-25`, cut from `lane/wide-pages-2026-12-25` at 95
 
 Nothing of this order. For the chair to know:
 
-- The column of names beside the words comes in when a name is looked for, so the words above it break anew at that moment.
+- The column of names beside the words is 16rem, by the chair's ruling, on the pages that edit words, an NPC and a rumour. It comes in when
+  a name is looked for, so the words beside it break anew at that moment and once more when it goes. That it stays for the rest of a
+  visit is the join's to add.
+- At 768 px, while names stand there, 16rem leaves an NPC's fields 229 px (517 without them): narrow, nothing cut.
 - The lines of "Actions" unfold under the list of pages, while the word stands above it, on the search's line.
 
 ## What is red and why

@@ -152,4 +152,38 @@ for (const width of [1024, 1440, 2560]) {
     await expect(found).toHaveCount(0);
     expect(await words.evaluate((el) => el.getBoundingClientRect().width), 'the words take the line back').toBeCloseTo(whole, 0);
   });
+  test(`an NPC's page at ${width}: each field runs to the column that tells what changes, and does not move as names are found`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    await page.getByRole('tab', { name: 'World', exact: true }).click();
+    await page.getByRole('tab', { name: 'NPCs', exact: true }).click();
+    await drawn(page, 'NPCs');
+    await page.locator('[role="tabpanel"] .ek-mark[aria-label^="Edit "]').first().click();
+    await expect(page.locator('.tp-page[data-town-page="person"]')).toBeVisible();
+    await settle(page);
+    /** How far each field that ends its line stops short of the page's inner edge. */
+    const short = () => page.evaluate(() => {
+      const paper = document.querySelector('.tp-page'); const c = getComputedStyle(paper);
+      // "What changes" stands at the right from the first moment (the order of 2026-12-25), so a field ends at that column, a gap before it
+      const column = document.querySelector('.tp-pick'); const told = column?.innerText.trim() && column.getBoundingClientRect().left > paper.getBoundingClientRect().left + 100;
+      const edge = told ? column.getBoundingClientRect().left - parseFloat(getComputedStyle(column.parentElement).columnGap) : paper.getBoundingClientRect().right - parseFloat(c.paddingRight);
+      return [...document.querySelectorAll('.tp-sheet .tp-line-edit')].filter((f) => !f.closest('.tp-namerow')).map((f) => Math.round(edge - f.getBoundingClientRect().right));
+    });
+    const free = await short();
+    expect(free.length, 'control: the fields were read').toBeGreaterThan(3);
+    expect(Math.max(...free), 'a field that ends short').toBeLessThanOrEqual(1);
+    const field = page.locator('.tp-sheet textarea.tp-line-edit').nth(2);
+    await field.click();
+    await page.keyboard.press('Control+End');
+    await page.keyboard.type(' #a');
+    const found = page.locator('[data-ek-found]');
+    await expect(found).toBeVisible();
+    const [names, words] = [await found.boundingBox(), await field.boundingBox()];
+    expect(names.x, 'the names lie on the words').toBeGreaterThan(words.x + words.width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    await page.keyboard.press('Escape');
+    await expect(found).toHaveCount(0);
+    expect(Math.max(...await short()), 'the fields stand as they stood').toBeLessThanOrEqual(1);
+  });
 }
