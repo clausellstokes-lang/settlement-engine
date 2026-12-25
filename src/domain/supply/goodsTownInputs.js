@@ -477,7 +477,9 @@ export function goodsPlanOf(town, { calm = false } = {}) {
       let points = ground in DUG_GROUNDS ? at * NUM.dug[size] / gives.length
         : use[w] * (GOODS_TABLE[w].rare ? NUM.rareGround * Math.max(1, at) : at ? at * NUM.worked : NUM.unworked);
       points *= does.land * does.makes(w) * NUM.yields[state];
-      if (state === 'spent') { points = Math.min(NUM.yields.spent * use[w], points); add(thin, w, points); }
+      // Ground that is worked out gives a part of what a place its size uses and no more, whatever grows or lies in it and also where magic
+      // helps it: nobody lives in plenty from it, and nothing of it is left to sell. What magic holds up whole counts as sound (townGrounds).
+      if (state === 'spent' || state === 'half') { points = Math.min(NUM.yields[state] * use[w], points); add(thin, w, points); }
       add(land, w, points);
     }
   }

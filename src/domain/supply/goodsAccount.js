@@ -263,7 +263,8 @@ export function workGoods(plan, { before, calm, lost } = {}) {
     const cut = barred(w) || !!was;
     const local = W > NOTHING ? Math.min(1, here / W) : 1;
     const brought = Math.min((1 - local) * arrives(w), came);
-    const over = W > NOTHING ? Math.max(0, here / W - 1) : made > NOTHING ? 1 : 0;
+    const firm = here - (plan.thin[w] || 0); // what worked-out ground still gives fills a want, and is never a plenty
+    const over = W > NOTHING ? Math.max(0, firm / W - 1) : firm > NOTHING && made > NOTHING ? 1 : 0;
     const kept = GOODS_TABLE[w].crop === true && !plan.surplus; // no more of the harvest is sold than is left over
     let taken = { local, brought, over: kept ? 0 : over };
     const plainly = priceOfWare(w, taken, usual, carriage, carried(w));
