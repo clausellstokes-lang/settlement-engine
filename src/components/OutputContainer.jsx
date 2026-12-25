@@ -305,7 +305,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     : past ? past.aiSettlement : (readOnly && !saveId ? (propSettlement?.aiSettlement ?? null) : storeAi);
   const setAiSettlement = readOnly ? null : storeSetAi;
   const savedOnForge = useStore(s => s.activeSaveId != null); // MEND 2 (G): once saved, a section's dice would change the saved settlement at once, so they are drawn on an unsaved draft alone
-  const onRegenerate = readOnly || savedOnForge ? null : storeRegenerate;
+  const onRegenerate = readOnly || savedOnForge ? null : (/** @type {string} */ part) => outWhile('roll', Promise.resolve(storeRegenerate(part))); const rerollRests = React.useSyncExternalStore(onOut, () => isOut('save'), () => false); // while a save is out the dice rest: a roll would not be in it (store/saveUnderWay.js)
   // P142 / D-6 — Table View overlay state. The trigger lives on the Overview since the DM
   // Summary tab was removed (X-5; routed through renderTab's onOpenTableView); this reads
   // the pref reactively so the overlay mounts/unmounts on toggle.
@@ -735,13 +735,13 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'rumors':     return <RumorsTab settlement={s} saveId={saveId} playerView={playerView} publicDossier={publicDossier} />;
       case 'defense':    return <DefenseTab settlement={s} narrativeNote={null}  publicDossier={publicDossier} playerView={playerView} />;
       case 'npcs':       return <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null}
-        onRerollNPCs={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('npcs') : null}
+        onRerollNPCs={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('npcs') : null} rerollRests={rerollRests}
         canAuthorNpc={npcAuthoringAllowed}
         saveId={saveId} playerView={playerView} publicDossier={publicDossier} />;
       // THE REGENERATION BOUNDARY (the owner, 2026-11-09: regenerating a SECTION of a generated
       // settlement is post-generation editing, law (1)): the History reroll takes the NPC
       // reroll's gate, the authoring authority. Whole-settlement rerolls stay generation.
-      case 'history':    return <HistoryTab settlement={s} narrativeNote={null} recentEvents={recentEvents} onReroll={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('history') : null} publicDossier={publicDossier} playerView={playerView} />;
+      case 'history':    return <HistoryTab settlement={s} narrativeNote={null} recentEvents={recentEvents} onReroll={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('history') : null} rerollRests={rerollRests} publicDossier={publicDossier} playerView={playerView} />;
       case 'resources':  return <ResourcesTab settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'viability':  return <ViabilityTab settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'dm_compass': return <DMCompassTab settlement={compassSource || s} />;
@@ -1017,4 +1017,4 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
-import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
+import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves

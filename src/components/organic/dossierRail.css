@@ -11,7 +11,12 @@
 /* THE FOLDS (BOX FOLDS 1, F1 and F3): a part folded is its head line alone. The sections' head folds the list; the actions' head
    folds every line after it. Read wherever the box stands (the box itself is drawn only on a desk, below). */
 .lk-dr > .lk-dr__head:not([open]) + .lk-dr__body > .lk-sl-list { display: none; }
-.lk-dr__actions > .lk-dr__head:not([open]) ~ * { display: none; }
+.lk-dr__actions > .lk-dr__head:not([open]) ~ :not(.lk-dr__slip) { display: none; }
+/* THE SAVE'S SENTENCE (SAVED ON CREATE), in the letters it had under the save's line: in the box under "Actions", folded or not; in the docked row
+   on a line of its own, so that it is in sight wherever the page is scrolled to */
+.lk-dr__slip { margin: 0; padding: 0.25rem 0; font: 400 0.875rem/1.45 'Nunito', system-ui, sans-serif; color: var(--oc-ink-secondary); overflow-wrap: anywhere; }
+.lk-sl-jump:has(> .lk-dr__slip) { flex-wrap: wrap; height: auto; min-height: var(--lk-sl-row); }
+.lk-sl-jump > .lk-dr__slip { flex: 1 0 100%; padding: 0 0 0.6rem; }
 
 /* THE ACTIONS, in the rail and under the row alike: one line each (organic/ActionLine.jsx and its sheet; DRAFT ACTIONS 7, S3,
    X-2 point 3 (c)). IN THE BOX each line stands at the section links' pitch (26 px a line at 1,440), no hint line under it at rest;

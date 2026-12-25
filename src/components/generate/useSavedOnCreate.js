@@ -15,22 +15,24 @@ import { useCallback, useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 import { writeOfSaveWaiting } from '../../store/evictedSaveMemory.js';
+import { sameSettlement } from '../../store/saveUnderWay.js';
 import { forgetCreateSave, keepCreateSave, useCreateSave } from './createSave.js';
 
 /** The page's component once its code is here: kept for the visit, so that coming back draws it at once. @type {import('react').ComponentType<any> | null} */
 let loadedPage = null;
 const loadPage = () => import('./SavedOnCreate.jsx').then((m) => { loadedPage = m.default; return loadedPage; });
 
-/** A read that failed is asked again after these waits, in ms; then the draft stays until the page is opened again. */
+/** What did not come, the row or the page's code, is asked for again after these waits, in ms; then the draft stays, or the failure is said. */
 const READ_AGAIN = [2000, 8000];
 
 const wordOf = (/** @type {unknown} */ id) => (id == null ? null : String(id));
 
-/** The saved row by the Library's own rule: the reader's list, that id, active. @param {any} s @param {string | null} id */
-function rowOf(s, id) {
+/** The saved row by the Library's own rule: the reader's list, that id, active. Where the id is the store's own and not the one kept for coming
+ *  back, it must be the settlement in the editor too: no row is ever laid over another settlement. @param {any} s @param {string | null} id @param {boolean} kept */
+function rowOf(s, id, kept) {
   if (id === null || wordOf(s.savedSettlementsOwnerId) !== wordOf(s.auth?.user?.id)) return null;
   const row = (s.savedSettlements || []).find((/** @type {any} */ e) => String(e?.id) === id);
-  return row && isSaveActive(row) ? row : null;
+  return row && isSaveActive(row) && (kept || sameSettlement(row.settlement, s.settlement)) ? row : null;
 }
 
 /**
@@ -42,7 +44,8 @@ export function useSavedOnCreate({ busy }) {
   const kept = useCreateSave((s) => s.id);
   const active = useStore((s) => wordOf(s.activeSaveId));
   const id = reader === null ? null : kept ?? active;
-  const row = useStore((s) => rowOf(s, id));
+  const row = useStore((s) => rowOf(s, id, kept !== null));
+  const inList = useStore((s) => (s.savedSettlements || []).some((/** @type {any} */ e) => String(e?.id) === id));
   const listed = useStore((s) => s.savedSettlementsLoaded === true && wordOf(s.savedSettlementsOwnerId) === wordOf(s.auth?.user?.id));
   // what stood here as Create was opened: its draft is not drawn again, for the row may have moved on since
   const [cameWith, setCameWith] = useState(id);
@@ -55,7 +58,21 @@ export function useSavedOnCreate({ busy }) {
   if (shown !== null && shown !== id) { setShown(null); setSwitched(false); }
   const here = id !== null && shown === id;
 
-  useEffect(() => { if (id !== null && !Page) loadPage().then(() => setPage(() => loadedPage)).catch(() => { /* the draft stays */ }); }, [id, Page]);
+  // THE PAGE'S CODE
+  const [codeFailed, setCodeFailed] = useState(false);
+  const codeWanted = id !== null && !Page;
+  useEffect(() => {
+    if (!codeWanted) return undefined;
+    let live = true;
+    /** @type {ReturnType<typeof setTimeout> | undefined} */ let again;
+    const ask = (/** @type {number} */ turn) => loadPage().then(() => { if (live) { setCodeFailed(false); setPage(() => loadedPage); } }, () => {
+      if (!live) return;
+      if (turn < READ_AGAIN.length) again = setTimeout(() => ask(turn + 1), READ_AGAIN[turn]);
+      else setCodeFailed(true);
+    });
+    ask(0);
+    return () => { live = false; clearTimeout(again); };
+  }, [codeWanted]);
 
   // THE ROW'S READ
   const wanted = id !== null && !row && !here && !(kept && listed);
@@ -93,12 +110,12 @@ export function useSavedOnCreate({ busy }) {
   useEffect(() => { if (here && id !== null) keepCreateSave(id); }, [here, id]);
 
   // DELETED IN THE LIBRARY MEANWHILE
-  const gone = came && !here && !row && ((!!kept && listed) || (read?.id === id && read.ok));
+  const gone = came && !here && !row && ((!!kept && listed) || (!inList && read?.id === id && read.ok));
   const clear = useCallback(() => { forgetCreateSave(); useStore.getState().clearSettlement(); }, []);
   useEffect(() => { if (gone) clear(); }, [gone, clear]);
 
   /** @type {'draft' | 'opening' | 'failed' | 'page'} */ let stands = 'draft';
   if (here && Page) stands = 'page';
-  else if (came && (kept || row || gone)) stands = read?.id === id && !read.ok && !row ? 'failed' : 'opening';
+  else if (came && (kept || row || gone)) stands = (read?.id === id && !read.ok && !row) || (codeFailed && !Page) ? 'failed' : 'opening';
   return { id, stands, row, Page, switched };
 }

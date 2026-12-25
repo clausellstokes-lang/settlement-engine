@@ -67,7 +67,7 @@ import { partializeStoreState, PERSIST_KEY } from './persistProjection.js'; impo
 import { setCustomContentSource }   from '../lib/customContentSource.js';
 import { setCrashForensics }        from '../lib/errorReporter.js';
 import { buildCrashForensics }      from '../lib/crashForensics.js';
-import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js'; import { createdAfter } from './lineAfter.js';
+import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js'; import { createdAfter } from './lineAfter.js'; import { outWhile, sameSettlement, standingMark } from './saveUnderWay.js';
 
 /**
  * THE PERSIST DOOR, MADE NON-FATAL (2026-09-18).
@@ -229,12 +229,13 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
     let raiseLine = () => {};
     const lineRaised = new Promise((resolve) => { raiseLine = () => resolve(undefined); });
     try {
-      const result = await savesService.save({
+      const stood = standingMark(useStore.getState());
+      const result = await outWhile('save', savesService.save({
         name: payload.name || 'Untitled settlement',
         tier: payload.tier || 'unknown',
         settlement: payload.settlement,
         config: payload.config || null,
-      });
+      }));
       // ⭐ BIND THE NEW SAVE ID THROUGH THE SAME DOOR EVERY OTHER CREATE
       // CHOKEPOINT USES (2026-09-18). setActiveSaveId → bindActiveSaveId does what
       // this handler needs and did not: it CLAIMS the world in the editor for
@@ -251,7 +252,9 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       // the four chokepoints that "already funnel through" it; that was the one
       // claim in it which was not true.
       createdAfter(useStore.getState, result, 'forged', payload.settlement);
-      try { useStore.getState().setActiveSaveId?.(result); }
+      // Only while the settlement it saved still stands here: one discarded or forged over meanwhile is in the Library, and the page stays as it is.
+      const here = useStore.getState();
+      if (standingMark(here) === stood && (!here.settlement || sameSettlement(here.settlement, payload.settlement))) try { here.setActiveSaveId?.(result); }
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
       // The campaign chosen on the Forge page (MEND 1, unit (E)): never waited on.
       import('./joinChosenCampaign.js')

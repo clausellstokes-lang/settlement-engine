@@ -44,6 +44,7 @@ function write(how, slot, screen, base = how === 'pushState' ? nextEntry() : sta
 
 /** While the page itself walks back over its screens, no screen follows. */
 let walking = false;
+/** Whether it does so now: a page that keeps an entry of its own asks nothing and closes nothing of it. */
 export const walkingBack = () => walking;
 /** How long the browser is given to take the steps asked of it; a history shorter than they are takes none and says nothing. */
 const WALK_MS = 800;
@@ -54,9 +55,12 @@ const WALK_MS = 800;
  */
 export function backToFirstScreen(slots, then) {
   // a preview of a saved settlement that stands on Create (settlementDetail/savedPlace.js) lies over the dossier's own screens
-  const over = slots.includes('dossier') ? stateNow()?.savedPreview : null;
-  const town = slots.includes('dossier') && onTownEntry() ? 1 : 0; // the town's first page, over the screen it was forged from
-  const steps = slots.reduce((sum, slot) => sum + (screenHere(slot)?.n || 0), over ? (over.screen?.n || 0) + 1 : 0) + town;
+  const now = slots.includes('dossier') ? stateNow() : null;
+  const over = now?.savedPreview;
+  // the editing page has an entry of its own over the tab, and one more for each part of it gone to (editKit/EditingPage.jsx)
+  const editing = now?.editKitPage ? 1 + (now.depth || 0) : 0;
+  const town = now?.town ? 1 : 0; // the town's first page, over the screen it was forged from
+  const steps = slots.reduce((sum, slot) => sum + (screenHere(slot)?.n || 0), (over ? (over.screen?.n || 0) + 1 : 0) + editing + town);
   if (!steps) { then(); return; }
   walking = true;
   const arrive = () => {

@@ -26,11 +26,20 @@ cases are green (createSave, savedPlace, savedOnCreate, savedOnCreateReading, on
 `npm run build` is green, the first page's size too. `verify:dist` is red in the engine and data bundles, the landing fixture and
 the sitemap, none of which this lane touches.
 
-## Next
-The older browser files run to their end (running). 34 of them waited for the draft's "Saved to Library"; they now wait for the
-saved page (e2e/support/savedOnCreate.js). Four measure the draft's own saved lines and hold the list's read back, the one state
-in which those lines stay. Red so far: box-action-lines (three cases, red at the start commit too: the saved page's line "Change
-settlement"), bookmarks-one-spot (the short window, not yet compared).
+## The browser files
+e2e/saved-on-create.spec.js: seven cases, green. 51 older files on Create, the draft's actions, the saved page, Community,
+Versions and Edit mode: 276 cases green, 13 red. Each red was run again here and over the start commit:
+- red at the start commit too: box-action-lines (three; the saved page's line "Change settlement"), bookmarks-one-spot (the
+  short window), corner-buttons-box (the landing), dossier-bookmarks (two windows), frame-floating-panel (the saved page).
+- unsteady at the start commit too, by the frame or by the town drawn at random: top-picture (the desk's pull; 3 of 6 there,
+  2 of 6 here), town-changes-kept (the trade good after a reload), chronicle ("Artisans against" on Overview and Plot hooks).
+- green when run again alone, the machine was full: change-settlement (the grey blot), dossier-bookmarks-box (the folded box),
+  dossier-bookmarks (the right side).
+34 of the older files waited for the draft's "Saved to Library"; they now wait for the saved page (e2e/support/savedOnCreate.js).
+Four measure the draft's own saved lines and hold the list's read back, the one state in which those lines stay.
+
+Looked at: 1440 by 900, 1920 by 1080, 1024 by 768 and 390 by 844, before and after the press and on all 24 tabs after it. At the
+three larger windows nothing moves by a pixel.
 
 ## The Guide, for the chair's reading
 Changed, one sentence, in "Change a settlement" (src/components/HowToUse.jsx):
@@ -39,8 +48,14 @@ Changed, one sentence, in "Change a settlement" (src/components/HowToUse.jsx):
 The sentences on saving and on sharing are still true and stand as they were.
 
 ## Known
-- On a phone, at the very top of the page, what stands under the dark bar goes down by 33 px at the switch: the saved page's
-  bar has two more lines there ("Created on", "Last updated"). Further down the page the words read stay where they are.
+- On a phone, at the very top of the page, what stands under the dark bar goes down by 33 px at the switch where the two dates
+  ("Created on", "Last updated") do not fit beside the name. Further down the page the words read stay where they are.
+- After a sign-in the sentence "Saved to the Library as ..." stood under the draft's save line. That line goes with the draft, so
+  the sentence is now spoken to a screen reader and not printed.
+- Where the Library's list cannot be read after a save (three tries), the draft stays, with "Saved to Library" and "Share".
+- A settlement opened in the Library and then found under Forge, which Create drew as a draft, is drawn as its own page too.
+- The browser cases could not show "Preview as reader" on Create, for the local library has no server to answer it; its place
+  there is held by tests/components/savedPlace.test.jsx.
 
 ## How to run the proof
 `npx playwright test e2e/saved-on-create.spec.js --project=chromium --trace off`. The committed

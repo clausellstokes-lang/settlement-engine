@@ -16,9 +16,10 @@ const AS_THE_DRAFTS_BAR = /** @type {import('react').CSSProperties} */ ({ '--lk-
 /** @param {{ row: any, switched: boolean }} props switched: the page took a draft's place just now, and is not one come back to */
 export default function SavedOnCreate({ row, switched }) {
   const [detail, setDetail] = useState(() => ({ ...row, saveData: row }));
-  // the save's own words, which stood on the draft's line, for a reader who hears the page
+  // the save's own words, which stood on the draft's line, for a reader who hears the page; its sentence is printed too (organic/DossierRail.jsx)
+  const slip = useStore((s) => s.onboardingNudge);
   const [said, setSaid] = useState('');
-  useEffect(() => { if (switched) setSaid(useStore.getState().onboardingNudge || 'Saved to Library'); }, [switched]);
+  useEffect(() => { if (slip) setSaid(slip); else if (switched) setSaid((now) => now || 'Saved to Library'); }, [slip, switched]);
   return (
     <OnCreateProvider value>
       <div data-saved-on-create="" style={AS_THE_DRAFTS_BAR}>
