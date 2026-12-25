@@ -31,7 +31,6 @@ import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import ScrollCue from './ScrollCue.jsx';
-import { fontFamily } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, GOLD_TXT,
   PARCH, PARCH_100,
@@ -84,7 +83,6 @@ import {
 } from './LandingArtifacts.jsx';
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
 
-const MONO = fontFamily.mono;
 // The house's secondary ink (#6B5340, src/styles/organicVars.css), for ink type on paper plates.
 const SECONDARY_INK = 'var(--oc-ink-secondary)';
 // THE PAPERS' WORDS (the owner, 2026-12-25; styles/siteGrammar.css, THE LAW OF SPACE): a paper's content fills it, and its running text
@@ -142,7 +140,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = f
       {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span aria-hidden="true" style={{
-          fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
+          fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', // a label's face, as every label (the typewriter face is the "as forged" text's alone)
           ...(dark
             ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)' }
             : { color: BODY }), // a word, not a plate (LOOK SITE 1 unit 4; restored over the merge, the chair's ruling of 02:56 UTC)
@@ -160,15 +158,15 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = f
             {goldPill}
           </span>
         )}
-        {/* The mark at the waypoint's own face, at 14 px: it is a phrase, not a small capitals label (the
+        {/* The mark in the labels' face, at 14 px: it is a phrase, not a small capitals label (the
             strict pass's floor of letters, part two, row F1; it was 12). */}
         {markDoors && (
-          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}>
+          <span style={{ fontFamily: sans, fontSize: FS['14'], lineHeight: 1.4 }}>
             <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
         )}
         {atLaunch && !purchasesOpen() && (
-          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}><AvailableAtLaunchMark /></span>
+          <span style={{ fontFamily: sans, fontSize: FS['14'], lineHeight: 1.4 }}><AvailableAtLaunchMark /></span>
         )}
       </div>
     </div>

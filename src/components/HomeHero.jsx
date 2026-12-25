@@ -228,7 +228,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
   // "Sign in" as a link (w3, w9): the sign-in page's address; a plain click opens the house's sign-in pop-up (the hero's onSignIn)
   // in place, a click with a modifier key is the browser's. A link, so it wears the link's sign. On a phone it takes the touch
   // floor (44 px) by its own room above and below, which an inline element's line does not count, so the sentence's lines keep
-  // their spacing where it wraps. One element, drawn in the note and, at the day's cap, in the unlock sentence.
+  // their spacing where it wraps; its room at the sides is taken back, so the full stop stands at the word.
+  // One element, drawn in the note and, at the day's cap, in the unlock sentence.
   const signInLink = (
     <a
       href={viewToPath('signin')}
@@ -240,7 +241,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       }}
       style={{
         color: 'inherit', textDecoration: 'underline',
-        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '2px' } : null),
+        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '2px', marginInline: '-2px' } : null),
       }}
     >
       {t('hero.noteSignin')}

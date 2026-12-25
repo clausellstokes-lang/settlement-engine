@@ -23,7 +23,8 @@ export const PAPER_DEALT_AGAIN = Object.freeze({ '/about/guide': Object.freeze({
  *  (src/design/paperRooms.js, generated): the head and the foot where the strip reads nowhere straight at any depth and width a sheet has, and
  *  (`sheet`: a settlement's) the two sides where the paper is wider than its dark band's ends at every row of the band. THE HEADS AND THE FEET
  *  OF ONE ADDRESS STAND EVENLY APART: the room has eleven parts, one a turn, the address choosing the first, and in each the place half a part
- *  off from where the first edge stands in its own; so no two of the twelve lie close (two dealt by chance lay 2 px apart).
+ *  off from where the first edge stands in its own; so no two of the twelve lie close (two dealt by chance lay 2 px apart). 12 is a sheet's
+ *  alone, in the first edge's stead (src/lib/edgeTurn.js): it stands half a part from the one whose part it shares.
  *  @param {string} address @param {number} [turn] @param {boolean} [sheet] */
 export function paperOffsets(address, turn = 0, sheet = false) {
   const deal = (/** @type {string} */ of) => { const r = rng(fnv(of)), px = () => Math.floor(r() * STRIP_LENGTH); return { l: px(), r: px(), t: px(), b: px() }; };
@@ -32,7 +33,7 @@ export function paperOffsets(address, turn = 0, sheet = false) {
   if (!turn) return o;
   const apart = (/** @type {readonly number[]} */ [from, to], /** @type {number} */ first) => {
     const part = (to - from) / 11, at = (first - from + STRIP_LENGTH) % STRIP_LENGTH / part;
-    return Math.floor(from + ((fnv(address) + turn * 5) % 11 + (at + 0.5) % 1) * part);
+    return Math.floor(from + ((fnv(address) + turn * 5) % 11 + (at + (turn > 11 ? 0 : 0.5)) % 1) * part);
   };
   const { l, r } = deal(`${address}:paper:turn:${turn}`);
   return { l: sheet ? inRoom(BAND_LEFT, l) : l, r: sheet ? inRoom(BAND_RIGHT, r) : r, t: apart(SHALLOW.test(address) ? HEAD_SHALLOW : HEAD, o.t), b: apart(FOOT, o.b) };

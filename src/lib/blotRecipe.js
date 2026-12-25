@@ -121,8 +121,19 @@ export function faintSvg(p, rim = FAINT.rim) {
 export const urlOf = (s) => `url("data:image/svg+xml,${s.replace(/"/g, '\'').replace(/[<>#%{}]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}")`;
 
 /**
+ * NUMBERS PASSED OVER (the chair, 2026-12-25): at the width its words give the button, the noise of such a number rises toward the end as fast
+ * as the band falls, and the ink ends in an upright cut with a pale strip beside it. The outline cannot know its width when it is dealt, so a
+ * number found so stands here by its noise seed and is dealt again by the fixed rule. Found by measuring both ends of every painted blot on
+ * the site's pages at 1440 and 402 px, at the size each is drawn. @type {Readonly<Record<string, readonly number[]>>}
+ */
+export const PASSED = Object.freeze({
+  calm: Object.freeze([1238 /* "Forge your first settlement" */, 7228 /* "Forge a settlement" */, 6158 /* "Dark" */, 88450 /* "Request a chair" */]),
+  tight: Object.freeze([]),
+});
+
+/**
  * Deals a family's outline for a key: the number is FNV-1a of the key; a number whose bands would lay the words in the fade,
- * or whose noise seed is in `taken`, is dealt again from `<key>#<i>` for i = 1, 2, ... (a fixed rule, so the same key always
+ * that is passed over, or whose noise seed is in `taken`, is dealt again from `<key>#<i>` for i = 1, 2, ... (a fixed rule, so the same key always
  * gets the same outline). Returns the number, its parameters and the image's url.
  * @param {'calm'|'tight'} family
  * @param {string} key
@@ -132,7 +143,7 @@ export function deal(family, key, taken) {
   for (let i = 0; i < 1000; i++) {
     const n = fnv(i === 0 ? key : `${key}#${i}`);
     const p = paramsOf(family, n);
-    if (!coversWords(family, p) || (taken && taken.has(p.seed))) continue;
+    if (!coversWords(family, p) || PASSED[family].includes(p.seed) || (taken && taken.has(p.seed))) continue;
     if (taken) taken.add(p.seed);
     return { n, p, url: urlOf(svg(p)) };
   }

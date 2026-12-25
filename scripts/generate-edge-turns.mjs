@@ -54,9 +54,10 @@ export const SHALLOW = /^\/(compendium|about\/guide)/;
 /** THE SEEDS' MOVES, one a turn, 0 the image as it stands. Each was picked among some thousands for its straightness AND for its difference from
  *  the others already picked (a dark head that never reads straight at the old two waves a tile is one and the same picture every time). */
 export const SALTS = Object.freeze({
-  // a dark band: [its head's, its foot's and two ends'], at a desk and on a phone
-  DARK_SALTS: [0, [15905, 377], [6641, 4177], [8785, 3077], [11281, 4914], [6657, 4017], [24641, 209], [65, 3173], [12953, 4849], [16385, 5685], [20353, 3473], [10369, 2725]],
-  DARK_PHONE_SALTS: [0, [6981, 3537], [22337, 5793], [6933, 4017], [16657, 3156], [10437, 3809], [20737, 5477], [10305, 909], [27361, 961], [18533, 129], [6609, 569], [17841, 2689]],
+  // a dark band: [its head's, its foot's and two ends'], at a desk and on a phone; the thirteenth is what a reader gets where the first would come
+  // up, for the first keeps a bare notch in its foot (src/lib/edgeTurn.js :: sheetTurn)
+  DARK_SALTS: [0, [15905, 377], [6641, 4177], [8785, 3077], [11281, 4914], [6657, 4017], [24641, 209], [65, 3173], [12953, 4849], [16385, 5685], [20353, 3473], [10369, 2725], [23186, 5153]],
+  DARK_PHONE_SALTS: [0, [6981, 3537], [22337, 5793], [6933, 4017], [16657, 3156], [10437, 3809], [20737, 5477], [10305, 909], [27361, 961], [18533, 129], [6609, 569], [17841, 2689], [4151, 518]],
   HOME_SALTS: {
     forge: [0, 1, 7, 15, 28, 78, 82, 83, 88, 92, 93, 107],
     voice: [0, 26, 46, 49, 55, 75, 76, 117, 120, 138, 152, 157],

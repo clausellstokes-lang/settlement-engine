@@ -9,7 +9,8 @@
  * since 1970 are written in twelves; a kind adds up one more of those figures than the kind before it. So each second is one of the
  * 20,736 in order, and two loads 1 to 11 seconds apart differ in all four kinds.
  *
- * TURN 0 IS THE EDGE EVERY PAPER HAD BEFORE. In the test builds (MODE `test` and `e2e`, the browser specs' own) every number is 0 unless a
+ * TURN 0 IS THE EDGE EVERY PAPER HAD BEFORE; the dark band's first edge has a bare notch in its foot, so where the turn is 0 a reader gets a twelfth
+ * measured band in its place (`sheetTurn`). In the test builds (MODE `test` and `e2e`, the browser specs' own) every number is 0 unless a
  * test opens the door `window.__sfEdgeTurn` before the page loads: a number, or a number a kind (`{ ribbon: 3 }`), or 'live' for what a
  * reader gets. No other build has the door, and nothing here asks whether a person or a program drives the browser.
  */
@@ -67,11 +68,12 @@ export const paperEdge = (name) => offsets('paper', name, edgeTurn('page'));
  *  @param {{ pathname: string, search: string }} at @param {boolean} paper @param {boolean} dossier */
 export function edgeStyle(at, paper, dossier) {
   const { address, id } = sheetAt(at);
-  // a settlement's own first number deals its offsets too, inside the measured rooms: what an address gives by itself was never measured
-  const dealt = (/** @type {string} */ kind) => edgeTurn(kind, id) || (id && !test() ? 12 : 0);
+  // where a sheet's number is 0 a reader's stands inside the measured rooms too: what an address gives by itself was never measured
+  const dealt = (/** @type {string} */ kind) => edgeTurn(kind, id) || (test() ? 0 : 12);
   return { '--ribbon-x': `${edgeTurn('ribbon') * RIBBON_STEP}px`,
     ...(paper && (dossier ? { ...offsets('paper', address, dealt('dossier'), true), ...offsets('mark', address, dealt('mark')) } : paperEdge(at.pathname))) };
 }
 /** The number of a settlement's sheet, its paper's and its dark band's, one and the same: of the one saved as `id`, where its page stands on
- *  Forge's address (generate/SavedOnCreate.jsx), or of the one at the window's address. @param {string | number | null} [id] */
-export const sheetTurn = (id) => (typeof window === 'undefined' ? 0 : edgeTurn('dossier', sheetAt(id == null ? window.location : savedAt(id)).id));
+ *  Forge's address (generate/SavedOnCreate.jsx), or of the one at the window's address; for a reader 12 where it is 0 (this file's head).
+ *  @param {string | number | null} [id] */
+export const sheetTurn = (id) => (typeof window === 'undefined' ? 0 : edgeTurn('dossier', sheetAt(id == null ? window.location : savedAt(id)).id) || (test() ? 0 : 12));

@@ -319,28 +319,25 @@
 @media print {
   .sf-home-sheet::before { content: none; }
 }
-/* (h1)(b) THE SAMPLE TOWN, A MINIATURE OF A SETTLEMENT'S PAGE: the dark name bar (#1B1408) and its torn foot, which is the
-   footer strip's own wandering head (`--wash-strip`, generated into Home's outline) turned under the bar, its dark joined to
-   the bar's and dissolving downward; the name in Lora in the lighter gold; the tabs' chosen one a three-sided box standing on
-   the row's rule, as a settlement's page draws its main row. */
-.sf-home-mini-bar {
-  position: relative;
-  background: var(--oc-ink-deepest);
-  padding: 14px 18px 4px;
-  margin-bottom: calc(var(--wash-strip-dt) + 4px);
-}
-.sf-home-mini-bar::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% - 1px);
-  height: calc(var(--wash-strip-dt) + 1px);
-  pointer-events: none;
-  background: var(--oc-ink-deepest);
-  transform: scaleY(-1);
-  -webkit-mask: var(--wash-strip) calc(0px - var(--ribbon-x, 0px)) 0 / calc(100% + var(--ribbon-x, 0px)) 100% no-repeat;
-          mask: var(--wash-strip) calc(0px - var(--ribbon-x, 0px)) 0 / calc(100% + var(--ribbon-x, 0px)) 100% no-repeat;
+/* (h1)(b) THE SAMPLE TOWN, A MINIATURE OF A SETTLEMENT'S PAGE: the dark name bar (#1B1408), one ink blot with an outline of its
+   own, as a chosen button has it (lib/blotDeal.js), so no side of it is cut straight; a plain bar where masks are not to be had;
+   the name in Lora in the lighter gold; the tabs' chosen one a three-sided box standing on the row's rule, as a settlement's page
+   draws its main row. */
+.sf-home-mini-bar { position: relative; isolation: isolate; padding: 14px 18px; margin-bottom: 28px; background: var(--oc-ink-deepest); }
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    .sf-home-mini-bar { background: none; }
+    .sf-home-mini-bar::before {
+      content: '';
+      position: absolute;
+      inset: -10px -17px;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--oc-ink-deepest);
+      -webkit-mask: var(--blot-own-calm) 0 0 / 100% 100% no-repeat;
+              mask: var(--blot-own-calm) 0 0 / 100% 100% no-repeat;
+    }
+  }
 }
 .sf-home-mini-name { font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--oc-field-entry); }
 .sf-home-mini-tabs { display: flex; gap: 0 4px; border-bottom: 1px solid var(--oc-ink-strong); }

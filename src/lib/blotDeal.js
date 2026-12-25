@@ -17,8 +17,9 @@
 import { deal, faintSvg, urlOf, FAINT } from './blotRecipe.js';
 import { KINDS, schedule } from './blotReach.js';
 
-/** The controls dealt: every control the late sheet names, and the Gallery's chosen name, which wears the chosen tab's ink. */
-export const DEALT = `${KINDS}, .gv-mention__name`;
+/** The controls dealt: every control the late sheet names, and the Gallery's chosen name, which wears the chosen tab's ink; with them the dark
+ *  name bar of a dossier drawn small (the front page, About), which no one presses: its ink has no straight side either. */
+export const DEALT = `${KINDS}, .gv-mention__name, .sf-home-mini-bar`;
 
 const dealt = new WeakSet();
 

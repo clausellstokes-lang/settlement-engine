@@ -35,7 +35,7 @@ describe('the kept record', () => {
   it('a turned dark band keeps no wide bare notch and no straight side; the first one, which had both, is only read', () => {
     for (const kind of ['desk', 'phone']) {
       const of = (what) => record.runs[`dark:${kind}:${what}`];
-      expect(of('bare')).toHaveLength(TURNS);
+      expect(of('bare'), 'and the one a reader gets in the first one\'s stead').toHaveLength(TURNS + 1);
       expect(of('bare')[0], 'presence control: the first band\'s notch is found').toBeGreaterThan(BAND.bare);
       expect(Math.max(...of('bare').slice(1))).toBeLessThanOrEqual(BAND.bare);
       expect(Math.max(...of('step').slice(1)), 'two tiles meet').toBeLessThanOrEqual(BAND.step);
@@ -45,11 +45,12 @@ describe('the kept record', () => {
   });
   it('twelve of each kind, the first the image as it stands, no two alike', () => {
     for (const list of [SALTS.DARK_SALTS, SALTS.DARK_PHONE_SALTS, SALTS.FORGING_SALTS, SALTS.FOG_SALTS, ...Object.values(SALTS.HOME_SALTS)]) {
-      expect(list).toHaveLength(TURNS);
+      const many = TURNS + (list === SALTS.DARK_SALTS || list === SALTS.DARK_PHONE_SALTS ? 1 : 0); // a dark band has one more, for the first keeps a bare notch
+      expect(list).toHaveLength(many);
       expect(list[0]).toBe(0);
-      expect(new Set(list.map((v) => JSON.stringify(v))).size).toBe(TURNS);
+      expect(new Set(list.map((v) => JSON.stringify(v))).size).toBe(many);
     }
-    for (const at of [0, 1]) expect(new Set(SALTS.DARK_SALTS.slice(1).map((v) => v[at])).size).toBe(TURNS - 1);
+    for (const at of [0, 1]) expect(new Set(SALTS.DARK_SALTS.slice(1).map((v) => v[at])).size).toBe(TURNS);
     expect(SITE_STEP, 'the ribbon moves by the measured step').toBe(RIBBON_STEP);
   });
   // (a dark band's tile holds no end of its foot any more, so its noise is stitched to a narrower one and its two ends stand further out)
@@ -122,6 +123,20 @@ describe('the turn', () => {
     expect(m.edgeStyle({ pathname: '/terms', search: '' }, true, false)).toEqual(a);
     expect(Object.keys(a)).toEqual(['--ribbon-x', '--paper-ol', '--paper-or', '--paper-ot', '--paper-ob']);
   });
+  it('where a sheet\'s number is 0 a reader gets the thirteenth dark band and a paper inside the measured rooms; a test gets the first', async () => {
+    let met = 0;
+    for (let s = 0; s < 12; s++) {
+      const m = await loadedAt(T0 + s * 1000, 'live', '/forge'), own = m.edgeTurn('dossier');
+      expect(m.sheetTurn()).toBe(own || 12);
+      const { l, r, t, b } = paperOffsets('/forge', own || 12, true);
+      expect(m.edgeStyle({ pathname: '/forge', search: '' }, true, true)).toMatchObject({ '--paper-ol': `${l}px`, '--paper-or': `${r}px`, '--paper-ot': `${t}px`, '--paper-ob': `${b}px` });
+      met += own ? 0 : 1;
+    }
+    expect(met, 'presence control: one of twelve loads has the number 0').toBe(1);
+    const all = Array.from({ length: TURNS }, (_, n) => paperOffsets('/forge', n + 1, true));
+    for (const side of ['t', 'b']) { const px = all.map((o) => o[side]).sort((x, y) => x - y); expect(Math.min(...px.slice(1).map((v, i) => v - px[i])), side).toBeGreaterThanOrEqual(34); }
+    expect((await loadedAt(T0, null, '/forge')).sheetTurn()).toBe(0);
+  });
   it('a settlement keeps its own at every load, by its id or its slug, its previews with it; two part', async () => {
     const sheet = async (at, pathname, search = '') => { const { '--ribbon-x': _, ...rest } = (await loadedAt(at)).edgeStyle({ pathname, search }, true, true); return rest; };
     const a = await sheet(T0, '/settlements/7f3a');
@@ -148,10 +163,10 @@ describe('the turn', () => {
     const m = await loadedAt(T0, 'live', '/forge');
     const there = m.edgeStyle({ pathname: '/settlements/9c', search: '' }, true, true), draft = m.edgeStyle({ pathname: '/forge', search: '' }, true, true);
     expect(m.edgeStyle(m.savedAt('9c'), true, true)).toEqual(there);
-    expect(m.sheetTurn('9c')).toBe(m.edgeTurn('dossier', '/settlements/9c'));
+    expect(m.sheetTurn('9c')).toBe(m.edgeTurn('dossier', '/settlements/9c') || 12); // (12 in the first one's stead: the case above)
     m.keepEdge('9c');
     expect(m.edgeStyle(m.savedAt('9c'), true, true)).toEqual(draft);
-    expect(m.sheetTurn('9c')).toBe(m.edgeTurn('dossier'));
+    expect(m.sheetTurn('9c')).toBe(m.edgeTurn('dossier') || 12);
   });
   it('writes nothing on the device, asks no server and never asks who drives the browser', () => {
     const src = ['src/lib/edgeTurn.js', 'src/lib/edgeSeeds.js'].map((f) => readFileSync(join(ROOT, f), 'utf8')).join('\n');
