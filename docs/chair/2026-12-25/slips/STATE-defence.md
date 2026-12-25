@@ -126,6 +126,10 @@ Closed lists, with the rows this lane moves. None of them was edited:
 - tests/lint/samenessHideable.houseReadings.json is no closed list: it must equal the reading, so this lane's own rows were set (one new, four under new words). Its
   other differences were there before.
 
+On the last merge (4d0642eb) the sweep, the coherence tests, the spies' fence, the tests of the lines this lane changed, the tests that came with the merge, the build and
+its boot smoke were run again and are green, and the settlements of the list were printed again with no pair left. The full comparison of the failing names was made one
+merge earlier for the most part, and was not made anew for every file after it.
+
 ## How to run the proof again
 
 npx vitest run tests/domain/coherence/slipsDefence.test.js tests/domain/coherence/slipsDefenceLines.test.js
