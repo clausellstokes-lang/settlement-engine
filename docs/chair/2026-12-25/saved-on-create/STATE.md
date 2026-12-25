@@ -15,10 +15,23 @@ Library opens) in the made draft's place, with no change of address and nothing 
   address, marked in history.state; in the Library they keep their addresses.
 - src/store/freshSaveListRead.js: two asks for the same read in one moment share it.
 - The site bar's Forge on a saved settlement with words not saved asks that page's own question first (lib/forgeFromBar.js).
-- e2e/saved-on-create.spec.js: seven cases (saved, changed and seen in the Library and deleted there, the previews, unsaved
-  notes, refused, signed out then saved, phone).
+- src/store/saveUnderWay.js: the mark of the settlement being saved, and what is out at the moment (a save, a roll).
+- e2e/saved-on-create.spec.js: ten cases (saved, changed and seen in the Library and deleted there, the previews, unsaved
+  notes, refused, signed out then saved, phone, and three of the second reading).
 
-## The named unit tests
+## The second reading: five points
+1. A slow save does not put the old settlement over the new one. The settlement is marked at the press; when the save comes back
+   it is tied to Create only if the same settlement still stands there, and useSavedOnCreate.js checks again that the row is the
+   settlement in the editor. The save itself still lands in the Library. Held by cases with a save held back by hand
+   (tests/ui/savedOnCreate.test.jsx, tests/store/saveUnderWay.test.js and the browser file). With the check at the save taken
+   out, three cases go red; with the hook's check taken out, one does.
+2. "{name} was saved, but did not join {campaign}. Add it from the Library." is printed on the saved page on Create, in the box
+   "Actions" (folded or not) and in the docked row, for as long as the store holds it, also when it comes after the switch.
+3. The page's code is asked for again after 2 and after 8 seconds, then the page's own words for a failure stand.
+4. The way back to the first screen counts the editing page's own entry: no dead Back after Forge.
+5. While a save is out ("Saving...") the dice for people and history rest, and while a roll is out the save line rests.
+
+## The named unit tests, first round
 481 files that name what this lane touches, run here and (the files with a red) over the start commit e604dbd5. 107 of the
 start commit's reds stand here too, with the same messages; none of them is this lane's. Two were this lane's and are set to the
 new truth: the Guide's sentence in aboutCurrent, and the count of files /forge reaches in phoneChromeFloor.census. The 36 new
@@ -26,8 +39,21 @@ cases are green (createSave, savedPlace, savedOnCreate, savedOnCreateReading, on
 `npm run build` is green, the first page's size too. `verify:dist` is red in the engine and data bundles, the landing fixture and
 the sitemap, none of which this lane touches.
 
-## The browser files
-e2e/saved-on-create.spec.js: seven cases, green. 51 older files on Create, the draft's actions, the saved page, Community,
+## The unit tests, second round
+251 files that name what the second round touches, 2902 cases, 80 red. 63 of these were known from the start commit in the first
+round. The files with the other 17 were run alone, here and over the start commit: 10 are red there too, with the same messages;
+6 (townPagesAddingActions) were timeouts on a full machine and are green alone on both sides; 1 was this lane's and is set to the
+new truth (libraryDetailNoApplyRegenerate reads the source of the two dice, which now also carry `disabled`).
+`npm run build` is green.
+
+## The browser files, second round
+e2e/saved-on-create.spec.js: ten cases, green. The files of the save line (draft-saved-state, draft-share-line,
+draft-actions-box, box-action-lines, flow-c-save-journey, back-one-screen, made-town-actions, notes-in-place, phone-reads): 57
+green, 3 red, all in box-action-lines on the saved page's line "Change settlement", red at the start commit too. The other older
+files were not run again in this round.
+
+## The browser files, first round
+51 older files on Create, the draft's actions, the saved page, Community,
 Versions and Edit mode: 276 cases green, 13 red. Each red was run again here and over the start commit:
 - red at the start commit too: box-action-lines (three; the saved page's line "Change settlement"), bookmarks-one-spot (the
   short window), corner-buttons-box (the landing), dossier-bookmarks (two windows), frame-floating-panel (the saved page).
@@ -50,8 +76,10 @@ The sentences on saving and on sharing are still true and stand as they were.
 ## Known
 - On a phone, at the very top of the page, what stands under the dark bar goes down by 33 px at the switch where the two dates
   ("Created on", "Last updated") do not fit beside the name. Further down the page the words read stay where they are.
-- After a sign-in the sentence "Saved to the Library as ..." stood under the draft's save line. That line goes with the draft, so
-  the sentence is now spoken to a screen reader and not printed.
+- src/components/BuyThisDossier.jsx saves first and ties the id to Create without the mark of point 1. It is hidden for this
+  release (config/buyThisDossier.js); it needs the mark before it is shown.
+- If a settlement is discarded while its save is out and the campaign then refuses it, the sentence of point 2 has no place on the
+  bare form.
 - Where the Library's list cannot be read after a save (three tries), the draft stays, with "Saved to Library" and "Share".
 - A settlement opened in the Library and then found under Forge, which Create drew as a draft, is drawn as its own page too.
 - The browser cases could not show "Preview as reader" on Create, for the local library has no server to answer it; its place
