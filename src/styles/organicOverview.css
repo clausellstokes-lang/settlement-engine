@@ -21,7 +21,9 @@
 .lk-overview-page .lk-overview-caps { text-transform: capitalize; }
 
 /* A scene opening on a one-letter word ("A merchant...") keeps one word-space after the raised initial: the initial's own
-   padding is that room, so nothing is added to it (row 501). */
+   padding is that room, so nothing is added to it (row 501). The space itself stands there with no width, for whoever copies
+   the scene or has it read aloud (OverviewTab.jsx :: sceneWithItsSpace). */
+.lk-overview-page .lk-overview-space { display: inline-block; width: 0; }
 
 /* The active crisis: the one rubric rule above it, its line (the clerk's word, the crises' names, the verb). */
 .lk-overview-page .lk-overview-crisis { padding-top: 0; }

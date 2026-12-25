@@ -76,16 +76,19 @@ export function tensionDescriptionShown(settlement, tension) {
   // a settlement saved with "openly and widely questioned" where most accept the rule reads its twin (`data/legitimacyHeld.js`)
   if (Object.hasOwn(LEGITIMACY_HELD_TWINS, description) && ruleIsAccepted(/** @type {{ powerStructure?: { publicLegitimacy?: any } | null } | null | undefined} */ (settlement)?.powerStructure?.publicLegitimacy)) return withStop(LEGITIMACY_HELD_TWINS[/** @type {keyof typeof LEGITIMACY_HELD_TWINS} */ (description)]);
   if (!STORED.has(description)) { // NEW WORDS 6, row 495: a sentence ends in its stop; one the checks wrote is read through the Outlook's own table
-    const said = checkSentenceShown(description);
+    const said = checkSentenceShown(isolatedTally(description, settlement));
     const houses = /** @type {{ institutions?: unknown } | null | undefined} */ (settlement)?.institutions;
     return said === description ? withStop(description) : withStop(houseLabelsInTextShownIn(said, Array.isArray(houses) ? houses : [], /** @type {never} */ (settlement)));
   }
   const imports = /** @type {{ resourceAnalysis?: { imports?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis?.imports;
-  const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports))?.good;
+  const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports), shortestGoodOf(settlement))?.good;
   if (!good || storesHold(settlement, good)) return withStop(pricedText(description, settlement));
+  if (goodIsShort(slashInProse(good), settlement) === false) return `There is talk that ${slashInProse(good)} will run short, and some have begun to put a little by.`; // it costs no more than usual, and nobody is marked short of it
   // the sentence names one good, so its words on the price are that good's: not said where it costs no more than usual
   return withStop(`A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement, { dear: goodIsDear(slashInProse(good), settlement) }).slice(LEAD.length)}`);
 }
-import { goodIsDear, pricedText } from './priceLines.js'; // the prices asked, on the stored prices
+import { goodIsDear, goodIsShort, pricedText } from './priceLines.js'; // the prices asked, on the stored prices
 import { writtenFor } from './writtenWords.js';
 import { LEGITIMACY_HELD_TWINS, ruleIsAccepted } from '../../data/legitimacyHeld.js';
+import { shortestGoodOf } from './shortestGood.js';
+import { isolatedTally } from './impairedListShown.js';

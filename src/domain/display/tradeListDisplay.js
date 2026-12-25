@@ -247,6 +247,7 @@ function importedByGapRow(settlement) {
  * @type {ReadonlyArray<readonly [string, RegExp]>} */
 export const NEED_DEALT_ROWS = Object.freeze([
   ['livestock', /^livestock (?:auctions?|management)$/i],
+  ['preserved provisions', /^(?:preserved|salt(?:ed)?|smoked|dried|cured) (?:fish|meats?|foods?)$/i], // ROUND 1, wealth: salt fish sold by the barrel is winter food
 ]);
 
 /** @param {unknown} settlement @returns {string[]} the goods a live house's printed service row deals in */
@@ -320,8 +321,9 @@ const familiesOf = (words) => new Set(Object.entries(NEED_FAMILY_WORDS).filter((
  * @returns {boolean}
  */
 export function needMetBy(need, imp) {
-  if (WORKED_GOOD.test(imp)) return false;
   const needWords = wordsOf(need);
+  if (needWords.some((w) => LUXURY_NEED.includes(w)) && LUXURY_WARE.test(imp.replace(/\([^)]*\)/g, ' '))) return true; // ROUND 1, wealth: a luxury by its own name meets the class word
+  if (WORKED_GOOD.test(imp)) return false;
   const asked = familiesOf(needWords);
   for (const [w, fams] of Object.entries(NEED_WIDE_WORDS)) if (needWords.includes(w)) for (const f of fams) asked.add(f);
   if (!asked.size) return false;
@@ -363,7 +365,7 @@ export function localProductionAsPrinted(settlement, options = {}) {
     .filter((c) => chainAtWork(c) && !accessOnly(c) && !['off', 'passes'].includes(chainStandingOf(c, settlement)))
     .flatMap((c) => (Array.isArray(c.outputs) ? c.outputs : []).map((o) => String(o).toLowerCase())));
   const outputs = new Set(chains.flatMap((c) => (Array.isArray(c.outputs) ? c.outputs : []).map((o) => String(o).toLowerCase())));
-  const bought = new Set(arrivingOf(settlement).map((x) => fold(tradeMarkOf(x).label)));
+  const bought = new Set(boughtByRecord(settlement).map((x) => fold(tradeMarkOf(x).label)));
   const storedGrounds = storedGroundsOf(settlement); // RULING 123-C2-1: what the record says each of its grounds gives
   // BAR5-FOOD (L3.failedFood): the food a famine in force failed is not made here this year (`commoditiesShown.js ::
   // failedFoodGoodsOf`, the one reading the Resources tab's commodity list marks): "Produced locally" leaves it.
@@ -465,6 +467,11 @@ function madeHere(settlement) {
  * @returns {string[]}
  */
 export function arrivingOf(settlement) {
+  return importsBesideTheRest(boughtByRecord(settlement), settlement);
+}
+
+/** The same list as the record holds it, before it is read beside what the place makes: what the makers of a good are judged by. @param {Parameters<typeof importsAsPrinted>[0]} settlement @returns {string[]} */
+function boughtByRecord(settlement) {
   const eco = settlement?.economicState || {};
   const primary = (eco.primaryImports || []).filter((x) => typeof x === 'string').map(String);
   const fromTrade = new Set(primary);
@@ -1302,7 +1309,7 @@ export function chainStandingOf(chain, settlement) {
   if (row && madeOfGoodsBroughtIn(id, settlement)) return 'bought';
   if (passingWaresShown(c, settlement).length > 0) return 'passes';
   // a ware its maker took off the imports is still what the chain stands on: its card stays, and says what is lacking (`chainsOnPage.js`)
-  const arriving = [...arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (settlement)), ...struckImportsOf(settlement)].map((x) => tradeMarkOf(x).label);
+  const arriving = [...boughtByRecord(/** @type {Parameters<typeof arrivingOf>[0]} */ (settlement)), ...struckImportsOf(settlement)].map((x) => tradeMarkOf(x).label);
   const makes = row && liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((inst) => row.makes.some((name) => institutionMatchesProcessor(inst, name)));
   if (row) return makes && arriving.some((imp) => (goodsOfListName(imp) || []).some((good) => row.bought.includes(good))) ? 'bought' : 'off';
   const wants = [RESOURCE_LABELS.get(key) ?? '', ...(Array.isArray(ground?.commodities) ? ground.commodities.map((x) => String(x).replace(/_/g, ' ')) : [])].filter(Boolean);
@@ -1365,3 +1372,53 @@ function withPassingWares(list, settlement) {
 /** A good the maker put on the exports (`facts/passingHere.js :: makersGoodsOf`): their own choice, printed as they made it. @param {unknown} settlement @param {string} good folded @returns {boolean} */
 const addedByMaker = (settlement, good) => makersGoodsOf(settlement).added.some((name) => fold(name).replace(/_/g, ' ') === good);
 import { casesHeardHere } from './defenceTruths.js'; // SLIPS (101): the court the Legal row names
+import { LUXURY_NEED, LUXURY_WARE } from '../facts/criticalImportBroughtIn.js'; // at the end of the file, so no cited line moves
+import { waresOfLabel } from '../supply/goodsTownInputs.js';
+import { sellsOwnGrain } from '../foodways.js';
+
+/** How many goods a settlement's list of imports holds, by size (`data/goodsTable.js :: GOODS_NUMBERS.listLengthBought`; the test holds the two together). */
+export const IMPORTS_LISTED = Object.freeze({ thorp: 2, hamlet: 3, village: 5, town: 9, city: 12, metropolis: 13 });
+/** From this part of the food on, the grain that is brought in stands on the list. */
+const STAPLE_FROM = 0.05;
+/** The staple as a list names it, by the grain the place eats first (`stapleOf.js`, stored on the food record). */
+const STAPLE_NAMES = Object.freeze(/** @type {Record<string, string>} */ ({ bread_grain: 'Grain', rice: 'Rice', maize: 'Maize' }));
+/** A line that stays whatever the account of goods says: it names its cause, or no good but a class of them. */
+const STAYS = /\(local [^)]+\)|luxury|exotic/i;
+
+/**
+ * THE IMPORTS BESIDE WHAT THE OTHER PAGES SAY (ROUND 1, wealth). The list is cut to a length and never held the grain:
+ *   - what the place makes and does not lack, by its account of goods, is not brought in, so it is not on the list;
+ *   - where a twentieth or more of the food comes from outside, the staple has the last place. The list keeps its length: the last good that
+ *     no price and no institution says comes from outside gives way to it.
+ * What a maker added stays. A record with no account of goods keeps its list, but for the staple. Display only.
+ * @param {string[]} arriving the raw items as the row prints them @param {Parameters<typeof importsAsPrinted>[0]} settlement @returns {string[]}
+ */
+function importsBesideTheRest(arriving, settlement) {
+  if (!arriving.length) return arriving;
+  const s = /** @type {{ tier?: unknown, config?: { customTradeGoods?: { imports?: unknown } | null } | null, economicState?: { priceSteps?: unknown, supplyMarks?: unknown, primaryExports?: unknown, customTradeLabels?: { imports?: unknown } | null,
+   *   foodSecurity?: { importCoverage?: unknown, dailyNeed?: unknown, foodRecord?: { staple?: { mix?: unknown } | null } | null } | null } | null }} */ (settlement);
+  const eco = s.economicState || {};
+  const rows = (/** @type {unknown} */ v) => /** @type {any[]} */ (Array.isArray(v) ? v : []);
+  const makers = new Set([...rows(eco.customTradeLabels?.imports), ...rows(s.config?.customTradeGoods?.imports)].map((x) => fold(String(x?.name ?? x))));
+  const held = (/** @type {string} */ label) => STAYS.test(label) || makers.has(fold(label));
+  let list = arriving;
+  /** @type {Set<string>} */ const outside = new Set(rows(eco.supplyMarks).flatMap((m) => rows(m?.wares)));
+  if (Array.isArray(eco.priceSteps)) {
+    for (const row of rows(eco.priceSteps)) if (/^(?:short|outside)/.test(String(row?.why))) outside.add(String(row.ware));
+    const made = new Set([...rows(eco.primaryExports).map(String).filter((x) => !/transit/i.test(x)), ...localProductionAsPrinted(/** @type {Parameters<typeof localProductionAsPrinted>[0]} */ (settlement))].flatMap((x) => waresOfLabel(x)));
+    list = list.filter((label) => {
+      const wares = waresOfLabel(label);
+      return held(label) || !wares.length || !wares.every((w) => made.has(w)) || wares.some((w) => outside.has(w) || w === 'grain');
+    });
+  }
+  const food = eco.foodSecurity;
+  if (!(Number(food?.importCoverage) >= STAPLE_FROM * Number(food?.dailyNeed)) || !(Number(food?.dailyNeed) > 0)) return list;
+  const namesIt = (/** @type {string} */ label) => waresOfLabel(label).some((w) => w === 'grain' || w === 'flour') || Object.values(STAPLE_NAMES).includes(label) || /\bgrain\b/i.test(label);
+  if (sellsOwnGrain(settlement) || [...list, ...struckImportsOf(settlement)].some(namesIt)) return list; // one a maker took off does not come back by another name
+  const mix = Object.entries(/** @type {Record<string, unknown>} */ (food?.foodRecord?.staple?.mix ?? {})).sort((a, b) => Number(b[1]) - Number(a[1]));
+  const staple = (mix.length && Number(mix[0][1]) > 0 && STAPLE_NAMES[mix[0][0]]) || STAPLE_NAMES.bread_grain;
+  if (list.length < (/** @type {Record<string, number>} */ (IMPORTS_LISTED)[String(s.tier)] ?? 0)) return [...list, staple];
+  const free = list.map((label, at) => ({ label, at })).filter(({ label }) => !held(label));
+  const least = free.filter(({ label }) => !waresOfLabel(label).some((w) => outside.has(w))).pop() ?? free.pop();
+  return least ? [...list.filter((_, at) => at !== least.at), staple] : list;
+}

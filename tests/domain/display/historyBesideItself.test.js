@@ -87,7 +87,7 @@ test('the pages read it whole, the record stands, and a maker\'s own line is not
   const town = /** @type {any} */ ({ name: 'Testholm', tier: 'village', history: { age: 58, historicalEvents: [event, past], currentTensions: [] } });
   const before = JSON.stringify(town);
   const shown = /** @type {any} */ (withHistoryShown(town)).history.historicalEvents[0];
-  expect(shown.description).toBe('There was steady friction between the newcomers and the first families, though it was rarely violent');
+  expect(shown.description).toBe('Newcomers came to live here, and there was steady friction with the first families, though it was rarely violent'); // told at its moment (the four points)
   expect(shown.lastingEffects).toEqual(['The families that came then and the older families still keep apart']);
   expect(collectPlotHooks(town).map((h) => h.text)).toEqual(['A family passed over in the succession wants outsiders to find out how it was decided.']);
   expect(JSON.stringify(town)).toBe(before);

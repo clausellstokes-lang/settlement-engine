@@ -65,7 +65,7 @@
     "DS-ECO-12::INCOME MIX: two or three sources between them": 2,
     "DS-ECO-12::INCOME MIX: a broad spread, no leader": 2,
     "DS-ECO-12::INCOME MIX: a criminal line is present": 3,
-    "DS-ECO-12::INCOME MIX: the criminal line leads": 3,
+    "DS-ECO-12::INCOME MIX: the criminal line leads": 1,
     "DS-ECO-12::TRADE PROFILE: no significant exports": 3,
     "DS-ECO-12::TRADE PROFILE: imports only, nothing outward": 3,
     "DS-ECO-12::TRADE PROFILE: isEntrepot, transit goods marked among the exports": 3,

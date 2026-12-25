@@ -10804,7 +10804,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "food: ≥ secure",
-            "no crisis: hunger"
+            "no crisis: hunger",
+            "no food brought in"
           ],
           "text": "{settlement} has no dependable road, river or port and does not need one, because it keeps itself supplied with room to spare, even in a bad year.",
           "slots": [
@@ -10941,7 +10942,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "food: ≥ pressured",
-            "no food surplus"
+            "no food surplus",
+            "no food brought in"
           ],
           "text": "No dependable road, river or port reaches {settlement}, so what the town raises is what it has, and an ordinary year leaves nothing over.",
           "slots": [

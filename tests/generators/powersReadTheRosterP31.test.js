@@ -47,7 +47,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED 2026-12-25 (the owner's word: a conflict stems from people at odds, the higher ranked first; the pairs of powers that become a conflict are
   // chosen by their people's places): the two lowest r2r-towns of 600 whose conflicts hold the Merchants and the Artisans at HIGH are town-17 and
   // town-21 (were town-30, red before this, and town-428)
-  ['r2r-town-17', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over the licensing of market stalls.'], // RE-PICKED 2026-12-22 (was town-29, by the powers' older names)
+  ['r2r-town-17', 'The Merchants and the Artisans side together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over the licensing of market stalls.'], // RE-PICKED 2026-12-22 (was town-29, by the powers' older names)
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit); THE SEAT LANE'S ROW (its FLIP-LIST's born fixtures): r2r-town-34's HIGH quarrel lit is the Guild Council's
   // with the Craft Guilds, not the merchants', so the pair votes together; the lowest r2r-town after town-29 whose conflicts hold
   // the merchants and the craft guilds at HIGH is town-30 (29 30 40 54 125 168 of 200 print "at odds over")
@@ -56,7 +56,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // town-48 (was town-30, "The Merchant Guilds and the Craft Guilds ... control of the market licensing process")
   // RE-PICKED 2026-12-25 (the chair's ruling on the gravity: enemies a step up, a tense tie a step down, nothing counted): town-21 holds the two at
   // moderate now; the lowest r2r-town of 600 after town-17 whose conflicts hold the Merchants and the Artisans at HIGH is town-127
-  ['r2r-town-127', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over strangers trading without paying their dues'],
+  ['r2r-town-127', 'The Merchants and the Artisans side together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over strangers trading without paying their dues'],
   // (4) not three level: a Significant power over Minor ones; or five level, said so
   ['r2r-city-7', 'Three powers stand almost level here', 'They are always at the table, but cannot set their own terms.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-39's roster lit holds three level, all Minor (16, 15,
@@ -90,7 +90,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // r2s-politically_fractured-metropolis whose faith keeps it, far behind the seat, is metropolis-4 (Religious Authorities,
   // Suppressed, 9 to the seat's 10: 4 18 29 41 44 52 of 200)
   ['r2s-politically_fractured-metropolis-29', CLERGY], // Religion, Minor, 10 to the seat's 16
-  ['r2r-village-0', 'The Merchants and the Artisans vote together whenever trade is at stake'], // no quarrel on the record // NAMES-1 (CN1): the article
+  // R1 TIES (2026-12-25): the two side together; neither sits in a council to vote in
+  ['r2r-village-0', 'The Merchants and the Artisans side together whenever trade is at stake'], // no quarrel on the record // NAMES-1 (CN1): the article
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-succession_void-metropolis-3's roster lit holds no three level; the lowest
   // r2s-succession_void-metropolis that does is metropolis-21 (17, 14, 14: three, all Minor; 21 26 71 82 114 128 of 200)
   // RE-PICKED 2026-12-25 (the people of a conflict, the ranks): was metropolis-12, where one of the three leads now; the lowest of its family

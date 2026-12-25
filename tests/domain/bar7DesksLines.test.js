@@ -133,8 +133,10 @@ describe('items 1 and 2 · the plenty lines declare the band that denies them, o
     expect(said(plant(calm, { famine: secure, crisis: siege, storesMonths: 0.5 }))).toEqual([11]);
     expect(said(plant(calm, { famine: secure, crisis: siege, storesMonths: 1.5 }))).toEqual([8]);
     expect(said(plant(calm, { famine: secure, crisis: siege, storesMonths: 4 }))).toEqual([7, 8]);
-    expect(said(plant(calm, { famine: secure, storesMonths: 1.5 }))).toEqual([1, 3]);
-    expect(said(plant(calm, { famine: secure, storesMonths: 4 }))).toEqual([1, 2, 3]);
+    // ROUND 1, wealth (2026-12-25): v1 ("keeps itself supplied ...") is said only where no food is brought in, so the fact is planted both ways
+    expect(said(plant(calm, { famine: secure, foodBroughtIn: false, storesMonths: 1.5 }))).toEqual([1, 3]);
+    expect(said(plant(calm, { famine: secure, foodBroughtIn: false, storesMonths: 4 }))).toEqual([1, 2, 3]);
+    expect(said(plant(calm, { famine: secure, foodBroughtIn: true, storesMonths: 4 }))).toEqual([2, 3]);
     expect(said(plant(calm, { famine: { band: 'deficit', shownBand: 'deficit' }, storesMonths: 4 }))).toEqual([4]);
   });
   test('planted: DS-ECO-2 FOOD surplus under a hunger draws its hunger lines and never v1', () => {
@@ -167,8 +169,9 @@ describe('item 3 · the ledger line says money and keeps its words', () => {
   // Moderate, so the COMFORTABLE rung is not its pool. Re-scanned bar0-metropolis-calm-rand-0..199 lit for the case's own
   // predicate (DS-ECO-8's pool COMFORTABLE, drawn at the ledger angle, the rung's provenance; no indebted crisis): 3 9 22 24
   // ...; 3 is the first (was rand-43)
-  test('the negatives C12371 (bar0-city-wartime-rand-42) and C27960 (bar0-metropolis-calm-rand-3) still print it', () => {
-    expectNoSeedFailures(collectSeedFailures([['bar0-city-wartime-rand-42'], ['bar0-metropolis-calm-rand-3']], ([seed]) => {
+  // RE-KEYED 2026-12-25: bar0-city-wartime-rand-42 -> -7, why: -42 has no gap of food now (facts/foodGap.js) and draws another of the lines; the lowest of its family that prints this one
+  test('the negatives C12371 (bar0-city-wartime-rand-7) and C27960 (bar0-metropolis-calm-rand-3) still print it', () => {
+    expectNoSeedFailures(collectSeedFailures([['bar0-city-wartime-rand-7'], ['bar0-metropolis-calm-rand-3']], ([seed]) => {
       const s = town(seed);
       const out = economyStateProse(s, { exportPosture: deriveExportPosture(s) }, { seed: String(s._seed ?? s.id ?? '') });
       expect(JSON.stringify(out.prosperityRung)).toMatch(/purse closes every year ahead/);

@@ -28,6 +28,7 @@ import { anySaveWriteWaiting } from './campaignSliceShared.js';
 import { viewerOf } from './lastChangeReads.js';
 import { activateFaithIfEntitled } from './settlementLifecycleHelpers.js';
 import { campaignsFollowTownName } from './settlementRenameHelpers.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 /** The settlements a state is being laid over. @type {Set<string>} */
 const laying = new Set();
@@ -60,7 +61,7 @@ function layInStore(set, id, laidRow) {
     draft.aiDataVersion = laidRow.aiData?.narrativeGeneratedAt ? new Date(laidRow.aiData.narrativeGeneratedAt).getTime() : null;
     draft.aiSourceFingerprint = laidRow.aiData?.narrativeSourceFingerprint || null;
     draft.showNarrative = laidRow.aiData?.narrativeMode === 'narrated' && !!laidRow.aiData?.aiSettlement;
-    try { draft.systemState = deriveSystemState(settlement); } catch { draft.systemState = null; }
+    try { draft.systemState = deriveSystemState(settlement); } catch (error) { draft.systemState = null; tellBroken('state', error, settlement?._seed ?? null); }
   });
 }
 
@@ -90,7 +91,7 @@ export async function layWholeState(get, set, saveId, make, { landed } = {}) {
         answer = await saves.restoreState(id, fresh.timestamp, state, { campaignState: campaignStateNow(fresh.campaignState), expectedOwnerId: owner });
       } catch (error) {
         const now = await saves.read(id).catch(() => null);
-        if (!now || now.timestamp === fresh.timestamp || !rowInState(now, state)) return { told: 'refused', error };
+        if (!now || now.timestamp === fresh.timestamp || !rowInState(now, state)) { tellBroken('edit.version', error, fresh.settlement._seed); return { told: 'refused', error }; }
         answer = { row: stateOfRow(now) };
       }
       if (answer.moved) continue;
@@ -103,6 +104,7 @@ export async function layWholeState(get, set, saveId, make, { landed } = {}) {
     }
     return { told: 'moved' };
   } catch (error) {
+    tellBroken('edit.version', error);
     return { told: 'refused', error };
   } finally {
     laying.delete(id);

@@ -14,7 +14,7 @@
  */
 import { defenceHoldsArcane, defenceHoldsDivine, defenceHoldsDruidic, economyShowsMagic, magicOf } from '../facts/magic.js';
 import { MAGIC_NOTE_TRADITION } from '../facts/magicSource.js';
-import { chainNeedsMagic, deriveMagicReliance, foodMagicShare, FOOD_SUPPLY_DEPENDENT, magicPractitioners, practisingInstitutions } from '../magicReliance.js';
+import { chainNeedsMagic, deriveMagicReliance, foodLeansOnMagic, foodMagicShare, FOOD_SUPPLY_DEPENDENT, magicPractitioners, practisingInstitutions } from '../magicReliance.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // BAR2-LABELS-4: the standing (ruin-filtered) magic bucket
 import { magicSourceOf } from '../facts/magicSource.js'; // BAR3-LABELS-2 L1c: the houses that supply the magic, one home
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // L1c: the live roster the supply names its houses from
@@ -157,7 +157,8 @@ function groundDepleted(record, ground) {
  * @returns {unknown} the band the row prints
  */
 export function economicRoleBandShown(record, band) {
-  return (band === 'absent' || band === 'occasional') && foodMagicShare(record) > 0 ? 'common' : band;
+  if (band !== 'absent' && band !== 'occasional') return band;
+  return foodLeansOnMagic(record) ? 'common' : foodMagicShare(record) > 0 ? 'occasional' : band; // a little of the food, made by the way
 }
 
 // ── WHAT MAGIC DOES HERE, AS THE PAGE SHOWS IT (BAR2-LABELS LB1, the chair's ruling of 2026-11-15; vetoable by the owner) ──
@@ -200,13 +201,13 @@ function notesShown(record) {
 /**
  * THE DEPENDENTS THE PAGE BEARS OUT: the reliance reading's census (`magicReliance.js :: magicDependents`) read through
  * what the page shows: an active chain that needs magic, a chain whose magic note prints, and the food supply where
- * magic makes part of it. A note the card does not print (a tradition the town does not hold) is not a dependent here.
+ * magic makes enough of it to lean on (`foodLeansOnMagic`: a twentieth of the need and more). A note the card does not print (a tradition the town does not hold) is not a dependent here.
  * @param {unknown} record the settlement record
  * @returns {string[]} chain ids, then the food supply
  */
 export function magicDependentsShown(record) {
   const chains = magicDependentChainsShown(record).map((c) => String(c.chainId ?? 'a supply chain')); // counted, never printed: the chain's id, not its name
-  return [...chains, ...(foodMagicShare(record) > 0 ? [FOOD_SUPPLY_DEPENDENT] : [])];
+  return [...chains, ...(foodLeansOnMagic(record) ? [FOOD_SUPPLY_DEPENDENT] : [])];
 }
 
 /**
@@ -219,6 +220,7 @@ export function magicDependentsShown(record) {
 export function magicDependentChainsShown(record) {
   return activeChainsOf(record).filter((c) => {
     if (chainNeedsMagic(c)) return true;
+    if (MAGIC_FOOD_NOTES.has(String(c.magicNote)) && !foodLeansOnMagic(record)) return false; // its note stands ("adds a little to the food"), and nothing leans on it
     const shown = magicNoteStanding(c, record);
     return typeof shown === 'string' && shown !== '';
   });
@@ -226,7 +228,7 @@ export function magicDependentChainsShown(record) {
 
 /** Whether the food supply is among the dependents (`magicDependentsShown`'s own last entry). @param {unknown} record @returns {boolean} */
 export function foodAmongMagicDependents(record) {
-  return foodMagicShare(record) > 0;
+  return foodLeansOnMagic(record);
 }
 
 /**
@@ -240,7 +242,7 @@ export function foodAmongMagicDependents(record) {
 export function relianceReadingShown(record, reliance) {
   if (reliance.reading !== 'relied-upon' && reliance.reading !== 'integral') return reliance.reading;
   const deps = magicDependentsShown(record).length;
-  if (deps === 0) return reliance.practitioners.length > 0 ? 'present' : 'none';
+  if (deps === 0) return reliance.practitioners.length > 0 || foodMagicShare(record) > 0 ? 'present' : 'none'; // a little of the food by magic is no reliance, and not nothing
   if (reliance.reading === 'integral' && relianceDepth(record) < 2 && magicOf(/** @type {Parameters<typeof magicOf>[0]} */ (record)).level !== 'high') return 'relied-upon';
   return reliance.reading;
 }

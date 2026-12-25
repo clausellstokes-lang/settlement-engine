@@ -175,7 +175,7 @@ export const CAST_REASONS = Object.freeze({
   // ROUND THREE, ruling (c) (the chair, 2026-11-13; the cut's #11 #13 #53 #55): "the least say" presumes a house of
   // several. In a house of ONE the person is named as its only member; a person who also holds the crisis's lever
   // (the cut's #268) is named as one of the house, never as the one with the least say.
-  bruntOnly: 'the only one named here of a power that loses by the crisis',
+  bruntOnly: 'the only one named here of their own power, which loses by the crisis',
   bruntMember: 'one of a power that loses by the crisis',
   leverRuns: 'runs the office that decides how the crisis goes',
   leverInstitution: 'whoever runs it decides how the crisis goes, and nobody named here runs it',

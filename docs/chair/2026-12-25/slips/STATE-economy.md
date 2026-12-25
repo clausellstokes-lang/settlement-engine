@@ -2,7 +2,7 @@
 
 Lane: lane/slips-economy-2026-12-25, cut from lane/join-7-2026-12-25 at 83a364e4.
 The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull request, by the order.
-The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b (below); the last run stands on that one.
+The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b, and a third, on 14e1cbe8 (both below). The last run stands on that one.
 
 ## What stands
 An answer to each of the 74 numbers, below: cured, or left with its reason (13, 92, 140, 271, and a part of 60 and of 226). No draw was added, moved or taken away: the same seed gives the same people, institutions,
@@ -103,6 +103,57 @@ the lane, 274 files, and each red file on the joined copy at 8bc7919b: the same 
 tests/architecture/powerKindNameReads, tests/generators/tailNarrativeRows, tests/generators/troubleHooksPools, tests/domain/display/historyBesideItself.
 The build is made and the built site starts. The rider fence is green, and its number has not moved.
 
+## Third round
+Six points more, asked by the chair from one settlement that was read whole. Each is a class; the sweep is tests/domain/coherence/slipsEconomyClasses.test.js, over
+more than sixty births forged as the Forge button forges them (every size, culture and crisis). It is red without the cure on every one of the six.
+E1. The class: a thing is called leaned on, or one of the largest, because it is there and not because of its size.
+   Where its members stood: the reliance on magic (its word, the Overview's line, the Magic tab's list and its economic role), the food lines "by spell or by prayer",
+   the viability line's "magic supplies a share", and the income "one of the largest sources of public money" far down its list.
+   Closed: magicReliance.js, LEANING_SHARE and foodLeansOnMagic: from a twentieth of the need on a place leans on what meets it; below that the note says that magic "adds a
+   little", and nothing leans on it. An income is one of the largest among the first three (economicsCrisisMarks.js, bySize).
+   Left: worldPulse/stressorGates.js counts any magic note on a chain when it weighs a crisis of magic in the realm. It moves the odds of a tick, and no page of a settlement.
+E2. The class: a gap, a surplus or a shortfall is read as "more than nothing".
+   THE THRESHOLD LIVES IN data/bandLadders.js, FOOD_SECURITY_CUTS.pressured (five parts in a hundred of the need): the food ladder's own first cut. Every page asks it
+   through one leaf, src/domain/facts/foodGap.js. Two copies of it are gone (narrativeGenerator.js, generalStateProse.js).
+   Who asks it: the food account, its sentence, its label on every page, the stores under a siege, the viability line, the outlook's hooks, the origin, the crisis notes, the
+   daily fare, the marks of who sells food, the resilience lines, the printed book's heads. Pounds that are rounding are counted with what is brought in, so the account adds up.
+   A small gap still counts where the ladder itself sets the place low, as it does for a place of few kinds of food: the label, the line "Short" and the sentence then all say
+   so together. Where such a place is short of nothing, the sentence says why its label is not "Secure" (62).
+   Asked of a settlement saved before too: nothing stored is moved. "Pressured" beside a stored "Secure" was the older answer to the same fault; the gap it answered is no gap now.
+E3. The class: a chain is filed under an institution that cannot do the work, while the one that can stands here.
+   Closed: chainWorkers.js, BY_NATURE: whose work each such chain is, read off the roster, in eighteen chains: dues and tolls by the road, the river or the harbour, storage, brewing, fishing, reeds,
+   dates, maps, learning, alchemy, hospitals, garrisons, bows, pots, wine, cloth, remedies, the mountain pass. A stand-in is named only where none of them stands.
+   The service economy's cards were read as well: each already names who does its work.
+E4. The class: the figures over a list do not add up to the list.
+   Members: the supply chains (no filter for "Magically sustained"; the service economy counted twice, once by its state and once by its kind) and the ties between people (no filter for a tie of
+   any other kind). Closed: each card and each tie stands under one figure (economicsView.js, flowFilterOf; relationshipsView.js, "Other ties"). "Service economy" is a kind and not a state, and
+   bears no figure of its own; the group's own heading does. The other counts of the pages were walked, head against groups, and add up.
+E5. The class: the pools say bread, a loaf, flour, a crust and an oven for the daily food of a place that eats something else.
+   Closed: src/domain/display/stapleSaid.js, at the page's last step (townPrinted.js), which the pages, the printed book and the journal all pass. It reads the stored staple (stapleOf.js,
+   storedStapleOf): rice, maize, or simply food where the place lives on its fish, herds or game, or on two grains alike. Bread grain first, or no staple stored: nothing changes.
+   What a maker typed stands. The bakers' own lines stand, since the bakers stand only where the staple has left them; a mill mills whatever grain there is.
+   A place that husks or grinds at home is no longer told that it wants a mill and bakers (validationOnPage.js). The realm's receipts and news hold no one place's staple: they say food or grain.
+   Millet, sorghum and teff are counted as bread grain by the engine's closed list of three, so their bread and flour stand.
+E6. The class: a good is called late, short, held by one hand or cut off, while its price is the usual one and nobody is marked short of it.
+   Closed: src/domain/display/wantingLines.js, asked by pricedText last: seventeen hooks of the outlook and two of a shortage. Each names its goods; it stands where one is dear or an
+   institution is marked short of one, and elsewhere tells of the same trouble while the good still comes. A tension that names a critical resource asks the same. The collector of hooks
+   asks it too, so a settlement saved before is said right.
+E7. The class, asked after the six: a ground that is worked out still gives, so its ware is priced as plenty and whoever works it bears no mark. LOOKED UP, NOT CURED: the cure moves more than marks and prices.
+   The cause: the recipes do ask whether the ground is worked out, and one that is wholly spent is held to a part of what a place of its size uses (goodsTownInputs.js, goodsPlanOf). The hole is the ground that
+   is worked out and helped by magic in part (magicReliance.js, groundHeldByMagic, "part"): it counts as half a sound one, and half a mine or a pit is many times what a small place uses.
+   The cure that was tried: hold such a ground to NUM.yields.half of the use, as a spent one is held to NUM.yields.spent. It does what was asked: the ware is bought, its price is no longer that of
+   plenty, and whoever hangs on it is marked.
+   What it moves beside: on living land (honey, hides, feathers) the lists of what is sold, since the forge settles them by the same account; on dug ground (salt, ore, stone, gems) no list, but where a mine or a
+   quarry gains its mark the forge deals the aims of people there anew. Names, institutions, powers and counts stay. It is one line, and it waits for the chair's word.
+No draw moved: no price, name, count or step differs for the same seed; the stored outlook hooks and crisis titles of a new birth follow the rules above.
+Tests set to the new truth, each with its reason in the file:
+- what is asked is new: slipsEconomyWords, pageCensusFindings, priceLines, generalStateProseDesk, foodCrisisHeadingReadsRecord, foodModelSingleWriter, foodMagicChannelPrint, bar4CorpusEcoKinds,
+  bar3LabelWords2, dailyLifeFoodTileBand, displayEconCrisisMarks, displayEconShortWords, economicsFoodBalanceRowOneHome, historyTab, magicRoleFoodProvision, tonightSheetOnce, and the
+  helpers corpusEcoKinds.js and tests/setup/storedWords.js;
+- the same question asked of another settlement, since the old one has no gap or no want now: bar3Defecon2Lines, bar7DesksLines, bar8Scenes, close7FoodFact, corpusEcoTailGuards (one row), leftMarks,
+  oppositeSentencePairs, tailCorpusDefGuards, tailCrisisIronHooks, tailDefecon5RecordCures, tailDefeconBatch3Lines, tailDefeconDisplayLines, viabilityRenderedPage, viabilityTruePage;
+- a fixture or a name that follows the new rule: chainCardNoHouse, economicsTabFlow, foodWordEverySurface, oneWordEverywhere, sections.smoke, tailExportsPdf2Batch2.
+
 ## Every new sentence, letter for letter (straight marks here, curly on the page)
 Where it stands is in brackets.
 1. "Others want {settlement} for what it controls." [the annex, economy]
@@ -146,6 +197,30 @@ Where it stands is in brackets.
 39. "Food costs more here." [priceReasons.js]
 40. The three drink lines and the rough stone and plain plates lines of institutionServices.js, without "Cheap.", "cheap" and "cheaply", and nothing added.
 41. "Wool is woven here, and there is no fulling mill for the cloth." [validationOnPage.js]
+42. "The carters who bring the iron want guards before they set out again, and will not say what they saw on the road." [wantingLines.js, and so on to 54]
+43. "The men who bring the timber found something where it is cut, and will not say what."
+44. "There is iron enough for now, and those who hold the walls want to know how much." and the same with "timber"
+45. "The iron carts still come through the war, and the armies have begun to ask the carters where they are bound."
+46. "The builders have timber enough for now, and want somebody to find out who else would sell it to them."
+47. "Something is killing the forest the timber comes from, and there is still enough of it for now. Somebody must go and see what is in those woods."
+48. "Nearly all the grain from outside comes in by one importer, who has begun to ask for favours. The locals are arguing over whether to find a second."
+49. "Bandits watch the road that the food carts use, and the town has posted a bounty for clearing it. Carters say they look like families who have fled somewhere worse."
+50. "A town upstream talks of damming the river, which would leave the grain boats in low water."
+51. "Ships lie off the harbour mouth, an enemy's or pirates', and have stopped nobody yet."
+52. "There was a poor harvest somewhere else, and those who bring the grain in are waiting to see what comes of it."
+53. "A store of goods is being kept off the market on purpose"
+54. "Someone means to destroy the other supply route, so that goods grow scarce"
+55. "There is talk that {good} will run short, and some have begun to put a little by." [tensionDescriptionShown.js]
+56. "Those putting by what they can" and "Those who fear they will go without" [linesResaid.js]
+57. "What is grown here covers each day's food, with little put by against a bad year." [foodAccountShown.js, the end of the line]
+58. "Duties on goods sold in each district." [economicsCrisisMarks.js]
+59. "Other ties" [relationshipsView.js]
+60. The lines of stapleSaid.js, each a line of a pool in another food: "rice", "maize" or "food" for bread, "milled rice" or "maize meal" for flour, "a bowl of rice", "a maize cake" or "a meal"
+    for a loaf, "a hearth" for an oven, and the whole phrases of its first table.
+61. The realm's lines with "food", "grain" or "cook" for "bread", "barley" and "baker": commercialReceiptPools.js, warReceiptPools.js, heraldDeeds.js, magicSubstitution.js, newsVoice.js,
+    the two pools of rumours and factionRelationshipUpdate.js.
+62. "What is grown here covers each day's food, though it is of few kinds." and, where the stores are low, "though it is of few kinds and little is put by against a bad year."
+    [foodAccountShown.js]
 
 ## Neighbours cured by the same cures
 - A quarry, a hunting ground or a vein that is worked out gives no stone, no furs and no precious metals on a card, though its institutions work on with goods that are bought.
@@ -156,6 +231,21 @@ Where it stands is in brackets.
 Nothing of the list is open for this lane. For the chair: the banked lists below, and the recorded settlements.
 
 ## What is red, and why
+### After the third round
+Measured by name, the joined copy 14e1cbe8 against this lane: 817 test files (every one that reads a file touched here, the walkers of tests/lint, tests/architecture), and each file red here run again on both.
+Green there and red here, a list the chair closes, not edited here:
+- tests/lint/tuningRegister.walker.test.js, four cases: the rows DEFICIT_FRACTION_FROM (generalStateProse.js) and MEANINGFUL_FOOD_GAP (narrativeGenerator.js) speak of two constants that are gone; the one
+  threshold took their place. The two registers, .tuning-inventory.json and .tuning-register.json, lose both rows at the close. magicReliance.js has one named constant more (LEANING_SHARE).
+Red there already, with rows more here:
+- presumedThings and presumptionClasses: the tables of wantingLines.js and stapleSaid.js, which hold lines of other files beside what stands for them, and the reworded lines of newsVoice.js, rumorPhrasePools.js,
+  commercialReceiptPools.js, warReceiptPools.js and heraldDeeds.js.
+- writerReach: the mix of the stored staple has a reader now.
+- magicAudience, generationForkCensus, dossierWordsHold and espionageDormancyFence say another figure than before; the last is not the riders' fence.
+- One row of tailExportsPdf2Batch2 (the coal of a hamlet) is red on the joined copy in the same words.
+tests/property/espionageRiderDormancyFence.test.js is green, and its number has not moved. The types stand at their ceilings; the site builds and boots.
+The same births on the joined copy and here were compared field by field, 240 of them, of every size: what differs is the outlook's hooks, the heading and the note of a crisis over food, and the line that counts the
+hooks. No name, institution, price, mark, list, power or step differs.
+### After the first two rounds
 Measured by name, the start commit against this lane: every test file that reads a file touched here, 560 of them, and after that each file that was red here and
 green there, run again on the lane.
 - Green there and red here, all of them lists the chair closes, none edited here:

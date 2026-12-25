@@ -568,7 +568,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/facts/warState.js',
   '/src/domain/facts/water.js',
   '/src/domain/institutions/institutionCategory.js', '/src/domain/institutions/processorMatch.js', '/src/domain/facts/passingHere.js', /* what passes through rides with the matching it reads */ // FIRST PAINT 1 (2026-12-14): processorMatch.js rides with institutionCategory.js (the note at this file's foot; both rows on the one line)
-  '/src/domain/resolveCulture.js', '/src/domain/display/churchWordCultures.js', '/src/domain/display/churchLinesElsewhere.js', '/src/domain/display/institutionDisplayNameShown.js', // FIRST PAINT 2 (2026-12-14): the three ride with resolveCulture.js and factsOf.js, the modules they read (the note at this file's foot; the rows on the one line)
+  '/src/domain/resolveCulture.js', '/src/domain/display/churchWordCultures.js', '/src/domain/display/churchLinesElsewhere.js', '/src/domain/display/moodOfPlace.js', '/src/domain/display/standsToday.js', '/src/domain/display/institutionDisplayNameShown.js', // FIRST PAINT 2 (2026-12-14): the three ride with resolveCulture.js and factsOf.js, the modules they read (the note at this file's foot; the rows on the one line)
   '/src/domain/roles/roleClass.js',
   '/src/domain/worldPulse/warFrontReads.js',
   // FIRSTPAINT-4 (BOOT-TIP, 2026-11-10; the chair's bisect: the tip BOOTS at merge point 21 e870d7ca9 and FAILS

@@ -14,6 +14,7 @@ import { saveTownEdit, TOWN_EDIT_KEY, writeSavedRecord } from '../../store/townE
 import { asOneChange, LAST_CHANGE_KEY, lastChangeOf, layBackPress, ordered, partEntriesOf, rememberChange, rowOfSave } from '../../store/lastChange.js';
 import { rowHalfOf } from '../../domain/townEdit/removalStep.js';
 import { cardEyeAddresses, cardEyeState, closeCardEyes, moveRowHalf } from '../editKit/editKitState.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /** @typedef {{ field: Array<string|number>, html: string, font: string, size: string, ink: string }} Entry */
 
@@ -52,7 +53,8 @@ export async function savePairChoice(get, set, { from, to, closed, entries, save
       try {
         const row = await read(saveId);
         await closeCardEyes(saveId, cardEyeAddresses(to, record), row?.gallery_member_overrides ?? null, { ...doors, takeBack: false, onAnswer: (answer) => onRow({ gallery_member_overrides: answer }) });
-      } catch { // a card that cannot be hidden under its new address does not come
+      } catch (error) { // a card that cannot be hidden under its new address does not come
+        tellBroken('edit.eye', error, record?._seed);
         await writeSavedRecord(get, set, rowOfSave(get(), saveId) || base, base.settlement);
         await layBack();
         return { ok: false, code: 'save_failed' };

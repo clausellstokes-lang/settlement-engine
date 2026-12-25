@@ -58,7 +58,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "You find {settlement} quieter than a town its size should be, because so many of its people are away with the army.",
+          "text": "You find that many houses in {settlement} are short of a pair of hands, because so many people are away with the army.",
           "slots": [
             "settlement"
           ],

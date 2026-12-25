@@ -107,6 +107,27 @@ describe('each tab draws from the fixture', () => {
     expect(firstCells('Events lost').slice(0, 2)).toEqual(['2026-12-23', '2026-12-22']);
   });
 
+  // 2026-12-25: the line stands above the tabs, and one settlement that broke is enough to turn it red.
+  test('the line that warns stands above every tab and turns red at one broken settlement; the table opens a row and copies its seed and settings', async () => {
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal('navigator', Object.assign(Object.create(window.navigator), { clipboard: { writeText } }));
+    const held = FIXTURE.admin.get_client_error_dashboard;
+    FIXTURE.admin.get_client_error_dashboard = { ...held, brokenLastHour: 1, broken: [{ id: 7, time: '2026-12-24T10:00:00Z', kind: 'dossier.forge.run', message: 'TypeError: Cannot read properties of undefined',
+      seed: 'mbz1k2x4001a1b2c3d4e5f6g', version: 'a19da4ece1', page: '/forge', address: 'https://site.test/forge', browser: 'chrome', settings: { tier: 'town', crises: ['famine', 'indebted'] } }] };
+    await open();
+    const line = screen.getByText(/1 broken settlement and 2 kinds of error \(5 in all\) in the last hour. The alert goes off at one broken settlement, or above 8 kinds/);
+    expect(line.getAttribute('role')).toBe('alert');
+    expect(line.textContent).toMatch(/^Alert: /);
+    await press('What\u2019s wrong');
+    expect(document.querySelector('[data-testid="usage-tab-wrong"] section')?.id).toBe('usage-broken'); // it stands first there
+    await press('Forging: in the run');
+    expect(region('Broken settlements').textContent).toContain('Crises: famine, indebted');
+    await press('Copy seed and settings');
+    expect(writeText).toHaveBeenCalledWith('seed: mbz1k2x4001a1b2c3d4e5f6g\ntier: town\ncrises: famine indebted\nversion: a19da4ece1\nkind: dossier.forge.run');
+    FIXTURE.admin.get_client_error_dashboard = held;
+    vi.unstubAllGlobals();
+  });
+
   test('a press on an error opens its stack, seeds, versions, pages and browsers, and Copy takes the stack', async () => {
     const writeText = vi.fn(async () => {});
     vi.stubGlobal('navigator', Object.assign(Object.create(window.navigator), { clipboard: { writeText } }));
@@ -286,7 +307,8 @@ describe('the tables', () => {
     cleanup();
     invoke.mockImplementation(async () => ({ data: { error: 'Insufficient privileges' }, error: null }));
     await open('Forged');
-    expect(screen.getByRole('alert').textContent).toBe('This report did not load. Press “Reload”.');
+    // set to the new truth 2026-12-25: the line above the tabs says its own failure too
+    expect(screen.getAllByRole('alert').map((n) => n.textContent)).toEqual(['The errors of the last hour did not load. Press “Reload”.', 'This report did not load. Press “Reload”.']);
   });
 });
 

@@ -388,7 +388,8 @@ export function buildThreatAssessment(r) {
   const wellOff = money === 'late' || money === 'none'
     // AR-7c (the fifteenth chair's ruling, 2026-12-05; PDF-CURE): widened by one tier, Comfortable or better (the snapshot's
     // "Comfortable prosperity cushions shocks" stood beside "Money is already short" in 123 of 1,200 births); the same words
-    ? atomHolds('prosperity: ≥ comfortable', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
+    // ROUND 1, wealth: one step wider again, Moderate or better: "Money ... is neither comfortable nor tight" beside "Money is already short"
+    ? atomHolds('prosperity: ≥ moderate', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
     : false;
   // SLIPS (9, 100, 125, 178, 285): one truth of the money. Below Adequate the desk's row above and the vocabulary's atom
   // (`nothing laid by`) say that nothing is laid by, so no line here empties reserves; a rich place has a little (the row's
@@ -496,7 +497,7 @@ export function sickHouseWord(r) {
  * @param {unknown} r @returns {boolean}
  */
 export const moneyShortShown = (r) => nothingLaidByShown(r)
-  && atomHolds('prosperity: \u2265 comfortable', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;
+  && atomHolds('prosperity: \u2265 moderate', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
 import { armsShortHere, courtOfLaw, judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } from './defenceTruths.js';

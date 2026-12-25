@@ -498,7 +498,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   const pushAt = (at, words, said, rest) => {
     const own = mine(at, words);
     if (own?.gone) return;
-    push(hooks, { ...rest, text: own ? own.words : said(words), ...(own ? { own } : {}), ...(ownOf ? { at } : {}) });
+    push(hooks, { ...rest, text: own ? own.words : pricedText(said(words), settlement), ...(own ? { own } : {}), ...(ownOf ? { at } : {}) });
   };
 
   // ── THE CRISIS HOOKS, FIRST (the HOOKS-UNDER-STRESS lane, SOAK-1000 §3) ─────────────────
@@ -602,7 +602,8 @@ export function collectPlotHooks(settlement = {}, options = {}) {
 
   (settlement.economicViability?.plotHooks || []).forEach((hook, index) => {
     const h = /** @type {{ hook?: unknown, text?: unknown, category?: unknown, severity?: unknown }} */ (typeof hook === 'object' && hook ? hook : { hook });
-    pushAt({ kind: 'outlook', index, line: 0 }, plotHookText(h), (words) => words, {
+    // a gap of food that is rounding has no hook (`facts/foodGap.js`)
+    pushAt({ kind: 'outlook', index, line: 0 }, plotHookText(h), (words) => (speaksOfAFoodGap(words) && foodGapStands(settlement) === false ? '' : words), {
       source: placeHookName(h.category),
       role: '',
       sub: ['high', 'critical'].includes(/** @type {string} */ (h.severity)) ? `${h.severity} severity` : null,
@@ -712,3 +713,6 @@ function foodHolderOf(settlement) {
   return row ? String(row.faction ?? row.name) : '';
 }
 import { RAISED_VOICES } from '../crisis/crisisCast.js'; import { bornNameOf } from '../../data/basePowerNames.js'; // R1 CRISIS, class 12
+import { pricedText } from '../display/priceLines.js'; // a hook of a settlement saved before is said on the prices it holds, as a new one is
+import { speaksOfAFoodGap } from '../display/wantingLines.js';
+import { foodGapStands } from '../facts/foodGap.js';
