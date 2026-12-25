@@ -15,7 +15,7 @@ Parts A to H gave the samples room for written words; part I put them in the Gal
 - I7, A SETTLEMENT SHARED WHOLE SPEAKS: where the maker shows the secrets, the townspeople's lines are heard on the shared page. With the secrets hidden, on a private link and in the players' view nobody is heard.
 - I8, WHAT NOBODY REACHES IS GONE: hooks/useSampleFork.js, lib/generationIntent.js, lib/anonForkSalt.js, the exemptions in the forge's gates, the marks and the pair on Create. A settlement saved from an older visit keeps its place, its words and its line in the Chronicle.
 - I9, THE SENTENCES: listed below, 5 to 21.
-- ROOM FOR WHAT A POWER SAYS: each words file has a part `powers`, { the power that speaks: { the power spoken of: text } }, by their stored names. It stays empty, and the guard refuses a text there, until a page reads it.
+- ROOM FOR WHAT A POWER SAYS: each words file has a part `powers`, { the power that speaks: { the power spoken of: { the cell: text } } }, each named as the `from` of a line names it on lane/power-says-2026-12-25 (speaker, of, cell; where `of` is null, "rest"). It stays empty, and the guard refuses a text there, until a page reads it.
 
 ## Part I: seven things to know
 
@@ -170,6 +170,13 @@ Parts A to H:
 2. The words of src/data/samples/listing.js. Then the words files: steps 1 and 2 under "What a writer of the files has to know".
 3. On the live site: migration 270, the page, then the staff's press.
 4. Nothing of the builder's is open.
+
+## Two tests that were red on the joined copy at 148fa09c80
+
+Both are green on this lane (run three times side by side: 30 of 30). Nothing is left to cure.
+
+- tests/components/refusalNotice.test.jsx, the three cases on the size a visitor may open: red there again when I ran it. They asked the forge for a sample above a visitor's size and expected a refusal, and parts A to G had let every sample open. Part I8 took the samples out of the forge, and the cases hold the gate for whoever still meets it.
+- tests/ui/sampleWordsPages.test.jsx, Cnocby's institutions: green there when I ran it, for it hangs on time. A townsperson's line is fetched by the first page that needs it, and came between the two readings the test compares. The fault was the test's, not the page's; since part I8 it waits until the page stands still, and fetches the lines first.
 
 ## What is red and why
 

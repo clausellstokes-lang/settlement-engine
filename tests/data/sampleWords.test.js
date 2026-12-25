@@ -109,7 +109,7 @@ describe('the guard refuses', () => {
     ['a fourth hook', () => file({ dmCompass: { hooks: ['a', 'b', 'c', 'd'], redFlags: [], twist: '' } }), /dmCompass: not as the narration service writes it/],
     ['a hook past its cap', () => file({ dmCompass: { hooks: ['so '.repeat(100)], redFlags: [], twist: '' } }), /dmCompass\.hooks\.0: 300 signs/],
     ['a part the service does not write', () => ({ ...emptyFile(), rumours: [] }), /rumours: no such part/],
-    ['a text in the room kept for the powers, which no page reads yet', () => ({ ...emptyFile(), powers: { Elders: { Military: 'They count us.' } } }), /powers: no page reads this part yet/],
+    ['a text in the room kept for the powers, which no page reads yet', () => ({ ...emptyFile(), powers: { elders: { military: { calm: 'They count us.' } } } }), /powers: no page reads this part yet/],
     ['a `needs` made by hand', () => ({ ...file({ thesis: 'Cnocby waits.' }), needs: { thesis: [] } }), /needs: not what scripts\/sample-words\.mjs gives/],
     ['a missing `needs`', () => ({ ...file({ thesis: 'Cnocby waits.' }), needs: {} }), /needs: not what/],
   ];

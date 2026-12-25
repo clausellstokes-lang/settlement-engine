@@ -4,8 +4,8 @@
  * `src/data/samples/<name>.words.json` holds what was written by hand for the settlement "Visit <name>" opens:
  *   words            [{ path, was, text }]: `path` the field's place in the record, dotted; `was` the forge's own text there
  *   thesis, notes, dailyLife, identityMarkers, frictionPoints, connectionsMap, dmCompass: in the shapes the narration service returns
- *   powers           ROOM KEPT, empty until the pages that show what a power says are here: { <the power that speaks>: { <the power spoken of>: text } },
- *                    each by its stored name
+ *   powers           ROOM KEPT, empty until a page reads it: { <the power that speaks>: { <the power spoken of>: { <cell>: text } } }, each named as the
+ *                    line's own `from` names it (speaker, of, cell; where `of` is null, "rest")
  *   needs            { <text's own key>: [<thing>, ...] }: the things of the settlement each text speaks of, written by scripts/sample-words.mjs
  *
  * A VISITOR'S SETTLEMENT IS THEIRS TO CHANGE, so a text is laid on only while it is still true of what stands: its `was` is letter for letter
