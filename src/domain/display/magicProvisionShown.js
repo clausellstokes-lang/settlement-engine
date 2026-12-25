@@ -378,3 +378,16 @@ function faithHealsByMagic(record) {
   return Array.isArray(rows) && rows.some((r) => r && typeof r === 'object' && r.custom !== true && r.source !== 'custom'
     && HEALS_BY_MAGIC.test(`${r.name ?? ''} ${r.desc ?? ''}`) && faith.has(String(r.institution ?? '')));
 }
+
+/**
+ * WHETHER ANOTHER PAGE SELLS MAGIC OR SEATS A POWER OF IT (188's fault beside Services and Power): a service of magic the record
+ * offers ("Arcane services (illicit)"), or a power of the arcane. There the Arcane Support row says only what the defence lacks.
+ * @param {unknown} record @returns {boolean}
+ */
+export function magicSpokenOfHere(record) {
+  const r = /** @type {{ availableServices?: Record<string, unknown>, powerStructure?: { factions?: unknown } } | null | undefined} */ (record);
+  const rows = Object.values(r?.availableServices || {}).flatMap((v) => (Array.isArray(v) ? v : []));
+  const powers = Array.isArray(r?.powerStructure?.factions) ? r.powerStructure.factions : [];
+  return rows.some((x) => /\barcane\b|\bspell/i.test(String(x?.name ?? '')))
+    || powers.some((p) => ['magic', 'arcane'].includes(String(p?.category ?? '')));
+}

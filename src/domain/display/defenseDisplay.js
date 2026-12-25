@@ -19,7 +19,7 @@ import { scoreBand, scoreColor, SCORE_BAND_CUTS } from './defenseScoreBands.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
 import { magicPractitioners } from '../magicReliance.js';
-import { magicServiceMade } from './magicProvisionShown.js';
+import { magicServiceMade, magicSpokenOfHere } from './magicProvisionShown.js';
 import { crimeSignalOf, criminalSeatsNotGoverning } from '../crimeSignal.js';
 import { criminalStructureKeyOf, ringHousesOf, runningCriminalChains } from '../facts/criminalStructureKey.js';
 
@@ -400,7 +400,7 @@ export function deriveSupportingCapabilities(settlement) {
         ? `${twoPractitioners(practitioners, r)}: detection, wards and counterspells.`
         // BAR2-LABELS (C1229, LB1's one home): where a magical service is made here (`magicServiceMade`), someone works
         // magic, so the row says only what the defence lacks.
-        : magicServiceMade(r) ? ARCANE_NONE_WITH_SERVICE : ARCANE_NONE,
+        : magicServiceMade(r) || magicSpokenOfHere(r) ? ARCANE_NONE_WITH_SERVICE : ARCANE_NONE,
     },
     {
       // W2-C-LEAVES-SIDE (the chair's #575): the court is read off the live roster (`courtOnRoster`, below), not the flag.
