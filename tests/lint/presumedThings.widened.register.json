@@ -9416,6 +9416,80 @@
     "96b707237fe4d19d"
    ]
   ],
+  "src/data/powerPlaceNotes.js": [
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
+    "998e0b113396a418"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
+    "9a98dc37cf6c862e"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
+    "f94a63035004ee1a"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
+    "81182b9f6b565447"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
+    "a72187e3a3dc0d48"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
+    "0e4bbc701a50478d"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
+    "147cc86821907fc5"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
+    "7cf125d697d770b6"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
+    "5062953470005b03"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
+    "e8f5e2c5cf41d602"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
+    "3e0e998558f8c788"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
+    "d45122adafa6d45a"
+   ]
+  ],
   "src/data/powerSiblings.js": [
    [
     "watch",
@@ -25978,78 +26052,6 @@
     "after-base: whole-copy-2026-12",
     "The criminal network is stronger than they are. The clergy preach against it loudly, and few people listen.",
     "b09b26af58c459d9"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
-    "998e0b113396a418"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
-    "9a98dc37cf6c862e"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
-    "f94a63035004ee1a"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
-    "81182b9f6b565447"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
-    "a72187e3a3dc0d48"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
-    "0e4bbc701a50478d"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
-    "147cc86821907fc5"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
-    "7cf125d697d770b6"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
-    "5062953470005b03"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
-    "e8f5e2c5cf41d602"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
-    "d45122adafa6d45a"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
-    "3e0e998558f8c788"
    ]
   ],
   "src/domain/seat/seatTable.js": [
