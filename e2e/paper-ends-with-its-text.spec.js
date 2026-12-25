@@ -59,7 +59,8 @@ async function wrongAt(page, how, where) {
     return tall && e.foot - e.last > 130 ? `more than the footer follows: ${said}` : null;
   }
   if (e.end == null) return `no paper: ${said}`;
-  if (e.end - e.last < LEAST || e.end - e.last > MOST) return `${e.end - e.last} px under the last line: ${said}`;
+  const low = Math.max(e.last, e.box ?? 0); // the bookmark's own lines are text too: a page shorter than its bookmark reaches down to it
+  if (e.end - low < LEAST || e.end - low > MOST) return `${e.end - low} px under the last line: ${said}, bookmark to ${e.box}`;
   return e.end > e.foot ? `the paper runs under the footer: ${said}` : null;
 }
 
@@ -121,6 +122,16 @@ for (const [name, how] of [['1440 by 900', DESK], ['390 by 844', PHONE]]) {
     };
     await look({ server: 'e2e' }, '/forge', 'a made draft', ACTIONS.forgeTown);
     await look({ server: 'configured' }, `${CONFIGURED_URL}/gallery/dunham`, 'a shared settlement');
+    await look({ server: 'configured' }, `${CONFIGURED_URL}/gallery/dunham`, 'a page shorter than its bookmark', async (page) => {
+      await page.getByRole('tab', { name: /^Systems/ }).first().click();
+      await page.locator('#sf-tab-viability').click();
+      await page.locator('#sf-panel-viability h2, #sf-panel-viability .lk-page').first().waitFor();
+      await still(page);
+      if (how !== DESK) return;
+      const e = await page.evaluate(paperEnd);
+      expect(e.box, 'presence control: the bookmark ends lower than the page\'s last line').toBeGreaterThan(e.last);
+      expect(e.tall, 'and the page is no longer than the window and the footer').toBeLessThan(DESK.viewport.height + 200);
+    });
     await look({ server: 'configured' }, `${CONFIGURED_URL}/gallery/nobody-here`, 'a settlement that is gone');
     if (how === DESK) {
       await look({ who: 'free', server: 'e2e' }, '/forge', 'Designer mode', ACTIONS.modeBasic);
