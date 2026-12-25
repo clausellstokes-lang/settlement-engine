@@ -5,28 +5,48 @@ Lane lane/wide-compendium-2026-12-25, cut from lane/wide-pages-2026-12-25 at 951
 ## What stands
 1. The search field, the notes, the rolls and the text of every entry run the paper's full length, on the front page, every section page
    and every entry page; the words of an entry grow with the paper. No line is broken early to keep a word from standing alone.
+   Looked at and measured at the twelve widths and at a zoom of 200 percent: no short line, nothing cut off, no sideways scroll.
 2. An entry: its name above its text at every width (it stood beside it from 601 px up). The short facts keep their form.
-3. Institutions, from 901 px: the size stands in a column of its own beside the names, not at the paper's far end. The seven sizes stand on
-   one line from 768 px.
-4. "Jump to": Size and region has the row (four parts); every row offers the parts that stand under a search, and no part of which the
-   search leaves only the bare heading.
+   No page is set in more columns than before 2026-12-25 (the A to Z keeps its two, the cultures their three, a phone fewer).
+3. Institutions, from 901 px: the size stands in a column of its own beside the names, not at the paper's far end, 700 px and more away.
+   The seven sizes stand on one line from 768 px. A row opens under itself; the rows over it do not move.
+4. "Jump to": Size and region has the row (four parts). Under a search every row offers the parts that stand, and no part of which the
+   search leaves only the bare heading. On Size and region a search for a part's own word shows that part whole.
 5. "Back to the Compendium" goes back to the front page that is behind it, at its place, and adds no second one
-   (src/components/compendium/frontPageBehind.js).
+   (src/components/compendium/frontPageBehind.js). Opened by its address, a page has none behind it: the button leads there, as before.
 6. The front page: the A to Z tile has no empty head room when no group stands beside it.
-7. e2e/compendium-wide.spec.js holds all of it.
+7. The tests of these pages are set to the new law, each with its reason; e2e/compendium-wide.spec.js is new.
 
-## What is next
-The unit tests that name the old form, then the gates.
+## Decisions one may want to turn
+- Neighbours has no row "Jump to": it has one heading alone. Its first list stands under its line with no heading; to give it one would be a
+  new sentence.
+- The front page's search leads straight to an entry on its section's page; Back leads to the front page, since the section was never a
+  screen of its own on that way. No step is put in that the reader did not take.
+- Size (Institutions): moved beside the names on a wide paper only; under 901 px it stands at the end of the row, as it did.
 
 ## What is red and why
-tests/ui/compendium*.test.jsx and tests/design/siteGrammarSheet.test.js: most were red on the base already (the class names of the old index,
-the narrow sheet, the hidden Calamity page); a few by this step (the old widths, names beside their text). Being set to the new truth.
+Red on the base as well, by name and figure, and not of these pages:
+- e2e/paper-edge-straightness.spec.js, /compendium/economy and /compendium/powers at 1440: the sides of the paper fade over 54 to 83 px, the
+  case asks 150. The same figures at 95145dedf6. It came with the one wide paper (siteWash.css and the outlines): for whoever holds the wash.
+- tests/design/siteGrammarSheet.test.js (two cases of the old widths), tests/config/viewGrounds.test.js, tests/components/washWrapper.test.jsx
+  (the legal pages): the pages' own lanes. lane/wide-text-2026-12-25 has the first two set.
+- The walkers of tests/lint, tests/copy, tests/docs and tests/design, first half: the same names fail as on the base. The second half is running.
+Cured on the way: tests/design/routeSheetFloors.test.js, red on the base, reads a size that grows with the paper (tests/helpers/sheetReader.js).
+
+## For the merge
+- lane/wide-text-2026-12-25 carries two things these pages want: the word "Jump to" at 14 px on a phone (siteGrammar.css; here it is still
+  12), and the Compendium's three addresses in e2e/page-widths-rule.spec.js (one case of the old narrow width stays red here until then).
+- The size reader in tests/design/siteGrammarSheet.test.js is that lane's, letter for letter. lane/wide-forms-2026-12-25 has another for the
+  same line: take either.
 
 ## How to run the proof again
-npx vite --port 5191 --mode e2e, then E2E_BASE_URL=http://localhost:5191 npx playwright test compendium-wide --project=chromium --trace off
+npx vite --port 5191 --mode e2e, then
+E2E_BASE_URL=http://localhost:5191 npx playwright test compendium-wide compendium-hash-fold back-one-screen --project=chromium --trace off
+npx vitest run --maxWorkers=2 tests/ui/compendium*.test.jsx tests/design/compendium*.test.* tests/design/routeSheetFloors.test.js
 
 ## New sentences for a reader
-None. The row on Size and region prints the page's own headings: "Sizes (6)", "Trade routes (6)", "Regional threat (3)", "Terrain (7)".
+None. The row on Size and region prints the page's own headings, each with its count: "Sizes (6)", "Trade routes (6)",
+"Regional threat (3)", "Terrain (7)" (/compendium/tiers and every entry of it).
 
 ## Shared files changed
-src/styles/siteGrammar.css: one selector, the folded "Jump to" of a phone is 14 px, as every word that is pressed.
+tests/helpers/sheetReader.js (one line and its reason); tests/design/siteGrammarSheet.test.js (the size reader). No shared source file.
