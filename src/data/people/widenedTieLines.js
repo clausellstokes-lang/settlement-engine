@@ -36,7 +36,7 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `${r.name} wants something from ${s.name} that would cost ${s.name} friends, and ${s.name} has asked for a few days to think.`,
       (r, s) => `${r.name} wants ${s.name} to do something that everyone would get to hear of, so ${s.name} is putting off the answer.`,
       (r, s) => `${r.name}'s standing has slipped this year, and ${s.name} is working out how much of it ${s.name} still needs.`,
-      (r, s) => `${r.name} does not know whether to be pleased that ${s.name} has started to do well without ${r.name}'s help.`,
+      (r, s) => `${r.name} does not know whether to be pleased that ${s.name} has started to do well alone.`,
       (r, s) => `${s.name} has asked ${r.name} to speak for a friend as well. ${r.name} thinks one is enough.`,
       (r, s) => `${r.name} has taken up a second client who does the same work as ${s.name}.`,
     ]),

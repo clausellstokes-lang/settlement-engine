@@ -2,7 +2,7 @@
 
 Lane `lane/words-registers-2026-12-25`, cut at a923510b5d. The pass over the sentences is e604dbd5d4..a923510b5d.
 Order: the tests of tests/lint, tests/docs, tests/copy, tests/architecture, tests/audit, tests/fixtures and the registers
-that scripts keep are set to the new sentences. No sentence a person reads is changed here.
+that scripts keep are set to the new sentences. One sentence a person reads is changed here, by the chair's word.
 
 ## What stands
 - Read: the head notes of both doors, both rule books, both walkers.
@@ -33,7 +33,7 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
   - Of the lines to look at first: the siege tension prints only in its `besieged` form; the siege goals only under
     SIEGE_GOALS.under_siege; the three wartime lines only under ke('wartime'), the soldiers who pray only where soldiers
     stand; the market quarters only with the city's market squares; the song is a false alarm.
-  - Arm 2 (what 360 births print): two war rows carried, four rows gone with their words, one row named (see sentence 1).
+  - Arm 2 (what 360 births print): two war rows carried, four rows gone with their words.
   - Three strip sites that stood before the pass are banked as `not-a-draw`: two lookups and a list printed whole.
 - Rulings I took, open to a veto: the 91 older lines and the 23 rows reworded before the pass are written down too, under
   names of their own (`before`, `earlier`), so that both walkers guard again.
@@ -53,11 +53,10 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
 ## Next
 1. (done) The two registers of what a line presumes.
 2. (done, but for the reds below) The other registers and walkers of tests/lint; tests/copy, tests/audit, tests/architecture.
-3. The red names the chair sends had not come when this was written. All of these folders were run here instead
-   (tests/lint, tests/copy, tests/docs, tests/architecture, tests/audit, without the two closed files among them): every
-   red is in the next section. The two tests of tests/audit changed after that run were run by themselves, green. Four walkers
-   were not run again at the end: pageClashCensus, poolDominance and siteCoherenceRatchet are red and say the same thing on
-   both trees; exportTokenCoverage was green.
+3. (done) The chair's list, 120 cases in 52 files (lane/chair-2026-11-08, reds-after-the-wording/REGISTERS.txt). Each file of it
+   that is still red was run on both trees, before the pass and now, and the findings were laid side by side: what differs is
+   under "RED BECAUSE THE WALKER IS RIGHT" and "LEFT TO THE JOINING"; what is the same on both trees is under "RED BEFORE".
+   No case of the list says that a condition was lost in this lane's folders.
 
 ## Red, and why
 RED BECAUSE THE WALKER IS RIGHT (each waits for a word of the chair; the numbers are those of the next section):
@@ -69,6 +68,15 @@ RED BECAUSE THE WALKER IS RIGHT (each waits for a word of the chair; the numbers
   'among', 'disobedient' and 'some' into OBJECT_FOLLOWERS. It moves no printed word; it is source, so it was not done here.
 - tests/lint/styleLaw: sentences 4 to 9 ("a stranger" is a struck phrase); beside them seven older keys 'Faction information'.
 - tests/lint/samenessHideable PHASE 3 RULE 1: sentence 10, beside 19 older lines.
+LEFT TO THE JOINING, or to another lane:
+- tests/copy/legalTextPin, the Terms alone: cured on lane/account-2026-12-25, so its pin stands here as it stood. That lane also
+  moves the Privacy page, whose three pins were set here to the words of a923510b5d: at the joining, that lane's pins hold.
+- tests/lint/proseDrawnAnchors (2): ten quotes in tests/domain, tests/generators and tests/joins are lines of the state prose
+  now that the prose was reworded. Their own lanes compute them (tests/helpers/drawnProse.js). Two spent rows left the list.
+- tests/lint/proseComposed: 2363 where the ceiling is 2326; 2348 stood before the pass, 15 are the pass's (a line that no
+  longer names a fact its pool reads). The ceiling is not raised.
+- writerReach, sourceCitationIntegrity: the same findings on both trees (one digest differs, and differed before).
+- sovereigntyLightingContract, tuningRegister and negativeAssertionAnchor.walker (closed): not touched, by the chair's word.
 RED BEFORE THE PASS TOO, the same finding on both trees, untouched: architecture/powerKindNameReads (2),
 printedTradeListsRoute (2), copy/landingClaimsParity, copy/wordsBuildC RULED-7 V7, lint: domainAnyCastBaseline (5),
 generationForkRegistry, institutionLabelSeam (the CatalogTabs row), oneSpelling (17 stored service names),
@@ -94,13 +102,11 @@ D. THE RECORDS OF tests/fixtures ARE UNTOUCHED (rule 5). Their readers stand in 
    tests/store; a reader that compares old to new learns the pairs of the pass there.
 
 ## Sentences of the pass that look wrong
-Not one was changed.
-1. src/data/people/widenedTieLines.js:39, "{r} does not know whether to be pleased that {s} has started to do well without
-   {r}'s help." A person named twice in one sentence is printed by their title the second time when both people are of one
-   gender: "Bang Sang does not know whether to be pleased that Seok Yejun has started to do well without the watch captain's
-   help." It reads as a third person. Seen in 4 of 360 settlements. Proposed: "... has started to do well alone."
-   The same in "{r} pays {s} a little every month against an old loan, and still owes more than {r} likes." (it prints "still
-   owes more than the watch captain likes"). Proposed: "... and still owes a good deal."
+One was changed, by the chair's word (1).
+1. LAID, by the chair's word of 2026-12-25: src/data/people/widenedTieLines.js:39 ended "... has started to do well without
+   {r}'s help." and printed a person's title as if it were a third person.
+   STILL OPEN, the same fault: "{r} pays {s} a little every month against an old loan, and still owes more than {r} likes." prints
+   "still owes more than the watch captain likes" when both are of one gender. Proposed: "... and still owes a good deal."
 2. src/data/stressInstitutionEffects.js:390, "Sent out the party that provoked the attacks three weeks ago. No one came back,
    and they filed a false report" At a table "the party" is the players. Proposed: "Sent out the band that provoked ..."
 3. src/data/arrivalProse.js: 14 more spans now speak to the reader as "you" (41 before the pass, 55 now), such as "You hear
@@ -124,7 +130,7 @@ Not one was changed.
    stealing from a neighbour: the neighbour's own child."
 
 ## New sentences for a reader
-None. This lane writes none.
+1. src/data/people/widenedTieLines.js:39: "{r} does not know whether to be pleased that {s} has started to do well alone."
 
 ## How to run the proof again
 - `node scripts/presumption-classes-door.mjs --check` and `node scripts/presumed-things-door.mjs --check`

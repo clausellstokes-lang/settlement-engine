@@ -13,7 +13,6 @@
    "past": "a past event",
    "figure": "a figure of speech, or the trade's general service",
    "negation": "the sentence says the thing is not there",
-   "own-title": "the title of the person the sentence is about, printed at their second mention: the card holds the office, and the line says nothing of the house (the chair's ruling of 2026-12-25 on a line bound to its own title, vetoable by the owner)",
    "ruling-3": "a building's own walls, not the perimeter (the vocabulary's ruling 3)",
    "other-lane": "another coherence lane's file (COHERENCE-AGREE or COHERENCE-QUARREL): reported, never edited here",
    "reported": "a file the charter gives to no lane, or a culture table copied unread (class II(a)): reported to the chair",
@@ -39,8 +38,7 @@
   {"thing": "war", "path": ".history.currentTensions[].plotHooks[]", "text": "made its fortune in the war by betraying people", "reason": "past", "note": "the fortune was built in a past war", "towns": 11},
   {"thing": "war", "path": ".history.historicalEvents[].lastingEffects[]", "text": "Wartime property seizures remain legally unresolved", "reason": "past", "note": "the seizures were made in a past war", "towns": 92},
   {"thing": "war", "path": ".history.historicalEvents[].plotHooks[]", "text": "made its fortune in the war by betraying people", "reason": "past", "note": "the fortune was built in a past war", "towns": 41},
-  {"thing": "war", "path": ".history.legacyAnnotations[].annotation", "text": "wartime property seizures", "reason": "past", "note": "a past war's legacy", "towns": 8},
-  {"thing": "watch", "path": ".relationships[].tension", "text": "without the watch captain's help", "reason": "own-title", "denies": true, "note": "the watch stands; what is wanting is the help of the person the line begins with, named at the second mention by the title on their card (personMention.js :: secondMentions)", "towns": 4}
+  {"thing": "war", "path": ".history.legacyAnnotations[].annotation", "text": "wartime property seizures", "reason": "past", "note": "a past war's legacy", "towns": 8}
  ],
  "arm1": {
   "src/data/cultureProfiles.js": [
