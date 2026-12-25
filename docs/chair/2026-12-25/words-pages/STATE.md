@@ -11,7 +11,11 @@ No sentence a person reads is changed here.
 The quotes of a part of an old text, by hand; then the files run by name; then the red names from the whole run.
 
 ## Sentences of the pass held to be wrong
-None named yet.
+1. A LOST CONDITION, cured here (src/generators/power/ownLines.js, RESTS_ON): three lines of the religious power are found by
+   their opening words, and the pass changed the openings, so they were said where no church or priest stands. They are "The clergy
+   stand at the margins of civic life; ...", "There are clergy here, but the church has little say ..." and "The faith has a
+   settled place in public life; ...". The old condition is back on the new openings. Red without it, green with it, by
+   tests/generators/power/ownLines.test.js set to the new lines (that file is the other builder's: it needs the new lines).
 
 ## Red, and why
 Not run yet.

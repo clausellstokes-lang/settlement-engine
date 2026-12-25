@@ -53,8 +53,8 @@ export function standsHere(s) {
 const RESTS_ON = Object.freeze([
   [/^(?:Town|City) watch; [^.]*\./, (/** @type {Stands} */ here) => here.watch],
   [/^No watch or patrol stands here; [^.]*\./, (/** @type {Stands} */ here) => !here.armed],
-  [/^(?:The \w+ priest is|The local clergy serve|Clergy are present|Clergy operate here) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
-  [/^(?:Church institutions|Church holds|Clergy and church institutions|Major church institutions [^.]*\.) [^.]*\./, (/** @type {Stands} */ here) => here.church],
+  [/^(?:The \w+ priest is|The local clergy serve|Clergy are present|The clergy stand|Clergy operate here|There are clergy here,) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
+  [/^(?:Church institutions|The faith has a settled place|Church holds|Clergy and church institutions|Major church institutions [^.]*\.) [^.]*\./, (/** @type {Stands} */ here) => here.church],
   [/^(?:Well-organi[sz]ed craft guilds|Craft guilds|Artisan guilds) [^.]*\./, (/** @type {Stands} */ here) => here.guilds],
 ]);
 
