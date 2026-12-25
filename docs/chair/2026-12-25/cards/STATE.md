@@ -9,7 +9,9 @@ function answers for both (`src/generators/power/ownLines.js :: ownLinesToday`, 
 
 - The five commits up to `842fa7229d`: the seat's words, the place on the list, the army, the clergy, armed people, the trades.
 - A birth and a change lay a card by one function: `src/generators/power/cardsToday.js`, asked by `tiesToday.js :: powersAtTheEnd` and by
-  `src/domain/townEdit/powerCards.js`.
+  `src/domain/townEdit/powerCards.js`. The sentences on another power, which a new card takes off first, stand in
+  `src/data/powerPlaceNotes.js`, a leaf the reader's face reads too: a generator that asked the face for them drew the engine's tables onto
+  the first page.
 - A power renamed and named back. The ordinary words some of the forge's lines open with stay through a renaming:
   `src/domain/powerNameMatch.js :: ordinaryOpeningOf`, read by the renaming (`factionRename.js`) and by the guard (`powerNameHeld.js`).
   At the next change a renamed power's card is laid under the forge's name and takes the maker's (`powerCards.js`).
@@ -19,6 +21,8 @@ function answers for both (`src/generators/power/ownLines.js :: ownLinesToday`, 
 - From the first check: every line on armed people that was left, a second armed company's among them; a word below Significant beside
   a commander of weight; the clergy's weight, the practitioners and the criminals' shadows go both ways; a priest who has no house
   stands by their title; a war that pays is told of the trades alone.
+- From the second look: a claim that a step let fall is on the card again where the power's word, the seat and the crises are what they
+  were (`powerCards.js :: withClaimsKept`); what a maker wrote on a power is not cut when a power they name leaves (`gonePowers.js`).
 
 ## Places that read a card's sentence by its words to decide something
 
@@ -43,13 +47,17 @@ function answers for both (`src/generators/power/ownLines.js :: ownLinesToday`, 
 - "Wizard towers and mage guilds", "Mages who act together" and the ruler's line of the Arcane where nobody works magic.
 - Merchants of a strong word "without yet being the dominant commercial voice".
 - An institution of the maker's own counts as nobody armed and nobody of the clergy.
+- Two powers renamed in one step, where the first new name holds the second's old name: the second renaming goes into the first.
+- A maker's words that name the power itself keep the new name after a renaming and the way back.
 - After a name with "The" is given and taken back, some sentences that are no card keep the article.
 
 ## Red, and red on the base in the same way
 
 Compared by the names of the failing tests: `observedShapeReaders.walker`, `ruinFilterRoster.walker`, `samenessHideable.walker`,
 `powerKindNameReads`, `census2dTables`, `seatHolderLines`, `powerEconomyFreshness`, `crisisRenameCascade`, `powerRenameNameWhole`,
-`voicePlan`, `tailCrisisBatch7`, `tailCrisisBatch8`, `defenceTwinLines`, `bar2Places2Rows`, `bar3PlacesRows`, `powersReadTheRosterP31`,
+`voicePlan`, `setQuarrel`, `addPersonOverlay`, `personAttributeConstraint`, `personRenameReachesSentences`, `readersFace.pglite`,
+`pricedHousesUnsaid`, `crisisMovesUnsaid`, `presumedThings.walker`, `presumptionClasses.walker`, `domainAnyCastBaseline`,
+`arcaneClassifierCensus.walker`, `seedLoopTotality.walker`, `tuningRegister.walker` and other walkers of `tests/lint/`, `tailCrisisBatch7`, `tailCrisisBatch8`, `defenceTwinLines`, `bar2Places2Rows`, `bar3PlacesRows`, `powersReadTheRosterP31`,
 `claimsReadInHallForm`, `titleKeyDoor127`, `churchLinesElsewhere`, `powerProseNameInSentences`, and under `tests/generators/power/`:
 `seatNamedAsItSits`, `standingAgainstFigure`, `claimRungsCommanding`.
 
@@ -59,6 +67,13 @@ Compared by the names of the failing tests: `observedShapeReaders.walker`, `ruin
 and `npx vitest run tests/domain/crisisCast.test.js -t "rule 11"`. For births against the base: the same seeds in a second worktree at the
 base, the records compared without the powers' `desc` and the stakes' `reason`.
 
+## The measure over the last code
+
+Births on the same seeds are those of the base in everything but the powers' descriptions and the one reason under a mass migration. In
+settlements of all six sizes, some in a crisis and some occupied, every card came back letter for letter wherever shares and list did:
+a watch, a church, a garrison, a guild out and in, one put in and out, a crisis on and off, a ruler, a government, every power renamed.
+The settlements of the second look's findings were tried again and hold.
+
 ## What is next
 
-The second look of the fresh reader, the measure over the last code, the gates.
+Nothing is open in this lane. The program that judges card words may take up what is listed above.
