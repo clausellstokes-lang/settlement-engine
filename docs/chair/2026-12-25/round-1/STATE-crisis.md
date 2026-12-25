@@ -64,6 +64,9 @@ B. A quarrel's matter is asked of one side only. Cured in the table alone (`conf
    this lane nothing else in the record moved but the matter, its stakes, its hook, and the two places that repeat the matter (the note between two powers,
    and a person's wish that is about the quarrel). A quarrel that is already saved stays as it is.
 
+THE FIRST NINETEEN, AFTER A CHANGE. Each was asked again of settlements that were changed once through the one door, in ten kinds of change, under every crisis and under
+none (`round1CrisisAfter.test.js`). They hold as they were built; the sweep is red on the start commit.
+
 ## Every new sentence
 
 1. "The hired companies are still in {settlement}, but the occupiers allow them no work." Defence, the forces. (the chair's)
@@ -147,3 +150,4 @@ changed. One search helper is used now, with the exclusion last, and the runner 
 
 npx vitest run tests/domain/coherence/round1CrisisForces.test.js tests/domain/coherence/round1CrisisCast.test.js tests/domain/coherence/round1CrisisLines.test.js
 npx vitest run tests/domain/coherence/round1CrisisQuarrels.test.js tests/domain/coherence/round1CrisisWalls.test.js
+npx vitest run tests/domain/coherence/round1CrisisAfter.test.js
