@@ -34,7 +34,7 @@ import { defenseFactsOf, forceWordsOf } from '../defense/defenseFacts.js';
 import { powerNameWithArticle, powerVerb } from '../display/powerSentenceName.js';
 import { titleShownIn } from '../display/churchLinesElsewhere.js';
 import { isMakersWords } from '../display/makersWords.js';
-import { filterDeclared, lineText } from '../facts/drawDeclared.js';
+import { lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -47,6 +47,8 @@ import { familyNameOf, headsOldFamily, rootsOf, secretIsPast } from '../voices/r
 /** @typedef {Record<string, any>} Rec */
 const list = (/** @type {unknown} */ v) => /** @type {Rec[]} */ (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const text = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim() : '');
+/** Whether the record bears what a row of a list declares: asked of one row, nothing is drawn. @param {any} row @param {() => any} facts @param {Rec} [ctx] */
+const admits = (row, facts, ctx) => !row?.twinOf && declarationAdmits(declarationOf(row), facts(), ctx ? { ctx } : {}).admitted;
 
 // ── THE FACTS OF A PERSON ────────────────────────────────────────────────────────────────────────────────────────────
 /** @typedef {ReturnType<typeof readersOf>} Facts */
@@ -184,9 +186,9 @@ function tiesThatFit(s, f, facts, narrated) {
     if (!bears(at)) {
       if (!used.has(key)) used.set(key, usedOf(key));
       const taken = /** @type {Set<number>} */ (used.get(key));
-      const admits = (/** @type {number} */ i) => filterDeclared([pool[i]], { facts: facts(), ctx: { pair: [from, to] }, poolId: `linesThatFit:${key}`, surface: 'relationships', drawKind: 'A' }).length === 1;
+      const admitted = (/** @type {number} */ i) => admits(pool[i], facts, { pair: [from, to] });
       const others = Array.from({ length: pool.length - 1 }, (_, k) => (at + 1 + k) % pool.length).filter((i) => pool[i].trust === pool[at].trust && bears(i) && (!remembered.has(String(tie.id)) || (!pool[i].needs.length && !pool[i].excludes.length)));
-      const pick = others.find((i) => !taken.has(i) && admits(i)) ?? others.find((i) => admits(i));
+      const pick = others.find((i) => !taken.has(i) && admitted(i)) ?? others.find((i) => admitted(i));
       if (pick !== undefined) { index = pick; taken.add(pick); }
     }
     const variant = turned + index;
@@ -270,7 +272,7 @@ function hooksThatFit(s, cards, f, facts) {
         for (let k = 1; k <= lines.length; k += 1) {
           const row = lines[(at + k) % lines.length];
           const line = String(lineText(row));
-          if (held.has(line) || !hookFits(line, card, f) || !filterDeclared([row], { facts: facts(), poolId: 'linesThatFit:hooks', surface: 'npcs', drawKind: 'A' }).length) continue;
+          if (held.has(line) || !hookFits(line, card, f) || !admits(row, facts)) continue;
           held.add(line);
           moved = true;
           return line;
@@ -342,7 +344,7 @@ function secretsThatFit(s, cards, f, facts) {
     const next = chain.find((row) => row.secret !== what && !held.has(row.secret) && !/[{}]/.test(`${row.secret}${row.stakes}`) && !/thieves|guild/i.test(`${row.secret} ${row.stakes}`)
       && secretFits(row.secret, card, f) && !TRADE_NEWS.test(row.secret) && (!VENAL.has(row.secret) || VENAL.has(what)) && !denied.some((re) => re.test(row.secret))
       && kindOf({ what: row.secret, stakes: row.stakes }) === was && declared(TITLE_LINE_DECLARATIONS.secret[/** @type {never} */ (row.secret)], facts)
-      && (!row.direction || row.needs) && !row.twinOf && filterDeclared([row], { facts: facts(), ctx: { npc: cards.indexOf(card) }, poolId: 'linesThatFit:secrets', surface: 'npcs', drawKind: 'A' }).length === 1);
+      && (!row.direction || row.needs) && !row.twinOf && admits(row, facts, { npc: cards.indexOf(card) }));
     if (!next) return card;
     held.add(next.secret);
     return boundReflexives({ ...card, secret: { ...card.secret, what: next.secret, stakes: next.stakes } });
