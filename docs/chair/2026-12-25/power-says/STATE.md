@@ -1,6 +1,6 @@
 # POWER SAYS: what every power on the page Power says
 
-Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586. The lane has ended. In it: lane/join-7-2026-12-25 at 96e5bc3c21,
+Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586. The lane has ended. In it: lane/join-7-2026-12-25 at 148fa09c80,
 lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b11aaaa10. No pull request, by the order.
 
 ## For the chair
@@ -15,9 +15,16 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
    - merchants, crime we.more.none: "There's a line in the {place}'s accounts that we've agreed not to ask about."
    - nobility, place.rich: "Half the {place} is sitting for its portrait. Our grandfather's looking rather dusty."
 3. The smallest size prints "thorpe", not "thorp": the site prints it so everywhere, on that page too ("Thorpe"). placeWordOf answers "thorp"; the site's own print step makes it "thorpe".
-4. The first page weighs 39 bytes more (6 when packed), about the length of the late file's name, which the built site lists so that it can fetch it. The lines are not in it.
+4. The first page weighs 39 bytes more (22 when packed), about the length of the late file's name, which the built site lists so that it can fetch it. The lines are not in it.
 5. tests/lint/priceLines: four spoken lines are allowed there singly, each with its reason (three remarks of the merchants on prices, and "yes, dear").
 6. Whoever changes who hears the voices (the `audience` in OutputContainer.jsx) opens or closes these rows with it; nothing here has to follow.
+7. Where no house of worship stands, these cells have no line of their own left, for every line in them names the house of the faithful. The chooser then takes the same cell without the
+   tie, and after it what the speaker says of any power that counts for more, or for less. One line more in each, without the house, would mend it:
+   - artisans: religion we.more.none
+   - crime: religion we.less.rivals
+   - religion: merchants none.less.rivals; artisans we.less.friends; military they.more.friends; crime they.more.rivals; elders they.less.none; crisis.mass_migration (both of its lines)
+8. The faithful's graves, benches and candles were left as they are: people are buried, sit and light a candle where no house stands. If you see it otherwise, it is one word list in
+   src/domain/display/powerSaysNeeds.js.
 
 ## What stands
 
@@ -38,7 +45,10 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
 - A copy shared with its secrets has no seed, no config and no earlier names, and chooses what the maker's page chooses. One limit: a second group, or a power of no known kind,
   that was renamed has lost its first name there, so its lines may be others than on the maker's page. They are the same on every load.
 - Each row carries `from`, one for each of its lines: { speaker, of, cell, situation }. `of` is the one spoken of in `pairs`, or null for a cell of `rest`. `cell` is where the line was taken;
-  `situation` is the cell that says how things stand. They differ only where that cell had no line left and the same cell without the tie gave one.
+  `situation` is the cell that says how things stand. They differ only where that cell had no line left and the same cell without the tie, or what is said of any power that counts for more or for less, gave one.
+- A line that names what the place does not have is passed over (src/domain/display/powerSaysNeeds.js). Where the record holds no house of worship (a wayside shrine is none), no line of
+  the faithful or about them names a door, a step, a roof, a bell, an altar or a floor of theirs; seventeen lines where the door or the step is somebody else's are listed there and stay.
+  In a thorpe, a hamlet and a village no line names streets. The rule reads the words, so a line written later is held by it.
 - The word for the place is its size's own: thorpe, hamlet, village, town, and city for a metropolis too. Which lines may be drawn, small or large, asks the size and not the word.
 
 ## New words for a reader
@@ -55,22 +65,27 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
   exclamation mark, long dash, figure or curly mark, and no name of a power, house, god or office.
 - 300 forged settlements of six sizes, over the real lines and a stand-in: every power has its rows, no sentence twice on a page, none that a conflict, a tie or a description
   says there, nothing written into the record, and the same choice on a copy shared with its secrets.
+- All 3389 lines were searched for what a small place may lack. None names a hall, a gate, a town wall, a market square, a watch house, a guild, a bridge, a harbour, an inn or a mill.
+  Nineteen cells hold lines that name streets; two of them were cells a small place could draw.
+- 90 forged thorpes, hamlets and villages: no line names the house of the faithful where none stands, none names streets, every row has its words, nothing is said twice; and where a
+  house stands those lines are still drawn.
 - The maker's changes through the change pages' one door: a power renamed, raised, let go, another ruler. A power of the maker's own, their own words.
 - Readers: the record of a shared page and the page drawn from it, "Preview as reader", and every record: not one of the lines. The plant: the maker's page prints them all.
 - Looked at with the real lines: Black Crag, Mossgate, Cnocby, a village and a metropolis at 1440, 820 and 402, a thorpe and a hamlet at 1440; every one searched by a line of its
   own. Nothing cut, no sideways scroll. Read whole by eye: Black Crag, the village and the metropolis; the print of a metropolis. The Chronicle was read by test, not by eye.
 - After looking: the words stand upright, for a column of italics under the card's quote read as one long quote; the print keeps a power's card whole, for a card once broke
   with an empty frame at the foot of a page.
-- The built site: first page 1144985 bytes (371248 packed) against join-7's 1144946 (371242). The lines are a file of their own, 291283 bytes (88161 packed). boot-smoke passes.
+- The built site: first page 1145226 bytes (371357 packed) against join-7's 1145187 (371335). The lines are a file of their own, 291283 bytes (88161 packed). boot-smoke passes.
 - tests/property/espionageRiderDormancyFence: its number has not moved.
 
 ## What is red and why
 
-No test is red that is not red in join-7 without this lane: 513 test files were run here and there (every file that names a changed one, tests/lint, tests/architecture), and before that
+No test is red that is not red in join-7 without this lane. After the last merge, tests/lint and tests/architecture (277 files, each run alone, here and over join-7 at 148fa09c80): the
+same 112 failing tests in the same 56 files on both sides. tests/lint/poolDominance.walker did not end within 200 seconds on either side, so it says nothing here. Before that merge 513 test files were run here and there (every file that names a changed one, and those two), and before that
 tests/build, design, docs and content. The one list that still holds something of this lane is styleLaw's, point 1 above.
 Red in join-7 itself: tests/build/generationWorkerLazy once the site is built, the generation worker over its ceiling.
 
 ## The proof, run again
 
-npx vitest run --maxWorkers=2 tests/domain/display/powerSays.test.js tests/domain/display/powerSaysLines.test.js tests/domain/display/powerSaysFollow.test.js tests/domain/display/rivalNotes.test.js
+npx vitest run --maxWorkers=2 tests/domain/display/powerSays.test.js tests/domain/display/powerSaysLines.test.js tests/domain/display/powerSaysNeeds.test.js tests/domain/display/powerSaysFollow.test.js tests/domain/display/rivalNotes.test.js
 npx vitest run --maxWorkers=2 tests/components/powerSaysRows.test.jsx tests/components/powerSaysServed.test.jsx tests/pdf/powerSaysPdf.test.jsx tests/build/powerSaysLazy.test.js tests/property/powerSaysForge.test.js
