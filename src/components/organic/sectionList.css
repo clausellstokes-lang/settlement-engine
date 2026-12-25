@@ -12,6 +12,7 @@
    neither, 0. --lk-sl-dock is the one place it is read. The root is the query container of the desk form (R3). */
 .lk-sl {
   --lk-sl-dock: var(--lk-site-header, var(--sf-header-h, 0px));
+  --lk-stay: 3rem; /* how far under the header what stands beside the page stops as the page goes up: the bookmark, and a change page's right column (the owner's words of 2026-12-25) */
   --lk-sl-row: 3.25rem;
   --lk-t5: var(--oc-type-uiS);
   --_sans: 'Nunito', system-ui, sans-serif;

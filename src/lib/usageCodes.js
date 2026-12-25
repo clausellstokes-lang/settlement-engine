@@ -98,7 +98,7 @@ export const USAGE_CODES = Object.freeze({
       },
     },
     page_filter: { name: 'Filters on a page of a settlement', acts: { relationships: 'Kinds of relationship', settlements: 'Other settlements', trade: 'Trade and services' } },
-    founding_worlds: { name: 'Sample settlements', acts: { forged: 'Forged your own from one' } },
+    founding_worlds: { name: 'Sample settlements', acts: { visit: 'Visited one' } },
     support: { name: 'Support', acts: { message_sent: 'Message sent', ticket_opened: 'Ticket opened', ticket_answered: 'Ticket answered', failed: 'Was not carried out' } },
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
