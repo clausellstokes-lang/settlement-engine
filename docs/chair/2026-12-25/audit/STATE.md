@@ -14,13 +14,13 @@ Sizes: 1440x900, 820x1180, 402x874, 1024x768, 1920x1080, 2560x1440, 720x450 (a d
 | Point | Verdict | Where, and what was measured |
 | --- | --- | --- |
 | 209, 221 | holds | Crawl, saved, unsaved, shared. The paper is wholly gone 125 to 152 px under the last line of a long page, half gone about 100 px under it |
-| 260 to 263 | cured at 820 | Pixel rows, header's arrow to sheet against paper to ribbon: 60 and 60 at 1440, 60 and 57 to 73 at 1920 and 2560, 46 and 49 at 1024. At 820x1180 it was 60 against 30 to 43: the rule counted the footer, which waits behind the bar there. A phone's ground is the paper itself, so no picture shows |
+| 260 to 263 | cured at 820 | Pixel rows, header's arrow to sheet against paper to ribbon (the reading itself moves by up to 13): 60 and 60 at 1440, 60 and 57 to 73 at 1920 and 2560, 46 and 49 at 1024. At 820x1180 it was 60 against 30 to 43: the rule counted the footer, which waits behind the bar there. A phone's ground is the paper itself, so no picture shows |
 | 210 | holds | Crawl: visitor, member, saved, forged, shared. In no bookmark and in no "Actions". (The page Campaign context says when narration opens; that is no such line) |
 | 211, 239 | holds | Real wheel at 1440: a run up from 1,200 px stops at the top, nothing moves; after a pause the picture stands 1.1 s and the page is back; a strong run 1.6 s with its own way out and back on this busy machine |
 | 213, 225 | holds | Forged, saved there, same address: quills and eyes, "Change ...", "Add ...", "Hide marks", Notes with Versions, Community with Sharing and Comments; "Undo" after a change on a saved page. A phone reads and does not edit, as ordered before |
 | 215 | holds | Words of every page searched: none speaks of magic in the world at large |
 | 216 | holds | Pictures at 1440 and 402: labels and entries on the page's own two lines, one spacing |
-| 236, 247 | holds | No line ends early with nothing beside it, at any size |
+| 236, 247 | holds | No line ends early with nothing beside it, at any size; e2e/dossier-uses-the-screen green |
 | 237 | holds | No sideways scroll, nothing cut, at the six sizes; the row of tabs scrolls in itself on a phone, by design |
 | 242 | holds | e2e/town-opens-at-top (7 of 7) and visit-samples (all) |
 | 246, 272 | holds | "Jump to" on every page at 820, 720 and 402, beside "Actions" where the page has any; no lone link; the arrow floats at the lower right on a phone |
@@ -37,7 +37,7 @@ Sizes: 1440x900, 820x1180, 402x874, 1024x768, 1920x1080, 2560x1440, 720x450 (a d
 
 | Point | Verdict | Where, and what was measured |
 | --- | --- | --- |
-| 206, 224, 244 | broken for sign-in and register | All others stand on the one wide sheet, their lines as long as it. See 1 below; the page Search and the A to Z set their lists in two columns, see "To decide" |
+| 206, 224, 244 | broken for sign-in and register | All others stand on the one wide sheet, their lines as long as it (e2e/every-page-uses-its-paper, 91 of 91). See 1 below; the page Search and the A to Z set their lists in two columns, see "To decide" |
 | 221 | holds | 99 to 116 px under the last line at 1440 |
 | 237 | holds | 39 addresses at 402, 820, 1440, 1920, 2560 and at 200 percent: no sideways scroll, nothing cut |
 | 222 | holds | One gap of 24 px between buttons, 20 between rows, on all pages with sections; each press lands (e2e/jump-to, all green) |
@@ -96,9 +96,11 @@ Sizes: 1440x900, 820x1180, 402x874, 1024x768, 1920x1080, 2560x1440, 720x450 (a d
 ## Cured here
 
 - 270: src/components/changeLog/changeLogWords.js. tests/ui/changeLogTab.test.jsx was red with the new words and is green (90).
-- 260 to 263 at 820: src/styles/siteWash.css, the window left is shorter by the bar at its foot. A new case in e2e/paper-ends-with-its-text.spec.js: 67 px where 99 were due, now 99.
+- 260 to 263 at 820: src/styles/siteWash.css, the window left is shorter by the bar at its foot. A new case in e2e/paper-ends-with-its-text.spec.js: 67 px where 99 were due, now 99; in pixel rows 60 and 60 at 820, 60 and 62 at 768.
 - e2e/ribbon-one-on-every-page.spec.js: three cases were red before this lane too. They measured the last trace of a settlement's paper by the rule before the equal rooms;
   they read the card now.
+- e2e/wide-forms.spec.js: the case of the editing pages was red before this lane too. It asked that a page shorter than the window end with its text; it leaves such a page to
+  e2e/paper-ends-with-its-text.spec.js, as dossier-editing-pages does.
 
 ## Sentences for a reader that are new here
 
@@ -106,12 +108,17 @@ Sizes: 1440x900, 820x1180, 402x874, 1024x768, 1920x1080, 2560x1440, 720x450 (a d
 
 ## Red, and why
 
-- Nothing of this lane. On a machine with three browsers at once, three cases were red and are green alone or with less beside them: top-picture (under a second), back-one-subpage
-  (the Gallery at a desk and on a phone). site-search (a key within a tenth of a second) took 312 ms there and was not run again on a free machine.
+Nothing by this lane. Run in Chromium: 22 spec files, some 370 cases. Red, and each red over the build made before this lane's cures as well where it says so:
+- e2e/dossier-editing-pages.spec.js, six of 18 (at 1024, 1440 and 2560, both parts): "the last line has its room". Red before too, with readings that move from run to run
+  (-20.8 to 1.5 rem). Measured by hand on the same pages, from the first frame on and once they stand: the last press ends 33 px over the paper's end, nothing under
+  it. The cause of the reading was not found.
+- e2e/site-search.spec.js, "a key press shows its results within a tenth of a second": 250 ms in the middle at ten keys in 1.2 seconds, before too. With a key every 0.7 seconds
+  14 to 69 ms from the key to the drawn answer: the search is quick, and this machine, which has no graphics chip, falls behind in painting.
+- Red once with three browsers at once, green since with less beside them: back-one-subpage (the Gallery, at a desk and on a phone), top-picture (under a second).
 
 ## How to run it again
 
 - npm run build:edge-shared in a second worktree (its output is not committed), node e2e/support/engineServer.mjs from there, then the two dev servers of playwright.config.js.
-- npx playwright test --project=chromium --trace off <file>, for the files named above. The browser on this machine is newer than the project's Playwright, so launchOptions
+- npx playwright test --project=chromium --trace off <file>, for the files named above; no source file may be edited while they run, or the store is loaded twice. The browser on this machine is newer than the project's Playwright, so launchOptions
   need its path.
 - GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/ui/changeLogTab.test.jsx tests/design/siteGrammarSheet.test.js tests/build/paperEdge.test.js
