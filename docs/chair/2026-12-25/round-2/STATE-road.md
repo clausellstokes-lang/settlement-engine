@@ -16,25 +16,157 @@ The record keeps the ground, so it comes back with the road. Whoever writes the 
 ### A need of a house's description (class 1; slips-place)
 The question stands in `institutionDescShown.js`, through `src/domain/display/descForThePlace.js`. You lay rows in `src/data/institutionDescNeeds.js` and touch no code:
 `row([stored lines, letter for letter], { needs: [...], excludes: [...] }, plain)`.
-- The atoms are those of `factVocabulary.js` (`terrain: desert`, `river`, `route: isolated`, `institution: docks`, `tier: >= town` with its sign, `guild`, `walls`).
+- The atoms are those of `factVocabulary.js` (`terrain: desert`, `river`, `coast`, `navigable`, `goods by water`, `route: isolated`, `institution: docks`, `several smithies`, `several mills`, `tier: >= town` with its sign, `guild`, `walls`).
 - `plain` is one sentence or a list, each a string or `{ text, needs, excludes }`; the first that fits is printed.
 - Order of the answer: the stored line where it fits; else another line of the house's own pool that fits; else the plain line; else the stored line.
 - What the draw declares already (`DESC_VARIANT_DECLARATIONS`, the sibling sets) is asked too. It needs a row only for a plain line, or where the pool's first line says the same and declares nothing.
-- The draw never reads this table: no birth moves by it. A house of the maker's own making and words they wrote are never asked.
+- The draw never reads this table: no birth moves by it. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. A house of the maker's own making and words they wrote are never asked.
 
 ## The classes
-1. The question stands; the first rows (the caravanserai) are laid. The other rows of land, road, water and size are next.
-2. to 4. Next.
-5. The reader stands and is asked at the print and in every working. What a change leaves in the export list is seen with it.
-6. Next. r1-wealth is fetched first.
+1. Cured at the print (`descForThePlace.js`, the rows of `institutionDescNeeds.js`). Members the list had missed, closed with it: the fishers' landing, the fishing
+   community, the ferry's and the boatyard's own twins, the wildfowler and the mills in a desert, the sea charts of a workshop inland, the waystation, the inns,
+   the toll bridge, the caravaneers, the chroniclers, the listening post and the bowyers of a place no road reaches. Some of these stood at a birth too.
+   The peat cutter's three lines name no marsh any more, since no fact says that one lies near (`institutionDescPlain.js`).
+   The want: camels are wanted in the desert alone (`tradeListDeclarations.js :: CAMELS_WANTED`, read by the page and by `needNotBroughtIn.js`).
+   Refuted: "wherever the ground allows" and "Near water it is fresh, and inland dried" are true everywhere; rope and auctions of ships are goods, not a sea.
+2. Cured (`institutionDescVariants.js`, the three pairs; new atom `goods by water`, home `water.js`). It is a river or a port route, or docks at water a boat can
+   use: births stand whose docks lie at the sea while the trade route is the road. Docks kept where the water is gone bring nothing.
+3. Cured. The size is told once, on the line as it is printed (`toldAtSize.js`, called at the end of `institutionDescShown.js`); a change of size stores the
+   tables' own line again (`placeWords.js`), and a line that an earlier change stored as it was printed is known for the same line. Wards, quarters, districts
+   and the city's scale have their rows. The services, the income line of the markets, "city defence" in a need, the ward heads and the notables of the council too
+   (`placeLines.js`, `chainNeedShown.js`, `houseNameLinesByCulture.js`).
+4. Cured. New atoms `several smithies` and `several mills` (home `institutions.js :: severalStand`). The arrival's lines ask them in place of the size, and a stored
+   arrival is said by them at the print (`placeLines.js`). Births stand to the letter: at every one the two agree. The mills' plural is cured at the print alone.
+   Left: the bells over one church, since one church can have several.
+5. Cured by the one reader (above). The pages read it, a stored toll chain and "Central trade hub" leave the page with the road (`chainStandingOf`,
+   `strengthsShown.js`), and a landing proves the river's fish on a river and none where the water is gone (`houseInputAtHand.js`).
+   Narrower than the list in one point: river fish and sea fishing stay by a road, since the forge itself gives them there; they go where no road reaches.
+6. Cured (`tollTaken.js`, asked by the income, by the chain and by the page). A hub where nobody takes a toll runs no toll chain. The row opens on a river, at a port
+   and over a pass wherever a toll is taken, with the figure the toll row had. Rows at docks stand as they were.
+   Left: a plain road with a toll bridge or a customs house and no gate. No toll chain runs there, so no page contradicts another, and opening the row
+   would move more than a few births. A settlement saved before keeps its shares, which are figures; its row opens with its next change.
+
+## What moved in a birth
+Laid beside the start commit with r1-wealth merged: the records are the same letter for letter but where a toll row opens or a toll chain closes (class 6).
+There the shares are laid by the one reckoner, and a want that aimed at the toll chain aims at another thing. No draw is added or taken.
+
+## Lines changed in files of other lanes
+`src/data/houseNameLinesByCulture.js` (the council's notables and the ward heads), `src/data/dailyLife/dawnWork.js` (one line), `src/domain/display/tradeListDisplay.js` and
+`src/domain/facts/needNotBroughtIn.js` (the camels, the reader of the grounds, the toll chain), `src/domain/display/chainNeedShown.js` (one service's name). Merged in: lane/join-7 and lane/r1-wealth.
+
+## Seen beside, and left for the lanes that hold it
+- What a person's own title says of their work still names the old land: the keeper of a caravanserai with camels in the courtyard, a collier's woods
+  (`titleSecretsPresentations.js`, r2-persons and slips-people). `terrain: desert` and `terrain: forest` on those lines would do it, once a stored presentation is asked again.
+- The relay station that keeps its horses at a coaching inn that does not stand (slips-place: a row with `institution: tavern` or its own).
 
 ## How to run the proof
-`npx vitest run --maxWorkers=3 tests/domain/facts/groundsStanding.test.js tests/domain/display/descForThePlace.test.js`
+`npx vitest run --maxWorkers=2 tests/domain/coherence/round2Road.test.js tests/domain/coherence/round2RoadTolls.test.js tests/domain/facts/groundsStanding.test.js tests/domain/display/descForThePlace.test.js`
+The two sweeps are red on the start commit in twelve of their fifteen cases.
 
-## Every new sentence, letter for letter
+## Every new sentence, letter for letter (straight marks here, curly on the page)
 In `src/data/institutionDescNeeds.js`:
 1. A walled yard where merchants, their animals, and their goods can spend the night in safety. Water, fodder, and a guard can be had for a fee.
 2. A large walled compound for overland merchants: stabling for horses and mules, locked storage, a well, and sleeping quarters for fifty.
+3. The camp fells and stacks timber by the season, whenever timber can be had.
+4. A camp of fellers and a yard where the logs are stacked. It lives by timber, whenever timber can be had.
+5. Several mills, most of them under licence, where the grain is ground.
+6. Takes wild birds with nets, traps, and trained birds, and sells them to the households here.
+7. Nets, traps, and drying racks, kept by households whose trade is fishing.
+8. Racks for drying and salting fish, whenever fish can be had.
+9. An open stall or small covered market for fish, dried or salted, whenever fish can be had.
+10. Turns hides to leather with oak bark, whenever hides can be had, for shoes, harness, and straps. It smells foul, and stands well apart from the houses.
+11. A yard of skilled shipwrights, who build and repair vessels. It needs timber, iron fittings, and a good deal of money.
+12. Sheds and a broad yard, where heavy goods are loaded and unloaded.
+13. The office keeps order where goods are unloaded, and collects the fees.
+14. Carries heavy goods, passengers, and supplies for the army, some on fixed runs and some for hire.
+15. A family of ferrymen lives here, and owns a flat-bottomed boat.
+16. Boatbuilders work here, and make and mend small flat-bottomed craft.
+17. Sells road maps and regional surveys, and takes commissions to survey estates or sketch dungeons. Older maps are kept for reference. Adventurers, merchants, and army scouts all stop here.
+18. A room over the stable and a shared meal, for the few who come this way.
+19. The one inn here, with rooms, stabling, and a common meal. Few travellers come this way.
+20. A fortified place to stop for the night, with stabling, a well, and plain provisions. There is room for animals and loaded wagons.
+21. A yard where carters, teamsters, and drivers of pack animals can be hired. They belong to no guild.
+22. Several inns, for the few travellers who come this way.
+23. A large inn with stabling for many horses, and meals served at set hours.
+24. An office where merchants register their goods, hire guards, and join in one another's ventures.
+25. A guild of carters, teamsters, and drivers of pack animals, who move goods for hire.
+26. A bridge with a toll house. The keeper takes the passage fees, which are few, and sees to simple upkeep.
+27. Offices where caravan masters, merchants, and armed escorts do business, and have their disputes settled.
+28. A guild house that deals in news. It checks one report against another in its archive, and sells an answer in writing at a fixed price.
+29. Bowyers and fletchers under one guild. They make standard arrows by the sheaf and special broadheads, and composite bows to order.
+30. Markets held every day.
+31. Several market squares, open all year.
+32. Several lasting markets, each with a trade of its own: grain, livestock, cloth, metals, or rare goods.
+33. Several inns, for merchants, travellers, and those who stay for months.
+34. Stables, horse dealers, and farriers, where anyone who needs a new mount can find one.
+35. Furriers and fur dealers, side by side. Good fur is a luxury, and fetches a high price.
+36. Public baths with heated water. Some people come to meet their friends, and others suspect the place of vice. Nowhere here is better for rumour and news.
+37. A permanent, licensed market for the trade in people, with holding compounds, brokers' offices, and the clerks and lenders who serve them.
+38. Great banks, which lend across borders, write letters of credit, and deal in foreign coin.
+39. Several smiths: farriers, toolsmiths, and general forges.
+40. Several bakers, whose weights and prices the guild sets.
+41. Several bakers, who sell their bread to the households here.
+42. Several houses of worship.
+43. The seat of a high priest.
+44. The seat of the region's highest priest. Pilgrims come to it.
+45. The seat of the region's highest priest.
+46. Several burial grounds, with one roll of the dead between them.
+47. Several hospitals and infirmaries, run as one.
+48. Several aqueducts, with cisterns and fountains.
+49. A palace, with ministries, audience halls, and offices.
+50. Officials and clerks do the town's daily business between them, whoever gives the orders.
+51. Soldiers are quartered in several places at once.
+52. Several gaming houses, close together.
+53. Mages live and work side by side here, among towers, workshops, libraries, and merchants of reagents.
+54. Brothels, which the law allows or only tolerates.
+55. Organized prostitution, held to a few houses.
+56. The home of a powerful spellcaster.
+In `src/domain/display/institutionDescPlain.js`:
+57. Levies duties on goods that come and go by water or by road. Run by royal or municipal officials.
+58. Duties are taken here on goods that come and go by water or by road. Royal or municipal officers run it.
+59. Levies charged on all trade in and out by water or by road, collected by sworn officials.
+60. Cuts peat in season and dries it in blocks, for people to burn at home in winter.
+61. Cuts peat and dries it into blocks for the winter hearth. The work is seasonal.
+62. Digs peat while the season lasts, and sells it in dried blocks for the winter's fires.
+In `src/data/placeLines.js` (services, an income, stored arrivals):
+63. Several gangs, each running protection on its own ground.
+64. Soldiers are posted in several places.
+65. Several market squares, where people buy what they need.
+66. Monastic schools that teach reading and other basics.
+67. They know who goes where, and will sell it.
+68. Run the pickpockets, burglars, and robbers here.
+69. Access to libraries and other places of study.
+70. Burial in one of the grounds here.
+71. Runs the offices and officers of the (size).
+72. The congregations settle feast days and shared observances between them.
+73. Duties on goods sold in each market square, one of the largest sources of public money.
+74. Hammering from the forge carries (all over the place).
+75. The forge at (the place) is short of iron or charcoal, and quiet (more often than not).
+76. (Forge smoke lies over the whole place,) and the anvil rings all day long.
+77. and the anvil rings now and then
+78. The smithy can be heard at work all over (the place).
+79. The smithy at (the place) is quieter than it ought to be
+80. The forge at (the place) is cold: there is no iron (left to make blades from).
+81. The forge is making something meant for a war
+82. Carts of grain rattle off towards the mill
+In `src/data/houseNameLinesByCulture.js`:
+83. The notables here see to the (size)'s common affairs
+84. The leading notables here see to the (size)'s common business
+85. A council of the elders
+86. A loose council of the elders
+87. The elders gather
+In `src/data/dailyLife/dawnWork.js`:
+88. The forge fires are lit before sunrise, and the first hammering is heard as it grows light.
+In `src/generators/economy/economicState.js`:
+89. Duties on the goods that are landed and loaded here.
+90. Tolls on the boats and the goods that pass on the river.
+91. Tolls taken on the road over the pass.
 
 ## For the owner to strike
 - A ground the maker forced on a place whose road does not allow it (a crossroads where no roads cross) does not count either, until the road is there. The page that lists what does not go together still says so.
+- Three atoms are new words of the closed vocabulary: `goods by water`, `several smithies`, `several mills`.
+- A toll row that opens weighs what the toll row of a crossroads weighs.
+- Camels leave the list of what is needed where the land is no desert.
+
+## What is red, and why
+(to be filled after the run)

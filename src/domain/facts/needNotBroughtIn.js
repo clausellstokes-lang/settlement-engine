@@ -31,8 +31,7 @@
  * no randomness, no clock, no write.
  * @enforced-by tests/generators/faultsNeed.test.js
  */
-import { groundsStandingOf } from './groundsStanding.js';
-import { terrainClassOf } from './terrain.js';
+import { groundsStandingOf, landOf } from './groundsStanding.js'; // and no other leaf for the land: that one rides with factsOf.js, and the built site would not start
 import { goodsMarked } from './accountMarks.js';
 import { FAMILY_WORDS, familiesOf, meets, wordsOf } from './criticalImportBroughtIn.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -85,7 +84,7 @@ function keptOnImports(list, record, exports) {
   });
   const declared = kept.map((raw) => { const label = fold(labelOf(raw)); if (label === CAMELS_WANTED.text) return { ...CAMELS_WANTED, text: raw }; const row = luxuryRowOf(label); return row ? { text: raw, needs: row.needs } : raw; });
   const tier = typeof record.tier === 'string' ? record.tier : undefined;
-  return filterDeclared(declared, { facts: () => ({ tier, terrain: terrainClassOf(/** @type {import('./terrain.js').TerrainRecord} */ (record)) }), poolId: 'trade-list:imports', surface: 'economics', drawKind: 'A' })
+  return filterDeclared(declared, { facts: () => ({ tier, terrain: landOf(/** @type {{ config?: Record<string, unknown> | null }} */ (record).config) }), poolId: 'trade-list:imports', surface: 'economics', drawKind: 'A' })
     .map((line) => String(lineText(line)));
 }
 

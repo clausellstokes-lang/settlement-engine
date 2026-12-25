@@ -347,7 +347,7 @@ export const DESC_NEEDS = Object.freeze([
     "An apparatus of officials, clerks, and ward officers carries out the city's business, whoever sits above it. It works, mostly out of habit.",
     "Officials, clerks, and ward officers do the city's daily business between them, whoever gives the orders.",
     "A standing body of officials, clerks, and ward officers runs the city's administration, and stays in place when its rulers change.",
-  ], { needs: ['tier: ≥ town'] }, "Officials and clerks do the town's daily business between them, whoever gives the orders."),
+  ], { needs: ['tier: ≥ town'] }, 'Officials and clerks do the town’s daily business between them, whoever gives the orders.'),
   row([
     'Garrison forces are spread over the quarters. No single barracks can secure a metropolis.',
     'Troops quartered in several places at once, a metropolis being far too large for one garrison.',

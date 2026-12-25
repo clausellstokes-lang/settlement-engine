@@ -37,6 +37,9 @@ const GROUND_LISTS = Object.freeze(['nearbyResources', 'nearbyResourcesNative', 
 /** @param {unknown} v @returns {string} */
 const word = (v) => (typeof v === 'string' ? v.toLowerCase() : '');
 
+/** The settlement's terrain by its settings, '' where they do not say it. @param {Settings | null | undefined} config @returns {string} */
+export const landOf = (config) => word(config?.terrainType ?? config?.terrainOverride);
+
 /**
  * Does this ground stand with the place as it is now? A terrain or a route the record does not say refuses nothing.
  * @param {Settings | null | undefined} config a settlement's settings @param {unknown} key @returns {boolean}
@@ -44,7 +47,7 @@ const word = (v) => (typeof v === 'string' ? v.toLowerCase() : '');
 export function groundStands(config, key) {
   const law = Object.hasOwn(STANDS_ON, String(key)) ? /** @type {Record<string, { terrain?: string, routes?: ReadonlyArray<string>, never?: ReadonlyArray<string> }>} */ (STANDS_ON)[String(key)] : null;
   if (!law) return true;
-  const terrain = word(config?.terrainType ?? config?.terrainOverride);
+  const terrain = landOf(config);
   const access = word(config?.tradeRouteAccess);
   const route = access === 'port' && terrain === 'riverside' ? 'river' : access;
   if (law.terrain && terrain && terrain !== 'auto' && terrain !== law.terrain) return false;
