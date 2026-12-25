@@ -40,7 +40,7 @@ New files:
 - 92: left. Honey is sold and fine wax is wanted: a place can have the first and too little of the second.
 - 98: cured. The carts on the road out hold cloth, not wool. arrivalProse.js.
 - 99: cured. Where trade is slow the keeper wants to keep the house going. wantOnPrices.js.
-- 102, 190: cured. A harvest from a ground that is worked out has no card, and a chain at work names no worked-out ground as its source. chainWorkers.js.
+- 102, 190: cured. A harvest from a ground that is worked out has no card, a chain at work names no worked-out ground as its source, and no card names stone, furs or precious metals won from one. chainWorkers.js.
 - 103: cured. Leather goods and kept food come from the butcher, the dairy and the leather trades; horses from the stables. chainWorkers.js.
 - 134, 162: cured. The sentence says that some of the wool is sold raw, or that nobody works it. The annex, economy.
 - 135, 239: cured. "Of the food raised here, X comes first" stands beside bread that is bought. The annex, economy.

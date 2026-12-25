@@ -84,7 +84,8 @@ describe('who makes what, and of what', () => {
   test('a chain at work names no ground that is worked out', () => {
     expect(where(({ cards }) => cards.filter((c) => c.spent && c.from && /^(Running|Trade dependent)$/.test(c.word)).map((c) => `${c.id} from ${c.from}`))).toEqual([]);
   });
-  test('a harvest from a worked-out ground has no card', () => {
+  test('a harvest from a worked-out ground has no card, and a card names no stone, fur or ore won from one', () => {
+    expect(where(({ cards }) => cards.filter((c) => c.spent && /^(Running|Trade dependent)$/.test(c.word)).flatMap((c) => c.outs.filter((o) => ['Quarried stone', 'Furs and pelts', 'Precious metals'].includes(o)).map((o) => `${c.id} gives ${o}`)))).toEqual([]);
     expect(where(({ cards }) => cards.filter((c) => c.spent && ['reed_marsh', 'forage', 'hunting', 'river_fishing'].includes(c.id) && c.word !== 'Magically sustained').map((c) => c.id))).toEqual([]);
   });
   test('every chain with an institution of its own says its state', () => {

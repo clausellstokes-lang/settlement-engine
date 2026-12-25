@@ -7,7 +7,8 @@
  *   - `Via` names the institutions here that make or sell what the card says comes of it, and no mine or quarry that is worked out;
  *   - `From` names no ground that is worked out, unless magic keeps it up or the chain is short for want of it, and no ground its institutions don't work;
  *     a ground that stands in for it is named in its place;
- *   - what a card names is made here: no freshwater fish from the sea, no coal where only charcoal is burnt;
+ *   - what a card names is made here: no freshwater fish from the sea, no coal where only charcoal is burnt, no stone from a quarry that is
+ *     worked out;
  *   - a harvest whose ground is worked out is no harvest, and news that nobody prints or cries is no news: neither has a card.
  *
  * The record is never written. Pure: no randomness, no clock.
@@ -39,6 +40,8 @@ const WORKERS = Object.freeze({
 });
 /** The chains that are the winning of a ground's own good, and nothing more. */
 const HARVESTS = new Set(['reed_marsh', 'forage', 'hunting', 'river_fishing']);
+/** The good a chain wins from its ground, beside what is made here of goods brought in: a worked-out ground gives none. @type {Readonly<Record<string, string>>} */
+const WON_FROM_THE_GROUND = Object.freeze({ stone: 'Quarried stone', furs_north: 'Furs and pelts', precious_metals_mining: 'Precious metals' });
 /** The states of a chain at work. */
 const AT_WORK = new Set(['running', 'operational', 'entrepot', 'vulnerable']);
 /** How many outputs a card names. */
@@ -120,7 +123,10 @@ export function chainAsWorkedHere(chain, town) {
   let out = underItsWorkers(onItsGround(stoodIn ? { ...chain, resourceCondition: 'absent', resourceDepleted: false } : chain, town), town);
   if (!out) return null;
   out = withoutTheDugOut(out, town);
-  if (spent && !short && AT_WORK.has(String(chain.status))) out = { ...out, resource: null };
+  if (spent && !short && AT_WORK.has(String(chain.status))) {
+    const won = Object.hasOwn(WON_FROM_THE_GROUND, id) ? WON_FROM_THE_GROUND[id] : null;
+    out = { ...out, resource: null, ...(won ? { outputs: strings(out.outputs).filter((o) => o !== won) } : {}) };
+  }
   if (Object.hasOwn(WORKERS, id) && WORKERS[id].cardless && chainOutputsShown(/** @type {Parameters<typeof chainOutputsShown>[0]} */ (out), /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town)).length === 0) return null;
   return /** @type {C} */ (out);
 }

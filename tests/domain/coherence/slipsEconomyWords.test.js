@@ -110,6 +110,10 @@ describe('who makes what, and of what', () => {
     expect(chainSourceOf(card(town, 'beekeeping_wax'))).toBe('Ancient grove');
     expect(chainSourceOf(card(townOf({ houses: ['Weavers/Textile workers'], chains: [{ ...cloth, status: 'impaired', supply: { state: 'short', wares: ['wool'] } }], near: ['grazing_land'], spent: ['grazing_land'] }), 'textiles'))).toBe('Grazing land');
   });
+  test('a worked-out quarry gives no stone, though the brickmaker works on', () => {
+    const stone = chainOf({ chainId: 'stone', status: 'vulnerable', resource: 'Stone quarry', resourceKey: 'stone_quarry', resourceDepleted: true, processingInstitutions: ['Brickmaker'], outputs: ['Quarried stone', 'Building materials'] });
+    expect(card(townOf({ houses: ['Brickmaker'], chains: [stone], near: ['stone_quarry'], spent: ['stone_quarry'] }), 'stone').outputs).toEqual(['Building materials']);
+  });
   test('the sea gives no freshwater fish', () => {
     const fish = chainOf({ needKey: 'food_security', chainId: 'fishing', resource: 'Fishing grounds', resourceKey: 'fishing_grounds', processingInstitutions: ['Fish market'], outputs: ['Salted fish', 'Freshwater catch'] });
     expect(card(townOf({ houses: ['Fish market'], chains: [fish], near: ['fishing_grounds'] }), 'fishing').outputs).toEqual(['Salted fish']);
