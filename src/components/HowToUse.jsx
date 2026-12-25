@@ -50,7 +50,6 @@ import { VOICED_HEADER } from './howto/HandbookVoiced.jsx';
 import { doorClosed, DOOR } from '../lib/underDevelopment.js';
 import { purchasesOpen, surveyorButtonShown } from '../lib/launchGate.js';
 import { NEW_CAMPAIGN_SHOWN } from '../config/bookmarkLines.js';
-import { ANON_DRAFT_TTL_MS } from '../store/persistMerge.js';
 import { POWERS_PAGE_OPEN } from './townPages/powersPageOpen.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
 // SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4): the page is composed in the site grammar on the wash
@@ -149,9 +148,6 @@ function Q({ children }) {
   return <>&ldquo;{children}&rdquo;</>;
 }
 
-/** The hours an unsaved, signed-out settlement is kept (the store's own figure). */
-const DRAFT_HOURS = ANON_DRAFT_TTL_MS / 3_600_000;
-
 export { GUIDE_CONTROLS } from './guideControls.js';
 
 // THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the whole text of the Guide, section by section, letter for
@@ -165,7 +161,7 @@ function QuickStart() {
         <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Signed in, choose a size first: the button then reads <Q>Forge a town</Q>, or whatever size you chose.</Step>
         <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, under the list of pages.</Step>
       </ol>
-      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and this browser keeps it for {DRAFT_HOURS} hours. The <Q>Sample settlements</Q> do not count.</p>
+      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and it is kept only if you save it. The <Q>Sample settlements</Q> do not count.</p>
       <p>With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its page.</p>
     </>
   );
@@ -225,7 +221,7 @@ function ReadDossier() {
   return (
     <>
       <p>Saved or not, a settlement opens as its dossier: pages in groups, beginning at <Q>Overview</Q>. Underlined names open the person, institution or power. Your browser’s Back takes you to the page you came from.</p>
-      <p>A bookmark hangs beside every page. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there. On a smaller screen only <Q>Actions</Q> is shown, under the list of pages.</p>
+      <p>A bookmark hangs beside every page. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there. On a smaller screen only <Q>Actions</Q> is shown, beside the search.</p>
       <p><Q>Search this dossier</Q> finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.</p>
       <div className="guide-group">
         <SubHead id="choose-a-page">Choose a page to read</SubHead>
@@ -393,9 +389,8 @@ function KeepInOrder() {
       <Rows rows={[
         ['Find a settlement', <>With Cartographer, once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>, 'find-a-settlement'],
         ...(NEW_CAMPAIGN_SHOWN ? [['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>. Then press <Q>Select</Q>, mark the settlements and press <Q>Add to campaign</Q>. A settlement belongs to one campaign at a time.</>, 'group-settlements']] : []),
-        ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. Their Chronicles and versions do not come back.</>, 'keep-a-copy'],
-        ['Delete a settlement', <>Without a copy nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>, 'delete-a-settlement'],
-        ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>, 'if-your-plan-ends'],
+        ['Delete a settlement', <>Nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>, 'delete-a-settlement'],
+        ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported as a PDF for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>, 'if-your-plan-ends'],
       ]} />
       {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
       {!doorClosed(DOOR.REALM) && <p><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</p>}
@@ -525,7 +520,7 @@ function Account() {
       <Rows rows={[
         ['Profile', 'The public name and picture others see, and the display name only you see.', 'account-profile'],
         ...(surveyorButtonShown() ? [['AI provider and keys', <>With Cartographer, your own Anthropic key can run the Surveyor, the AI you ask about a settlement. <Q>Save and verify</Q> checks it.</>, 'account-ai-keys']] : []),
-        ['Data and privacy', <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>, 'account-data'],
+        ['Data and privacy', <>{purchasesOpen() && <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. </>}The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>, 'account-data'],
         ['Delete your account', <>What you have saved or shared is not deleted with your account: delete your work, or stop sharing it, first. Then, under <Q>Data and privacy</Q>, press <Q>Delete account</Q>, type DELETE, and press <Q>Delete account</Q> again. The <a href="/privacy#privacy-deletion">Privacy policy</a> tells the rest.</>, 'delete-your-account'],
         ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.', 'account-messages'],
         ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>, 'send-a-private-message'],

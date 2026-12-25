@@ -64,7 +64,7 @@ describe('UNIT D: the Description stands on the paper', () => {
     const sheet = readFileSync(join(process.cwd(), 'src/components/gallery/makerSharing.css'), 'utf8');
     const rule = (sel) => (sheet.match(new RegExp(`\\${sel}\\s*\\{([^}]*)\\}`)) || [])[1] || '';
     expect(rule('.ms-desc__area'), 'one rule beneath, the form\'s own').toMatch(/border:\s*0;[^}]*border-bottom:\s*1px solid var\(--oc-ink-hairline\)/);
-    expect(rule('.ms-desc__area'), 'the form\'s ink and size for typed words').toMatch(/color:\s*var\(--oc-ink-deepest\)[^}]*font-size:\s*15px/);
+    expect(rule('.ms-desc__area'), 'the form\'s ink and size for typed words').toMatch(/color:\s*var\(--oc-ink-deepest\)[^}]*font-size:\s*0\.9375rem/);
     expect(rule('.ms-desc__area'), 'no ground of its own').toMatch(/background:\s*transparent/);
   });
 

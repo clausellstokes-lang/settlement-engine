@@ -211,6 +211,7 @@ export function startTopPicture() {
     return true;
   };
 
+  /** Where the page stands. Read at each turn and move too: the first one after an arrival can come before the scroll's own word. */
   const onScroll = () => {
     if (scrollY > 0) { atTop = false; return; }
     if (!atTop) { atTop = true; arrived = performance.now(); }
@@ -233,6 +234,7 @@ export function startTopPicture() {
     const now = performance.now();
     const far = -e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
     const { goesOn, halfGone } = read(now, far);
+    onScroll();
     if (scrollY > 0) return;
     const target = /** @type {Element|null} */ (e.target);
     if (!parts) {
@@ -254,6 +256,7 @@ export function startTopPicture() {
   };
   const onMove = (/** @type {TouchEvent} */ e) => {
     if (!finger) return;
+    onScroll();
     const t = e.touches[0];
     const dy = t.clientY - finger.y;
     hear(LATEST_MS.finger);

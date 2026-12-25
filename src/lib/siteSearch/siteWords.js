@@ -64,7 +64,7 @@ export const SITE_WORDS = Object.freeze([
   row(['bigger town', 'change population', 'population', 'change size', 'change terrain', 'grow town'], [`${GUIDE}#change-the-size-or-land`]),
   row(['designer', 'builder', 'builder mode', 'advanced', 'customize', 'customise', 'custom town', 'choose size'], [`${GUIDE}#power-user`]),
   row(['delete town', 'delete settlement', 'remove settlement', 'throw away'], [`${GUIDE}#delete-a-settlement`, '/settlements']),
-  row(['backup', 'back up', 'json', 'download data', 'export data', 'import data', 'keep copy'], [`${GUIDE}#keep-a-copy`, part('data'), '/privacy#privacy-export']),
+  row(['backup', 'back up', 'json', 'download data', 'export data', 'import data', 'keep copy'], ['/privacy#privacy-export']),
   row(['homebrew', 'custom content', 'own gods', 'own items', 'modding'], ['/compendium/custom', '/roadmap#own-content']),
   row(['campaign', 'folder', 'group towns', 'organize', 'organise'], [`${GUIDE}#group-settlements`, `${GUIDE}#keep-your-settlements`]),
   // Sharing
@@ -76,7 +76,7 @@ export const SITE_WORDS = Object.freeze([
   row(['like', 'comment', 'report comment'], [`${GUIDE}#read-what-others-share`]),
   // At the table
   row(['pdf', 'print', 'printable', 'download pdf'], [`${GUIDE}#export-a-pdf`, `${GUIDE}#at-the-table`, '/terms#terms-pdf']),
-  row(['export', 'download'], [`${GUIDE}#export-a-pdf`, `${GUIDE}#at-the-table`, `${GUIDE}#keep-a-copy`, part('data')]),
+  row(['export', 'download'], [`${GUIDE}#export-a-pdf`, `${GUIDE}#at-the-table`]),
   row(['ai', 'chatgpt', 'llm', 'artificial intelligence', 'machine learning', 'openai', 'anthropic', 'claude', 'is this ai', 'uses ai'],
     [`${GUIDE}#narrate-a-settlement`, `${GUIDE}#account-data`, '/privacy#privacy-ai', '/terms#terms-narration']),
   row(['narrate', 'narration', 'prose', 'read aloud', 'story'], [`${GUIDE}#narrate-a-settlement`, '/terms#terms-narration', `${GUIDE}#at-the-table`]),

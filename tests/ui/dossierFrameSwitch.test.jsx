@@ -69,7 +69,8 @@ const verbsOf = (c) => words(c.querySelectorAll('.lk-verb, button'));
 // the box's actions are lines since S3 (organic/ActionLine.jsx, `.lk-act__press`); the bar's verbs are the kit's
 const ownerVerbsOf = (c) => words(c.querySelectorAll('.lk-db .lk-verb, .lk-dr .lk-act__press, .lk-dr-row__menu .lk-act__press'));
 /** The content's own region: the element that holds the tab's panel and the overlay over it. */
-const contentOf = (c) => c.querySelector('[role="tabpanel"]').closest('[style*="min-height: 300px"]');
+// RE-AIMED 2026-12-25: the region holds no least height any more (the paper ends with its text; the opening tab's bars carry it)
+const contentOf = (c) => c.querySelector('[role="tabpanel"]').closest('[style*="--dossier-ground-paint"]');
 
 describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', () => {
   test('THE MAKER\'S PAGE mounts the bar and the rail round the tab\'s page, and the actions stand in the rail alone', async () => {

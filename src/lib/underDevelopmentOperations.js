@@ -32,7 +32,7 @@ export const DOOR_OPERATIONS = Object.freeze({
   ]),
   // Custom content: its editor, its cloud copies, its corpus and its bindings to a campaign.
   [DOOR.CUSTOM_CONTENT]: Object.freeze([
-    'applyCustomContentCommand', 'applyReviewedSupplyChainCommand', 'importCustomContentArchive',
+    'applyCustomContentCommand', 'applyReviewedSupplyChainCommand',
     'loadCustomContentFromCloud', 'migrateLocalCustomContentToCloud', 'applyCampaignContentBindingMigration',
     'listCustomContentRevisions', 'loadArchivedCustomContent', 'loadCustomContentEnvironments',
     'rollbackCustomContentEnvironment', 'pinLegacyCampaignContentBindings', 'clearCloudCustomContent',

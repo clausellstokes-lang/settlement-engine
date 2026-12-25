@@ -17,6 +17,9 @@ chair-cures-2026-12-25 is merged in at e6ebd8503b, without a conflict; the low w
    390 px wide (there the row "Jump to ... Actions"); afterwards all stands where it stood, at the top and further down, on the desk 48 px
    under the header. Each pull waits out the pause at the top first. With the pull left out of the reading (the old fault) all three
    pages are red in every desk window.
+   The right column is held to its own place too, 56 px under the header (the bookmark's 48 and half a rem, so that the first lines are
+   level): with `top: 0` and with `position: static` its case is red in every desk window. And a case for the lowest window, 1280 by
+   330, on a saved page: one scroll inside the bookmark's box, nothing out of it, the last action reached; red without `data-scrolls`.
 7. TAKEN OUT: "Export dossier" is hidden from every bookmark by the chair's lane.
 8. "Visit" and "Delete" of one size by their columns, no longer by their letters: "Delete" was 62.03 px against a least width of 62, so
    a machine with wider letters read them unlike. src/styles/librarySheet.css, SettlementCard.jsx; a case with wider letters.
@@ -43,8 +46,8 @@ Nothing of this order is left.
 
 ## Red, and why
 - CAME WITH THE MERGE, the same 22 over e6ebd8503b alone: tests/ui/dossierRailLive.test.jsx (17), tests/ui/bookmarkLinesSwitch.test.jsx (3),
-  tests/components/draftActionsInTheBox.test.jsx (2). 19 of them mock src/config/bookmarkLines.js without its new
-  `exportLineShown`, and three still expect the export's line or the file's old list of names. The merged lane's to set; not touched here.
+  tests/components/draftActionsInTheBox.test.jsx (2). 18 of them mock src/config/bookmarkLines.js without its new
+  `exportLineShown`, three still expect the export's line or the file's old list of names, and one was not looked into. The merged lane's to set; not touched here.
 - Old, the same over the start commit: 16 tests of 147 neighbouring files, among them tests/lint/writerReach.walker (its register),
   tests/copy/wordsBuildC.pins, tests/lint/oneList.walker, tests/ui/libraryLivingSurface.
 - Old, the same names and the same words over the start commit: 8 cases in 6 of the 31 guards of the tree run here (clampPrimitiveBaseline,

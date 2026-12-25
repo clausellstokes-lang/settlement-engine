@@ -2,12 +2,15 @@
  * e2e/top-picture.spec.js: THE PICTURE BEHIND SHOWS AT THE TOP OF A PAGE, NOT AT ITS END (the owner's order of 2026-12-23;
  * src/lib/topPicture.js). A pull at the top takes the sheet out of the window, ever faster, until the picture stands whole (the
  * owner's order of 2026-12-25), and all is back at rest within a second;
- * half way down and at the end nothing moves; at the end the paper runs into the footer. With reduced motion nothing moves.
+ * half way down and at the end nothing moves; at the end the paper ends under its last line and a strip of the painting shows before the
+ * footer (the owner's order of 2026-12-25, every paper ends with its text). A run that arrives at the top rests there first. With reduced motion nothing moves.
  */
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
-import { makeSettlement, stubGalleryBackend } from './support/pageProof.js';
+import { makeSettlement, prepare, stubGalleryBackend } from './support/pageProof.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
+import { paperEnd } from './support/paperEnd.js';
+import { PAUSE_MS } from '../src/lib/topPicture.js';
 
 const DESK = { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' };
 const PHONE = { viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference', isMobile: true, hasTouch: true };
@@ -51,7 +54,7 @@ async function open(browser, how, path, before = async () => {}) {
     window.addEventListener = function (name, ...rest) { if (name === 'touchcancel') window.__hears = true; return add.call(this, name, ...rest); };
   });
   await page.goto(path, { waitUntil: 'load' });
-  await page.locator('.page-wash main :is(.sg, .gv-body)').first().waitFor();
+  await page.locator('.page-wash main :is(.sg, .gv-body, .dossier-ground)').first().waitFor();
   // the listeners ride a lazy chunk, after the first paint: the page is not read before they stand
   await page.waitForFunction(() => window.__hears);
   await page.waitForTimeout(600);
@@ -99,7 +102,40 @@ test('the desk: from the last turn of the wheel to rest is under a second, by th
   await ctx.close();
 });
 
-test('the desk: half way down and at the end nothing moves, and the paper runs into the footer', async ({ browser }) => {
+test('the desk: a run of the wheel that arrives at the top rests there; only turning on after the pause shows the picture', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const st = await makeSettlement(process.cwd());
+  const saved = (p) => prepare(p, { who: 'free', seed: ['save'], server: 'e2e' }, st, 'top-picture-run');
+  for (const [path, before] of [['/settlements/proof-save-1', saved], ['/terms'], ['/pricing']]) {
+    const { ctx, page } = await open(browser, DESK, path, before);
+    await page.waitForFunction(() => document.documentElement.scrollHeight > innerHeight + 700 && !document.querySelector('main [aria-busy="true"]')); // the settlement's page is laid
+    await page.mouse.move(720, 500);
+    /** From 300 px down, one run of `turns` notches: when the page came to its top, and when its sheet first moved, by its own clock. */
+    const runUp = async (turns) => {
+      await page.evaluate(() => {
+        window.scrollTo(0, 300);
+        const r = window.__run = { from: scrollY, top: null, moved: null };
+        const m = document.querySelector('main#main-content');
+        const step = () => { if (window.__run !== r) return; const t = performance.now(); if (r.top == null && scrollY <= 0) r.top = t; if (r.moved == null && m.style.translate && !/^0(px)? 0px$/.test(m.style.translate)) r.moved = t; requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      });
+      await page.waitForTimeout(200);
+      for (let i = 0; i < turns; i += 1) { await page.mouse.wheel(0, -60); await page.waitForTimeout(40); }
+      await page.waitForTimeout(900);
+      return page.evaluate(() => window.__run);
+    };
+    const short = await runUp(12);
+    expect(short.from, `${path}, positive control: it began below its top`).toBe(300);
+    expect(short.top, `${path}, positive control: it came to its top`).not.toBe(null);
+    expect(short.moved, `${path}: who stops there moves nothing`).toBe(null);
+    const long = await runUp(45);
+    expect(long.moved, `${path}: who goes on is shown the picture`).not.toBe(null);
+    expect(long.moved - long.top, path).toBeGreaterThan(PAUSE_MS - 40); // the frame that first saw the top came a little after the arrival
+    await ctx.close();
+  }
+});
+
+test('the desk: half way down and at the end nothing moves, and the paper ends before the footer', async ({ browser }) => {
   const { ctx, page } = await open(browser, DESK, '/terms');
   await page.mouse.move(720, 500);
   await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
@@ -112,17 +148,23 @@ test('the desk: half way down and at the end nothing moves, and the paper runs i
   expect(await far(page)).toMatchObject({ slide: 0, clear: 0 });
   // positive control: the same turns of the wheel at the top move it
   await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(PAUSE_MS + 100); // a page that has just come to its top rests there first
   await wheelUp(page, 3);
   await expect.poll(async () => (await far(page)).slide).toBeGreaterThan(20);
   await page.waitForTimeout(700);
   await page.evaluate(() => window.scrollTo(0, 1e6));
   await page.waitForTimeout(300);
-  // the end: down the middle of the sheet, from under the last line to the footer's dissolving head, one paper
-  const foot = await page.evaluate(() => { const l = [...document.querySelectorAll('main .sg p')].pop().getBoundingClientRect().bottom; return { from: Math.ceil(l) + 8, to: Math.floor(document.querySelector('.page-wash > footer').getBoundingClientRect().top) - 40 }; });
-  expect(foot.to - foot.from, 'positive control: a stretch to read').toBeGreaterThan(40);
+  // RE-AIMED 2026-12-25 (was: one paper down to the footer's head): under the last line the full paper, then the painting, veiled, before the footer
+  const foot = await page.evaluate(paperEnd);
+  const seen = await page.evaluate(() => window.scrollY);
+  expect(foot.end - foot.last, 'the paper ends just below the last line').toBeLessThan(150);
+  expect(foot.foot - foot.end, 'and a strip of the painting follows it').toBeGreaterThan(30);
   const { data, info } = await sharp(await page.screenshot()).raw().toBuffer({ resolveWithObject: true });
-  const lum = (x, y) => { const i = (y * info.width + x) * info.channels; return (data[i] + data[i + 1] + data[i + 2]) / 3; };
-  for (const x of [560, 720, 880]) for (let y = foot.from; y < foot.to; y += 4) expect(lum(x, y), `${x}, ${y}`).toBeGreaterThan(225);
+  const tones = (y) => Array.from({ length: 400 }, (_, k) => { const i = (y * info.width + 520 + k) * info.channels; return (data[i] + data[i + 1] + data[i + 2]) / 3; });
+  const spread = (y) => { const t = tones(y); return Math.max(...t) - Math.min(...t); };
+  const [paper, painting] = [foot.last + 5 - seen, foot.end + 4 - seen];
+  expect(Math.min(...tones(paper)), 'under the last line, the paper').toBeGreaterThan(222);
+  expect(spread(painting), 'under the paper, the painting').toBeGreaterThan(spread(paper) + 5);
   await ctx.close();
 });
 

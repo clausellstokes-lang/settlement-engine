@@ -25,6 +25,10 @@
 --   Where a ticket or a reply is deleted its rows go with it, so nobody is given a link any more, and the worker removes the files.
 --   A message with no picture takes the road it took before this file, and asks nothing of it.
 --
+-- -- WHAT DOES NOT HOLD (the three older buckets of pictures stand the same way)
+--   The limit of a day on files is not exact for many requests at the same moment: the rule is asked before a file has landed.
+--   Nothing on the server reads whether a file really is a JPEG.
+--
 -- -- THE BLIND ORDER: before the two edge functions, the worker and the page. A page that finds no bucket sends messages without pictures as before.
 --
 -- @rollback: drop policy "support pictures: an account adds to its own folder" on storage.objects; drop trigger support_pictures_go_with_account on

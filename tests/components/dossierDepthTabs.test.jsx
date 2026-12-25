@@ -652,7 +652,7 @@ describe('MagicTab — 10-facet posture + magic-free dormancy', () => {
     expect(screen.getByTestId('magic-tab')).toBeTruthy();
     // Dormancy law: no fabricated envelope for a dead-magic world.
     expect(container.querySelectorAll('[data-facet]').length).toBe(0);
-    expect(container.textContent).toMatch(/There is no magic in this world\./);
+    expect(container.textContent).toMatch(/There is no magic here\./); // the settlement's own, never the world's (the owner, 2026-12-25)
   });
 
   it('surfaces the deity⇄magic-legality coupling when a MAJOR deity regulates', () => {

@@ -23,7 +23,7 @@ import { useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
-import Button from '../primitives/Button.jsx';
+import Button from '../primitives/Button.jsx'; import useIsMobile from '../../hooks/useIsMobile.js';
 import InkMark from '../primitives/InkMark.jsx';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
@@ -51,6 +51,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads
   const customTraditions = useStore(shownCustomTraditions);
   const active = isSearchActive(query);
+  const narrow = useIsMobile(360); // under 360 px "Actions" stands at the line's end, and the hint is printed whole without its example
   const tabIds = (tabs || []).map((t) => t.id).join(' ');
   // The example: a common word this search finds on this page for this reader (dossierSearchExample.js), else none.
   const example = useMemo(() => searchExampleFor(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }),
@@ -92,7 +93,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
         role="searchbox"
         aria-label="Search this dossier"
         aria-controls={SEARCH_RESULTS_ID}
-        placeholder={example ? `Search this dossier: ${example}` : 'Search this dossier'} // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3); the example found where it is shown (WORDS 3 unit 3)
+        placeholder={example && !narrow ? `Search this dossier: ${example}` : 'Search this dossier'} // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3); the example found where it is shown (WORDS 3 unit 3)
         autoComplete="off"
       />
       {query && <Button type="button" variant="ghost" className="lk-chrome-clear" style={AS_WORDS} aria-label="Clear search"

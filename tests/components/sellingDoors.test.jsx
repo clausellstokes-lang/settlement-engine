@@ -171,7 +171,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
   // sentence the Realm's door used to withhold, in every state of the doors, so the answer is one text everywhere and
   // CLOSED_FAQ_SENTENCES holds none (its mechanism kept for the next sentence that says a closed thing runs).
   const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replaceAll('{retentionMonths}', String(RETENTION_MONTHS));
-  const TODAY = FILLED('When the period you paid for ends, your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.');
+  const TODAY = FILLED('When the period you paid for ends, your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported as a PDF for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.');
   const Q = 'What happens to my settlements if I cancel?';
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */

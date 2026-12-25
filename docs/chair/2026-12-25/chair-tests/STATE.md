@@ -31,7 +31,15 @@ The new tests bite: the home page's lines, the ribbon and the two forged towns r
 rule of 00175a4ada is made to act on a page that comes back.
 
 ## Cured
-- Nothing: no test showed one of the chair's changes to be wrong.
+After a second reading of the lane, on the chair's order. "Back to top" is hidden again when the mouse leaves the window or the
+window loses the focus, begins hidden each time it is drawn, and moves the page at once where less motion is asked for, as the
+phone bar's last seat does (nav/BackToTop.jsx, App.jsx; the one place that asks is the new lib/calmScroll.js, which ScrollCue.jsx
+reads too). In a low window the words of the opening picture keep 16 px clear of "Scroll down to see Forge" (siteLate.css; it was
+4 px inside them at 844 by 390 and 1440 by 520); at 1440 by 900, 768 by 1024 and four more sizes no box moved. The tests of all
+this red on the old code. Also new: "Visit Cnocby" from the foot of the Forge page, the forging screen seen from its top, and the
+ribbon on the Library, a settlement's page and the Realm's closed page, at 768 and 1024 too. Not changed: at 1440 by 520 the
+arrow of that line lies in the ribbon's torn head until the page is scrolled, because the picture is taller than the window.
+`npm run build` passes; `verify:dist` is red as at 2f3bb94ed6, with the same first-paint figure (1071325 against 909928).
 
 ## What is red, and why
 Red at e604dbd5d4 too, by the same names:

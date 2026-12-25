@@ -5,7 +5,7 @@
  * and the maker's other settlements are the dossier's last tab, "Community" (unit (53)).
  */
 
-.gv-page { position: relative; isolation: isolate; min-height: 100vh; }
+.gv-page { position: relative; isolation: isolate; } /* no floor of its own: main keeps one, and a short page scrolled past its foot over the picture alone (2026-12-25) */
 
 /* THE GROUND: the picture fills the window behind the page; the veil keeps a clear band at the top and lays the paper over the
    rest, so that no word stands on the picture itself. */
@@ -34,9 +34,9 @@
   .gv-ground::after { background: linear-gradient(to bottom, transparent 0, transparent 35%, var(--oc-page-ground, #fbf5e6) 100%); }
 }
 
-.gv-body { position: relative; margin: 0 auto; padding: 0 1rem 3rem; display: grid; gap: 1rem; }
-/* at 360 px and under the page's sides give the card the room its four main tabs need at 12 px (the chair's ruling of 18:01 UTC) */
-@media (max-width: 360px) { .gv-body { padding-inline: 4px; } }
+/* no room of its own at the sides: a shared settlement's paper is as wide as the maker's own page at every width (the owner's words of 2026-12-25), and main keeps the
+   sides' room for both */
+.gv-body { position: relative; margin: 0 auto; padding: 0 0 3rem; display: grid; gap: 1rem; }
 /* THE HEADROOM (the chair's message of 03:26 UTC on 2026-12-16 (d); the style guide's section 4): the page sets no room of its own
    above the dark bar, so the bar begins where a settlement's page begins its own, in main's own room (about 74 px under the header
    strip's foot at 1440 by 900): the band of the picture above the paper is that room. */
@@ -45,7 +45,7 @@
    every tab's page does, straight on the card's paper, its words on the column's text edge. */
 .gv-community { display: grid; gap: 1.25rem; padding-bottom: 2rem; }
 .gv-community__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
-.gv-community__quiet { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-secondary, #6B5340); }
+.gv-community__quiet { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--oc-ink-secondary, #6B5340); }
 .gv-community [data-lk-mark] { scroll-margin-top: 6rem; }
 /* (55) THE MAKER'S DESCRIPTION IN THE LIBRARY: the share panel's own editor, its Save a quiet word press under it */
 .gv-maker-desc__save { display: flex; justify-content: flex-end; }
@@ -56,8 +56,8 @@
 @media (max-width: 900px) { .gv-community .gv-cards .sg-cards { grid-template-columns: 1fr; gap: var(--space-7); } }
 .gv-community .gv-more { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 1rem; }
 /* what failed, said beside it: a plain line in the alert lines' house ink (makerSharing.css :: .ms-error) */
-.gv-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-rubric); }
-.gv-told { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.gv-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-rubric); }
+.gv-told { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-body, #4A3B22); }
 
 /* THE COMMENTS, STRAIGHT ON THE PAPER: no box round the list or a comment; a hairline between two comments. */
 .gv-comments { display: grid; gap: 0.9rem; scroll-margin-top: 6rem; }
@@ -68,7 +68,7 @@
 @media (min-width: 640px) { .gv-comments__count { font-size: 0.875rem; } }
 .gv-comments__head .lk-act { margin-left: 0.6rem; }
 .gv-comments__write { display: grid; gap: 0.6rem; }
-.gv-comments__used { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }
+.gv-comments__used { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }
 /* one ruled line to write on */
 .gv-comments__line {
   width: 100%; box-sizing: border-box; resize: vertical; min-height: 2.2rem;
@@ -78,9 +78,9 @@
 }
 .gv-comments__empty, .gv-readers__line--none { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: var(--lk-t3, 1.125rem); line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
 /* what is typed so far, in the form of Sharing's counts (NEW WORDS 4, row 235) */
-.gv-comments__left { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }
+.gv-comments__left { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }
 /* what a press came to, beside it, with no box (row 256): a failure in the alert lines' red, a result in the page's ink */
-.gv-said { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body, #4A3B22); }
+.gv-said { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; line-height: 1.45; color: var(--oc-ink-body, #4A3B22); }
 .gv-said--bad { color: var(--oc-rubric); }
 .gv-comments__list { list-style: none; margin: 0; padding: 0; }
 .gv-comment { padding: 0.9rem 0; }
@@ -88,7 +88,7 @@
 .gv-comment__acts { position: relative; display: flex; gap: 1rem; margin-left: auto; align-self: center; }
 /* (40, the chair's message of 05:00 UTC on 2026-12-16) "Report" and "Delete" at the name-and-date line's right end, in the date's
    ink, at 14 px, the floor for pressed words; at a phone their press stands 44 px tall by its padding, never by a larger word. */
-.gv-comment__acts .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.gv-comment__acts .lk-act__press { font-size: 0.875rem; color: var(--oc-ink-body, #4A3B22); }
 @media (max-width: 600px) { .gv-comment__acts .lk-act__press { padding-block: calc((44px - 1.35em) / 2); } }
 .gv-comment__foot { display: flex; }
 
@@ -104,7 +104,7 @@
    Report and Delete follow them there. The vote keeps its first place in the foot. */
 .gv-comment__foot { flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
 .gv-comment__foot .gv-comment__vote { margin-right: 0; }
-.gv-comment__foot > .lk-act .lk-act__press, .gv-comment__foot .gv-comment__acts .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.gv-comment__foot > .lk-act .lk-act__press, .gv-comment__foot .gv-comment__acts .lk-act__press { font-size: 0.875rem; color: var(--oc-ink-body, #4A3B22); }
 @media (max-width: 600px) { .gv-comment__foot .lk-act__press { padding-block: calc((44px - 1.35em) / 2); } }
 .gv-comment__foot .gv-comment__acts { margin-left: 0; }
 /* (a) ONE LEVEL: a comment's replies indented under it by a thin ink rule */
@@ -112,7 +112,7 @@
 .gv-comment--reply { padding: 0.6rem 0; }
 .gv-comment__more { padding: 0.3rem 0 0; }
 .gv-comments__more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; padding-top: 0.3rem; }
-.gv-comment__more .lk-act__press, .gv-comments__more .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.gv-comment__more .lk-act__press, .gv-comments__more .lk-act__press { font-size: 0.875rem; color: var(--oc-ink-body, #4A3B22); }
 .gv-comments__write--reply { margin-top: 0.6rem; }
 /* (c) THE MAKER'S MARK: the word in the dates' own ink and size, beside the maker's name (GalleryComments.jsx) */
 /* THE PIN: "Pinned" (and a pinned reply's "Reply to {name}") above the comment, in the quiet ink */
@@ -126,7 +126,7 @@
 .gv-mention-host { position: relative; }
 .gv-mention { position: absolute; left: 0; top: 100%; z-index: 6; display: grid; min-width: 12rem; padding: 0.3rem;
   background: var(--oc-page-ground, #fbf5e6); border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
-.gv-mention__name { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22);
+.gv-mention__name { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-body, #4A3B22);
   cursor: pointer; }
 /* (c3, the chair's order of 11:24 UTC): the chosen name in the kit's black blot exactly as the chosen sub tab draws it
    (organicDevices.css `.lk-tabs__sub.is-on`): a plain box of the chosen ink until masks apply, then the same tight outline. */
@@ -146,7 +146,7 @@
 
 /* "READERS SAY" (unit (48), the chair's message of 06:36 UTC on 2026-12-16): the comments' head form above them; its one line of
    the top three picks at the 14 px floor in the body's ink; "Add yours" unfolds the six phrases under it, wrapping. */
-.gv-readers__line:not(.gv-readers__line--none) { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
+.gv-readers__line:not(.gv-readers__line--none) { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
 .gv-readers__picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* (56) A SETTLEMENT THAT DOES NOT OPEN: the paper sheet on the Gallery's own painting, its height by its text; its title and the
@@ -173,6 +173,8 @@
 @media (min-width: 601px) {
   .gv-gone__wash { --gone-dl: calc(var(--wash-dl) + 240px); --gone-dr: calc(var(--wash-dr) + 240px); }
 }
+/* AND IT ENDS WITH ITS TEXT (the owner's order of 2026-12-25), its foot begun inside the sheet's own foot room as every reading page's is (siteWash.css, --foot-lap) */
+@media (min-width: 601px) { .gv-gone__wash::before { bottom: calc(52px - var(--wash-db)); } }
 /* PAPER 9, unit (10): at a phone's width the picture spans the window, and the paper that dissolves it stood 12 px in from each side (main's
    side padding), so the picture's outer 12 px stayed unveiled and met the paper's side as a straight line. The paper's layer goes
    outward by what lies between its box and the window's edge (derived, not copied: half of the window's width less the box's), its

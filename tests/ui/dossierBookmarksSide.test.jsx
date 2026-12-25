@@ -54,14 +54,18 @@ describe('THE ONE BLOCK IN "Preferences"', () => {
     let c;
     await act(async () => { c = render(<AccountBookmarksSideSection />).container; });
     expect(c.querySelector('h2, h3').textContent).toBe('Dossier bookmarks');
-    expect(c.querySelector('legend').textContent).toBe('Side');
+    // RE-AIMED 2026-12-25: two blots side by side, the site's one form of a choice, for the two round marks.
+    const set = c.querySelector('[role="group"][data-blot-set]');
+    expect(c.querySelector(`[id="${set.getAttribute('aria-labelledby')}"]`).textContent).toBe('Side');
     expect(c.textContent).toContain('Kept on this device.');
-    const radios = [...c.querySelectorAll('input[type="radio"]')];
-    expect(radios.map((r) => r.parentElement.textContent)).toEqual(['Left side', 'Right side']);
-    expect(radios[0].checked).toBe(true);
-    await act(async () => { fireEvent.click(radios[1]); });
+    expect(c.querySelector('input')).toBeNull();
+    const words = [...set.querySelectorAll('button')];
+    const chosen = () => words.map((b) => [b.getAttribute('aria-pressed'), b.classList.contains('sf-blot')]);
+    expect(words.map((b) => b.textContent)).toEqual(['Left side', 'Right side']);
+    expect(chosen()).toEqual([['true', true], ['false', false]]);
+    await act(async () => { fireEvent.click(words[1]); });
     expect(useStore.getState().displayPrefs.bookmarksSide).toBe('right');
-    expect(radios[1].checked).toBe(true);
+    expect(chosen()).toEqual([['false', false], ['true', true]]);
   });
   test('on a phone the whole part is not drawn: the choice would change nothing there (NEW WORDS 13, row 946)', async () => {
     phoneNow = true;

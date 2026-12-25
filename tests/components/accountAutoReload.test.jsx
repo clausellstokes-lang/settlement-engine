@@ -28,6 +28,7 @@ vi.mock('../../src/lib/autoReloadClient.js', () => ({
 }));
 
 import AccountAutoReloadPanel from '../../src/components/account/AccountAutoReloadPanel.jsx';
+import { flip, isOn } from '../helpers/onOff.js';
 
 beforeEach(() => {
   mocks.fetchSettings.mockReset();
@@ -42,9 +43,9 @@ afterEach(cleanup);
 describe('AccountAutoReloadPanel', () => {
   test('renders the form after load and saves mapped settings', async () => {
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    const toggle = await screen.findByLabelText(/reload credits automatically/i);
-    expect(toggle.checked).toBe(false);
-    fireEvent.click(toggle);
+    await screen.findByRole('group', { name: 'Reload credits automatically' });
+    expect(isOn('Reload credits automatically')).toBe(false);
+    flip('Reload credits automatically');
     fireEvent.change(screen.getByLabelText(/when balance falls below/i), { target: { value: '8' } });
     fireEvent.change(screen.getByLabelText(/top up to/i), { target: { value: '40' } });
     fireEvent.change(screen.getByLabelText(/monthly spending cap/i), { target: { value: '60' } });
@@ -58,7 +59,7 @@ describe('AccountAutoReloadPanel', () => {
   test('forces target above threshold on save', async () => {
     mocks.fetchSettings.mockResolvedValue({ enabled: true, thresholdCredits: 5, targetCredits: 25, monthlyCapCents: 4000, exists: true });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    await screen.findByLabelText(/reload credits automatically/i);
+    await screen.findByRole('group', { name: 'Reload credits automatically' });
     fireEvent.change(screen.getByLabelText(/when balance falls below/i), { target: { value: '30' } });
     fireEvent.change(screen.getByLabelText(/top up to/i), { target: { value: '30' } }); // == threshold
     fireEvent.click(screen.getByRole('button', { name: /save auto-reload/i }));
@@ -76,7 +77,7 @@ describe('AccountAutoReloadPanel', () => {
   test('surfaces a save error', async () => {
     mocks.saveSettings.mockRejectedValue(new Error('target_credits must exceed threshold_credits'));
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    await screen.findByLabelText(/reload credits automatically/i);
+    await screen.findByRole('group', { name: 'Reload credits automatically' });
     fireEvent.click(screen.getByRole('button', { name: /save auto-reload/i }));
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toBe('Your auto-reload settings were not saved. Try again.');
@@ -85,7 +86,7 @@ describe('AccountAutoReloadPanel', () => {
   test('a month that did not load prints no figure', async () => {
     mocks.fetchStatus.mockResolvedValue(null);
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    await screen.findByLabelText(/reload credits automatically/i);
+    await screen.findByRole('group', { name: 'Reload credits automatically' });
     expect(screen.queryByText(/This month so far/)).toBeNull(); // anchored: the form is drawn
   });
 

@@ -91,7 +91,7 @@ import {
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
 // A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
-import '../styles/siteWash.css';
+import '../styles/siteWash.css'; import '../styles/dossierFrame.css';
 import '../styles/wash/wash-dossier.css'; import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 2 (ii): on this line, so no line moves
 
 
@@ -322,7 +322,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const setActiveTab = (id, via = 'tab_click', landing = false) => { // a person's press is a screen of its own for Back; the page's own landing is not
     pendingTabViaRef.current = via; if (id !== activeTab && !past) pagePressed(); setSearchQuery(''); // opening any tab ends a search
     screens.go(id, { replace: landing || via === 'leave_question' || id === selectedTab });
-  }; const { open: openAdding, ...screens } = useDossierScreens({ of: screensOf, live: !!rawSettlement && !past?.bare, draft: hideHeader || onCreate, activeTab, adding: townAdding, setTab: _setActiveTab, setAdding: setTownAdding, onHistory: (tab) => { setSearchQuery(''); if (tab !== selectedTab) pendingTabViaRef.current = 'tab_click'; } }); const townDoor = React.useMemo(() => (mayAdd ? { saveId, open: (/** @type {string} */ kind) => { usedTool('town_page', 'open', { part: townPageCode(kind) }); openAdding(kind); } } : null), [mayAdd, saveId, openAdding]);
+  }; const { open: openAdding, ...screens } = useDossierScreens({ of: screensOf, live: !!rawSettlement && !past?.bare, activeTab, adding: townAdding, setTab: _setActiveTab, setAdding: setTownAdding, onHistory: (tab) => { setSearchQuery(''); if (tab !== selectedTab) pendingTabViaRef.current = 'tab_click'; } }); useTownPlace(screensOf, !!rawSettlement && !past?.bare); const townDoor = React.useMemo(() => (mayAdd ? { saveId, open: (/** @type {string} */ kind) => { usedTool('town_page', 'open', { part: townPageCode(kind) }); openAdding(kind); } } : null), [mayAdd, saveId, openAdding]);
   const [pendingAiAction, setPendingAiAction] = useState(null);
   // Whether the first-save WelcomeCreditCard is currently showing. When it is, it
   // owns the single violet Narrate pitch in this region, so DossierActionBand
@@ -896,7 +896,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
         {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the index of tabs (LOOK CHROME 1). */}
-        {!addingKind && <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>}
+        {!addingKind && <Suspense fallback={<div aria-hidden="true" data-search-place="" style={{ minHeight: '2.8rem' }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>}
         {!addingKind && <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
           tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />}
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
@@ -1017,4 +1017,4 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
-import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
+import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves

@@ -12,7 +12,6 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import {
   cleanup, render, screen, fireEvent, waitFor,
 } from '@testing-library/react';
-import { ACCOUNT_EXPORT_VERSION } from '../../src/lib/accountData.js';
 
 const importTableEvents = vi.fn(() => 1);
 const storeState = {
@@ -20,7 +19,6 @@ const storeState = {
   auth: { user: null },
   campaigns: [],
   savedSettlements: [],
-  executeImportReconciliationDraft: undefined,
 };
 vi.mock('../../src/store/index.js', () => {
   function useStore(selector) { return selector(storeState); }
@@ -55,7 +53,6 @@ afterEach(() => {
   storeState.auth = { user: null };
   storeState.campaigns = [];
   storeState.savedSettlements = [];
-  storeState.executeImportReconciliationDraft = undefined;
 });
 
 // STRICT K 1 (2026-12-16): the dialog's words moved by the strict pass's table
@@ -133,174 +130,4 @@ describe('CampaignImportPanel', () => {
     expect(screen.getByRole('button', { name: /Confirm this event/i })).toBeTruthy();
   });
 
-  test('reviews a structured export with explicit decisions and an honest no-write preview', async () => {
-    installMatchMedia(false);
-    importTableEvents.mockClear();
-    storeState.savedSettlements = [
-      { id: 'existing', name: 'Bellweather', settlement: { name: 'Bellweather' } },
-    ];
-    const Panel = await loadPanel();
-    render(
-      <Panel
-        campaign={{ ...campaign, settlementIds: ['existing'] }}
-        settlements={settlements}
-        onClose={() => {}}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', {
-      name: 'Add settlements from an export file',
-    }));
-    expect(await screen.findByText(/^The file is read on this device\.$/)).toBeTruthy();
-
-    const file = new File([JSON.stringify({
-      version: ACCOUNT_EXPORT_VERSION,
-      settlements: [
-        {
-          id: 'new-save',
-          name: 'Ashford',
-          tier: 'town',
-          settlement: { name: 'Ashford', tier: 'town', config: {} },
-        },
-        {
-          id: 'existing',
-          name: 'Bellweather',
-          tier: 'town',
-          settlement: { name: 'Bellweather', tier: 'town', config: {} },
-        },
-      ],
-      campaigns: [],
-    })], 'old-campaign.json', { type: 'application/json' });
-    fireEvent.change(screen.getByLabelText(/^Export file$/), {
-      target: { files: [file] },
-    });
-
-    const ashfordDecision = await screen.findByLabelText(/Choice for Ashford/i);
-    const bellweatherDecision = screen.getByLabelText(/Choice for Bellweather/i);
-    const previewButton = screen.getByRole('button', { name: /^Preview changes$/ });
-    expect(previewButton.disabled).toBe(true);
-
-    fireEvent.change(ashfordDecision, { target: { value: 'create' } });
-    const matchOption = [...bellweatherDecision.options].find(option => (
-      /Use Bellweather/i.test(option.textContent)
-    ));
-    fireEvent.change(bellweatherDecision, { target: { value: matchOption.value } });
-    expect(screen.getByRole('button', { name: /^Preview changes$/ }).disabled)
-      .toBe(false);
-
-    fireEvent.click(screen.getByRole('button', { name: /^Preview changes$/ }));
-    expect(screen.queryByText(/No changes have been written yet/i)).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Changes to apply' })).toBeTruthy();
-    expect(screen.getByText(/These changes cannot be applied\./i)).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Apply changes$/ }).disabled)
-      .toBe(true);
-    expect(importTableEvents).not.toHaveBeenCalled();
-  });
-
-  test('surfaces an injected command adapter receipt without writing through the notes path', async () => {
-    installMatchMedia(false);
-    importTableEvents.mockClear();
-    storeState.executeImportReconciliationDraft = vi.fn(async () => ({
-      status: 'applied',
-      ok: true,
-      result: { saveId: 'created-save' },
-    }));
-    storeState.auth = { user: { id: 'owner-1' } };
-    const Panel = await loadPanel();
-    render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
-
-    fireEvent.click(screen.getByRole('button', {
-      name: 'Add settlements from an export file',
-    }));
-    await screen.findByText(/^The file is read on this device\.$/);
-    const file = new File([JSON.stringify({
-      version: ACCOUNT_EXPORT_VERSION,
-      settlements: [{
-        id: 'new-save',
-        name: 'New Harbor',
-        tier: 'town',
-        settlement: { name: 'New Harbor', tier: 'town', config: {} },
-      }],
-      campaigns: [],
-    })], 'one-settlement.json', { type: 'application/json' });
-    fireEvent.change(screen.getByLabelText(/^Export file$/), {
-      target: { files: [file] },
-    });
-
-    fireEvent.change(await screen.findByLabelText(/Choice for New Harbor/i), {
-      target: { value: 'create' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: /^Preview changes$/ }));
-    fireEvent.click(screen.getByRole('button', { name: /^Apply changes$/ }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/^Changes applied$/)).toBeTruthy();
-    });
-    expect(storeState.executeImportReconciliationDraft).toHaveBeenCalledTimes(1);
-    expect(storeState.executeImportReconciliationDraft.mock.calls[0][0]).toMatchObject({
-      kind: 'import.settlement.create-and-attach',
-      executable: true,
-    });
-    expect(storeState.executeImportReconciliationDraft.mock.calls[0][1]).toMatchObject({
-      importSessionId: expect.stringMatching(/^irs:/),
-      sourceChecksum: expect.stringMatching(/^sf-import-v1:/),
-      reconcileDurable: false,
-    });
-    expect(importTableEvents).not.toHaveBeenCalled();
-  });
-
-  test('holds an unknown outcome until the user explicitly checks durable authority', async () => {
-    installMatchMedia(false);
-    storeState.auth = { user: { id: 'owner-1' } };
-    storeState.executeImportReconciliationDraft = vi.fn()
-      .mockResolvedValueOnce({
-        commandId: 'cmd:import-reconciliation:unknown',
-        kind: 'import.settlement.create-and-attach',
-        status: 'reconcile_required',
-        ok: false,
-        needsReconciliation: true,
-      })
-      .mockResolvedValueOnce({
-        commandId: 'cmd:import-reconciliation:unknown',
-        kind: 'import.settlement.create-and-attach',
-        status: 'applied',
-        ok: true,
-        replayed: true,
-      });
-    const Panel = await loadPanel();
-    render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('button', {
-      name: 'Add settlements from an export file',
-    }));
-    const file = new File([JSON.stringify({
-      version: ACCOUNT_EXPORT_VERSION,
-      settlements: [{
-        id: 'unknown-save',
-        name: 'Unknown Harbor',
-        tier: 'town',
-        settlement: { name: 'Unknown Harbor', tier: 'town', config: {} },
-      }],
-      campaigns: [],
-    })], 'unknown-outcome.json', { type: 'application/json' });
-    fireEvent.change(await screen.findByLabelText(/^Export file$/), {
-      target: { files: [file] },
-    });
-    fireEvent.change(await screen.findByLabelText(/Choice for Unknown Harbor/i), {
-      target: { value: 'create' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: /^Preview changes$/ }));
-    fireEvent.click(screen.getByRole('button', { name: /^Apply changes$/ }));
-
-    expect(await screen.findByText(/^Some changes were not applied or could not be checked$/)).toBeTruthy();
-    expect(screen.getByText(/Your choices and their results are kept on this device/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', {
-      name: /Check 1 unconfirmed change/i,
-    }));
-    await waitFor(() => {
-      expect(screen.getByText(/^Changes applied$/)).toBeTruthy();
-    });
-    expect(storeState.executeImportReconciliationDraft).toHaveBeenCalledTimes(2);
-    expect(storeState.executeImportReconciliationDraft.mock.calls[1][1])
-      .toMatchObject({ reconcileDurable: true });
-  });
 });

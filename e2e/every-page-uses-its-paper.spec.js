@@ -37,7 +37,7 @@ const PAGES = [
   '/settlements', '/first-hundred', '/founders',
 ].filter((p, i, all) => all.indexOf(p) === i);
 /** On the site with a backend, its Gallery answered from fixed data. */
-const GALLERY = ['/gallery', ...paths(galleryHubUrls()), '/gallery/by/Wren%20of%20the%20Vale', '/gallery/no-such-town'];
+const GALLERY = ['/gallery', ...paths(galleryHubUrls()), '/gallery/by/MarrowQuill', '/gallery/no-such-town'];
 /** Signed in: the Library with nothing saved, with six settlements and at an address it does not hold, and the Account. */
 const SIGNED_IN = [['/settlements', []], ['/settlements', ['Ashford', 'Brindle', 'Coldwater', 'Dunmere', 'Eastmere', 'Fallowby']],
   ['/settlements/not-held-here', ['Ashford', 'Brindle']], ['/account', []]];
@@ -151,6 +151,7 @@ test.describe('every page of the Gallery uses its paper', () => {
       test.setTimeout(120_000);
       await stubGalleryBackend(page, {});
       await open(page, path);
+      if (path.startsWith('/gallery/by/')) await expect(page.getByRole('heading', { name: 'Settlements by MarrowQuill', exact: true }), 'presence control: the maker has a page').toBeVisible({ timeout: 20_000 });
       expect(await faults(page, path)).toEqual([]);
     });
   }

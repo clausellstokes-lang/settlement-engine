@@ -17,6 +17,18 @@ Lane lane/wide-compendium-2026-12-25, cut from lane/wide-pages-2026-12-25 at 951
 6. The front page: the A to Z tile has no empty head room when no group stands beside it.
 7. The tests of these pages are set to the new law, each with its reason; e2e/compendium-wide.spec.js is new.
 
+## After the second reading: three cures
+A press on a link whose address the page already has no longer touches the history (src/hooks/sameAddress.js, read by
+src/hooks/useScreenSteps.js and frontPageBehind.js): by the standard the browser replaces the entry without its state, both counters then
+counted one too many, and "Back to the Compendium" could leave the Compendium. Such a press goes to the part again and no more. Held by
+tests/hooks/sameAddress.test.jsx and a browser case, both of which play the standard's behaviour, since Chromium keeps the state; both are
+red without the cure. No Firefox was on the machine, so none was run there. Not covered: the same address entered again in the address bar,
+which is no press. The module is in no first-paint chunk (45 bytes more in all, 1,142,236 of 1,175,492). An entry's label and value stand
+on one baseline (compendiumPage.css, .cx-facts), and the notice of Terms, Refunds, Privacy, First Hundred and every other page grows with
+the text (siteGrammar.css, .sg-notice). verify:dist is red in tests/build on engine bundles, the worker's and the prose chunk's ceilings,
+the landing's fixture, the site map and the prerender; those of them that are not the engine's were compared and fail alike without this
+step. The engine's were not compared.
+
 ## Decisions one may want to turn
 - Neighbours has no row "Jump to": it has one heading alone. Its first list stands under its line with no heading; to give it one would be a
   new sentence.
@@ -53,4 +65,4 @@ None. The row on Size and region prints the page's own headings, each with its c
 "Regional threat (3)", "Terrain (7)" (/compendium/tiers and every entry of it).
 
 ## Shared files changed
-tests/helpers/sheetReader.js (one line and its reason); tests/design/siteGrammarSheet.test.js (the size reader). No shared source file.
+tests/helpers/sheetReader.js (one line and its reason); tests/design/siteGrammarSheet.test.js (the size reader). Source: src/hooks/useScreenSteps.js (one call and its line), src/styles/siteGrammar.css (the notice's size).

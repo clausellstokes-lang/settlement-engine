@@ -66,10 +66,38 @@ describe('the button', () => {
     move(BOX.left - NEAR - 1, 722, 'mouse');
     expect(seat.hasAttribute('data-near'), 'the mouse gone').toBe(false);
   });
-  test('a press goes to the top', () => {
+  test('the mouse leaving the window hides it, and so does the window losing the focus', () => {
+    const seat = stand();
+    for (const [what, leave] of [['the mouse', () => fireEvent.pointerLeave(document.documentElement)], ['the focus', () => fireEvent.blur(window)]]) {
+      move(1022, 722, 'mouse');
+      expect(seat.hasAttribute('data-near'), `${what}: near`).toBe(true);
+      leave();
+      expect(seat.hasAttribute('data-near'), `${what}: gone`).toBe(false);
+    }
+  });
+  test('drawn again after a press, it begins hidden: no nearness is left over', () => {
+    const view = render(<BackToTop shown />);
+    const seat = () => view.container.querySelector('.sf-back-to-top');
+    seat().getBoundingClientRect = () => /** @type {DOMRect} */ (BOX);
+    move(1022, 722, 'mouse');
+    expect(seat().hasAttribute('data-near')).toBe(true);
+    view.rerender(<BackToTop shown={false} />);
+    expect(seat()).toBeNull();
+    move(200, 200, 'mouse');
+    view.rerender(<BackToTop shown />);
+    expect(seat().hasAttribute('data-near')).toBe(false);
+  });
+  test('a press goes to the top, at once where less motion is asked for', () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-    stand();
-    fireEvent.click(screen.getByRole('button', { name: 'Back to top' }));
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    const asks = window.matchMedia;
+    try {
+      for (const [less, behavior] of [[false, 'smooth'], [true, 'auto']]) {
+        window.matchMedia = /** @type {any} */ ((q) => ({ matches: less && q === '(prefers-reduced-motion: reduce)', media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+        stand();
+        fireEvent.click(screen.getByRole('button', { name: 'Back to top' }));
+        expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior });
+        cleanup();
+      }
+    } finally { window.matchMedia = asks; }
   });
 });

@@ -1177,8 +1177,8 @@ export default defineConfig({
           // depending on Rollup's grouping the closure counted ~+200 B (stub) or
           // ~+30 kB (whole closure). Pin the two modules into their own small
           // lazy chunk instead. This is safe by construction:
-          //   • The eager save/import modules (lib/saves.js, lib/accountImport.js)
-          //     DYNAMIC-import normalizeSettlement (memoized loaders), so no eager
+          //   • The eager save module (lib/saves.js)
+          //     DYNAMIC-imports normalizeSettlement (a memoized loader), so no eager
           //     chunk statically edges into this one.
           //   • assembleSettlement reaches it from the lazy `engine` chunk
           //     (engine → settlement-normalize is lazy → lazy).

@@ -10,24 +10,37 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | wide-site | fe2f1f63f2 | generate-wash-outlines.mjs, wash-home.css | both wants kept: wide-site's deals (forge 6, commons 3) and `footOf`. Read at 1440, 1920 and 2560 px the first sheet's foot still ran 207 px and the second's 261 px, so both have a foot of their own too (3rd and 2nd deal: 148 and 182 px at the most). The css is the generator's. |
 | wide-forms | c1ed1dae19 | HomeHero.jsx, siteGrammarSheet.test.js, sheetReader.js | wide-forms' line; one reader of sizes (its splitter) with the cases of all lanes |
 | wide-text | e706d9d3c0 | page-widths-rule.spec.js, washWrapper, viewGrounds, siteGrammarSheet | the old rule's file is gone; its addresses are in e2e/every-page-uses-its-paper.spec.js, the pages that are read among those whose words fill the paper |
-| wide-compendium | 5ef616ba89 | the size readers | the one reader; STILL_BEING_FITTED is empty; /set-new-password and a maker's page in the Gallery are added |
-| chair-tests | 2f3bb94ed6 | nothing | |
+| wide-compendium | c034efed61 | the size readers, useScreenSteps.js | the one reader; STILL_BEING_FITTED is empty; /set-new-password and a maker's page in the Gallery are added |
+| chair-tests | 8e531c9ba9 | nothing | |
 | visit-tests | 090feee67d | createFirstScreen.guards | "Builder mode" and "Visit" |
 | guidelines | 044377fcce | PageFailed, two account sections, libraryListStates, galleryPage.css, three censuses | the wide form of the page that failed; its colours with wide-forms' sizes; no cap; 3 px ring and the picture's height; the counts measured again (borderRadius 30, /forge 194, /settlements 265, the walk 1008) |
 | import-cut | d221dec7b0 | nothing | |
-| support-pictures | be10d893bd | nothing | |
+| support-pictures | 66b454f055 | PRIVACY_POLICY_DRAFT.md, legalLinkInk.test.jsx (with account) | both sentences; the page's digest taken again |
 | what-changes | 3aa6058ebf | editKitPage.css | the words' column as wide as the page leaves it, the right column what-changes' 16rem |
 | site-search | 73d33cb027 | page-widths-rule.spec.js, RoadmapPage.jsx, pageBackgrounds.js | wide-text's page with each entry's lasting id; /search on the one paper and in the new test. The Roadmap has no mark beside an entry any more, so the search takes the state from the heading over it |
-| cards-true | 364d705e87 | nothing | |
-| saved-on-create | 181d424e1d | GenerateWizard, DossierRail, freshSaveSharingPage, phoneChromeFloor | both: a new town opens at its top, and the change to the saved page moves nothing; /forge 202 lines, for it reaches the saved page's files |
+| cards-true | a6b6760730 | nothing | |
+| saved-on-create | dcfa0894cd | GenerateWizard, DossierRail, freshSaveSharingPage, phoneChromeFloor | both: a new town opens at its top, and the change to the saved page moves nothing; /forge 202 lines, for it reaches the saved page's files |
+| last-checks (more commits) | 09438fcfc4 | nothing | |
+| leaving-create | 4e37297fda | GenerateWizard.jsx, LeaveQuestion.jsx | its form of the rule that a town opens at its top; the question as wide as the dossier (wide-dossier), its one press without a height of its own (account) |
+| tonight | 2d353a052c | nothing | |
+| account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
+| wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
 
 ## Cures that are the join's own
 
 - b. "Ana" is not found in "Ana Maria": src/domain/townEdit/namesStanding.js, tests/ui/heldNamesWhole.test.js.
 - c. (a part) the site's search never finds the hidden Calamity page, and a test holds it.
+- a. The right column. By what-changes' order "What changes" with "Nothing changes yet." stands in it from the first moment on every page that adds or
+  edits, so it is never empty and the lines end at it from the start: nothing jumps as names are found. The one page where it was empty, a rumour that is not there,
+  has no column now. Where such a column ever holds nothing (a part for screen readers alone counts as nothing) the lines run on.
 - d. e2e/paper-edge-straightness.spec.js: the floor of the fade is 50 px.
 - e. The first screen after the day's free town runs the paper's full length already (wide-forms took the box of 720 px away); its case stands in
   e2e/every-page-uses-its-paper.spec.js.
+- g. The place on a settlement's page: src/hooks/useTownPlace.js. Back from another page of the site and a reload stand where the reader stood; a fresh
+  forge and "Visit" open at the very top. e2e/town-opens-at-top.spec.js, seven of seven. Its case of a made draft now reads the settlement saved on Create: a draft
+  is asked about and gone once it is left (leaving-create).
+- i. scripts/ops/migrationRehearsalCore.mjs has 267's own wave.
+- c. The Account's line is the chair's; "import data", "backup" and "json" lead to the Privacy page's part on a copy, no longer to the Account.
 - f. "Designer mode": the search held it as a typed word; it has "builder" and "builder mode" in its place.
 - docs/BRAND_AND_STYLE.md: its table of measures said the two old sheets; it says the one paper now. The paragraph under "Widths" is written anew, for
   the chair's reading. The line "To be filled" on where a settlement's paper ends stands until chair-cures is in.
@@ -47,13 +60,12 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 ## What is next
 
-The lanes of point 15 as each ends (leaving-create, account, tonight and wide-dossier are being joined), then the wording pass.
+The lanes of point 15 as each ends: economics-true, conflict-people, chair-cures, trait-choices, then search-words last; cures h and j; then the wording pass.
 
 ## What is red and why
 
 - 22 cases of tests/ui/dossierRailLive, tests/ui/bookmarkLinesSwitch and tests/components/draftActionsInTheBox: named in last-checks' STATE;
   lane/chair-cures-2026-12-25 sets them.
-- tests/ops/migrationRehearsal: see above.
 - The reds that stood before are in docs/chair/2026-12-25/guidelines/OLD_REDS.txt. Beside them, red at e604dbd5d4 too:
   tests/design/organicHousesTowns (2), organicPeopleTowns (2), organicSamples (1), the sample settlements the chair renews at the end.
 - A wider run (556 files that name a file two lanes changed) is under way as this is written.
@@ -66,11 +78,13 @@ The lanes of point 15 as each ends (leaving-create, account, tonight and wide-do
 
 ## Places where two lanes said the same thing in different words
 
-None yet.
+1. The button of the Privacy page's row "Jump to" for the part account renamed "A copy of your data, and deleting it". wide-text: "Exporting and deleting",
+   which is no longer true. It reads "Copy or delete" until you choose (three words at the most is the row's rule).
+2. The Guide, "Data and privacy" (account) and its lasting id (site-search): account's words stand.
 
 ## Sentences proposed to the chair
 
-None.
+1. "Copy or delete", the button named above.
 
 ## A slip, for the chair
 

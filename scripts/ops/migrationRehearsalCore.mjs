@@ -1294,6 +1294,24 @@ export const MIGRATION_WAVES = Object.freeze([
     ]),
   }),
   Object.freeze({
+    id: 'consent-all-on-default',
+    from: 267,
+    to: 267,
+    purpose: '267: consent model v4. A new account starts with all three switches on (the default of profiles.telemetry_consent, its market named); '
+      + 'no existing row is rewritten, so an account opened before keeps research and market off. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: 197\'s default is set again for new rows; the rows made meanwhile keep what their people were told.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.profiles' }),
+    ]),
+  }),
+  Object.freeze({
     id: 'support-pictures',
     from: 268,
     to: 268,

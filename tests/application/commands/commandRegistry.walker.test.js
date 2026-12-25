@@ -67,10 +67,6 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, relative, resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { standardCommandRegistry } from '../../../src/application/commands/standardCommandRegistry.js';
-import {
-  IMPORT_CAMPAIGN_ATTACH_EXISTING,
-  IMPORT_SETTLEMENT_CREATE_AND_ATTACH,
-} from '../../../src/application/commands/adapters/importReconciliationApply.js';
 import { CUSTOM_CONTENT_COMMAND_KIND } from '../../../src/domain/content/customContentCommands.js';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -91,11 +87,6 @@ const DYNAMIC_KIND_SOURCES = Object.freeze({
     vocabularySource: 'src/domain/content/customContentCommands.js CUSTOM_CONTENT_COMMAND_KIND',
     kinds: () => Object.values(CUSTOM_CONTENT_COMMAND_KIND),
   }),
-  'src/application/commands/adapters/importReconciliationApply.js': Object.freeze({
-    reason: 'makeCommandEnvelope(reconciliationDraftToCommandFields(draft, context)) — draft.kind.',
-    vocabularySource: 'src/application/commands/adapters/importReconciliationApply.js IMPORT_* kind constants',
-    kinds: () => [IMPORT_SETTLEMENT_CREATE_AND_ATTACH, IMPORT_CAMPAIGN_ATTACH_EXISTING],
-  }),
 });
 
 /**
@@ -112,7 +103,6 @@ const DYNAMIC_KIND_SOURCES = Object.freeze({
  */
 const DISPATCH_SURFACE = Object.freeze([
   'src/application/commands/canonEventCommandRecovery.js',
-  'src/application/commands/importReconciliationCommandRuntime.js',
   'src/application/commands/pendingEditCommitRuntime.js',
   // EM-C4a. The plain-edit seam: it builds its envelope with makeCommandEnvelope
   // through the plainEditApply adapter, so its kind (settlement.plain-edit.apply) is
@@ -383,16 +373,6 @@ function filesReferencing(identifier, definedIn) {
     .sort();
 }
 
-/** The COMMAND_DRAFT_KINDS admission set, source-scanned. It is module-private
- *  in importReconciliationSession.js, so it cannot be imported — only read. */
-function reconciliationAdmissionKinds() {
-  const code = stripComments(
-    readFileSync(join(REPO_ROOT, 'src/lib/importReconciliationSession.js'), 'utf8'),
-  );
-  const block = /const\s+COMMAND_DRAFT_KINDS\s*=\s*new Set\(\[([^\]]*)\]\)/.exec(code);
-  if (!block) return null;
-  return [...block[1].matchAll(/'([^']+)'/g)].map((match) => match[1]).sort();
-}
 
 describe('THE COMMAND-REGISTRATION WALKER (no unregistered capability)', () => {
   const sites = censusEnvelopeSites();
@@ -409,7 +389,8 @@ describe('THE COMMAND-REGISTRATION WALKER (no unregistered capability)', () => {
     // 2026-07-27: content.definition.mass-update retired per R-5b #6; floor
     // re-baselined 11 -> 10. The exact 10-kind toEqual in commandRegistry.test.js
     // is the stronger pin; this stays a scanner-collapse floor only.
-    expect(denominator.length).toBeGreaterThanOrEqual(10);
+    // 2026-12-25: the two import kinds went with the account's file; floor 10 -> 9, today's exact count.
+    expect(denominator.length).toBeGreaterThanOrEqual(9);
   });
 
   test('every envelope site resolves to a kind OR is a declared dynamic source', () => {
@@ -476,7 +457,6 @@ describe('THE COMMAND-REGISTRATION WALKER (no unregistered capability)', () => {
     expect(staticKinds).toContain('settlement.plain-edit.apply');
     // And the dynamic vocabularies really contributed their families.
     expect(denominator).toContain('content.environment.migrate');
-    expect(denominator).toContain('import.campaign.attach-existing');
   });
 
   test('the dotted LOOKALIKE kinds are neither in the denominator nor registered', () => {
@@ -491,17 +471,6 @@ describe('THE COMMAND-REGISTRATION WALKER (no unregistered capability)', () => {
     ).toEqual([]);
   });
 
-  test('the declared import vocabulary MATCHES the real admission gate', () => {
-    // DYNAMIC_KIND_SOURCES declares the import family from the adapter constants,
-    // but the value that actually reaches makeCommandEnvelope is `draft.kind`,
-    // gated two modules away by COMMAND_DRAFT_KINDS in importReconciliationSession.js.
-    // If those two drift apart, the declaration above is fiction.
-    const admitted = reconciliationAdmissionKinds();
-    expect(admitted, 'COMMAND_DRAFT_KINDS could not be read — the scan broke').not.toBeNull();
-    expect(admitted).toEqual(
-      [...DYNAMIC_KIND_SOURCES['src/application/commands/adapters/importReconciliationApply.js'].kinds()].sort(),
-    );
-  });
 });
 
 describe('THE DISPATCH SURFACE (no undeclared way to reach the executor)', () => {

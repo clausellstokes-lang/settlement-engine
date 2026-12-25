@@ -307,6 +307,45 @@ function placeUnderBar(frame, rail) {
 }
 
 /**
+ * "ACTIONS" STANDS AT THE END OF THE SEARCH LINE (the owner's words of 2026-12-25: every page "should efficiently and effectively use the
+ * space"): where the bookmark is the row (a window under 80rem), the row holds "Actions" alone and takes no line of its own: it is
+ * drawn on the line of the search, whose field keeps the room for it (styles/organicChrome.css), or, on a page with no search (a part
+ * being edited, added or changed), on the line of that page's heading. The distance is read from the boxes, so a notice or a second row
+ * of pages between them moves nothing. It stays a docked row as before: under the site's header while the page scrolls, and then on its
+ * own paper (`data-docked`).
+ */
+function liftRow(frame) {
+  const row = frame?.querySelector('.lk-sl-jump');
+  if (!row) return;
+  const seen = (/** @type {any} */ el) => (el && el.offsetHeight ? el : null);
+  // the search, or the place that is kept for it while its code loads (OutputContainer.jsx)
+  const card = frame.closest('.dossier-ground') || frame.closest('.lk-dossier-card');
+  const line = seen(card?.querySelector('[role="search"] input') ?? card?.querySelector('[data-search-place]'))
+    ?? [...frame.querySelectorAll('.lk-sl-column .ek-page__heading')].find(seen);
+  const list = frame.querySelector('.lk-sl');
+  if (line && list && row.offsetHeight) {
+    // the middle of the field, or of a heading's first row
+    const first = !line.matches('.ek-page__heading') ? line.offsetHeight : Math.min(line.offsetHeight, parseFloat(getComputedStyle(line).lineHeight) || line.offsetHeight);
+    frame.style.setProperty('--lk-row-up', `${placeOf(list) - (placeOf(line) + first / 2 - row.offsetHeight / 2)}px`);
+    row.setAttribute('data-lifted', '');
+  } else {
+    frame.style.removeProperty('--lk-row-up');
+    row.removeAttribute('data-lifted');
+  }
+}
+/** An element's place down the document as it is laid out, whatever an arrival's movement shows for the moment. */
+function placeOf(/** @type {any} */ el) {
+  let y = 0;
+  for (let at = el; at; at = at.offsetParent) y += at.offsetTop;
+  return y;
+}
+/** Whether the row stands docked under the site's header: then it lies over the page's words, on its own paper. */
+function dockRow(frame) {
+  const row = frame?.querySelector('.lk-sl-jump');
+  if (row) row.toggleAttribute('data-docked', window.scrollY > 0 && row.offsetHeight > 0 && row.getBoundingClientRect().top <= (parseFloat(getComputedStyle(row).top) || 0) + 0.5);
+}
+
+/**
  * A PART'S HEAD LINE (BOX FOLDS 1, F2): a native disclosure holding its line alone, the kit's section fold by its two classes (its
  * mark, its target); the part's body is the disclosure's next sibling, which the sheet folds. ITS NAME IS ITS WORDS: a browser
  * counts the kit's drawn mark into a line's name (measured in Chromium: "Actions ▴" under the mark of that hour), so the line names itself by its words alone;
@@ -539,7 +578,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const frameEl = useRef(null);
   // THE SIDE (line (j)): the device's display preference, the left unless it says the right.
   const right = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
-  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current, railEl.current); }, []);
+  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current, railEl.current); liftRow(frameEl.current); dockRow(frameEl.current); }, []);
   const railRef = useCallback((el) => {
     railEl.current = el;
     measure();
@@ -563,6 +602,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     let soon = 0;
     const rise = () => {
       soon = 0;
+      dockRow(frameEl.current);
       const pin = railEl.current?.parentElement; const f = frameEl.current;
       if (!pin || !f) return;
       const up = window.scrollY > 0 && pin.getBoundingClientRect().top <= (parseFloat(getComputedStyle(pin).top) || 0) + 1;

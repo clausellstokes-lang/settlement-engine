@@ -5,7 +5,7 @@ The owner, 2026-12-25: "in the support page, add an option where they can attach
 
 ## What a person sees
 
-Under the message, on the Support page, in New ticket and in a reply: "Add pictures", and beside it that they are optional, four at most.
+Under the message, on the Support page, in New ticket and in a reply: "Add pictures", and beside it "Optional, up to four."
 A picture is chosen, dropped anywhere on the form or pasted. Each stands small with a red "Remove" under it. In the ticket's thread the
 pictures stand small under the words they came with; a press opens one whole in its place, a second press puts it away. The staff's desk shows
 the same. Who adds none sends as before, by the calls that stood before. Signed out, the page is as it was.
@@ -17,9 +17,17 @@ the same. Who adds none sends as before, by the calls that stood before. Signed 
 - A message and its pictures are written in one transaction or not at all; four at most; each from the writer's own folder, there, and of
   no other message (its name is the key of public.support_pictures, which no client reads or writes).
 - 24 pictures a person in 24 hours, and no more files once the last 24 hours hold 36 MB. The number is counted again, one at a time, when a message is written.
+  This limit on files is not exact for many requests at the same moment, since the rule is asked before a file has landed.
+- Nothing on the server reads whether a file really is a JPEG. The three older buckets of pictures stand the same way in both.
 - Links are made by account-actions and admin-actions alone, for whoever the database lets read the thread, and end after five minutes.
 - An account deleted: its rows go at once, by a trigger on profiles; its files go with the deletion's own job, which is not done before the
   folder is empty and is run again where it is not.
+
+## What a second press sends
+
+Where the server answered that nothing was written (a refusal, the hour's limit), the pictures keep their names, so the files that are up
+are not put up twice. Where no answer came, or a picture is of another message already or is there no more, they take new names. After a
+good answer only the pictures that went leave the row; one dropped or pasted meanwhile stays.
 
 ## How a file with no message is removed
 
@@ -32,7 +40,7 @@ system_config account_deletion_last_run, strayPictures. It works only while that
 
 On the Support page and in Account (src/copy/supportPictures.js):
 - Add pictures
-- Optional, up to four. You can also drop or paste them here.
+- Optional, up to four.
 - Remove
 - A message can carry four pictures.
 - "{name}" is not a PNG, JPEG or WebP picture.
@@ -44,10 +52,14 @@ Spoken by a screen reader:
 - Picture {n} of {count}, whole
 Where the pictures did not go through (notSent):
 - Nothing was sent, because the pictures did not go through. Try again, or remove them.
+Where they did not because the day is full (dayFull):
+- Nothing was sent: too many pictures for one day. Remove them, or try again tomorrow.
 The Privacy page, under "Your account and your work":
-- Pictures you send to Support are kept with your ticket, only you and Support can open them, and they are deleted with the ticket or with your account.
+- Pictures you send to Support are kept with your ticket until your account is deleted. Only you and Support can open them. If a message fails to send, its pictures are deleted after about a day.
+The Privacy page, under "Deleting your account", among what goes: "the pictures you sent to Support". The same facts stand in
+docs/legal/PRIVACY_POLICY_DRAFT.md, sections 2 and 9.
 
-The version of the Privacy policy (2) was not raised: that is the chair's to say.
+The version of the Privacy policy (2) was not raised: the chair raises it once, at the end.
 
 ## Order of the deploy (the owner's hand)
 
@@ -60,7 +72,7 @@ deploy, send one message with a picture, open it in Account and at the desk, and
 
 ## Proof, and how to run it again
 
-- npx vitest run tests/security/supportPictures.pglite.test.js (25), tests/components/supportPictures.test.jsx (18)
+- npx vitest run tests/security/supportPictures.pglite.test.js (25), tests/components/supportPictures.test.jsx (23)
 - deno task test:edge, and deno task check:edge
 - npx playwright test e2e/support-pictures.spec.js --project=chromium --trace off (6 cases: 1440 by 900 and 390 by 844, the desk, no picture).
   The browser rig starts the engine's server, which needs the engine's bundle: npm run build:edge-shared first, and do not commit what it writes.

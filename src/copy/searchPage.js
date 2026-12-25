@@ -43,7 +43,7 @@ export const pageLines = Object.freeze({
 export const accountLines = Object.freeze({
   profile: 'Your public name, your picture and your display name.',
   ai: 'Your own AI key, for the Surveyor.',
-  data: 'Download your work, bring it back, or delete your account.',
+  data: 'What we record, and how to delete your work or your account.',
   messages: 'What other people and SettlementForge write to you.',
   preferences: 'The side the bookmark is on, and the email about new features.',
   security: 'Your password, your recovery questions and the devices signed in.',

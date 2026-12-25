@@ -13,8 +13,8 @@
  *      the reliance tag carries ONE line saying what each counts; everywhere else it carries none.
  *   2. The line names what the town leans on in the Magic tab's own words (its "· for …" list), and the capability in
  *      the bar's own word, spoken plainly.
- *   3. The Magic tab's headline stays one word (T2-26) and a caption above it says it is the world's measure, not the
- *      town's; a dead-magic world prints its sentence with no caption.
+ *   3. The Magic tab says nothing of the magic of the world at large (the owner's order of 2026-12-25; before it a headline of one
+ *      word stood there under a caption); a settlement without magic prints its one sentence.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -71,11 +71,11 @@ function overviewRead(t) {
 function magicTabRead(t) {
   const { container, unmount } = render(<MagicTab settlement={t} />);
   const forText = container.querySelector('[data-testid="magic-reliance-for"]')?.textContent || '';
-  const scope = container.querySelector('[data-testid="magic-headline-scope"]')?.textContent ?? null;
   const line = container.querySelector('[data-testid="magic-tab"] > p')?.textContent ?? null;
-  const head = line === null ? null : line.slice((scope ?? '').length).trim();
+  const first = container.querySelector('[data-testid="magic-tab"] :is(h2, h3)')?.textContent ?? null;
+  const text = container.textContent || '';
   unmount();
-  return { relyFor: forText.replace(/^ · for /, ''), head, scope };
+  return { relyFor: forText.replace(/^ · for /, ''), line, first, text };
 }
 
 describe('PAGE-1 MAGIC: where reliance and capability sit apart, the Overview says what each counts', () => {
@@ -106,16 +106,16 @@ describe('PAGE-1 MAGIC: where reliance and capability sit apart, the Overview sa
     expect(lined).toBe(apart);
   }, 600_000);
 
-  test('the Magic tab: the headline stays one word, under a caption that says it is the world\'s measure', () => {
+  test('the Magic tab: no headline and no caption of the world\'s magic; it opens with the settlement\'s own', () => {
     /** @type {string[]} */ const failures = [];
     for (const { seed, t } of POOL) {
       const m = magicTabRead(t);
-      if (!m.head || m.head.split(/\s+/).length !== 1) failures.push(`${seed}: headline "${m.head}"`);
-      if (m.scope !== 'In the world at large: ') failures.push(`${seed}: caption "${m.scope}"`);
+      if (m.line !== null) failures.push(`${seed}: a line over the first section, "${m.line}"`);
+      if (m.first !== 'Magic in this settlement') failures.push(`${seed}: opens with "${m.first}"`);
+      if (/world/i.test(m.text)) failures.push(`${seed}: speaks of the world`);
     }
     expect(failures).toEqual([]);
     const dead = magicTabRead({ ...POOL[0].t, config: { ...POOL[0].t.config, magicExists: false } });
-    expect(dead.head).toBe('There is no magic in this world.');
-    expect(dead.scope).toBeNull();
+    expect(dead.line).toBe('There is no magic here.');
   }, 600_000);
 });

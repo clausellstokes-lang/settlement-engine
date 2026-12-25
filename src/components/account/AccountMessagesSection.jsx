@@ -17,7 +17,8 @@ import MailList from './mail/MailList.jsx';
 import MailConversation from './mail/MailConversation.jsx';
 import MailWriting from './mail/MailWriting.jsx';
 import MailSettings from './mail/MailSettings.jsx';
-import { Choice, Paused, Said, TALL } from './mail/MailParts.jsx';
+import { Choice } from './OnOff.jsx';
+import { Paused, Said } from './mail/MailParts.jsx';
 import { MAIL_WORDS as W, refusalWords } from '../../copy/privateMessages.js';
 import { GHOST_LINE } from './accountTheme.js';
 import { isPublicName } from '../../lib/routes.js';
@@ -137,7 +138,7 @@ function MessagesPage({ onReply, onTicket, to }) {
   if (writing) {
     return (
       <div className="mail">
-        {paused && <Button variant="ghost" onClick={() => close({ writing: null })} style={{ alignSelf: 'flex-start', ...GHOST_LINE.md, ...TALL }}>{W.back}</Button>}
+        {paused && <Button variant="ghost" onClick={() => close({ writing: null })} style={{ alignSelf: 'flex-start', ...GHOST_LINE }}>{W.back}</Button>}
         <h3 className="mail-subject">{writing.forward ? W.forward : W.write}</h3>
         {paused ? <Paused ticket={paused} onTicket={onTicket} /> : <MailWriting mail={mail} forward={writing.forward} begin={writing.to} off={off} leaveRef={leaveRef} onPaused={readSettings} onCancel={() => close({ writing: null })}
           onSent={(sent) => {
@@ -170,7 +171,7 @@ function MessagesPage({ onReply, onTicket, to }) {
             </Choice>
           ))}
         </div>
-        <Button id="mail-write" variant="primary" style={TALL} onClick={() => {
+        <Button id="mail-write" variant="primary" onClick={() => {
           if (off) setSaid({ words: refusalWords('mail_off'), bad: true });
           else go({ writing: { forward: null } });
         }}>{W.write}</Button>

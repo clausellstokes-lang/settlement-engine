@@ -30,6 +30,7 @@ import { PlotHooks } from '../../src/pdf/sections/PlotHooks.jsx';
 import { HistoryFounding } from '../../src/pdf/sections/HistoryFounding.jsx';
 import { Cover } from '../../src/pdf/sections/Cover.jsx';
 import { TonightAtTheTable } from '../../src/pdf/sections/TonightAtTheTable.jsx';
+import { PDF_VARIANTS } from '../../src/pdf/variants.js';
 import { plotHookPlace } from '../../src/pdf/lib/plotHookIndex.js';
 import { stakeLines, unprintedFacts } from '../../src/pdf/lib/crisisPrint.js';
 import { STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
@@ -420,6 +421,7 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
 
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): the home is History where the variant
   // prints it; a variant without History (campaign_state) carries the full text on the Overview.
+  // TONIGHT (the chair's order of 2026-12-25, T1): the Tonight sheet says every tension in the Overview's words, once, beside that home.
   it('each tension description and the historical character print exactly once per export, in every variant', () => {
     const descs = (settlement.history?.currentTensions || []).map((t) => t?.description).filter(Boolean);
     const character = settlement.history?.historicalCharacter;
@@ -428,9 +430,12 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     const count = (text, needle) => text.split(needle).length - 1;
     for (const variant of ['canon_dossier', 'draft_brief', 'campaign_state']) {
       const text = joined(SettlementPDF({ settlement, variant, phase: 'canon' }));
-      for (const d of descs) expect(count(text, d), `${variant}: ${d}`).toBe(1);
+      const tonight = PDF_VARIANTS[variant].chapters.tonightAtTheTable ? 1 : 0;
+      for (const d of descs) expect(count(text, d), `${variant}: ${d}`).toBe(1 + tonight);
       expect(count(text, character), `${variant}: the historical character`).toBe(1);
     }
+    const sheet = joined(TonightAtTheTable({ settlement, vm, audience: 'owner' }));
+    for (const d of descs) expect(count(sheet, d), 'the Tonight sheet says it once').toBe(1);
     const lean = joined(Overview({ settlement, vm, historyPrinted: false }));
     for (const d of descs) expect(lean, 'campaign_state: the Overview is the home').toContain(d);
     const full = joined(Overview({ settlement, vm, historyPrinted: true, historyNo: 16 }));

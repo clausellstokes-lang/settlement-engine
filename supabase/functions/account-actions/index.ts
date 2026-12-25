@@ -291,6 +291,13 @@ export async function handleAccountActions(
     // The pictures a ticket or a reply carries (268), by their files' names. The database keeps them with the message or refuses both.
     const pictures = picturesAsked(picturesNamed);
     if (pictures === null) return json({ error: "A message carries four pictures at most." }, 400);
+    // Where the database refused a message with pictures nothing was written, and the page may send the same files again (422). A picture of
+    // another message already, or one that is there no more, asks for new ones; where the database gave no answer it is not known: both 500.
+    const writeFailed = (error: { message: string; code?: string }) => {
+      logError("account-actions", callingUser.id, `db error: ${error.message}`);
+      const refused = pictures.length > 0 && !!error.code && !["23505", "22023"].includes(error.code);
+      return json({ error: "The request could not be completed. Please try again." }, refused ? 422 : 500);
+    };
 
     switch (action) {
       // ── A5: create_ticket — the CALLER files their OWN ticket. The user_id is
@@ -325,7 +332,7 @@ export async function handleAccountActions(
         const { data, error } = pictures.length
           ? await adminClient.rpc("create_ticket_with_pictures", { ...ticketArgs, p_pictures: pictures })
           : await adminClient.rpc("create_ticket", ticketArgs);
-        if (error) { logError("account-actions", callingUser.id, `db error: ${error.message}`); return json({ error: "The request could not be completed. Please try again." }, 500); }
+        if (error) return writeFailed(error);
         const ticket = (data ?? {}) as Record<string, unknown>;
         const notified = await sendEmail(
           callingUser.email ?? null,
@@ -377,7 +384,7 @@ export async function handleAccountActions(
         const { data, error } = pictures.length
           ? await adminClient.rpc("post_ticket_reply_with_pictures", { ...replyArgs, p_pictures: pictures })
           : await adminClient.rpc("post_ticket_reply", { ...replyArgs, p_visibility: "user" });
-        if (error) { logError("account-actions", callingUser.id, `db error: ${error.message}`); return json({ error: "The request could not be completed. Please try again." }, 500); }
+        if (error) return writeFailed(error);
         return json({ success: true, event: data });
       }
       // ── claim_dossier_purchase — same-device token retro-claim (108) ────────

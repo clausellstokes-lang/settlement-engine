@@ -48,6 +48,7 @@ vi.mock('../../src/lib/surveyorByok.js', async (importOriginal) => {
 });
 
 import AccountAiKeysSection from '../../src/components/account/AccountAiKeysSection.jsx';
+import { flip, isOn } from '../helpers/onOff.js';
 
 describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
   it('renders NOTHING for a non-entitled account (Surveyor gate, discriminator)', () => {
@@ -122,7 +123,8 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     expect(screen.queryByLabelText(/Warn at/)).toBeNull(); // anchored: the caps were saved (row 931)
 
     // toggle pause
-    fireEvent.click(screen.getByRole('checkbox'));
+    expect(isOn('Pause the Surveyor')).toBe(false);
+    flip('Pause the Surveyor');
     await waitFor(() => expect(api.setSurveyorSettings).toHaveBeenCalledTimes(2));
     expect(api.setSurveyorSettings.mock.calls[1][0]).toMatchObject({ paused: true });
   });
