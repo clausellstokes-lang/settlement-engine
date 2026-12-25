@@ -13,7 +13,7 @@
  * The list is made once per visit to the page (`makeSite`) and asked at every letter (`searchSite`). Nothing here sends, counts or
  * keeps what is typed.
  */
-import { ACCOUNT_SECTIONS } from '../../components/account/AccountNav.jsx';
+import { ACCOUNT_SECTIONS } from '../../components/account/accountSections.js';
 import { compendiumGlobalSearchIndex, distinctInstitutions, institutionAnchor, institutionText } from '../../components/compendium/institutionSearchEntries.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { accountLines, pageLines } from '../../copy/searchPage.js';
@@ -218,7 +218,6 @@ function askCompendium(site, query, asked) {
     const text = wordsOf(`${(e.also || []).join(' ')} ${e.category} ${e.text}`);
     return asked.every((a) => answersInName(a, wordsOf(e.term)) || answersInText(a, text));
   });
-  add(own.filter((e) => asked.every((a) => answersInName(a, wordsOf(e.term)) >= 3)), asked);
   for (const p of site.asks) {
     if (phraseAnswers(p.words, asked) !== 3) continue;
     for (const words of p.to) {
@@ -226,6 +225,7 @@ function askCompendium(site, query, asked) {
       add(ask(words).filter((e) => each.every((a) => answersInName(a, wordsOf(e.term)) > 0)).slice(0, 4), [...asked, ...each]);
     }
   }
+  add(own.filter((e) => asked.every((a) => answersInName(a, wordsOf(e.term)) >= 3)), asked);
   add(own.filter((e) => asked.every((a) => answersInName(a, wordsOf(e.term)))), asked);
   add(own, asked, false);
   return [...found.values()].map(({ e, ...rest }) => ({ place: compendiumPlace(e), ...rest }));
@@ -249,8 +249,7 @@ export function searchSite(site, query) {
   if (!isAsked(query)) return [];
   const asked = askedWords(query).map((w) => askedAs(w, site.vocabulary));
   const led = ledTo(site, asked);
-  // An everyday word that has its answer: the parts that only mention it wait behind "Show all", so the answer stands near the top.
-  const answered = [...site.phrases, ...site.asks].some((p) => phraseAnswers(p.words, asked) === 3);
+  const everyday = [...site.phrases, ...site.asks].some((p) => phraseAnswers(p.words, asked) === 3);
   const pick = (/** @type {ReadonlyArray<SitePlace>} */ places, /** @type {number} */ spare) => places
     .map((p, i) => ({ p, i, score: Math.max(led.get(p.href) || 0, scoreOf(p, asked, spare)) }))
     .filter((x) => x.score > 0)
@@ -265,11 +264,14 @@ export function searchSite(site, query) {
       settlements: pick(site.settlements, 0),
       papers: pick(site.papers, spare),
     };
+    // Where something is called just that, or an everyday word has its answer, the parts that only mention the word wait behind
+    // "Show all" (one of each group stands), so the answer is near the top.
+    const called = (/** @type {SiteHit} */ h) => h.place.nameWords.length === asked.length && asked.every((a) => answersInName(a, h.place.nameWords) >= 3);
+    const answered = everyday || SITE_GROUPS.some((id) => by[id].some(called));
     return SITE_GROUPS.filter((id) => by[id].length > 0).map((id) => {
       const hits = by[id];
       const near = answered ? Math.max(1, hits.filter((h) => h.near).length) : hits.length;
-      const first = Math.min(FIRST_SHOWN, near);
-      return { id, hits, first: hits.length - first === 1 && first < FIRST_SHOWN ? hits.length : first };
+      return { id, hits, first: Math.min(FIRST_SHOWN, near) };
     });
   };
   const whole = groups(0);

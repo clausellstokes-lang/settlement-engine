@@ -39,7 +39,7 @@ export const pageLines = Object.freeze({
   account: 'Your profile, your plan, your messages and your settings.',
 });
 
-/** One short line each for the parts of the Account, by the part's id (components/account/AccountNav.jsx). @type {Readonly<Record<string, string>>} */
+/** One short line each for the parts of the Account, by the part's id (components/account/accountSections.js). @type {Readonly<Record<string, string>>} */
 export const accountLines = Object.freeze({
   profile: 'Your public name, your picture and your display name.',
   ai: 'Your own AI key, for the Surveyor.',

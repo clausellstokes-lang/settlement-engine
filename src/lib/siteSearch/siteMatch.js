@@ -96,7 +96,8 @@ export function readAs(word, vocabulary) {
   }
   // Still being typed: the beginning of a longer word, with one slip in it.
   if (word.length < 5) return [word];
-  const begun = vocabulary.all.filter((w) => w.length > word.length && slips(word, w.slice(0, word.length), 1) <= 1);
+  const begun = vocabulary.all.filter((w) => w.length > word.length
+    && [0, 1].some((more) => slips(word, w.slice(0, word.length + more), 1) <= 1));
   return begun.length ? begun.slice(0, 4) : [word];
 }
 
