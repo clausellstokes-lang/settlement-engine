@@ -1,7 +1,7 @@
 /**
  * legal/PrivacyPage.jsx — /privacy. Describes the ACTUAL data model: usage events
- * without cookies, the two kinds of research (consent model v3, each off until it is
- * turned on), what is never collected, and how to control or delete your data. Not
+ * without cookies, the two kinds of research (consent model v4, each on until it is
+ * turned off, and neither without an account), what is never collected, and how to control or delete your data. Not
  * yet reviewed legal text (see the note under the head).
  */
 import '../../styles/siteGrammar.css';
@@ -127,12 +127,12 @@ export default function PrivacyPage() {
         <LegalP>
           Three switches on your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”,
           control these events and our research. You can change them whenever you like, once you are signed in.
-          Without an account, your browser’s Do Not Track signal turns the events off.
+          Without an account, your browser’s Do Not Track signal turns the events off, and neither research runs.
         </LegalP>
         <LegalList items={[
           '“Product analytics” is on until you turn it off. It records the usage events above.',
-          '“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.',
-          '“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may then be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.',
+          '“Forge research” is on until you turn it off. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.',
+          '“Market research” is on until you turn it off. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.',
         ]} />
         <LegalP>
           If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research,

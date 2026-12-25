@@ -205,8 +205,9 @@ function buildEnvelope(/** @type {Lanes} */ lanes, /** @type {number} */ dropped
     browser: browserFamily(),
     eventsRev: EVENTS_REV,
     consent: open && c.research ? 'research' : 'product',
-    // Market-insights consent plane (design §5): whether this actor opted IN to the
-    // sellable aggregate. Off by default (MARKET_INSIGHTS_DEFAULT); omitted when false.
+    // Market-insights consent plane (design §5): whether this account's usage may stand in the
+    // totals that are shared or licensed. Never for a signed-out visitor (consent.js), and the
+    // server clamps it to the account's own row; omitted when false.
     market: (open && c.market === true) || undefined,
     corpus: resolveCorpus(),
     droppedCount: dropped || undefined,

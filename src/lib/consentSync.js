@@ -9,25 +9,30 @@
  *
  * ── The two directions, and why they are not symmetric ───────────────────────
  * PUSH (a toggle) mirrors the whole record through the consent RPC. It is FIRE AND
- * FORGET: localStorage is
- * already written by the time we get here and stays the offline source of truth, so a
- * failed mirror is reported to the user and changes nothing else. It must never revert a
- * toggle, because the user's stated choice is not contingent on our network.
+ * FORGET: localStorage is already written by the time we get here and stays the offline
+ * source of truth, so a failed mirror is reported to the user and changes nothing else.
+ * It must never revert a toggle, because the user's stated choice is not contingent on
+ * our network. It sends word for word only the switches the person moved. The other two
+ * it holds to the account's row first: a browser that has not heard of an "off" on the
+ * account shows its default, on, and one toggle must not write that default over the off.
  *
- * PULL (sign-in) may only NARROW. An opt-out wins, so a server `false` overrides a local
- * `true`; a server `true` never re-grants something the local record has off. Consent
- * moves one way without a fresh user action.
+ * PULL (a sign-in, or a return while signed in) may only NARROW: a server "off" stands
+ * over a local "on", and a server "on" never re-grants what the local record has off.
  *
- * ── PROVENANCE, or: a default is not a choice ────────────────────────────────
- * The pull is gated on a `v` stamp that only a mirror write puts on the row. Migration 036
- * mints the column with research:false and 124 flipped that default to true WITHOUT
- * rewriting existing rows, so today every row in the table is a default that no user ever
- * touched. Reconciling from an unstamped row would read those defaults as opt-outs and
- * silently switch off a population that never asked for it. This is the same discipline
- * consent.js applies locally with `updatedAt`: honor recorded choices, never invent one.
+ * ── A DEFAULT IS NOT A CHOICE, AND BOTH ARE SHOWN ────────────────────────────
+ * A row with a `v` stamp was written by a mirror: its flags are somebody's choice, and an
+ * off among them is written into this browser's record. A row without one is the default
+ * of the day it was made. Before migration 267 that default had research off and named no
+ * market, and those people were told "off until you turn it on"; 267 rewrites none of
+ * them, and the server's clamp reads their row as off. So the pull reads it as off too,
+ * an absent market among it, and the page shows what is true. Nobody chose it, so it is
+ * held beside the record for that account alone (consent.js, holdOff) and let go as soon
+ * as the row says otherwise.
  */
 import { supabase, isConfigured } from './supabase.js';
-import { getConsent, setConsent, CONSENT_TIERS, CONSENT_MODEL_VERSION } from './consent.js';
+import {
+  getConsent, setConsent, consentRecord, holdOff, CONSENT_TIERS, CONSENT_MODEL_VERSION,
+} from './consent.js';
 
 /** The jsonb the profiles column carries. Explicit booleans (never undefined), plus the
  *  `v` provenance stamp that separates a mirrored choice from the column default. */
@@ -45,21 +50,27 @@ function isMirroredRow(row) {
   return Number.isFinite(v) && v > 0;
 }
 
+/** The switches an account's row has off. Research and market count only as a plain true, as the
+ *  server's clamp counts them (supabase/functions/ingest-events); a row that is none has nothing off. */
+function offIn(row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return [];
+  return CONSENT_TIERS.filter((tier) => (tier === 'research' || tier === 'market' ? row[tier] !== true : row[tier] === false));
+}
+
 /**
- * Narrow the LOCAL record to a mirrored server row: every flag the server has off and the
- * client has on is switched off. Pure apart from the consent write, and exported so the
- * opt-out-wins rule is pinned without a network. Returns the applied patch, or null when
- * the row is unusable or nothing needed narrowing.
+ * Narrow what is on here to the account's row. Pure apart from the consent write, and exported so
+ * the rule is pinned without a network. Returns the switches it turned off, or null when the row is
+ * unusable or nothing was on that the row has off.
  */
-export function applyServerOptOut(row, local = getConsent()) {
-  if (!isMirroredRow(row)) return null;
+export function applyServerOptOut(row, account = null) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return null;
+  const local = consentRecord(false); // what was held off before is told anew by this row
   const patch = {};
-  for (const tier of CONSENT_TIERS) {
-    if (row[tier] === false && local[tier] === true) patch[tier] = false;
-  }
-  if (Object.keys(patch).length === 0) return null;
-  setConsent(patch);
-  return patch;
+  for (const tier of offIn(row)) if (local[tier] === true) patch[tier] = false;
+  const off = Object.keys(patch);
+  holdOff(account, isMirroredRow(row) ? [] : off);
+  if (isMirroredRow(row) && off.length) setConsent(patch); // after the hold is gone, so that it is not written down with it
+  return off.length ? patch : null;
 }
 
 /** Resolve auth without conflating a real signed-out state with a failed lookup. */
@@ -74,6 +85,9 @@ async function currentUserLookup() {
   }
 }
 
+/** The account's row of consent. */
+const readRow = (userId) => supabase.from('profiles').select('telemetry_consent').eq('id', userId).maybeSingle();
+
 /** The signed-in user, or null. Read paths remain best-effort and never throw. */
 async function currentUserId() {
   return (await currentUserLookup()).userId;
@@ -86,8 +100,15 @@ async function currentUserId() {
  * record, never an analytics event. Resolves to `{ ok }` — it never throws and never
  * rejects, so a caller can leave it unawaited. A signed-out or unconfigured caller is
  * `ok` with a `skipped` reason: there is no row to write and nothing went wrong.
+ *
+ * `moved` names the switches the person moved, read again at the moment of use. Every other
+ * switch the account's row has off goes up as off, and goes off here. A row that cannot be read
+ * sends nothing: an unread "off" is never written over.
+ * @param {ReturnType<typeof getConsent>} [consent]
+ * @param {string|null} [expectedOwnerId]
+ * @param {Set<string>} [moved]
  */
-export async function pushTelemetryConsent(consent = getConsent(), expectedOwnerId = null) {
+export async function pushTelemetryConsent(consent = getConsent(), expectedOwnerId = null, moved = new Set()) {
   const lookup = await currentUserLookup();
   const userId = lookup.userId;
   if (!userId) {
@@ -99,9 +120,18 @@ export async function pushTelemetryConsent(consent = getConsent(), expectedOwner
     return { ok: false, skipped: true, reason: 'auth_session_changed' };
   }
   try {
+    const read = await readRow(userId);
+    if (read.error) return { ok: false, reason: read.error.message || 'read failed' };
+    const sent = { ...consent };
+    for (const tier of offIn(read.data?.telemetry_consent)) if (!moved.has(tier)) sent[tier] = false;
+    const local = consentRecord();
+    const patch = Object.fromEntries(CONSENT_TIERS
+      .filter((tier) => sent[tier] === false && consent[tier] === true && !moved.has(tier) && local[tier] === true)
+      .map((tier) => [tier, false]));
+    if (Object.keys(patch).length) setConsent(patch);
     const { error } = await supabase.rpc('set_my_telemetry_consent', {
       p_expected_user: expectedOwnerId == null ? userId : String(expectedOwnerId),
-      p_consent: consentRow(consent),
+      p_consent: consentRow(sent),
       p_source: 'account',
     });
     if (error) return { ok: false, reason: error.message || 'update failed' };
@@ -112,21 +142,19 @@ export async function pushTelemetryConsent(consent = getConsent(), expectedOwner
 }
 
 /**
- * Sign-in reconcile: read the mirrored row and let a recorded opt-out win over the local
- * record. Resolves to `{ applied }` (the narrowing patch, or null). Never throws — a
- * failed read leaves the local record exactly as it was.
+ * The pull of a sign-in and of a return: read the account's row and let what it has off win over
+ * this browser. Resolves to `{ applied }` (the switches turned off, or null). Never throws: a failed
+ * read leaves everything as it was, and so does a switch moved while the row was on its way, for
+ * its own push has read the row since.
  */
 export async function reconcileTelemetryConsent() {
+  const before = consentRecord().updatedAt;
   const userId = await currentUserId();
   if (!userId) return { applied: null };
   try {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('telemetry_consent')
-      .eq('id', userId)
-      .maybeSingle();
-    if (error || !data) return { applied: null };
-    return { applied: applyServerOptOut(data.telemetry_consent) };
+    const { data, error } = await readRow(userId);
+    if (error || !data || consentRecord().updatedAt !== before) return { applied: null };
+    return { applied: applyServerOptOut(data.telemetry_consent, userId) };
   } catch {
     return { applied: null };
   }

@@ -14,6 +14,7 @@ import { emitCssTokens } from './design/tokens.js';
 import { installAnalyticsProvider } from './lib/analyticsProvider.js';
 import { installAnalyticsQueue, setAnalyticsAccount, setAnalyticsElevated } from './lib/analyticsQueue.js';
 import { track, EVENTS } from './lib/analytics.js';
+import { setConsentAccount } from './lib/consent.js';
 import { returnVisitBand, stampVisit } from './lib/session.js';
 import { reportError, installGlobalErrorHandlers } from './lib/errorReporter.js';
 import OperatorMessagesProvider from './components/account/OperatorMessagesProvider.jsx';
@@ -64,6 +65,8 @@ setAnalyticsElevated(() => {
 });
 // The kind of account a batch comes from: signed out, free, Cartographer, Founder or staff (read at flush time too).
 setAnalyticsAccount(() => useStore.getState().auth);
+// Research and market run for a signed-in account alone (lib/consent.js), whose Account page has their switches.
+setConsentAccount(() => useStore.getState().auth?.user?.id);
 {
   const rv = returnVisitBand();
   let entry = 'other';

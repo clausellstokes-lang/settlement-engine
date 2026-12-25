@@ -375,6 +375,8 @@ export const en = Object.freeze({
       between: ' and the ',
       privacy: 'Privacy policy',
       after:   '.',
+      // The switches start on (lib/consent.js), so the form that opens the account says it (the owner's word of 2026-12-25).
+      usage:   'Usage and research data are recorded until you turn them off in your account.',
     },
   },
 

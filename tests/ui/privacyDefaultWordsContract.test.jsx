@@ -5,39 +5,32 @@
  * what the switch does when nobody has touched it (P9, the sixteenth chair's
  * site-defects lane A, 2026-12-06).
  *
- * Measured on the e2e build, a free account, /account?section=data at 1440: the
- * section's lead said "Research is on by default" and the research row said "It's on
- * by default", beside a research switch drawn OFF. The stored default is off
- * (lib/consent.js, consent model v3: research is opt-in, §359.6); the words were left
- * from v2. The words follow the stored value, which is read here, not typed.
+ * RE-POINTED (consent model v4, the owner's word of 2026-12-25): for an account that has not chosen all three switches
+ * are on, and each row says "It is on until you turn it off." Under v3 research and market were off and said so. The
+ * words follow the stored value, which is read here, not typed.
  */
 import { describe, test, expect, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, screen } from '@testing-library/react';
 import PrivacySettings from '../../src/components/PrivacySettings.jsx';
-import { getConsent } from '../../src/lib/consent.js';
+import { getConsent, setConsentAccount } from '../../src/lib/consent.js';
 
-afterEach(cleanup);
-beforeEach(() => { localStorage.clear(); });
+afterEach(() => { cleanup(); setConsentAccount(null); });
+beforeEach(() => { localStorage.clear(); setConsentAccount(() => 'user-1'); });
 
 describe('the Data section states each default as the switch holds it (P9)', () => {
-  test('research is off when untouched, and no line says it is on by default', () => {
-    expect(getConsent().research).toBe(false);
-    const { container } = render(<PrivacySettings bare />);
-    const research = screen.getByRole('switch', { name: /Forge research/i });
-    expect(research.getAttribute('aria-checked')).toBe('false');
-    // anchored: the section rendered (its research switch was found above).
-    expect(container.textContent).not.toMatch(/research is on by default/i);
-    // anchored: the same rendered section.
-    expect(container.textContent).not.toMatch(/it's on by default/i);
+  test.each([['essential', 'Product analytics'], ['research', 'Forge research'], ['market', 'Market research']])('%s is on when untouched, and its row says so', (key, name) => {
+    expect(getConsent()[key]).toBe(true);
+    render(<PrivacySettings bare />);
+    const press = screen.getByRole('switch', { name });
+    expect(press.getAttribute('aria-checked')).toBe('true');
+    expect(press.parentElement.textContent).toMatch(/It is on until you turn it off\.$/);
   });
 
-  test('the research row and the lead say off by default', () => {
+  test('no row says off, and the lead keeps its one promise', () => {
     const { container } = render(<PrivacySettings bare />);
-    // P6 and P11 (ruled by message): the lead and the row still say off by default.
-    // RE-AIMED (NEW WORDS 13, rows 985 to 987): each switch says for itself how it starts; the lead keeps the one promise.
     expect(container.textContent).toContain('Whatever you choose here, usage and research data hold none of your campaign text or notes. You can change these settings at any time.');
-    expect(container.textContent).toContain('under a pseudonym and without cookies. It is on until you turn it off.');
-    expect(container.textContent).toContain('only as totals across many people. It is off until you turn it on.');
-    expect(container.textContent).toMatch(/It is off until you turn it on\./);
+    expect(container.textContent.match(/It is on until you turn it off\./g)).toHaveLength(3);
+    // anchored: the section rendered with its three rows, just above.
+    expect(container.textContent).not.toMatch(/off until you turn it on/i);
   });
 });

@@ -262,16 +262,19 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   }
   if (!actorId && deviceKey) actorId = await resolveDeviceActor(admin, deviceKey);
 
-  // ── Consent clamp: research requires a signed-in user with research consent ──
-  let tier = body.consent === 'research' ? 'research' : 'product';
-  if (tier === 'research') {
-    let ok = false;
-    if (userId) {
-      const { data: prof } = await admin.from('profiles').select('telemetry_consent').eq('id', userId).maybeSingle();
-      ok = prof?.telemetry_consent?.research === true;
-    }
-    if (!ok) tier = 'product';
+  // ── Consent clamp: research and market each need a signed-in person whose own row says so ──
+  // The switches stand on the Account page, so without an account there is no research and no market: a visitor's
+  // batch that asks for them is stored as product. An absent `market` (every row before migration 267 that nobody
+  // has touched) is off, and so is a row that cannot be read.
+  const asksResearch = body.consent === 'research';
+  const asksMarket = body.market === true;
+  let row: Record<string, unknown> | null = null;
+  if (userId && (asksResearch || asksMarket)) {
+    const { data: prof } = await admin.from('profiles').select('telemetry_consent').eq('id', userId).maybeSingle();
+    row = prof?.telemetry_consent ?? null;
   }
+  const tier = asksResearch && row?.research === true ? 'research' : 'product';
+  const marketOptIn = asksMarket && row?.market === true;
 
   // ── Rate limit (per actor / device / ip) ────────────────────────────────────
   const rateKey = actorId ? `u:${actorId}` : (deviceKey ? `d:${deviceKey}` : `ip:${address}`);
@@ -299,10 +302,9 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   // Market-insights consent plane (§5) + provenance corpus (§1) — the envelope stamps
   // built client-side by analyticsFlush.buildEnvelope, persisted here so the sellable
   // rollups (migration 133) can filter on them. Fail-closed: an unrecognised corpus is
-  // NULL (excluded from the sellable corpus), and market opt-in is only a definite true.
+  // NULL (excluded from the sellable corpus); the market mark is the clamped one above.
   const CORPUS_VALUES = new Set(['production', 'dogfood', 'synthetic']);
   const corpus = typeof body.corpus === 'string' && CORPUS_VALUES.has(body.corpus) ? body.corpus : null;
-  const marketOptIn = body.market === true;
   const device = listed(body.device, DEVICE_KINDS);
   const account = listed(body.account, ACCOUNT_KINDS);
   const browser = listed(body.browser, BROWSER_FAMILIES);
@@ -342,7 +344,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
       consent_tier: tier, country, app_version: strShort(body.appVersion),
       events_rev: eventsRev, client_ts: tsOrNull(e.ts), batch_id: batchId, seq: Number(e.seq) || eventRows.length,
       // Market plane + provenance (132): the sellable rollups read these; fail-closed
-      // defaults (false / null) keep legacy + non-opted-in rows out of the market corpus.
+      // defaults (false / null) keep legacy rows, visitors and everyone who is off out of the market corpus.
       corpus, market_opt_in: marketOptIn,
       device, account, browser,
     });

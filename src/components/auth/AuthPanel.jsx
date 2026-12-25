@@ -372,7 +372,7 @@ export default function AuthPanel({
           <a href={viewToPath('terms')} target="_blank" rel="noopener">{t('auth.legal.terms')}</a>
           {t('auth.legal.between')}
           <a href={viewToPath('privacy')} target="_blank" rel="noopener">{t('auth.legal.privacy')}</a>
-          {t('auth.legal.after')}
+          {t('auth.legal.after')}{' '}{t('auth.legal.usage')}
         </p>
       )}
 

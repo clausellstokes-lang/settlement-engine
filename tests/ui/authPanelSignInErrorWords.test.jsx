@@ -168,7 +168,7 @@ describe('AuthPanel: create account', () => {
     render(<AuthPanel initialMode="signup" showTabs={false} onAuthed={vi.fn()} />);
     expect(screen.getByLabelText('Password', { selector: 'input' }).getAttribute('aria-describedby')).toBe(screen.getByText('At least eight characters.').id);
     const terms = screen.getByRole('link', { name: 'Terms' });
-    expect(terms.parentElement.textContent).toBe('By creating an account you agree to the Terms and the Privacy policy.');
+    expect(terms.parentElement.textContent).toBe('By creating an account you agree to the Terms and the Privacy policy. Usage and research data are recorded until you turn them off in your account.'); // the second sentence: the owner's word of 2026-12-25
     expect([terms, screen.getByRole('link', { name: 'Privacy policy' })].map((a) => a.getAttribute('href'))).toEqual(['/terms', '/privacy']);
     expect(screen.getByRole('button', CREATE).compareDocumentPosition(terms) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

@@ -32,6 +32,7 @@ vi.mock('../../src/lib/consent.js', () => ({
   getConsent: () => ({ essential: true, research: false, ai_prose: false }),
   setConsent: (p) => ({ essential: true, research: false, ai_prose: false, ...p }),
   dntEnabled: () => false,
+  onConsentChange: () => () => {},
 }));
 const STATE = vi.hoisted(() => ({
   auth: { user: { id: 'u1', email: 'me@example.test' } },

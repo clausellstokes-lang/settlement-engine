@@ -1,85 +1,88 @@
 /**
  * consent.js — four-purpose telemetry consent (client side of the model).
  *
- * Tiers (doc §3):
- *   essential — product telemetry. Default ON unless DNT or explicit opt-out.
- *   research  — full structural fingerprints + research-class events. Default OFF
- *               (consent model v3, the person-adjacent split). Anonymous structure
- *               only — never names/prose/secrets.
- *   ai_prose  — reserved; gates nothing in v1. Named so the UI doesn't churn later.
+ * The purposes, and what each is while nobody has chosen:
+ *   essential — "Product analytics". ON, with an account or without, unless DNT or an opt-out.
+ *   research  — "Forge research": full structural fingerprints and research-class events, under a
+ *               pseudonym, never names/prose/secrets. ON with an account, OFF without one.
+ *   market    — "Market research": the account's usage in the aggregate, k-anonymous totals that may
+ *               be shared or licensed. ON with an account, OFF without one.
+ *   ai_prose  — reserved; gates nothing, stands on no page, OFF.
  *
- * ── Consent model v3 (the person-adjacent split) ─────────────────────────────
- * THE RULING (§359.6): anonymous simulation aggregates are ON by CONSTRUCTION;
- * anything person-adjacent is OFF by DEFAULT. Those are two different mechanisms,
- * and only the second one lives here.
+ * ── Consent model v4 (the owner's word of 2026-12-25) ────────────────────────
+ * All three switches of the Account page are on until they are turned off. This takes the place of
+ * v3 (the person-adjacent split, §359.6), under which research and market started off.
  *
- * The anonymous half needs no flag at all: `world_sim_metrics` is PII-free BY
- * SCHEMA (no actor column, no session column — the columns are simply not there)
- * and is emitted by the operator-side soak pipeline, not by clients. Nothing about
- * it is consent-gated because no person is in the data. That is what
- * "on-by-construction" means, and it is enforced structurally by
- * tests/lint/engineTelemetryWall.walker.test.js, not by anything in this file.
+ * WITHOUT AN ACCOUNT THERE IS NO RESEARCH: the switches stand on the Account page, so a signed-out
+ * visitor has none to turn off. getConsent() answers false for research and market while no account
+ * is signed in, whatever a record left in this browser by an earlier sign-in says, and the record
+ * itself is left as it is. Who is signed in is told by a reader the host registers
+ * (setConsentAccount, main.jsx); with no reader registered the answer is "nobody".
  *
- * The person-adjacent half is this file's job. `research` captures structural
- * fingerprints keyed to a person's device and edits, so under the ruling it joins
- * `ai_prose` and `market` in defaulting OFF. v2 had flipped it ON (an opt-OUT);
- * v3 flips it back to opt-IN. `essential` is unchanged and stays ON unless DNT —
- * it is the product's own operation, not a person-adjacent capture (chair C1).
+ * AN ACCOUNT OPENED BEFORE MIGRATION 267 was told "off until you turn it on" and keeps that: its row
+ * says so, and consentSync reads it at every sign-in and every return. Nobody chose that "off", so it
+ * is not written into the record as a choice: it is held beside it (HELD_KEY), for that one account,
+ * and the next account in the same browser starts from the defaults.
  *
- * ── The flip discipline, reused in reverse ───────────────────────────────────
- * CONSENT_KEY is DELIBERATELY NOT bumped. Bumping the storage key would discard
- * every stored record and silently re-decide for users who had explicitly chosen —
- * the opposite of what a flip must preserve. This was v2's lesson and it binds v3
- * identically, in the other direction. The meaning changes under the SAME key, and
- * prior explicit choices are honored via the `updatedAt` provenance:
- *   - a stored record with updatedAt > 0  ⇒ the user opened the consent UI and set
- *     their preferences ⇒ honor the stored flags VERBATIM. A v2-era explicit
- *     opt-IN to research KEEPS its true; an explicit opt-OUT keeps its false.
- *   - absence, or updatedAt === 0         ⇒ no user choice recorded ⇒ apply the
- *     new defaults (research OFF).
+ * The anonymous simulation aggregates need no flag at all: `world_sim_metrics` is PII-free BY
+ * SCHEMA and is emitted by the operator-side soak pipeline, not by clients
+ * (tests/lint/engineTelemetryWall.walker.test.js).
  *
- * ⚠ The updatedAt distinction is only real if nothing writes a record without user
- * action. `setConsent` has exactly TWO callers, and neither writes a default:
- *   1. PrivacySettings.update() — a user toggle. The user-action path.
- *   2. consentSync.applyServerOptOut() — the sign-in PULL. It only ever NARROWS
- *      (a server false over a local true) and is itself gated on the server row's
- *      `v` stamp, which only a mirror write puts there. It cannot manufacture a
- *      default: it needs a recorded server choice to act on at all.
- * (An earlier revision of this header claimed PrivacySettings was the SOLE caller.
- * That was true when written and is not true now — consentSync arrived after it.
- * The invariant that actually matters was never "one caller"; it is "no caller
- * writes a record the user did not cause", which both callers satisfy.)
+ * ── A recorded choice is honoured word for word ──────────────────────────────
+ * CONSENT_KEY is DELIBERATELY NOT bumped, in this revision or any before it. Bumping the storage key
+ * would discard every stored record and silently re-decide for people who had chosen. The defaults
+ * change under the SAME key, and the `updatedAt` provenance keeps a choice apart from a default:
+ *   - a stored record with updatedAt > 0  ⇒ a choice was recorded ⇒ the stored flags stand VERBATIM,
+ *     on or off. A flag the record does not name was never granted, and counts as off.
+ *   - absence, or updatedAt === 0         ⇒ nothing was chosen ⇒ the defaults above.
  *
- * `CONSENT_MODEL_VERSION` is stamped on every research capture so a payload's
- * consent basis is auditable, and it is the same stamp consentSync mirrors into
- * `profiles.telemetry_consent.v` — the server-side twin of `updatedAt`.
+ * ⚠ That distinction is only real if nothing writes a record without cause. `setConsent` has two
+ * kinds of caller, and neither writes a default:
+ *   1. PrivacySettings.update(): a person moved a switch.
+ *   2. consentSync, which only ever NARROWS (a recorded off of the account over this browser's on).
+ *
+ * `CONSENT_MODEL_VERSION` is stamped on every research capture so a payload's consent basis is
+ * auditable, and it is the same stamp consentSync mirrors into `profiles.telemetry_consent.v`, the
+ * server-side twin of `updatedAt`.
  *
  * Dependency-free by design (analytics.js imports this; this must not import
  * analytics, or we'd create a cycle). Consent changes are SERVICE compliance
  * records written by consentSync, never analytics events.
  *
- * Server clamps the effective tier (min(client, profiles.telemetry_consent));
- * this client copy decides what is even built/enqueued (defense in depth).
+ * The server clamps research and market once more to the signed-in account's own row
+ * (supabase/functions/ingest-events); this client copy decides what is even built/enqueued.
  */
 
 export const CONSENT_KEY = 'sf_consent_v1';
-/** Consent-model revision. v3 = the person-adjacent split (research back to opt-IN).
+/** What an account's row has off without anybody having chosen it: { account, off: [tier] }. Never a choice. */
+export const HELD_KEY = 'sf_consent_held_v1';
+/** Consent-model revision. v4 = all three switches on until turned off, with an account.
  *  Stamped on research captures and mirrored to profiles.telemetry_consent.v. */
-export const CONSENT_MODEL_VERSION = 3;
+export const CONSENT_MODEL_VERSION = 4;
 
-// ── Market-insights consent plane (design §5, plane 3) ───────────────────────
-// The THIRD consent plane: whether a user's coarse usage may be included in the
-// anonymous, aggregate, k-anonymous market-research pack that may be licensed to
-// worldbuilder-market buyers (§4). It is its OWN plane because being a user does not
-// put you in the sellable aggregate.
-//
-// DEFAULT: OFF. The design leaves the default to an owner decision (RECOMMEND on —
-// the plane is aggregate-only + id-free so on-by-default is defensible — but the
-// trust-first posture argues off). We ship the trust-first default; the flip is this
-// ONE constant, so the owner's veto is a one-line change (JUDGMENT, vetoable).
-export const MARKET_INSIGHTS_DEFAULT = false;
+/**
+ * The market-insights plane (design §5, plane 3) starts ON for an account: the owner's word of
+ * 2026-12-25, which takes the place of the trust-first OFF it shipped with. One constant, so the
+ * default stays a one-line change (with migration 267, its server half).
+ */
+export const MARKET_INSIGHTS_DEFAULT = true;
 
 export const CONSENT_TIERS = Object.freeze(['essential', 'research', 'ai_prose', 'market']);
+
+let _account = /** @type {null | (() => unknown)} */ (null);
+/** Register the reader of the signed-in account's id (main.jsx, over the store). */
+export function setConsentAccount(fn) { _account = typeof fn === 'function' ? fn : null; }
+/** @returns {string|null} the account signed in now */
+function accountId() {
+  try { const id = _account?.(); return id ? String(id) : null; } catch { return null; }
+}
+
+const _watchers = new Set();
+/** Hear of every change of what is on, the account's own at a sign-in too. Answers the way to stop. */
+export function onConsentChange(fn) {
+  _watchers.add(fn);
+  return () => { _watchers.delete(fn); };
+}
 
 /** DNT check — honored as a hard opt-out of ALL telemetry, including essential. */
 export function dntEnabled() {
@@ -92,60 +95,86 @@ export function dntEnabled() {
 }
 
 function defaults() {
-  // Consent model v3 (the person-adjacent split): `essential` is the product's own
-  // operation and defaults ON unless DNT. Everything person-adjacent defaults OFF —
-  // research (structural fingerprints keyed to a device), ai_prose (reserved), and
-  // market (§5 plane 3, via MARKET_INSIGHTS_DEFAULT). The anonymous simulation
-  // aggregates the ruling puts ON-by-construction are not represented here at all:
-  // they are PII-free by schema and never pass through this gate.
-  // updatedAt 0 = "no user choice yet".
-  const on = !dntEnabled();
-  return { essential: on, research: false, ai_prose: false, market: MARKET_INSIGHTS_DEFAULT, updatedAt: 0 };
+  // Nobody has chosen (updatedAt 0). Research and market need an account, whose page has their switches.
+  const account = accountId() !== null;
+  return { essential: true, research: account, ai_prose: false, market: account && MARKET_INSIGHTS_DEFAULT, updatedAt: 0 };
 }
 
-function readRaw() {
+/** What the browser refused to store (a full or blocked storage): it stands for this visit, so that an "off" holds. */
+const _unstored = new Map();
+function readRaw(key) {
+  if (_unstored.has(key)) return _unstored.get(key);
   try {
     if (typeof localStorage === 'undefined') return null;
-    const raw = localStorage.getItem(CONSENT_KEY);
+    const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : null;
   } catch { return null; }
 }
+function writeRaw(key, value) {
+  try {
+    if (value) localStorage.setItem(key, JSON.stringify(value));
+    else localStorage.removeItem(key);
+    _unstored.delete(key);
+  } catch { _unstored.set(key, value); }
+}
 
-/**
- * Current consent. DNT always forces essential off (it cannot be overridden by
- * a stored grant — DNT is a user-agent-level signal we honor unconditionally).
- * @returns {{essential:boolean, research:boolean, ai_prose:boolean, market:boolean, updatedAt:number}}
- */
-export function getConsent() {
-  const base = defaults();
-  const stored = readRaw();
-  // Explicit-choice provenance (model v2): only a user-touched record
-  // (updatedAt > 0) overrides the defaults. A stored record with updatedAt 0
-  // (there is no writer that produces one today) is treated as untouched, so the
-  // new opt-out default applies rather than a phantom "false" the user never set.
+/** The recorded choice word for word, or the defaults where nothing was chosen. */
+function chosen() {
+  const stored = readRaw(CONSENT_KEY);
+  // Only a record somebody caused (updatedAt > 0) stands over the defaults; one with updatedAt 0
+  // (there is no writer that produces one today) counts as untouched.
   const touched = stored && typeof stored === 'object' && (Number(stored.updatedAt) || 0) > 0;
-  const merged = touched
-    ? {
-      essential: stored.essential !== false,
-      research: stored.research === true,
-      ai_prose: stored.ai_prose === true,
-      // market is opt-IN: a stored value counts only when explicitly true.
-      market: stored.market === true,
-      updatedAt: Number(stored.updatedAt) || 0,
-    }
-    : base;
-  if (dntEnabled()) { merged.essential = false; merged.research = false; merged.market = false; } // DNT is a hard override of ALL telemetry
-  return merged;
+  if (!touched) return defaults();
+  return {
+    essential: stored.essential !== false,
+    research: stored.research === true,
+    ai_prose: stored.ai_prose === true,
+    market: stored.market === true,
+    updatedAt: Number(stored.updatedAt) || 0,
+  };
+}
+
+/** Keep what an account's row has off by nobody's choice, for that account alone; an empty list lets go of it. */
+export function holdOff(account, off) {
+  writeRaw(HELD_KEY, account && off.length ? { account: String(account), off } : null);
+  for (const fn of _watchers) { try { fn(); } catch { /* a watcher never stops a choice */ } }
 }
 
 /**
- * Update consent. Merges the patch, stamps updatedAt, persists. Returns the new
- * consent. The signed-in caller persists the change through consentSync so the
+ * The record as it stands for the signed-in account, before DNT and the need of an account: the choice
+ * or the defaults, less what is held off for that account (`withHeld` false leaves that out).
+ */
+export function consentRecord(withHeld = true) {
+  const now = chosen();
+  const held = withHeld ? readRaw(HELD_KEY) : null;
+  const account = accountId();
+  if (account && held?.account === account && Array.isArray(held.off)) {
+    for (const tier of CONSENT_TIERS) if (held.off.includes(tier)) now[tier] = false;
+  }
+  return now;
+}
+
+/**
+ * Consent in force now. DNT is a hard off for all three switches and cannot be overridden by a
+ * stored grant; without an account research and market are off, whatever the record says.
+ * @returns {{essential:boolean, research:boolean, ai_prose:boolean, market:boolean, updatedAt:number}}
+ */
+export function getConsent() {
+  const now = consentRecord();
+  if (dntEnabled()) { now.essential = false; now.research = false; now.market = false; }
+  if (accountId() === null) { now.research = false; now.market = false; }
+  return now;
+}
+
+/**
+ * Update consent. Merges the patch into the RECORD, not into what is in force: a signed-out moment or
+ * a DNT signal must not be written down as somebody's "off". Stamps updatedAt, persists, and returns
+ * the record. The signed-in caller persists the change through consentSync so the
  * server can keep its durable SERVICE-class compliance history.
- * `stampMs` lets callers pass a deterministic timestamp (tests); defaults to now.
+ * `stampMs` lets callers pass a deterministic timestamp (tests); defaults to one more than the last.
  */
 export function setConsent(patch = {}, stampMs) {
-  const cur = getConsent();
+  const cur = consentRecord();
   const next = {
     essential: 'essential' in patch ? patch.essential !== false : cur.essential,
     research: 'research' in patch ? patch.research === true : cur.research,
@@ -153,9 +182,8 @@ export function setConsent(patch = {}, stampMs) {
     market: 'market' in patch ? patch.market === true : cur.market,
     updatedAt: typeof stampMs === 'number' ? stampMs : (cur.updatedAt + 1),
   };
-  try {
-    if (typeof localStorage !== 'undefined') localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
-  } catch { /* storage unavailable — ephemeral consent */ }
+  writeRaw(CONSENT_KEY, next);
+  holdOff(null, []); // the choice names every switch, what was held off among them
   return next;
 }
 

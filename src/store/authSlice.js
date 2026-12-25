@@ -234,6 +234,16 @@ function alignCampaignAuthBoundary(get, user, session, { forceSession = false } 
   }
 }
 
+/** CONSENT RECONCILE: what the account's row has off beats what is on in this browser, and an "on" there never
+ *  re-grants. Lazy and fire-and-forget, as the session's claim is: it never blocks the sign-in, and the server
+ *  clamps to the same row meanwhile. */
+function reconcileConsent(userId) {
+  if (!userId) return;
+  import('../lib/consentSync.js')
+    .then((m) => m.reconcileTelemetryConsent())
+    .catch(() => { /* what stands in this browser stands */ });
+}
+
 export const createAuthSlice = (set, get) => ({
   // ── State ──────────────────────────────────────────────────────────────────
   auth: {
@@ -496,6 +506,7 @@ export const createAuthSlice = (set, get) => ({
           };
         });
         activateOutboxOwner(result.user?.id);
+        reconcileConsent(result.user?.id); // a return: the sign-in library announces no SIGNED_IN for a restored session
       } else {
         // initAuth is HMR/remount-safe and may rerun on a live signed-in store.
         // A null authoritative session is a full sign-out boundary, not merely
@@ -604,14 +615,7 @@ export const createAuthSlice = (set, get) => ({
           import('../lib/sessionClient.js').then((m) => m.claimSession()).catch(() => { /* never block auth */ });
         }
 
-        // CONSENT RECONCILE — a telemetry opt-out recorded on the account beats this
-        // device's local record (opt-out wins; it never re-grants). Lazy + fire-and-forget
-        // like the claim above: consent is already enforced locally, so this only narrows.
-        if (event === 'SIGNED_IN' && user?.id) {
-          import('../lib/consentSync.js')
-            .then((m) => m.reconcileTelemetryConsent())
-            .catch(() => { /* never block auth; the local record stands */ });
-        }
+        if (event === 'SIGNED_IN') reconcileConsent(user?.id);
 
         // Tier 8.5 — fire the welcome email once per account. We mark a
         // localStorage flag keyed by user id so we don't double-send on
