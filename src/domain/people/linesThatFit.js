@@ -37,6 +37,7 @@ import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
 import { personShownOf, rulerTitleOn } from '../seat/rulerTitleShown.js';
 import { isEdited } from '../userEdits.js';
 import { bondsOf, secretIsOfHeart } from '../voices/bonds.js';
@@ -52,7 +53,7 @@ const text = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim() : '
 function readersOf(s) {
   const roots = rootsOf(s);
   const bonds = bondsOf(s);
-  const governing = text(s.powerStructure?.governingName);
+  const governing = seatPowerOf(s);
   const kindOfPower = new Map(list(s.powerStructure?.factions).flatMap((f) => [f.faction, f.name].filter((n) => typeof n === 'string').map((n) => [n, text(f.category)])));
   const names = list(liveInstitutions(s)).map((i) => `${text(i.name)} ${text(i.family)}`);
   const memberships = (/** @type {Rec} */ c) => list(c?.memberships);
