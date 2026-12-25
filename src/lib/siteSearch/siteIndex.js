@@ -23,7 +23,7 @@ import { compendiumGlobalSearchIndex } from '../../components/compendium/institu
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { accountLines, pageLines } from '../../copy/searchPage.js';
 import { SECTION_LABELS, cap } from '../../domain/compendium/sectionLists.js';
-import { RELATED_SHOWN, askSearchList, isListAsked, makeSearchList } from '../../domain/search/searchList.js';
+import { LED, RELATED_SHOWN, askSearchList, isListAsked, makeSearchList } from '../../domain/search/searchList.js';
 import { COMPENDIUM_SECTIONS } from '../compendiumSections.js';
 import { customContentShown, firstHundredShown, surveyorButtonShown } from '../launchGate.js';
 import { NAV, redirectForView, routeLabelForView, viewToPath } from '../routes.js';
@@ -194,6 +194,8 @@ export function makeSite({ signedIn = false, saves = [] } = {}) {
 /** Whether enough is typed for an answer: from the second letter on. @param {string} query */
 export const isAsked = (query) => isListAsked(query);
 
+/** The group whose things are of the world a settlement stands in, and not of the site. */
+const WORLD = 'compendium';
 /** An answer that is more than a mention: the thing itself, by its name or another word for it. */
 const ITSELF = 2000;
 
@@ -222,7 +224,9 @@ export function searchSite(site, query) {
     g[to].push({ place: p, line: lineFor(p.lines, asked, !asked.every((a) => answersInName(a, wordsOf(p.name)))), asked, score: h.score });
   };
   for (const h of direct) put(h, 'hits');
-  for (const h of related) put(h, 'related');
+  // A question the site itself answers ("log out", "free trial") is none about the world: of what is only related, the pages stand alone.
+  const ofSite = best >= LED.TELLING && WORLD !== direct[0].thing.raw.group;
+  for (const h of related) if (!ofSite || h.thing.raw.group !== WORLD) put(h, 'related');
   const worth = (/** @type {SiteGroup} */ g) => (g.hits[0] || g.related[0])?.score || 0;
   const groups = [...by.values()].sort((a, b) => Number(!a.hits.length) - Number(!b.hits.length) || worth(b) - worth(a) || SITE_GROUPS.indexOf(a.id) - SITE_GROUPS.indexOf(b.id));
   // Where the thing itself is found, the parts that only mention the words wait behind "Show all" (one of each group stands), so the

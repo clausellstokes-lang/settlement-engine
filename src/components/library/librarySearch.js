@@ -1,8 +1,8 @@
 /**
  * library/librarySearch.js: THE LIBRARY'S SEARCH (SEARCH IDEAS, 2026-12-25), by the one list search of the site
  * (domain/search/searchList.js): a settlement is found by its name, by its size, its trade route and the crisis it stands under as the shelf
- * prints them or by another word for them, by its people and its powers; and, apart, by an idea that belongs to one of these ("a hard
- * winter" to one in a famine). Nothing else of a settlement is read.
+ * prints them or by another word for them, by its people and its powers; and, apart, by an idea that belongs to its crisis or to one
+ * of its powers ("an empty larder" to one in a famine). Nothing else of a settlement is read.
  *
  * A destroyed settlement's crisis is over, and its people's names are read to the fiftieth as before.
  */
@@ -24,11 +24,12 @@ const names = (/** @type {unknown} */ rows, /** @type {(row: any) => unknown} */
 function thingOf(save) {
   const size = save?.tier || save?.settlement?.tier;
   const route = save?.settlement?.config?.tradeRouteAccess;
+  const crises = crisesOf(save);
   const powers = names(save?.settlement?.powerStructure?.factions, (f) => f?.faction || f?.name, 20);
   return {
     names: names([save?.name, save?.settlement?.name], (n) => n, 2),
-    kinds: names([SIZE_LABEL[size], size, route, route && displayLabel('tradeRouteAccess', route), ...crisesOf(save)], (n) => n, 12),
-    text: [...names(save?.settlement?.npcs, (n) => n?.name, 50), ...powers], holds: powers,
+    kinds: names([SIZE_LABEL[size], size, route, route && displayLabel('tradeRouteAccess', route), ...crises], (n) => n, 12),
+    text: [...names(save?.settlement?.npcs, (n) => n?.name, 50), ...powers], holds: [...powers, ...crises],
     raw: save,
   };
 }

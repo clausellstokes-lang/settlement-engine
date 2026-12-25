@@ -32,7 +32,7 @@ export function distinctInstitutions() {
     try { catalog = getInstitutionalCatalog('all'); } catch { catalog = {}; }
   }
   const seen = new Set();
-  return Object.entries(catalog).flatMap(([cat, catData]) =>
+  return Object.entries(catalog || {}).flatMap(([cat, catData]) =>
     Object.entries(catData || {}).map(([name, props]) => ({ name, category: cat, ...props })),
   ).filter((i) => { if (!i.name || seen.has(i.name)) return false; seen.add(i.name); return true; });
 }

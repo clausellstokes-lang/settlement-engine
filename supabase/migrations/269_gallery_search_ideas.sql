@@ -133,14 +133,16 @@ as $$
           when (coalesce(r.gallery_description, '') ilike looked.words or octet_length(coalesce(r.gallery_description, '')) > char_length(coalesce(r.gallery_description, '')) and public._gallery_fold_case(coalesce(r.gallery_description, '')) like looked.words) then 1
           else 0
         end as typed_at,
-        coalesce(sum(hit.worth) filter (where not hit.only_related), 0) as by_words,
-        coalesce(sum(hit.worth) filter (where hit.only_related), 0) as by_related
+        coalesce(sum((1 - (hit.n - 1) * 0.05) * hit.held) filter (where not hit.only_related), 0) as by_words,
+        -- one related word in a long text is a chance: a name or a tag must hold one and the description another, or the description three
+        case when sum(hit.held) filter (where hit.only_related) >= 3 or sum(hit.held) filter (where not hit.only_related) > 0
+          then coalesce(sum((1 - (hit.n - 1) * 0.05) * hit.held) filter (where hit.only_related), 0) else 0 end as by_related
       from (
-        select m.only_related, (1 - (m.n - 1) * 0.05) * case
+        select m.only_related, m.n, case
           when strpos(reading.name_read, m.look) > 0 or strpos(reading.name_read, m.look_many) > 0
             or strpos(reading.tags_read, m.look) > 0 or strpos(reading.tags_read, m.look_many) > 0 then 2
           when not m.is_size and (strpos(reading.said_read, m.look) > 0 or strpos(reading.said_read, m.look_many) > 0) then 1
-          else 0 end as worth
+          else 0 end as held
         from more m
       ) hit
     ) as found
@@ -207,13 +209,14 @@ as $$
       )
   ),
   ranked as (
-    -- 269: of the rows that are only related, the five that answer best
-    select *, row_number() over (partition by (typed_at = 0 and by_words = 0) order by by_related desc, relevance_score desc, published_at desc, id) as related_n
+    -- 269: of the rows that are only related, the five that answer best, and those only beside three answers or fewer
+    select *, row_number() over (partition by (typed_at = 0 and by_words = 0) order by by_related desc, relevance_score desc, published_at desc, id) as related_n,
+      count(*) filter (where typed_at > 0 or by_words > 0) over () as answers
     from filtered
   ),
   counted as (
     select *, count(*) over () as total_count from ranked
-    where coalesce(search_query, '') = '' or typed_at > 0 or by_words > 0 or related_n <= 5
+    where coalesce(search_query, '') = '' or typed_at > 0 or by_words > 0 or (related_n <= 5 and answers <= 3)
   )
   select
     c.id, c.public_slug, c.name, c.tier, c.published_at, c.updated_at, c.view_count,

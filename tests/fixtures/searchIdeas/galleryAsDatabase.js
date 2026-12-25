@@ -15,12 +15,15 @@ export function galleryAsDatabase(rows, typed, { words, related }) {
   const all = [...words.map((w) => ({ w, only: false })), ...related.map((w) => ({ w, only: true }))].slice(0, 12);
   const found = rows.map((r) => {
     const texts = { name: read(r.name), tags: read([...(r.tags || []), r.tier, r.terrain].join(' | ')), text: read(r.description) };
-    const sum = (/** @type {boolean} */ only) => all.reduce((n, { w, only: o }, i) => n + (o !== only ? 0 : (1 - i * 0.05) * (holds(texts.name, w) || holds(texts.tags, w) ? 2 : !SIZES.has(w) && holds(texts.text, w) ? 1 : 0)), 0);
+    const held = all.map(({ w, only }, i) => ({ only, at: 1 - i * 0.05, held: holds(texts.name, w) || holds(texts.tags, w) ? 2 : !SIZES.has(w) && holds(texts.text, w) ? 1 : 0 }));
+    const sum = (/** @type {boolean} */ only) => held.reduce((n, h) => n + (h.only === only ? h.at * h.held : 0), 0);
+    const words = sum(false);
+    const enough = words > 0 || held.reduce((n, h) => n + (h.only ? h.held : 0), 0) >= 3; // one related word in a long text is a chance, and two are still thin
     const has = (/** @type {string} */ t) => foldSearchText(t).includes(said);
-    return { r, at: has(r.name) ? 3 : (r.tags || []).some(has) ? 2 : has(r.description) ? 1 : 0, words: sum(false), related: sum(true) };
+    return { r, at: has(r.name) ? 3 : (r.tags || []).some(has) ? 2 : has(r.description) ? 1 : 0, words, related: enough ? sum(true) : 0 };
   });
   const votes = (/** @type {any} */ x) => Math.min((x.r.votes || 0) * 6, 120);
   const strong = found.filter((x) => x.at || x.words).sort((a, b) => b.at - a.at || (b.words + b.related / 2) - (a.words + a.related / 2) || votes(b) - votes(a));
-  const weak = found.filter((x) => !x.at && !x.words && x.related).sort((a, b) => b.related - a.related || votes(b) - votes(a)).slice(0, 5);
+  const weak = found.filter((x) => !x.at && !x.words && x.related).sort((a, b) => b.related - a.related || votes(b) - votes(a)).slice(0, strong.length > 3 ? 0 : 5);
   return [...strong.map((x) => ({ n: x.r.name })), ...weak.map((x) => ({ n: x.r.name, r: /** @type {1} */ (1) }))];
 }

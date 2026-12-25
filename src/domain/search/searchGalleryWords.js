@@ -69,8 +69,6 @@ export function galleryWordsFor(query) {
     return true;
   }).slice(0, Math.max(0, most));
   const own = telling.length > 1 || typed.join(' ') !== said || typed.length > 1 ? telling : [];
-  // a size asked for beside another word counts as the size alone (the database looks for it in no text)
-  const sizes = typed.map(one).filter((w) => isPlaceWord(w) && !telling.includes(w) && SIZES.has(w));
   const twins = telling.flatMap((w) => searchQueryTwins(w).slice(1));
   const same = telling.length > 1 ? telling.map(sameAs) : [sameAs(said), ...telling.map(sameAs)];
   // a word of each telling word in turn, so that a question of two things keeps both
@@ -78,7 +76,7 @@ export function galleryWordsFor(query) {
   // the ideas of what is typed, and where it names none, those of another word for it
   let ideas = wordsOfIdeas(typed.map(one), telling.map(one));
   if (ideas.length < RELATED_MOST) ideas = [...ideas, ...inTurn.map(plain).filter((w) => w && !w.includes(' ')).slice(0, 6).flatMap((w) => wordsOfIdeas([one(w)], [one(w)]).slice(0, 4))];
-  const words = [...take([...own, ...twins, ...inTurn], (ideas.length ? GALLERY_WORDS_MOST - RELATED_MOST : GALLERY_WORDS_MOST) - sizes.length), ...sizes];
+  const words = take([...own, ...twins, ...inTurn], (ideas.length ? GALLERY_WORDS_MOST - RELATED_MOST : GALLERY_WORDS_MOST));
   const related = take(ideas, GALLERY_WORDS_MOST - words.length);
   return { words, related };
 }

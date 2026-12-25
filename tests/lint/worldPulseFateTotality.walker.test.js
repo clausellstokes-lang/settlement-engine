@@ -350,7 +350,8 @@ describe('EM-B1h — worldPulseFate is a CLOSED, KINDED vocabulary and every wri
     expect(sorted(TRIGGER)).toEqual(sorted(WORLD_PULSE_FATES.filter((w) => !HOMONYMS.includes(w) && w !== DORMANT)));
     // 14 -> 13 (2026-12-22): `privatized` is a homonym now: the one spelling's two word tables (display/townVoiceBritish.data.js and
     // dossier/dossierSearchSpellings.js) hold it as an ordinary word. Neither writes a fate.
-    expect(TRIGGER).toHaveLength(13);
+    // 13 -> 12 (2026-12-25): `bankrupt` likewise: a row of the searches' common words (search/searchListWords.js) holds what people type.
+    expect(TRIGGER).toHaveLength(12);
     expect(HOMONYMS.filter((w) => FOREIGN_HOMES.get(w).length === 0)
       .map((w) => `${w} is treated as a homonym but names no foreign declared vocabulary`)).toEqual([]);
     // A homonym is a fate word that is ALSO a member of some other declared vocabulary, so

@@ -30,6 +30,7 @@ export function loadThemes() {
 export function rootOf(w) {
   const s = singularOf(w);
   const m = /^([a-z]*[aeiouy][a-z]*[^aeiou])(?:ing|ed)$/.exec(s);
+  if (s === 'hope' || s === 'hoping') return 'hoping'; // no beer is made of it
   const base = m && m[1].length > 2 ? m[1].replace(/([b-df-hj-km-np-rtv-z])\1$/, '$1') : s;
   return base.length > 3 ? base.replace(/e$/, '') : base;
 }
@@ -74,6 +75,11 @@ function table() {
 /** Every word the themes are asked by. @returns {string[]} */
 export const ideaWords = () => [...new Set(SEARCH_THEMES.flatMap((r) => r.said).flatMap((s) => foldSearchText(s).split(' ')))].filter((w) => w.length > 1);
 
+/** WORDS OF USING A SITE, and words said of anything: by one of them alone no idea of the world is meant ("share link", "lock my choices"). */
+const OF_USE = new Set(('account add allow app appear build building button change choice choose click commercial copy cut date delete difference download edit email export file filter force free home hide '
+  + 'hidden image import keep language limit link list load lock log login map menu mobile name option page password payment pdf phone plan play player price print private profile public random rate '
+  + 'ready regenerate remove rename reroll reset rest result save screen search select send setting share shop show sign site size sort spoiler start subscription support table text thing town trial undo '
+  + 'update upload use user version view website work').split(' ').map(rootOf));
 /** Under this a row shares too little with the question to belong to it. */
 const LEAST = 0.3;
 /** How many rows a question asks at the most. */
@@ -99,9 +105,13 @@ function rowsFor(words, telling) {
     seen.add(s);
     let both = 0;
     let told = 0;
-    for (const x of s.words) if (have.has(x)) { const n = weigh(x); both += n; if (tells.includes(x)) told += n; }
+    let hits = 0;
+    for (const x of s.words) if (have.has(x)) { const n = weigh(x); both += n; if (tells.includes(x)) { told += n; hits += 1; } }
+    // One word of a longer phrase is a chance: "trade" is not yet "a trade in secrets". A phrase is said whole, or by two of its telling words.
+    if (hits < 2 && (both < 0.9 * s.weight || (tells.length > 1 && s.words.every((x) => OF_USE.has(x))))) continue;
     // the small words a phrase holds count for it where the question has them too, and never against the question
     const worth = ((told + both) / (asked + s.weight)) * (s.less || 1);
+    if (s.less && tells.length < 2) continue;
     if (worth < LEAST) continue;
     const had = rows.get(s.row) || 0;
     rows.set(s.row, Math.max(had, worth) + 0.1 * Math.min(had, worth));

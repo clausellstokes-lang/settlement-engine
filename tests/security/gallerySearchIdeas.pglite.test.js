@@ -7,6 +7,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { galleryAsDatabase } from '../fixtures/searchIdeas/galleryAsDatabase.js';
 import { boot, OWNER, READER } from './makersOwnWordsBench.js';
 import { MIGRATIONS_DIR } from './migrationChainPglite.js';
 import { galleryWordsSoon, onlyRelated } from '../../src/domain/search/searchGalleryWords.js';
@@ -43,18 +44,37 @@ describe('269: the Gallery\'s search also finds by another word and by what belo
     expect(await find('tavern'), 'control: without the words, the typed ones alone').toEqual(['Tavern Hill', 'Old Bree']);
   });
 
-  it('what is only related stands last in every order, at most five, the best first', async () => {
+  it('what is only related stands last in every order, at most five, the best first, and only beside three answers or fewer', async () => {
     const related = ['bank', 'gold', 'guard'];
-    const got = await find('tavern', { words: ['alehouse'], related });
-    expect(got.slice(0, 4)).toEqual(['Tavern Hill', 'Old Bree', 'Cnoc B\u00e1n', 'Quill Ford']);
-    expect(got.slice(4)).toHaveLength(5);
+    const got = await find('tavern', { related });
+    expect(got.slice(0, 2)).toEqual(['Tavern Hill', 'Old Bree']);
+    expect(got.slice(2)).toHaveLength(5);
     for (const sort of ['newest', 'top_voted', 'name_asc']) {
-      const all = await find('tavern', { words: ['alehouse'], related }, sort);
-      expect(new Set(all.slice(0, 4)), sort).toEqual(new Set(got.slice(0, 4)));
-      expect(all, sort).toHaveLength(9);
+      const all = await find('tavern', { related }, sort);
+      expect(new Set(all.slice(0, 2)), sort).toEqual(new Set(got.slice(0, 2)));
+      expect(all, sort).toHaveLength(7);
     }
-    expect((await rows('tavern', { words: ['alehouse'], related }))[0].total_count).toBe(9);
+    expect((await rows('tavern', { related }))[0].total_count).toBe(7);
     expect(await find('heist', { related }), 'an idea alone').toHaveLength(5);
+    expect(await find('tavern', { words: ['alehouse'], related }), 'four answers want nothing beside them').toEqual(['Tavern Hill', 'Old Bree', 'Cnoc B\u00e1n', 'Quill Ford']);
+  });
+
+  it('one related word is a chance: a name or a tag holds one and the text another, or the text three', async () => {
+    const only = async (related) => (await find('zzzz', { related })).length;
+    expect(await only(['rope'])).toBe(0);
+    expect(await only(['gold'])).toBe(0);
+    expect(await only(['gold', 'guard'])).toBe(5);
+  });
+
+  it('the stand-in the proof asks (galleryAsDatabase.js) finds and orders as the database does', async () => {
+    const shelf = (await rows('')).map((r) => ({ name: r.name, tier: r.tier, terrain: r.terrain, description: r.gallery_description, tags: r.gallery_tags, votes: r.net_votes }));
+    for (const typed of ['tavern', 'heist', 'robbery', 'seaside', 'rich city', 'gold', 'rope', 'village']) {
+      const more = await galleryWordsSoon(typed);
+      const said = galleryAsDatabase(shelf, typed, more);
+      const got = await find(typed, more);
+      expect(new Set(got), typed).toEqual(new Set(said.map((x) => x.n)));
+      expect(got.slice(0, 1), typed).toEqual(said.slice(0, 1).map((x) => x.n));
+    }
   });
 
   it('an order a reader chose stays as chosen among what is found', async () => {
@@ -79,7 +99,7 @@ describe('269: the Gallery\'s search also finds by another word and by what belo
   it('twelve words at most and 40 characters of each are read; what is no list of words is none', async () => {
     const none = Array.from({ length: 12 }, (_, i) => `nothing${i}`);
     expect(await find('zzzz', { words: [...none, 'gold'] })).toEqual([]);
-    expect(await find('zzzz', { words: none.slice(1), related: ['gold'] })).toHaveLength(5);
+    expect(await find('zzzz', { words: none.slice(2), related: ['gold', 'guard'] })).toHaveLength(5);
     expect(await find('zzzz', { words: none, related: ['gold'] }), 'twelve together').toEqual([]);
     expect(await find('zzzz', { words: [`gold${' '.repeat(36)}zzzz`] }), 'cut at 40').toHaveLength(7);
     for (const odd of ['gold', 7, null, { gold: 1 }, [null], [['gold', 'x']]]) expect((await rows('zzzz', { words: odd, related: odd })).length, JSON.stringify(odd)).toBeGreaterThanOrEqual(0);

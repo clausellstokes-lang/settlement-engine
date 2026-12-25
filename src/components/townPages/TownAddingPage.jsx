@@ -68,6 +68,8 @@ import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary
  * owner's words of about 05:05 UTC on 2026-12-24); "What changes" tells of both together.
  */
 
+/** The group of what only belongs to the words of the search; it names no action, so it is none of the bookmark's lines. */
+const RELATED_GROUP = 'related';
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const sizeWord = (id) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (id)] || id;
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
@@ -223,7 +225,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const found = useMemo(() => (kind === 'institution' ? findAddingRows(listable, query, (e) => institutionThing(e.row.name, { names: [e.name], kinds: [e.category].filter(Boolean).map(printedGroupingOf) }), (e) => isHeldRow(e.row.name))
     : kind === 'trade' ? findAddingRows(listable, query, (e) => goodThing(e.label || e.name, { names: [e.name] })) : null), [kind, listable, query, ideas]);
   /** THE GROUPS AS DRAWN (addingGroups.js): a search's one run has no word over it (what only belongs to the words typed stands after it under the site's one word for that), nor have the crises. */
-  const groups = useMemo(() => (found ? [{ id: '', word: '', entries: found.rows }, ...(found.related.length ? [{ id: 'related', word: RELATED_WORD, entries: found.related }] : [])]
+  const groups = useMemo(() => (found ? [{ id: '', word: '', entries: found.rows }, ...(found.related.length ? [{ id: RELATED_GROUP, word: RELATED_WORD, entries: found.related }] : [])]
     : kind === 'trade' ? goodGroups(listable)
       : kind === 'crisis' ? [{ id: '', word: '', entries: oneRun(entries) }]
         : institutionGroups(size ? entries.filter((e) => e.held || e.sizes.includes(size)) : entries)), [found, kind, listable, entries, size]);

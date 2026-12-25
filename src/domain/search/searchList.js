@@ -28,12 +28,18 @@ import { nearestWords, vocabularyOf } from './searchSlips.js';
 export const RELATED_SHOWN = 5;
 /** What the site's own words are worth: the very phrase, a phrase that holds all of the question that tells anything, a phrase within a longer question, a phrase still being typed. */
 export const LED = Object.freeze({ PHRASE: 4950, TELLING: 4200, WITHIN: 3300, TYPED: 2100 });
+/** What less belongs to a question than this is not shown for it: fewer rows, each of which a reader can see the reason of. */
+const LEAST = 0.3;
+/** With more direct answers than this a reader has what was asked for, and nothing is offered beside it. */
+const ENOUGH = 3;
+/** Up to how large a part of a list may be called one name for an idea to lead to them by it (and eight always may). */
+const SHARED = 0.2;
 /** The highest score of a thing that is only related. */
 const RELATED = 400;
 /** The words of a question that say nothing of what is looked for, beside those of dossierSearchMatch.js: left aside while another word stands. */
 const FILLER = new Set(('really very just too also not no more less much many lot lots every each other others another else then than into onto over under up down out off after before while during who like '
   + 'party parties players player heroes hero character characters pc pcs gm dm group campaign session game thing things stuff kind kinds sort type types way ways bit little new old big small nice cool good bad great '
-  + 'being been am im ive id dont doesnt didnt isnt arent wont cant want wants wanted wanting needs needed needing should must let lets make made use using used add adding put give given full with without near between through against because only own '
+  + 'brewing being been am im ive id dont doesnt didnt isnt arent wont cant want wants wanted wanting needs needed needing should must let lets make made use using used add adding put give given full with without near between through against because only own '
   + 'nobody everybody everyone somebody anything everything nothing nowhere everywhere anywhere away here most whole half real actually go goes going went come coming back get gets got happen happens happened happening know knows known look looks feel feels feeling '
   + 'seem seems still never always ever again far close long high two three first last same such around across along beside toward today tonight day week year time times next right wrong true away even maybe quite pretty say says said tell told think thought try trying '
   + 'keep keeps kept take takes taken took bring brings brought start starts started stop stops turn turns turned set sets show shows see seen find found call called live lives living work works working run runs running change changes affect affects become becomes '
@@ -46,7 +52,7 @@ const PLACE = new Set('town towns village villages city cities settlement settle
  * @property {string[]} names    what it is called: as printed first, then as stored and as it was called before
  * @property {string[]} [kinds]  what it is, whole: its kind, its size, its crisis
  * @property {string[]} [text]   what is said of it
- * @property {string[]} [holds]  what it holds, whole, that a theme may name: a power of a settlement
+ * @property {string[]} [holds]  what it holds, whole, that a theme may name: a power of a settlement, its crisis (never its size or its trade route: too many share them)
  * @property {string[]} [near]   what belongs to it and is not said of it: a good for the house that makes it
  * @property {ReadonlyArray<{ words: ReadonlyArray<string>, at: number }>} [led]  the site's own words that lead to it, `at` its place in their row
  * @property {string} [type]     'institution', 'service', 'good' where the held rows may name it
@@ -77,7 +83,7 @@ export function makeSearchList(given) {
   const byName = new Map();
   const words = new Set();
   for (const t of things) {
-    for (const n of new Set([...t.names, ...(t.kinds || []), ...(t.holds || []), ...(t.key ? [t.key] : [])].map(plainKey))) {
+    for (const n of new Set([...t.names, ...(t.holds || []), ...(t.key ? [t.key] : [])].map(plainKey))) {
       if (byName.has(n)) /** @type {ListThing[]} */ (byName.get(n)).push(t); else byName.set(n, [t]);
     }
     const f = foldedOf(/** @type {any} */ (t));
@@ -182,7 +188,7 @@ export function askSearchList(list, query) {
   }
   const rank = (/** @type {Map<ListThing, number>} */ of) => [...of].map(([thing, score]) => ({ thing, score })).sort((a, b) => b.score - a.score);
   const direct = rank(scores);
-  return { direct, related: rank(ideas).filter((h) => !scores.has(h.thing)), words: [...said] };
+  return { direct, related: direct.length > ENOUGH ? [] : rank(ideas).filter((h) => !scores.has(h.thing)), words: [...said] };
 }
 
 /**
@@ -205,7 +211,7 @@ function askOnce(list, words, cut, keep, relate) {
   let thing = false; // whether a thing was found by its name, its kind or another word for it
   const found = (/** @type {ListThing} */ t, /** @type {number} */ score) => {
     if (score <= MATCH.NONE) return;
-    if (score < CALLED && !mention) { lend(t, 0.3); return; }
+    if (score < CALLED && !mention) return;
     if (score >= MATCH.NAME) thing = true;
     keep(t, score);
   };
@@ -250,24 +256,33 @@ function askOnce(list, words, cut, keep, relate) {
       if (least > MATCH.NONE && (row.some((x) => x >= CALLED) || oneSentence(t, units))) { found(t, Math.min(MATCH.TEXT, least)); return; }
     });
   }
+  // Of small words alone ("keep this bit") no idea can be told; what is called by them was found above.
+  const idle = words.length > 1 && telling.every((w) => FILLER.has(w));
   // WHAT BELONGS TO IT: the themes the words name, then what stands near the thing that is named.
-  for (const [name, worth] of ideasFor(words.map(one), telling.map(one))) for (const t of list.byName.get(plainKey(name)) || []) if (!t.held && !heldBack(/** @type {any} */ (t))) lend(t, worth);
+  if (!idle) for (const [name, worth] of ideasFor(words.map(one), telling.map(one))) {
+    const called = list.byName.get(plainKey(name)) || [];
+    // What many of a list are called (a size, a trade route) picks none of them out.
+    if (called.length <= Math.max(8, SHARED * list.things.length)) for (const t of called) if (!t.held && !heldBack(/** @type {any} */ (t))) lend(t, worth);
+  }
   // The site's own words for a part of what is asked ("phone" in "phone layout broken").
   for (const t of list.things) if (t.led?.length && !t.held) lend(t, ledPart(t, words.map(one), telling.map(one)));
   const nearOf = unitOf(telling.join(' '));
   for (const t of list.things) if (t.near?.length && !t.held && !heldBack(/** @type {any} */ (t))) lend(t, matchNear(t, nearOf));
   // A question no thing answers whole: what answers the words that tell the most, beside what the themes gave.
-  if (!thing && grid) {
+  if (!thing && grid && !idle) {
     const rare = units.map((_, j) => { const n = /** @type {number[][]} */ (grid).filter((r) => r[j] >= CALLED).length; return n ? 1 / Math.sqrt(n) : 0; });
     const all = rare.reduce((x, y) => x + y, 0);
     if (all) list.things.forEach((t, i) => {
-      const got = /** @type {number[][]} */ (grid)[i].reduce((n, x, j) => n + (x >= CALLED ? rare[j] : 0), 0) / all;
-      if (got > 0.2) lend(t, 0.5 * got);
+      const got = /** @type {number[][]} */ (grid)[i].reduce((n, x, j) => n + (x >= (list.things[i].holds ? CALLED : STEP.OTHER_NAME) ? rare[j] : 0), 0) / all;
+      if (got >= 0.5) lend(t, 0.5 * got);
     });
   }
   // "A random village": the place itself, where nothing else is called by the words.
-  if (!thing) for (const w of words) if (PLACE.has(w) && !telling.includes(w)) for (const t of list.byName.get(one(w)) || []) if (!t.held) lend(t, 0.35);
-  for (const [t, worth] of lent) relate(t, RELATED * worth);
+  if (!thing) for (const w of words) if (PLACE.has(w) && !telling.includes(w)) {
+    const size = one(w);
+    for (const t of list.things) if (!t.held && (t.holds ? t.kinds || [] : t.names).some((n) => plainKey(n) === size)) lend(t, 0.35);
+  }
+  for (const [t, worth] of lent) if (worth >= LEAST) relate(t, RELATED * worth);
 }
 /** @type {Map<string, RegExp>} */
 const formPatterns = new Map();
@@ -303,7 +318,7 @@ function matchNear(t, unit) {
   let as = nearThings.get(t);
   if (!as) { as = { names: t.near, text: [] }; nearThings.set(t, as); }
   const score = unitScore(as, unit);
-  return score >= STEP.OWN - 60 ? (score >= STEP.OTHER_NAME ? 0.5 : 0.35) : 0;
+  return score >= MATCH.PREFIX ? 0.5 : 0; // the very thing it needs or makes, and no other that only holds the word
 }
 
 /** The related things that stand in a group. @template T @param {ReadonlyArray<T>} related @returns {T[]} */

@@ -32,7 +32,7 @@ describe('the finding', () => {
     expect(best(goodsFound(goodsOfTier('all'), () => '', 'beer').matches).join()).toMatch(/ale/i);
   });
   test('an idea leads to what belongs to it, at most five in a list', () => {
-    for (const text of ['heist', 'a murder to solve', 'hard winter', 'wedding']) {
+    for (const text of ['heist', 'a murder to solve', 'hard winter', 'witch hunt']) {
       const { matches, related } = housesFound(CATALOG, text);
       expect(related.size, text).toBeGreaterThan(0);
       expect(related.size, text).toBeLessThanOrEqual(RELATED_SHOWN);

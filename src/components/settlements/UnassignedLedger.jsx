@@ -24,7 +24,7 @@ export default function UnassignedLedger({
           count, and the table keeps its caption for a screen reader. */}
       {/* `word`: the one quiet word over a search's related settlements, in the look of the page's small labels (SEARCH IDEAS) */}
       {word && <h2 className="sg-label lib-related">{word}</h2>}
-      {campaignsExist && !word && (
+      {campaignsExist && (
         <h2 className="lib-group lib-group--alone">
           Unassigned ({saves.length !== total ? `${saves.length} of ` : ''}{total})
         </h2>

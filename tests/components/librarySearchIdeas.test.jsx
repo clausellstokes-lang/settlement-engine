@@ -22,9 +22,9 @@ describe('the Library', () => {
     expect(find('port', { sort: 'name' }), 'an order a reader chose stays').toEqual(['Oakfield', 'Port Hollow', 'Saltquay']);
   });
   test('an idea leads to it apart, and never among the others', () => {
-    const related = find('cursed harvest', { related: true });
+    const related = find('empty larder', { related: true });
     expect(related).toContain('Greymoor');
-    expect(find('cursed harvest')).not.toContain('Greymoor');
+    expect(find('empty larder')).not.toContain('Greymoor');
     expect(applyLibraryFilters(ROWS, { related: true }), 'nothing typed, nothing related').toEqual([]);
   });
   test('nothing else is read: no secret, no note', () => {

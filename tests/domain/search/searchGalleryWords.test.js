@@ -11,7 +11,9 @@ describe('the words', () => {
     expect(galleryWordsFor('pub').words).toContain('tavern');
     expect(galleryWordsFor('heist').related).toContain('vault');
     expect(galleryWordsFor('taven').words[0]).toBe('tavern');
-    expect(galleryWordsFor('cosy winter village').words).toEqual(expect.arrayContaining(['cosy', 'winter', 'village']));
+    // a size beside another word is not sent: a row that is only a village is no answer to "cosy winter village"
+    expect(galleryWordsFor('cosy winter village').words).toEqual(expect.arrayContaining(['cosy', 'winter']));
+    expect(galleryWordsFor('cosy winter village')).not.toEqual(expect.objectContaining({ words: expect.arrayContaining(['village']) }));
   });
   test('twelve together at most, forty letters each, small plain letters, none twice, none held', () => {
     const asked = [...SEARCH_WORD_GROUPS.flatMap((g) => g.common), 'slave', 'kidnapped', 'a town where everybody knows a dark secret and nobody talks', 'x'.repeat(300), "'; drop table", '<b>inn</b>'];
