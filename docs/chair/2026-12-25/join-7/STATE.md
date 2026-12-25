@@ -129,6 +129,9 @@ guide d894a2c292 and economics-true a0859fa4bf.
   its gauge: the sentence it knew the economy's prose by is one that the page's own code says too, since the pass shortened the longer ones. It takes a
   sentence now that only the leaf holds.
 
+- At a38767e193, with economics-true's second turn: build green, boot-smoke PASS, no ring among 811 chunks and 14302 edges. src/domain/display/chainsOnPage.js no
+  longer matches institutions by the first twelve letters of their names (the chair's cure); of tests/joins/labelJoins two files are left, the chair's own.
+
 ## What is next
 
 By the chair's word, as each is cleared: search-ideas ("SEARCH IDEAS END AGAIN:"; merged on trial beside this branch, its clashes are known), conflict-people's
@@ -184,8 +187,10 @@ conflict-people's cures, so they move once.
 
 ## Questions for the chair
 
-- "Grapes and must" taken off the imports is felt by nobody: the account of goods holds wine and not grapes, so the vintner is not short, and "Wine" goes on being
-  sold as made here. Precious metals taken off are felt (the metalworkers are short). For import-cures' second turn, or left.
+- tests/build/domainGeneratorsBoundary.test.js finds one edge that is new: src/domain/townEdit/peaceEnds.js to generators/factionDynamics.js (withoutQuarrel), from
+  conflict-people. Its neighbours setQuarrel.js and removeEntry.js hold the same edge in the list. No row was added: a row on the chair's word, as for
+  houseWorking.js, or conflict-people's second turn takes the function another way.
+- Settled by the chair: "Grapes and must" taken off is left as it is.
 
 ## Sentences proposed to the chair
 
