@@ -1,6 +1,6 @@
 # Round 1, magic: STATE
 
-Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at 5a4a0a8f. The list is magic.md beside this file.
+Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at d86fb4d2. The list is magic.md beside this file.
 
 ## What stands
 
@@ -24,11 +24,14 @@ Members the list had missed, cured with their class:
 - 1: a wizard, a guild's head or the keeper of any house of magic had "a gift for magic that they have always hidden"; the next secret of
   the same list takes its place (domain/people/linesThatFit.js, one row; the file belongs to the people's list).
 - 1: a golem's workshop and a circle that carries people kept the wards beside a mage: the mage is named.
-- 2: "Spellcasting now requires a licence" stood where nobody governs magic: the effect of an old quarrel is told as past (historyBesideItself.js).
+- 2: "Spellcasting now requires a licence" stood where nobody governs magic. The place list cures the line on the joined copy
+  (data/historySaidOfToday.js), so my own sentence for it is withdrawn; the sweep still asks for it.
 - 4: "Magic is practised at home, or by people who travel" stood beside "Nobody here works arcane magic" (outlookShown.js).
 - 4: "Nobody here works arcane magic" stood beside enchantment and forgery by magic under Services (magicProvisionShown.js, magicSpokenOfHere).
 - 3: a scene saved before says "the air prickles" where little magic is at hand: at the print that line gives way to another of its own
-  table (arrivalSceneShown.js, read by the page, the summary, the print and the editing page).
+  table (arrivalSceneShown.js, read by the page, the summary, the print, the realm's document, the Foundry page and the editing page). It
+  reads the scene after the place list's cures of the same scene, so both hold. The four new lines of magic (12 to 15) stand on the side
+  of the strange in domain/display/moodOfPlace.js, one row of the place list's file.
 - 4: "Magic carries real weight" and its siblings spoke in a place with one hedge wizard: they ask for much magic at hand (economyStateProse.js,
   weighsHere). An arrival line about magic worked "inside its own houses" asks for somebody who works it (arrivalProse.js).
 - 1: the thieves of a town did business with "its mages" where one person works magic (DS-ECO-6, arcaneBlackMarket 3).
@@ -47,7 +50,7 @@ Left, with the reason:
 5. "Whoever works magic at {settlement} counts among its defenders, though nobody is bound to stay." [DS-DEF-5, ARCANE: practitioners 2]
 6. "Spellwork is a trained trade at {settlement}, which few towns its size can afford." [DS-GEN-17, LETTERED 1]
 7. "Somebody works magic, and it makes 15% or more of the food or of the income." [the Compendium, Reliance on magic, Integral; the figure is read]
-8. "After it, nobody could cast spells here without a licence" [History, a lasting effect; historyBesideItself.js]
+8. Withdrawn: the place list's own words for the licence stand.
 9. "Magic runs strong here, but a {size} is too small for an arcane house, and nobody lives by it." [Outlook; outlookShown.js]
 10. "A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic." [DS-ECO-6, arcaneBlackMarket 3]
 
@@ -66,7 +69,8 @@ Left, with the reason:
 - One drawing follows the word "Integral": how many war mages a mustered army shows (domain/display/forceComposition.js reads the use of magic
   in defence). No force, mark or share moves.
 - Recorded settlements and view models that hold these words (generator-golden-master, the prose manifest, the words of the dossier) were red
-  on the merged start and are not recorded again.
+  on the merged start and are not recorded again. editCorpusRatchet (its cases A3 to A8) is on the list of old reds in
+  docs/chair/2026-12-25/old-reds/STATE-people.md; I did not run it on the start commit.
 - For the chair's registers: presumedThings holds two new texts of mine (sentences 3 and 5) and five rows of lines that are gone (DS-DEF-5
   ARCANE: wizard's tower 2 and ARCANE: practitioners 1 and 2; DS-GEN-17 LETTERED 1). Two new words of the fact vocabulary, vetoable by the
   owner: `caster`, and `magic at hand` with its four steps.
@@ -76,7 +80,7 @@ Left, with the reason:
 
 Tests set to the new truth, each with its reason beside it: slipsDefenceLines, wardedWeaponsNeedMagic, compendiumTrueLists, sheet10OutlookLines,
 bar2MagicWords, bar3LabelWords, bar3LabelWords2, bar5MagicReliance, economyStateProseDesk, magicProfile, b07DomainSchemaFixes, forceComposition,
-magicRoleFoodProvision, magicRoleRowsReadTheirHomes; arcaneClassifierCensus names the file a pattern moved to.
+magicRoleFoodProvision, magicRoleRowsReadTheirHomes, bar8Scenes, textOf; arcaneClassifierCensus names the file a pattern moved to.
 
 ## How to run the proof again
 
