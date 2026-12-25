@@ -25,6 +25,8 @@ const PAPER = '.sg-sheet, .sf-home-sheet';
 
 /** Pages other builders are still fitting, each with its reason. The list is emptied when their work is joined. */
 const STILL_BEING_FITTED = [
+  [/^\/compendium\/./, 'the Compendium\'s sections and entries: their lists stand in columns that end short of the paper'],
+  [/^\/(verify|confirm)-email$/, 'the pages a mail leads to stand on the sheet of sign-in, which has a width of its own'],
 ];
 const beingFitted = (path) => STILL_BEING_FITTED.some(([page]) => page.test(path));
 
@@ -33,7 +35,7 @@ const ENTRIES = paths(compendiumEntryUrls());
 /** On the local site: the site map's pages, then what it leaves out. */
 const PAGES = [
   ...paths(staticUrls()).filter((p) => !p.startsWith('/gallery')),
-  '/create?mode=basic', '/create?mode=advanced', '/refunds', '/feedback', '/verify-email', '/checkout/success', '/screen', '/no-such-page-here',
+  '/create?mode=basic', '/create?mode=advanced', '/refunds', '/feedback', '/verify-email', '/confirm-email', '/checkout/success', '/screen', '/no-such-page-here',
   '/settlements', '/first-hundred', '/founders',
 ].filter((p, i, all) => all.indexOf(p) === i);
 /** On the site with a backend, its Gallery answered from fixed data. */
@@ -100,7 +102,7 @@ async function faults(page, path) {
     for (const w of r.papers) if (Math.abs(w - paperWidth(width)) > 2) out.push(`${at}: the paper is ${w} px wide, not ${Math.round(paperWidth(width))}`);
     for (const l of await page.evaluate(shortLines, PAPER)) out.push(`${at}: "${l.t}" is ${l.w} px wide of ${l.free} (${l.c}; max-width ${l.mw})`);
   }
-  return out;
+  return out.length > 40 ? [...out.slice(0, 40), `and ${out.length - 40} more`] : out;
 }
 
 test.beforeEach(({ page: _page }, testInfo) => { test.skip(testInfo.project.name === 'mobile-safari', 'the width is set by the case'); });

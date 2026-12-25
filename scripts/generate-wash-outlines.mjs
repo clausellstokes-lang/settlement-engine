@@ -157,7 +157,9 @@ export const SETTINGS = Object.freeze({
     // A SHEET DEALT AGAIN (PAPER 8, (5); the twenty-third chair's Z-34 point 8): the first and the fourth sheets' feet read
     // 224 and 257 px straight by the paper lane's measure; each takes the n-th deal of its outline's number, the first that
     // reads under 200 (123 and 173 px). Its inward reach keeps its own number; the other two sheets keep theirs.
-    dealt: Object.freeze({ forge: 3, commons: 2 }),
+    // Dealt once more at the one paper's widths (the owner, 2026-12-25: 1040, 1229 and 1480 px where the sheet was 1152): read at 1440,
+    // 1920 and 2560, the first's longest run is 176, 155 and 207 px, the fourth's 135, 158 and 154.
+    dealt: Object.freeze({ forge: 6, commons: 3 }),
   }),
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2): the four strips of edge, one a side, written into every page's file
   // (`every`) as `--paper-strip-l`, `-r`, `-t` and `-b`, from the one recipe. A page shifts each along its side by its own

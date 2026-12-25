@@ -24,13 +24,31 @@ Lane: lane/wide-site-2026-12-25, cut from lane/wide-pages-2026-12-25 at 95145ded
 - The receipt on the page after a payment (340 px): a name and its figure are read together.
 - WelcomeBackCard (520 px): two buttons side by side. Form fields 460 px: controls.
 
-## What is next
-1. The rest of the browser run (the Compendium's entries), and the list "still being fitted" from what it finds.
-2. The browser tests of these pages that stood before this lane.
+## What is next (for the chair, at the join)
+1. Empty the list STILL_BEING_FITTED in e2e/every-page-uses-its-paper.spec.js. Two lines stand in it: the Compendium's sections and entries
+   (their lists end short of the paper), and /verify-email and /confirm-email (the sheet of sign-in, 572 px). Every other public address,
+   the Library in four states and the Account are green at 320, 768, 1440 and 2560.
+2. THE LONG FADE OF A PAGE THAT IS READ is gone since the base: e2e/paper-edge-straightness.spec.js asks 150 px on each side of Terms,
+   Privacy and two pages of the Compendium at 1440, and they fade over 54 to 83. Red at 95145dedf6 too. For the chair: give the one paper
+   the long fade, or set the test to the short one.
+3. The first screen of Create after the day's free town: its two plans stand in a box of 720 px (generate/WizardEmptyState.jsx, LANDING_MAX),
+   which is the Create builder's file.
+4. The Realm's address shows its dark plate "Under development", which has no paper; nothing was changed there.
 
 ## What is red and why
-- 110 unit tests in the files that read these pages are red at 95145dedf6 as well: they name older words ("Forge your own", the count of
-  the bar's places and the like). None of them is about a width; the list was made by running the same files over 95145dedf6.
+- 88 unit tests in the files that read these pages are red at 95145dedf6 as well, by the same names; 22 that were red there are green
+  here. They name older words and counts ("Forge your own", the places in the bar and the like), and none is about a width.
+  tests/components/dossierPhoneFloorAllViews.test.jsx (two cases) is red there too, with the same output.
+- Browser tests red here and at 95145dedf6 alike: arrow-header (a made draft), corner-buttons-box (five), library-date-one-line,
+  link-sign-census (a made draft), paper-edge-straightness (the four pages above), phone-horizontal-overflow (negative control 2,
+  SIM-FOCUS), top-picture (half way down). The first of the home page's papers, red there for a straight foot, is green here.
+
+## Looked at, and not
+- Looked at as pictures, among the twelve widths and the zoom of 200 percent: home, Pricing, the Gallery and a collection, a settlement that
+  does not open, the Library with a list, empty, signed out and at an address it does not hold, the founders' hall, the page not found, the
+  page that failed, the page after a payment that could not be confirmed.
+- Not looked at: the receipt of a payment that went through (held by e2e/flow-f-single-dossier.spec.js, green), the import of notes, the
+  dock of pending edits, and LockedDestination, which no page draws today. Their caps are gone all the same.
 
 ## How to run the proof again
 - npx playwright test e2e/every-page-uses-its-paper.spec.js --project=chromium --trace off
@@ -41,6 +59,8 @@ Lane: lane/wide-site-2026-12-25, cut from lane/wide-pages-2026-12-25 at 95145ded
 None. No sentence is rewritten.
 
 ## Shared files changed
+- scripts/generate-wash-outlines.mjs and src/styles/wash/wash-home.css (generated): the first and the fourth of the home page's papers take
+  another deal of their torn edge, since at the new width the old one ran straight at the foot.
 - src/config/pageBackgrounds.js: one comment (the name of the new test; "in columns" goes, as no page sets its text in columns).
 - e2e/support/paperSpace.js: a table's cell counts as standing beside its neighbour whatever it holds (a drawn tick is no text).
 - tests/helpers/sheetReader.js: reads a size written as a multiple of `--sg-text`.
