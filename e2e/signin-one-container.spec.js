@@ -543,6 +543,8 @@ test('SIGNIN 14 P6: /reset-password, the sent step\'s "Back to sign in" shows th
 // road restored). G2 (the Compendium's) is behind the closed Custom Content door: its arm is a component arm
 // (tests/components/signinRoadsInPlace.test.jsx).
 const pathOf = (page) => new URL(page.url()).pathname;
+/** The Library's own part has come: the first case to open it here waits for its code, which a cold server hands out slowly. */
+const libraryIn = (page) => page.waitForFunction(() => document.querySelector('main .lib-sheet') && !document.querySelector('[data-sf-route-loading]'), null, { timeout: 30_000 });
 
 // RE-AIMED (LINK REACH 1, unit (35); the owner's word of 2026-12-16): the Library's own "Sign in" went; the header's SIGN IN,
 // pressed while on the Library, opens the pop-up over the Library, which is what these cases hold.
@@ -552,6 +554,7 @@ test.describe('SIGNIN 15 P7 G3: the header\'s "Sign in", pressed on the Library,
       await page.setViewportSize({ width: W, height: H }); await wireSession(page);
       await page.goto('/settlements');
       const meter = page.getByTestId('save-quota-meter');
+      await libraryIn(page);
       await expect(meter, 'the Library stands').toBeVisible();
       await headerSignIn(page).click();
       const d = page.getByRole('dialog');
@@ -570,6 +573,7 @@ test.describe('SIGNIN 15 P7 G3: the header\'s "Sign in", pressed on the Library,
   test('a password sign-in made in that pop-up leaves the reader in the Library, signed in', async ({ page }) => {
     await wireSession(page);
     await page.goto('/settlements');
+    await libraryIn(page);
     await expect(page.getByTestId('save-quota-meter'), 'the Library stands').toBeVisible();
     await headerSignIn(page).click();
     const d = page.getByRole('dialog');
@@ -898,6 +902,8 @@ async function wireShort(page, { member = false, holdProfile = false, holdPut = 
   });
   if (member) await page.addInitScript((s) => { try { localStorage.setItem('sb-mock-auth-token', s); } catch { /* none */ } }, JSON.stringify(SESSION));
 }
+/** A short field's width at the root's 16 px: 28.75rem. */
+const FIELD = 460;
 const shortSheet = (page) => page.locator('main#main-content .sg-signin-sheet');
 const shows = (page, text) => expect(shortSheet(page).getByText(text, { exact: false }).first()).toBeVisible({ timeout: 10000 });
 async function fillNewPassword(page) {
@@ -966,7 +972,10 @@ test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle',
           for (const m of c.mids) expect.soft(Math.abs(m - s.mid), `${c.what} (${c.align}): its line's middle is the column's (${m.toFixed(1)} vs ${s.mid.toFixed(1)})`).toBeLessThan(1);
         }
         for (const f of s.fields) {
-          expect.soft(Math.abs(f.left - s.colL) < 1 && Math.abs(f.width - (s.colR - s.colL)) < 1, `a field keeps the full column (${JSON.stringify(f)})`).toBe(true);
+          // RE-AIMED (every page on the wide paper, 2026-12-25): old, a field as wide as the narrow sheet's column; new, a short field of 28.75rem
+          // (styles/signinSheet.css) in the middle of the wide sheet's column, and the whole column where that is narrower
+          const wide = Math.min(FIELD, s.colR - s.colL);
+          expect.soft(Math.abs(f.left + f.width / 2 - s.mid) < 1 && Math.abs(f.width - wide) < 1, `a field is ${wide} px wide in the column's middle (${JSON.stringify(f)})`).toBe(true);
           expect.soft(f.align, 'a field\'s own words stay at its left').toBe('start');
         }
         // each button at its own width (never the column's), and each row of buttons centred on the column's middle

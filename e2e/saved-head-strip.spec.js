@@ -37,6 +37,7 @@ async function savedPage(page, viewport) {
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   test(`at ${viewport.width} a saved page draws no head strip; what it alone held stands in the bar; the site's own "Library" reaches the list`, async ({ page }) => {
+    test.setTimeout(90_000); // a settlement forged, saved and opened from the Library, each from cold: 24 s of the common 30 on a free machine
     const name = await savedPage(page, viewport);
     const bar = page.locator('.lk-db');
     await expect(bar, 'positive control: the bar holds the town\'s name').toContainText(name);
