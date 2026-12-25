@@ -1287,12 +1287,14 @@ export function chainStandingOf(chain, settlement) {
   if (row && madeOfGoodsBroughtIn(id, settlement)) return 'bought';
   if (passingWaresShown(c, settlement).length > 0) return 'passes';
   // a ware its maker took off the imports is still what the chain stands on: its card stays, and says what is lacking (`chainsOnPage.js`)
-  const arriving = [...arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (settlement)), ...struckFrom(/** @type {{ customTradeGoods?: unknown } | null | undefined} */ (s.config)?.customTradeGoods, 'imports')].map((x) => tradeMarkOf(x).label);
+  const arriving = [...arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (settlement)), ...struckImportsOf(settlement)].map((x) => tradeMarkOf(x).label);
   const makes = row && liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((inst) => row.makes.some((name) => institutionMatchesProcessor(inst, name)));
   if (row) return makes && arriving.some((imp) => (goodsOfListName(imp) || []).some((good) => row.bought.includes(good))) ? 'bought' : 'off';
   const wants = [RESOURCE_LABELS.get(key) ?? '', ...(Array.isArray(ground?.commodities) ? ground.commodities.map((x) => String(x).replace(/_/g, ' ')) : [])].filter(Boolean);
   return arriving.some((imp) => wants.some((want) => needMetBy(want, imp))) ? 'bought' : 'off';
 }
+/** The lines the maker of the settlement took off its imports. @param {unknown} settlement */
+const struckImportsOf = (settlement) => struckFrom(/** @type {{ config?: { customTradeGoods?: unknown } | null } | null | undefined} */ (settlement)?.config?.customTradeGoods, 'imports');
 /**
  * Whether a maker here works goods that are brought in into this chain's ware (`passingTrade.js :: from`). NOTHING BEGINS TO PASS AT A REMOVAL (the chair, on
  * the owner's word): goods the maker of the settlement took off the imports count here as if they still came, so the ware stays one that is made here, short
@@ -1301,8 +1303,8 @@ export function chainStandingOf(chain, settlement) {
 function madeOfGoodsBroughtIn(id, settlement) {
   const from = PASSING_TRADE[id]?.from;
   if (!from || !liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((inst) => from.by.some((name) => institutionMatchesProcessor(inst, name)))) return false;
-  const s = /** @type {{ economicState?: { primaryImports?: unknown } | null, config?: { customTradeGoods?: unknown } | null } | null | undefined} */ (settlement);
-  const imports = [...(Array.isArray(s?.economicState?.primaryImports) ? s.economicState.primaryImports : []), ...struckFrom(s?.config?.customTradeGoods, 'imports')];
+  const s = /** @type {{ economicState?: { primaryImports?: unknown } | null } | null | undefined} */ (settlement);
+  const imports = [...(Array.isArray(s?.economicState?.primaryImports) ? s.economicState.primaryImports : []), ...struckImportsOf(settlement)];
   return imports.some((x) => from.goods.some((good) => fold(good) === fold(x) || fold(good) === fold(tradeMarkOf(String(x)).label)));
 }
 /**

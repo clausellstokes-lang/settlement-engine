@@ -276,9 +276,12 @@ function townGrounds(record, config) {
  */
 export const struckLines = (config, imports) => struckByLabel(config, imports).flatMap(({ wares, side }) => (wares.length ? [{ wares, side }] : []));
 
+/** What the maker of the settlement changed on its lists of goods. @param {Parameters<typeof struckLines>[0]} config @returns {Record<string, unknown>} */
+const tradeEditsOf = (config) => config?.customTradeGoods || {};
+
 /** The lines of the imports without those their maker took off. @param {Parameters<typeof struckLines>[0]} config @param {unknown} imports @returns {string[]} */
 function importsThatStand(config, imports) {
-  const { removed, removedImports, removedExports } = config?.customTradeGoods || {};
+  const { removed, removedImports, removedExports } = tradeEditsOf(config);
   const holds = (/** @type {unknown} */ labels, /** @type {string} */ label) => arr(labels).some((l) => typeof l === 'string' && l.toLowerCase() === label.toLowerCase());
   return arr(config?._importsHeld ?? imports).filter((label) => typeof label === 'string' && (!holds(removed, label) || (holds(removedExports, label) && !holds(removedImports, label))));
 }
@@ -294,7 +297,7 @@ export const serving = ({ barred, absent }, any) => (barred?.size && absent?.siz
  * @param {Parameters<typeof struckLines>[0]} config @param {unknown} [imports] @returns {Array<StruckLine & { label: string }>}
  */
 export function struckByLabel(config, imports) {
-  const { removed, removedImports, removedExports, imports: added } = config?.customTradeGoods || {};
+  const { removed, removedImports, removedExports, imports: added } = tradeEditsOf(config);
   const named = (/** @type {unknown} */ labels) => arr(labels).filter((label) => typeof label === 'string');
   const holds = (/** @type {unknown} */ labels, /** @type {string} */ label) => named(labels).some((l) => l.toLowerCase() === label.toLowerCase());
   const asked = new Set(named(added).filter((label) => label !== LUXURIES).flatMap(waresOfLabel));
@@ -357,7 +360,7 @@ export function goodsTownOf(record, quietFood) {
     food: townFood(record?.economicState?.foodSecurity), quietFood: townFood(quietFood),
     crises: [...new Set([...arr(config.stressTypes), ...arr(config.intendedStressTypes)].filter((c) => typeof c === 'string'))].sort(byCode),
     direction: migrationDirectionOfConfig(config), struck,
-    ...(struck.length ? { named: [...new Set([...arr(config.customTradeGoods?.imports), ...importsThatStand(config, record?.economicState?.primaryImports)].filter((l) => typeof l === 'string').flatMap(waresBroughtBy))] } : {}),
+    ...(struck.length ? { named: [...new Set([...arr(tradeEditsOf(config).imports), ...importsThatStand(config, record?.economicState?.primaryImports)].filter((l) => typeof l === 'string').flatMap(waresBroughtBy))] } : {}),
   };
 }
 

@@ -196,10 +196,11 @@ function lacksTold(before, after) {
   /** @type {Array<Map<string, string[]>>} */
   const [comes, goes] = [new Map(), new Map()];
   for (const inst of list(after?.institutions).filter((i) => stood.has(String(i.name)))) {
-    const [was, now] = [before, after].map((town) => lackOf(town, String(inst.name)));
+    const name = String(inst.name);
+    const [was, now] = [before, after].map((town) => lackOf(town, name));
     if (was === now || (!now && rowMarkText(after, 'house', inst))) continue;
     const by = now ? comes : goes;
-    by.set(now || was, [...(by.get(now || was) ?? []), instName(inst.name, after)]);
+    by.set(now || was, [...(by.get(now || was) ?? []), instName(name, after)]);
   }
   const lines = (/** @type {Map<string, string[]>} */ by, /** @type {(words: string, houses: string) => string} */ line) => orderByName([...by].map(([words, houses]) => {
     const names = orderByName([...new Set(houses)], (w) => w);

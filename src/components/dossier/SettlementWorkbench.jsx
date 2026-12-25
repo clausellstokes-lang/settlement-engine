@@ -72,7 +72,7 @@ function firstText(...values) {
 function entitySummary(entry, settlement) {
   const raw = entry?.raw || {};
   if (entry?.type === 'npc') {
-    return firstText(raw.description, npcOnImportsOf(settlement, raw).structuralPosition, raw.title, raw.role)
+    return firstText(raw.description, npcOnImportsOf(settlement, { structuralPosition: raw.structuralPosition }).structuralPosition, raw.title, raw.role)
       || 'A named person in this settlement.';
   }
   if (entry?.type === 'faction') {

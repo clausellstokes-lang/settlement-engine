@@ -117,6 +117,11 @@ const ALLOWED_RAW_READS = Object.freeze({
     count: 1,
     why: 'the same question for the page\'s search and counts; it is not printed',
   },
+  // ADDED (2026-12-25, IMPORT CURES): "What changes" names every house that goes short or stops.
+  'src/components/townPages/followsTold.js': {
+    count: 1,
+    why: 'asks what the institution lacks (`supplyShown.js`) by the name it is stored under; the line prints the name through the seam (`instName`)',
+  },
   'src/pdf/sections/EconomicsTrade.jsx': {
     count: 1,
     why: "instNames feeds SupplyChainFlow's `present` PREDICATE, which substring-matches the raw roster",
@@ -252,7 +257,8 @@ describe('the institution label seam — the habitat is exactly the frozen one',
     // 4 -> 5 (2026-12-22, TownPersonPage.jsx): a presence test alone, its row above carries the reason; the name prints through the seam.
     // 5 -> 6 (2026-12-23, CHRONICLE 1): the change log finds a removed house by its stored name; its row above carries the reason.
     // 8 -> 7 (2026-12-24, CHRONICLE 2): the Chronicle reads the page itself and finds no house by its stored name.
-    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(7);
+    // 7 -> 8 (2026-12-25, IMPORT CURES): "What changes" asks what an institution lacks by its stored name; its row above carries the reason.
+    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(8);
   });
 });
 
