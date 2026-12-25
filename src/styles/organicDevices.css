@@ -32,7 +32,9 @@
   --lk-launch-ground: linear-gradient(180deg, #3C3365 0%, #2B2158 42%, #1C1540 100%);
   --lk-launch-edge: #4A3A8C;
   --lk-launch-ink: #D9B566;
-  --lk-measure: 34em;
+  /* A LINE RUNS THE PAPER'S FREE WIDTH (the owner, 2026-12-25: "some of the text goes to the next row without running the full
+     lenght of the paper that isn't obstructed"). It was 34em. A line ends where the paper ends or where something stands beside it. */
+  --lk-measure: 100%;
   --_serif: 'Lora', 'Crimson Text', Georgia, serif;
   --_sans: 'Nunito', system-ui, sans-serif;
   --lk-key: 8.5rem;
