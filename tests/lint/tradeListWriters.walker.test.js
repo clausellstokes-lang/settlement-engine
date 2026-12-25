@@ -42,6 +42,9 @@ const WRITERS = Object.freeze({
   'src/generators/steps/generateEconomy.js': ['TAKES_AWAY', 2, 'keeps and folds the list it is given'],
   'src/domain/worldPulse/calamityKernel.js': ['TAKES_AWAY', 2, 'drops the exports a severed chain no longer makes'],
   'src/generators/economy/neighbourEconomicBias.js': ['ADDS_UNASKED', 3, 'a dependent economy exports the good its patron weights; trims the list to its cap'],
+  // 2026-12-25, the wares that only pass through (the owner's order 194): each site opened and read.
+  'src/generators/computeActiveChains.js': ['ADDS_UNASKED', 1, '`seatPassingWares` files the wares that only pass through, each with the transit mark, by the table of the passing trade: no chain of the place makes them, so no refused chain does; last of all, when the lists are filled, and none under a siege'],
+  'src/domain/display/tradeListDisplay.js': ['COPIES', 1, 'the record\'s own export list, read for the occupier\'s tax on what passes through; it writes nothing'],
   // 2026-12-22, the editing kit and the metered engine: each site opened and read.
   'src/domain/townEdit/goodFit.js': ['COPIES', 1, 'the export writer\'s inputs, asked again: hands out the record\'s own export list, read whole'],
   'src/domain/townEdit/houseWorking.js': ['COPIES', 1, 'the trade lists held: copies the working\'s own two lists before the narratives step and sets the same back after it; adds no good'],

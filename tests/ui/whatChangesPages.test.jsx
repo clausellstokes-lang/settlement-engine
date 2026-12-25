@@ -94,6 +94,7 @@ describe('a new NPC', () => {
     await waitFor(() => expect(lineOf(page.c, 'role').disabled).toBe(false), { timeout: 30_000 });
     vi.useFakeTimers();
     fireEvent.change(lineOf(page.c, 'role'), { target: { value: 'Keeper of the weir' } });
+    fireEvent.blur(lineOf(page.c, 'role')); // left, as everybody leaves it for the next line: the roles a "Keeper" is like stand in the column only while one is in it
     const name = String(town.npcs[0].name);
     for (let n = 1; n <= name.length; n += 1) {
       fireEvent.change(lineOf(page.c, 'name'), { target: { value: name.slice(0, n) } });

@@ -188,6 +188,8 @@ describe('institutionDisplayName — the enumeration is pinned to the catalogue'
       'Citywide religious infrastructure', 'Diverse programming', 'Low-level enforcement', 'Network coordination', 'Price discovery', 'Quest coordination', 'Trade facilitation',
       'Apprenticeship programs', 'Bakers (5-15)', 'Blacksmiths (3-10)', 'Butchers (3-8)', 'Carpenters (5-15)',
       'Cathedral (10,000+ only)', 'Colosseum/arena', 'Docks/port facilities', 'Dream Parlor', 'Dream parlors (high magic)', 'Druid Circle', 'Elder Grove Council', 'Full religious coverage',
+      // the audit of the joined site, 2026-12-25: one service of the gangs' house more, by the word of 2026-11-09 (the retired word is "gang" here)
+      'Faction information',
       'Gates (if walled)', 'Gray market goods', 'Great cathedral', 'International trade center',
       "Lord's reeve", 'Mills (2-5)', 'Monastery or friary',
       'Multiple criminal factions', 'Multiple theaters', 'Palace/government complex', 'Small prison/stocks', 'Theater', 'Theaters', "Travelers' inn", 'Traveling hedge wizard', 'Traveling performers',

@@ -100,7 +100,6 @@ const KNOWN_INERT = Object.freeze({
   'EXPORT_RULES:market-farms|wheat': 'Cereal ships as the undifferentiated "Grain surplus" and "Desert grain"; no cereal SPECIES is named anywhere. /grain/ catches all of them.',
   'EXPORT_RULES:market-farms|barley': 'As wheat — no cereal species is emitted by any resource table.',
   'EXPORT_RULES:market-farms|produce': 'Farm produce ships under concrete names ("Dates and fruit", "Dried fruit", "Aged cheese"); the abstract noun is never emitted.',
-  'EXPORT_RULES:market-farms|wine': 'The drink vocabulary is "Ale (barrel)" and "Beer (barrel)"; no viticulture string exists in the resource tables.',
   'EXPORT_RULES:market-farms|hop': 'Brewing inputs are not emitted as their own good — only the finished "Ale (barrel)" and "Beer (barrel)", which /ale/ catches.',
   'EXPORT_RULES:reagent-works|scroll': 'Written goods ship as "Rare texts", "Books and manuscripts" and "Maps and charts"; the scroll stem appears in no emitted string.',
 });
