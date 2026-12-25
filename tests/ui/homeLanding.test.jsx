@@ -40,6 +40,7 @@ import { fixture } from '../../src/components/home/landingFixture.js';
 import { SAMPLE_SIZE_WORD } from '../../src/components/home/LandingArtifacts.jsx';
 import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_NAMES } from '../../src/data/samples/names.js';
 import { curly } from '../../src/domain/display/townText.js';
 import { BOTTOM_NAV_H, FOOTER_INSET, FS, SP } from '../../src/components/theme.js';
 
@@ -526,8 +527,9 @@ describe('HomeLanding — scrollable landing', () => {
 
   test('the site\'s own samples in the Gallery are no part of the strip: they neither fill it nor stand in it', async () => {
     const row = (/** @type {string} */ name, /** @type {number} */ votes) => ({ slug: name.toLowerCase(), name, tier: 'town', population: 900, netVotes: votes, imageUrl: '' });
-    const own = SAMPLE_SETTLEMENTS.map((s, i) => row(s.name, 90 - i));
-    const others = ['Ashford', 'Harrowgate', 'Pellmoor', 'Dunmere', 'Eastwick', 'Farrow', 'Gorse'].map((n, i) => row(n, 7 - i));
+    const own = SAMPLE_NAMES.map(({ name, slug }, i) => ({ ...row(name, 90 - i), slug }));
+    // a stranger's Mossgate, at an address by lot, is a settlement like any other: only the examples' own addresses are left out
+    const others = ['Ashford', 'Mossgate', 'Pellmoor', 'Dunmere', 'Eastwick', 'Farrow', 'Gorse'].map((n, i) => ({ ...row(n, 7 - i), slug: `a1b2c3d4e5f${i}` }));
     // two of other people's: the strip stays the three cards
     galleryRows.items = [...own, ...others.slice(0, 2)];
     const { unmount } = renderLanding();
