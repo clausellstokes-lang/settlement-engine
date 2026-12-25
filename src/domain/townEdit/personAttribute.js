@@ -35,6 +35,7 @@
  * TYPED_NAME_MAX), `name_refused` (the civility guard), `name_taken`.
  */
 import { createPRNG } from '../../kernel/prng.js';
+import { inOneOrder, sameJson } from '../../kernel/sameJson.js';
 import { familyOfInstitution } from '../../data/institutionalCatalog.js';
 import { hookPoolFor, poolFor, settleTitleLines, titleLinesFor } from '../../generators/people/poolMap.js';
 import { faceOfRole } from '../../data/holderTitleForms.js';
@@ -309,7 +310,7 @@ const SECRET_TYPES = Object.freeze(['criminal', 'personal', 'political', 'magica
 const GUILD_WORDS = /thieves|guild/i;
 /** The presentations drawn from a secret's words (`getStressHistory`'s three modes). */
 const SECRET_BOUND = new Set(['dangerous_presents_safe', 'compromised_presents_professional', 'significant_presents_ordinary']
-  .flatMap((k) => /** @type {Record<string, unknown[]>} */ (/** @type {unknown} */ (NPC_PRESENTATION_MODES))[k] || []).map((p) => JSON.stringify(p)));
+  .flatMap((k) => /** @type {Record<string, unknown[]>} */ (/** @type {unknown} */ (NPC_PRESENTATION_MODES))[k] || []).map(inOneOrder));
 
 /** @typedef {{ what: string, stakes: string }} SecretRow */
 
@@ -506,14 +507,14 @@ function renameByTheSitesWriter(settlement, card, newName) {
     const q = rec(was.get(String(p.id)));
     for (const field of new Set([...Object.keys(q), ...Object.keys(p)])) {
       if (String(p.id) === id && field === 'name') continue;
-      if (JSON.stringify(q[field]) !== JSON.stringify(p[field])) delta.push({ op: 'change', thing: { kind: 'person', id: String(p.id) }, field, cause: 'name_followed' });
+      if (!sameJson(q[field], p[field])) delta.push({ op: 'change', thing: { kind: 'person', id: String(p.id) }, field, cause: 'name_followed' });
     }
   }
   const ties = new Map(list(before.relationships).map((t) => [String(t.id), t]));
-  for (const t of list(settlement.relationships)) if (JSON.stringify(ties.get(String(t.id))) !== JSON.stringify(t)) delta.push({ op: 'change', thing: { kind: 'tie', id: String(t.id) }, cause: 'name_followed' });
+  for (const t of list(settlement.relationships)) if (!sameJson(ties.get(String(t.id)), t)) delta.push({ op: 'change', thing: { kind: 'tie', id: String(t.id) }, cause: 'name_followed' });
   for (const key of new Set([...Object.keys(before), ...Object.keys(settlement)])) {
     if (key === 'npcs' || key === 'relationships') continue;
-    if (JSON.stringify(before[key]) !== JSON.stringify(settlement[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
+    if (!sameJson(before[key], settlement[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
   }
   /** @type {LeftLine[]} */
   const left = [];
@@ -694,7 +695,7 @@ function apply(settlement, change) {
   const asked = attribute === 'secret' ? [] : [id];
   if (attribute === 'secret') {
     const row = /** @type {SecretRow} */ (/** @type {SecretRow[]} */ ('rows' in listed && listed.rows ? listed.rows : []).find((r) => r.what === value));
-    const boundBefore = SECRET_BOUND.has(JSON.stringify(card.presentation ?? null));
+    const boundBefore = SECRET_BOUND.has(inOneOrder(card.presentation));
     card.secret = { what: row.what, stakes: row.stakes };
     delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'secret', cause: 'attribute_set' });
     const key = base.fork(change.value !== undefined ? `value-${value}` : `ask-${ask}`);

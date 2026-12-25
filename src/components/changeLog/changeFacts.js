@@ -1,3 +1,4 @@
+import { sameJson as same } from '../../kernel/sameJson.js';
 import { entityIdFor, eventIdFor } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
@@ -12,6 +13,7 @@ import { townRumorsOf } from '../../domain/rumors/townRumors.js';
 import { townRumorWordsOf } from '../../domain/rumors/rumorWords.js';
 import { rumourEditsOf } from '../../domain/rumors/rumourEdits.js';
 import { governmentNameOf, seatPowerOf } from '../../domain/seat/governmentRecord.js';
+import { calledAnewBetween } from '../../domain/seat/majorPowers.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { ownWordsText, withOwnWords } from '../../domain/editKit/ownWords.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
@@ -97,7 +99,6 @@ const whole = (op, rows, name) => rows.filter(([, words]) => words).map(([label,
 /** The rumours a maker added, changed and took out between two records. @param {any} before @param {any} after @returns {{ acts: Act[], own: Line[] }} */
 function rumoursMoved(before, after) {
   const [was, now] = [rumourEditsOf(before), rumourEditsOf(after)];
-  const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
   const made = new Set([...townRumorsOf(before), ...townRumorsOf(after)].map((r) => String(r.id)));
   const [gone, stillGone] = [new Set(was.removed || []), new Set(now.removed || [])];
   const [had, has] = [new Map(was.added.map((r) => [r.id, r])), new Map(now.added.map((r) => [r.id, r]))];
@@ -366,7 +367,6 @@ export function editsAt(edits, halves, side) {
  * @param {State} was @param {State} now @param {ReadonlyArray<[string, string]>} renames @param {boolean} stepped does the press change the record too? */
 function writtenOn(halves, half, was, now, renames, stepped) {
   const [from, to] = [addressAt(half, 'before'), half.address];
-  const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
   if (same(half.before, half.after)) return null; // moved with its card alone
   if (!half.after.length && stepped) return null; // gone with its card, moved to its new place, or taken off for the new line
   if (halves.some((h) => h.road === 'part' && h !== half && !h.after.length && same(h.before, half.after))) return null; // the words another place gave up
@@ -404,6 +404,8 @@ export function factsOf(halves, was, now) {
   const record = /** @type {import('../../store/lastChange.js').RecordHalf | undefined} */ (halves.find((h) => h.road === 'record' && h.steps.length > 0));
   /** @type {{ acts: Act[], own: Line[], renames: Array<[string, string]> }} */
   const told = record ? factsOfSteps(record, was, now) : { acts: [], own: [], renames: [] };
+  // a power that another size calls by another name (the Manor, the Gentry) is one power, told by its two names
+  if (record) for (const [old, said] of calledAnewBetween(was.settlement, now.settlement)) { told.own.push(...moved('Power', old, said)); told.renames.push([old, said]); }
   const name = halves.find((h) => h.road === 'name');
   if (name?.road === 'name' && name.before && name.after && name.before !== name.after) {
     told.acts.push({ act: 'rename', of: 'town', was: name.before, name: name.after });

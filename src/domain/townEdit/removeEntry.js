@@ -17,6 +17,7 @@
  */
 import { CARD_KINDS } from '../display/galleryVeil.js';
 import { createPRNG } from '../../kernel/prng.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { factsOf } from '../facts/factsOf.js';
 import { eventOfReason } from '../seat/pastReasons.js';
 import { isEdited } from '../userEdits.js';
@@ -35,7 +36,7 @@ import { wholeNameTest } from './wholeName.js';
 
 /** @param {unknown} v @returns {Rec[]} */
 const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 const REFUSED = Object.freeze({ ok: /** @type {const} */ (false), code: 'unknown_entry' });
 /** @param {'event' | 'tension' | 'relationship' | 'conflict'} card @param {string} id @returns {(entry: Rec) => boolean} */
 const isCard = (card, id) => (entry) => CARD_KINDS[card].idOf(entry) === id;

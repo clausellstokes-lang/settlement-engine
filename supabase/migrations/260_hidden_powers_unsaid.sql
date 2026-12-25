@@ -58,6 +58,7 @@ as $$
       "The artisans currently carry more weight than they do, and the merchants are working to change that\\.",
       "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council\\.",
       "The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council\\.",
+      "The artisans are close behind, contesting every pricing and quality-standard decision they try to push through\\.",
       "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.",
       "The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.",
       "[^.!?]*[Cc]raft [Gg]uilds[^.!?]*[.!?]"],

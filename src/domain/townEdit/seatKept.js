@@ -12,6 +12,7 @@
  * `townPlaces.governments`, one entry for each government that had something to give back: what its ruler was called, and why it was so.
  * @enforced-by tests/domain/townEdit/seatKept.test.js
  */
+import { sameJson as same } from '../../kernel/sameJson.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { nameOf } from '../rulingPower.js';
@@ -36,7 +37,6 @@ import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const rowsOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions);
 const figuresOf = (/** @type {Rec[]} */ rows) => rows.map((row) => Number(row.power) || 0);
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
 const boxNamed = (/** @type {Rec} */ government) => ({ box: String(government.box ?? ''), name: String(government.name ?? '') });
 const placeIn = (/** @type {Rec} */ p, /** @type {string} */ power) => list(p?.memberships).find((m) => m.power === power);
 

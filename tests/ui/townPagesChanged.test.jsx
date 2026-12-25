@@ -43,6 +43,21 @@ describe('"Changed" names the page, not the thing', () => {
   });
 });
 
+describe('a power that another size calls by another name', () => {
+  test('is one power: neither added nor removed, and the page that shows it counts as changed', () => {
+    const at = (tier, faction) => ({ ...town, tier, powerStructure: { factions: [{ faction, power: 12 }, { faction: 'Military', power: 9 }] } });
+    const delta = [
+      { op: 'remove', thing: { kind: 'power', name: 'Manor' }, cause: 'x' }, { op: 'add', thing: { kind: 'power', name: 'Gentry' }, cause: 'x' },
+      { op: 'remove', thing: { kind: 'power', name: 'Arcane' }, cause: 'x' },
+    ];
+    const told = summary({ delta, left: [] }, at('village', 'Manor'), at('town', 'Gentry'));
+    expect([told.added, told.removed, told.changed]).toEqual([[], ['Power: Arcane'], ['Power']]);
+    // the same two names at one size are two powers
+    const swapped = summary({ delta, left: [] }, at('town', 'Manor'), at('town', 'Merchants'));
+    expect(swapped.removed).toEqual(['Powers: Arcane', 'Manor']);
+  });
+});
+
 describe('a person who comes or goes with an institution', () => {
   test('is named with the office as every page prints it', () => {
     const keeper = (id, name, title, face, gender) => ({ id, name, role: face, title, gender, institution: { kind: 'house', key: 'House', title: face } });

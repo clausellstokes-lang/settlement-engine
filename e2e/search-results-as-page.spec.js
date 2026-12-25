@@ -137,19 +137,19 @@ for (const width of [1440, 390]) {
 /** (S3) A PERSON DRAWN BY THE NAME ALONE: the players' link (the shared page as the Gallery serves it), its town handed two
  *  people who share a word, each by the name alone (as a closed card is sent); the word finds both, and the later one is read
  *  against the later one on the People page (its hairline with it).
- *  RE-KEYED 2026-12-23 (RUN 25): search-look-8 to search-look-1, for these two cases alone. The results stand in the record's order and the People page A
- *  to Z; since the houses of a place were tuned (3d53e4737e) the later of -8's two is the first of its page, and a first entry has no hairline. -1 is the
- *  lowest of the family whose two who share a word stand in one order in both. */
+ *  The results stand in the record's order and the People page A to Z, and a first entry has no hairline: so the two are laid into the record in the order
+ *  of their names. */
 for (const width of [1440, 390]) {
   test(`at ${width}: a person drawn by the name alone carries its page's look`, async ({ browser }) => {
     test.setTimeout(120_000);
     const phone = width < 600;
     const town = await makeTown('search-look-1');
     const word = mostShared((town.npcs || []).map((n) => n?.name));
-    const cut = (town.npcs || []).filter((n) => typeof n?.name === 'string' && n.name.split(/\s+/).includes(word)).slice(0, 2);
-    expect(cut.length, `two people share "${word}"`).toBe(2);
-    expect(cut.map((n) => n.name).sort((a, b) => a.localeCompare(b, 'en')), 'premise: the later of the two is the later by name').toEqual(cut.map((n) => n.name));
-    town.npcs = town.npcs.map((n) => (cut.includes(n) ? { id: n.id, name: n.name } : n));
+    const two = (town.npcs || []).filter((n) => typeof n?.name === 'string' && n.name.split(/\s+/).includes(word)).slice(0, 2);
+    expect(two.length, `two people share "${word}"`).toBe(2);
+    // laid into the record in the order of their names, so the later result is the later entry of the page, whatever the forge gave them
+    const cut = [...two].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    town.npcs = town.npcs.map((n) => { const at = two.indexOf(n); return at < 0 ? n : { id: cut[at].id, name: cut[at].name }; });
     const ctx = await browser.newContext({ viewport: { width, height: phone ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
     const page = await ctx.newPage();
     await prepare(page, { server: 'configured' }, town, `search-name-alone@${width}`);

@@ -548,7 +548,7 @@ export function buildPrintProse(settlement, ctx = {}) {
     beside('defense.postureHeader', posture.posture),
   ]);
   put('defense', 'defense.publicOrder', [
-    orderLineStandsBeside(r.economicState?.safetyProfile) ? beside('defense.publicOrder', order.publicOrder) : null,
+    orderLineStandsBeside(/** @type {{ economicState?: { safetyProfile?: any } }} */ (r).economicState?.safetyProfile) ? beside('defense.publicOrder', order.publicOrder) : null,
   ]);
   put('defense', 'defense.threatAssessment', [
     printed('defense.threatAssessment', threat.beasts),

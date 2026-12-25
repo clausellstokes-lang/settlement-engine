@@ -96,10 +96,10 @@ test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
         await expect(q).toBeVisible();
         await expect(q).toContainText('Leave this draft?');
         await expect(page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]'), 'no dialog').toHaveCount(0);
-        await expect(q.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
-        await q.getByRole('button', { name: 'Cancel', exact: true }).click();
+        await expect(q.getByRole('button', { name: 'Keep draft', exact: true })).toBeFocused();
+        await q.getByRole('button', { name: 'Keep draft', exact: true }).click();
         await expect(q).toHaveCount(0);
-        await expect(page.locator('.lk-dr__verbs--draft'), 'Cancel keeps the town').toHaveCount(1);
+        await expect(page.locator('.lk-dr__verbs--draft'), '"Keep draft" keeps the town').toHaveCount(1);
         await forge.click();
         await page.locator('[data-question]').getByRole('button', { name: 'Discard draft' }).click();
         await expect(page.locator('.lk-dr__verbs--draft'), 'the town gone').toHaveCount(0, { timeout: 15_000 });

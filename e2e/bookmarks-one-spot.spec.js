@@ -1,12 +1,13 @@
 /**
- * THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (the twentieth chair's T-51 point 1 (g) (viii), the owner's word of 2026-12-15:
- * "the bookmark is not staying in its relative position on the page when scrolling. It should."). The spot is where the box opens
- * today at scroll 0, level with the first line of the tab's content; it holds from the first pixel of scroll on.
- * (1) At 1,440 by 900 and 1,920 by 1,080, on a made draft and on a saved page: the open box's top edge, and the ribbon's when the box
- *     is hidden, equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400 (the browser holds a depth past the page's end at its end);
- *     at rest the box's first rule on the search line's rule within 1 px (DOSSIER GROUND 9, unit C3 (iii)).
+ * THE BOX RISES WITH THE FIRST SCROLL AND THEN KEEPS ONE PLACE (the owner's word of 2026-12-25: "it should travel up to the top with
+ * the initial scroll down but not all the way to where it is flush with the arrow, but an appropriate high place for a bookmark, and
+ * there it will find its place to stay on the scroll down"; it replaced one spot from the first pixel on, T-51 point 1 (g) (viii)).
+ * (1) At 1,440 by 900 and 1,920 by 1,080, on a made draft and on a saved page: at rest the box's first rule stands on the search line's
+ *     rule within 1 px (DOSSIER GROUND 9, unit C3 (iii)); from there the open box, and the folded one, go up with the page pixel for
+ *     pixel, stop 48 px under the header's foot and stay there, equal within 1 px at depths 60, 120, 240, 520 and 1,400 (the browser
+ *     holds a depth past the page's end at its end).
  * (2) ON A SHORT WINDOW the box sits just high enough to fit whole between the header's foot (and the foot of any dark bar pinned
- *     under it) and the footer strip's top, at one spot over the scroll short of the page-end fade; where even that does not fit, its
+ *     under it) and the footer strip's top, rising to the same place; where even that does not fit, its
  *     own list scrolls inside it, its actions stay whole, and the page gains no second scroll bar. Every control of the box is the
  *     topmost element at its own centre.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), as
@@ -21,6 +22,9 @@ const MOCK_FREE_AUTH = {
   tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
 };
 const DEPTHS = [0, 60, 120, 240, 520, 1400];
+/** Where the box stands at a depth: up with the page from its place at rest, to 48 px under the header's foot (or a pinned bar's), and no further. */
+const STAY = 48;
+const spotAt = (rest, m) => Math.max(Math.min(rest.top, m.ceiling + STAY), rest.top - m.y);
 
 /** A made draft on Create, the box standing; `toSaved` then saves it and opens its saved page. */
 async function madeDraft(page) {
@@ -107,7 +111,7 @@ function read() {
   };
 }
 
-/** (1) the open box and the ribbon at the six depths: each top equal within 1 px to its own at scroll 0. */
+/** (1) the open box and the folded one at the six depths: each top within 1 px of the place the depth gives it. */
 async function oneSpotFaults(page, label) {
   const faults = [];
   await scrollTo(page, 0);
@@ -122,7 +126,7 @@ async function oneSpotFaults(page, label) {
   for (const y of DEPTHS) {
     await scrollTo(page, y);
     const m = await page.evaluate(read);
-    if (Math.abs(m.top - rest.top) > 1) faults.push(`${label} open @${m.y}: the box's top ${m.top.toFixed(1)}, its spot ${rest.top.toFixed(1)}`);
+    if (Math.abs(m.top - spotAt(rest, m)) > 1) faults.push(`${label} open @${m.y}: the box's top ${m.top.toFixed(1)}, its place ${spotAt(rest, m).toFixed(1)}`);
   }
   await scrollTo(page, 0);
   await press(page);
@@ -132,14 +136,15 @@ async function oneSpotFaults(page, label) {
   for (const y of DEPTHS) {
     await scrollTo(page, y);
     const m = await page.evaluate(read);
-    if (Math.abs(m.ribbon - shut.ribbon) > 1) faults.push(`${label} ribbon @${m.y}: its top ${m.ribbon.toFixed(1)}, its spot ${shut.ribbon.toFixed(1)}`);
+    const place = shut.ribbon - shut.top + spotAt(shut, m);
+    if (Math.abs(m.ribbon - place) > 1) faults.push(`${label} folded @${m.y}: its first line ${m.ribbon.toFixed(1)}, its place ${place.toFixed(1)}`);
   }
   await scrollTo(page, 0);
   await press(page);
   return faults;
 }
 
-/** (2) a short window: whole between the ceiling and the floor, one spot short of the page-end fade (its last 9rem of scroll). */
+/** (2) a short window: whole between the ceiling and the floor, at the place each depth gives it, short of the page's end (its last 9rem of scroll). */
 async function shortFaults(page, label, scrolls, depths = [0, 60, 120, 240]) {
   const faults = [];
   await page.mouse.move(page.viewportSize().width / 2, page.viewportSize().height / 2); // the pointer over the sheet, off the box
@@ -152,7 +157,7 @@ async function shortFaults(page, label, scrolls, depths = [0, 60, 120, 240]) {
     await scrollTo(page, y);
     const m = await page.evaluate(read);
     const at = `${label} @${m.y}`;
-    if (Math.abs(m.top - rest.top) > 1) faults.push(`${at}: the box's top ${m.top.toFixed(1)}, its spot ${rest.top.toFixed(1)}`);
+    if (Math.abs(m.top - spotAt(rest, m)) > 1) faults.push(`${at}: the box's top ${m.top.toFixed(1)}, its place ${spotAt(rest, m).toFixed(1)}`);
     if (m.top < m.ceiling - 1) faults.push(`${at}: the box's top ${m.top.toFixed(1)} above the header's foot ${m.ceiling.toFixed(1)}`);
     if (m.bottom > m.floor + 1) faults.push(`${at}: the box's foot ${m.bottom.toFixed(1)} under the footer strip's top ${m.floor.toFixed(1)}`);
     if (m.hasList && m.actionsBottom !== null && m.actionsBottom > m.bottom + 1) faults.push(`${at}: the actions' foot ${m.actionsBottom.toFixed(1)} past the box's ${m.bottom.toFixed(1)}`);
@@ -179,13 +184,13 @@ async function powerWithLongList(page) {
   await expect.poll(() => page.locator('aside.lk-dr .lk-sl-list a, aside.lk-dr .lk-sl-list button').count(), { timeout: 10_000 }).toBeGreaterThanOrEqual(24);
 }
 
-test.describe('THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (T-51 point 1 (g) (viii))', () => {
+test.describe('THE BOX RISES WITH THE FIRST SCROLL AND THEN KEEPS ONE PLACE (the owner, 2026-12-25)', () => {
   test.beforeEach(async ({}, testInfo) => {
     test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
     test.setTimeout(240_000);
   });
 
-  test('one spot at 1,440 by 900 and 1,920 by 1,080: a made draft, then its saved page', async ({ page }) => {
+  test('up with the page, then one place, at 1,440 by 900 and 1,920 by 1,080: a made draft, then its saved page', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await madeDraft(page);
     const faults = [];
@@ -195,7 +200,7 @@ test.describe('THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (T-51 point 1 
       // draws none. RE-AIMED AGAIN (6cc78bf585, the owner's order of about 15:18 UTC on 2026-12-22): a maker's saved page that holds an eye
       // or a quill draws the part with its one line, "Hide marks".
       await expect(page.locator('aside.lk-dr details[data-part="actions"]'), `${face}: the actions part`).toHaveCount(1);
-      if (face === 'saved') await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__press')).toHaveText(['Hide marks']);
+      if (face === 'saved') await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__press')).toHaveText(['Change settlement', 'Hide marks']);
       for (const [w, h] of [[1440, 900], [1920, 1080]]) {
         await page.setViewportSize({ width: w, height: h });
         faults.push(...await oneSpotFaults(page, `${face} ${w}x${h}`));
@@ -218,7 +223,7 @@ test.describe('THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (T-51 point 1 
     expect(faults).toEqual([]);
   });
 
-  test('the Power tab with a long list at 1,440 by 900: whole above the footer strip, its list scrolling, one spot', async ({ page }) => {
+  test('the Power tab with a long list at 1,440 by 900: whole above the footer strip, its list scrolling, up with the page to its one place', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await madeDraft(page);
     const faults = [];

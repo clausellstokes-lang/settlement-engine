@@ -16,6 +16,7 @@
  * Save, so a house or a person that has left since is no refusal: the place is left empty, a person's place too beside the maker's own
  * words; a line of a pool keeps what the page shows for it, the town's own telling. One chosen anew that does not stand is refused.
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { townRumorsOf, rumorFactsOf } from '../rumors/townRumors.js';
 import { rumorFrameOf, namedSlotsOf } from '../rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
@@ -50,7 +51,7 @@ function checked(raw, pool, town, stored = {}) {
     if (!people) return { code: 'bad_change' };
     const gone = (/** @type {unknown} */ id) => typeof id === 'string' && id !== '' && !town.people.has(id) && Object.values(rec(stored.people) || {}).includes(id);
     // a line of the pool saved as it was, with somebody gone: the page shows the town's own telling, and that is what stays
-    if (!out.words && raw.pool === undefined && Object.values(people).some(gone) && Object.keys({ ...raw, ...stored }).every((key) => JSON.stringify(raw[key]) === JSON.stringify(stored[key]))) return { choice: {} };
+    if (!out.words && raw.pool === undefined && Object.values(people).some(gone) && Object.keys({ ...raw, ...stored }).every((key) => sameJson(raw[key], stored[key]))) return { choice: {} };
     const slots = namedSlotsOf(pool, !!out.words); // beside the maker's own words a place may be left empty
     /** @type {Rec} */ const named = {};
     for (const [slot, id] of Object.entries(people)) {

@@ -789,8 +789,9 @@ async function savedTown(): Promise<Record<string, unknown>> {
   await loadGenerationLawPayloads();
   return JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig(cases.config), null, { seed: cases.seeds[0] })));
 }
-/** A crisis the settlement does not face: the door works it over twice. */
+/** A crisis the settlement does not face, and how often the door works the settlement over for it. */
 const CRISIS = { kind: 'add-crisis', type: 'famine' };
+const WORKINGS_OF_CRISIS = 3;
 /** A change the door refuses before any working. */
 const REFUSED = { kind: 'remove-export', label: 'nothing of the kind' };
 const roundTrip = (v: unknown) => JSON.parse(JSON.stringify(v));
@@ -839,9 +840,17 @@ scopedEnv.test('TOWN CHANGE: one more working only within the budget; what was m
   const short = await (await handleEngineGenerate(post(body, OWN), { adminClient: admin.adminClient, clock: clockOf(0, 0, half + 1) })).json();
   assertEquals([Object.keys(short), short.more.length], [['more', 'engineVersion'], 1]);
   assertEquals(outcomesOf(admin), ['ok']);
-  const on = await (await handleEngineGenerate(post({ ...body, workings: short.more }, OWN), { adminClient: admin.adminClient, clock: clockOf(0, 0, 1e9) })).json();
-  assertEquals(on, whole, 'the first working of a request is always made');
-  assertEquals(admin.inserts.length, 2, 'each request is one of the count and one row');
+  // the first working of a request is always made, so every request brings the answer nearer by one
+  let on = short;
+  let asked = 1;
+  while (on.more && asked < MAX_WORKINGS) {
+    const made: number = on.more.length;
+    on = await (await handleEngineGenerate(post({ ...body, workings: on.more }, OWN), { adminClient: admin.adminClient, clock: clockOf(0, 0, 1e9) })).json();
+    asked++;
+    if (on.more) assertEquals(on.more.length, made + 1, 'the first working of a request is always made');
+  }
+  assertEquals([on, asked], [whole, WORKINGS_OF_CRISIS], 'one working a request, and the same answer at the end');
+  assertEquals(admin.inserts.length, asked, 'each request is one of the count and one row');
 });
 
 scopedEnv.test('TOWN CHANGE: any other kind and any other shape is 400, before a meter', async () => {

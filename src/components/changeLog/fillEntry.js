@@ -18,6 +18,7 @@ import { tidied } from '../../domain/changeLog/tidyThings.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { sizeName } from '../townPages/placeShown.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { hooksNamed } from './pagesReader.js';
 import { powerSentenceName } from '../../domain/display/powerSentenceName.js';
 import { alsoAsTyped, townPrinted } from '../../domain/display/townPrinted.js';
@@ -25,7 +26,7 @@ import { alsoAsTyped, townPrinted } from '../../domain/display/townPrinted.js';
 /** @type {{ state: State, reading: Reading, named: boolean } | null} */
 let last = null;
 /** @param {unknown} a @param {unknown} b */
-const same = (a, b) => a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (a, b) => sameJson(a ?? null, b ?? null);
 /** @param {State} a @param {State} b */
 const oneState = (a, b) => same(a.settlement, b.settlement) && same(a.dossierEdits, b.dossierEdits) && same(a.aiData, b.aiData) && a.name === b.name && a.tier === b.tier;
 

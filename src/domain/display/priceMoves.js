@@ -8,6 +8,7 @@
  * Pure: it reads two records and writes neither.
  * @enforced-by tests/domain/display/priceMoves.test.js
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { serviceKindOf } from '../../data/serviceKinds.js';
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
@@ -97,6 +98,6 @@ export function priceMovesOf(before, after) {
  */
 export function onlyPricesMoved(before, after) {
   if (!pricesShownOf(after)) return false;
-  const unpriced = (/** @type {any} */ town) => JSON.stringify(town?.availableServices ?? null, (key, value) => (key === 'price' || key === 'why' ? undefined : value));
-  return unpriced(before) === unpriced(after);
+  const unpriced = (/** @type {any} */ town) => JSON.parse(JSON.stringify(town?.availableServices ?? null, (key, value) => (key === 'price' || key === 'why' ? undefined : value)));
+  return sameJson(unpriced(before), unpriced(after));
 }

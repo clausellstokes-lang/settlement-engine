@@ -69,7 +69,8 @@ const powersOf = (s) => {
   const gains = (/** @type {string} */ type, /** @type {string} */ p) => stresses.some((/** @type {any} */ st) => st?.type === type
     && (st?.cast?.stakes || []).some((/** @type {any} */ k) => k.factionId === p && !(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)));
   const cold = (/** @type {string} */ p, /** @type {string} */ q) => (s.powerStructure?.factionRelationships || [])
-    .some((/** @type {any} */ x) => Array.isArray(x?.pair) && FAVOUR_OF[x.type] === 'cold' && x.pair.includes(p) && x.pair.includes(q));
+    .some((/** @type {any} */ x) => Array.isArray(x?.pair) && FAVOUR_OF[x.type] === 'cold' && x.pair.includes(p) && x.pair.includes(q))
+    || (s.conflicts || []).some((/** @type {any} */ c) => (c?.parties || []).includes(p) && (c?.parties || []).includes(q)); // or a conflict its pages list
   return { roster, held, gains, cold };
 };
 

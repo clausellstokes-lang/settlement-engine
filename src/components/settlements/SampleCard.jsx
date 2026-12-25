@@ -76,7 +76,7 @@ export function SampleCard({ sample, onFork, forking }) {
         busy={forking}
         style={{ alignSelf: 'flex-start', marginTop: 4 }}
       >
-        {forking ? 'Forging…' : signInFirst ? `Sign in to forge ${sample.name}` : `Forge your own ${sample.name}`}
+        {forking ? 'Opening…' : signInFirst ? `Sign in to visit ${sample.name}` : `Visit ${sample.name}`}
       </Button>
     </article>
   );

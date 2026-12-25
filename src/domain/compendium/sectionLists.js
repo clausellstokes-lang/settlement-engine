@@ -13,7 +13,7 @@ import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 import { crisisLinePrinted } from '../display/crisisLinePrinted.js';
 import { PRICE_STEPS, PRICE_WORDS } from '../display/priceWords.js';
 import { resourceDisplayName } from '../display/resourceDisplayName.js';
-import { RESOURCE_DATA } from '../../data/resourceData.js';
+import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { goodsOfGround } from '../supply/institutionSupply.js';
 import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 

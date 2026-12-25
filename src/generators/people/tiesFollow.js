@@ -15,6 +15,7 @@
  * @enforced-by tests/generators/people/tiesFollow.test.js
  */
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { sameJson as same } from '../../kernel/sameJson.js';
 import { REVERSED_TIE, STRESS_ECONOMIC_EFFECTS, tieIndexOf } from '../../data/npcData.js';
 import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
@@ -181,7 +182,6 @@ export function tiesFollow(settlement, people, ties, { own = new Set() } = {}) {
     kept.push({ ...madeOf(tie), now: standsAs(next[i]) });
     count(key, 1);
   });
-  const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
   ties.forEach((tie, i) => { if (same(tie, next[i])) next[i] = tie; else moved.add(String(tie.id)); });
   // a tie of the maker's own keeps no memory; one that left the settlement takes its own with it
   if (!same(kept, settlement?.townPlaces?.ties ?? [])) {

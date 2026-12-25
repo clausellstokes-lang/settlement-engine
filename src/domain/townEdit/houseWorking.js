@@ -22,13 +22,14 @@
  *
  * Nothing here reads the store, the browser, the network or a clock.
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { generateSettlementPipeline } from '../../generators/generateSettlementPipeline.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
-import { decisionUnderForgeNames, makersNamesOf, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
+import { decisionUnderForgeNames, makersNamesOf, namesAway, standsAgain, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -38,29 +39,6 @@ const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type 
 const isPlain = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 /** @template T @param {T} v @returns {T} */
 const copy = (v) => (v === undefined ? v : structuredClone(v));
-
-/**
- * Deep equality as the saved JSON sees it (a key holding `undefined` is no key).
- * @param {unknown} a @param {unknown} b
- * @returns {boolean}
- */
-export function sameJson(a, b) {
-  if (a === b) return true;
-  if (a == null || b == null || typeof a !== typeof b) return a === undefined ? b === undefined : false;
-  if (typeof a !== 'object') return typeof a === 'number' && Number.isNaN(a) && Number.isNaN(/** @type {number} */ (b));
-  if (Array.isArray(a) !== Array.isArray(b)) return false;
-  if (Array.isArray(a)) {
-    const bl = /** @type {unknown[]} */ (b);
-    return a.length === bl.length && a.every((x, i) => sameJson(x, bl[i]));
-  }
-  const ar = /** @type {Rec} */ (a);
-  const br = /** @type {Rec} */ (b);
-  for (const k of new Set([...Object.keys(ar), ...Object.keys(br)])) {
-    if (ar[k] === undefined && br[k] === undefined) continue;
-    if (!sameJson(ar[k], br[k])) return false;
-  }
-  return true;
-}
 
 /**
  * Does the town hold custom content? The working runs with no custom content (`customContent: {}`), so a kind that
@@ -147,9 +125,13 @@ const homesOfQuarrels = (s) => [rec(s), rec(rec(s).powerStructure)].filter((home
  */
 function workedAnew(settlement, roster, opts = {}) {
   const names = makersNamesOf(settlement);
-  if (names.length) { // the powers go in by the forge's names and come back by their maker's (makersNames.js)
-    const bare = underForgeNames({ ...settlement, institutions: roster }, names);
-    return underMakersNames(workedAnew(bare, /** @type {unknown[]} */ (bare.institutions), { ...opts, ...(opts.holdSeat ? { holdSeat: decisionUnderForgeNames(opts.holdSeat, names) } : {}) }), names);
+  const away = namesAway(settlement);
+  if (names.length || away.length) { // the powers go in by the forge's names and come back by their maker's (makersNames.js), one that was away likewise
+    const all = [...names, ...away];
+    const bare = underForgeNames({ ...settlement, institutions: roster }, all);
+    const worked = workedAnew(bare, /** @type {unknown[]} */ (bare.institutions), { ...opts, ...(opts.holdSeat ? { holdSeat: decisionUnderForgeNames(opts.holdSeat, all) } : {}) });
+    for (const name of away) standsAgain(worked, name);
+    return underMakersNames(worked, names);
   }
   const config = rec(settlement.config);
   const receipt = rec(settlement.generationCoherenceReceipt);
