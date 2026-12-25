@@ -25,7 +25,7 @@ import {
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { GOAL_SECRET_REFUSAL_ROWS } from '../../data/people/goalSecretRefusals.js';
 import { traitWords } from '../../data/people/traitWords.js';
-import { TITLE_LINE_DECLARATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
+import { TITLE_LINE_DECLARATIONS, TITLE_PRESENTATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
 import { hasCustomers, holdsPost, isOfWork, leastYearsOf, makesThings, sellsWares, servesOffice, workKnown, yearsBetween } from '../../data/people/workOf.js';
 import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js';
 import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
@@ -360,6 +360,24 @@ function secretsThatFit(s, stored, f, facts) {
   });
 }
 
+/** What a way of dealing presumes that a finished record alone can say: that the trade isn't at a stand. */
+const AT_A_STAND = /^trade at a stand\b/;
+/**
+ * A keeper's way of dealing beside their trade (ROUND 2, trade 15): a line that tells of work under way is no line where every house of the trade is
+ * stopped, which the record says only once its account is worked; the title's next line that can stand is said. The person's temper stays as it was dealt.
+ * @param {Rec} s @param {Rec} card @param {() => any} facts @returns {Rec}
+ */
+function dealingThatFits(s, card, facts) {
+  const rows = /** @type {readonly any[]} */ (/** @type {Record<string, any>} */ (TITLE_PRESENTATIONS)[text(card.title)] || []);
+  const own = heldCardLine(text(card.presentation?.impression));
+  const at = rows.findIndex((r) => r.impression === own);
+  const rule = (/** @type {any} */ row) => /** @type {Record<string, any>} */ (TITLE_LINE_DECLARATIONS.presentation)[row.impression];
+  if (at < 0 || !rule(rows[at])?.excludes?.some((/** @type {string} */ atom) => AT_A_STAND.test(atom)) || declared(rule(rows[at]), facts)) return card;
+  if (isMakersWords(s, card.presentation.impression) || isMakersWords(s, card.presentation.behaviour) || isEdited(/** @type {never} */ (card), 'presentation')) return card;
+  const next = rows.map((_, k) => rows[(at + 1 + k) % rows.length]).find((row) => row !== rows[at] && declared(rule(row), facts));
+  return next ? boundReflexives({ ...card, presentation: { ...card.presentation, impression: next.impression, behaviour: next.behaviour } }) : card;
+}
+
 /** A person's features, true of them. @param {Rec} card @param {Set<string>} features the features the settlement holds @returns {Rec} */
 function looksThatFit(card, features) {
   const feature = text(card.physical?.feature);
@@ -462,7 +480,7 @@ export function peopleLinesThatFit(settlement, options = {}) {
   const { ties, said } = tiesThatFit(s, f, facts, narrated);
   const features = new Set(s.npcs.map((/** @type {Rec} */ c) => text(c?.physical?.feature)));
   const whole = s.npcs.every((/** @type {unknown} */ c) => c && typeof c === 'object');
-  const npcs = whole ? looksInTurn(s, hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, looksThatFit(c, features), f))) : s.npcs;
+  const npcs = whole ? looksInTurn(s, hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, dealingThatFits(s, looksThatFit(c, features), facts), f))) : s.npcs;
   const peopleMoved = npcs.some((/** @type {Rec} */ c, /** @type {number} */ i) => c !== s.npcs[i]);
   /** @type {any} */ let out = s;
   if (peopleMoved || ties !== s.relationships) {

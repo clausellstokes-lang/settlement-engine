@@ -10,6 +10,9 @@
  * nothing over in an ordinary year" beside "X grows a little more than it eats").
  *
  *   growsMoreThanEatsOf(record)  THE ONE READER: the food record's flag, false where it is absent
+ *   growsNearlyAllOf(record)     (ROUND 2, trade 9) it grows at least `NEARLY_ALL` of 100 parts of what it eats, the part the Economics tab tells ("grows
+ *                                about two parts in three of what it needs"): a line that calls the gap "a little" needs it; undefined where the record
+ *                                doesn't say
  *
  * Layer 2 (the economy, layer 1). Pure: no randomness, no clock, no write.
  *
@@ -24,4 +27,12 @@ export function growsMoreThanEatsOf(record) {
   const fr = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { growsMoreThanEats?: unknown } | null } | null } | null } | null} */ (record)
     ?.economicState?.foodSecurity?.foodRecord;
   return !!fr && fr.growsMoreThanEats === true;
+}
+
+/** From here on what is lacking is "a little" (the chair's word: 85 of 100). */
+const NEARLY_ALL = 85;
+/** @param {unknown} record the settlement record @returns {boolean | undefined} */
+export function growsNearlyAllOf(record) {
+  const grown = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { grownPct?: unknown } | null } | null } | null } | null} */ (record)?.economicState?.foodSecurity?.foodRecord?.grownPct;
+  return typeof grown === 'number' ? grown >= NEARLY_ALL : undefined;
 }

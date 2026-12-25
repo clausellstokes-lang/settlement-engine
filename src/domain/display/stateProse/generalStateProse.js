@@ -780,13 +780,15 @@ export function viabilityVerdictPoolKey(viable) {
  * contradiction): never by the raw count, which counts those too, and never by the
  * battery's "needs review" alone, whose findings print only on the staff panel (lane SELF-VOUCH
  * keyed it so; R7 overturns that arm). Else the pool is silent.
- * @param {unknown} count @param {unknown} [recordClean] @param {unknown} [listed] @returns {string|null}
+ *
+ * ⛔ AND THE CONTRADICTION POOL HAS LEFT THE PAGE (ROUND 2, trade 4, the chair's word of 2026-12-25): a settlement never says of itself that its record is
+ * broken. The issues the Outlook names are troubles (hunger, no market, too few crafts), each told there by its own name; nothing takes the pool's place.
+ * @param {unknown} count @param {unknown} [recordClean] @param {unknown} [listed] the critical issues the Outlook names: with one of them the zero pool is silent too
+ * @returns {string|null}
  */
 export function criticalIssuePoolKey(count, recordClean, listed) {
   if (typeof count !== 'number' || !Number.isFinite(count)) return null;
-  const key = typeof listed === 'number' && listed > 0 ? 'criticalIssueCount: critical contradictions on the record'
-    : count <= 0 && recordClean === true ? 'criticalIssueCount zero'
-      : null;
+  const key = !(typeof listed === 'number' && listed > 0) && count <= 0 && recordClean === true ? 'criticalIssueCount zero' : null;
   return key && CORPUS['DS-GEN-11'].pools[key] ? key : null;
 }
 

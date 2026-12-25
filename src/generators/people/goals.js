@@ -52,7 +52,7 @@ import { filterDeclared, lineText, resolveSibling } from '../../domain/facts/dra
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { notePresumption, withPresumptionLedger } from '../../domain/facts/presumptionLedger.js';
 import { magicOf } from '../../domain/facts/magic.js';
-import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
+import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, goodsOfNeedBroughtIn, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
 import { allegianceOf, criminalHousesOf, criminalPowersOf, organizedCrimeOf } from '../../domain/people/allegiance.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js'; // GR1: a wording held twice is never held by two of one power where another is free
 import { NPC_GOAL_SIBLINGS, SIEGE_GOALS, STRESS_GOAL_OVERRIDES, stressBucketOf } from '../npcGenerator.js';
@@ -357,6 +357,8 @@ export function goalContextOf(settlement, cards, relationships) {
     needUnmet: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource, needList()),
     // LAST-VARIETY (LR6 (5)): the unmet goods themselves, as the need list prints them (the `want` cell's {resource})
     needUnmetGoods: (/** @type {unknown} */ resource) => goodsNeededNotBroughtIn(settlement, resource, needList()),
+    /** the goods of a dependency's label that are brought in (facts/needNotBroughtIn.js) */
+    goodsBroughtIn: (/** @type {unknown} */ label) => goodsOfNeedBroughtIn(settlement, label),
     /** the held texts refused so far (the receipt's `refused`, per card) */
     refusals: { n: 0 },
     // GOALS-I13 (CLOSE-8 cure 3a; the chair's ruling: the receipt records every card EITHER pass read): the ids the card in
@@ -635,7 +637,9 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
         const rf = resourceFill(d.resource);
         if (!rf) continue;
         const unmet = ctx.needUnmet(d.resource);
-        push(cellCandidates('SUPPLY', 'dependency', vantage, { resource: GOODS_ALONE[rf] ?? rf, house: hf }, ctx, held, { target }).map((c) => (unmet ? { ...c, refused: true } : c)));
+        // ROUND 2, trade 16: of a label for several goods, only those that are brought in are named; where none is, the lines stay in the draw, marked refused
+        const goods = GOODS_ALONE[rf] ?? rf, brought = ctx.goodsBroughtIn(goods.replace(/ and /g, ' + ')), refused = unmet || brought.length === 0;
+        push(cellCandidates('SUPPLY', 'dependency', vantage, { resource: brought.length ? resourceFill(brought.join(' + ')) || goods : goods, house: hf }, ctx, held, { target }).map((c) => (refused ? { ...c, refused: true } : c)));
         // LAST-VARIETY (item 2; LR2): where the good is needed and not brought in, the lines of a house that LACKS it (`want`);
         // LR6 (5): its {resource} names only the goods the need list prints, never the dependency's whole compound
         const wf = unmet ? resourceFill(ctx.needUnmetGoods(d.resource).join(' + ')) : '';

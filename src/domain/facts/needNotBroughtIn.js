@@ -334,6 +334,22 @@ export function goodNeededNotBroughtIn(record, good, list) {
 }
 
 /**
+ * THE GOODS OF A DEPENDENCY THAT ARE BROUGHT IN (ROUND 2, trade 16). A house's dependency is stored as one label for several goods ("Stone + iron + grain");
+ * a want that speaks of their supplier names only those the imports bring, each asked as a need is (`meets`). A label of one good answers with that good,
+ * but where the place raises or makes it itself and none is brought in. [] where none is left.
+ * @param {unknown} record @param {unknown} label the dependency's own @returns {string[]}
+ */
+export function goodsOfNeedBroughtIn(record, label) {
+  const goods = String(label ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').split(/\s*[+/]\s*/).map((good) => good.trim()).filter(Boolean);
+  const eco = /** @type {{ economicState?: { primaryImports?: unknown, localProduction?: unknown } | null } | null | undefined} */ (record)?.economicState;
+  const lines = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').map((x) => x.replace(/_/g, ' ')) : []);
+  const named = (/** @type {string} */ good, /** @type {string[]} */ list) => list.some((line) => fold(line) === fold(good) || meets(good, line));
+  const imports = lines(eco?.primaryImports);
+  const brought = goods.filter((good) => named(good, imports));
+  return brought.length > 0 || goods.length !== 1 || named(goods[0], lines(eco?.localProduction)) ? brought : goods;
+}
+
+/**
  * LAST-VARIETY (the chair's ruling LR6 (5), 2026-11-18): THE GOODS themselves, the needs of the list a good names or meets,
  * in the list's order and words, so a line that says what a house lacks names what the page prints under "Needed, and not
  * brought in", never the dependency's whole compound ("stone + iron + grain" where only the iron is wanting). [] where none.
