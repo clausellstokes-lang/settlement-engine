@@ -39,6 +39,17 @@ In the whole run of the files touched here, three more:
   and on a full machine the test's own turns of the wheel lay further apart than the 160 ms the page takes for a hand that has stopped. The case measures
   that gap and pulls again only where there was one.
 
+In the other 61 files of e2e/ changed since e604dbd5d4 (570 cases), twelve were red, none by a page:
+- phone-reads-pages, Sharing at 390 and 601 (four): test. The row unfolds "Jump to" or "Actions", one at a time; the case opened both by script.
+- phone-reads-pages, the adding page: test. A page that adds, opened wider, stays open at a phone's width now (hooks/useStaysOpen.js).
+- pinned-footer (two): test. It aimed at a button of the home page's first scene; "Visit" there is a link now.
+- engine-remote-flagged (c): test. "Visit" leads to the sample's page in the Gallery and forges nothing; the case asks for that.
+- engine-remote-flagged (a): red only while the committed server bundle is older than the function; green with the bundle built.
+- search-ideas, the Gallery's words: test, a race. The page asks once without the plain words and again with them; the second is waited for.
+- saved-head-strip at 1440: the case takes 24 s of the common 30 on a free machine; it has 90 now, as its neighbours.
+- site-search, a key press within a tenth of a second: not changed. Red on a busy machine (medians of 103 and 171 ms), green six times of six alone, and six
+  of six over 96e5bc3c21.
+
 e2e/support/paperEnd.js counted the room of the bar at the window's foot (640 to 1023 px) as page, so it never knew a short page there as held to the
 window; it leaves that room out now.
 
@@ -56,12 +67,17 @@ src/components/compendium/CompendiumRoll.jsx (an entry is gone to at once) and s
 On a tall window a short page of a settlement has much empty paper: "Change crises" at 2560 by 1440 runs 700 px on under its last name. That is the equal
 room over and under the sheet, which came after "the paper ends with its text"; the case follows the newer order.
 
-## The proof, on 2d725385 (the join at d969a7d97a under this lane)
+## The proof (the join at d969a7d97a under this lane; the join has moved since and is not in)
 
-- The push hook: types, strict types, lint, green. npm run build green, scripts/boot-smoke.mjs --dist dist green.
-- The 17 files of the twenty and of what was touched: 226 cases. Once whole green; the second time 225, red the Gallery pull of top-picture, cured since (above) and to be run again.
-- The other files of e2e/ changed since e604dbd5d4: running.
-- Unit tests that read what was changed, 47 files, run whole on 2554d834 (one merge of the join earlier): all green but three walkers (doorSites,
-  houseDescReader, observedShapeReaders). Those three were run again on 2d725385 and over the join's own head d969a7d97a: eight cases red, the same eight names. The four files of chronicleEveryDoor and chronicleReads, which read by the changed helper, are green.
+- npm run build and scripts/boot-smoke.mjs --dist dist: green on 2d725385; after it only tests and this record changed. Types, strict types and lint: the push hook, each time.
+- The 17 files of the twenty and of what was touched, 226 cases, on 2d725385: 226 green, then 225. The one red, the Gallery pull of top-picture, was cured, and
+  that file was then green whole twice in a row. The twenty were green in both, and in every whole run before.
+- The other 61 files: 558 of 570 green. After the cures the six files with a red, with top-picture, 73 cases, whole twice: 72 (the key press above), then 73.
+- Unit tests that read what was changed, 47 files, whole on 2554d834 (one merge of the join earlier): all green but three walkers (doorSites,
+  houseDescReader, observedShapeReaders). Those were run again on 2d725385 and over the join's own head d969a7d97a: eight cases red, the same eight names.
 - Part 2 of 8 of the browser run was cut off on GitHub at its limit of 45 minutes, second tries of three reds among them; how long it takes with
   none red was not measured there.
+
+## What is next
+
+Nothing in this lane.
