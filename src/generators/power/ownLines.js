@@ -59,7 +59,10 @@ const OF_NOBODY = Object.freeze({ Military: Object.freeze([POWER_DESCRIPTION_LIN
 const OF_PEOPLE = Object.freeze({ military: 'Military', mages: 'Arcane', arcane: 'Arcane' });
 const HERE_OF = Object.freeze({ Military: /** @type {const} */ ('armed'), Arcane: /** @type {const} */ ('magic') });
 /** @param {Rec} row @returns {'Military' | 'Arcane' | null} */
-const kindOfPeople = (row) => { const of = String(powerOfRow(row) ?? row.of ?? ''); return Object.hasOwn(OF_PEOPLE, of) ? /** @type {'Military' | 'Arcane'} */ (OF_PEOPLE[/** @type {keyof typeof OF_PEOPLE} */ (of)]) : null; };
+function kindOfPeople(row) {
+  const of = String(powerOfRow(row) ?? row.of ?? '');
+  return Object.hasOwn(OF_PEOPLE, of) ? /** @type {'Military' | 'Arcane'} */ (OF_PEOPLE[/** @type {keyof typeof OF_PEOPLE} */ (of)]) : null;
+}
 
 const craftGuildStands = (/** @type {Rec} */ s) => liveInstitutions(s).some((i) => /\bguilds?\b/i.test(String(i?.name ?? '')) && /craft/i.test(String(i?.category ?? '')));
 

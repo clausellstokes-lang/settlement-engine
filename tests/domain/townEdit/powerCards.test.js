@@ -130,8 +130,8 @@ describe('a step that leaves a power where it was', () => {
   });
   test('a settlement no longer at a crossroads has no merchants who live by one', () => {
     let met = 0;
-    for (const seed of ['crossroads-0', 'crossroads-1', 'crossroads-2']) {
-      const s = forgeIn('town', '', seed, { tradeRouteAccess: 'crossroads', priorityEconomy: 90 });
+    const towns = ['crossroads-0', 'crossroads-1', 'crossroads-2'].map((name) => forgeIn('town', '', name, { tradeRouteAccess: 'crossroads', priorityEconomy: 90 }));
+    for (const s of towns) {
       if (!/trade nexus|buy from one direction/.test(rowOf(s, 'Merchants')?.desc ?? '')) continue;
       met += 1;
       expect(rowOf(change(s, { kind: 'change-place', route: 'road' }).town.settlement, 'Merchants').desc).not.toMatch(/trade nexus|buy from one direction/);
@@ -167,7 +167,8 @@ describe('a card laid twice says the same', () => {
   test('after a birth, and after a step that moves a word, a place, a ruler or who stands here', () => {
     const words = (s) => s.powerStructure.factions.map((f) => [f.faction, f.powerLabel]);
     let moved = 0; let steps = 0;
-    for (const s of [TOWN, CITY, ...SIZE_CARDS.map(([size, seed]) => forge(size, seed)), forgeIn('city', 'wartime', 'twice-0', { priorityReligion: 90 }), forgeIn('town', 'mass_migration', 'twice-1', { priorityMagic: 90 })]) {
+    const born = [TOWN, CITY, ...SIZE_CARDS.map((card) => forge(...card)), forgeIn('city', 'wartime', 'twice-0', { priorityReligion: 90 }), forgeIn('town', 'mass_migration', 'twice-1', { priorityMagic: 90 })];
+    for (const s of born) {
       expect(powerCardsAnew({}, s), s.name).toBe(s);
       const houses = liveInstitutions(s).map((h) => h.name).filter((name) => /watch|garrison|church|priest|tower|mage|guild|militia/i.test(name) && !/^access/i.test(name)).slice(0, 5);
       const route = s.config.tradeRouteAccess === 'road' ? 'crossroads' : 'road';

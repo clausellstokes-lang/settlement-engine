@@ -70,7 +70,7 @@ nothing untrue. It would take a second writer of the crisis's sentences to cure 
 Compared by the names of the failing tests: `observedShapeReaders.walker`, `ruinFilterRoster.walker`, `samenessHideable.walker`,
 `powerKindNameReads`, `census2dTables`, `seatHolderLines`, `powerEconomyFreshness`, `crisisRenameCascade`, `powerRenameNameWhole`,
 `voicePlan`, `setQuarrel`, `addPersonOverlay`, `personAttributeConstraint`, `personRenameReachesSentences`, `readersFace.pglite`,
-`pricedHousesUnsaid`, `crisisMovesUnsaid`, `presumedThings.walker`, `presumptionClasses.walker`, `domainAnyCastBaseline`,
+`pricedHousesUnsaid`, `readyTexts` (the pressure line), `crisisMovesUnsaid`, `presumedThings.walker`, `presumptionClasses.walker`, `domainAnyCastBaseline`,
 `arcaneClassifierCensus.walker`, `seedLoopTotality.walker`, `tuningRegister.walker` and other walkers of `tests/lint/`, `tailCrisisBatch7`, `tailCrisisBatch8`, `defenceTwinLines`, `bar2Places2Rows`, `bar3PlacesRows`, `powersReadTheRosterP31`,
 `claimsReadInHallForm`, `titleKeyDoor127`, `churchLinesElsewhere`, `powerProseNameInSentences`, and under `tests/generators/power/`:
 `seatNamedAsItSits`, `standingAgainstFigure`, `claimRungsCommanding`.
@@ -85,8 +85,9 @@ base, the records compared without the powers' `desc` and the stakes' `reason`.
 
 Births on the same seeds are those of the base in everything but the powers' descriptions and the one reason under a mass migration. In
 settlements of all six sizes, some in a crisis and some occupied, every card came back letter for letter wherever shares and list did:
-a watch, a church, a garrison, a guild out and in, one put in and out, a crisis on and off, a ruler, a government, every power renamed.
-The settlements of the second look's findings were tried again and hold.
+a watch, a church, a garrison, a guild out and in, one put in and out, a crisis on and off, a ruler, a government, a road, the houses of magic, every power renamed.
+Births by the path of the page's own button, of every size: none of the lines named under "From the second reader" is met any more.
+The settlements of the checks' findings were tried again on the code of that day and held.
 
 ## What is next
 
