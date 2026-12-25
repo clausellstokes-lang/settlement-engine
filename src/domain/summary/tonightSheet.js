@@ -23,7 +23,7 @@
  * journal and the closed table view; `tonightPressing.js` holds the readers and the reasons):
  *   - what is urgent: every crisis, then every tension the Overview prints with its sides, then the pressure sentence;
  *   - the people of what presses, each once and up to eight: each crisis's cast, the first person of each power a side
- *     names, whoever the record ties to them in so many words (the nearest first), the holder of the seat and the senior
+ *     names, whoever the pressure sentence names, whoever the record ties to them in so many words (the nearest first), the holder of the seat and the senior
  *     cleric. Nobody the page voiced without a crisis is lost to a tie: those two keep their places;
  *   - food, defence, and safety as the Overview says it;
  *   - the hooks of what presses first (the crises', each tension's, the people's), then the highest of the rest, eight in all.
@@ -51,7 +51,7 @@ import { CAST_WANTS, castWantFactsOf, castWantOf } from '../crisis/castWants.js'
 export { CAST_WANTS, castWantFactsOf, castWantOf };
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
-import { crisisInSentence, housePrintedOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf } from './tonightPressing.js';
+import { crisisInSentence, housePrintedOf, namedPeopleOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf } from './tonightPressing.js';
 import { tensionNameOf } from '../display/historyKindNames.js'; import { safetyShownOf } from '../display/safetyShown.js'; import { veilGroupingsOf } from '../display/galleryVeil.js';
 
 /**
@@ -170,7 +170,7 @@ const PRESSING_COUNT = 8;
  * @typedef {Object} TonightPerson
  * @property {string} name
  * @property {string} role
- * @property {'seat'|'secret'|'cleric'|'cast'|'side'|'tied'} why
+ * @property {'seat'|'secret'|'cleric'|'cast'|'side'|'named'|'tied'} why
  * @property {string=} castLabel    the cast's role label, for a person drawn from the crisis cast
  * @property {string=} castId       the cast row's id, for a person drawn from the crisis cast (the want's key)
  * @property {string=} castKind     the crisis kind the person was cast in (the want's fill)
@@ -606,7 +606,7 @@ function peopleOf(source) {
 
 /**
  * THE PEOPLE OF WHAT PRESSES, each once, up to eight, the nearest first: each crisis's cast (the one its line names, then
- * the design's slots, then whoever else holds a part), the first person of each power a tension's side names, the keeper of a crisis's own secret, whoever
+ * the design's slots, then whoever else holds a part), the first person of each power a tension's side names, whoever the pressure sentence names, the keeper of a crisis's own secret, whoever
  * the record ties to those people in so many words, the holder of the seat, the senior cleric. A tie never takes the place
  * of one of the last two where the page of a calm settlement would voice them.
  * @param {TonightSource} source @param {ReturnType<typeof plotHooksOf>} hooks every hook of the record @returns {TonightPerson[]}
@@ -644,6 +644,7 @@ function pressingPeopleOf(source, hooks) {
   const senior = npcs.find(({ npc }) => npc.category === 'religious');
   const kept = [seat, ...(casts.length && out.length >= VOICE_SLOTS.length ? [] : [senior])].filter((row) => !!row && !stands(row.npc));
   const places = PRESSING_COUNT - (casts.length && out.length >= VOICE_SLOTS.length ? 0 : kept.length);
+  for (const row of namedPeopleOf(source, npcs)) if (row !== seat && row !== senior && out.length < places) add(/** @type {typeof npcs[number]} */ (row), 'named', reasonOf('named')); // the pressure sentence, just above
   const keeper = keeperOf(stands);
   if (keeper && out.length < places) add(keeper, 'secret', reasonOf('keeper', { it: crisisInSentence(keeperKindOf(source, keeper.npc)) }), { line: sentence(secretOf(keeper.npc)), says: 'secret' });
   const theirs = (/** @type {TonightNpc} */ npc) => hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name))).map((h) => clean(h.text));

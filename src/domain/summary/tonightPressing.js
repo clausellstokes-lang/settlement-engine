@@ -5,6 +5,7 @@
  *   tensionsShownOf(settlement)     every tension the Overview prints, in its order, in its words, with its sides: the
  *                                   sentence through the Overview's own reader (`display/tensionDescriptionShown.js`).
  *   sidePeopleOf(settlement, ...)   for each side that names a power, the first person of that power.
+ *   namedPeopleOf(settlement, ...)  whoever the pressure sentence itself names, printed just above them on the page.
  *   tiedPeopleOf(settlement, ...)   whoever a want, a secret, a tie or a hook ties to one of those people, their house or
  *                                   their power IN SO MANY WORDS.
  *
@@ -59,6 +60,7 @@ export const TONIGHT_REASONS = Object.freeze({
   leads: 'Leads {x}, one side in {it}.',
   belongs: 'Belongs to {x}, one side in {it}.',
   stands: 'Stands with {x}, one side in {it}.',
+  named: 'Is named above.',
   keeper: 'Is hiding something about {it}.',
   want: 'Has plans that involve {x}.',
   life: 'Has hopes that involve {x}.',
@@ -221,6 +223,18 @@ export function namedIn(text, anchor, names) {
 /** What the reason says of an anchor: a person and a house by their name; a power as these words call it, so the reason and the words agree ("the Noble Governorship" of a want about the seat). @param {string} text @param {Anchor} anchor @param {string} form @returns {string} */
 const saidOf = (text, anchor, form) => (anchor.kind !== 'power' ? anchor.said : /^the /i.test(form) || !wholeName(`the ${form}`).test(plain(text)) ? form : `the ${form}`);
 
+/** @param {unknown} settlement @param {PersonRow[]} people @returns {string[]} every person's and power's name */
+const namesOf = (settlement, people) => [...people.map((p) => clean(p.npc.name)), ...powersOf(settlement).map((p) => clean(powerNameOf(p)))].filter(Boolean).map(plain);
+
+/**
+ * Whoever the pressure sentence names, the strongest first. @param {unknown} settlement @param {PersonRow[]} people @returns {PersonRow[]}
+ */
+export function namedPeopleOf(settlement, people) {
+  const said = clean(recordOf(settlement).pressureSentence);
+  const names = namesOf(settlement, people);
+  return people.filter((row) => namedIn(said, { kind: 'person', forms: [clean(row.npc.name)], said: '' }, names));
+}
+
 /** @typedef {'want' | 'secret' | 'life' | 'tie' | 'hook'} TieKind */
 /** How near a tie stands: a person or a house before a power alone; then by what holds the tie. @type {ReadonlyArray<TieKind>} */
 const TIE_ORDER = Object.freeze(/** @type {TieKind[]} */ (['want', 'secret', 'life', 'tie', 'hook']));
@@ -239,7 +253,7 @@ export function tiedPeopleOf(settlement, people, pressing, hooksOf) {
   const held = new Set(pressing.map((p) => p.row.npc));
   const near = pressing.flatMap((p) => personAnchorsOf(settlement, p.row));
   const far = pressing.flatMap((p) => (p.power ? [p.power] : []));
-  const names = [...people.map((p) => clean(p.npc.name)), ...powersOf(settlement).map((p) => clean(powerNameOf(p)))].filter(Boolean).map(plain);
+  const names = namesOf(settlement, people);
   const ties = listOf(recordOf(settlement).relationships).map(recordOf);
   /** @type {Array<TiedPerson & { at: number }>} */
   const out = [];

@@ -98,6 +98,17 @@ describe('T2: the people of what presses', () => {
     expect(line('Two Flint')).toBe('Has plans that involve the Military.');
   });
 
+  test('whoever the pressure sentence names stands on the page, and nobody is tied to them for it', () => {
+    const { people } = composeTonightSheet(town([person('a', 'Four Wind'), person('b', 'Six Dog', { goal: { short: 'Warn Four Wind of any trouble' } }), person('c', 'Four Wind Rabbit')],
+      { history: { currentTensions: [] }, pressureSentence: 'Four Wind owes a debt, and it is about to be called in' }), OWNER);
+    expect(people.map((p) => [p.name, p.reason])).toEqual([['Four Wind', 'Is named above.']]);
+  });
+
+  test('a house that only says the office again is not printed', () => {
+    const { people } = composeTonightSheet(town([person('b', 'Ten Lizard', { role: 'the brewer', category: 'criminal', institution: { kind: 'house', key: 'Brewer' } })]), OWNER);
+    expect([people[0].role, people[0].house]).toEqual(['the brewer', undefined]);
+  });
+
   test('a name is matched whole, in its own letters, and never inside a longer name', () => {
     const power = { kind: 'power', forms: ['Merchants'], said: 'the Merchants' };
     expect(namedIn('Win one ally of the Merchants over', power, [])).toBe('Merchants');
