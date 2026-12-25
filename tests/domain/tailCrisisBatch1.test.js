@@ -63,7 +63,7 @@ const FALSE = [
   ['r2s-plague_onset-hamlet-1', faith, 'People here are devout, and go to the rites every week.', 'Devotion runs deep, but while the quarantine holds the rites are kept at home, not together.'],
   // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
   ['r2s-plague_onset-hamlet-0', faith, 'its people walk to the one in the next village for the rites', 'In better times the hamlet’s people walk to the next village for the rites; while the quarantine holds, they do not.'],
-  ['r2r-thorp-58', faith, 'Most people go to the rites all through the year.', 'In better times most folk attend the rites through the year; while the road is barred they keep them at home.'],
+  ['r2r-thorp-58', faith, 'Most people go to the rites all through the year.', 'Most people go to the rites all through the year, but while the road is barred they keep them at home.'],
   ['r2r-thorp-41', faith, 'Faith is part of everything people do here, and few miss a rite.', 'while the quarantine holds the rites are kept at home, and few miss one.'],
   ['r2s-insurgency-hamlet-0', summary, 'has stopped obeying the government. Its taxes go unpaid, and its people stall and wait.', 'have stopped obeying the government. They pay no taxes and stall over every order.'],
   ['r2s-monster_pressure-thorp-1', summary, 'caravans go missing', 'beasts go missing from the fields'],

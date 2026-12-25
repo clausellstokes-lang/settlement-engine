@@ -177,7 +177,7 @@ describe('n240: the faith is not said to have no say in the hall where the recor
   it('no relationship line says it beside the World/Faith voice the same town prints', () => {
     const seen = faithTowns.map((s) => {
       // TAIL-CRISIS batch 4 (READ-ALL 03046, re-keyed by identity): a faith the record stands Suppressed prints its standing, not a voice
-      const voice = faithLinesOf(faithReadingOf(s)).find((line) => /voice in|political weight| suppressed in /.test(line)) || '';
+      const voice = faithLinesOf(faithReadingOf(s)).find((line) => /People listen (?:now and then )?to |Much of the real power here is with | suppressed in /.test(line)) || '';
       const rows = (s.powerStructure?.factionRelationships || []).filter((/** @type {any} */ r) => String(r.narrative || '').includes(NO_SAY));
       return { town: s.name, voice, noSay: rows.map((/** @type {any} */ r) => r.narrative) };
     });
