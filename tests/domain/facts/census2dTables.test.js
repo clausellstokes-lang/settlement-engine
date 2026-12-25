@@ -92,6 +92,7 @@ const parseLineId = (id) => {
  * @param {object} root the live table
  * @param {{ drop?: number, render?: (row: any) => string }} [opts]
  */
+// RE-AIMED 2026-12-25: two rows of docs/census/declarations/CULTURE_PROFILES_DAILY.json follow the table: greek.defensePattern[1] in its new words (6b022ba5f), steppe.exchangePattern[1] with its size (42af2fc9e)
 function holdsLedger(name, root, opts = {}) {
   const d = ledger(name);
   const render = opts.render || ((row) => { const t = textOf(row); return typeof t === 'function' ? t('{name}') : t; });
