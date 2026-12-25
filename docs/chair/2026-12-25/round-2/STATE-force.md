@@ -35,7 +35,8 @@ desk), changeLogMakerAlone, presumedThings.walker, proseMoveGrammar.walker, doss
 dossierStateProseProjection (the pinned measures of the corpus), fortuneLawSafety, presumptionClasses.walker, proseWiringCensus.walker, samenessHideable.walker, usageCodes.walker, safetyReaderBytes,
 dossierPhoneFloorAllViews, governingModifierSurfaces, pageCensus.walker, pdfCureIncomeMixServed, titleKeyDoor127, labelJoins, searchResultsAsPage, aboutTown, sampleWordsShown, sessionNoticesReadThePage.
 They were compared by name; where such a test pins a count or a print of the page, this lane's lines move the figure further.
-factLayers.walker, POOLS and READERS: shrink-only lists. This lane adds to POOLS the pools DS-DEF-11 WALLED-STRAINED (force: paid, force: volunteers) and DS-DEF-5 garrison PRESENT (danger coming).
+NEW BY THIS LANE, and left for the chair, for its register may only shrink: factLayers.walker, POOLS. Three pools of the Defence page now ask a fact of a later layer: DS-DEF-11 WALLED-STRAINED (force: paid,
+force: volunteers), DS-DEF-2 Economic Survival: WEAK (force: paid) and DS-DEF-5 garrison PRESENT (danger coming). They are asked at the print, never at a draw. Its READERS arm is red at the start commit too.
 
 Lists and recorded pages this lane moves, left for the chair: presumptionClasses.register.json and presumedThings.widened.register.json, dossier-prose-manifest-golden.json, goldenViewModel's snapshot, the
 voice baselines, generator-golden-master (words of the cards of a force that is not paid).
