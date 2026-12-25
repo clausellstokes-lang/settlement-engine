@@ -46,7 +46,7 @@ function formatDate(iso) {
   }
 }
 
-export default function PublicDossierView({ dossier, onForge, showHeader = true, rail = null, barVisit = null, barWord = null }) {
+export default function PublicDossierView({ dossier, onForge, showHeader = true, rail = null, barVisit = null, barWord = null, sample = false }) {
   const mobile = useIsMobile();
   if (!dossier || !dossier.settlement) {
     return (
@@ -118,9 +118,10 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true,
           stands on a shared page in either mode (CHRONICLE 1). A Gallery visitor's page
           (gallery/GalleryDetail.jsx) hands the box's visitor lines and the bar's
           visitor facts through `rail` and `barVisit`; every other host hands
-          neither, and its page is as it was. */}
+          neither, and its page is as it was. `sample`: the Gallery's page alone hands it, so that a sample settlement shared with its secrets
+          shown stands with what is written for it (dossier/useSampleWords.js). */}
       <OwnWordsContext.Provider value={ownWords}>
-        <OutputContainer settlement={settlement} readOnly playerView={!shareDm} rail={rail} barVisit={barVisit} barWord={barWord} />
+        <OutputContainer settlement={settlement} readOnly playerView={!shareDm} rail={rail} barVisit={barVisit} barWord={barWord} sampleShared={sample && shareDm === true} />
       </OwnWordsContext.Provider>
     </article>
   );

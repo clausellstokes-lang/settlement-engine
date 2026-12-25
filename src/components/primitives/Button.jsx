@@ -196,6 +196,7 @@ export default function Button({
   fullWidth = false,
   title,
   type = 'button',
+  href, // a press that leads to an address of the site is a link to it, drawn exactly as the button (a new tab works); its host moves on a plain press
   onClick,
   style,
   className = '',
@@ -234,12 +235,12 @@ export default function Button({
   // :: launchControlsShown) it is not drawn at all. Read after the hooks, so the hooks run in the same order every render.
   if (!launchControlsShown() && carriesLaunchPill(children)) return null;
 
+  const Tag = href ? 'a' : 'button';
   return (
-    <button
-      type={type}
+    <Tag
+      {...(href ? { href } : { type, disabled: inert })}
       title={title}
       onClick={onClick}
-      disabled={inert}
       // The instrument gives under the finger (organic motion #5 press). Any
       // caller-supplied className is preserved after it (prop-compatible).
       // sf-btn = the interactive state floor (a11y.css): the fill rides the
@@ -272,6 +273,7 @@ export default function Button({
         boxShadow: v.shadow,
         transition: 'background 120ms ease-out, box-shadow 120ms ease-out, opacity 120ms ease-out',
         whiteSpace: 'nowrap',
+        ...(href ? { textDecoration: 'none', boxSizing: 'border-box', lineHeight: 'normal' } : null),
         // the blot's ink: the plain box at first paint, the patch once the late sheet has arrived
         // NO BOX AT ANY MOMENT (BLOT EACH 1, (B1); the owner's words of 2026-12-19, "not to show those borders"): until the
         // late sheet arrives the words stand alone in the body's ink on the paper, with no line and no fill; the sheet then
@@ -317,6 +319,6 @@ export default function Button({
       {Icon && (launch ? <span style={{ display: 'inline-flex', color: launchSkin.ink }}>{Icon}</span> : Icon)}
       {children}
       {iconsOn && trailingIcon ? (launch ? <span style={{ display: 'inline-flex', color: launchSkin.ink }}>{trailingIcon}</span> : trailingIcon) : null}
-    </button>
+    </Tag>
   );
 }

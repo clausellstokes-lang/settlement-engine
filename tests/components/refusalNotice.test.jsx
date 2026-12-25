@@ -22,7 +22,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 
 import { REFUSAL_REASONS, REFUSAL_REASON_IDS, refusalOf } from '../../src/lib/refusalReasons.js';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 import { t } from '../../src/copy/index.js';
 import RefusalNotice, { refusalCopy } from '../../src/components/primitives/RefusalNotice.jsx';
 import {
@@ -159,11 +158,13 @@ describe('the lane records a reason for every gate it closes', () => {
   });
 
   // ⛔ A FREE-FORM ANONYMOUS FORGE NO LONGER MEETS EITHER BOUND: the lane clamps it to a
-  // Town first (the owner, 2026-10-30). The bounds still judge a SAMPLE FORK, which keeps
-  // its curated size (chair ruling, 2026-10-30), so the two sentences are driven there.
+  // Town first (the owner, 2026-10-30). The bounds still judge any account that may
+  // configure its forge and has a ceiling, so the two sentences are driven there.
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was driven by a sample's visit, which forges nothing any more.
   test('TIER: a size above the ceiling is refused BEFORE the engine, naming the size and what is reached without an account', async () => {
     const store = makeStore({ settType: 'city', maxTier: 'town' });
-    const result = await runLane(store, undefined, { intent: GENERATION_INTENT_SAMPLE_FORK });
+    store.state.canCustomizePreGeneration = () => true;
+    const result = await runLane(store);
     expect(result).toBeNull();
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER);
     expect(store.state.lastRefusal.vars).toMatchObject({ size: 'city', max: 'Town' });
@@ -179,7 +180,7 @@ describe('the lane records a reason for every gate it closes', () => {
     // (§934.34): a thorpe is refused BELOW the range, and the reader was told it was
     // "past what this account forges; it reaches up to a Town".
     // No shipped account meets a floor any more: a free-form anonymous forge is clamped to
-    // a Town and a curated fork passes the floor (chair ruling, 2026-10-30). The branch
+    // a Town. The branch
     // stays armed for any account given a floor, so it is driven by a store that may
     // configure its forge and has one.
     const store = makeStore({ settType: 'thorp' });
@@ -314,7 +315,8 @@ describe('the lane records a reason for every gate it closes', () => {
 
   test('a fresh attempt clears the previous reason', async () => {
     const store = makeStore({ settType: 'city', maxTier: 'town' });
-    await runLane(store, undefined, { intent: GENERATION_INTENT_SAMPLE_FORK });
+    store.state.canCustomizePreGeneration = () => true;
+    await runLane(store);
     expect(store.state.lastRefusal).not.toBeNull();
     store.state.config.settType = 'town';
     await runLane(store);
@@ -322,29 +324,26 @@ describe('the lane records a reason for every gate it closes', () => {
   });
 });
 
-describe('a sample fork is a curated seed, not a free generation (ODQ §934.24(b))', () => {
-  test('UNDER AN EXHAUSTED CAP a fork lands, and the counter is BYTE-IDENTICAL after', async () => {
+// RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was "a sample fork is a curated seed, not a free generation (ODQ §934.24(b))". A sample is not forged any more, so
+// the lane's exemption for it is gone, and nothing a caller says opens the cap or the size.
+describe('no word of a caller opens the anonymous allowance or a size', () => {
+  const OLD_BAG = { intent: 'sampleFork', config: { settType: 'city', customName: 'Black Crag' }, forkPriorities: 'rolled' };
+  test('UNDER AN EXHAUSTED CAP the old visit\'s options are refused, and the counter is as it was', async () => {
     incrementAnonFull();
     for (let i = 0; i < DEFAULT_DAILY_REROLL_CAP; i += 1) incrementAnonReroll();
     expect(anonAtCap()).toBe(true);
     const before = { full: getAnonFullCount(), reroll: getAnonRerollCount() };
-
     const store = makeStore();
-    const forged = await runLane(store, 'seed-x', { intent: GENERATION_INTENT_SAMPLE_FORK });
-
-    expect(forged, 'the fork was refused under the cap').not.toBeNull();
-    expect(store.state.lastRefusal).toBeNull();
-    // ⛔ BOTH LIFECYCLE PATHS. Skipping the READ without skipping the WRITE would let a
-    // fork through and still burn the reader's allowance — the exemption passing its
-    // first path and failing its second.
-    expect({ full: getAnonFullCount(), reroll: getAnonRerollCount() })
-      .toEqual(before);
+    expect(await runLane(store, 'seed-x', OLD_BAG)).toBeNull();
+    expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.DAILY_CAP);
+    expect(engine.run).not.toHaveBeenCalled();
+    expect({ full: getAnonFullCount(), reroll: getAnonRerollCount() }).toEqual(before);
   });
 
-  test('THE TIER GATE STILL APPLIES to a fork', async () => {
+  test('THE TIER GATE judges the reader\'s own form, never a config handed in', async () => {
     const store = makeStore({ settType: 'city', maxTier: 'town' });
-    const forged = await runLane(store, 'seed-x', { intent: GENERATION_INTENT_SAMPLE_FORK });
-    expect(forged).toBeNull();
+    store.state.canCustomizePreGeneration = () => true;
+    expect(await runLane(store, 'seed-x', { intent: 'sampleFork', config: { settType: 'town' } })).toBeNull();
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER);
   });
 

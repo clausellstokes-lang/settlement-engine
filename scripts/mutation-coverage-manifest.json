@@ -827,6 +827,14 @@
     "tests/data/sampleSettlements.test.js": {
       "kind": "uncovered"
     },
+    "tests/data/sampleListing.test.js": {
+      "kind": "rationale",
+      "rationale": "WHAT THE GALLERY SHOWS OF EACH EXAMPLE (SAMPLE WORDS I, 2026-12-25): every example has a listing, the Gallery keeps each word, tag and picture of it as it stands in data/samples/listing.js, and the page drawn without a row and the card of a link wear it. Introduced by SAMPLE WORDS (lane/sample-words-2026-12-25). WHY RATIONALE, NOT kind:'mutation': the words are data, held against the Gallery's own cleaning at every run; no standing plant for it stands in the sweep."
+    },
+    "tests/data/sampleRecords.test.js": {
+      "kind": "rationale",
+      "rationale": "THE RECORD OF EACH EXAMPLE IS WHAT TODAY'S FORGE GIVES (SAMPLE WORDS I, 2026-12-25): the three files of data/samples are held against a fresh forge on the store's own road, part for part, and the script that writes them names the part that moved. Introduced by SAMPLE WORDS (lane/sample-words-2026-12-25). WHY RATIONALE, NOT kind:'mutation': the forge itself is the subject, and a changed forge reds it; no standing plant for it stands in the sweep."
+    },
     "tests/data/sampleWords.test.js": {
       "kind": "rationale",
       "rationale": "WHAT IS WRITTEN FOR A SAMPLE CHANGES ITS WORDS AND NO FACT, AND IS LEFT OUT AS SOON AS IT IS NO LONGER TRUE (SAMPLE WORDS, 2026-12-25). Its catching power was EXECUTED red-first twice against src/lib/sampleWords.js: with `needs` ignored six cases red (an institution removed, one in ruins, a person renamed or gone, a row that moved up, time passed, a text without its needs); with `was` ignored one reds (a sentence the forge says otherwise now). The guard's thirty refusals are plants of their own, each a faulty file read by the same reader that passes the good one. WHY A RATIONALE RATHER THAN A STANDING SWEEP PLANT: the other half of the subject is the forge itself, which the three files are held against at every run.",
@@ -6670,6 +6678,18 @@
     "tests/security/supportPictures.pglite.test.js": {
       "kind": "rationale",
       "rationale": "migration 268 on the WHOLE chain, called in the browser's own role and the server's: a message to Support and its pictures are written together or not at all, a picture is of one message of its own account, no client reads or changes a file, whoever may read the ticket is told of its pictures and nobody else, a day holds 24 of them and 36 MB, and they go with the ticket and with the account. Introduced by SUPPORT PICTURES (2026-12-25, lane/support-pictures-2026-12-25); eighteen plants made on scratch copies, each caught, are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
+    },
+    "tests/security/sampleBothRoads.pglite.test.jsx": {
+      "kind": "rationale",
+      "rationale": "A SAMPLE'S PAGE IS ONE PAGE FROM THE SERVER'S ROW OR FROM ITS OWN RECORD (SAMPLE WORDS I, 2026-12-25): on the WHOLE chain, the settlement each example's pages are handed is the same on both roads, field for field, with the marks of what was withheld, and every page is drawn from both and compared line for line. Introduced by SAMPLE WORDS (lane/sample-words-2026-12-25); it caught marks lost on a copy before it was green. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and the boot is heavy; no standing plant for it stands in the sweep."
+    },
+    "tests/security/voicesSharedWhole.test.js": {
+      "kind": "rationale",
+      "rationale": "A SETTLEMENT SHARED WHOLE SPEAKS, AND WHOEVER ITS MAKER HID IS NEITHER HEARD NOR NAMED (SAMPLE WORDS I, 2026-12-25): through the Gallery's own road each person of six settlements is hidden in turn, and every line of the served record is read; the houses and ties that are kept back are named in none; no rumour is whispered and no lie for a house of crime is told where that house is kept back. It caught the whispered rumour, which a shared page had said, before it was green. Introduced by SAMPLE WORDS (lane/sample-words-2026-12-25). WHY RATIONALE, NOT kind:'mutation': the served record is the subject, made anew at every run; no standing plant for it stands in the sweep."
+    },
+    "tests/security/examplesInGallery.pglite.test.jsx": {
+      "kind": "rationale",
+      "rationale": "migration 270 on the WHOLE chain, called in the browser's own role: the address of an example is given by the staff alone, to a shared settlement of their own, by a closed form, and never one that is taken; and the staff's press, the site's own calls laid on that chain, puts each example at its address with the page its record gives, is finished by the next press wherever it breaks off, and keeps the settlement, its comments and its hides at a second one. Introduced by SAMPLE WORDS (2026-12-25, lane/sample-words-2026-12-25). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and the boot is heavy; no standing plant for it stands in the sweep."
     },
     "tests/ui/compendiumEntryCensus.test.jsx": {
       "kind": "rationale",
