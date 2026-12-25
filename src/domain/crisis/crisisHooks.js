@@ -442,12 +442,15 @@ export function crisisHookFor(settlement, entry) {
   const hook = typeof entry.crisisHook === 'string'
     ? resolveSibling(entry.crisisHook, STRESS_TYPE_PRINT_SIBLINGS, { facts: () => factsOf(/** @type {never} */ (s)), poolId: 'stressTypes:STRESS_TYPE_PRINT_SIBLINGS', surface: 'crisis', drawKind: 'T' })
     : entry.crisisHook;
-  return crisisLinePrinted(slotCrisisHook(str(entry.type), hook, cast, s.npcs)); // second pass, rows 1277, 1281, 1282
+  const said = crisisLinePrinted(slotCrisisHook(str(entry.type), hook, cast, s.npcs));
+  return isMakersWords(s, entry.crisisHook) || entry._userEdits?.crisisHook ? said : riteLineShown(said, s); // second pass, rows 1277, 1281, 1282
 }
 import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves
 
 import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17 (3))
 import { crisisLinePrinted } from '../display/crisisLinePrinted.js';
+import { isMakersWords } from '../display/makersWords.js';
+import { riteLineShown } from '../display/riteOfTheDead.js';
 
 /**
  * A stress entry's own note ("if nothing is done") as it prints: the stored text read again on the final record against its

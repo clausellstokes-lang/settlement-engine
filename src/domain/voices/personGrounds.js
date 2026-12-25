@@ -128,16 +128,20 @@ export function personGroundsOf(s, npc, page, work) {
     const name = spokenNameOf(other);
     if (name) { add('debt', t.from === id ? 'person.debt-debtor' : 'person.debt-creditor', { other: name }, str(t.id)); break; }
   }
-  // (2) (3) HEAD AND MEMBERS, in the person's first power
+  // (2) (3) HEAD AND MEMBERS, in the person's first power. NOT OF ONE THE SAME CARD DOUBTS (round 1, class 16): where the person's want, secret or
+  // hook names the other, or the two have a cold tie or trouble in the family, the ground is left out and another speaks
+  const said = [npc.goal?.short, npc.goal?.long, npc.secret?.what, npc.activeConstraint, ...(Array.isArray(npc.plotHooks) ? npc.plotHooks : [])].map(str).join(' | ');
+  const doubted = (/** @type {Record<string, unknown>} */ other) => said.includes(str(other.name))
+    || ties.some((t) => [str(t.from), str(t.to)].includes(str(other.id)) && (TIE_GROUP[str(t.type)] === 'rival' || t.type === 'family' || t.covert === true));
   const first = firstRankMembershipOf(npc, page.order);
   if (first) {
     const members = membersByRank(page.npcs, first.power).filter((n) => str(n.id) !== id);
     if (first.rank === 1) {
       const named = members.find((n) => rankIn(n, first.power) === 2) || members[0];
-      if (named && spokenNameOf(named)) add('members', 'person.head-member', { other: spokenNameOf(named) });
+      if (named && spokenNameOf(named) && !doubted(named)) add('members', 'person.head-member', { other: spokenNameOf(named) });
     } else {
       const head = members.find((n) => rankIn(n, first.power) === 1);
-      if (head && spokenNameOf(head)) add('head', 'person.member-head', { other: spokenNameOf(head) });
+      if (head && spokenNameOf(head) && !doubted(head)) add('head', 'person.member-head', { other: spokenNameOf(head) });
     }
   }
   // (4) A TIE BY ITS KIND, the person's own first

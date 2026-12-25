@@ -32,7 +32,7 @@ import { boundReflexives, heldCardLine } from '../../data/people/personMention.j
 import { tiePairPool } from '../../data/people/tiePairPool.js';
 import { defenseFactsOf, forceWordsOf } from '../defense/defenseFacts.js';
 import { powerNameWithArticle, powerVerb } from '../display/powerSentenceName.js';
-import { titleShownIn } from '../display/churchLinesElsewhere.js';
+import { burnsItsDead, riteLineShown, titleShownIn } from '../display/churchLinesElsewhere.js';
 import { isMakersWords } from '../display/makersWords.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
@@ -458,13 +458,44 @@ function withRolesOfTheCulture(settlement) {
   return moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, relationships })) : settlement;
 }
 
+/**
+ * A CARD'S SECRET, WANT AND POST IN A PLACE THAT BURNS ITS DEAD (`data/riteLines.js`): no coffin and no grave where the pyre stands. Said where a page
+ * reads the record, never at the birth, so the record holds the list's own line; what a maker wrote stands.
+ * @template T @param {T} settlement @returns {T}
+ */
+function withTheRiteOfThePlace(settlement) {
+  const s = /** @type {Rec} */ (/** @type {unknown} */ (settlement));
+  if (!Array.isArray(s.npcs) || !burnsItsDead(s)) return settlement;
+  let moved = false;
+  const said = (/** @type {Rec} */ holder, /** @type {string} */ key, /** @type {Rec} */ card, /** @type {string} */ field) => {
+    const was = holder?.[key];
+    if (typeof was !== 'string' || isMakersWords(s, was) || isEdited(/** @type {never} */ (card), field)) return was;
+    return riteLineShown(was, s);
+  };
+  const npcs = s.npcs.map((/** @type {Rec} */ card) => {
+    if (!card || typeof card !== 'object') return card;
+    const { secret, goal } = card;
+    const next = {
+      ...(secret && typeof secret === 'object' ? { secret: { ...secret, what: said(secret, 'what', card, 'secret'), stakes: said(secret, 'stakes', card, 'secret') } } : {}),
+      ...(goal && typeof goal === 'object' ? { goal: { ...goal, short: said(goal, 'short', card, 'goal'), long: said(goal, 'long', card, 'goal') } } : {}),
+      ...(typeof card.structuralPosition === 'string' ? { structuralPosition: said(card, 'structuralPosition', card, 'structuralPosition') } : {}),
+    };
+    const changed = (next.secret && (next.secret.what !== secret.what || next.secret.stakes !== secret.stakes)) || (next.goal && (next.goal.short !== goal.short || next.goal.long !== goal.long))
+      || (next.structuralPosition !== undefined && next.structuralPosition !== card.structuralPosition);
+    if (!changed) return card;
+    moved = true;
+    return { ...card, ...next };
+  });
+  return moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, npcs })) : settlement;
+}
+
 /** @template T @param {T} settlement the record a page or a document prints from @param {{ narrated?: boolean }} [options] @returns {T} */
 export function withPeopleShown(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object') return settlement;
   const told = options.narrated === true;
   const memo = MEMO.get(settlement);
   if (memo && memo.told === told) return /** @type {T} */ (memo.out);
-  const out = withRolesOfTheCulture(peopleLinesThatFit(settlement, options));
+  const out = withTheRiteOfThePlace(withRolesOfTheCulture(peopleLinesThatFit(settlement, options)));
   MEMO.set(settlement, { told, out });
   if (out !== settlement) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), { told, out });
   return out;

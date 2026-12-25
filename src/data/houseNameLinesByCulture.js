@@ -154,17 +154,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own, and the keeper of the ground keeps'),
     twin(/\bGuilds buy plots together so their members lie among their trade\./g, 'Guilds buy memorial places together so their members are remembered among their trade.'),
     twin(/\bwho work the burial ground\./g, 'who work the burning ground.'),
-    // the same house as the church's twins word it (`display/institutionDescChurchTwins.js`), which are read first
-    twin(/\bEach congregation keeps its own burial ground, and one that has filled its ground buries beyond\b/g, 'Each congregation keeps its own burning ground, and one that has outgrown its ground burns beyond'),
-    twin(/\bThe keeper of the grounds holds the register of who lies where\b/g, 'The keeper of the grounds holds the register of who was burned and when'),
-    twin(/\band burial out beyond the houses where a ground has filled\. The grounds keeper's register of who lies where\b/g, 'and pyres out beyond the houses where a ground has filled. The grounds keeper\'s register of who was burned and when'),
-    twin(/\bEach congregation buries its own, and the keeper of the grounds keeps the roll of who lies where\./g, 'Each congregation burns its own, and the keeper of the grounds keeps the roll of the dead.'),
-    twin(/\bEach congregation buries its own, and the keeper of the grounds keeps\b/g, 'Each congregation burns its own, and the keeper of the grounds keeps'),
     // Graveyard
     twin(/\bHallowed ground about the church\./g, 'Hallowed burning ground.'),
     twin(/\bConsecrated earth ringing the church\./g, 'Consecrated earth about the pyre-place.'),
-    twin(/\bHallowed ground at the (village|settlement)'s edge\./g, 'Hallowed burning ground at the edge of the houses.'),
-    twin(/\bConsecrated earth set apart for the dead\./g, 'Consecrated earth about the pyre-place.'),
     twin(/\bPrepare and bury the dead, with the rites of the faith where they are wanted\./g, 'Prepare and burn the dead, with the rites of the faith where they are wanted.'),
     twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
     twin(/\bLook after family plots, paid for in advance\./g, 'Look after a family\'s memorial place, paid for in advance.'),

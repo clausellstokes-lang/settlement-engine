@@ -277,7 +277,7 @@ function pickerOf(s, id) {
  */
 function tellerAt(s, id, place, family) {
   const pick = pickerOf(s, id);
-  return (place && pick(`teller.${family}`, 'teller', metAt(place))) || pick('teller.none', 'teller');
+  return riteLineShown((place && pick(`teller.${family}`, 'teller', metAt(place))) || pick('teller.none', 'teller'), s);
 }
 
 /**
@@ -385,7 +385,7 @@ function layRumourEdits(s, made) {
   return out;
 }
 import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
-import { houseFamilyOf } from '../voices/houseFamily.js'; import { smallTaleHeld } from './heldByTheCard.js';
+import { houseFamilyOf } from '../voices/houseFamily.js'; import { smallTaleHeld } from './heldByTheCard.js'; import { riteLineShown } from '../display/riteOfTheDead.js';
 
 /**
  * THE PLACES OF A RUMOUR THAT NAME A PERSON (RUMOURS EDIT 2): the slots its pool's lines hold; beside the maker's own words

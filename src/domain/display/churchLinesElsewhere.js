@@ -31,6 +31,8 @@ import { HOUSE_LABEL_WORDS, earlierPrintedNames, institutionEarlierLabel, instit
 import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
 import { HOUSE_NAME_LINES_BY_CULTURE } from '../../data/houseNameLinesByCulture.js';
 import { HOUSE_ROLE_WORDS_BY_CULTURE } from '../../data/houseRoleWordsByCulture.js';
+import { RITE_LINES } from '../../data/riteLines.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 export { HOUSE_NAMES_BY_CULTURE };
 
@@ -214,7 +216,32 @@ export function churchLineShown(line, record) {
   const named = houseLines ? phrasesShownIn(houseLines, placed, record, HOUSE_LINES_POOL) : placed;
   const rows = !churchWordsHeld(record) ? CHURCH_PHRASES_ELSEWHERE : !churchNameHeld(record) ? CHURCH_HOUSE_PHRASES
     : resolveSettlementCulture(record) == null ? [] : CATHEDRAL_PHRASES;
-  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(rows, named, record)));
+  return /** @type {T} */ (/** @type {unknown} */ (riteLineShown(phrasesShownIn(rows, named, record), record)));
+}
+
+const BURNS = /\b(?:cremation|burning ground)/i;
+const BURIES = /\b(?:burial|graves?|graveyard|cemetery|charnel)\b/i;
+/** @type {WeakMap<object, boolean>} */
+const RITE_MEMO = new WeakMap();
+/**
+ * WHAT THIS PLACE DOES WITH ITS DEAD, by the names its own houses print: a house of cremation burns them, a burial ground buries them. True where
+ * the houses for the dead that stand here are named for burning, and none for burial; a place with both, or with neither, says neither.
+ * @param {unknown} settlement @returns {boolean}
+ */
+export function burnsItsDead(settlement) {
+  if (!settlement || typeof settlement !== 'object') return false;
+  const held = RITE_MEMO.get(settlement);
+  if (held !== undefined) return held;
+  const names = (/** @type {unknown[]} */ (liveInstitutions(/** @type {never} */ (settlement)) || [])).map((house) => houseNameShownIn(house, /** @type {never} */ (settlement)));
+  const burns = names.some((name) => BURNS.test(name)) && !names.some((name) => BURIES.test(name));
+  RITE_MEMO.set(settlement, burns);
+  return burns;
+}
+
+/** A line that speaks of graves, as it is said where the dead are burned (`data/riteLines.js`); any other place says it as it stands. @param {string} line @param {unknown} record @returns {string} */
+export function riteLineShown(line, record) {
+  if (!/\b(?:bur(?:y|ied|ies|ials?)|graves?|gravedigger|coffin|body|lie|ground|earth)\b/i.test(line) || !burnsItsDead(record)) return line;
+  return RITE_LINES.reduce((said, [was, now]) => said.replace(was, now), line);
 }
 
 /** A line read through a table of phrases, in this town. @param {ReadonlyArray<PhraseTwin>} table

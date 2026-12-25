@@ -553,5 +553,15 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "They talk over their plans out on the road, where anybody might be standing.",
       "They're too small to owe us anything yet.",
     ],
+    'raised': [
+      "We thought we knew everybody who had a say here. Then this started.",
+      "People lower their voices about them now. It used to be us.",
+      "We've been left in peace lately. With them about, nobody's looking at us.",
+    ],
+  },
+  // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
+  burned: {
+    "They're in charge, as we tell everybody. We see that nobody troubles them, and they bury ours without asking how.": "They're in charge, as we tell everybody. We see that nobody troubles them, and they see off our dead without asking how.",
+    "They bury us the same as anybody.": "We get the same last words from them as anybody.",
   },
 }));

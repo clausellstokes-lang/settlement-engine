@@ -25,6 +25,9 @@
  * (`powerSaysNeeds.js`: the door and the roof of the faithful, where no house of worship stands, and streets in a small place).
  * Where a cell has nothing left, the next cell that is as true is asked (`LOOSER`).
  *
+ * A POWER THAT A CRISIS RAISED IS SPOKEN OF AS THAT (`raised`, round 1 of 2026-12-25), as the occupiers are: what is said of any power of more
+ * weight, or of less, was not true of those who hold the grain or the debt. AND TWO THAT SHARE A MEMBER ARE NO STRANGERS (`areNoStrangers`).
+ *
  * Pure: no randomness, no clock, no write, no import of the generators.
  * @enforced-by tests/domain/display/powerSays.test.js
  */
@@ -39,11 +42,13 @@ import { migrationDirectionOfStress } from '../migrationDirection.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { powerOfRow } from '../seat/majorPowers.js';
 import { stabilityBandOf } from './labelBands.js';
-import { mayBeSaidIn } from './powerSaysNeeds.js';
+import { bondsOf } from '../voices/bonds.js';
+import { mayBeSaidIn, saysTheyAreStrangers } from './powerSaysNeeds.js';
+import { burnsItsDead } from './riteOfTheDead.js';
 import { thorpePrinted } from './thorpePrinted.js';
 
 /** @typedef {Readonly<Record<string, ReadonlyArray<string>>>} Cells */
-/** @typedef {Readonly<{ pairs: Readonly<Record<string, Cells>>, rest: Cells }>} SpeakerLines */
+/** @typedef {Readonly<{ pairs: Readonly<Record<string, Cells>>, rest: Cells, burned?: Readonly<Record<string, string>> }>} SpeakerLines `burned`: a line that speaks of graves -> how it is said where the dead are burned */
 /** @typedef {Readonly<Record<string, SpeakerLines>>} PowerLines the speaker -> its lines */
 /** @typedef {{ speaker: string, of: string | null, cell: string, situation: string }} SaidFrom where one line was chosen: its speaker's file, the one spoken of in `pairs` (null: a cell of `rest`), its
  *   cell, and the cell that says how things stand (the same, but where that had no line left and a looser one gave its own) */
@@ -51,7 +56,7 @@ import { thorpePrinted } from './thorpePrinted.js';
 /** @typedef {{ faction?: unknown, name?: unknown, formerNames?: unknown, contestsNiche?: unknown, of?: unknown, kind?: unknown, category?: unknown }} RosterRow */
 /**
  * @typedef {{ id?: unknown, name?: unknown, tier?: unknown, economicState?: { prosperity?: unknown } | null,
- *   powerStructure?: { factions?: unknown, factionRelationships?: unknown, conflicts?: unknown, stability?: unknown, publicLegitimacy?: { label?: unknown } | null } | null }} SaysRecord what is read of a settlement
+ *   npcs?: unknown, powerStructure?: { factions?: unknown, factionRelationships?: unknown, conflicts?: unknown, stability?: unknown, publicLegitimacy?: { label?: unknown } | null } | null }} SaysRecord what is read of a settlement
  */
 /** @typedef {{ row: RosterRow, name: string, born: string, kind: string, second: boolean, rules: boolean, power: number, label: string, at: number }} Power `at`: its place in the record */
 
@@ -170,6 +175,24 @@ export function placeCellOf(settlement, kind) {
   return CARES_FOR[kind].find((cell) => stands.includes(cell)) ?? 'quiet';
 }
 
+/** Whether a power is one that a crisis raised, by the name it was born with. @param {Power} p @returns {boolean} */
+const cameWithACrisis = (p) => p.kind === 'general' && Object.hasOwn(INSIDE, String(blocOldName(p.born)));
+
+/**
+ * Whether two powers know each other's people: somebody openly sits in both, or the heads of the two are married. Only what every copy of the
+ * record shows is asked, so a hidden seat is never told by a line that is missing.
+ * @param {SaysRecord} settlement @param {string} a @param {string} b @returns {boolean}
+ */
+function areNoStrangers(settlement, a, b) {
+  const people = /** @type {Array<{ id?: unknown, memberships?: unknown } | null>} */ (list(settlement.npcs));
+  const seatIn = (/** @type {{ memberships?: unknown } | null} */ n, /** @type {string} */ power) => /** @type {Array<{ power?: unknown, rank?: unknown, veiled?: unknown } | null>} */ (list(n?.memberships)).find((m) => m?.power === power && m?.veiled !== true);
+  if (people.some((n) => seatIn(n, a) && seatIn(n, b))) return true;
+  const headOf = (/** @type {string} */ power) => people.find((n) => seatIn(n, power)?.rank === 1);
+  const [one, two] = [headOf(a), headOf(b)];
+  const bond = one && two ? bondsOf(/** @type {Record<string, unknown>} */ (settlement)).get(String(one.id))?.present : null;
+  return !!bond && bond.other === String(two?.id);
+}
+
 /** The cells a speaker is asked for when it speaks of another power, the truest first. @param {Power} me @param {Power} them @param {SaysRecord} settlement @returns {Array<{ of: string | null, cell: string }>} `of`: the power spoken of in `pairs`, null in `rest` */
 export function cellsAbout(me, them, settlement) {
   const weight = them.power >= me.power ? 'more' : 'less';
@@ -179,6 +202,7 @@ export function cellsAbout(me, them, settlement) {
     // LOOSER: a tie left unsaid is no untruth, and what is said of any power that counts for more, or for less, is true of this one
     return [...[...new Set([tie, 'none'])].map((each) => ({ of, cell: `${seat}.${weight}.${each}` })), ...(of === 'anyone' ? [] : [{ of: null, cell: `other.${weight}` }])];
   };
+  if (cameWithACrisis(them)) return [{ of: null, cell: 'raised' }];
   if (me.kind === 'general') return pair('anyone');
   if (me.kind === them.kind) return [{ of: null, cell: me.second && !(them.second && me.at < them.at) ? 'own.second' : 'own.first' }];
   if (powerOfRow(them.row) === 'occupiers') return [{ of: null, cell: 'occupiers' }];
@@ -215,6 +239,7 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
   const size = isSmall(settlement) ? 'small' : 'large';
   const standing = standingOf(settlement);
   const mayBeSaid = mayBeSaidIn(settlement, size === 'small');
+  const burned = burnsItsDead(settlement);
   const crises = crisesOf(settlement);
   const place = (/** @type {Power} */ p) => { const at = order.indexOf(p.name); return at < 0 ? powers.length + p.at : at; };
   const listed = [...powers].sort((a, b) => place(a) - place(b));
@@ -222,15 +247,16 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
   /** @type {Set<string>} */
   const said = new Set();
 
-  /** @param {Power} me @param {string} about @param {Array<{ of: string | null, cell: string }>} cells @returns {{ text: string, from: SaidFrom } | null} */
-  const say = (me, about, cells) => {
+  /** @param {Power} me @param {string} about @param {Array<{ of: string | null, cell: string }>} cells @param {boolean} [known] whether the two are no strangers @returns {{ text: string, from: SaidFrom } | null} */
+  const say = (me, about, cells, known = false) => {
     const speaker = Object.hasOwn(lines, me.kind) ? lines[me.kind] : null;
     /** @type {{ text: string, from: SaidFrom } | null} */
     let spare = null;
     for (const { of, cell } of cells) {
       const from = of === null ? speaker?.rest : speaker?.pairs?.[of];
       const pool = from && Object.hasOwn(from, cell) ? from[cell] : [];
-      const ranked = rankRendezvous(pool, `${key}::${me.born}::${about}`, (line) => line).filter((line) => mayBeSaid(me.kind, of, line)).map((line) => line.replaceAll('{place}', word));
+      const ranked = rankRendezvous(pool, `${key}::${me.born}::${about}`, (line) => line).filter((line) => mayBeSaid(me.kind, of, line) && !(known && saysTheyAreStrangers(line)))
+        .map((line) => (burned && speaker?.burned && Object.hasOwn(speaker.burned, line) ? speaker.burned[line] : line).replaceAll('{place}', word));
       const free = ranked.filter((line) => !said.has(line));
       onAsk?.(me.kind, of, cell, free.length);
       const chosen = { speaker: me.kind, of, cell, situation: cells[0].cell };
@@ -256,7 +282,7 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
     for (const them of shown) {
       if (them === me) continue;
       add('power', them.name, [
-        say(me, them.born, cellsAbout(me, them, settlement)),
+        say(me, them.born, cellsAbout(me, them, settlement), areNoStrangers(settlement, me.name, them.name)),
         them.rules ? say(me, 'ruler', rest(`ruler.${standing}`)) : null,
       ]);
     }

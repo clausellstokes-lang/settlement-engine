@@ -291,9 +291,12 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
     const card = plan.cards.find((x) => x.kind === 'crisis' && x.id === crisisCardId(c));
     expect(c.stakes.filter((k) => k.stake === 'loses').map((k) => k.factionId), 'the Elders lose').toEqual(['Elders']);
     expect(s.npcs.find((n) => n.id === 'npc_peat_cutter').memberships.map((m) => m.power), 'the target is of the loser').toContain('Elders');
-    expect(card.exclude.has('npc_peat_cutter'), 'the target of the losing Elders').toBe(false);
+    // 2026-12-25 (round 1, class 15): no cause, and no bystander either: a crisis of this group is watched by nobody it casts
+    expect(card.exclude.has('npc_peat_cutter'), 'the target of the losing Elders').toBe(true);
     expect(card.exclude.has('npc_power_the_new_faith'), 'the instigator, of the New Faith that gains').toBe(true);
-    expect([...card.exclude].sort()).toEqual([...causeOf(s, c)].sort());
+    for (const id of causeOf(s, c)) expect(card.exclude.has(id), id).toBe(true);
+    const watched = new Set([...causeOf(s, c), ...c.cast.filter((r) => r.kind === 'npc' && ['voice', 'face', 'target', 'exploiter', 'profiteer', 'collaborator'].includes(r.role)).map((r) => r.id)]);
+    expect([...card.exclude].sort()).toEqual([...watched].sort());
   });
 
   // added 2026-12-23: dp-village-98's instigator is no longer of the losing power too, so its target would stand free without the narrowing; the
@@ -308,8 +311,11 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
     expect(powersOf('npc_seat'), 'the target is of the loser').toEqual(['Manor']);
     expect(powersOf('npc_adventurers_charter_hall').sort(), 'the instigator is of both').toEqual(['Manor', 'Military']);
     const card = plan.cards.find((x) => x.kind === 'crisis' && x.id === crisisCardId(c));
-    expect(card.exclude.has('npc_seat'), 'the target of the losing Manor').toBe(false);
-    expect([...card.exclude], 'the instigator alone').toEqual(['npc_adventurers_charter_hall']);
+    // 2026-12-25 (round 1, class 15): the target is no cause, and no bystander of the crisis it is aimed at
+    expect(card.exclude.has('npc_seat'), 'the target of the losing Manor').toBe(true);
+    expect([...card.exclude].sort(), 'the instigator, and those the crisis casts').toEqual([...new Set(['npc_adventurers_charter_hall', ...c.cast.filter((r) => r.kind === 'npc' && ['voice', 'face', 'target', 'exploiter', 'profiteer', 'collaborator'].includes(r.role)).map((r) => r.id),
+      // and, where the seat itself is what is fought over, the people of a power that gains by it
+      ...s.npcs.filter((n) => (n.memberships || []).some((m) => c.stakes.some((k) => k.stake === 'gains' && k.factionId === m.power))).map((n) => n.id)])].sort());
   });
 
   // 2026-12-23 (3d544685b9, how a place is ruled): the occupying governor of dp-hamlet-12 is the village headman's card now, was npc_seat; the
@@ -572,7 +578,7 @@ describe('V-9 (4): a house of the inn family WITHOUT BEDS gives its welcoming ke
   // food and drink) the house refuses; the second's house holds no catalogue id on the record, so every card word refuses it
   // RE-KEYED 2026-12-23 (967fc90e9b, what a place sells and buys; R126): was dp-village-27's stable master, whose card the draw no longer reaches; dp-village-234's pack
   // animal trader is the first village's house of the family without beds, food or company whose welcoming keeper speaks
-  for (const [seed, settType, k] of [['dp-village-234', 'village', 'institution:Pack animal trader'], ['dp-town-43', 'town', 'person:npc_public_bathhouse']]) {
+  for (const [seed, settType, k] of [['dp-village-234', 'village', 'institution:Pack animal trader'], ['dp-village-47', 'village', 'person:npc_stable_master']]) { // RE-KEYED 2026-12-25 (round 1): was dp-town-43's bath-keeper, whose power's card they speak on now
     it(`${seed} ${k}: the welcoming keeper speaks, by the family's one line naming no card word`, () => {
       const plan = voicePlanOf(generateBorn(seed, settType), { audience: OWNER_AUDIENCE });
       expect(plan.outcome.get(k), `${seed} ${k}`).toBe('quote');
@@ -668,8 +674,9 @@ describe('V-9 (10): where the ruling power holds the seat of another named power
       expect(ctx.seatNames.size, `${seed} is a split seat`).toBe(2);
       let seen = 0;
       for (const c of plan.cards.filter((x) => x.kind === 'power' && ctx.seatNames.has(x.power))) {
-        // every seat state's first tier is the governed (secure, contested: [others, members]; doubted, captured: [others])
-        for (const n of c.tiers[0]) expect(ctx.seatMembers.has(String(n.id)), `${seed} ${c.label}: its first tier is the governed`).toBe(false);
+        // 2026-12-25 (the chair's word, round 1, class 5): a power's card quotes its own people only, and on a seat card those are the seat's
+        expect(c.tiers.length, `${seed} ${c.label}: one tier`).toBe(1);
+        for (const n of c.tiers[0]) expect(ctx.seatMembers.has(String(n.id)), `${seed} ${c.label}: its speakers are the seat's own`).toBe(true);
         const q = plan.quotes.get(`power:${c.id}`);
         if (!q) continue;
         seen += 1;
@@ -1024,7 +1031,7 @@ describe('V-4 (H) plumbing: a liar line\'s OWN card words are the card\'s to ans
 describe('the chair\'s ruling V-4 (B): the governed\'s lines are never said by the governing', () => {
   const GOVERNED = ['SAID.power.seat-secure.1', 'SAID.power.seat-secure.2', 'SAID.power.seat-secure.3', 'SAID.power.seat-secure.4',
     'SAID.power.seat-secure.6', 'SAID.power.seat-secure.7', 'SAID.inst.grain-ordinary.2'];
-  it('each governed-side line takes \'depends\' ALONE; the secure seat asks the governed first', () => {
+  it('each governed-side line takes \'depends\' ALONE', () => {
     const all = Object.values(SAID_LINES).flat();
     for (const id of GOVERNED) expect(all.find((l) => l.id === id)?.speaker, id).toEqual(['depends']);
   });
@@ -1047,7 +1054,8 @@ describe('the chair\'s ruling V-4 (B): the governed\'s lines are never said by t
       }
       expect(bad, seed).toEqual([]);
       const secure = plan.cards.find((c) => c.kind === 'power' && c.state === 'seat-secure');
-      if (secure) for (const n of secure.tiers[0]) expect(ofPower(n, secure.power), `${seed}: the secure seat's first tier is the governed`).toBe(false);
+      // 2026-12-25 (the chair's word, round 1, class 5): the secure seat's card quotes the seat's own people only, so no governed-side line stands on it
+      if (secure) for (const n of secure.tiers.flat()) expect(ofPower(n, secure.power), `${seed}: the secure seat's speakers are its own`).toBe(true);
       expect(seen + (secure ? 1 : 0), `${seed} shows the case`).toBeGreaterThan(0);
     });
   }
@@ -1318,8 +1326,10 @@ describe('the chair\'s ruling V-6 (19:59 UTC): a card draws its speaker only fro
 describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-6\'s rule exactly', () => {
   /** V-6's five fractured-seat towns, beside the seven; and C dp-city-34 (point 124e U3, ruling 124e-5): the born-position card key
    *  re-dealt dp-city-44's chain to mouths alone, and dp-city-34's chain holds the temper link the case asks for. */
-  const FRACTURED = /** @type {const} */ ([['dp-city-117', 'city'], ['dp-city-44', 'city'], ['dp-town-124', 'town'], ['dp-town-42', 'town'], ['dp-town-56', 'town'], ['dp-city-34', 'city']]);
-  const sample = () => [...[...born].map(([seed, s]) => ({ seed, s })), ...FRACTURED.map(([seed, t]) => ({ seed, s: generateBorn(seed, t) }))];
+  const FRACTURED = /** @type {const} */ ([['dp-city-117', 'city'], ['dp-city-44', 'city'], ['dp-town-124', 'town'], ['dp-town-42', 'town'], ['dp-town-56', 'town'], ['dp-city-34', 'city'],
+    // 2026-12-25 (round 1): a power's card quotes its own people only, so a chain is shorter; this one runs from the seat card by a mouth and by the tab's cap
+    ['r1-succession_void-city-14', 'city', { selectedStresses: ['succession_void'], selectedStressesRandom: false }]]);
+  const sample = () => [...[...born].map(([seed, s]) => ({ seed, s })), ...FRACTURED.map(([seed, t, extra = {}]) => ({ seed, s: generateBorn(seed, t, extra) }))];
   const won = (/** @type {string} */ o) => (o === 'not-drawn' || o === 'capped' || o.startsWith('silent:') || o === 'no-speaker' ? o : 'won');
   /** @param {(real: Record<string, any[]>) => Record<string, any[]>} edit */
   const editedPlan = async (edit) => {
@@ -1437,10 +1447,11 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
     expectNoSeedFailures(failures, 'every town: a seat card\'s speaker moves only earlier, the others only along a chain from it');
     expect(seatCards, 'seat cards with a speaker in the sample (the case has teeth)').toBeGreaterThan(3);
     expect(seatMoved + othersMoved, 'the added line moves some speaker (it is not inert)').toBeGreaterThan(0);
-    expect(longest, 'a chain of at least two links stands in the sample (dp-city-117: the seat card, then links by a temper and a mouth)').toBeGreaterThanOrEqual(2);
-    // every link is of a named kind, and the sample holds a mouth and a temper (dp-city-34's chain since point 124e U3; dp-city-44's before it)
+    expect(longest, 'a chain of at least two links stands in the sample').toBeGreaterThanOrEqual(2);
+    // every link is of a named kind, and the sample holds a mouth and the tab's cap (2026-12-25: with one tier of speakers on a power's card no town looked
+    // through moves another by a temper heard, which was dp-city-34's link; the kind stays named)
     for (const kind of linkKinds.keys()) expect(['mouth', 'cap', 'temper', 'line', 'floor'], kind).toContain(kind);
     expect(linkKinds.get('mouth') || 0, 'a mouth link stands').toBeGreaterThan(0);
-    expect(linkKinds.get('temper') || 0, 'a temper link stands').toBeGreaterThan(0);
+    expect(linkKinds.get('cap') || 0, 'a cap link stands').toBeGreaterThan(0);
   }, 120_000);
 });

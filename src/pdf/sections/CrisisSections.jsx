@@ -17,6 +17,7 @@ import { castByRole, stakeLines, unprintedFacts } from '../lib/crisisPrint.js';
 // ROUND THREE, ruling (a): a house in the cast or the levers is printed by its label, as the page prints it; NAMES BUILD 1,
 // unit 2 (CN-4): through the door, handed the print's record.
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { houseNamedPlainly } from '../../domain/display/houseNamedPlainly.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
 
 /** @param {{ children: string }} props */
@@ -61,7 +62,7 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
               {stakeRowsOf(stakes.rows).map((r) => <Line tight={tight} key={r.names[0]}>{`${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]} · ${r.reason}`}</Line>)}
               {stakes.untouched ? <Line tight={tight}>{stakes.untouched}</Line> : null}
               {s.castHeld || s.levers.length ? <Label>{CRISIS_PAGE_COPY.levers}</Label> : null}
-              {s.levers.length ? orderByName(s.levers, (l) => institutionHouseLabelShownIn(l.institution, settlement)).map((l) => <Line tight={tight} key={l.institution}>{l.holderName ? `${institutionHouseLabelShownIn(l.institution, settlement)}, held by ${l.holderName}.` : `${institutionHouseLabelShownIn(l.institution, settlement)}.`}</Line>) : s.castHeld ? <Line tight={tight}>{CRISIS_PAGE_COPY.noLevers}</Line> : null}
+              {s.levers.length ? orderByName(s.levers, (l) => institutionHouseLabelShownIn(l.institution, settlement)).map((l) => <Line tight={tight} key={l.institution}>{l.holderName ? `${houseNamedPlainly(l.institution, settlement)}, held by ${l.holderName}.` : `${houseNamedPlainly(l.institution, settlement)}.`}</Line>) : s.castHeld ? <Line tight={tight}>{CRISIS_PAGE_COPY.noLevers}</Line> : null}
               {seeFirst.length ? <Label>{CRISIS_PAGE_COPY.seeFirst}</Label> : null}
               {seeFirst.map((f) => <Line tight={tight} key={f.id}>{`${f.label}: ${f.text}`}</Line>)}
               {s.ifNothingIsDone ? <Label>{CRISIS_PAGE_COPY.ifNothing}</Label> : null}

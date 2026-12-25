@@ -29,6 +29,8 @@ const RAISED = [
 ];
 
 describe('every combination gives a line', () => {
+  // 2026-12-25 (round 1): one its maker wrote is spoken of as any other; one a crisis raised has a cell of its own, `raised`
+  const OTHER = 'The Lamplighters';
   const words = (of) => ({ merchants: 'Merchants', artisans: 'Artisans', religion: 'Religion', military: 'Military', nobility: 'Nobility', mages: 'Arcane', crime: 'Organized Crime', elders: 'Elders', officials: 'Officials', general: 'The Newcomers' }[of]);
   test('over all speakers, all powers spoken of, three seats, two weights and three ties', () => {
     const empty = []; let asked = 0;
@@ -37,7 +39,7 @@ describe('every combination gives a line', () => {
         for (const cell of PAIR_CELLS) {
           const [seat, weight, tie] = cell.split('.');
           const tier = [speaker, of].includes('elders') ? 'village' : 'town';
-          const a = row(words(speaker), 20, { isGoverning: seat === 'we' }); const b = row(words(of), weight === 'more' ? 20 : 19, { isGoverning: seat === 'they' });
+          const a = row(words(speaker), 20, { isGoverning: seat === 'we' }); const b = row(of === 'general' ? OTHER : words(of), weight === 'more' ? 20 : 19, { isGoverning: seat === 'they' });
           const s = place({ tier, factions: seat === 'none' ? [row('The Creditors', 50, { isGoverning: true }), a, b] : [a, b], ties: tie === 'none' ? [] : [[a.faction, b.faction, tie === 'friends' ? 'symbiotic' : 'tense']] });
           const text = textOf(saysOf(s), a.faction, b.faction); asked += 1;
           const want = speaker === 'general' ? `general anyone ${cell} ` : of === 'general' ? `${speaker} other.${weight} ` : `${speaker} ${of} ${cell} `;
@@ -61,7 +63,7 @@ describe('every combination gives a line', () => {
         for (const legitimacy of ['Endorsed', 'Tolerated', 'Contested']) for (const isGoverning of [true, false]) ask(place({ tier, legitimacy, factions: [row(words(speaker), 20, { isGoverning }), row(other, 19, { isGoverning: !isGoverning })] }));
         for (const [prosperity, stability] of [['Poor', 'Stable'], ['Wealthy', 'Stable'], ['Moderate', 'Tense (x)'], ['Moderate', 'Rigid'], ['Moderate', 'Stable']]) ask(place({ tier, prosperity, stability, factions: [row(words(speaker), 20)] }));
         for (const type of CRISIS_KINDS) for (const isGoverning of [true, false]) ask(place({ tier, stress: [{ type }], factions: [row(speaker === 'general' ? 'The Lamplighters' : words(speaker), 20, { isGoverning }), row(other, 19, { isGoverning: !isGoverning })] }));
-        for (const power of [10, 30]) ask(place({ tier, factions: [row(words(speaker), 20), row('The Newcomers', power), row('The Occupiers', 5)] }));
+        for (const power of [10, 30]) for (const other of [OTHER, speaker === 'general' ? 'The Creditors' : 'The Newcomers']) ask(place({ tier, factions: [row(words(speaker), 20), row(other, power), row('The Occupiers', 5)] }));
         ask(place({ tier, factions: [row(words(speaker), 20), row('The Second Ones', 5, { contestsNiche: words(speaker), of: { merchants: 'merchant', artisans: 'craft', religion: 'religious', military: 'military', nobility: 'noble', mages: 'arcane', crime: 'criminal' }[speaker] })] }));
       }
     }

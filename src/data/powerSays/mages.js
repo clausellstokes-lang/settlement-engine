@@ -542,5 +542,15 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "They'd like more notice taken of them. We could tell them what that's like.",
       "They keep asking us what people think of them.",
     ],
+    'raised': [
+      "We looked them up and there was nothing. They only start where the trouble does.",
+      "It's all happened faster than we can write it down, and they're most of it.",
+      "They ask us how it'll end, and we ask them. Nobody writes anything down.",
+    ],
+  },
+  // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
+  burned: {
+    "It's them who'll bury you, so people are polite.": "It's them who'll say the last words over you, so people are polite.",
+    "When they've done the burying the family comes round and asks us what it was.": "When the funeral's over the family comes round and asks us what it was.",
   },
 }));
