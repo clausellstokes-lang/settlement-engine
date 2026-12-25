@@ -307,6 +307,21 @@ describe('join: ADD/REMOVE_TRADE_GOOD survive a full regeneration', () => {
     expect(readded.config.customTradeGoods.exports).toEqual(['Dragonscale wine']);
     expect(hasLabel(readded.economicState.primaryExports, 'Dragonscale wine')).toBe(true);
   });
+
+  test('an event keeps from which list the maker took a label, and forgets it with the label', () => {
+    const s1 = gen({ ...BASE_CFG, customTradeGoods: { removed: ['Salt', 'Furs'], removedImports: ['Salt'], removedExports: ['Furs'] } }, SEED);
+    const step = (settlement, type, label, direction) => mutateSettlement({
+      settlement: deepFreeze(settlement), event: ev(type, { targetId: label, payload: { direction, label } }), now: NOW,
+    });
+    const added = step(s1, 'ADD_TRADE_GOOD', 'Dragonscale wine', 'export');
+    expect(added.config.customTradeGoods).toEqual({
+      exports: ['Dragonscale wine'], imports: [], transit: [], removed: ['Salt', 'Furs'], removedImports: ['Salt'], removedExports: ['Furs'],
+    });
+    const taken = step(added, 'REMOVE_TRADE_GOOD', 'Dragonscale wine', 'export');
+    expect(taken.config.customTradeGoods).toMatchObject({ removed: ['Salt', 'Furs', 'Dragonscale wine'], removedImports: ['Salt'], removedExports: ['Furs'] });
+    const back = step(taken, 'ADD_TRADE_GOOD', 'Salt', 'import');
+    expect(back.config.customTradeGoods).toMatchObject({ imports: ['Salt'], removed: ['Furs', 'Dragonscale wine'], removedImports: [], removedExports: ['Furs'] });
+  });
 });
 
 // ── 5. The slice strip must never eat the new key ───────────────────────────

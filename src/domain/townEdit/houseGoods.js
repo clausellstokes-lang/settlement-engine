@@ -17,7 +17,8 @@
  *      (`{ exports, imports, transit, removed }` of labels, read by the forge's `applyCustomTradeGoodsConfig`), in
  *      both homes the record holds (`config` and `_config`), as the toggles are written: an add first takes the label
  *      out of `removed` where a removal put it, else writes it into its list; a removal first takes the label out of
- *      its list where an add put it, else writes it into `removed`; an emptied object is taken out, so an add and its
+ *      its list where an add put it, else writes it into `removed`, and beside it into `removedExports` or `removedImports`,
+ *      which say from which list it was taken, as one line can name what a place sells and what it buys; an emptied object is taken out, so an add and its
  *      removal leave the settings letter for letter (lines: change part `config` / `_config` field `customTradeGoods`,
  *      cause `maker_good`);
  *   2. works the town over twice by the simulator's own functions (houseWorking.js :: workTown), over the SAME roster,
@@ -47,7 +48,7 @@ import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWo
 import { unitLines } from './houseLines.js';
 import { heldSeatOf } from './heldSeat.js';
 import { asAtFirst, GOODS_WAS, linesBetween, withoutMemory, withTheWayBack } from './firstPlace.js';
-import { namesOnly, struckWares } from '../supply/goodsTownInputs.js';
+import { namesOnly, struckLines } from '../supply/goodsTownInputs.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
 import { goodsUniverse } from './goodFit.js'; import { tradeListsAsPrinted, tradeMarkOf } from '../display/tradeListDisplay.js';
@@ -59,7 +60,9 @@ import { goodsUniverse } from './goodFit.js'; import { tradeListsAsPrinted, trad
 /** The settings' key of a maker's goods, and the record's two homes of the settings. */
 export const GOODS = 'customTradeGoods';
 const SETTINGS_HOMES = Object.freeze(['config', '_config']);
-const CTG_LISTS = Object.freeze(['exports', 'imports', 'transit', 'removed']);
+const CTG_LISTS = Object.freeze(['exports', 'imports', 'transit', 'removed', 'removedExports', 'removedImports']);
+/** From which list a removed label was taken. */
+const LEFT_BY = Object.freeze(/** @type {const} */ ({ exports: 'removedExports', imports: 'removedImports' }));
 /** The longest label taken. */
 export const LABEL_MAX = 80;
 /** The parts a goods working may move: the institutions' worked parts and the arrival scene. */
@@ -100,9 +103,18 @@ export function writeGoods(settlement, spec, label) {
     const next = {};
     for (const l of CTG_LISTS) if (Array.isArray(ctg[l])) next[l] = labels(ctg[l]);
     const [undoList, doList] = spec.add ? ['removed', spec.ctg] : [spec.ctg, 'removed'];
-    const undone = (next[undoList] || []).filter((x) => low(x) !== key);
-    if (next[undoList] && undone.length !== next[undoList].length) next[undoList] = undone;
-    else next[doList] = [...(next[doList] || []), label];
+    const without = (/** @type {string} */ list) => (next[list] || []).filter((x) => low(x) !== key);
+    const undone = without(undoList);
+    if (next[undoList] && undone.length !== next[undoList].length) {
+      next[undoList] = undone;
+      if (spec.add) for (const list of Object.values(LEFT_BY)) if (next[list]) next[list] = without(list);
+    } else {
+      next[doList] = [...without(doList), label];
+      if (!spec.add) {
+        for (const list of Object.values(LEFT_BY)) if (next[list]) next[list] = without(list);
+        next[LEFT_BY[spec.ctg]] = [...(next[LEFT_BY[spec.ctg]] || []), label];
+      }
+    }
     for (const l of CTG_LISTS) if (next[l] && !next[l].length && !Array.isArray(ctg[l])) delete next[l];
     settlement[home] = { ...s };
     const emptied = CTG_LISTS.every((l) => !next[l] || !next[l].length);
@@ -264,7 +276,7 @@ function applyGood(spec, settlement, change, saved = settlement) {
   const offered = withLines(held, back);
   const first = workTown(settlement, roster, { holdTradeLists: moves ? held : true, holdSeat, reads: GOODS_PARTS });
   const second = workTown(changed, roster, { holdTradeLists: moves ? offered : true, holdSeat, reads: GOODS_PARTS });
-  const barred = new Set(struckWares(rec(changed.config)).flat());
+  const barred = new Set(struckLines(rec(changed.config)).filter(({ side }) => side !== 'exports').flatMap(({ wares }) => wares));
   const lists = moves ? listsAfter(held, offered, listsOf(first.economicState), listsOf(second.economicState), barred, { list: spec.list, key, add: spec.add }) : null;
   const { parts, units } = takeUnits(settlement, first, second, first, GOODS_PARTS);
 
