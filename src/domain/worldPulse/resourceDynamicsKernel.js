@@ -524,10 +524,11 @@ export function reconcileProductionAfterResourceChange(economicState, ctx) {
   const tier = String(settlement?.tier || 'village');
   const route = routeOf(settlement, config);
   const magic = config.magicExists === false ? 0 : (Number.isFinite(config.priorityMagic) ? Number(config.priorityMagic) : 50);
+  const seed = /** @type {{ _seed?: string | null } | null | undefined} */ (/** @type {unknown} */ (settlement))?._seed ?? null; // what passes through is the settlement's own draw
   // tradeDependencies=[] — it only ENRICHES chain status, never which chains are
   // active, so the active-chain SET (and thus the delta) is independent of it.
-  const before = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, oldResources, tier, route, [], oldDepleted, magic)));
-  const after = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, newResources, tier, route, [], newDepleted, magic)));
+  const before = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, oldResources, tier, route, [], oldDepleted, magic, [], seed)));
+  const after = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, newResources, tier, route, [], newDepleted, magic, [], seed)));
   /** @param {RDChain} c */
   const cidOf = (c) => `${c.needKey}.${c.chainId}`;
   const beforeIds = new Set(before.map(cidOf));

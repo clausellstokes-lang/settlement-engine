@@ -29,7 +29,7 @@ import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { outputInWords } from '../../../domain/display/outputInWords.js';
 import { complexityLabelShown } from '../../../domain/display/labelBands.js';
-import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceOutputsOnCard, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
@@ -138,7 +138,7 @@ function LedgerTrade({ v, s, eco, posture }) {
     mark: isTerrainCritical(imp, v.terrainCriticals) ? TERRAIN_MARK : null,
   }));
   const necessity = eco.necessityImports?.length > 0;
-  const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(eco.tradeLinks) : [];
+  const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(neighbourLinksShown(eco.tradeLinks, s, v.offerAudience)) : [];
   return curlyNode(
     <>
       <AddMark kind="trade" label={TOWN_PAGE_WORDS.changeTrade} />{/* TOWN PAGES 3: the trade goods' plus, the maker's alone (AddMark's one reading) */}
@@ -166,7 +166,7 @@ function LedgerTrade({ v, s, eco, posture }) {
               {necessity && <span className="lk-ledger-necessity">The settlement cannot do without it</span>}
             </p>
           )}
-          {v.unmetNeeds.length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds).join(', ')}.</p>}
+          {neededNamesOf(v.unmetNeeds).length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds).join(', ')}.</p>}
         </div>
       </div>
       {posture}
@@ -196,7 +196,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
   const [flowFilter, setFlowFilter] = useState('all');
   const services = eco.institutionalServices || [];
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
-  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, f.services, (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
+  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const sharesOf = incomeSharesOnPage(town ? { ...town, economicState: { ...eco, activeChains: eco.recordChains } } : town, f.safeIncome, incomeShareOfChain); const fg = flowGroupsOf(f.filtered, f.services, (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
   return (
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.countWords}`} open={f.lackingCount > 0} id="economics-flows">
       <p data-blot-set className="lk-ledger-filters">
@@ -204,8 +204,8 @@ function LedgerFlows({ eco, town, offerAudience }) {
           <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => { if (flowFilter !== x.key) usedTool('page_filter', 'trade'); setFlowFilter(x.key); }}>{x.label}</FilterChoice>
         ))}
       </p>
-      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} /> : (() => { const { chain, at: i } = m; const line = f.lineOf.get(chain);
-        const incomeEntry = incomeShareOfChain(chain, f.safeIncome);
+      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} offerAudience={offerAudience} /> : (() => { const { chain, at: i } = m; const line = f.lineOf.get(chain);
+        const incomeEntries = sharesOf(chain);
         const shown = chainPrintName(chain, town); const printed = printedName(shown.label);
         const facts = chainFlowFacts(chain, instNames, shown, town);
         const outs = chainOutputsOnCard(chain, town, { audience: offerAudience });
@@ -222,7 +222,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
           needLine && <p key="n">{needLine}</p>,
           chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
           chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
-          incomeEntry && !f.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === printed ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}.</p>, // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
+          ...incomeEntries.filter((incomeEntry) => !f.incomeStopped(incomeEntry)).map((incomeEntry) => <p key={`i-${incomeEntry.source}`}>Contributes {incomeDisplayName(incomeEntry) === printed ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}.</p>), // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
         ].filter(Boolean);
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
@@ -245,14 +245,14 @@ const rosterName = (town, house) => (town?.institutions || []).find((i) => Strin
  * card does not; its "Export", or the tag that its export has stopped, runs in after the clerk's word as the entry's
  * particular, in today's words.
  */
-function LedgerService({ svc, town }) {
-  const card = serviceCardShown(town, svc);
+function LedgerService({ svc, town, offerAudience }) {
+  const card = serviceCardShown(town, svc); const outs = serviceOutputsOnCard(svc, town, { audience: offerAudience }); // E2, E3: what the Services page sells, or the line goes
   return (
     <Entry className="lk-ledger-flow" name={printedName(svc.label)}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.word || null} wordInk={supplyInkOf(card.word)}
       lines={[{ label: 'Via', value: townPrinted(orderByName(svc.institutions.map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
-        ...(svc.output ? [{ label: 'Outputs', value: svc.output }] : [])]}>
+        ...(outs.length > 0 ? [{ label: 'Outputs', value: orderByName(outs.slice(0, 3), (o) => o).join(', ') }] : [])]}>
       {card.mark && <p data-testid="flow-crisis-mark" className="lk-i">{card.mark}</p>}
     </Entry>
   );
@@ -297,7 +297,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
   const deskProse = economyDeskRead(s, { publicDossier, playerView, publicSite: 'economy:economics', tier: s?.tier, ...economicsDeskArgs(s, { economicState: eco, flowDrift }) });
   const drawnFoodLine = drawnAtMount(FOOD_SECURITY_MOUNT, deskProse.foodSecurityRung);
   const drawnFoodGlance = drawnAtMount('economics.foodTile', deskProse.foodTile);
-  const ordinary = econOrdinaryTimesLine(s, eco);
+  const paged = { ...eco, activeChains: v.chains, recordChains: eco.activeChains }; const ordinary = econOrdinaryTimesLine(s, paged); // E5: the chains a page prints
   // "Also earned" stands A to Z on the twin alone (E-123 point 4 (d)); its strip is banked under its own reason, not-a-draw, as
   // the live tab's row is (the chair's ruling of 22:37 UTC on 2026-12-12): the twin no longer spells the live receiver.
   const name = s?.name; const tier = s?.tier;
@@ -324,7 +324,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
       )}
       <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />
 
-      {!(v.shownExports.length > 0 || v.shownImports.length > 0 || v.unmetNeeds.length > 0 || v.shownLocal.length > 0) && <TradeMarkFold head={LEDGER_HEADS['economics-trade']} id="economics-trade" />}{(v.shownExports.length > 0 || v.shownImports.length > 0 || v.unmetNeeds.length > 0 || v.shownLocal.length > 0) && ( /* TOWN PAGES 3: the Trade Profile for the maker alone where there is none */
+      {!(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds).length > 0 || v.shownLocal.length > 0) && <TradeMarkFold head={LEDGER_HEADS['economics-trade']} id="economics-trade" />}{(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds).length > 0 || v.shownLocal.length > 0) && ( /* TOWN PAGES 3: the Trade Profile for the maker alone where there is none */
         <SectionFold head={LEDGER_HEADS['economics-trade']} id="economics-trade">
           <LedgerTrade v={v} s={s} eco={eco}
             posture={<LedgerLines mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]} />} />
@@ -343,7 +343,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
       {drawnFoodLine?.sentence && <p data-testid="economics-food-security-line" className="lk-ledger-desk">{thorpePrinted(drawnFoodLine.sentence)}</p>}
       <LedgerLines mount={FOOD_SECURITY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.famineSource, deskProse.foodMeans, deskProse.foodSources]} />
 
-      {eco.activeChains?.length > 0 && <LedgerFlows eco={eco} town={s} offerAudience={offerAudience} />}
+      {(v.chains.length > 0) && <LedgerFlows eco={paged} town={s} offerAudience={offerAudience} />}
       <LedgerLines mount="economics.upstreamSupply" settlementName={name} tier={tier} rungs={[deskProse.upstreamWeak]} />
       {craftReasonLine && <p className="lk-ledger-desk">{thorpePrinted(craftReasonLine)}</p>}
 
@@ -430,3 +430,5 @@ import { curlyNode } from '../../organic/curlyNode.js'; import { goodNamePrinted
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { supplyInkOf, yieldLabelOf } from '../../../domain/display/supplyShown.js'; // the ink of a chain's word; at the end of the file, so no cited line moves
+import { incomeSharesOnPage } from '../../../domain/display/chainsOnPage.js';
+import { neighbourLinksShown } from './economicsView.js';

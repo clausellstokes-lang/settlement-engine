@@ -57,8 +57,9 @@ const STRENGTH_WORD = Object.freeze({ CRITICAL: 'very weak', WEAK: 'weak', ADEQU
 export function magicRelyNames(settlement) {
   const reliance = deriveMagicRelianceView(/** @type {RelianceTown} */ (settlement));
   if (!reliance.reliesOnMagic) return [];
+  const onPage = new Set(chainsOnPage(settlement).map((c) => /** @type {unknown} */ (c.chainId))); // E5: a chain left off the pages is named on none
   return orderByName([...new Set([
-    ...magicDependentChainsShown(settlement).map((c) => chainPrintName(/** @type {PrintedChain} */ (c), /** @type {PrintTown} */ (settlement)).label)
+    ...magicDependentChainsShown(settlement).filter((c) => onPage.has(c.chainId)).map((c) => chainPrintName(/** @type {PrintedChain} */ (c), /** @type {PrintTown} */ (settlement)).label)
       .filter((l) => typeof l === 'string' && l !== ''),
     ...(foodAmongMagicDependents(settlement)
       ? [churchLineShown(`food (${magicFoodChannelWord(foodRowShown(/** @type {FoodTown} */ (settlement), false)?.fb.magicFoodNote)} provision)`, /** @type {never} */ (settlement))]
@@ -153,3 +154,4 @@ export function magicMeasuresApartLine(settlement) {
   }
   return null;
 }
+import { chainsOnPage } from './chainsOnPage.js';

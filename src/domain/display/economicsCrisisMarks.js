@@ -257,12 +257,15 @@ import { chainsWorking, WORKING_CHAIN_STATUSES } from '../facts/chainWorking.js'
  * @returns {string[]}
  */
 export function chainOutputsOnCard(chain, town, options = {}) {
-  const card = cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options));
-  // PDF-CURE MS-1, RULING 4 (a named limit): the magic rule never empties a card that prints something; that card prints
-  // as it did (the rule's own guard sits in `tradeListDisplay.js :: withMagicRule`; this is the same guard at the card's line)
   const made = (/** @type {string[]} */ outs) => outs.filter((o) => o !== 'Transit trade profit'); // row 615: a profit is nothing a house makes
-  if (card.length > 0 || !town) return made(card);
-  return made(cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false })));
+  const card = made(cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options)));
+  if (!town) return card;
+  // a service is named as the Services page names it in this place ("Armed combat" where nobody fights as a gladiator)
+  if (card.length > 0) return card.map((o) => churchLineShown(o, /** @type {never} */ (town)));
+  // E3: a card that named only services the settlement does not sell names what its own institutions do sell, or nothing
+  const before = made(chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false }));
+  if (before.length === 0 || chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options).length > 0) return [];
+  return soldByInstitutions(/** @type {{ processingInstitutions?: unknown }} */ (chain)?.processingInstitutions, town, options, chainYieldRefused(chain));
 }
 
 /**
@@ -313,3 +316,35 @@ export function exportsEmptyLineShown(town) {
   const noun = own.length > 0 ? stoppingCrisesOf(town).map(crisisNounOf).find(Boolean) : null;
   return noun ? `Nothing is sold outward while ${noun} lasts.` : NO_EXPORTS_LINE;
 }
+
+/**
+ * WHAT THESE INSTITUTIONS SELL, AS THE SERVICES PAGE NAMES IT (E3): the rows the settlement's Services page lists for this page's
+ * readers under the live institutions a chain or a service card works through, each name once. A card at work names no row a
+ * crisis has stopped; a card that says what it normally yields names only what is stopped.
+ * @param {unknown} patterns the institutions, as the card's record files them @param {unknown} town the settlement
+ * @param {{ audience?: 'owner' | 'player' }} options the page's readers @param {boolean} [stands] whether the card stands still
+ * @returns {string[]}
+ */
+export function soldByInstitutions(patterns, town, options, stands = false) {
+  const names = new Set(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town))
+    .filter((inst) => !/^access to/i.test(String(inst?.name ?? '')) && (Array.isArray(patterns) ? patterns : []).some((p) => institutionMatchesProcessor(inst, p) || String(inst?.name ?? '').toLowerCase() === String(p).toLowerCase()))
+    .map((inst) => String(inst?.name ?? '')));
+  const rows = serviceRowsOf(/** @type {Parameters<typeof serviceRowsOf>[0]} */ (servicesShownOf(town, { audience: options.audience === 'owner' ? 'owner' : 'player' }))).map(({ svc }) => svc)
+    .filter((row) => names.has(String(row.institution ?? '')) && (rowMarkText(town, 'service', row) !== null) === stands);
+  return [...new Set(rows.map((row) => String(row.name ?? '')).filter(Boolean))];
+}
+
+/**
+ * THE LINE OF A SERVICE CARD (E2, E3): the service it names where the settlement's Services page sells it, else what its own
+ * institutions sell there; empty where they sell nothing.
+ * @param {{ output?: unknown, institutions?: unknown } | null | undefined} svc a row of `economicState.institutionalServices`
+ * @param {unknown} town @param {{ audience?: 'owner' | 'player' }} [options] @returns {string[]}
+ */
+export function serviceOutputsOnCard(svc, town, options = {}) {
+  if (typeof svc?.output !== 'string' || !svc.output) return [];
+  if (!town || magicalGoodOfferedHere(svc.output, town, options)) return [svc.output];
+  return soldByInstitutions(svc.institutions, town, options);
+}
+import { magicalGoodOfferedHere } from './tradeListDisplay.js';
+import { servicesShownOf } from './townOffers.js';
+import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
