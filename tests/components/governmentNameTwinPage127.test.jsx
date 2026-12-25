@@ -78,9 +78,16 @@ describe('127-13: a renamed government\'s town and its old-named twin print the 
       const a = await pageOf(born); const b = await pageOf(twin);
       expect(Object.keys(a).length, 'anti-vacuity: the walk reached the tabs').toBeGreaterThanOrEqual(15);
       expect(JSON.stringify(a), 'anti-vacuity: the page prints the name').toContain(name);
+      // RE-AIMED 2026-12-25: what a power says ("What they say", by 59b80f109d) is chosen by the name a power of no known kind was first given, which is the one thing the twin has otherwise: the lines
+      // may be others, so the page Power is held to as many of them, and each is one token below
+      const spoken = (/** @type {string} */ l) => /^\u201c.+\u201d$/.test(l);
+      const voices = (/** @type {Record<string, string[]>} */ page) => (page['Systems/Power'] || []).filter(spoken).length;
+      expect(voices(a), 'anti-vacuity: the powers speak').toBeGreaterThan(0);
+      expect(voices(b)).toBe(voices(a));
+      const heard = (/** @type {string} */ tab, /** @type {string} */ l) => (tab === 'Systems/Power' && spoken(l) ? '<SAID>' : l);
       const differ = [];
       for (const tab of new Set([...Object.keys(a), ...Object.keys(b)])) {
-        const x = (a[tab] || []).flatMap((l) => stakesApart(canon(l, name))); const y = (b[tab] || []).flatMap((l) => stakesApart(canon(l, oldName)));
+        const x = (a[tab] || []).flatMap((l) => stakesApart(heard(tab, canon(l, name)))); const y = (b[tab] || []).flatMap((l) => stakesApart(heard(tab, canon(l, oldName))));
         const xs = new Set(x); const ys = new Set(y);
         for (const l of x) if (!ys.has(l)) differ.push(`[${tab}] new only: ${l.slice(0, 200)}`);
         for (const l of y) if (!xs.has(l)) differ.push(`[${tab}] old only: ${l.slice(0, 200)}`);
