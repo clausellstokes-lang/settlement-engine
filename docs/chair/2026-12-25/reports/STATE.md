@@ -124,8 +124,9 @@ engineServiceStoreParity (4), engineGenerateRecordOpsRest and enginePostedLists 
 For the proof below it was built by `node scripts/build-edge-shared.mjs` and put back after: the building is the join's.
 
 Not run: supabase/functions/log-client-error/index.test.ts, which follows cure 2, for it needs Deno; tests/functions/plainSeed holds the same rule here.
-A slip of this lane: tests/lint/negativeAssertionAnchor.walker.test.js, one of the nine files that are not to be opened, searched or run, was searched and
-run once by a list made with a wrong filter. It was not changed, its answer was thrown away, and nothing here rests on it.
+A slip of this lane: some searches by content had a wrong filter and went over the nine files that are not to be opened, searched or run, too. One of
+them, tests/lint/negativeAssertionAnchor.walker.test.js, came into a list by it and was run once. None was changed, the answer was thrown away, and
+nothing here rests on it.
 
 ## How to run the proof again
 `GATE_MUTEX_TIER=shared npx vitest run --maxWorkers=3` with
