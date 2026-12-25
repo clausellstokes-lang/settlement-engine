@@ -5,6 +5,7 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { foldSeat } from '../../src/domain/openSettlement.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { markVeiled } from '../../src/domain/display/galleryVeil.js';
@@ -101,7 +102,31 @@ describe('T2: the people of what presses', () => {
   test('whoever the pressure sentence names stands on the page, and nobody is tied to them for it', () => {
     const { people } = composeTonightSheet(town([person('a', 'Four Wind'), person('b', 'Six Dog', { goal: { short: 'Warn Four Wind of any trouble' } }), person('c', 'Four Wind Rabbit')],
       { history: { currentTensions: [] }, pressureSentence: 'Four Wind owes a debt, and it is about to be called in' }), OWNER);
-    expect(people.map((p) => [p.name, p.reason])).toEqual([['Four Wind', 'Is named above.']]);
+    expect(people.map((p) => [p.name, p.reason])).toEqual([['Four Wind', '']]);
+    expect([reasonLineOf(people[0]), personTagOf(people[0])], 'the sentence that names them has said it').toEqual(['', 'Clerk']);
+  });
+
+  test('a cleric who rules is the senior cleric too, by the office under the ruler\'s title, and no second is called so', () => {
+    const ruler = person('r', 'Eleven Flower', { role: 'Baale', title: 'the senior priestess', power: 9, category: 'religious', memberships: member('Merchants'), isRuler: true });
+    const { people } = composeTonightSheet(town([ruler, person('f', 'Two Monkey', { role: 'the head nun', category: 'religious' })], { history: { currentTensions: [] } }), OWNER);
+    expect(people.map((p) => [p.name, p.reason, p.senior])).toEqual([['Eleven Flower', 'Holds the seat.', true]]);
+  });
+
+  test('one cast in two crises is told by the part a first line may name', () => {
+    const cast = (nature, rank, role) => ({ nature, rank, roles: [{ role, kind: 'npc', id: 'm', name: 'Thirteen Reed', reason: '' }], stakes: [], levers: [] });
+    const { people } = composeTonightSheet(town([commander], { stress: [{ type: 'under_siege', label: 'Under Siege', cast: cast('external', 0, 'profiteer') }, { type: 'succession_void', label: 'Succession Void', cast: cast('social', 1, 'instigator') }] }), OWNER);
+    expect(people[0].reason).toBe('Is behind the succession crisis.');
+  });
+
+  test('one the pressure sentence names says their tie, their seat or their plot hook; a tie of two is said once', () => {
+    const calm = { history: { currentTensions: [] }, pressureSentence: 'Four Wind and Six Dog both want the post, and Eleven Flower must choose' };
+    const seat = person('r', 'Eleven Flower', { role: 'Mayor', power: 9, memberships: member('Merchants'), isRuler: true });
+    const s = town([person('a', 'Four Wind', { power: 7 }), person('b', 'Six Dog', { power: 6 }), seat], { ...calm, relationships: [{ from: 'a', to: 'b', type: 'rival', description: 'Four Wind and Six Dog have wanted the same things since they were children.' }] });
+    const of = (sheet) => Object.fromEntries(sheet.people.map((p) => [p.name, reasonLineOf(p)]));
+    expect(of(composeTonightSheet(s, OWNER))).toEqual({ 'Eleven Flower': 'Holds the seat.', 'Four Wind': 'Four Wind and Six Dog have wanted the same things since they were children.', 'Six Dog': 'Has ties to Four Wind.' });
+    const hooked = composeTonightSheet(town([person('a', 'Four Wind', { plotHooks: ['A letter came to the wrong door.'] })], calm), OWNER);
+    expect([reasonLineOf(hooked.people[0]), moreLinesOf(hooked.people[0])]).toEqual(['', [{ label: 'Plot hook:', text: 'A letter came to the wrong door.' }]]);
+    expect(hooked.hooks.map((h) => h.text)).not.toContain('A letter came to the wrong door.');
   });
 
   test('a house that only says the office again is not printed', () => {
@@ -216,10 +241,13 @@ describe('the forge\'s own settlements, and who may read the page', () => {
   const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
   const KINDS = Object.keys(STRESS_TYPE_MAP);
   const ROWS = [];
-  beforeAll(() => {
-    for (let i = 0; i < 24; i += 1) {
+  beforeAll(async () => {
+    await loadGenerationLawPayloads();
+    for (let i = 0; i < 26; i += 1) {
       const st = i % 3 === 0 ? [KINDS[(i / 3) % KINDS.length], ...(i % 2 ? [KINDS[(i + 5) % KINDS.length]] : [])] : [];
-      const born = generateSettlementPipeline({ ...DEFAULT_CONFIG, settType: TIERS[i % 6], ...(st.length ? { stressTypes: st, selectedStresses: st, selectedStressesRandom: false } : {}) }, null, { seed: `tonight-press-${i}`, customContent: {} });
+      const config = { ...DEFAULT_CONFIG, settType: TIERS[i % 6], ...(st.length ? { selectedStresses: st, selectedStressesRandom: false } : {}) };
+      // as the Forge button makes one; the last two under the older law, as a saved settlement may stand
+      const born = generateSettlementPipeline(i < 24 ? birthConfig(config) : config, null, { seed: `tonight-press-${i}`, customContent: {} });
       ROWS.push(printRecordOf(foldSeat(born), OWNER));
     }
   }, 120000);
@@ -232,7 +260,7 @@ describe('the forge\'s own settlements, and who may read the page', () => {
       tensions += sheet.tensions.length; people += sheet.people.length;
       expect(new Set(names(sheet)).size).toBe(sheet.people.length);
       expect(Math.max(sheet.people.length, sheet.hooks.length)).toBeLessThanOrEqual(8);
-      expect(sheet.people.every((p) => p.reason && !/[{}]|undefined/.test(p.reason) && p.sourcePath)).toBe(true);
+      expect(sheet.people.every((p) => (p.reason || p.why === 'named') && !/[{}]|undefined/.test(p.reason) && p.sourcePath)).toBe(true);
       const safety = safetyShownOf(s, 'owner');
       expect(sheet.facts.map((f) => f.id)).toEqual(['food', 'defence', 'safety']);
       expect(sheet.facts[2].text).toBe(safety.qualifier || `${safety.band}.`);
@@ -249,7 +277,9 @@ describe('the forge\'s own settlements, and who may read the page', () => {
     for (const s of ROWS.filter((r) => ![r.stress].flat().filter(Boolean).length)) {
       calm += 1;
       const now = names(composeTonightSheet(s, OWNER));
-      for (const name of names(composeTonightSheet(s))) expect(now).toContain(name);
+      // where the holder of the seat is the senior cleric too, one person stands for both, and no second cleric is called the senior
+      const both = composeTonightSheet(s, OWNER).people.some((p) => (p.seated || p.why === 'seat') && p.senior);
+      for (const p of composeTonightSheet(s).people.filter((x) => !(both && x.why === 'cleric'))) expect(now).toContain(p.name);
     }
     expect(calm).toBeGreaterThan(5);
   });

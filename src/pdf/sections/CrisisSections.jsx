@@ -48,11 +48,11 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
   }, []).map((column) => column.of);
   const tight = columns.length > 2;
   return (
-    <View style={{ marginBottom: space.sm, ...(columns.length > 1 ? { flexDirection: 'row' } : {}) }}>
+    <View style={{ paddingBottom: space.sm, ...(columns.length > 1 ? { flexDirection: 'row' } : {}) }}>
       {columns.map((column, i) => (
         <View key={column[0].s.id} style={{ ...COLUMN_OF[columns.length], paddingLeft: i === 0 ? 0 : 8, paddingRight: i === columns.length - 1 ? 0 : 8 }}>
           {column.map(({ s, stakes, seeFirst }) => (
-            <View key={s.id} style={{ marginBottom: space.sm }}>
+            <View key={s.id} style={{ paddingBottom: space.sm }}>
               <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10.5'] }}>{s.line}</Text>
               {s.summary ? <Line tight={tight}>{safe(proseToPlainText(s.summary))}</Line> : null}
               <Label>{CRISIS_PAGE_COPY.cast}</Label>

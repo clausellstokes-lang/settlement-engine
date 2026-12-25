@@ -52,7 +52,7 @@ export { CAST_WANTS, castWantFactsOf, castWantOf };
 import { firstRankMembershipOf, powerOrderOf, rankIn } from '../people/membership.js';
 import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js'; import { powerNameOf, powersOf } from '../people/cardPowers.js';
 import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
-import { crisisInSentence, housePrintedOf, namedPeopleOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf, TONIGHT_REASONS } from './tonightPressing.js';
+import { crisisInSentence, housePrintedOf, namedPeopleOf, namedTiesOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf, TONIGHT_REASONS } from './tonightPressing.js';
 import { tensionNameOf } from '../display/historyKindNames.js'; import { safetyShownOf } from '../display/safetyShown.js'; import { veilGroupingsOf } from '../display/galleryVeil.js';
 
 /**
@@ -183,7 +183,7 @@ const PRESSING_COUNT = 8;
  *                                  "Wants the same as {sameAs}." (X-50, F2 REPEAT-ONCE)
  * @property {string} sourcePath
  * @property {string=} house        the institution where they are found, as the People page prints it (the maker's own page)
- * @property {string=} reason       why they stand here, one sentence (tonightPressing.js :: TONIGHT_REASONS)
+ * @property {string=} reason       why they stand here, one sentence (tonightPressing.js :: TONIGHT_REASONS); '' where the pressure sentence above has said it
  * @property {boolean=} seated      they also hold the seat, where another reason brought them here first
  * @property {boolean=} senior      they are also the senior cleric, where another reason brought them here first
  * @property {string=} tie          the tie that brought them here, in the record's own sentence
@@ -624,7 +624,7 @@ function pressingPeopleOf(source, hooks) {
   const faithPowers = powersOf(source).filter((p) => p.category === 'religious').map(powerNameOf);
   /** @param {TonightNpc} npc @returns {boolean} */
   const stands = (npc) => out.some((p) => p.name === clean(npc.name));
-  const inOrders = (/** @type {TonightNpc} */ npc) => CLERGY.test(roleOf(npc));
+  const inOrders = (/** @type {TonightNpc} */ npc) => [npc.title, npc.role, roleOf(npc)].some((office) => CLERGY.test(clean(office))); // a cleric who rules wears the ruler's title over their own office
   const senior = npcs.find(({ npc }) => npc.category === 'religious' && inOrders(npc)) || npcs.find(({ npc }) => npc.category === 'religious')
     || npcs.find(({ npc }) => inOrders(npc) && faithPowers.some((power) => rankIn(npc, power) === 1)); // a small place's cleric, whose card has no category: the first of the faith, by office a cleric
   /** @param {typeof npcs[number]} row @param {TonightPerson['why']} why @param {string} reason @param {Partial<TonightPerson>} [more] */
@@ -638,12 +638,22 @@ function pressingPeopleOf(source, hooks) {
       ...(why !== 'seat' && row === seat ? { seated: true } : {}), ...(why !== 'cleric' && row === senior ? { senior: true } : {}), sourcePath: `npcs[${row.index}]`, ...more,
     });
   };
+  /** The part a person is told by: one a crisis's own first line may name, before any part they hold beside it in another. @type {Map<TonightNpc, { held: NonNullable<ReturnType<typeof castHolderOf>>, role: import('../crisis/crisisCast.js').CrisisRole, kind: string }>} */
+  const partOf = new Map();
+  for (const of of casts) {
+    for (const role of LINE_ROLES[of.cast.nature] || []) {
+      const held = castHolderOf(of, role);
+      if (held && !partOf.has(held.hit.npc)) partOf.set(held.hit.npc, { held, role, kind: of.kind });
+    }
+  }
   for (const of of casts) {
     const line = (LINE_ROLES[of.cast.nature] || []).find((role) => castHolderOf(of, role));
     for (const role of new Set([...(line ? [line] : []), ...VOICE_SLOTS.flat(), ...of.cast.roles.map((r) => r.role)])) {
       if (!Object.hasOwn(TONIGHT_REASONS, String(role))) continue; // a part the vocabulary does not hold has no sentence
-      const held = castHolderOf(of, role);
-      if (held) add(held.hit, 'cast', reasonOf(role, { it: crisisInSentence(of.kind) }), { castLabel: CRISIS_ROLE_LABEL[role], castId: held.castId, castKind: held.castKind, line: held.own.line, says: held.own.says });
+      const here = castHolderOf(of, role);
+      if (!here) continue;
+      const part = partOf.get(here.hit.npc) || { held: here, role, kind: of.kind };
+      add(here.hit, 'cast', reasonOf(part.role, { it: crisisInSentence(part.kind) }), { castLabel: CRISIS_ROLE_LABEL[part.role], castId: part.held.castId, castKind: part.held.castKind, line: part.held.own.line, says: part.held.own.says });
     }
   }
   /** @type {Array<{ row: typeof npcs[number], power?: import('./tonightPressing.js').Anchor | null }>} */
@@ -655,16 +665,32 @@ function pressingPeopleOf(source, hooks) {
   const crowded = casts.length > 0 && out.length >= VOICE_SLOTS.length;
   /** The places a tie may take: the seat's and the senior cleric's are kept while they do not stand yet. */
   const places = () => PRESSING_COUNT - (crowded ? 0 : [seat, senior].filter((row, i, all) => !!row && !stands(row.npc) && all.indexOf(row) === i).length);
-  for (const row of namedPeopleOf(source, npcs)) if (out.length < places() || row === seat || row === senior) add(/** @type {typeof npcs[number]} */ (row), 'named', reasonOf('named')); // the pressure sentence, just above
-  const keeper = keeperOf(stands);
-  if (keeper && out.length < places()) add(keeper, 'secret', reasonOf('keeper', { it: crisisInSentence(keeperKindOf(source, keeper.npc)) }), { line: sentence(secretOf(keeper.npc)), says: 'secret' });
   const theirs = (/** @type {TonightNpc} */ npc) => ({
     want: [clean(typeof npc.goal === 'object' ? npc.goal?.short : npc.goal)],
     secret: [secretOf(npc)],
     life: [clean(typeof npc.goal === 'object' ? npc.goal?.long : '')],
     hook: hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name))).map((h) => clean(h.text)),
   });
-  for (const tied of tiedPeopleOf(source, npcs, pressing, theirs)) {
+  const allTied = tiedPeopleOf(source, npcs, pressing, theirs);
+  // Whoever the pressure sentence names, just above: their tie, their seat or their plot hook says why; with none of these the
+  // sentence that names them has said it, and no line is printed.
+  const named = namedPeopleOf(source, npcs).filter((row) => !stands(row.npc));
+  const namedTies = namedTiesOf(source, named, out.map((p) => p.row));
+  for (const each of named) {
+    const row = /** @type {typeof npcs[number]} */ (each);
+    if (out.length >= places() && row !== seat && row !== senior) continue;
+    const tie = namedTies.get(each);
+    const tied = allTied.find((t) => t.row === each);
+    const hook = theirs(row.npc).hook[0];
+    if (tie) add(row, 'named', tie.reason, tie.tie ? { tie: sentence(tie.tie) } : {});
+    else if (tied) add(row, 'tied', tied.reason, tiedWordsOf(row.npc, tied));
+    else if (row === seat) add(row, 'seat', reasonOf('seat'));
+    else if (row === senior) add(row, 'cleric', reasonOf('cleric'));
+    else add(row, 'named', '', hook ? { hook: sentence(hook) } : {});
+  }
+  const keeper = keeperOf(stands);
+  if (keeper && out.length < places()) add(keeper, 'secret', reasonOf('keeper', { it: crisisInSentence(keeperKindOf(source, keeper.npc)) }), { line: sentence(secretOf(keeper.npc)), says: 'secret' });
+  for (const tied of allTied) {
     const row = /** @type {typeof npcs[number]} */ (tied.row);
     if (out.length >= places() && row !== seat && row !== senior) continue; // the seat's and the cleric's own places stand open to them
     add(row, 'tied', tied.reason, tiedWordsOf(row.npc, tied));
@@ -711,7 +737,7 @@ export function printsAsWant(p) {
  * @param {{ why?: string, says?: string, reason?: string }} p @returns {string}
  */
 export function secretLeadOf(p) {
-  return p.says === 'secret' && (p.why !== 'secret' || p.reason) ? `${TONIGHT_COPY.secret}:` : '';
+  return p.says === 'secret' && (p.why !== 'secret' || p.reason !== undefined) ? `${TONIGHT_COPY.secret}:` : '';
 }
 
 /** Why a person stands on the maker's own page: the reason, then the tie in the record's words; '' on a reader's. @param {{ reason?: string, tie?: string }} p @returns {string} */
@@ -744,7 +770,7 @@ export function hookGroupsOf(hooks) {
  * @param {{ role?: string, why?: string, castLabel?: string, reason?: string, house?: string, seated?: boolean, senior?: boolean }} p @returns {string}
  */
 export function personTagOf(p) {
-  if (p.reason) return [p.role, p.house, p.seated ? TONIGHT_COPY.seat : '', p.senior && !namesSeniorCleric(p.role) ? TONIGHT_COPY.cleric : ''].filter(Boolean).join(' · ');
+  if (p.reason !== undefined) return [p.role, p.house, p.seated ? TONIGHT_COPY.seat : '', p.senior && !namesSeniorCleric(p.role) ? TONIGHT_COPY.cleric : ''].filter(Boolean).join(' · ');
   const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
   const second = p.castLabel || (p.why === 'cleric' && namesSeniorCleric(p.role) ? '' : /** @type {Record<string, string>} */ (why)[p.why ?? '']);
   return [p.role, second].filter(Boolean).join(' · ');

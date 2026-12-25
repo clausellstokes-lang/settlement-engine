@@ -89,9 +89,9 @@ export default function TonightSheet({ sheet, palette, form = 'today' }) {
             {sheet.people.map((p) => (
               <div key={p.name} className={kit ? 'lk-tonight__ruled' : undefined} style={kit ? undefined : { paddingLeft: 9, borderLeft: `2px solid ${palette.rule}` }}>
                 <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: palette.ink }}>{p.name}</div>
-                <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: palette.faint }}>
+                {personTagOf(p) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: palette.faint }}>
                   {personTagOf(p)}
-                </div>
+                </div>}
                 {reasonLineOf(p) && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>{reasonLineOf(p)}</div>}
                 {p.line && (
                   <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>
