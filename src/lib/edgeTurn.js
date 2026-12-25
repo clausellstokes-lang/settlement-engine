@@ -20,24 +20,20 @@ export const RIBBON_STEP = 390;
 
 /** The document's four turns, for a reader. */
 const site = /** @type {Record<string, number>} */ ({});
-let left = Math.floor((globalThis.performance?.timeOrigin || Date.now()) / 1000), sum = 0;
+let left = Math.floor(performance.timeOrigin / 1000), sum = 0;
 for (const kind of ['page', 'ribbon', 'dossier', 'mark']) { sum += left % 12; left = Math.floor(left / 12); site[kind] = sum % 12; }
 
-/** What a test asks for; undefined: what a reader gets, the one answer of every build but the tests' own. */
+/** What a test asks for; undefined: what a reader gets. */
 const asked = () => {
-  if (import.meta.env.MODE === 'e2e' || import.meta.env.MODE === 'test') {
-    const door = typeof window === 'undefined' ? 0 : /** @type {any} */ (window).__sfEdgeTurn ?? 0;
-    return door === 'live' ? undefined : typeof door === 'number' ? { page: door, ribbon: door, dossier: door, mark: door } : door;
-  }
-  return undefined;
+  const door = typeof window === 'undefined' ? 0 : /** @type {any} */ (window).__sfEdgeTurn ?? 0;
+  return door === 'live' ? undefined : typeof door === 'number' ? { page: door, ribbon: door, dossier: door, mark: door } : door;
 };
+/** The door stands in the tests' own builds alone; every other build carries none of it. */
+const test = () => (import.meta.env.MODE === 'e2e' || import.meta.env.MODE === 'test' ? asked() : undefined);
 
 /** The number of one kind: the document's turn, or (`own`: a settlement's address) that settlement's own, always the same.
  *  @param {string} kind @param {string} [own] @returns {number} */
-export const edgeTurn = (kind, own) => {
-  const test = asked();
-  return test ? test[kind] ?? 0 : own ? fnv(`${own}:${kind}`) % 12 : site[kind];
-};
+export const edgeTurn = (kind, own) => (test() ? test()[kind] ?? 0 : own ? fnv(`${own}:${kind}`) % 12 : site[kind]);
 
 /** The settlements saved from a draft since this document was loaded, each with the address the draft stood at: they keep the draft's
  *  edge until the next load, so no edge changes under a reader's eyes. */
@@ -52,7 +48,7 @@ export const settlementAt = ({ pathname, search }) => /^\/(settlements|gallery)\
 /** A settlement's sheet: the address its edges are dealt from, and `id`, whose number they take (none: the document's turn).
  *  @param {{ pathname: string, search: string }} at */
 function sheetAt(at) {
-  const own = settlementAt(at), draft = own && !asked() ? saved[own] : undefined;
+  const own = settlementAt(at), draft = own && !test() ? saved[own] : undefined;
   return { address: draft || own || at.pathname, id: draft ? undefined : own };
 }
 
@@ -69,7 +65,7 @@ export const paperEdge = (name) => offsets('paper', name, edgeTurn('page'));
 export function edgeStyle(at, paper, dossier) {
   const { address, id } = sheetAt(at);
   // a settlement's own first number deals its offsets too, inside the measured rooms: what an address gives by itself was never measured
-  const dealt = (/** @type {string} */ kind) => edgeTurn(kind, id) || (id && !asked() ? 12 : 0);
+  const dealt = (/** @type {string} */ kind) => edgeTurn(kind, id) || (id && !test() ? 12 : 0);
   return { '--ribbon-x': `${edgeTurn('ribbon') * RIBBON_STEP}px`,
     ...(paper && (dossier ? { ...offsets('paper', address, dealt('dossier'), true), ...offsets('mark', address, dealt('mark')) } : paperEdge(at.pathname))) };
 }

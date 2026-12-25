@@ -121,7 +121,7 @@ describe('the turn', () => {
   });
   it('writes nothing on the device, asks no server and never asks who drives the browser', () => {
     const src = ['src/lib/edgeTurn.js', 'src/lib/edgeSeeds.js'].map((f) => readFileSync(join(ROOT, f), 'utf8')).join('\n');
-    expect(src).toMatch(/performance\?\.timeOrigin/);
+    expect(src).toMatch(/performance\.timeOrigin/);
     expect(src).not.toMatch(/localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|webdriver/); // anchored: the same source is found to read the moment of the load on the line above
   });
 });
