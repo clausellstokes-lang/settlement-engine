@@ -20,6 +20,16 @@
  * development" (`pricing/closedLines.js`, `pricing/PricingBands.jsx`). Nothing else of a campaign changes: the store, the
  * campaigns that exist, their folders.
  */
+import { purchasesOpen } from '../lib/launchGate.js';
+
 export const CANONIZE_LINE_SHOWN = false;
 export const FULL_EDITOR_LINE_SHOWN = false;
 export const NEW_CAMPAIGN_SHOWN = false;
+
+/**
+ * "EXPORT DOSSIER" IN THE BOOKMARK (the owner's order of 2026-12-25: "the export dossier needs to be hidden from all bookmarks").
+ * No bookmark draws the line, in the box or in the docked row, on a draft, a saved, a shared or a sample settlement, for any reader, the
+ * staff included (`organic/DossierRail.jsx`, `organic/DraftActions.jsx`). It follows the one switch of launch and no other: the PDF is
+ * what a plan is bought for, so the line returns by itself, unchanged, on the day purchases open.
+ */
+export const exportLineShown = () => purchasesOpen();
