@@ -56,7 +56,7 @@ export function foodSourcesByYield(record, read = {}) {
   if (!s || !Array.isArray(listed)) return [];
   const failed = food?.foodRecord?.failedSource;
   const own = listed.map(String).filter((source) => source !== 'fish' || !fishOnlyBought(s));
-  if (!Array.isArray(s.institutions)) return own;
+  if (!liveInstitutions(/** @type {never} */ (s)).length) return own;
   const yieldOf = (/** @type {string} */ source) => (source === failed ? 2 : source === 'livestock' && !keeps(s, HERD_HOUSE) ? 0 : YIELD[source] ?? 0);
   const sorted = own.map((source, at) => ({ source, at })).sort((a, b) => yieldOf(b.source) - yieldOf(a.source) || a.at - b.at).map(({ source }) => source);
   const fields = own.length > 0 && !failed && food?.hasSiege !== true && !own.some(givesBread)
