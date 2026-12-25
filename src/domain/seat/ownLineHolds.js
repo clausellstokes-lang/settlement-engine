@@ -64,7 +64,7 @@ const WATCH = /\bwatch\b/i;
  * Every line that claims a size, a standing or means, by the words it opens with (the older words with today's), and what it needs.
  * @type {ReadonlyArray<readonly [RegExp, (at: Ground) => boolean]>}
  */
-const CLAIMS = Object.freeze([
+export const CLAIMS = Object.freeze([
   // the ruler's own line, in today's words or the older ones (`seatedRoster.js :: HOLDER_LINES`), on a power that does not rule
   [/^(?:The people who hold land here also hold the seat|Hereditary landowners; the land, the rents|The people who bear arms for the place also run it|Those who bear arms for the place also decide for it|Craftspeople set the rules here|Those who make things here also set the rules|The few who can work magic, which everyone here needs|Magic is what everyone here needs|Religious law is the law here|Religious law governs directly|The ruling class and the merchant class are the same people|The same people who run the black market decide)\b[^.]*\./,
     (/** @type {Ground} */ at) => !at.grid],
@@ -84,7 +84,7 @@ const CLAIMS = Object.freeze([
     (/** @type {Ground} */ at) => !at.defence.garrison && (LABEL_RANK[String(at.row.powerLabel)] ?? 0) < LABEL_RANK.Significant],
   [/^Part-time armed volunteers\b[^.]*\./,
     (/** @type {Ground} */ at) => !at.defence.garrison && !at.defence.mercenary],
-  [/^Armed patrol of able-bodied residents\b[^.]*\./,
+  [/^(?:Armed patrol of able-bodied residents|Able-bodied residents who take up arms)\b[^.]*\./,
     (/** @type {Ground} */ at) => !at.defence.garrison],
   // the watch alone, where a garrison stands too and its people come first; and the watch as the defence against whoever comes from outside
   [/^City watch; law enforcement and external defen[cs]e\b[^.]*\./,
