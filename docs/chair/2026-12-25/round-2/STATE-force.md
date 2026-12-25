@@ -56,8 +56,8 @@ npx vite build, then node scripts/boot-smoke.mjs --dist dist
 
 No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and the card of military contracts that rested on a hireling hall.
 
-What was run where: the wide list of tests that name a touched file ran before the last two merges with slips-defence and slips-power. After the last ran the coherence and townEdit tests, the fence of the spies
-(its number has not moved), this lane's own tests, every test of the first list that had been red, types, strict types, lint, the build and the smoke.
+What was run where: the wide list of tests that name a touched file ran before the last two merges with slips-defence and slips-power. After the last merge ran the coherence and townEdit tests, the fence of
+the spies (its number has not moved), this lane's own tests, every test of the first list that had been red, types, strict types, lint, the build and the smoke; what is red there is named above.
 
 ## Lines changed in files that another lane holds
 
