@@ -24,7 +24,7 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"id":"labor_capacity","label":"Labour capacity","description":"Whether there are hands enough for the work. War, sickness or flight can take them away."},
       {"id":"public_legitimacy","label":"Public legitimacy","description":"How far the people accept whoever rules as rightful. When it is low, they defy the rulers, and rival powers challenge them."},
       {"id":"ruling_authority","label":"Ruling authority","description":"How well the governing power can enforce its decisions, welcome or not."},
-      {"id":"faction_power","label":"Order among the powers","description":"Whether one power clearly leads. The mark is low where they are so evenly matched that none of them does."},
+      {"id":"faction_power","label":"Order among the powers","description":"Whether the power that rules clearly leads and is obeyed. The mark is low where none leads, or where a strong power no longer takes its orders."},
       {"id":"trade_connectivity","label":"Trade connectivity","description":"How well the settlement is tied to trade routes, and how freely goods come and go."},
       {"id":"healing_capacity","label":"Healing capacity","description":"How well its healers and temples can treat wounds and sickness."},
       {"id":"defense_readiness","label":"Defence readiness","description":"How well the settlement could withstand an attack, with the walls, garrison and militia it has."},

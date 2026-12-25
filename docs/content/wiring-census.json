@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1906
+    "producerIndexFiles": 1907
   },
   "totals": {
     "pools": 861,
@@ -1226,8 +1226,7 @@
         "crisis: under_siege": 1,
         "garrison": 5,
         "no crisis: occupied": 4,
-        "no crisis: under_siege": 3,
-        "stores: < 6": 1
+        "no crisis: under_siege": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -2404,9 +2403,7 @@
         "crisis: under_siege": 2,
         "food: ≤ pressured": 4,
         "food: ≥ secure": 6,
-        "no crisis: under_siege": 10,
-        "stores: < 12": 7,
-        "stores: ≥ 12": 3
+        "no crisis: under_siege": 10
       },
       "undeclared": 0,
       "crisisScoped": false

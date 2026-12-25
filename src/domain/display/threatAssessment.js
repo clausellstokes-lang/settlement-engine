@@ -301,8 +301,8 @@ export function buildThreatAssessment(r) {
   /** @type {Array<[string, ReadonlyArray<string>]>} */
   let milLines = [];
   if (hasWalls && hasGarrison) {
-    // SLIPS (17, 179): the siege clause reads the months the Food endurance line prints; where they carry a long siege it is not said
-    milLines = [[`${palisade ? 'A palisade' : 'Walls'} and a professional garrison make raiders and most armies think twice${openHarbour(r) ? ' about coming by land' : ''}${longSiegeFed(r) ? '' : ', but the food would not last a long siege'}.`, ['STRONG', 'ADEQUATE']]];
+    // no word of the food here: the page's one reading of the stores is the Food endurance line (the owner's word of 2026-11-03)
+    milLines = [[`${palisade ? 'A palisade' : 'Walls'} and a professional garrison make raiders and most armies think twice${openHarbour(r) ? ' about coming by land' : ''}.`, ['STRONG', 'ADEQUATE']]];
   } else if (hasWalls && hasMilitia) {
     milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed citizens can turn raiders away, but they are not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
       [palisade ? 'A palisade and armed citizens who know how to hold it.' : 'Walls and armed citizens who know how to hold them.', ['STRONG']]];
@@ -454,14 +454,6 @@ import { orderForceOf } from '../facts/orderForce.js'; import { crimeWaveStands 
 import { nothingLaidByShown, owesDebtShown } from './solvencyShown.js';
 import { INSTITUTION_KIND_PATTERNS } from '../facts/institutions.js'; import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
-
-/**
- * WHETHER THE FOOD IN STORE CARRIES A LONG SIEGE (17, 179, 207, 238, 284): half a year or more at full rations, by the months the
- * Food endurance line prints two lines below (`storesMonths.js`, the atom `stores`). The Invasion row's desk line ("a long siege
- * would be another matter") declares the same atom, so the three speak of one store.
- * @param {unknown} r @returns {boolean}
- */
-export const longSiegeFed = (r) => atomHolds('stores: \u2265 6', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) === true;
 
 /**
  * CAN THE PLACE SEE OFF A RAID (17, 32, 121)? The answer the Invasion & War row gives in every branch above: yes where its band is

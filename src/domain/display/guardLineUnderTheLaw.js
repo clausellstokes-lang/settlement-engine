@@ -195,7 +195,7 @@ export function safetyLineAsPrinted(text, record) {
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
   }
-  return out;
+  return storesLeftToTheirHome(out);
 }
 
 // ─── BAR7-ORDER (BRIEF-BAR7's BAR7-ORDER item 2, the audit's low.hook-party, and the chair's read of 4275a997d; vetoable by
@@ -416,3 +416,11 @@ export function gatesAndTheWater(text, record) {
   if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text) || !comesByWater(record)) return text;
   return BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text);
 }
+
+/**
+ * STORED FOOD HAS ONE READING ON THE DEFENCE PAGE, the Food endurance line (the owner's word of 2026-11-03): the siege's order clause ends
+ * before it says how the food is going. Asked last, after the band's twin. The stored line stays as drawn. @param {string} text @returns {string}
+ */
+const storesLeftToTheirHome = (text) => text
+  .replace(/ keeps? order, and more harshly as the food runs down/, (said) => said.replace('more harshly as the food runs down', 'harshly'))
+  .replace(/ as the food runs down/g, '');
