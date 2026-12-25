@@ -26,7 +26,7 @@ import { faithStoryTold, wartimeGoesWell } from '../stressNarrative.js';
 import { conflictAtFinalPowers } from './churchCourtLine.js';
 import { governanceLabelRosterOf } from './governanceLabelRoster.js';
 import { buildGovernanceLabels } from './governanceNarrative.js';
-import { settleStandingToRoster, standingForceOf, standingRosterOf } from './rosterText.js';
+import { presenceOf, settleStandingToRoster, standingForceOf, standingRosterOf } from './rosterText.js';
 import { stabilityAsItStands } from './stabilityUnderLegitimacy.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -105,7 +105,8 @@ export function saidOfPowers(s) {
 }
 
 /**
- * A BIRTH'S LAST WORD ON ITS POWERS: the ties on the final figures, with the word for stability and the levy's sentence that read them.
+ * A BIRTH'S LAST WORD ON ITS POWERS: the ties on the final figures, with the word for stability and the levy's sentence that read them, and
+ * every card's place among the powers, on who stands here.
  * Under an older law the rows stay as the power step wrote them and take their quarrels alone, as before.
  * @param {Rec} s the settlement @param {{ held?: boolean }} [opts] `held`: a power structure its maker pinned @returns {Rec} its power structure
  */
@@ -114,6 +115,6 @@ export function powersAtTheEnd(s, { held = false } = {}) {
   if (held || !keepsTies(s)) return withConflictRelations(ps, s.conflicts);
   const ties = tiesOf(s);
   // a card's word on arrests follows the ties as they are now: a ruler or a force the criminals have bought since the words were written hunts nobody
-  const next = settleStandingToRoster({ ...ps, factionRelationships: ties }, standingRosterOf(ps.factions), standingForceOf(s.institutions), ps.factionRelationships);
+  const next = settleStandingToRoster({ ...ps, factionRelationships: ties }, standingRosterOf(ps.factions), standingForceOf(s.institutions), ps.factionRelationships, presenceOf(liveInstitutions(s), s.npcs));
   return { ...next, stability: stabilityAsItStands(ps.stability, next), recentConflict: atItsSize(levySaid(s, ps.recentConflict, ties), s.tier) };
 }

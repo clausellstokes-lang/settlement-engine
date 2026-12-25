@@ -64,7 +64,7 @@ export function powerCardsAnew(before, after) {
   const own = bare.map((row) => (row.isGoverning === true ? row.desc : inSeatWords(String(row.desc), council))); // the line of a word names the seat by its way too
   const told = rows.map((row, i) => {
     if (kept(row)) return row;
-    const desc = [own[i], standingToday(after.powerStructure, houses, nameOf(/** @type {any} */ (row)))].filter(Boolean).join(' ');
+    const desc = [own[i], standingToday(after.powerStructure, houses, nameOf(/** @type {any} */ (row)), after.npcs)].filter(Boolean).join(' ');
     return desc === row.desc ? row : { ...row, desc };
   });
   return told.every((row, i) => row === rows[i]) ? after : { ...after, powerStructure: { ...after.powerStructure, factions: told } };
