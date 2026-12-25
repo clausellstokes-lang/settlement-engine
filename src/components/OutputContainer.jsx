@@ -37,12 +37,13 @@ import { sheetTurn } from '../lib/edgeTurn.js'; import { layDarkBand } from '../
 // (unit C3, DOSSIER GROUND 9): there the bar stands just above the card (generate/WizardOutputToolbar.jsx, before the arrival that
 // holds it), and the card begins at the bar's top, under it: it is handed that lift (`--sheet-bar-lift`, the bar's top above where
 // the card stands without it, read past the card's own margin, so the read holds once the lift is applied; read in the page's
-// layout, which the arrival's own entrance (a transform, styles/organic.css) does not move).
+// layout, which the arrival's own entrance (a transform, styles/organic.css) does not move). THE BAR IS FOUND BY ITS MARK, not by standing next to
+// the card: a question or a notice may stand between them as the card is mounted, and the lift is read again as it comes or goes.
 const layoutTop = (e) => { let y = 0; for (let n = e; n; n = n.offsetParent) y += n.offsetTop; return y; };
 const handSheetDark = (card, turn) => {
   const inside = card?.querySelector(':scope > [data-dark-bar]');
-  const above = inside ? null : card?.parentElement?.previousElementSibling;
-  const bar = inside || (above?.hasAttribute('data-dark-bar') ? above : null);
+  let above = inside ? null : card?.parentElement?.previousElementSibling; while (above && !above.hasAttribute('data-dark-bar')) above = above.previousElementSibling;
+  const bar = inside || above;
   if (!bar) return undefined; const plain = layDarkBand(bar, turn); /* EDGES 1: the dark band's own edge, before it is first painted */
   const prop = inside ? '--sheet-dark-h' : '--sheet-bar-lift';
   const hand = () => card.style.setProperty(prop, `${Math.round(inside
@@ -50,7 +51,7 @@ const handSheetDark = (card, turn) => {
     : layoutTop(card) - (parseFloat(getComputedStyle(card).marginTop) || 0) - layoutTop(bar))}px`);
   hand();
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(hand) : null;
-  ro?.observe(bar);
+  ro?.observe(bar); if (above) ro?.observe(above.parentElement);
   return () => { ro?.disconnect(); card.style.removeProperty(prop); plain(); };
 };
 const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
@@ -232,7 +233,7 @@ export function collectChronicle(saveEntry, settlement, campaignWorldState = nul
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, sampleShared = false, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
-  const edge = sheetTurn(); const handDark = useCallback((card) => handSheetDark(card, edge), [edge]); const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = useStaysOpen(mayAdd ? townAdding : null, phone); // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
+  const edge = sheetTurn(useSavedOnCreateId()); const handDark = useCallback((card) => handSheetDark(card, edge), [edge]); const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = useStaysOpen(mayAdd ? townAdding : null, phone); // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement); const storeAiDay = useStore(s => s.aiDailyLife);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -1020,6 +1021,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
-import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
+import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate, useSavedOnCreateId } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
 import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
 import { withVeilMarksOf } from '../domain/display/galleryVeil.js'; // what a page prints of a served record keeps that record's marks

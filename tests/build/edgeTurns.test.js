@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { drift, straightDeals, addresses, images, RECORD_FILE, ROOMS, SALTS, TURNS, RIBBON_STEP } from '../../scripts/generate-edge-turns.mjs';
+import { closeDeals, drift, straightDeals, addresses, images, RECORD_FILE, ROOMS, SALTS, TURNS, RIBBON_STEP } from '../../scripts/generate-edge-turns.mjs';
 import { paperOffsets } from '../../src/design/paperNumber.js';
 import { RIBBON_STEP as SITE_STEP } from '../../src/lib/edgeTurn.js';
 import { turnSeeds } from '../../src/lib/edgeSeeds.js';
@@ -24,6 +24,13 @@ describe('the kept record', () => {
     const bad = straightDeals('/compendium/economy', 'compendium', () => ({ l: 0, r: 0, t: 300, b: 1000 }), record);
     expect(bad.length).toBeGreaterThan(0);
     expect(bad[0]).toMatch(/^\/compendium\/economy turn 1 t at \d+ px: 2\d\d px straight$/);
+  });
+  it('no two of an address\'s twelve heads or feet lie close; the check names two that do', async () => {
+    for (const [address] of await addresses()) expect(closeDeals(address, paperOffsets)).toEqual([]);
+    for (const id of ['7f3a', '7f3b', 'proof-save-1']) expect(closeDeals(`/settlements/${id}`, paperOffsets)).toEqual([]);
+    // as the chair's second readers found two dealt by chance: the Guide's turns 4 and 7 at 983 and 981
+    const chance = (_, turn) => ({ t: { 4: 983, 7: 981 }[turn] ?? 100 * turn, b: 150 * turn });
+    expect(closeDeals('/about/guide', chance)).toContain('/about/guide: the heads of turns 4 and 7 lie 2 px apart');
   });
   it('twelve of each kind, the first the image as it stands, no two alike', () => {
     for (const list of [SALTS.DARK_SALTS, SALTS.DARK_PHONE_SALTS, SALTS.FORGING_SALTS, SALTS.FOG_SALTS, ...Object.values(SALTS.HOME_SALTS)]) {
@@ -53,7 +60,7 @@ describe('a turned page', () => {
     expect(paperOffsets('/terms', 0)).toEqual(paperOffsets('/terms'));
     expect(paperOffsets('/terms')).toEqual({ l: 1528, r: 367, t: 1838, b: 2024 });
     const all = Array.from({ length: TURNS }, (_, t) => paperOffsets('/terms', t));
-    for (const side of ['l', 'r', 't', 'b']) expect(new Set(all.map((o) => o[side])).size, side).toBeGreaterThanOrEqual(TURNS - 1);
+    for (const side of ['l', 'r', 't', 'b']) expect(new Set(all.map((o) => o[side])).size, side).toBe(TURNS);
     const inside = (v, [a, b, c = b, d = b]) => (v >= a && v < b) || (v >= c && v < d);
     for (let i = 0; i < 400; i++) {
       const o = paperOffsets(`/settlements/${i}`, 1 + (i % 12), true);
@@ -118,6 +125,15 @@ describe('the turn', () => {
     expect(at('/settlements/9c')).toEqual(draft);
     expect(own).not.toEqual(draft);
     expect((await loadedAt(T0 + 4000)).edgeStyle({ pathname: '/settlements/9c', search: '' }, true, true)).toMatchObject({ '--paper-ol': own['--paper-ol'], '--mark-ol': own['--mark-ol'] });
+  });
+  it('a saved one standing on Forge\'s address wears its own, the number of its dark band with it, unless it was saved from a draft here', async () => {
+    const m = await loadedAt(T0, 'live', '/forge');
+    const there = m.edgeStyle({ pathname: '/settlements/9c', search: '' }, true, true), draft = m.edgeStyle({ pathname: '/forge', search: '' }, true, true);
+    expect(m.edgeStyle(m.savedAt('9c'), true, true)).toEqual(there);
+    expect(m.sheetTurn('9c')).toBe(m.edgeTurn('dossier', '/settlements/9c'));
+    m.keepEdge('9c');
+    expect(m.edgeStyle(m.savedAt('9c'), true, true)).toEqual(draft);
+    expect(m.sheetTurn('9c')).toBe(m.edgeTurn('dossier'));
   });
   it('writes nothing on the device, asks no server and never asks who drives the browser', () => {
     const src = ['src/lib/edgeTurn.js', 'src/lib/edgeSeeds.js'].map((f) => readFileSync(join(ROOT, f), 'utf8')).join('\n');

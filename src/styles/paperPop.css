@@ -19,7 +19,8 @@
 /* each pop-up its own number: paperOffsets(`pop:<name>`) (src/design/paperNumber.js), held equal by tests/build/paperEdge.test.js */
 .paper-pop[data-paper-pop="feedback"] { --paper-ol: 380px; --paper-or: 1577px; --paper-ot: 586px; --paper-ob: 1797px; }
 .paper-pop[data-paper-pop="go-to"] { --paper-ol: 1893px; --paper-or: 67px; --paper-ot: 1950px; --paper-ob: 1688px; position: relative; }
-/* the account menu is small: its bands with it, and none of it reaches the plate it hangs from (the second pass, row 1024) */
+/* the account menu is small: its bands with it, and none of it reaches the plate it hangs from (the second pass, row 1024). It keeps this
+   first edge at every load (EDGES 1): on bands this thin no other was measured */
 .paper-pop[data-paper-pop="account"] { --paper-ol: 1132px; --paper-or: 861px; --paper-ot: 580px; --paper-ob: 1828px; --pop-dl: 32px; --pop-dr: 32px; --pop-dt: 6px; --pop-db: 32px; }
 .paper-pop[data-paper-pop="how-it-was-made"] { --paper-ol: 1006px; --paper-or: 491px; --paper-ot: 286px; --paper-ob: 27px; }
 

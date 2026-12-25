@@ -6,12 +6,13 @@
  * (b) a saved settlement the same paper, dark band and bookmark at ten loads, and at a phone the same number; a shared one the same;
  * (c) a fresh one keeps its edge as it is saved and as it is opened from the Library, and has its own from the next load;
  * (d) nothing is written on the device for it: the same keys and cookies as at turn 0, and no value of the turn in any of them;
+ * (f) the bar has its dark whatever stands between it and the card as the card is mounted: the question before leaving, a refusal's notice;
  * (e) no picture is laid and then replaced: from its first frame on the dark band and the home page's sheets wear one edge.
  * The measures of the twelve edges themselves: e2e/edges-twelve.spec.js and scripts/generate-edge-turns.mjs.
  */
 import { test, expect } from '@playwright/test';
 import { makeSettlement, saveRecord, settle, stillInit, storageOf, seedOf, stubGalleryBackend } from './support/pageProof.js';
-import { standAt } from './support/edgeRead.js';
+import { shot, standAt } from './support/edgeRead.js';
 import { standsOnCreate } from './support/savedOnCreate.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
 
@@ -118,6 +119,83 @@ test('(c) a fresh settlement keeps its edge as it is saved and opened from the L
   expect((await worn(page)).paper).toBe(next.paper);
 });
 
+test('(c) a saved settlement that was no draft here keeps its own under Forge\'s address, and after Back', async ({ page }) => {
+  test.setTimeout(150_000);
+  await withSave(page); await standAt(page, 'live');
+  // what the card itself wears: on Forge the saved page hands its own edges over the wrapper's
+  const own = async () => {
+    await page.locator('.dossier-ground').waitFor({ timeout: 40_000 });
+    await expect.poll(async () => (await worn(page)).dark).not.toBe('');
+    const card = await page.evaluate(() => { const c = getComputedStyle(/** @type {Element} */ (document.querySelector('.dossier-ground'))); return ['paper', 'mark'].flatMap((k) => ['l', 'r', 't', 'b'].map((s) => c.getPropertyValue(`--${k}-o${s}`))).join(' '); });
+    return { card, dark: (await worn(page)).dark };
+  };
+  await opened(page, '/settlements/proof-save-1');
+  const first = await own();
+  const wrapper = await worn(page);
+  await page.locator('nav').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first().click();
+  await expect(standsOnCreate(page), 'its page stands on Forge').toBeVisible({ timeout: 40_000 });
+  await expect(page).toHaveURL(/\/forge/);
+  expect(await own(), 'under Forge\'s address').toEqual(first);
+  await page.goBack(); // to Forge's form, which has a step of its own
+  await expect(standsOnCreate(page)).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/settlements\/proof-save-1/);
+  expect(await own(), 'after Back').toEqual(first);
+  expect((await worn(page)).paper).toBe(wrapper.paper);
+});
+
+for (const [name, turn] of /** @type {const} */ ([['the first edge', 0], ['a turned one', 5]])) {
+  test(`(f) the bar has its dark whatever stands between it and the card as the card is mounted (${name})`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await standAt(page, turn);
+    /** The bar's middle as painted, its three seeds, and how far the card's top lies from the bar's. */
+    const bar = async () => {
+      const b = await page.evaluate(() => {
+        const e = /** @type {Element} */ (document.querySelector('[data-dark-bar]')), r = e.getBoundingClientRect(), c = /** @type {Element} */ (document.querySelector('.dossier-ground')).getBoundingClientRect();
+        return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), off: Math.round(Math.abs(c.top - r.top)), image: (getComputedStyle(e, '::before').borderImageSource.match(/seed%3D%22\d+/g) || []).length };
+      });
+      return { ...b, dark: Math.max(...(await shot(page)).rgb(b.x, b.y)) };
+    };
+    const film = async () => {
+      await page.goto('/forge');
+      await page.getByRole('button', { name: /^Forge a (town|settlement)$/ }).click();
+      await page.locator('.pr-forge__sheet').waitFor({ timeout: 40_000 });
+    };
+    const stands = async (/** @type {string} */ when) => {
+      await expect(page.locator('[role="tabpanel"]').first()).toBeVisible({ timeout: 60_000 });
+      await page.waitForTimeout(900);
+      const b = await bar();
+      expect(b.image, `${when}: the band is laid`).toBe(3);
+      expect(b.dark, `${when}: the bar is dark`).toBeLessThan(60);
+      return b;
+    };
+    const question = page.locator('[data-question]');
+    await film();
+    await page.locator('nav').getByRole('button', { name: 'Library', exact: true }).filter({ visible: true }).first().click();
+    await expect(question, 'asked while the film plays').toContainText('Leave without saving?');
+    await stands('the question open');
+    await expect(question, 'presence control: the question stands between the bar and the card').toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(question).toHaveCount(0);
+    expect((await stands('the question gone')).off, 'the card begins at the bar\'s top again').toBeLessThanOrEqual(1);
+
+    // a refusal's notice, raised while the film plays; the day's one free town is another visitor's
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+    await film();
+    await page.evaluate(async () => { const { useStore } = await import('/src/store/index.js'); useStore.setState({ lastRefusal: { reason: 'dailyCap' } }); });
+    await stands('the notice open');
+    const notice = page.locator('.lk-sheet-place > [role="alert"], .lk-sheet-place > :has([role="alert"])').first();
+    await expect(notice, 'presence control: the notice stands between the bar and the card').toBeVisible();
+    await page.evaluate(async () => { const { useStore } = await import('/src/store/index.js'); useStore.setState({ lastRefusal: null }); });
+    await expect(notice).toHaveCount(0);
+    expect((await stands('the notice gone')).off, 'the card begins at the bar\'s top again').toBeLessThanOrEqual(1);
+    // and where no band was laid at all the sheet of style gives the first edge
+    await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('[data-dark-bar]')).style.removeProperty('--dark-turned'));
+    await stands('no band laid');
+  });
+}
+
 test('(d) nothing is written on the device', async ({ browser }) => {
   test.setTimeout(150_000);
   const kept = async (/** @type {any} */ turn) => {
@@ -137,6 +215,7 @@ test('(d) nothing is written on the device', async ({ browser }) => {
 });
 
 for (const [name, path, sel, pseudo, prop] of /** @type {const} */ ([
+  ['a fresh settlement\'s dark band', '/forge', '[data-dark-bar]', '::before', 'borderImageSource'],
   ['a settlement\'s dark band', '/settlements/proof-save-1', '[data-dark-bar]', '::before', 'borderImageSource'],
   ['the home page\'s second sheet', '/home', '#voice .sf-home-sheet', '::before', 'maskImage'],
   ['the home page\'s fog', '/home', '#voice', '::before', 'maskImage'],
@@ -156,7 +235,9 @@ for (const [name, path, sel, pseudo, prop] of /** @type {const} */ ([
       requestAnimationFrame(read);
     }, [sel, pseudo, prop]);
     await opened(page, path);
-    await page.locator(sel).first().waitFor({ state: 'attached', timeout: 30_000 });
+    if (path === '/forge') await page.getByRole('button', { name: /^Forge a (town|settlement)$/ }).click();
+    await page.locator(sel).first().waitFor({ state: 'attached', timeout: 40_000 });
+    if (path === '/forge') await page.locator('[role="tabpanel"]').first().waitFor({ timeout: 40_000 });
     await page.waitForTimeout(1500);
     const seen = await page.evaluate(() => /** @type {any} */ (window).__seen);
     const drawn = seen.filter((/** @type {string} */ v) => v !== 'none' && !/^(0% 0%|0px 0px)$/.test(v));

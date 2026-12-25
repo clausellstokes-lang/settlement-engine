@@ -5,7 +5,8 @@
 //   node scripts/generate-edge-turns.mjs            writes src/design/paperRooms.js and src/design/edgeSalts.js from the choices below
 //   node scripts/generate-edge-turns.mjs --check    writes nothing, opens no browser; exits 1 when one of the two files is not this script's own,
 //                                                   when an image is no longer the one that was measured, or when a deal of any address of the
-//                                                   site, at any turn from 1 to 11, at any width of a sheet, falls on a straight stretch
+//                                                   site, at any turn from 1 to 11, at any width of a sheet, falls on a straight stretch, or when
+//                                                   two of an address's twelve heads (or feet) lie closer than the set distance
 //   node scripts/generate-edge-turns.mjs --measure  opens a browser (Playwright's Chromium, or the one EDGE_BROWSER names), measures every image
 //                                                   anew and writes the record scripts/edge-turns.record.json; exits 1 when a chosen edge reads
 //                                                   straight
@@ -34,7 +35,11 @@ export const RECORD_FILE = join(ROOT, 'scripts/edge-turns.record.json');
 /** A run this long reads as a straight line; a stretch is kept in the record from NEAR on, so that a deal keeps a little off it. */
 export const STRAIGHT = 200;
 const NEAR = 190;
+/** The bands of a pop-up on paper (src/styles/paperPop.css); the account menu's are thinner, and it keeps its first edge. */
+const POP = 80;
 export const TURNS = 12;
+/** How far apart, px along the strip, the heads (and the feet) of one address stand at the least: two turned ones, and a turned one and the first. */
+export const APART = Object.freeze({ turned: 34, first: 16 });
 
 /** THE ROOMS: from and to along the strip, px; a room in two pieces names the second's from and to as well. */
 export const ROOMS = Object.freeze({
@@ -109,6 +114,7 @@ export function depths() {
     t.add(p.dt).add(phone.dt).add(p.dt + 40); b.add(p.db).add(phone.db);
   }
   const d = outline('dossier'); b.add(d.params.db).add(d.phone.db);
+  t.add(POP); b.add(POP);
   return { t: [...t].sort((x, y) => x - y), b: [...b].sort((x, y) => x - y) };
 }
 
@@ -147,6 +153,16 @@ export function straightDeals(address, wash, paperOffsets, record) {
   return out;
 }
 
+/** Every two turns of an address whose heads, or whose feet, lie closer than APART, as sentences. */
+export function closeDeals(address, paperOffsets) {
+  const out = [], all = Array.from({ length: TURNS }, (_, turn) => paperOffsets(address, turn));
+  for (const [side, name] of [['t', 'heads'], ['b', 'feet']]) for (let a = 0; a < TURNS; a++) for (let b = a + 1; b < TURNS; b++) {
+    const d = Math.abs(all[a][side] - all[b][side]) % STRIP_LENGTH, px = Math.min(d, STRIP_LENGTH - d);
+    if (px < (a ? APART.turned : APART.first)) out.push(`${address}: the ${name} of turns ${a} and ${b} lie ${px} px apart`);
+  }
+  return out;
+}
+
 /** The addresses of the site that stand on a paper of the pages' kind, each with its outline's name. */
 export async function addresses() {
   const { ROUTES } = await import('../src/lib/routes.js');
@@ -178,7 +194,7 @@ export async function drift() {
   const d = depths();
   for (const side of ['t', 'b']) for (const depth of d[side]) if (!record.strips[side][depth]) out.push(`the strip ${side} was not measured at ${depth} px (run --measure)`);
   const { paperOffsets } = await import('../src/design/paperNumber.js');
-  for (const [address, wash] of await addresses()) out.push(...straightDeals(address, wash, paperOffsets, record));
+  for (const [address, wash] of await addresses()) out.push(...straightDeals(address, wash, paperOffsets, record), ...closeDeals(address, paperOffsets));
   for (const [name, figures] of Object.entries(record.runs)) {
     const most = name.startsWith('fog:') ? FOG_STRAIGHT : STRAIGHT;
     // (turn 0 is the edge as it was, and is only read)
@@ -225,7 +241,7 @@ async function measure() {
   // the strips carry the paper's MISSING strength: the paper is what is left
   for (const side of ['l', 'r', 't', 'b']) jobs.push(async (paint) => {
     const across = side === 'l' || side === 'r';
-    for (const depth of across ? [88, 92, 96, 100, 104, 120, 140, 160, 180, 200, 220, 240, 262] : d[side]) {
+    for (const depth of across ? [POP, 88, 92, 96, 100, 104, 120, 140, 160, 180, 200, 220, 240, 262] : d[side]) {
       const s = await paint(`;mask:linear-gradient(#000,#000), ${url(all[`strip:${side}`])} 0 0 / 100% 100%;mask-composite:subtract`, across ? depth : L, across ? L : depth);
       const at = { l: (i, k) => s(k, i), r: (i, k) => s(depth - 1 - k, i), t: (i, k) => s(i, k), b: (i, k) => s(i, depth - 1 - k) }[side];
       record.strips[side][depth] = LEVELS.flatMap((v) => stretches(contour(L, depth, v, at), NEAR, true));

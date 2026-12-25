@@ -35,21 +35,24 @@ const test = () => (import.meta.env.MODE === 'e2e' || import.meta.env.MODE === '
  *  @param {string} kind @param {string} [own] @returns {number} */
 export const edgeTurn = (kind, own) => (test() ? test()[kind] ?? 0 : own ? fnv(`${own}:${kind}`) % 12 : site[kind]);
 
-/** The settlements saved from a draft since this document was loaded, each with the address the draft stood at: they keep the draft's
- *  edge until the next load, so no edge changes under a reader's eyes. */
-const saved = /** @type {Record<string, string>} */ ({});
+/** The address of a saved settlement. @param {string | number} id */
+export const savedAt = (id) => ({ pathname: `/settlements/${encodeURIComponent(id)}`, search: '' });
+
+/** The settlements saved from a draft since this document was loaded (store/settlementSliceHelpers.js, where every save of one lands): they
+ *  keep the draft's edge until the next load, so no edge changes under a reader's eyes. */
+const saved = new Set();
 /** @param {string | number} id */
-export const keepEdge = (id) => { saved[`/settlements/${encodeURIComponent(id)}`] ??= window.location.pathname; };
+export const keepEdge = (id) => { saved.add(savedAt(id).pathname); };
 
 /** The settlement an address stands for: `/settlements/<id>` (its previews too) or `/gallery/<slug>` (also written `?slug=`); undefined for
  *  none. @param {{ pathname: string, search: string }} at @returns {string | undefined} */
 export const settlementAt = ({ pathname, search }) => /^\/(settlements|gallery)\/[^/?]+/.exec(pathname + search.replace(/^.*[?&]slug=([^&]+).*/, '/$1'))?.[0];
 
-/** A settlement's sheet: the address its edges are dealt from, and `id`, whose number they take (none: the document's turn).
- *  @param {{ pathname: string, search: string }} at */
+/** A settlement's sheet: the address its edges are dealt from, and `id`, whose number they take (none: a draft, which takes the document's turn
+ *  and Forge's address). @param {{ pathname: string, search: string }} at */
 function sheetAt(at) {
-  const own = settlementAt(at), draft = own && !test() ? saved[own] : undefined;
-  return { address: draft || own || at.pathname, id: draft ? undefined : own };
+  const own = settlementAt(at), draft = saved.has(own);
+  return { address: draft ? '/forge' : own || at.pathname, id: draft ? undefined : own };
 }
 
 /** Four offsets as the wrapper's own properties. @param {string} name @param {string} address @param {number} turn @param {boolean} [sheet] */
@@ -69,5 +72,6 @@ export function edgeStyle(at, paper, dossier) {
   return { '--ribbon-x': `${edgeTurn('ribbon') * RIBBON_STEP}px`,
     ...(paper && (dossier ? { ...offsets('paper', address, dealt('dossier'), true), ...offsets('mark', address, dealt('mark')) } : paperEdge(at.pathname))) };
 }
-/** The number of the settlement's sheet that stands at the window's address: its paper's and its dark band's, one and the same. */
-export const sheetTurn = () => (typeof window === 'undefined' ? 0 : edgeTurn('dossier', sheetAt(window.location).id));
+/** The number of a settlement's sheet, its paper's and its dark band's, one and the same: of the one saved as `id`, where its page stands on
+ *  Forge's address (generate/SavedOnCreate.jsx), or of the one at the window's address. @param {string | number | null} [id] */
+export const sheetTurn = (id) => (typeof window === 'undefined' ? 0 : edgeTurn('dossier', sheetAt(id == null ? window.location : savedAt(id)).id));

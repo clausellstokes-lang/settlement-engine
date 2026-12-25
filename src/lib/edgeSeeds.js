@@ -20,43 +20,41 @@ export function turnSeeds(text, salt) {
 }
 const SEED = /(seed%3D%22)(\d+)/g;
 
-/** The image a page's sheet of style names `prop`, for the width the window has now: read on an element that wears that page's mark, `el` or
- *  (`wash`: the page's name) one stood up for the reading. A dark band is mounted at times before its page has changed the wrapper's mark.
- *  @param {HTMLElement} el @param {string} prop @param {string} [wash] */
-function imageOf(el, prop, wash) {
-  const at = wash ? document.body.appendChild(Object.assign(document.createElement('i'), { className: 'page-wash', hidden: true })) : el;
-  if (wash) at.dataset.wash = wash;
-  const text = getComputedStyle(at).getPropertyValue(prop).trim();
-  if (wash) at.remove();
-  return text;
-}
-
-/** Lays an image on `el` as the property `to`, turned; read again where a phone's own image takes over (600 px), by its own numbers. `read`
- *  gives the image as it stands. @param {HTMLElement} el @param {string} to @param {() => string} read @param {number | readonly number[]} salt
- *  @param {number | readonly number[]} [onPhone] @returns {() => void} the way back */
-function layTurned(el, to, read, salt, onPhone = salt) {
+/** Lays images on `el`, each as a property of its own, turned: all taken off, all read in one pass, then all written, so the styles are worked
+ *  out once whatever their number; and again where a phone's own images take over (600 px), by their own numbers, one listener for them all.
+ *  `wash`: the page whose sheet of style names the images; they are read on an element that wears its mark, stood up for the reading, for a dark
+ *  band is mounted at times before its page has changed the wrapper's mark. Without it `el` wears the mark itself.
+ *  @typedef {number | readonly number[]} Salt
+ *  @param {HTMLElement} el @param {{ from: string, to: string, salt: Salt, onPhone: Salt }[]} images @param {string} [wash] @returns {() => void} the way back */
+function layTurned(el, images, wash) {
   const phone = typeof window.matchMedia === 'function' ? window.matchMedia('(max-width: 600px)') : null;
+  const off = () => images.forEach(({ to }) => el.style.removeProperty(to));
   const lay = () => {
-    el.style.removeProperty(to);
-    const text = read(), by = phone?.matches ? onPhone : salt;
-    if (text) el.style.setProperty(to, by ? turnSeeds(text, by) : text);
+    off();
+    const at = wash ? document.body.appendChild(Object.assign(document.createElement('i'), { className: 'page-wash', hidden: true })) : el;
+    if (wash) at.dataset.wash = wash;
+    const styles = getComputedStyle(at), texts = images.map(({ from }) => styles.getPropertyValue(from).trim());
+    if (wash) at.remove();
+    images.forEach(({ to, salt, onPhone }, i) => {
+      const by = phone?.matches ? onPhone : salt;
+      if (texts[i]) el.style.setProperty(to, by ? turnSeeds(texts[i], by) : texts[i]);
+    });
   };
   lay();
   phone?.addEventListener?.('change', lay);
-  return () => { phone?.removeEventListener?.('change', lay); el.style.removeProperty(to); };
+  return () => { phone?.removeEventListener?.('change', lay); off(); };
 }
 
 /** A settlement's dark band: the page's image `--wash-dark` at the number `turn`, laid on its bar as `--dark-turned`, which src/styles/siteWash.css
  *  draws. @param {HTMLElement} bar @param {number} turn */
-export const layDarkBand = (bar, turn) => layTurned(bar, '--dark-turned', () => imageOf(bar, '--wash-dark', 'dossier'), DARK_SALTS[turn], DARK_PHONE_SALTS[turn]);
+export const layDarkBand = (bar, turn) => layTurned(bar, [{ from: '--wash-dark', to: '--dark-turned', salt: DARK_SALTS[turn], onPhone: DARK_PHONE_SALTS[turn] }], 'dossier');
 
-/** The same for what a component draws: `salts`, a number a property. @param {{ current: any }} ref @param {Record<string, number>} salts */
+/** The same for what a component draws: `salts`, a number a property; where each is 0 nothing is read and nothing laid.
+ *  @param {{ current: any }} ref @param {Record<string, number>} salts */
 export function useTurnedEdges(ref, salts) {
   const key = JSON.stringify(salts);
   useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const back = Object.entries(JSON.parse(key)).filter(([, salt]) => salt).map(([prop, salt]) => layTurned(el, prop, () => imageOf(el, prop), salt));
-    return () => back.forEach((undo) => undo());
+    const el = ref.current, images = Object.entries(JSON.parse(key)).filter(([, salt]) => salt).map(([prop, salt]) => ({ from: prop, to: prop, salt, onPhone: salt }));
+    return el && images.length ? layTurned(el, images) : undefined;
   }, [ref, key]);
 }
