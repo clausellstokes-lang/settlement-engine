@@ -56,6 +56,7 @@ async function toTab(page, group, tab) {
 }
 /** "Actions" of the row beside the search, where no bookmark stands ("Jump to" stands left of it since 2026-12-25). */
 const ACTIONS = '.lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl';
+const LINES = '.lk-dr-row__menu[aria-label="Actions"]';
 /** The page opened as a person opens it. */
 async function openPage(page, p) {
   await toTab(page, p.group, p.tab);
@@ -141,8 +142,8 @@ test('at 1024 "Actions" of an editing page opens its lines right under the word,
   test.setTimeout(150_000);
   await open(page, 1024, 768);
   await openPage(page, PAGES.find((p) => p.act === 'Change resources'));
-  const word = page.locator(ACTIONS); const lines = page.locator('.lk-dr-row__menu');
-  const at = () => page.evaluate((actions) => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(); return { word: r(actions).top, foot: r(actions).bottom, lines: r('.lk-dr-row__menu')?.top, heading: r('.ek-page__heading').top, y: scrollY }; }, ACTIONS);
+  const word = page.locator(ACTIONS); const lines = page.locator(LINES);
+  const at = () => page.evaluate(([actions, list]) => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(); return { word: r(actions).top, foot: r(actions).bottom, lines: r(list)?.top, heading: r('.ek-page__heading').top, y: scrollY }; }, [ACTIONS, LINES]);
   await page.evaluate(() => window.scrollTo(0, 0));
   await settle(page);
   // at the head

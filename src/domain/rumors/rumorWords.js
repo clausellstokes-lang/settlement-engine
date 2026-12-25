@@ -56,6 +56,20 @@ const houseNamed = (name, s) => {
   const noun = institutionSentenceNoun(name, s);
   return !noun ? '' : /^(?:the|a|an)\s/i.test(noun) ? noun : `the ${noun}`;
 };
+/** The houses named by whoever keeps them ("the priest"), and the bodies of armed people, which are found at their post. */
+const KEPT_BY = /(?:^|\s)(?:priest|midwife|healer|apothecary|pawnbroker|fishmonger|maltster|stable master|scribe|hedge wizard|trader|baker|money changer)s?$/;
+const ARMED_BODY = /(?:^|\s)(?:levy|militia|watch|hired blades)$/;
+/**
+ * A HOUSE AS A PLACE ONE STANDS AT: "the inn" as it is named; a house named by its keeper is the keeper's ("Told at the priest's"); an armed body is met
+ * at its post. A name of the maker's own stays as it was written.
+ * @param {string} name @param {Record<string, unknown>} s the town's record @returns {string}
+ */
+const houseWhere = (name, s) => {
+  const named = houseNamed(name, s);
+  if (named !== named.toLowerCase()) return named;
+  const post = ARMED_BODY.test(named);
+  return post || KEPT_BY.test(named) ? `${named}${named.endsWith('s') ? "'" : "'s"}${post ? ' post' : ''}` : named;
+};
 /**
  * The lines of a pool a crisis of the town refuses (`rumorLineDeclarations.js`) are passed over where a line is told.
  * @param {Record<string, unknown>} s @returns {(line: { id: string }) => boolean}
@@ -209,7 +223,7 @@ function tell(s, r, said) {
   // WHERE IT IS HEARD
   const place = r.place && str(r.place.name) ? r.place : null;
   const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
-  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseNamed(str(place.name), s) : '', teller: pick(tellers, 'teller') });
+  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseWhere(str(place.name), s) : '', teller: pick(tellers, 'teller') });
   // THE MAKER'S FOLD
   const { kind, so } = soOf(r, fill);
   const card = /** @type {{ kind: string, id: string }} */ (r.card);
@@ -266,7 +280,7 @@ function fillOf(s, r) {
     house: r.house ? houseNamed(str(houseOf(r.house)?.name) || str(r.house), s) : '',
     wrongHouse: r.wrongHouse ? houseNamed(str(r.wrongHouse), s) : '',
     // the place by its kind: where the rumor is heard, else the town by its name
-    where: r.place && str(r.place.name) ? houseNamed(str(r.place.name), s) : str(s.name),
+    where: r.place && str(r.place.name) ? houseWhere(str(r.place.name), s) : str(s.name),
   };
   const told = { ...fill, ...(r.kind === 'false' && OPEN_MATTERS.includes(matter) && !POWER_MATTERS.includes(matter) ? { person: fill.target } : {}),
     ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
@@ -285,7 +299,7 @@ function heardAt(s, id, name) {
   if (!house) return put(pick('heard.none', 'heard'), { teller: pick('teller.none', 'teller') });
   const family = houseFamilyOf(house) || '';
   const tellers = RUMOR_LINES[`teller.${family}`] ? `teller.${family}` : 'teller.none';
-  return put(pick('heard', 'heard'), { place: houseNamed(name, s), teller: pick(tellers, 'teller') });
+  return put(pick('heard', 'heard'), { place: houseWhere(name, s), teller: pick(tellers, 'teller') });
 }
 
 /**

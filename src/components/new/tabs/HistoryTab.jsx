@@ -112,7 +112,7 @@ export function TensionRow({t, settlement}) {
       {(!desc || stands(address, desc)) && <p>{desc ? <FieldWords part={address} field={desc}><HistoryMentions text={v.text}/></FieldWords> : <HistoryMentions text={v.text}/>}</p>}
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
       {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
-      {t.factions?.length>0&&<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {orderByName(t.factions,(f)=>f).map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<HistoryMentions text={f} structural/></React.Fragment>)}</p>}
+      {t.factions?.length>0&&<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {orderByName(t.factions,(f)=>f).map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<HistoryMentions text={sideShown(f)} structural/></React.Fragment>)}</p>}
     </Entry>
   );
 }
@@ -265,3 +265,4 @@ import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mar
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { OFF_THE_RECORD } from '../../../copy/offTheRecord.js'; // at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
+import { sideShown } from '../../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves
