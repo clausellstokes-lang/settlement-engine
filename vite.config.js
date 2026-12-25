@@ -709,6 +709,14 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/crisis/castWants.js',
   '/src/domain/display/tensionCauseHolds.js',
 ];
+/**
+ * A STEP OF THE FORGE THAT LIVES IN THE DOMAIN (2026-12-24). It asks a generator which people of its culture a settlement is, and resolveCulture.js
+ * (pinned above) for the culture: by the derivation it rode `engine-shared-lazy`, which then waited for `engine` and for coherence-lazy while both
+ * wait for it, and the built site did not start. Its readers are the forge and the change pages, which load the forge's pieces anyway, so it rides
+ * with the generators (the rule for /src/generators/ below). @guarded-by tests/build/bootSmoke.test.js (stage 1).
+ */
+const RIDES_WITH_THE_GENERATORS = '/src/domain/seat/titleAsHeld.js';
+ENGINE_SHARED_DOMAIN.delete(RIDES_WITH_THE_GENERATORS);
 for (const frag of ENGINE_SHARED_DOMAIN_EXCISIONS) ENGINE_SHARED_DOMAIN.delete(frag);
 for (const frag of FIRSTPAINT2_LAZY_DOMAIN) ENGINE_SHARED_DOMAIN.delete(frag);
 const isEngineSharedDomain = (id) => {
@@ -1611,7 +1619,7 @@ export default defineConfig({
             const leaf = /\/src\/(?:generators\/(?:economy\/(?:incomeLineSiblings|finishedGoodsDemand|nativeEconomicInputs)|people\/(?:poolMap|dealingLinesOfTown)|services\/(?:institutionServices|serviceRolls)|stressNarrative|generationContext|pipeline|demandProfile|recordBatteryFindings|institutionToggleReader|tradeCommodity|threatDefensePolicy)|lib\/proseSeams|domain\/supply\/depositWithholding)\.js$/.exec(id);
             if (leaf) return `engine-leaf-${id.slice(id.lastIndexOf('/') + 1, -3)}`;
           }
-          if (id.includes('/src/generators/'))
+          if (id.includes('/src/generators/') || id.includes(RIDES_WITH_THE_GENERATORS))
             return 'engine';
 
           // ── Data tables (static, highly cacheable) ────────────────
