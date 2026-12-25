@@ -86,7 +86,7 @@ const KEEP = [
   ['r2r-metropolis-13', STRATEGIC, 'within reach of the sea routes, and ships of war can put in'],
   ['r2r-town-7', STRATEGIC, 'caravan route'],
   ['r2r-town-17', 'River ferry', 'the crossing rights held in one family'],
-  ['r2r-town-28', 'Traveling performers', 'Bards, jugglers, acrobats'],
+  ['r2r-town-28', 'Traveling performers', 'Bards, jugglers, and acrobats'],
   ['r2r-town-15', 'Fish market', 'sold by weight'],
 ];
 

@@ -58,9 +58,18 @@ describe('W2-FIX-DATA-3: the round\'s high lines in this lane\'s files', () => {
   test('a place of one forge does not "live by its forges"; a town of many still may (rw3-hamlet-plague_onset-1)', async () => {
     const { ARRIVAL_SENSES } = await import('../../src/data/arrivalProse.js');
     const smiths = ARRIVAL_SENSES.find((s) => s.key === 'smiths');
+    // three lines have a twin for a place of one forge since: it names the one smithy, and a town or larger refuses it
+    const small = (smiths?.dominant || []).filter((/** @type {any} */ l) => (l.excludes || []).includes('tier: ≥ town'));
+    expect(small).toHaveLength(3);
     for (const line of smiths?.dominant || []) {
-      for (const tier of ['thorp', 'hamlet', 'village']) expect(refusedAt(line, tier), tier).toBe(true);
-      for (const tier of ['town', 'city', 'metropolis']) expect(refusedAt(line, tier), tier).toBe(false);
+      const ofOne = small.includes(line);
+      for (const tier of ['thorp', 'hamlet', 'village']) expect(refusedAt(line, tier), tier).toBe(!ofOne);
+      for (const tier of ['town', 'city', 'metropolis']) expect(refusedAt(line, tier), tier).toBe(ofOne);
+    }
+    for (const line of small) {
+      const said = String(typeof line.text === 'function' ? line.text('Here') : line.text);
+      expect(said).toMatch(/\bsmithy\b/);
+      expect(said).not.toMatch(/forges|smithies/); // anchored: the same line is shown directly above to name the one smithy
     }
     const hamlet = born('rw3-hamlet-plague_onset-1');
     expect(hamlet.institutions.some((/** @type {any} */ i) => i.name === 'Resident smith (part-time)'), 'its one smith').toBe(true);

@@ -115,7 +115,7 @@ describe('governance narrative institutional phrasing', () => {
     });
 
     expect(result.recentConflict).toBe(
-      "Several households disappeared following a tax audit. The watch's commander has not been available for comment.",
+      "Several households disappeared after their taxes were checked. The watch's commander has said nothing about it.",
     );
   });
 
@@ -153,7 +153,7 @@ describe('governance narrative institutional phrasing', () => {
 
     expect(result).toEqual({
       stability: 'Tense (external threat)',
-      recentConflict: 'Relations with Grimhold have soured, and everyone here knows it.',
+      recentConflict: 'Everyone here knows that relations with Grimhold have soured.',
     });
   });
 });

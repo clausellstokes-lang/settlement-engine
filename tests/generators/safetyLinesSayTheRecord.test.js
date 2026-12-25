@@ -58,7 +58,7 @@ describe('the law, over births of every size', () => {
       const s = birth(seed); const courthouse = defenseFactsOf(s).hasCourthouse;
       for (const t of linesOf(s)) {
         read++;
-        if (/\b(?:the|a) court\b|only a court|working court|functioning court/.test(t) && !/without (?:a |a working )?court|with no court/.test(t)) expect(courthouse, `${seed}: ${t}`).toBe(true);
+        if (/\b(?:the|a) court\b|only a court|working court|functioning court/.test(t) && !/without (?:a |a working )?court|with no court/i.test(t)) expect(courthouse, `${seed}: ${t}`).toBe(true);
         if (SMALL.includes(s.tier)) expect(/\bdistricts?\b|military command/.test(t), `${seed} ${s.tier}: ${t}`).toBe(false);
         if (/does little harm/.test(t)) expect(factsOf({ institutions: s.institutions }).crime, `${seed}: ${t}`).not.toBe('organized'); // anchored: `read` counts the lines read, asserted below
       }

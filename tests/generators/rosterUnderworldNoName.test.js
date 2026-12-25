@@ -34,13 +34,13 @@ describe("the roster's informant names only the underworld the town has", () => 
 
   it('A1: a named criminal power and no thieves\' guild — the local underworld, never the power\'s name', () => {
     const what = secretIn([COUNCIL, { faction: 'The Shadow Compact', category: 'criminal', power: 20 }], [{ name: 'Fence (word of mouth)', category: 'Criminal' }]);
-    expect(what).toBe('On the payroll of the local underworld as a silent informant');
+    expect(what).toBe('On the payroll of the local underworld, and tells it what they hear');
     expectAbsentWithAnchor(what, 'Shadow Compact', 'the local underworld');
   });
 
   it('A2: a thieves\' guild house keeps the line; no crime at all reads a powerful outside interest', () => {
     expect(secretIn([COUNCIL], [{ name: "Thieves' guild chapter", category: 'Criminal' }])).toBe(INFORMANT);
-    expect(secretIn([COUNCIL], [{ name: 'Market square', category: 'Economy' }])).toBe('On the payroll of a powerful outside interest as a silent informant');
+    expect(secretIn([COUNCIL], [{ name: 'Market square', category: 'Economy' }])).toBe('On the payroll of a powerful outside interest, and tells it what they hear');
   });
 
   const CENSUS_DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -48,7 +48,7 @@ describe("the roster's informant names only the underworld the town has", () => 
 
   it('A3: the reader\'s town (a fence, no guild) speaks of the local underworld; a guild town keeps its guild', () => {
     const reader = born('r2r-town-26');
-    expect(reader.npcs.find((/** @type {any} */ n) => n.role === 'the tavern keeper')?.secret?.what).toBe('On the payroll of the local underworld as a silent informant');
+    expect(reader.npcs.find((/** @type {any} */ n) => n.role === 'the tavern keeper')?.secret?.what).toBe('On the payroll of the local underworld, and tells it what they hear');
     expect(reader.npcs.map((/** @type {any} */ n) => String(n.secret?.what || '')).filter((t) => /thieves['’]? guild/i.test(t))).toEqual([]);
     const guild = born('r2r-town-80');
     expect(guild.npcs.some((/** @type {any} */ n) => n.secret?.what === INFORMANT)).toBe(true);

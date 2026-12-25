@@ -52,11 +52,11 @@ describe('COHERENCE-POWERS-7 leftover 1 · the rule, in its home', () => {
   const LINE = "On the payroll of the thieves' guild, and tells it what they hear";
   it('no crime at all: F4\'s "a powerful outside interest"', () => {
     expect(withTownsOwnUnderworld(LINE, { present: false, factions: [], houses: [] }, null))
-      .toBe('On the payroll of a powerful outside interest as a silent informant');
+      .toBe('On the payroll of a powerful outside interest, and tells it what they hear');
   });
   it('crime with no thieves\' guild: "the local underworld", and never a criminal power\'s name', () => {
     expect(withTownsOwnUnderworld(LINE, { present: true, factions: ['The Black Circle'], houses: ['Smuggling network'] }, 'The Black Circle'))
-      .toBe('On the payroll of the local underworld as a silent informant');
+      .toBe('On the payroll of the local underworld, and tells it what they hear');
     expect(withTownsOwnUnderworld("Is on the thieves' guild payroll", { present: true, factions: [], houses: ['Rival gangs'] }, null))
       .toBe('Is on the payroll of the local underworld');
   });
@@ -94,7 +94,7 @@ describe('COHERENCE-POWERS-7 leftover 1 · the four minted faces of the census\'
     // RE-KEYED BY IDENTITY (TAIL-TITLES K-C): a minted face is found by the FACE it holds (`institution.title`); a woman
     // lord's title reads "the lady" (r2r-metropolis-213's minted lord is a woman)
     expect(faces.filter((c) => (c.institution?.title ?? c.title) === title).map((c) => c.secret?.what))
-      .toContain('On the payroll of the local underworld as a silent informant');
+      .toContain('On the payroll of the local underworld, and tells it what they hear');
   }), 'every minted face of the four towns reads "the local underworld", and no minted face names a guild the town lacks');
   }, 240_000);
 });

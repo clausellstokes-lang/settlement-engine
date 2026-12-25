@@ -52,7 +52,7 @@ describe('a secret names merchants only where the roster holds a market (R2-CODE
     const out = merged([{ name: 'Access to parish church' }], 'hamlet');
     expect(out.map((/** @type {any} */ n) => `${n.secret.what} | ${n.secret.stakes}`).filter((t) => /merchant/i.test(t))).toEqual([]);
     expect(out.slice(1).map((/** @type {any} */ n) => n.secret)).toEqual(cards().slice(1).map((c) => c.secret));
-    expect(out[0].secret.what).toBe("Runs a protection scheme targeting the very households they're supposed to serve");
+    expect(out[0].secret.what).toBe("Takes money for protection from the very households they're supposed to serve");
   });
   it('with a market they stand as dealt', () => {
     const out = merged([{ name: 'Weekly market' }], 'village');

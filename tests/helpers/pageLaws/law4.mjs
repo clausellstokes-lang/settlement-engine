@@ -55,7 +55,7 @@ const LORD_FACT = /lord|noble|feudal|baron|count(?!ing|er|ry|y)|duk|ducal|crown|
 const FIRED_CLAY = /\bfired clay\b|\bbrick dust\b|\bpottery kilns?\b/i;
 const CLAY_HOUSE = /potter|brick|tile|ceramic|kiln(?!s?\b.*charcoal)/i;
 /** 4n PATRON (C30295): a hook gives a person a post owed to a patron; that person's house card says nobody named them. */
-const PATRON = /\bowes? (?:their|his|her) (?:post|position|office|seat|appointment) to a patron\b/i;
+const PATRON = /\bowes? (?:their|his|her) (?:post|position|office|seat|appointment) to a patron\b|\bthe patron who got (?:them|him|her) (?:their|his|her) (?:post|position|office|seat|appointment)\b/i;
 const NOT_NAMED = /\bNobody named them to it\b|\bwith no appointment\b/i;
 /** 4n FOUNDING (C22786): the Overview's founding claim against the History's origin. */
 // PRECISION (720 draw, seed 516): "The road was here first. The settlement grew along its verge" read WEAK beside a stronghold's or

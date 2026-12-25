@@ -111,9 +111,9 @@ describe('F11 unit 2 · the reserve line', () => {
     expect(defenseWordsFindings(s, line)).toEqual([]);
   });
   it('a walled place keeps the line to the byte, sentence by sentence', () => {
-    const line = 'The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. The Flood is the reason.';
+    const line = 'The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. It has done so since the Flood';
     expect(resolveSiblingSentences(line, POLITICAL_FLAVOR_SIBLINGS, OPTS(factsOf({ institutions: [{ name: 'Massive Walls', category: 'Defense' }] })))).toBe(line);
-    expect(resolveSiblingSentences(line, POLITICAL_FLAVOR_SIBLINGS, OPTS(factsOf({ institutions: [] })))).toBe('The settlement keeps more in reserve than its size explains: granaries a little too large, stores a little too deep. The Flood is the reason.');
+    expect(resolveSiblingSentences(line, POLITICAL_FLAVOR_SIBLINGS, OPTS(factsOf({ institutions: [] })))).toBe('The settlement keeps more in reserve than its size explains: granaries a little too large, stores a little too deep. It has done so since the Flood');
   });
 });
 

@@ -14,7 +14,7 @@
   "rows": [
     {
       "id": "#0",
-      "text": "Speaks in short, clipped sentences: every word intentional",
+      "text": "Speaks in short, clipped sentences",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -22,7 +22,7 @@
     },
     {
       "id": "#1",
-      "text": "Verbose and elaborate; takes three sentences where one would do",
+      "text": "Takes three sentences where one would do",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -30,7 +30,7 @@
     },
     {
       "id": "#2",
-      "text": "Peppers speech with trade or craft jargon even in unrelated contexts",
+      "text": "Uses the words of their trade whatever the talk is about",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -38,7 +38,7 @@
     },
     {
       "id": "#3",
-      "text": "Speaks softly, forcing others to lean in",
+      "text": "Speaks so softly that others have to lean in",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -54,7 +54,7 @@
     },
     {
       "id": "#5",
-      "text": "Uses the formal royal 'we' (old habit from a previous station)",
+      "text": "Says 'we' for 'I', a habit from an earlier post",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -62,7 +62,7 @@
     },
     {
       "id": "#6",
-      "text": "Pauses mid-sentence to choose words with visible care",
+      "text": "Stops in mid-sentence to look for the right word",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -70,7 +70,7 @@
     },
     {
       "id": "#7",
-      "text": "Deflects personal questions with philosophical tangents",
+      "text": "Turns to philosophy when asked anything personal",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -78,7 +78,7 @@
     },
     {
       "id": "#8",
-      "text": "Speaks as if dictating a letter, formal even in crisis",
+      "text": "Speaks as if dictating a letter",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -94,7 +94,7 @@
     },
     {
       "id": "#10",
-      "text": "Uses understatement and dry humour as a defence mechanism",
+      "text": "Understates everything, and jokes drily when pressed",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -102,7 +102,7 @@
     },
     {
       "id": "#11",
-      "text": "Defaults to numbers and specifics: 'three days', never 'some days'",
+      "text": "Says 'three days' where others say 'some days'",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -118,7 +118,7 @@
     },
     {
       "id": "#13",
-      "text": "Uses softening phrases that make every statement sound like a question",
+      "text": "Softens every statement until it sounds like a question",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -134,7 +134,7 @@
     },
     {
       "id": "#15",
-      "text": "Speaks in analogies and metaphors, even when clarity would serve better",
+      "text": "Answers in comparisons, even when asked for a plain yes or no",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -158,7 +158,7 @@
     },
     {
       "id": "#18",
-      "text": "Addresses strangers formally and familiars by diminutives",
+      "text": "Formal with strangers, and has a pet name for everyone they know",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -166,7 +166,7 @@
     },
     {
       "id": "#19",
-      "text": "Uses long pauses as punctuation, sits comfortably in silence",
+      "text": "Leaves long silences and does not mind them",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -174,7 +174,7 @@
     },
     {
       "id": "#20",
-      "text": "Never interrupts, waits out even the longest speaker, then answers the first point only",
+      "text": "Never interrupts, then answers only the first point",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -182,7 +182,7 @@
     },
     {
       "id": "#21",
-      "text": "Answers questions with inventories: 'Three reasons. First.'",
+      "text": "Answers with a numbered list: 'Three reasons. First.'",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -190,7 +190,7 @@
     },
     {
       "id": "#22",
-      "text": "Trails off mid-sentence when approaching something they regret knowing",
+      "text": "Trails off just before saying something they should not",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -198,7 +198,7 @@
     },
     {
       "id": "#23",
-      "text": "Speaks quickly when lying, slowly when bargaining. The local traders know the tell",
+      "text": "Talks fast when lying, and the local traders know it",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -206,7 +206,7 @@
     },
     {
       "id": "#24",
-      "text": "Quotes their own past pronouncements as though citing law",
+      "text": "Quotes what they said before as if it were law",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -222,7 +222,7 @@
     },
     {
       "id": "#26",
-      "text": "Prefaces bad news with elaborate courtesy, good news with none",
+      "text": "Turns very polite before giving bad news",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -230,7 +230,7 @@
     },
     {
       "id": "#27",
-      "text": "Wields professional titles with surgical precision. Rank omitted is rank denied",
+      "text": "Careful with titles, and leaves one out to make a point",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -246,7 +246,7 @@
     },
     {
       "id": "#29",
-      "text": "Ends disagreements by restating the other position, slightly wrong",
+      "text": "Ends an argument by repeating the other side slightly wrong",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -254,7 +254,7 @@
     },
     {
       "id": "#30",
-      "text": "Starts every answer with a long breath, as if the question were heavy",
+      "text": "Takes a long breath before every answer",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -278,7 +278,7 @@
     },
     {
       "id": "#33",
-      "text": "Lowers their voice for names, any names",
+      "text": "Lowers their voice for every name",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -286,7 +286,7 @@
     },
     {
       "id": "#34",
-      "text": "Never says 'no': says 'not yet' or 'we shall see'",
+      "text": "Puts off saying no: 'not yet', 'we shall see'",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -302,7 +302,7 @@
     },
     {
       "id": "#36",
-      "text": "Asks the same question twice, a little differently, to see if the answer holds",
+      "text": "Asks the same question twice in different words, to see if the answer holds",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -358,7 +358,7 @@
     },
     {
       "id": "#43",
-      "text": "Says 'to be plain' before being anything but",
+      "text": "Says 'to be plain' before every long answer",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -366,7 +366,7 @@
     },
     {
       "id": "#44",
-      "text": "Speaks of the weather first, always, however urgent the business",
+      "text": "Talks about the weather first, however urgent the business",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -374,7 +374,7 @@
     },
     {
       "id": "#45",
-      "text": "Agrees at length before adding the one word that undoes it: 'but'",
+      "text": "Agrees at length, and then comes the 'but'",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -406,7 +406,7 @@
     },
     {
       "id": "#49",
-      "text": "Corrects others' small errors of fact, gently and without fail",
+      "text": "Gently corrects every small mistake",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -414,7 +414,7 @@
     },
     {
       "id": "#50",
-      "text": "Answers after a silence long enough to make the asker doubt the question",
+      "text": "Waits so long before answering that people ask again",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -438,7 +438,7 @@
     },
     {
       "id": "#53",
-      "text": "Thanks people a little too often",
+      "text": "Thanks people too often",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -454,7 +454,7 @@
     },
     {
       "id": "#55",
-      "text": "Turns orders into requests and requests into favours",
+      "text": "Gives orders as if asking a favour",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -478,7 +478,7 @@
     },
     {
       "id": "#58",
-      "text": "Says a person's name often when speaking to them, like a hand on the arm",
+      "text": "Keeps saying the name of whoever they are talking to",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -494,7 +494,7 @@
     },
     {
       "id": "#60",
-      "text": "Begins in the middle of a thought, as if the listener had been there for the start",
+      "text": "Begins in the middle, and has to be asked what they are talking about",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -566,7 +566,7 @@
     },
     {
       "id": "#69",
-      "text": "Explains by comparison to animals: this one a fox, that one an ox",
+      "text": "Compares everyone to an animal: this one a fox, that one an ox",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -670,7 +670,7 @@
     },
     {
       "id": "#82",
-      "text": "Puts the most important thing last, almost as an afterthought",
+      "text": "Leaves the most important thing till last",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -694,7 +694,7 @@
     },
     {
       "id": "#85",
-      "text": "Talks to animals and tools in the same tone as to people",
+      "text": "Talks to animals, and to tools",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -702,7 +702,7 @@
     },
     {
       "id": "#86",
-      "text": "Gives thanks and apologies in a mutter, complaints clearly",
+      "text": "Mumbles their thanks and their apologies",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -718,7 +718,7 @@
     },
     {
       "id": "#88",
-      "text": "Says 'truly?' to everything, as if nothing had ever been true before",
+      "text": "Says 'truly?' to everything",
       "needs": [],
       "excludes": [],
       "crisis": [],

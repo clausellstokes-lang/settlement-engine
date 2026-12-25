@@ -58,7 +58,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
 const KEEP = /** @type {Array<[string, string]>} */ ([
   ['r2r-village-27', '@military__stable__dominant'], // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the armed calm row's pool, a member of which prints
   ['r2r-village-13', '@c:religious__stable__dominant'], // RE-KEYED BY IDENTITY (PEOPLE-1 B1b): the faith's calm constraint is pooled
-  ['bar0-hamlet-calm-rand-5', 'Úlfeid Vékelsdóttir and Eyvind inn fríski disagree often and trust completely.'], // the pair's first trust line stands
+  ['bar0-hamlet-calm-rand-5', 'Úlfeid Vékelsdóttir and Eyvind inn fríski often disagree. Each has seen the other be right when it was costly, and they trust each other completely.'], // the pair's first trust line stands
 ]);
 
 /** @type {Record<string, string>} */

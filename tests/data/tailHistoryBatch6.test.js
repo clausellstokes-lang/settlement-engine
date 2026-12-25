@@ -115,7 +115,7 @@ const MUST_NOT = [
 // each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-village-23 -> r2r-village-4; r2r-town-9 -> r2r-town-12; r2r-town-50 -> r2r-town-10; r2r-town-40 -> r2r-town-10; r2r-city-18 -> r2r-city-2; r2r-town-21 -> r2r-town-58.
 /** [seed, the true original that must still print] */
 const KEEP = [
-  ['r2r-village-4', /When the occupiers left, they left behind a village of former collaborators and former resisters, none of it ever settled/],
+  ['r2r-village-4', /The occupiers left, and the people who had helped them still had to live beside the people who had fought them/],
   ['r2r-thorp-43', /Racks of drying fish line the way in, and the smell of salt and catch is everywhere\./],
   // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-thorp-22 -> r2r-thorp-44, a thorp whose catch is taken here
   ['r2r-thorp-44', /seems to be gutting, salting or selling fish\./],

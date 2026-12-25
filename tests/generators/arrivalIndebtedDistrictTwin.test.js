@@ -61,7 +61,7 @@ const born = (seed) => {
 };
 const DISTRICT = 'The merchant district of';
 /** The twin's own sentence, under the town's whole name (2026-12-22: a town's name may be two words). @param {string} name */
-const twinOf = (name) => new RegExp(`^The best-kept street of ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} looks prosperous\\. The rest of the settlement, visible further in, looks like it has been waiting for that street's prosperity to reach it for some years\\. `);
+const twinOf = (name) => new RegExp(`^The best-kept street of ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} looks prosperous\\. The rest of the settlement, further in, has been waiting some years for its share\\. `);
 /** The base's scenes after the hook (560d1687c → 21032205a: the lane before this cure), beat for beat. */
 const REST = {
   // BAR2-PLACES (PL1, 2026-11-15; re-keyed by identity): the slavic oven line's reword, same slot

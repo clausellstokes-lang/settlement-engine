@@ -7,7 +7,7 @@ import { shapingEventOfCharacter } from '../../src/domain/facts/shapingEvent.js'
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
-const END = 'changed everything here; the place was rebuilt afterwards';
+const END = 'the place was rebuilt afterwards';
 
 describe('the character of a place by its worst event', () => {
   it('says that the event changed everything, and not that the buildings stood', async () => {

@@ -68,8 +68,8 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
 
   it('(a) the detector fires on each arm of a constructed record (the positive controls)', () => {
     const place = oneEventOneTellingInstances({ history: {
-      historicalEvents: [{ templateType: 'wild_magic', name: 'The Wild Magic', yearsAgo: 252, description: 'A surge of magic no one could contain marked the temple district and everyone caught in it, and what it did has never entirely worn away' }],
-      currentTensions: [{ type: 'wild_magic', description: "An uncontrolled surge of magic left its mark on the merchants' quarter and on the people who were there, and the effects have never fully faded" }],
+      historicalEvents: [{ templateType: 'wild_magic', name: 'The Wild Magic', yearsAgo: 252, description: 'A surge of magic that nobody could contain came down on the temple district and everyone in it, and what it did has not worn off' }],
+      currentTensions: [{ type: 'wild_magic', description: "An uncontrolled surge of magic struck the merchants' quarter and the people who were there, and not all of the effects have gone" }],
     } });
     expect(place.map((i) => [i.arm, i.values])).toEqual([['PLACE', ['the temple district', "the merchants' quarter"]]]);
     const date = oneEventOneTellingInstances({ history: {
@@ -77,7 +77,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
       legacyAnnotations: [{ annotation: 'As of the founding survey, the Succession Crisis (90 years ago) hit the settlement hard' }],
     } });
     expect(date.map((i) => [i.arm, i.values])).toEqual([['DATE', ['110', '90']]]);
-    const shape = oneEventOneTellingInstances({ history: { historicalCharacter: 'The Interregnum is why this place looks as it does: it stood here before, but what stands today was rebuilt afterwards' } },
+    const shape = oneEventOneTellingInstances({ history: { historicalCharacter: 'The Interregnum is why this place looks as it does, and little here is as it was before' } },
       [variantByVid({ leaf: 'general', blockId: 'DS-GEN-16', poolKey: 'LEGACY-SHIFTED', vid: 2, slots: { settlement: 'Fortesaltus', calamity: 'Pilgrimage', timeband_age: 'older than anyone living' } })]);
     expect(shape.map((i) => [i.arm, i.values])).toEqual([['SHAPE', ['interregnum', 'pilgrimage']]]);
   });
@@ -86,7 +86,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     const h = born('bar0-metropolis-calm-rand-161').history;
     const ev = h.historicalEvents.find((/** @type {any} */ e) => e.templateType === 'wild_magic');
     const tn = h.currentTensions.find((/** @type {any} */ t) => t.type === 'wild_magic');
-    expect(ev.description).toMatch(/marked the temple district/); // KEEP: the past event's own place
+    expect(ev.description).toMatch(/came down on the temple district/); // KEEP: the past event's own place
     // the surge placed ONCE, in the temple district, and not its own past event's sentence
     expect(tn.description).toContain('the temple district');
     expect(tn.description).not.toContain("the merchants' quarter"); // anchored: the same sentence holds 'the temple district' (line above) and is pinned whole by the toBe below
@@ -170,7 +170,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
   const SHAPE_AT_BASE = ['r2r-thorp-14', 'r2r-thorp-54', 'r2r-village-28', 'r2r-village-31', 'r2r-town-9', 'r2r-town-23', 'r2r-town-30', 'r2r-town-34'];
   it('(g) T1-SHAPE: one shaping event a page (the key yields; the census towns read zero)', () => {
     const pools = { 'LEGACY-SHIFTED': [], 'LEGACY-SHIFTED-MARKED': [], 'LEGACY-LINKED': [] };
-    const occupation = 'The Occupation is why this place looks as it does: it stood here before, but what stands today was rebuilt afterwards';
+    const occupation = 'The Occupation is why this place looks as it does, and little here is as it was before';
     expect(shapeYieldingKey('LEGACY-SHIFTED', 'religious conflict', occupation, pools)).toBe('LEGACY-SHIFTED-MARKED');
     expect(shapeYieldingKey('LEGACY-SHIFTED', 'occupation', occupation, pools)).toBe('LEGACY-SHIFTED'); // KEEP: its own event
     expect(shapeYieldingKey('LEGACY-LINKED', 'religious conflict', occupation, pools)).toBe('LEGACY-LINKED'); // KEEP: claims no shape

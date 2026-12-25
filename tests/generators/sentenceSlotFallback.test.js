@@ -43,7 +43,7 @@ describe('the audited generation-time fallbacks (unit 1b)', () => {
   it('power/settlementNarrative.js :: genSuccessionNarr opens the surplus sentence on a capital when no faction is named', () => {
     const lines = genSuccessionNarr({ name: 'Ashby', prosperity: 'Wealthy', viabilityIssues: [] });
     // Re-keyed by identity 2026-11-09 (SW-8 RENAME-POWERS C9-5, the owner's map): the same fallback, "The dominant power".
-    expect(lines).toContain('Ashby is prosperous enough that the real conflicts are about who controls the surplus. The dominant power has the most and wants more.');
+    expect(lines).toContain('There is money in Ashby, and people quarrel over who controls it. The dominant power got the most of it and would like more.');
   });
 });
 

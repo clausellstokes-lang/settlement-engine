@@ -33,7 +33,7 @@ import { INLAND_DESCRIPTIONS } from '../../src/data/inlandDescriptions.js';
 const PER_TIER = 8;
 /** The routed sentences, in either noun: the arms read them before and after the cure. */
 const ROUTED = [
-  /Organised cobblers who shoe the \p{L}+ in boots/u,
+  /Organized cobblers who shoe the \p{L}+ in boots/u,
   /The \p{L}+ is lit by its candles/u,
   /downstream of the rest where a \p{L}+ can manage it/u,
 ];

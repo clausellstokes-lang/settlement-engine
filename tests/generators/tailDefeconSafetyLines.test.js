@@ -50,7 +50,7 @@ const GONE = [
   ['B03371', 'r2s-under_siege-metropolis-2', 'Smugglers move contraband', 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.'],
   // TAIL-CORPUS-DEF-5: the twin re-keyed to its cure's words (no stored food on the Defense tab: defenseWordsFindings)
   ['05801', 'r2s-under_siege-thorp-2', 'Grain, salt and preserved meat are sold in secret', "What food there is goes to whoever can pay the holder's price."],
-  ['18708', 'r2s-insurgency-thorp-2', 'rebel supporters and those who keep order', "Confrontations between the rebels' supporters and those loyal to the current authority."],
+  ['18708', 'r2s-insurgency-thorp-2', 'rebel supporters and those who keep order', "The rebels' supporters brawl with people loyal to those in power."],
   ['16495', 'r2s-religious_conversion-thorp-0', 'nobody is sure who owns the religious buildings, land and endowments', SILENT],
   // BAR6-CRIME, 2026-11-16 (the chair's SV1): re-keyed by identity to its cure's words (the army's contracts, no crown named)
   ['18752', 'r2s-wartime-thorp-3', "Suppliers adulterating grain and leather sold to the army's contracts", 'Deserters passing through need food and silence, and some people here give both'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: an isolated thorp sells nothing to an army's buyers
@@ -68,7 +68,7 @@ const GONE = [
 ];
 /** The liveness anchor of each SILENT pair: a sibling crime line the same profile really prints. */
 const LIVE = {
-  'r2s-wartime-town-117': 'Alchemists and other magical practitioners who operate outside legal channels',
+  'r2s-wartime-town-117': 'Alchemists and other magical practitioners working outside the law sell',
   'r2s-religious_conversion-thorp-0': 'False declarations of conversion are sold',
   'r2s-wartime-thorp-3': 'Deserters passing through need food and silence',
 };
@@ -84,7 +84,7 @@ const KEEP = [
   ['02876', 'r2r-town-51', "A part from the wizard's tower"],
   ['B03371', 'r2s-infiltrated-town-3', 'Smugglers move contraband'],
   ['05801', 'r2r-village-58', 'Grain, salt and preserved meat are sold in secret'],
-  ['18708', 'r2r-thorp-25', 'insurgent supporters and'],
+  ['18708', 'r2r-thorp-25', 'rebel supporters and'],
   ['16495', 'r2s-religious_conversion-hamlet-1', 'nobody is sure who owns the religious buildings, land and endowments'],
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): SEAM-DESKS (2026-11-17) took the leather out of the same line
   // (safetyProfile.js, the war profiteering crime: "the grain and provisions"); the same row, the same town, the line's own words

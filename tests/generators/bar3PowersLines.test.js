@@ -68,14 +68,14 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-9's quarrels (its seat's
   // one quarrel is now with the Merchants, none with the Military); r2r-town-34 is the lowest r2r-town of 200 whose bargain row
   // "both are stronger for it" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
-  ['C51168', 'r2r-town-86', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
+  ['C51168', 'r2r-town-86', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'and both are stronger for it. ‖', 'Even so, the two are now at odds over'],
 ]);
 /** KEEP: [row, town, what is read, the true sibling that still prints] */
 const KEEP = /** @type {Array<[string, string, (t: any) => string, string]>} */ ([
   ['C11669', 'r2s-monster_pressure-town-0', (t) => descOf(t, /military|guard/i), 'Undermanned and underfunded; it enforces the law when it has the people to spare.'],
   ['C27440', 'r2r-town-20', conflictOf, 'The merchants have stopped attending the sessions.'],
   ['C36418', 'r2s-famine-village-0', conflictOf, 'The last harvest failed badly.'],
-  ['C31100', 'r2r-city-10', accountOf, 'Without bargaining with them first, the hall settles nothing large.'], // point 124: the same clause, in the arrangement the town's id draws
+  ['C31100', 'r2r-city-10', accountOf, 'Before anything large is settled, the hall has to bargain with them.'], // point 124: the same clause, in the arrangement the town's id draws
   ['C21481', 'r2r-village-7', (t) => relationOf(t, 'Elder Council', 'Religion'), 'Each props up the other.'],
 ]);
 

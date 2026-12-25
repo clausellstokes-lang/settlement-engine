@@ -27,14 +27,14 @@ describe('the import hook reads the roster for its merchants, born as the app bi
     expectNoSeedFailures(collectSeedFailures(['rr2s-thorp-famine-rand-1', 'rww-village-famine-1'], (seed) => {
       const s = born(seed);
       expect(hasMarketInstitution(s.institutions), `${seed}: no market`).toBe(false);
-      expect(hook(s), `${seed}: no merchants`).toMatch(/and whoever brings the food in is watching it decide\.$/);
+      expect(hook(s), `${seed}: no merchants`).toMatch(/and whoever brings the food in is waiting for the answer\.$/);
     }), 'no market, so no merchants');
   });
   it('a market stands, and the merchants watch (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(['rww-town-famine-1', 'rww-city-famine-1'], (seed) => {
       const s = born(seed);
       expect(hasMarketInstitution(s.institutions), `${seed}: a market stands`).toBe(true);
-      expect(hook(s), `${seed}: the merchants watch`).toMatch(/and the merchants are watching it decide\.$/);
+      expect(hook(s), `${seed}: the merchants watch`).toMatch(/and the merchants are waiting for the answer\.$/);
     }), 'a market stands, and the merchants watch');
   });
 });
