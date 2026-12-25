@@ -114,6 +114,13 @@ for (const [name, viewport] of [['a desk', { width: 1440, height: 900 }], ['a ph
     await go(-1);
     await expect.poll(where).toBe('/compendium/a-z');
     await near(left);
+    // and Back pressed the moment the page has begun to go to the entry: a scroll still under way once took the page gone back to with it
+    await page.evaluate(() => { const stood = window.scrollY; const look = () => { if (window.location.pathname.endsWith('/institutions') && Math.abs(window.scrollY - stood) > 2) window.history.back(); else requestAnimationFrame(look); }; look(); });
+    await page.locator('main a[href="/compendium/institutions#inst-blacksmith"]').click();
+    await expect.poll(where).toBe('/compendium/a-z');
+    await expect(page.locator('main a[href="/compendium/institutions#inst-blacksmith"]')).toBeVisible();
+    await page.waitForTimeout(1000); // longer than such a scroll runs
+    await near(left);
     await go(-1);
     await expect.poll(where).toBe('/compendium');
     await expect(page.locator('h1')).toHaveText('Compendium');
