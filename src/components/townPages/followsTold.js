@@ -13,7 +13,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { backsProjection } from './backsProjection.js';
 import { instName } from './changeSummary.js';
 import {
-  heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, tieLine, TOWN_PAGE_WORDS as W, unityLine,
+  conflictLine, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, tieLine, TOWN_PAGE_WORDS as W, unityLine,
 } from '../../copy/townPages.js';
 
 /**
@@ -23,7 +23,7 @@ import {
  *
  * EVERY LINE IS A DIFFERENCE OF TWO READINGS of the record: the settlement as it stands and the settlement as the change leaves it, which the
  * page has from the one door (domain/townEdit/door.js). Each is read by what the settlement's own pages read it by: a card's parts as the NPCs page
- * prints them, the ties by the word the Relationships page prints, the places in the powers as a card prints them, the powers by the
+ * prints them, the ties and the conflicts by the words the Relationships page prints, the places in the powers as a card prints them, the powers by the
  * projection of "Backs" (backsProjection.js), their unity by the forge's own measure (generators/people/unity.js), who has a part in a crisis as the
  * Crisis page prints it. Nothing is reckoned here, and what does not move is not told. It writes nothing.
  *
@@ -90,6 +90,11 @@ function tiesOf(town) {
     return [JSON.stringify([t.from ?? t.npc1Name, t.to ?? t.npc2Name, kind]), tieLine(nameOf(t.from, t.npc1Name), nameOf(t.to, t.npc2Name), kind)];
   }));
 }
+/** The conflicts between the powers, each by its two and what it is about, as the Relationships page heads it. @param {any} town @returns {Map<string, string>} */
+const conflictsOf = (town) => new Map(list(town?.conflicts).map((c) => {
+  const [one, other, issue] = [words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)];
+  return [JSON.stringify([one, other, issue]), conflictLine(one, other, issue)];
+}));
 /** What the first has and the second has not. @param {Map<string, string>} one @param {Map<string, string>} other */
 const without = (one, other) => orderByName([...one].filter(([key]) => !other.has(key)).map(([, line]) => line), (w) => w);
 
@@ -169,10 +174,12 @@ export function followsTold(before, after, { ofPowers = false } = {}) {
   /** @type {Follows} */
   const none = { cards: { added: [], changed: [], removed: [] }, parts: [] };
   if (!before || !after || before === after) return none;
-  const [ties, tiesNow] = [tiesOf(before), tiesOf(after)];
+  const [ties, tiesNow, conflicts, conflictsNow] = [tiesOf(before), tiesOf(after), conflictsOf(before), conflictsOf(after)];
   const among = [
     { id: 'ties-new', label: W.newTies, lines: without(tiesNow, ties) },
     { id: 'ties-ended', label: W.endedTies, lines: without(ties, tiesNow) },
+    { id: 'conflicts-new', label: W.newConflicts, lines: without(conflictsNow, conflicts) },
+    { id: 'conflicts-ended', label: W.endedConflicts, lines: without(conflicts, conflictsNow) },
     { id: 'institutions', label: W.inInstitutions, lines: institutionsTold(before, after) },
     { id: 'places', label: W.placesInPowers, lines: placesTold(before, after) },
   ];

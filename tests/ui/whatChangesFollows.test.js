@@ -2,7 +2,7 @@
  * WHAT FOLLOWS FROM A CHANGE OF THE PEOPLE, TRUE TO THE LETTER (WHAT CHANGES; the owner's words of 2026-12-25: "every add or edit page should have that what
  * changes column ... noting that adding then introduces things like new ties for NPCs").
  *
- * HELD, over sixty-six settlements of the six sizes, a third under a crisis and some occupied: for an NPC added, edited and deleted and for a backing, the lines of
+ * HELD, over sixty-six settlements of the six sizes, a third under a crisis and some occupied: for an NPC added, edited and deleted, a tie and a conflict given another kind or deleted, and a backing, the lines of
  * the column (townPages/followsTold.js) are exactly the differences the stored record then shows, none missing and none that does not happen, worked out
  * by a reader that shares none of the column's code (tests/helpers/whatChangesRead.js). A change taken back gives the record as it was, and tells nothing.
  */
@@ -46,7 +46,7 @@ describe('the lines are the record\'s own differences, no more and no less', () 
         seen[kind] = (seen[kind] ?? 0) + 1;
       }
     });
-    expect(Object.keys(seen).length, JSON.stringify(seen)).toBeGreaterThan(13);
+    expect(Object.keys(seen).length, JSON.stringify(seen)).toBeGreaterThan(17);
     expect(occupied, 'some stand occupied').toBeGreaterThan(0);
   }, 120_000);
 });

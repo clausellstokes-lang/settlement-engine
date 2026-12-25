@@ -8,6 +8,9 @@ import { personAttributeOptions } from '../../src/domain/townEdit/personAttribut
 import { addablePersonRoles } from '../../src/domain/townEdit/addPerson.js';
 import { listedPowersOf } from '../../src/domain/dossier/powerSupport.js';
 import { offeredPointsOf } from '../../src/domain/townEdit/pushedPowers.js';
+import { tieChoices } from '../../src/domain/townEdit/setTie.js';
+import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
+import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { unityOf } from '../../src/generators/people/unity.js';
 import { statusCase } from '../../src/domain/display/labelCase.js';
 
@@ -54,6 +57,24 @@ export function changesOf(s, i, each = 4) {
     out.push(['own words', { ...set, attribute: 'secret', typed: 'Sold the weir twice over' }]);
     out.push(['name', { ...set, attribute: 'name', value: 'Oswin Thackeray' }]);
   }
+  // the pages of one tie and of one conflict: another kind, another end, and the whole of it deleted
+  const tie = list(s.relationships)[i % Math.max(1, list(s.relationships).length)];
+  if (tie) {
+    const may = tieChoices(s, String(tie.id), {});
+    const kind = may?.kinds.find((k) => k.fits && k.key !== may.tie);
+    if (kind) out.push(['kind of tie', { kind: 'set-tie', id: tie.id, from: may.from, to: may.to, tie: kind.key }]);
+    const other = may?.second.find((id) => id !== may.to && id !== may.from);
+    if (other) out.push(['end of a tie', { kind: 'set-tie', id: tie.id, from: may.from, to: other, tie: may.tie }]);
+    out.push(['delete a tie', { kind: 'remove-tie', id: String(tie.id) }]);
+  }
+  const fight = list(s.conflicts)[i % Math.max(1, list(s.conflicts).length)];
+  if (fight) {
+    const id = CARD_KINDS.conflict.idOf(fight);
+    const may = quarrelChoices(s, id, {});
+    const about = may?.kinds.find((k) => k.fits && k.key !== may.about);
+    if (about) out.push(['kind of conflict', { kind: 'set-quarrel', id, from: may.from, to: may.to, about: about.key }]);
+    out.push(['delete a conflict', { kind: 'remove-quarrel', id }]);
+  }
   const house = houses[i % houses.length];
   const read = offeredPointsOf(s, house);
   if (read && read.listed.length > 1) {
@@ -76,6 +97,7 @@ export function movedBetween(a, b) {
   const [was, now] = [people(a), people(b)];
   const ties = (s) => new Map(list(s.relationships).map((t) => [`${t.from}>${t.to}>${t.typeName || t.type}`, `${people(s).get(String(t.from)).name} and ${people(s).get(String(t.to)).name}: ${statusCase(t.typeName || t.type)}`]));
   const [ta, tb] = [ties(a), ties(b)];
+  const fights = (s) => list(s.conflicts).map((c) => `${words(c.parties[0])} against ${words(c.parties[1])}: ${words(c.issue)}`);
   const at = (s, name) => list(s.npcs).filter((p) => p.institution?.kind === 'house' && p.institution.key === name).length;
   const place = (p, power) => { const m = list(p?.memberships).find((x) => x.power === power); return m ? m.rank ?? 0 : null; };
   const ids = [...new Set([...was.keys(), ...now.keys()])];
@@ -86,6 +108,7 @@ export function movedBetween(a, b) {
   return {
     tiesNew: [...tb].filter(([k]) => !ta.has(k)).map(([, l]) => l).sort(),
     tiesEnded: [...ta].filter(([k]) => !tb.has(k)).map(([, l]) => l).sort(),
+    conflictsNew: fights(b).filter((l) => !fights(a).includes(l)).sort(), conflictsEnded: fights(a).filter((l) => !fights(b).includes(l)).sort(),
     houses: list(b.institutions).filter((h) => at(a, h.name) !== at(b, h.name)).map((h) => `from ${at(a, h.name)} to ${at(b, h.name)}`).sort(),
     /** the people whose place in some power moved, and how many places */
     places: ids.map((id) => {
@@ -120,7 +143,7 @@ export function movedAsTold(told) {
     if (m) cards[m[1]] = [...(cards[m[1]] ?? []), ...m[2].split(', ')];
   }
   return {
-    tiesNew: [...of('ties-new')].sort(), tiesEnded: [...of('ties-ended')].sort(),
+    tiesNew: [...of('ties-new')].sort(), tiesEnded: [...of('ties-ended')].sort(), conflictsNew: [...of('conflicts-new')].sort(), conflictsEnded: [...of('conflicts-ended')].sort(),
     houses: of('institutions').map((l) => l.slice(l.lastIndexOf(': ') + 2)).sort(),
     places: of('places').map((l) => { const at = l.indexOf(': '); return `${l.slice(0, at)} ${l.slice(at + 2).split('; ').length}`; }).sort(),
     influence: powers.filter((l) => / influence from /.test(l)).map((l) => l.replace(/, now .*$/, '')).sort(),

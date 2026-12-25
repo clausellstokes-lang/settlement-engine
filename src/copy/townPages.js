@@ -104,6 +104,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // WHAT A PERSON'S CHANGE BRINGS (WHAT CHANGES; the owner's words of 2026-12-25): the labels under "What changes" beyond those above
   newTies: 'New ties',
   endedTies: 'Ended ties',
+  newConflicts: 'New conflicts',
+  endedConflicts: 'Ended conflicts',
   inInstitutions: 'NPCs in an institution',
   placesInPowers: 'Places in the powers',
   newNameOn: 'The new name is also on',
@@ -297,6 +299,8 @@ export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legit
 export const unityLine = (power, rises) => `${power}: unity ${rises ? 'rises' : 'falls'}`;
 /** Two people and the kind of their tie. @param {string} one @param {string} other @param {string} kind */
 export const tieLine = (one, other, kind) => `${one} and ${other}: ${kind || TOWN_PAGE_WORDS.tie}`;
+/** Two powers and what they fight over. @param {string} one @param {string} other @param {string} issue */
+export const conflictLine = (one, other, issue) => `${one} against ${other}${issue ? `: ${issue}` : ''}`;
 /** How many of the NPCs an institution has. @param {string} house @param {number} a @param {number} b */
 export const peopleInLine = (house, a, b) => `${house}: from ${a} to ${b}`;
 /** A place in a power ("first", "second", "third", or none of them). @param {string} word */

@@ -7,7 +7,7 @@ import { nowReads, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
  * townPages/rumourTold.js: WHAT A RUMOUR BRINGS WITH IT (WHAT CHANGES, 2026-12-25): which of its lines come, move or go, where it is heard, and the NPCs and
  * powers it names, each a difference of the Rumours page's own readings of the settlement before and after (rumorWords.js). A rumour's words stand on
  * its page and are not said again. It moves nothing else in the record (domain/townEdit/rumourEdit.js writes `dmNotes.rumours` alone).
- * @enforced-by tests/ui/whatChangesRumour.test.jsx
+ * @enforced-by tests/ui/whatChangesPages.test.jsx
  */
 
 /** @param {any} town @param {string} id */

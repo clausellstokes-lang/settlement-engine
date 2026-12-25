@@ -144,8 +144,10 @@
 .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 
+/* each line of what follows is a sentence that may take two rows: a little room parts one from the next */
+:is([data-town-cards], [data-town-follows]) > .tp-changes__run + .tp-changes__run { margin-top: 0.375rem; }
 /* THE NAMES FOUND WHILE ONE WRITES STAND OVER WHAT CHANGES (an NPC's page and a rumour's): room about them, so that no blot is cut where the column scrolls */
-.tp-pick > .ek-found { padding-inline: 0.625rem; }
+.tp-pick > .ek-found > [role="listbox"] { padding-inline: 0.625rem; }
 
 @container lkpage (max-width: 40rem) {
   .tp-page .tp-sheet > .tp-class { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0; }

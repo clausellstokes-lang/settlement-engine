@@ -63,7 +63,7 @@
    texts, each group's word near its names. The column goes with the page, so the names stand in view beside whichever field is written in */
 .ek-page .ek-hint { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.75rem 0 0; max-width: none; }
 /* (what follows from the page's changes stands under them, as on the "Change" pages; a column taller than the window scrolls on its own) */
-.ek-page__side.tp-pick { --_tp-stay: calc(var(--sf-header-h, 0px) + 9.5rem); align-self: start; max-height: calc(100vh - var(--_tp-stay) - 2rem); overflow-y: auto; }
+.ek-page__side.tp-pick { align-self: start; max-height: calc(100vh - var(--_tp-stay) - 6rem); overflow-y: auto; }
 .ek-page .ek-found { margin: 0 0 1.75rem; }
 .ek-found__group { display: flex; flex-direction: column; align-items: flex-start; }
 .ek-found__group + .ek-found__group { margin-top: 0.625rem; }
