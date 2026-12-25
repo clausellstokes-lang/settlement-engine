@@ -190,6 +190,17 @@ export function drawTies(cards, place, rng, only = {}) {
   // its own fork exactly as before (the target, the kind, the strength); then the prose, which draws nothing, in the same
   // order. So the pair's ties are known before a line is chosen, and a pair's SECOND tie takes the temper of its first
   // (`inTemperOf`): no draw is added, moved or re-ordered.
+  // THE PLACE'S OWN DEBT IS THE RULER'S (R1 TIES): that kind says one of the two spends the common money, so it stands only where the
+  // one of the government rules, or is the first of the power that does. Any other pair takes the next kind of the roll's own table that
+  // weighs as this one does: a strain between the two (`TENSE_KINDS`, of whom the conflicts are made) that binds no institution to a power
+  // (`houseBonds.js :: TIE_COUNTS`). It is mutual leverage, or by a key made of the two the secret that kind widens into. Nothing is drawn, and no conflict and no figure moves
+  const holdsPurse = (/** @type {Record<string, any>} */ c) => rulerTitleOn(/** @type {any} */ ({ powerStructure: place?.seated, npcs: cast }), c) !== null
+    || (governingName !== null && Array.isArray(c?.memberships) && c.memberships.some((m) => m?.power === governingName && m?.rank === 1));
+  const borrowedByRuler = (/** @type {any} */ kind, /** @type {Record<string, any>} */ from, /** @type {Record<string, any>} */ to) => {
+    if (kind !== STRESS_ECONOMIC_EFFECTS.gov_econ_dependence || holdsPurse(kind.desc.ends(from, to, 0)[0])) return kind;
+    const wide = widenedTie(STRESS_ECONOMIC_EFFECTS.mutual_leverage, from, to, 'not-the-purse');
+    return wide === /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS).secret_between ? wide : STRESS_ECONOMIC_EFFECTS.mutual_leverage;
+  };
   const powers = new Map(cast.map((c) => [c, powersOf(c)])); // each card's powers read once: no draw writes a membership
   const drafts = sources.map((from) => {
     const mine = /** @type {Set<string>} */ (powers.get(from));
@@ -203,7 +214,7 @@ export function drawTies(cards, place, rng, only = {}) {
       const vector = handler ? allegianceOf(from)?.vector : null;
       const archetype = handler
         ? handlerArchetypeFor(String(vector), vector === 'fear' ? fork.pick(HANDLER_LEVERAGE_KINDS) : undefined)
-        : widenedTie(tieArchetype(computeRelTension(from, to, stressFlags, instFlags), from, to), from, to, /** @type {{ seed?: unknown }} */ (rng).seed); // CENSUS-4 R3: the tie rule, resolved after the roll (MERGE-CAR); TIES 2: then the kind may widen, by a key
+        : borrowedByRuler(widenedTie(tieArchetype(computeRelTension(from, to, stressFlags, instFlags), from, to), from, to, /** @type {{ seed?: unknown }} */ (rng).seed), from, to); // CENSUS-4 R3: the tie rule, resolved after the roll (MERGE-CAR); TIES 2: then the kind may widen, by a key
       const pool = RELATIONSHIP_STRENGTHS[archetype.type] || RELATIONSHIP_STRENGTHS.respect;
       const strength = pool[Math.floor(_rng() * pool.length)];
       return { from, to, archetype, strength, handler };
@@ -361,4 +372,4 @@ function inTemperOf(first, archetype, strength) {
  * @param {any} archetype the kind chosen @param {string} strength @returns {{ archetype: any, strength: string }}
  */
 export const kindBesideTie = (standing, standingKind, archetype, strength) => inTemperOf(temperOfTie({ ...standingKind, type: standing.type }, String(standing.strength ?? ''), Number(standing.proseVariant ?? -1)), archetype, strength);
-import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
+import { personShownOf, rulerTitleOn } from '../../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
