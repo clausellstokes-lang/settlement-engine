@@ -30,6 +30,9 @@
  */
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { waterAccessKind } from '../tradeRouteSemantics.js';
+import { hasInstitution } from '../facts/institutions.js';
+import { atItsFirstPlace } from '../facts/placeAtFirst.js';
+import { goodsByWaterOf } from '../facts/water.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 
 /** The kinds, in the mix table's order. */
@@ -142,14 +145,19 @@ function composeRoots(s) {
   const T = ROOTS_TUNING;
   const key = str(s.id) || str(s._seed) || str(s.name);
   const config = s.config && typeof s.config === 'object' ? s.config : {};
-  const tier = str(s.tier) || str(config.settType);
+  // WHO CAME IS OF THE PAST (round 3): the size and the road the place had at first say how many did; how they came is asked of today's water
+  const first = atItsFirstPlace(s);
+  const tier = str(first.tier) || str(first.config?.settType);
   const route = str(config.tradeRouteAccess) || 'road';
-  const water = waterAccessKind(config.terrainType, route);
+  const routeAtFirst = str(first.config?.tradeRouteAccess) || 'road';
+  // a shore or a bank where no boat lands brings nobody (`facts/water.js :: goodsByWaterOf`)
+  const lies = waterAccessKind(config.terrainType, route);
+  const water = goodsByWaterOf(route, lies !== 'none', hasInstitution(/** @type {Parameters<typeof hasInstitution>[0]} */ (s), 'docks')) ? lies : 'none';
   const how = water === 'maritime' ? 'sea' : water === 'river' ? 'river' : 'road';
   const age = Number(s.history?.age);
   const townYears = Number.isFinite(age) && age > 0 ? Math.floor(age) : null;
   const cameShare = Math.min(T.cameAtMost, (Object.hasOwn(T.cameByTier, tier) ? T.cameByTier[/** @type {keyof typeof T.cameByTier} */ (tier)] : T.cameByTier.town)
-    * (Object.hasOwn(T.routeFactor, route) ? T.routeFactor[/** @type {keyof typeof T.routeFactor} */ (route)] : 1));
+    * (Object.hasOwn(T.routeFactor, routeAtFirst) ? T.routeFactor[/** @type {keyof typeof T.routeFactor} */ (routeAtFirst)] : 1));
   const kinds = new Map(((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [])).map((/** @type {any} */ f) => [str(f?.faction) || str(f?.name), str(f?.category).toLowerCase()]));
   const order = powerOrderOf(s);
   const npcs = (Array.isArray(s.npcs) ? s.npcs : []).filter((/** @type {any} */ n) => n && typeof n === 'object' && str(n.id));

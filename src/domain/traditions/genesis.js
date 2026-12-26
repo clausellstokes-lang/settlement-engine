@@ -29,6 +29,7 @@
  * lane report).
  */
 
+import { atItsFirstPlace } from '../facts/placeAtFirst.js';
 import { createPRNG } from '../../kernel/prng.js';
 import { slugify } from '../../kernel/slugify.js';
 import { resolveTerrain } from '../resolveTerrain.js';
@@ -287,9 +288,9 @@ function actWeight(act, el, id, founding) {
 /** The culture words that name a season's weather, with the seasons they fit (slip 87: a Frost Fair at Seedtime). @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 const SEASON_WORDS = Object.freeze({ Frost: Object.freeze(['autumn', 'winter']), Monsoon: Object.freeze(['summer', 'autumn']) });
 
-/** The drawn culture word, or the culture's first word that fits the rite's season (no draw). @param {string} word @param {string} season @param {ReadonlyArray<string>} flavor @returns {string} */
-const inSeason = (word, season, flavor) => {
-  const fits = (/** @type {string} */ w) => !Object.hasOwn(SEASON_WORDS, w) || SEASON_WORDS[w].includes(season);
+/** The drawn culture word, or the culture's first word that fits the rite's season and doesn't open the element's own name ("the Long Long Sun Feast"); no draw. @param {string} word @param {string} season @param {ReadonlyArray<string>} flavor @param {string} noun @returns {string} */
+const inSeason = (word, season, flavor, noun) => {
+  const fits = (/** @type {string} */ w) => w !== noun.split(' ')[0] && (!Object.hasOwn(SEASON_WORDS, w) || SEASON_WORDS[w].includes(season));
   return fits(word) ? word : flavor.find(fits) ?? word;
 };
 
@@ -307,14 +308,14 @@ function composeName(rng, el, act, culture, used) {
     const r = rng.fork(`name:${attempt}`);
     const template = r.pick(TRADITION_NAME_TEMPLATES) || TRADITION_NAME_TEMPLATES[0];
     const adj = r.pick(TRADITION_ADJECTIVES) || TRADITION_ADJECTIVES[0];
-    const cadj = inSeason(r.pick(flavor) || flavor[0], el.season, flavor);
+    const cadj = inSeason(r.pick(flavor) || flavor[0], el.season, flavor, el.noun);
     const name = template
       .replace('{En}', el.noun).replace('{Eg}', el.genitive).replace('{An}', act.noun)
       .replace('{Adj}', adj).replace('{Cadj}', cadj);
     if (!used.has(name)) { used.add(name); return name; }
   }
   // Deterministic last-resort disambiguation (culture epithet + genitive).
-  const cadj = inSeason(rng.fork('name:final').pick(flavor) || flavor[0], el.season, flavor);
+  const cadj = inSeason(rng.fork('name:final').pick(flavor) || flavor[0], el.season, flavor, el.noun);
   let name = `The ${cadj} ${act.noun} of ${el.genitive}`;
   let n = 2;
   while (used.has(name)) { name = `The ${cadj} ${act.noun} of ${el.genitive} (${n})`; n += 1; }
@@ -396,8 +397,11 @@ export function deriveFoundingTraditions(settlement) {
   const before = String(settlement._seed ?? settlement.id ?? settlement.identity?.seed ?? 'tradition-seedless'), seed = bornAtOrAfter(settlement, FOUNDING_ID_KEY_SINCE) ? String(pickKeyOf(settlement, before)) : before; // K1b: 0.10.0 on keys on the id; an earlier engine, the chain it drew on
   const slug = slugify(seed, { sep: '_', max: 40, fallback: 'seedless' });
   const rootRng = createPRNG(`${seed}::tradition:genesis`);
-  const id = readIdentity(settlement);
-  const { tier, tierIndex } = resolveTierBand(settlement);
+  // THE FEASTS ARE OF THE FOUNDING (round 3 of 2026-12-26): their number, their weeks and their motifs are drawn by the size, the land and the road
+  // the place had at first. What a motif needs is asked of the place as it stands (`heldBy`), so a feast of the tide goes when the sea does
+  const first = atItsFirstPlace(settlement);
+  const id = readIdentity(first);
+  const { tier, tierIndex } = resolveTierBand(first);
 
   const band = COUNT_BAND[tier] || COUNT_BAND.village;
   const count = band[0] + rootRng.fork('count').randInt(0, band[1] - band[0]);

@@ -17,13 +17,14 @@
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { THING_KINDS } from './delta.js';
 import { OWNER_NAME_MARK, renameTownInRecord } from '../townRename.js';
+import { PLACE_WAS } from '../facts/placeAtFirst.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {[Array<string | number>] | [Array<string | number>, unknown]} Step a path, and what stood there; none where nothing did */
 /** @typedef {{ seal: string, name: string, steps: Step[] }} WayBack */
 
 /** The memory's key, in the settings as chosen, and the way back's in it. */
-export const PLACE_WAS = 'placeWas';
+export { PLACE_WAS };
 
 /** The memory of a settlement without a crisis. */
 export const CRISIS_WAS = 'crisisWas';
