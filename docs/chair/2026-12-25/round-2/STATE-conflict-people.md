@@ -47,7 +47,18 @@ WHAT THE WALK FOUND, each cured and walked again; the chains stand in the test, 
   that size and its marks stood at the card it had when it was kept. CURED: a crisis's kept conflict that another size renames keeps
   the id its card had (crisisQuarrels.js :: quarrelsRenamed, `cards`), and the marks are carried from there. This closes what the
   fifth turn's record named as not covered.
-TWO RUNS OF DIFFERENT SEEDS WERE CLEAN on the last source, over every size; before them each run of a new seed had found one chain more.
+- c: a crisis took out one of two conflicts that had stood over one issue before it, and when it left the issue counted as taken by
+  the other: the one it took out did not come back. CURED in crisisQuarrels.js :: without: an issue is in the way only where the
+  conflict that holds it came since. Case by hand: crisisQuarrels.test.js, "two conflicts stood over one issue before the crisis ...".
+- c, found by tests/domain/townEdit/seatKept.test.js once the joined lane's newer births were merged ("the Elders, on the list
+  again ..."): another ruler, a crisis whose own conflict is over the same issue, the first ruler again: the conflict that had
+  passed did not become the first one again, for its own issue counted as taken. CURED in peaceEnds.js :: backWithTheirPowers: a
+  conflict that comes back out of what it passed into is not kept out by that issue.
+- ONE FINDING WAS THE WALK'S OWN BOOK, not the code: a marked conflict whose passed form had ended was still known to the book by
+  that form, and a conflict a later crisis drew for the same two powers and issue was taken for it. The book knows such a conflict
+  by its first form again.
+TWO RUNS OF DIFFERENT SEEDS WERE CLEAN on the last source, each over every size; before them nearly every run of a new seed had
+found one chain more.
 
 THE READERS' EIGHT CASES, each reproduced red on the fifth turn's head (in a second worktree) and green now:
 1. (must) CURED. src/components/lastChange/takeBack.js :: layRecord asks store/quarrelMarks.js before it writes the record, with the
