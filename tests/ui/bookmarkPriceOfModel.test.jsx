@@ -1,62 +1,66 @@
 /** @vitest-environment jsdom */
 /**
- * bookmarkPriceOfModel.test.jsx: THE BOOKMARK QUOTES THE PRICE OF THE MODEL CHOSEN IN THE ACCOUNT, DRAWN (rows 455 and 456, HELD).
- * tests/components/narrationPriceOfModel.test.jsx reads the pure list with a price handed to it; this draws the bookmark itself
- * with a fast model chosen in the store, and reads the price on its line and in the question before a second narration.
+ * bookmarkPriceOfModel.test.jsx: THE BOOKMARK QUOTES THE PRICE OF WHAT IS CHOSEN, DRAWN (rows 455 and 456, HELD). The choice stands on the
+ * page "Enhancement" since the owner's order of 2026-12-26: while that page is open the line says the price that the page shows and opens the
+ * same order; on every other page it says no price and leads to the page. It asks no question of its own any more: the order does.
  */
 import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
-const free = vi.hoisted(() => ({ unused: false }));
-vi.mock('../../src/lib/freeNarration.js', async (importOriginal) => ({ ...(await importOriginal()), readFreeNarrationUnused: async () => free.unused }));
 import { useStore } from '../../src/store/index.js';
-import { AI_MODEL_OPTIONS, DEFAULT_MODEL_PREFERENCE } from '../../src/config/pricing.js';
+import { tellLine } from '../../src/store/enhanceDesk.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 
 beforeAll(() => {
   if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   window.HTMLElement.prototype.scrollIntoView = function () {};
 });
-afterEach(() => { cleanup(); free.unused = false; vi.unstubAllEnvs(); act(() => { useStore.setState((s) => ({ auth: { ...s.auth, modelPreference: DEFAULT_MODEL_PREFERENCE } })); }); });
+afterEach(() => { cleanup(); act(() => tellLine(null)); vi.unstubAllEnvs(); });
 
-const FAST = AI_MODEL_OPTIONS.find((m) => m.costTier === 'fast').key;
-async function rail(model, { narrated }) {
-  vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
-  useStore.setState((s) => ({ auth: { ...s.auth, modelPreference: model }, phase: 'draft', eventLog: [], aiSettlement: null, aiDailyLife: null, aiLoading: false, aiRegenerating: false,
-    isElevated: () => false, canExport: () => true, dossierEntitlements: {} }));
+const handlers = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn() };
+async function rail({ narrated, told = null, open = true }) {
+  vi.stubEnv('VITE_PURCHASES_OPEN', open ? 'true' : '');
+  handlers.onRegenerateAi.mockClear(); handlers.onPolishAi.mockClear();
+  useStore.setState({ phase: 'draft', eventLog: [], aiSettlement: null, aiDailyLife: null, aiLoading: false, aiRegenerating: false,
+    isElevated: () => false, canExport: () => true, dossierEntitlements: {} });
+  act(() => tellLine(told));
   await act(async () => { render(<DossierRail name="Hand" settlement={{ name: 'Dunham', tier: 'town', population: 2400, config: {} }} canEdit
-    save={{ id: 'p-save', name: 'Dunham', aiData: narrated ? { aiSettlement: { thesis: 'x' } } : {} }} handlers={{ onRegenerateAi: vi.fn(), onPolishAi: vi.fn() }}><div className="lk-page" /></DossierRail>); });
-  const line = [...document.querySelectorAll('.lk-dr .lk-dr__act')].find((li) => li.textContent.startsWith(narrated ? 'Narrate again' : 'Narrate with AI'));
-  expect(line, 'the narration\'s line is drawn').toBeTruthy();
-  return line;
+    save={{ id: 'p-save', name: 'Dunham', aiData: narrated ? { aiSettlement: { thesis: 'x' } } : {} }} handlers={handlers}><div className="lk-page" /></DossierRail>); });
+  return [...document.querySelectorAll('.lk-dr .lk-dr__act')].find((li) => li.textContent.startsWith('Enhance'));
 }
 
 describe('the price on the bookmark', () => {
-  test('a fast model chosen: 2 credits on the first narration\'s line', async () => {
-    expect((await rail(FAST, { narrated: false })).textContent).toContain('2 credits');
+  for (const narrated of [false, true]) {
+    test(`${narrated ? 'an enhanced settlement' : 'the first enhancement'}, on any other page: no price, and the press leads to the page`, async () => {
+      const line = await rail({ narrated });
+      expect(line.textContent).toBe('Enhance');
+      await act(async () => { fireEvent.click(line.querySelector('button')); });
+      expect(narrated ? handlers.onRegenerateAi : handlers.onPolishAi).toHaveBeenCalledTimes(1);
+      expect(line.querySelector('[data-question]')).toBeNull();
+    });
+    test(`${narrated ? 'an enhanced settlement' : 'the first enhancement'}, on the page itself: the price that the page shows, and the press is the page's own`, async () => {
+      const press = vi.fn();
+      const line = await rail({ narrated, told: { saveId: 'p-save', price: '12 credits', ready: true, press } });
+      expect(line.textContent).toContain('12 credits');
+      await act(async () => { fireEvent.click(line.querySelector('button')); });
+      expect(press).toHaveBeenCalledTimes(1);
+      expect(handlers.onRegenerateAi).not.toHaveBeenCalled();
+      expect(handlers.onPolishAi).not.toHaveBeenCalled();
+    });
+  }
+  test('where the enhancement is free, the line says so and names no credits', async () => {
+    const line = await rail({ narrated: false, told: { saveId: 'p-save', price: 'Free', ready: true, press: vi.fn() } });
+    expect(line.textContent).toContain('Free');
+    expect(line.textContent).not.toContain('credits'); // anchored: the same line's own word stands above
   });
-  test('a fast model chosen: 2 credits on "Narrate again" and in its question', async () => {
-    const line = await rail(FAST, { narrated: true });
-    expect(line.textContent).toContain('2 credits');
-    await act(async () => { fireEvent.click(line.querySelector('button')); });
-    expect(line.querySelector('[data-question]').textContent).toContain('The narration is replaced, and this spends 2 credits. This cannot be undone.');
+  test('another settlement\'s price is never shown, and a price not here yet leaves the line at rest', async () => {
+    expect((await rail({ narrated: false, told: { saveId: 'other', price: '12 credits', ready: true, press: vi.fn() } })).textContent).toBe('Enhance');
+    cleanup();
+    const line = await rail({ narrated: false, told: { saveId: 'p-save', price: null, ready: false, press: vi.fn() } });
+    expect(line.querySelector('button').getAttribute('aria-disabled') === 'true' || line.querySelector('button').disabled).toBe(true);
   });
-  test('the other models: their own price on both, never the fast one\'s', async () => {
-    const line = await rail(DEFAULT_MODEL_PREFERENCE, { narrated: true });
-    expect(line.textContent).toContain('5 credits');
-    await act(async () => { fireEvent.click(line.querySelector('button')); });
-    expect(line.querySelector('[data-question]').textContent).toContain('this spends 5 credits.');
-    expect(line.textContent).not.toContain('2 credits'); // anchored: the same line says its own price above
-  });
-  test('where the line says that this narration is free, the question names no price', async () => {
-    free.unused = true;
-    useStore.setState((s) => ({ auth: { ...s.auth, user: { id: 'u-free' } } }));
-    const line = await rail(DEFAULT_MODEL_PREFERENCE, { narrated: true });
-    expect(line.textContent).toContain('Your first narration is free.');
-    await act(async () => { fireEvent.click(line.querySelector('button')); });
-    const asked = line.querySelector('[data-question]').textContent;
-    expect(asked).toContain('The narration is replaced. This cannot be undone.');
-    expect(asked).not.toContain('credits'); // anchored: the same question's sentence stands above
+  test('while purchases are closed the line is hidden, on an enhanced settlement too', async () => {
+    for (const narrated of [false, true]) { expect(await rail({ narrated, open: false })).toBeUndefined(); cleanup(); }
   });
 });

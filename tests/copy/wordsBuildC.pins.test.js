@@ -79,7 +79,7 @@ export const ROWS = [
   // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
   // Re-aimed by ACCOUNT SHEET 1 (the page on the grammar's sheet): the same title and the same line, in the grammar's head.
   ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '          <h1>Account</h1>\n          <p className="sg-deck">{auth.user.email}</p>'],
-  ['RULED-4', 'E1', 'src/copy/en.js', "'Profile update failed'", "'Your AI model was not saved. Try again.'"],
+  ['RULED-4', 'E1', 'src/copy/en.js', "'Profile update failed'", null], // the account's choice of AI model left it (the owner's order of 2026-12-26), and its failure's line with it
   ['RULED-4', 'E2', 'src/copy/en.js', "'Billing portal failed'", "'The billing page did not open. Try again, or write to Support.'"],
   ['RULED-4', 'D11', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently remove all your saved content.', 'Delete every saved settlement or every campaign. This cannot be undone.'],
   ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', "' Your right to download a PDF you bought goes with them.'"],
@@ -191,7 +191,7 @@ export const ROWS = [
   ['RULED-8', 'DA5', 'src/copy/en.js', 'Could not submit your request.', "'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.'"],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', '<AccountPreferencesSection />', null],
   ['RULED-8', 'AK1', 'src/components/account/AccountAiKeysSection.jsx', '>AI provider &amp; keys</h2>', '>AI provider and keys</h2>'],
-  ['RULED-8', 'AK2', 'src/components/account/AccountAiKeysSection.jsx', 'Bring your own provider key so Surveyor runs inference', "Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does\n          not use it."],
+  ['RULED-8', 'AK2', 'src/components/account/AccountAiKeysSection.jsx', 'Bring your own provider key so Surveyor runs inference', "Add your own provider key, and what you ask the Surveyor runs on your provider account. An enhancement\n          does not use it."],
   ['RULED-8', 'AK4', 'src/components/account/AccountAiKeysSection.jsx', "'Run capability probe'", "'Run the check'"],
   ['RULED-8', 'AK6', 'src/components/account/AccountAiKeysSection.jsx', 'The check files three sample requests', 'The check sends three sample requests through your key. It costs no credits; your provider\n              charges for the three requests.'],
   ['RULED-8', 'AK8', 'src/components/account/AccountAiKeysSection.jsx', '{m.id} · retention:', "{modelNameOf(m.id)}</option>"],
@@ -199,10 +199,10 @@ export const ROWS = [
   ['RULED-8', 'AK11', 'src/components/account/AccountAiKeysSection.jsx', "'Daily est-$'", "['daily_usd_cap', 'Daily cost estimate ($)'],"],
   ['RULED-8', 'AK11', 'src/components/account/AccountAiKeysSection.jsx', "'Weekly est-$'", "['weekly_usd_cap', 'Weekly cost estimate ($)'],"],
   ['RULED-8', 'AK13', 'src/components/account/AccountAiKeysSection.jsx', 'Pause all AI usage', "{paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}"],
-  ['RULED-8', 'AK14', 'src/components/account/AccountAiKeysSection.jsx', 'Caps are enforced at the edge', "Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. A\n            narration is not stopped by either."],
+  ['RULED-8', 'AK14', 'src/components/account/AccountAiKeysSection.jsx', 'Caps are enforced at the edge', "Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. An\n            enhancement is not stopped by either."],
   ['RULED-8', 'AK15', 'src/components/account/AccountAiKeysSection.jsx', "'Something went wrong.'", "probe: 'The check did not run. Try again.',"],
   ['RULED-8', 'AU2', 'src/copy/en.js', "'Could not load usage.'", "'Your usage did not load. Reload the page.'"],
-  ['RULED-8', 'AU3', 'src/components/account/AiUsageDashboard.jsx', 'No provider exposes a live balance', "Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged. Narrations are counted\n        here too, and are paid in credits instead."],
+  ['RULED-8', 'AU3', 'src/components/account/AiUsageDashboard.jsx', 'No provider exposes a live balance', "Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged. Enhancements are counted\n        here too, and are paid in credits instead."],
   // Re-aimed by ACCOUNT SHEET 1 (the control moved to the menu's foot): the same words, in the menu's file.
   ['RULED-8', 'SO1', 'src/components/account/AccountNav.jsx', '          Sign Out\n', '            Sign out\n'],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', "preferences: 'Product Preferences',", "preferences: 'Preferences',"],

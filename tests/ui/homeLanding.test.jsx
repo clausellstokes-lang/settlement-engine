@@ -131,7 +131,7 @@ describe('HomeLanding — scrollable landing', () => {
     // same act that removed "02 · The visual". The strict pass (ruled lines 15 and 28) renamed two:
     // "The voice" is "Narrate" and "The commons" is "The Gallery". A pill is read inside the road's
     // own marker (aria-hidden), since "Narrate" is also the voice's button.
-    for (const pill of ['Forge', 'Narrate', 'The Realm',
+    for (const pill of ['Forge', 'Enhance', 'The Realm',
       'The Gallery', 'Set out']) {
       const pills = screen.getAllByText(pill).filter((el) => el.closest('[aria-hidden="true"]'));
       expect(pills, `waypoint pill missing: ${pill}`).toHaveLength(1);

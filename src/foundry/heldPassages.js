@@ -21,7 +21,7 @@ function passage(heading, text, esc) {
  * @param {any} vm @param {string} tab @param {(v: unknown) => string} esc @returns {string | null}
  */
 export function narratedPassage(vm, tab, esc) {
-  return vm?.narrativeMode ? passage('Narrated', vm.ai?.narrativeNotes?.[tab], esc) : null;
+  return vm?.narrativeMode ? passage('Enhanced', vm.ai?.narrativeNotes?.[tab], esc) : null;
 }
 
 /**

@@ -10,7 +10,7 @@ import { test, expect } from '@playwright/test';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Measured in Chromium; the windows are set by the case itself');
 
-const NEXT = [['forge', 'Forge'], ['voice', 'Narrate'], ['realm', 'The Realm'], ['commons', 'The Gallery'], ['closer', 'Set out']];
+const NEXT = [['forge', 'Forge'], ['voice', 'Enhance'], ['realm', 'The Realm'], ['commons', 'The Gallery'], ['closer', 'Set out']];
 
 async function home(page, width, height) {
   await page.setViewportSize({ width, height });

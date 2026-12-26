@@ -22,12 +22,12 @@ describe('t()', () => {
   });
 
   it('interpolates {var} placeholders', () => {
-    expect(t('ai.narrative.button', { cost: 3 })).toBe('Generate narrative (3 credits)');
+    expect(t('ai.narrative.button', { cost: 3 })).toBe('Enhance (3 credits)');
   });
 
   it('leaves unknown placeholders as literal {name} (loud, not silent)', () => {
     // "Generate narrative ({cost} credits)" with no vars provided.
-    expect(t('ai.narrative.button')).toBe('Generate narrative ({cost} credits)');
+    expect(t('ai.narrative.button')).toBe('Enhance ({cost} credits)');
   });
 
   it('returns the key string when missing (prod-safe fallback)', () => {
@@ -142,8 +142,8 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(t('hero.eyebrow').toLowerCase()).toContain('simulator');
   });
 
-  it('credit-pack heading is "Narrative Credit Packs" (not "AI Credit Packs")', () => {
-    expect(t('pricing.creditPacks.heading')).toBe('Narrative Credit Packs');
+  it('credit-pack heading is "Credit packs" (not "AI Credit Packs")', () => {
+    expect(t('pricing.creditPacks.heading')).toBe('Credit packs');
   });
 
   it('aiUnavailable error names the Surveyor (the one list, T-49 4 (c)), not "AI features"', () => {
@@ -164,7 +164,7 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
       // Wanderer keeps the "narrative" framing ("narrative refinement"); Cartographer
       // sells the month's credits by name, never "AI features".
       // RE-AIMED 2026-12-22 (RUN 2, row 766): "30 narrative credits every month" reads "30 credits every month".
-      expect(joined).toContain({ wanderer: 'pay-per-use narrative refinement', cartographer: '30 credits every month' }[tier]);
+      expect(joined).toContain({ wanderer: 'pay-per-use enhancement', cartographer: '30 credits every month' }[tier]);
     }
   });
 });

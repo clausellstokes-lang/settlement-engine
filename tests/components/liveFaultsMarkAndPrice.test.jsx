@@ -48,7 +48,7 @@ describe('(b) the inline card states a price only where it is handed one', () =>
   test('handed no price, the card prints none', () => {
     const { container } = render(<AIInlineCard settlement={{ name: 'Home' }} onPolish={() => {}} />);
     const text = container.textContent;
-    expect(text, 'anti-vacuity: the card is drawn').toMatch(/Narrate with AI/);
+    expect(text, 'anti-vacuity: the card is drawn').toMatch(/Enhance/);
     expect(text.match(/credits?\b/g), 'handed no price, the card states one').toBeNull();
   });
   test('handed a price, the card prints that price', () => {

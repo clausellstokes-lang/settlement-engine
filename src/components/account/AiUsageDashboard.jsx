@@ -16,10 +16,10 @@ import { tp } from '../../copy/pricingPage.js';
 import { getUsageEvents, getPriceEstimates, estimateUsd } from '../../lib/surveyorByok.js';
 
 // EACH TASK AND EACH MODEL BY ITS OWN NAME (NEW WORDS 13, row 941): the bars carried the program's keys. A task has its name on the
-// Pricing page, a model in the price list (config/pricing.js), as "AI model" prints it once purchases open.
+// Pricing page, a model in the price list (config/pricing.js).
 const taskName = (key) => {
   if (key === 'analysis') return 'Ask the Surveyor';
-  if (key === 'narrative') return 'Narration';
+  if (key === 'narrative') return 'Enhancement';
   return tp('band3.taskMenu.tasks')?.[key] || key;
 };
 
@@ -146,7 +146,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
       )}
 
       <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
-        Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged. Narrations are counted
+        Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged. Enhancements are counted
         here too, and are paid in credits instead.
       </div>
     </div>

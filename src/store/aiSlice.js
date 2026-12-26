@@ -450,7 +450,7 @@ export const createAiSlice = (set, get) => ({
       const aiData = savedBlob(result, sourceFingerprint, get().aiDailyLife);
       layNarration(get, saveId, aiData);
       if (!(await persistSaveUpdate(saveId, { aiData }))) {
-        set(state => { state.aiError = `${words ? `${words} ` : ''}The narrative is written, but it is not in your account yet. This browser keeps it and tries again.`; });
+        set(state => { state.aiError = `${words ? `${words} ` : ''}The enhancement is written, but it is not in your account yet. This browser keeps it and tries again.`; });
       }
 
       // Chronicle: after a successful generation, append an entry logging this
@@ -595,7 +595,7 @@ export const createAiSlice = (set, get) => ({
         // THE TEXT THAT ARRIVED IS KEPT (MEND 2 (Q)); where nothing arrived, the failure's own words stand.
         const words = text
           ? said.narrationEndingWords({ broke: true, earlier: isRegenerate, refunded: e.refunded === true, code })
-          : `${said ? said.failureWords(e) : 'The settlement was not narrated. Try again.'}${code && said ? ` ${said.creditsNotReturnedWords(code)}` : ''}`;
+          : `${said ? said.failureWords(e) : 'The settlement was not enhanced. Try again.'}${code && said ? ` ${said.creditsNotReturnedWords(code)}` : ''}`;
         set(state => {
           state.aiLoading = false;
           state.aiRegenerating = false;
@@ -647,11 +647,11 @@ export const createAiSlice = (set, get) => ({
     if (!settlement || aiLoading) return;
 
     if (!saveId) {
-      set(state => { state.aiError = 'Save this settlement first to progress the AI narrative.'; });
+      set(state => { state.aiError = 'Save this settlement first to progress its enhancement.'; });
       return;
     }
     if (!aiSettlement) {
-      set(state => { state.aiError = 'Progress requires an existing narrative. Generate one first.'; });
+      set(state => { state.aiError = 'Progress requires an enhancement. Make one first.'; });
       return;
     }
     if (!changeType || typeof changeType !== 'string') {
@@ -1014,7 +1014,7 @@ export const createAiSlice = (set, get) => ({
     // prose while the durable write was queued to remove it — the two disagreed).
     layNarration(get, saveId, aiData);
     if (!(await persistSaveUpdate(saveId, { aiData }))) {
-      set(state => { state.aiError = 'The narrative is removed here, but not from your account yet. This browser tries again.'; });
+      set(state => { state.aiError = 'The enhancement is removed here, but not from your account yet. This browser tries again.'; });
     }
   },
 });

@@ -177,7 +177,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['crisis', 'Crisis', 'If there is one: whom it touches, who could turn it, and what it does to the place.'],
     ['substrate', 'Foundations', 'What holds and what is strained, the weakest first.'],
     ['plot_hooks', 'Plot hooks', 'The hooks, each under the page it comes from. A crisis has one more, on its own page.'],
-    ['dm_compass', 'Guidance', 'Once an AI has narrated the settlement in prose: warning signs, and a way on when the session drags.'],
+    ['dm_compass', 'Guidance', 'Once an AI has enhanced the settlement: warning signs, and a way on when the session drags.'],
   ]},
   { group: 'systems', label: 'Systems', tabs: [
     ['institutions', 'Institutions', 'What each one offers and which powers it backs, with the person who runs it where one is named.'],
@@ -199,9 +199,9 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['war', 'War', null],
     ['faith', 'Faith', null],
   ]},
-  { group: 'notes', label: 'Notes', tabs: [
-    ['dm_notes', 'DM notes', 'Your own. No reader sees them, and no AI is sent them.'],
-    ['ai_notes', 'Campaign context', 'What an AI should know of your campaign when it narrates a settlement in prose. It is sent with every narration, and may show in it.'],
+  { group: 'notes', label: 'GM’s Tab', tabs: [
+    ['dm_notes', 'GM notes', 'Your own. No reader sees them, and no AI is sent them.'],
+    ['ai_notes', 'Enhancement', 'What an AI should know of your campaign when it enhances a settlement. It is sent with every enhancement, and may show in it.'],
     ['chronicle', 'Chronicle', 'Every change you make to the settlement, with its date and time.'],
     ['versions', 'Versions', 'The settlement as it was on earlier days, and the way back to each.'],
   ]},
@@ -252,7 +252,7 @@ function ChangeSettlement() {
         <SubHead id="take-back-a-change">Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
         <p><Q>Undo</Q> lasts until you close or reload the site.</p>
-        <p>Under <Q>Notes</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
+        <p>Under <Q>GM’s Tab</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
         <p>Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Each one stays for 30 days. You find them on the <Q>Versions</Q> page, beside the <Q>Chronicle</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
         <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If the settlement is shared, what comes back may be hidden from readers until you show it.</p>
         <p><Q>Undo</Q> takes a restore back like any other change.</p>
@@ -414,7 +414,7 @@ function ShareSettlement() {
       <p>Pasted in a chat, a link shows as a card with the settlement’s name, your public name and a painting for its size. A Gallery page’s card shows your <Q>Cover image</Q> and <Q>Summary</Q>, where you gave them.</p>
       <div className="guide-group">
         <SubHead id="choose-what-readers-see">Choose what readers see</SubHead>
-        <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>Notes</Q> and <Q>Crisis</Q> are never on it.</p>
+        <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>GM’s Tab</Q> and <Q>Crisis</Q> are never on it.</p>
         <p>To hide more, press the eye beside a thing. It acts at once, on a page you have already shared too. A hidden person, institution, power, past event or tension stays there by its name alone; anything else you hide is not shown.</p>
         <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook, what each person wants and what people say. A private link shows none of these.</p>
       </div>
@@ -439,17 +439,17 @@ function AtTheTable() {
       <p>Run the session from your own dossier: it has the secrets and plot hooks that a shared page leaves out. Sign in on the device you will use, for only one is signed in at a time.</p>
       <ol className="guide-steps">
         <Step>Before the session, read <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q>. The <Q>Arrival scene</Q>, on <Q>Overview</Q>, is what your players meet first.</Step>
-        <Step>On <Q>Crisis</Q> or <Q>Plot hooks</Q>, choose what the session will be about. Write your plan in <Q>DM notes</Q>, and press <Q>Save notes</Q>.</Step>
+        <Step>On <Q>Crisis</Q> or <Q>Plot hooks</Q>, choose what the session will be about. Write your plan in <Q>GM notes</Q>, and press <Q>Save notes</Q>.</Step>
         <Step>At the table, when a player asks for something, type it into <Q>Search this dossier</Q>.</Step>
       </ol>
-      {!purchasesOpen() && <p>Narrating a settlement and exporting its dossier as a PDF open at launch, when purchases do.</p>}
+      {!purchasesOpen() && <p>Enhancing a settlement and exporting its dossier as a PDF open at launch, when purchases do.</p>}
       {purchasesOpen() && (
       <div className="guide-group">
-        <SubHead id="narrate-a-settlement">Narrate a settlement</SubHead>
-        <p><Q>Narrate with AI</Q> stands under a saved settlement’s <Q>Actions</Q>, with its price in credits beside it. It writes the dossier as prose, and the text as forged is kept. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
+        <SubHead id="narrate-a-settlement">Enhance a settlement</SubHead>
+        <p><Q>Enhance</Q>, under a saved settlement’s <Q>Actions</Q>, opens the page <Q>Enhancement</Q>. There you choose how much care it takes and see its price in credits. The AI writes the dossier as prose, and the text as forged is kept. Its two PDFs stay under <Q>Your dossiers</Q> on that page. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
         <p>Stay on the settlement’s page until it is done: if you leave, or your connection is lost, it stops and the credits are spent.</p>
-        <p>At the top of the page, choose <Q>Narrated</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-narrated dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. What you add later shows only under <Q>Simulated</Q> until you press <Q>Narrate again</Q>, and that spends credits again.</p>
-        <p><Q>Remove narration</Q>, under <Q>Actions</Q>, deletes the narrated text for good.</p>
+        <p>At the top of the page, choose <Q>Enhanced</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-enhanced dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. What you add later shows only under <Q>Simulated</Q> until you press <Q>Enhance again</Q>, and that spends credits again.</p>
+        <p><Q>Remove enhancement</Q>, under <Q>Actions</Q>, deletes the enhanced text for good.</p>
       </div>
       )}
       {purchasesOpen() && (
@@ -521,7 +521,7 @@ function Account() {
       <Rows rows={[
         ['Profile', 'The public name and picture others see, and the display name only you see.', 'account-profile'],
         ...(surveyorButtonShown() ? [['AI provider and keys', <>With Cartographer, your own Anthropic key can run the Surveyor, the AI you ask about a settlement. <Q>Save and verify</Q> checks it.</>, 'account-ai-keys']] : []),
-        ['Data and privacy', <>{purchasesOpen() && <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. </>}The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>, 'account-data'],
+        ['Data and privacy', <>The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>, 'account-data'],
         ['Delete your account', <>What you have saved or shared is not deleted with your account: delete your work, or stop sharing it, first. Then, under <Q>Data and privacy</Q>, press <Q>Delete account</Q>, type DELETE, and press <Q>Delete account</Q> again. The <a href="/privacy#privacy-deletion">Privacy policy</a> tells the rest.</>, 'delete-your-account'],
         ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.', 'account-messages'],
         ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>, 'send-a-private-message'],

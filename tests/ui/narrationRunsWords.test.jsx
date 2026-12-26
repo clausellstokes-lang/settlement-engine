@@ -37,13 +37,13 @@ describe('the words of a running narration', () => {
     rail(true);
     const said = screen.getAllByText(LEAVING);
     expect(said.length).toBeGreaterThan(0);
-    expect(said[0].closest('.lk-act').textContent).toMatch(/Narrate with AI/);
+    expect(said[0].closest('.lk-act').textContent).toMatch(/Enhance/);
   });
 
   it('no other line of a narration sells any, whatever it says of credits (row 1184)', () => {
     for (const aiError of ['Narration is unavailable for now. No credits were charged. Try again later.',
       'You have reached today\u2019s limit for narrations. No credits were charged. Try again tomorrow.',
-      'The narration broke off. What had arrived is kept. The credits for this narration were not returned. Write to Support and give this code: row-7.']) {
+      'The enhancement broke off. What had arrived is kept. The credits for this enhancement were not returned. Write to Support and give this code: row-7.']) {
       useStore.setState({ aiError });
       render(<OutputContainer settlement={TOWN} />);
       expect(screen.queryAllByText(aiError).length).toBeGreaterThan(0);
@@ -53,7 +53,7 @@ describe('the words of a running narration', () => {
   });
 
   it('a narration that broke off sells no credits; a shortage still opens the plans', () => {
-    const words = 'The narration broke off. What had arrived is kept, and its credits are back.';
+    const words = 'The enhancement broke off. What had arrived is kept, and its credits are back.';
     useStore.setState({ aiError: words });
     render(<OutputContainer settlement={TOWN} />);
     expect(screen.queryAllByText(words).length).toBeGreaterThan(0);
@@ -65,7 +65,7 @@ describe('the words of a running narration', () => {
   });
 
   it('what was added since the narration (row 1182): said on the narrated page alone', () => {
-    const line = 'What you added since the narration stands under \u201cSimulated\u201d only. \u201cNarrate again\u201d brings it in.';
+    const line = 'What you added since the enhancement stands under \u201cSimulated\u201d only. \u201cEnhance again\u201d brings it in.';
     const now = { ...TOWN, npcs: [{ id: 'npc_added_1', name: 'Ada' }], institutions: [], config: {} };
     const then = { ...TOWN, npcs: [], institutions: [], config: {}, thesis: 'A town.' };
     useStore.setState({ aiError: null, aiSettlement: then, showNarrative: true });

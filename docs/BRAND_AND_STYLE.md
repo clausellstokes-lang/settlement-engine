@@ -1101,6 +1101,9 @@ pop-up leaves it. Its two tabs, "Sign in" and "Create account", are marked by a 
 mark, unchanged, in the company's own colours, on the same ground as the other boxes. The mark is silent for a screen
 reader, since the words name the company.
 
+"Purchase credits" and "Your order" are the same box (`src/components/enhance/SheetDialog.jsx`): the same dark head, the
+same white sheet, the same width. Money is spent and credits are bought there, so nothing in them is drawn.
+
 | What | Value | Rule | File |
 |---|---|---|---|
 | Width | 420 px at most, 90 % of a narrower window | `width: '90%', maxWidth: 420` | `src/components/AuthModal.jsx` |
@@ -1133,7 +1136,7 @@ settlements**, each with its "Visit" (`src/components/home/HomePhoneSamples.jsx`
 from edge to edge as every page's does there, its torn head over the picture's foot. The film and the other papers are not
 loaded.
 
-Each of its papers begins with a small label in capitals that names it: Forge, Narrate, The Realm, The Gallery. **Every
+Each of its papers begins with a small label in capitals that names it: Forge, Enhance, The Realm, The Gallery. **Every
 paper but the last ends with a line that names the next one**, such as "Scroll down to see the Gallery", with an arrow under
 it. The opening picture carries one too. A press on it leads there. So nobody takes one paper for the end of the page. The
 last paper has none, since nothing comes after it (`src/components/home/ScrollCue.jsx`). None of this is a pattern for
@@ -1380,9 +1383,9 @@ no open page shows it today.
 
 ### Pop-ups
 
-A pop-up is for one thing that cannot stand on the page. For a reader that is signing in, which has a box of its own
-(section 6). The shared pop-up below asks before an AI writes a narration anew or is sent the notes of a campaign, and only
-an account that can do this sees it. The settings of a share are a page of the dossier. Questions such as "Delete this?" are
+A pop-up is for one thing that cannot stand on the page. For a reader that is signing in, buying credits, or
+confirming the order of an enhancement. These three have a box of their own (section 6). The shared pop-up below asks an
+administrator, or a maker on the map, before something is done that cannot be undone. The settings of a share are a page of the dossier. Questions such as "Delete this?" are
 asked in place. For new work ask first whether the question can stand on the page.
 
 | What | Value | Rule | File |
@@ -2106,11 +2109,11 @@ words that turn up in drafts.
 | The book of everything a settlement can hold | Compendium | Wiki, Encyclopedia |
 | How a thing is done | Guide | Help centre, Docs, Tutorial |
 | Where to write when something is wrong | Support | Customer service, Help desk |
-| The one who runs the game | DM. "Game master" where a page speaks to people who are new here | GM, referee, storyteller |
+| The one who runs the game | DM. "Game master" where a page speaks to people who are new here. GM only in two names, "GM’s Tab" and "GM notes" | GM, referee, storyteller |
 | Those who play | the players. In a settlement's own story, the party | PCs, users |
 | What a person pays for | plan: Wanderer, Cartographer. A Founder has a chair | tier, package, seat |
-| What pays for narration | credits | tokens, coins |
-| Prose that an AI writes for a settlement | narration | AI content, enhancement |
+| What pays for an enhancement | credits | tokens, coins |
+| Prose that an AI writes for a settlement | enhancement. The two texts are Enhanced and Simulated | AI content, narration |
 | The AI that answers questions about a settlement | the Surveyor | assistant, bot |
 | The map that settlements share | Realm | world, campaign |
 | What is not open yet | Available at launch, or under development | Coming soon, Beta |
@@ -2194,7 +2197,7 @@ things in a settlement have none: institution, power, crisis.
 | Another product, by name or by a nod | The site speaks for itself. |
 | How long a wait will be | It is wrong for somebody. |
 | What the site is not | Say what it is. |
-| A text that an AI wrote, without a word on it | The page says so beside the text: "AI writes the narration. You can remove it." |
+| A text that an AI wrote, without a word on it | The page says so beside the text: "AI writes the enhancement. You can remove it." |
 | Hurry or fear: last chance, don’t miss | A reader who is pushed stops trusting the rest. |
 | Something the site cannot do today: a safety that is not proved, a control that is not there, a next step that cannot be taken now | The first reader who tries it stops believing the page. |
 | Blame: invalid, illegal, you failed | Say what the entry has to be. |
@@ -2236,7 +2239,7 @@ One reader sees one line of a kind. A DM who forges ten settlements sees ten. A 
 - **It gives no figure** that no page of the settlement holds.
 - **It says the same as every other page.** A fact is worked out in one place, and each page reads it there.
 - **What people say** is marked as what people say, and what is true stands under "DM truth".
-- **Narration tells the same settlement again.** It adds no fact, changes none, and can be taken off. It wears slate, a
+- **An enhancement tells the same settlement again.** It adds no fact, changes none, and can be taken off. It wears slate, a
   colour that nothing else wears, so that a reader sees which text an AI wrote.
 - **Names are printed as the site prints them.** The settlement goes by its own name, an institution by the name in the
   Compendium, a person by the whole name at first.

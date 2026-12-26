@@ -54,7 +54,7 @@ export default function AccountPreferencesSection() {
       </p>
 
       {/* AI polish default */}
-      <SettingRow title="Narrate new settlements by default" name="Narrate new settlements by default (uses credits)"
+      <SettingRow title="Enhance new settlements by default" name="Enhance new settlements by default (uses credits)"
         on={prefs.aiPolishDefault === true} onChange={next => setProductPref('aiPolishDefault', next)} />
 
       {/* PDF / export style */}

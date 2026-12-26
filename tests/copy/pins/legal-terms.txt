@@ -4,7 +4,7 @@ The agreement between you and SettlementForge when you use the service: what eac
 Last updated 25 December 2026. Version 3, a draft not yet reviewed by a lawyer.
 The service
 SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from conditions such as its size and terrain.
-Two parts are optional. One is narration: AI writes it from what the simulator made. The other is the Realm, where time passes and your settlements change with it; it is under development.
+Two parts are optional. One is enhancement: AI writes it from what the simulator made. The other is the Realm, where time passes and your settlements change with it; it is under development.
 Your account
 You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an account with an email address, you confirm that address. You may set recovery questions later, in your account, in case you forget your password.
 You are responsible for keeping your sign-in details and recovery answers secure, and for what is done under your account. If you believe someone has got into it without your permission, tell us promptly.
@@ -29,7 +29,7 @@ Resell or redistribute access to the service as your own.
 If someone sends you a message like that, you can block them and report it, under “Messages” in your account.
 If the same private message or the same comment is sent several times within a day, an automatic check pauses that person’s messages or comments and hides those comments. It opens a ticket with Support in their name, where they can answer, and our staff decide.
 Plans and purchases
-The Pricing page describes the paid plans, the one-time purchases and the credits that narration spends. For what each of them includes and costs, that page is the one that counts. Payments are processed by Stripe.
+The Pricing page describes the paid plans, the one-time purchases and the credits that enhancement spends. For what each of them includes and costs, that page is the one that counts. Payments are processed by Stripe.
 If you turn on “Auto-reload” in your account, the card of your Cartographer subscription is charged for more credits whenever an AI task leaves your balance below the amount you set, within your monthly cap, until you turn it off.
 Refunds and cancellation
 If you are charged for something you never received, we correct the charge. To ask about billing, or for a refund, email Support. For a refund, write from your account’s email address, include your Stripe receipt, and tell us what happened.
@@ -37,9 +37,9 @@ When a payment is refunded, or your bank takes it back, the credits that came wi
 Cancelling your plan
 The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under “Subscription”. Your access then continues to the end of the billing period you have already paid for, and you are not charged again. We do not generally refund part of a month, except where consumer law in your jurisdiction requires it.
 The Privacy policy says what becomes of your saved work after that.
-Narration
-Your first narration is free, unless you have chosen a fast model under “AI model” in your account. Every other narration spends credits, and you are only charged for narrations you actually receive. If a narration fails, its credits are returned automatically, and you keep any text that had already arrived.
-There are two exceptions. The credits are spent if you leave the page, or your connection is lost, after some of the text has arrived, or if the narration reached its end with at least half of it written. If credits that should come back do not, write to Support and we will correct the charge.
+Enhancement
+Your first enhancement is free, unless you have chosen a fast model under “AI model” in your account. Every other enhancement spends credits, and you are only charged for enhancements you actually receive. If an enhancement fails, its credits are returned automatically, and you keep any text that had already arrived.
+There are two exceptions. The credits are spent if you leave the page, or your connection is lost, after some of the text has arrived, or if the enhancement reached its end with at least half of it written. If credits that should come back do not, write to Support and we will correct the charge.
 Dossier PDF
 One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page you return to. If you are charged and the PDF never arrives, write to Support and we will make it right.
 The PDF stays yours to download again for as long as that settlement is saved. If you delete the settlement, your right to download its PDF goes with it.
@@ -49,7 +49,7 @@ There are 30 chairs, and there will never be more. They are offered by invitatio
 A chair is given, never sold. It has no price and no checkout, so there is nothing to refund. If you believe you were charged for one, send Support your Stripe receipt and we will review it.
 A chair is held by one person, permanently. It cannot be bought, traded, inherited or transferred, and it does not move with a sale, an account or an estate.
 Each chair is a place in the Founders’ credits, the roll of their names. It is not property and not an investment, and we neither describe nor price it as one.
-A chair is an entitlement held by a person, and not the same thing as your account. Your saved work, your narration credits and your personal data remain yours, as set out in these terms.
+A chair is an entitlement held by a person, and not the same thing as your account. Your saved work, your credits and your personal data remain yours, as set out in these terms.
 What may change
 We may add, change or remove features, and we may update these terms as the service changes. A change of substance, to how chairs work or to anything else here, raises the version number at the top of this page. If you go on using the service after a change, you accept the updated terms.
 Our liability and your rights

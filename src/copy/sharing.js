@@ -28,12 +28,12 @@ export const SHARING = Object.freeze({
   /** On Private, in place of the switch's own line (the chair's P1): the old caption's second sentence, letter for letter. */
   privateWithholds: 'A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.',
   /** The narrated switch (a town with a narration only), its label as it stood, and its lines, each where true. */
-  narrated: 'Share the AI-narrated dossier',
-  narratedOnWithheld: 'The page will show your AI-narrated dossier. Secrets, hooks and notes stay removed.',
-  narratedOnOpen: 'The page will show your AI-narrated dossier, its Guidance included.',
+  narrated: 'Share the AI-enhanced dossier',
+  narratedOnWithheld: 'The page will show your AI-enhanced dossier. Secrets, hooks and notes stay removed.',
+  narratedOnOpen: 'The page will show your AI-enhanced dossier, its Guidance included.',
   /** The switch standing at Off only because an eye is open: readers get no Guidance there. */
-  narratedOnEyes: 'The page will show your AI-narrated dossier.',
-  narratedOff: 'The page shows the settlement as forged. Your narration stays private.',
+  narratedOnEyes: 'The page will show your AI-enhanced dossier.',
+  narratedOff: 'The page shows the settlement as forged. Your enhancement stays private.',
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
   /** Where the browser does not let the page copy (NEW WORDS 4, row 208). */

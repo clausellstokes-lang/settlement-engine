@@ -39,7 +39,7 @@ export const pricingPage = {
     serviceLine: 'Set a realm to living and, when you come back, time has passed. Wars end, prices move, and the Chronicle records it.',
     surveyor: {
       name: 'Surveyor AI tasks',
-      lead: 'The Surveyor, the AI you ask about a settlement, comes with Cartographer. Narration needs only credits, on any plan.',
+      lead: 'The Surveyor, the AI you ask about a settlement, comes with Cartographer. Enhancement needs only credits, on any plan.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
       byok: 'With your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
       menuLink: 'See the task menu',
@@ -85,8 +85,8 @@ export const pricingPage = {
       heading: 'Credit packs',
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
       heads: { pack: 'Pack', price: 'Price', each: 'Per credit', buy: 'Buy' },
-      // What the plan's own monthly credits buy, its three figures from config (PricingPage.jsx).
-      monthly: 'Cartographer’s {credits} credits a month pay for {narrations} narrations, or {fast} on a fast model.',
+      // The plan's own monthly credits, the figure from config (PricingPage.jsx). What an enhancement costs is worked out for each settlement.
+      monthly: 'Cartographer comes with {credits} credits a month.',
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
@@ -141,7 +141,7 @@ export const pricingPage = {
       'map-chains':       'Supply chains on the map',
       'interiors':        'Building interiors',
       'export-bundle':    'Dossier PDF',
-      'narration':        'Narration',
+      'narration':        'Enhancement',
       'surveyor-stages':  'Surveyor AI tasks',
     },
     // A monthly plan's period beside its price (the strict pass, unit B, row 24); the price slot's own key is also

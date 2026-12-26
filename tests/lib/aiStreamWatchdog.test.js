@@ -84,7 +84,7 @@ describe('generateNarrative — stream watchdog (no infinite hang)', () => {
 
     const p = generateNarrative('narrative', settlement, 's1', {});
     // Attach the rejection handler up front so the abort never goes unhandled.
-    const assertion = expect(p).rejects.toThrow('The narration stopped before it was finished. Try again.'); // RE-AIMED (sheet 10, row 1192)
+    const assertion = expect(p).rejects.toThrow('The enhancement stopped before it was finished. Try again.'); // RE-AIMED (sheet 10, row 1192)
     // Let the pre-fetch await chain (getAccessTokenSafe → fetch → first read)
     // settle so the request is actually in-flight before we test the signal.
     await vi.advanceTimersByTimeAsync(10);
@@ -104,7 +104,7 @@ describe('generateNarrative — stream watchdog (no infinite hang)', () => {
     ));
 
     const p = generateNarrative('narrative', settlement, 's1', {});
-    const assertion = expect(p).rejects.toThrow('The narration stopped before it was finished. Try again.'); // RE-AIMED (sheet 10, row 1192)
+    const assertion = expect(p).rejects.toThrow('The enhancement stopped before it was finished. Try again.'); // RE-AIMED (sheet 10, row 1192)
     await vi.advanceTimersByTimeAsync(10); // let fetch + first read attach
     // Past the overall ceiling (180s).
     await vi.advanceTimersByTimeAsync(181000);

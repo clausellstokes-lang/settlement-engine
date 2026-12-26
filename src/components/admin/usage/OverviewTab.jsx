@@ -8,7 +8,7 @@ import { BY_VISITS } from './notes.js';
 
 const FIGURES = [
   ['visits', 'Visits'], ['people', 'People'], ['returning', 'People who came back'], ['forged', 'Settlements forged'], ['saved', 'Saved'],
-  ['shared', 'Shared'], ['narrated', 'Narrated'], ['errors', 'Errors'], ['error_visits', 'Visits with an error'],
+  ['shared', 'Shared'], ['narrated', 'Enhanced'], ['errors', 'Errors'], ['error_visits', 'Visits with an error'],
 ];
 const LINES = [['visits', 'Visits'], ['forged', 'Forged'], ['failures', 'Tries that failed'], ['errors', 'Errors']];
 const small = { fontFamily: sans, fontSize: FS.sm, color: SECOND };

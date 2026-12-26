@@ -4,10 +4,10 @@
  */
 
 /** A narration that did not start, or broke off with nothing arrived (sheet 10, row 1183). */
-export const NOT_NARRATED = 'The settlement was not narrated. Try again.';
+export const NOT_NARRATED = 'The settlement was not enhanced. Try again.';
 /** It fell silent partway (1192); its text came back broken (1193). */
-export const NARRATION_STOPPED = 'The narration stopped before it was finished. Try again.';
-export const NARRATION_NOT_WHOLE = 'The narration did not arrive whole. Try again.';
+export const NARRATION_STOPPED = 'The enhancement stopped before it was finished. Try again.';
+export const NARRATION_NOT_WHOLE = 'The enhancement did not arrive whole. Try again.';
 
 /**
  * What the service sent, if it is a whole sentence written for a reader (its limits, the credits); else the page's own. A
@@ -37,16 +37,16 @@ export function failureWords(error) {
 export function narrationEndingWords({ broke, earlier = false, refunded = false, code = null }) {
   const lost = code ? ` ${creditsNotReturnedWords(code)}` : '';
   if (earlier) {
-    const stopped = broke ? 'The narration broke off' : 'Most of this narration could not be written';
+    const stopped = broke ? 'The enhancement broke off' : 'Most of this enhancement could not be written';
     return `${stopped}, so your earlier one stays.${refunded ? ' Its credits are back.' : lost}`;
   }
   const kept = broke
-    ? 'The narration broke off. What had arrived is kept'
-    : 'Most of this narration could not be written. What was written is kept';
+    ? 'The enhancement broke off. What had arrived is kept'
+    : 'Most of this enhancement could not be written. What was written is kept';
   return refunded ? `${kept}, and its credits are back.` : `${kept}.${lost}`;
 }
 
 /** @param {string} code the spend the server could not give back */
 export function creditsNotReturnedWords(code) {
-  return `The credits for this narration were not returned. Write to Support and give this code: ${code}.`;
+  return `The credits for this enhancement were not returned. Write to Support and give this code: ${code}.`;
 }

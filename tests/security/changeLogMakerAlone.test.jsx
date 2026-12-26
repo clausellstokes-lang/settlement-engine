@@ -73,7 +73,7 @@ async function everyTab() {
 describe('the maker reads it, and only the maker', () => {
   it('on the maker\'s own saved settlement the Notes have a "Chronicle", and it says the word', async () => {
     render(<OutputContainer settlement={TOWN()} readOnly saveId="save-1" />);
-    await act(async () => { fireEvent.click(await screen.findByText('Notes')); });
+    await act(async () => { fireEvent.click(await screen.findByText('GM’s Tab')); });
     await act(async () => { fireEvent.click(await screen.findByText('Chronicle')); });
     // the page of the Chronicle is a late part of its own: 15 s for its first load, as at every such boundary (npcAuthoringScope :: openMara)
     expect(await screen.findByText('Every change to this settlement, newest first. Off the record.', {}, { timeout: 15_000 })).toBeTruthy();
@@ -93,7 +93,7 @@ describe('the maker reads it, and only the maker', () => {
   });
   it('a settlement that is not saved has no "Chronicle"', async () => {
     render(<OutputContainer settlement={TOWN()} />);
-    await act(async () => { fireEvent.click(await screen.findByText('Notes')); });
+    await act(async () => { fireEvent.click(await screen.findByText('GM’s Tab')); });
     expect(await screen.findByRole('tab', { name: 'DM notes' })).toBeTruthy();
     expect(screen.queryByText('Chronicle')).toBeNull(); // anchored: the Notes are open, above
   });

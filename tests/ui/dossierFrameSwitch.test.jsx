@@ -90,9 +90,9 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
     test(`${face} mounts the bar and the rail, and holds none of the owner's verbs`, async () => {
       const owner = new Set(ownerVerbsOf(await ownerPage()));
       cleanup();
-      // RE-AIMED (FIX 1): with purchases open the maker's page draws three verbs, "Session mode", "Narrate with AI" and
+      // RE-AIMED (FIX 1): with purchases open the maker's page draws three verbs, "Session mode", "Enhance" and
       // "Export dossier" (no Edit or Share line stands among them today); was more than three.
-      expect([...owner]).toEqual(expect.arrayContaining(['Session mode', 'Narrate with AI', 'Export dossier']));
+      expect([...owner]).toEqual(expect.arrayContaining(['Session mode', 'Enhance', 'Export dossier']));
       const c = await visitorPage(shareDm);
       expect(c.querySelectorAll('.lk-db')).toHaveLength(1);
       expect(c.querySelectorAll('.lk-dr-frame')).toHaveLength(1);

@@ -22,7 +22,7 @@ vi.mock('../../src/lib/analytics.js', async (real) => {
 import { createAiSlice } from '../../src/store/aiSlice.js';
 
 const TOWN = { id: 's1', name: 'Testburg' };
-const NOT_NARRATED = 'The settlement was not narrated. Try again.';
+const NOT_NARRATED = 'The settlement was not enhanced. Try again.';
 function storeOf(over = {}) {
   return create(immer((...a) => ({
     settlement: TOWN, activeSaveId: 'a', creditBalance: 9, auth: {}, isElevated: () => true, getCampaignForSettlement: () => null,
@@ -73,22 +73,22 @@ describe('a narration that does not start (row 1183)', () => {
 
 it('text that comes back broken, with nothing of it arrived (row 1193)', async () => {
   stream({ status: 'started', totalFields: 3 });
-  expect(await told()).toBe('The narration did not arrive whole. Try again.');
+  expect(await told()).toBe('The enhancement did not arrive whole. Try again.');
   expect(H.kinds).toEqual(['server']);
 });
 
 it('written, but the account has not got it yet (row 1188); and after an ending with most parts missing, both are said', async () => {
-  const kept = 'The narrative is written, but it is not in your account yet. This browser keeps it and tries again.';
+  const kept = 'The enhancement is written, but it is not in your account yet. This browser keeps it and tries again.';
   H.save = false;
   const done = { done: true, result: { ...TOWN, thesis: 'T' }, creditsRemaining: 4 };
   stream({ field: 'thesis', value: 'T' }, done);
   expect(await told()).toBe(kept);
   stream({ field: 'thesis', value: 'T' }, { ...done, refunded: true, mostMissing: true });
-  expect(await told()).toBe(`Most of this narration could not be written. What was written is kept, and its credits are back. ${kept}`);
+  expect(await told()).toBe(`Most of this enhancement could not be written. What was written is kept, and its credits are back. ${kept}`);
 });
 
 it('a settlement that is not saved (row 1190)', async () => {
-  expect(await told(storeOf(), null)).toBe('Save this settlement, then narrate it.');
+  expect(await told(storeOf(), null)).toBe('Save this settlement, then enhance it.');
 });
 
 it('removed here, but not from the account yet (row 1198)', async () => {
@@ -97,13 +97,13 @@ it('removed here, but not from the account yet (row 1198)', async () => {
   store.setState((s) => { s.aiSettlement = { ...TOWN, thesis: 'T' }; s.savedSettlements[0].aiData = { aiSettlement: { thesis: 'T' } }; });
   await store.getState().revertCurrentToRaw('a');
   expect(store.getState().aiSettlement).toBeNull();
-  expect(store.getState().aiError).toBe('The narrative is removed here, but not from your account yet. This browser tries again.');
+  expect(store.getState().aiError).toBe('The enhancement is removed here, but not from your account yet. This browser tries again.');
 });
 
 it('nobody is signed in (row 1189): the page asks for the one act, and nothing is sent', async () => {
   H.token = '';
   answer(500, '');
-  expect(await told()).toBe('Sign in to narrate this settlement.');
+  expect(await told()).toBe('Sign in to enhance this settlement.');
   expect(global.fetch).not.toHaveBeenCalled();
 });
 

@@ -210,8 +210,8 @@ export default function AccountAiKeysSection() {
       <div className="acct-section__body">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does
-          not use it. Your key is stored encrypted, read only on the server, and not shown again.
+          Add your own provider key, and what you ask the Surveyor runs on your provider account. An enhancement
+          does not use it. Your key is stored encrypted, read only on the server, and not shown again.
         </p>
 
         {read === 'failed' ? (
@@ -345,8 +345,8 @@ export default function AccountAiKeysSection() {
           <SettingRow title="Pause the Surveyor" name={<>{paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}</>} on={paused} disabled={read !== 'read' || busy === 'pause'} onChange={handleTogglePause} />
           {/* THE FLOORS (FIXES 1, row i-6): the quiet ink to the house's #6B5340, ink only. */}
           <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
-            Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. A
-            narration is not stopped by either.
+            Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. An
+            enhancement is not stopped by either.
           </div>
         </div>
 

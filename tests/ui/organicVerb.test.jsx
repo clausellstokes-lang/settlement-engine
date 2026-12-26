@@ -175,7 +175,7 @@ describe('the kit\'s verb (unit K2)', () => {
         <Verb href="#a">Open the crisis</Verb>
         <Verb onAction={() => {}}>Session Mode</Verb>
         <Verb onAction={() => {}} main hint="Lock it for play.">Canonize for Campaign</Verb>
-        <Verb onAction={() => {}} pressed>Narrated</Verb>
+        <Verb onAction={() => {}} pressed>Enhanced</Verb>
         <Verb launch href="#l">Export PDF</Verb>
         <Verb launch onAction={() => {}}>Export PDF</Verb>
       </>

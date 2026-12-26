@@ -157,14 +157,14 @@ const goneOf = (r) => {
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on 2026-12-16; the chair's ruling of
  * 17:46 UTC): on the maker's page the box draws the live rows less those that would say "At launch" (a rung locked for launch, the
- * export's launch teaser) and, while purchases are not switched on, "Narrate with AI". Each returns by itself when the switch turns on.
+ * export's launch teaser) and, while purchases are not switched on, "Enhance". Each returns by itself when the switch turns on.
  * RE-AIMED, row by row, from "the box draws every live row" (old) to this (new): the live rows are still read, whole; the box's are
  * held equal to them less exactly these.
  * RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): "Export dossier" waits for purchases for every reader, the staff
  * included, whose line stood before.
  * @param {{ purchases: boolean }} k  the kind
  */
-const shownNow = (k) => (r) => r.state !== 'At launch' && !((r.words === 'Narrate with AI' || r.words === 'Export dossier') && !k.purchases);
+const shownNow = (k) => (r) => r.state !== 'At launch' && !((r.words === 'Enhance' || r.words === 'Export dossier') && !k.purchases);
 
 beforeAll(async () => { shim(); await loadPart(); });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
@@ -176,9 +176,9 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['name', 'names', 'children', 'settlement', 'save', 'handlers',
       'simulated', 'canEdit', 'galleryPublished', 'editMode', 'onPages', 'aiLoading', 'aiRegenerating', 'displayProgress',
-      // edit mode's three, as DossierNarrativeButtons is handed them (LOOK FRAME 6's STATE allowed them in one hunk, named;
-      // added by LOOK FRAME 7 with the part)
-      'narrativeEnabled', 'isConfigured', 'getCost',
+      // edit mode's one (LOOK FRAME 6's STATE allowed its three in one hunk, named; added by LOOK FRAME 7 with the part)
+      // RE-AIMED (the owner's order of 2026-12-26): what an enhancement costs is said by its page and its order alone, so the two props of its price went
+      'narrativeEnabled',
       // edit mode: what the host handed the head strip's verbs (DRAFT ACTIONS 6, T-51 point 1 (i); signed by the seat, N-96)
       'editVerbs',
       // RE-AIMED (row 463): the act that removes a narration, one prop more
@@ -195,33 +195,35 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
     // anchored: the two lines above prove code is the rail's module and imports the live rungs
-    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share', 'Narrate with AI', 'Export dossier']) expect(code, words).not.toContain(words);
+    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share', 'Export dossier']) expect(code, words).not.toContain(words);
+    expect(code).not.toMatch(/words: 'Enhance'/); // anchored: as above; its word is the copy's (t('ai.polishCta'))
   });
   test('(2) THE LIVE FUNCTION, EXPORTED (E-84 point 1: one word, its own commit; no arm holds the live file to its base, E-84 point 2): the part runs it', () => {
     expect(typeof LIVE_RAIL.computeItems, 'the live function, exported').toBe('function');
     // the four store reads the rungs take and the confirm are held by behaviour: the part's rows against the live panel's in
     // every kind (the arm below) and the confirm's words against the live panel's (arm THE CONFIRM)
   });
-  test('THE CONFIRM (E-84 point 3): Regenerate asks in the live panel\'s own words, title, body and both buttons, read from the live panel as it draws them', async () => {
+  // RE-AIMED (the owner's order of 2026-12-26): "Enhance" on an enhanced settlement asked "Enhance again?" in the live panel's words; now neither asks:
+  // the press leads to the page "Enhancement", and what is replaced and what it costs is said by the order there (tests/ui/enhanceSheets.test.jsx)
+  test('NO CONFIRM (was E-84 point 3): on an enhanced settlement the press leads on at once, in the live panel and in the part alike, and no question is asked', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
-    const k = kind({ narrated: true });
-    const dialog = async (el, press) => {
+    const k = kind({ narrated: true, purchases: true });
+    const pressed = async (el, find) => {
+      const h = handlersOf(k);
       setStore(k);
-      const { container } = await mount(el);
-      const b = press(container);
-      expect(b, 'the Regenerate rung').toBeTruthy();
+      const { container } = await mount(el(h));
+      const b = find(container);
+      expect(b, 'the rung "Enhance"').toBeTruthy();
       await act(async () => { fireEvent.click(b); });
-      const d = document.querySelector(QUESTIONS);
-      const words = d ? askedWords(d) : '';
+      const out = { calls: h.onRegenerateAi.mock.calls.length, asked: document.querySelector(QUESTIONS) !== null };
       cleanup();
-      return words;
+      return out;
     };
-    const live = await dialog(<NextActionRail settlement={TOWN} save={k.save} handlers={handlersOf(k)} canEdit galleryPublished={false} />,
-      (c) => c.querySelector('button[aria-label="Narrate again"]'));
-    expect(live, 'the live panel\'s confirm').toMatch(/Narrate again\?/);
-    const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Narrate again/.test(x.textContent)));
-    expect(mine).toBe(live);
+    const live = await pressed((h) => <NextActionRail settlement={TOWN} save={k.save} handlers={h} canEdit galleryPublished={false} />, (c) => c.querySelector('button[aria-label="Enhance"]'));
+    const mine = await pressed((h) => partOf(P, k, h), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Enhance/.test(x.textContent)));
+    expect(live).toEqual({ calls: 1, asked: false });
+    expect(mine).toEqual(live);
   }, 120000);
 });
 
@@ -258,7 +260,7 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         // anchored: the line above proves the container holds the rail's rows, one main
         expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
         // RE-AIMED (unit (k)): was `[live.folded, mine.length]` equal to `[true, 6]`; the live panel still folds its sixth, and the box
-        // draws every row it shows now (the six less the two that wait: "Narrate with AI" and the export's launch teaser)
+        // draws every row it shows now (the six less the two that wait: "Enhance" and the export's launch teaser)
         // RE-AIMED (EDIT TABS 6, unit (c); the chair's word of 11:44 UTC on 2026-12-19, (viii)): "Share" left the reading pages; was `[true, 6, want.length]`: the
         // live panel's five rungs fold nothing now
         if (what.startsWith('a premium owner\'s draft')) expect([live.folded, live.rows.length, mine.length], 'the live panel folds its sixth; the rail draws what it shows now').toEqual([false, 5, want.length]);
@@ -269,7 +271,7 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
   // CORRECTED BY LOOK FRAME 7 when the part first stood (named in the lane's STATE, old beside new): the arm held that every
   // verb calls one handler; the live panel's Export, where it is the launch teaser (purchases closed, not staff), calls none and
   // opens the teaser's dialog. The arm now holds each press of the part equal to the same press of the live panel, row for row.
-  test('EACH ACTS AS LIVE: each verb\'s press does what the live row\'s press does (which handlers, how often, which dialog); Regenerate through the live panel\'s confirm, in its words', async () => {
+  test('EACH ACTS AS LIVE: each verb\'s press does what the live row\'s press does (which handlers, how often, which dialog)', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     const presses = async (el, buttons, k) => {
@@ -282,8 +284,6 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         const open = document.querySelectorAll(QUESTIONS).length;
         await act(async () => { fireEvent.click(b); });
         const asked = [...document.querySelectorAll(QUESTIONS)].slice(open).map(askedWords);
-        const confirm = [...document.querySelectorAll(QUESTIONS)].flatMap((q) => [...q.querySelectorAll('button')]).find((x) => x.textContent === 'Narrate again'); // RE-AIMED (WORDS 2, group A row 88): the answer now shares the line's words, so it is sought in the question
-        if (confirm && /Narrate again\?/.test(document.body.textContent)) await act(async () => { fireEvent.click(confirm); });
         const called = HANDLER_KEYS.filter((key, i) => (h[key]?.mock.calls.length ?? 0) !== before[i]).map((key) => [key, h[key].mock.calls.length - before[HANDLER_KEYS.indexOf(key)]]);
         out.push({ called, asked });
       }
@@ -327,8 +327,8 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
 describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', () => {
   test('THE PROGRESS (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no glyph; the "Actions" control unchanged', async () => {
     const P = await loadPart();
-    for (const [run, verb] of [['first', /^Narrate with AI/], ['regenerate', /^Narrate again/]]) {
-      // RE-AIMED (unit (k)): purchases open (was closed), as "Narrate with AI" is drawn only then
+    for (const [run, verb] of [['first', /^Enhance/], ['regenerate', /^Enhance/]]) {
+      // RE-AIMED (unit (k)): purchases open (was closed), as "Enhance" is drawn only then
       const k = kind({ run, narrated: run === 'regenerate', purchases: true });
       setStore(k);
       const { container } = await mount(partOf(P, k, handlersOf(k)));
@@ -343,29 +343,28 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       cleanup();
     }
   }, 120000);
-  test('EDIT MODE (E-81 point 4 (v)): the rail stands with its list; under "Actions" edit mode\'s two paid verbs alone, in the live words and costs', async () => {
+  test('EDIT MODE (E-81 point 4 (v)): the rail stands with its list; under "Actions" edit mode\'s one verb of the enhancement alone, with no price', async () => {
     const P = await loadPart();
-    // RE-AIMED (unit (k)): purchases open (was closed), as "Narrate with AI" is drawn only then; the closed arm is below
+    // RE-AIMED (unit (k)): purchases open (was closed), as "Enhance" is drawn only then; the closed arm is below
     for (const narrated of [false, true]) {
       const k = kind({ editMode: true, narrated, purchases: true });
       setStore(k);
-      const live = (await mount(<DossierNarrativeButtons narrativeEnabled isConfigured getCost={() => 3} aiSettlement={narrated ? { narrated: true } : null}
+      const live = (await mount(<DossierNarrativeButtons narrativeEnabled aiSettlement={narrated ? { narrated: true } : null}
         aiLoading={false} aiRegenerating={false} displayProgress={null} storeShowNarrative={false} setShowNarrative={() => {}} runNarrativeLayer={() => {}} suppressNarrativeCta={false} />)).container;
-      // THE AI'S ACT HAS ONE NAME in the box (FRAME WORDS 1, W6): edit mode's own verbs and costs, in the box's two words.
-      const paid = [...live.querySelectorAll('button')].map((b) => b.textContent.trim()).filter((w) => /credits\)$/.test(w))
-        .map((w) => w.replace(/^Generate Narrative/, 'Narrate with AI').replace(/^Regenerate/, 'Narrate again'));
+      // THE AI'S ACT HAS ONE NAME in the box (FRAME WORDS 1, W6), and no price there (RE-AIMED, the owner's order of 2026-12-26): it leads to the page
+      const paid = [...live.querySelectorAll('button')].map((b) => b.textContent.trim()).filter((w) => /Enhance( again)?$/.test(w)).map(() => 'Enhance (null)');
+      expect(paid, 'edit mode\'s own verb').toHaveLength(1);
       cleanup();
-      const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true, isConfigured: true, getCost: () => 3 }));
+      const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true }));
       expect(container.querySelectorAll('nav').length, 'the list stands').toBe(1);
-      // S3 form (DRAFT ACTIONS 7, unit (c)): the cost stands on the line after the words ("3 credits"), no longer in them
       expect(railVerbs(container).map((v) => `${v.words} (${v.state})`), narrated ? 'narrated' : 'not narrated').toEqual(paid);
       cleanup();
     }
-    // (unit (k)) purchases closed: the first narration is hidden; "Narrate again" (not hidden by the order) stands
-    for (const [narrated, want] of [[false, []], [true, ['Narrate again (3 credits)']]]) {
+    // (unit (k)) purchases closed: the line is hidden, on an enhanced settlement too (RE-AIMED, the owner's order of 2026-12-26)
+    for (const [narrated, want] of [[false, []], [true, []]]) {
       const k = kind({ editMode: true, narrated });
       setStore(k);
-      const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true, isConfigured: true, getCost: () => 3 }));
+      const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true }));
       expect(railVerbs(container).map((v) => `${v.words} (${v.state})`), `closed, ${narrated ? 'narrated' : 'not narrated'}`).toEqual(want);
       cleanup();
     }
@@ -745,7 +744,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
         const words = lines.map((l) => l.querySelector('.lk-act__words')?.textContent);
         expect(lines.length, `${place}: the usable lines stand`).toBeGreaterThan(0);
         expect(lines.filter((l) => l.classList.contains('lk-act--launch')), `${place}: no line waits`).toEqual([]);
-        for (const w of ['Full editor', 'Export dossier', 'Narrate with AI']) expect(words.includes(w), `${place}: ${w}, purchases ${purchases}`).toBe(back);
+        for (const w of ['Full editor', 'Export dossier', 'Enhance']) expect(words.includes(w), `${place}: ${w}, purchases ${purchases}`).toBe(back);
       }
       cleanup(); vi.unstubAllEnvs();
     }

@@ -6,7 +6,7 @@ import { computeItems } from '../settlement/NextActionRail.jsx';
 import { useEnhanceDesk } from '../../store/enhanceDesk.js';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
-import { t } from '../../copy/index.js';
+import { t } from '../../copy/index.js'; import { ENHANCE } from '../../copy/enhance.js';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGate.js';
@@ -385,7 +385,7 @@ const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'ob
 /** The line "Enhance", by its ids: a first enhancement and another one, on the read page's list and in edit mode. */
 const ENHANCE_IDS = new Set(['polish', 'regenerate', 'edit-generate', 'edit-regenerate']);
 /** What leaving costs, under the running enhancement's own line in the quiet ink (MEND 2 (Q); refundPolicy.ts, rule 2). The page says it too. */
-export const ENHANCEMENT_RUNS = 'If you leave this page, or your connection is lost, before it is done, its credits are spent.';
+const ENHANCEMENT_RUNS = ENHANCE.runs;
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on

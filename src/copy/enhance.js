@@ -37,6 +37,7 @@ export const ENHANCE = Object.freeze({
   pressAgain: 'Enhance again',
   /** @param {string} choice @param {string} day */
   done: (choice, day) => `Enhanced with ${choice} on ${day}.`,
+  runs: 'If you leave this page, or your connection is lost, before it is done, its credits are spent.',
   signedOut: 'Sign in to enhance this settlement.',
   signIn: 'Sign in',
 

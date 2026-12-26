@@ -2,8 +2,8 @@
  * A QUESTION BEFORE AN ACT IS ASKED IN PLACE (POP-UPS 1, unit (2); the owner's order of 13:01 UTC on 2026-12-20, "the only pop
  * up in the whole site is now just the sign in", and the plan's line (2): the line pressed becomes the question in its place,
  * with its two answers). On the maker's own saved town, at 1440 by 900 (the bookmark's box) and at 820 by 1180 (the docked
- * row's "Actions"): the editing page's Cancel with a field changed asks "Leave this page?", and a narrated town's "Narrate
- * again" asks "Regenerate the narrative?", each where its line stood in "Actions"; no layer stands above the page (no dialog,
+ * row's "Actions"): the editing page's Cancel with a field changed asks "Leave this page?", and an enhanced town's "Remove
+ * enhancement" asks "Remove the enhancement?", each where its line stood in "Actions"; no layer stands above the page (no dialog,
  * nothing modal, and the point at the question's centre is the question's own); the answers keep their words and their acts.
  * Another reader: tests/ui/questionsInPlace.test.jsx.
  */
@@ -83,20 +83,21 @@ for (const viewport of [DESK, TABLET]) {
     await expect(page.locator('[data-edit-kit-page]')).toHaveCount(0);
   });
 
-  test(`at ${viewport.width} by ${viewport.height}: a narrated town's "Regenerate the narrative?" stands in its line's place, no layer`, async ({ page }) => {
+  test(`at ${viewport.width} by ${viewport.height}: a narrated town's "Remove the enhancement?" stands in its line's place, no layer`, async ({ page }) => {
     test.setTimeout(240_000);
     await forgeAndKeep(page, viewport);
     await page.evaluate(() => window.__store.setState({ aiSettlement: { narrated: true } }));
     const where = await actions(page);
-    const line = where.getByRole('button', { name: /^Narrate again/ });
+    const line = where.getByRole('button', { name: /^Remove enhancement/ });
     await expect(line, 'positive control: the line stands').toBeVisible();
     await line.click();
     const q = await askedInPlace(page, where);
-    expect(await said(q)).toBe('Narrate again? The narration is replaced, and this spends 5 credits. This cannot be undone. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88; then 4c94479994, row 456: the price of the chosen AI model, and that it cannot be undone)
+    // RE-AIMED (2026-12-26, the owner's order): "Enhance again" asks nothing in the bookmark any more, it opens the page "Enhancement"; the line that asks is "Remove enhancement"
+    expect(await said(q)).toBe('Remove the enhancement? The enhanced text and the Guidance page are deleted; the simulated text stays. This cannot be undone. Cancel Remove enhancement');
     await expect(q.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(where.locator('[data-question]')).toHaveCount(0);
-    await expect(where.getByRole('button', { name: /^Narrate again/ })).toBeVisible();
+    await expect(where.getByRole('button', { name: /^Remove enhancement/ })).toBeVisible();
   });
 }
 

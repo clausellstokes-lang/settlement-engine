@@ -51,7 +51,7 @@ describe('the notes of a settlement', () => {
     type('');
   });
 
-  test('written, saved, there: the first save writes them, and "Save notes" stands', async () => {
+  test('written, saved, there: the first save writes them, and its save stands', async () => {
     render(<NotesTab saveId={null} section="ai" />);
     type('an orc camp to the north');
     rows.list = [row('s1', ALDER)];
@@ -59,7 +59,7 @@ describe('the notes of a settlement', () => {
     await settle();
     expect(stored('s1')?.aiGuidance).toBe('an orc camp to the north');
     expect(field().value).toBe('an orc camp to the north');
-    expect(screen.getByRole('button', { name: 'Save notes' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeTruthy(); // RE-AIMED (2026-12-26): the page "Enhancement" has the quiet "Save"
   });
 
   test('written, signed in, saved, there: the words ride the pending save', async () => {

@@ -19,7 +19,7 @@ How you use the site
 We record which features are used and where people get stuck. That includes which pages you open and for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event; together they keep the site working and let us find and fix problems.
 Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied to an ID that is linked to your account without naming you.
 An event carries its time, an ID for the visit and a country code. It also says whether you are signed in and on which plan, whether you use a phone, a tablet or a computer, and which browser. At the start of a visit, an event also says how many days ago your last visit was, and on which kind of page you came in.
-When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures, its prices and its powers stand, what its priorities lean towards, and counts, such as the number of its people. The summary names no place and no person, and holds nothing you wrote. Some events also carry the settlement’s ID, or a code made from its seed, so that we can tell which of them belong together.
+When you forge, change, save, enhance or export a settlement, the event also carries a summary of it, or a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures, its prices and its powers stand, what its priorities lean towards, and counts, such as the number of its people. The summary names no place and no person, and holds nothing you wrote. Some events also carry the settlement’s ID, or a code made from its seed, so that we can tell which of them belong together.
 When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a settlement, it says what you changed, which of our suggested lines you were shown, which you tried and which you kept, and which names from our own lists, such as an institution or a trade good, you added or removed. Each is sent as a short code. If you used words of your own, the event says only that you did.
 An event can also say that you commented, liked, reported or shared something, or sent a private message. It can say that you blocked or unblocked someone, wrote to Support, or changed something in your account. It never holds the words or the names.
 Usage events are deleted after 90 days. The totals made from them are kept: they count actions and point to nobody.
@@ -39,8 +39,9 @@ Our server’s own record of each forging, regeneration and change worked out th
 What usage and research leave out, and what we do not sell
 Usage events and research never include your private campaign text, your NPCs’ secrets, your personal notes or your private messages. We do not sell your personal data.
 What goes to an AI
-When you use an AI feature, such as narration, the content it works on goes to the AI provider that writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so both may receive it.
-What you write under “Campaign context”, in a settlement’s “Notes”, goes with every narration of it.
+When you use an AI feature, such as enhancement, the content it works on goes to the AI provider that writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so both may receive it.
+What you write under “Enhancement”, in a settlement’s “GM’s Tab”, goes with every enhancement of it.
+Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs, until the settlement or the account is deleted.
 Who else handles your data
 Other companies do some of the work:
 Our hosting and database providers run the site and store your account.

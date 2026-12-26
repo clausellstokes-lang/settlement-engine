@@ -7,7 +7,7 @@
  * beside the press says so in the price's place. The server stays the judge.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
-import { act, cleanup, render, waitFor } from '@testing-library/react';
+import { act, cleanup, render } from '@testing-library/react';
 
 const mark = { row: /** @type {any} */ (null), error: /** @type {any} */ (null), reads: /** @type {any[]} */ ([]), during: () => {} };
 vi.mock('../../src/lib/supabase.js', () => ({
@@ -23,6 +23,7 @@ vi.mock('../../src/lib/ai.js', () => ({ generateNarrative: vi.fn(async () => { t
 
 import { generateNarrative } from '../../src/lib/ai.js';
 import { useStore } from '../../src/store/index.js';
+import { tellLine } from '../../src/store/enhanceDesk.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 import { AI_MODEL_OPTIONS } from '../../src/config/pricing.js';
@@ -30,7 +31,6 @@ import { AI_MODEL_OPTIONS } from '../../src/config/pricing.js';
 const FAST = AI_MODEL_OPTIONS.find((m) => m.costTier === 'fast')?.key;
 const UNUSED = { free_narrative_claimed_at: null };
 const USED = { free_narrative_claimed_at: '2026-12-01T00:00:00.000Z' };
-const FREE = 'Your first narration is free.';
 const auth = (/** @type {any} */ extra = {}) => ({ ...useStore.getState().auth, user: { id: 'u-1', email: 'x@example.test' }, tier: 'free', role: 'user', modelPreference: null, ...extra });
 
 beforeAll(() => preloadCampaignRuntimeForStore(useStore));
@@ -42,7 +42,7 @@ beforeEach(() => {
   useStore.setState({ auth: auth(), settlement: /** @type {any} */ ({ id: 's', name: 'Quillmere' }), activeSaveId: 'save-1',
     savedSettlements: [{ id: 'save-1', name: 'Quillmere', aiData: {} }], creditBalance: 0, aiLoading: false, aiError: null, aiSettlement: null, aiDailyLife: null });
 });
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
+afterEach(() => { cleanup(); act(() => tellLine(null)); vi.unstubAllEnvs(); });
 
 const press = () => useStore.getState().requestNarrative('save-1');
 const refused = () => /^You need \d+ credits? for this\. You have \d+\.$/.test(String(useStore.getState().aiError));
@@ -92,25 +92,27 @@ describe('the line beside the press', () => {
     return () => /** @type {HTMLElement} */ (container.querySelector('.lk-dr__actions')).textContent || '';
   };
 
-  test('the free one unused: the sentence in the price\'s place; used: the price', async () => {
+  // RE-AIMED (the owner's order of 2026-12-26): the server's quote says which choice is free for this account, and the page "Enhancement" hands
+  // the bookmark what it shows. The line asks for no mark and works out no price of its own.
+  test('the free one unused: the page\'s "Free" in the price\'s place; used: the price', async () => {
+    const press = vi.fn();
+    act(() => tellLine({ saveId: 'save-1', price: 'Free', ready: true, press }));
     const read = line({ onPolishAi: vi.fn() });
-    await waitFor(() => expect(read()).toContain(FREE));
-    expect(read()).toContain('Narrate with AI');
-    expect(read()).not.toMatch(/\d+ credits/); // anchored: the same line is found to offer the narration above
-    cleanup();
-    mark.row = USED;
-    const read2 = line({ onPolishAi: vi.fn() });
-    await act(async () => { await new Promise((r) => { setTimeout(r, 20); }); });
-    expect(read2()).toMatch(/\d+ credits/);
-    expect(read2()).not.toContain(FREE); // anchored: the same line is found to show a credit price on the line above
+    expect(read()).toContain('Free');
+    expect(read()).toContain('Enhance');
+    expect(read()).not.toMatch(/\d+ credits/); // anchored: the same line is found to offer the enhancement above
+    act(() => tellLine({ saveId: 'save-1', price: '6 credits', ready: true, press }));
+    expect(read()).toMatch(/\d+ credits/);
+    expect(read()).not.toContain('Free'); // anchored: the same line is found to show a credit price on the line above
   });
 
-  test('a fast model, or a staff account: the price, and the mark is not asked', async () => {
-    for (const extra of [{ modelPreference: FAST }, { role: 'developer' }]) {
+  test('on any other page, for every kind of account: the word alone, and the mark is not asked', async () => {
+    for (const extra of [{}, { modelPreference: FAST }, { role: 'developer' }]) {
       useStore.setState({ auth: auth(extra) });
       const read = line({ onPolishAi: vi.fn() });
       await act(async () => { await new Promise((r) => { setTimeout(r, 20); }); });
-      expect(read(), JSON.stringify(extra)).toMatch(/\d+ credits/);
+      expect(read(), JSON.stringify(extra)).toContain('Enhance');
+      expect(read(), JSON.stringify(extra)).not.toMatch(/credits|[Ff]ree/); // anchored: the same line is found to offer the enhancement above
       expect(mark.reads).toHaveLength(0);
       cleanup();
     }

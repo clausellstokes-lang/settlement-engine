@@ -88,8 +88,8 @@ test('saved: the page stands in the draft\'s place, on the same tab at the same 
   await openTab(page, 'Community', 'community_sharing');
   await expect(page.locator('[data-sharing-form]')).toBeVisible({ timeout: 15_000 });
   await openTab(page, 'Community', 'community_comments');
-  await openTab(page, 'Notes', 'versions');
-  await openTab(page, 'Notes', 'chronicle');
+  await openTab(page, 'GM’s Tab', 'versions');
+  await openTab(page, 'GM’s Tab', 'chronicle');
   // Back walks the tabs pressed since, then the draft's own, and leaves no dead press
   for (const tab of ['dm_notes', 'versions', 'dm_notes', 'community_comments', 'community_sharing', 'economics']) {
     await page.goBack();
@@ -123,7 +123,7 @@ test('changed there, then seen in the Library; back on Create it stands as it no
   await name.press('Enter');
   await expect(page.locator('.lk-db__name')).toContainText('Harrowmere');
   // the notes
-  await openTab(page, 'Notes', 'dm_notes');
+  await openTab(page, 'GM’s Tab', 'dm_notes');
   await page.locator('#sf-panel-dm_notes textarea').first().fill('The ferryman lies.');
   await page.getByRole('button', { name: 'Save notes' }).click();
   await expect.poll(async () => (await saves(page))[0]?.aiData?.dossierNotes?.dmNotes).toBe('The ferryman lies.');
@@ -167,7 +167,7 @@ test('the previews of a version and of a reader stand on Create and lead back; F
   await signedIn(page, 'mock-soc-preview');
   await madeDraft(page);
   await savedHere(page);
-  await openTab(page, 'Notes', 'versions');
+  await openTab(page, 'GM’s Tab', 'versions');
   await act(page, 'Take a snapshot').click();
   await act(page, 'Preview').click();
   await expect(page.locator('[data-version-preview]')).toBeVisible({ timeout: 20_000 });
@@ -198,7 +198,7 @@ test('words not saved in the notes ask their own question before Forge leaves th
   await signedIn(page, 'mock-soc-ask');
   await madeDraft(page);
   await savedHere(page);
-  await openTab(page, 'Notes', 'dm_notes');
+  await openTab(page, 'GM’s Tab', 'dm_notes');
   await page.locator('#sf-panel-dm_notes textarea').first().fill('Half a thought');
   await openTab(page, 'Summary', 'overview');
   await site(page, 'Forge').click();
@@ -367,7 +367,7 @@ test('from a part being edited, Forge leads back to the form and Back then leave
   // the notes' question, the same road
   await madeDraft(page);
   await savedHere(page);
-  await openTab(page, 'Notes', 'dm_notes');
+  await openTab(page, 'GM’s Tab', 'dm_notes');
   await page.locator('#sf-panel-dm_notes textarea').first().fill('Half a thought');
   await site(page, 'Forge').click();
   await page.getByRole('button', { name: /^Discard/ }).filter({ visible: true }).first().click();

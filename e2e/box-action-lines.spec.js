@@ -162,7 +162,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__help'), 'no line of the box draws a "?"').toHaveCount(0);
     // THE FOUR REAL LINES THE SEAT NAMED, each as the part draws it (words, quiet word), set into a line of the box: each must be
     // whole on one line in the box's line at every width
-    const FOUR = [['Narrate again', '5 credits', false], ['Buy this dossier', 'At launch', false], ['Apply an event', null, false], ['Export', 'Save first', false]];
+    const FOUR = [['Enhance again', '5 credits', false], ['Buy this dossier', 'At launch', false], ['Apply an event', null, false], ['Export', 'Save first', false]];
     for (const width of [1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(800);

@@ -29,15 +29,17 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 const { default: NotesTab } = await import('../../src/components/new/tabs/NotesTab.jsx');
+const { default: OrderSheet } = await import('../../src/components/enhance/OrderSheet.jsx');
 const { useNotesDraft } = await import('../../src/store/notesDraft.js');
 
 // the words not saved are kept past a tab's unmount (sheet 10 row 1155), so each case starts with none kept
-afterEach(() => { cleanup(); vi.useRealTimers(); useNotesDraft.setState({ drafts: {}, asking: null }); });
+afterEach(() => { cleanup(); mocks.storeState.auth = undefined; vi.useRealTimers(); useNotesDraft.setState({ drafts: {}, asking: null }); });
 
-const HEADS = { dm: 'DM notes', ai: 'Campaign context' }; // RE-AIMED (WORDS 2, group A rows 99, 101)
+const HEADS = { dm: 'GM notes', ai: 'Enhancement' }; // RE-AIMED (WORDS 2, group A rows 99, 101; the owner's order of 2026-12-26)
+const FIELD = { dm: HEADS.dm, ai: 'What should it know or change?' }; // the enhancement's field has its question as its label (2026-12-26)
 const PLACEHOLDER = {
   dm: 'Private prep, table rulings, secrets, reminders.',
-  ai: 'How does this settlement fit your campaign? For example: an orc warband camps to the north, and the baron owes the party a debt.',
+  ai: 'For example: an orc warband camps to the north, the baron owes the party a debt, and the tone should be darker.',
 };
 
 /** Every element under `root` that draws a box of its own by an inline style (a border, a ground, a padding). */
@@ -57,8 +59,8 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
       expect(page.classList.contains('lk-page')).toBe(true);
       // The head: a section head the frame's door reads, in the head's own words, one per routed tab.
       expect(headsIn(container).map((h) => h.words)).toEqual([HEADS[section]]);
-      // The field: the kit's feint field, named by its head, its placeholder the old one.
-      const field = screen.getByRole('textbox', { name: HEADS[section] });
+      // The field: the kit's feint field, named by its label, its placeholder the section's own.
+      const field = screen.getByRole('textbox', { name: FIELD[section] });
       expect(field.classList.contains('lk-feint')).toBe(true);
       expect(field.getAttribute('placeholder')).toBe(PLACEHOLDER[section]);
       // One tab of the group at a time: the other section's head is not printed.
@@ -84,15 +86,15 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
     }
   });
 
-  test('the AI notes in slate: the block takes the kit\'s slate, its disclosure in the slate prose beneath the field', () => {
+  test('the enhancement in slate: the block takes the kit\'s slate, and what is sent and what is never sent is said in its order', () => {
+    // RE-AIMED (the owner's order of 2026-12-26): the paragraph beneath the field is the order's own line (enhance/OrderSheet.jsx)
     mocks.storeState.updateDossierNotes = vi.fn();
     const { container } = render(<NotesTab saveId={null} notes={null} section="ai" />);
-    const block = container.querySelector('section.lk-block');
-    expect(block.classList.contains('lk-slate')).toBe(true);
-    const words = block.querySelector('.lk-notes-text');
-    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    expect(words.textContent).toMatch(/^Narration opens at launch\. It uses this as campaign flavour; the settlement’s facts win where they conflict\. This is sent with every narration while it stands here,/);
-    expect(words.textContent).toMatch(/may show in the narration you share\. DM notes are never sent\.$/);
+    expect(container.querySelector('section.lk-block').classList.contains('lk-slate')).toBe(true);
+    cleanup();
+    render(<OrderSheet place="Hand, a town of 896" choice={{ name: 'Fine', by: 'Claude Opus 5.6' }} words="" today="26 December 2026" replaces={null} cost={{ credits: 12, free: false }}
+      balance={42} unlimited={false} risen={false} pressing={false} paid={null} onPress={() => {}} onClose={() => {}} packs={{}} />);
+    expect(screen.getByRole('dialog').textContent).toMatch(/The settlement’s facts stay as they are, and GM notes are never sent\.$/);
   });
 });
 
@@ -126,36 +128,37 @@ describe('THE NOTES ARE SAVED AS THEY WERE: every word typed stays the person\'s
 
   test('a failed save prints the error\'s own line and keeps the words in the field', async () => {
     mocks.storeState.updateDossierNotes = vi.fn(() => Promise.reject(new Error('cloud write failed')));
+    mocks.storeState.auth = { user: { id: 'u1' } }; // the enhancement's quiet "Save" is a signed-in maker's
     render(<NotesTab saveId="save-1" notes={{ dmNotes: '', aiGuidance: '' }} section="ai" />);
-    const field = screen.getByRole('textbox', { name: HEADS.ai });
+    const field = screen.getByRole('textbox', { name: FIELD.ai });
     fireEvent.change(field, { target: { value: 'The baron owes the party a debt.' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Save notes' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Save' })); });
     expect(screen.getByRole('alert').textContent).toBe(t('errors.notesSaveFail'));
-    expect(screen.getByRole('textbox', { name: HEADS.ai }).value).toBe('The baron owes the party a debt.');
-    expect(screen.getByRole('button', { name: 'Save notes' }).disabled).toBe(false);
+    expect(screen.getByRole('textbox', { name: FIELD.ai }).value).toBe('The baron owes the party a debt.');
+    expect(screen.getByRole('button', { name: 'Save' }).disabled).toBe(false);
   });
 });
 
 /* THE NOTES GROW WITH THE PAPER (CURES LOOK 3; the owner's words of about 09:11 UTC on 2026-12-16, the chair's order of 09:33
    UTC): each field grows with its text, no scroll inside it and no drag handle (the field's own grow form, its height set to
-   its text's); Campaign Context stops at 4,000 characters, the most the narration reads, with the description editor's
-   counter ("used/limit") always shown; DM Notes stop at 100,000, the same counter shown from 90,000 on. */
+   its text's); the enhancement's field stops at 4,000 characters, the most the server reads, with the description editor's
+   counter ("used/limit") always shown; GM notes stop at 100,000, the same counter shown from 90,000 on. */
 describe('THE NOTES GROW WITH THE PAPER', () => {
   test('both fields take the grow form', () => {
     mocks.storeState.updateDossierNotes = vi.fn();
     render(<NotesTab saveId={null} notes={null} />);
-    for (const name of [HEADS.dm, HEADS.ai]) expect(screen.getByRole('textbox', { name }).classList.contains('lk-feint--grow')).toBe(true);
+    for (const name of [FIELD.dm, FIELD.ai]) expect(screen.getByRole('textbox', { name }).classList.contains('lk-feint--grow')).toBe(true);
   });
-  test('Campaign Context stops at 4,000 characters, its counter always shown in the form used/limit', () => {
+  test('the enhancement\'s field stops at 4,000 characters, its counter always shown in the form used/limit', () => {
     mocks.storeState.updateDossierNotes = vi.fn();
     const { container } = render(<NotesTab saveId="save-1" notes={{ dmNotes: '', aiGuidance: 'An orc hold.' }} section="ai" />);
-    const field = screen.getByRole('textbox', { name: HEADS.ai });
+    const field = screen.getByRole('textbox', { name: FIELD.ai });
     expect(field.maxLength).toBe(4000);
     expect(container.querySelector('.lk-notes-count').textContent).toBe('12 / 4,000'); // RE-AIMED (WORDS 2, group A row 129)
     fireEvent.change(field, { target: { value: 'x'.repeat(4000) } });
     expect(container.querySelector('.lk-notes-count').textContent).toBe('4,000 / 4,000');
   });
-  test('DM Notes stop at 100,000 characters, the counter shown from 90,000 on', () => {
+  test('GM notes stop at 100,000 characters, the counter shown from 90,000 on', () => {
     mocks.storeState.updateDossierNotes = vi.fn();
     const { container } = render(<NotesTab saveId="save-1" notes={{ dmNotes: 'The gate holds.', aiGuidance: '' }} section="dm" />);
     const field = screen.getByRole('textbox', { name: HEADS.dm });

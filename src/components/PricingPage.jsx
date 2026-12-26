@@ -26,11 +26,9 @@ import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
 import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
-import useLivePricing from '../hooks/useLivePricing.js';
 import usePageShownAgain from '../hooks/usePageShownAgain.js';
-import { resolveLiveAiCost, resolveLiveStandardCost } from '../config/livePricing.js';
 import {
-  AI_MODEL_OPTIONS, getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
+  getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
 } from '../config/pricing.js';
 import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
@@ -97,7 +95,6 @@ export default function PricingPage({ onNavigate }) {
   // The surface label is WEB-3's only funnel prop beyond the outcome; the hook
   // owns the emit because it is the only place the outcome is observable.
   const referral = useReferralIntent('pricing');
-  const livePricing = useLivePricing();
 
   // Keep the cross-surface stash in sync with the field so the code survives
   // leaving for the credit-pack modal (and vice versa).
@@ -107,14 +104,7 @@ export default function PricingPage({ onNavigate }) {
     else clearPendingRedeemCode();
   };
 
-  // What the plan's monthly credits buy, by the narration's price at the standard and at the fast rate.
-  const monthly = TIERS.cartographer.monthlyCredits;
-  const fastModel = AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast')?.key;
-  const monthlyBuys = tp('band3.packs.monthly', {
-    credits: monthly,
-    narrations: Math.floor(monthly / resolveLiveStandardCost('narrative', livePricing)),
-    fast: Math.floor(monthly / resolveLiveAiCost('narrative', fastModel, livePricing)),
-  });
+  const monthly = tp('band3.packs.monthly', { credits: TIERS.cartographer.monthlyCredits });
 
   const tiers = getVisibleTiers();
   const packs = Object.values(getActivePacks());
@@ -382,7 +372,7 @@ export default function PricingPage({ onNavigate }) {
             </Button>
           </p>
           <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>
-          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead', { monthly: monthlyBuys })}</p></div>
+          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead', { monthly })}</p></div>
           <div className="sg-table-wrap">
             <table className="sg-table pr-packs">
               <thead>

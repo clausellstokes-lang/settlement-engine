@@ -95,9 +95,9 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
 
     test(`the Versions page at ${vp.width}`, async ({ page }) => {
       const turn = await open(page, vp, '/settlements/proof-save-1');
-      await tab(page, 'Notes', 'Versions');
+      await tab(page, 'GM’s Tab', 'Versions');
       await turn();
-      await tab(page, 'Notes', 'Versions');
+      await tab(page, 'GM’s Tab', 'Versions');
       await expect(page.getByText(VERSIONS.lead), 'positive control: the page is read').toBeVisible({ timeout: 10_000 });
       await expect(page.getByText(VERSIONS.none), 'positive control: the list was read').toBeVisible({ timeout: 10_000 });
       const levers = (await count(page, 'button', /^(Take a snapshot|Preview|Restore)$/)) + (await count(page, 'textbox', /^Name$/));

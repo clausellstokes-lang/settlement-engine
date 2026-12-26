@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * tests/components/accountRuled8Reads.test.jsx — RULED-8 SB4 and AR6, the two lines that depend on a read.
- *   SB4: "Your first narration is free." prints only while the profile's free narration is unclaimed; a claimed one,
+ *   SB4: "Your first enhancement is free." prints only while the profile's free narration is unclaimed; a claimed one,
  *        a failed read, or no read leaves it out. PLAIN REST 1 (the owner's point 15): the footer's selling of
  *        Narrate left, so the clause is the footer's one line and the footer prints only with it.
  *   AR6: a failed load of the auto-reload settings says so, and the form with its defaults is not shown.
@@ -41,7 +41,7 @@ const PROPS = {
   isElevated: false, creditBalance: 0, activeSaves: 0, inactiveSaves: 0, maxSaves: 3, portalBusy: false,
   handleManageBilling: vi.fn(), billingError: null, onNavigatePricing: vi.fn(),
 };
-const CLAUSE = 'Your first narration is free.';
+const CLAUSE = 'Your first enhancement is free.';
 
 function renderCard() {
   return render(<AccountSubscriptionSection {...PROPS} auth={{ tier: 'free', user: { id: 'u1' } }} />);

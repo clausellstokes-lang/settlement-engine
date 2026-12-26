@@ -1,22 +1,43 @@
 /** @vitest-environment jsdom */
 /**
- * accountModelPreferenceCost.test.jsx (NEW WORDS 13, row 955): each AI model the Account offers says what a narration costs on it, and the
- * figure is the price list's own: Pricing says "5 credits, or 2 on a fast model", and nothing said which those are.
+ * accountModelPreferenceCost.test.jsx (NEW WORDS 13, row 955): each choice of AI model says what an enhancement costs on it, and the figure is
+ * the server's own. The choice stood on the Account until 2026-12-26 and stands on the page "Enhancement" since (enhance/CareChoices.jsx).
  */
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
-import AccountModelPreferenceField from '../../src/components/account/AccountModelPreferenceField.jsx';
-import { AI_MODEL_OPTIONS, _clearLiveAiPricing, getAiCostForModel, isFastModelPreference } from '../../src/config/pricing.js';
+import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import CareChoices from '../../src/components/enhance/CareChoices.jsx';
+import { ENHANCE_CHOICES } from '../../src/config/enhanceChoices.js';
 
-// The list is drawn once purchases open (2026-12-25), so it is read with them open.
-beforeEach(() => vi.stubEnv('VITE_PURCHASES_OPEN', 'true'));
-afterEach(() => { cleanup(); _clearLiveAiPricing(); vi.unstubAllEnvs(); });
+afterEach(cleanup);
 
-test('every choice carries its own figure, the fast ones the lower', () => {
-  render(<AccountModelPreferenceField modelPreference={AI_MODEL_OPTIONS[0].key} setModelPreference={() => {}} />);
-  const printed = screen.getAllByRole('option').map((o) => o.textContent);
-  expect(printed).toEqual(AI_MODEL_OPTIONS.map((o) => `${o.label}: ${getAiCostForModel('narrative', o.key)} credits a narration`));
-  const cost = (/** @type {boolean} */ fast) => getAiCostForModel('narrative', AI_MODEL_OPTIONS.filter((o) => isFastModelPreference(o.key) === fast)[0].key);
-  expect(cost(true)).toBeLessThan(cost(false));
-  expect(printed[0]).toMatch(/: 5 credits a narration$/);
+const PRICES = /** @type {Record<string, number>} */ ({ quick: 6, fine: 12, finest: 22 });
+const draw = (/** @type {any} */ extra = {}) => render(<CareChoices chosen="fine" onChoose={() => {}} working={false} disabled={false}
+  costOf={(key) => ({ credits: PRICES[key], free: false })} {...extra} />);
+const rows = () => [...document.querySelectorAll('.enh-choice')].map((r) => r.textContent);
+
+test('every choice carries its own figure and what writes it', () => {
+  draw();
+  expect(rows()).toEqual(ENHANCE_CHOICES.map((c) => `${c.name}${c.by}${PRICES[c.key]} credits`));
+  expect(screen.getAllByRole('radio').map((r) => r.getAttribute('aria-checked'))).toEqual(['false', 'true', 'false']);
+});
+
+test('the free one says so in its price\'s place, and a price not here yet says that it is worked out', () => {
+  draw({ costOf: (/** @type {string} */ key) => ({ credits: PRICES[key], free: key === 'quick' }) });
+  expect(rows()[0]).toContain('Free, your first');
+  cleanup();
+  draw({ working: true, costOf: () => ({ credits: null, free: false }) });
+  expect(rows().every((r) => r?.endsWith('Working it out'))).toBe(true);
+});
+
+test('a press on the row and the arrows choose, and neither does while an enhancement runs', () => {
+  const choose = vi.fn();
+  draw({ onChoose: choose });
+  fireEvent.click(/** @type {Element} */ (document.querySelectorAll('.enh-choice')[2]));
+  fireEvent.keyDown(screen.getAllByRole('radio')[1], { key: 'ArrowUp' });
+  expect(choose.mock.calls).toEqual([['finest'], ['quick']]);
+  cleanup();
+  draw({ onChoose: choose, disabled: true });
+  fireEvent.click(/** @type {Element} */ (document.querySelectorAll('.enh-choice')[2]));
+  fireEvent.keyDown(screen.getAllByRole('radio')[1], { key: 'ArrowUp' });
+  expect(choose).toHaveBeenCalledTimes(2);
 });

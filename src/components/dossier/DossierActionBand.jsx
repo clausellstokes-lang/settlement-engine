@@ -69,7 +69,7 @@ export default function DossierActionBand({
     >
       {showNarrativePitch && (
         <div style={{ flex: 1, minWidth: 200 }}>
-          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: swatch['#5A6E82'] }}>Narrative Layer</div>
+          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: swatch['#5A6E82'] }}>Enhancement</div>
         </div>
       )}
       {showNarrativePitch && narrativeButtons}

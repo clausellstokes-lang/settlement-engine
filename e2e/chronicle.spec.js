@@ -62,7 +62,7 @@ async function dossierRead(page) {
 
 /** The Chronicle's page with every change opened. */
 async function chronicle(page) {
-  const panel = await openTab(page, 'Notes', 'chronicle');
+  const panel = await openTab(page, 'GM’s Tab', 'chronicle');
   await expect(panel.locator('.lk-changes-page')).toBeVisible({ timeout: 15_000 });
   await expect(panel.locator('.lk-changes-days')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 });
   return panel;
@@ -102,7 +102,7 @@ test('five changes, and every text that differs stands with the change that made
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
 
-  const versions = await openTab(page, 'Notes', 'versions');
+  const versions = await openTab(page, 'GM’s Tab', 'versions');
   await rail(page, 'Take a snapshot').click();
   await expect(versions.locator('[data-version="hand"]')).toHaveCount(1, { timeout: 15_000 });
 
@@ -158,7 +158,7 @@ test('five changes, and every text that differs stands with the change that made
     await saved(page, open);
   });
   await held('an earlier state restored', /^Restored /, async () => {
-    await openTab(page, 'Notes', 'versions');
+    await openTab(page, 'GM’s Tab', 'versions');
     await rail(page, 'Preview').click();
     await expect(page.locator('[data-version-preview]')).toBeVisible({ timeout: 15_000 });
     await rail(page, 'Restore').click();

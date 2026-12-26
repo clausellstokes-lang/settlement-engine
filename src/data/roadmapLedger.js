@@ -49,7 +49,7 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   },
   {
     id: 'at-launch',
-    title: 'Export, narrate or import a settlement',
+    title: 'Export, enhance or import a settlement',
     status: 'launch',
     summary: 'Take a settlement’s dossier with you as a PDF, have AI tell it for the table, or import a Gallery settlement whose maker allows it.',
   },

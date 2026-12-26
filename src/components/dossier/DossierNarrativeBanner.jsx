@@ -44,10 +44,10 @@ export default function DossierNarrativeBanner({
               }}
             >
               {/* One label vocabulary across every narrative-layer shell (the
-                  action strip, this banner, the per-tab note): "Narrated",
+                  action strip, this banner, the per-tab note): "Enhanced",
                   the bar's own word, in one violet treatment. */}
               <div style={{ fontSize: 'var(--oc-type-uiS)', fontWeight: 800, color: swatch['#5A6E82'], textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
-                Narrated{sample && <span style={{ fontWeight: 400, letterSpacing: 'normal' }}><AvailableAtLaunchMark /></span>}
+                Enhanced{sample && <span style={{ fontWeight: 400, letterSpacing: 'normal' }}><AvailableAtLaunchMark /></span>}
               </div>
               {/* THE KIT'S QUOTATION (organicDevices.css `.lk-quote`: indented italic, no rule at its left) */}
               <blockquote className="lk-quote">

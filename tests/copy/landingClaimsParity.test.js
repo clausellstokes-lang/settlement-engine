@@ -151,7 +151,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(landing.voice.body).toBeUndefined();
     // anchored: the same voice is asserted just below to hold the AI note, word for word
     expect(JSON.stringify(landing.voice)).not.toMatch(/never invents/);
-    expect(landing.voice.aiNote).toBe('AI writes the narration. You can remove it.');
+    expect(landing.voice.aiNote).toBe('AI writes the enhancement. You can remove it.');
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);
     expect(has('tests/domain/aiGrounding.test.js'), 'grounding suite missing — the landing claim is no longer proven').toBe(true);
     expect(has('tests/edgeFunctions/aiGroundingContract.test.js'), 'edge grounding contract missing').toBe(true);

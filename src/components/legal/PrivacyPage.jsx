@@ -90,7 +90,7 @@ export default function PrivacyPage() {
           visit, an event also says how many days ago your last visit was, and on which kind of page you came in.
         </LegalP>
         <LegalP>
-          When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or
+          When you forge, change, save, enhance or export a settlement, the event also carries a summary of it, or
           a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and
           prosperity, how its main measures, its prices and its powers stand, what its priorities lean towards, and
           counts, such as the number of its people. The summary names no place and no person, and holds nothing you
@@ -177,12 +177,16 @@ export default function PrivacyPage() {
 
       <LegalSection heading="What goes to an AI" short="AI" id="privacy-ai">
         <LegalP>
-          When you use an AI feature, such as narration, the content it works on goes to the AI provider that
+          When you use an AI feature, such as enhancement, the content it works on goes to the AI provider that
           writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so
           both may receive it.
         </LegalP>
         <LegalP>
-          What you write under “Campaign context”, in a settlement’s “Notes”, goes with every narration of it.
+          What you write under “Enhancement”, in a settlement’s “GM’s Tab”, goes with every enhancement of it.
+        </LegalP>
+        <LegalP>
+          Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs,
+          until the settlement or the account is deleted.
         </LegalP>
       </LegalSection>
 

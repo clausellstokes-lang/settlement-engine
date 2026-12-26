@@ -66,7 +66,7 @@ describe('AiOverlayViolations — render gates', () => {
 });
 
 // RE-AIMED (row 462): two sentences, then one line for each finding, in words for a game master; no kind, no key, no count.
-const HEAD = 'The narration differs from the settlement. The settlement itself has not changed; check these lines before you use the narration.';
+const HEAD = 'The enhancement differs from the settlement. The settlement itself has not changed; check these lines before you use the enhancement.';
 const linesOf = (container) => [...container.querySelectorAll('li')].map((li) => li.textContent);
 
 describe('AiOverlayViolations: what it says', () => {
@@ -91,7 +91,7 @@ describe('AiOverlayViolations: what it says', () => {
     expect(linesOf(container)).toEqual([
       'Added: Phantom',
       'Changed: Mara',
-      'Changed: population, 1,586 in the settlement, 1,600 in the narration',
+      'Changed: population, 1,586 in the settlement, 1,600 in the enhancement',
       'Left out: defining crisis',
       'Left out: Small prison and stocks',
       'Renamed: Salt Guild, now Brine Guild',
@@ -104,8 +104,8 @@ describe('AiOverlayViolations: what it says', () => {
     const narrated = { ...town, tier: 'city', population: 1600, npcs: [{ id: 'n1', name: 'Marla' }, { id: 'n9', name: 'Phantom' }], institutions: [] };
     const report = verifyAiOverlay(town, narrated);
     const { container } = render(<AiOverlayViolations violations={report} />);
-    expect(linesOf(container)).toEqual(expect.arrayContaining(['Added: Phantom', 'Changed: population, 1,586 in the settlement, 1,600 in the narration',
-      'Changed: size, town in the settlement, city in the narration', 'Left out: Fish market', 'Renamed: Mara, now Marla']));
+    expect(linesOf(container)).toEqual(expect.arrayContaining(['Added: Phantom', 'Changed: population, 1,586 in the settlement, 1,600 in the enhancement',
+      'Changed: size, town in the settlement, city in the enhancement', 'Left out: Fish market', 'Renamed: Mara, now Marla']));
     // anchored: the lines above are read from this same notice
     expect(container.textContent).not.toMatch(/violation|canon|entity|overlay|refined|npcs|Root-level/i);
   });
@@ -190,7 +190,7 @@ describe('AiOverlayViolations — accessibility', () => {
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' }],
     });
     render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByRole('region', { name: 'The narration differs from the settlement' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'The enhancement differs from the settlement' })).toBeTruthy();
   });
 
   test('nothing in the notice opens or shuts', () => {

@@ -14,7 +14,6 @@ import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
 import { printedDay } from '../../domain/display/printedDay.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
-import { ENHANCEMENT_RUNS } from '../organic/DossierRail.jsx';
 import { SheetPlainButton } from '../auth/sheetControls.jsx';
 import CareChoices from './CareChoices.jsx';
 import YourDossiers, { TwoPdfs } from './YourDossiers.jsx';
@@ -138,7 +137,7 @@ export default function EnhancementPage({ note, foot, max }) {
 
       <div className="lk-notes-foot enh-foot">
         {stands && running ? (
-          <div role="status" className="enh-runs"><p>{progress || 'Enhancing…'}</p><p className="enh-sum__from">{ENHANCEMENT_RUNS}</p></div>
+          <div role="status" className="enh-runs"><p>{progress || 'Enhancing…'}</p><p className="enh-sum__from">{ENHANCE.runs}</p></div>
         ) : stands && (
           <>
             {finished && <p className="enh-done">{ENHANCE.done(enhanceChoiceOf(finished.choice)?.name ?? '', printedDay(new Date(finished.madeAt)))}</p>}
@@ -148,7 +147,7 @@ export default function EnhancementPage({ note, foot, max }) {
         )}
         <div className="enh-verbs">
           {stands && !running && <Verb main onAction={press} disabled={!ready}>{enhanced ? ENHANCE.pressAgain : ENHANCE.press}</Verb>}
-          {(signedIn || note.asking) && foot}
+          {(signedIn || saveId || note.asking) && foot}
         </div>
         {!signedIn && <p className="enh-signin">{ENHANCE.signedOut} <Verb main onAction={() => useStore.getState().setAuthModalOpen?.(true)}>{ENHANCE.signIn}</Verb></p>}
       </div>

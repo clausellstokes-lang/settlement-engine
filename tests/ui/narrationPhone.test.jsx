@@ -1,8 +1,8 @@
 /** @vitest-environment jsdom */
 /**
- * narrationPhone.test.jsx: A PHONE READS AND DOES NOT CHANGE (MEND 2 (F)).
- * At a phone's width (PHONE VIEW 1's own check, useIsMobile(601)) the bookmark draws neither "Narrate with AI" nor "Narrate
- * again", on the reading rail or in Edit mode's verbs; at a desk's width both are drawn as before. What is drawn alone.
+ * narrationPhone.test.jsx: WHAT A PHONE OFFERS OF THE ENHANCEMENT. At a phone's width (PHONE VIEW 1's own check, useIsMobile(601)) the bookmark
+ * draws "Enhance", on the reading rail and in Edit mode's verbs, as at a desk's: the owner's order of 2026-12-26 in place of MEND 2 (F), since the
+ * page and its order are made for a phone. "Remove enhancement", which changes the settlement, stays a desk's.
  */
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -28,25 +28,24 @@ afterEach(() => { cleanup(); vi.unstubAllEnvs(); H.phone = false; });
 async function mount(/** @type {boolean} */ editMode, /** @type {boolean} */ narrated) {
   useStore.setState({ aiSettlement: narrated ? /** @type {any} */ (TOWN) : null });
   await act(async () => {
-    render(<DossierRail name="Hand" names={null} settlement={TOWN} save={{ id: 'zq', name: 'Dunham', aiData: {} }} handlers={HANDLERS} editMode={editMode}
+    render(<DossierRail name="Hand" names={null} settlement={TOWN} save={{ id: 'zq', name: 'Dunham', aiData: {} }} handlers={HANDLERS} editMode={editMode} onRemoveNarration={() => {}}
       narrativeEnabled isConfigured getCost={() => 5}><div className="lk-page">The page</div></DossierRail>);
   });
 }
 const lines = (/** @type {string} */ words) => screen.queryAllByRole('button', { name: new RegExp(`^${words}`) });
 
-describe('a phone asks for no narration', () => {
+describe('a phone offers the enhancement, and does not remove it', () => {
   for (const editMode of [false, true]) {
-    for (const [narrated, words] of /** @type {[boolean, string][]} */ ([[false, 'Narrate with AI'], [true, 'Narrate again']])) {
-      test(`${editMode ? 'Edit mode' : 'the reading rail'}: "${words}" at a desk's width, not at a phone's`, async () => {
-        await mount(editMode, narrated);
-        expect(lines(words).length).toBeGreaterThan(0);
-        cleanup();
-        H.phone = true;
-        await mount(editMode, narrated);
-        expect(lines(words)).toEqual([]);
-        // anchored: the page itself is drawn, and its other lines stand.
-        expect(screen.getByText('The page')).toBeTruthy();
-        if (!editMode) expect(lines('Session mode').length).toBeGreaterThan(0);
+    for (const narrated of [false, true]) {
+      test(`${editMode ? 'Edit mode' : 'the reading rail'}, ${narrated ? 'enhanced' : 'not enhanced'}: "Enhance" at a desk's width and at a phone's`, async () => {
+        for (const phone of [false, true]) {
+          H.phone = phone;
+          await mount(editMode, narrated);
+          expect(lines('Enhance').length, phone ? 'a phone' : 'a desk').toBeGreaterThan(0);
+          expect(screen.getByText('The page')).toBeTruthy();
+          if (!editMode) expect(lines('Remove enhancement')).toHaveLength(narrated && !phone ? 1 : 0);
+          cleanup();
+        }
       });
     }
   }

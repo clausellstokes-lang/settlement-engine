@@ -384,7 +384,7 @@ function writtenOn(halves, half, was, now, renames, stepped) {
   return { act, own: own.map((l) => ({ ...(which ? { name: which } : {}), ...l, ...(gone ? { op: /** @type {const} */ ('remove') } : {}) })) };
 }
 
-const NOTE_LABELS = Object.freeze({ dmNotes: 'DM notes', aiGuidance: 'Campaign context' });
+const NOTE_LABELS = Object.freeze({ dmNotes: 'GM notes', aiGuidance: 'Enhancement instructions' });
 const paragraphs = (/** @type {unknown} */ v) => String(v || '').split(/\n+/).map((p) => p.trim()).filter(Boolean).map((words) => ({ words }));
 /** What of the maker's notes differs, paragraph by paragraph. @param {any} was @param {any} now the pair of either side */
 export function notesMoved(was, now) {

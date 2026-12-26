@@ -455,7 +455,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   const safeName = slugify(searchLetters(settlement?.name), {
     sep: '_', max: 40, empty: 'settlement', fallback: 'settlement',
   }).replace(/_+$/, '') || 'settlement';
-  const suffix = narrativeMode ? '_narrated' : '_dossier';
+  const suffix = narrativeMode ? '_enhanced' : '_dossier';
   a.download = fileName || `${safeName}${suffix}.pdf`;
 
   document.body.appendChild(a);

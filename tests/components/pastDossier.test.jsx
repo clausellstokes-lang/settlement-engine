@@ -206,7 +206,7 @@ describe('3. it only reads', () => {
     const acts = [...container.querySelectorAll('.lk-dr__actions .lk-act__press')].map((b) => text(b));
     expect(acts).toEqual(['Exit preview']);
     expect(text(container.querySelector('.lk-db__word'))).toBe('Preview');
-    expect([...container.querySelectorAll('[role="tab"], button')].map((b) => text(b))).not.toContain('Notes');
+    expect([...container.querySelectorAll('[role="tab"], button')].map((b) => text(b))).not.toContain('GM’s Tab');
     fireEvent.click(/** @type {Element} */ (container.querySelector('.lk-dr__actions .lk-act__press')));
     expect(leave).toHaveBeenCalledTimes(1);
   }, 300000);

@@ -39,7 +39,7 @@ const SOURCE_LABELS = Object.freeze({
   refund:         'Refund',
   admin_grant:    'Granted by admin',
   // Spends
-  narrative:      'Narrative synthesis',
+  narrative:      'Enhancement',
   daily_life:     'Daily life generation',
   progression:    'Progression evolution',
 });
