@@ -22,7 +22,7 @@ const LEAVES = { hair1: 'leaf-hair-1', hair2: 'leaf-hair-2', flesh1: 'leaf-flesh
 const TITLES = { Summary: 'title-summary', Systems: 'title-systems', World: 'title-world', Notes: 'title-notes' };
 /** The cover's painting, by the settlement's own size. */
 const COVERS = /** @type {Record<string, string>} */ ({
-  thorp: 'cover-thorpe', hamlet: 'cover-hamlet', village: 'cover-village', town: 'cover-town', city: 'cover-city', metropolis: 'cover-metropolis',
+  thorp: 'cover-thorp', hamlet: 'cover-hamlet', village: 'cover-village', town: 'cover-town', city: 'cover-city', metropolis: 'cover-metropolis',
 });
 
 /** The pictures that came, by address. @type {Map<string, string>} */

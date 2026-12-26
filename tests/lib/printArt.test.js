@@ -25,7 +25,7 @@ describe('the pictures of an export', () => {
     for (const picture of [...Object.values(got.leaves), got.cover, ...Object.values(got.titles)]) {
       expect(picture).toBe(`data:image/jpeg;base64,${Buffer.from(JPEG).toString('base64')}`);
     }
-    expect(asked).toContain('/print/cover-thorpe.jpg');
+    expect(asked).toContain('/print/cover-thorp.jpg');
     expect(asked).toHaveLength(9);
     expect(structuredClone(got)).toEqual(got);
   });
