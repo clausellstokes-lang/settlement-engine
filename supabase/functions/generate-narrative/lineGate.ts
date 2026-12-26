@@ -7,6 +7,9 @@
  * does not know or a person, house or order nobody has heard of, or that carries a mark of the prompt's own fences, is
  * not taken, and the simulated text stays. The corrections of the last reading pass the same gate.
  *
+ * And what a reader of the shared page may not know is said by no text but its own: a line that names a person, a power or
+ * a house its maker holds back, where the words it was written from did not, is not taken.
+ *
  * Pure and total: no clock, no network, and nothing here throws on a settlement of an odd shape.
  */
 import { collectEntityNameRefs, stripTokens } from './entityRefWrapper.ts';
@@ -76,7 +79,23 @@ export type Gate = {
   numbers: Set<number>;
   canon: Set<string>;
   told: string;
+  /** What is held back from readers: the card's address, and the forms its name is known by. */
+  held: Array<{ card: string; forms: RegExp[] }>;
+  /** Ask for nothing else: a text that is no part of an enhancement. */
+  heldAlone?: boolean;
 };
+
+/** What a settlement's maker holds back from readers, as begin_enhancement (271) tells it: closed cards by name, and texts by address. */
+export type Held = { cards: Array<{ card: string; name: string }>; texts: string[] };
+export const NOTHING_HELD: Held = { cards: [], texts: [] };
+
+/** A name's own words, those that belong to nobody else alone: "Ana Reed" is also told by "Ana" where no other Ana is known. */
+function formsOf(name: string, others: string[]): RegExp[] {
+  const plain = plainName(name);
+  const taken = new Set(others.flatMap((n) => n.toLowerCase().split(/\s+/)));
+  const parts = plain.split(/\s+/).filter((w) => /^\p{Lu}/u.test(w) && w.length >= 3 && !taken.has(w.toLowerCase()));
+  return [plain, ...(plain.includes(' ') ? parts : [])].filter((w) => w.length >= 3).map(wordOf);
+}
 
 const wordOf = (name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu');
 
@@ -84,7 +103,7 @@ const wordOf = (name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/
  * The gate of one run. `facts` is what the writer was shown of the record, as text; `guidance` is the DM's own field,
  * whose names and numbers may come in.
  */
-export function makeGate(settlement: any, facts: string, guidance: string): Gate {
+export function makeGate(settlement: any, facts: string, guidance: string, held: Held = NOTHING_HELD): Gate {
   const names = namesOfRecord(settlement);
   const known = numbersIn(`${facts}\n${guidance}`);
   return {
@@ -92,6 +111,11 @@ export function makeGate(settlement: any, facts: string, guidance: string): Gate
     numbers: new Set([...known.figures, ...known.words]),
     canon: new Set([...collectFullCanon(settlement), ...names.map((n) => n.toLowerCase())]),
     told: `${guidance}\n${facts}`,
+    // a person's own words are theirs where nobody else, and nothing else, bears them; a power's or a house's name is told whole
+    held: held.cards.filter((h) => h?.name && h?.card).map((h) => ({
+      card: h.card,
+      forms: h.card.startsWith('npc:') ? formsOf(h.name, names.filter((n) => n.toLowerCase() !== plainName(h.name).toLowerCase())) : [wordOf(plainName(h.name))],
+    })),
   };
 }
 
@@ -100,13 +124,18 @@ const SMALL_COUNT = 12;
 const FENCE_MARK = /<<|>>|[⟦⟧]/;
 const NOT_VIABLE = '✗ NOT VIABLE:';
 
-/** What is wrong with `text` in place of `source` (absent for a line that had no simulated text); empty when it may stand. */
-export function faultsOf(gate: Gate, text: string, source?: string): string[] {
+/**
+ * What is wrong with `text` in place of `source` (absent for a line that had no text before); empty when it may stand. `card`: the
+ * card the line belongs to, which may name itself.
+ */
+export function faultsOf(gate: Gate, text: string, source?: string, card?: string): string[] {
   const faults: string[] = [];
   const said = String(stripTokens(text));
   if (!said.trim()) return ['empty'];
-  if (FENCE_MARK.test(said)) faults.push('fence');
   const before = typeof source === 'string' ? String(stripTokens(source)) : '';
+  for (const h of gate.held) if (h.card !== card && h.forms.some((f) => f.test(said)) && !h.forms.some((f) => f.test(before))) faults.push('held back');
+  if (gate.heldAlone) return faults;
+  if (FENCE_MARK.test(said)) faults.push('fence');
   for (const { name, word } of gate.names) if (word.test(before) && !word.test(said)) faults.push(`name lost: ${name}`);
   const had = numbersIn(before);
   const has = numbersIn(said);

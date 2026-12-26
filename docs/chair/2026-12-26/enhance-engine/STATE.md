@@ -3,47 +3,53 @@
 Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The server of the Enhancement. Order: the owner's of 2026-12-26.
 
 ## Done
-- Section 1: three choices, Claude alone, no peer (supabase/functions/_shared/enhancePrice.ts holds the one table of rates and choices).
-- Section 2: the maker's field is instruction as well as content; every rewritten line passes a gate (lineGate.ts) for the names and the numbers of its
-  simulated text, for strangers and for marks of a fence, and one that fails keeps its simulated text; the last reading closes the run.
-- Section 3: the quote, the press, the worked-out sum reserved.
-- Section 4: supabase/migrations/271_enhancements.sql, written, applied nowhere.
-- Section 5: create-checkout honours `returnTo` for signed-in credit packs (create-checkout/returnTo.ts).
-
-## Amended (Amendments 1 to 6 read at 10:25 UTC: they had waited unread since 09:08, and nothing before this push knew of them)
-Stands since then:
-- pricing.js: `name` of the three choices (Apprentice, Scribe, Master Scribe); `SINGLE_DOSSIER_ON_SALE = false`, the same word in _shared/purchases.ts;
-  the packs 25, 60 and 132 (`credits_132`, secret `STRIPE_PRICE_CREDITS_132`), their price a credit and their discount worked out, never typed.
-- The two switches (`creditsOpen(userId?)`): `PURCHASES_OPEN`, `CREDITS_OPEN`, `CREDITS_TESTERS`. create-checkout answers 403 `purchases_not_open` or
-  403 `not_on_sale` (a past pack, the single PDF). Four states and a tester: create-checkout/whatIsOnSale.test.ts.
-- `STRIPE_AUTOMATIC_TAX`. scripts/deploy.sh and docs/DEPLOY.md ("Opening credits"); no secret is printed or shown while it is typed.
-- The grants row for 270's `set_example_address`.
-- 271 as amended, with its tests: the runs, the two versions, the reader's face, the players' copy, nothing free. THE FUNCTION generate-narrative DOES NOT YET
-  FOLLOW IT: until the commit "ENGINE CONTRACT STANDS, AMENDED:" the two do not fit together, and only the contract below may be built on.
+- THE CONTRACT STANDS, AMENDED: page, function and 271 fit together. Every message of the first chair up to 11:28 UTC is read; what of them is still
+  to build is under Open.
+- LEAVING THE PAGE COSTS NOTHING, so the page can say "You can leave this page. The text is kept when it is done." Once its credits are taken the run
+  goes on although the request is aborted or the body cancelled, is checked and kept, and its reader finds it by `run`. Tests: the reader gone before the
+  first word, at the first line and after the opening account, by either way (generate-narrative/readerGone.test.ts): one charge, one kept row, no refund.
+  A worker that dies: the database's own job, each minute, gives back what still works after 150 seconds, once, and the next press or question does the
+  same for its settlement (tests/security/enhancements.pglite.test.js).
+- Three choices, Claude alone, one table of rates (_shared/enhancePrice.ts). The price is the run's own: `spend_credits_at` takes what the run was asked
+  and nothing else.
+- Nothing free on any account: 118's doors are closed in 271 and asked by no function.
+- CREDITS ARE OPEN with no switch set; `CREDITS_OPEN` = `false` closes packs and enhancements at the next press (written in any case of letters);
+  `CREDITS_TESTERS` may then still buy and spend; `PURCHASES_OPEN` is not asked. The first chair handed this on as the owner's word ("open the credits
+  though"). So credits are on sale from the deploy on, where the payment side stands. A pack without its price id, or without the payment key, is refused
+  with "The checkout did not open. Try again." before anybody is asked, and the staff's log names the secret that is missing.
+- The packs 25, 60 and 130 (`credits_130`, secret `STRIPE_PRICE_CREDITS_130`); the single PDF off sale; `STRIPE_AUTOMATIC_TAX`; scripts/deploy.sh and
+  docs/DEPLOY.md ("Credits"); no secret is printed or shown while it is typed.
+- Daily life, the chapter after a change and the whole of generate-chronicle answer 403 `purchases_not_open` until `PURCHASES_OPEN`.
+- An enhancement writes anew every text a maker can write by hand and no other; `words` and `over`; the reader's face; the players' copy; `continuesFrom`.
+- The server's sentences say "enhance".
 
 ## Open, in this order
-1. First to stand: quote and press without anything free, `not_saved`, one run at a time, a run that goes on without its reader, the kept row with its two
-   versions, `continuesFrom` in the contract. The commit says "ENGINE CONTRACT STANDS, AMENDED:".
-2. The texts a maker can write by hand, `enhancement.words` and `over`, the reader's face, the players' copy.
-3. The events, the staff's numbers, the partial refund looked up.
-4. The trial, the prices for the six sizes, what a continuation adds.
-If time were short, what could wait until after the opening: the staff's numbers (the rows are written from the first run on, so nothing is lost by drawing
-them later) and `continuesFrom` (its column would stand, the choice not be drawn). Nothing of 1, nothing of 2 and none of the events could.
+1. What only the GM may see, in the words of every writer and in the last reading; the notes at the heads of pages kept from every reader; one test over a
+   whole enhanced town that no enhanced text goes where its place does not.
+2. The second provider out of generate-narrative.
+3. The three times (130, 150, the parts' 90) in one place each; the account's own day (247) at three runs of the dearest choice for the largest settlement.
+4. The events, the staff's numbers, the partial refund looked up.
+5. The trial, then the prices for the six sizes and what a continuation adds.
 
 ## THE CONTRACT, for the page (AMENDED 2026-12-26; it takes the place of the first one whole)
 - QUOTE. `{"type":"quote","settlementId":"<id>","settlement":{...},"continuesFrom":"<enhancement id>"|null}` answers
   `{"ok":true,"open":true|false,"choices":[{"key","credits"} x3]}`. SEND `settlementId`: the maker's own words (`dossier_edits`) are what the writer works
   from, and the server reads them from the saved row. Without it the price is that of the settlement as sent, and the press may answer another one.
-  `open`: whether this account can buy credits and spend them now. The quote answers while everything is closed. 429 above a light limit.
+  `open`: whether this account can buy credits and spend them now. The quote answers while they are closed. 429 above a light limit. With `continuesFrom`,
+  409 `continues_unknown` where that enhancement is not there.
 - PRESS. `{"type":"narrative","settlementId","settlement","choice","quotedCredits","aiGuidance","idempotencyKey","sourceFingerprint","continuesFrom"}`.
   `sourceFingerprint`: at most 200 letters, kept as it came. Nothing is free, so `quotedCredits` is the price that was shown, never 0.
   Refused with nothing charged, each `{"error":"<sentence for the reader>","code":"..."}`:
   409 `price_changed` (with `credits`, the new price; also where no price was sent) - 409 `not_saved` ("Save this settlement first. No credits were
-  charged.") - 409 `running` (one run at a time for a settlement) - 409 `repeated` (that key was pressed before: ask `run`) - 409 `continues_unknown` -
+  charged.") - 409 `running` ("This settlement is being enhanced.") - 409 `repeated` (that key was pressed before: ask `run`) - 409 `continues_unknown` -
   403 `purchases_not_open`.
-- THE STREAM. `started` (choice, totalFields), `{"field":"<part>","value":{"ok":true}}` for each part as it is done, `{"status":"phase","phase":"reading"}`,
-  and the last event: `{"done":true,"result":<aiSettlement>,"enhancement":{...}|null,"refunded":bool,"creditsRemaining",...}`.
-  `enhancement` = `{ id, made_at, choice, words, over, credits, versions: { before, enhanced } }`. Null: the run was given back (`refunded` true).
+- THE STREAM. `started` (choice, totalFields), `{"field":"thesis","value":"<text>"}`, `{"field":"<key>","value":{"ok":true}}` for each part as it is done
+  (`texts.1`, `texts.2`, ... for the calls that write the texts; `tabNotes`, `dmCompass`, `identityMarkers`, `frictionPoints`, `connectionsMap`) or
+  `{"field":"<key>","error":"..."}` for one that was not written, `{"status":"phase","phase":"reading"}`, and the last event: `{"done":true,"result":<aiSettlement>,"enhancement":{...}|null,"refunded":bool,"creditsRemaining",...}`.
+  `enhancement` = `{ id, made_at, choice, words, over, credits, versions: { before, enhanced } }`. Null: the run was given back (`refunded` true), and nothing of it is kept: lay nothing.
+  A run that broke off ends in `{"error":"The enhancement was not finished. Your credits are back.","refunded":true}`. `{"refund":"soon"}` before it: the
+  database did not answer, and gives the credits back by itself within minutes; that line then says "The settlement was not enhanced. Try again."
+  `result` carries no `publicProse` and is scrubbed already; `words` hold the texts as they are laid, letter for letter.
 - WHAT THE PAGE STORES beside `aiSettlement` in `ai_data`: `enhancement` = `{ id, made_at, choice, words, over }`, letter for letter. It belongs to the
   `aiSettlement` it came with: a narration laid without one stores `enhancement: null`. A restore and a version carry it (271).
   `words`: `[{ part, field, was, text }]`, `part` and `field` as an entry of `dossier_edits` names them. A person's lines: `card:npc:<veil id>` with
@@ -67,10 +73,12 @@ them later) and `continuesFrom` (its column would stand, the choice not be drawn
   over 300 letters, is ignored, and the buyer comes back where they did before.
 
 ## HOW A RUN IS MADE
-The thesis; then the fourteen parts put together in five calls that go out side by side and share one grounding (opening and history; stressors, powers and
-conflicts; houses, safety and coherence notes; people, friction and ties; page notes, compass and markers); then the last reading. A part with nothing to
-refine is not asked for. A call that is refused or cut at its limit leaves its parts with their simulated text; inside an answer each part stands or falls
-alone. No cache mark: calls that go out together cannot read what another writes, and a mark would only make each dearer.
+Who is held back, the maker's own words and an earlier enhancement are read from the saved row; the plan is made of them and of the settlement as sent, and the
+quote, the press and the run stand on that one plan (enhancePlan.ts). Then: the opening account; side by side, the texts page by page (at most 6,500 letters of
+standing text to a call, no person cut in two) and one call for the notes and lists; then the last reading over all of it. A text is answered in one line of its
+own and stands or falls alone: one that loses a name or a number, brings in a stranger, names who is held back, or grows far too long is thrown away and the
+words that stood there stay. A text that the writer cannot better stays too, and is no failure. A call that is refused, cut at its limit or out of time leaves
+all its texts as they stood: with at least half of the parts made the run is kept and spent, otherwise given back whole.
 
 ## THE TRIAL
 NO VERDICT YET. The last full round lost no name and changed no number, but showed two faults in the words (the last two of the list below). They are
@@ -93,17 +101,10 @@ What was changed in the words, and why (generate-narrative/prompts.ts):
   to nothing more.
 
 ## FOR THE FIRST CHAIR
-- `settlementId` that is not a saved settlement of the account: the run goes on, as it did before, and the closing line says `kept: false`. Refusing it
-  would be safer for "everybody gets both dossiers"; the order names no such refusal, so none was made.
-- A run that ends with most of its parts missing gives its credits back by the rule that stands. It is not kept.
-- The sentences the server already had ("The settlement was not narrated. Try again." and its like) stand: the page holds its own copies of them
-  (src/lib/narrationWords.js), and tests hold the two together. New sentences say "enhancement".
-- RED BEFORE THIS LANE, not touched: tests/security/hostedDefaultGrants.pglite.test.js. The register tests/security/functionGrantClasses.js has no
-  row for 270's `set_example_address(uuid,text)`. With that one row laid in by hand (`'USER'`), the whole file is green, 271's function included.
 - RED BEFORE THIS LANE, the same on a3f2e27b, not touched: the engine's bundle under supabase/functions/_shared is older than src (deno check and the tests
   of engine-generate and engine-version; aiOutputSchemaBundle and aiCharterBundle freshness; edgeSharedBundleReproducibility; engineGenerateBodyCap;
   engineServiceStoreParity; engineBundleReplay), and "a hidden power has one writer and one category" of printedFiguresOnPlayersPage. `npm run
-  build:edge-shared` is somebody else's act. The five forged settlements of the trial come from that bundle, as the server carries it.
+  build:edge-shared` is the join's act; this lane built enhancedWordsBundle alone, so "single build window" is red until then. The five forged settlements of the trial come from that bundle, as the server carries it.
 - THE NINE CLOSED FILES. None was opened. sessionGateCensus may count the functions that ask the session gate: this lane adds no function and no gate.
   migrations100to102AccessGates may count the grants or the last migration: 271 adds one function for signed-in accounts and one table. negativeAssertionAnchor's
   walker reads every test: this lane adds tests/security/enhancements.pglite.test.js and tests/config/enhancementChoices.test.js. Please run the three.

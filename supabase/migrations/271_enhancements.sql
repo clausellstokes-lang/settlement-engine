@@ -13,7 +13,7 @@
 --      and what it came to. No client reads it.
 --   3. public.spend_credits_at(p_feature, p_cost, p_run): the twin of spend_credits as 245 leaves it, for a price the caller names and a run the
 --      server has begun. The run knows of its spend in the same transaction, so that no run that dies keeps its credits.
---   4. begin_enhancement, finish_enhancement, give_back_enhancement, enhancement_run_state: the four calls of the function generate-narrative.
+--   4. enhancement_stands_on, begin_enhancement, finish_enhancement, give_back_enhancement, enhancement_run_state: the calls of the function generate-narrative.
 --      give_back_dead_enhancements(), a pg_cron job every minute: a run with no end after 150 seconds is given back.
 --      mark_enhancement_laid(p_enhancement): the page's word that it has laid a text it was not there to receive.
 --   5. TWO VERSIONS FOR EVERY ENHANCEMENT (266): `before`, the settlement as its run began, and `enhanced`, the same with the new text; each for 30 days
@@ -58,7 +58,7 @@
 --   public._enhanced_copy_served(public.settlements), public.enhancement_players_copy(uuid), public.mark_enhancement_laid(uuid),
 --   public.enhancement_run_state(uuid, uuid, text), public.give_back_dead_enhancements(uuid), public.give_back_enhancement(uuid, text, jsonb),
 --   public.finish_enhancement(uuid, jsonb, jsonb, text, jsonb, jsonb), public._enhancement_run_came_to(uuid, text, jsonb),
---   public.begin_enhancement(uuid, uuid, text, text, integer, uuid), public._enhancement_held(public.settlements),
+--   public.begin_enhancement(uuid, uuid, text, text, integer, uuid), public.enhancement_stands_on(uuid, uuid, uuid), public._enhancement_held(public.settlements),
 --   public.spend_credits_at(text, integer, uuid); delete from public.settlement_versions where kind in ('before', 'enhanced'); alter table
 --   public.settlement_versions drop column enhancement_id and its kind's check back to 266's; drop table public.settlement_enhancement_runs,
 --   public.settlement_enhancements (DESTRUCTIVE: every kept enhancement goes). The spends made stay in the ledger.
@@ -166,7 +166,7 @@ begin
   if p_feature is distinct from 'narrative' then raise exception 'unknown feature: %', p_feature; end if;
   if p_cost is null or p_cost < 1 or p_cost > 60 then raise exception 'cost out of range'; end if;
   perform 1 from public.settlement_enhancement_runs r
-    where r.id = p_run and r.user_id = auth.uid() and r.state = 'working' and r.spend_id is null for update;
+    where r.id = p_run and r.user_id = auth.uid() and r.state = 'working' and r.spend_id is null and r.asked = p_cost for update; -- the price is the run's own
   if not found then raise exception 'no such run'; end if;
 
   select role into user_role from public.profiles where id = auth.uid() for update;
@@ -255,6 +255,27 @@ as $$
 $$;
 revoke all on function public._enhancement_held(public.settlements) from public, anon, authenticated;
 
+-- WHAT A PRICE AND A RUN STAND ON besides the settlement as it was sent, read in one place for both: the maker's own words on the saved row, what is held
+-- back from readers, and the earlier enhancement a run goes on from, with the changes logged since (265), the oldest first. Null where the account has no such
+-- settlement that can be changed; `continues` null where that enhancement is not one of this settlement and this account.
+create or replace function public.enhancement_stands_on(p_user uuid, p_settlement uuid, p_continues uuid default null)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select jsonb_build_object('dossier_edits', coalesce(t.dossier_edits, '[]'::jsonb), 'held', public._enhancement_held(t),
+           'continues', (select jsonb_build_object('data', e.copy -> 'data', 'narration', e.copy -> 'narration',
+                                  'changes', (select coalesce(jsonb_agg(jsonb_build_object('at', c.at, 'acts', c.head -> 'acts', 'own', c.head -> 'own') order by c.at, c.entry_id), '[]'::jsonb)
+                                                from (select x.* from public.settlement_changes x where x.settlement_id = t.id and x.at > e.made_at order by x.at desc, x.entry_id desc limit 200) as c))
+                           from public.settlement_enhancements e where e.id = p_continues and e.settlement_id = t.id and e.user_id = p_user))
+    from public.settlements t
+   where t.id = p_settlement and t.user_id = p_user and t.admin_deleted_at is null and t.access_state = 'active';
+$$;
+revoke all on function public.enhancement_stands_on(uuid, uuid, uuid) from public, anon, authenticated;
+grant execute on function public.enhancement_stands_on(uuid, uuid, uuid) to service_role;
+
 -- THE PRESS, after the function's own checks and before the charge. It takes the settlement as it stands (266's copy, its closings read first).
 create or replace function public.begin_enhancement(p_user uuid, p_settlement uuid, p_key text, p_choice text, p_asked integer, p_continues uuid default null)
 returns jsonb
@@ -292,7 +313,7 @@ begin
   exception when unique_violation then
     return jsonb_build_object('ok', false, 'reason', 'running');
   end;
-  return jsonb_build_object('ok', true, 'run', r.id, 'begun_at', r.begun_at, 'held', public._enhancement_held(s));
+  return jsonb_build_object('ok', true, 'run', r.id, 'begun_at', r.begun_at);
 end;
 $$;
 revoke all on function public.begin_enhancement(uuid, uuid, text, text, integer, uuid) from public, anon, authenticated;

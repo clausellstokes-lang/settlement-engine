@@ -19,8 +19,11 @@
  *
  * The server decides by what it sees itself, never by the browser's word. Elevated
  * accounts are never charged and a duplicate run charges nothing, so the refund()
- * closure itself is a no-op for them; a free first narration is released by this same
- * rule. Those gates are orthogonal to the rule here.
+ * closure itself is a no-op for them. Those gates are orthogonal to the rule here.
+ *
+ * AN ENHANCEMENT HAS A RULE OF ITS OWN (`enhancementIsSpent`), since it goes on to its end without
+ * its reader and is kept: ended, kept, and at least half of its parts made: SPENT; in every other
+ * case, whoever was or was not there: BACK, whole.
  *
  * This is the ONE place that decides; index.ts asks it at every ending, and
  * refundPolicy.test.ts pins the table so that an edit which changes who is charged
@@ -47,6 +50,11 @@ export function shouldRefundOnFailure(run: RunEnding): boolean {
   if (run.readerGone) return false;
   if (!run.ended) return true;
   return mostPartsMissing(run.made, run.failed);
+}
+
+/** Whether an enhancement's spend stands. Who was there to hear of it is no part of the question. */
+export function enhancementIsSpent(run: { ended: boolean; kept: boolean; made: number; failed: number }): boolean {
+  return run.ended && run.kept && run.made > 0 && !mostPartsMissing(run.made, run.failed);
 }
 
 /** Fewer than half of the parts asked for were made. The closing line says so, whoever paid. */

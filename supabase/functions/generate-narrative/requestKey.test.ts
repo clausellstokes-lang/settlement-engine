@@ -4,12 +4,13 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
-import { asPressed, withEnhancements } from './testkit.ts';
+import { asPressed, with271 } from './testkit.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
+  PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: null,
   OPENAI_API_KEY: null,
 });
@@ -54,14 +55,16 @@ function account(balance: number) {
   // deno-lint-ignore no-explicit-any
   const admin: any = {
     rpc,
-    from: withEnhancements((table: string) => ({
+    from: (table: string) => ({
       select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: null, error: null }) }) }),
       insert: () => Promise.resolve({ error: null }),
       delete: () => { assertEquals(table, 'ai_request_claims'); return filter; },
-    })),
+    }),
   };
+  with271(admin);
   // deno-lint-ignore no-explicit-any
   const user: any = { auth: { getUser: () => Promise.resolve({ data: { user: { id: 'payer1', email: 'p@x.com' } }, error: null }) }, rpc };
+  with271(user);
   const press = async (idempotencyKey: string) => {
     const real = { error: console.error, warn: console.warn };
     console.error = console.warn = () => {};

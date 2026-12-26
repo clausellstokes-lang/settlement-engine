@@ -460,8 +460,8 @@ CREDITS_25=$(create_price credits_25 "25 credits" 499)
 ok "25-credit pack: $CREDITS_25"
 CREDITS_60=$(create_price credits_60 "60 credits" 999)
 ok "60-credit pack: $CREDITS_60"
-CREDITS_132=$(create_price credits_132 "132 credits" 1999)
-ok "132-credit pack: $CREDITS_132"
+CREDITS_130=$(create_price credits_130 "130 credits" 1999)
+ok "130-credit pack: $CREDITS_130"
 PREMIUM=$(create_price premium "SettlementForge Cartographer" 599 -d "recurring[interval]=month")
 ok "Cartographer subscription: $PREMIUM"
 
@@ -540,7 +540,7 @@ supabase_cli secrets set \
   STRIPE_WEBHOOK_SECRET="$WEBHOOK_SECRET" \
   STRIPE_PRICE_CREDITS_25="$CREDITS_25" \
   STRIPE_PRICE_CREDITS_60="$CREDITS_60" \
-  STRIPE_PRICE_CREDITS_132="$CREDITS_132" \
+  STRIPE_PRICE_CREDITS_130="$CREDITS_130" \
   STRIPE_PRICE_PREMIUM="$PREMIUM" \
   CLIENT_URL="$CLIENT_URL"
 
@@ -619,7 +619,6 @@ echo "    3. Deploy your Azgaar FMG fork (see docs/fmg-bridge.js)"
 echo "    4. Set VITE_FMG_URL in .env once FMG fork is hosted"
 echo "    5. Deploy frontend (Vercel/Netlify: 'npm run build' → dist/)"
 echo ""
-echo "  Nothing is on sale yet: this script made the prices and opened no purchase."
-echo "  Credits open first for the accounts whose ids stand in the secret CREDITS_TESTERS, then for everybody with the secret"
-echo "  CREDITS_OPEN set to true, together with VITE_CREDITS_OPEN=true and a new build of the site (docs/DEPLOY.md, Opening credits)."
+echo "  Packs of credits are on sale now, and nothing else is. To close them: the secret CREDITS_OPEN set to false, with"
+echo "  VITE_CREDITS_OPEN=false and a new build of the site; the accounts whose ids stand in CREDITS_TESTERS can still buy (docs/DEPLOY.md, Credits)."
 echo ""

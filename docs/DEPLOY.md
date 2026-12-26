@@ -90,7 +90,7 @@ VITE_SUPABASE_ANON_KEY=...
 VITE_STRIPE_PUBLISHABLE_KEY=...     # for Stripe.js
 VITE_GENERATE_NARRATIVE_URL=...      # the edge function URL
 VITE_PURCHASES_OPEN=true             # opens purchases on the page; set it and the functions' secret PURCHASES_OPEN on the same day
-VITE_CREDITS_OPEN=true               # opens the packs of credits alone; set it with the functions' secret CREDITS_OPEN ("Opening credits" below)
+VITE_CREDITS_OPEN=false              # only to close credits on the page, with the functions' secret CREDITS_OPEN; unset, they are open ("Credits" below)
 ```
 
 **The engine service's client switch (docs/DESIGN_ENGINE_SERVICE.md, ENGINE-2):**
@@ -595,12 +595,12 @@ STRIPE_SECRET_KEY            # webhook, checkout, portal, and dossier verificati
 PURCHASES_OPEN               # exactly `true` lets a purchase start; anything else keeps every
                              #   checkout closed on the server, whatever the page says. Set it
                              #   on the day purchases open, with the page's VITE_PURCHASES_OPEN.
-                             #   It opens everything: the monthly plan, seats, transfers,
-                             #   automatic reloading, and the packs of credits with them.
-CREDITS_OPEN                 # exactly `true` lets a pack of credits be bought and an enhancement
-                             #   be paid, and nothing else. Set it with the page's VITE_CREDITS_OPEN.
-CREDITS_TESTERS              # account ids with commas between: these accounts may do the same
-                             #   before anybody else. Take it away once CREDITS_OPEN is set.
+                             #   It opens the monthly plan, seats, transfers and automatic
+                             #   reloading. Credits are not asked of it.
+CREDITS_OPEN                 # leave it unset: packs of credits are sold and enhancements paid.
+                             #   `false` closes both at the next press, whatever the page shows.
+CREDITS_TESTERS              # account ids with commas between: while credits are closed, these
+                             #   accounts may still buy and spend them, to try what was mended.
 STRIPE_AUTOMATIC_TAX         # exactly `true` lets Stripe work out the tax and add it. First, on
                              #   Stripe's side: Tax switched on with the head office's address and a
                              #   preset tax code, and a registration for each place tax is owed in (without one it adds none).
@@ -612,14 +612,14 @@ STRIPE_PRICE_SURVEYOR        # ⛔ UNSET => '' => create-checkout THROWS "Price 
                              #   and stripe-webhook cannot match the Surveyor line item.
 STRIPE_PRICE_SEAT_TRANSFER   # ⛔ founder-transfer's paid seat-transfer checkout; unset
                              #   means the transfer flow cannot price a session.
-STRIPE_PRICE_CREDITS_5       # the credit packs, all nine; 25, 60 and 132 are sold. A pack whose price id is
-STRIPE_PRICE_CREDITS_10      #   unset resolves to '' and is UNPURCHASABLE — deliberate
+STRIPE_PRICE_CREDITS_5       # the credit packs, all nine; 25, 60 and 130 are sold. A pack whose price id is
+STRIPE_PRICE_CREDITS_10      #   unset is refused ("The checkout did not open. Try again.") — deliberate
 STRIPE_PRICE_CREDITS_15      #   (LAW 1: unset env => '' => no silent wrong charge), but
 STRIPE_PRICE_CREDITS_25      #   silent. Set every pack you intend to sell.
 STRIPE_PRICE_CREDITS_40
 STRIPE_PRICE_CREDITS_50
 STRIPE_PRICE_CREDITS_60
-STRIPE_PRICE_CREDITS_132
+STRIPE_PRICE_CREDITS_130
 STRIPE_PRICE_CREDITS_150
 STRIPE_CONNECT_ENABLED       # truthy turns on founder-transfer's Connect payout arm;
                              #   absent (the default) keeps it off.
@@ -925,21 +925,21 @@ Deletion jobs in `retry` and refund obligations in `pending` or
 `canceled` is terminal and requires operator review/manual reimbursement; never
 delete the row to make the dashboard look green.
 
-## Opening credits
+## Credits
 
-Packs of credits can be sold, and enhancements paid, while everything else stays closed. In this order:
+Packs of credits are on sale, and enhancements are paid, as soon as the functions and the site are out; everything else stays closed.
+No switch is set for it. What has to stand first is the payment side, in this order:
 
 1. Keys and prices: `bash scripts/deploy.sh`, answer 2, with the live payment key. It makes the prices, the payment
-   endpoint and the secrets, and opens nothing. Take the older payment endpoint away by hand.
-2. The tester's own purchase: set the secret `CREDITS_TESTERS` to the id of your own account. On the live site that account
-   alone can now buy the smallest pack; buy it, and see the credits arrive.
+   endpoint and the secrets. Until it has run, a pack is refused and nothing is charged. Take the older payment endpoint away by hand.
+2. Your own purchase: on the live site buy the smallest pack, and see the credits arrive.
 3. One enhancement looked at: with the same account, make one, read it, open its PDFs, and see what the credits' history says.
 4. The refund of an untouched pack, tried once in the payment service's test mode: buy a pack, spend nothing, refund it whole,
    and see the credits go.
-5. The two switches, on the same day: the secret `CREDITS_OPEN` = `true` for the functions, `VITE_CREDITS_OPEN` = `true` for
-   the site and a new build of it. Then take `CREDITS_TESTERS` away.
 
-To close again: take `CREDITS_OPEN` away. That holds at the next press, whatever the page shows.
+To close them for a fault: the secret `CREDITS_OPEN` = `false`. That holds at the next press, whatever the page shows; for the page
+to say so too, `VITE_CREDITS_OPEN` = `false` and a new build. To try the cure before they open again, set `CREDITS_TESTERS` to the id
+of your own account. To open them again, take all three away.
 
 ## Pre-deploy sanity check
 

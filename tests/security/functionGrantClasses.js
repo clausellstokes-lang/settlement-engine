@@ -640,6 +640,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "enforce_version_history_cap()": 'TRIGGER',
   "enhancement_players_copy(uuid)": 'USER', // 271
   "enhancement_run_state(uuid,uuid,text)": 'SERVER', // 271
+  "enhancement_stands_on(uuid,uuid,uuid)": 'SERVER', // 271
   "expire_stale_transfer_cases()": 'SERVER',
   "export_custom_content_archive(uuid)": 'USER',
   "fail_account_deletion_cleanup_job(uuid,uuid,text,integer)": 'SERVER',

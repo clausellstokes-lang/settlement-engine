@@ -2,7 +2,7 @@
  * Supabase Edge Function: create-checkout
  *
  * Creates a Stripe Checkout session for any of:
- *   - Credit packs (new schedule:  25 / 60 / 132)
+ *   - Credit packs (new schedule:  25 / 60 / 130)
  *   - Credit packs (legacy:         5 / 15 / 40 / 150) — not sold; kept for refund/replay
  *   - Premium subscription ($5.99/mo)
  *   - Founder Lifetime ($99 one-time)
@@ -26,15 +26,15 @@
  * Environment variables (set in Supabase dashboard):
  *   STRIPE_SECRET_KEY                 — Stripe secret key
  *   CLIENT_URL                        — Frontend origin (e.g. https://yourapp.com)
- *   PURCHASES_OPEN                    — exactly `true` opens this door to everything; anything else keeps it closed
- *   CREDITS_OPEN                      — exactly `true` opens it to the credit packs alone
- *   CREDITS_TESTERS                   — account ids with commas between: these may buy a pack before anybody else
+ *   PURCHASES_OPEN                    — exactly `true` opens this door to everything but credits; anything else keeps it closed
+ *   CREDITS_OPEN                      — `false` closes the credit packs; otherwise they are open, whatever PURCHASES_OPEN says
+ *   CREDITS_TESTERS                   — account ids with commas between: these may buy a pack while the packs are closed
  *   STRIPE_AUTOMATIC_TAX              — exactly `true` lets the payment service work out and add the tax (docs/DEPLOY.md)
  *
  *   New schedule (active):
  *     STRIPE_PRICE_CREDITS_25         — 25-credit pack  ($4.99)
  *     STRIPE_PRICE_CREDITS_60         — 60-credit pack  ($9.99)
- *     STRIPE_PRICE_CREDITS_132        — 132-credit pack ($19.99)
+ *     STRIPE_PRICE_CREDITS_130        — 130-credit pack ($19.99)
  *     STRIPE_PRICE_PREMIUM            — Cartographer subscription ($5.99/mo)
  *     STRIPE_PRICE_FOUNDER_LIFETIME   — Founder Lifetime ($99 one-time)
  *     STRIPE_PRICE_SINGLE_DOSSIER     — Single-dossier microtransaction ($2.99)
@@ -75,7 +75,7 @@ const PRICE_MAP: Record<string, string> = {
   // ── Active catalog ───────────────────────────────────────────────────────
   credits_25:       Deno.env.get('STRIPE_PRICE_CREDITS_25') || '',
   credits_60:       Deno.env.get('STRIPE_PRICE_CREDITS_60') || '',
-  credits_132:      Deno.env.get('STRIPE_PRICE_CREDITS_132') || '',
+  credits_130:      Deno.env.get('STRIPE_PRICE_CREDITS_130') || '',
   premium:          Deno.env.get('STRIPE_PRICE_PREMIUM') || '',
   // Surveyor subscription (#16). Unset env ⇒ '' ⇒ unpurchasable (LAW 1). Signed-in
   // only (non-anonymous), subscription mode (below). Grants an ENTITLEMENT, not a tier.
@@ -94,7 +94,7 @@ const CREDIT_AMOUNTS: Record<string, number> = {
   // Active
   credits_25:  25,
   credits_60:  60,
-  credits_132: 132,
+  credits_130: 130,
   // Legacy
   credits_150: 150,
   credits_5:  5,
@@ -452,6 +452,15 @@ export async function handleCreateCheckout(
     // explicit rather than incidental: it survives someone re-adding a price row.
     if (ABOLISHED_PRODUCTS.has(product)) {
       throw new Error(`Invalid product: ${product}. Valid: ${Object.keys(PRICE_MAP).join(', ')}`);
+    }
+    // A pack that cannot be sold here, for want of the payment key or of its price: said to its buyer in plain words, logged for the staff,
+    // and nothing is counted, stored or sent.
+    if (isCreditPack && !(PRICE_MAP[product] && Deno.env.get('STRIPE_SECRET_KEY'))) {
+      logError('create-checkout', null, `${PRICE_MAP[product] ? 'STRIPE_SECRET_KEY' : `STRIPE_PRICE_${product.toUpperCase()}`} is not set`, { stage: 'not_configured' });
+      return new Response(
+        JSON.stringify({ error: 'The checkout did not open. Try again.' }),
+        { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      );
     }
     if (!product || !PRICE_MAP[product]) {
       throw new Error(`Invalid product: ${product}. Valid: ${Object.keys(PRICE_MAP).join(', ')}`);

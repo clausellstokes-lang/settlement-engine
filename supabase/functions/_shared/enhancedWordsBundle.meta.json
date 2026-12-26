@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T10:57:23.974Z",
+  "generatedAt": "2026-12-26T11:09:20.075Z",
   "entry": "src/domain/editKit/enhancedWords.js",
-  "sourceHash": "1f7421551822f472",
+  "sourceHash": "04d1fc870a881961",
   "inputs": [
     "src/data/brokerageLegality.js",
     "src/data/entityTags.js",

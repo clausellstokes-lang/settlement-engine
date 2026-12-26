@@ -26,6 +26,7 @@ import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { HOUSE_SPELLING } from '../_shared/houseSpelling.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
 import { aiIpRateGuard, countedCaller } from '../_shared/rateLimit.ts';
+import { PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
 import { creditsNotReturned, OWN_DAY_FULL } from '../_shared/promptEfficiency.ts';
 
 const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY')!;
@@ -186,6 +187,8 @@ export async function handleGenerateChronicle(
     if (await isSessionSuperseded(supabaseAdmin, user.id, authHeader, deviceLabelFromRequest(req))) {
       return json({ error: 'session_superseded' }, 401, cors);
     }
+    // A chapter was priced for another model: it opens with everything else (PURCHASES_OPEN), not with the credits. Nothing is counted or asked.
+    if (!purchasesOpen()) return json({ error: 'This is not open yet. No credits were charged.', code: PURCHASES_CLOSED_CODE }, 403, cors);
 
     // Wave-D per-IP AI burst gate (item 2): FAIL-CLOSED on the cross-instance token
     // bucket (migration 156) — 429 over-limit, 503 on a limiter-infra error, never a

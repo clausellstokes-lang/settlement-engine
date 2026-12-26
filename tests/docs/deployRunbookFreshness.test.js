@@ -169,11 +169,12 @@ describe('canonical deploy safety: a project that already runs the site', () => 
     expect(deploySh).toContain(`"  Stripe products: ${Object.keys(shown).length} created"`);
   });
 
-  it('opens no purchase by itself, and says in its last lines what does', () => {
+  it('sets no switch by itself, and says in its last lines what is on sale and how it is closed', () => {
     expect(deploySh).not.toMatch(/\b(?:PURCHASES_OPEN|CREDITS_OPEN|CREDITS_TESTERS)="?[$\w]*"? \\?$/m); // anchored: the names stand in the last lines, below
     const last = deploySh.slice(deploySh.indexOf('Deployment complete!'));
     for (const name of ['CREDITS_TESTERS', 'CREDITS_OPEN', 'VITE_CREDITS_OPEN']) expect(last).toContain(name);
-    expect(deployMd).toContain('## Opening credits');
+    expect(last).toMatch(/CREDITS_OPEN set to false/);
+    expect(deployMd).toContain('## Credits\n');
   });
 
   it('prints no secret, and does not show one while it is typed', () => {

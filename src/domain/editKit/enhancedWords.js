@@ -89,6 +89,9 @@ export function takenOver(edits, written) {
 /** Plain words as an entry's markup. @param {string} text */
 const asMarkup = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 
+/** A text as it stands once it is laid: plain words, no markup; null where it cannot be read for sure. @param {string} text @returns {string|null} */
+export const asLaid = (text) => ownWordsText(asMarkup(text));
+
 /** The record's cards of a kind, each beside its address. @param {any} record @param {string} kind @returns {Array<[any, string|null]>} */
 const cardsOf = (record, kind) => (PART_KINDS[kind].lists || []).flatMap((list) => { const l = at(record, list); return Array.isArray(l) ? l.map((c) => /** @type {[any, string|null]} */ ([c, listedPartAddress(kind, c)])) : []; });
 
@@ -115,7 +118,7 @@ export function withEnhancedWords(record, texts) {
     const person = partAt(out, part)?.part;
     const home = person && at(person, field.slice(0, -1));
     const key = field[field.length - 1];
-    if (home && typeof home === 'object' && typeof home[key] === 'string') home[key] = ownWordsText(asMarkup(text)) ?? home[key];
+    if (home && typeof home === 'object' && typeof home[key] === 'string') home[key] = asLaid(text) ?? home[key];
   }
   return out;
 }

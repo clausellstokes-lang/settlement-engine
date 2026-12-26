@@ -7,8 +7,8 @@
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { installScopedTestEnv } from "../_shared/scopedTestEnv.ts";
-import { asPressed, claudeAnswer, promptOf, withEnhancements, writer } from './testkit.ts';
-import { type RunEnding, shouldRefundOnFailure } from "./refundPolicy.ts";
+import { asPressed, claudeAnswer, promptOf, with271, writer } from './testkit.ts';
+import { enhancementIsSpent, type RunEnding, shouldRefundOnFailure } from "./refundPolicy.ts";
 
 const ran = (r: Partial<RunEnding>): RunEnding => ({ delivered: 1, readerGone: false, ended: true, made: 1, failed: 0, ...r });
 
@@ -45,6 +45,16 @@ Deno.test("the policy is total: every kind of ending has its verdict, and the fi
   for (const [name, run, back] of TABLE) assertEquals(shouldRefundOnFailure(run), back, name);
 });
 
+Deno.test("AN ENHANCEMENT IS SPENT only where it ended, was kept, and at least half of its parts were made; who was there is no part of it", () => {
+  const TABLE: Array<[boolean, boolean, number, number, boolean]> = [
+    // ended, kept, made, failed: spent
+    [true, true, 10, 0, true], [true, true, 5, 5, true],
+    [true, true, 4, 5, false], [true, true, 1, 9, false], [true, true, 0, 0, false],
+    [true, false, 10, 0, false], [false, true, 10, 0, false], [false, false, 10, 0, false],
+  ];
+  for (const [ended, kept, made, failed, spent] of TABLE) assertEquals(enhancementIsSpent({ ended, kept, made, failed }), spent, `${ended} ${kept} ${made} ${failed}`);
+});
+
 // A run whose reader left keeps its charge once anything arrived, and none before that.
 Deno.test("a run the reader left after a paragraph does NOT refund", () => {
   assertEquals(shouldRefundOnFailure(ran({ delivered: 1, readerGone: true, ended: false })), false);
@@ -61,6 +71,7 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
+  PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
   OPENAI_API_KEY: 'sk-openai-stub',
 });
@@ -85,6 +96,7 @@ function makeUserClient(spendResult: Record<string, unknown>) {
       return Promise.resolve({ data: null, error: null });
     },
   };
+  with271(client);
   return { rpc, userClient: () => client };
 }
 
@@ -109,7 +121,7 @@ function makeAdminClient(forcedOverride: string, onRpc?: (fn: string) => void) {
   });
   // deno-lint-ignore no-explicit-any
   const client: any = {
-    from: withEnhancements(from),
+    from,
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
       onRpc?.(fn);
@@ -136,7 +148,7 @@ const req = (body: unknown) =>
 
 const SPEND_ID = "ledger_row_policy";
 type Line = Record<string, unknown>;
-// Nine of the narration's passes have something to refine here: with the thesis, ten parts.
+// Four texts its maker could have written by hand, and five notes: with the opening account, ten parts.
 const SETTLEMENT = {
   name: "Testford",
   tier: "village",
@@ -146,8 +158,8 @@ const SETTLEMENT = {
   coherenceNotes: ["The mill is idle and the granary full."],
   history: { historicalEvents: [{ name: "The fire", description: "The old hall burned." }] },
   institutions: [{ name: "The mill", description: "It grinds the valley's grain." }],
-  npcs: [{ id: "n1", name: "Ada", role: "miller", description: "She keeps the mill." }],
-  powerStructure: { conflicts: [{ name: "The water", description: "Two farms want one stream.", stakes: "The stream." }] },
+  npcs: [{ id: "n1", name: "Ada", role: "miller", goal: { short: "Keep the mill turning." }, secret: { what: "She waters the flour." } }],
+  powerStructure: { conflicts: [{ parties: ["Ada", "The mill"], issue: "The water", stakes: "The stream." }] },
 };
 
 const reply = (text: string) =>
@@ -170,9 +182,8 @@ type Opts = {
   breaks?: boolean;
   spend?: Record<string, unknown>;
   body?: Record<string, unknown>;
-  deps?: { runDeadlineMs?: number; stillWorkingMs?: number };
+  deps?: { runDeadlineMs?: number; stillWorkingMs?: number; keepWaitMs?: number };
   refundFails?: boolean | 'thrown';
-  releaseFails?: boolean;
   /** What the admin client answers in place of its default, by the function's name. */
   answers?: Record<string, unknown>;
   /** The request's own signal. */
@@ -191,9 +202,9 @@ async function run(o: Opts = {}) {
     rpc(fn, args).then((r: unknown) => {
       if (o.refundFails === "thrown" && fn === "refund_credits") throw new Error("refund rpc exploded");
       if (o.refundFails && fn === "refund_credits") return { data: null, error: { message: "refund rpc exploded" } };
-      if (o.releaseFails && fn === "release_free_narrative") return { data: null, error: { message: "release rpc exploded" } };
       return o.answers && fn in o.answers ? { data: o.answers[fn], error: null } : r;
     });
+  with271(client);
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
   let calls = 0;
   let parts = 0;
@@ -269,17 +280,23 @@ const backOnce = (r: Awaited<ReturnType<typeof run>>) => {
   assertEquals((r.refunds[0].args as { spend_ledger_row: string }).spend_ledger_row, SPEND_ID);
 };
 
+/** The other kind that streams a text as it stands, and follows the older rule. */
+const PROGRESSION = { type: "progression", changeType: "addInstitution", changeLabel: "grew", priorNarrative: { thesis: "Before." } };
+const ended = (r: Awaited<ReturnType<typeof run>>) => ["finish_enhancement", "give_back_enhancement"].map((fn) => r.admin.rpc.filter((c) => c.fn === fn).length);
+
 scopedEnv.test("the settlement here asks for ten parts, and a whole narration is spent, writing no daily life", async () => {
   const r = await run();
-  assertEquals((r.done!.succeededFields as string[]).length, 9);
+  assertEquals(r.done!.succeededFields, ["texts.1", "tabNotes", "dmCompass", "identityMarkers", "frictionPoints", "connectionsMap"]);
+  assertEquals((r.done!.enhancement as { words: unknown[] }).words.length, 4);
   assertEquals(r.done!.failedFields, []);
   assertEquals(r.done!.refunded, false);
   assertEquals("dailyLife" in r.done!, false);
   assertEquals(r.refunds.length, 0);
+  assertEquals(ended(r), [1, 0]);
 });
 
 scopedEnv.test("BREAKS OFF with the reader there: the credits are back once, and the line carries the text as it stands", async () => {
-  const r = await run({ breaks: true, written: 0 });
+  const r = await run({ breaks: true, written: 0, body: PROGRESSION });
   assertEquals(r.done, undefined);
   assertEquals(r.error!.refunded, true);
   assertEquals((r.error!.result as Line).thesis, THESIS);
@@ -287,9 +304,22 @@ scopedEnv.test("BREAKS OFF with the reader there: the credits are back once, and
   backOnce(r);
 });
 
+scopedEnv.test("AN ENHANCEMENT THAT BREAKS OFF is given back whole, once, and leaves nothing: no text in its line, nothing kept", async () => {
+  for (const written of [0, undefined]) {
+    const r = await run({ breaks: true, written });
+    assertEquals([r.done, r.error!.refunded, "result" in r.error!], [undefined, true, false]);
+    assertEquals(ended(r), [0, 1]);
+    backOnce(r);
+  }
+});
+
 scopedEnv.test("a run that breaks off never sends the program's own words: its line is the reader's sentence, and no line holds them", async () => {
   const r = await run({ breaks: true }); // the break's own words: "broke in the middle"
-  assertEquals(r.error!.error, "The settlement was not narrated. Try again.");
+  assertEquals(r.error!.error, "The enhancement was not finished. Your credits are back.");
+  // Nothing says that credits are back where they are not: the staff's run, and one whose refund did not land.
+  const staff = await run({ breaks: true, spend: { ok: true, spend_id: SPEND_ID, balance: 0, elevated: true } });
+  const stuck = await run({ breaks: true, refundFails: true, deps: { keepWaitMs: 1 } });
+  assertEquals([staff.error!.error, stuck.error!.error], Array(2).fill("The settlement was not enhanced. Try again."));
   assertEquals(JSON.stringify(r.lines).includes("broke in the middle"), false);
 });
 
@@ -300,32 +330,38 @@ scopedEnv.test("breaks off with every part made and the reader there: back all t
   backOnce(r);
 });
 
-scopedEnv.test("THE READER GONE after the first part, by the body or by the request's own signal: spent", async () => {
+scopedEnv.test("THE READER GONE after the first part, by the body or by the request's own signal: spent; an enhancement by what it came to", async () => {
   for (const by of ["body", "signal"]) {
-    let open!: () => void;
-    const gate = new Promise<void>((ok) => { open = ok; });
-    const ctl = new AbortController();
-    const r = await run({
-      gate,
-      written: 0,
-      breaks: by === "body",
-      signal: ctl.signal,
-      onLine: async (l, leave) => {
-        if (!isThesis(l)) return;
-        if (by === "signal") ctl.abort();
-        else await leave();
-        open();
-      },
-    });
-    assertEquals(r.fields, 1, by);
-    assertEquals(r.refunds.length, 0, by);
+    for (const [body, written, breaks, back] of [
+      [PROGRESSION, 0, by === "body", 0], // its rule: something was delivered
+      [{}, undefined, false, 0], // made whole without its reader, and kept
+      [{}, 0, false, 1], [{}, undefined, true, 1], // most parts missing; broke off
+    ] as const) {
+      let open!: () => void;
+      const gate = new Promise<void>((ok) => { open = ok; });
+      const ctl = new AbortController();
+      const r = await run({
+        gate, written, breaks, body,
+        signal: ctl.signal,
+        onLine: async (l, leave) => {
+          if (!isThesis(l)) return;
+          if (by === "signal") ctl.abort();
+          else await leave();
+          open();
+        },
+      });
+      if (by === "body") assertEquals(r.fields, 1, by);
+      assertEquals(r.refunds.length, back, `${by} ${written} ${breaks}`);
+      if (body !== PROGRESSION) assertEquals(ended(r), [back ? 0 : 1, back], by);
+    }
   }
 });
 
 scopedEnv.test("THREE OF TEN parts made: the run ends, its credits are back once and its line says so", async () => {
   const r = await run({ written: 2 });
-  assertEquals((r.done!.succeededFields as string[]).length, 2);
-  assertEquals((r.done!.failedFields as string[]).length, 7);
+  // two texts of one page's four, and none of the five notes
+  assertEquals([r.done!.succeededFields, (r.done!.failedFields as string[]).length, r.done!.enhancement], [["texts.1"], 5, null]);
+  assertEquals(ended(r), [0, 1]);
   assertEquals(r.done!.refunded, true);
   assertEquals(r.done!.mostMissing, true);
   assertEquals((r.done!.result as Line).thesis, THESIS);
@@ -334,7 +370,8 @@ scopedEnv.test("THREE OF TEN parts made: the run ends, its credits are back once
 
 scopedEnv.test("FIVE OF TEN parts made: spent", async () => {
   const r = await run({ written: 4 });
-  assertEquals((r.done!.succeededFields as string[]).length, 4);
+  assertEquals([r.done!.succeededFields, (r.done!.enhancement as { words: unknown[] }).words.length], [["texts.1"], 4]);
+  assertEquals(ended(r), [1, 0]);
   assertEquals(r.done!.refunded, false);
   assertEquals(r.done!.mostMissing, false);
   assertEquals(r.refunds.length, 0);
@@ -346,7 +383,7 @@ scopedEnv.test("THE RUN'S OWN DEADLINE: the parts left count as failed and the r
   let timer: ReturnType<typeof setTimeout> | undefined;
   const tooLate = new Promise<never>((_ok, no) => { timer = setTimeout(() => no(new Error("the run did not end at its deadline")), 3000); });
   const r = await Promise.race([run({ gate: never, deps: { runDeadlineMs: 150 } }), tooLate]).finally(() => clearTimeout(timer));
-  assertEquals((r.done!.failedFields as string[]).length, 9);
+  assertEquals((r.done!.failedFields as string[]).length, 6);
   assertEquals(r.done!.refunded, true);
   assertEquals((r.done!.result as Line).thesis, THESIS);
   backOnce(r);
@@ -370,20 +407,12 @@ scopedEnv.test("never for an elevated account: no refund, and no line says there
   assertEquals(few.done!.mostMissing, true); // its reader is told so all the same, with no word of credits
 });
 
-scopedEnv.test("a FREE first narration that breaks off is released by the same rule, once, and one half written is not", async () => {
-  const releases = (r: Awaited<ReturnType<typeof run>>) => r.admin.rpc.filter((c) => c.fn === "release_free_narrative").length;
-  const broke = await run({ breaks: true, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
-  assertEquals([releases(broke), broke.refunds.length, broke.error!.refunded], [1, 0, true]);
-  const half = await run({ written: 4, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
-  assertEquals([releases(half), half.refunds.length, half.done!.refunded], [0, 0, false]);
-});
-
-scopedEnv.test("a FREE claim that could not be released is never said to be back", async () => {
-  const r = await run({ breaks: true, releaseFails: true, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
-  assertEquals(r.admin.rpc.filter((c) => c.fn === "release_free_narrative").length, 1);
-  assertEquals(r.error!.refunded, false);
-  const few = await run({ written: 0, releaseFails: true, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
-  assertEquals([few.done!.mostMissing, few.done!.refunded], [true, false]);
+scopedEnv.test("nothing is free: a first enhancement is charged and given back as any other, and 118's claim is neither won nor released", async () => {
+  const doors = (r: Awaited<ReturnType<typeof run>>) => r.admin.rpc.filter((c) => c.fn.endsWith("free_narrative") || c.fn.startsWith("free_narrative")).length;
+  const broke = await run({ breaks: true, answers: { claim_free_narrative: true, free_narrative_available: true }, body: { choice: "quick" } });
+  assertEquals([doors(broke), broke.refunds.length, broke.error!.refunded], [0, 1, true]);
+  const half = await run({ written: 4, answers: { claim_free_narrative: true, free_narrative_available: true }, body: { choice: "quick" } });
+  assertEquals([doors(half), half.refunds.length, half.done!.refunded], [0, 0, false]);
 });
 
 scopedEnv.test("a request already claimed charges nothing and gives nothing back", async () => {
@@ -393,6 +422,7 @@ scopedEnv.test("a request already claimed charges nothing and gives nothing back
   const rpc = client.rpc;
   client.rpc = (fn: string, args: unknown) =>
     rpc(fn, args).then((r: unknown) => fn === "claim_ai_request" ? { data: { duplicate: true, same_request: true, spend_id: SPEND_ID }, error: null } : r);
+  with271(client);
   const res = await handleGenerateNarrative(
     req({ type: "narrative", settlement: SETTLEMENT, idempotencyKey: "one-press-one-key" }),
     { userClient: user.userClient, adminClient: admin.adminClient },
@@ -404,7 +434,7 @@ scopedEnv.test("a request already claimed charges nothing and gives nothing back
 });
 
 scopedEnv.test("credits that could not be given back are never said to be back", async () => {
-  const r = await run({ breaks: true, refundFails: true });
+  const r = await run({ breaks: true, refundFails: true, body: PROGRESSION });
   assertEquals(r.refunds.length, 1);
   assertEquals(r.lines.find((l) => l.refund === "failed")!.spend_id, SPEND_ID);
   assertEquals(r.error!.refunded, false);
@@ -412,10 +442,13 @@ scopedEnv.test("credits that could not be given back are never said to be back",
 
 scopedEnv.test("credits that could not be given back are said to be so, whether the refund was refused or broke, and no line holds the program's own words", async () => {
   for (const refundFails of [true, "thrown"] as const) {
-    const r = await run({ breaks: true, refundFails });
+    const r = await run({ breaks: true, refundFails, body: PROGRESSION });
     assertEquals(r.lines.filter((l) => l.refund === "failed").map((l) => l.spend_id), [SPEND_ID]);
     assertEquals(r.error!.refunded, false);
     assertEquals(JSON.stringify(r.lines).includes("exploded"), false);
+    // An enhancement's is on its way: the database gives back a run that has no end.
+    const e = await run({ breaks: true, refundFails, deps: { keepWaitMs: 1 } });
+    assertEquals([e.lines.filter((l) => l.refund !== undefined).map((l) => l.refund), e.error!.refunded, JSON.stringify(e.lines).includes("exploded")], [["soon"], false, false]);
     // No line of any kind of run says that nothing was charged beside it.
     const p = await run({ refundFails, blank: true, body: { type: "progression", changeType: "population", changeLabel: "grew", priorNarrative: { thesis: "Before." } } });
     assertEquals([p.error!.refunded, /no (new )?credits were charged/i.test(JSON.stringify(p.lines))], [false, false]);

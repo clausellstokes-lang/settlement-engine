@@ -46,3 +46,23 @@ Deno.test('no mark of a fence, no empty line, and the verdict stands', () => {
   assertEquals(faultsOf(gate, 'It will not last.', '✗ NOT VIABLE: it starves.'), ['verdict changed']);
   assertEquals(faultsOf(gate, '✗ NOT VIABLE: it will not last.', '✗ NOT VIABLE: it starves.'), []);
 });
+
+// ── What is held back from readers ──
+const HELD = { cards: [{ card: 'npc:n1', name: 'Ada Moor' }, { card: 'power:p1', name: 'Noble Council' }], texts: [] };
+const kept = (text: string, source?: string, card?: string, town: Record<string, unknown> = TOWN) => faultsOf(makeGate(town, '', '', HELD), text, source, card).filter((f) => f === 'held back');
+Deno.test('who and what is held back is named by no text but its own, by the whole name or by a word of it that nobody else bears', () => {
+  for (const text of ['Ada Moor waits.', 'Ada waits.', "It is moor's debt."]) assertEquals(kept(text), ['held back'], text);
+  assertEquals(kept('The noble council sits.'), ['held back']);
+  assertEquals(kept('A noble waits, and no council sits.'), []); // a power is told by its whole name alone
+  assertEquals(kept('Mossgate waits; nobody moored.'), []);
+  assertEquals(kept('Ada Moor waits.', undefined, 'npc:n1'), []); // on its own card
+  assertEquals(kept('Ada Moor waits.', undefined, 'npc:n2'), ['held back']);
+  assertEquals(kept('Ada waits still.', 'Ada Moor waits.'), []); // the words it was written from named them
+  const two = { ...TOWN, npcs: [{ id: 'n1', name: 'Ada Moor' }, { id: 'n2', name: 'Ada Reed' }] };
+  assertEquals([kept('Ada waits.', undefined, undefined, two), kept('Moor waits.', undefined, undefined, two)], [[], ['held back']]);
+});
+Deno.test('a mark around a name hides nothing from the gate, and the gate can be asked for this alone', () => {
+  assertEquals(kept('⟦entity:npc.n1|Ada Moor⟧ waits.'), ['held back']);
+  assertEquals(faultsOf({ ...makeGate(TOWN, '', '', HELD), heldAlone: true }, 'Guildmaster Ferrick waited 77 winters.'), []);
+  assertEquals(faultsOf({ ...makeGate(TOWN, '', '', HELD), heldAlone: true }, 'Ada waited 77 winters.'), ['held back']);
+});
