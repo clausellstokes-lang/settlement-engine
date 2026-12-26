@@ -21,7 +21,7 @@ import '../../styles/a11yLazy.css';
 import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 // Home's own outline (CURES LOOK 4, (h1)(a)): each cream scene's sheet dissolves along it (siteLate.css, its section).
 import '../../styles/wash/wash-home.css';
-import { edgeTurn } from '../../lib/edgeTurn.js';
+import { edgeTurn, paperEdge, skinSide } from '../../lib/edgeTurn.js';
 import { useTurnedEdges } from '../../lib/edgeSeeds.js';
 import { FOG_EDGES, FOG_SALTS, HOME_SALTS } from '../../design/edgeSalts.js';
 import { Suspense, useEffect, useRef, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
@@ -583,7 +583,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
   // inside this container to drive its playhead (home/useScrollJourney).
   const rootRef = useRef(null);
   // THIS LOAD'S EDGES (EDGES 1): each scene's sheet and every bank of its fog by the seeds of the turn
-  const turn = edgeTurn('page');
+  const turn = edgeTurn('page'), worn = paperEdge('/home');
   useTurnedEdges(rootRef, Object.fromEntries([...Object.entries(HOME_SALTS).map(([scene, salts]) => [`--paper-${scene}`, salts[turn]]), ...FOG_EDGES.map((edge) => [`--fog-${edge}`, FOG_SALTS[turn]])]));
 
   return (
@@ -592,7 +592,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
           stops (zIndex 0). The stops + legs below sit at zIndex 1 over it. */}
       <WelcomeJourneyBackdrop rootRef={rootRef} />
       {/* `page-wash` and `data-wash` give the scenes' sheets Home's own outline (wash-home.css; no view's ground). */}
-      <div ref={rootRef} className="page-wash" data-wash="home" style={{ position: 'relative', zIndex: 1 }}>
+      <div ref={rootRef} className="page-wash" data-wash="home" data-skin={skinSide(worn)} style={{ position: 'relative', zIndex: 1, ...worn }}>
         {/* leg 1 · desk → thorp */}
         <div className="sf-welcome-leg" data-welcome-leg="0" aria-hidden="true" />
         {/* ══ 01 · Forge + the sample draft. Translucent cream

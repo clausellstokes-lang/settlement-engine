@@ -35,7 +35,6 @@ const PipelineRail = lazy(() => import('../PipelineRail.jsx'));
 const GOLD = swatch['#8C6F32'];
 const INK = swatch['#1B1408'];
 const MUTED = swatch['#9C8068'];
-const PARCH = swatch['#FBF5E6'];
 const BORDER = swatch['#E8D9B0'];
 const sans = '"Nunito", system-ui, sans-serif';
 
@@ -121,12 +120,12 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
             role="dialog"
             aria-modal="true"
             aria-label="How it was made"
-            className="paper-pop" data-paper-pop="how-it-was-made"
+            className="paper-pop" data-paper-pop="how-it-was-made" data-skin="hair"
             style={{
               ...paperEdge('pop:how-it-was-made'),
               position: 'fixed', top: 0, right: 0, bottom: 0,
               width: 'min(520px, 92vw)',
-              background: swatch.white,
+              backgroundColor: 'var(--sem-page-bg)',
               borderLeft: '1px solid transparent',
               boxShadow: 'none',
               zIndex: 100,
@@ -136,7 +135,6 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
           >
             <header style={{
               padding: '14px 18px',
-              background: PARCH,
               borderBottom: `1px solid ${BORDER}`,
               display: 'flex', alignItems: 'center',
             }}>

@@ -59,7 +59,7 @@
   bottom: calc(0px - var(--wash-db));
   left: calc(0px - var(--wash-dl));
   right: calc(0px - var(--wash-dr));
-  background: var(--sem-page-bg);
+  background: var(--skin-paper);
   -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
           mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
 }

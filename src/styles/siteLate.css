@@ -556,10 +556,11 @@
   --parch-reach-l: calc(var(--wash-dl) + 36px);
   --parch-reach-r: calc(var(--wash-dr) + 36px);
   background:
-    url('/textures/parchment-hair.png') var(--sheet-pt, 0px) var(--sheet-pl, 0px) / 128px 128px repeat,
-    url('/textures/parchment-clouds.png') var(--sheet-pb, 0px) var(--sheet-pr, 0px) / 768px 768px repeat,
-    url('/textures/parchment-margin-l.png') left 0 top var(--sheet-pl, 0px) / var(--parch-reach-l) 768px repeat-y,
-    url('/textures/parchment-margin-r.png') right 0 top var(--sheet-pr, 0px) / var(--parch-reach-r) 768px repeat-y,
+    var(--vellum-tooth) calc(var(--sheet-pt) + var(--paper-ot, 0px)) calc(var(--sheet-pl) + var(--paper-ol, 0px)) / 256px 256px repeat,
+    var(--skin-side) calc(var(--sheet-pt) + var(--paper-ot, 0px)) calc(var(--sheet-pl) + var(--paper-ol, 0px)) / 704px 704px repeat,
+    var(--vellum-tone) calc(var(--sheet-pb) + var(--paper-ob, 0px)) calc(var(--sheet-pr) + var(--paper-or, 0px)) / 1152px 1152px repeat,
+    var(--vellum-edge-l) left 0 top calc(var(--sheet-pl) + var(--paper-ol, 0px)) / var(--parch-reach-l) 1152px repeat-y,
+    var(--vellum-edge-r) right 0 top calc(var(--sheet-pr) + var(--paper-or, 0px)) / var(--parch-reach-r) 1152px repeat-y,
     var(--sem-page-bg);
 }
 @media print {

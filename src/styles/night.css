@@ -2,17 +2,37 @@
    before release please."): the same book read by candlelight. The paper lies between the two dark grounds the design has long had
    (`--oc-field-ground`, `--oc-field-panel`; design/organic/ink.js :: FIELD_INK), so that the black bar over a settlement still shows its
    torn edge on it; the letters are that ramp's, the paper's own tone dimmed; gold stays gold; a red is lighter. The paintings are never
-   touched: only the veil over them takes the ground's colour, for it reads the page's tone.
+   touched: only the veil over them takes the ground's colour, for it reads the page's tone. The arrow at the head alone has a picture of its own by
+   night, ebony with gold letters and blue twine (the owner, 2026-12-26; scripts/derive-night-arrow.mjs, components/nav/ArrowHeader.jsx).
 
    HOW IT HOLDS: every colour of the site has a name (design/tokens.js :: named, components/theme.js, organicVars.css), and this sheet gives the
    names their night values; by day it says nothing. The tokens' names are written on the root element itself (tokens.js ::
-   emitCssTokens), which a sheet outranks by `!important` alone: that is its one use here.
+   emitCssTokens), which a sheet outranks by `!important` alone: that is its use here, and once for the arrow's light, written on the element too.
    It stands under `data-night` on the root (public/look.js, lib/look.js), which the reader's choice or the clock sets. Print never has it. */
 :root {
   /* THE COLOURS THAT STAY, dark by day and by night, and the letters on them (components/theme.js :: STAYS) */
   --stay-dark: #1B1408;
   --stay-paper: #FBF5E6;
   --stay-wash: #E6DBC6;
+  /* THE SKIN'S TILES BY DAY (scripts/gen-vellum.mjs; styles/siteWash.css says how they lie), here because every page has this sheet */
+  --vellum-tone: url('/textures/vellum-tone.png'); --vellum-hair: url('/textures/vellum-hair.png'); --vellum-flesh: url('/textures/vellum-flesh.png');
+  --vellum-tooth: url('/textures/vellum-tooth.png'); --vellum-edge-l: url('/textures/vellum-edge-l.png'); --vellum-edge-r: url('/textures/vellum-edge-r.png');
+}
+/* A SHEET OF VELLUM (`data-skin`; the owner, 2026-12-26) lies on one of the skin's two sides, by its own number (lib/edgeTurn.js :: skinSide): the
+   hair side, yellower and marked, or the flesh side, paler and smooth. THE SKIN'S COLOUR IS THE PAGE'S TONE for all that lies on the sheet, so
+   whatever is flat and of the page's tone lies on it unseen: the tiles lighten a skin as much as they darken it. The quiet fill one step darker than the
+   page (a found word, a card) is one step darker than THIS skin.
+   `--skin-paper` IS THE SHEET ITSELF, for any layer that draws one: the tooth, the side's marks and the slow tone, placed by the sheet's four numbers, over
+   its colour. A smaller paper on the sheet (the bookmark, the docked "Jump to" row) names the same tiles at places of its own; `--skin-slip` is a slip that
+   lies on the sheet and has to cover it (the open main tab, a docked row): the tooth and the marks alone, so no step of the slow tone shows at its foot. */
+[data-skin] { --skin-side: var(--vellum-hair); --skin: var(--oc-skin-hair); }
+[data-skin="flesh"] { --skin-side: var(--vellum-flesh); --skin: var(--oc-skin-flesh); }
+[data-skin] {
+  --sem-page-bg: var(--skin); --sem-card-bg: var(--skin); --oc-page-ground: var(--skin); --parchment-step-page: var(--skin); --color-parchment-50: var(--skin);
+  --parchment-step-card: color-mix(in srgb, var(--skin), var(--parchment-step-nested)); --sem-card-hover: var(--parchment-step-card); --color-parchment-100: var(--parchment-step-card);
+  --skin-paper: var(--vellum-tooth) var(--paper-ot, 0px) var(--paper-ol, 0px) / 256px 256px, var(--skin-side) var(--paper-ot, 0px) var(--paper-ol, 0px) / 704px 704px,
+    var(--vellum-tone) var(--paper-ob, 0px) var(--paper-or, 0px) / 1152px 1152px, var(--skin);
+  --skin-slip: var(--vellum-tooth) 0 0 / 256px 256px, var(--skin-side) 0 0 / 704px 704px, var(--skin);
 }
 @media screen {
   :root[data-night] {
@@ -22,8 +42,14 @@
     --color-parchment-50: #2A2217 !important; --color-parchment-100: #352C1D !important; --color-parchment-200: #453A27 !important;
     --sem-page-bg: #2A2217 !important; --sem-card-bg: #2A2217 !important; --sem-card-hover: #352C1D !important; --sem-card-border: #5A4E38 !important;
     --parchment-step-page: #2A2217 !important; --parchment-step-card: #352C1D !important; --parchment-step-nested: #453A27 !important;
+    /* its skin: the one dark colour on both sides, the marks faint and pale (scripts/gen-vellum.mjs) */
+    --oc-skin-hair: #2A2217; --oc-skin-flesh: #2A2217;
+    --vellum-tone: url('/textures/vellum-tone-night.png'); --vellum-hair: url('/textures/vellum-hair-night.png'); --vellum-flesh: url('/textures/vellum-flesh-night.png');
+    --vellum-tooth: url('/textures/vellum-tooth-night.png'); --vellum-edge-l: url('/textures/vellum-edge-l-night.png'); --vellum-edge-r: url('/textures/vellum-edge-r-night.png');
     --oc-page-ground: #2A2217; --flat-card: #2F271A; --flat-card-alt: #352C1D; --flat-card-hdr: #352C1D; --flat-card-warm: #352C1D;
     --flat-border-2: #453A27; --flat-border-warm: #5A4E38; --flat-border-strong: #907E56; --flat-gold-bg: rgba(201, 162, 76, 0.16);
+    /* THE ARROW'S PLATE FOR THE ACCOUNT: its blackened brass shows, and the name on it is gold as the painted words are */
+    --arrow-slip: transparent; --arrow-letter: #E4B760;
     /* THE LETTERS, and the strong lines a tone behind them */
     --color-ink-900: #ECE0C6 !important; --color-ink-800: #E2D4B6 !important; --color-ink-600: #D8C8A8 !important; --color-muted-500: #A8977A !important;
     --sem-text-primary: #ECE0C6 !important; --sem-text-secondary: #E2D4B6 !important; --sem-text-body: #D8C8A8 !important; --sem-text-chrome: #A8977A !important;
@@ -71,4 +97,7 @@
   /* THE SITE'S FOOT IS DARK BY DAY AS WELL, and under the pointer a word there takes ink on ink, which nobody sees. By night it takes nothing,
      so that no pale box stands round it; what the pointer shows is the words' own sign (a11y.css). */
   :root[data-night] footer:has([data-sf-footer-links]) .sf-btn:hover { background-color: transparent; }
+  /* THE LIGHT ON THE ARROW'S WORD under the pointer (components/nav/ArrowControl.jsx, written on the element): the day's pale light lies on ebony like
+     dust, so by night it is a candle's, warm and weaker, and the gold letters keep their strength on it. */
+  :root[data-night] [data-sf-arrow-glow] { background: radial-gradient(closest-side, rgba(226, 180, 92, 0.24), transparent) !important; }
 }

@@ -34,7 +34,10 @@
  *       anywhere else, right on the first render of a page that loads scrolled, following
  *       the scroll listener both ways, while the hang layer that carries the barb never fades;
  *   (i) THE FIRST FRAME: a width that moves between the first render and the commit (a
- *       classic scrollbar appearing) is re-laid in the same task, before any paint.
+ *       classic scrollbar appearing) is re-laid in the same task, before any paint;
+ *   (j) BY NIGHT (owner, 2026-12-26: ebony, gold letters, blue twine): a page that opens in the dark look
+ *       draws the night's two files from its first render, in all three parts; when the look turns, the
+ *       arrow that is shown stays until the other one has come.
  */
 
 import React, { useLayoutEffect } from 'react';
@@ -43,10 +46,12 @@ import { join } from 'node:path';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { NAV, barNav } from '../../src/lib/routes.js';
-import { layoutArrow } from '../../src/components/nav/arrowGeometry.js';
+import {
+  ARROW_FILLER_NIGHT_SRC, ARROW_FILLER_SRC, ARROW_STRIP_NIGHT_SRC, ARROW_STRIP_SRC, layoutArrow,
+} from '../../src/components/nav/arrowGeometry.js';
 import ArrowHeader, { arrowVarValues } from '../../src/components/nav/ArrowHeader.jsx';
 import { ARROW_GLOW } from '../../src/components/nav/ArrowControl.jsx';
 import {
@@ -223,8 +228,9 @@ describe('(a) structure: the painting is the nav, and the doors keep their names
     const parchment = [...container.querySelectorAll('header nav *')]
       .filter((el) => el.style?.background === hexToRgb(PARCH_100));
     expect(parchment).toEqual([]);
+    // (by night the plate is blackened and nothing covers it: styles/night.css names the slip's ground, by day nobody does)
     expect(container.querySelector('header [data-sf-arrow-plate] span')?.style.background)
-      .toBe(hexToRgb(PARCH_100));
+      .toBe(`var(--arrow-slip, ${dayOf(PARCH_100)})`);
   });
 
   test('the rendered header paints no PARCH_100 mark under the active word', () => {
@@ -356,7 +362,7 @@ describe('(e) the two-tone ring, and the hover glow', () => {
     const all = controls(container);
     expect(all.length, 'home, six words and the plate').toBe(8);
     for (const b of all) {
-      expect(b.style.getPropertyValue('--sf-focus')).toBe(dayOf(INK)); // the value itself, no name: the wood under it is the same by night
+      expect(b.style.getPropertyValue('--sf-focus')).toBe(dayOf(INK)); // the value itself, no name: the pale band beside it is what shows on the ebony by night
       expect(b.style.getPropertyValue('--sf-btn-hover-bg')).toBe('transparent');
       expect(b.style.outline).toBeFalsy();
       expect(b.style.borderRadius).toBe('0px');
@@ -669,6 +675,41 @@ describe('(i) the first frame', () => {
       host.remove();
       globalThis.IS_REACT_ACT_ENVIRONMENT = previous;
     }
+  });
+});
+
+describe('(j) by night the arrow is another picture', () => {
+  const NIGHT = [ARROW_FILLER_NIGHT_SRC, ARROW_STRIP_NIGHT_SRC].sort();
+  const DAY = [ARROW_FILLER_SRC, ARROW_STRIP_SRC].sort();
+  /** Every file the header's three parts draw. */
+  const drawn = (box) => {
+    expect([...box.querySelectorAll('[data-sf-arrow-paint]')].map((el) => el.dataset.sfArrowPaint).sort()).toEqual(['band', 'feather', 'hang']);
+    const files = [...box.querySelectorAll('[data-sf-arrow-paint] img')].map((el) => el.getAttribute('src'));
+    for (const el of box.querySelectorAll('[data-sf-arrow-filler], [data-sf-arrow-filler-tone]')) files.push(/url\("?([^")]+)"?\)/.exec(el.style.backgroundImage)[1]);
+    return [...new Set(files)].sort();
+  };
+  const header = () => render(<ArrowHeader view="terms" onNavClick={() => {}} onHome={() => {}} account={{ isAnon: true, onSignIn: () => {} }} />).container;
+  afterEach(() => { document.documentElement.removeAttribute('data-night'); delete window.Image.prototype.decode; });
+
+  test('a page that opens in the dark look draws the two night files at once, and by day the two of the day', () => {
+    expect(drawn(header())).toEqual(DAY);
+    cleanup();
+    document.documentElement.setAttribute('data-night', '');
+    expect(drawn(header())).toEqual(NIGHT);
+  });
+
+  test('when the look turns, the arrow that is shown stays until the other one has come', async () => {
+    const waiting = [];
+    window.Image.prototype.decode = function decode() { return new Promise((come) => { waiting.push([this.getAttribute('src'), come]); }); };
+    const box = header();
+    await act(async () => { document.documentElement.setAttribute('data-night', ''); });
+    await waitFor(() => expect(waiting.map(([src]) => src).sort()).toEqual(NIGHT));
+    expect(drawn(box), 'one of the two has not come').toEqual(DAY);
+    await act(async () => { for (const [, come] of waiting) come(); });
+    await waitFor(() => expect(drawn(box)).toEqual(NIGHT));
+    delete window.Image.prototype.decode; // a browser that cannot tell when a picture is ready turns at once
+    await act(async () => { document.documentElement.removeAttribute('data-night'); });
+    await waitFor(() => expect(drawn(box)).toEqual(DAY));
   });
 });
 

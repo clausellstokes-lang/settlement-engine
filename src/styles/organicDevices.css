@@ -315,7 +315,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 /* THE CHOSEN MAIN TAB STANDS IN ITS THREE-SIDED BOX (CURES LOOK 3, unit (37); the owner's word of about 04:09 UTC on
    2026-12-16, "the three sides tab borders for the main tabs and the blotch for the sub tabs"): its box of lines on three sides,
    joined to the row's rule, on the ground, as before unit (15); (15)'s underline on the main row is gone. */
-.lk-tabs__group.is-on { color: var(--_ink); border-color: var(--_rule); background: var(--_ground); }
+.lk-tabs__group.is-on { color: var(--_ink); border-color: var(--_rule); background: var(--skin-slip, var(--_ground)); }
 /* THE CHOSEN SUB TAB IS THE KIT'S BLACK BLOT (CURES LOOK 3, unit (37); the owner's word of about 03:56 UTC on 2026-12-16, the
    chair's orders of 04:03, 04:08 and 04:10 UTC): no underline. Every sub tab, chosen or not, has the same room at its sides
    (--_sub-pad), and the row's gap gives that room back, so no word moves, on choosing or against the old row. The row's own box

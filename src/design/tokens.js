@@ -731,7 +731,7 @@ export const legacy = Object.freeze({
   // both card (#FFFBF5) and page (#FBF5E6), satisfying WCAG 1.4.11 for UI
   // boundaries. The lighter BORDER (parchment-200) stays for decorative
   // dividers/card edges where the surface itself isn't the only affordance cue.
-  BORDER_STRONG: '#A6863C',
+  BORDER_STRONG: '#A1823A',
   PARCH_100: color['parchment-100'],
 
   sans:   fontFamily.sans,
@@ -795,7 +795,7 @@ export const GOLD_TXT  = '#6A511F';  // legible gold TEXT on light / gold-tint s
 // The under-development mark's colour on every light ground.
 export const GOLD_TXT_PAINTED = '#5C461B';
 export const GOLD_SOFT = '#F3E7C6';  // opaque soft-gold fill (tertiary gold button surface)
-export const BORDER_STRONG = '#A6863C'; // interactive-control border ≥3:1 vs card + page (WCAG 1.4.11)
+export const BORDER_STRONG = '#A1823A'; // interactive-control border ≥3:1 vs card + page (WCAG 1.4.11)
 
 // ── Founders' Hall role rings (tree-shakeable standalone exports) ────────────
 // Same discipline as the Realm/map chrome above, and for the same reason: these

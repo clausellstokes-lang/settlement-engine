@@ -50,7 +50,7 @@ import {
   forgingPlan, brushAt, paperAt, washAt, filmProgressAt, sealAt, dotsAt, easeInOut,
 } from './forgingPlan.js';
 import '../../styles/wash/wash-forging.css';
-import { edgeTurn } from '../../lib/edgeTurn.js';
+import { edgeTurn, paperEdge, skinSide } from '../../lib/edgeTurn.js';
 import { useTurnedEdges } from '../../lib/edgeSeeds.js';
 import { FORGING_SALTS } from '../../design/edgeSalts.js';
 import './pipelineReveal.css';
@@ -247,7 +247,8 @@ export default function PipelineReveal({ onComplete }) {
         ref={sheetRef}
         className="pr-forge__sheet page-wash"
         data-wash="forging"
-        style={{ fontFamily: serif_, '--forge-paper': plan ? paperAt(plan, t) : 1 }}
+        data-skin={skinSide(paperEdge('forging'))}
+        style={{ ...paperEdge('forging'), fontFamily: serif_, '--forge-paper': plan ? paperAt(plan, t) : 1 }}
       >
         <div className="pr-forge__title" style={{ fontSize: FS.xl }}>
           Forging {settlementName}<span className="sr-only">…</span>

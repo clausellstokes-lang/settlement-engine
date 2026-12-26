@@ -16,6 +16,7 @@ import { RUBRIC, FIELD_RUBRIC } from './rubrication.js';
 import { INSTRUMENT, FIELD_INSTRUMENT, LATE_INSTRUMENT } from './instruments.js';
 import { TYPE, SPACE, TYPE_FLOORS } from './fluidScale.js';
 import { MOTION_DURATION, MOTION_EASE } from './motion.js';
+import { SKIN } from './material.js';
 
 export * from './ink.js';
 export * from './rubrication.js';
@@ -40,6 +41,8 @@ export function organicCssVars() {
   vars['--oc-rubric'] = RUBRIC.rubric;
   vars['--oc-red'] = RUBRIC.rubric; // red words that warn or refuse: by day the rubric itself, by night a red beside its amber (styles/night.css)
   vars['--oc-entry'] = RUBRIC.entry;
+  vars['--oc-skin-hair'] = SKIN.hair; // the paper's own colour, by the side of the skin a page lies on (styles/siteWash.css)
+  vars['--oc-skin-flesh'] = SKIN.flesh;
   vars['--oc-field-rubric'] = FIELD_RUBRIC.rubric;
   vars['--oc-field-entry'] = FIELD_RUBRIC.entry;
   for (const [k, v] of Object.entries(INSTRUMENT)) vars[`--oc-btn-${k.toLowerCase()}`] = v;

@@ -318,8 +318,9 @@ export default function AccountMenu({
     // the name's room inside the slip's rule: 1 px a side (was 3), so an eight-letter name stands whole at 390 with room to
     // spare in any face (CURES LOOK B 3, the chair's order of 17:58 UTC; at 390 the 3 px left none)
     display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 1px',
-    background: PARCH_100, border: `1px solid ${rule}`,
-    color: INK, fontFamily: sans, fontWeight: 700, fontSize: slipFont(layout.s), lineHeight: 1,
+    // by night the plate itself is dark and its letters are gold (styles/night.css), as the painted words are
+    background: `var(--arrow-slip, ${PARCH_100})`, border: `1px solid ${rule}`,
+    color: `var(--arrow-letter, ${INK})`, fontFamily: sans, fontWeight: 700, fontSize: slipFont(layout.s), lineHeight: 1,
     letterSpacing: layout.s >= 0.4 ? '0.04em' : '0.02em', textTransform: 'uppercase', whiteSpace: 'nowrap',
   };
   const circleSize = Math.round(Math.min(layout.bandPx - 2, 30));
@@ -463,14 +464,14 @@ export default function AccountMenu({
           ref={menuRef}
           id={menuId}
           role="menu"
-          className="paper-pop" data-paper-pop="account"
+          className="paper-pop" data-paper-pop="account" data-skin="flesh"
           aria-labelledby={plateId}
           tabIndex={-1}
           onKeyDown={onMenuKey}
           style={{
             position: 'absolute', top: 'calc(100% + 6px)', right: px(-menuShift(plate.x + plate.w, layout.width)),
             minWidth: Math.min(236, layout.width - 16), maxWidth: px(layout.width - 16),
-            background: 'var(--sem-page-bg)', // the site's paper, running on past the box (styles/paperPop.css; row 1024)
+            backgroundColor: 'var(--sem-page-bg)', // the site's paper, running on past the box (styles/paperPop.css; row 1024)
             padding: 7, zIndex: 1200,
           }}
         >

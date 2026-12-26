@@ -36,7 +36,7 @@ import {
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, STAYS,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
-import { edgeStyle } from './lib/edgeTurn.js';
+import { edgeStyle, skinSide } from './lib/edgeTurn.js';
 import NavFlowArrow from './components/nav/NavFlowArrow.jsx';
 import ArrowHeader from './components/nav/ArrowHeader.jsx';
 import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
@@ -659,6 +659,7 @@ export default function App() {
   // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
   // the same edge until the site is loaded again (EDGES 1, lib/edgeTurn.js: another edge at each load; a saved or shared settlement its own).
   const paper = pageBg.ground === 'wash' && typeof window !== 'undefined';
+  const worn = typeof window !== 'undefined' && edgeStyle(window.location, paper, pageBg.width === 'dossier');
 
   return (
     <>
@@ -685,7 +686,7 @@ export default function App() {
         // their own main and footer clearances).
         // `none` until the route settles (routeSettled above): `.page-bg` already
         // falls back to none, so the gradient still paints and only the IMAGE waits.
-        style={{ ...(typeof window !== 'undefined' && edgeStyle(window.location, paper, pageBg.width === 'dossier')), '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
+        style={{ ...worn, '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
       >
 
         {/* ── The header: the owner's arrow painting (components/nav/ArrowHeader.jsx),
@@ -809,7 +810,7 @@ export default function App() {
         {/* THE CONTENT RESERVE: the painted feather hangs ARROW_HANG below the header on a
             sticky layer, so every view but the landing starts below it at scroll top. The
             landing pulls its dark hero up under the transparent header instead. */}
-        <main id="main-content" ref={mainRef} tabIndex={-1} className="app-route-main" style={{
+        <main id="main-content" ref={mainRef} tabIndex={-1} data-skin={paper ? skinSide(worn) : undefined} className="app-route-main" style={{
           flex: 1, outline: 'none',
           paddingTop: (view === 'home' || SIGNIN_ADDRESS_MODE[view]) ? `${isMobile ? SP.md : SP.lg}px` : `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
           // THE PAGE'S HEADROOM (CURES LOOK B 1, unit (33); the owner's word of 2026-12-16): the room a settlement's page

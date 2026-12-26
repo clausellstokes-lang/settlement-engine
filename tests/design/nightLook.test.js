@@ -95,13 +95,17 @@ describe('(2) what is read is read', () => {
 });
 
 describe('(3) by day the sheet says nothing', () => {
-  test('outside `data-night` it only names the three colours that are the same by day and by night', () => {
-    const outside = SHEET.slice(0, SHEET.indexOf('@media screen'));
-    expect([...outside.matchAll(/(--[\w-]+):/g)].map((m) => m[1])).toEqual(['--stay-dark', '--stay-paper', '--stay-wash']);
+  test('outside `data-night` it only names the three colours that are the same by day and by night, and the skin a paper is made of, with no colour of its own', () => {
+    const outside = SHEET.slice(0, SHEET.indexOf('@media screen')).replace(/\/\*[\s\S]*?\*\//g, ''), root = outside.slice(0, outside.indexOf('[data-skin]')), paper = outside.slice(outside.indexOf('[data-skin]'));
+    expect([...root.matchAll(/(--[\w-]+):/g)].map((m) => m[1])).toEqual(['--stay-dark', '--stay-paper', '--stay-wash', '--vellum-tone', '--vellum-hair', '--vellum-flesh', '--vellum-tooth', '--vellum-edge-l', '--vellum-edge-r']);
+    // the owner's order of 2026-12-26: vellum under every page. The sheet every page has names it, for the front page and the pop-ups load no sheet of the papers
+    expect([...paper.matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim())).toEqual(['[data-skin]', '[data-skin="flesh"]', '[data-skin]']);
+    expect(paper).toContain('--skin: var(--oc-skin-hair)');
+    expect(paper).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i); // anchored: the same rules are found to name their colour on the line above
   });
   test('every night value stands under it, on a screen alone', () => {
-    const inside = SHEET.slice(SHEET.indexOf('@media screen')); // the second rule is no value: a word of the site's foot, which is dark by day as well, takes no wash under the pointer at night
-    expect(inside.replace(/\/\*[\s\S]*?\*\//g, '').match(/[^{}]+(?=\{)/g).map((s) => s.trim())).toEqual(['@media screen', ':root[data-night]', ':root[data-night] footer:has([data-sf-footer-links]) .sf-btn:hover']);
+    const inside = SHEET.slice(SHEET.indexOf('@media screen')); // two rules are no values: a word of the site's foot, which is dark by day as well, takes no wash under the pointer at night; and the light on the arrow's word, written on the element, is a candle's on the ebony
+    expect(inside.replace(/\/\*[\s\S]*?\*\//g, '').match(/[^{}]+(?=\{)/g).map((s) => s.trim())).toEqual(['@media screen', ':root[data-night]', ':root[data-night] footer:has([data-sf-footer-links]) .sf-btn:hover', ':root[data-night] [data-sf-arrow-glow]']);
     expect(inside).toMatch(/footer:has\(\[data-sf-footer-links\]\) \.sf-btn:hover \{ background-color: transparent; \}/);
   });
   test('a name falls back to its day value, and a tone seen through keeps its own share of the colour', () => {

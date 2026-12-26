@@ -24,6 +24,15 @@
 .paper-pop[data-paper-pop="account"] { --paper-ol: 1132px; --paper-or: 861px; --paper-ot: 580px; --paper-ob: 1828px; --pop-dl: 32px; --pop-dr: 32px; --pop-dt: 6px; --pop-db: 32px; }
 .paper-pop[data-paper-pop="how-it-was-made"] { --paper-ol: 1006px; --paper-or: 491px; --paper-ot: 286px; --paper-ob: 27px; }
 
+/* A POP-UP OF THE PAGE'S OWN PAPER is a slip of the same skin (`data-skin`, styles/night.css; the owner, 2026-12-26), and past its box it runs on unbroken */
+.paper-pop[data-skin] {
+  background-image: var(--vellum-tooth), var(--skin-side), var(--vellum-tone); background-size: 256px 256px, 704px 704px, 1152px 1152px;
+  background-position: var(--paper-ot) var(--paper-ol), var(--paper-ot) var(--paper-ol), var(--paper-ob) var(--paper-or);
+}
+.paper-pop[data-skin]::before {
+  --pop-x: calc(var(--pop-dl) + 1px); --pop-y: calc(var(--pop-dt) + 1px);
+  background-position: calc(var(--paper-ot) + var(--pop-x)) calc(var(--paper-ol) + var(--pop-y)), calc(var(--paper-ot) + var(--pop-x)) calc(var(--paper-ol) + var(--pop-y)), calc(var(--paper-ob) + var(--pop-x)) calc(var(--paper-or) + var(--pop-y));
+}
 .paper-pop::before {
   content: '';
   position: absolute;

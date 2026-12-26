@@ -330,21 +330,17 @@
   }
 }
 
-/* ── PAPER 1, unit P3, PAPER 2, units P3b, P3c and P6: THE PARCHMENT ON EVERY PAPER ───────────────────────────────────
-   (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's Z-14 point 3
-   (h), its ruling of 05:45 UTC, and its order of 06:46 UTC that the third try spreads to every paper). Every page's sheet
-   under its number (`data-paper`) is calf skin: a fine grain and soft clouds under the words (tiles made ahead of time,
-   scripts/gen-parchment.mjs; never a filter), and at the desk soft stains in its margins; every tile placed by the page's
-   own number, so no two papers carry the same clouds. Under words they are faint (the clouds at most 9 of 255, the grain
-   at most 14), so every word keeps its contrast. The edge takes no tone of its own: the torn outline alone shapes it.
-   A settlement's page and the papers inside pages are not on it. */
+/* ── THE SKIN UNDER EVERY PAPER ───────────────────────────────────────────────────────────────────────────────────────
+   (the owner's words of 2026-12-26: "apply that ground and grain to every page, and variation between pages", "try full strenght on
+   the site", "for the day. the night version is as we have it now"; first asked for on 2026-12-19, "give each paper... appropriate medieval
+   texture"). Every paper of the site is a sheet of vellum, by day as strong as the printed dossier's own sheets: its colour, and over it
+   five tiles made ahead of time by arithmetic alone (scripts/gen-vellum.mjs; never a filter): the skin's slow tone, the marks of the side it
+   lies on, the tooth of its surface, and at the desk the dirt of the years down its two sides. Every tile is placed by the page's own number, so
+   no two papers show the same piece, and a paper shows another at each load (EDGES 1); a saved settlement keeps its own.
+   Whatever carries `data-skin` is such a sheet, main on every page; its side, its colour and the tiles' names stand in styles/night.css, the
+   sheet that is always there, by day and by night. */
 .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
-.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
-  background:
-    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
-    url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
-    var(--sem-page-bg);
-}
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before { background: var(--skin-paper); }
 /* AT THE DESK, THE MARGINS (P3b): one strip of stronger clouds down each side of the paper, from its edge to short of the
    words' column (its band and 40 px: the words stand some 50 px inside the band), each tile easing to nothing along a wandering line before its inner side. At a phone the words
    fill the paper side to side, so it keeps the faint layer alone. */
@@ -353,11 +349,9 @@
     --parch-reach-l: calc(var(--paper-dl, var(--wash-dl)) + 40px);
     --parch-reach-r: calc(var(--paper-dr, var(--wash-dr)) + 40px);
     background:
-      url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
-      url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
-      url('/textures/parchment-margin-l.png') left 0 top var(--paper-ol, 0px) / var(--parch-reach-l) 768px repeat-y,
-      url('/textures/parchment-margin-r.png') right 0 top var(--paper-or, 0px) / var(--parch-reach-r) 768px repeat-y,
-      var(--sem-page-bg);
+      var(--vellum-edge-l) left 0 top var(--paper-ol, 0px) / var(--parch-reach-l) 1152px repeat-y,
+      var(--vellum-edge-r) right 0 top var(--paper-or, 0px) / var(--parch-reach-r) 1152px repeat-y,
+      var(--skin-paper);
   }
 }
 
@@ -456,8 +450,8 @@
 }
 /* ── PAPER 6, unit (3): THE GRAIN UNDER A SETTLEMENT'S PAGE AND UNDER THE BOOKMARK'S BOX ────────────────────────────────
    (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's word of 14:18
-   UTC). The page's layer and the box carry the parchment's grain and soft clouds as every page's sheet does (the same
-   tiles, scripts/gen-parchment.mjs; never a filter), placed by the page's own number, the box's 1,024 px apart from its page's.
+   UTC). The page's layer and the box are the skin as every page's sheet is (the same tiles, scripts/gen-vellum.mjs;
+   never a filter), placed by the page's own number, the box's 1,024 px apart from its page's.
    The card's two grounds (OutputContainer.jsx: the card's and the tab area's, `--dossier-ground-paint`) and the tab page's and
    the section list's own surface ground give way, so the layer's paper, the same tone, shows under the words with its grain;
    the box's own ground carries the grain itself.
@@ -466,34 +460,33 @@
 .page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-sl,
 .page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-page { background-color: transparent; }
 .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
-  background:
-    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
-    url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
-    var(--sem-page-bg);
+  background: var(--skin-paper);
   will-change: transform;
 }
 @media (min-width: 80rem) {
-  /* THE BOX: its own ground carries the grain (so it stays painted and its layer under it is hidden there), and its layer past its
-     free sides, its bands, is drawn in the grained paper's mean tone (the page tone with one part in a hundred of the body's ink:
-     measured, so no step where the box's ground meets its bands), its foot band by its border image's bottom edge alone. Neither
-     is made a layer of its own (a seam showed at the box's side, measured). */
-  .page-wash[data-paper] .lk-dr {
+  /* THE BOX IS ONE PIECE OF THE SKIN (2026-12-26), drawn in step by its three papers: its own ground, which stays where the box is scrolled;
+     its layer, which lies over that ground and reaches past the box's free sides; and the layer of its side toward the sheet, below.
+     `--in-x` and `--in-y` say where each begins, from the box's corner. Its foot band is its border image's bottom edge alone, flat, in the
+     skin's own tone. Neither layer is made a layer of its own (a seam showed at the box's side, measured). */
+  .page-wash[data-paper] .lk-dr, .page-wash[data-paper] .lk-dr::before, .page-wash[data-paper] .lk-dr::after {
     background:
-      url('/textures/parchment-hair.png') calc(1024px - var(--paper-ot, 0px)) calc(1024px - var(--paper-ol, 0px)) / 128px 128px repeat,
-      url('/textures/parchment-clouds.png') calc(1024px - var(--paper-ob, 0px)) calc(1024px - var(--paper-or, 0px)) / 768px 768px repeat,
-      var(--sem-page-bg);
+      var(--vellum-tooth) calc(1024px - var(--paper-ot, 0px) + var(--in-x, 0px)) calc(1024px - var(--paper-ol, 0px) + var(--in-y, 0px)) / 256px 256px,
+      var(--skin-side) calc(1024px - var(--paper-ot, 0px) + var(--in-x, 0px)) calc(1024px - var(--paper-ol, 0px) + var(--in-y, 0px)) / 704px 704px,
+      var(--vellum-tone) calc(1024px - var(--paper-ob, 0px) + var(--in-x, 0px)) calc(1024px - var(--paper-or, 0px) + var(--in-y, 0px)) / 1152px 1152px,
+      var(--skin);
   }
   .page-wash[data-paper] .lk-dr::before {
-    --box-foot-tone: color-mix(in srgb, var(--sem-page-bg) 99%, var(--oc-ink-body));
-    background-color: var(--box-foot-tone);
-    border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
+    --in-x: var(--wash-box-dl);
+    --in-y: calc(var(--wash-box-dt) + 20px);
+    border-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
   }
   /* ITS SIDE TOWARD THE SHEET, WHERE THE SHEET HAS ENDED (2026-12-25): a sheet ends with its last line and the bookmark stays to the page's
      end, so there the box hangs past the sheet's foot, and the side that lies on the sheet everywhere else stood bare and straight on the
-     picture. It is torn as its free sides are, outward, in the same tone, so over the sheet nothing of it shows. It opens under the box's
+     picture. It is torn as its free sides are, outward, of the same skin, so over the sheet nothing of it shows. It opens under the box's
      head, where the settlement's dark bar may stand beside it. */
   .page-wash[data-paper] .lk-dr::after {
-    --box-foot-tone: color-mix(in srgb, var(--sem-page-bg) 99%, var(--oc-ink-body));
+    --in-x: calc(0px - var(--lk-bm-w, var(--lk-bm-box)));
+    --in-y: -2rem;
     content: '';
     position: absolute;
     z-index: -1;
@@ -502,8 +495,7 @@
     bottom: 0;
     left: 100%;
     width: var(--wash-box-dr);
-    background-color: var(--box-foot-tone);
-    border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
+    border-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
     mask-image: linear-gradient(to bottom, transparent, var(--sem-page-bg) 3rem), linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-b);
     mask-clip: no-clip;
     mask-size: 100% calc(100% + var(--wash-box-db)), 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), var(--box-len) var(--wash-box-db);
@@ -512,7 +504,9 @@
     mask-repeat: no-repeat, no-repeat, repeat-y, repeat-x;
     mask-composite: intersect, subtract, add;
   }
+  .page-wash[data-paper] .lk-dr-frame--right .lk-dr::before { --in-x: 0px; }
   .page-wash[data-paper] .lk-dr-frame--right .lk-dr::after {
+    --in-x: var(--wash-box-dl);
     left: auto;
     right: 100%;
     width: var(--wash-box-dl);
@@ -552,8 +546,9 @@
 /* its grain in a rule of its own, as the page's layer's (the parchment's law: no parchment rule lays a gradient) */
 .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::before {
   background:
-    url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px)) calc(2048px - var(--paper-ol, 0px)) / 128px 128px repeat,
-    url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px)) calc(2048px - var(--paper-or, 0px)) / 768px 768px repeat,
+    var(--vellum-tooth) calc(2048px - var(--paper-ot, 0px)) calc(2048px - var(--paper-ol, 0px)) / 256px 256px repeat,
+    var(--skin-side) calc(2048px - var(--paper-ot, 0px)) calc(2048px - var(--paper-ol, 0px)) / 704px 704px repeat,
+    var(--vellum-tone) calc(2048px - var(--paper-ob, 0px)) calc(2048px - var(--paper-or, 0px)) / 1152px 1152px repeat,
     var(--sem-page-bg);
 }
 /* ── PAPER 7, (3d): THE ROW'S TOP FADE BACKED BY ITS OWN PAPER ─────────────────────────────────────────────────────────
@@ -574,8 +569,9 @@
 }
 .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
   background:
-    url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2) / 128px 128px repeat,
-    url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2) / 768px 768px repeat,
+    var(--vellum-tooth) calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2) / 256px 256px repeat,
+    var(--skin-side) calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2) / 704px 704px repeat,
+    var(--vellum-tone) calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2) / 1152px 1152px repeat,
     var(--sem-page-bg);
 }
 /* ── PAPER 9, (7): THE ROW'S LINE BACK AT A PHONE'S WIDTH ──────────────────────────────────────────────────────────────
@@ -607,8 +603,9 @@
     top: calc(0px - var(--jump-st));
     height: calc(var(--jump-st) + var(--jump-dt) / 2);
     background:
-      url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 128px 128px repeat,
-      url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 768px 768px repeat,
+      var(--vellum-tooth) calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 256px 256px repeat,
+      var(--skin-side) calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 704px 704px repeat,
+      var(--vellum-tone) calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 1152px 1152px repeat,
       var(--sem-page-bg);
   }
 }

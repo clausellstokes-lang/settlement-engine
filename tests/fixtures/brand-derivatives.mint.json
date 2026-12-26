@@ -23,7 +23,7 @@
   "inputs": {
     "scripts/derive-brand-marks.mjs": "37587202f48414ec1db0929dcae8bf5577776ba626eb45502d0672a54e9e4c59",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "fa6caae1f6af0ff43b6b11600903562e564471d9b3490477005c42f6eb46ecdc",
+    "scripts/ai-media-provenance.json": "4f27b37bae295ef79348457088061ebab1b5b188ff889cac6e71f5b06075e970",
     "public/brand/arrow/arrow-strip.webp": "d97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",

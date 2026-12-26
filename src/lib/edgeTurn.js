@@ -73,6 +73,9 @@ export function edgeStyle(at, paper, dossier) {
   return { '--ribbon-x': `${edgeTurn('ribbon') * RIBBON_STEP}px`,
     ...(paper && (dossier ? { ...offsets('paper', address, dealt('dossier'), true), ...offsets('mark', address, dealt('mark')) } : paperEdge(at.pathname))) };
 }
+/** THE SIDE OF THE SKIN A PAPER LIES ON (the owner's order of 2026-12-26), by the number its head is dealt: the hair side or the flesh side. A page takes
+ *  another as it takes another edge, and a saved settlement keeps its own. @param {Record<string, string>} worn what `edgeStyle` answers */
+export const skinSide = (worn) => (parseInt(worn['--paper-ot'], 10) % 2 ? 'flesh' : 'hair');
 /** The number of a settlement's sheet, its paper's and its dark band's, one and the same: of the one saved as `id`, where its page stands on
  *  Forge's address (generate/SavedOnCreate.jsx), or of the one at the window's address; for a reader 12 where it is 0 (this file's head).
  *  @param {string | number | null} [id] */

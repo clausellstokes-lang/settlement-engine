@@ -81,6 +81,9 @@
 export const ARROW_STRIP_SRC = '/brand/arrow/arrow-strip.webp';
 /** The shipped plain-wood filler tile. */
 export const ARROW_FILLER_SRC = '/brand/arrow/arrow-filler.webp';
+/** Both by night: ebony, gold letters, blue twine, the same outline to the pixel (scripts/derive-night-arrow.mjs). */
+export const ARROW_STRIP_NIGHT_SRC = '/brand/arrow/arrow-strip-night.webp';
+export const ARROW_FILLER_NIGHT_SRC = '/brand/arrow/arrow-filler-night.webp';
 
 /** Strip canvas, in strip px. */
 export const STRIP_W = 2133;

@@ -14,7 +14,7 @@
  *     bronze is 1.14:1 on the median wood. So the ring is INK (--sf-focus, set here) with a
  *     PARCH_100 band just inside it while the control has keyboard focus; the two tones
  *     are about 15:1 against each other, so at every opaque pixel of the band one of them
- *     is at least 3.9:1 against it.
+ *     is at least 3.9:1 against it. By night, on the ebony, it is the pale one everywhere.
  *   - KEYBOARD FOCUS LIGHTS THE SAME GLOW the pointer does, beside the ring. The ring says
  *     "focus is here"; the glow is what makes the painted WORD itself brighter, and a
  *     keyboard reader had the ring without it. The two states are independent — leaving with

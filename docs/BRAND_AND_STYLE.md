@@ -105,6 +105,8 @@ wax are the same everywhere.
 |---|---|---|---|
 | `public/brand/arrow/arrow-strip.webp` | 2133 × 182 | The arrow: feather, plaque, wood, six painted words, brass plate, head. The master. | The head of every page. |
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
+| `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine. | The head of every page in the dark look. |
+| `public/brand/arrow/arrow-filler-night.webp` | 372 × 70 | The same piece of wood in ebony. | Between the bindings in the dark look. |
 | `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px), and the printed cover: beside the name and small at the foot. |
 | `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | The card of a shared link. In the head it is part of the arrow. |
 | `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging. |
@@ -149,7 +151,8 @@ fails when a mark and the record disagree.
 
 ### What is never done with a mark
 
-- No mark is recoloured, tilted, outlined, stretched or given a shadow of its own.
+- No mark is recoloured, tilted, outlined, stretched or given a shadow of its own. The arrow in the dark look is the one
+  exception, and it has files of its own.
 - The arrow is made longer with plain wood. It is never scaled in one direction.
 - The seal carries no letters. The name stands beside it, or in the plaque.
 - The seal is the o of Forge in the plaque and nowhere else.
@@ -160,8 +163,8 @@ fails when a mark and the record disagree.
 
 ## 2 The idea
 
-The page pretends to be a sheet of old paper lying on a painting. The painting shows the place the page is about. The
-paper is where you read and work: it has a torn or a faded edge, a faint grain, and no frame. The words are written in
+The page pretends to be a sheet of vellum lying on a painting. The painting shows the place the page is about. The
+paper is where you read and work: it has a torn or a faded edge, the grain of a scraped skin, and no frame. The words are written in
 brown-black ink. What you press is a blot of that ink, and what you chose stays black. Red ink is the scribe's second
 pen, for headings in a table, for warnings and for deleting. Gold is the brass of the arrow and marks the main action.
 Dark bars are the wood or leather that holds the sheet: they carry the name of a settlement and the foot of the page.
@@ -170,7 +173,7 @@ Wax seals a finished settlement. Nothing pretends to be glass, plastic or light.
 | Material | Stands for |
 |---|---|
 | Painting | The place. It is looked at, never read from. |
-| Paper | Reading and working. All text stands on it, but for the head of the home page. |
+| Paper, which is vellum | Reading and working. All text stands on it, but for the head of the home page. The printed dossier is made of it too. |
 | Ink | Words, lines and choices. |
 | Red ink | A label, a warning, a deletion. |
 | Brass and gold | The main action, a name on a dark bar. |
@@ -189,9 +192,11 @@ last two are written out to `src/styles/organicVars.css` and `src/styles/blot-in
 
 | Name in the code | Value | Used for |
 |---|---|---|
-| `--sem-page-bg` | `#FBF5E6` | The paper of every page. Words on a dark blot. |
-| `--color-parchment-50` | `#FBF5E6` | The same paper, under its old name. |
-| `--parchment-step-page` | `#FBF5E6` | The same paper, as the first of three steps. |
+| `--oc-skin-hair` | `#F4E9CF` | The paper of a page that lies on the hair side of the vellum. |
+| `--oc-skin-flesh` | `#F7EED9` | The paper of a page that lies on the flesh side, which is paler. |
+| `--sem-page-bg` | `#FBF5E6` | Cream: words on a dark blot, a ground where no paper lies. On a paper the same name gives that paper's own colour. |
+| `--color-parchment-50` | `#FBF5E6` | The same, under its old name. |
+| `--parchment-step-page` | `#FBF5E6` | The same, as the first of three steps. |
 | `--parchment-step-card` | `#F4EAD0` | The second step: a card on the paper. |
 | `--color-parchment-100` | `#F4EAD0` | The same tone. Links in the foot. |
 | `--sem-card-hover` | `#F4EAD0` | The same tone, for a row under the mouse. |
@@ -258,7 +263,7 @@ because brown ink cannot be read there.
 | `--sem-cta-primary-active` | `#8C6F32` | The same gold. |
 | `--color-gold-100` | `#F3E7C6` | A pale gold fill. Words on dark. |
 | `--sf-focus` | `#A0762A` | The ring round what the keyboard is on. |
-| `--oc-btn-border` | `#A6863C` | The line under a field. |
+| `--oc-btn-border` | `#A1823A` | The line under a field. |
 
 ### Ink blots
 
@@ -380,6 +385,13 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 | `--color-green-700` | `--sem-page-bg` | 5.96 | all words |
 | `--color-amber-700` | `--sem-page-bg` | 5.85 | all words |
 | `--sem-info` | `--sem-page-bg` | 9.72 | all words |
+| `--oc-ink-deepest` | `--oc-skin-hair` | 15.13 | all words |
+| `--oc-ink-body` | `--oc-skin-hair` | 8.97 | all words |
+| `--oc-ink-secondary` | `--oc-skin-hair` | 5.92 | all words |
+| `--oc-rubric` | `--oc-skin-hair` | 6.88 | all words |
+| `--oc-ink-secondary` | `--oc-skin-flesh` | 6.19 | all words |
+| `--oc-btn-border` | `--oc-skin-hair` | 3.01 | the line under a field |
+| `--sf-focus` | `--oc-skin-hair` | 3.39 | the ring |
 | `--oc-ink-body` | `--parchment-step-card` | 9.03 | all words |
 | `--oc-ink-secondary` | `--parchment-step-card` | 5.96 | all words |
 | `--oc-rubric` | `--parchment-step-card` | 6.93 | all words |
@@ -387,7 +399,7 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 | `--color-gold-700` | `--sem-page-bg` | 4.35 | large words, lines |
 | `--sf-focus` | `--sem-page-bg` | 3.77 | the ring |
 | `--sf-focus` | `--parchment-step-card` | 3.42 | the ring |
-| `--oc-btn-border` | `--sem-page-bg` | 3.16 | the line under a field |
+| `--oc-btn-border` | `--sem-page-bg` | 3.34 | the line under a field |
 | `--color-gold-500` | `--sem-page-bg` | 2.20 | decoration only |
 | `--oc-ink-hairline` | `--sem-page-bg` | 1.79 | decoration only |
 | `--color-muted-500` | `--sem-page-bg` | 3.38 | no words |
@@ -413,7 +425,7 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 ### The dark look
 
 The dark look is the same book read by candlelight. The paper turns dark, the letters take the tone the paper had, gold stays
-gold and red ink gets lighter. No size, no space, no word and no picture changes.
+gold and red ink gets lighter. No size, no space and no word changes, and of all the pictures only the arrow does.
 
 **Who chooses.** The reader does, on the account page under Preferences: "Light", "Dark" or "Automatic". Everyone starts on
 Automatic: dark from 8 pm to 7 am, by the clock of the reader's own device, so by the hour of the place they are in. The choice
@@ -424,9 +436,15 @@ another page or come back to this one.
 **What stays as it is by day**
 
 - A painting. Only the veil over it takes the tone of the paper.
-- What is dark or brass by day already: the arrow at the head, the dark bar over a settlement, the foot of the page, a gold blot.
+- What is dark or brass by day already: the dark bar over a settlement, the foot of the page, a gold blot.
 - The marks.
 - Whatever leaves the screen: a printed page, a PDF, a mail, the card of a shared link.
+
+**The arrow.** By night its wood is ebony, its letters are gold and its twine is blue, the blue of woad. The two plates keep
+their brass rims; behind the letters their metal is blackened. The seal, the feather and the head are the same as by day.
+`scripts/derive-night-arrow.mjs` works both pictures out from the arrow by day, pixel by pixel, so the grain, the threads and the
+letters stay the painting's own. To change the arrow by night, change the arrow by day or a colour in that script, run it again
+and commit the pictures. `tests/build/nightArrow.test.js` fails when they disagree.
 
 **What is chosen.** On dark paper a black blot cannot be seen. By night it has the tone the paper has by day, with dark
 letters, and thins to grey under the mouse as the black one does. Every other blot keeps its meaning: gold is the main action,
@@ -448,6 +466,8 @@ file says nothing.
 | Name in the code | By night | What it is |
 |---|---|---|
 | `--sem-page-bg` | `#2A2217` | The paper of every page. |
+| `--oc-skin-hair` | `#2A2217` | The same: by night both sides of the vellum are of one dark tone. |
+| `--oc-skin-flesh` | `#2A2217` | The same. |
 | `--parchment-step-card` | `#352C1D` | The second step: a card on the paper. |
 | `--sem-card-hover` | `#352C1D` | The same tone, for a row under the mouse. |
 | `--parchment-step-nested` | `#453A27` | The third step. |
@@ -846,10 +866,37 @@ dimmed page behind it.
 | The slow fade at a paper's sides, at a desk | As wide as the window leaves beside the paper, 24 px of painting kept free, 160 px at most past the edge's own | `(100vw - var(--frame-max)) / 2 - var(--wash-dl) - 24px, 160px))` | `src/styles/siteWash.css` |
 | Room under a settlement's sheet | The room over it, and 30 px for the torn edges | `--sheet-room: calc(var(--sf-page-room, 0px) + 30px)` | `src/styles/siteWash.css` |
 
-The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. Each page's address deals
-its own edge, so no two pages have the same one and a page always looks the same. An edge is never straight and never
-regular. The grain is two small pictures laid over each other, `public/textures/parchment-hair.png` and
-`public/textures/parchment-clouds.png`. It must stay so faint that nobody sees it while reading.
+The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. An edge is never straight and
+never regular.
+
+**The edges change.** A page's paper, a settlement's sheet with its dark band, the black ribbon at the foot and the bookmark each
+have a record of twelve edges. When a page loads, each takes another of its twelve, and keeps it while the reader reads, scrolls or
+goes back. A saved settlement keeps its own. Nothing is stored for it and nothing more is loaded: one edge is drawn, and a number
+says where on it a paper begins (`src/lib/edgeTurn.js`). The twelve were chosen by measure, so that none runs straight anywhere
+(`scripts/generate-edge-turns.mjs --check`).
+
+**The vellum.** Every paper is a sheet of vellum, the scraped calf skin of charters and registers: the page, a settlement's
+sheet, the bookmark, the menus, the page that says it is opening, the sheet of the forging, and every sheet of the printed
+dossier.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| The marks of the skin's side, drawn at | 704 px | `var(--skin-side) var(--paper-ot, 0px) var(--paper-ol, 0px) / 704px 704px` | `src/styles/night.css` |
+| Its slow, uneven tone, drawn at | 1152 px | `var(--vellum-tone) var(--paper-ob, 0px) var(--paper-or, 0px) / 1152px 1152px` | `src/styles/night.css` |
+| Its fine tooth, drawn at | 256 px | `var(--vellum-tooth) var(--paper-ot, 0px) var(--paper-ol, 0px) / 256px 256px` | `src/styles/night.css` |
+| How strong the marks are by night, beside the day's | 1 | `strength: 1` | `scripts/gen-vellum.mjs` |
+
+- It is as strong as on a printed sheet, by day and by night, and is meant to be seen. By night its marks are the dark paper's own light and shade.
+- The faintest ink keeps 4.5 to 1 on the darkest spot of it. `tests/build/paperEdge.test.js` measures that, by day and by night.
+- A skin has two sides: the hair side, yellower, with the small marks of the hair, and the flesh side, paler and smooth. A page
+  lies on one of them. Which side, and which piece of it, comes with the edge, so it changes from page to page and from load to
+  load, and a saved settlement keeps its own.
+- Its age shows in the slow tone, and at a desk in a little dirt down the two sides, which ends before the words. No stain, no
+  burnt edge, no fold, no crack.
+- It is made ahead of time, by arithmetic alone (`scripts/gen-vellum.mjs`). It is never a filter in the browser and never taken
+  from a painting.
+- A new paper takes `data-skin` for its side and `background: var(--skin-paper)`. Whatever lies flat on it and has to look like it
+  takes `var(--sem-page-bg)`. A colour of its own there shows as a patch without marks.
 
 **The paper ends with its last line,** on every page and on every page of a dossier. Its torn foot begins just under that
 line and has gone about a hundred pixels lower; under it stands the painting, then the foot of the site. So the reader sees
@@ -858,8 +905,7 @@ room of its own. A settlement's sheet has the same room under it as over it, up 
 than the window the paper is held long enough for that, and on a longer one it ends with its last line. A bookmark longer
 than the text hangs on beside it, and there the bookmark's side toward the sheet is torn like its other sides.
 
-Before a painting has loaded, and under the end of a page, the ground is the page's paper (`src/index.css`). There is no second
-cream.
+Before a painting has loaded, and under the end of a page, the ground is cream (`src/index.css`).
 
 On a phone the painting lies whole across the head of the page, moves with the page and dissolves into the paper. There the
 paper runs on to the foot of the site.
@@ -1098,7 +1144,7 @@ colour. It is drawn once, in `src/styles/a11y.css`, and stands over the arrow on
 
 The arrow. At a desk it holds the plaque (home), six painted words (Forge, Library, Realm, Compendium, Gallery, About) and a
 brass plate for signing in or for your account. The words are part of the painting. Over each lies a control without a look
-of its own: under the mouse a soft light falls on the word, on a touch screen nothing does. The ring lies inside the control
+of its own: under the mouse a soft light falls on the word, by night a warm one, on a touch screen nothing does. The ring lies inside the control
 there and has two colours, dark outside and pale inside, because the wood is light in one place and dark in another.
 
 | What | Value | Rule | File |
