@@ -72,6 +72,7 @@
  *
  * @enforced-by tests/domain/economyStateProseDesk.test.js
  */
+import { strengthsShown } from '../strengthsShown.js';
 import { prosperityRank } from '../../../data/constants.js';
 import { compareCodepoint } from '../../deterministicSort.js'; import { LEANING_SHARE } from '../../magicReliance.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../../data/dossierStateProse/economy.generated.js';
@@ -1165,7 +1166,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const analysis = settlement?.resourceAnalysis || null;
   const terrainNamed = !analysis?.error && !!text(analysis?.terrain);
   const terrainKey = terrainNamed ? terrainPoolKey(settlement?.config?.terrainType) : null;
-  const strengthsKey = terrainNamed ? economicStrengthsPoolKey(analysis?.economicStrengths) : null;
+  const strengthsKey = terrainNamed ? economicStrengthsPoolKey(Array.isArray(analysis?.economicStrengths) ? strengthsShown(settlement) : null) : null;
   const strategicKey = strategicValuePoolKey(analysis?.strategicValue);
   const leading = leadingExploitation(/** @type {ResourceAnalysisView} */ (exploitationForDesk(/** @type {Parameters<typeof exploitationForDesk>[0]} */ (settlement)))); // W2-C-LEAVES-3 P1-c (SHARED FILE, this one read): the grade the cards print
   const exploitKey = leading ? partialUnderNoExport(exploitationPoolKey(leading.row, leading.bucket), settlement) : null; // BAR6-ECON (9d.no-exports): the export list the page prints

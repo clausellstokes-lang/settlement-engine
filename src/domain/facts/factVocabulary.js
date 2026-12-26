@@ -256,6 +256,8 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {ReturnType<typeof import('./magic.js').magicOf>} [magic]
  * @property {string|null} [rulerKind] @property {ReturnType<typeof import('./migration.js').migrationOf>} [migration]
  * @property {string} [warState]
+ * @property {boolean} [goodsByWater] `water.js :: goodsByWaterOf`
+ * @property {boolean} [severalSmithies] `institutions.js :: severalStand` @property {boolean} [severalMills] the same
  * @property {(kind: string) => boolean|undefined} [hasInstitution] @property {string|null} [populationBand]
  * @property {string} [terrain] @property {string} [route] @property {string} [tier]
  * @property {(npc: unknown) => boolean|undefined} [hasOtherNpc]
@@ -402,6 +404,13 @@ export const FACT_DIMENSIONS = Object.freeze({
   sacredHouse: dim({ shape: 'presence', home: 'sacredHouse', reader: (f) => bool(f.sacredHouse) }),
   institution: dim({ shape: 'presence', home: 'hasInstitution', keys: INSTITUTION_WORDS,
     reader: (f, key) => (typeof f.hasInstitution === 'function' && key ? f.hasInstitution(key) : undefined) }),
+  // ROUND 2, road (new vocabulary, vetoable by the owner): goods come and go by water: the trade route is a river or a port, or the
+  // docks stand at water a boat can use (`water.js :: goodsByWaterOf`). Docks kept where the water is gone bring nothing
+  'goods by water': dim({ shape: 'presence', home: 'goodsByWater', reader: (f) => bool(f.goodsByWater) }),
+  // ROUND 2, road (new vocabulary, vetoable by the owner): how many smiths' houses, or mills, stand, read from the houses and never from the
+  // size: "the forges" presumes several, "has one smithy" that there are not
+  'several smithies': dim({ shape: 'presence', home: 'severalSmithies', reader: (f) => bool(f.severalSmithies) }),
+  'several mills': dim({ shape: 'presence', home: 'severalMills', reader: (f) => bool(f.severalMills) }),
   // ── presence: the rest of §1 / §3.2, homed or not ──
   // CENSUS-4b (the chair's answer 4): ONE composite — a live guild-type institution ∨ a guild power
   // (`facts/guild.js :: guildOf`); a criminal guild is `organised crime`'s, never this.

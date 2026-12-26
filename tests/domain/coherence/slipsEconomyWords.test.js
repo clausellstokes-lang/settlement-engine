@@ -165,7 +165,9 @@ describe('who makes what, and of what', () => {
   });
   test('the sea gives no freshwater fish', () => {
     const fish = chainOf({ needKey: 'food_security', chainId: 'fishing', resource: 'Fishing grounds', resourceKey: 'fishing_grounds', processingInstitutions: ['Fish market'], outputs: ['Salted fish', 'Freshwater catch'] });
-    expect(card(townOf({ houses: ['Fish market'], chains: [fish], near: ['fishing_grounds'] }), 'fishing').outputs).toEqual(['Salted fish']);
+    // 2026-12-25 (round 2, road, class 5): the town lies at the sea now, since fishing grounds count at the sea alone
+    const sea = { config: { ...townOf().config, terrainType: 'coastal', nearbyResources: ['fishing_grounds'] } };
+    expect(card(townOf({ houses: ['Fish market'], chains: [fish], more: sea }), 'fishing').outputs).toEqual(['Salted fish']);
   });
   test('a mine that is worked out sells no ore', () => {
     const town = townOf({ houses: ['Mine'], near: ['iron_deposits'], spent: ['iron_deposits'], imports: ['Iron ore (local iron mines exhausted)'], marks: [{ house: 'Mine', state: 'bought', wares: ['iron_ore'] }] });

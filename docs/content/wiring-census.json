@@ -4,7 +4,7 @@
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "0c56850e9013a2783bce5c9801a319efa76cf6aefed83c5bd926b6f33eb9e7df",
       "src/domain/display/stateProse/powerStateProse.js": "fa154c8948db4c9bc89c19c7f130b7762920e07d25da0bb10fe92b33fdd44ba8",
-      "src/domain/display/stateProse/economyStateProse.js": "72c17473137de715c942a47ae18193f635d3b165081da646a05147e482e79208",
+      "src/domain/display/stateProse/economyStateProse.js": "6fd8ea68c024d6fd599efc8d619ed4c39c4b06308b6eb43ab92e852242e6673b",
       "src/domain/display/stateProse/defenseStateProse.js": "3454c9e59e4ca701debb7a36268f063c777f24cc6193655cc0f36cf19b4f6de8",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1919
+    "producerIndexFiles": 1924
   },
   "totals": {
     "pools": 861,
@@ -49,9 +49,9 @@
     "objectClassed": 112,
     "mountedRows": 730,
     "absent": {
-      "measured": 602,
+      "measured": 600,
       "default": 3,
-      "not-produced": 55,
+      "not-produced": 57,
       "method-call": 15
     },
     "zeroK": 86,
@@ -118,9 +118,9 @@
         4
       ]
     ],
-    "sourceLicensedRows": 130,
+    "sourceLicensedRows": 128,
     "sourceOfficeRows": 3,
-    "sourceUnresolvedRows": 728,
+    "sourceUnresolvedRows": 730,
     "sourceTwoSourceRows": 10,
     "modifierRows": 0,
     "declaredColumnRows": 861,
@@ -18285,23 +18285,23 @@
       "grammars": 2,
       "predicate": [],
       "branchReads": [
-        "analysis.economicStrengths"
+        "strengths"
       ],
       "fieldsRead": [
-        "analysis.economicStrengths",
-        "analysis.economicStrengths.length"
+        "strengths",
+        "strengths.length"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "economicStrengthsPoolKey",
       "rung": "literal",
       "reads": [
-        "analysis.economicStrengths"
+        "strengths"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "analysis.economicStrengths": "measured"
+        "strengths": "not-produced"
       },
       "covert": false,
       "objectClasses": [],
@@ -18314,16 +18314,14 @@
       "rateBp": 10000,
       "departure": null,
       "source": {
-        "kind": "market",
-        "kinds": [
-          "market"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "analysis.economicStrengths": "market"
+          "strengths": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
         "twoSource": false
       },
       "declares": [],
@@ -18354,23 +18352,23 @@
       "grammars": 1,
       "predicate": [],
       "branchReads": [
-        "analysis.economicStrengths"
+        "strengths"
       ],
       "fieldsRead": [
-        "analysis.economicStrengths",
-        "analysis.economicStrengths.length"
+        "strengths",
+        "strengths.length"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "economicStrengthsPoolKey",
       "rung": "literal",
       "reads": [
-        "analysis.economicStrengths"
+        "strengths"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "analysis.economicStrengths": "measured"
+        "strengths": "not-produced"
       },
       "covert": false,
       "objectClasses": [],
@@ -18383,16 +18381,14 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "market",
-        "kinds": [
-          "market"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "analysis.economicStrengths": "market"
+          "strengths": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
         "twoSource": false
       },
       "declares": [],
@@ -54770,7 +54766,7 @@
         "no iron at hand": 1,
         "no market": 1,
         "no route: isolated": 1,
-        "no tier: ≥ town": 3,
+        "no several smithies": 3,
         "no timber reaches the saws": 3,
         "no trade at work: arcane": 7,
         "no trade at work: charcoal kilns": 1,
@@ -54784,8 +54780,9 @@
         "no trade at work: livestock": 3,
         "no trade at work: woodwork": 4,
         "sacredHouse": 3,
+        "several smithies": 16,
         "tier: ≤ hamlet": 1,
-        "tier: ≥ town": 17,
+        "tier: ≥ town": 1,
         "tier: ≥ village": 1,
         "timber reaches the saws": 3,
         "trade at work: arcane": 10,
@@ -55067,9 +55064,9 @@
         "crisis: under_siege": 29,
         "garrison": 6,
         "gate": 4,
+        "goods by water": 6,
         "guild": 25,
         "institution: bank": 6,
-        "institution: docks": 6,
         "institution: smith": 6,
         "institution: tavern": 14,
         "magic": 6,
@@ -55083,8 +55080,8 @@
         "no crisis: occupied": 1,
         "no crisis: under_siege": 41,
         "no garrison": 2,
+        "no goods by water": 6,
         "no institution: bank": 6,
-        "no institution: docks": 6,
         "no institution: tavern": 4,
         "no magic": 6,
         "no navigable": 6,
@@ -59735,6 +59732,15 @@
         "modifierMounts": []
       },
       {
+        "field": "strengths",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "resources"
+        ],
+        "modifierMounts": []
+      },
+      {
         "field": "stress",
         "mountsSpine": 1,
         "mountsModifier": 0,
@@ -61953,25 +61959,6 @@
       "meanReachBp": 8125,
       "byFact": [
         {
-          "field": "analysis.economicStrengths",
-          "attach": [
-            "TERRAIN: Coastal",
-            "TERRAIN: Plains",
-            "TERRAIN: Forest",
-            "TERRAIN: Hills",
-            "TERRAIN: Mountains",
-            "TERRAIN: River",
-            "TERRAIN: Desert",
-            "STRATEGIC VALUE: the generator's assessment, framed",
-            "EXPLOITATION: unexploited, exportValue: high",
-            "EXPLOITATION: unexploited, exportValue: medium or low",
-            "EXPLOITATION: partiallyExploited",
-            "EXPLOITATION: fullyExploited",
-            "RESOURCE CONDITION: worked out, recovers in time",
-            "RESOURCE CONDITION: worked out, recovers only with work"
-          ]
-        },
-        {
           "field": "analysis.strategicValue",
           "attach": [
             "TERRAIN: Coastal",
@@ -62078,6 +62065,25 @@
             "ECONOMIC STRENGTHS: the roster is populated",
             "ECONOMIC STRENGTHS: none recorded",
             "STRATEGIC VALUE: the generator's assessment, framed",
+            "RESOURCE CONDITION: worked out, recovers in time",
+            "RESOURCE CONDITION: worked out, recovers only with work"
+          ]
+        },
+        {
+          "field": "strengths",
+          "attach": [
+            "TERRAIN: Coastal",
+            "TERRAIN: Plains",
+            "TERRAIN: Forest",
+            "TERRAIN: Hills",
+            "TERRAIN: Mountains",
+            "TERRAIN: River",
+            "TERRAIN: Desert",
+            "STRATEGIC VALUE: the generator's assessment, framed",
+            "EXPLOITATION: unexploited, exportValue: high",
+            "EXPLOITATION: unexploited, exportValue: medium or low",
+            "EXPLOITATION: partiallyExploited",
+            "EXPLOITATION: fullyExploited",
             "RESOURCE CONDITION: worked out, recovers in time",
             "RESOURCE CONDITION: worked out, recovers only with work"
           ]
@@ -65370,14 +65376,14 @@
     ],
     "summary": {
       "rows": {
-        "LICENSED": 130,
+        "LICENSED": 128,
         "OFFICE": 3,
-        "SOURCE-UNRESOLVED": 728
+        "SOURCE-UNRESOLVED": 730
       },
       "fields": {
-        "LICENSED": 232,
+        "LICENSED": 230,
         "OFFICE": 5,
-        "SOURCE-UNRESOLVED": 860
+        "SOURCE-UNRESOLVED": 862
       },
       "byKind": [
         [
@@ -65385,12 +65391,12 @@
           66
         ],
         [
-          "market",
-          49
-        ],
-        [
           "watch",
           48
+        ],
+        [
+          "market",
+          47
         ],
         [
           "court",
@@ -65422,7 +65428,7 @@
         ]
       ],
       "unresolvedGrounds": {
-        "no-mapping": 860,
+        "no-mapping": 862,
         "no-institution-in-roster": 0
       },
       "twoSourceRows": 10,
@@ -66813,7 +66819,7 @@
       "leafBoth": 0,
       "leafEither": 3,
       "leafRows": [],
-      "deskRoots": 114,
+      "deskRoots": 115,
       "deskSegments": 279
     }
   },
@@ -66848,11 +66854,6 @@
       "roll",
       "rolls",
       "watch"
-    ],
-    "analysis.economicStrengths": [
-      "book",
-      "books",
-      "stall"
     ],
     "analysis.strategicValue": [
       "book",

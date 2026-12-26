@@ -18,6 +18,14 @@ export const DESC_PLAIN = Object.freeze([
   ['A rough landing with racks for drying and salting fish. Whenever fish can be had, the primary protein source near water.', 'A rough landing with racks for drying and salting fish. Whenever fish can be had, it feeds the households by the water.'],
   ['Manages sheep flocks for wool and meat. Seasonal transhumance. Moves flocks between lowland winter pasture and upland summer grazing. Key supplier to the textile trade.', 'Keeps sheep for wool and meat, in the lowlands in winter and on upland grazing in summer. The wool goes to the cloth trade.'],
   ['Operates kilns in nearby woodland. Supplies fuel for smithing and baking. Essential intermediate step between forest and forge.', 'Burns charcoal at kilns in the woods nearby, and supplies the fuel for smithing and baking.'],
+  // ROUND 2 (road.md class 2): a river port has a customs house too
+  ['Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.', 'Levies duties on goods that come and go by water or by road. Run by royal or municipal officials.'],
+  ['Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.', 'Duties are taken here on goods that come and go by water or by road. Royal or municipal officers run it.'],
+  ['Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.', 'Levies charged on all trade in and out by water or by road, collected by sworn officials.'],
+  // ROUND 2 (road.md class 1): no record says that a marsh lies near, and peat is cut on a moor too
+  ['Cuts and dries peat blocks from nearby marshland, in season, for people to burn at home in winter.', 'Cuts peat in season and dries it in blocks, for people to burn at home in winter.'],
+  ['Cuts peat from the marsh nearby and dries it into blocks for the winter hearth. The work is seasonal.', 'Cuts peat and dries it into blocks for the winter hearth. The work is seasonal.'],
+  ['Digs peat from the neighbouring marshland while the season lasts, and sells it in dried blocks for the winter\'s fires.', 'Digs peat while the season lasts, and sells it in dried blocks for the winter’s fires.'],
   ['Hunters pool knowledge, prepare game, and sell pelts. Tracks routes, seasons, and dangerous animals.', 'Hunters pool their knowledge, prepare game, and sell pelts. They keep track of routes, seasons, and dangerous animals.'],
   ['Communal stable where travellers can leave horses. Stableman provides basic farriery and fodder.', 'A common stable where travellers can leave their horses. The stableman provides basic farriery and fodder.'],
   ['Home-based. Ale brewed in the house and sold from it.', 'Ale brewed in the house and sold from it.'],
