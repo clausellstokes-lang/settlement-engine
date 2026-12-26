@@ -17,13 +17,14 @@ import { somebodyPatrols } from '../facts/patrols.js';
 import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { defenceOf } from '../facts/defence.js';
 import { powerOfRow } from './majorPowers.js';
+import { isCriminalPower } from '../people/allegiance.js';
 import { isSeatVacant } from '../people/seatKeeper.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {{ kept: boolean, held: boolean, empty: boolean, broken: string | null, occupied: boolean }} TieGround */
 
 /** Below this share a crime is no power to hunt (the hall's own state reads it so: `factionDynamics.js :: computeCriminalCaptureState`). */
-const NO_CRIME_TO_HUNT = 5;
+const LEAST_TO_HUNT = 5;
 
 /** What has broken the rule, as a line says it; the first that stands. */
 const BROKEN = Object.freeze([
@@ -108,20 +109,20 @@ const MERCHANT_MONEY = /, but merchant money and .+ have taken most of /;
 const rowsOf = (/** @type {unknown} */ settlement) => { const rows = /** @type {Rec | null | undefined} */ (settlement)?.powerStructure?.factions; return /** @type {Rec[]} */ (Array.isArray(rows) ? rows.filter((r) => r && typeof r === 'object') : []); };
 
 /** The crime of a pair weighs next to nothing: the hall's own state says so, or its share does. @param {Rec} tie @param {Rec[]} rows */
-const smallCrime = (tie, rows) => tie.captureState === 'none' || rows.some((r) => tie.pair.includes(r.faction) && r.category === 'criminal' && typeof r.power === 'number' && r.power < NO_CRIME_TO_HUNT);
+const smallCrime = (tie, rows) => tie.captureState === 'none' || rows.some((r) => tie.pair.includes(r.faction) && isCriminalPower(r) && typeof r.power === 'number' && r.power < LEAST_TO_HUNT);
 
 /** What a live quarrel of the pair adds to its line (`factionDynamics.js :: withConflictRelations`). */
-const QUARREL = / Even so, (the two are now at odds over .+)$/;
+const AT_ODDS = / Even so, (the two are now at odds over .+)$/;
 
 /**
  * The line of a tie as the ground bears it; what a quarrel of the two adds stays behind it.
  * @param {string} whole @param {unknown} tie the row it stands under @param {unknown} settlement @returns {string} the same line where it holds
  */
 export function tieOnGround(whole, tie, settlement) {
-  const quarrel = QUARREL.exec(whole)?.[1];
-  const line = quarrel ? whole.replace(QUARREL, '') : whole;
+  const odds = AT_ODDS.exec(whole)?.[1];
+  const line = odds ? whole.replace(AT_ODDS, '') : whole;
   const said = saidOnGround(line, tie, settlement);
-  return said === line ? whole : quarrel ? `${said} ${opens(quarrel)}` : said;
+  return said === line ? whole : odds ? `${said} ${opens(odds)}` : said;
 }
 
 /** @param {string} line @param {unknown} tie @param {unknown} settlement @returns {string} */
@@ -147,7 +148,7 @@ const CALM = Object.freeze(['subordinate', 'symbiotic']);
  */
 export function tieKindOnGround(tie, settlement) {
   const t = /** @type {Rec | null | undefined} */ (tie);
-  if (!t || typeof t !== 'object' || !CALM.includes(t.type) || typeof t.narrative !== 'string' || !RULER_AND_ARMS.some(([said]) => said.test(t.narrative.replace(QUARREL, '')))) return tie;
+  if (!t || typeof t !== 'object' || !CALM.includes(t.type) || typeof t.narrative !== 'string' || !RULER_AND_ARMS.some(([said]) => said.test(t.narrative.replace(AT_ODDS, '')))) return tie;
   return tieOnGround(t.narrative, t, settlement) === t.narrative ? tie : /** @type {T} */ ({ ...t, type: 'tense' });
 }
 

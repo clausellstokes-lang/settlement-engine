@@ -333,7 +333,7 @@ export function npcGoalShownOf(settlement, npc) {
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
   const short = houseWordsPrinted(wantOnPrices(/** @type {string} */ (cardRowShown(card, settlement).want), settlement)); // with the place and the limit of the same row
-  const long = houseWordsPrinted(goal.long);
+  const long = houseWordsPrinted(wantOnPrices(goal.long, settlement));
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };

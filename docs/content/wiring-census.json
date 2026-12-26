@@ -2,9 +2,9 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "3cd3072d3f710a48bdba195378abcda33f50c64e54d3e86472c4e402353003ed",
+      "src/domain/display/stateProse/generalStateProse.js": "9a9ce972394f1c62c7aca8de54824a7dbe8c64ea415c3a29ea236e91a9a3385a",
       "src/domain/display/stateProse/powerStateProse.js": "447f8f174222f9094885ae166c0d34678e3805d831badbaf5295770b4981254d",
-      "src/domain/display/stateProse/economyStateProse.js": "505d6c50cebff414ce0cdcb2c8f9554acac1d1a9580560a33f72329eb80f18eb",
+      "src/domain/display/stateProse/economyStateProse.js": "3ec0fa79992af9af53cb09a0be5bc389d6aaa1d4174474b3b07b910df055bf84",
       "src/domain/display/stateProse/defenseStateProse.js": "06b4a479508d2870f12b288803883008ae1ddaadebc059eb6e6070f7a2c80e2a",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1904
+    "producerIndexFiles": 1908
   },
   "totals": {
     "pools": 861,
@@ -2978,7 +2978,7 @@
       "lineDeclares": {
         "court or gaol": 1,
         "crime wave": 1,
-        "force: kept": 1,
+        "guardPresence": 1,
         "militia": 1,
         "no court or gaol": 1,
         "no guardPresence": 1,
@@ -3665,7 +3665,7 @@
       "declares": [],
       "lineDeclares": {
         "court or gaol": 1,
-        "force: kept": 2
+        "guardPresence": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -4597,9 +4597,8 @@
       },
       "declares": [],
       "lineDeclares": {
-        "force: kept": 3,
-        "no force: kept": 1,
-        "no mercenary": 1
+        "guardPresence": 3,
+        "no guardPresence": 1
       },
       "undeclared": 0,
       "crisisScoped": false

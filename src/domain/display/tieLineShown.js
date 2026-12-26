@@ -14,7 +14,8 @@ import { tieOnGround } from '../seat/tieGround.js';
 
 const PAY_FOR_A_HEARING = /\bpay for a hearing in the hall when it wants something\b/g;
 
-const VOTE_AGAINST = / vote together against (.+), then fight over who keeps the profit\.$/;
+/** In today's words, or in the older ones: two powers side together (R1 ties: neither has a vote). */
+const VOTE_AGAINST = / (vote|side) together against (.+), then fight over who keeps the profit\.$/;
 const BOUND = Object.freeze(['dependent', 'symbiotic']);
 /** @typedef {{ pair?: unknown, type?: unknown }} Tie */
 const pairOf = (/** @type {unknown} */ tie) => { const pair = /** @type {Tie | null | undefined} */ (tie)?.pair; return Array.isArray(pair) ? pair.map(String) : []; };
@@ -27,11 +28,11 @@ export function tieLineShown(line, tie, settlement) {
   if (typeof line !== 'string') return line;
   const said = tieOnGround(line, tie, settlement);
   if (said !== line) return said;
-  const against = VOTE_AGAINST.exec(line)?.[1];
+  const against = VOTE_AGAINST.exec(line)?.[2];
   const ties = /** @type {{ powerStructure?: { factionRelationships?: unknown } } | null | undefined} */ (settlement)?.powerStructure?.factionRelationships;
   const voters = pairOf(tie);
   const bound = !!against && Array.isArray(ties) && ties.some((other) => BOUND.includes(String(/** @type {Tie} */ (other)?.type)) && pairOf(other).some((name) => voters.includes(name))
     && pairOf(other).some((name) => !voters.includes(name) && powerNameWithArticle(name) === against));
-  return (bound ? line.replace(VOTE_AGAINST, ' vote together whenever trade is at stake, then fight over who keeps the profit.') : line)
+  return (bound ? line.replace(VOTE_AGAINST, ' $1 together whenever trade is at stake, then fight over who keeps the profit.') : line)
     .replace(PAY_FOR_A_HEARING, 'pay for a hearing in the hall when they want something');
 }

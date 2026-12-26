@@ -3355,7 +3355,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "ledger",
           "marks": [
             "court or gaol",
-            "force: kept"
+            "guardPresence"
           ],
           "text": "The town's record of crimes at {settlement} grows faster than its record of arrests.",
           "slots": [
@@ -3794,7 +3794,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "force: kept"
+            "guardPresence"
           ],
           "text": "With nobody clearly in charge at {settlement}, those who keep order are unsure whose orders to follow, and petty crime has risen in the gap.",
           "slots": [
@@ -3813,7 +3813,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "force: kept",
+            "guardPresence",
             "court or gaol"
           ],
           "text": "The arrest book at {settlement} fills with names that are let go again, because nobody is sure whose authority the arrests were made under.",
@@ -4852,7 +4852,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "force: kept"
+            "guardPresence"
           ],
           "text": "The {seat} at {settlement} and the town's criminals are at open odds, and the hall's accounts show the cost: money spent on the fight is not spent on the town.",
           "slots": [
@@ -4864,7 +4864,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "force: kept"
+            "guardPresence"
           ],
           "text": "The hall at {settlement} moves against the operators and the operators move back, and the town is where the two of them meet.",
           "slots": [
@@ -4875,7 +4875,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "force: kept"
+            "guardPresence"
           ],
           "text": "The hall and the operators at {settlement} are each spending on the other and neither is gaining, and the spending is coming out of things the town needed.",
           "slots": [
@@ -4886,8 +4886,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "no force: kept",
-            "no mercenary"
+            "no guardPresence"
           ],
           "text": "The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.",
           "slots": [

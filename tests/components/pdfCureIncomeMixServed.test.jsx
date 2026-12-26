@@ -151,10 +151,11 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
     };
     // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): on both sides the page words Karak al-Hawa's (rc-d13-686) posture and Fionnbeag's
     // (pdfcure-city-66) public order alike now; the lowest where the two part are rc-d13-219 and, under law 2 still, pdfcure-city-282
-    // [the birth, the lens, the unit] (Devasandra's posture, the laid record's law, Ile-pupa's public order: each reads harsher or calmer
+    // [the birth, the lens, the unit] (Ruba Selam's posture, the laid record's law, Ile-pupa's public order: each reads harsher or calmer
     // than the houses the page shows would suggest)
     const cases = /** @type {Array<[() => any, string, string]>} */ ([
-      [() => crim(219), 'posture', 'posture'],
+      // RE-KEYED 2026-12-25 (slips-defence words the posture anew): rc-d13-219's (Devasandra) two agree now; 649, Ruba Selam, is the lowest whose rows would word it otherwise
+      [() => crim(649), 'posture', 'posture'],
       [courtLaidByHand, 'threat', 'internal'],
       // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): on both sides the page words Ardwick's public order alike now, as it
       // does for each of pdfcure-city-0..134 and rc-d13-0..112; the same seed is born under law 2, where the two still part (its name there is Fionnbeag)

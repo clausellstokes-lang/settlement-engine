@@ -3233,7 +3233,7 @@ reading rather than a settled one.
 
 **`Unsafe`**
 1. `[street · watch]` Crime at {settlement} is outrunning the watch, and the people doing it no longer expect to be caught.
-2. `[ledger · court or gaol · force: kept]` The town's record of crimes at {settlement} grows faster than its record of arrests.
+2. `[ledger · court or gaol · guardPresence]` The town's record of crimes at {settlement} grows faster than its record of arrests.
 3. `[unfolding · watch]` Each season the watch at {settlement} answers a smaller share of what happens.
 4. `[ledger · no court or gaol · no watch]` {settlement} has no court and no gaol. Custom and neighbours put some wrongs right, and nobody deals with the rest.
 5. `[street · no guardPresence · crime wave]` Theft at {settlement} grows each season, and with nobody under arms, every household guards its own.
@@ -3304,9 +3304,9 @@ the ledger).
 5. `[ledger · colour]` What counts as an offence at {settlement} depends on who is asked, because each power keeps its own rules and enforces them on its own people.
 
 **COMPOUND: succession crisis** {colour}
-1. `[street · force: kept]` With nobody clearly in charge at {settlement}, those who keep order are unsure whose orders to follow, and petty crime has risen in the gap.
+1. `[street · guardPresence]` With nobody clearly in charge at {settlement}, those who keep order are unsure whose orders to follow, and petty crime has risen in the gap.
 2. `[visitor]` Petty theft at {settlement} has risen since the succession was left open, and nobody seems sure who should stop it.
-3. `[ledger · force: kept · court or gaol]` The arrest book at {settlement} fills with names that are let go again, because nobody is sure whose authority the arrests were made under.
+3. `[ledger · guardPresence · court or gaol]` The arrest book at {settlement} fills with names that are let go again, because nobody is sure whose authority the arrests were made under.
 
 **COMPOUND: betrayal** {colour}
 1. `[street]` Since the betrayal, people at {settlement} trust no one they do not know, and strangers are watched closely.
@@ -3417,10 +3417,10 @@ the leash is the state, not a fate.
 3. `[street · colour]` Whatever is run at {settlement} is run outside the hall, and business with the hall is straight.
 
 **capture `adversarial`** {colour}
-1. `[ledger · force: kept]` The {seat} at {settlement} and the town's criminals are at open odds, and the hall's accounts show the cost: money spent on the fight is not spent on the town.
-2. `[street · force: kept]` The hall at {settlement} moves against the operators and the operators move back, and the town is where the two of them meet.
-3. `[unfolding · force: kept]` The hall and the operators at {settlement} are each spending on the other and neither is gaining, and the spending is coming out of things the town needed.
-4. `[street · no force: kept · no mercenary]` The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.
+1. `[ledger · guardPresence]` The {seat} at {settlement} and the town's criminals are at open odds, and the hall's accounts show the cost: money spent on the fight is not spent on the town.
+2. `[street · guardPresence]` The hall at {settlement} moves against the operators and the operators move back, and the town is where the two of them meet.
+3. `[unfolding · guardPresence]` The hall and the operators at {settlement} are each spending on the other and neither is gaining, and the spending is coming out of things the town needed.
+4. `[street · no guardPresence]` The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.
 
 **capture `equilibrium`** {colour}
 1. `[ledger]` The {seat} at {settlement} and the criminal interest have found a line and both keep to it; nothing is bought here, and nothing is pressed either.

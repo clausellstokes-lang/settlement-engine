@@ -98,4 +98,4 @@ Ties between people:
 142. Somebody has noticed what {officer} has been spending, and {crime's person} has heard about it.
 143. {officer} has told {crime's person} that the next purse must be a heavier one.
 Institutions:
-144. One of the lord's choosing governs, on the lord's authority.
+144. One of the lord's choosing governs here.

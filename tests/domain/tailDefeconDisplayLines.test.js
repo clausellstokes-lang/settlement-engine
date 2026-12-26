@@ -55,8 +55,9 @@ const GONE = [
 /** [row, seed, a true sibling that must still print] */
 const KEEP = [
   ['00585', 'r2r-thorp-6', 'buying in some of what its own land and trades do not provide'], // VIABILITY-TRUE (G61)
-  ['00628', 'r2r-thorp-4', 'cannot feed itself: part of its food comes in by road.'], // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-thorp-16, probed
-  ['01134', 'r2r-town-13', 'keeps order and pays its way, but it has to buy food'], // D13: a DC3 drawer
+  // RE-KEYED 2026-12-25: thorp-4 -> -61 and town-13 -> -117, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest of each family that prints the line
+  ['00628', 'r2r-thorp-61', 'cannot feed itself: part of its food comes in by road.'], // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-thorp-16, probed
+  ['01134', 'r2r-town-117', 'keeps order and pays its way, but it has to buy food'], // D13: a DC3 drawer
   ['B13779', 'r2r-thorp-0', 'No healer is kept here; the sick are tended by their own families.'],
   ['B02441', 'r2r-city-2', 'Gambling without a licence.'],
   ['B00162', 'r2r-town-14', 'One criminal ring decides what crime is allowed here.'], // point 121: re-seated from r2r-town-7 (its rank now heads RING-4) to a town whose rank heads RING-1 // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-40, probed

@@ -1,12 +1,13 @@
 /** whoRulesLines.test.js: single lines of the lists of rounds 1 and 2 on who rules, each beside what it needs. */
 import { expect, test } from 'vitest';
 import { powerDeskRead, powerDeskReadings } from '../../../src/components/new/powerDeskRead.js';
-import { corpusAdmittingCrimeLines, crimeLineFactsOf } from '../../../src/domain/display/stateProse/crimeLineDisqualifiers.js';
+import { PAID_RULE_DISQUALIFIERS, corpusAdmittingCrimeLines, crimeLineFactsOf } from '../../../src/domain/display/stateProse/crimeLineDisqualifiers.js';
 import { descBesideShown } from '../../../src/domain/dossier/powerStrata.js';
 import { houseBacksOnPageOf } from '../../../src/domain/dossier/powerSupport.js';
 import { seatHeadOf } from '../../../src/domain/dossier/seatHead.js';
 import { cardPlaceShown } from '../../../src/domain/people/cardPlaceShown.js';
 import { hookFits, secretFits } from '../../../src/domain/people/linesThatFit.js';
+import { DOSSIER_STATE_PROSE_POWER } from '../../../src/data/dossierStateProse/power.generated.js';
 import { GOVERNMENT_BOXES } from '../../../src/data/governmentGrid.js';
 
 const keeper = (key, over = {}) => ({ id: key, name: 'Ada', memberships: [{ power: 'Religion', rank: 1 }], institution: { kind: 'house', key }, ...over });
@@ -48,6 +49,12 @@ test('the bribe is offered to paid officials, or to those who decide without pay
   expect(vids(texts(place('village', 'Elders'), 'dm'))).toEqual([[12], [2, 5]]);
   expect(vids(texts(place('hamlet', 'Manor'), 'dm'))).toEqual([[12], [2, 5]]);
   for (const audience of ['dm', 'player']) expect(vids(texts(place('town', 'Officials', ['corruption_scandal']), audience))[1]).toEqual([]);
+});
+test('every line on the paid and the unpaid is the one its number names', () => {
+  for (const [key, declared] of Object.entries(PAID_RULE_DISQUALIFIERS)) {
+    const [block, pool] = key.split('::');
+    for (const [vid, d] of Object.entries(declared)) expect(DOSSIER_STATE_PROSE_POWER[block].pools[pool].find((v) => v.vid === Number(vid))?.text.startsWith(d.opens), `${key} ${vid}`).toBe(true);
+  }
 });
 test('patrols to sell and somebody to arrest are asked of the place and of the person\'s house', () => {
   const secret = 'Has been selling patrol routes and schedules to someone outside the settlement', hook = 'They owe their life to someone they have since been told to arrest.';

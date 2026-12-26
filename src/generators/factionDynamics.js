@@ -426,10 +426,10 @@ export function withConflictRelations(powerStructure, conflicts) {
     const quarrel = quarrelOf(row.pair);
     if (!quarrel) return row;
     const issue = String(quarrel.issue).toLowerCase();
-    // TAIL-POWERS-B-4 (the chair's P31 (3), vetoable by the owner): the merchants' and craftsmen's vote ("vote together whenever
+    // TAIL-POWERS-B-4 (the chair's P31 (3), vetoable by the owner): the merchants' and craftsmen's vote ("side together whenever
     // trade is at stake") is false of a pair the conflicts hold at HIGH; it takes its twin, which names the quarrel
-    const narrative = String(row.narrative || '');
-    if (narrative === MERCHANT_CRAFT_VOTE.sibling(row.pair[0], row.pair[1]) || narrative.startsWith(`${powerNameWithArticle(row.pair[0], true)} and ${powerNameWithArticle(row.pair[1])} vote together against `)) {
+    const narrative = sidesTogether(row.narrative);
+    if (narrative === MERCHANT_CRAFT_VOTE.sibling(row.pair[0], row.pair[1]) || narrative.startsWith(`${powerNameWithArticle(row.pair[0], true)} and ${powerNameWithArticle(row.pair[1])} side together against `)) {
       moved = true;
       return { ...row, direction: quarrel.intensity === 'high' ? 'escalating' : row.direction, narrative: MERCHANT_CRAFT_VOTE.atOdds(row.pair[0], row.pair[1], issue) };
     }
@@ -483,11 +483,14 @@ export function boycottReadsRelation(recentConflict, relations, seat, merchants 
 export const MERCHANT_CRAFT_VOTE = Object.freeze({
   needs: 'the landholding power it names',
   // NAMES-1 (CN1): each power by its article form, the first opening the sentence; the callers hand the roster's labels
-  against: (/** @type {string} */ merchants, /** @type {string} */ craft, /** @type {string} */ landholders) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} vote together against ${powerNameWithArticle(landholders)}, then fight over who keeps the profit.`,
-  sibling: (/** @type {string} */ merchants, /** @type {string} */ craft) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} vote together whenever trade is at stake, then fight over who keeps the profit.`,
+  against: (/** @type {string} */ merchants, /** @type {string} */ craft, /** @type {string} */ landholders) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} side together against ${powerNameWithArticle(landholders)}, then fight over who keeps the profit.`,
+  sibling: (/** @type {string} */ merchants, /** @type {string} */ craft) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} side together whenever trade is at stake, then fight over who keeps the profit.`,
   // TAIL-POWERS-B-4 (P31 (3)): the twin where the conflicts hold the pair at HIGH (withConflictRelations)
   atOdds: (/** @type {string} */ merchants, /** @type {string} */ craft, /** @type {string} */ issue) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} fight over who keeps the profit of the trade, and they are at odds over ${issue}.`,
 });
+
+/** A stored line of the merchants and the craftsmen in today's words: they sit in no council to vote in, and a settlement saved before says that they vote. @param {unknown} narrative @returns {string} */
+export const sidesTogether = (narrative) => String(narrative || '').replace(/ vote together (against |whenever trade is at stake)/, ' side together $1');
 
 /** The seat-and-faith row's dependent line (computeFactionRelationships), in either of its seat forms: its parts, for the
  * HIGH twin (withConflictRelations). */

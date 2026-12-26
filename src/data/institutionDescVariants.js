@@ -753,7 +753,7 @@ const PAIRS = [
     "A council of elder druids who answer for their circle's standing in the town. They may tend a hidden grove below the streets, mediate where the town spreads into wild ground, or advise those in power on the land.",
   ],
   [
-    "One of the lord's choosing governs, on the lord's authority.",
+    "One of the lord's choosing governs here.",
     "Rule falls to the lord's appointee, whose noble warrant stands above local custom.",
   ],
   [

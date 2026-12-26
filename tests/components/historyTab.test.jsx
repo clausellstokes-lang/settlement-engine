@@ -343,8 +343,8 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
       const stored = scarcityOf(town).description;
       expect([PAST, LIVE]).toContain(stored);
       render(<HistoryTab settlement={town} />);
-      // RE-AIMED 2026-12-24: the sentence names grapes, which cost no more than usual here, so it says nothing of a price another good asks
-      const named = 'A critical resource, grapes, is running short, and some are hoarding it while others go without.';
+      // RE-AIMED 2026-12-25: grapes cost no more than usual here and nobody is marked short of them, so the sentence says that they may run short (wantingLines.js)
+      const named = 'There is talk that grapes will run short, and some have begun to put a little by.';
       expect(screen.getByText(named)).toBeTruthy();
       expectAbsentWithAnchor(document.body.textContent || '', stored, named, 'a good the stores do not hold is named');
     });
