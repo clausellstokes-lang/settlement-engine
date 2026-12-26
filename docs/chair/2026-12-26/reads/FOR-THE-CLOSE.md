@@ -11,3 +11,4 @@ One line each, with the lane's name.
 - seen on the joined copy, no lane's: after an occupation is laid and lifted the notable connection on Overview may be another one than before, and one reason for the way of government may be gone after two crises come and go (src/domain/townEdit/houseKept.js, seatKept.js; for r3-crises).
 - slips-defence: with the walls taken out the guard's line is said in other words than before; both are true.
 - r2-force: the crisis editor's list says "defends" where the page says "Would defend"; a reader's search finds a house by its stored card.
+- r3-crises: an occupation lifted, a debt laid and the debt lifted leave one line on the debt (three changes in a row).
