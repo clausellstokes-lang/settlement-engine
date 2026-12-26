@@ -53,7 +53,7 @@ import { cardPowerNames, cardHouseOf } from '../people/cardPowers.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 import { governmentNamesOf } from './governmentNames.js';
 import { withoutRivalNotes } from '../display/rivalNotes.js';
-import { isMakersWords } from '../display/makersWords.js';
+import { isMakersWords, isTypedForAPerson } from '../display/makersWords.js';
 
 /**
  * @typedef {{ publicDossier?: boolean, playerView?: boolean }} SearchViewer
@@ -703,4 +703,4 @@ import { tensionDescriptionShown } from '../display/tensionDescriptionShown.js';
 import { lineResaid } from '../display/linesResaid.js';
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
 /** A stored line in the words its page prints today (`display/townPrinted.js` says it anew at the last step): what is found is what is read. @param {unknown} record @param {string} line @returns {string} */
-const saidToday = (record, line) => (isMakersWords(record, line) ? line : lineSaidAnew(lineResaid(line)));
+const saidToday = (record, line) => (isMakersWords(record, line) || isTypedForAPerson(record, line) ? line : lineSaidAnew(lineResaid(line)));

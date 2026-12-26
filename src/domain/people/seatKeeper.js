@@ -34,6 +34,12 @@ export function isSeatVacant(settlement) {
 }
 
 /**
+ * DOES NOBODY GOVERN HERE? The one question of a line that says so: the seat stands empty, and no government of the crisis stands in for it.
+ * A regency answers no: its regent governs, though the seat is empty. @param {unknown} settlement @returns {boolean}
+ */
+export const nobodyGoverns = (settlement) => isSeatVacant(settlement) && !/** @type {{ powerStructure?: { seat?: { crisis?: { government?: unknown } | null } | null } | null } | null} */ (settlement)?.powerStructure?.seat?.crisis?.government;
+
+/**
  * The card that keeps the empty seat: the governing power's first; null where the seat is held or none stands.
  * @param {unknown} settlement @returns {KeeperCard | null}
  */

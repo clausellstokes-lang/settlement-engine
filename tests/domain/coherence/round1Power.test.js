@@ -5,6 +5,8 @@
 import { beforeAll, expect, test, vi } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { raisedByCrisis } from '../../../src/data/blocNames.js';
+import { houseBacksOnPageOf } from '../../../src/domain/dossier/powerSupport.js';
 import { WHO_RULES, asTheButton, foundIn, whoRulesPageOf } from '../../helpers/whoRulesPages.js';
 
 vi.unmock('../../../src/domain/display/townPrinted.js');
@@ -24,6 +26,10 @@ const TOWNS = Object.freeze([
   ['city', 'p2-city-22'], ['city', 'p2-city-25'], ['city', 'p2-city-34'], ['city', 'p2c-city-3', 'politically_fractured'], ['city', 'p2c-city-9', 'monster_pressure'],
   ['city', 'p2c-city-12', 'slave_revolt'], ['metropolis', 'p2-metropolis-3'], ['metropolis', 'p2-metropolis-21'], ['metropolis', 'p2c-metropolis-1', 'famine'], ['metropolis', 'p2c-metropolis-2', 'occupied'],
   ['metropolis', 'p2c-metropolis-3', 'politically_fractured'], ['metropolis', 'p2c-metropolis-8', 'succession_void'],
+  // the reads of 2026-12-26
+  ['thorp', 'q-thorp-occupied-4', 'occupied'], ['hamlet', 'q-hamlet-occupied-5', 'occupied'], ['hamlet', 'q-hamlet-succession_void-12', 'succession_void'], ['village', 'q-village-famine-3', 'famine'],
+  ['town', 'q-town-succession_void-1', 'succession_void'], ['town', 'q-town-succession_void-2', 'succession_void'], ['town', 'q-town-succession_void-11', 'succession_void'], ['city', 'q-city-slave_revolt-1', 'slave_revolt'],
+  ['metropolis', 'q-metropolis-mass_migration-4', 'mass_migration'],
 ]);
 /** @type {ReturnType<typeof whoRulesPageOf>[]} */ let pages = [];
 beforeAll(async () => {
@@ -37,3 +43,14 @@ test('settlements of every size were born, a part of them under a crisis', () =>
   expect(TOWNS.filter(([, , crisis]) => crisis).length).toBeGreaterThanOrEqual(15);
 });
 test.each(WHO_RULES)('%s', (_name, fault) => { expect(foundIn(pages, fault)).toEqual([]); });
+
+test('a power that a crisis raised, by another name, has no palace behind it (the reads of 2026-12-26)', () => {
+  const s = pages.find((p) => p.seed === 'q-metropolis-mass_migration-4').s;
+  const raised = s.powerStructure.factions.find((f) => raisedByCrisis(f.faction));
+  const renamed = JSON.parse(JSON.stringify(s).replaceAll(raised.faction, 'The Harbour League'));
+  Object.assign(renamed.powerStructure.factions.find((f) => f.faction === 'The Harbour League'), { formerNames: [raised.faction] });
+  const behind = (of, power) => [...houseBacksOnPageOf(of)].filter(([, list]) => list.some((b) => b.faction === power)).map(([name]) => name);
+  expect(s.institutions.some((i) => /palace/i.test(i.name))).toBe(true);
+  expect(behind(renamed, 'The Harbour League')).toEqual(behind(s, raised.faction));
+  expect(behind(renamed, 'The Harbour League').filter((name) => /palace/i.test(name))).toEqual([]);
+});

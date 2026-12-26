@@ -17,6 +17,7 @@
  */
 import { governingFactionOf } from '../rulingPower.js';
 import { isVeiledPower } from '../people/cardVeil.js';
+import { nobodyGoverns } from '../people/seatKeeper.js';
 import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
 import { readerFaceOf } from '../seat/readerFace.js';
 import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
@@ -55,6 +56,17 @@ function occupiersLineShown(settlement, desc) {
 }
 
 /**
+ * THE GOVERNMENT'S OWN LINE AS IT IS PRINTED, one reader for the page, the book, the journal and the exports (`display/governmentHead.js`): '' where the record holds none, and where the
+ * way of one person (an office, a crown, a steward) would be told while nobody holds the seat and no government of the crisis stands in.
+ * @param {any} settlement @returns {string}
+ */
+export function governmentLineShown(settlement) {
+  const seat = settlement?.powerStructure?.seat;
+  if (!seat || typeof seat !== 'object' || (nobodyGoverns(settlement) && ['office', 'crown', 'steward'].includes(String(seat.way)))) return '';
+  return text(powerDescShownOf(settlement, /** @type {any} */ (governingFactionOf(settlement)), occupiersLineShown(settlement, seat.crisis?.government?.desc || seat.desc)));
+}
+
+/**
  * @param {any} settlement @param {{ reader?: boolean }} [at] `reader`: a shared page, or the maker's preview of one
  * @returns {SeatHead | null} null where the record holds no power at all in the seat
  */
@@ -82,8 +94,7 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
   return {
     government: text(printedGovernmentName(raw)),
     modifier: governingModifierWordsOf(settlement),
-    // the way of one person (an office, a crown, a steward) is not told while nobody holds the seat and no government of the crisis stands in
-    line: seat.vacant === true && !seat.crisis?.government && ['office', 'crown', 'steward'].includes(String(seat.way)) ? '' : text(powerDescShownOf(settlement, row, occupiersLineShown(settlement, seat.crisis?.government?.desc || seat.desc))),
+    line: governmentLineShown(settlement),
     seat: { name: seatPowerOf(settlement), strength: text(row?.powerLabel) },
     ruler: person ? { name: person.shown, title: rulerWordsOf(settlement, person.name) || person.title } : null,
     absence,

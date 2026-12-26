@@ -48,7 +48,7 @@ export const CRIME_LINE_FACTS = Object.freeze({
   'one head': (/** @type {CrimeLineFacts} */ f) => f.oneHead === true,
 });
 
-/** @typedef {{ officialsInPay: number|null, captureState: string, corruptOfficials?: number|null, oneHead?: boolean, scandal?: boolean, unpaidRule?: boolean }} CrimeLineFacts */
+/** @typedef {{ officialsInPay: number|null, captureState: string, corruptOfficials?: number|null, oneHead?: boolean, scandal?: boolean, unpaidRule?: boolean, occupiersRule?: boolean }} CrimeLineFacts */
 /** @typedef {{ opens: string, falseWhere: keyof typeof CRIME_LINE_FACTS, says: string }} CrimeLineDeclaration */
 
 /** @param {string} opens @param {keyof typeof CRIME_LINE_FACTS} falseWhere @param {string} says @returns {Readonly<CrimeLineDeclaration>} */
@@ -105,6 +105,7 @@ export function crimeLineFactsOf(settlement, audience) {
     captureState: audience === 'dm' ? String(settlement?.powerStructure?.criminalCaptureState ?? '') : '',
     // two facts that no veil covers: the tension is printed to every reader, and so are the size and who rules
     scandal: scandalStands(settlement), unpaidRule: ruledWithoutPay(settlement),
+    occupiersRule: /** @type {{ powerStructure?: { seat?: { kind?: unknown } | null } | null } | null | undefined} */ (settlement)?.powerStructure?.seat?.kind === 'occupation',
   };
 }
 
@@ -152,7 +153,7 @@ function ofThePaid(opens) { return Object.freeze({ opens, falseWhere: /** @type 
 function ofTheUnpaid(opens) { return Object.freeze({ opens, falseWhere: /** @type {const} */ ('somebody is paid to rule') }); }
 const PAID_RULE_FACTS = Object.freeze({
   'nobody is paid to rule': (/** @type {CrimeLineFacts} */ f) => f.unpaidRule === true,
-  'somebody is paid to rule': (/** @type {CrimeLineFacts} */ f) => f.unpaidRule !== true,
+  'somebody is paid to rule': (/** @type {CrimeLineFacts} */ f) => f.unpaidRule !== true || f.occupiersRule === true, // the occupiers decide, and nobody says that they are not paid
 });
 
 /** @type {Map<unknown, Map<string, unknown>>} */

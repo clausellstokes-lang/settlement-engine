@@ -876,7 +876,11 @@ export function houseBacksOnPageOf(settlement) {
   const ofSeatOrFaith = (/** @type {any[]} */ (settlement.institutions)).filter((inst) => OF_SEAT_OR_FAITH.test(String(inst?.category ?? inst?.priorityCategory ?? '')));
   const { walls } = partitionDefenseInstitutions(settlement.institutions);
   const heldBy = new Set([...ofSeatOrFaith, ...walls].map((inst) => String(inst?.name || '')));
-  const led = (/** @type {string} */ name, /** @type {HouseBack} */ back, /** @type {HouseBack[]} */ all) => back.basis !== 'crisis' || (all.every((b) => b.share <= back.share) && !(heldBy.has(name) && raisedByCrisis(back.faction)));
+  // the seat's own houses and the faith's by the catalogue too: a palace is the seat's, whatever list it stands in
+  const ofTheirs = (/** @type {string} */ name) => heldBy.has(name) || ['government', 'religious'].includes(Object.entries(backingRowFor(name)?.shares ?? {}).sort((x, y) => y[1] - x[1])[0]?.[0] ?? '');
+  // a power that a crisis raised is known by every name it has borne, so a new name moves no house
+  const raised = new Set(/** @type {any[]} */ (settlement.powerStructure?.factions ?? []).filter((f) => [nameOf(f), ...(Array.isArray(f?.formerNames) ? f.formerNames : [])].some((n) => raisedByCrisis(n))).map((f) => nameOf(f)));
+  const led = (/** @type {string} */ name, /** @type {HouseBack} */ back, /** @type {HouseBack[]} */ all) => back.basis !== 'crisis' || (all.every((b) => b.share <= back.share) && !(ofTheirs(name) && raised.has(back.faction)));
   for (const name of backs.keys()) {
     const standing = (calm.get(name) || []).filter((back, _i, all) => counts(back) && led(name, back, all));
     const kept = calm === backs ? standing : (backs.get(name) || []).filter((back) => counts(back) && standing.some((b) => b.faction === back.faction));

@@ -27,7 +27,7 @@
  */
 import { rulingChainOf } from '../dossier/powerStrata.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { powerNameWithArticle, powerSentenceName, withPossessiveTurned } from './powerSentenceName.js';
-import { seatKeeperOf } from '../people/seatKeeper.js';
+import { nobodyGoverns, seatKeeperOf } from '../people/seatKeeper.js';
 import { drawDeclared, resolveDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { textOf } from '../facts/textOf.js';
@@ -373,7 +373,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   } else if (chain.absence?.kind === 'missing_seat') {
     // THE VACANCY IS THE FIRST FACT (the chair's condition (b), 2026-11-09): 65 of the 1,000. Then what
     // fills the gap, from the record: the claimants it names, else the power governing without a head.
-    sentences.push(`No one holds the seat at ${place}.`);
+    sentences.push(nobodyGoverns(s) ? `No one holds the seat at ${place}.` : `The seat at ${place} stands empty, and a regent governs.`);
     // TAIL-DISPLAY-CIVIC-3 V1: a claimant power's catalogue label takes the leaf's prose form ("Noble Claimant (Senior
     // Line)" -> "The Senior Line"), its "The" lowered after the first; a claimant's own name is left as it is
     const claimants = (Array.isArray(chain.absence.claimants) ? chain.absence.claimants.map(text).filter(Boolean) : [])

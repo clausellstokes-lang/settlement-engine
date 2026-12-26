@@ -203,6 +203,19 @@ const AT_THE_TABLE = 'They are always at the table, but cannot set their own ter
 /** What a power of little weight says in its place (`generators/power/factionStanding.js :: LADDER`). */
 const ON_FEW_MATTERS = 'They have a say on only a few matters; on everything else they side with whoever will deal with them that week.';
 
+/**
+ * Can the hall settle nothing large without this power: is it at odds with the one that rules, or does it take no orders of it, or has it bought its people? The criminals whom the
+ * hall leaves alone or hunts are none of these (`seatState.js`). @param {Rec} s @param {Rec[]} rows @param {Rec} row
+ */
+function hallHasToAsk(s, rows, row) {
+  const seat = rows.find((r) => r?.isGoverning === true)?.faction;
+  const ties = s.powerStructure?.factionRelationships;
+  return !!seat && Array.isArray(ties) && ties.some((/** @type {Rec} */ t) => Array.isArray(t?.pair) && t.pair.includes(seat) && t.pair.includes(row.faction)
+    && (t.type === 'corrupted' || (t.type === 'tense' && t.captureState !== 'equilibrium') || (t.type === 'competitive' && t.captureState !== 'adversarial' && t.captureState !== 'none')));
+}
+/** A description without the line of a small power, which is not so of this one; where nothing else is said of it, it is at the table. @param {string} desc @returns {string} */
+const withoutFewMatters = (desc) => desc.split(ON_FEW_MATTERS).map((part) => part.trim()).filter(Boolean).join(' ') || AT_THE_TABLE;
+
 /** The grid's name of a power -> the kind of its ready lines. */
 const KIND_OF_NAME = Object.freeze(/** @type {Record<string, keyof typeof POWER_DESCRIPTION_LINES>} */ ({ Manor: 'Nobility', Gentry: 'Nobility' }));
 
@@ -233,6 +246,7 @@ export function ownLineShown(settlement, faction, desc) {
   if (row.isGoverning === true || typeof row.power !== 'number') return out;
   if (WORTH_BUYING.test(out) && share(row) * WORTH_BUYING_WITHIN <= Math.max(...rows.map(share))) out = out.replace(WORTH_BUYING, AT_THE_TABLE);
   if (['Minor', 'Suppressed'].includes(String(row.powerLabel))) out = out.replace(AT_THE_TABLE, ON_FEW_MATTERS); // a seat at the table is a power's that counts
+  if (out.includes(ON_FEW_MATTERS) && (weighsInPlace(row, rows) || hallHasToAsk(s, rows, row))) out = withoutFewMatters(out); // near the ruler, or one the hall cannot act without
   if (out.startsWith(CLERGY_AT_MARGINS)) return weighsInPlace(row, rows) ? out.replace(CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT) : out;
   const denied = deniedLineOf(s, rows, { ...row, desc: out });
   const ready = denied ? readyLine(s, row) : null;

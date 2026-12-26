@@ -67,8 +67,6 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Those who give most in good years also want a say.', 'Those who give the most also want a say.'],
   ['Holds a place in a crew that must be careful, since order is well kept.', 'Holds a place in a crew that must be careful about who is watching.'],
   ['and the charity keeps the poor quiet.', 'and the charity helps the poor through a bad week.'],
-  // the hall's offices, where one person decides and no hall stands (12, 41)
-  ["the hall's offices have taken most of", 'those who govern have taken most of'],
   // a hunted ring that speaks for the place in public (176)
   ['Who speaks for the place to outsiders', 'What outsiders are told about the place'], ['over who speaks for the place to outsiders', 'over what outsiders are told about the place'],
   // a steady council, beside a rule that nobody trusts (119)
@@ -97,8 +95,10 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   // two on one side in every quarrel, where their powers quarrel (260)
   [/\bIn every quarrel this place has, (?=.+ are on the same side, and they seldom need to ask\.)/, 'In most quarrels here, '],
   // an event that decided who rules, where the rule rests on another ground (146); no single master, where one rules (79)
-  // two powers that vote together, where they have no vote (R1 TIES)
-  [/ vote together (against |whenever trade is at stake)/, ' side together $1'],
+  // two powers that vote together, where they have no vote (R1 TIES); the hall's offices, where one person decides and no hall stands (12, 41). Each is known by
+  // the forge's whole sentence: a few words of it may stand in a line that a maker typed
+  [/ vote together (against [^.]+|whenever trade is at stake)(?=, then fight over who keeps the profit\.)/, ' side together $1'],
+  [/( still (?:has|have) (?:its|their) titles, but (?:merchant money and )?)the hall's offices have taken most of (?=(?:its|their) power\.)/, '$1those who govern have taken most of '],
   [/ decided who holds power here, (?=and every household still tells it the way its own side remembers it)/, ' changed who has a say here, '],
   [/\bWith no single master here, getting anything done means winning over several sides\b/, 'Getting anything done here means winning over several sides'],
   // ROUND 2, force (2): "the only authority here", beside a government and those who settle quarrels

@@ -105,8 +105,10 @@ export function reasonHolds(s, reason) {
 const powersOf = (s) => (Array.isArray(s?.powerStructure?.factions) ? s.powerStructure.factions.filter((/** @type {any} */ f) => f && !f.of && f.hidden !== true) : []);
 /** Do the soldiers answer to the seat: its own power is the Military or the occupiers, or no Military stands apart? @param {any} s @returns {boolean} */
 const commandsTheForce = (s) => s?.powerStructure?.seat?.kind === 'occupation' || !powersOf(s).some((f) => !f.isGoverning && powerOfRow(f) === 'military');
-/** The kind of the strongest power beside the seat. @param {any} s @returns {string | null} */
-const rivalOf = (s) => { const name = sharesOf(s).others.find((o) => !o.leans)?.name; return name === undefined ? null : powerOfRow(powersOf(s).find((f) => (f.faction ?? f.name) === name)); };
+/** The strongest power proper beside the seat; a power that a crisis raised is none. @param {any} s */
+const nextOf = (s) => sharesOf(s).others.find((o) => !o.leans);
+/** Its kind. @param {any} s @returns {string | null} */
+const rivalOf = (s) => { const name = nextOf(s)?.name; return name === undefined ? null : powerOfRow(powersOf(s).find((f) => (f.faction ?? f.name) === name)); };
 
 /**
  * Is a reason that holds said? Whose force and whose rival it is, is asked here, at print, so the record keeps the reason: walls and a garrison are no reason
@@ -117,7 +119,7 @@ export function reasonSaid(s, reason) {
   if (!reasonHolds(s, reason)) return false;
   switch (reason.key) {
     case 'walls': case 'garrison': return commandsTheForce(s);
-    case 'near_equal': return !reason.rival || rivalOf(s) === reason.rival;
+    case 'near_equal': return (!reason.rival || rivalOf(s) === reason.rival) && (nextOf(s)?.share ?? 0) >= (sharesOf(s).seat?.share ?? 0) * MAKEUP_BOUNDS.nearEqual;
     case 'lone_tower': return liveInstitutionNames(s).filter((/** @type {string} */ n) => LONE_HOUSES.includes(n)).length === 1;
     default: return true;
   }
@@ -200,13 +202,14 @@ function reasonWords(s, reasons) {
     if (r.key === 'monsters' && raided(s)) line = REASON_LINES.monsters_raids;
     if ((r.key === 'port' || r.key === 'crossroads') && besieged(s)) line = REASON_LINES[`${/** @type {'port' | 'crossroads'} */ (r.key)}_shut`];
     const over = (others[0]?.share ?? 0) > (seat?.share ?? 0);
-    if (r.key === 'near_equal' && over) line = REASON_LINES.near_equal_over;
+    const next = nextOf(s); // the rival this reason was drawn on (`reasonSaid`), and no power that a crisis raised since
+    if (r.key === 'near_equal' && (next?.share ?? 0) > (seat?.share ?? 0)) line = REASON_LINES.near_equal_over;
     if (r.key === 'many_small' && over) line = REASON_LINES.many_small_over; // the sentence before has just named the stronger power
     if (!line) continue;
     const event = r.key === 'magic_disaster' ? eventOfReason(s?.history?.historicalEvents, r) : null;
     const words = lay(line, {
       wall, need: wall === 'the walls' ? 'need' : 'needs', n: String(years), event: String(event?.name ?? '').replace(/^The /, 'the '),
-      ...(others[0] ? rivalWords(others[0].name) : {}),
+      ...(next ? rivalWords(next.name) : {}),
     });
     if (!said.includes(words)) said.push(words);
   }

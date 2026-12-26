@@ -486,7 +486,7 @@ function powersNamed(source, re, key) {
  * Suppressed, "built around the hall" where the roster holds none, "the harbour" where no docks stand, "timber" in the
  * desert). Each clause prints only where the record holds its fact, from the record's own readers (`rulerKind`, the
  * crisis, the route and the trade lists, the roster, a power's own standing):
- *   estates          a lord rules, or a landed power stands (not Suppressed); else the clause is struck
+ *   estates          a lord rules, or a landed power stands (not Suppressed) and no elder rules; else the clause is struck
  *   patronage, law   not an elder's rule (an elder, headman or household council rules by custom: the twin says so)
  *   civic association not an elder's rule (the lord's, priest's and occupier's are struck above)
  *   clan             an elder's rule; caravan: a road that is not isolated, and goods in or out
@@ -521,7 +521,7 @@ function scopeAgainstRule(phrase, source, facts) {
   if (guilds.length && guilds.every((g) => g.standing === 'Suppressed')) {
     out = out.replace('run by guild and estate', 'run by its estates').replace(', under temple and guild', ', under the temple');
   }
-  const estates = kind === 'lord' || powersNamed(source, ESTATE_POWER, 'estate').some((p) => !!p.standing && p.standing !== 'Suppressed');
+  const estates = kind === 'lord' || (!elder && powersNamed(source, ESTATE_POWER, 'estate').some((p) => !!p.standing && p.standing !== 'Suppressed')); // under the Elders no estate runs the place
   // MS-1 ROUTES 3: "caravan" stands on the trade the page PRINTS (tradeListDisplay.js :: tradeListsAsPrinted), not the record's
   const printedTrade = tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (source));
   const caravan = facts.route !== 'isolated' && passingTradeEarns(source) && (printedTrade.imports.length > 0 || printedTrade.exports.length > 0);

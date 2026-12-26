@@ -21,6 +21,7 @@ const ruler = (s) => s.npcs.find((n) => (n.memberships || []).some((m) => m.rank
 const CHANGES = Object.freeze({
   'no-force': (row) => { let at = row; for (let house = orderForceOf(at.settlement).houses[0]; house; house = orderForceOf(at.settlement).houses[0]) { const next = one(at, { kind: 'remove-institution', name: house.name }); if (!next) break; at = next; } return at; },
   crisis: (row) => one(row, { kind: 'add-crisis', type: 'indebted' }) ?? one(row, { kind: 'add-crisis', type: 'insurgency' }),
+  occupied: (row) => one(row, { kind: 'add-crisis', type: 'occupied' }),
   'crisis-off': (row) => one(row, { kind: 'remove-crisis', type: [row.settlement.stress].flat()[0]?.type }),
   ruler: (row) => one(row, { kind: 'choose-ruler', power: another(rulerChoicesOf(row.settlement)) }),
   government: (row) => one(row, { kind: 'choose-government', name: another(governmentChoicesOf(row.settlement)) }),
@@ -51,6 +52,10 @@ const TOWNS = Object.freeze([
   ['city', 'p2-city-37', null, 'no-force'], ['city', 'p2-city-9', null, 'import'], ['city', 'p2c-city-3', 'politically_fractured', 'government'], ['city', 'p2c-city-9', 'monster_pressure', 'ruler-gone'],
   ['metropolis', 'p2-metropolis-31', null, 'no-force'], ['metropolis', 'p2c-metropolis-14', 'mass_migration', 'ruler-gone'],
   ['village', 'p2-village-12', null, 'ruler'], ['town', 'p2-town-3', null, 'government'], ['town', 'p2-town-9', null, 'smaller'], ['city', 'p2-city-3', null, 'ruler-gone'],
+  // the reads of 2026-12-26
+  ['hamlet', 'q-hamlet-x-8', null, 'occupied'], ['hamlet', 'q-hamlet-mass_migration-1', 'mass_migration', 'larger'], ['village', 'q-village-succession_void-11', 'succession_void', 'smaller'], ['town', 'q-town-infiltrated-4', 'infiltrated', 'crisis-off'],
+  ['town', 'q-town-succession_void-1', 'succession_void', 'no-force'], ['town', 'q-town-x-9', null, 'crisis'], ['city', 'q-city-succession_void-11', 'succession_void', 'government'], ['metropolis', 'q-metropolis-x-6', null, 'occupied'],
+  ['metropolis', 'q-metropolis-mass_migration-2', 'mass_migration', 'crisis'],
 ]);
 /** @type {ReturnType<typeof whoRulesPageOf>[]} */ let pages = [];
 /** @type {Set<string>} */ const made = new Set();

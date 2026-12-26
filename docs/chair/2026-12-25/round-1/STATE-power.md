@@ -3,6 +3,42 @@
 Lane `lane/slips-power-2026-12-25`. The lists are `power.md` beside this file (nine classes) and `docs/chair/2026-12-25/round-2/again-power.md` on `lane/r2-after-2026-12-25` (six classes).
 What the lane did before stands in `docs/chair/2026-12-25/slips/STATE-power.md`; the numbers of the new sentences go on from there.
 
+## THE LAST ROUND, 2026-12-26: the eight points of the reads
+The line for this round is the chair's: a fault is cured only if somebody meets it who forges a settlement, reads its pages and makes one change or two. The points stand in
+`docs/chair/2026-12-26/reads/power.md` on `lane/reads-2026-12-26`; each was asked first on the head of the day, and none of them was cured there. In the lane now: join 7 at b2d019e5
+and `lane/slips-defence-2026-12-25` at 0b291034 (its houses of crime are asked for point 3).
+1. Cured, `ownLineHolds.js :: ownLineShown`: a power near the ruler's strength, one of the three strongest, or one the hall cannot act without (at odds with it, taking no orders, or with
+   people in the hall bought) goes without "They have a say on only a few matters ..."; the rest of its line stands. Print only.
+2. Cured: `dossier/seatHead.js :: governmentLineShown` is the one reader for the page, the book, the journal and the exports (`display/governmentHead.js`).
+3. Cured, `tieGround.js :: smallCrime`: a small dealing is one where no gang and no guild of thieves stands (`defenceTruths.js :: noGangHere`) and the two powers are in no open conflict; the
+   few are told by what they do (`smallDealingKind`). Where there is more, the forge's own line of the hunt stands.
+4. Cured: `people/seatKeeper.js :: nobodyGoverns` is the one question of a line that says that nobody governs; a regency answers it with no. The ties, the government's line and the account of
+   who governs ask it. An empty seat leads no hunt while the Military makes arrests; with no force nobody is sent.
+5. Cured, `whyThisGovernment.js`: the words name the rival the reason was drawn on, and it falls silent where that power is no longer nearly as strong. A power that a crisis raised is no
+   rival of this kind. `reasonSaid`, `reasonWords` and one helper (`nextOf`) changed and nothing else, so class 43 of `lane/r3-crises-2026-12-26` merges beside it.
+6. Cured: soldiers under the occupiers' command do as the occupiers say, and nobody says there that those who decide are not paid (`crimeLineDisqualifiers.js`).
+7. Cured: a line that a maker typed on the page of one person never reaches `linesSaidAnew.js` (`makersWords.js :: isTypedForAPerson`, by the person's own ledger), and the two rows that
+   matched a few words of a sentence now ask for the forge's whole sentence. A line typed before the ledger held a mark has none; the whole sentences keep it safe.
+8. Cured, a few lines in `powerSupport.js :: houseBacksOnPageOf`: a power that a crisis raised is known by every name it has borne, and a palace is the seat's by the catalogue.
+The two not yet checked:
+- The raw stored line of a power does reach the list "Who rules": `townEdit/rulerChoose.js :: rulerChoicesOf` hands over `row.desc` as stored, where the Power page prints
+  `powerDescShownOf`. That page is closed to visitors today, so it is written down and not cured. The cure would be `powerDescShownOf(settlement, row, row.desc)` for `line`.
+- `kindClaimNotFlat.test.jsx` compares with the function it tests and would not see point 1. Rule 3.1 of `tests/helpers/whoRulesPages.js` does: it reads the shares and the printed ties.
+From `lane/r3-copies-2026-12-26`: "run by its estates" under the Elders, cured by one line (`summary/settlementQuickGuide.js`). Its class 19 is cured there.
+
+FOR THE JOIN, one line. When `src/domain/people/chosenLines.js` stands in the tree, `written` in `src/domain/people/cardPlaceShown.js` becomes
+`const written = (c, field, settlement, line) => isChosen(/** @type {Record<string, unknown>} */ (c), field) || isMakersWords(settlement, line);`
+with `import { isChosen } from './chosenLines.js';`. It asks the same ledger that is asked today.
+
+New rules, 3.1 to 3.8, stand in `tests/helpers/whoRulesPages.js` and are asked of births and of changed settlements; every one was red on the lane before the cures. Three older rules were
+set to the new truth, the reason beside each: a hunt of a gang with a small share (1.1), a regency (1.2), soldiers under the occupiers (2.1).
+
+### Left for after the opening
+- "Its influence is advisory" of a magical power above the ruler but not among the two strongest.
+- Merchants who "keep the rules that suit" while the occupiers rule and people no longer follow the seat: a doubt, not a fault shown.
+- A crisis's other government over an empty seat (a council of war laid on a regency) is told as a regent's in the account of who governs: three changes in a row.
+- The raw line in the list "Who rules", above.
+
 ## STOPPED 2026-12-26 07:23 UTC
 For somebody who knows nothing of the work so far. The lane is `lane/slips-power-2026-12-25`. Nothing on it is half done.
 
@@ -161,3 +197,10 @@ Power, a power's card, by its culture:
 145. There are clergy here, but they have little say in how the place is run; organized crime has pushed them aside.
 Defence, a crime:
 146. They get past the port officials with bribes. (by water, where nobody patrols)
+The last round, 2026-12-26 (Power, the ties; the account of who governs; "{does}" is what the few do: deal in stolen goods, smuggle, live by gambling, live by crime):
+138. The {ruler} keep an eye on the few who {does}, and do little more. (99, by what they do)
+139. The Military knows who {does} here, and leaves them be while nothing worse comes of it. (105, by what they do)
+140. The hunt for {crime} goes on, but nobody holds the seat to lead it.
+141. While nobody holds the seat, {crime} is left alone. It keeps its head down, because it needs the hall standing to feed off it.
+142. The Military is now about as strong as the {ruler}, and while nobody holds the seat little is decided without it.
+143. The seat at {settlement} stands empty, and a regent governs.

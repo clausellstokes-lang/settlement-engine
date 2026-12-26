@@ -18,6 +18,15 @@ test('the lines that hold a name', () => {
   expect(lineSaidAnew('Only the masters of the Artisans know how to make what the Merchants sell, so the merchants pay their price.')).toBe('Nobody else here can make what the Artisans make, so the merchants pay their price.');
   expect(lineSaidAnew('In every quarrel this place has, Balduin Frühauf and Autberta Brandt are on the same side, and they seldom need to ask.')).toBe('In most quarrels here, Balduin Frühauf and Autberta Brandt are on the same side, and they seldom need to ask.');
 });
+test('a few words of a line of the forge, in another sentence, are no line of the forge', () => {
+  for (const typed of ['Get the two houses to vote together against the new wall.', "Find out why the hall's offices have taken most of the grain."]) expect(lineSaidAnew(typed)).toBe(typed);
+  expect(lineSaidAnew('The Merchants and the Artisans vote together against the Manor, then fight over who keeps the profit.')).toBe('The Merchants and the Artisans side together against the Manor, then fight over who keeps the profit.');
+});
+test('a line that a maker typed on the page of one person stands, the whole of a line of the forge among them', () => {
+  const typed = 'Holds the seat, and people accept it.';
+  expect(churchLineShown(typed, { config: { culture: 'latin' } })).not.toBe(typed);
+  expect(churchLineShown(typed, { config: { culture: 'latin' }, npcs: [{ name: 'A', activeConstraint: typed, _userEdits: { activeConstraint: { value: typed } } }] })).toBe(typed);
+});
 test('what a maker wrote is never touched, and what is no line comes back', () => {
   const own = "The Manor still has its titles, but the hall's offices have taken most of its power.";
   expect(churchLineShown(own, { config: { culture: 'latin' } })).toBe('The Manor still has its titles, but those who govern have taken most of its power.');

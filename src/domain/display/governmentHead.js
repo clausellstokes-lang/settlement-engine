@@ -9,10 +9,10 @@
  *
  * Pure.
  */
-import { churchLineShown } from './churchLinesElsewhere.js';
 import { governmentOwnName, powerNameListed, withOwnName } from './powerOwnName.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { rulingChainOf } from '../dossier/powerStrata.js';
+import { governmentLineShown } from '../dossier/seatHead.js';
 import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
 import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { curbLineOf } from '../seat/crisisCurb.js';
@@ -38,14 +38,13 @@ export function governmentHeadOf(settlement, { audience = 'owner' } = {}) {
   const chain = rulingChainOf(settlement, { audience });
   const person = chain.npc?.name || '';
   const worn = rulerWordsOf(settlement, person) || chain.npc?.role || ''; // the seat's title, a body's first member's among them (seat/rulerTitleShown.js)
-  const governs = held.crisis?.government ?? held;
   return {
     government: String(printedGovernmentName(governmentNameOf(settlement)) || ''),
     seat: seatPowerOf(settlement),
     governmentListed: withOwnName(String(printedGovernmentName(governmentNameOf(settlement)) || ''), governmentOwnName(settlement)),
     seatListed: powerNameListed(settlement, seatPowerOf(settlement), { reader: audience === 'reader' }),
     ruler: person ? [rulerNameBeside(settlement, person), worn].filter(Boolean).join(', ') : chain.absence?.line || '',
-    how: typeof governs.desc === 'string' ? String(churchLineShown(governs.desc, settlement)) : '',
+    how: governmentLineShown(settlement),
     why: [whyLineOf(settlement, { audience }), audience === 'owner' ? curbLineOf(settlement) : ''].filter(Boolean).join(' '),
   };
 }
