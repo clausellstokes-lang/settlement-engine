@@ -59,7 +59,9 @@ Each has a case that was red at the end commit before it (7cf8c9676f).
 3. The maker's own words: cured for the danger and the founder, and for every line of the founding and of the tensions of today, the sides of a tension with them: `isMakersWords` is asked first.
 4. A house laid today in an old event: cured for every set of `HISTORY_DESC_SIBLINGS`. A stored line gives way to its twin, which claims less, or to a member that a crisis decides, and never to a
    fuller one for the sake of a house.
-Types, the strict count, lint, the build and the smoke test are green. The wider run of the tests that name a touched file is under way.
+Types, the strict count, lint, the build and the smoke test are green. Every test that names a touched part was run on this lane (651 files), and each file that is red here on the end commit before
+it: what is red here is red there, under the same names. One test was set to a new truth: the table of the culture's lines (`institutionDescChurchTwins.test.js`) now also takes a line of the plain table
+as a source, for such a line now goes through that step. The dormancy fence of the riders stands; its number does not move.
 
 ## Lines changed in files of other lanes
 `institutionDisplayName.js` (one service), `npcInteriorityRead.js` (the words "lives on"), `saidLines.js` (three exclusions), `printedNames.js` (six names), `factVocabulary.js`, `factsOf.js`, `factLayers.js` and `institutions.js` (two atoms: `several taverns`, `a steward rules`),
