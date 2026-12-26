@@ -64,6 +64,8 @@ describe('every combination gives a line', () => {
         for (const [prosperity, stability] of [['Poor', 'Stable'], ['Wealthy', 'Stable'], ['Moderate', 'Tense (x)'], ['Moderate', 'Rigid'], ['Moderate', 'Stable']]) ask(place({ tier, prosperity, stability, factions: [row(words(speaker), 20)] }));
         for (const type of CRISIS_KINDS) for (const isGoverning of [true, false]) ask(place({ tier, stress: [{ type }], factions: [row(speaker === 'general' ? 'The Lamplighters' : words(speaker), 20, { isGoverning }), row(other, 19, { isGoverning: !isGoverning })] }));
         for (const power of [10, 30]) for (const other of [OTHER, speaker === 'general' ? 'The Creditors' : 'The Newcomers']) ask(place({ tier, factions: [row(words(speaker), 20), row(other, power), row('The Occupiers', 5)] }));
+        // a power a crisis raised is spoken of as that while the crisis stands (round 1, the third reading)
+        for (const [name, type] of RAISED.filter(([name]) => name !== words(speaker))) ask(place({ tier, stress: [{ type }], factions: [row(words(speaker), 20), row(name, 12)] }));
         ask(place({ tier, factions: [row(words(speaker), 20), row('The Second Ones', 5, { contestsNiche: words(speaker), of: { merchants: 'merchant', artisans: 'craft', religion: 'religious', military: 'military', nobility: 'noble', mages: 'arcane', crime: 'criminal' }[speaker] })] }));
       }
     }

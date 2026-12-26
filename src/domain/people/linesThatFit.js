@@ -749,7 +749,7 @@ export function withPeopleShown(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object') return settlement;
   const told = options.narrated === true;
   const memo = MEMO.get(settlement);
-  if (memo && memo.told === told) return /** @type {T} */ (memo.out);
+  if (memo && memo.told === told) return madeFrom(/** @type {T} */ (memo.out), settlement);
   const out = madeFrom(withTheRiteOfThePlace(withRolesOfTheCulture(peopleLinesThatFit(settlement, options))), settlement);
   MEMO.set(settlement, { told, out });
   if (out !== settlement) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), { told, out });

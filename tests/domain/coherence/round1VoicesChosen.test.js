@@ -15,6 +15,7 @@ import { personAttributeOptions } from '../../../src/domain/townEdit/personAttri
 import { burnsItsDead } from '../../../src/domain/display/riteOfTheDead.js';
 import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
+import { marksComeWithTheirLines } from '../../helpers/townEditProof.js';
 import { bornAs, loadGenerationLawPayloads } from '../../helpers/round1Births.js';
 
 /** @type {any[]} */ let births = [];
@@ -112,5 +113,19 @@ describe('the verdict of a rumour', () => {
     const u = step(t, { kind: 'edit-rumours', rumours: { edits: { ...t.dmNotes.rumours.edits, [two.id]: { words: 'Another tale.' } }, added: [] } });
     expect(u.dmNotes.rumours.edits[one.id].truth).toBe(truth);
     expect(surfaces(u).export).toContain('Anna Bell holds the secret, not Otto Reed');
+  });
+});
+
+describe('the proof of a change', () => {
+  test('lets a mark pass only with its own line: one on another line of a card that did change is a difference', () => {
+    const was = { id: 'n', goal: { short: 'a', long: 'b' }, secret: { what: 'c', stakes: 'd' } };
+    const now = (/** @type {any} */ marks) => ({ ...was, goal: { ...was.goal, short: 'x' }, _userEdits: marks });
+    expect(marksComeWithTheirLines(was, now({ 'goal.short': {} }))).toBe(true);
+    for (const wrong of ['goal.long', 'secret.what', 'secret.stakes', 'plotHooks.0']) {
+      expect(marksComeWithTheirLines(was, now({ [wrong]: {} })), wrong).toBe(false);
+      expect(marksComeWithTheirLines(was, now({ 'goal.short': {}, [wrong]: {} })), wrong).toBe(false);
+    }
+    expect(marksComeWithTheirLines(was, { ...was, secret: { what: 'y', stakes: 'd' }, _userEdits: { 'secret.what': {}, 'secret.stakes': {} } })).toBe(true);
+    expect(marksComeWithTheirLines(was, now(undefined)), 'no mark moved').toBe(false);
   });
 });

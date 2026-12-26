@@ -117,7 +117,7 @@ const SUBJECT_FIELDS = Object.freeze(/** @type {Record<string, readonly string[]
  * @property {{ tab: string, name: string }} card the card that holds the matter
  */
 
-/** @type {WeakMap<object, ReadonlyArray<RumorWords>>} */ const MEMO = new WeakMap();
+/** @type {WeakMap<object, { of: object, out: ReadonlyArray<RumorWords> }>} the words of a copy, beside the stored record they were read with */ const MEMO = new WeakMap();
 
 /**
  * THE FRAME: the pool a rumor's telling is drawn from, and the keyed place in it the draw starts at. An opened subject's
@@ -195,14 +195,15 @@ export function rumorLiftable(settlement, rumorId) {
  */
 export function townRumorWordsOf(settlement) {
   if (!settlement || typeof settlement !== 'object') return Object.freeze([]);
+  const of = storedRecordOf(settlement);
   const held = MEMO.get(settlement);
-  if (held) return held;
+  if (held?.of === of) return held.out;
   /** @type {Set<string>} WITHIN ONE TOWN NO SENTENCE PRINTS TWICE (N-112 point 1) */
   const said = new Set();
   const made = townRumorsOf(settlement).map((r) => tell(settlement, r, said)).filter((w) => w !== null);
   // RUMOURS EDIT 1: the maker's stored choices laid over the made set (`rumourEdits.js`); with none, the made set as it is
   const out = Object.freeze(layRumourEdits(settlement, /** @type {RumorWords[]} */ (made)));
-  MEMO.set(settlement, /** @type {ReadonlyArray<RumorWords>} */ (out));
+  MEMO.set(settlement, { of, out: /** @type {ReadonlyArray<RumorWords>} */ (out) });
   return /** @type {ReadonlyArray<RumorWords>} */ (out);
 }
 
@@ -349,7 +350,7 @@ function truthWordsOf(s, matter, ids, line = '') {
  * @param {Record<string, unknown>} s @param {RumorWords[]} made @returns {RumorWords[]}
  */
 function layRumourEdits(s, made) {
-  const { edits, added, removed } = rumourEditsOf(s);
+  const { edits, added, removed } = editsHeldOf(s);
   if (!Object.keys(edits).length && !added.length && !removed) return made;
   const facts = rumorFactsOf(s);
   const byId = new Map(townRumorsOf(s).map((r) => [r.id, r]));
@@ -393,7 +394,11 @@ function layRumourEdits(s, made) {
   return out;
 }
 import { coldBetweenPowers, coldBetweenTwo, rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
+import { storedRecordOf } from '../display/storedRecord.js';
 import { houseFamilyOf } from '../voices/houseFamily.js'; import { smallTaleHeld } from './heldByTheCard.js'; import { riteLineShown } from '../display/riteOfTheDead.js';
+
+/** The maker's choices, read where they are stored: a narrated copy holds those of the day it was narrated. @param {Record<string, unknown>} s */
+const editsHeldOf = (s) => rumourEditsOf(storedRecordOf(s));
 
 /**
  * THE PLACES OF A RUMOUR THAT NAME A PERSON (RUMOURS EDIT 2): the slots its pool's lines hold; beside the maker's own words
@@ -417,7 +422,10 @@ export function namedSlotsOf(pool, written = false) {
 function namedBesideWords(s, c, pool, r = null) {
   if (!c.people) {
     const words = ` ${lettersOf(c.words)} `;
-    return [...rumorFactsOf(s).people].map(([id, n]) => ({ id, at: spokenNameOf(n) ? words.indexOf(` ${lettersOf(spokenNameOf(n))} `) : -1 }))
+    // by the name the copy has, and by the one the stored record has: the words may be younger than a narrated copy
+    const now = rumorFactsOf(storedRecordOf(s)).people;
+    const at = (/** @type {Record<string, unknown> | undefined} */ n) => (n && spokenNameOf(n) ? words.indexOf(` ${lettersOf(spokenNameOf(n))} `) : -1);
+    return [...rumorFactsOf(s).people].map(([id, n]) => ({ id, at: Math.max(at(n), at(now.get(id))) }))
       .filter((x) => x.at >= 0).sort((a, b) => a.at - b.at).map((x) => x.id);
   }
   const own = namedSlotsOf(pool);
@@ -427,7 +435,7 @@ function namedBesideWords(s, c, pool, r = null) {
 
 /** The maker's choice on a rumour, or an added rumour's own. @param {Record<string, unknown>} s @param {string} id @returns {import('./rumourEdits.js').RumourChoice | undefined} */
 function choiceOn(s, id) {
-  const { edits, added } = rumourEditsOf(s);
+  const { edits, added } = editsHeldOf(s);
   return id.startsWith(OWN_RUMOUR_PREFIX) ? added.find((a) => a.id === id) : edits[id];
 }
 
@@ -453,7 +461,7 @@ function chosenMayBeNamed(s, id) {
  */
 export function rumourNamesOf(s, id) {
   if (!townRumorWordsOf(s).some((w) => w.id === id)) return null;
-  const { edits, added } = rumourEditsOf(s);
+  const { edits, added } = editsHeldOf(s);
   if (id.startsWith(OWN_RUMOUR_PREFIX)) {
     const a = added.find((x) => x.id === id);
     return a ? { people: a.words ? namedBesideWords(s, a, a.pool || '') : Object.values(a.people || {}), powers: [], place: str(a.place) } : null;
@@ -472,7 +480,7 @@ export function rumourNamesOf(s, id) {
  * @param {Record<string, unknown>} s @param {string} id @returns {Array<{ line: number, text: string }>}
  */
 export function readyWordsOf(s, id) {
-  const { edits, added } = rumourEditsOf(s);
+  const { edits, added } = editsHeldOf(s);
   const facts = rumorFactsOf(s);
   const names = (/** @type {Record<string, string> | undefined} */ people) => Object.fromEntries(Object.entries(people || {}).map(([k, who]) => [k, spokenNameOf(facts.people.get(who))]));
   const own = added.find((a) => a.id === id);

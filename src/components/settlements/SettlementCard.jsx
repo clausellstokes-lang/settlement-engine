@@ -7,6 +7,7 @@ const DestroySettlementControl = lazy(() => import('./DestroySettlementControl.j
 // AUDIT-2.2 — the paid-rights floor: a lapsed plan can always extract what it
 // made. A retention-frozen card keeps a read-only PDF export. Lazy so the jsPDF
 // chunk stays out of the Library first paint (mirrors CampaignFolder's export).
+const recordForExport = (...args) => import('./recordForExport.js').then((m) => m.recordForExport(...args)); // a rumour a share shows stays the one it was
 const generateSettlementPDF = (...args) =>
   import('../../utils/generateSettlementPDF.js').then(m => m.generateSettlementPDF(...args));
 import { EFFECT_CATEGORIES } from '../../lib/relationshipGraph.js';
@@ -191,7 +192,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       // The library holds nothing of a frozen settlement: this press alone asks for its one record, and keeps none of it.
       const record = s.settlement || await import('../../lib/saves.js').then(({ saves }) => saves.readForExport(s.id));
       if (!record) throw new Error('the frozen settlement could not be read');
-      await generateSettlementPDF(record, {
+      await generateSettlementPDF(await recordForExport(record, s.gallery_member_overrides), {
         phase: canonPhaseOf(s),
         ...(s.dossier_edits?.length ? { dossierEdits: s.dossier_edits } : {}), // row 1223: the maker's words, where there are any
         customTraditions: Array.isArray(authoredRites) ? authoredRites : null,

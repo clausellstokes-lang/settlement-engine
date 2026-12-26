@@ -89,6 +89,15 @@ function partDifferences(name, a, b, out, at = name) {
   out.push({ op: 'change', thing: { kind: 'part', name }, at });
 }
 
+/** The lines of a card that one choice lays together. */
+const CHOSEN_TOGETHER = [['secret.what', 'secret.stakes'], ['presentation.impression', 'presentation.disposition', 'presentation.behaviour']];
+/** Whether every mark that was laid, moved or taken off stands on a line that changed with it, or on one that the same choice laid. */
+export function marksComeWithTheirLines(before, after) {
+  const at = (card, path) => path.split('.').reduce((o, k) => (o === null || o === undefined ? undefined : o[k]), card);
+  const moved = keysOf(before._userEdits, after._userEdits).filter((path) => !sameJson(before._userEdits?.[path], after._userEdits?.[path]));
+  return moved.length > 0 && moved.every((path) => [path, ...(CHOSEN_TOGETHER.find((lines) => lines.includes(path)) ?? [])].some((line) => !sameJson(at(before, line), at(after, line))));
+}
+
 function collectionDifferences(spec, a, b, out) {
   const name = spec.path.join('.');
   const ma = keyedOrNull(a ?? [], spec.key);
@@ -103,8 +112,9 @@ function collectionDifferences(spec, a, b, out) {
     if (!mb.has(k)) { out.push({ op: 'remove', thing: thing(k), at: `${name}[${k}]` }); continue; }
     const next = mb.get(k);
     for (const f of keysOf(item, next)) {
-      // the ledger's mark on a line of a person's card that its maker chose (src/domain/people/chosenLines.js) comes with the line, which the delta lists
-      if (spec.kind === 'person' && (f === '_userEdits' || f === '_authored') && keysOf(item, next).some((g) => !g.startsWith('_') && !sameJson(item[g], next[g]))) continue;
+      // the ledger's mark on a line of a person's card that its maker chose (src/domain/people/chosenLines.js) comes with the line, which the delta lists:
+      // a mark on any other line is a difference of its own
+      if (spec.kind === 'person' && (f === '_userEdits' || f === '_authored') && marksComeWithTheirLines(item, next)) continue;
       if (!sameJson(item[f], next[f])) out.push({ op: 'change', thing: thing(k), field: f, at: `${name}[${k}].${f}` });
     }
   }
