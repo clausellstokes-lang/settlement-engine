@@ -35,6 +35,7 @@ import { tellerBetween } from './placeWords.js';
 import { newTiesOf } from './removePerson.js';
 import { holderBack, wordsBack } from './seatKept.js';
 import { wholeNameTest } from './wholeName.js';
+import { newNamesOf } from './newNames.js';
 import { goalsAnew, secretsAnew } from './wordsAnew.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -333,14 +334,6 @@ export function housesToldForSize(before, s) {
   s.townPlaces = { ...s.townPlaces, houses: next };
   const teller = tellerBetween(before.tier, s.tier, housesNamed(s));
   if (teller && Array.isArray(s.goneInstitutions)) s.goneInstitutions = s.goneInstitutions.map((row) => (row && houses.some((m) => m.name === row.name) ? teller.house(row) : row));
-}
-
-/** What a maker has renamed and has no power under its old name today: each former name, and the name it goes by now. @param {Rec} s @returns {Map<string, string>} */
-export function newNamesOf(s) {
-  const here = new Set(powersOf(s));
-  const out = new Map();
-  for (const row of [...list(s.powerStructure?.factions), ...list(s.townPlaces?.powers).map((m) => m.row)]) for (const was of Array.isArray(row.formerNames) ? row.formerNames : []) if (!here.has(was) && !out.has(was)) out.set(was, String(nameOf(row)));
-  return out;
 }
 
 /**
