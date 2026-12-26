@@ -17,9 +17,9 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, StatStrip, BulletList, Ruler } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, StatStrip, Ruler } from '../primitives/Dense.jsx';
 import { defenseHeadline, defenseTone } from '../lib/headlines.js';
-import { Callout } from '../primitives/Callout.jsx';
+import { PlainLines } from './Register.jsx';
 import { GroupHead, Heading, HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, SIZE } from '../theme.js';
@@ -80,6 +80,9 @@ function Entry({ first = false, children }) {
   );
 }
 
+/** What a capability is worth: its state, and its score as a word; '' where the record gives neither. */
+const statusOf = (sc) => [capabilityStatusShown(sc), sc.score != null ? scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, sc.score)))) : null].filter(Boolean).map((w) => safe(w)).join(' · ');
+
 const NAME = { ...type.body_em, fontSize: SIZE.lead };
 const TEXT = type.small;
 
@@ -110,9 +113,10 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
 
       {/* ── Military status override ──────────────────────────────── */}
       {(d.militaryStress || has('status')) && (
-        <Callout tone="bad" kicker="Active crisis">
+        <View style={{ marginBottom: space.sm }}>
+          <Heading level={3} line={false}>Active crisis</Heading>
           {d.militaryStress && (
-            <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['11'] }}>
+            <Text style={type.body_em}>
               {safe(statusCase(crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label) || cap(d.militaryStress.icon || 'Active')))}
             </Text>
           )}
@@ -121,11 +125,11 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
               name="defense.militaryStress.summary"
               defaultValue={d.militaryStress.summary}
               lines={1}
-              style={{ ...type.body, fontSize: pt['9.5'] }}
+              style={type.body}
             />
           )}
           {prose('status')}
-        </Callout>
+        </View>
       )}
 
       {/* ── The two marks at the head ────────────────────────────── */}
@@ -168,7 +172,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
         <Entry key={`rd-${i}`} first={i === 0}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Text style={{ ...NAME, width: 168 }}>{safe(threatPrinted(row.label))}</Text><Text style={{ ...type.label, width: 78 }}>{scoreWordPrinted(row.status)}</Text>
-            <Ruler value={row.score} />
+            {Number.isFinite(row.score) ? <Ruler value={row.score} /> : null}
           </View>
           {row.assess ? <Text style={TEXT}>{safe(row.assess)}</Text> : null}
         </Entry>
@@ -272,7 +276,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
           <PartHeading title="Supporting capabilities">{prose('supporting')}</PartHeading>
           {capabilities.map((sc, i) => (
             <Entry key={`sc-${i}`} first={i === 0}>
-              <Text style={NAME}>{safe(capabilityNameShown(sc.label))}<Text style={type.label}>{`   ${[capabilityStatusShown(sc), sc.score != null ? scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, sc.score)))) : null].filter(Boolean).map((w) => safe(w)).join(' · ')}`}</Text></Text>
+              <Text style={NAME}>{safe(capabilityNameShown(sc.label))}{statusOf(sc) ? <Text style={type.label}>{`   ${statusOf(sc)}`}</Text> : null}</Text>
               {sc.note ? <Text style={TEXT}>{safe(sc.note)}</Text> : null}
             </Entry>
           ))}
@@ -283,11 +287,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
       {d.vulnerabilities?.length > 0 && (
         <View>
           <PartHeading title="Vulnerabilities" />
-          <BulletList
-            items={orderByName(d.vulnerabilities, (v) => label(v) || (typeof v === 'string' ? v : ''))}
-            tone="warn"
-            itemRender={(v) => label(v) || (typeof v === 'string' ? v : '')}
-          />
+          <PlainLines lines={orderByName(d.vulnerabilities, (v) => label(v) || (typeof v === 'string' ? v : '')).map((v) => label(v) || (typeof v === 'string' ? v : ''))} />
         </View>
       )}
 

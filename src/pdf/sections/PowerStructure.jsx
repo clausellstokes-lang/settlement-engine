@@ -18,7 +18,7 @@ import { powerCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import {
-  ChapterBand, ChapterHeadline, HairRule, Ledger, Tag,
+  ChapterBand, ChapterHeadline, Ledger, RegisterHead,
 } from '../primitives/Dense.jsx';
 import { powerHeadline, powerTone } from '../lib/headlines.js';
 import { tickCalendarLabel } from '../../domain/display/humanizeEngineTokens.js';
@@ -102,7 +102,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
       <RuleAndSuccession lineage={p.lineage} occupied={vm?.liveWorld?.occupied || null} />
 
       {/* ── Who really runs this town (the DM view, car 3; self-gating on vm.dm) ── */}
-      <WhoRunsThisTown dm={vm?.dm} settlement={settlement} />
+      <WhoRunsThisTown dm={vm?.dm} settlement={settlement} chapter={chapter} />
     </PageChrome>
   );
 }
@@ -113,6 +113,7 @@ function PlainHead({ children, line = true, ahead = undefined }) {
 }
 
 function bandOf(name, row, modifier = '') {
+  if (!name) return { value: '' };
   return { value: name, after: [row?.powerLabel ? ` (${row.powerLabel.toLowerCase()})` : '', modifier ? ` · ${modifier}` : ''].join('') };
 }
 
@@ -129,37 +130,33 @@ function sentenceCase(word) {
  */
 function RuleAndSuccession({ lineage, occupied }) {
   if ((!lineage || lineage.length === 0) && !occupied) return null;
+  const rows = lineage || [];
   return (
-    <View style={{ marginTop: space.sm }} wrap={false}>
-      <HairRule />
+    <>
       <PlainHead>Rule and succession</PlainHead>
       {occupied && (
-        <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.second, marginBottom: 3 }}>
-          <Text style={{ ...type.body_em, color: palette.bad }}>Occupied. </Text>
+        <Text style={{ ...type.body, marginBottom: 4 }}>
+          <Text style={{ fontWeight: 700, color: palette.ink }}>{'Occupied. '}</Text>
           Held under {occupied.occupier} by right of conquest
           {occupied.sinceTick != null ? ` (since ${tickCalendarLabel(occupied.sinceTick)})` : ''}.
         </Text>
       )}
-      {(lineage || []).map((g, i) => (
-        <View key={`lin-${i}`} style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
-          <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, flex: 1 }}>
-            {g.government || 'Prior government'}
-          </Text>
-          {g.cause && (
-            <Tag tone={g.cause === 'conquest' ? 'bad' : g.cause === 'coup' ? 'warn' : 'muted'}>
-              {humanize(g.cause)}
-            </Tag>
-          )}
-          {g.tick != null && (
-            <Text style={{ ...type.caption, color: palette.faint, fontSize: pt['7.5'], marginLeft: 4 }}>
-              {tickCalendarLabel(g.tick)}
-            </Text>
-          )}
+      {rows.length > 0 && <RegisterHead cells={LINEAGE_HEADS} />}
+      {rows.map((g, i) => (
+        <View key={`lin-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 2, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+          <Text style={{ ...type.body_em, ...LINEAGE.rule }}>{g.government || 'Prior government'}</Text>
+          <Text style={{ ...type.body, ...LINEAGE.end }}>{g.cause ? humanize(g.cause) : ''}</Text>
+          <Text style={{ ...type.body, ...LINEAGE.when }}>{g.tick != null ? tickCalendarLabel(g.tick) : ''}</Text>
         </View>
       ))}
-    </View>
+    </>
   );
 }
+
+/** The register of governments that ruled before this one: each, how its rule ended, and when. */
+const LINEAGE = { rule: { width: 210, paddingRight: 10 }, end: { flex: 1, paddingRight: 10 }, when: { width: 120, textAlign: 'right' } };
+/** @type {Array<[string, any]>} */
+const LINEAGE_HEADS = [['Government', LINEAGE.rule], ['Ended by', LINEAGE.end], ['When', LINEAGE.when]];
 
 /** A power's card stands whole on one page; with more rows than these it would be taller than a page, and runs over. */
 const LONGEST_WHOLE = 24;

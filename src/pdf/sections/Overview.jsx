@@ -5,7 +5,7 @@
  * in their own chapters alone (rows 1499 and 1500).
  */
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
-import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
+import { View } from '@react-pdf/renderer'; import { Text, printedChildren } from '../primitives/PrintText.jsx';
 // The Systems Health vintage, the byte-for-byte twin of the screen's ? pill (X-42; the G5 vintage law).
 import { SYSTEMS_HEALTH_VINTAGE } from '../../copy/sectionHelp.js';
 import { tensionNameOf } from '../../domain/display/historyKindNames.js';
@@ -14,11 +14,10 @@ import WIDTHS from '../lib/loraItalicWidths.json';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import {
-  ChapterBand, ChapterHeadline, FactColumns, BulletList,
+  ChapterBand, ChapterHeadline, FactColumns,
 } from '../primitives/Dense.jsx';
 import { overviewHeadline, overviewTone } from '../lib/headlines.js';
-import { Pill } from '../primitives/Pill.jsx';
-import { Callout } from '../primitives/Callout.jsx';
+import { PlainLines } from './Register.jsx';
 import { type, palette, space, pt, SIZE, bodyWidth } from '../theme.js';
 import {
   label, noteText, hookText, humanize, safe,
@@ -39,7 +38,11 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
   const health = systemsHealthWords(vm.active);
   // The crisis's paragraph stands under the crises; without one there, it prints with the rest.
   const said = o.stress.length > 0 ? CRISIS_PROSE : [];
+  const crisisSaid = statePositions(stateProse, 'overview', CRISIS_PROSE).length > 0;
   const rest = { overview: Object.fromEntries(statePositions(stateProse, 'overview').filter(([mount]) => !said.includes(mount))) };
+
+  const warnings = (o.warnings || []).map((it) => noteText(it)).filter(Boolean);
+  const leftOut = [...(o.coherenceNotes || []), ...(o.structuralSuggestions || [])].map((it) => noteText(it)).filter(Boolean);
 
   const populationFmt = id.population ? formatCount(id.population) : null;
   const ageFmt = id.age ? `${id.age} ${id.age === 1 ? 'year' : 'years'}` : id.age === 0 ? 'Newly founded' : null;
@@ -69,9 +72,10 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
 
       {/* ── What a narration wrote: the settlement's own passage (row 1578) ── */}
       {o.thesis && (
-        <Callout tone="ai" kicker="Narrated">
-          <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'] }}>{safe(proseToPlainText(o.thesis))}</Text>
-        </Callout>
+        <View style={{ marginBottom: space.sm }}>
+          <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 3 }}>Narrated</Text>
+          <Text style={{ ...type.italic, color: palette.ink }}>{safe(proseToPlainText(o.thesis))}</Text>
+        </View>
       )}
 
       {/* ── Identity strip ───────────────────────────────────────── */}
@@ -100,29 +104,14 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
             {o.stress.length === 1 ? 'Active crisis' : 'Active crises'}
           </Heading>
           <StateProse stateProse={stateProse} tab="overview" mounts={CRISIS_PROSE} />
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 3 }}>
-            {o.stress.map((s, i) => (
-              <Pill key={`p-${i}`} tone="bad">{crisisNamePrinted(s.label) || s.icon || 'Crisis'}</Pill>
-            ))}
-          </View>
-          {o.stress.filter(s => s.summary || s.hook).map((s, i) => (
-            <View key={`s-${i}`} style={{ marginBottom: 3 }} wrap={false}>
-              {s.summary && (
-                <View style={{ flexDirection: 'row' }}>
-                  <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['9'], marginRight: 4 }}>
-                    {crisisNamePrinted(s.label)}:
-                  </Text>
-                  <Text style={{ ...type.body, fontSize: pt['9'], flex: 1 }}>{safe(s.summary)}</Text>
-                </View>
-              )}
-              {s.hook && (
-                <View style={{ flexDirection: 'row', marginTop: 1 }}>
-                  <Text style={{ color: palette.bad, marginRight: 4, fontSize: pt['9'] }}>»</Text>
-                  <Text style={{ ...type.italic, color: palette.second, fontSize: pt['9'], flex: 1 }}>
-                    {hookText(s.hook)}
-                  </Text>
-                </View>
-              )}
+          {/* each crisis by its name, what it does here and its hook beside it */}
+          {o.stress.map((s, i) => (
+            <View key={`s-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 3, borderTop: i || crisisSaid ? `0.5pt solid ${palette.border}` : 'none' }}>
+              <Text style={{ ...type.body_em, width: 118, paddingRight: 8 }}>{crisisNamePrinted(s.label) || s.icon || 'Crisis'}</Text>
+              <View style={{ flex: 1 }}>
+                {s.summary && <Text style={type.body}>{safe(s.summary)}</Text>}
+                {s.hook && <Text style={{ ...type.small, fontStyle: 'italic' }}>{hookText(s.hook)}</Text>}
+              </View>
             </View>
           ))}
         </View>
@@ -164,7 +153,8 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
               {!historyPrinted && t.description ? (
                 <Text style={type.small}>{safe(t.description)}</Text>
               ) : null}
-              {t.parties?.length > 0 && <Text style={type.small}>{t.parties.map(label).filter(Boolean).join(' / ')}{historyNo && t.description ? <Text style={{ fontStyle: 'italic' }}>{'  ·  Described in History'}</Text> : null}</Text>}
+              {/* every tension with words of its own says where they stand, one without sides too */}
+              {sidesOf(t) || (historyNo && t.description) ? <Text style={type.small}>{sidesOf(t)}{historyNo && t.description ? <Text style={{ fontStyle: 'italic' }}>{`${sidesOf(t) ? '  ·  ' : ''}Described in History`}</Text> : null}</Text> : null}
               {/* VERIFIER N6 (X-2): a tension's hooks print in the Plot Hooks chapter only, as on screen. */}
             </View>
           ))}
@@ -178,7 +168,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
               }}
               wrap={false}
             >
-              <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' against ') : 'Conflict'}{c.intensity ? <Text style={type.label}>{`   ${humanize(c.intensity)} tension`}</Text> : null}</Text>
+              <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{(Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' against ') : '') || 'Conflict'}{c.intensity ? <Text style={type.label}>{`   ${humanize(c.intensity)} tension`}</Text> : null}</Text>
               {c.issue || c.stakes ? <Text style={type.small}>{c.issue ? safe(c.issue) : ''}{c.issue && c.stakes ? ' · ' : ''}{c.stakes ? <Text style={{ fontStyle: 'italic' }}>At stake: {safe(c.stakes)}</Text> : null}</Text> : null}
               {c.description ? <Text style={type.small}>{safe(c.description)}</Text> : null}
               {c.pointPeople ? <Text style={type.small}>{safe(c.pointPeople)}</Text> : null}
@@ -188,7 +178,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
         </>
       )}
 
-      {(o.settlementReason || o.character || o.prominentRelationship) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
+      {(o.settlementReason || (o.character && !historyPrinted) || o.prominentRelationship) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
       {(o.settlementReason || (o.character && !historyPrinted)) && (
         <View style={{ flex: 1, paddingRight: 18 }}>
           <Heading level={3} line={false} marginTop={6} marginBottom={3}>
@@ -219,22 +209,21 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
           plat to read; no text surface prints a quarter's name. tests/pdf/quartersNotPrinted.test.jsx */}
 
       {/* ── A warning, under no heading; then what the facts leave out (row 1494) ── */}
-      {o.warnings?.length > 0 && (
-        <View style={{ marginTop: space.sm }}>
-          <BulletList items={o.warnings} tone="warn" itemRender={(it) => noteText(it)} />
-        </View>
-      )}
-      {(o.coherenceNotes?.length > 0 || o.structuralSuggestions?.length > 0) && (
-        <View style={{ marginTop: space.sm }}>
-          <Heading level={3} marginTop={space.xs} marginBottom={3}>What the facts leave out</Heading>
-          <BulletList items={[...(o.coherenceNotes || []), ...(o.structuralSuggestions || [])]} tone="warn" itemRender={(it) => noteText(it)} />
-        </View>
+      {warnings.length > 0 && <View style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, paddingTop: 3 }}><PlainLines lines={warnings} /></View>}
+      {leftOut.length > 0 && (
+        <>
+          <Heading level={3}>What the facts leave out</Heading>
+          <PlainLines lines={leftOut} />
+        </>
       )}
     </PageChrome>
   );
 }
 
 // ── helpers ─────────────────────────────────────────────────────────────────
+
+/** A tension's sides on one line. @param {any} t */
+const sidesOf = (t) => (t.parties || []).map(label).filter(Boolean).join(' / ');
 
 /** The paragraph that speaks of the crisis stands with the crises (row 1469). */
 const CRISIS_PROSE = ['overview.crisisBanners'];
@@ -271,9 +260,16 @@ function worstFirst(conflicts) {
 }
 
 /** A paragraph whose first letter stands two lines high, as the arrival scene has on the page. The renderer flows no text round a box, so
- *  the words of the first two lines are counted out by the letter's widths. */
+ *  the words of the first two lines are counted out by the letter's widths. The words take their last printed form (PrintText.jsx) before
+ *  they are cut, so that no phrase is cut in two before it is read. A scene that opens on anything but a letter, a quotation mark first, is set
+ *  without the tall one; a line break in the record begins a line here too. */
 function Opened({ text, width, size = SIZE.body }) {
-  const cap = 27; const first = text.slice(0, 1); const words = text.slice(1).split(' '); const wide = (s) => [...s].reduce((n, ch) => n + (WIDTHS[ch] ?? 0.55) * size, 0);
+  const [opening, ...after] = printedChildren(text).join('').split(/\s*\n\s*/).filter(Boolean);
+  if (!opening) return null;
+  const following = after.map((line, i) => <Text key={i} style={{ ...type.prose, fontStyle: 'italic', marginTop: 3 }}>{line}</Text>);
+  const [first] = opening;
+  if (!/\p{L}/u.test(first)) return <View><Text style={{ ...type.prose, fontStyle: 'italic' }}>{opening}</Text>{following}</View>;
+  const cap = 27; const words = opening.slice(first.length).split(/\s+/); const wide = (s) => [...s].reduce((n, ch) => n + (WIDTHS[ch] ?? 0.55) * size, 0);
   const lines = []; let k = 0;
   while (lines.length < 2 && k < words.length) { let line = words[k]; k += 1; while (k < words.length && wide(`${line} ${words[k]}`) <= width - cap - 1) { line += ` ${words[k]}`; k += 1; } lines.push(line); }
   const style = { ...type.prose, fontStyle: 'italic' };
@@ -281,9 +277,10 @@ function Opened({ text, width, size = SIZE.body }) {
     <View>
       <View style={{ flexDirection: 'row' }} wrap={false}>
         <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: SIZE.initial, lineHeight: 1, width: cap, color: palette.initial, marginTop: -5.5 }}>{first}</Text>
-        <View style={{ flex: 1 }}>{lines.map((l) => <Text key={l} style={style}>{l}</Text>)}</View>
+        <View style={{ flex: 1 }}>{lines.map((l, i) => <Text key={i} style={style}>{l}</Text>)}</View>
       </View>
       {k < words.length ? <Text style={style}>{words.slice(k).join(' ')}</Text> : null}
+      {following}
     </View>
   );
 }

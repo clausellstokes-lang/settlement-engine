@@ -11,8 +11,8 @@
  */
 import CardVoice from '../primitives/CardVoice.jsx'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { institutionCardId } from '../../domain/voices/cardIds.js';
-import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome, movedOn } from '../primitives/PageChrome.jsx'; 
+import { Text } from '../primitives/PrintText.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, 
 } from '../primitives/Dense.jsx';
@@ -92,19 +92,32 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
       {groups.map(({ members: list }) => {
         const cat = (list[0].category || 'other').toLowerCase();
         return list.map((inst, k) => (
-          <InstitutionCard key={`${cat}-${k}`} stood={chapter?.stood} group={groupPrinted(cat)} at={k} opens={k === 0} inst={inst} idx={`${cat}-${k}`} entityIndex={index} services={servicesByHouse?.get(inst.name)} backs={backsByHouse?.get(institutionDisplayName(inst))} town={settlement} raw={rawById?.get(inst.id)} voices={voices} connection={connectionFor?.(rawById?.get(inst.id)?.name)} />
+          <InstitutionCard key={`${cat}-${k}`} stood={chapter?.stood} group={groupPrinted(cat)} count={list.length} troubles={troublesOf(list)} at={k} inst={inst} idx={`${cat}-${k}`} entityIndex={index} services={servicesByHouse?.get(inst.name)} backs={backsByHouse?.get(institutionDisplayName(inst))} town={settlement} raw={rawById?.get(inst.id)} voices={voices} connection={connectionFor?.(rawById?.get(inst.id)?.name)} />
         ));
       })}
+      {detailed.some(isCustom) && <KeyLine marks={[CUSTOM_MARK]} />}
     </PageChrome>
   );
 }
+
+/** A house the maker wrote. @param {any} inst */
+const isCustom = (inst) => String(inst.source || '').toLowerCase() === 'custom';
+
+/** What the houses of a kind suffer from, counted, a line each: "1 hampered". None where all are well. @param {any[]} list */
+function troublesOf(list) {
+  const n = (/** @type {string} */ word) => list.filter((i) => (i.status || 'healthy').toLowerCase() === word).length;
+  return [['impaired', 'hampered'], ['degraded', 'degraded'], ['vulnerable', 'vulnerable']].map(([key, word]) => (n(key) ? `${n(key)} ${word}` : '')).filter(Boolean);
+}
+
+/** The units a house is known for, A to Z. @param {any} inst @returns {string} */
+const notableOf = (inst) => (Array.isArray(inst.notableUnits) ? orderByName(inst.notableUnits.map(label).filter(Boolean), (w) => w).join(', ') : typeof inst.notableUnits === 'string' ? inst.notableUnits : '');
 
 const SMALL = { ...type.small, marginTop: 1 };
 /** A smaller line with its name before it, as the page's entries carry them. */
 function Line({ name, children }) {
   return <Text style={SMALL}><Text style={type.label_plain}>{`${name}: `}</Text>{children}</Text>;
 }
-function InstitutionCard({ inst, idx, group = '', at = 0, opens = false, stood = null, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
+function InstitutionCard({ inst, idx, group = '', count = 0, troubles = [], at = 0, stood = null, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
   const status = (inst.status || 'healthy').toLowerCase();
   const anchor = anchorTarget(entityIndex, inst.id);
   const tone = STATUS_TONE[status] || 'muted';
@@ -115,44 +128,43 @@ function InstitutionCard({ inst, idx, group = '', at = 0, opens = false, stood =
     inst.leader ? ['Head', typeof inst.leader === 'string' ? inst.leader : (inst.leader.name || label(inst.leader))] : null,
     inst.building ? ['Building', typeof inst.building === 'string' ? inst.building : (inst.building.name || label(inst.building))] : null,
     inst.staffing ? ['Staff', inst.staffing] : null, inst.capacity ? ['Capacity', inst.capacity] : null,
-    inst.prominence ? ['Scale', humanize(inst.prominence)] : null, inst.founded ? ['Established', `${inst.founded}`] : null,
+    inst.prominence ? ['Scale', humanize(inst.prominence)] : null, inst.chainDepth != null ? ['Chain', `depth ${inst.chainDepth}`] : null, inst.founded ? ['Established', `${inst.founded}`] : null,
   ].filter(Boolean);
   const [cName, ...cRest] = connection ? String(connection).split(': ') : [];
   return (
-    <View id={anchor} wrap={false} style={{ flexDirection: 'row', borderTop: opens ? `0.75pt solid ${palette.ink}` : 'none', paddingTop: opens ? 4 : 0, marginTop: opens ? 3 : 0 }}>
-      <Text style={{ ...type.label, width: 96, paddingRight: 8, paddingTop: 5.2, letterSpacing: 0.6 }} render={({ pageNumber }) => (movedOn(stood, `houses-${group}`, at, pageNumber) || opens ? group : '')} />
-      <View style={{ flex: 1, paddingTop: 2.8, paddingBottom: 3.6, borderTop: opens ? 'none' : `0.5pt solid ${palette.border}` }}>
-        <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>
-          {houseNameShownIn(raw || inst, town)}
-          {status !== 'healthy' ? <Text style={{ ...type.pill, color: palette[tone] }}>{`   ${status === 'impaired' ? 'Hampered' : cap(status)}`}</Text> : null}
-          {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.faint : palette.bad }}>{`   ${supply}`}</Text> : null}
+    <KindRow id={anchor} stood={stood} of={`houses-${group}`} k={at} kind={group} sub={at === 0 ? troubles : []} count={count} width={96}>
+      <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>
+        {houseNameShownIn(raw || inst, town)}{isCustom(inst) ? <Text style={{ color: palette.gold }}>{' *'}</Text> : null}
+        {status !== 'healthy' ? <Text style={{ ...type.pill, color: palette[tone] }}>{`   ${status === 'impaired' ? 'Hampered' : cap(status)}`}</Text> : null}
+        {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.faint : palette.bad }}>{`   ${supply}`}</Text> : null}
+      </Text>
+      {meta.length > 0 && <Text style={SMALL}>{meta.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{v}</Text>)}</Text>}
+      {inst.source === 'faction_boost' && <Text style={SMALL}>Founded by a power</Text>}
+      {description && <Text style={{ ...type.body, lineHeight: 1.36 }}>{description}</Text>}
+      {raw && <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />}
+      {(connection || backs.length > 0) && (
+        <Text style={SMALL}>
+          {connection ? (cRest.length ? <><Text style={type.label_plain}>{`${cName}: `}</Text>{cRest.join(': ')}</> : connection) : null}
+          {backs.length > 0 ? <><Text style={type.label_plain}>{`${connection ? '   ' : ''}Backs: `}</Text>{orderByName(backs.map((b) => powerSentenceName(b)), (b) => b).join(', ')}</> : null}
         </Text>
-        {meta.map(([k, v]) => <Line key={k} name={k}>{v}</Line>)}
-        {inst.source === 'faction_boost' && <Text style={SMALL}>Founded by a power</Text>}
-        {description && <Text style={{ ...type.body, lineHeight: 1.36 }}>{description}</Text>}
-        {raw && <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />}
-        {(connection || backs.length > 0) && (
-          <Text style={SMALL}>
-            {connection ? (cRest.length ? <><Text style={type.label_plain}>{`${cName}: `}</Text>{cRest.join(': ')}</> : connection) : null}
-            {backs.length > 0 ? <><Text style={type.label_plain}>{`${connection ? '   ' : ''}Backs: `}</Text>{orderByName(backs.map((b) => powerSentenceName(b)), (b) => b).join(', ')}</> : null}
-          </Text>
-        )}
-        {inst.statusReason && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.statusReason}</Text>}
-        {services.length > 0 && (
-          <Text style={SMALL}>
-            <Text style={type.label_plain}>{'Services: '}</Text>
-            {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => {
-              const said = markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town));
-              return <Text key={`sv-${idx}-${i}`}>{i > 0 ? ' ' : ''}<Text style={{ fontWeight: 700 }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>{said ? `: ${said}` : '.'}</Text>;
-            })}
-          </Text>
-        )}
-        {inst.products?.length > 0 && <Line name="Produces">{orderByName(inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean), (w) => w).join(', ')}</Line>}
-        {inst.requirements?.length > 0 && <Line name="Needs">{orderByName(inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean), (w) => w).join(', ')}</Line>}
-        {inst.plotHooks?.length > 0 && inst.plotHooks.slice(0, 2).map((h, i) => (hookText(h) ? <Line key={`h-${i}`} name="Hook">{hookText(h)}</Line> : null))}
-        {inst.notes && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.notes}</Text>}
-      </View>
-    </View>
+      )}
+      {inst.statusReason && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.statusReason}</Text>}
+      {services.length > 0 && (
+        <Text style={SMALL}>
+          <Text style={type.label_plain}>{'Services: '}</Text>
+          {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => {
+            const said = markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town));
+            return <Text key={`sv-${idx}-${i}`}>{i > 0 ? ' ' : ''}<Text style={{ fontWeight: 700 }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>{said ? `: ${said}` : '.'}</Text>;
+          })}
+        </Text>
+      )}
+      {inst.products?.length > 0 && <Line name="Produces">{orderByName(inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean), (w) => w).join(', ')}</Line>}
+      {inst.requirements?.length > 0 && <Line name="Needs">{orderByName(inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean), (w) => w).join(', ')}</Line>}
+      {notableOf(inst) && <Line name="Notable">{notableOf(inst)}</Line>}
+      {inst.pressures?.length > 0 && <Line name="Pressures">{inst.pressures.slice(0, 4).map((p) => label(p) || humanize(String(p))).filter(Boolean).join(', ')}</Line>}
+      {inst.plotHooks?.length > 0 && inst.plotHooks.slice(0, 2).map((h, i) => (hookText(h) ? <Line key={`h-${i}`} name="Hook">{hookText(h)}</Line> : null))}
+      {inst.notes && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.notes}</Text>}
+    </KindRow>
   );
 }
 
@@ -180,6 +192,7 @@ function servicesByDisplayName(availableServices) {
 }
 
 export default Institutions;
+import { CUSTOM_MARK, KeyLine, KindRow } from './Register.jsx';
 import { serviceLinePrinted } from '../../domain/display/serviceLinePrinted.js'; import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves
 import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W4: the stored category as printed

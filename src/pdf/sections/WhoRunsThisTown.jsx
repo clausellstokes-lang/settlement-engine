@@ -6,8 +6,9 @@
  * NOTHING when `dm` is absent, so every other export is byte-identical. "Who hunts whom" is car 4's: no block yet.
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { Callout } from '../primitives/Callout.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
-import { type, palette, pt, space } from '../theme.js';
+import { Heading } from '../primitives/Heading.jsx';
+import { KindRow } from './Register.jsx';
+import { type } from '../theme.js';
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { WHO_RUNS_HEADS, agentWords, whoRunsShownOf } from '../../domain/display/whoRunsShown.js';
 import { CLERKS_INFERENCE } from '../../copy/offTheRecord.js';
@@ -24,57 +25,53 @@ import { institutionHouseLabelShownIn } from '../../domain/display/institutionDi
 const carriesTitle = (/** @type {unknown} */ name, /** @type {string} */ title) => new RegExp(`(^|[^\\p{L}])${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu').test(String(name || ''));
 const titleAfter = (face) => (face?.title && !carriesTitle(face.name, String(face.title)) ? `, ${face.title}` : '');
 
-const headStyle = { ...type.label, color: palette.gold, fontSize: pt['8'], marginTop: space.sm, marginBottom: 2 };
-const rowStyle = { ...type.body, fontSize: pt['9'] };
-const lineStyle = { ...type.body, fontSize: pt['9'], fontStyle: 'italic', marginLeft: 8, marginBottom: 2 };
+const rowStyle = type.body;
+const lineStyle = { ...type.small, fontStyle: 'italic' };
 
-/** @param {{ dm?: ReturnType<typeof import('../../domain/people/patronage.js').dmPowerViewOf>, settlement?: unknown }} props */
-export function WhoRunsThisTown({ dm, settlement }) {
+/** @param {{ dm?: ReturnType<typeof import('../../domain/people/patronage.js').dmPowerViewOf>, settlement?: unknown, chapter?: any }} props */
+export function WhoRunsThisTown({ dm, settlement, chapter = null }) {
   const shown = whoRunsShownOf(dm ?? null, settlement);
   if (!shown) return null;
   const housed = (/** @type {any} */ face, place = '') => `${face.name}${titleAfter(face)}${place ? `, ${place}` : ''}${face.house ? ` (${institutionHouseLabelShownIn(face.house, /** @type {never} */ (settlement))})` : ''}`;
   const headed = (/** @type {string} */ power, /** @type {string} */ strength) => `${power}${strength ? ` · ${strength}` : ''}`;
-  // ⛔ NO WRAPPER AROUND THE CALLOUT (PDF-FOOT, the fifteenth chair's ruling, 2026-12-05). A View holding only this
-  // breakable Callout, begun so near the page foot that none of the Callout's children fit, made react-pdf
-  // (@react-pdf/layout :: splitNodes, "the current page is empty, include the parent") keep the WHOLE Callout on the
-  // page inside a View cut to the space left: the rows below were laid out at no height and printed over each other,
-  // past the page's edge. Set directly in the chapter's page, the Callout breaks across pages or moves on whole.
-  // The wrapper's 6pt above the callout goes with it (Callout takes no style; its own margin stays).
-  return (
-    <>
-      <Callout tone="bad" title={`Who really runs this ${shown.tierNoun}`}>
-        <Text style={{ ...rowStyle, color: palette.second }}>{CLERKS_INFERENCE}</Text>
-        <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.hall}</Text></GroupHead>
-        <Text style={rowStyle}>{`${shown.hall.label}. ${shown.hall.line}`}</Text>
-
-        {shown.answers.length > 0 && <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.answers}</Text></GroupHead>}
-        {shown.answers.map((g) => (
-          <View key={g.guild}>
-            <Text style={rowStyle}>{headed(g.guild, g.strength)}</Text>
-            {g.handled.map((h, i) => (
-              <View key={h.through?.id || i} style={{ marginLeft: 8 }}>
-                {h.through && <Text style={rowStyle}>{`through ${housed(h.through)}`}</Text>}
-                {h.agents.map((a) => (
-                  <Text key={a.id} style={h.through ? { ...rowStyle, marginLeft: 8 } : rowStyle}>{`${housed(a, a.place)}${agentWords(a)}`}</Text>
-                ))}
-              </View>
+  const house = (/** @type {any} */ h) => institutionHouseLabelShownIn(h, /** @type {never} */ (settlement));
+  // Each head of the page stands once in the left margin, the rows it holds beside it (Register.jsx :: KindRow).
+  /** @type {Array<[string, any[]]>} */
+  const groups = [
+    [WHO_RUNS_HEADS.hall, [<Text key="hall" style={rowStyle}>{`${shown.hall.label}. ${shown.hall.line}`}</Text>]],
+    [WHO_RUNS_HEADS.answers, shown.answers.map((g) => (
+      <View key={g.guild}>
+        <Text style={rowStyle}>{headed(g.guild, g.strength)}</Text>
+        {g.handled.map((h, i) => (
+          <View key={h.through?.id || i} style={{ marginLeft: 10 }}>
+            {h.through && <Text style={rowStyle}>{`through ${housed(h.through)}`}</Text>}
+            {h.agents.map((a) => (
+              <Text key={a.id} style={h.through ? { ...rowStyle, marginLeft: 10 } : rowStyle}>{`${housed(a, a.place)}${agentWords(a)}`}</Text>
             ))}
           </View>
         ))}
-
-        {shown.fronts.length > 0 && <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.fronts}</Text></GroupHead>}
-        {shown.fronts.map((f) => (
-          <Text key={f.id} style={rowStyle}>{`${institutionHouseLabelShownIn(f.house, /** @type {never} */ (settlement))} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}`}</Text>
-        ))}
-
-        {shown.serves.length > 0 && <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.serves}</Text></GroupHead>}
-        {shown.serves.map((s) => (
-          <View key={s.powerName} wrap={false}>
-            <Text style={rowStyle}>{headed(s.powerName, s.strength)}</Text>
-            {s.lines.map((line) => <Text key={line} style={lineStyle}>{line}</Text>)}
-          </View>
-        ))}
-      </Callout>
+      </View>
+    ))],
+    [WHO_RUNS_HEADS.fronts, shown.fronts.map((f) => (
+      <Text key={f.id} style={rowStyle}>{`${house(f.house)} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}`}</Text>
+    ))],
+    [WHO_RUNS_HEADS.serves, shown.serves.map((s) => (
+      <View key={s.powerName}>
+        <Text style={rowStyle}>{headed(s.powerName, s.strength)}</Text>
+        {s.lines.map((line) => <Text key={line} style={lineStyle}>{line}</Text>)}
+      </View>
+    ))],
+  ];
+  // The rows stand among the chapter's own children, in no view of their own: one begun near the page's foot was once laid out at
+  // no height, its rows printed over each other (PDF-FOOT, the fifteenth chair's ruling, 2026-12-05).
+  return (
+    <>
+      <Heading level={3}>{`Who really runs this ${shown.tierNoun}`}</Heading>
+      <Text style={{ ...rowStyle, marginBottom: 6 }}>{CLERKS_INFERENCE}</Text>
+      {groups.map(([head, rows]) => rows.map((row, k) => (
+        // a guild with a long roll of agents may run over the page; every other row is short
+        <KindRow stood={chapter?.stood} key={`${head}-${k}`} of={`runs-${head}`} k={k} kind={head} wrap={head === WHO_RUNS_HEADS.answers}>{row}</KindRow>
+      )))}
     </>
   );
 }
