@@ -23,6 +23,8 @@
 - 273 also restates the maker's own answer on whether the shared copy is up to date: the copy holds no `typed`, so entries are compared with it aside.
 - The columns, measured at 1180 on History, NPCs, Rumours and Economics: signature 1023, eye 1059, quill 1095, the last two the same with it and without it.
 - docs/chair/2026-12-26/own-mark/pictures: History by day and by night (typed, suggested, untouched), NPCs with an added person, two at 402. They leave with the last commit.
+- The first chair's word on the pictures: whoever was added with no house had their role printed twice on their card, by the page as in the sample. It stands once now, on
+  NPCs and on the shared page (NPCsTab.jsx); the PDF's lists had it once already. tests/components/roleSaidOnce.test.jsx.
 
 ## For the merger
 
