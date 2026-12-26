@@ -10,12 +10,13 @@
  *   art           { leaves: { hair1, hair2, flesh1, flesh2 }, cover, titles: { Summary, Systems, World, Notes } }, each a string
  *                 'data:image/jpeg;base64,...' or null; without it null. A missing picture gives a sheet in the page's own tone, never an error.
  *   magic         the page "Magic" as the site shows it, or null: no page. Drawn by sections/Magic.jsx, which says its shape.
+ *   ties          the part "Ties between the powers" as the site shows it, or null. Drawn by sections/PowerStructure.jsx.
  *   traditions    the rows of the page "Traditions" as the site shows it, or null. Drawn by sections/Traditions.jsx, which says their shape.
  * Its words come from:
  *   settlement    the record; aiSettlement, aiDailyLife, narrativeMode: the narrated copy; the rest is told beside each prop below.
  *
  * THE PLAYERS' PDF is `variant="players"` (variants.js :: PLAYERS_VARIANT): `settlement` is then a reader's copy, every line this document works out
- * for itself is worked out for a reader, and beside the look it takes `stateProse`, `governance`, `scope`, `threats`, `people`, `powers`, `magic`, `traditions`, `townRumors`, `veiled`, `now` and
+ * for itself is worked out for a reader, and beside the look it takes `stateProse`, `governance`, `scope`, `threats`, `people`, `powers`, `ties`, `magic`, `traditions`, `townRumors`, `veiled`, `now` and
  * `creationDate` alone. Whatever else is handed is not looked at: no narrated copy, no campaign, no quote, no rite of the maker's library.
  *
  * WHAT A PAGE IS HANDED: `chapter`, one plain object. Every section takes it and hands it on, whole, to PageChrome and to ChapterBand:
@@ -76,8 +77,8 @@ export function SettlementPDF(props) {
 }
 
 /** What the players' document looks at, by name; every other prop falls back to its default. */
-function whatPlayersAreHanded({ settlement, variant, stateProse, governance, scope, threats, people, powers, magic, traditions, townRumors, veiled, now, creationDate, sheetSize, paper, art }) {
-  return { settlement, variant, stateProse, governance, scope, threats, people, powers, magic, traditions, townRumors, veiled, now, creationDate, sheetSize, paper, art };
+function whatPlayersAreHanded({ settlement, variant, stateProse, governance, scope, threats, people, powers, ties, magic, traditions, townRumors, veiled, now, creationDate, sheetSize, paper, art }) {
+  return { settlement, variant, stateProse, governance, scope, threats, people, powers, ties, magic, traditions, townRumors, veiled, now, creationDate, sheetSize, paper, art };
 }
 
 function drawn({
@@ -133,6 +134,7 @@ function drawn({
   paper = 'vellum',
   art = null,
   magic = null,
+  ties = null,
   traditions = null,
   // ⭐ THE MOUNTED STATE PROSE (owner order "impliment every fix", 2026-09-18) — the
   // fifty-one sentence-rung dossier positions the SCREEN draws and this document carried
@@ -184,7 +186,7 @@ function drawn({
     settlement, aiSettlement, aiDailyLife, narrativeMode,
     systemState, eventLog, phase, campaign,
     // the DM's own dossier carries the DM view (Power Structure's last block; design §9)
-    dmView: !players,
+    ...(players ? {} : { dmView: true }),
     audience: players ? 'reader' : 'owner',
   });
   const useAi = vm.narrativeMode;
@@ -224,7 +226,7 @@ function drawn({
     inc('services') && { tab: 'Systems', key: 'services', title: 'Services', draw: (chapter) => <Services {...common} chapter={chapter} stateProse={stateProse} /> },
     inc('economicsTrade') && { tab: 'Systems', key: 'economics', title: 'Economics', draw: (chapter) => <EconomicsTrade {...common} chapter={chapter} stateProse={stateProse} /> },
     inc('resourcesProduction') && { tab: 'Systems', key: 'resources', title: 'Resources', draw: (chapter) => <ResourcesProduction {...common} chapter={chapter} stateProse={stateProse} /> },
-    inc('powerStructure') && { tab: 'Systems', key: 'power', title: 'Power', draw: (chapter) => <PowerStructure {...common} chapter={chapter} stateProse={stateProse} primaryStress={primaryStress} governance={governance} powers={powers} voices={voiceQuotes} says={powerSays} /> },
+    inc('powerStructure') && { tab: 'Systems', key: 'power', title: 'Power', draw: (chapter) => <PowerStructure {...common} chapter={chapter} stateProse={stateProse} primaryStress={primaryStress} governance={governance} powers={powers} ties={ties} voices={voiceQuotes} says={powerSays} /> },
     inc('defenseSecurity') && { tab: 'Systems', key: 'defense', title: 'Defence', draw: (chapter) => <DefenseSecurity {...common} chapter={chapter} stateProse={stateProse} threats={threats} /> },
     showMagic && { tab: 'Systems', key: 'magic', title: 'Magic', draw: (chapter) => <Magic settlement={safe} chapter={chapter} narrativeMode={useAi} page={magic} /> },
     inc('viabilityAssessment') && { tab: 'Systems', key: 'viability', title: 'Outlook', draw: (chapter) => <ViabilityAssessment {...common} chapter={chapter} stateProse={stateProse} magicPrinted={showMagic} /> },

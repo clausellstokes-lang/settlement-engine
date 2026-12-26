@@ -40,6 +40,7 @@ export async function readersPages(opened, mocks) {
   const tabs = (/** @type {string} */ of) => [...container.querySelectorAll(`[aria-label="${of}"] [role="tab"]`)];
   const until = (/** @type {() => boolean} */ stands, timeout = 60_000) => waitFor(() => { if (!stands()) throw new Error('not yet'); }, { timeout, interval: 5 }); // the page's code comes late
   await until(() => tabs('Dossier sections').length > 0);
+  /** @type {Set<string>} */ const head = new Set();
   /** @type {Record<string, string[]>} */ const pages = {}; /** @type {Record<string, string[]>} */ const under = {};
   for (let g = 0; g < tabs('Dossier sections').length; g += 1) {
     fireEvent.click(tabs('Dossier sections')[g]);
@@ -51,10 +52,10 @@ export async function readersPages(opened, mocks) {
       await until(() => (panel()?.textContent || '').trim().length > 0);
       await act(async () => {});
       for (const shut of panel()?.querySelectorAll('[aria-expanded="false"]:not([aria-haspopup])') || []) fireEvent.click(shut);
+      for (const said of textsIn(container).texts) head.add(said); // the opening account stands above the page's own part
       ({ texts: pages[id], under: under[id] } = textsIn(/** @type {Element} */ (panel())));
     }
   }
-  const head = textsIn(container).texts;
   unmount();
-  return { pages, under, head };
+  return { pages, under, head: [...head] };
 }

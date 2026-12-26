@@ -74,7 +74,7 @@ export function ChapterBand({ chapter = null, title, sub = null }) {
     <>
       {band}
       <View style={{ marginBottom: space.sm }}>
-        <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 3 }}>Narrated</Text>
+        <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 3 }}>Enhanced</Text>
         <Text style={{ ...type.prose, fontStyle: 'italic' }}>{val(proseToPlainText(chapter.note))}</Text>
       </View>
     </>

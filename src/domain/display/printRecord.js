@@ -30,7 +30,8 @@ const rehook = (hook, shown) => (typeof hook === 'string' ? shown : hook);
 /**
  * @template T
  * @param {T} settlement the FINAL record (normalized where the caller normalizes)
- * @param {{ audience?: 'owner' | 'reader' }} [options] SURVEY S-E-1, the chair's ruling: THE AUDIENCE ITS CALLER STATES (S-A-4
+ * @param {{ audience?: 'owner' | 'reader', narrated?: boolean }} [options] `narrated`: an enhanced copy, whose people's lines and ties were told anew and are read
+ *   as its page reads them (people/linesThatFit.js). SURVEY S-E-1, the chair's ruling: THE AUDIENCE ITS CALLER STATES (S-A-4
  *   (1)'s rule at `printRecordOf`'s callers). `owner`, the owner's surfaces (every set re-answered, the hooks gated);
  *   `reader`, a reader's (the descriptions as a reader's page reads them, the hooks as stored, as its Plot Hooks tab prints
  *   them). NONE STATED FAILS CLOSED: the record as stored.
@@ -40,7 +41,7 @@ export function printRecordOf(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object') return settlement;
   const audience = options.audience === 'owner' || options.audience === 'reader' ? options.audience : null;
   if (!audience) return settlement;
-  settlement = withPeopleShown(withHistoryShown(settlement)); // the history's stored lines, and the people's, as every page prints them
+  settlement = withPeopleShown(withHistoryShown(settlement), { narrated: options.narrated === true }); // the history's stored lines, and the people's, as every page prints them
   let byAudience = MEMO.get(/** @type {object} */ (settlement));
   const held = byAudience?.get(audience);
   if (held) return /** @type {T} */ (held);

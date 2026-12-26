@@ -81,7 +81,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
       {/* ── What a narration wrote: the settlement's own passage (row 1578) ── */}
       {o.thesis && (
         <View style={{ marginBottom: space.sm }}>
-          <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 3 }}>Narrated</Text>
+          <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 3 }}>Enhanced</Text>
           <Text style={{ ...type.italic, color: palette.ink }}>{safe(proseToPlainText(o.thesis))}</Text>
         </View>
       )}

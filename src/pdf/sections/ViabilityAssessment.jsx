@@ -102,7 +102,7 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
         <Fragment key={head}>
           <Heading level={3}>{`${head} (${rows.length})`}</Heading>
           {orderByName(rows, (iss) => String(iss?.title || '')).map((iss, i) => (
-            <IssueRow key={`iss-${i}`} iss={iss} first={i === 0} lead={viabilityHeadline(v)} />
+            <IssueRow key={`iss-${i}`} iss={iss} first={i === 0} lead={vm.reader ? '' : viabilityHeadline(v)} />
           ))}
         </Fragment>
       ) : null))}

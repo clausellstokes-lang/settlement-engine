@@ -129,7 +129,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   const top = geo.height - pictureH * PICTURE.words;
   // ⛔ ONE TIER WORD PER COVER (STYLE-RULINGS-2 B1(d), 2026-11-09): an anonymous export is the free preview, and a founder is a signed-in
   // account, so the two never name one export; where a caller passes both, the preview's word stands. tests/pdf/restoredSubsections.test.js (B4)
-  const marks = [isAnonymous ? 'Free preview. Forge your own at settlementforge.com' : isFounder ? 'Founder edition' : null, narrativeMode ? 'Narrated' : null].filter(Boolean);
+  const marks = [isAnonymous ? 'Free preview. Forge your own at settlementforge.com' : isFounder ? 'Founder edition' : null, narrativeMode ? 'Enhanced' : null].filter(Boolean);
   return (
     <Page size={size} style={{ backgroundColor: groundOf(paper), padding: 0 }}>
       <View style={{ height: geo.height - 1 }}>

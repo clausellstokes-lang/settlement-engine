@@ -21,7 +21,7 @@ import { describeTradition } from '../domain/traditions/traditionDescription.js'
 import { traditionCardId } from '../domain/voices/cardIds.js';
 import { thorpePrinted } from '../domain/display/thorpePrinted.js';
 import { PRIVATE_KEY_RE, PUBLIC_TOPLEVEL_KEYS, recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js';
-import { isVeiled, veilGroupingsOf, withVeilMarksOf } from '../domain/display/galleryVeil.js';
+import { isVeiled, markVeiled, veilGroupingsOf, withVeilMarksOf } from '../domain/display/galleryVeil.js';
 import { printRecordOf } from '../domain/display/printRecord.js';
 import { publicProseOf } from '../domain/display/publicProse.js';
 import { drawnAtMount } from '../domain/display/stateProse/dossierMounts.js';
@@ -39,14 +39,15 @@ import { blockListsCrime } from '../domain/display/defenseDisplay.js';
 import { organizedShown } from '../domain/display/defenceWordsShown.js';
 import { THREAT_ROW_KEY } from '../components/new/tabs/DefenseTab.jsx';
 import { groupsOf, personOf } from '../components/new/tabs/peopleView.js';
-import { houseNameShownOf, kindWordOf, rosterShownOf, shareKnown } from '../components/new/tabs/powerView.js';
+import { chipDirection, directionWordOf, houseNameShownOf, kindLabelOf, kindWordOf, rosterShownOf, shareKnown, webShownOf } from '../components/new/tabs/powerView.js';
 import { isNameOnlyCard, nameOnlyCardsOf, nameOnlyOf, openCardsOf } from '../domain/display/nameOnlyCard.js';
-import { crisisNoteFor, derivePowerStrata, powerDescShownOf, withoutShownSentences } from '../domain/dossier/powerStrata.js';
+import { crisisNoteFor, derivePowerStrata, groupRelationships, powerDescShownOf, withoutShownSentences } from '../domain/dossier/powerStrata.js';
 import { isVeiledPower } from '../domain/people/cardVeil.js';
 import { ownNameOf } from '../domain/display/powerOwnName.js';
 import { npcOnImportsOf } from '../domain/display/npcInteriorityRead.js';
-import { constraintShown, houseNameShownIn } from '../domain/display/churchLinesElsewhere.js';
+import { churchLineShown, constraintShown, houseNameShownIn } from '../domain/display/churchLinesElsewhere.js';
 import { readerChipOf } from '../components/new/tabs/power/PowerStrata.jsx';
+import { tieLineShown } from '../domain/display/tieLineShown.js';
 import { orderByName } from '../design/organic/lookOrder.js';
 
 /**
@@ -132,6 +133,24 @@ export function printedTraditionsOf(record, { customTraditions = null, nameById 
       own: String(rec.id ?? '').startsWith('custom:'),
     };
   });
+}
+
+/** @typedef {{ kind: string, ties: Array<{ name: string, words: string }> }} PrintedTies the ties of one kind: the two powers, how the tie is going, and its line */
+
+/**
+ * "Ties between the powers", as the page Power lists them (PowerTab.jsx :: TheWeb): the kinds A to Z, in each the pairs A to Z.
+ * @param {any} record the record that is printed @returns {PrintedTies[]}
+ */
+export function printedTiesOf(record) {
+  const rows = record?.powerStructure?.factionRelationships;
+  const groups = groupRelationships((Array.isArray(rows) ? rows : []).map((t) => (t && typeof t === 'object' ? { ...t, narrative: churchLineShown(tieLineShown(t.narrative), record) } : t)));
+  return webShownOf(groups).map((/** @type {any} */ g) => ({
+    kind: kindLabelOf(g.kind),
+    ties: g.edges.map((/** @type {any} */ e) => {
+      const going = chipDirection(e);
+      return { name: `${e.pair[0]} and ${e.pair[1]}${going ? ` · ${directionWordOf(going)}` : ''}`, words: String(thorpePrinted(e.narrative || '')) };
+    }),
+  }));
 }
 
 /* ── FOR THE PLAYERS ──────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -224,6 +243,7 @@ function readersProseOf(r) {
   put('resources', 'resources.groundAndWorkings', ['strategicValue', 'exploitation', 'resourceCondition'].map((k) => sentenceAt('resources.groundAndWorkings', land[k])));
   const day = economy('daily_life');
   put('daily_life', 'daily_life.standingOfLiving', [sentenceAt('daily_life.standingOfLiving', day.prosperityRung)]);
+  put('daily_life', 'daily_life.foodOnProsperity', [sentenceAt('daily_life.standingOfLiving', day.foodOnProsperity)]); // a paragraph of its own on the page
 
   // Power (PowerTab.jsx)
   const power = /** @type {any} */ (powerDeskRead(r, asked));
@@ -249,6 +269,7 @@ function readersProseOf(r) {
   guardAt('defense.supportingCapabilities', ...['logistics', 'naval'].map((k) => sentenceAt('defense.supportingCapabilities', guard.supporting[k])));
 
   // Outlook (ViabilityTab.jsx) and History (HistoryTab.jsx)
+  put('viability', 'viability.verdict', general('viability').viability.verdictLines);
   put('viability', 'viability.isolationSupport', [sentenceAt('viability.isolationSupport', /** @type {any} */ (isolationDeskRead(r, asked)).isolationSupply)]);
   const history = general('history').history;
   put('history', 'history.founded', [history.foundedLine]);
@@ -360,16 +381,19 @@ function liftedRumoursOf(r) {
  */
 export function playersPagesOf(opened) {
   const served = readersRecordOf(opened);
-  const settlement = /** @type {any} */ (withVeilMarksOf(served, recordWithRoleTitlesFollowed(printRecordOf(served, { audience: 'reader' }))));
+  const settlement = /** @type {any} */ (withVeilMarksOf(served, { ...recordWithRoleTitlesFollowed(printRecordOf(served, { audience: 'reader' })) }));
+  // An answer that was copied on its way here has lost what is told beside its record: the print then leaves out what rests hidden.
+  if (!veilGroupingsOf(served).length) markVeiled(settlement, ['block:defense.criminalStructure']);
   return {
     settlement,
-    veiled: [...veilGroupingsOf(served)], // what the maker hid by its group is told beside the record, and a clone would lose it
+    veiled: [...veilGroupingsOf(settlement)], // what the maker hid by its group is told beside the record, and a clone would lose it
     stateProse: readersProseOf(settlement),
     governance: governanceOf(settlement),
     scope: overviewIdentityOf(settlement, { publicDossier: true }).scope || null, // the line on its culture, under the name on the page
     threats: threatsSaidOf(settlement),
     people: readersPeopleOf(settlement),
     powers: readersPowersOf(settlement),
+    ties: printedTiesOf(settlement),
     magic: printedMagicOf(settlement, { faithUnlocked: true, reader: true }), // the deity's lines stand as the shared page has them: from the record it is served
     traditions: servedTraditionsOf(settlement),
     townRumors: liftedRumoursOf(settlement),

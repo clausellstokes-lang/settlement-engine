@@ -68,7 +68,7 @@ import { saysOf } from '../lib/powerSaysRead.js';
 import { useStore } from '../store/index.js';
 import { printSheetNow } from '../lib/printSheet.js';
 import { printArtFor } from '../lib/printArt.js';
-import { playersPagesOf, printedMagicOf, printedTraditionsOf } from '../lib/printedPages.js';
+import { playersPagesOf, printedMagicOf, printedTiesOf, printedTraditionsOf } from '../lib/printedPages.js';
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
@@ -448,7 +448,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   const printed = withOwnWords(normalizedSettlement, dossierEdits);
   // the narrated copy goes through the same step (row 1454)
   const printedNarrated = aiSettlement
-    ? withOwnWords(printRecordOf(foldSeat(aiSettlement, { twin: normalizedSettlement }), { audience: 'owner' }), dossierEdits)
+    ? withOwnWords(printRecordOf(foldSeat(aiSettlement, { twin: normalizedSettlement }), { audience: 'owner', narrated: true }), dossierEdits)
     : aiSettlement;
   // THE PAGES "MAGIC" AND "TRADITIONS" (lib/printedPages.js), read off the record the site would show: the narrated copy where the export is
   // narrated and the copy is a whole settlement (OutputContainer.jsx :: aiIsFullSettlement). A page that throws is not printed.
@@ -466,10 +466,19 @@ export async function generateSettlementPDF(settlement, options = {}) {
     traditions = null;
   }
 
+  // THE TIES BETWEEN THE POWERS, as the page Power lists them: an enhancement writes them, and so may the maker. A reading that fails prints none.
+  let ties;
+  try {
+    ties = printedTiesOf(shown);
+  } catch {
+    ties = null;
+  }
+
   const props = {
     ...sheet,
     art: await artComing,
     magic,
+    ties,
     traditions,
     settlement: printed,
     aiSettlement: printedNarrated,
@@ -535,7 +544,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   const safeName = slugify(searchLetters(settlement?.name), {
     sep: '_', max: 40, empty: 'settlement', fallback: 'settlement',
   }).replace(/_+$/, '') || 'settlement';
-  const suffix = narrativeMode ? '_narrated' : '_dossier';
+  const suffix = narrativeMode ? '_enhanced' : '_dossier';
   handOver(blob, fileName || `${safeName}${suffix}.pdf`);
 
   // Export succeeded (download triggered) — emit the success event + structural

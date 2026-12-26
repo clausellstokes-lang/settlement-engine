@@ -28,11 +28,12 @@ import { cap, label, humanize } from '../lib/format.js';
 import { anchorTarget } from '../primitives/EntityRef.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { governingModifierWordsOf } from '../../domain/display/governingModifierWords.js';
+import { KindRow } from './Register.jsx';
 import { WhoRunsThisTown } from './WhoRunsThisTown.jsx';
 import { governanceAccountOf } from '../../domain/display/governanceAccount.js';
 import { stabilityPrinted } from '../../domain/display/stabilityWords.js';
 
-export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, stateProse, primaryStress = null, governance = null, powers = null, voices = null, says = null }) {
+export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, stateProse, primaryStress = null, governance = null, powers = null, ties = null, voices = null, says = null }) {
   const p = vm.power;
   const index = vm.entityIndex; // Phase-D id»card resolver
   const governing = p.factions.find(f => f.isGoverning);
@@ -74,7 +75,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
           the consequence, and the vignette itself only where no estranged power is named. The
           DS-POW-1/2 readings above glance at their registry rows, as on the screen. Row 1507: no box, no heading of its own. */}
       {(() => {
-        const text = vm.reader ? governance || '' : governanceAccountOf(settlement, { primaryStress })?.text || ''; // a reader's: the account the maker's save drew for the page, handed in
+        const text = vm.reader ? governance || '' : governanceAccountOf(vm.narrativeMode ? vm.active : settlement, { primaryStress })?.text || ''; // a reader's: the account the maker's save drew for the page, handed in
         if (!text.trim()) return null;
         return (
           <EditableProse
@@ -96,6 +97,8 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
         <FactionCard key={`f-${i}`} faction={f} index={i} last={i === p.factions.length - 1} entityIndex={index} voices={voices} says={says} settlement={settlement} stood={chapter?.stood} />
       ))}
       </>}
+
+      <TiesBetween groups={ties || []} stood={chapter?.stood} />
 
       {/* The current tensions print in the History chapter (UX consolidation 2026-10-30, RULINGS-CROSS X-4), the active
           conflicts in the Overview, and the hooks of both in the Plot Hooks chapter (X-2). */}
@@ -124,6 +127,23 @@ function ReadersPowers({ powers }) {
           {f.words.map((said) => <Text key={said} style={{ ...type.body, lineHeight: 1.42 }}>{said}</Text>)}
         </View>
       ))}
+    </>
+  );
+}
+
+/** How the powers stand to one another, by what binds them, as the page lists them and handed whole. @param {{ groups: import('../../lib/printedPages.js').PrintedTies[], stood?: any }} props */
+function TiesBetween({ groups, stood = null }) {
+  const count = groups.reduce((n, g) => n + g.ties.length, 0);
+  if (!count) return null;
+  return (
+    <>
+      <PlainHead ahead={70}>{`Ties between the powers (${count})`}</PlainHead>
+      {groups.map((g) => g.ties.map((tie, k) => (
+        <KindRow stood={stood} key={`${g.kind}-${k}`} of={`powerties-${g.kind}`} k={k} kind={g.kind}>
+          <Text style={type.body_em}>{tie.name}</Text>
+          {tie.words ? <Text style={type.small}>{tie.words}</Text> : null}
+        </KindRow>
+      )))}
     </>
   );
 }

@@ -14,7 +14,7 @@ export const PRINTS_OWN_WORDS = Object.freeze({
   contents: 'the head of Contents', summary: 'a tab', systems: 'a tab', world: 'a tab', continued: 'the head of a list or a page that runs on',
   overview: 'a page', foundations: 'a page', institutions: 'a page', services: 'a page', economics: 'a page', resources: 'a page', power: 'a page', magic: 'a page', outlook: 'a page', npcs: 'a page', relationships: 'a page', 'daily life': 'a page', traditions: 'a page', history: 'a page',
   size: 'Overview, a label', population: 'Overview, a label', age: 'Overview, a label', terrain: 'Overview, a label', stability: 'Overview, a label',
-  'character and origin': 'Overview, a head', 'notable connection': 'Overview, a head', 'what the settlement is living through': 'Overview, a head', 'settlement origin': 'Overview, a label', 'described in history': 'Overview, where a tension is told',
+  enhanced: 'Overview, the label over the opening account', 'character and origin': 'Overview, a head', 'notable connection': 'Overview, a head', 'what the settlement is living through': 'Overview, a head', 'settlement origin': 'Overview, a label', 'described in history': 'Overview, where a tension is told',
   'where none is given': 'Services, how a price is read', source: 'Economics, a column', 'what it comes from': 'Economics, a column', share: 'Economics, a column', from: 'Economics, a label', via: 'Economics, a label', outputs: 'Economics, a label', 'supply chains': 'Economics, a head',
   'resource exploitation': 'Resources, a head', 'the present crisis': 'History, a label', 'criminal structure': 'Defence, a label', 'the powers': 'Power, a head',
 });
@@ -30,7 +30,7 @@ export function pageToHoldAgainst(pages, more = []) {
 }
 
 /** Whether these words stand on the page: whole words where they are few, and any run of a long sentence however the page cut it in pieces. */
-function stands(/** @type {string} */ words, /** @type {{ spaced: string, tight: string }} */ page) {
+export function standsOnPage(/** @type {string} */ words, /** @type {{ spaced: string, tight: string }} */ page) {
   const w = edges(plain(words));
   if (!w) return true; // marks alone
   const at = page.spaced.indexOf(w);
@@ -45,7 +45,7 @@ function stands(/** @type {string} */ words, /** @type {{ spaced: string, tight:
  */
 export function notOnThePage(texts, page, own) {
   /** @type {Array<{ sheet: number, words: string, of: string }>} */ const out = [];
-  const fine = (/** @type {string} */ words) => { const w = edges(plain(words)); return stands(words, page) || Object.hasOwn(PRINTS_OWN_WORDS, w) || own(w); };
+  const fine = (/** @type {string} */ words) => { const w = edges(plain(words)); return standsOnPage(words, page) || Object.hasOwn(PRINTS_OWN_WORDS, w) || own(w); };
   // the tall first letter of the arrival scene is a text of its own beside the words it opens
   const joined = texts.map((t, i) => (i && texts[i - 1].size > 30 && texts[i - 1].text.length === 1 ? { ...t, text: texts[i - 1].text + t.text, pieces: [texts[i - 1].text + t.pieces[0], ...t.pieces.slice(1)] } : t))
     .filter((t) => !(t.size > 30 && t.text.length === 1));
@@ -68,5 +68,5 @@ export function notOnThePage(texts, page, own) {
  */
 export function notInThePrint(pages, under, texts) {
   const print = pageToHoldAgainst({ all: texts.map((t) => t.text) });
-  return Object.entries(pages).flatMap(([page, said]) => said.flatMap((text, i) => (stands(text, print) ? [] : text.replace(/\s+/g, ' ').split(/(?<=[.!?]["”’]?)\s+(?=\S)/).filter((words) => !stands(words, print)).map((words) => ({ page, head: under[page][i], words })))));
+  return Object.entries(pages).flatMap(([page, said]) => said.flatMap((text, i) => (standsOnPage(text, print) ? [] : text.replace(/\s+/g, ' ').split(/(?<=[.!?]["”’]?)\s+(?=\S)/).filter((words) => !standsOnPage(words, print)).map((words) => ({ page, head: under[page][i], words })))));
 }

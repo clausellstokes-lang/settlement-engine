@@ -74,7 +74,7 @@ export function RunningHead({ name, title = '', tab = '', tabs = [], size = 'A4'
     <View fixed style={{ position: 'absolute', top: 21, left: marginH, right: marginH, height: 21, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'stretch' }}>
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'flex-end', borderBottom: line, paddingBottom: 5 }}>
         <Text style={{ ...HEAD, fontWeight: 700, color: palette.ink }} render={({ subPageNumber }) => headLine(name, subPageNumber > 1 ? title : '', room)} />
-        {narrated && <Text style={{ ...HEAD, fontStyle: 'italic', marginLeft: 9 }}>Narrated</Text>}
+        {narrated && <Text style={{ ...HEAD, fontStyle: 'italic', marginLeft: 9 }}>Enhanced</Text>}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'stretch' }}>
         {tabs.map((t) => (t === tab

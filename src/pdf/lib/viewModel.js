@@ -121,6 +121,9 @@ const servedVerdictOf = (s) => { const served = publicProseOf(s, 'viewModel:viab
 /** A crisis in the words of the surface that names it; a reader's page says it in the record's own words wherever it stands. */
 const crisisSaidAt = (surface, s, x, audience) => (audience === 'reader' ? x?.summary || null : crisisSummaryForSurface(x, s?.name, surface, undefined, pickKeyOf(s, s?.name), s));
 
+/** What holds a person back, as the page's card says it. @param {any} n @param {any} s */
+const constraintOf = (n, s) => (npcOnImportsOf(s, n).activeConstraint && typeof n?.activeConstraint === 'string' ? constraintShown(n.activeConstraint, s) : null);
+
 /** The pressure line as the reader's Overview prints it: not where the notable connection says the same (OverviewTab.jsx). @param {any} s */
 const readersPressureOf = (s) => (s?.pressureSentence && s.pressureSentence !== s?.prominentRelationship?.phrasing && !sharesSentence(s.pressureSentence, s?.prominentRelationship?.phrasing) ? s.pressureSentence : null);
 
@@ -194,7 +197,8 @@ export function buildViewModel({
     // pair; additive (derived from existing fields), so a non-narrative export
     // is byte-identical except for the additive in-PDF <Link> anchors. When a
     // token's id does not resolve, EntityRef degrades to plain <Text>.
-    entityIndex:   buildDossierEntityIndex(raw),
+    // THE PLAYERS' FILE NAMES NO PLACE IN IT BY A HOUSE OR A PERSON: such names are made of the catalogue's own, which the reader's page does not say.
+    entityIndex:   audience === 'reader' ? { byId: {}, resolve: () => null } : buildDossierEntityIndex(raw),
 
     summary:       summarySlice(active, ai, useAi, aiDailyLife, audience),
     // Identity prose may follow the selected raw/AI presentation, but generation
@@ -842,6 +846,7 @@ function npcsSlice(active) {
       motivation: motivationStr,
       // WIRING W3 C9 (R-W6): how the face deals with strangers, the birth-drawn `presentation.behaviour`, as the page reads it.
       dealing: dealingShown(n, s) || null,
+      ...(constraintOf(n, s) ? { constraint: constraintOf(n, s) } : {}), // no key where nothing holds them
       secrets: cleanSecrets,
       plotHooks: cleanHooks(n?.plotHooks),
       // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): the card's OWN directed tie first, then the ties
@@ -1063,7 +1068,7 @@ export default buildViewModel;
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
-import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js'; import { constraintShown } from '../../domain/display/churchLinesElsewhere.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { bornToTheTitle, BORN_TO_IT, personShownOf, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { orderByGroup } from '../../design/organic/lookOrder.js'; // LISTS 213; at the end of the file, so no cited line moves
 

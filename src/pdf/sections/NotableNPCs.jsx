@@ -43,10 +43,11 @@ function wantsSaid(motivation, town) {
   return parts.some((part) => typedByMaker(town, part)) ? said : parts.map((part) => (/[.!?…”’]$/.test(part) ? part : `${part}.`)).join(' ');
 }
 
-/** What a person wants, how they deal with strangers and their secret: a line each, in the order of the page's card. */
+/** What holds a person back, what they want, how they deal with strangers and their secret: a line each, in the order of the page's card. */
 function PersonLines({ npc, index = null, record = null }) {
   return (
     <>
+      <PersonLine label="Constraint" value={npc.constraint} />
       <PersonLine label="Wants" value={wantsSaid(npc.motivation, record)} index={index} record={record} />
       <PersonLine label="How they deal" value={npc.dealing} />
       {(npc.secrets || []).map((s, i) => <PersonLine key={`sec-${i}`} label="Secret" value={secretPrinted(s)} />)}
