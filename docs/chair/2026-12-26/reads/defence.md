@@ -1,8 +1,12 @@
-# slips-defence: how far it is read
+# slips-defence: read to its end
 
-aecfbed100, read by its differences alone, nothing was run by a reader. No verdict was given.
+aecfbed100, read by its differences and in runs. Nothing is sent back.
 
-By reading, not yet checked: the four points of its last list are closed. The first has one home (crimeNoteForReaders, crimeStructureServed, looseCrimeForReaders.js) and a test over every crime house of the catalogue, the page, the players' view, the print and an older copy. The second has its sentence (137) and strikes the two lines on shared ground. The third and the fourth ask the one home of the toll, src/domain/facts/tollTaken.js.
+What was asked in a run:
+1. The open question, the reader's face: the other structures and the kinds of crime were gone through. A shared copy tells them only where its maker opens the criminal architecture; opened, no copy names a house that is withheld, on the page or in the print, and each structure has one note.
+2. A smuggling house added and taken out: the Defence page is word for word the page of the birth again. In between it names the smugglers and shares out no ground.
+3. A toll house taken out, and the walls taken out: no line on Defence tells of either afterwards.
+4. Births beside the joined copy, over every size and three crises: they differ in the two cured sentences and in nothing else. No draw moves.
 
-Left to do, small: the text exports and the search beside the page; the sentences of points 2 to 4 after a change (a smuggling house added and taken out, a toll house taken out, the walls taken out); births beside the joined copy.
+Left for after the opening: where the walls are taken out the guard's line is said in other words than before; both are true.
 Useful to slips-power, point 3: noGangHere and smallDealingKind (src/domain/display/defenceTruths.js) answer who deals and whether anybody holds ground.
