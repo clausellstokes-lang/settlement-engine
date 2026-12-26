@@ -26,6 +26,8 @@ describe('the place after a change', () => {
     for (const { s, was } of crowned) {
       expect(rulerOf(s).name).toBe(rulerOf(was).name);
       expect(rulerOf(s).institution.kind).toBe('power');
+      const [back] = changed([{ key: 'back', s }], ['steward']); // the maker thinks better of it: the house has its keeper again
+      if (back.s.powerStructure.seat.name === was.powerStructure.seat.name) expect(rulerOf(back.s).institution).toEqual(rulerOf(was).institution);
       expect(s.institutions.map((/** @type {any} */ i) => i.name)).toEqual(was.institutions.map((/** @type {any} */ i) => i.name)); // the house stands
     }
   });

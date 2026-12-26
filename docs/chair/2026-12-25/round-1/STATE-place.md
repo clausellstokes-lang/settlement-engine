@@ -4,7 +4,7 @@ Lane `lane/slips-place-2026-12-25`. The lists are `place.md` beside this file (t
 lane cured before stands in `../slips/STATE-place.md`.
 
 ## What stands
-Every cure but one reads the record at the print, so a settlement saved before is told right too, nothing stored moves and no draw moves. The sweeps are
+Every cure reads the record at the print, save the six lines of the corpus, the motifs of the feasts and the keeper of the steward's house (which a change lays), so a settlement saved before is told right too, nothing stored moves and no draw moves. The sweeps are
 `tests/domain/coherence/round1PlaceAtBirth.test.js` (births) and `round1PlaceAfterChange.test.js` (each changed once through the one door); both ask the questions of
 `round1PlaceSweep.js`, over the settlements of `round1PlaceBirths.js`. Red on the start commit a5fd273f, green now.
 
@@ -41,7 +41,7 @@ Round 2, after a change:
    that grows gains nothing in its past. The occupiers of the past are other ones only while one rules, and the officer in disguise is not said then. The troubles' hooks and the people's constraints are r2-after's.
 3. A claim of a hundred people: cured by rows that ask for a village at the most.
 4. The house and its keeper: cured (`changeOfRuler.js :: crownedByHand`), for each of the four houses of a lord's agent. The steward who is made ruler is the head of their own power, as a birth
-   has it, and the house stands without a named keeper. The sweep lays a crown on settlements that a steward rules.
+   has it, and the house stands without a named keeper. The sweep lays a crown on settlements that a steward rules. Where the maker takes the crown away again, the person has the house again (`seatKept.js`).
 5. The ruler's own line under a steward: cured at the print, with one new atom, `a steward rules` (the seat's way). The two lines of the chair stand letter for letter, and each other kind has one in their manner. Nothing
    of `seatedRoster.js`, `claimStanding.js` or `ownLines.js` moves: the stored line stays the kind's own, so those readers know it as before.
 6. A danger foretold: cured with the words of `tensionCauses.js`, by the crisis in force; three lines of speech are shut. The two hooks (a rider's news, a family that packs) stay: they say that
@@ -51,16 +51,25 @@ Round 2, after a change:
 
 ## Lines changed in files of other lanes
 `institutionDisplayName.js` (one service), `npcInteriorityRead.js` (the words "lives on"), `saidLines.js` (three exclusions), `printedNames.js` (six names), `factVocabulary.js`, `factsOf.js`, `factLayers.js` and `institutions.js` (two atoms: `several taverns`, `a steward rules`),
-`changeOfRuler.js`, `defenseDisplay.js`, one plain line of the inn in `institutionDescNeeds.js`.
+`changeOfRuler.js`, `seatKept.js`, `defenseDisplay.js`, one plain line of the inn in `institutionDescNeeds.js`.
 
 ## Merges
-lane/join-7 at 5a4a0a8f, then lane/r2-road at 2c17471a (it brings lane/r1-wealth), for the question of a house's description. The one new order of births that came with that merge moves two seeds of `tests/domain/tailCrisisBatch2.test.js`.
+lane/join-7 five times, the last at 38c6c9e79d; and lane/r2-road at 2c17471a (it brings lane/r1-wealth), for the question of a house's description. Two conflicts with other lanes' words were settled by
+keeping both: `npcData.js` (two imports at the end) and `linesThatFit.js` (the looks in turn of the people's lane, then the wants of r1-ties).
 
 ## Red, and why
-The comparison with the start commit is being run; the file by file result stands here at the end.
+Every test that names a file this lane touches was run on this lane (875 files), and each file that is red here was run on the joined copy without this lane's work (some of them on the joined copy a
+step older). No test is newly red. What is red here is red there, under the same names:
+the closed lists and counts that the chair signs (`presumedThings`, `presumptionClasses`, `samenessHideable`, `poolDominance`, `factLayers`, `observedShapeReaders`, `defenceFactReaders`, `proseNumerics`,
+`proseComposed`, `proseDrawnAnchors`, `proseWaveGate`, `proseWiringCensus`, `sourceCitationIntegrity`, `priceLines`, `pageClashCensus`), the pinned births of the generators, `generationWorkerLazy` (the size of
+the worker), `safetyReaderBytes`, `dossierPhoneFloorAllViews`, and the houses of the mesoamerican towns in `houseNameTwinsOwnHouse`.
+Of the closed lists this lane moves these further: `presumedThings` and `presumptionClasses` (the new plain lines, and lines that left), `proseDrawnAnchors` and `proseComposed` (six lines of the corpus).
+None was edited. `espionageRiderDormancyFence` stands: its number does not move.
+Tests set to a new truth, each with its reason in the file: the food frames (three files), the chains by their printed names, the room to let, the span of twenty-two years, the fire's quarrel, the woodland
+that counts, the two houses that leave a search of the Compendium, and the table of plain lines.
 
 ## What is next
-Class 5 of round 2, the last classes that are marked left above, the comparison, the last merge.
+Nothing is open in the two lists but what is marked left above. For the chair: the two new readings of the record in the vocabulary (`several taverns`, `a steward rules`) are the owner's to veto.
 
 ## How to run the proof again
 `npx vitest run tests/domain/coherence/round1PlaceAtBirth.test.js tests/domain/coherence/round1PlaceAfterChange.test.js tests/domain/display/foundingBesideItself.test.js`. To see them red, copy
