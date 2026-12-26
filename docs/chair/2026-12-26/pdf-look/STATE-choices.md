@@ -31,7 +31,7 @@ FRAME is merged here up to its second push (the covers, the leaves, the guide).
 
 ## What is next
 
-Nothing of this lane's own. FRAME is merged here as it stood with "the long word has its room" and with SECTIONS in it.
+Nothing of this lane's own: it is closed. On the merged tree the build and the boot are green, and so are the named tests below. FRAME is merged here as it stood with "the long word has its room" and with SECTIONS in it.
 
 Looked at: the panel at 1440, 820 and 390 px by day and by night (44 px high at phone width; the size follows the browser's region); the two
 sheets for a thorp, a village with a maker's own rites, a town, a metropolis, a siege, a town without magic, on both sizes and both papers.
@@ -45,7 +45,7 @@ press; 7.7 s the first time and 2.9 s the second on a dev server; Letter on plai
   files (below). The other reds of that file are the start's.
 - Everything else run here is green or red at the start under the same name; the eight of `observedShapeReaders.walker` are the start's too.
 - Not run here: `node scripts/check-observed-shape-readers.mjs` needs the whole history, and this checkout holds a part of it.
-- The first page: 230 B more raw, 97 B more gzip, 35 B less Brotli than the start commit: the two setters and two defaults. No picture, no
+- The first page: 230 B more raw, about 90 B more gzip, 35 B less Brotli than the start commit: the two setters and two defaults. No picture, no
   address and nothing of `src/pdf` is in it. The four budget lines that are red in `vendorPdfLazy` with a build are red at the start as well.
 
 ## Decided here
