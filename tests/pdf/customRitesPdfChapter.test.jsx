@@ -104,6 +104,7 @@ describe('POINT 128 U3 (b): the PDF\'s Traditions chapter in an unlit town print
     const joined = said.join(' | ');
     for (const c of CUSTOM) expect(joined).toContain(c.name);
     expect(joined).toContain('kept since the first tide turned');
+    for (const name of generated) expect(joined, 'a rite that is not printed stands before nothing').toContain(name);
     for (const name of generated) expect(joined.indexOf(name), `${name} stands before the DM's rites`).toBeLessThan(joined.indexOf(CUSTOM[0].name));
     // the DM's rites stand last: nothing from the first of them on speaks of a week
     expectAbsentWithAnchor(said.slice(said.indexOf(CUSTOM[0].name)).join(' | '), 'Kept in', 'The Salt Vigil', 'a DM\'s rite has no window');
