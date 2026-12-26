@@ -201,14 +201,18 @@ describe('POINT 128 U3 (b) (128-S7 F8): a rite reaches the PDF with its five aut
  */
 describe('POINT 128 (128-S14 (2)): the Timeline Packet\'s description is true of what it prints', () => {
   it('unlit with the DM\'s rites: their chapter; lit: no Traditions chapter; the description says exactly that', async () => {
-    const { town, exported, chaptersOf, deriveFoundingTraditions } = await setup();
+    const { town, exported, chaptersOf, deriveFoundingTraditions, shownTraditionsOf } = await setup();
     const { PDF_VARIANTS } = await import('../../src/pdf/variants.js');
     expect(PDF_VARIANTS.timeline_packet.description)
       .toBe('Lean recap: cover, current state, the timeline, and your own traditions where the town has none of its own. For reviewing what changed.');
     const lit = { ...town, traditions: deriveFoundingTraditions(town) };
+    const generated = shownTraditionsOf(town, []).recs.map((r) => String(r.name));
+    expect(generated.length).toBeGreaterThan(0);
     for (const phase of ['draft', 'canon']) {
       const unlitText = collectText(chaptersOf(await exported(town, { customTraditions: CUSTOM, variant: 'timeline_packet', phase }))).join(' | ');
       for (const c of CUSTOM) expect(unlitText).toContain(c.name);
+      // 2026-12-26: the packet says "your own traditions", so the founding preview the other files print stays out of it
+      for (const name of generated) expectAbsentWithAnchor(unlitText, name, CUSTOM[0].name, 'the founding preview in the Timeline Packet');
       expect(chaptersOf(await exported(lit, { customTraditions: CUSTOM, variant: 'timeline_packet', phase }))).toEqual([]);
     }
   }, 240_000);

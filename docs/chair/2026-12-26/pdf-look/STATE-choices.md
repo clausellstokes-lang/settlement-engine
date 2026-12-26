@@ -31,7 +31,7 @@ FRAME is merged here up to its second push (the covers, the leaves, the guide).
 
 ## What is next
 
-The build and what the first page loads; then FRAME's and SECTIONS' next pushes merged and the named tests again on them.
+Nothing of this lane's own: it is closed. On the merged tree the build and the boot are green, and so are the named tests below. FRAME is merged here as it stood with "the long word has its room" and with SECTIONS in it.
 
 Looked at: the panel at 1440, 820 and 390 px by day and by night (44 px high at phone width; the size follows the browser's region); the two
 sheets for a thorp, a village with a maker's own rites, a town, a metropolis, a siege, a town without magic, on both sizes and both papers.
@@ -40,7 +40,13 @@ press; 7.7 s the first time and 2.9 s the second on a dev server; Letter on plai
 
 ## What is red and why
 
-Nothing known of this lane's own.
+- `tests/architecture/layerBoundaries.test.js`, the positive anchor: `sections/Relationships.jsx` no longer reads the tie colours (SECTIONS).
+- `tests/lint/presumedThings.walker.test.js`, "no strip without its row": red at the start with nine rows; four more now, all in SECTIONS'
+  files (below). The other reds of that file are the start's.
+- Everything else run here is green or red at the start under the same name; the eight of `observedShapeReaders.walker` are the start's too.
+- Not run here: `node scripts/check-observed-shape-readers.mjs` needs the whole history, and this checkout holds a part of it.
+- The first page: 230 B more raw, about 90 B more gzip, 35 B less Brotli than the start commit: the two setters and two defaults. No picture, no
+  address and nothing of `src/pdf` is in it. The four budget lines that are red in `vendorPdfLazy` with a build are red at the start as well.
 
 ## Decided here
 
@@ -53,19 +59,12 @@ Nothing known of this lane's own.
 
 ## Asked of the others
 
-**FRAME, `SettlementPDF.jsx` and `variants.js` (ruling 7, one page "Traditions" for every case):**
+Answered by FRAME: one page "Traditions" for every case, and the room of a long value in three columns.
 
-1. `sections/Traditions.jsx` now draws `page` alone, and nothing without it. A town of the live world whose page could not be composed would
-   today have a row in Contents and no page: `const showTraditions = Array.isArray(traditions) && (inc('traditions') || dmRitesOnly);`
-   An empty list prints "No traditions recorded.", as the site does.
-2. `draft_brief` and `canon_dossier` get `traditions: true`: with `false` and `'if-canon'` a draft's founding preview is never printed.
-3. Where only the maker's own rites may print (the Timeline Packet, which says so in its description), the page is
-   `inc('traditions') ? traditions : traditions.filter((rite) => rite.own)`.
-4. The props `customTraditions` and `nameById` of `<Traditions>` can go; `voices` stays: a row carries `card`, the key of its quote.
-
-**FRAME, `primitives/Dense.jsx :: FactColumns`:** in three columns a longer value runs over its label ("Religion: Wary outside the faith's own
-houses", on Magic in some settlements). Tried and right: the label `flexShrink: 0` in place of `flex: 1`, the value `flex: 1, textAlign: 'right'`,
-both for `columns > 2` alone.
+**SECTIONS: `presumedThings.walker` counts four new reads in your files as a pool unwrapped before its draw.** `AIAppendix.jsx` with
+`(compass.hooks || [])`, `(compass.redFlags || [])` and `a.identityMarkers.filter(...)`; `ResourcesProduction.jsx` with
+`(r.priorityNotes || [])`. They are printed words and no pools, so another way of writing them is enough. And the anchor in
+`layerBoundaries.test.js:373` looks for the tie colours in `Relationships.jsx`: it needs another true import to stand on.
 
 **FRAME, an old fault that a second export can show (measured, not cured here; the start commit has it too):** a short document followed by a
 dossier in the same process, such as the Timeline Packet and then the Canon Dossier. The second one loses full stops from its text layer and
