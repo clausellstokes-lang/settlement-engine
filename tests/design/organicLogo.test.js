@@ -25,6 +25,7 @@ import { color } from '../../src/design/tokens.js';
 import { logoSamples, LOGO_DIR } from '../../scripts/gen-organic-logo.mjs';
 import { landing } from '../../src/copy/landing.js';
 import { OG_IMAGE_ALT_DEFAULT } from '../../src/lib/seo.js';
+import { CARD_MOTTO, CARD_NAME } from '../../scripts/derive-brand-marks.mjs';
 
 describe('the device — canonical geometry', () => {
   it('ring + skyline + triangle follow the approved geometry (hand-inked within tolerance)', () => {
@@ -73,12 +74,15 @@ describe('the device — canonical geometry', () => {
 describe('the logo and the motto, wherever they stand', () => {
   const read = (...f) => readFileSync(resolve(process.cwd(), ...f), 'utf-8');
 
-  it('the front page opens with the motto, and a link to the site carries it', () => {
+  it('the front page opens with the motto, the card of a link carries it with capitals, and the title under the card is the owner\'s own line', () => {
     expect(landing.hero.h1a).toBe(`${HOUSE_MOTTO}.`);
-    const inLine = `SettlementForge: ${HOUSE_MOTTO[0].toLowerCase()}${HOUSE_MOTTO.slice(1)}`;
-    expect(OG_IMAGE_ALT_DEFAULT).toBe(inLine);
+    // the owner, 2026-12-26: capitals on the card, and "the caption should say" the line below
+    const onCard = CARD_MOTTO.lines.join(' ');
+    expect(onCard).toBe('Living Settlements for Game Masters');
+    expect(onCard.toLowerCase(), 'the card says another line than the motto').toBe(HOUSE_MOTTO.toLowerCase());
+    expect(OG_IMAGE_ALT_DEFAULT, 'the card is described in words it does not show').toBe(`${CARD_NAME.text}: ${onCard}`);
     const titles = [...read('index.html').matchAll(/<meta (?:property|name)="(?:og|twitter):title" content="([^"]*)"/g)].map((m) => m[1]);
-    expect(titles).toEqual([inLine, inLine]);
+    expect(titles).toEqual(['Our Worlds Hold Together. Yours Can Too.', 'Our Worlds Hold Together. Yours Can Too.']);
   });
 
   it('the head of About and the printed cover wear the seal over the motto, and nothing in src draws the older device', () => {

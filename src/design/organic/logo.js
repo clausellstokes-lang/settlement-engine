@@ -93,6 +93,7 @@ export function houseDevice({ mode = 'light', weight = 'standard', oneInk = fals
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DEVICE_VIEWBOX} ${DEVICE_VIEWBOX}" width="${size}" height="${size}" role="presentation" aria-hidden="true" focusable="false">${bg}${deviceMarkup(p, weight, oneInk)}</svg>`;
 }
 
-/** THE MOTTO (the owner, 2026-12-25), the one line of the house: the front page's first line, the title and the card of a
- *  shared link, and in type under the seal (the head of About, the foot of the printed cover); never inside the mark. */
+/** THE MOTTO (the owner, 2026-12-25), the one line of the house: the front page's first line, the card of a link to the
+ *  site (there with capitals: "Living Settlements for Game Masters"), and in type under the seal (the head of About, the
+ *  foot of the printed cover); never inside the mark. The title under that card is a line of its own (index.html). */
 export const HOUSE_MOTTO = 'Living settlements for game masters';

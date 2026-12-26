@@ -21,7 +21,7 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "14d55ca9151e7d11947768215ca9cfc4c4d02ea3760b41a36cea543e1ec477a7",
+    "scripts/derive-brand-marks.mjs": "6df619d7cebfd9dd36533d8c9d0cd48085d24a6b8341da2618ad6964caa0f19a",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
     "scripts/ai-media-provenance.json": "cf6f4ffa3a2beeeb355e8d10e96643728908e96ae2f58c2beab54f27a943f931",
     "public/brand/arrow/arrow-strip.webp": "d97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1",
@@ -67,8 +67,8 @@
       "bytes": 34213
     },
     "public/og-craft.png": {
-      "sha256": "5aeb91e8f32a98a33c56d34cf70d2b930409df6ba1ca55f84d36eaf2e4b3c844",
-      "bytes": 567276
+      "sha256": "15500a69a5204606f79ef9581ded4f75ba66dec4b3d0b53a7f479f095f7dfc4b",
+      "bytes": 565546
     }
   }
 }

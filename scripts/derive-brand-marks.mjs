@@ -65,7 +65,7 @@
  * background", "the full card has to have the vellum grain, the picture as well", "full strength").
  * It is a page of the site made small, all of it on one skin: the Realm's table under a slight veil of the
  * paper's tone, a sheet of the site's own vellum whose edge melts into it, the name in the
- * site's red, the motto in ink, and the hot wax seal whole. The sheet's edge is the site's own
+ * site's red, the motto in ink with a capital on each word that carries it, and the hot wax seal whole. The sheet's edge is the site's own
  * recipe (scripts/generate-wash-outlines.mjs: a field from 1 in the middle to 0 outside, moved
  * by a noise that is strongest half way out, eased at both ends), worked out in arithmetic here
  * so that it does not hang on an SVG rasteriser. Until that day a brass plaque stood there on a
@@ -236,7 +236,7 @@ const CARD_QUALITY = 80;
 
 /** The two lines and the seal, top to bottom, each centred on the sheet. */
 export const CARD_NAME = Object.freeze({ text: 'SettlementForge', size: 42, colour: '#8B2E2E', top: 114 });
-export const CARD_MOTTO = Object.freeze({ lines: Object.freeze(['Living settlements', 'for game masters']), size: 65, colour: '#1B1408', top: 176, step: 74 });
+export const CARD_MOTTO = Object.freeze({ lines: Object.freeze(['Living Settlements', 'for Game Masters']), size: 65, colour: '#1B1408', top: 176, step: 74 });
 export const CARD_SEAL = Object.freeze({ width: 134, height: 168, top: 342 });
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────

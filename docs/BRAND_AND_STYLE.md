@@ -83,17 +83,19 @@ sign-in form stands a small line that would be in capitals; since it holds the n
 **The logo is the seal**: the red wax with its uneven rim, `public/brand/seal.png`. There is no second sign. A mark drawn in
 lines stood in its place until December 2026; it is kept in `src/design/organic/logo.js` as a record, and no page draws it.
 
-**The motto is "Living settlements for game masters".** It stands in five places:
+**The motto is "Living settlements for game masters".** It stands in four places:
 
 | Place | How | File |
 |---|---|---|
 | The front page | As its first line, with a full stop | `src/copy/landing.js` |
-| The title of a link to the site | After the name and a colon | `index.html` |
-| The card of a link to the site | On the paper | `public/og-craft.png` |
+| The card of a link to the site | On the paper, with capitals: "Living Settlements for Game Masters" | `public/og-craft.png` |
 | The head of the About page | In type under the seal | `src/components/organic/HouseColophon.jsx` |
 | The foot of the printed cover | In small type, in the middle | `src/pdf/sections/Cover.jsx` |
 
-No other line does its work. A heading says what its own page is about, and the foot of a page holds the copyright alone.
+The title under that card, which a chat prints below the picture, is a line of its own: "Our Worlds Hold Together. Yours Can
+Too." (`index.html`). It stands nowhere else.
+
+No other line does the motto's work. A heading says what its own page is about, and the foot of a page holds the copyright alone.
 
 ### The marks
 
@@ -1663,7 +1665,8 @@ ever reaches a card (`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
 
 Every other page shows the house card. It is a page of the site made small, all of it on one skin of vellum: the Realm's
 table under a slight veil of the paper's tone, and on it a sheet whose edge fades out softly. On the sheet stand the name in
-the site's red, the motto in ink and the hot wax seal with its drips, in the middle and in this order.
+the site's red, the motto in ink with capitals and the hot wax seal with its drips, in the middle and in this order. Under
+the card a chat prints the title "Our Worlds Hold Together. Yours Can Too.".
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -2131,7 +2134,7 @@ things in a settlement have none: institution, power, crisis.
 | "This cannot be undone." | A question before a loss | `src/copy/en.js` |
 | "A free account saves your settlements and opens every size." | Signing in | `src/copy/en.js` |
 | "Your credits are low" | Subject of a mail | `src/lib/emailTemplates.js` |
-| "SettlementForge: living settlements for game masters" | Description of a picture | `src/lib/seo.js` |
+| "SettlementForge: Living Settlements for Game Masters" | Description of a picture | `src/lib/seo.js` |
 
 ## 18 Spelling, signs, figures and dates
 
