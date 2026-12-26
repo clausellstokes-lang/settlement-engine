@@ -7,9 +7,10 @@ r1-ties 70c2f3097c and slips-economy 7b458bf4e2.
 Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (832 chunks, 14890 edges), the fence with its number unmoved, gen:site-search --check,
 validate:packets, the migrations (270, contiguous); the whole of tests/domain/coherence with every sweep of the slips and round 1, tests/domain/people, and every test the five changed. Read by eye:
 Economics, History and NPCs at 1440x900, Daily life and Relationships at 390x844, nothing cut. Measured alone, those and Defence and Resources in 390x844, 820x1180, 1440x900 and
-2560x1440: no sideways scroll. Since the build only tests and this record changed. The wider list, 553 files that name what r1-ties and slips-economy changed, is still running.
+2560x1440: no sideways scroll. The wider list, 553 files that name what r1-ties and slips-economy changed, is read to its end: thirteen reds beside the old ones, twelve cured, the last the
+chair's (all under "What the wider list found"). Those cures touch four files of the source; types, strict, lint, the build, boot-smoke, the ring and the fence were taken again after them.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth), be706a27f1 (r1-ties, slips-economy).
 
 ## The lanes that are in
 
@@ -199,6 +200,22 @@ the row "proseVariant on relationships" of scripts/lib/writer-dark-register.mjs)
 What "cure j" is: the tenth of the ten cures a to j in the order this join was seated with. e2e/fixtures/createSearchHeldRest.json holds the boxes and the keyboard order of Create's
 institutions as they stand at rest, pixel for pixel; once the Forge page has its last form it is to be recorded again by e2e/create-search-held.spec.js itself
 (CREATE_SEARCH_HELD_RECORD=<path>). Until then that spec's first case may be red.
+
+## What the wider list found
+
+- On the pages, two cured. RUMOURS: r1-ties turns a debt by who truly owes, so a rumour that tells a debt the wrong way round could name a person who does owe, but somebody else; beside the
+  rumour of that second debt the page said one sentence twice ("Evfimia Ivanova owes Yaropolk Valentinov a favour."). Told the wrong way round it now names only one who owes nobody
+  (src/domain/rumors/townRumors.js). No new words; a settlement with such a pair of debts deals another rumour in its place.
+  THE DEVELOPER PAGE'S WORDS BEHIND THE CODES: slips-economy's line for a good that is only talked of as short had no entry (src/lib/suggestionWords.js); it stands under its own name now.
+- src/components/organic/DossierRail.jsx names the two parts of its usage count in words, so the register's test can read them; what is counted is the same.
+- Set to the new truth, the reason on each line: changeLogMakerAlone (the Chronicle's lead ends "Off the record."), wizardBackOrigin (three counts the mocks did not know), searchResultsAsPage (its
+  readers are handed the record as the page hands it: the test had "the head nun" where the site prints "the head priestess"), sampleBothRoads (the late lines are fetched first), storedHookShown and
+  finalRecordCensus (an old event's hook is told as past), defenceTwinLines (a caravans' stop has walls of its own), pdfCureIncomeMixServed (another town, rc-d13-649).
+- institutionsInverted: "Trade dependent" stands only where the imports name the ware (slips-economy), so its settlement brings grain in.
+- tests/generators/selfVouchReceipt.test.js: no settlement read is asked to review any more, so the test writes a contradiction into a born one, a hamlet that calls itself a town, and asks the
+  forge's own check of it.
+- THE CHAIR'S: tests/components/pageCensus.walker.test.jsx. Its grid lost P16three for r2s-succession_void-city-0 (lowered here); r2r-metropolis-0 gained P18 and is red, over the start commit too.
+  old-reds STATE-pages.md read it already: the instrument reads a stored count the page does not print, and a row that rises goes in with the chair's word.
 
 ## What is red and why
 
