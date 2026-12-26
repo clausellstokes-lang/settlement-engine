@@ -1986,15 +1986,15 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. The households are stocked from here.", twinOf: "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here." }),
   ]),
   "Part-time guards. Night patrol and gate duty.": Object.freeze([
-    Object.freeze({ text: "Part-time guards. Night patrol and gate duty.", needs: Object.freeze(["gate"]) }),
+    Object.freeze({ text: "Part-time guards. Night patrol and gate duty.", needs: Object.freeze(["gate"]), excludes: Object.freeze(["crisis: occupied"]) }),
     Object.freeze({ text: "Part-time guards. Night patrols through the lanes.", twinOf: "Part-time guards. Night patrol and gate duty." }),
   ]),
   "Part-time guards who walk the night and hold the gates.": Object.freeze([
-    Object.freeze({ text: "Part-time guards who walk the night and hold the gates.", needs: Object.freeze(["gate"]) }),
+    Object.freeze({ text: "Part-time guards who walk the night and hold the gates.", needs: Object.freeze(["gate"]), excludes: Object.freeze(["crisis: occupied"]) }),
     Object.freeze({ text: "Part-time guards who walk the night and keep the peace.", twinOf: "Part-time guards who walk the night and hold the gates." }),
   ]),
   "Watchmen serving part-time. Night patrols and gate duty.": Object.freeze([
-    Object.freeze({ text: "Watchmen serving part-time. Night patrols and gate duty.", needs: Object.freeze(["gate"]) }),
+    Object.freeze({ text: "Watchmen serving part-time. Night patrols and gate duty.", needs: Object.freeze(["gate"]), excludes: Object.freeze(["crisis: occupied"]) }),
     Object.freeze({ text: "Men and women serving part-time, walking the night rounds.", twinOf: "Watchmen serving part-time. Night patrols and gate duty." }),
   ]),
   "Kiln crews in the surrounding woodland supply charcoal to the smelters, smiths, and bakers. Metalworking here burns through a forest a generation.": Object.freeze([

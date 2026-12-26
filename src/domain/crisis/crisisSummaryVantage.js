@@ -580,6 +580,31 @@ function forceTwin(kind, surface, vantage, record) {
   return line && localForceServes(record) ? line : '';
 }
 
+/**
+ * ROUND 2 (force, 4): A SIEGE WHILE OCCUPIERS HOLD THE PLACE. The siege's lines have the place's own lookouts on the walls and its own leaders give the
+ * orders. Each such line of the cover, the Overview and tonight's sheet has a twin that says the siege and names nobody who keeps the lookout or gives the
+ * orders; `advancing` and `easing` are the motion's (`SIEGE_MOTION_TWINS`). The Defence box takes the occupation's own line (`display/crisesShown.js`).
+ * @type {Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>>}
+ */
+export const OCCUPIED_SIEGE_TWINS = Object.freeze({
+  cover: Object.freeze({ watch: Object.freeze({ holding: String(lineText({ text: 'From {name} you can see the besiegers\' fires on every road, and people count them each night.', needs: ['crisis: siege'] })) }) }),
+  overview: Object.freeze({ official: Object.freeze({ holding: 'What is left in the stores of {name} is counted, and every family is told how much it gets.' }) }),
+  tonight: Object.freeze({
+    official: Object.freeze({ holding: String(lineText({ text: '{name} is under siege and its supply roads are cut; every order given there is about lasting another week.', needs: ['crisis: siege'] })) }),
+    watch: Object.freeze({
+      holding: String(lineText({ text: 'The besiegers around {name} have not moved, and everyone inside waits for the night they do.', needs: ['crisis: siege'] })),
+      advancing: String(lineText({ text: 'The besiegers around {name} tighten their lines each week, and everyone inside waits for the night they attack.', needs: ['crisis: siege'] })),
+      easing: String(lineText({ text: 'The besiegers around {name} have pulled their lines back, and everyone inside waits for the night they return.', needs: ['crisis: siege'] })),
+    }),
+  }),
+});
+/** @param {string} kind @param {string} surface @param {string} vantage @param {unknown} facts @param {unknown} record @returns {string} */
+function occupiedSiegeTwin(kind, surface, vantage, facts, record) {
+  const row = kind === 'under_siege' ? OCCUPIED_SIEGE_TWINS[surface]?.[vantage] : undefined;
+  if (!row || !activeCrisisTypes(/** @type {never} */ (record)).includes('occupied')) return '';
+  return row[String(/** @type {{ siegeMotion?: unknown } | null | undefined} */ (facts)?.siegeMotion)] || row.holding;
+}
+
 /** @param {string} kind @param {string} surface @param {string} vantage @param {unknown} facts @returns {string} */
 function siegeMotionTwin(kind, surface, vantage, facts) {
   const byMotion = /** @type {Record<string, Record<string, Record<string, Record<string, string>>>>} */ (SIEGE_MOTION_TWINS)[kind]?.[surface]?.[vantage];
@@ -612,7 +637,7 @@ export function crisisSummaryForSurface(entry, name, surface, facts, key, record
   if (!facts && record && typeof record === 'object') facts = /** @type {Parameters<typeof atomHolds>[1]} */ (/** @type {unknown} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (record))));
   const twins = /** @type {Record<string, Record<string, Record<string, string>>>} */ (NO_GRAIN_TWINS)[kind]?.[surface];
   const twin = (twins?.[vantage] && facts && atomHolds('grain', facts) === false ? twins[vantage] : '')
-    || siegeMotionTwin(kind, surface, vantage, facts) || forceTwin(kind, surface, vantage, record);
+    || occupiedSiegeTwin(kind, surface, vantage, facts, record) || siegeMotionTwin(kind, surface, vantage, facts) || forceTwin(kind, surface, vantage, record);
   const line = clean(twin || set[/** @type {keyof SurfacePools} */ (surface)]?.[vantage]);
   return line ? crisisLineHere(pricedText(line, record).replace(/\{name\}/g, place), record) : stored; // R1 CRISIS, class 5
 }
@@ -620,3 +645,4 @@ import { pricedText } from '../display/priceLines.js'; // at the end, so no cite
 import { factsOf } from '../facts/factsOf.js'; // R1 CRISIS, class 2
 import { crisisLineHere } from '../display/crisisLinesHere.js';
 import { orderForceOf } from '../facts/orderForce.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js'; // ROUND 2 (force, 4)

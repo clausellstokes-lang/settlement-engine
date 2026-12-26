@@ -75,6 +75,9 @@ const oneFaithAhead = (s) => faithOrderedHere(s) || faithThatLeads(s) !== null;
 /** Has the new faith taken the holy places: by the order, or by a clear lead? @param {unknown} s */
 const newFaithAhead = (s) => faithOrderedHere(s) || faithThatLeads(s) === 'risen';
 
+/** Are the works, the gates and the lookout the place's own: is no occupation in force? @param {unknown} s */
+const ownWorks = (s) => !activeCrisisTypes(/** @type {never} */ (s)).includes('occupied');
+
 /** The armed power that is stronger than the seat, as a sentence names it; '' for none. @param {unknown} s */
 function strongerArms(s) {
   const { seat, others } = sharesOf(s);
@@ -125,6 +128,13 @@ export const CRISIS_LINES_HERE = Object.freeze(/** @type {LineHere[]} */ ([
     is: 'The seat stands empty, and nobody has the right to fill it yet. Everyone who did well under the old order is' },
   { was: words("take the dead leader's seat"), stands: seatIsACrown, is: 'take the empty seat' },
   { was: words('With the old leader dead and no one in their place, people'), stands: seatIsACrown, is: 'With the seat empty, people' },
+  // a siege while occupiers hold the place (round 2, force, 4): the walls, the gates and the lookout are theirs
+  { was: words('There are people on the walls. They are watching the treeline.'), stands: ownWorks, is: 'The occupiers have people on the walls. They are watching the treeline.' },
+  { was: words('The guards challenge anyone who comes near and let nothing through'), stands: ownWorks, is: 'The occupiers\u2019 guards challenge anyone who comes near and let nothing through' },
+  { was: words('piled in a hurry and manned around the clock. The faces behind them are'), stands: ownWorks, is: 'piled in a hurry. The faces in the doorways are' },
+  { was: words('are penned between the houses, and someone is always watching the treeline.'), stands: ownWorks, is: 'are penned between the houses, and nobody goes out after dark.' },
+  { was: /^The siege has entered its second week, and .+? controls? the rationing and the gates, and through them nearly everything else\./, stands: ownWorks,
+    is: 'The siege has entered its second week, and whoever holds the rationing and the gates holds nearly everything else.' },
   // who holds the rationing and the gates, where the seat is not obeyed or an armed power is stronger (class 4)
   { was: /^The siege has entered its second week, and .+? controls? the rationing and the gates, and through them nearly everything else\./, stands: (s) => obeyedHere(s) && !strongerArms(s),
     is: (_m, s) => { const arms = strongerArms(s);

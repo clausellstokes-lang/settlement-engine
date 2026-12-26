@@ -2970,7 +2970,7 @@ supplies the ancestry.
 
 **`Beasts & Monsters`: `plagued`, NO perimeter and NO force** {colour}
 1. `[ledger · no crisis: occupied]` {settlement} stands in embattled country with nothing organized to meet it, and no specialists to call on.
-2. `[street]` The town does not defend itself. People keep a lookout, move when they have to, and hope the creatures pass them by.
+2. `[street · no crisis: occupied]` The town does not defend itself. People keep a lookout, move when they have to, and hope the creatures pass them by.
 3. `[visitor · no crisis: occupied]` Visitors to {settlement} feel the danger before anyone mentions it. There is no wall and no organized defence against what comes out of the country.
 
 **`Beasts & Monsters`: `frontier`, credible deterrence** {crisis-scoped}

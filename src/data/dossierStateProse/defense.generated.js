@@ -814,6 +814,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The town does not defend itself. People keep a lookout, move when they have to, and hope the creatures pass them by.",
           "slots": [],
           "vid": 2

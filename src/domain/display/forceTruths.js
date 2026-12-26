@@ -9,6 +9,7 @@
 import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
 import { crisisOf } from '../facts/crisisKind.js';
+import { lawBandOf } from '../facts/lawBand.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { tooFewHands } from '../facts/worksManned.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
@@ -69,30 +70,58 @@ export function guardAsItStands(text, r) {
   if (typeof text !== 'string' || !/\blocal guard\b/.test(text) || forceKept(r)) return text;
   return /** @type {T} */ (/** @type {unknown} */ (nobodyKeepsOrder(r)));
 }
+/** The first words of every line for a place with no watch, with a court alone, or with a quarrel that nobody paid settles, as drawn or as the law's band leaves them. */
+const NO_WATCH = /^(?:There is no watch\b|Nobody (?:here|from here) is paid to keep order\b)/;
+const KNOWN_THIEF = ' A thief is known by name within a day, and everyone shuns them until they make it right.';
+const QUARREL = ' A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.';
 /**
- * A SIEGE WITH AN OCCUPATION IN FORCE: the writer asks for the siege first, so its line has the place's own force hold the gates and the defence. The
- * works are the occupiers', and the force walks the rounds they allow, in the writer's words for an occupation (`safetyLineTruth.js :: patrolTwin`).
+ * No watch, beside occupiers who keep order (`safetyLineTruth.js :: NO_WATCH_OCCUPIED`): that sentence stands for the old families', the neighbours' and
+ * the court's. What people do about a thief they know, and whom they take a quarrel to, is said after it in a small place while the law answers a wrong.
+ * @param {string} text @param {any} r @returns {string}
+ */
+function noWatchUnderOccupiers(text, r) {
+  const small = ['thorp', 'hamlet', 'village'].includes(String(r?.tier)) && !/court/.test(text) && lawBandOf(r) !== 'collapsed';
+  const blows = /though many come to blows first\./.test(text) || /^(?:Dangerous|Critical|Desperate)\b/.test(String(r?.economicState?.safetyProfile?.safetyLabel ?? ''));
+  return `${nobodyKeepsOrder(r)}${!small ? '' : text.includes(KNOWN_THIEF) ? KNOWN_THIEF : blows ? QUARREL.replace('and most are settled before they come to blows', 'though many come to blows first') : QUARREL}`;
+}
+/** The militia alone, whose two lines never asked for the occupiers; each in the writer's words for a force under them. */
+const MILITIA_ALONE = /^The (citizen militia) (?:is well organized and willing, because its people are defending their own homes\. They are not practised at patrolling, but they know every lane\.|musters when it is needed but cannot patrol every day\. Its volunteers have other work\. They turn up in a crisis, but not for everyday crime\.)/;
+/**
+ * THE GUARD WHERE OCCUPIERS KEEP ORDER: whoever of the place is under arms walks the rounds they allow, in the writer's words for an occupation
+ * (`safetyLineTruth.js :: patrolTwin`), and where nobody is, the occupiers see to order themselves. A siege beside the occupation was asked first, so its line
+ * had the place's own force held for the defence. The clause on the gates is answered last of all, by `gatesAsTheyStand`.
  * @template T @param {T} text @param {any} r @returns {T}
  */
 export function guardUnderOccupiers(text, r) {
-  if (typeof text !== 'string' || !/held for the defence|shut against the siege/.test(text) || !crisisOf(r).has('occupied')) return text;
+  if (typeof text !== 'string' || !crisisOf(r).has('occupied')) return text;
+  if (NO_WATCH.test(text)) return /** @type {T} */ (/** @type {unknown} */ (noWatchUnderOccupiers(text, r)));
   return /** @type {T} */ (/** @type {unknown} */ (text
     .replace(/\b(is|are) held for the defence, and few patrols can be spared from it\./, (_, /** @type {string} */ be) => `${be === 'are' ? 'walk' : 'walks'} only the rounds the occupiers allow.`)
-    .replace(/ The gates are shut against the siege, and the [^.]+? holds? them\./, ' The gates are shut against the siege.')));
+    .replace(MILITIA_ALONE, 'The $1 walks only the rounds the occupiers allow.')));
 }
-/** What public order says of whoever keeps it in a siege or a famine, by the words the writer names them with (`safetyProfile.js`), as the page prints them once the stores are left out. */
+/** The clauses that have a force of the place keep the gates or stand in a smuggler's way there, and each as the works stand without it. */
+const GATES_HELD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/ The gates are shut against the siege, and the [^.]+? holds? them\./, ' The gates are shut against the siege.'],
+  [/ The [^.]+? keeps? the gates, but smugglers\b/, ' There are gates, but smugglers'],
+  [/ Everyone comes and goes by the gates, so smugglers have to get past the [^.]+\./, ' Everyone comes and goes by the gates.'],
+  [/ The walls leave few ways in, so smugglers have to get past the [^.]+\./, ' The walls leave few ways in.'],
+  [/\bgates, where the guard sees them\./, 'gates.'],
+]));
+/** What public order says of whoever keeps it in a siege, a famine or a sickness, by the words the writer names them with (`safetyProfile.js`), as the page prints them once the stores are left out. */
 const ORDER_KEPT_BY = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
   [/\bNo one is set to keep order here, and it frays\b/, 'Those holding the place keep order, and harshly'],
   [/\bThe garrison keeps order, and harshly\b/, 'Those holding the place keep order, and harshly'],
   [/\bThe military command has taken charge of the streets, and its rule grows harsher\b/, 'Those holding the place have taken charge of the streets, and their rule grows harsher'],
   [/\bThe (?:garrison|military command) holds out, but\b/, 'Those holding the place hold out, but'],
+  [/\b(?:The garrison holds the quarantine lines|The watch keeps the quarantine|Neighbours keep the quarantine among themselves), but\b/, 'There is a quarantine, but'],
   [/\bThe garrison spends its days guarding the food\./, 'Whoever controls the food now has the say.'],
 ]));
 /** Public order beside occupiers, who keep it: the writer's own words for those who do, whoever of the place is under arms. @param {string} text @param {any} r @returns {string} */
 export const orderUnderOccupiers = (text, r) => (crisisOf(r).has('occupied') ? ORDER_KEPT_BY.reduce((out, [was, is]) => out.replace(was, is), text) : text);
 
-/** The guard that is not there, in the clause on the gates, said last, after the page has answered it for the houses it shows. @param {string} text @param {any} r @returns {string} */
+/** The guard that is not there, or that occupiers keep from the gates, in the clause on them, said last, after the page has answered it for the houses it shows. @param {string} text @param {any} r @returns {string} */
 export function gatesAsTheyStand(text, r) {
+  if (crisisOf(r).has('occupied')) return GATES_HELD.reduce((out, [was, is]) => out.replace(was, is), text);
   if (!/\bgates, where the guard sees them\.|The guard keeps the gates, /.test(text) || forceKept(r) || standingDefenseForces(r).charter.present) return text;
   return text.replace(/\bgates, where the guard sees them\./, 'gates.').replace('The guard keeps the gates, but', 'There are gates, but');
 }

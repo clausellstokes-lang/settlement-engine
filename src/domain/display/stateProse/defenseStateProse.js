@@ -1238,13 +1238,14 @@ function bareCommonFill(value) {
  * and only when the recorded name is wall-class vocabulary. See the note above for why a
  * name outside that vocabulary is refused rather than lowercased.
  * @param {Readonly<Record<string, {names: ReadonlyArray<string>}>>} forces
+ * @param {unknown} [record] the settlement, whose people may call the work by a name of their own
  * @returns {string|undefined}
  */
-export function defworkFill(forces) {
+export function defworkFill(forces, record) {
   for (const name of forces.walls.names) {
-    const lowered = text(name).toLowerCase();
-    if (!DEFWORK_WORDS.some((word) => lowered.includes(word))) continue;
-    const fill = bareCommonFill(lowered);
+    if (!DEFWORK_WORDS.some((word) => text(name).toLowerCase().includes(word))) continue;
+    // ROUND 2 (force, 6): the stored name says whether it is a work; what is said is the name the page prints
+    const fill = bareCommonFill(text(record ? institutionDisplayNameShownIn(name, /** @type {any} */ (record)) : name).toLowerCase());
     if (fill) return fill;
   }
   return undefined;
@@ -1301,7 +1302,7 @@ export function defenseWallRationaleProse(settlement, options = {}) {
   const forces = standingDefenseForces(settlement);
   const slots = {
     settlement: properFill(text(settlement?.name)),
-    defwork: defworkFill(forces),
+    defwork: defworkFill(forces, settlement),
   };
   const poolKey = wallRationalePoolKey(
     forces.walls.present,
@@ -2431,3 +2432,4 @@ export const DEF10_FACT_SPOKEN_AT = Object.freeze({
   badge: 'defense.threatAssessment',
   overall: 'defense.postureHeader',
 }); import { leadingCrisisOf } from '../crisesShown.js'; import { defenceAsManned, tooFewHands } from '../../facts/worksManned.js'; // ROUND 2 (5, 6)
+import { institutionDisplayNameShownIn } from '../institutionDisplayNameShown.js'; // ROUND 2 (force, 6)

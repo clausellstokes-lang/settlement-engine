@@ -23,6 +23,13 @@ export function leadingCrisisOf(stress) {
   return entries.find((e) => e.type === first) ?? entries[0] ?? null;
 }
 
+/**
+ * The crisis the Defence box is told by: an occupation wherever one is in force, for the summary of a siege has the place's own people keep the
+ * lookout and its own leaders decide whether to hold out; else the one that leads. The head of the box and its list name every crisis as before.
+ * @param {unknown} stress the record's `stress` @param {any} leads the crisis the box stands for @returns {any}
+ */
+export const crisisToldOnDefence = (stress, leads) => (leads && entriesOf(stress).find((e) => e.type === 'occupied')) || leads;
+
 /** A crisis as every page names it: the site's own name of its kind, or, as written, the words its maker gave it. @param {any} entry @returns {{ name: string, own: boolean }} */
 function nameOf(entry) {
   const site = /** @type {Record<string, { label?: string }>} */ (STRESS_TYPE_MAP)[String(entry.type)]?.label;

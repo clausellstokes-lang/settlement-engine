@@ -9,7 +9,8 @@ import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 import { governmentChoicesOf } from '../../src/domain/townEdit/governmentChoose.js';
 import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
-import { deriveCriminalStructure, deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
+import { arrivalSceneShown } from '../../src/domain/display/arrivalSceneShown.js';
+import { deriveCriminalStructure, deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../src/domain/display/defenseDisplay.js';
 import { crimeKindsShown } from '../../src/domain/display/crimeKindsShown.js';
 import { foundationRowsShown } from '../../src/domain/display/foundationRowsShown.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../src/domain/display/npcInteriorityRead.js';
@@ -39,7 +40,7 @@ export function born(key) {
 }
 
 const POPULATION = Object.freeze({ thorp: 40, hamlet: 120, village: 380, town: 2200, city: 9000, metropolis: 40000 });
-const CRISIS = Object.freeze({ siege: 'under_siege', war: 'wartime', occ: 'occupied', beasts: 'monster_pressure', famine: 'famine', fracture: 'politically_fractured', void: 'succession_void' });
+const CRISIS = Object.freeze({ siege: 'under_siege', war: 'wartime', occ: 'occupied', beasts: 'monster_pressure', famine: 'famine', plague: 'plague_onset', fracture: 'politically_fractured', void: 'succession_void' });
 const names = (/** @type {any} */ s, /** @type {RegExp} */ re) => (s.institutions || []).map((/** @type {any} */ i) => i.name).filter((/** @type {string} */ n) => re.test(n));
 const sized = (/** @type {string} */ size) => [{ kind: 'change-place', size, population: POPULATION[/** @type {keyof typeof POPULATION} */ (size)] }];
 const last = (/** @type {any[]} */ rows) => rows.filter((r) => !r.on).at(-1)?.id;
@@ -61,6 +62,10 @@ function stepsOf(s, kind) {
     case 'citadel': return [{ kind: 'add-institution', name: 'Citadel' }];
     case 'hall': return [{ kind: 'add-institution', name: 'Hireling hall' }];
     case 'nohall': return without(/adventurers'|mercenar|hired blades|free company/i);
+    case 'militia': return [{ kind: 'add-institution', name: 'Citizen militia' }];
+    case 'watch': return [{ kind: 'add-institution', name: { town: 'Town watch', city: 'Professional city watch', metropolis: 'Professional city watch' }[/** @type {string} */ (s.tier)] ?? 'Village watch' }];
+    case 'hired': return [{ kind: 'add-institution', name: s.tier === 'city' || s.tier === 'metropolis' ? 'Mercenary quarter' : 'Free company hall' }];
+    case 'gates': return [{ kind: 'add-institution', name: 'Gates (if walled)' }];
     case 'garrison': return [{ kind: 'add-institution', name: 'Garrison' }];
     case 'spent': return (s.config?.nearbyResources || []).slice(0, 2).map((/** @type {string} */ key) => ({ kind: 'change-resource', key, state: 'depleted' }));
     case 'gov': return [{ kind: 'choose-government', name: last(governmentChoicesOf(s)) }];
@@ -101,6 +106,7 @@ export function pagesOf(s) {
     drawn: desks.map((d) => sentencesOf(d).join('\n')).join('\n'), box: desks.map((d) => sentencesOf(d.status.override).join('\n')).join('\n'), headline: defenseHeadline(defenseSlice(s), null, s) || '',
     stability: String(stabilityPrinted(stabilityShown(s)) ?? ''), governs: governsLine(s), crisisNames: crisesNamed(s.stress).names,
     judge: quarrelJudgeOf(s)?.who ?? null, power: ['a', 'b', 'c', 'd'].map((p) => { const at = { ...s, id: `${s.id}-${p}` }; return sentencesOf(powerDeskRead(at, { publicDossier: false, playerView: false, readings: powerDeskReadings(at, {}) })).join('\n'); }).join('\n'),
+    told: defenseSlice(s).militaryStress?.summary ?? '', support: deriveSupportingCapabilities(s).map((c) => c.note).join('\n'), economy: threat('Economic Survival'), scene: String(arrivalSceneShown(s.arrivalScene, s) ?? ''),
     crime: crime?.key ?? null, houses: liveInstitutions(s).map((i) => String(i?.name ?? '')), crises: [s.stress].flat().filter(Boolean).map((/** @type {any} */ x) => x.type),
   };
 }
@@ -122,6 +128,9 @@ const HELD_BY_ITS_OWN = new RegExp(['people to hold it', 'walls and fighters', '
   'hired for the job', 'trouble that ordinary arms', 'sends whoever it can', 'answer hostile spells', 'ward the land', 'help to defend it', 'own sea approaches', "own vessels", 'a long defence', 'defence money', 'spends on defence', 'nobody stands at it to count',
   'gate tally', 'walls against the siege', 'meeting the siege', 'every stretch of it is watched', 'spread along a wall', 'shut itself in against', 'defenders of its own', 'whoever leads the defence', 'owns a weapon', 'every guard and every store', 'a place in the defence', 'less to hold out with',
   'nobody to put on its walls', 'manned by whoever', 'too few hands for its defences', "people on [^.]*'s defences"].join('|'));
+
+/** What the guard's line, public order, the summary of the crisis, the supporting notes, the money's row and the arrival scene say of a place that its own people hold. */
+const OWN_PEOPLE_KEEP = /\b(?:garrison|watch|militia|company|guard|guards|hall)\b[^.]* (?:keeps?|holds?) the gates|get past the|where the guard sees them|nobody in charge of order|There is no watch|old families keep the peace|The garrison keeps order|military command has taken charge|guarding the food|defending their own homes|provides enforcement|musters when it is needed|a turn at the lookout|keep a lookout|have to decide whether to hold out|own ships hold|defenders are already paid|kept paid|manned around the clock|always watching the treeline|There are people on the walls|The guards challenge/;
 
 /** Each class of force.md, and what may not stand in one settlement. @type {ReadonlyArray<readonly [string, (p: Pages, s: any) => boolean]>} */
 export const CLASSES = Object.freeze([
@@ -151,8 +160,10 @@ export const CLASSES = Object.freeze([
   ['6: nothing is said to threaten no one beside creatures marked as weakly met', (p, s) => s.config?.monsterThreat === 'frontier' && /^(?:WEAK|CRITICAL)/.test(p.beasts) && /nothing threatens it now/.test(p.drawn)],
   ['6: a citadel with no wall of masonry beside it is named, by its printed name', (p, s) => has(p, /^Citadel$/) && !has(p, /town walls|city walls|massive walls/i) && (/\blength\b|\bwalls\b|\bpalisade\b/.test(p.invasion)
     || /holding the|hold the place, and the|There (?:is|are)|is held against/.test(p.invasion) && !p.invasion.includes(String(institutionDisplayNameShownIn('Citadel', s)).toLowerCase()))],
+  ['6: a citadel is no long wall', (p) => has(p, /^Citadel$/) && !has(p, /walls|palisade/i) && /\blength\b|\bwalls\b/.test(`${p.invasion}\n${p.beasts}`)],
   ['6: no strong armed force beside a badge that says the place lies open', (p) => /strong military presence/i.test(`${p.stability}\n${p.governs}`) && /Undefended|Lightly defended|Vulnerable/i.test(p.badge)],
   ['7: no guard is named where nobody keeps one', (p) => !isKept(p) && !has(p, /adventurers'/i) && /local guard|where the guard sees them|The guard keeps the gates/.test(`${p.guard}\n${p.safety}`)],
   ['2: the Power page sends no quarrel to the priests where another judges', (p) => !!p.judge && !/^the priests?$/.test(p.judge) && /takes its quarrels over land and law/.test(p.power)],
   ['13: a watch that was never meant for war does not keep the walls in one', (p) => /a watch to keep (?:them|it)\./.test(p.invasion)],
+  ['4: under an occupation nobody of the place keeps its gates, its order or its lookout', (p) => p.crises.includes('occupied') && OWN_PEOPLE_KEEP.test([p.guard, p.safety, p.told, p.support, p.economy, p.scene].join('\n'))],
 ]);

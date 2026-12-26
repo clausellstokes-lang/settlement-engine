@@ -389,14 +389,14 @@ export function buildThreatAssessment(r) {
   // SLIPS (9, 100, 125, 178, 285): one truth of the money. Below Adequate the desk's row above and the vocabulary's atom
   // (`nothing laid by`) say that nothing is laid by, so no line here empties reserves; a rich place has a little (the row's
   // own line there). Pay is "late" only where somebody is paid (`facts/orderForce.js`): volunteers are not.
-  const paid = orderForceOf(r).paid;
+  const paid = orderForceOf(r).paid && !crisis.has('occupied'); // ROUND 2 (force, 4): under an occupation no defenders of the place's own are named
   const kept = atomHolds('prosperity: \u2265 prosperous', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))));
   const nothing = kept ? 'What is laid by would not last a long crisis' : 'Nothing is laid by for a long crisis';
   if (money === 'long' && owesDebtShown(r)) {
     econA = 'There is money for a long crisis, but the debt would have to be met from it too.';
   } else if (money === 'long') {
     econA = `Money enough to ride out a long crisis${laidClause}: emergency measures can be paid for, and `
-      + (hasGarrison ? 'the garrison kept paid' : paid ? 'the defenders kept paid' : 'the place kept going')
+      + (hasGarrison && !crisis.has('occupied') ? 'the garrison kept paid' : paid ? 'the defenders kept paid' : 'the place kept going')
       + ' while it lasts.';
   } else if (money === 'short') {
     econA = `Money enough for a short crisis${laidClause}; a long one would use up the reserves within months.`;

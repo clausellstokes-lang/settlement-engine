@@ -463,7 +463,8 @@ export function deriveSupportingCapabilities(settlement) {
               ? 'A hostile fleet blockades the sea approaches. Airships still get through, though the enemy hinders them.'
               : 'A hostile fleet blockades the sea approaches. Nothing gets into the port, and no magic brings supply past the ships.')
         : f.hasNavy
-          ? 'The place\'s own ships hold the sea approaches; an attack by water would have to beat them first.'
+          ? crisisOf(r).has('occupied') ? 'There are warships in the port.' // ROUND 2 (force, 4): whose they are now, no line says
+            : 'The place\'s own ships hold the sea approaches; an attack by water would have to beat them first.'
           : crisisOf(r).has('under_siege') ? 'No warships guard the port, and nothing here could stop an enemy ship.'
             : 'No warships guard the port, so any ship can sail in.',
     });

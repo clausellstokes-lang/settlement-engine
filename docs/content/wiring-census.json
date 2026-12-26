@@ -5,7 +5,7 @@
       "src/domain/display/stateProse/generalStateProse.js": "55524c11231474846dac40c98616fb5d94bf3be1892bc33971d11cd4e944d4ac",
       "src/domain/display/stateProse/powerStateProse.js": "fa154c8948db4c9bc89c19c7f130b7762920e07d25da0bb10fe92b33fdd44ba8",
       "src/domain/display/stateProse/economyStateProse.js": "9a1555b314ae8a637bd00517b97e78ac871d203382ea340b019d283398a8376e",
-      "src/domain/display/stateProse/defenseStateProse.js": "bc254030932c7c031dc6d9ddff655dbfdb8eb3fe731e47205adf534d9118d540",
+      "src/domain/display/stateProse/defenseStateProse.js": "438c83e38ca223a915dd54156fba22db93b0b4ae26f46b042466c5821c5d7518",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "e156c6bb4d8e36ca67270fce42fad9cfb3258a1b379c1c4bc53b220acafed93e"
@@ -879,7 +879,7 @@
       },
       "declares": [],
       "lineDeclares": {
-        "no crisis: occupied": 2
+        "no crisis: occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -55122,7 +55122,7 @@
         "no church access": 2,
         "no coast": 4,
         "no crisis: famine": 3,
-        "no crisis: occupied": 1,
+        "no crisis: occupied": 3,
         "no crisis: under_siege": 41,
         "no garrison": 2,
         "no goods by water": 6,

@@ -22,6 +22,10 @@ const CHANGES = [
   // 2026-12-26, the third: an occupation alone in open country, the second crisis laid on a birth under the first, a citadel beside a palisade, the clergy's governments
   ['b-village-3', 'frontier+walls+garrison+occ plagued+walls+garrison+occ frontier+walls+occ walls+citadel+siege'], ['b-town-24', 'frontier+occ plagued+occ siege+occ'], ['b-hamlet-26', 'walls+citadel+siege frontier+occ+siege'],
   ['b-city-1', 'frontier+occ siege+occ'], ['x-under_siege-city-1', 'occ'], ['x-under_siege-village-1', 'occ'], ['x-under_siege-hamlet-0', 'occ walls+occ'], ['x-occupied-city-0', 'siege frontier plagued'],
+  // 2026-12-26, the fifth: who keeps the gates and the order of an occupied place, by the force it has, the works it has and the crisis beside
+  ['b-thorp-2', 'nohall+nowatch+occ nohall+nowatch+militia+occ'], ['b-hamlet-4', 'nohall+nowatch+occ nohall+nowatch+occ+siege'], ['b-village-4', 'nohall+nowatch+militia+walls+occ nohall+nowatch+occ+famine nohall+nowatch+hired+occ'],
+  ['b-town-3', 'nohall+nowatch+occ nohall+nowatch+watch+walls+gates+occ nohall+nowatch+garrison+walls+gates+occ+siege nohall+nowatch+hired+walls+gates+occ nohall+nowatch+watch+walls+gates+occ+plague'],
+  ['b-city-4', 'nohall+nowatch+nocourt+occ nohall+nowatch+garrison+occ+famine nohall+nowatch+watch+occ+siege'], ['b-metropolis-3', 'nohall+nowatch+occ occ occ+siege'],
   ...['Temple Stewardship', 'Assembly of the Faithful', 'Priest Lord', 'Temple Council'].flatMap((name) => [['b-village-0', `faith:${name}`], ['b-village-25', `faith:${name}`]]),
   ['b-city-8', 'garrison+smaller'], ['b-metropolis-2', 'smaller'], ['b-city-1', 'smaller'], ['b-city-5', 'smaller'],
 ];

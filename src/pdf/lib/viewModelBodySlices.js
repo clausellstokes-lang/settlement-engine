@@ -15,7 +15,7 @@
  */
 import { strengthsShown } from '../../domain/display/strengthsShown.js';
 import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
-import { leadingCrisisOf } from '../../domain/display/crisesShown.js';
+import { crisisToldOnDefence, leadingCrisisOf } from '../../domain/display/crisesShown.js';
 import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
@@ -180,7 +180,7 @@ export function defenseSlice(active) {
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the crisis
   // page keeps the full text.
   const militaryEntry = leadingCrisisOf(stress.filter(x => DEFENSE_STRESS_STATUS[x?.type])) || undefined; // ROUND 2 (5): the one that leads, by rank; the page names every one
-  const militaryStress = militaryEntry ? { ...militaryEntry, summary: crisisSummaryForSurface(militaryEntry, s?.name, 'defence', undefined, pickKeyOf(s, s?.name), s) } : militaryEntry;
+  const militaryStress = militaryEntry ? { ...militaryEntry, summary: crisisSummaryForSurface(crisisToldOnDefence(s?.stress, militaryEntry), s?.name, 'defence', undefined, pickKeyOf(s, s?.name), s) } : militaryEntry;
 
   // Criminal architecture. Operations come from the safety profile's criminal
   // institutions (the source the web Defense tab uses), each carrying an

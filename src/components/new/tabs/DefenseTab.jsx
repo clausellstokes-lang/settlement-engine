@@ -15,7 +15,7 @@ import { NO_FORCE_LEAD, NO_FORCE_REST, noForceLineSaid } from '../../../domain/d
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { scoreWordPrinted } from '../../../domain/display/townText.js'; import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
-import { crisesNamed, leadingCrisisOf } from '../../../domain/display/crisesShown.js';
+import { crisesNamed, crisisToldOnDefence, leadingCrisisOf } from '../../../domain/display/crisesShown.js';
 import { statusCase } from '../labelLadder.js';
 // THE DEFENSE DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns all eight reads, each gated in its own statement.
@@ -308,7 +308,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const stressStatus = activeStress ? STRESS_STATUS[activeStress] : null;
   const stressEntry  = stresses.find(s=>s?.type===activeStress);
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the Crisis tab keeps the full text.
-  const stressObj    = stressEntry ? { ...stressEntry, summary: crisisSummaryForSurface(stressEntry, r?.name, 'defence', undefined, pickKeyOf(r, r?.name), r) } : stressEntry;
+  const stressObj    = stressEntry ? { ...stressEntry, summary: crisisSummaryForSurface(crisisToldOnDefence(stresses, stressEntry), r?.name, 'defence', undefined, pickKeyOf(r, r?.name), r) } : stressEntry;
 
   // Supporting capabilities (shared with the PDF viewModel)
   // T2-23: Economic Backing restated the Threat Assessment's Economic Survival row (one
