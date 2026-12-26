@@ -59,7 +59,7 @@ house and every worker of magic was taken out through the editor's own door. she
 
 ## The third reading
 
-- Every line of the arcane sense that shows magic at work, or says that it was worked, asks for `caster`: also "A single sign offers
+- These lines of the arcane sense ask for `caster` as well (the shutters followed in the fourth reading): "A single sign offers
   enchanting by the hour.", "Magic is still a trade in {name}: ...", "Little spellwork is done in {name} now. ..." and "The doors where magic
   is worked are shut. ...". Where nobody works magic sentences 11, 18 and 26 stand. In every state one line keeps each slot, so no draw
   moves; the sweep asks it state by state. A stored scene gives way in the same way (arrivalSceneShown.js).
@@ -70,6 +70,15 @@ house and every worker of magic was taken out through the editor's own door. she
 
 Left: a stored scene keeps the landmark sentence of a house that is gone ("The mage tower catches the light differently from the other
 buildings.", generators/structuralValidator.js, checkInstCompat). That is so for every landmark, not for magic alone, and is not cured here.
+
+## The fourth reading
+
+- "Shutters are drawn on an upper window where, they say, magic used to be worked." asks for `caster` too. With it every line of the arcane
+  sense that shows magic at work, or says that it was worked, does. Sentence 16 keeps the slot wherever nobody works magic.
+- Where nobody works magic and a house of the maker's own sells enchanting, sentence 27 stands and denies neither, at a birth and in a
+  stored scene.
+- A settlement's name may hold a full stop ("St. Albans"). In arrivalSceneShown.js one helper (saying) makes every pattern from the table's
+  own words, with the name as a short run of anything between them.
 
 ## New sentences
 
@@ -104,6 +113,7 @@ of the line it stands for; arrivalSceneShown.js has the same words for a stored 
 24. "In a thorp or hamlet where nobody works magic, it reads Tolerated unless a faith rules on it." [the same]
 25. "no mage keeps a shop here." [Outlook, the second line of "Strong magic without arcane houses"; outlookShown.js]
 26. "One door off the lane is shut, and nobody answers a knock." [an arrival line for the shut doors, where nobody works magic; as 16 to 21]
+27. "The signs over the doors say what is sold inside, and no more." [an arrival line where nobody works magic and a house of the maker's own sells enchanting; as 16 to 21]
 
 ## What my lane moves
 
@@ -137,3 +147,5 @@ about seven thousand bytes to it.
 By a slip of mine a run without a list of files started once and was stopped after about two minutes. It may have started some of the nine
 closed files. Nothing of its output was read.
 Several of my wide searches of the tests folder read through the nine closed files as well. No match in them was used.
+
+R1 MAGIC END A FOURTH TIME: 4f1b44d890
