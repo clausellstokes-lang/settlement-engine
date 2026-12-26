@@ -3565,7 +3565,7 @@ may not say the contract is failing unless the economic arm supplies that.
 4. `[visitor]` Whatever defence {settlement} keeps, a visitor would find nothing arcane in it.
 5. `[threshold]` {settlement} has only ordinary eyes and hands to protect it.
 6. `[street]` Ask at {settlement} who would answer a threat worked by magic, and the answer is that nobody would.
-7. `[ledger]` Nobody who defends {settlement} uses magic.
+7. `[ledger · no crisis: occupied]` Nobody who defends {settlement} uses magic.
 
 **THE FIXTURES (W2 DEF, 2026-11-07, construction C9; WIRING-RULINGS R-W3 for the free
 company):** each a second sentence beside its own group's line, said ONLY when that line

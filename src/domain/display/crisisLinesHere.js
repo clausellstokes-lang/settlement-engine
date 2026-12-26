@@ -135,6 +135,9 @@ export const CRISIS_LINES_HERE = Object.freeze(/** @type {LineHere[]} */ ([
   { was: words('are penned between the houses, and someone is always watching the treeline.'), stands: ownWorks, is: 'are penned between the houses, and nobody goes out after dark.' },
   { was: /^The siege has entered its second week, and .+? controls? the rationing and the gates, and through them nearly everything else\./, stands: ownWorks,
     is: 'The siege has entered its second week, and whoever holds the rationing and the gates holds nearly everything else.' },
+  { was: /(is surrounded and its supply lines are cut\. People are losing heart), and .+? (?:is|are) deciding whether to ask for terms or wait for relief that may not come\./, stands: ownWorks, is: ([, cut]) => `${cut}, and relief may not come.` },
+  { was: words('and the people on the walls have stopped trusting each other.'), stands: ownWorks, is: 'and people have stopped trusting each other.' },
+  { was: words(' The soldiers enforce the law and have no part in making it.'), stands: ownWorks, is: '' },
   // who holds the rationing and the gates, where the seat is not obeyed or an armed power is stronger (class 4)
   { was: /^The siege has entered its second week, and .+? controls? the rationing and the gates, and through them nearly everything else\./, stands: (s) => obeyedHere(s) && !strongerArms(s),
     is: (_m, s) => { const arms = strongerArms(s);
@@ -143,7 +146,7 @@ export const CRISIS_LINES_HERE = Object.freeze(/** @type {LineHere[]} */ ([
 ]).map((row) => Object.freeze(row)));
 
 /** The crises these lines are told in: a settlement in none of them has none of the lines. */
-const TOLD_IN = Object.freeze(['religious_conversion', 'mass_migration', 'plague_onset', 'slave_revolt', 'wartime', 'succession_void', 'under_siege']);
+const TOLD_IN = Object.freeze(['religious_conversion', 'mass_migration', 'plague_onset', 'slave_revolt', 'wartime', 'succession_void', 'under_siege', 'occupied']);
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @param {unknown} settlement the record it stands in @returns {T} */
 export function crisisLineHere(line, settlement) {

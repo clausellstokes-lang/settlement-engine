@@ -415,7 +415,7 @@ export const DESC_NEEDS = Object.freeze([
   row([
     "People here have organized their own defence. They muster for raids and monster attacks, and are more reliable than a hamlet's levies.",
     'A community drawn up for its own defence. It turns out for raids and monster attacks, and holds together better than any hamlet levy.',
-  ], { needs: ['tier: ≥ village'] }, 'Local people, organized to defend the place. They muster against raiders and monsters.'),
+  ], { needs: ['tier: ≥ village'] }, [{ text: 'Local people, organized to defend the place. They muster against raiders and monsters.', excludes: ['crisis: occupied'] }]),
   row([
     'A shaft or excavation to extract iron ore, coal, or stone. A thorp could not pay for one, but a village near deposits can. The mine employs the poorest labourers.',
     'Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams can. Its poorest hands do the work.',
@@ -500,4 +500,46 @@ export const DESC_NEEDS = Object.freeze([
   row([
     'Saws planks and beams for builders, by water power or with oxen, and keeps a permanent crew. A town near timber can supply an entire region this way.',
   ], { needs: ['timber at hand'] }),
+  // THE OCCUPIERS (round 2 of 2026-12-25, force.md class 4): while they hold the place, no card says that its own people hold its works, keep its order or muster at will
+  row([
+    'Able-bodied residents drill and muster against local threats. Part-time service.',
+    'Fit residents train and turn out when trouble comes near. Service is part-time.',
+    'The able-bodied drill together and assemble against local danger. Nobody does it full-time.',
+    "People here have organized their own defence. They muster for raids and monster attacks, and are more reliable than a hamlet's levies.",
+    'A community drawn up for its own defence. It turns out for raids and monster attacks, and holds together better than any hamlet levy.',
+    'Local people, organized to defend the place. They muster against raiders and monsters.',
+  ], { excludes: ['crisis: occupied'] }, 'Local people who drill together. They muster only when the occupiers allow it.'),
+  row([
+    'One able-bodied adult from each household musters with hunting bows, spears, and farm tools when danger reaches the fields.',
+    'When danger reaches the fields, each household sends one able-bodied adult with a hunting bow, spear, or whatever farm tool can serve as a weapon.',
+    "One fit adult musters from every household when the alarm is raised. Their arms are hunting bows, spears, and sharpened tools; no one has a soldier's kit.",
+  ], { excludes: ['crisis: occupied'] }, 'One able-bodied adult from each household, with a hunting bow, a spear, or a farm tool. They muster only when the occupiers allow it.'),
+  row([
+    'Householders who take turns walking the lanes after dark, keep a lantern at the crossroads, and raise the alarm. Unpaid; the rota is their own.',
+    'Each household takes its turn walking the lanes after dark, a lantern kept burning at the crossroads and the alarm raised at the first sign of trouble. Nobody is paid, and the households hold the rota.',
+    'A rota of unpaid householders who walk the lanes by night, keep a lantern lit at the crossroads, and raise the alarm.',
+  ], { excludes: ['crisis: occupied'] }, 'Unpaid householders who take turns walking the lanes after dark, on the rounds the occupiers allow.'),
+  row([
+    'Part-time guards who walk the night and keep the peace.',
+  ], { excludes: ['crisis: occupied'] }, 'Part-time guards who walk the rounds the occupiers allow.'),
+  row([
+    'Keeps the law full-time. About one officer for every hundred people.',
+    'A standing force of the law, roughly one in a hundred residents.',
+    'Full-time keepers of order, about one for every hundred people in the city.',
+  ], { excludes: ['crisis: occupied'] }, 'About one officer for every hundred people, on the rounds the occupiers allow.'),
+  row([
+    'A professional force, under arms full-time.',
+    'A professional force, kept under arms for pay.',
+    'A standing force, paid to bear arms.',
+  ], { excludes: ['crisis: occupied'] }, 'A professional force, now under the command of the occupiers.'),
+  row([
+    'Inner fortress. Last refuge in siege.',
+    'The inner fortress, and the last refuge when a siege closes in.',
+    "An innermost stronghold, the city's final hold under siege.",
+  ], { excludes: ['crisis: occupied'] }, 'The inner fortress. The occupiers hold it now.'),
+  row([
+    "A rough hall operating under a regional adventurers' charter. Posts bounties, shelters monster hunters, and coordinates local defence where no garrison stands. Dangerous frontiers have a good many of these halls.",
+    "A plain hall held under a regional adventurers' charter, as halls along dangerous frontiers often are. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep.",
+    "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. Such halls are common where the country is dangerous.",
+  ], { excludes: ['crisis: occupied'] }, "A rough hall held under a regional adventurers' charter. It posts bounties and shelters monster hunters."),
 ]);

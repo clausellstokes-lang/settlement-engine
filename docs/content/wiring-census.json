@@ -5912,7 +5912,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },

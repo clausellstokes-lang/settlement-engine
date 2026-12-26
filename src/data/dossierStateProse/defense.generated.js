@@ -6115,6 +6115,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Nobody who defends {settlement} uses magic.",
           "slots": [
             "settlement"

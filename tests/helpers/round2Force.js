@@ -32,11 +32,11 @@ const BUTTON = Object.freeze({ tradeRouteAccess: 'random_trade', culture: 'rando
   nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true,
   customInstitutions: [], customResources: [], customTradeRoutes: [] });
 export const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
-/** @param {string} key "b-<size>-<n>" by chance alone, "x-<crisis>-<size>-<n>" under that crisis @returns {any} */
+/** @param {string} key "b-<size>-<n>" by chance alone, "x-<crisis>-<size>-<n>" under that crisis, or under several ("x-under_siege+occupied-town-0") @returns {any} */
 export function born(key) {
   const [kind, ...rest] = key.split('-');
   const [crisis, settType] = kind === 'x' ? rest : [null, rest[0]];
-  return { ...generateSettlementPipeline(birthConfig({ ...BUTTON, settType, ...(crisis ? { selectedStresses: [crisis], selectedStressesRandom: false } : {}) }), null, { seed: `force-${key}`, customContent: {} }), id: `save-${key}` };
+  return { ...generateSettlementPipeline(birthConfig({ ...BUTTON, settType, ...(crisis ? { selectedStresses: crisis.split('+'), selectedStressesRandom: false } : {}) }), null, { seed: `force-${key}`, customContent: {} }), id: `save-${key}` };
 }
 
 const POPULATION = Object.freeze({ thorp: 40, hamlet: 120, village: 380, town: 2200, city: 9000, metropolis: 40000 });
