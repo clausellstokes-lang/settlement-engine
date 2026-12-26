@@ -19,9 +19,17 @@
 
 ## WHERE THE JOIN STANDS
 
-- THE HEAD THAT STANDS: the source of 808e90240b and the tests after it; nothing was merged since. No lane is cleared at the time of this line.
-- IN: the list under "In the join" below. OUT: conflict-people, r2-persons, slips-defence, r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies; then, at the first chair's word alone, the front lane and the print's.
-- RED ON THIS HEAD: "Red on this head, and why" below still holds. The test above is explained and stays red.
+- THE OWNER'S ORDER, 08:26 UTC: the work on contradictions pauses until the site is open. What is joined stays in; no further lane of it comes in before the opening (conflict-people, r2-persons, slips-defence,
+  the newer r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies, r2-after). BIRTHS ARE FROZEN AT THIS HEAD: no draw, no table of a birth and no seeded text is changed, unless a red
+  test proves a real fault and the first chair is asked first.
+- THE HEAD THAT STANDS: the merge of lane/front-2026-12-25 at ddcceed445. No file of a birth, of the data or of the domain moved with it.
+  Green on it: the build, the boot check (no ring of chunks), the spies' fence with its number unmoved, validate:packets, the edges' record, the outlines; types, strict types and lint with the push.
+- STILL TO COME, each at the commit the first chair names: the front lane's second end (the card of a shared settlement), lane/links-2026-12-26, and the print's lane/pdf-frame-2026-12-26.
+- AT WORK: the band of the spies measured anew on this head; the wide list of tests to its end.
+- RED ON THIS HEAD: "Red on this head, and why" below still holds.
+
+FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
+
 - TRIED DRY, one after the other, as the lanes stood at 08:05 UTC; conflict-people to slips-people together pass both type checks with no cure. conflict-people meets nothing. r2-persons meets one test (both rows stand). slips-defence and r2-force meet the census alone.
   slips-power meets three files: a crime's line (its one more sentence, with the older reading of a toll), the plural names of old events (its reader, which knows "were" and "have" too) and two imports.
   slips-people meets twelve files, all settled dry: peaceEnds.js and crisisQuarrels.js are conflict-people's newer form; a card's line is its maker's by the one mark OR by the words laid in the record; the keeper
@@ -178,6 +186,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | r1-crisis | 0c94015961 | thirteen files: the annex and its projection, dailyLife.js, defenceTruths.js, guardLineUnderTheLaw.js, linesSaidAnew.js, priceReasons.js, defenceLineDisqualifiers.js, threatAssessment.js, tradeListDisplay.js, settlementQuickGuide.js, dailyLifeFoodResentments (test), the census | both, step after step; see "Where one cure gave way to another" for three lines |
 | slips-place | 7cf8c9676f, then db851423fe | institutionDescNeeds.js, npcData.js, historyShown.js, npcInteriorityRead.js, linesThatFit.js, institutionDescPlain (test), wiring-census.json | the rows of both; a tension's sides are asked by its kind and then by the place; an old event by its thing, its wealth, its crisis and who rules; the plain descriptions counted anew (213); the second end met the crisis in historyShown.js: the maker's words are asked first in all three places |
 | r1-magic | b4c925180c | printedWords.js, SummaryTab.jsx, DefenseTab.jsx, OverviewTab.jsx, crimeKindsShown.js, generate-dossier-state-prose.mjs, wiring-census.json | a crime's line has one reader for the page, the print and the editor (crimeLineShown), with every step of slips-defence and r2-force in it before the one of magic; the arrival scene one reader (arrivalSceneShown), which asks the place's and the crisis's steps first |
+| front | ddcceed445 | SummaryTab.jsx, PowerStrata.jsx, both in their imports | both sides' imports; the crisis card keeps the story the crisis tells (r1-crisis) with the look's see-through colour; nine rows of the packets' record quote theme.js as it is now |
 
 ## Cures that are the join's own
 
