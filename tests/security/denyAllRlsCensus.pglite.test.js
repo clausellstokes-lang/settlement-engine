@@ -33,7 +33,8 @@ const M_263 = MIG('263', 'private_messages');
 const M_265 = MIG('265', 'settlement_changes');
 const M_266 = MIG('266', 'settlement_versions');
 const M_268 = MIG('268', 'support_pictures');
-const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194, M_263, M_265, M_266, M_268].every(existsSync);
+const M_271 = MIG('271', 'enhancements');
+const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194, M_263, M_265, M_266, M_268, M_271].every(existsSync);
 const rd = (f) => (existsSync(f) ? readFileSync(f, 'utf-8') : '');
 const SRC_041 = rd(M_041);
 const SRC_036 = rd(M_036);
@@ -46,6 +47,7 @@ const SRC_263 = rd(M_263);
 const SRC_265 = rd(M_265);
 const SRC_266 = rd(M_266);
 const SRC_268 = rd(M_268);
+const SRC_271 = rd(M_271);
 
 /** The deny-all targets: [table, migration-source]. RLS-on + zero policies = deny-all. */
 const TARGETS = [
@@ -87,6 +89,8 @@ const OWNER_SELECT = [
   ['settlement_changes', () => SRC_265],
   // A settlement's versions: the maker's own, for their 30 days (the rule asks gone_at too); the definer functions of 266 are the only writers.
   ['settlement_versions', () => SRC_266],
+  // The kept enhancements: the maker's own; generate-narrative writes them with the service key.
+  ['settlement_enhancements', () => SRC_271],
 ];
 
 /** Pull the `alter table public.<t> enable row level security;` statement. */
@@ -110,7 +114,7 @@ const relrowsecurity = async (table) =>
 const policyCount = async (table) =>
   (await db.query(`select count(*)::int c from pg_policies where schemaname = 'public' and tablename = $1`, [table])).rows[0].c;
 
-it('all census migrations (041/036/160/081/157/137/194/263/265/266/268) are present (suite is not vacuous)', () => {
+it('all census migrations (041/036/160/081/157/137/194/263/265/266/268/271) are present (suite is not vacuous)', () => {
   expect(have).toBe(true);
 });
 

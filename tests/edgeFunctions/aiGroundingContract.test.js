@@ -396,8 +396,10 @@ describe('Tier 6.8 — edge function uses the shared composer at request time', 
   it('the dynamic preservation block precedes the THESIS marker in the prompt template', () => {
     // The dynamic block lives above the THESIS marker so the AI reads
     // the specific MUST PRESERVE lines BEFORE the prose voice instructions.
-    // Find the FIRST occurrence of each anchor inside buildRefinementPrompt.
-    const buildIdx = EDGE.indexOf('function buildRefinementPrompt');
+    // Find the FIRST occurrence of each anchor inside refinementGrounding, which every refinement prompt begins with.
+    expect(EDGE).toMatch(/function buildRefinementPrompt[\s\S]{0,2200}refinementGrounding\(thesis, summary, dynamicPreservationBlock\)/);
+    expect(EDGE).toMatch(/function buildPartsPrompt[\s\S]{0,1200}refinementGrounding\(thesis, summary, dynamicPreservationBlock\)/);
+    const buildIdx = EDGE.indexOf('function refinementGrounding');
     expect(buildIdx).toBeGreaterThan(0);
     const dynamicIdx = EDGE.indexOf('SETTLEMENT-SPECIFIC PRESERVATION', buildIdx);
     const thesisIdx = EDGE.indexOf('THESIS (inherit this voice', buildIdx);

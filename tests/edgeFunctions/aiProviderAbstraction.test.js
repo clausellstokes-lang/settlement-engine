@@ -220,9 +220,12 @@ describe('generate-narrative — provider fetches are abort-bounded', () => {
   it('every provider call routes through fetchAiWithRetry (no raw, unbounded fetch)', () => {
     // The only fetch() calls in the file must be inside fetchAiWithRetry. A new
     // provider impl that calls fetch() directly would skip the AbortController.
-    const directInProvider = /async function call(?:Anthropic|OpenAI)[\s\S]*?\n}/g;
+    const directInProvider = /async function call(?:Anthropic|OpenAI|Claude)[\s\S]*?\n}/g;
     const anthropic = src.match(/async function callAnthropic[\s\S]*?\n}/)?.[0] || '';
     const openai = src.match(/async function callOpenAI[\s\S]*?\n}/)?.[0] || '';
+    const claude = src.match(/async function callClaude[\s\S]*?\n}/)?.[0] || '';
+    expect(claude).toContain('fetchAiWithRetry(');
+    expect(claude).not.toMatch(/await\s+fetch\(/); // anchored: the call it makes instead is asserted on the line above
     void directInProvider;
     expect(anthropic).toContain('fetchAiWithRetry(');
     expect(openai).toContain('fetchAiWithRetry(');
@@ -233,7 +236,7 @@ describe('generate-narrative — provider fetches are abort-bounded', () => {
   it('fetchAiWithRetry binds an AbortController per attempt AND an overall deadline', () => {
     const fn = src.slice(
       src.indexOf('async function fetchAiWithRetry'),
-      src.indexOf('async function runWithConcurrency'),
+      src.indexOf('// ── Provider abstraction'),
     );
     // A per-attempt timeout signal is threaded into the fetch init — now combined
     // with the inbound request signal (opt2/mig-119) so a client disconnect also

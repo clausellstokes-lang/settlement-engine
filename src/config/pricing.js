@@ -37,18 +37,35 @@
 // `perCredit` is derived for the UI tile.
 
 const LEGACY_PACKS = Object.freeze({
-  credits_5:  { key: 'credits_5',  name: '5 Narrative Credits',  price: '$4.99',  credits: 5,  perCredit: '$1.00', discount: null,      tier: 'starter' },
-  credits_15: { key: 'credits_15', name: '15 Narrative Credits', price: '$9.99',  credits: 15, perCredit: '$0.67', discount: '33% off', tier: 'value'   },
-  credits_40: { key: 'credits_40', name: '40 Narrative Credits', price: '$19.99', credits: 40, perCredit: '$0.50', discount: '50% off', tier: 'best'    },
+  credits_5:   { key: 'credits_5',   name: '5 credits',   price: '$4.99',  credits: 5,   perCredit: '$1.00', discount: null,      tier: 'starter' },
+  credits_15:  { key: 'credits_15',  name: '15 credits',  price: '$9.99',  credits: 15,  perCredit: '$0.67', discount: '33% off', tier: 'value'   },
+  credits_40:  { key: 'credits_40',  name: '40 credits',  price: '$19.99', credits: 40,  perCredit: '$0.50', discount: '50% off', tier: 'best'    },
+  credits_150: { key: 'credits_150', name: '150 credits', price: '$19.99', credits: 150, perCredit: '$0.13', discount: '33% off', tier: 'best'    },
 });
 
-// New, more generous packs — designed around the repriced narrative
-// costs (3/4/5 per feature). 25 credits ≈ 7 narratives or 5 daily-lifes.
-const NEW_PACKS = Object.freeze({
-  credits_25:  { key: 'credits_25',  name: '25 Narrative Credits',  price: '$4.99',  credits: 25,  perCredit: '$0.20', discount: null,      tier: 'starter' },
-  credits_60:  { key: 'credits_60',  name: '60 Narrative Credits',  price: '$9.99',  credits: 60,  perCredit: '$0.17', discount: '17% off', tier: 'value'   },
-  credits_150: { key: 'credits_150', name: '150 Narrative Credits', price: '$19.99', credits: 150, perCredit: '$0.13', discount: '33% off', tier: 'best'    },
-});
+// The packs that are sold, the smallest first: a price in cents and a count. What one credit costs, and what a larger pack saves
+// against the smallest, are worked out from the two and never typed.
+/** @param {Array<{ credits: number, cents: number, tier: string }>} rows */
+function packsOf(rows) {
+  const oneOf = (/** @type {{ credits: number, cents: number }} */ row) => row.cents / row.credits / 100;
+  return Object.freeze(Object.fromEntries(rows.map((row) => {
+    const saved = Math.round((1 - oneOf(row) / oneOf(rows[0])) * 100);
+    return [`credits_${row.credits}`, Object.freeze({
+      key: `credits_${row.credits}`,
+      name: `${row.credits} credits`,
+      price: '$' + (row.cents / 100).toFixed(2),
+      credits: row.credits,
+      perCredit: '$' + oneOf(row).toFixed(2),
+      discount: saved > 0 ? `${saved}% off` : null,
+      tier: row.tier,
+    })];
+  })));
+}
+const NEW_PACKS = packsOf([
+  { credits: 25, cents: 499, tier: 'starter' },
+  { credits: 60, cents: 999, tier: 'value' },
+  { credits: 132, cents: 1999, tier: 'best' },
+]);
 
 // ── AI feature cost schedules ─────────────────────────────────────────────
 // Mirrored on the server (supabase/functions/generate-narrative/index.ts
@@ -72,6 +89,20 @@ const FAST_AI_COSTS = Object.freeze({
   dailyLife:   3,
   progression: 4,
 });
+
+// ── The three choices of an enhancement ────────────────────────────────────
+// An enhancement (the server's type 'narrative') has no fixed cost: the server works its price out from the settlement itself
+// and tells it before the press (generate-narrative, `type: 'quote'`). What stands here is which choices there are and which
+// model serves each, mirrored from supabase/functions/_shared/enhancePrice.ts; tests/config/enhancementChoices.test.js holds the
+// two together. The schedules above go on naming a cost for 'narrative' because spend_credits (245) still does; no enhancement
+// is charged by them. `name` is what a reader knows the choice by, and stands here alone; everywhere else goes the key.
+export const ENHANCEMENT_CHOICES = Object.freeze([
+  Object.freeze({ key: 'quick', name: 'Apprentice', model: 'claude-sonnet-5-6', modelLabel: 'Claude Sonnet 5.6', effort: 'medium' }),
+  Object.freeze({ key: 'fine', name: 'Scribe', model: 'claude-opus-5-6', modelLabel: 'Claude Opus 5.6', effort: 'medium' }),
+  Object.freeze({ key: 'finest', name: 'Master Scribe', model: 'claude-opus-5-6', modelLabel: 'Claude Opus 5.6', effort: 'high' }),
+]);
+/** What a press that names no choice is served as. */
+export const DEFAULT_ENHANCEMENT_CHOICE = 'fine';
 
 // Runtime quote cache. The server remains the charging authority; this holds the
 // last validated get_ai_pricing payload fetched by the lazy live-pricing leaf so
@@ -235,7 +266,8 @@ export function normalizeModelPreference(value) {
  */
 export function modelNameOf(code) {
   const undated = (value) => String(value || '').replace(/-\d{8}$/, '');
-  return AI_MODEL_OPTIONS.find((option) => undated(option.model) === undated(code))?.label || String(code || '');
+  return AI_MODEL_OPTIONS.find((option) => undated(option.model) === undated(code))?.label
+    || ENHANCEMENT_CHOICES.find((choice) => choice.model === undated(code))?.modelLabel || String(code || '');
 }
 
 export function isFastModelPreference(value) {
@@ -320,6 +352,13 @@ export const TIERS = Object.freeze({
 });
 
 // ── Single-dossier microtransaction ───────────────────────────────────────
+/**
+ * Whether the single PDF is on sale. It is not: a settlement's PDFs come with its enhancement. The server holds the same word
+ * (supabase/functions/_shared/purchases.ts) and refuses a new purchase. A right already bought stands, and with it everything
+ * that reads it: the check of a purchase, a claim, a download made again.
+ */
+export const SINGLE_DOSSIER_ON_SALE = /** @type {boolean} */ (false);
+
 export const SINGLE_DOSSIER = Object.freeze({
   key:           'single_dossier',
   stripeProduct: 'single_dossier',
@@ -390,8 +429,8 @@ export const CARTOGRAPHER_ANNUAL = Object.freeze({
  * is walked against, so a sellable product can never go undocumented and an
  * abolished one can never be documented back into existence.
  *
- * DERIVED, never hand-listed: the active pack keys plus the three standing
- * products, plus `premium_annual` IF AND ONLY IF its dial is lit. That last
+ * DERIVED, never hand-listed: the active pack keys plus the standing
+ * products (the single PDF only while it is on sale), plus `premium_annual` IF AND ONLY IF its dial is lit. That last
  * clause is why WEB-10 needs no second edit here — flipping ANNUAL_FACTOR adds
  * the SKU to this list, to `.env.example`'s walker and to the two-way parity
  * scan against create-checkout's active PRICE_MAP block in one motion.
@@ -402,7 +441,7 @@ export const CARTOGRAPHER_ANNUAL = Object.freeze({
 export const ACTIVE_CHECKOUT_SKUS = Object.freeze([
   ...Object.keys(NEW_PACKS),
   'premium',
-  SINGLE_DOSSIER.key,
+  ...(SINGLE_DOSSIER_ON_SALE ? [SINGLE_DOSSIER.key] : []),
   SURVEYOR_PLAN.key,
   ...(ANNUAL_FACTOR > 0 ? [CARTOGRAPHER_ANNUAL.key] : []),
 ]);
@@ -539,7 +578,7 @@ export function getPublicTiers() {
 
 /** Whether the single-dossier microtransaction is offered. */
 export function singleDossierEnabled() {
-  return true;
+  return SINGLE_DOSSIER_ON_SALE;
 }
 
 // ── Stripe product → catalog reverse lookup ───────────────────────────────

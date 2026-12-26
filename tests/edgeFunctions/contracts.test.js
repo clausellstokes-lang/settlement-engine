@@ -902,19 +902,22 @@ describe('generate-narrative DM campaign context contract', () => {
     expect(src).toMatch(/Do NOT invent new relationships, battles, NPCs, or events beyond this memory/);
   });
 
-  it('all five pass-through sites still feed the confirmed guidance', () => {
+  it('all six pass-through sites still feed the confirmed guidance', () => {
     expect(src).toMatch(/buildDailyLifePrompt\(cfg\.instruction, summary, confirmedAiGuidance/);
     expect(src).toMatch(/buildThesisPrompt\(summary, confirmedAiGuidance/);
     expect(src).toMatch(/buildProgressionThesisPrompt\(\s*priorThesis,[\s\S]{0,120}confirmedAiGuidance,/);
-    // Both refinement call sites (progression + narrative) pass it last.
-    const refinementSites = [...src.matchAll(/dynamicPreservation,\s*confirmedAiGuidance,?\s*\)/g)];
+    // Both refinement call sites pass it last: a progression's parts one by one, an enhancement's put together.
+    const refinementSites = [...src.matchAll(/dynamicPreservation(?: \})?,\s*confirmedAiGuidance,?\s*\)/g)];
     expect(refinementSites.length).toBe(2);
+    expect(src).toMatch(/groupPrompt\(group, thesis, \{ settlement, summary, dynamicPreservation \}, confirmedAiGuidance\)/);
+    // The last reading is told what the DM asked for too.
+    expect(src).toMatch(/readingPrompt\(settlement, aiClone, plan\.facts, confirmedAiGuidance,/);
   });
 
   it('every prompt builder interpolates guidanceBlock', () => {
-    // thesis, refinement, progression-thesis, daily-life — 4 builders.
+    // thesis, refinement, progression-thesis, daily-life, the parts of an enhancement, its last reading — 6 builders.
     const interpolations = [...src.matchAll(/\$\{guidanceBlock\(aiGuidance\)\}/g)];
-    expect(interpolations.length).toBe(4);
+    expect(interpolations.length).toBe(6);
   });
 });
 
@@ -1141,10 +1144,10 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
   let src;
   beforeAll(() => { src = readFunction('create-checkout'); });
 
-  it('exposes active credit packs (25 / 60 / 150)', () => {
+  it('exposes active credit packs (25 / 60 / 132)', () => {
     expect(src).toMatch(/credits_25/);
     expect(src).toMatch(/credits_60/);
-    expect(src).toMatch(/credits_150/);
+    expect(src).toMatch(/credits_132/);
   });
 
   it('exposes premium subscription product', () => {
@@ -1171,7 +1174,8 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
     expect(src).toMatch(/single_dossier:\s*Deno\.env\.get\(['"]STRIPE_PRICE_SINGLE_DOSSIER['"]\)/);
   });
 
-  it('keeps legacy SKUs reachable for refund/replay (5/15/40/10/50)', () => {
+  it('keeps legacy SKUs reachable for refund/replay (5/15/40/10/50/150)', () => {
+    expect(src).toMatch(/credits_150:/);
     expect(src).toMatch(/credits_5:/);
     expect(src).toMatch(/credits_15:/);
     expect(src).toMatch(/credits_40:/);
@@ -1182,6 +1186,7 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
   it('CREDIT_AMOUNTS map matches PRICE_MAP keys', () => {
     expect(src).toMatch(/credits_25:\s*25/);
     expect(src).toMatch(/credits_60:\s*60/);
+    expect(src).toMatch(/credits_132:\s*132/);
     expect(src).toMatch(/credits_150:\s*150/);
   });
 
@@ -1486,7 +1491,7 @@ describe('Tier 3.3 — product catalog drift between checkout + webhook', () => 
 
     // Each product MUST either be handled by the webhook, OR be a
     // credit pack (handled by the generic `credits > 0` branch).
-    const CREDIT_PACK_KEYS = ['credits_5', 'credits_10', 'credits_15', 'credits_25', 'credits_40', 'credits_50', 'credits_60', 'credits_150'];
+    const CREDIT_PACK_KEYS = ['credits_5', 'credits_10', 'credits_15', 'credits_25', 'credits_40', 'credits_50', 'credits_60', 'credits_132', 'credits_150'];
     for (const key of productKeys) {
       if (CREDIT_PACK_KEYS.includes(key)) continue;
       expect(webhook, `webhook missing handler for ${key}`).toMatch(new RegExp(`['"]${key}['"]`));

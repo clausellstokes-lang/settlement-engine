@@ -178,12 +178,14 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "send_support_message(text,text,text,text,text,text[])": "a message to Support with pictures: signed in alone; 268 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
+  "set_example_address(uuid,text)": "staff call it signed in from the browser; 270 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_founder_chair_bio(text)": "a holder's own line: a chair's holder alone, signed in; 255 revokes it from anon and public",
   "set_my_mail_from(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_my_mail_state(text,uuid[],text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
+  "spend_credits_at(text,integer)": "a spend of one's own credits at a named price: signed in alone; 271 revokes it from anon and public",
   "take_settlement_snapshot(uuid)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "unblock_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
@@ -846,6 +848,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_auto_reload_settings(boolean,integer,integer,integer)": 'USER',
   "set_curated(uuid,boolean,integer)": 'USER',
   "set_dossier_eye(uuid,text,boolean)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "set_example_address(uuid,text)": 'USER', // 270: granted to authenticated by name, revoked from public and anon; the staff alone, checked inside
   "set_featured(uuid,boolean,integer)": 'USER',
   "set_featured_map(uuid,boolean,integer)": 'USER',
   "set_founder_chair_bio(text)": 'USER', // 255
@@ -862,6 +865,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "share_settlement_unlisted(uuid)": 'ANYONE',
   "shared_page_status(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "spend_credits(text,text,text)": 'USER',
+  "spend_credits_at(text,integer)": 'USER', // 271
   "stop_sharing_settlement(uuid)": 'USER',
   "support_pictures_without_message(integer)": 'SERVER', // 268
   "support_ticket_assign_number()": 'TRIGGER',

@@ -8,6 +8,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
+import { asPressed, claudeAnswer, withEnhancements } from './testkit.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
@@ -39,10 +40,11 @@ const BODIES: Record<string, Record<string, unknown>> = {
   dailyLife: { type: 'dailyLife', settlement: SETTLEMENT },
   progression: { type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } },
 };
-// The first provider here is the OpenAI one, its peer the other.
+// An enhancement asks Claude alone. For the two others the first provider here is the OpenAI one, its peer the other.
 const FIRST = 'api.openai.com';
+const askedFirst = (kind: string) => (kind === 'narrative' ? 'api.anthropic.com' : FIRST);
 const written = (text: string) => new Response(
-  JSON.stringify({ status: 'completed', output_text: text, content: [{ type: 'text', text }], usage: { input_tokens: 500, output_tokens: 40 } }),
+  JSON.stringify({ status: 'completed', output_text: text, content: [{ type: 'text', text }], stop_reason: 'end_turn', usage: { input_tokens: 500, output_tokens: 40 } }),
   { status: 200, headers: { 'Content-Type': 'application/json' } },
 );
 
@@ -86,7 +88,7 @@ async function run(o: Opts) {
     rpc: (fn: string) => {
       rpc.push(fn);
       if (fn === o.abortAt) ctl.abort();
-      if (fn === 'spend_credits') return Promise.resolve({ data: { ok: true, spend_id: 'ledger_row_gone', balance: 9, elevated: false }, error: null });
+      if (fn === 'spend_credits' || fn === 'spend_credits_at') return Promise.resolve({ data: { ok: true, spend_id: 'ledger_row_gone', balance: 9, elevated: false }, error: null });
       return Promise.resolve({ data: false, error: null });
     },
   };
@@ -99,14 +101,14 @@ async function run(o: Opts) {
   };
   // deno-lint-ignore no-explicit-any
   const admin: any = {
-    from: (table: string) => ({
+    from: withEnhancements((table: string) => ({
       select: () => ({
         eq: () => ({
           maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: o.first ?? 'openai_gpt_5_2' } } : null, error: null }),
         }),
       }),
       insert: (r: Line[]) => { if (table === 'ai_usage_events') { return new Promise((ok) => setTimeout(() => { rows.push(...r); if (o.day) for (const row of r) o.day.cost += Number(row.estimated_cost_usd); ok({ error: null }); }, o.writeMs ?? 0)); } return Promise.resolve({ error: null }); },
-    }),
+    })),
     rpc: (fn: string, args: { p_estimate?: number }) => {
       rpc.push(fn);
       if (fn === 'release_ai_spend_reservation') finish();
@@ -133,7 +135,7 @@ async function run(o: Opts) {
       new Request('https://edge/generate-narrative', {
         method: 'POST',
         headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
-        body: JSON.stringify(o.body),
+        body: JSON.stringify(asPressed(o.body)),
         signal: ctl.signal,
       }),
       { userClient: () => user, adminClient: () => admin, runDeadlineMs: o.deadlineMs },
@@ -185,7 +187,7 @@ for (const kind of ['narrative', 'dailyLife', 'progression']) {
       });
       assertEquals(r.inTime, true);
       assertEquals(r.calls.length, r.callsWhenLeft);
-      assertEquals(r.calls.every((c) => c.url.includes(FIRST) && c.signal?.aborted === true), true);
+      assertEquals(r.calls.every((c) => c.url.includes(askedFirst(kind)) && c.signal?.aborted === true), true);
       // What was asked is what is counted: one row for each call that went out.
       assertEquals(r.rows.length, r.calls.length);
     });
@@ -207,7 +209,7 @@ for (const kind of ['narrative', 'progression']) {
       assertEquals(r.inTime, true);
       assertEquals(r.callsWhenLeft > 1, true);
       assertEquals(r.calls.length, r.callsWhenLeft);
-      assertEquals(r.calls.slice(1).every((c) => c.url.includes(FIRST) && c.signal?.aborted === true), true);
+      assertEquals(r.calls.slice(1).every((c) => c.url.includes(askedFirst(kind)) && c.signal?.aborted === true), true);
       assertEquals(r.rows.length, r.calls.length);
       assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 0);
     });
@@ -216,7 +218,7 @@ for (const kind of ['narrative', 'progression']) {
 
 for (const kind of ['narrative', 'dailyLife', 'progression']) {
   scopedEnv.test(`${kind}: a part whose turn comes after the stop asks nobody and adds no row`, async () => {
-    const r = await run({ body: BODIES[kind], abortAt: 'spend_credits', answer: (_n, c) => later(() => written('{}'), 1, c.signal) });
+    const r = await run({ body: BODIES[kind], abortAt: kind === 'narrative' ? 'spend_credits_at' : 'spend_credits', answer: (_n, c) => later(() => written('{}'), 1, c.signal) });
     assertEquals([r.inTime, r.calls.length, r.rows.length], [true, 0, 0]);
     // Nothing had arrived: the credits are back.
     assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
@@ -235,12 +237,18 @@ scopedEnv.test('a wait before a retry ends with the reader: no second call goes 
 
 scopedEnv.test('with its reader there, a provider that is down still gives way to its peer', async () => {
   const r = await run({
-    body: BODIES.narrative,
+    body: BODIES.progression,
     answer: (_n, c) => c.url.includes(FIRST) ? Promise.reject(new TypeError('connection reset')) : later(() => written('{}'), 1, c.signal),
   });
   assertEquals(r.inTime, true);
   assertEquals(r.calls.some((c) => !c.url.includes(FIRST)), true);
   assertEquals(r.rows.length, r.calls.length);
+});
+
+scopedEnv.test('an enhancement has no peer: with Claude down no other provider is asked, the run fails and its credits go back', async () => {
+  const r = await run({ body: BODIES.narrative, answer: () => Promise.reject(new TypeError('connection reset')) });
+  assertEquals([r.inTime, r.calls.length, r.calls.every((c) => c.url.includes('api.anthropic.com'))], [true, 1, true]);
+  assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
 });
 
 // ── A call cut short is counted all the same ──
@@ -295,7 +303,7 @@ scopedEnv.test('twenty starts, each left before the first line of it came, fill 
     });
     refusal = r.refusal;
     if (refusal === null) starts += 1;
-    else assertEquals([r.calls.length, r.rpc.includes('spend_credits')], [0, false]);
+    else assertEquals([r.calls.length, r.rpc.some((fn) => fn.startsWith('spend_credits'))], [0, false]);
   }
   assertEquals(refusal, 'You have reached today\u2019s limit for narration. Try again tomorrow.');
   assertEquals(starts > 0 && starts <= 20, true, `${starts} starts`);
@@ -338,7 +346,7 @@ scopedEnv.test('a call that ran out of time is counted as one cut by its reader 
 
 scopedEnv.test("the second provider's call, cut short, is counted too", async () => {
   const r = await run({
-    body: BODIES.narrative,
+    body: BODIES.progression,
     answer: (_n, c) => c.url.includes(FIRST) ? Promise.reject(new TypeError('connection reset')) : later(() => written('{}'), 5_000, c.signal),
     onLine: async (l, how) => { if (started(l)) { await new Promise((ok) => setTimeout(ok, 10)); await how.leave(); } },
   });
@@ -351,6 +359,14 @@ scopedEnv.test('an answer cut at its length is counted at what the provider repo
     JSON.stringify({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' }, output_text: 'A vill', usage: { input_tokens: 777, output_tokens: 2_600 } }),
     { status: 200, headers: { 'Content-Type': 'application/json' } },
   ));
-  const r = await run({ body: BODIES.narrative, answer: cut });
+  const r = await run({ body: BODIES.progression, answer: cut });
   assertEquals([r.rows.length, r.rows[0].input_tokens, r.rows[0].output_tokens, r.rows[0].tokens_estimated, r.rows[0].ok], [1, 777, 2_600, false, false]);
+});
+
+scopedEnv.test('an answer of an enhancement cut at its limit, or refused, is counted at what the provider reported of it, and is no text', async () => {
+  for (const stop_reason of ['max_tokens', 'refusal']) {
+    const r = await run({ body: BODIES.narrative, answer: () => Promise.resolve(claudeAnswer('A vill', { stop_reason, usage: { input_tokens: 700, cache_read_input_tokens: 77, output_tokens: 2_600 } })) });
+    assertEquals([r.rows.length, r.rows[0].input_tokens, r.rows[0].output_tokens, r.rows[0].tokens_estimated, r.rows[0].ok], [1, 777, 2_600, false, false]);
+    assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
+  }
 });

@@ -21,6 +21,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
+import { asPressed, claudeAnswer, withEnhancements } from './testkit.ts';
 
 // Set BOTH keys BEFORE importing the module — callAnthropic/callOpenAI read them
 // into module-scope constants at load, and these tests need the key check to
@@ -48,7 +49,7 @@ function makeUserClient(spendResult: Record<string, unknown>) {
     },
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
-      if (fn === 'spend_credits') return Promise.resolve({ data: spendResult, error: null });
+      if (fn === 'spend_credits' || fn === 'spend_credits_at') return Promise.resolve({ data: spendResult, error: null });
       if (fn === 'current_user_is_privileged') return Promise.resolve({ data: false, error: null });
       return Promise.resolve({ data: null, error: null });
     },
@@ -77,7 +78,7 @@ function makeAdminClient(forcedOverride: string, onRpc?: (fn: string) => void) {
   });
   // deno-lint-ignore no-explicit-any
   const client: any = {
-    from,
+    from: withEnhancements(from),
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
       onRpc?.(fn);
@@ -106,7 +107,7 @@ const req = (body: unknown) =>
   new Request('https://edge/generate-narrative', {
     method: 'POST',
     headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
-    body: JSON.stringify(body),
+    body: JSON.stringify(asPressed(body)),
   });
 
 async function drain(res: Response): Promise<Record<string, unknown>[]> {
@@ -153,10 +154,7 @@ scopedEnv.test('an EMPTY Anthropic thesis (200 with blank content) refunds and i
     (url) => {
       // Anthropic Messages: 200 with an empty text block (billed, no output).
       if (url.includes('api.anthropic.com')) {
-        return new Response(
-          JSON.stringify({ content: [{ type: 'text', text: '   ' }], usage: { input_tokens: 500, output_tokens: 0 } }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } },
-        );
+        return claudeAnswer('   ');
       }
       return new Response('{}', { status: 200 });
     },
@@ -168,7 +166,7 @@ scopedEnv.test('an EMPTY Anthropic thesis (200 with blank content) refunds and i
       assertEquals(res.status, 200);          // stream opens; failure is in-band
       assertRefunded(await drain(res), admin);
       // Spend ran exactly once — no double-spend on the empty-output path.
-      assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+      assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
     },
   );
 });
@@ -203,7 +201,7 @@ scopedEnv.test('an OpenAI status:incomplete response (reasoning starved the budg
     },
     async () => {
       const res = await handleGenerateNarrative(
-        req({ type: 'narrative', settlement: SETTLEMENT }),
+        req({ type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }),
         { userClient: user.userClient, adminClient: admin.adminClient },
       );
       assertEquals(res.status, 200);
@@ -238,7 +236,7 @@ scopedEnv.test('a NON-EMPTY OpenAI completed response streams a done:true succes
     },
     async () => {
       const res = await handleGenerateNarrative(
-        req({ type: 'narrative', settlement: SETTLEMENT }),
+        req({ type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }),
         { userClient: user.userClient, adminClient: admin.adminClient },
       );
       assertEquals(res.status, 200);
@@ -429,10 +427,10 @@ scopedEnv.test('a paid NARRATIVE run cut by the client after its thesis is not r
   const g = gate();
   let calls = 0;
   await withFetch((url) => {
-    if (!url.includes('api.openai.com')) return new Response('{}', { status: 200 });
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
     calls += 1;
-    if (calls === 1) return openAiJson();
-    return g.opened.then(() => openAiJson()) as unknown as Response;
+    if (calls === 1) return claudeAnswer('A frontier village clinging to the hills.');
+    return g.opened.then(() => claudeAnswer('A frontier village clinging to the hills.')) as unknown as Response;
   }, () => withConsole(null, async (errors) => {
     const run = await paidRun('openai_gpt_5_2', { type: 'narrative', settlement: SETTLEMENT });
     const reader = run.res.body!.getReader();
@@ -542,7 +540,7 @@ const reqWithSignal = (body: unknown, signal: AbortSignal) =>
   new Request('https://edge/generate-narrative', {
     method: 'POST',
     headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
-    body: JSON.stringify(body),
+    body: JSON.stringify(asPressed(body)),
     signal,
   });
 
@@ -564,7 +562,7 @@ const KINDS: Array<[string, string, Record<string, unknown>]> = [
   ['DAILY-LIFE', 'anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT }],
   ['PROGRESSION', 'openai_gpt_5_2', { type: 'progression', settlement: SETTLEMENT, changeType: 'population', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }],
 ];
-const providerReply = (url: string) => (url.includes('api.openai.com') ? openAiJson() : providerText('At dawn the bakers light the first ovens.'));
+const providerReply = (url: string) => (url.includes('api.openai.com') ? openAiJson() : claudeAnswer('At dawn the bakers light the first ovens.'));
 
 for (const [kind, provider, body] of KINDS) {
   scopedEnv.test(`a paid ${kind} run whose client goes before any content, the request's signal silent, completes and is refunded once`, async () => {
@@ -575,7 +573,7 @@ for (const [kind, provider, body] of KINDS) {
       g.open();
       await run.finished;
       assertEquals(refunds(run.admin), 1);
-      assertEquals(run.user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+      assertEquals(run.user.rpc.filter((c) => c.fn.startsWith('spend_credits')).map((c) => c.fn), [kind === 'NARRATIVE' ? 'spend_credits_at' : 'spend_credits']);
     }));
   });
 
