@@ -4,15 +4,18 @@
  * Each case runs the real handler with the provider stubbed, and counts the calls that
  * go out. Whichever way the reader leaves (the body cancelled, or the request's own
  * signal), the calls in flight are ended, no further part is begun, no second provider
- * is asked and no wait for a retry is sat out. Runs under `deno task test:edge`.
+ * is asked and no wait for a retry is sat out. AN ENHANCEMENT is the exception: it is paid
+ * for and kept with its settlement, so it goes on to its end, as if its reader were there. Runs under `deno task test:edge`.
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
+import { asPressed, claudeAnswer, isReading, promptOf, with271, writer } from './testkit.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
+  PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
   OPENAI_API_KEY: 'sk-openai-stub',
 });
@@ -39,10 +42,10 @@ const BODIES: Record<string, Record<string, unknown>> = {
   dailyLife: { type: 'dailyLife', settlement: SETTLEMENT },
   progression: { type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } },
 };
-// The first provider here is the OpenAI one, its peer the other.
+// An enhancement asks Claude alone. For the two others the first provider here is the OpenAI one, its peer the other.
 const FIRST = 'api.openai.com';
 const written = (text: string) => new Response(
-  JSON.stringify({ status: 'completed', output_text: text, content: [{ type: 'text', text }], usage: { input_tokens: 500, output_tokens: 40 } }),
+  JSON.stringify({ status: 'completed', output_text: text, content: [{ type: 'text', text }], stop_reason: 'end_turn', usage: { input_tokens: 500, output_tokens: 40 } }),
   { status: 200, headers: { 'Content-Type': 'application/json' } },
 );
 
@@ -80,13 +83,14 @@ async function run(o: Opts) {
   const ctl = new AbortController();
   const rpc: string[] = [];
   const rows: Line[] = [];
+  const laid: string[] = [];
   // deno-lint-ignore no-explicit-any
   const user: any = {
     auth: { getUser: () => Promise.resolve({ data: { user: { id: 'payer1', email: 'p@x.com' } }, error: null }) },
     rpc: (fn: string) => {
       rpc.push(fn);
       if (fn === o.abortAt) ctl.abort();
-      if (fn === 'spend_credits') return Promise.resolve({ data: { ok: true, spend_id: 'ledger_row_gone', balance: 9, elevated: false }, error: null });
+      if (fn === 'spend_credits' || fn === 'spend_credits_at') return Promise.resolve({ data: { ok: true, spend_id: 'ledger_row_gone', balance: 9, elevated: false }, error: null });
       return Promise.resolve({ data: false, error: null });
     },
   };
@@ -117,6 +121,8 @@ async function run(o: Opts) {
       return Promise.resolve({ data: answers[fn] ?? null, error: null });
     },
   };
+  with271(user);
+  with271(admin, { laid });
   const calls: Call[] = [];
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
   // deno-lint-ignore no-explicit-any
@@ -133,12 +139,12 @@ async function run(o: Opts) {
       new Request('https://edge/generate-narrative', {
         method: 'POST',
         headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
-        body: JSON.stringify(o.body),
+        body: JSON.stringify(asPressed(o.body)),
         signal: ctl.signal,
       }),
       { userClient: () => user, adminClient: () => admin, runDeadlineMs: o.deadlineMs },
     );
-    if (res.status !== 200) return { calls, callsWhenLeft, rows, rpc, inTime: true, refusal: (await res.json()).error as string };
+    if (res.status !== 200) return { calls, callsWhenLeft, rows, laid, rpc, inTime: true, refusal: (await res.json()).error as string };
     const reader = res.body!.getReader();
     const dec = new TextDecoder();
     let buf = '';
@@ -161,7 +167,7 @@ async function run(o: Opts) {
       finished.then(() => true),
       new Promise<boolean>((r) => { timer = setTimeout(() => r(false), 2_500); }),
     ]);
-    return { calls, callsWhenLeft, rows, rpc, inTime, refusal: null };
+    return { calls, callsWhenLeft, rows, laid, rpc, inTime, refusal: null };
   } finally {
     clearTimeout(timer);
     globalThis.fetch = real.fetch;
@@ -175,7 +181,7 @@ const isThesis = (l: Line) => l.field === 'thesis' && l.value !== undefined;
 const started = (l: Line) => l.status === 'started';
 const WAYS = ['the body cancelled', "the request's own signal"] as const;
 
-for (const kind of ['narrative', 'dailyLife', 'progression']) {
+for (const kind of ['dailyLife', 'progression']) {
   for (const way of WAYS) {
     scopedEnv.test(`${kind}: the reader leaves at the first line (${way}): the calls in flight are ended and no other goes out`, async () => {
       const r = await run({
@@ -192,7 +198,7 @@ for (const kind of ['narrative', 'dailyLife', 'progression']) {
   }
 }
 
-for (const kind of ['narrative', 'progression']) {
+for (const kind of ['progression']) {
   for (const way of WAYS) {
     scopedEnv.test(`${kind}: the reader leaves after the thesis (${way}): the parts in flight are ended, none is begun after, the spend stands`, async () => {
       const r = await run({
@@ -214,7 +220,7 @@ for (const kind of ['narrative', 'progression']) {
   }
 }
 
-for (const kind of ['narrative', 'dailyLife', 'progression']) {
+for (const kind of ['dailyLife', 'progression']) {
   scopedEnv.test(`${kind}: a part whose turn comes after the stop asks nobody and adds no row`, async () => {
     const r = await run({ body: BODIES[kind], abortAt: 'spend_credits', answer: (_n, c) => later(() => written('{}'), 1, c.signal) });
     assertEquals([r.inTime, r.calls.length, r.rows.length], [true, 0, 0]);
@@ -223,9 +229,49 @@ for (const kind of ['narrative', 'dailyLife', 'progression']) {
   });
 }
 
+// ── An enhancement goes on without its reader ──
+const write = writer();
+const told = (init: { body: string }) => claudeAnswer(write(promptOf({ body: init.body })));
+for (const way of WAYS) {
+  for (const [when, at] of [['at the first line', started], ['after the opening account', isThesis]] as const) {
+    scopedEnv.test(`narrative: the reader leaves ${when} (${way}): every call goes out and ends, the run is kept and spent, and nobody is told that it was laid`, async () => {
+      const r = await run({
+        body: BODIES.narrative,
+        answer: (_n, c) => later(() => told(c), 15, c.signal),
+        onLine: async (l, how) => { if (at(l)) await (way === 'the body cancelled' ? how.leave() : how.abort()); },
+      });
+      assertEquals([r.inTime, r.calls.length > r.callsWhenLeft], [true, true]);
+      assertEquals([r.calls.some((c) => c.signal?.aborted), isReading(promptOf({ body: r.calls.at(-1)!.body }))], [false, true]);
+      assertEquals(r.rows.length, r.calls.length);
+      assertEquals([r.rpc.filter((fn) => fn === 'finish_enhancement').length, r.rpc.filter((fn) => fn === 'refund_credits').length], [1, 0]);
+      assertEquals(r.laid, []);
+    });
+  }
+}
+scopedEnv.test('narrative: gone before the first call, it is asked and made all the same', async () => {
+  const r = await run({ body: BODIES.narrative, abortAt: 'spend_credits_at', answer: (_n, c) => later(() => told(c), 1, c.signal) });
+  assertEquals([r.inTime, r.calls.length > 1, r.rows.length], [true, true, r.calls.length]);
+  assertEquals([r.rpc.filter((fn) => fn === 'finish_enhancement').length, r.rpc.filter((fn) => fn === 'refund_credits').length], [1, 0]);
+});
+scopedEnv.test('narrative: with its reader there to the last line, the page has laid it, and the row says so', async () => {
+  const r = await run({ body: BODIES.narrative, answer: (_n, c) => later(() => told(c), 1, c.signal) });
+  assertEquals([r.inTime, r.laid.length], [true, 1]);
+});
+scopedEnv.test('narrative: gone and out of time, it ends at its deadline inside the hosting limit, and is given back whole', async () => {
+  const r = await run({
+    body: BODIES.narrative, deadlineMs: 60,
+    answer: (n, c) => later(() => told(c), n === 1 ? 1 : 5_000, c.signal),
+    onLine: async (l, how) => { if (isThesis(l)) await how.leave(); },
+  });
+  assertEquals([r.inTime, r.rpc.filter((fn) => fn === 'finish_enhancement').length, r.rpc.filter((fn) => fn === 'refund_credits').length], [true, 0, 1]);
+  // Its calls were cut by the deadline: each is counted at no less than it can have cost.
+  assertEquals(r.rows.length, r.calls.length);
+  r.rows.slice(1).forEach((row, i) => atMost(row, r.calls[i + 1]));
+});
+
 scopedEnv.test('a wait before a retry ends with the reader: no second call goes out', async () => {
   const r = await run({
-    body: BODIES.narrative,
+    body: BODIES.progression,
     answer: () => Promise.resolve(new Response('busy', { status: 429, headers: { 'retry-after': '3' } })),
     onLine: async (l, how) => { if (started(l)) { await new Promise((ok) => setTimeout(ok, 10)); await how.leave(); } },
   });
@@ -235,12 +281,18 @@ scopedEnv.test('a wait before a retry ends with the reader: no second call goes 
 
 scopedEnv.test('with its reader there, a provider that is down still gives way to its peer', async () => {
   const r = await run({
-    body: BODIES.narrative,
+    body: BODIES.progression,
     answer: (_n, c) => c.url.includes(FIRST) ? Promise.reject(new TypeError('connection reset')) : later(() => written('{}'), 1, c.signal),
   });
   assertEquals(r.inTime, true);
   assertEquals(r.calls.some((c) => !c.url.includes(FIRST)), true);
   assertEquals(r.rows.length, r.calls.length);
+});
+
+scopedEnv.test('an enhancement has no peer: with Claude down no other provider is asked, the run fails and its credits go back', async () => {
+  const r = await run({ body: BODIES.narrative, answer: () => Promise.reject(new TypeError('connection reset')) });
+  assertEquals([r.inTime, r.calls.length, r.calls.every((c) => c.url.includes('api.anthropic.com'))], [true, 1, true]);
+  assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
 });
 
 // ── A call cut short is counted all the same ──
@@ -274,8 +326,9 @@ scopedEnv.test('twenty starts, each left before the first line of it came, fill 
   // A town as full as a town is made, with its campaign's words and its chronicle beside it, as the page sends them.
   const words = 'The mill stands idle while the granary fills, and nobody in the square will say why. ';
   const many = <T>(n: number, f: (i: number) => T): T[] => Array.from({ length: n }, (_x, i) => f(i));
+  // (An enhancement is not cut by its reader, so it is counted at what it came to: above.)
   const body = {
-    ...BODIES.narrative,
+    ...BODIES.dailyLife,
     aiGuidance: words.repeat(45),
     chronicleContext: { items: many(12, (i) => ({ when: `week ${i}`, what: words.repeat(2), detail: words.repeat(4), source: 'pulse', party: i % 2 === 0 })) },
     settlement: {
@@ -295,9 +348,9 @@ scopedEnv.test('twenty starts, each left before the first line of it came, fill 
     });
     refusal = r.refusal;
     if (refusal === null) starts += 1;
-    else assertEquals([r.calls.length, r.rpc.includes('spend_credits')], [0, false]);
+    else assertEquals([r.calls.length, r.rpc.some((fn) => fn.startsWith('spend_credits'))], [0, false]);
   }
-  assertEquals(refusal, 'You have reached today\u2019s limit for narration. Try again tomorrow.');
+  assertEquals(refusal, 'You have reached today\u2019s limit for enhancements. Try again tomorrow.');
   assertEquals(starts > 0 && starts <= 20, true, `${starts} starts`);
 });
 
@@ -320,7 +373,7 @@ scopedEnv.test('a run is kept alive to its last step: what it cost is written be
     assertEquals(kept.length >= 1, true);
     assertEquals(heldAtTheRow, true);
     await kept[0];
-    assertEquals([r.rows.length, r.rpc.includes('release_ai_spend_reservation')], [1, true]);
+    assertEquals([r.rows.length, r.rpc.includes('release_ai_spend_reservation')], [r.calls.length, true]);
   } finally { delete g.EdgeRuntime; }
 });
 
@@ -338,7 +391,7 @@ scopedEnv.test('a call that ran out of time is counted as one cut by its reader 
 
 scopedEnv.test("the second provider's call, cut short, is counted too", async () => {
   const r = await run({
-    body: BODIES.narrative,
+    body: BODIES.progression,
     answer: (_n, c) => c.url.includes(FIRST) ? Promise.reject(new TypeError('connection reset')) : later(() => written('{}'), 5_000, c.signal),
     onLine: async (l, how) => { if (started(l)) { await new Promise((ok) => setTimeout(ok, 10)); await how.leave(); } },
   });
@@ -351,6 +404,14 @@ scopedEnv.test('an answer cut at its length is counted at what the provider repo
     JSON.stringify({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' }, output_text: 'A vill', usage: { input_tokens: 777, output_tokens: 2_600 } }),
     { status: 200, headers: { 'Content-Type': 'application/json' } },
   ));
-  const r = await run({ body: BODIES.narrative, answer: cut });
+  const r = await run({ body: BODIES.progression, answer: cut });
   assertEquals([r.rows.length, r.rows[0].input_tokens, r.rows[0].output_tokens, r.rows[0].tokens_estimated, r.rows[0].ok], [1, 777, 2_600, false, false]);
+});
+
+scopedEnv.test('an answer of an enhancement cut at its limit, or refused, is counted at what the provider reported of it, and is no text', async () => {
+  for (const stop_reason of ['max_tokens', 'refusal']) {
+    const r = await run({ body: BODIES.narrative, answer: () => Promise.resolve(claudeAnswer('A vill', { stop_reason, usage: { input_tokens: 700, cache_read_input_tokens: 77, output_tokens: 2_600 } })) });
+    assertEquals([r.rows.length, r.rows[0].input_tokens, r.rows[0].output_tokens, r.rows[0].tokens_estimated, r.rows[0].ok], [1, 777, 2_600, false, false]);
+    assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
+  }
 });

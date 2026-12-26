@@ -20,7 +20,7 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { getActivePacks, SINGLE_DOSSIER, TIERS } from '../../src/config/pricing.js';
+import { getActivePacks, SINGLE_DOSSIER, SINGLE_DOSSIER_ON_SALE, TIERS } from '../../src/config/pricing.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../..');
@@ -159,10 +159,31 @@ describe('canonical deploy safety: a project that already runs the site', () => 
 
   it('the prices it makes are the ones the site shows, each set under its own name', () => {
     const made = Object.fromEntries([...deploySh.matchAll(/=\$\(create_price (\w+) "[^"]+" (\d+)/g)].map((m) => [m[1], Number(m[2])]));
-    const shown = { premium: TIERS.cartographer.priceCents, single_dossier: SINGLE_DOSSIER.priceCents };
+    const shown = { premium: TIERS.cartographer.priceCents, ...(SINGLE_DOSSIER_ON_SALE ? { single_dossier: SINGLE_DOSSIER.priceCents } : {}) };
     for (const pack of Object.values(getActivePacks())) shown[pack.key] = Math.round(Number(pack.price.replace('$', '')) * 100);
     expect(made).toEqual(shown);
     for (const key of Object.keys(shown)) expect(deploySh).toContain(`STRIPE_PRICE_${key.toUpperCase()}="$`);
+    // Nothing that is not on sale is priced, or has its secret written over; the packs go by the names the site has them by.
+    expect([...deploySh.matchAll(/STRIPE_PRICE_(\w+)="\$/g)].map((m) => m[1].toLowerCase()).sort()).toEqual(Object.keys(shown).sort());
+    for (const pack of Object.values(getActivePacks())) expect(deploySh).toContain(`create_price ${pack.key} "${pack.name}" `);
+    expect(deploySh).toContain(`"  Stripe products: ${Object.keys(shown).length} created"`);
+  });
+
+  it('sets no switch by itself, and says in its last lines what is on sale and how it is closed', () => {
+    expect(deploySh).not.toMatch(/\b(?:PURCHASES_OPEN|CREDITS_OPEN|CREDITS_TESTERS)="?[$\w]*"? \\?$/m); // anchored: the names stand in the last lines, below
+    const last = deploySh.slice(deploySh.indexOf('Deployment complete!'));
+    for (const name of ['CREDITS_TESTERS', 'CREDITS_OPEN', 'VITE_CREDITS_OPEN']) expect(last).toContain(name);
+    expect(last).toMatch(/CREDITS_OPEN set to false/);
+    expect(deployMd).toContain('## Credits\n');
+  });
+
+  it('prints no secret, and does not show one while it is typed', () => {
+    const secret = /(?:SUPABASE_TOKEN|SERVICE_ROLE_KEY|DB_PASS|STRIPE_SK|WEBHOOK_SECRET|CRON_SECRET|ANTHROPIC_KEY|RESEND_KEY|ANALYTICS_PEPPER|EXPORT_SECRET|DISPATCHER_SECRET|DEPLOY_WORKER_SECRET)/;
+    const lines = deploySh.split('\n');
+    expect(lines.filter((l) => /^\s*(?:echo|printf|ok|info|warn|fail)\b/.test(l) && new RegExp(`\\$\\{?\\w*${secret.source}`).test(l) && !l.includes('| '))).toEqual([]);
+    const typed = lines.filter((l) => /^\s*read -/.test(l) && secret.test(l));
+    expect(typed.length).toBeGreaterThanOrEqual(9);
+    expect(typed.filter((l) => !/read -rsp /.test(l))).toEqual([]);
   });
 });
 

@@ -17,6 +17,7 @@ import { resolve, join } from 'node:path';
 import {
   TIERS,
   SINGLE_DOSSIER,
+  SINGLE_DOSSIER_ON_SALE,
   getActivePacks,
   getActiveAiCosts,
   getAiCost,
@@ -35,6 +36,7 @@ import {
   CARTOGRAPHER_ANNUAL,
   ACTIVE_CHECKOUT_SKUS,
 } from '../../src/config/pricing.js';
+import { SINGLE_DOSSIER_ON_SALE as SERVER_SELLS_IT } from '../../supabase/functions/_shared/purchases.ts';
 
 const MIG_DIR = resolve(process.cwd(), 'supabase', 'migrations');
 
@@ -292,14 +294,21 @@ describe('AI model preferences', () => {
 describe('getActivePacks()', () => {
   it('returns the new (repriced) packs', () => {
     const packs = getActivePacks();
-    expect(Object.keys(packs)).toEqual(['credits_25', 'credits_60', 'credits_150']);
+    expect(Object.keys(packs)).toEqual(['credits_25', 'credits_60', 'credits_130']);
   });
 
-  it('the 150 pack says its true discount against the 25 pack (the chair\'s ruling of 2026-12-16, read row R17)', () => {
-    const packs = getActivePacks();
-    expect(packs.credits_150.discount).toBe('33% off');
-    const perCredit = (p) => Number(p.price.slice(1)) / p.credits;
-    expect(Math.floor((1 - perCredit(packs.credits_150) / perCredit(packs.credits_25)) * 100)).toBe(33);
+  it('every pack says its true price a credit and its true discount against the smallest (the chair\'s ruling of 2026-12-16, read row R17)', () => {
+    const packs = Object.values(getActivePacks());
+    const oneOf = (p) => Number(p.price.slice(1)) / p.credits;
+    expect(packs.map((p) => p.perCredit)).toEqual(packs.map((p) => `$${oneOf(p).toFixed(2)}`));
+    expect(packs.map((p) => p.discount)).toEqual(packs.map((p, i) => (i ? `${Math.round((1 - oneOf(p) / oneOf(packs[0])) * 100)}% off` : null)));
+    expect(packs.map((p) => p.discount)).toEqual([null, '17% off', '23% off']);
+    expect(packs.map((p) => p.name)).toEqual(packs.map((p) => `${p.credits} credits`));
+  });
+
+  it('the pack of 150 went the way of the older ones: found for the history, not sold', () => {
+    expect(getActivePacks().credits_150).toBeUndefined();
+    expect(findPackByKey('credits_150')).toMatchObject({ credits: 150, price: '$19.99' });
   });
 
   it('every pack has the fields the UI needs', () => {
@@ -449,7 +458,7 @@ describe('ACTIVE_CHECKOUT_SKUS ↔ .env.example (the deployer-facing document)',
     // this file the dial's value is read.
     const dialInvariantSpine = ACTIVE_CHECKOUT_SKUS.filter((sku) => sku !== CARTOGRAPHER_ANNUAL.key);
     expect(dialInvariantSpine).toEqual([
-      'credits_25', 'credits_60', 'credits_150', 'premium', 'single_dossier', 'surveyor',
+      'credits_25', 'credits_60', 'credits_130', 'premium', 'surveyor',
     ]);
     // A chair is given, never sold (ABOLISHED_PRODUCTS, ODQ §118). The anchor is
     // `premium` — a sibling produced by the same derivation — so an emptied or
@@ -469,7 +478,7 @@ describe('ACTIVE_CHECKOUT_SKUS ↔ .env.example (the deployer-facing document)',
     const missing = ACTIVE_CHECKOUT_SKUS.filter((sku) => !active.includes(envNameFor(sku)));
     expect(missing, `${ENV_EXAMPLE}'s active block is missing: ${missing.join(', ')}`).toEqual([]);
     // GUARD THE GUARD: an empty roster would make the filter above vacuous.
-    expect(ACTIVE_CHECKOUT_SKUS.length).toBeGreaterThanOrEqual(6);
+    expect(ACTIVE_CHECKOUT_SKUS.length).toBeGreaterThanOrEqual(5);
   });
 
   it('the ACTIVE block names NO abolished SKU and NO legacy pack', () => {
@@ -480,7 +489,7 @@ describe('ACTIVE_CHECKOUT_SKUS ↔ .env.example (the deployer-facing document)',
     // than reporting a comfortable absence from nothing.
     const ANCHOR = 'STRIPE_PRICE_PREMIUM';
     expectAbsentWithAnchor(names, 'STRIPE_PRICE_FOUNDER_LIFETIME', ANCHOR, 'the active block excludes abolished SKUs');
-    for (const legacyPack of ['CREDITS_5', 'CREDITS_10', 'CREDITS_15', 'CREDITS_40', 'CREDITS_50']) {
+    for (const legacyPack of ['CREDITS_5', 'CREDITS_10', 'CREDITS_15', 'CREDITS_40', 'CREDITS_50', 'CREDITS_150', 'SINGLE_DOSSIER']) {
       expectAbsentWithAnchor(names, `STRIPE_PRICE_${legacyPack}`, ANCHOR, `${legacyPack} is legacy — it belongs below the legacy marker`);
     }
   });
@@ -585,8 +594,9 @@ describe('SINGLE_DOSSIER', () => {
     expect(SINGLE_DOSSIER.deliverables).toContain('pdf');
   });
 
-  it('singleDossierEnabled() is true (the one-shot ships)', () => {
-    expect(singleDossierEnabled()).toBe(true);
+  it('is off sale, on the page and on the server by the same word: the PDFs come with an enhancement', () => {
+    expect([singleDossierEnabled(), SINGLE_DOSSIER_ON_SALE, SERVER_SELLS_IT]).toEqual([false, false, false]);
+    expect(ACTIVE_CHECKOUT_SKUS.includes('single_dossier')).toBe(SINGLE_DOSSIER_ON_SALE);
   });
 });
 

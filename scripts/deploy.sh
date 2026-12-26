@@ -235,7 +235,9 @@ echo ""
 echo "  Generate an access token at:"
 echo "  https://supabase.com/dashboard/account/tokens"
 echo ""
-read -rp "  Supabase access token: " SUPABASE_TOKEN
+# What is typed here and must stay secret is not shown on the screen, and nothing below prints it: this output may be passed on.
+read -rsp "  Supabase access token: " SUPABASE_TOKEN
+echo ""
 [[ -z "$SUPABASE_TOKEN" ]] && fail "Token required"
 
 export SUPABASE_ACCESS_TOKEN="$SUPABASE_TOKEN"
@@ -313,7 +315,8 @@ if [[ -z "$ANON_KEY" || -z "$SERVICE_ROLE_KEY" ]]; then
     read -rp "  Anon key: " ANON_KEY
   fi
   if [[ -z "$SERVICE_ROLE_KEY" ]]; then
-    read -rp "  Service role key: " SERVICE_ROLE_KEY
+    read -rsp "  Service role key: " SERVICE_ROLE_KEY
+    echo ""
   fi
 fi
 
@@ -438,7 +441,8 @@ fi
 info "Step 8: Stripe product and price setup"
 
 # Create products and prices via Stripe API. The amounts are the ones the site shows
-# (src/config/pricing.js); tests/docs/deployRunbookFreshness.test.js holds the two equal.
+# (src/config/pricing.js); tests/docs/deployRunbookFreshness.test.js holds the two equal. What is not on sale gets no price:
+# its secret stays as it is where one is set.
 info "Creating Stripe products..."
 create_price() {
   local product="$1" name="$2" cents="$3"
@@ -452,14 +456,12 @@ create_price() {
     | grep -o '"id": *"price_[^"]*"' | head -1 | cut -d'"' -f4
 }
 
-CREDITS_25=$(create_price credits_25 "25 Narrative Credits" 499)
+CREDITS_25=$(create_price credits_25 "25 credits" 499)
 ok "25-credit pack: $CREDITS_25"
-CREDITS_60=$(create_price credits_60 "60 Narrative Credits" 999)
+CREDITS_60=$(create_price credits_60 "60 credits" 999)
 ok "60-credit pack: $CREDITS_60"
-CREDITS_150=$(create_price credits_150 "150 Narrative Credits" 1999)
-ok "150-credit pack: $CREDITS_150"
-SINGLE_DOSSIER=$(create_price single_dossier "Single dossier" 299)
-ok "Single dossier: $SINGLE_DOSSIER"
+CREDITS_130=$(create_price credits_130 "130 credits" 1999)
+ok "130-credit pack: $CREDITS_130"
 PREMIUM=$(create_price premium "SettlementForge Cartographer" 599 -d "recurring[interval]=month")
 ok "Cartographer subscription: $PREMIUM"
 
@@ -503,11 +505,11 @@ WEBHOOK_SECRET=$(echo "$WEBHOOK_RESULT" | grep -o '"secret": *"whsec_[^"]*"' | h
 
 if [[ -n "$WEBHOOK_SECRET" ]]; then
   ok "Webhook created: $WEBHOOK_URL"
-  ok "Webhook secret: $WEBHOOK_SECRET"
 else
   warn "Could not extract webhook secret. Check Stripe dashboard."
   warn "Webhook URL should be: $WEBHOOK_URL"
-  read -rp "  Webhook secret (whsec_...): " WEBHOOK_SECRET
+  read -rsp "  Webhook secret (whsec_...): " WEBHOOK_SECRET
+  echo ""
 fi
 
 # ── Step 10: Set remaining secrets and cut over stripe-webhook ──────────────
@@ -526,7 +528,8 @@ read -rp "  Client URL [https://settlementforge.com]: " CLIENT_URL
 CLIENT_URL="${CLIENT_URL:-https://settlementforge.com}"
 
 # Resend (send-email function). Optional — leave blank to skip the email lifecycle.
-read -rp "  Resend API key (RESEND_API_KEY) [skip]: " RESEND_KEY
+read -rsp "  Resend API key (RESEND_API_KEY) [skip]: " RESEND_KEY
+echo ""
 read -rp "  Resend from-address (RESEND_FROM_EMAIL) [skip]: " RESEND_FROM
 
 # NOTE: SUPABASE_SERVICE_ROLE_KEY / SUPABASE_URL / SUPABASE_ANON_KEY are RESERVED —
@@ -537,8 +540,7 @@ supabase_cli secrets set \
   STRIPE_WEBHOOK_SECRET="$WEBHOOK_SECRET" \
   STRIPE_PRICE_CREDITS_25="$CREDITS_25" \
   STRIPE_PRICE_CREDITS_60="$CREDITS_60" \
-  STRIPE_PRICE_CREDITS_150="$CREDITS_150" \
-  STRIPE_PRICE_SINGLE_DOSSIER="$SINGLE_DOSSIER" \
+  STRIPE_PRICE_CREDITS_130="$CREDITS_130" \
   STRIPE_PRICE_PREMIUM="$PREMIUM" \
   CLIENT_URL="$CLIENT_URL"
 
@@ -558,8 +560,10 @@ fi
 # token hash so a DB dump alone can't correlate tokens to actors; EXPORT_SHARED_
 # SECRET gates the analytics-export function. A strong random value is made where none is given and
 # none is set.
-read -rp "  Analytics device-hash pepper (ANALYTICS_HASH_PEPPER) [blank keeps or makes one]: " ANALYTICS_PEPPER
-read -rp "  Research export secret (EXPORT_SHARED_SECRET) [blank keeps or makes one]: " EXPORT_SECRET
+read -rsp "  Analytics device-hash pepper (ANALYTICS_HASH_PEPPER) [blank keeps or makes one]: " ANALYTICS_PEPPER
+echo ""
+read -rsp "  Research export secret (EXPORT_SHARED_SECRET) [blank keeps or makes one]: " EXPORT_SECRET
+echo ""
 if [[ -n "$ANALYTICS_PEPPER" ]] || ! is_set ANALYTICS_HASH_PEPPER; then
   supabase_cli secrets set --project-ref "$PROJECT_REF" \
     ANALYTICS_HASH_PEPPER="${ANALYTICS_PEPPER:-$(openssl rand -hex 32)}"
@@ -605,7 +609,7 @@ echo ""
 echo "  Supabase URL:    $SUPABASE_URL"
 echo "  Project ref:     $PROJECT_REF"
 echo "  Edge functions:  all in supabase/functions/ (JWT posture from config.toml)"
-echo "  Stripe products: 5 created"
+echo "  Stripe products: 4 created"
 echo "  Webhook:         $WEBHOOK_URL"
 echo ""
 echo "  Next steps:"
@@ -614,4 +618,7 @@ echo "    2. Enable Email auth in Supabase dashboard → Authentication → Prov
 echo "    3. Deploy your Azgaar FMG fork (see docs/fmg-bridge.js)"
 echo "    4. Set VITE_FMG_URL in .env once FMG fork is hosted"
 echo "    5. Deploy frontend (Vercel/Netlify: 'npm run build' → dist/)"
+echo ""
+echo "  Packs of credits are on sale now, and nothing else is. To close them: the secret CREDITS_OPEN set to false, with"
+echo "  VITE_CREDITS_OPEN=false and a new build of the site; the accounts whose ids stand in CREDITS_TESTERS can still buy (docs/DEPLOY.md, Credits)."
 echo ""

@@ -37,7 +37,9 @@ const scopedEnv = installScopedTestEnv({
   STRIPE_PRICE_SURVEYOR: 'price_surveyor',
 });
 
-const { handleCreateCheckout } = await import('./index.ts');
+const { handleCreateCheckout: door } = await import('./index.ts');
+/** The single PDF is off sale (whatIsOnSale.test.ts); the road it was sold by stands, and is held open here to be tested. */
+const handleCreateCheckout: typeof door = (r, deps = {}) => door(r, { singleDossierOnSale: true, ...deps });
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
@@ -1001,6 +1003,46 @@ scopedEnv.test('row 762: a pack or a plan turned back returns to Pricing, or to 
     assertEquals(backOf(stripe.created[0], 'cancel_url'), [path, 'cancelled', String(body.product), false, section]);
     assertEquals(new URL(String(stripe.created[0].success_url)).pathname, '/');  // where a paid pack lands is as it was
   }
+});
+
+const checkoutFrom = async (body: Record<string, unknown>, signedIn = true) => {
+  const stripe = makeStripe();
+  const res = await handleCreateCheckout(
+    req(body, signedIn ? { Authorization: 'Bearer jwt' } : {}),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient(signedIn ? { id: 'u1', email: 'u1@x.com' } : null), adminClient: makeAdminClient() },
+  );
+  assertEquals(res.status, 200);
+  return stripe.created[0] as Record<string, string>;
+};
+
+scopedEnv.test('returnTo: a pack opened from a page that names itself comes back to it, paid or turned back, its own query and fragment kept', async () => {
+  const site = new URL((await checkoutFrom({ product: 'credits_25' })).cancel_url).origin;
+  for (const [returnTo, before, after] of [
+    ['/settlements/save_1', '/settlements/save_1?', ''],
+    ['/settlements/save_1?page=enhancement', '/settlements/save_1?page=enhancement&', ''],
+    ['/settlements/save_1?page=enhancement#choices', '/settlements/save_1?page=enhancement&', '#choices'],
+    ['/', '/?', ''],
+  ]) {
+    const made = await checkoutFrom({ product: 'credits_25', returnTo, startedFrom: 'account' });
+    assertEquals(made.success_url, `${site}${before}checkout=success&product=credits_25&session_id={CHECKOUT_SESSION_ID}${after}`);
+    assertEquals(made.cancel_url, `${site}${before}checkout=cancelled&product=credits_25${after}`);
+  }
+});
+
+scopedEnv.test('returnTo: anything that is no path of this site is ignored, and the buyer comes back where they did before', async () => {
+  const before = await checkoutFrom({ product: 'credits_25' });
+  for (const returnTo of [
+    'https://elsewhere.test/', '//elsewhere.test', '/\\elsewhere.test', '\\\\elsewhere.test', 'settlements/x', '', ' /pricing', 'javascript:alert(1)', '/a//b', '/a?next=https://elsewhere.test',
+    '/a\nb', '/a b', '/\tx', '/a{CHECKOUT_SESSION_ID}', '/a?checkout=success', '/a?x=1&session_id=cs_1', '/a?product=credits_150', '/a?%63heckout=success', `/${'a'.repeat(300)}`, 7, null, ['/a'], { a: 1 },
+  ]) {
+    const made = await checkoutFrom({ product: 'credits_25', returnTo });
+    assertEquals([made.success_url, made.cancel_url], [before.success_url, before.cancel_url], JSON.stringify(returnTo));
+  }
+});
+
+scopedEnv.test('returnTo: is for credit packs alone; a plan keeps its own way back', async () => {
+  const [plain, asked] = [await checkoutFrom({ product: 'premium' }), await checkoutFrom({ product: 'premium', returnTo: '/settlements/save_1' })];
+  assertEquals([asked.success_url, asked.cancel_url], [plain.success_url, plain.cancel_url]);
 });
 
 scopedEnv.test('row 762: a buyer without an account keeps today\'s two addresses', async () => {
