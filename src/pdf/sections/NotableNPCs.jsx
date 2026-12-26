@@ -119,9 +119,11 @@ function Person({ chapter = null, npc, group = '', at = 0, last = false, opens =
         </GroupHead>
       ) : null}
       <View id={anchorTarget(index, npc.id)} wrap={lettersOf(npc) > LONGEST_WHOLE} style={{ paddingTop: 4, paddingBottom: 4.6, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
+        <View wrap={false}>{/* whole, or what tells the person's sheet stays behind when the name moves on */}
         <View render={({ pageNumber }) => { chapter?.personPage?.set(npc.id, pageNumber); return null; }} />
         <Again stood={chapter?.stood} of={`people-${group}`} k={at}><View style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingBottom: 4, marginBottom: 5 }}><Continued>{group}</Continued></View></Again>
         <Text style={{ ...type.body, fontSize: SIZE.body }}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}{power ? <Text style={{ color: palette.muted }}>{' · '}<EntityRef id={npc.factionLink} index={index} type="faction" fallback={power} style={{ color: palette.muted, fontWeight: 400 }} /></Text> : null}</Text>
+        </View>
         {!brief && <CardRoots lines={lines} id={personCardId(npc)} />}
         {!brief && <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />}
         {npc.houseMark && <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(npc.houseMark)}</Text>}

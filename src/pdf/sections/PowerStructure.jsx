@@ -186,7 +186,7 @@ function FactionCard({ faction, index, last = false, entityIndex, voices = null,
   return (
     <View id={anchor} wrap={runsOn} style={{ borderBottom: last ? 'none' : `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
       {runsOn ? <View /> : null}{/* the name moves on with what follows it only where something stands before it */}
-      <View minPresenceAhead={runsOn ? 70 : undefined}>
+      <View wrap={false} minPresenceAhead={runsOn ? 70 : undefined}>{/* whole, or what tells its sheet stays behind when the words move on */}
         {runsOn ? <Again stood={stood} of={of} k={0} /> : null}
         <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{f.listed}<Text style={{ ...type.label, fontWeight: 700 }}>{`   ${mark}`}</Text></Text>
       </View>
