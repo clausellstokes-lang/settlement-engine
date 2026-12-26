@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { defenceAsManned } from '../../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { terrainPrinted } from '../../../domain/display/printedNames.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicOverview.css';
@@ -30,7 +31,7 @@ import {PROSPERITY_COLORS} from '../tabConstants';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
 import { SYSTEMS_HEALTH_ROWS, scoreWordOf } from '../../../domain/display/systemsHealthShown.js';
-import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
+import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js'; import { arrivalSceneShown } from '../../../domain/display/arrivalSceneShown.js';
 import { magicMeasuresApartLine } from '../../../domain/display/magicMeasuresApart.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { foodWordShown } from '../../../domain/display/foodWordShown.js';
@@ -158,7 +159,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const crisisDoor = !publicDossier && !playerView && typeof onNavigateTab === 'function';
 
   const eco = r.economicState || {};
-  const dp = r.defenseProfile || {};
+  const dp = defenceAsManned(r) || {};
   const scores = scoresAsShown(r, dp.scores) || {}; // P9 (G22): the Monster Defense bar read against the need
   const magicReliance = deriveMagicRelianceView(r);
   const magicApart = magicMeasuresApartLine(r); // PAGE-1 MAGIC: what reliance and capability each count, where they sit apart
@@ -216,7 +217,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const pressureOwn = own(PRESSURE, ['pressureSentence']);
   const pressureLine = r?.pressureSentence && (pressureOwn || (!pressureShared
     && r.pressureSentence !== r?.prominentRelationship?.phrasing))
-    ? r.pressureSentence : null;
+    ? churchLineShown(r.pressureSentence, r) : null; // R1 CRISIS: a crisis's line by what stands here
   const pressureMarks = { address: PRESSURE, eyeAddress: 'block:overview.pressure', label: 'the pressure line', quill: true };
   /** The pressure line as either of its two places prints it. @param {Record<string, unknown>} props */
   const pressure = (props) => (stands(PRESSURE, ['pressureSentence'])
@@ -323,7 +324,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block" data-testid="overview-place">
           <SectionHead id="overview-place">{<>{headIn('Arrival scene', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="Arrival scene" spoken="the arrival scene" eyeAddress="block:overview.arrival" eyeSpoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
-            <p className={/^[A-Za-z]\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{sceneWithItsSpace(writtenFor(r, 'arrivalScene') ?? thorpePrinted(churchLineShown(r.arrivalScene, r)))}</FieldWords></p>
+            <p className={/^[A-Za-z]\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{sceneWithItsSpace(writtenFor(r, 'arrivalScene') ?? thorpePrinted(arrivalSceneShown(r.arrivalScene, r)))}</FieldWords></p>
           </div>}
         </section>
       )}
@@ -340,7 +341,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             {crisisDoor&&<Verb onAction={()=>onNavigateTab('crisis')}>{CRISIS_POINTER}</Verb>}
           </p>
           {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
-            <Entry key={i} name={null} todayStripe={v.colour} lines={hook?[{ label: 'Hook', value: hook }]:[]}>{v.summary}</Entry>
+            <Entry key={i} name={null} todayStripe={v.colour} lines={hook?[{ label: 'Hook', value: hook }]:[]}>{crisisStoryOf(r,v)}</Entry>
           );})}
           {(conditionCardLine||pressureLine)&&<div className="lk-prose lk-detail">
             {conditionCardLine&&<p className="lk-i">{thorpePrinted(conditionCardLine)}</p>}
@@ -473,3 +474,4 @@ function sceneWithItsSpace(scene) {
   const said = townPrinted(scene);
   return /^[A-Za-z] /.test(said) ? <>{said[0]}<span className="lk-overview-space">{'\u00a0'}</span>{said.slice(2)}</> : said;
 }
+import { crisisStoryOf } from '../../../domain/crisis/crisisStory.js'; // R1 CRISIS: the crisis's account as the Crisis page says it

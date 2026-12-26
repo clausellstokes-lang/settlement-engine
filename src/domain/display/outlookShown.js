@@ -109,14 +109,14 @@ const OUTLOOK = Object.freeze({
       const named = m[2].split(', ').map((p) => LIVES_ON[p]).filter(Boolean);
       return `The ${m[1].toLowerCase()} lives on ${named.length ? spoken(named) : 'what it has'}.`;
     }) },
-  'Set on Arms Without Defences': { name: 'Set on arms without defences', impact: 'money spent on arms alone buys little safety.',
+  'Set on Arms Without Defences': { name: 'Set on arms without defences', impact: 'without them, being set on arms buys little safety.',
     line: (t) => turned(t, /^The (\w+) is set on arms, but it has no walls, garrison, or barracks\.$/,
       (m) => `The ${m[1]} is set on arms, but it has no walls, garrison or barracks.`) },
   'Strong Faith Without Clergy': { name: 'Strong faith without clergy', impact: 'a strong faith with nowhere to gather can turn to unrest.' },
   'Strong Magic: Informal Practice': { name: 'Strong magic without arcane houses', impact: 'it is hard to buy here.',
     line: (t) => turned(t, /^Magic runs strong here, but a (\w+) is too small for formal arcane houses\./,
-      (m) => `Magic runs strong here, but a ${m[1]} is too small for an arcane house. Magic is practised at home, or by people who travel.`) },
-  'Strong Magic Without Arcane Houses': { name: 'Strong magic without arcane houses', impact: 'nobody here sells magic.' },
+      (m) => `Magic runs strong here, but a ${m[1]} is too small for an arcane house.`) },
+  'Strong Magic Without Arcane Houses': { name: 'Strong magic without arcane houses', impact: 'no mage keeps a shop here.' },
   'Banking Without Economic Focus': { name: 'Banks without trade', impact: 'its banks find little to do.' },
 });
 

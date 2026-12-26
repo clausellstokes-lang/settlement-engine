@@ -63,7 +63,7 @@ export function tensionCauseSentenceOf(record, tension) {
   const kind = typeof tension?.type === 'string' ? tension.type : '';
   const table = Object.hasOwn(TENSION_CAUSES, kind) ? TENSION_CAUSES[kind] : null;
   if (!table) return null;
-  const facts = factsOf(/** @type {{}} */ (record));
+  const facts = rivalsAsPrinted(factsOf(/** @type {{}} */ (record)), record); // ROUND 2 (3): the page's reading, never the birth's
   const town = townKeyOf(record);
   // the town's identity (its name) and the kind: the wording's key, and the door's tie-break key
   const identity = `${town}::cause::${kind}`;
@@ -90,3 +90,4 @@ export function tensionCauseSentenceOf(record, tension) {
   return said.split(POWER_SLOT).map((part, i) => (i === 0 ? part : `${solePowerNameOf(record, power, i === 1 && line.startsWith(POWER_SLOT))}${part}`)).join('');
 }
 import { pricedText } from './priceLines.js'; // at the end, so no cited line moves
+import { rivalsAsPrinted } from './gangsOfTheHead.js';

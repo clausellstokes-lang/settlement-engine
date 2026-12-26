@@ -10,42 +10,18 @@
  *
  * Pure: no randomness, no clock.
  */
-import { speakTierNoun, tierNounKeptSpans } from '../display/stateProse/stateProseKernel.js';
+import { speakTierNoun } from '../display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../display/stateProse/weaveBlock.js';
-import { descPrintedBritish, descTableLines } from '../display/institutionDescBritish.js';
+import { descTableLines } from '../display/institutionDescBritish.js';
+import { toldAtSize } from '../display/toldAtSize.js';
 import { asThePoolsSpell } from '../display/poolSpelling.js';
 import { getEditedPaths } from '../userEdits.js';
+
+export { toldAtSize };
 
 /** @typedef {Record<string, any>} Rec */
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
-
-/** The nouns a line of a settlement of this size calls it by, that are untrue at the other. @param {string} was @param {string} now */
-const oldNouns = (was, now) => (was === 'metropolis' ? ['metropolis', 'city'] : was === 'thorp' ? ['thorpe', 'thorp'] : [was]).filter((noun) => noun !== now && (now !== 'metropolis' || noun !== 'city'));
-
-/**
- * How a line of the settlement's old size is told at its new one.
- * @param {string} was the size before @param {string} now the size after @param {readonly string[]} names the names that stay as they are
- * @returns {(line: string) => string}
- */
-export function toldAtSize(was, now, names) {
-  const nouns = oldNouns(was, now);
-  if (!nouns.length) return (line) => line;
-  const said = new RegExp(`(^|[^\\p{L}\\p{N}_-])((?:The|the|This|this)(?: whole| subject| bound)? |[Tt]hroughout |[Ff]or |[Ww]ithin |[Aa]ppointed |[Cc]ontrol )(${nouns.join('|')})(?=['’]s|[^\\p{L}\\p{N}_'’-]|$)`, 'gu');
-  // "a city this size" speaks of this one
-  const ofThisSize = new RegExp(`(^|[^\\p{L}\\p{N}_-])(A|a)n? (?:${nouns.join('|')})(?= this size| of this s)`, 'gu');
-  const kept = names.map((name) => name.toLowerCase()).filter((name) => nouns.some((noun) => name.startsWith(`${noun} `)));
-  return (told) => {
-    const line = told.replace(ofThisSize, `$1$2 ${now}`);
-    const spans = tierNounKeptSpans(line, now);
-    return line.replace(said, (match, before, article, noun, offset) => {
-      const at = offset + before.length;
-      const rest = line.slice(at + article.length).toLowerCase();
-      if (kept.some((name) => rest.startsWith(name)) || spans.some(([a, b]) => at < b && a < offset + match.length)) return match;
-      return `${before}${article}${now}`;
-    });
-  };
-}
 
 /** @type {Map<string, Map<string, string>>} a size's noun: each line of the catalogue as it is stored there, and as the tables hold it */
 const TABLES = new Map();
@@ -87,9 +63,8 @@ export function tellerBetween(was, now, names) {
     if (VILLAGE_NEARBY.test(desc)) return desc.replace(VILLAGE_NEARBY, today === 'thorp' || today === 'hamlet' ? 'the village' : 'the next village');
     const line = known.get(asThePoolsSpell(desc.trim()));
     if (line === undefined) return tell(desc);
-    const spoken = speakTierNoun(line, today);
-    // a line of the tables that names a size of its own ("the city's trade") is told as it prints, for no table holds it at this size
-    return tell(spoken) === spoken ? spoken : tell(descPrintedBritish(spoken, today));
+    // a line of the tables stays theirs, spoken in the new size's word: what else it says of a size is told where it prints (institutionDescShown.js)
+    return speakTierNoun(line, today);
   };
   const stays = (/** @type {Rec} */ inst) => typeof inst.desc !== 'string' || inst.isCustom || inst.source === 'custom' || getEditedPaths(inst).includes('desc');
   return { tell, rows: (rows) => rowsTold(rows, tell), house: (inst) => { const desc = stays(inst) ? inst.desc : describe(inst.desc); return desc === inst.desc ? inst : { ...inst, desc }; } };

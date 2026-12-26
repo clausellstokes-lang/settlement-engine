@@ -41,7 +41,7 @@ Font.register({
 const OPENS_A_GROUP = /^(?:.+ \(\d+\)|The most influential|Others with influence|Everyone else|Relationships|Kinds of crime|Supporting capabilities|Food security|Past events|Current tensions|The powers|Rule and succession|Who runs this settlement|The hall and the criminals)$/;
 
 const CHAPTERS = ['Institutions', 'NotableNPCs', 'PowerStructure', 'DefenseSecurity', 'EconomicsTrade', 'HistoryFounding', 'PlotHooks'];
-const TOWNS = [['village', 'pdffoot-village-4'], ['town', 'pdffoot-town-2'], ['town', 'house-look-1'], ['city', 'pdffoot-city-1']];
+const TOWNS = [['village', 'pdffoot-village-4'], ['town', 'pdffoot-town-2'], ['town', 'house-look-1'], ['city', 'pdffoot-city-1'], ['city', 'pdfrow-2']]; // the fifth since 2026-12-26: "Religious (4)" stood alone at the foot of its page 8
 
 const lineText = (n) => (n.lines || []).map((l) => l.string).join(' ').trim();
 
@@ -101,7 +101,7 @@ async function layOut(Chapter, town) {
 }
 
 describe('no heading is the last line of a printed page', () => {
-  test('seven chapters of four settlements', async () => {
+  test('seven chapters of five settlements', async () => {
     const faults = [];
     let heads = 0;
     for (const [settType, seed] of TOWNS) {

@@ -95,7 +95,8 @@ export function verySafeLineShown(text, record, options = {}) {
   const sentence = wave ? said(force ? 'wave' : 'waveNoForce', record, force)
     : organised ? said(force ? 'house' : 'houseNoForce', record, force)
       : null;
-  return sentence ? text.replace(m[0], sentence) : text;
+  const line = sentence ? text.replace(m[0], sentence) : text;
+  return curfewNamed(record) ? line.replace(/^Visitors can walk anywhere at any hour\b/, 'Visitors can walk anywhere by day') : line; // ROUND 1, defence
 }
 
 /**
@@ -107,4 +108,18 @@ export function verySafeLineShown(text, record, options = {}) {
  */
 export function crimeWaveOnTheFloor(record) {
   return crimeWaveStands(tensionFloorOf(record));
+}
+
+/** The crises under which a line of the Defence page speaks of a curfew. */
+const CURFEW_CRISES = Object.freeze(['occupied', 'wartime', 'monster_pressure']);
+/**
+ * Whether the pages name a curfew here: a quarrel over it stands ("Exemption from the curfew"), or a crisis that brings one. Asked for the
+ * owner's page alone: a reader's Very Safe sentence names no hour.
+ * @param {unknown} record @returns {boolean}
+ */
+function curfewNamed(record) {
+  const r = /** @type {{ conflicts?: unknown, powerStructure?: { conflicts?: unknown } | null, stress?: unknown }} */ (record);
+  const quarrels = [r.conflicts, r.powerStructure?.conflicts].flatMap((x) => (Array.isArray(x) ? x : []));
+  return quarrels.some((/** @type {{ issue?: unknown } | null} */ q) => /\bcurfew\b/i.test(String(q?.issue ?? '')))
+    || [r.stress].flat().some((x) => CURFEW_CRISES.includes(String(/** @type {{ type?: unknown } | null | undefined} */ (x)?.type ?? '')));
 }

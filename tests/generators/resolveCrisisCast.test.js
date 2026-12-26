@@ -18,7 +18,6 @@ import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { CAST_EDIT_PATH, formatCastRoles } from '../../src/domain/crisis/crisisCast.js';
 import { composeCrisisPage } from '../../src/domain/crisis/crisisPage.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { titleWordKey } from '../../src/data/holderTitleForms.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const KINDS = Object.keys(STRESS_TYPE_MAP);
@@ -127,8 +126,14 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     const lever = plague.cast.roles.find((r) => r.role === 'lever');
     expect(lever.kind).toBe('npc');
     expect(plague.crisisHook).toBe(STRESS_TYPE_MAP.plague_onset.crisisHook);
-    expect(crisisHookFor(s, plague)).toBe(STRESS_TYPE_MAP.plague_onset.crisisHook
-      .replace('The healer who identified the outbreak first', `${lever.name}, the healer who first named the outbreak,`)); // 2026-12-25: the stored sentence is plain itself now, so the page prints it as it is stored
+    // SET TO THE NEW TRUTH 2026-12-25 (R1 CRISIS, class 17): the sentence tells of somebody nobody can reach, so it names nobody; a famine's names its lever
+    expect(crisisHookFor(s, plague)).toBe(crisisLinePrinted(STRESS_TYPE_MAP.plague_onset.crisisHook));
+    const f = gen('slot-famine-0', 'town', ['famine']);
+    const hunger = entriesOf(f)[0];
+    const holder = hunger.cast.roles.find((r) => r.role === 'lever');
+    expect(holder.kind).toBe('npc');
+    expect(hunger.crisisHook).toBe(STRESS_TYPE_MAP.famine.crisisHook);
+    expect(crisisHookFor(f, hunger)).toBe(STRESS_TYPE_MAP.famine.crisisHook.replace('A grain merchant', holder.name));
     const m = gen('slot-migration-0', 'town', ['mass_migration']);
     // W4 PEOPLE second seat 2026-11-07 (#8, WAVE-RULINGS item 8): a migration entry stores the hook its
     // own direction names (stressNarrative.js :: MIGRATION_HOOK_BY_DIRECTION, arrivals at birth), not the
@@ -143,30 +148,23 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     const engine = entry.cast.roles.find((r) => r.role === 'lever');
     const other = s.npcs.find((n) => !n.temporary && n.name && n.name !== engine.name);
     applyUserEdit(entry, CAST_EDIT_PATH, formatCastRoles([{ role: 'lever', kind: 'npc', id: other.id || other.name }]), { editedAt: '2026-11-04T00:00:00Z' });
-    // R2-CODE-B-9: the slot reads its holder's own role (crisisHooks.js :: CRISIS_HOOK_SLOTS, `holds`). The first other
-    // card is the dean (a Mayor at -1), not a healer: re-keyed by identity, the DM's choice still reaches every printed
-    // hook, which keeps the stored sentence's own words and no longer names the engine's lever (the pin read
-    // "Yong Li, the healer who identified the outbreak first," of the dean, the census's false line).
-    const heals = CRISIS_HOOK_SLOTS.plague_onset[0].holds;
-    expect(heals.test(String(other.role))).toBe(false);
+    // SET TO THE NEW TRUTH 2026-12-25 (R1 CRISIS, class 17): the outbreak's sentence has no slot, so it names neither the engine's lever nor the DM's
+    expect(CRISIS_HOOK_SLOTS.plague_onset).toBeUndefined();
     expect(composeCrisisPage(s)[0].hook).toBe(crisisLinePrinted(entry.crisisHook));
     const vm = JSON.stringify(buildViewModel({ settlement: s }));
     expect(vm).toContain(crisisLinePrinted(entry.crisisHook));
     expect(vm.includes(`${engine.name}, the healer who first named`)).toBe(false); // anchored: the stored sentence is asserted present on the line above
-    // and a DM's edit to ANOTHER HEALER renames the holder (slot-plague_onset-5: the apothecary's lever, a hospitaller beside)
-    const t = gen('slot-plague_onset-5', 'town', ['plague_onset']);
-    const plague = entriesOf(t)[0];
-    // re-keyed at the landing (the chair, 13:38): this town keeps no healer HOUSE, so it stores the slot-less twin; the
-    // apothecary on its roster is a healer and is still named, in the twin's own words
-    expect(plague.crisisHook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.');
-    const first = plague.cast.roles.find((r) => r.role === 'lever');
-    const healer = t.npcs.find((n) => !n.temporary && n.name && n.name !== first.name && heals.test(titleWordKey(String(n.role)))); // 127-17 (3): the office asked through the title door, as the product's slot asks it (a hospitaller prints "the keeper of the sick")
-    applyUserEdit(plague, CAST_EDIT_PATH, formatCastRoles([{ role: 'lever', kind: 'npc', id: healer.id || healer.name }]), { editedAt: '2026-11-04T00:00:00Z' });
-    const named = `${healer.name}, the healer who first named the outbreak,`;
-    expect(composeCrisisPage(t)[0].hook).toContain(named);
+    // and where the sentence has a slot, the DM's edit renames the holder: a famine's lever
+    const t = gen('slot-famine-0', 'town', ['famine']);
+    const hunger = entriesOf(t)[0];
+    const first = hunger.cast.roles.find((r) => r.role === 'lever');
+    const second = t.npcs.find((n) => !n.temporary && n.name && n.name !== first.name);
+    applyUserEdit(hunger, CAST_EDIT_PATH, formatCastRoles([{ role: 'lever', kind: 'npc', id: second.id || second.name }]), { editedAt: '2026-11-04T00:00:00Z' });
+    const named = crisisLinePrinted(STRESS_TYPE_MAP.famine.crisisHook.replace('A grain merchant', second.name));
+    expect(composeCrisisPage(t)[0].hook).toBe(named);
     const tvm = JSON.stringify(buildViewModel({ settlement: t }));
-    expect(tvm).toContain(named);
-    expect(tvm.includes(`${first.name}, the healer who first named`)).toBe(false); // anchored: the edited name is asserted present on the line above
+    expect(tvm).toContain(JSON.stringify(named).slice(1, -1));
+    expect(tvm.includes(crisisLinePrinted(STRESS_TYPE_MAP.famine.crisisHook.replace('A grain merchant', first.name)))).toBe(false); // anchored: the edited name is asserted present on the line above
   });
 
   it('a calm place stores no crisis hook and collects none', () => {

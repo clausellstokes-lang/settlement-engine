@@ -21,7 +21,7 @@
  * activeGoal replaces the existing goal.short field on enriched NPCs so
  * the DM sees one coherent goal derived from the current situation.
  */
-import { cardPlaceShown } from '../domain/people/cardPlaceShown.js';
+import { cardRowShown, limitsThatHold } from '../domain/people/cardPlaceShown.js'; import { lineOfTheForce } from '../domain/people/linesOfVolunteers.js';
 import { resolveDeclared, lineText, filterDeclared } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js';
@@ -216,10 +216,10 @@ reg('government','contested',
     constraint:'Neither the seat nor its doubters will give any thanks for keeping quiet.' }
 );
 reg('government','stable',
-  { tags: CALM_ONLY, position:  'Holds the seat, and people accept it.',
+  { tags: CALM_ONLY, position:  'Holds the seat, and people bring their business to it.',
     goal:      "Find and mend the seat's weak spot before a rival finds it.", // W3 POW (the owner's style law of 2026-11-07; STYLE-AUDIT #211): the CLAIMS 'current stability' row re-anchored
-    constraint:'Few will support mending what has not broken yet.' },
-  { tags: CALM_ONLY, position:  'Holds an office that runs from day to day without trouble.',
+    constraint:'Few will pay to mend a thing before it breaks.' },
+  { tags: CALM_ONLY, position:  'Holds an office with the same work to do every day.',
     goal:      'Do every task the seat hands them so well that the seat cannot do without them.',
     constraint:'Nobody notices the work until something goes wrong.' }
 );
@@ -319,7 +319,7 @@ reg(cat,'contested',
     constraint:'To both sides, staying out of it looks like fear or scheming.' }
 );
 reg(cat,'stable',
-  { tags: CALM_ONLY, position:  'Heads the leading house in the trade, with a secure hold on it and a real say.',
+  { tags: CALM_ONLY, position:  'Heads the leading house in the trade, and has a real say here.',
     goal:      'Turn their hold on the trade into a charter, a monopoly or a say in government.',
     constraint:'The seat notices every new privilege the house gains, and so do its rivals.' },
   { tags: CALM_ONLY, position:  'Runs a smaller house behind the leading one.',
@@ -373,7 +373,7 @@ reg('religious','contested',
 reg('religious','stable',
   { tags: CALM_ONLY, position:  'Leads the faith here, whether or not it agrees with the seat.', // BAR2-PEOPLE (PP7): no peace with the seat the faith may contest (20 of 75 towns)
     goal:      'See to every naming, wedding and burial, and stay out of the seat\'s quarrels.',
-    constraint:'The faithful are comfortable and hard to stir.' },
+    constraint:'Those who come to pray do not always do as they are told.' },
   { tags: CALM_ONLY, position:  'Serves the faith under its leaders.',
     goal:      'Serve their flock so faithfully that their superiors cannot pass them over again.',
     constraint:'Gets into trouble for doing the work any way but the leaders\'.' }
@@ -425,7 +425,7 @@ reg('criminal','stable',
   { tags: CALM_ONLY, position:  'Heads the crew, which works only where those who keep order choose not to look.',
     goal:      'Keep the rackets small and steady, so that the law never takes an interest.',
     constraint:'A crew that is seldom caught makes some people curious.' },
-  { tags: CALM_ONLY, position:  'Holds a place in a crew that must be careful, since order is well kept.',
+  { tags: CALM_ONLY, position:  'Holds a place in a crew that must be careful about who is watching.',
     goal:      'Prove to the boss they can be trusted with more, without the law learning their name.',
     constraint:'Cannot show the boss much without being noticed by the law.' }
 );
@@ -473,7 +473,7 @@ reg('magic','contested',
     constraint:'Can do only small work for the seat before people say they have taken sides.' }
 );
 reg('magic','stable',
-  { tags: CALM_ONLY, position:  'Heads the casters, whose place is secure and whose spells are wanted.',
+  { tags: CALM_ONLY, position:  'Heads the casters, whose spells are wanted here.',
     goal:      'Sell more spells to the seat, and to everyone else.',
     constraint:'The seat keeps making new rules for casters.' },
   { tags: CALM_ONLY, position:  'Works spells under the senior casters.',
@@ -555,9 +555,9 @@ const HOLDS_A_SEAT = /^Holds the seat\b/;
 // rank (the leading house, the casters' head) and claims no say. Draw-free; the slot never empties.
 /** @type {Readonly<Record<string, string>>} */
 const LOW_STANDING_TWIN = Object.freeze({
-  'Heads the leading house in the trade, with a secure hold on it and a real say.':
+  'Heads the leading house in the trade, and has a real say here.':
     'Heads the leading house in the trade, though its word counts for little beyond the trade.',
-  'Heads the casters, whose place is secure and whose spells are wanted.':
+  'Heads the casters, whose spells are wanted here.':
     'Heads the casters, whose spells are in demand but whose word counts for little beyond them.',
 });
 /** The card's position as its standing bears it. @param {Record<string, any>} npc @param {unknown} position */
@@ -833,7 +833,7 @@ export function constraintLinesOf(npc, settlement) {
   const own = String(lineText(post.tmpl.constraint) ?? '');
   if (post.looked === OTHER_STABLE_DOMINANT && post.cat !== 'other') return own ? [own] : [];
   const { candidates, slotsOf } = pooledRowsOf(CONSTRAINT_VARIANTS, post.looked, post.tmpl.constraint, npc, settlement, facts, CONSTRAINT_ROW_GATES);
-  return [...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean))];
+  return limitsThatHold([...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean))].map((line) => lineOfTheForce(line, settlement)), npc, settlement); // ROUND 2, force (8): by who bears the arms
 }
 
 /** The pooled wordings that hold a condition and name no thing of the town, by their text. */
@@ -855,13 +855,18 @@ export function settleConstraintsToRecord(settlement) {
 }
 
 /**
- * EVERY CARD'S PLACE ON THE FINISHED RECORD (SLIPS POWER): the line as `people/cardPlaceShown.js` reads it beside the last shares, the last
+ * EVERY CARD'S PLACE ON THE FINISHED RECORD (SLIPS POWER), and with it the limit and the want of the same row: as `people/cardPlaceShown.js` reads it beside the last shares, the last
  * ties and the ruler's place. In place; draw-free; where no line is denied, nothing is written.
  * @param {any} settlement
  */
 export function settleCardPlacesToRecord(settlement) {
   const cards = /** @type {any[]} */ (settlement?.npcs || []);
-  const taken = new Set(cards.map((c) => c?.structuralPosition).filter(Boolean));
-  const placed = cards.map((c) => { const line = c?.structuralPosition ? cardPlaceShown(c, settlement, taken) : null; if (line) taken.add(line); return line && line !== c.structuralPosition ? { ...c, structuralPosition: line } : c; });
+  const placed = cards.map((c) => {
+    if (!c?.structuralPosition) return c;
+    const { place, limit, want } = cardRowShown(c, settlement);
+    if (place === c.structuralPosition && limit === c.activeConstraint && want === c.goal?.short) return c;
+    const goal = want === c.goal?.short ? c.goal : { ...c.goal, short: want, ...(c.goal?.long === c.goal?.short ? { long: want } : {}) };
+    return { ...c, structuralPosition: place, ...(limit === c.activeConstraint ? {} : { activeConstraint: limit }), ...(goal === c.goal ? {} : { goal }) };
+  });
   if (placed.some((c, i) => c !== cards[i])) settlement.npcs = placed;
 }

@@ -76,7 +76,11 @@ describe('SPELLING 3 (B): a house\'s description prints British at the one reade
     const today = tableLines();
     lines = [...today, ...today.filter((l) => OLDER.has(l)).map((l) => /** @type {string} */ (OLDER.get(l)))];
     const town = t['dp-town-36'];
-    for (const desc of lines) walked.set(desc, institutionDescShown({ name: 'A house', desc }, town, { audience: 'owner' }));
+    // round 2 of 2026-12-25: a line is printed where the place bears it, so the walk goes over the town as it lies and over it by a river and by the sea
+    for (const at of [{}, { terrainType: 'riverside', tradeRouteAccess: 'river' }, { terrainType: 'coastal', tradeRouteAccess: 'port' }]) {
+      const place = { ...town, config: { ...town.config, ...at } };
+      for (const desc of lines) walked.set(`${at.terrainType ?? 'as it lies'}: ${desc}`, institutionDescShown({ name: 'A house', desc }, place, { audience: 'owner' }));
+    }
   }, 240000);
 
   it('ARM 1: every line the tables hold prints with no American form (not vacuous: the older lines hold them)', () => {

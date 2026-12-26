@@ -93,6 +93,9 @@ const bandOf = (record) => {
   return ev.yearsAgo <= STANDING.weatheredWithinYears ? 'generation' : null;
 };
 
+/** R1 CRISIS, class 14 (2026-12-25): the three say the past made people firmer for whoever rules; under a standing below Approved the fourth is said. @param {any} record */
+const belowApproved = (record) => ['Tolerated', 'Contested', 'Legitimacy Crisis'].includes(record.powerStructure?.publicLegitimacy?.label);
+
 /**
  * The pool's line filled for this record, COMPUTED from the pool, the time words, the predicates and the paragraph's own
  * fills (`name`, `powerNameInProse` of the governing power); null where `meritsOf` credits none.
@@ -110,14 +113,18 @@ const fillOf = (pool, times, record, line) => {
     seat: powerNameInProse(seatSaid(record)),
     ...times[band],
   };
-  return line.text.replace(/\{(\w+)\}/g, (/** @type {string} */ _m, /** @type {string} */ k) => slots[k] ?? '');
+  return (belowApproved(record) ? BELOW : line.text).replace(/\{(\w+)\}/g, (/** @type {string} */ _m, /** @type {string} */ k) => slots[k] ?? '');
 };
+
+/** Each different sentence the pool holds for the record that the text prints. @param {any} record @param {string} text @returns {string[]} */
+const saidIn = (record, text) => [...new Set(POOL.map((/** @type {any} */ line) => fillOf(POOL, TIMES, record, line)))].filter((/** @type {any} */ s) => text.includes(s));
 
 /** @param {string} hay @param {string} needle */
 const countOf = (hay, needle) => hay.split(needle).length - 1;
 
 /** @type {any} */ let POOL = null;
 /** @type {any} */ let TIMES = null;
+/** @type {any} */ let BELOW = null;
 /** @type {any} */ let RECENT = null;
 /** @type {Array<{ seed: string, record: any }>} */ const SIX = [];
 /** @type {any} */ let LAW1 = null;
@@ -127,6 +134,7 @@ beforeAll(async () => {
   // the pool is imported by its own door so that a tree without it reds BY TITLE, not as a load failure
   const lines = await import('../../src/data/fortuneMeritLines.js').catch(() => null);
   POOL = lines?.FORTUNE_MERIT_LINES ?? null;
+  BELOW = lines?.FORTUNE_MERIT_BELOW_APPROVED ?? null;
   TIMES = lines?.FORTUNE_MERIT_TIME_WORDS ?? null;
   RECENT = lines?.FORTUNE_MERIT_RECENT_YEARS ?? null;
   await loadGenerationLawPayloads();
@@ -172,6 +180,7 @@ describe('U5b (a): the merit\'s sentence, directly after the standing', () => {
       expect(bare, seed).toBe(`${law1.slice(0, at - span)}${law1.slice(at)}`);
     });
     expectNoSeedFailures(failures, 'every merited place prints the keyed pick right after its standing');
+    expect(new Set(SIX.map(({ record }) => belowApproved(record))).size, 'both kinds of standing are read').toBe(2);
   });
 
   it('both bands of the event\'s years are hit, each with the time word the law\'s table gives it', () => {
@@ -181,7 +190,7 @@ describe('U5b (a): the merit\'s sentence, directly after the standing', () => {
       const merited = paragraphOf(record);
       const band = /** @type {'recent'|'generation'} */ (bandOf(record));
       const other = band === 'recent' ? 'generation' : 'recent';
-      const said = POOL.map((/** @type {any} */ line) => fillOf(POOL, TIMES, record, line)).filter((/** @type {string} */ s) => merited.includes(s));
+      const said = saidIn(record, merited);
       expect(said, seed).toHaveLength(1);
       expect(Object.values(TIMES[band]).some((w) => said[0].includes(/** @type {string} */ (w))), seed).toBe(true);
       expect(Object.values(TIMES[other]).some((w) => said[0].includes(/** @type {string} */ (w))), seed).toBe(false);
@@ -195,7 +204,7 @@ describe('U5b (b): no merit, no sentence', () => {
   const anyFills = (record) => {
     const events = (record.history?.historicalEvents ?? []).filter((/** @type {any} */ e) => e && e.severity === STANDING.weatheredSeverity);
     const seat = powerNameInProse(seatSaid(record));
-    return events.flatMap((/** @type {any} */ e) => POOL.flatMap((/** @type {any} */ line) => Object.values(TIMES).map((/** @type {any} */ w) => {
+    return events.flatMap((/** @type {any} */ e) => [...POOL, { text: BELOW }].flatMap((/** @type {any} */ line) => Object.values(TIMES).map((/** @type {any} */ w) => {
       /** @type {Record<string, string>} */
       const slots = { event: String(e.name).trim(), place: String(record.name).trim(), seat, ...w };
       return line.text.replace(/\{(\w+)\}/g, (/** @type {string} */ _m, /** @type {string} */ k) => slots[k] ?? '');
@@ -252,10 +261,10 @@ describe('U5b (d): the eighteen equalities (each wording, its time word, six pla
         expect(fillOf(POOL, TIMES, shared, line), `${seed} ${line.id} shared`).toBe(own);
         expect(fillOf(POOL, TIMES, veiled, line), `${seed} ${line.id} widest`).toBe(own);
         equalities += 1;
-        pairs.add(`${line.id}:${bandOf(record)}`);
+        if (!belowApproved(record)) pairs.add(`${line.id}:${bandOf(record)}`);
       }
       // and the paragraph prints the same one of them on all three reads (its key is served)
-      const said = POOL.map((/** @type {any} */ line) => fillOf(POOL, TIMES, record, line)).filter((/** @type {string} */ s) => paragraphOf(record).includes(s));
+      const said = saidIn(record, paragraphOf(record));
       expect(said, seed).toHaveLength(1);
       expect(paragraphOf(shared), `${seed} shared`).toContain(said[0]);
       expect(paragraphOf(veiled), `${seed} widest`).toContain(said[0]);
@@ -271,7 +280,7 @@ describe('U5b (e): once on the page; every wording reachable', () => {
     expect(POOL).toBeTruthy();
     const failures = collectSeedFailures(SIX, ({ seed, record }) => {
       const page = [...Object.values(buildPrintProse(record).power ?? {}), paragraphOf(record)].join(' ');
-      const said = POOL.map((/** @type {any} */ line) => fillOf(POOL, TIMES, record, line)).filter((/** @type {string} */ s) => page.includes(s));
+      const said = saidIn(record, page);
       expect(said, seed).toHaveLength(1);
       expect(countOf(page, said[0]), seed).toBe(1);
     });

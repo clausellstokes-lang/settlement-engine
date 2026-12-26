@@ -40,6 +40,7 @@
  * import-free leaf (stablePart, resourceSemantics, resourceData, geographyData).
  */
 
+import { groundsStandingOf } from './facts/groundsStanding.js';
 import { RESOURCE_DATA } from '../data/goods/identity.js';
 import { TERRAIN_DATA } from '../data/geographyData.js';
 import { resourceSemanticsFor } from './resourceSemantics.js';
@@ -194,8 +195,8 @@ function semanticTypeOf(resource) {
  */
 export function deriveResourceSites(settlement) {
   if (!settlement || typeof settlement !== 'object') return [];
-  const roster = settlement.config?.nearbyResources;
-  if (!Array.isArray(roster) || roster.length === 0) return [];
+  const roster = groundsStandingOf(settlement.config);
+  if (roster.length === 0) return [];
   const identity = identityOf(settlement);
   const settlementTerrain = settlement.config?.terrainType;
   /** @type {ResourceSite[]} */

@@ -49,6 +49,20 @@ export const HOLDER_LINES = Object.freeze({
   occupiers: 'An outside force that took the place and keeps it.',
 });
 
+/**
+ * THE SAME LINES IN THE WORDS THEY HAD BEFORE: a settlement saved then holds them, and whoever knows a ruler's line by its words (`ownLines.js`,
+ * `claimStanding.js`) knows these too. Without that a power that lost the seat kept saying that it holds it.
+ */
+export const HOLDER_LINES_BEFORE = Object.freeze({
+  nobility: 'Hereditary landowners; the land, the rents and the last word are all theirs.',
+  artisans: 'Those who make things here also set the rules; prices, standards and apprenticeships come before other business.',
+  mages: 'Magic is what everyone here needs and few can do; those few now decide the rest as well.',
+  military: 'Those who bear arms for the place also decide for it; what its defence needs comes first.',
+  religion: 'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.',
+});
+/** The ruler's line a description opens with, in today's words or the older ones; null where it opens with none. @param {unknown} desc @returns {string | null} */
+export const holderLineIn = (desc) => [...Object.values(HOLDER_LINES), ...Object.values(HOLDER_LINES_BEFORE)].find((line) => String(desc ?? '').startsWith(line)) ?? null;
+
 /** WHAT INSTITUTIONS USUALLY GIVE EACH KIND OF POWER, by size: what a power's support is read against. @type {Readonly<Record<string, Readonly<Record<string, number>>>>} */
 const USUAL_WEIGHT = Object.freeze({
   thorp: Object.freeze({ government: 2.4, noble: 0.8, merchant: 0.5, craft: 0, military: 0.1, religious: 1.2, arcane: 0 }),

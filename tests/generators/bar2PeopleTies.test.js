@@ -53,7 +53,8 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED 2026-12-25 (the lanes joined): bar0-hamlet-calm-rand-12 -> 56, the lowest of its family that holds such a pair
   ['bar0-hamlet-calm-rand-56', 'They work well together without trusting each other at all.', 'Manjarikā and Rājyavardhana from Karunkal trade favours on a strict count.'],
   // PP6 (a coordinated crime wave beside it)
-  ['r2r-city-0', 'Well-funded city watch; it keeps order reliably and is growing more sure of its own authority.', 'City watch; it answers for keeping order and is growing more sure of its own authority.'],
+  // RE-KEYED 2026-12-25 (SLIPS POWER): r2r-city-0 -> r2r-city-14, the lowest of its family whose Military is the watch's: the line gives way where a garrison's people come first
+  ['r2r-city-14', 'Well-funded city watch; it keeps order reliably and is growing more sure of its own authority.', 'City watch; it answers for keeping order and is growing more sure of its own authority.'],
 ]);
 /** KEEP: [town, a true sibling of the same row that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([

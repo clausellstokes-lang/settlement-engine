@@ -66,6 +66,9 @@ describe('the food-surplus residue', () => {
     // it eats and leaves a share of its need unmet, reads the band's "Pressured" where its stored "Secure" stood.
     expect(s.economicState.foodSecurity.label).toBe('Secure');
     expect(s.economicState.foodSecurity.foodRecord.gapPct).toBeGreaterThan(0);
-    expect(text).toMatch(/^Food security:\nPressured$/m);
+    // RE-KEYED 2026-12-26 (slips-economy; facts/foodGap.js): a gap counts from more than five parts in a hundred of the need, and this place is three short, so it
+    // reads its own "Secure"; still not Surplus.
+    expect(s.economicState.foodSecurity.foodRecord.gapPct).toBeLessThanOrEqual(5);
+    expect(text).toMatch(/^Food security:\nSecure$/m);
   });
 });

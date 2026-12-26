@@ -3,6 +3,8 @@
 // actual institutions present and nearby resources selected.
 // Used by the economic generator to enrich the Economics tab output.
 
+import { groundsStandingOf } from '../domain/facts/groundsStanding.js';
+import { PASS_CHAIN, TOLL_CHAIN, passedHere, tollTakenHere } from '../domain/facts/tollTaken.js';
 import {SUPPLY_CHAIN_NEEDS} from '../data/goods/chains.js';
 import {RESOURCE_TO_CHAINS} from '../data/goods/chains.js';
 import {RESOURCE_CHAINS} from '../data/goods/chains.js';
@@ -160,7 +162,7 @@ export function passingTradeDrawn(root, chainId, houses) {
  * @returns {boolean}
  */
 export function tradePassesAtForge(institutions, config, { tier, route, goodsToggles, allows, passing }) {
-  const land = config.nearbyResources || [], magic = config.magicExists === false ? 0 : (config.priorityMagic ?? 50);
+  const land = groundsStandingOf(config), magic = config.magicExists === false ? 0 : (config.priorityMagic ?? 50);
   const record = { tier, institutions, config: { ...config, tradeRouteAccess: route, _goodsToggles: goodsToggles } };
   return computeActiveChains(institutions, land, tier, route, [], config.nearbyResourcesDepleted || [], magic, [], passing).some((c) => allows(c.label) && passingTradeOf(c, record) !== null);
 }
@@ -340,6 +342,9 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
            (chain.entrepot && isEntrepotRoute && matchedInsts.length > 0));
 
       if (!runnable) return;
+      // a toll chain needs a road that passes and somebody who takes the toll, as the income's row does (facts/tollTaken.js)
+      if (chain.id === TOLL_CHAIN && !tollTakenHere({ institutions: insts })) return;
+      if ((chain.id === TOLL_CHAIN || chain.id === PASS_CHAIN) && !passedHere(tradeRoute)) return;
 
       // External mill detection: if the settlement has "Access to external mill" but no
       // actual local mill institution, the grain chain functions (food security is real)
@@ -1171,9 +1176,9 @@ const INSTITUTIONAL_SERVICE_MAP = [
     incomeLabel:'Education & Scholarship', exportable:true, color:'#1a3a7a' },
   // Military / Mercenary — requires substantial military infrastructure (city+)
   // TAIL-DEFECON-C (row 03905, the chair's ruling D1): a garrison or a city watch is not for hire; the service
-  // stands only where a company that hires out its swords stands too (`requiresAny`).
+  // stands only where a company that hires out its swords stands too (`requiresAny`). ROUND 2 (7): a hireling hall hires out porters.
   { patterns:['mercenary quarter','multiple garrison','professional city watch'],
-    requiresAny:['mercenary quarter','free company hall','hireling hall','hired blades'],
+    requiresAny:['mercenary quarter','free company hall','hired blades'],
     output:'Armed escort & mercenary hire', exportLabel:'Military contract services',
     incomeLabel:'Military Contracts', exportable:true, color:'#8b1a1a' },
   // Arcane
