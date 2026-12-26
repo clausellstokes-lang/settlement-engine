@@ -1,7 +1,7 @@
 /**
  * tests/domain/coherence/round2TradeChanged.test.js: THE SAME AFTER A CHANGE. Settlements as the button sends them, each then changed by its maker through the
  * one door, by every kind of change that can stop a trade or its source, held against the classes of docs/chair/2026-12-25/round-2/trade.md
- * (tests/helpers/round2Trade.js). A class of what is dealt once at a birth, a want or a way of dealing, is asked at births alone.
+ * (tests/helpers/round2Trade.js). A class of what is dealt once at a birth, a want, a way of dealing or a note, is asked at births alone.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';

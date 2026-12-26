@@ -320,7 +320,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
         <SectionFold head={offerAudience === 'player' ? PRINTED_FIGURE_WORDS.incomeTitle : LEDGER_HEADS['economics-income']} id="economics-income">
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
-              const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
+              const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf, eco.incomeSources);
               const at = itemPartAddress('income', src); const printed = String(churchLineShown(incomeDisplayName(src), s)); const kept = own(at, ['desc']) ? stands(at, ['desc']) : !!shownDesc;
               return { name: <>{printed}{src.desc && at && <PartMarks address={at} label={printed} quill />}</>, note: kept ? <FieldWords part={at} field={['desc']}>{shownDesc}</FieldWords> : null, figure: String(src.percentage) };
             })}

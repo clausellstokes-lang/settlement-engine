@@ -6,6 +6,7 @@ import { tieLineShown } from '../../domain/display/tieLineShown.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
 import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js';
+import { incomeRowsToday } from '../../domain/display/incomesToday.js';
 import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { collectPlotHooksShown } from '../../domain/dossier/storedHookShown.js';
@@ -35,7 +36,7 @@ const SAID = Object.freeze({
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
   'crimePattern.desc': (words, _part, s) => crimeLineShown(words, s),
   'person.activeConstraint': (words, part, s) => constraintShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
-  'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
+  'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf, incomeRowsToday(s)),
 });
 const HOOKS = new Set(['plotHooks', 'hook', 'line']);
 

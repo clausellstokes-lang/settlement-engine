@@ -1451,6 +1451,6 @@ function sourceGoneHere(settlement, raw, side) {
   const { label, kinds } = tradeMarkOf(raw);
   if (kinds.includes('transit') || (side === 'exports' && addedByMaker(settlement, fold(label).replace(/_/g, ' ')))) return false;
   const arriving = tradeStoppedHere(settlement) ? [] : boughtByRecord(/** @type {Parameters<typeof importsAsPrinted>[0]} */ (settlement)).map((x) => tradeMarkOf(x).label);
-  return sourceGoneOf(settlement, label.replace(/_/g, ' '), { failed: failedGroundsOf(settlement), arriving, sold: side === 'exports' });
+  return sourceGoneOf(settlement, label.replace(/_/g, ' '), { failed: failedGroundsOf(settlement), failedFood: failedFoodGoodsOf(settlement), arriving, sold: side === 'exports' });
 }
 import { sourceGoneOf } from '../supply/sourceGone.js';

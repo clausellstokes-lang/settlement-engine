@@ -4,6 +4,11 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { coherenceNotePrinted } from '../../../src/domain/display/coherenceNotePrinted.js';
+import { incomeDescShown } from '../../../src/domain/display/economicsCrisisMarks.js';
+import { lineResaid } from '../../../src/domain/display/linesResaid.js';
+import { withWritten } from '../../../src/domain/display/writtenWords.js';
+import { noteText } from '../../../src/pdf/lib/format.js';
 import { incomeLineOfPlace } from '../../../src/domain/display/incomeLineOfPlace.js';
 import { economyToday, incomeRowsToday, incomeStateToday, shadowAmongTheFirst } from '../../../src/domain/display/incomesToday.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
@@ -59,6 +64,27 @@ describe('what has stopped sells nothing', () => {
     expect(parts.length).toBeGreaterThan(0);
     expect(parts.every((/** @type {any} */ r) => Number(today.get(r.source)) > 0)).toBe(true);
   });
+});
+
+test('a note reads the same on the page, in the PDF and in the journal; what somebody wrote for it stands as written', () => {
+  const note = 'Settlement is under active siege. Trade income above reflects pre-siege operations. Current effective trade is likely zero or severely restricted.';
+  expect(noteText({ note })).toBe('The settlement is under siege. Little or no trade gets through now.');
+  expect(noteText({ note })).toBe(coherenceNotePrinted(note));
+  expect(noteText(withWritten({ notes: [{ note }] }, [{ path: 'notes.0.note', text: 'Settlement is under active siege. Trade income above is a guess.' }]).notes[0])).toBe('Settlement is under active siege. Trade income above is a guess.');
+});
+
+test('one of the largest is said of the first three as printed today, and of none that brings nothing in', () => {
+  const desc = 'Duties on goods sold in each district, one of the largest sources of public money.', town = { institutions: [], economicState: { incomeSources: [] } };
+  const rows = (/** @type {number} */ own) => [40, 30, 20].map((percentage, i) => ({ source: `Trade ${i}`, percentage })).concat(/** @type {any} */ ({ source: 'Market Taxes', percentage: own, desc })).sort((a, b) => b.percentage - a.percentage);
+  const said = (/** @type {number} */ own) => { const printed = rows(own); return / one of the largest/.test(incomeDescShown(town, printed.find((r) => r.source === 'Market Taxes') ?? {}, null, printed)); };
+  expect([said(35), said(25), said(20), said(10), said(0)]).toEqual([true, true, false, false, false]);
+});
+
+test('a saved reason that loses one of its sources reads as a list of what is left', () => {
+  const said = (/** @type {string} */ list) => lineResaid(`Isolated from major trade routes. The settlement cannot fully feed itself, and the rest has to come through ${list}. It is expensive.`).split('come through ')[1];
+  expect(said('carriage by magic, the tracks in a good season, or the favour of a patron')).toBe('carriage by magic or the tracks in a good season. It is expensive.');
+  expect(said('carriage by magic, the people of the country around it, the tracks in a good season, or the favour of a patron')).toBe('carriage by magic, the people of the country around it, or the tracks in a good season. It is expensive.');
+  expect(said('carriage by magic or the favour of a patron')).toBe('carriage by magic. It is expensive.');
 });
 
 describe('an income names only what stands', () => {

@@ -40,7 +40,7 @@ export const LINES_RESAID = Object.freeze([
 const NAMED = Object.freeze([
   // ROUND 2, trade 10: no patron is spoken of, and no carts come where no road goes; "a, b, or a patron" is "a or b"
   [/\bcarts from the country around it\b/g, 'the people of the country around it'],
-  [/, ([^,.]+), ([^,.]+), or the favour of a patron\b/g, ', $1, or $2'],
+  [/, (?![^,.]* through )([^,.]+), ([^,.]+), or the favour of a patron\b/g, ', $1, or $2'],
   [/, ([^,.]+), or the favour of a patron\b/g, ' or $1'],
   [/ or the favour of a patron\b/g, ''],
   [/\bA good share of what ([^.]+?) takes in comes from /g, 'Part of what $1 takes in comes from '],

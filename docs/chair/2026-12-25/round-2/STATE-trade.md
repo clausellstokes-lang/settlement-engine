@@ -85,6 +85,19 @@ node scripts/wiring-census.mjs --check, then node scripts/generate-dossier-state
 sh scripts/gate-tail.sh npm run typecheck:ratchet, the same with typecheck:domain:strict and lint
 npm run build, then node scripts/boot-smoke.mjs --dist dist
 
+# After the second reader: six points
+
+1. The note on a siege no longer speaks of the incomes of before, since the page prints today's shares. One reading, coherenceNotePrinted.js, says every note of its kinds on the Overview, in the PDF and in the journal (pdf/lib/format.js :: noteText). What somebody wrote for a note stands as written.
+2. "one of the largest sources of public money" is said only of an income among the first three as printed today, and of none that brings nothing in. economicsCrisisMarks.js :: bySize is handed the printed rows by the tab, the PDF and the edit page (printedWords.js).
+3. A ware with a ground of its own and a stuff it is made of is gone only where both are: meat comes of the herds and of the hunt. "Game meat" names the hunt, and goes with the hunting ground alone. Cured in sourceGone.js; the sweep walks the whole table for such wares.
+4. A ground that a famine failed loses only the food that failed and what is made of it: a floodplain whose grain failed keeps its herds, and a grain field its flax. A ground that is worked out loses all it gave, as before.
+5. A saved reason that loses its patron names the two sources left without a comma (linesResaid.js).
+6. Left: a settlement saved before keeps the costly imports it was forged with. Class 11 is cured at the forging alone, and the imports of a record are the maker's to take off.
+
+New sentence 13: "The settlement is under siege. Little or no trade gets through now." (coherenceNotePrinted.js)
+
+Rows of the sweep: two under class 1 in tests/helpers/round2Trade.js, the rest in round2TradeGoods.test.js and round2TradeIncomes.test.js, all red on the join's head and green here. The sweep's own reading of a ground that a famine failed follows point 4.
+
 # The second kind: an import taken off that nobody felt
 
 An import that its maker takes off, with nobody else bringing it, now runs down the line as in a siege: the ware stands at three times its price, every institution that works with it is short or stopped, and its goods and services follow. Nothing moves at a birth: a settlement is read this way only once a line was taken off its lists. No row, no heading, no kind of mark and no draw is new.

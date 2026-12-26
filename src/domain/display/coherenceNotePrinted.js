@@ -1,13 +1,13 @@
 /**
  * domain/display/coherenceNotePrinted.js: THE NOTES ON WHAT A FIGURE DOES NOT SHOW, IN PLAIN WORDS (NEW WORDS 6, rows 481 and 489 to
  * 493). The notes are written into the settlement when it is forged (generators/narrativeGenerator.js) and stay as they are stored;
- * the Overview prints each here, so that a settlement saved before reads the same words. A note of another kind is printed as it
+ * the Overview prints each here, and so do the PDF and the journal (pdf/lib/format.js :: noteText), so that a settlement saved before reads the same words. A note of another kind is printed as it
  * stands.
  */
 
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
 const PRINTED = Object.freeze([
-  [/^Settlement is under active siege\. Trade income above .+$/, 'The settlement is under siege. The trade income on the Economics page dates from before it; little or no trade gets through now.'],
+  [/^Settlement is under active siege\. Trade income above .+$/, 'The settlement is under siege. Little or no trade gets through now.'],
   [/^Settlement is under occupation\. Stated stability .+$/, 'The settlement is under occupation. Its stability is only what the occupier shows, and the people may not accept the occupier.'],
   [/^(.+) holds? (\d+)% of power in this transit hub\. .+$/, '$1 holds $2% of the power in this trading place. Part of what comes in and goes out is never declared, so more may be traded than the figures show.'],
   [/^(.+) controls? (\d+)% of power here\. Stated prosperity .+$/, '$1 holds $2% of the power here. The settlement is as prosperous as it looks, but a good part of its wealth is never taxed.'],

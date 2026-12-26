@@ -122,9 +122,10 @@ const SIEGE_CURTAILED = 'under_siege:curtailed';
  * An income share's description as the tab prints it: the leaf's mark, then the description of ordinary times.
  * @param {object | null | undefined} town @param {{ source?: unknown, desc?: unknown }} src `economicState.incomeSources[]`
  * @param {((desc: unknown, town: { institutions?: unknown } | null | undefined, reading?: { forgeIdle: boolean }) => string | null) | null} [ordinaryOf] the trade's ordinary line in place of a stored short twin, or null
+ * @param {ReadonlyArray<unknown> | null} [printed] the rows as the page prints them today (`incomesToday.js :: incomeRowsToday`); the stored list where none are handed in
  * @returns {string}
  */
-export function incomeDescShown(town, src, ordinaryOf = null) {
+export function incomeDescShown(town, src, ordinaryOf = null, printed = null) {
   if (isMakersWords(town, src?.desc)) return /** @type {string} */ (src.desc); // QUILLS 1: the maker's own words as written
   const mark = incomeMarkShown(town, /** @type {Record<string, unknown>} */ (src));
   // BAR7-ECON after the second reader (the chair's point (1)): a stored short twin prints only under a mark; an unmarked share
@@ -132,17 +133,17 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ source?: unknown, percentage?: unknown }} */ (src), printed))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */
 const LARGEST_CLAIM = ', one of the largest sources of public money', LARGEST_AMONG = 3;
-/** An income is called one of the largest by its share, not by its name: below the first three the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ percentage?: unknown } | null | undefined} src @returns {unknown} */
-function bySize(desc, town, src) {
+/** An income is called one of the largest by its share, not by its name: below the first three printed, or where it brings nothing in today, the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ source?: unknown, percentage?: unknown } | null | undefined} src @param {ReadonlyArray<unknown> | null} printed @returns {unknown} */
+function bySize(desc, town, src, printed) {
   if (typeof desc !== 'string' || !desc.includes(LARGEST_CLAIM)) return desc;
-  const all = /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources;
-  const larger = (Array.isArray(all) ? all : []).filter((row) => Number(row?.percentage) > Number(src?.percentage)).length;
-  return larger < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
+  const all = /** @type {ReadonlyArray<typeof src>} */ (printed ?? /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources ?? []);
+  const own = all.find((row) => row?.source === src?.source) ?? src, share = Number(own?.percentage);
+  return share > 0 && all.indexOf(own) < LARGEST_AMONG && all.filter((row) => Number(row?.percentage) > share).length < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
 }
 
 /** The metal share's title (`crisisDependence.js :: INCOME_TRADE_HOUSES`). */
