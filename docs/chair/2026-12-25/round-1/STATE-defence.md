@@ -3,6 +3,41 @@
 Lane lane/slips-defence-2026-12-25. The nine classes are defence.md beside this file. The points D1 to D3, and the two pools of the safety line, came to this lane after its first
 list (../slips/defence.md) was closed; they are answered here. The start commit of this round is f597fa81.
 
+## STOPPED 2026-12-26T07:22 UTC
+
+All work was stopped by the owner's order. This section is for somebody who knows nothing of the session that did it.
+
+Finished and proved: everything on this page, at aecfbed10 (lane/slips-defence-2026-12-25), which holds the join's 096f81229. The three gates of the push, the build and the boot smoke are green
+there. Each case of the fourth time is red on 3b165321d. The wide list of the lane's tests ran on the join's 23da231a7; on 096f81229 only this lane's tests, the gates of the page and those the
+join changed for it were run again.
+
+Half done: nothing. No file waits, no merge is open, no patch is kept, no reminder stands.
+
+What would have come next, in order:
+
+1. The second chair reads aecfbed10 (row slips-defence of docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26, WAITING when last seen). Points it sends back are cured as classes.
+2. The join takes the lane once it is cleared. docs/content/wiring-census.json clashes at every join: take either side and make it anew with node scripts/wiring-census.mjs and
+   npm run -s gen:dossier-prose, both twice.
+
+Red, and why: tests/lint/ruinFilterRoster.walker.test.js (src/domain/townEdit/seatKept.js has no row) and tests/security/houseDescEyeClosed.test.jsx (three thorps at rest). Both are red on the
+join without this lane. The older reds are listed under "What is left, and why" below.
+
+Open questions, each with advice:
+
+- The reader's face was settled for the loose structure alone. The other two structures and the kinds of crime were not gone through. Advice: go through them in the same way before the release.
+- The closed registers named below have rows that moved and were not edited. Advice: one hand sets them after the last join, not a lane.
+
+The chair's words that stand nowhere else on this lane:
+
+- engineBundle.js holds older words and is rebuilt at the end. The wiring census is made anew at the join. The stored note of the sample town Mossgate goes when the samples are forged again.
+- On the reader's face the record says only: one note for every loose structure.
+- No draw moves, no new row, heading or feature. No closed register is opened and no recorded golden is taken again. The number of tests/property/espionageRiderDormancyFence.test.js never moves.
+- What a maker wrote is never touched. A stored line is said otherwise at the print, never rewritten in the record. A thorp or a hamlet is never "the town".
+- Left alone by this lane: src/data/powerSays, src/domain/display/powerSays.js, src/generators/power/conflicts.js, src/data/samples, and src/components/map but for one label.
+- Nine test files were closed to this lane, not to be opened, run, changed or searched: in tests/edgeFunctions autoReloadLifetime, autoReloadWebhookRace, checkoutAsyncPaymentFailure,
+  sessionGateCensus and edgeClientIp; tests/lint/negativeAssertionAnchor.walker; in tests/security edgeLogRedaction and migrations100to102AccessGates.pglite; tests/docs/abuse-model-paths.
+- No pull request from a lane. The merge to master, the deploy and every migration are the owner's.
+
 ## What stands
 
 Every reading a cure asks stands in one leaf, src/domain/display/defenceTruths.js, read off the record as the page prints it: who judges by the printed name, whether a law stands
