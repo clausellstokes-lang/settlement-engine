@@ -15,6 +15,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ASSET = resolve(process.cwd(), 'public/videos/realm-journey.mp4');
+const NIGHT = resolve(process.cwd(), 'public/videos/realm-journey-night.mp4');
 
 function mp4DurationSeconds(buf) {
   const idx = buf.indexOf(Buffer.from('mvhd'));
@@ -39,5 +40,13 @@ describe.runIf(existsSync(ASSET))('realm journey asset — the socket contract (
     expect(secs, 'mvhd duration must parse').not.toBeNull();
     expect(secs).toBeGreaterThan(1);
     expect(secs).toBeLessThan(120);
+  });
+
+  it('has a night copy that runs exactly as long, so a page in the dark look shows the same moment at the same step', () => {
+    expect(existsSync(NIGHT), 'scripts/derive-night-film.mjs writes it').toBe(true);
+    const [day, night] = [ASSET, NIGHT].map((file) => mp4DurationSeconds(readFileSync(file)));
+    expect(statSync(NIGHT).size).toBeGreaterThan(1_000_000);
+    expect(statSync(NIGHT).size, 'no heavier than the day').toBeLessThanOrEqual(statSync(ASSET).size);
+    expect(Math.abs(day - night), `day ${day} s, night ${night} s`).toBeLessThan(0.05);
   });
 });

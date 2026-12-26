@@ -79,18 +79,25 @@
  * document, so a classic scrollbar that appears once the page is tall is not in that width.
  * The layout effect below re-reads it and, if it moved, re-renders before the browser paints.
  *
+ * BY NIGHT THE ARROW IS ANOTHER PICTURE (owner, 2026-12-26: "In dark mode could you make the wood of the arrow ebony and the
+ * lettering gold? ... And the twine a blue?"): the same painting in ebony, gold and blue, laid by the same numbers. The look is
+ * read once here for all three parts, and when it turns, the arrow that is shown stays until the other one has come.
+ *
  * handleNavClick and every tier comparison stay in App.jsx; this component only calls back.
  *
  * @enforced-by tests/components/arrowHeader.test.jsx
  */
-import { useLayoutEffect, useReducer, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useReducer, useState, useSyncExternalStore } from 'react';
 import { NAV } from '../../lib/routes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { useNight } from '../../hooks/useNight.js';
 import AccountMenu from '../AccountMenu.jsx';
 import ArrowControl from './ArrowControl.jsx';
 import ArrowPaint from './ArrowPaint.jsx';
 import useChromeWidth, { readChromeWidth } from './useChromeWidth.js';
-import { FULL_MIN_VIEWPORT, featherShown, layoutArrow, padTarget } from './arrowGeometry.js';
+import {
+  ARROW_FILLER_NIGHT_SRC, ARROW_FILLER_SRC, ARROW_STRIP_NIGHT_SRC, ARROW_STRIP_SRC, FULL_MIN_VIEWPORT, featherShown, layoutArrow, padTarget,
+} from './arrowGeometry.js';
 import {
   ARROW_BARB_CLEAR_VAR, ARROW_CLEAR_VAR, ARROW_HANG_VAR, ARROW_VARS, BOTTOM_NAV_H_VAR, HEADER_H,
   HEADER_HEIGHT_VAR,
@@ -130,6 +137,23 @@ const serverFeather = () => true;
  * @param {{ x: number, y: number }} box
  */
 const within = (glow, box) => ({ ...glow, x: glow.x - box.x, y: glow.y - box.y });
+
+/** Fetch a picture ahead of its first use. @param {string} src */
+const fetched = (src) => { const img = new Image(); img.src = src; return img.decode ? img.decode() : Promise.resolve(); };
+
+/** Whether to draw the arrow by night: as the page opens at once, later when both its pictures are there. */
+function useArrowByNight() {
+  const night = useNight();
+  const [drawn, setDrawn] = useState(night);
+  useEffect(() => {
+    if (night === drawn) return undefined;
+    let live = true;
+    const turn = () => { if (live) setDrawn(night); };
+    Promise.all((night ? [ARROW_STRIP_NIGHT_SRC, ARROW_FILLER_NIGHT_SRC] : [ARROW_STRIP_SRC, ARROW_FILLER_SRC]).map(fetched)).then(turn, turn);
+    return () => { live = false; };
+  }, [night, drawn]);
+  return drawn;
+}
 
 /** Coarse pointers get touch-sized targets at any width. */
 function coarsePointer() {
@@ -173,6 +197,7 @@ export default function ArrowHeader({ view, onNavClick, onHome, account }) {
     : { ...r, h: Math.max(r.h, POINTER_TARGET) });
   const { bandPx, hangPx, barbHangPx, mode } = layout;
   const feather = useSyncExternalStore(onScroll, readFeather, serverFeather);
+  const night = useArrowByNight();
   const [, reflow] = useReducer((n) => n + 1, 0);
 
   useLayoutEffect(() => {
@@ -200,7 +225,7 @@ export default function ArrowHeader({ view, onNavClick, onHome, account }) {
         }}
       >
         <div style={{ position: 'relative', height: px(layout.bandPx) }}>
-          <ArrowPaint layout={layout} part="band" />
+          <ArrowPaint layout={layout} part="band" night={night} />
           <ArrowControl rect={home} glow={within(hits.glow.home, home)} paintedH={layout.bandPx} aria-label="SettlementForge home" onClick={onHome} />
           {mode === 'full' && (
             <nav aria-label="Primary">
@@ -230,10 +255,11 @@ export default function ArrowHeader({ view, onNavClick, onHome, account }) {
         className="sf-arrow-hang"
         style={{ position: 'sticky', top: HEADER_H, zIndex: 35, height: 0, flexShrink: 0, pointerEvents: 'none' }}
       >
-        <ArrowPaint layout={layout} part="hang" />
+        <ArrowPaint layout={layout} part="hang" night={night} />
         <ArrowPaint
           layout={layout}
           part="feather"
+          night={night}
           style={{ opacity: feather ? 1 : 0, transition: 'opacity 120ms ease-out' }}
         />
       </div>

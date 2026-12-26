@@ -24,7 +24,7 @@
  */
 
 import { useStore } from '../../store';
-import { GOLD, INK, SECOND, BORDER, BORDER2, CARD, MUTED, sans, FS, SP, swatch } from '../theme.js';
+import { GOLD, INK, SECOND, BORDER, BORDER2, CARD, MUTED, sans, FS, SP, swatch, seenThrough } from '../theme.js';
 import { Link as LinkIcon, AlertTriangle, ChevronRight, Eye, EyeOff, Lock } from 'lucide-react';
 import Button from '../primitives/Button.jsx';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
@@ -116,7 +116,7 @@ export default function RoutesToolbar() {
                 gap: 4,
                 minHeight: 'auto',
                 padding: '3px 8px',
-                background: active ? `${rt.color}1A` : 'transparent',
+                background: active ? seenThrough(rt.color, '1A') : 'transparent',
                 border: `1px solid ${active ? rt.color : BORDER2}`,
                 color: active ? INK : SECOND,
                 fontWeight: active ? 700 : 500,

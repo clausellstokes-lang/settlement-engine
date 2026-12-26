@@ -112,7 +112,7 @@ const RoadmapPage       = lazy(() => import('./components/howto/RoadmapPage.jsx'
 
 const FADE = 'transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%';
 const LOADING_PAPER = {
-  position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none', background: 'var(--sem-page-bg)',
+  position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none', background: 'var(--skin-paper, var(--sem-page-bg))',
   maskImage: `linear-gradient(${FADE}), linear-gradient(to right, ${FADE})`, maskComposite: 'intersect',
 };
 

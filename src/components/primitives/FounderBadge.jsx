@@ -16,7 +16,7 @@
  */
 
 import { Crown } from 'lucide-react';
-import { FS, INK } from '../theme.js';
+import { FS, INK, PARCH, PARCH_100 } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -51,7 +51,7 @@ export default function FounderBadge({ size = 'md', force = false, style }) {
         borderRadius: s.radius,
         // Parchment-warm gold gradient with ink text — reads "earned",
         // not "purchased": closer to a wax seal than a sale ribbon.
-        background: 'linear-gradient(135deg, #FBF5E6 0%, #F4EAD0 100%)',
+        background: `linear-gradient(135deg, ${PARCH} 0%, ${PARCH_100} 100%)`,
         border: '1px solid #C9A24C',
         color: INK,
         fontSize: chromeFontSize(s.fontSize, mobile),

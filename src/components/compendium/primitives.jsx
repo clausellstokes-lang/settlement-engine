@@ -1,4 +1,4 @@
-import { GOLD, INK, SECOND as SEC, serif_, FS } from '../theme.js';
+import { GOLD, INK, SECOND as SEC, serif_, FS, seenThrough } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -15,7 +15,7 @@ export function Tag({ label, color=GOLD, title }) {
   // `title` is an optional native tooltip for jargon labels (Core, Local) a
   // first-time reader cannot decode from the word alone.
   const mobile = useIsMobile();
-  return <span title={title} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, color, background:`${color}18`, padding:'1px 6px', letterSpacing:'0.05em', textTransform:'uppercase', marginRight:4 }}>{label}</span>;
+  return <span title={title} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, color, background:seenThrough(color, '18'), padding:'1px 6px', letterSpacing:'0.05em', textTransform:'uppercase', marginRight:4 }}>{label}</span>;
 }
 
 // Rows group on the same whitespace rhythm the prose tabs use — no per-row
@@ -42,11 +42,11 @@ export function Card({ title, sub, children, accent=GOLD, lead=false }) {
   return (
     <div style={{ borderLeft:`3px solid ${accent}`,
       padding: lead ? '12px 14px' : '10px 12px',
-      background: lead ? `${accent}0d` : 'transparent',
+      background: lead ? seenThrough(accent, '0d') : 'transparent',
       marginBottom: lead ? 12 : 8 }}>
       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:sub?2:6 }}>
         <span style={{ fontFamily:serif_, fontSize: lead ? FS.xl : FS['14'], fontWeight:700, color:INK, flex:1 }}>{title}</span>
-        {sub && <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700, color:accent, background:`${accent}14`,
+        {sub && <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700, color:accent, background:seenThrough(accent, '14'),
           padding:'1px 8px', textTransform:'uppercase', letterSpacing:'0.05em' }}>{sub}</span>}
       </div>
       <div style={{ fontSize: lead ? FS.md : FS.sm, color:SEC, lineHeight:1.55, maxWidth:PROSE_MEASURE }}>{children}</div>

@@ -99,30 +99,50 @@ export function svg(p, end = MASK) {
  *   inset        how far inside its image the line always stays, in px, whatever the noise (measured over 400 numbers at 5
  *                sizes; e2e/blot-faint.spec.js holds the overlap): two images may
  *                overlap by twice this and their rims never cross
+ * @typedef {{ readonly ink: string, readonly fill: number, readonly rim: number, readonly rimMore: number, readonly level: readonly number[], readonly inset: number }} FaintWash
+ * @type {FaintWash}
  */
 export const FAINT = Object.freeze({ ink: '#1B1408', fill: 0.008, rim: 0.028, rimMore: 0.056, level: Object.freeze([9, -3.1]), inset: 2 });
+/** BY NIGHT (styles/night.css) the paper is dark, so the wash that has dried is a breath LIGHTER than it (the owner, 2026-12-25: "an
+ *  Appropriate dark mode light background ink blot counterpart the invisible unless looked for kind"): its ink is the night's own
+ *  chosen blot (lib/blotDeal.js reads it off the page), its amounts are set so that the inside and the rim stand off the dark paper by
+ *  the same step to the eye as by day (e2e/blot-faint.spec.js measures both).
+ *  @type {FaintWash} */
+export const FAINT_NIGHT = Object.freeze({ ...FAINT, fill: 0.012, rim: 0.025, rimMore: 0.052 });
 
 /**
  * The faint blot of an outline's own parameters: the same outline as `svg(p)` draws, dried.
  * @param {ReturnType<typeof paramsOf>} p
  * @param {number} [rim]
+ * @param {FaintWash} [wash] the day's or the night's, its ink with it
  */
-export function faintSvg(p, rim = FAINT.rim) {
-  const [slope, intercept] = FAINT.level;
-  const ink = [1, 3, 5].map((i) => `0 0 0 0 ${+(parseInt(FAINT.ink.slice(i, i + 2), 16) / 255).toFixed(3)}`).join(' ');
-  const wash = (from, amount, to) => `<feColorMatrix in="${from}" values="${ink} 0 0 0 ${amount} 0" result="${to}"/>`;
+export function faintSvg(p, rim, wash = FAINT) {
+  const [slope, intercept] = wash.level;
+  const ink = [1, 3, 5].map((i) => `0 0 0 0 ${+(parseInt(wash.ink.slice(i, i + 2), 16) / 255).toFixed(3)}`).join(' ');
+  const lay = (from, amount, to) => `<feColorMatrix in="${from}" values="${ink} 0 0 0 ${amount} 0" result="${to}"/>`;
   return svg(p, `<feComponentTransfer in="m"><feFuncA type="linear" slope="${slope}" intercept="${intercept}"/></feComponentTransfer>`
     + '<feGaussianBlur stdDeviation=".35" result="s"/><feMorphology operator="erode" radius=".9"/><feGaussianBlur stdDeviation=".9" result="i"/>'
     + '<feComposite in="s" in2="i" operator="out" result="r"/>'
-    + `${wash('s', FAINT.fill, 'a')}${wash('r', rim, 'b')}<feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge>`);
+    + `${lay('s', wash.fill, 'a')}${lay('r', rim ?? wash.rim, 'b')}<feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge>`);
 }
 
 /** The image as a CSS url: the SVG, its quotes turned single and the few characters a url() cannot hold escaped. */
 export const urlOf = (s) => `url("data:image/svg+xml,${s.replace(/"/g, '\'').replace(/[<>#%{}]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}")`;
 
 /**
+ * NUMBERS PASSED OVER (the chair, 2026-12-25): at the width its words give the button, the noise of such a number rises toward the end as fast
+ * as the band falls, and the ink ends in an upright cut with a pale strip beside it. The outline cannot know its width when it is dealt, so a
+ * number found so stands here by its noise seed and is dealt again by the fixed rule. Found by measuring both ends of every painted blot on
+ * the site's pages at 1440 and 402 px, at the size each is drawn. @type {Readonly<Record<string, readonly number[]>>}
+ */
+export const PASSED = Object.freeze({
+  calm: Object.freeze([1238 /* "Forge your first settlement" */, 7228 /* "Forge a settlement" */, 6158 /* "Dark" */, 88450 /* "Request a chair" */]),
+  tight: Object.freeze([]),
+});
+
+/**
  * Deals a family's outline for a key: the number is FNV-1a of the key; a number whose bands would lay the words in the fade,
- * or whose noise seed is in `taken`, is dealt again from `<key>#<i>` for i = 1, 2, ... (a fixed rule, so the same key always
+ * that is passed over, or whose noise seed is in `taken`, is dealt again from `<key>#<i>` for i = 1, 2, ... (a fixed rule, so the same key always
  * gets the same outline). Returns the number, its parameters and the image's url.
  * @param {'calm'|'tight'} family
  * @param {string} key
@@ -132,7 +152,7 @@ export function deal(family, key, taken) {
   for (let i = 0; i < 1000; i++) {
     const n = fnv(i === 0 ? key : `${key}#${i}`);
     const p = paramsOf(family, n);
-    if (!coversWords(family, p) || (taken && taken.has(p.seed))) continue;
+    if (!coversWords(family, p) || PASSED[family].includes(p.seed) || (taken && taken.has(p.seed))) continue;
     if (taken) taken.add(p.seed);
     return { n, p, url: urlOf(svg(p)) };
   }

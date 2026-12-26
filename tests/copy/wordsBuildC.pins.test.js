@@ -15,8 +15,9 @@ const ROOT = join(import.meta.dirname, '..', '..');
 
 /** @type {Array<[ruling: string, row: string, file: string, oldText: string, newText: string | null]>} */
 export const ROWS = [
-  // RULED-1: the footer's mark.
-  ['RULED-1', 'F', 'src/copy/footer.js', "'Simulated, not AI-generated.'", "'Simulated from constraints.'"],
+  // RULED-1: the footer's mark. The line that took its place left the footer whole (the owner, 2026-12-25).
+  ['RULED-1', 'F', 'src/copy/footer.js', "'Simulated from constraints.'", null],
+  ['RULED-1', 'F2', 'src/copy/footer.js', "'Simulated, not AI-generated.'", null],
   // RULED-9: the frame.
   ['RULED-9', 'AM6', 'src/components/AccountMenu.jsx', '{creditBalance} credits</span>', "{creditBalance === 1 ? 'credit' : 'credits'}"],
   ['RULED-9', 'FW2', 'src/components/FeedbackWidget.jsx', 'Feedback, questions, comments, concerns, or troubleshooting. It goes straight to the team.', null],

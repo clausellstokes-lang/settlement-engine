@@ -11,7 +11,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { FAMILIES, paramsOf, coversWords, svg, urlOf, deal, fnv, faintSvg, FAINT } from '../../src/lib/blotRecipe.js';
+import { FAMILIES, paramsOf, coversWords, svg, urlOf, deal, fnv, faintSvg, FAINT, PASSED } from '../../src/lib/blotRecipe.js';
 import { svg as paperSvg, ease as paperEase } from '../../scripts/generate-wash-outlines.mjs';
 import { seedsOf, sheet, OUT_FILE } from '../../scripts/generate-blot-outlines.mjs';
 import { ease } from '../../src/lib/blotRecipe.js';
@@ -54,6 +54,21 @@ describe('(3) every dealt outline keeps its words on full ink', () => {
       expect(again, 'presence control: the fixed rule of dealing again is used').toBeGreaterThan(0);
     });
   }
+});
+
+describe('(3b) a number whose noise cuts a button\'s end off is never dealt', () => {
+  it('a key whose first number is passed over takes the next, by the same fixed rule', () => {
+    // one key for each number of the list, found by trying: its first number wears that noise and covers the words
+    const met = { 1238: '/|Words 470491|0', 7228: '/|Words 1143846|0', 6158: '/|Words 477209|0', 88450: '/|Words 468353|0' };
+    expect(Object.keys(met).map(Number).sort((a, b) => a - b), 'every number of the list has its key here').toEqual([...PASSED.calm, ...PASSED.tight].sort((a, b) => a - b));
+    for (const [seed, key] of Object.entries(met)) {
+      const first = paramsOf('calm', fnv(key));
+      expect(first.seed, 'presence control: the key would deal it').toBe(Number(seed));
+      expect(coversWords('calm', first), 'and nothing else stands against it').toBe(true);
+      expect(PASSED.calm, key).not.toContain(deal('calm', key).p.seed);
+      expect(deal('calm', key).url).toBe(deal('calm', key).url);
+    }
+  });
 });
 
 describe('(4) the same key, the same outline; one page, no noise twice', () => {

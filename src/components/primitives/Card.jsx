@@ -26,7 +26,7 @@ const SANS = "'Nunito', system-ui, sans-serif";
 const VARIANTS = {
   default:    { titleColor: 'var(--oc-ink-deepest)' },
   suggestion: { titleColor: 'var(--oc-entry)' },  // for AI/onboarding hooks
-  danger:     { titleColor: 'var(--oc-rubric)' },
+  danger:     { titleColor: 'var(--oc-red)' },
   info:       { titleColor: 'var(--oc-ink-strong)' },
 };
 

@@ -20,7 +20,7 @@ import { useRealmLoadProgress } from '../loadingJourney/useRealmLoadProgress.js'
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { useStore } from '../../store/index.js';
 import { MAP_MODES } from '../../store/mapSlice.js';
-import { GOLD, INK, MUTED, SECOND, RED, BORDER, CARD, PARCH, FS, SP, swatch, PARCH_100 } from '../theme.js';
+import { GOLD, INK, MUTED, SECOND, RED, BORDER, CARD, PARCH, FS, SP, swatch, STAYS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -389,8 +389,8 @@ function WorldMapStageImpl({
                   }}
                   style={{
                     position: 'absolute', top: 24, right: 24,
-                    padding: '8px 12px', background: INK,
-                    color: PARCH_100,
+                    padding: '8px 12px', background: STAYS.INK,
+                    color: STAYS.PARCH_100,
                     border: `1px solid ${GOLD}`,
                     fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45,
                     pointerEvents: 'none', maxWidth: 220,
@@ -419,7 +419,7 @@ function WorldMapStageImpl({
               // on the FIRST arm only; the chip narrates that beat in-world.
               <div style={{
                 position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)',
-                background: INK, color: PARCH_100, border: `1px solid ${GOLD}`,
+                background: STAYS.INK, color: STAYS.PARCH_100, border: `1px solid ${GOLD}`,
                 padding: '6px 10px', fontSize: chromeFontSize(FS.xs, mobile),
               }}
               >

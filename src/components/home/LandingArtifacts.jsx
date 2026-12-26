@@ -111,7 +111,7 @@ const hairRow = (last) => ({ borderTop: HAIRLINE, ...(last ? { borderBottom: HAI
 const eyebrow = { fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--oc-ink-secondary)' };
 // The pale notes on the cards' paper: the house's secondary ink (#6B5340), not MUTED (step 5).
 const NOTE_INK = 'var(--oc-ink-secondary)';
-const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
+const quietTag = { fontFamily: sans, fontSize: FS['14'], color: NOTE_INK };
 // The span is named once, in the advance card's head ("The first 12 weeks"); the quiet stamp "12 weeks in" said it
 // again and left (the strict pass, part two, row R3). No seed is printed (point 129).
 /** The sample's own size word, as the size ladder spells it ("village"): ruled lines 14 and 16 name it. */
@@ -130,7 +130,7 @@ export function Chip({ rubric = false, children, style }) {
 
 // ── 02 · Brief — the mini dossier, frozen real engine output ────────────────
 // The bar's spaced capitals (CURES LOOK 4, (h1)(b)): the size and terrain line and the population, on the dark.
-export const BAR_INK = 'var(--oc-btn-blotwash)'; // #E6DBC6
+export const BAR_INK = 'var(--stay-wash)'; // #E6DBC6, by day and by night: the bar under it is always dark
 const BAR_CAPS = { fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: BAR_INK };
 export function MiniDossierCard() {
   const tabs = tl('brief.tabs') || [];
@@ -263,7 +263,7 @@ export function VoiceCards() {
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
           <StateLabel kind="narrated" />
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: MONO, fontSize: FS['14'], color: SLATE_DEEP }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: sans, fontSize: FS['14'], color: SLATE_DEEP }}>
             {tl('voice.credit')}
           </span>
         </div>
@@ -296,7 +296,7 @@ export function VoiceCards() {
 // are grouped under the calendar season they fell in, using the SAME
 // tickCalendarLabel helper the report uses, resolved in the emitter so this
 // surface stays a renderer. One season is the common case at twelve weeks
-// (13 weeks to a season), so the label rides the header's mono slot and the
+// (13 weeks to a season), so the label rides the header's quiet slot and the
 // per-chapter heading appears only when a run actually crosses a season.
 export function AdvanceTimeCard() {
   const entries = fixture.realm.advance || [];
@@ -313,7 +313,7 @@ export function AdvanceTimeCard() {
     <div>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, marginBottom: SP.md }}>
         <span style={eyebrow}>{tl('realm.whyTraceTitle', { week: fixture.weeks })}</span>
-        <span style={monoTag}>{chapters[0]?.season}</span>
+        <span style={quietTag}>{chapters[0]?.season}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
         {chapters.map((chapter, ci) => (

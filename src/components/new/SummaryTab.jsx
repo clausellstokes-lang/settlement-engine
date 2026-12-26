@@ -1,6 +1,6 @@
 import React, { useState } from 'react'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; import { arrivalSceneShown } from '../../domain/display/arrivalSceneShown.js'; // SOUTH ASIAN BUILD 1, U1
 import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
-import { FS, swatch, MUTED, EMPTY_VALUE, ANCHOR_OFFSET } from '../theme.js';
+import { FS, swatch, MUTED, EMPTY_VALUE, ANCHOR_OFFSET, seenThrough } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { TIER_LABELS, catColor } from './design';
 import { serif } from './Primitives';
@@ -106,7 +106,7 @@ function FactionBar({ powers: factions, governingWords = '' }) { // `powers`: th
 function SitTile({ label, value, color, sub }) {
   const mobile = useIsMobile();
   return (
-    <div style={{flex:1,minWidth:0,background:swatch['#FAF8F4'],border:`1px solid ${color}30`,borderTop:`3px solid ${color}`,padding:'8px 10px'}}>
+    <div style={{flex:1,minWidth:0,background:swatch['#FAF8F4'],border:`1px solid ${seenThrough(color, '30')}`,borderTop:`3px solid ${color}`,padding:'8px 10px'}}>
       <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color,textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:3}}>{label}</div>
       <div style={{fontSize:FS.sm,fontWeight:700,color:ink,lineHeight:1.3,marginBottom:sub?2:0}}>{value}</div>
       {sub&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:muted,lineHeight:1.3}}>{sub}</div>}
@@ -205,13 +205,13 @@ function SummaryTab({ settlement:r }) {
       {/* ── ACTIVE CRISIS (if any) ───────────────────────────────────────── */}
       {stresses.length>0&&<div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:14}}>
         {stresses.map((v,i)=>(
-          <div key={i} style={{border:`2px solid ${v.colour}`,padding:'14px 16px',background:`${v.colour}10`}}>
+          <div key={i} style={{border:`2px solid ${v.colour}`,padding:'14px 16px',background:seenThrough(v.colour, '10')}}>
             <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:8}}>
               <span style={{...serif,fontSize: FS['18'],fontWeight:700,color:v.colour}}>{v.label}</span>
               <span style={{fontSize:chromeFontSize(FS.micro, isMobile),fontWeight:800,color:swatch.white,background:v.colour,padding:'2px 7px',letterSpacing:'0.07em',textTransform:'uppercase'}}>Active crisis</span>
             </div>
             <p style={{fontSize:FS.md,color:ink,lineHeight:1.55,marginBottom:8}}>{crisisStoryOf(r,v)}</p>
-            <div style={{borderTop:`1px solid ${v.colour}35`,paddingTop:8}}>
+            <div style={{borderTop:`1px solid ${seenThrough(v.colour, '35')}`,paddingTop:8}}>
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:v.colour,textTransform:'uppercase',letterSpacing:'0.05em',marginRight:6}}>Hook:</span>
               <span style={{fontSize:FS.sm,color:swatch['#3A2A10'],fontStyle:'italic',lineHeight:1.45}}>{crisisHookFor(r,v)}</span>
             </div>
@@ -322,7 +322,7 @@ function SummaryTab({ settlement:r }) {
           <div style={{display:'flex',gap:5,flexWrap:'wrap',marginBottom:10}}>
             {Object.entries(hookCounts).map(([cat,count])=>{
               const meta=PLOT_HOOK_CATEGORIES[cat]||PLOT_HOOK_CATEGORIES.tension;
-              return <span key={cat} style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:meta.color,background:`${meta.color}12`,border:`1px solid ${meta.color}30`,padding:'1px 6px'}}>{meta.label} {count}</span>;
+              return <span key={cat} style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:meta.color,background:seenThrough(meta.color, '12'),border:`1px solid ${seenThrough(meta.color, '30')}`,padding:'1px 6px'}}>{meta.label} {count}</span>;
             })}
           </div>
           <div style={{display:'flex',flexDirection:'column',gap:8}}>
@@ -339,7 +339,7 @@ function SummaryTab({ settlement:r }) {
                   {v.links?.length>0&&<div style={{display:'flex',gap:4,flexWrap:'wrap',marginTop:4}}>
                     {v.links.slice(0,4).map((link,j)=>{
                       const anchor=entityAnchor(link.kind, { id:link.id, name:link.label });
-                      return <a key={`${link.kind}-${j}`} href={`#${anchor}`} style={{fontSize:chromeFontSize(FS.micro, isMobile),fontWeight:700,color:meta.color,background:`${meta.color}10`,border:`1px solid ${meta.color}25`,padding:'1px 5px',textDecoration:'none'}}>{link.label}</a>;
+                      return <a key={`${link.kind}-${j}`} href={`#${anchor}`} style={{fontSize:chromeFontSize(FS.micro, isMobile),fontWeight:700,color:meta.color,background:seenThrough(meta.color, '10'),border:`1px solid ${seenThrough(meta.color, '25')}`,padding:'1px 5px',textDecoration:'none'}}>{link.label}</a>;
                     })}
                   </div>}
                 </div>
@@ -389,7 +389,7 @@ function SummaryTab({ settlement:r }) {
           </div>
           <div style={{display:'flex',gap:8,alignItems:'center'}}>
             {catOrder.filter(c=>instByCat[c]?.length).map(c=>(
-              <span key={c} style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:600,color:catColor(c),background:`${catColor(c)}15`,padding:'1px 6px'}}>{instByCat[c].length}</span>
+              <span key={c} style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:600,color:catColor(c),background:seenThrough(catColor(c), '15'),padding:'1px 6px'}}>{instByCat[c].length}</span>
             ))}
             <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted,marginLeft:4}}>{instOpen?'▾':'▴'}</span>
           </div>
@@ -404,7 +404,7 @@ function SummaryTab({ settlement:r }) {
                     door, so the A-to-Z order reads the name as this town prints it (N-8 point 4 (b)). */}
                 {[...instByCat[cat]].sort((a,b)=>institutionDisplayNameShownIn(a, r).localeCompare(institutionDisplayNameShownIn(b, r))).map((inst,i)=>{
                   const srcColor=inst.source==='required'?gold:inst.source==='forced'?'#1b1408':inst.source==='auto-resolved'?'#2a3a7a':'#6b5340';
-                  return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:`${srcColor}10`,border:`1px solid ${srcColor}30`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayNameShownIn(inst, r)}</span>;
+                  return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:seenThrough(srcColor, '10'),border:`1px solid ${seenThrough(srcColor, '30')}`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayNameShownIn(inst, r)}</span>;
                 })}
               </div>
             </div>

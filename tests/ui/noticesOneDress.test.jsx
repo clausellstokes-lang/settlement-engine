@@ -13,6 +13,7 @@ import SessionEvictedBanner from '../../src/components/SessionEvictedBanner.jsx'
 import StaleDeployNotice from '../../src/components/StaleDeployNotice.jsx';
 import { Notice } from '../../src/components/SiteNotices.jsx';
 import { RED } from '../../src/components/theme.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 afterEach(() => { cleanup(); act(() => { useStore.setState({ sessionEvicted: false, campaignSyncError: null, outboxStatus: { queued: 0, failed: 0, inflight: 0 } }); }); });
 
@@ -20,7 +21,7 @@ const BODY = 'var(--sf-notice-ink, var(--oc-ink-body))';
 const CASES = {
   update: [() => <StaleDeployNotice isShown={() => true} />, {}, BODY, true],
   saving: [() => <CampaignSyncBanner />, { outboxStatus: { queued: 1, failed: 0, inflight: 0 } }, BODY, false],
-  'not saved': [() => <CampaignSyncBanner />, { outboxStatus: { queued: 0, failed: 1, inflight: 0 } }, `var(--sf-notice-ink, ${RED})`, true],
+  'not saved': [() => <CampaignSyncBanner />, { outboxStatus: { queued: 0, failed: 1, inflight: 0 } }, `var(--sf-notice-ink, ${dayOf(RED)})`, true],
   'signed out': [() => <SessionEvictedBanner />, { sessionEvicted: true }, BODY, true],
   'PDF claimed': [() => <Notice role="status">Zq claimed</Notice>, {}, BODY, false],
 };

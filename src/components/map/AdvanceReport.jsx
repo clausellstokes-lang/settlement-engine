@@ -38,6 +38,7 @@ import { realmVerbFor } from '../../domain/events/realmManifest.js';
 import {
   AMBER, AMBER_BG, BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG,
   INK, MUTED, RED, SECOND, SP, SLATE, SLATE_BG, sans,
+  STAYS,
 } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 // V-4 THE CAUSE-WALK — STATIC within this already-lazy chunk (the FP-R idiom:
@@ -548,7 +549,7 @@ export default function AdvanceReport({ campaign, nameFor, chronicleHref = null 
           const active = activeAltitude === name;
           return (
             <Button key={name} variant="ghost" size="sm" aria-pressed={active} onClick={() => setAltitude(name)}
-              style={{ minHeight: undefined, padding: '2px 8px', border: `1px solid ${active ? GOLD : BORDER2}`, background: active ? GOLD : CARD, color: active ? INK : (isDefault ? SECOND : MUTED), fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 850 }}>
+              style={{ minHeight: undefined, padding: '2px 8px', border: `1px solid ${active ? GOLD : BORDER2}`, background: active ? GOLD : CARD, color: active ? STAYS.INK : (isDefault ? SECOND : MUTED), fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 850 }}>
               {ALTITUDE_LABEL[name]}
             </Button>
           );

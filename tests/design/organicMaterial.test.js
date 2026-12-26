@@ -55,8 +55,8 @@ describe('the material layer', () => {
     expect(a1).toContain('aria-hidden="true"');
   });
 
-  it('material grammar names both marks (system, not instances)', () => {
-    expect(Object.keys(MATERIAL_GRAMMAR).sort()).toEqual(['grain', 'inkBite']);
+  it('material grammar names its three marks (system, not instances)', () => { // the third by the owner's order of 2026-12-26: vellum under every page (its tiles are held by tests/build/paperEdge.test.js)
+    expect(Object.keys(MATERIAL_GRAMMAR).sort()).toEqual(['grain', 'inkBite', 'skin']);
   });
 
   it('THE FILTER BAN: no organic-layer source emits feTurbulence/feDisplacementMap', () => {

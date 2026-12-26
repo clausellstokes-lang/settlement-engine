@@ -24,12 +24,12 @@ import { t } from '../copy/index.js';
 import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
-import { GOLD, INK, BODY, MUTED, BORDER, CARD, PARCH, sans, FS, SP } from './theme.js';
+import { GOLD, INK, BODY, MUTED, BORDER, sans, FS, SP } from './theme.js';
 import { captureSavedSettlementsHydration } from '../store/savedSettlementsHydration.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
-import { searchLetters } from '../lib/searchLetters.js';
+import { searchLetters } from '../lib/searchLetters.js'; import { paperEdge } from '../lib/edgeTurn.js';
 // its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
 import '../styles/paperPop.css';
 import '../styles/searchTempText.css';
@@ -185,9 +185,10 @@ export default function CommandPalette({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={t('palette.dialogLabel')}
-        className="paper-pop" data-paper-pop="go-to"
+        className="paper-pop" data-paper-pop="go-to" data-skin="flesh"
         style={{
-          background: CARD, border: '1px solid transparent',
+          ...paperEdge('pop:go-to'),
+          backgroundColor: 'var(--sem-page-bg)', border: '1px solid transparent',
           width: '92%', maxWidth: 560, marginTop: '12vh',
           display: 'flex', flexDirection: 'column', maxHeight: '70vh',
         }}
@@ -196,7 +197,7 @@ export default function CommandPalette({ onClose }) {
             out at all: Escape, a backdrop click, or nothing. Both of those are
             invisible affordances, and on a phone the backdrop is most of what a reader
             can see but not what they reach for. The × now sits beside the field. */}
-        <div style={{ padding: SP.sm, background: PARCH, borderBottom: `1px solid ${BORDER}`, display: 'flex', alignItems: 'center', gap: SP.sm }}>
+        <div style={{ padding: SP.sm, borderBottom: `1px solid ${BORDER}`, display: 'flex', alignItems: 'center', gap: SP.sm }}>
           <input
             value={query}
             /* eslint-disable-next-line jsx-a11y/no-autofocus -- a command palette exists to receive typing the instant it opens. */
@@ -213,7 +214,7 @@ export default function CommandPalette({ onClose }) {
             autoComplete="off"
             style={{
               width: '100%', boxSizing: 'border-box', border: `1px solid ${BORDER}`,
-              background: CARD, padding: '10px 12px',
+              background: 'transparent', padding: '10px 12px',
               fontFamily: sans, fontSize: FS.md, color: INK, outline: 'none',
             }}
           />

@@ -125,15 +125,18 @@ const ONE = 1;        // a channel within this of the token's own
    the look's page paper, within the grain's own measured spread of the token: below it by at most these levels a channel (red,
    green, blue), and above it by at most ONE. MEASURED by PAPER 7 on the grain's build (`51b89b481263`), the paper layer alone
    inside the card, made and saved pages at 1440 and 390, at rest and 1,200 px down: the token 251,245,230; the lowest pixel
-   236,228,211 on every face; the highest the token itself. */
-const GRAIN = [15, 17, 19];
+   236,228,211 on every face; the highest the token itself. SET ANEW (the vellum, 2026-12-26): the paper is a sheet of vellum, its own
+   colour (`--skin`, read on the card) with lighter and darker marks over it. MEASURED on both sides of the skin, every pixel of the tiles
+   laid over one another: at most these levels under the skin's colour, and at most LIFT over it. */
+const GRAIN = [21, 29, 43];
+const LIFT = [8, 15, 30];
 const PAPER_ONLY = `body { background: #000 !important; } body * { visibility: hidden !important; }
   .dossier-ground { visibility: visible !important; background: none !important; }`;
 function groundAt() {
   const panel = document.querySelector('[role="tabpanel"][id^="sf-panel-"]');
   const card = panel?.closest('.dossier-ground');
   if (!card) return null;
-  const hex = getComputedStyle(document.documentElement).getPropertyValue('--sem-page-bg').trim().replace('#', '');
+  const hex = getComputedStyle(card).getPropertyValue('--sem-page-bg').trim().replace('#', '');
   const tone = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const r = card.getBoundingClientRect();
   const head = document.querySelector('.parchment-bg > header')?.getBoundingClientRect().bottom ?? 0;
@@ -222,7 +225,7 @@ async function readOnePaper(page) {
   const off = (x, y) => {
     const c = at(x, y), p = paperAt(x, y);
     const same = c.every((v, k) => Math.abs(v - p[k]) <= ONE);
-    const paper = p.every((v, k) => v >= g.tone[k] - GRAIN[k] && v <= g.tone[k] + ONE);
+    const paper = p.every((v, k) => v >= g.tone[k] - GRAIN[k] - ONE && v <= g.tone[k] + LIFT[k] + ONE);
     return same && paper ? null : `(${x},${y}) ${c.join(',')} on paper ${p.join(',')}`;
   };
   // the dark bar's foot: down the two columns three pixels inside the box's sides, from 150 above the box's top, the end

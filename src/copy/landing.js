@@ -27,8 +27,10 @@
 
 export const landing = {
   // The last line of every paper but the last, naming the paper that follows by its own label (home/ScrollCue.jsx; the owner,
-  // 2026-12-25). It brings back a cue the strict pass had left out. A phone's page ends with the opening picture, so it has none.
+  // 2026-12-25). It brings back a cue the strict pass had left out. On a phone the opening picture alone has one, to the paper with the
+  // three sample settlements (home/HomePhoneSamples.jsx; 2026-12-26).
   scrollCue: {
+    samples: 'Scroll down to see the sample settlements',
     forge: 'Scroll down to see Forge',
     voice: 'Scroll down to see Narrate',
     realm: 'Scroll down to see the Realm',

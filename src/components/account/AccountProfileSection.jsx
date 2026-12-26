@@ -22,7 +22,7 @@ import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
-import { INK, SLATE_DEEP, serif_, SP, swatch } from '../theme.js';
+import { INK, SLATE_DEEP, serif_, SP, inked, swatch } from '../theme.js';
 import { BLOT_CLEAR, FS, LINE_FIELD, PART_NAME, SHORT_FIELD } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 
@@ -32,8 +32,8 @@ import Section from './AccountSection.jsx';
 // slate ink carry it, the TreatyPanel true-state-chip cure, so the new role adds
 // no tinted callout to the deep-craft ratchet.
 const ROLE_BADGES = {
-  developer: { color: '#7c3aed', bg: 'rgba(124,58,237,0.12)', label: 'Developer' },
-  admin:     { color: '#dc2626', bg: 'rgba(220,38,38,0.12)', label: 'Admin' },
+  developer: { color: inked('#7c3aed'), bg: 'rgba(124,58,237,0.12)', label: 'Developer' },
+  admin:     { color: inked('#dc2626'), bg: 'rgba(220,38,38,0.12)', label: 'Admin' },
   support:   { color: SLATE_DEEP, bg: 'transparent', rule: SLATE_DEEP, label: 'Support' },
 };
 

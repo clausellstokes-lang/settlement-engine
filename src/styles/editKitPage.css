@@ -24,7 +24,7 @@
 .ek-page__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.125rem; }
 .ek-page__state { font-family: var(--_sans); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_rubric); }
 .ek-page__acts { display: inline-flex; align-items: center; gap: 0.75rem; }
-.ek-page__refused { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0.2rem 0 0; }
+.ek-page__refused { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_red); margin: 0.2rem 0 0; }
 .ek-page__heading { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0.8rem 0 0.4rem; }
 /* "Actions" at the heading's right end (a window under 80rem; organic/DossierRail.jsx): the heading leaves it its room */
 .lk-sl-jump[data-lifted] ~ .lk-sl-column .ek-page__heading { padding-right: calc(var(--lk-row-acts, 10rem) + 0.5rem); }
@@ -45,7 +45,7 @@
 .ek-dot { display: inline-block; inline-size: 0.75rem; block-size: 0.75rem; border-radius: 50%; }
 .ek-dot--ink { background-color: var(--_ink-body); }
 .ek-dot--sepia { background-color: var(--_ink-secondary); }
-.ek-dot--red { background-color: var(--_rubric); }
+.ek-dot--red { background-color: var(--_red); }
 .ek-dot--slate { background-color: var(--lk-slate); }
 /* the colour in use can be seen on its black blot: a thin ring of the paper's colour round its dot (row 1220) */
 [aria-checked="true"] .ek-dot { box-shadow: 0 0 0 1px var(--_ground); }

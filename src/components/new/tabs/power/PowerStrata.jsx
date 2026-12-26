@@ -22,7 +22,7 @@
  */
 
 import { useState } from 'react'; import { churchLineShown, houseNameShownIn } from '../../../../domain/display/churchLinesElsewhere.js'; import { tieLineShown } from '../../../../domain/display/tieLineShown.js'; // SOUTH ASIAN BUILD 1, U1
-import { FS, MUTED, BORDER, swatch } from '../../../theme.js'; import { bringTo } from '../../../dossier/bringTo.js';
+import { FS, MUTED, BORDER, swatch, seenThrough } from '../../../theme.js'; import { bringTo } from '../../../dossier/bringTo.js';
 import { Section } from '../../Primitives.jsx';
 import { FACTION_COLORS } from '../../tabConstants.js';
 import Button from '../../../primitives/Button.jsx';
@@ -172,7 +172,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
                   onClick: () => setOpenIdx(isExp ? null : i),
                   onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenIdx(isExp ? null : i); } },
                 } : {})}>
-                <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: accent, background: `${accent}14`, border: `1px solid ${accent}40`, padding: '1px 6px', flexShrink: 0 }}>
+                <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: accent, background: seenThrough(accent, '14'), border: `1px solid ${seenThrough(accent, '40')}`, padding: '1px 6px', flexShrink: 0 }}>
                   {isRuler ? 'Ruler' : p.bound ? 'Could contend' : 'Contender' /* D6 (G7): a power bound to the ruler could contend */}
                 </span>
                 <span style={{ fontSize: FS.md, fontWeight: 700, color: swatch.inkMag, flex: 1, minWidth: 0, lineHeight: 1.2 }}>
@@ -180,12 +180,12 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
                 </span>
                 <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[readerChipOf(settlement, p.name, p.archetype, reader)] || 'Other'}</span>
                 {p.powerLabel && (
-                  <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: powerLabelColor(p.powerLabel), background: `${powerLabelColor(p.powerLabel)}12`, border: `1px solid ${powerLabelColor(p.powerLabel)}30`, padding: '1px 5px', flexShrink: 0 }}>
+                  <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: powerLabelColor(p.powerLabel), background: seenThrough(powerLabelColor(p.powerLabel), '12'), border: `1px solid ${seenThrough(powerLabelColor(p.powerLabel), '30')}`, padding: '1px 5px', flexShrink: 0 }}>
                     {p.powerLabel}
                   </span>
                 )}
                 {isRuler && risk && showCoupChip && (
-                  <span aria-label={`Coup risk: ${risk.label}`} style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: risk.color, background: `${risk.color}12`, border: `1px solid ${risk.color}40`, padding: '1px 5px', flexShrink: 0 }}>
+                  <span aria-label={`Coup risk: ${risk.label}`} style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: risk.color, background: seenThrough(risk.color, '12'), border: `1px solid ${seenThrough(risk.color, '40')}`, padding: '1px 5px', flexShrink: 0 }}>
                     {risk.label}
                   </span>
                 )}
@@ -342,7 +342,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
           <Button variant="ghost" size="sm"
             aria-label={`${r.name} ${holds ? 'holds power' : r.powerBound ? 'could contest the seat' : 'contests the seat'}, jump to its power card`} onClick={(e) => { e.stopPropagation(); onJumpToPower(r.name); }}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); }}
-            style={{ minHeight: 0, borderRadius: 0, fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: powerGold, background: `${powerGold}12`, border: `1px solid ${powerGold}40`, padding: '1px 6px', flexShrink: 0 }}>
+            style={{ minHeight: 0, borderRadius: 0, fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: powerGold, background: seenThrough(powerGold, '12'), border: `1px solid ${seenThrough(powerGold, '40')}`, padding: '1px 6px', flexShrink: 0 }}>
             {holds ? '↑ Holds power' : r.powerBound ? 'Could contest the seat' : 'Contests the seat'}
           </Button>
         )}
@@ -352,7 +352,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
       </div>
 
       {memberCount > 0 && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 9px 3px 24px', background: `${c}08`, borderLeft: `2px solid ${c}30` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 9px 3px 24px', background: seenThrough(c, '08'), borderLeft: `2px solid ${seenThrough(c, '30')}` }}>
           <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: c }}>{'↳'}</span>
           <span style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3 }}>{memberCount} member{memberCount !== 1 ? 's' : ''}
             {ranked.map(({ npc, rank }) => (
@@ -363,7 +363,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
       )}
 
       {leaderless && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 9px 3px 24px', background: `${c}08`, borderLeft: `2px solid ${c}30` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 9px 3px 24px', background: seenThrough(c, '08'), borderLeft: `2px solid ${seenThrough(c, '30')}` }}>
           <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: c }}>{'↳'}</span>
           <span style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3 }}>{leaderless}</span>
         </div>
@@ -428,8 +428,8 @@ export function TheWeb({ groups, conflicts = [] }) {
         {groups.map((g) => {
           const meta = metaFor(g.kind);
           return (
-            <div key={g.kind} style={{ border: `1px solid ${meta.color}30`, borderLeft: `3px solid ${meta.color}` }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', background: meta.bg, borderBottom: `1px solid ${meta.color}20` }}>
+            <div key={g.kind} style={{ border: `1px solid ${seenThrough(meta.color, '30')}`, borderLeft: `3px solid ${meta.color}` }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', background: meta.bg, borderBottom: `1px solid ${seenThrough(meta.color, '20')}` }}>
                 <span aria-hidden="true" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: meta.color, fontWeight: 800 }}>{meta.glyph}</span>
                 <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: meta.color }}>{meta.label}</span>
                 <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>({g.edges.length})</span>
