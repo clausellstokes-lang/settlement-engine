@@ -12,7 +12,7 @@ import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/
 import { type, palette, pt, space } from '../theme.js';
 import { Heading } from '../primitives/Heading.jsx'; import { Again, Continued } from '../primitives/PageChrome.jsx';
 import { StateProse, statePositions } from '../primitives/StateProse.jsx';
-import { safe } from '../lib/format.js';
+import { starred } from '../primitives/Dense.jsx'; import { safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
@@ -57,7 +57,7 @@ export function EntryBlock({ name, state = '', facts = [], again = null, childre
     <View wrap={false} style={{ paddingVertical: 2.7, borderBottom: `0.5pt solid ${palette.border}` }}>
       {again}
       <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.second }}>
-        <Text style={{ ...type.body_em, fontSize: pt['9.5'] }}>{safe(name)}</Text>
+        <Text style={{ ...type.body_em, fontSize: pt['9.5'] }}>{starred(safe(name))}</Text>
         {state ? <Text style={{ color: supplyInkOf(state) === 'quiet' ? palette.muted : palette.bad }}>{safe(` · ${state}`)}</Text> : null}
         {beside.length > 0 ? safe(` · ${beside.join(' · ')}`) : ''}
       </Text>

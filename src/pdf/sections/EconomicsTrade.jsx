@@ -14,7 +14,7 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, StatStrip, RegisterHead, SafeText, WordColumns } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, StatStrip, RegisterHead, SafeText, WordColumns, starred } from '../primitives/Dense.jsx';
 import { economicsHeadline, economicsTone } from '../lib/headlines.js';
 import { type, palette, space, pt } from '../theme.js';
 import { cap, num, smart, label, safe, humanize } from '../lib/format.js';
@@ -313,7 +313,7 @@ function GoodsList({ title, items, empty, word, mark = () => '', custom = () => 
           lineHeight, as every fixed text (PageChrome.jsx says why). */}
       <Text fixed style={{ ...type.label, marginBottom: 2 }}>{title}</Text>
       {items.length > 0
-        ? orderByName(items, word).map((item, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{word(item)}{mark(item) ? <Text style={{ fontWeight: 700, color: palette.gold }}>{` ${mark(item)}`}</Text> : null}</Text>)
+        ? orderByName(items, word).map((item, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{starred(word(item))}{mark(item) ? <Text style={{ fontWeight: 700, color: palette.gold }}>{` ${mark(item)}`}</Text> : null}</Text>)
         : <SafeText style={{ ...type.caption, fontStyle: 'italic' }}>{empty}</SafeText>}
       <KeyLine marks={marks} />
     </View>

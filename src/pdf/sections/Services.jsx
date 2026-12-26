@@ -14,7 +14,7 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, LabelBlock, WordColumns } from '../primitives/Dense.jsx';
+import { ChapterBand, LabelBlock, WordColumns, starred } from '../primitives/Dense.jsx';
 import { Heading } from '../primitives/Heading.jsx';
 import { type, palette, space, pt, SIZE } from '../theme.js';
 import { CUSTOM_MARK, KeyLine } from './Register.jsx';
@@ -128,7 +128,7 @@ function CategoryCard({ cat, town, priceOf, first = false }) {
         {[said.slice(0, per), said.slice(per)].map((half, c) => (
           <View key={c} style={{ flex: 1, paddingRight: c ? 0 : 14 }}>
             {half.map((s, i) => (
-              <Text key={i} style={{ ...type.body, fontSize: SIZE.register, lineHeight: 1.29 }}>{s.name}{s.word ? <Text style={{ ...type.small, color: palette.muted }}>{`  ${s.word}`}</Text> : null}</Text>
+              <Text key={i} style={{ ...type.body, fontSize: SIZE.register, lineHeight: 1.29 }}>{starred(s.name)}{s.word ? <Text style={{ ...type.small, color: palette.muted }}>{`  ${s.word}`}</Text> : null}</Text>
             ))}
           </View>
         ))}

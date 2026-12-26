@@ -375,6 +375,12 @@ export function FactColumns({ rows, columns = 3 }) {
   );
 }
 
+/** A name and the star of a maker's own content behind it: the star in the red of every mark, wherever a list prints it. @param {string} words */
+export function starred(words) {
+  const own = typeof words === 'string' ? /^(.*\S)\s+\*$/s.exec(words) : null;
+  return own ? <>{own[1]}<Text style={{ fontWeight: 700, color: palette.gold }}>{' *'}</Text></> : words;
+}
+
 /** Words in columns, read down each: a list of goods or grounds, as the page sets it. */
 export function WordColumns({ items, columns = 3, style = undefined }) {
   const per = Math.ceil(items.length / columns);
@@ -382,7 +388,7 @@ export function WordColumns({ items, columns = 3, style = undefined }) {
     <View style={{ flexDirection: 'row', ...style }}>
       {Array.from({ length: columns }, (_, c) => (
         <View key={c} style={{ flex: 1, paddingRight: c < columns - 1 ? 12 : 0 }}>
-          {items.slice(c * per, (c + 1) * per).map((w, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{w}</Text>)}
+          {items.slice(c * per, (c + 1) * per).map((w, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{starred(w)}</Text>)}
         </View>
       ))}
     </View>
