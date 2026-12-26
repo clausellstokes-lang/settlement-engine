@@ -59,8 +59,7 @@ describe('town editor: a person\'s secret, another option', () => {
           if ('value' in change) expect(after.secret.what, label).toBe(change.value);
           expect(after.secret, label).toEqual({ what: row.what, stakes: row.stakes });
           expect(out.delta[0], label).toEqual({ op: 'change', thing: { kind: 'person', id: card.id }, field: 'secret', cause: 'attribute_set' });
-          // round 2: a line the maker chose is marked as theirs beside it (`townPlaces.chosen`)
-          for (const line of out.delta.filter((l) => l.thing.name !== 'townPlaces')) expect(line.thing, label).toEqual({ kind: 'person', id: card.id });
+          for (const line of out.delta) expect(line.thing, label).toEqual({ kind: 'person', id: card.id });
           if (out.delta.some((/** @type {any} */ l) => l.cause === 'goal_refused_beside_secret')) refused += 1;
           if (out.delta.some((/** @type {any} */ l) => l.cause === 'secret_presentation_redealt')) { bound += 1; expect(after.presentation, label).not.toEqual(card.presentation); }
           if (BOUND.has(JSON.stringify(card.presentation ?? null))) expect(out.delta.some((/** @type {any} */ l) => l.cause === 'secret_presentation_redealt') || out.left.some((/** @type {any} */ l) => l.cause === 'presentation_unfit'), `${label}: a presentation drawn from the old secret`).toBe(true);

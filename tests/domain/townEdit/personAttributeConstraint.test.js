@@ -54,11 +54,9 @@ describe('a person\'s constraint', () => {
         expect(done.ok, JSON.stringify(done.code)).toBe(true);
         const now = cardOf(done.town.settlement, p.id).activeConstraint;
         if (words === null) expect(options).toContain(now); else expect(now).toBe(words);
-        // round 2: a line the maker chose or wrote is marked as theirs (`townPlaces.chosen`), so that no later change deals it again
-        const marked = words === null ? [] : [['change', 'part', undefined]];
-        expect(done.delta.map((l) => [l.op, l.thing.kind, l.field])).toEqual([['change', 'person', 'activeConstraint'], ...marked]);
+        expect(done.delta.map((l) => [l.op, l.thing.kind, l.field])).toEqual([['change', 'person', 'activeConstraint']]);
         expect(unlistedDifferences(s, done.town.settlement, done.delta)).toEqual([]);
-        expect(without({ ...done.town.settlement, townPlaces: s.townPlaces, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...unmarked(q) } : q)) }, p.id)).toBe(without(s, p.id));
+        expect(without({ ...done.town.settlement, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...unmarked(q) } : q)) }, p.id)).toBe(without(s, p.id));
       }
       expect(applyTownChange(save, change(p.id, { value: 'Not a line of the post.' }))).toMatchObject({ ok: false, code: 'not_an_option' });
       expect(applyTownChange(save, change(p.id, { typed: 'a\nb' }))).toMatchObject({ ok: false, code: 'bad_words' });

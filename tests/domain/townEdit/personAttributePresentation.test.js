@@ -52,9 +52,7 @@ describe('town editor: a person\'s presentation, another option', () => {
           expect(row, label).toBeTruthy();
           if ('value' in change) expect(after.presentation.impression, label).toBe(change.value);
           expect(after.presentation, label).toEqual({ ...card.presentation, ...row });
-          // round 2: a line the maker chose is marked as theirs (`townPlaces.chosen`), so that no later change deals it again
-          const marked = 'value' in change ? [{ op: 'change', thing: { kind: 'part', name: 'townPlaces' }, cause: 'people_of_power' }] : [];
-          expect(out.delta, label).toEqual([{ op: 'change', thing: { kind: 'person', id: card.id }, field: 'presentation', cause: 'attribute_set' }, ...marked]);
+          expect(out.delta, label).toEqual([{ op: 'change', thing: { kind: 'person', id: card.id }, field: 'presentation', cause: 'attribute_set' }]);
           expect(unlistedDifferences(s, out.town.settlement, out.delta), label).toEqual([]);
           // the stored row is what the simulator's last passes leave: its reflexives bound, the town's pass of the pairs moving nothing
           expect(boundReflexives(after), label).toEqual(after);

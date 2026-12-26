@@ -47,10 +47,7 @@ describe('(PT) the maker\'s own words on a person\'s lines', () => {
       const result = step(town, { kind: 'set-person-attribute', id, attribute, ...(part ? { part } : {}), typed: `  ${words}  ` });
       expect(result.ok, `${attribute} ${part}: ${result.code}`).toBe(true);
       expect(at(card(result.town.settlement, id)), `${attribute} ${part}`).toBe(words);
-      // round 2, after: words a maker wrote for a line that a change would deal again are marked as theirs beside it (`townPlaces.chosen`)
-      const marked = result.delta.filter((l) => l.thing.name === 'townPlaces');
-      expect(result.delta.filter((l) => !marked.includes(l))).toEqual([expect.objectContaining({ op: 'change', thing: { kind: 'person', id }, cause: 'attribute_typed' })]);
-      expect(marked).toHaveLength(['goal', 'constraint', 'secret', 'presentation', 'hook'].includes(attribute) ? 1 : 0);
+      expect(result.delta).toEqual([expect.objectContaining({ op: 'change', thing: { kind: 'person', id }, cause: 'attribute_typed' })]);
       expect(unlistedDifferences(town, result.town.settlement, result.delta), `${attribute} ${part}`).toEqual([]);
     }
   });

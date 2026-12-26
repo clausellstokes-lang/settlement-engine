@@ -38,9 +38,7 @@ describe('town editor: a person\'s hook, another option', () => {
         const chosen = applyTownChange(save, { kind: 'set-person-attribute', id: card.id, attribute: 'hook', value: first.options[0] });
         expect(chosen.ok, `${label}: ${chosen.code}`).toBe(true);
         expect(chosen.town.settlement.npcs.find((/** @type {any} */ p) => p.id === card.id).plotHooks, label).toEqual([first.options[0]]);
-        expect(chosen.delta, label).toEqual([{ op: 'change', thing: { kind: 'person', id: card.id }, field: 'plotHooks', cause: 'attribute_set' },
-          // round 2: a line the maker chose is marked as theirs (`townPlaces.chosen`), so that no later change deals it again
-          { op: 'change', thing: { kind: 'part', name: 'townPlaces' }, cause: 'people_of_power' }]);
+        expect(chosen.delta, label).toEqual([{ op: 'change', thing: { kind: 'person', id: card.id }, field: 'plotHooks', cause: 'attribute_set' }]); // the mark is on the card, and has no line of its own
         expect(unlistedDifferences(s, chosen.town.settlement, chosen.delta), label).toEqual([]);
         const asked = applyTownChange(save, { kind: 'set-person-attribute', id: card.id, attribute: 'hook', ask: 2 });
         expect(asked.ok, label).toBe(true);

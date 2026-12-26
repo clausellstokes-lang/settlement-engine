@@ -382,7 +382,8 @@ const KEEP = [
   { seed: 'r2r-city-10', pool: 'DS-ECO-10::POSTURE: entrepot', keep: 2, text: /yards are as busy as its workshops/, why: 'a calm city with yards and workshops' },
   { seed: 'r2r-hamlet-4', law: 2, pool: 'DS-GEN-13::COMMERCE: a market, no guild', keep: 2, text: /No guild keeps a house at/, why: 'no guild house and no guild power' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2r-city-11; r2r-city-2 is the first town of its case where it does
-  { seed: 'r2r-city-2', pool: 'DS-ECO-8::PROSPEROUS', keep: 1, text: /has money to spend/, why: 'calm, no debt' },
+  // RE-KEYED 2026-12-26: r2r-city-2 is comfortable with round 2's figures of its powers and trade; r2r-city-27 is the lowest city that draws v1
+  { seed: 'r2r-city-27', pool: 'DS-ECO-8::PROSPEROUS', keep: 1, text: /has money to spend/, why: 'calm, no debt' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v4 no longer draws at r2r-city-26; r2r-city-0 is the first town of its case where it does
   { seed: 'r2r-city-0', pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', keep: 4, text: /without anyone writing them down/, why: 'no siege' },
   { seed: 'r2r-city-10', pool: 'DS-GEN-13::ENTREPOT', keep: 1, text: /handles more than the town could ever use/, why: 'no plague' },
