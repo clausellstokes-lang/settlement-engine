@@ -59,7 +59,7 @@ export function hallAsItStands(text, r) {
 }
 
 /** Whether anybody from here is under arms: a garrison, a militia, a watch or a hired company. @param {any} r @returns {boolean} */
-const forceKept = (r) => { const f = standingDefenseForces(r); return f.garrison.present || f.militia.present || f.watch.present || f.mercenary.present; };
+const forceKept = (r) => { const f = standingDefenseForces(r); return f.garrison.present || f.militia.present || f.watch.present || defenseFactsOf(r).hasMercenary; };
 
 /**
  * THE GUARD THAT IS NOT THERE: the writer takes walls, a citadel or a hireling hall for an armed house, and where no force stands beside them its
@@ -130,7 +130,7 @@ export function gatesAsTheyStand(text, r) {
 /** The body that would meet a danger, as a sentence names it, the paid before the unpaid; null where nobody is under arms. @param {any} r @returns {string | null} */
 function defendersOf(r) {
   const f = standingDefenseForces(r);
-  return f.garrison.present ? 'the garrison' : f.militia.present ? 'the militia' : f.watch.present ? 'the watch' : f.mercenary.present ? 'a hired company' : null;
+  return f.garrison.present ? 'the garrison' : f.militia.present ? 'the militia' : f.watch.present ? 'the watch' : defenseFactsOf(r).hasMercenary ? 'a hired company' : null;
 }
 /** @param {string} s @returns {string} */
 const headed = (s) => s.charAt(0).toUpperCase() + s.slice(1);

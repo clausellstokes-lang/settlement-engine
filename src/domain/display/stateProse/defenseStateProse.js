@@ -740,7 +740,7 @@ export function defenseThreatProse(settlement, options = {}) {
   // so the Invasion row's sentence, and the supply clause beside it, are SILENT there; the bar prints. FOR THE
   // JOIN: the corpus owes a pool for "walls and a watch only" and for "a watch only".
   const watch = forces.watch.present;
-  const contracted = forces.mercenary.present;
+  const contracted = defenceOf(settlement).mercenary; // a free company's hall is a hired company, as the guard's line reads it
   const force = garrison || militia || watch || contracted;
   const watchOnly = watch && !garrison && !militia && !contracted, corpus2 = corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-2', settlement); // ROUND 1 (3, D2)
 
@@ -1661,13 +1661,15 @@ export function defenseForcesProse(settlement, options = {}) {
   // lines are read as if the occupation were not there, so the two pages agree.
   const companyStopped = hireStoppedBy(settlement, 'company'), charterStopped = hireStoppedBy(settlement, 'charter');
   const working = companyStopped ? options : hiresAnswered(settlement, given);
-  const contractedKey = contractedForcePoolKey(forces);
+  // A free company that is the place's only force is a contracted one: the line that no force stands gives way to the contracted line, its clause beside it.
+  const companyAlone = forceCorePoolKey(forces) === 'NO organized force at all' && defenceOf(settlement).mercenary;
+  const contractedKey = companyAlone ? 'mercenary / contracted forces PRESENT' : contractedForcePoolKey(forces);
   const freeCompanyKey = freeCompanyFixturePoolKey(settlement?.economicState?.compound?.inst);
 
   // one charter hall or a city's several guilds: said here, for the page, the print and the shared copy alike
   return eachSaidOfMany(Object.freeze({
     fortification: rungWith(fortificationPoolKey(forces.walls.present), gatesFixturePoolKey(settlement?.economicState?.compound?.inst, forces.walls.present)),
-    force: rungWith(forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey && companyStopped ? 'mercenary / contracted forces PRESENT' : freeCompanyKey),
+    force: rungWith(companyAlone ? null : forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey && companyStopped ? 'mercenary / contracted forces PRESENT' : freeCompanyKey),
     contracted: rungWith(contractedKey, companyStopped ? null : freeCompanyKey, working),
     charter: rungWith(charterPoolKey(forces, config.monsterThreat), charterStopped ? null : charterFixturePoolKey(settlement?.economicState?.compound?.inst, forces.charter.present)),
     arcane: rungWith(

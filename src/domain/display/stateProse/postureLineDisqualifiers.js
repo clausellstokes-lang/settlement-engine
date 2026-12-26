@@ -49,6 +49,7 @@
  * Pure: no randomness, no clock, no write. One view per struck set.
  */
 import { standingDefenseForces } from '../../institutions/defenseInstitutionBuckets.js';
+import { defenceOf } from '../../facts/defence.js';
 import { raidGetsThrough, raidSeenOff } from '../threatAssessment.js'; // SLIPS (17, 32, 121): the raid's one answer, the Invasion & War row's
 
 /** @typedef {'at war' | 'under siege' | 'a force stands' | 'no walls' | 'no watch or garrison' | 'a raid is seen off' | 'a raid gets through'} PostureLineFact */
@@ -117,9 +118,10 @@ export function corpusAdmittingPostureLines(corpus, settlement) {
   const atWar = underSiege || types.includes('wartime');
   const occupied = types.includes('occupied');
   const forces = standingDefenseForces(settlement);
-  const force = forces.garrison.present || forces.militia.present || forces.watch.present || forces.mercenary.present;
+  const hired = defenceOf(settlement).mercenary; // a free company's hall is a hired company, as the guard's line reads it
+  const force = forces.garrison.present || forces.militia.present || forces.watch.present || hired;
   const chainMilitary = /** @type {{ defenseProfile?: { chainModifiers?: { military?: unknown } } } | null | undefined} */ (settlement)?.defenseProfile?.chainModifiers?.military;
-  const supplyShort = (forces.garrison.present || forces.militia.present || forces.mercenary.present)
+  const supplyShort = (forces.garrison.present || forces.militia.present || hired)
     && typeof chainMilitary === 'number' && Number.isFinite(chainMilitary) && chainMilitary < 0;
   const raid = raidSeenOff(settlement);
   const strikeWhole = occupied || guardOnPaper(settlement) || supplyShort;

@@ -223,7 +223,7 @@ function tell(s, r, said) {
   if (!telling) return null;
   // WHERE IT IS HEARD
   const place = r.place && str(r.place.name) ? r.place : null;
-  const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
+  const tellers = place ? tellersOf(s, str(place.family)) : 'teller.none';
   const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseWhere(str(place.name), s) : '', teller: pick(tellers, 'teller') });
   // THE MAKER'S FOLD
   const { kind, so } = soOf(s, r, fill, toldLine);
@@ -300,6 +300,9 @@ function fillOf(s, r) {
   return { fill, told };
 }
 
+/** Who tells it at a house of this family: nobody of the watch where the place keeps no force of its own. @param {Record<string, unknown>} s @param {string} family @returns {string} */
+const tellersOf = (s, family) => (RUMOR_LINES[`teller.${family}`] && !(family === 'watch' && !factsOf(s).orderForce.kept) ? `teller.${family}` : 'teller.none');
+
 /**
  * WHERE A RUMOUR IS HEARD, at a house the maker chose by its name ('' for nowhere): the town's own lines, drawn on the rumour's id.
  * @param {Record<string, unknown>} s @param {string} id @param {string} name @returns {string}
@@ -309,7 +312,7 @@ function heardAt(s, id, name) {
   const house = name ? liveInstitutions(s).find((/** @type {unknown} */ i) => str(rec(i)?.name) === name) : null;
   if (!house) return put(pick('heard.none', 'heard'), { teller: pick('teller.none', 'teller') });
   const family = houseFamilyOf(house) || '';
-  const tellers = RUMOR_LINES[`teller.${family}`] ? `teller.${family}` : 'teller.none';
+  const tellers = tellersOf(s, family);
   return put(pick('heard', 'heard'), { place: houseWhere(name, s), teller: pick(tellers, 'teller') });
 }
 

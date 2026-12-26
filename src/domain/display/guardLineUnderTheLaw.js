@@ -336,12 +336,19 @@ const REASONS_OF_ITS_OWN = Object.freeze(/** @type {Array<[string, string]>} */ 
   [' has no garrison and no professional watch to man its walls.', ' has no garrison and no professional watch.'],
   ['The settlement will not hold: its defences are barely maintained and the defenders are few, because so little is spent on them.', 'Its defences are barely maintained, because so little is spent on them.'],
 ]));
+/** The reasons that say no force stands, which the writer gives a place whose only force is a free company, and each in its own words for a place with one. */
+const BESIDE_A_COMPANY = Object.freeze(/** @type {Array<[string, string]>} */ ([
+  ['Embattled region with no fortification or military force. With creatures pressing in all the time, the settlement cannot last without defences.',
+    'Embattled region with no fortification. Creatures press in all the time, and the defenders have no wall or palisade to stand behind.'],
+  ['Embattled region with no military force. The defences have no garrison, militia or mercenaries to hold them.', FUNDED_EMBATTLED_NO_FORCE],
+]));
 /**
  * A defence vulnerability's reason as printed: "forces are present and paid" only where a paid force stands.
  * @param {string} reason @param {unknown} record @returns {string}
  */
 export function fundingReasonAsPrinted(reason, record) {
   if (record && activeCrisisTypes(record).includes('occupied')) return REASONS_OF_ITS_OWN.reduce((out, [was, is]) => out.replace(was, is), String(reason));
+  if (defenceOf(/** @type {Parameters<typeof defenceOf>[0]} */ (record)).mercenary) reason = BESIDE_A_COMPANY.reduce((out, [was, is]) => out.replace(was, is), String(reason));
   if (!String(reason).startsWith(FUNDED_EMBATTLED_SHOWN)) return reason;
   const f = orderForceOf(record);
   if (f.paid) return reason;

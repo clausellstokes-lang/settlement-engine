@@ -172,5 +172,7 @@ export const CLASSES = Object.freeze([
   ['7: no guard is named where nobody keeps one', (p) => !isKept(p) && !has(p, /adventurers'/i) && /local guard|where the guard sees them|The guard keeps the gates/.test(`${p.guard}\n${p.safety}`)],
   ['2: the Power page sends no quarrel to the priests where another judges', (p) => !!p.judge && !/^the priests?$/.test(p.judge) && /takes its quarrels over land and law/.test(p.power)],
   ['13: a watch that was never meant for war does not keep the walls in one', (p) => /a watch to keep (?:them|it)\./.test(p.invasion)],
+  ['7: a hired company that stands is a force, a free company among them', (p) => has(p, /free company|mercenary quarter/i) && /no organized force|no one trained to hold|nobody (?:is )?organized|nobody under arms|nobody to put on them|admit that nobody does|no military force|or military force|nobody can name anyone|people nobody has trained/.test([p.drawn, p.headline, p.beasts, p.invasion, p.weak].join('\n'))],
+  ['4: beside an occupation a siege turns on nobody of the place who holds its works', (p) => p.crises.includes('occupied') && /siege turns on the (?!granar)/.test(p.hooks)],
   ['4: under an occupation nobody of the place keeps its gates, its order or its lookout', (p) => p.crises.includes('occupied') && OWN_PEOPLE_KEEP.test([p.guard, p.safety, p.told, p.support, p.economy, p.scene, p.cards, p.pressure, p.powers, p.weak, p.hooks, p.heads].join('\n'))],
 ]);

@@ -59,7 +59,7 @@ const clergyStand = clergyHouseStands;
  */
 export const forceStands = (r) => {
   const f = standingDefenseForces(r);
-  return f.garrison.present || f.militia.present || f.watch.present || f.mercenary.present;
+  return f.garrison.present || f.militia.present || f.watch.present || defenseFactsOf(r).hasMercenary; // a free company's hall is a hired company, as the guard's line reads it
 };
 
 /** Every band: a sentence that judges nothing is true under each. */
@@ -463,7 +463,7 @@ export function raidSeenOff(r) {
   const band = scoreBand(score);
   if (band === 'STRONG' || band === 'ADEQUATE') return someoneArmed(r);
   const f = standingDefenseForces(r);
-  return band === 'WEAK' && (f.garrison.present || f.militia.present || f.mercenary.present);
+  return band === 'WEAK' && (f.garrison.present || f.militia.present || defenseFactsOf(r).hasMercenary);
 }
 
 /**

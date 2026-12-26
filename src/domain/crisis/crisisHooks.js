@@ -324,7 +324,9 @@ export function crisisHooksOf(settlement, entry, facts = settlementHookFacts(set
   }
 
   const { lever, loser, alone } = leverAndLoserOf(cast, s);
-  if (lever) {
+  // ROUND 2 (force, 4): beside an occupation nobody of the place holds its works or its watch against a siege, so nobody wins them over
+  const theirs = kind === 'under_siege' && occupiersHold(settlement) && !/granar/i.test(str(lever?.institution));
+  if (lever && !theirs) {
     const text = speakTrue((n) => leverSentence(n, lever.institution, str(lever.holderName), loser, s, alone), noun, facts);
     if (text) {
       out.push({ text, bound: 'lever', link: loser ? { kind: 'faction', id: loser.factionId, label: loser.factionId } : null });

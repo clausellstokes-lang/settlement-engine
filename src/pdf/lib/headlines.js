@@ -316,6 +316,7 @@ export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 
   // ROUND 2 (force, 4): under an occupation the works are named alone. The row beneath says that the occupiers hold them, so no force of the
   // place holds them here, and nothing is said of who does or does not.
   const occupied = crisisOf(record ?? { stress: def.stress }).has('occupied');
+  const hired = defenceOf(record).mercenary; // a free company's hall is a hired company, though no bucket of the profile holds it
   let what;
   if (occupied) what = wall ?? 'no walls';
   else if (wall && force) what = `${wall}, held by ${force}`;
@@ -324,7 +325,7 @@ export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 
     // (its ARMED FORCES groups beside the fortifications: a hedge wizard under Arcane Defense, hl-1204-hamlet-slavic-11).
     const af = def.armedForces;
     const forcePrints = FORCE_GROUPS.some((k) => (af?.[k] || []).length > 0);
-    what = forcePrints ? wall : `${wall}, and no one trained to hold it`;
+    what = forcePrints || hired ? wall : `${wall}, and no one trained to hold it`;
   }
   else if (force) {
     // AR-21b (the fifteenth chair's ruling, 2026-12-04): "is all that stands guard" claims the force is the only one, so it
@@ -344,7 +345,7 @@ export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 
     // none is handed, the head says "no walls" alone. (JOIN-1: read over every group the slice carries, not by naming
     // them, so the line answers no fact by a name test: tests/lint/factLayers.walker.test.js READERS.)
     const af = def.armedForces;
-    const noGroup = !!af && !Object.values(af).some((rows) => Array.isArray(rows) && rows.length > 0);
+    const noGroup = !!af && !hired && !Object.values(af).some((rows) => Array.isArray(rows) && rows.length > 0);
     what = noGroup ? 'no walls and no organized force' : 'no walls';
   }
   // The readiness label carries the grade; the 0-100 mean stays in the section's bars (a digit
@@ -565,3 +566,4 @@ export function relationshipsHeadline(rel) {
 }
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // row 1533: a group by the word its heading prints
 import { crisisOf } from '../../domain/facts/crisisKind.js'; // ROUND 2 (force): the occupation, for the head on Defence
+import { defenceOf } from '../../domain/facts/defence.js'; // and the hired company

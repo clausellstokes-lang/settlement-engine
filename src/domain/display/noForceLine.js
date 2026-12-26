@@ -9,13 +9,16 @@
  */
 
 import { crisisOf } from '../facts/crisisKind.js';
+import { defenceOf } from '../facts/defence.js';
 
 /** The tab's two halves: the bold lead, and the rest. */
 export const NO_FORCE_LEAD = 'No organized force.';
 export const NO_FORCE_REST = 'Armed citizens are the only defence.';
 
 /**
- * Whether the line is said of this place. Under an occupation it is not: the arms in the place are the occupiers' (ROUND 2, force, 4).
+ * Whether the line is said of this place. Under an occupation it is not: the arms in the place are the occupiers' (ROUND 2, force, 4); nor where
+ * a hired company stands, whose hall has no card among the forces.
  * @param {unknown} record the settlement as the page is handed it @returns {boolean}
  */
-export const noForceLineSaid = (record) => !crisisOf(/** @type {Parameters<typeof crisisOf>[0]} */ (record)).has('occupied');
+export const noForceLineSaid = (record) => !crisisOf(/** @type {Parameters<typeof crisisOf>[0]} */ (record)).has('occupied')
+  && !defenceOf(/** @type {Parameters<typeof defenceOf>[0]} */ (record)).mercenary;

@@ -40,6 +40,9 @@ import { institutionDisplayNameShownIn } from '../../src/domain/display/institut
 import { defworkFill } from '../../src/domain/display/stateProse/defenseStateProse.js';
 import { standingDefenseForces } from '../../src/domain/institutions/defenseInstitutionBuckets.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
+import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
+import { fundingReasonAsPrinted } from '../../src/domain/display/guardLineUnderTheLaw.js';
+import { crisisHooksOf } from '../../src/domain/crisis/crisisHooks.js';
 
 afterEach(cleanup);
 /** @type {any} */ let hungry;
@@ -163,6 +166,28 @@ describe('the third reading: what stands beside the printed page', () => {
     expect(shown).not.toBe('citadel');
     expect(defworkFill(standingDefenseForces(steppe), steppe)).toBe(shown);
     expect(defworkFill(standingDefenseForces(steppe))).toBe('citadel');
+  });
+  test('a free company alone is a force, on the page, in the book and among the weaknesses', () => {
+    const s = changed(born('b-town-901'), 'nohall+nowatch+walls+gates');
+    const held = { ...s, institutions: [...s.institutions.filter((/** @type {any} */ i) => !/free company|mercenar/i.test(i.name)), { name: 'Free company hall', category: 'Defense', status: 'active', desc: '' }] };
+    const said = (/** @type {any} */ at) => [render(<DefenseTab settlement={at} />).container.textContent, leavesOf(<DefenseSecurity settlement={at} vm={buildViewModel({ settlement: at, phase: 'canon' })} stateProse={null} narrativeMode={false} />).join(' ')]
+      .map((text) => /no organized force|Armed citizens are the only defence|no one trained to hold|nobody (?:is )?organized|admit that nobody does/i.test(String(text)));
+    expect([said({ ...held, institutions: held.institutions.slice(0, -1) }), said(held)]).toEqual([[true, true], [false, false]]);
+    const none = 'Embattled region with no military force. The defences have no garrison, militia or mercenaries to hold them.';
+    expect([fundingReasonAsPrinted(none, held), fundingReasonAsPrinted(none, place(['Town walls'], {}))]).toEqual(['Embattled region. Fortification stands, but the pressure on it never lets up.', none]);
+  });
+  test('a siege turns on the watch, and beside an occupation on nobody who holds the works', () => {
+    const watched = changed(changed(born('b-village-901'), 'nowatch+watch'), 'siege');
+    const both = changed(watched, 'occ');
+    const hooks = (/** @type {any} */ s) => crisisHooksOf(s, [s.stress].flat().find((/** @type {any} */ e) => e.type === 'under_siege')).map((h) => h.text).join(' ');
+    expect(hooks(watched)).toMatch(/siege turns on the/);
+    expect(hooks(both)).not.toMatch(/siege turns on the/);
+  });
+  test('nobody of a watch tells a rumour where the place keeps none', () => {
+    const heard = (/** @type {any} */ s) => townRumorWordsOf(s).map((r) => r.heard).filter((x) => /watch sergeant|sentry|recruit|gatekeeper|guard off duty/.test(x));
+    const towns = [0, 1, 2, 3].map((i) => changed(born(`b-city-${i}`), 'nowatch'));
+    expect(towns.every((s) => !orderForceOf(s).kept)).toBe(true);
+    expect(towns.flatMap(heard)).toEqual([]);
   });
   test('no line is offered of a guard that is not there', () => {
     const bare = changed(born('b-town-1'), 'nohall+nowatch+walls');

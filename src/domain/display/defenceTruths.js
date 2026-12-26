@@ -187,7 +187,7 @@ export const someoneMetHere = (r) => tollTakenHere(r) || standing(r).some((n) =>
 /** Whether an armed body of any kind stands: a garrison, a watch, a militia, hired swords or a charter hall. @param {Rec} r @returns {boolean} */
 export function someoneArmed(r) {
   const f = standingDefenseForces(r);
-  return f.garrison.present || f.watch.present || f.militia.present || f.mercenary.present || f.charter.present;
+  return f.garrison.present || f.watch.present || f.militia.present || defenceOf(r).mercenary || f.charter.present;
 }
 
 // ── D2: WHY A PLACE IS LEFT ALONE, ONLY AS THE RECORD HOLDS IT ──
