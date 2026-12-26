@@ -31,6 +31,8 @@ const SLOTS = Object.freeze({
   'so.true.secret': ['person'], 'so.half.secret': ['person', 'wrong'], 'so.true.crime': ['house'], 'so.half.crime': ['house', 'wrongHouse'],
   'so.true.trouble': ['power', 'trouble'], 'so.half.trouble': ['rightPower', 'power', 'trouble'], 'so.true.cold-tie': ['person', 'other'],
   'so.half.cold-tie': ['person', 'other', 'wrong'], 'so.true.cold-power': ['power', 'otherPower'], 'so.half.cold-power': ['power', 'rightPower', 'otherPower'],
+  // what is so of a bad feeling told of two, by the kind of what lies between them (2026-12-25)
+  'so.cold': ['person', 'other'], 'so.cold.half': ['person', 'other', 'wrong'], 'so.cold-powers': ['power', 'otherPower'], 'so.cold-powers.half': ['power', 'rightPower', 'otherPower'],
   'so.true.debt': ['person', 'other'], 'so.half.debt': ['person', 'other'], 'so.debt': ['person', 'other'], 'so.true.want': ['good'], 'so.true.bond': ['person', 'other'], 'so.false': ['target'],
   // the maker's line under a dead wrong rumor of a matter with a line of its own (RUMORS REDESIGN 2; T-6 point 3 (c))
   'so.false.debt': ['target'], 'so.false.cold-tie': ['target', 'other'],

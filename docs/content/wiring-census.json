@@ -2,9 +2,9 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "9a9ce972394f1c62c7aca8de54824a7dbe8c64ea415c3a29ea236e91a9a3385a",
+      "src/domain/display/stateProse/generalStateProse.js": "0c56850e9013a2783bce5c9801a319efa76cf6aefed83c5bd926b6f33eb9e7df",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
-      "src/domain/display/stateProse/economyStateProse.js": "3ec0fa79992af9af53cb09a0be5bc389d6aaa1d4174474b3b07b910df055bf84",
+      "src/domain/display/stateProse/economyStateProse.js": "72c17473137de715c942a47ae18193f635d3b165081da646a05147e482e79208",
       "src/domain/display/stateProse/defenseStateProse.js": "06b4a479508d2870f12b288803883008ae1ddaadebc059eb6e6070f7a2c80e2a",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,14 +18,14 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1904
+    "producerIndexFiles": 1909
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3216,
-    "resolved": 492,
-    "unresolved": 369,
+    "variants": 3217,
+    "resolved": 488,
+    "unresolved": 373,
     "resolvedWithPredicate": 321,
     "resolvedWithCleanPredicate": 321,
     "keyFunctions": 151,
@@ -33,10 +33,10 @@
     "keyTables": 40,
     "slotless": 69,
     "bagless": 129,
-    "predicatesOverUnreadFields": 112,
+    "predicatesOverUnreadFields": 113,
     "syntheticTableFields": 178,
     "tiers": {
-      "MISSING": 35,
+      "MISSING": 37,
       "THIN": 615,
       "COVERED": 246,
       "MISSING-AT-TIER": 45
@@ -49,16 +49,16 @@
     "objectClassed": 112,
     "mountedRows": 730,
     "absent": {
-      "measured": 603,
+      "measured": 602,
       "default": 3,
-      "not-produced": 56,
-      "method-call": 18
+      "not-produced": 55,
+      "method-call": 15
     },
     "zeroK": 86,
-    "kExecutable": 492,
-    "kNotExecutable": 369,
-    "branchGrainRows": 459,
-    "functionGrainRows": 402,
+    "kExecutable": 488,
+    "kNotExecutable": 373,
+    "branchGrainRows": 455,
+    "functionGrainRows": 406,
     "customReachableRows": 28,
     "relationRows": 169,
     "relationRowsJoinable": 0,
@@ -71,7 +71,7 @@
       ],
       [
         "viability",
-        41
+        42
       ],
       [
         "history",
@@ -118,9 +118,9 @@
         4
       ]
     ],
-    "sourceLicensedRows": 131,
+    "sourceLicensedRows": 130,
     "sourceOfficeRows": 3,
-    "sourceUnresolvedRows": 727,
+    "sourceUnresolvedRows": 728,
     "sourceTwoSourceRows": 10,
     "modifierRows": 0,
     "declaredColumnRows": 861,
@@ -14119,6 +14119,7 @@
         "eco.safetyProfile.blackMarketCapture"
       ],
       "fieldsRead": [
+        "amongFirst",
         "eco.safetyProfile",
         "eco.safetyProfile.blackMarketCapture"
       ],
@@ -14189,12 +14190,19 @@
           "field": "eco.safetyProfile.blackMarketCapture",
           "op": ">=",
           "value": "15"
+        },
+        {
+          "field": "eco.safetyProfile.blackMarketCapture",
+          "op": ">=",
+          "value": "3"
         }
       ],
       "branchReads": [
+        "amongFirst",
         "eco.safetyProfile.blackMarketCapture"
       ],
       "fieldsRead": [
+        "amongFirst",
         "eco.safetyProfile",
         "eco.safetyProfile.blackMarketCapture"
       ],
@@ -14203,11 +14211,13 @@
       "keyFunction": "shadowEconomyPoolKey",
       "rung": "literal",
       "reads": [
+        "amongFirst",
         "eco.safetyProfile.blackMarketCapture"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
+        "amongFirst": "not-produced",
         "eco.safetyProfile.blackMarketCapture": "measured"
       },
       "covert": false,
@@ -14217,7 +14227,7 @@
         "economics.shadowEconomy"
       ],
       "attach": [],
-      "k": 2,
+      "k": 1,
       "rateBp": 573,
       "departure": null,
       "source": {
@@ -14226,6 +14236,7 @@
           "watch"
         ],
         "fields": {
+          "amongFirst": "",
           "eco.safetyProfile.blackMarketCapture": "watch"
         },
         "holder": null,
@@ -14272,9 +14283,11 @@
         }
       ],
       "branchReads": [
+        "amongFirst",
         "eco.safetyProfile.blackMarketCapture"
       ],
       "fieldsRead": [
+        "amongFirst",
         "eco.safetyProfile",
         "eco.safetyProfile.blackMarketCapture"
       ],
@@ -14283,11 +14296,13 @@
       "keyFunction": "shadowEconomyPoolKey",
       "rung": "literal",
       "reads": [
+        "amongFirst",
         "eco.safetyProfile.blackMarketCapture"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
+        "amongFirst": "not-produced",
         "eco.safetyProfile.blackMarketCapture": "measured"
       },
       "covert": false,
@@ -14297,7 +14312,7 @@
         "economics.shadowEconomy"
       ],
       "attach": [],
-      "k": 2,
+      "k": 1,
       "rateBp": 5169,
       "departure": null,
       "source": {
@@ -14306,6 +14321,7 @@
           "watch"
         ],
         "fields": {
+          "amongFirst": "",
           "eco.safetyProfile.blackMarketCapture": "watch"
         },
         "holder": null,
@@ -16310,7 +16326,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 9,
+      "variants": 10,
       "grammars": 4,
       "predicate": [],
       "branchReads": [
@@ -16362,12 +16378,14 @@
         "crisis: famine": 2,
         "crisis: under_siege": 1,
         "food: ≤ deficit": 1,
-        "food: ≤ pressured": 1,
-        "food: ≥ importDependent": 1,
+        "food: ≤ pressured": 2,
+        "food: ≥ importDependent": 2,
         "food: ≥ secure": 3,
-        "no crisis: famine": 7,
-        "no crisis: under_siege": 3,
-        "no source spent": 6,
+        "grows nearly all": 1,
+        "no crisis: famine": 8,
+        "no crisis: under_siege": 4,
+        "no grows nearly all": 1,
+        "no source spent": 7,
         "source spent": 1
       },
       "undeclared": 0,
@@ -19216,26 +19234,26 @@
       "grammars": 2,
       "predicate": [],
       "branchReads": [
-        "eco.incomeSources",
-        "eco.incomeSources.filter"
+        "incomeSources",
+        "incomeSources.filter"
       ],
       "fieldsRead": [
-        "eco.incomeSources",
-        "eco.incomeSources.filter"
+        "incomeSources",
+        "incomeSources.filter"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "criminalIncomePoolKey",
       "rung": "literal",
       "reads": [
-        "eco.incomeSources",
-        "eco.incomeSources.filter"
+        "incomeSources",
+        "incomeSources.filter"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "eco.incomeSources": "measured",
-        "eco.incomeSources.filter": "method-call"
+        "incomeSources": "measured",
+        "incomeSources.filter": "method-call"
       },
       "covert": false,
       "objectClasses": [],
@@ -19253,8 +19271,8 @@
           "treasury"
         ],
         "fields": {
-          "eco.incomeSources": "treasury",
-          "eco.incomeSources.filter": "treasury"
+          "incomeSources": "treasury",
+          "incomeSources.filter": "treasury"
         },
         "holder": null,
         "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
@@ -19287,26 +19305,26 @@
       "grammars": 2,
       "predicate": [],
       "branchReads": [
-        "eco.incomeSources",
-        "eco.incomeSources.filter"
+        "incomeSources",
+        "incomeSources.filter"
       ],
       "fieldsRead": [
-        "eco.incomeSources",
-        "eco.incomeSources.filter"
+        "incomeSources",
+        "incomeSources.filter"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "criminalIncomePoolKey",
       "rung": "literal",
       "reads": [
-        "eco.incomeSources",
-        "eco.incomeSources.filter"
+        "incomeSources",
+        "incomeSources.filter"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "eco.incomeSources": "measured",
-        "eco.incomeSources.filter": "method-call"
+        "incomeSources": "measured",
+        "incomeSources.filter": "method-call"
       },
       "covert": false,
       "objectClasses": [],
@@ -19324,8 +19342,8 @@
           "treasury"
         ],
         "fields": {
-          "eco.incomeSources": "treasury",
-          "eco.incomeSources.filter": "treasury"
+          "incomeSources": "treasury",
+          "incomeSources.filter": "treasury"
         },
         "holder": null,
         "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
@@ -20133,29 +20151,16 @@
       "variants": 3,
       "grammars": 1,
       "predicate": [],
-      "branchReads": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map"
-      ],
-      "fieldsRead": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map",
-        "settlement.tier"
-      ],
-      "status": "RESOLVED",
-      "reason": "",
-      "keyFunction": "serviceCatalogPoolKey",
-      "rung": "literal",
-      "reads": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map"
-      ],
-      "readsGrain": "branch",
+      "branchReads": [],
+      "fieldsRead": [],
+      "status": "WIRING-UNRESOLVED",
+      "reason": "no pool-key function returns this key as a literal, no template of one binds it, and no module-level key table names it",
+      "keyFunction": "",
+      "rung": "none",
+      "reads": [],
+      "readsGrain": "function",
       "narrowed": false,
-      "absent": {
-        "readings.notableAbsences": "not-produced",
-        "readings.notableAbsences.map": "method-call"
-      },
+      "absent": {},
       "covert": false,
       "objectClasses": [],
       "objectClass": null,
@@ -20163,16 +20168,13 @@
         "services.catalogStanding"
       ],
       "attach": [],
-      "k": 1,
+      "k": null,
       "rateBp": 7721,
       "departure": null,
       "source": {
         "kind": "",
         "kinds": [],
-        "fields": {
-          "readings.notableAbsences": "",
-          "readings.notableAbsences.map": ""
-        },
+        "fields": {},
         "holder": null,
         "holderReason": "no mapping row resolves any field this pool reads",
         "standing": "SOURCE-UNRESOLVED",
@@ -20205,29 +20207,16 @@
       "variants": 3,
       "grammars": 1,
       "predicate": [],
-      "branchReads": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map"
-      ],
-      "fieldsRead": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map",
-        "settlement.tier"
-      ],
-      "status": "RESOLVED",
-      "reason": "",
-      "keyFunction": "serviceCatalogPoolKey",
-      "rung": "literal",
-      "reads": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map"
-      ],
-      "readsGrain": "branch",
+      "branchReads": [],
+      "fieldsRead": [],
+      "status": "WIRING-UNRESOLVED",
+      "reason": "no pool-key function returns this key as a literal, no template of one binds it, and no module-level key table names it",
+      "keyFunction": "",
+      "rung": "none",
+      "reads": [],
+      "readsGrain": "function",
       "narrowed": false,
-      "absent": {
-        "readings.notableAbsences": "not-produced",
-        "readings.notableAbsences.map": "method-call"
-      },
+      "absent": {},
       "covert": false,
       "objectClasses": [],
       "objectClass": null,
@@ -20235,16 +20224,13 @@
         "services.catalogStanding"
       ],
       "attach": [],
-      "k": 1,
+      "k": null,
       "rateBp": 1523,
       "departure": null,
       "source": {
         "kind": "",
         "kinds": [],
-        "fields": {
-          "readings.notableAbsences": "",
-          "readings.notableAbsences.map": ""
-        },
+        "fields": {},
         "holder": null,
         "holderReason": "no mapping row resolves any field this pool reads",
         "standing": "SOURCE-UNRESOLVED",
@@ -20282,8 +20268,7 @@
       ],
       "fieldsRead": [
         "readings.notableAbsences",
-        "readings.notableAbsences.map",
-        "settlement.tier"
+        "readings.notableAbsences.map"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -20354,8 +20339,7 @@
       ],
       "fieldsRead": [
         "readings.notableAbsences",
-        "readings.notableAbsences.map",
-        "settlement.tier"
+        "readings.notableAbsences.map"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -20423,8 +20407,7 @@
       ],
       "fieldsRead": [
         "readings.notableAbsences",
-        "readings.notableAbsences.map",
-        "settlement.tier"
+        "readings.notableAbsences.map"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -20605,29 +20588,16 @@
       "variants": 3,
       "grammars": 1,
       "predicate": [],
-      "branchReads": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map"
-      ],
-      "fieldsRead": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map",
-        "settlement.tier"
-      ],
-      "status": "RESOLVED",
-      "reason": "",
-      "keyFunction": "serviceCatalogPoolKey",
-      "rung": "literal",
-      "reads": [
-        "readings.notableAbsences",
-        "readings.notableAbsences.map"
-      ],
-      "readsGrain": "branch",
+      "branchReads": [],
+      "fieldsRead": [],
+      "status": "WIRING-UNRESOLVED",
+      "reason": "no pool-key function returns this key as a literal, no template of one binds it, and no module-level key table names it",
+      "keyFunction": "",
+      "rung": "none",
+      "reads": [],
+      "readsGrain": "function",
       "narrowed": false,
-      "absent": {
-        "readings.notableAbsences": "not-produced",
-        "readings.notableAbsences.map": "method-call"
-      },
+      "absent": {},
       "covert": false,
       "objectClasses": [],
       "objectClass": null,
@@ -20635,16 +20605,13 @@
         "services.catalogStanding"
       ],
       "attach": [],
-      "k": 1,
+      "k": null,
       "rateBp": 703,
       "departure": null,
       "source": {
         "kind": "",
         "kinds": [],
-        "fields": {
-          "readings.notableAbsences": "",
-          "readings.notableAbsences.map": ""
-        },
+        "fields": {},
         "holder": null,
         "holderReason": "no mapping row resolves any field this pool reads",
         "standing": "SOURCE-UNRESOLVED",
@@ -29941,26 +29908,16 @@
       "variants": 7,
       "grammars": 1,
       "predicate": [],
-      "branchReads": [
-        "readings.criticalIssueCount"
-      ],
-      "fieldsRead": [
-        "listed",
-        "readings.criticalIssueCount",
-        "readings.recordClean"
-      ],
-      "status": "RESOLVED",
-      "reason": "",
-      "keyFunction": "criticalIssuePoolKey",
-      "rung": "literal",
-      "reads": [
-        "readings.criticalIssueCount"
-      ],
-      "readsGrain": "branch",
+      "branchReads": [],
+      "fieldsRead": [],
+      "status": "WIRING-UNRESOLVED",
+      "reason": "no pool-key function returns this key as a literal, no template of one binds it, and no module-level key table names it",
+      "keyFunction": "",
+      "rung": "none",
+      "reads": [],
+      "readsGrain": "function",
       "narrowed": false,
-      "absent": {
-        "readings.criticalIssueCount": "measured"
-      },
+      "absent": {},
       "covert": false,
       "objectClasses": [],
       "objectClass": null,
@@ -29968,22 +29925,17 @@
         "viability.verdict"
       ],
       "attach": [],
-      "k": 2,
+      "k": null,
       "rateBp": 2057,
       "departure": null,
       "source": {
-        "kind": "treasury",
-        "kinds": [
-          "treasury"
-        ],
-        "fields": {
-          "readings.criticalIssueCount": "treasury"
-        },
+        "kind": "",
+        "kinds": [],
+        "fields": {},
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
-        "twoSource": false,
-        "stateOrgan": true
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
+        "twoSource": false
       },
       "declares": [],
       "lineDeclares": {},
@@ -57241,6 +57193,15 @@
         "modifierMounts": []
       },
       {
+        "field": "amongFirst",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "economics"
+        ],
+        "modifierMounts": []
+      },
+      {
         "field": "analysis",
         "mountsSpine": 1,
         "mountsModifier": 0,
@@ -58019,11 +57980,9 @@
       },
       {
         "field": "readings.criticalIssueCount",
-        "mountsSpine": 1,
-        "mountsModifier": 30,
-        "spineTabs": [
-          "viability"
-        ],
+        "mountsSpine": 0,
+        "mountsModifier": 33,
+        "spineTabs": [],
         "modifierMounts": [
           "economics.commercialProfile",
           "economics.craftReason",
@@ -58054,7 +58013,10 @@
           "overview.stressorLifecycle",
           "overview.systemsHealth",
           "overview.warnings",
-          "relationships.network"
+          "relationships.network",
+          "viability.isolationSupport",
+          "viability.magicDependency",
+          "viability.verdict"
         ]
       },
       {
@@ -59922,7 +59884,7 @@
       ],
       [
         "viability",
-        41
+        42
       ],
       [
         "history",
@@ -60073,9 +60035,9 @@
     {
       "block": "DS-ECO-12",
       "spines": 14,
-      "facts": 16,
+      "facts": 15,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7857
+      "meanReachBp": 7714
     },
     {
       "block": "DS-ECO-2",
@@ -60094,9 +60056,9 @@
     {
       "block": "DS-ECO-6",
       "spines": 7,
-      "facts": 7,
+      "facts": 8,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7551
+      "meanReachBp": 7500
     },
     {
       "block": "DS-ECO-8",
@@ -60142,10 +60104,10 @@
     },
     {
       "block": "DS-GEN-11",
-      "spines": 4,
-      "facts": 2,
-      "spinesReachedBp": 10000,
-      "meanReachBp": 5000
+      "spines": 3,
+      "facts": 1,
+      "spinesReachedBp": 0,
+      "meanReachBp": 0
     },
     {
       "block": "DS-GEN-12",
@@ -60331,10 +60293,10 @@
     },
     {
       "block": "DS-SUP-3",
-      "spines": 7,
+      "spines": 4,
       "facts": 3,
       "spinesReachedBp": 10000,
-      "meanReachBp": 3810
+      "meanReachBp": 4167
     },
     {
       "block": "DS-WAR-1",
@@ -62101,9 +62063,9 @@
     {
       "block": "DS-ECO-12",
       "spines": 14,
-      "facts": 16,
+      "facts": 15,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7857,
+      "meanReachBp": 7714,
       "byFact": [
         {
           "field": "criticalRow",
@@ -62165,40 +62127,6 @@
             "INCOME MIX: a broad spread, no leader",
             "INCOME MIX: a criminal line is present",
             "INCOME MIX: the criminal line leads",
-            "CRITICAL IMPORT: a house needs what the land lacks",
-            "CRITICAL IMPORT: the land cannot give it",
-            "INCOME WEIGHT: the religious houses",
-            "INCOME WEIGHT: the practice of magic"
-          ]
-        },
-        {
-          "field": "eco.incomeSources",
-          "attach": [
-            "INCOME MIX: one source carries the town",
-            "INCOME MIX: two or three sources between them",
-            "INCOME MIX: a broad spread, no leader",
-            "TRADE PROFILE: exports and imports both present",
-            "TRADE PROFILE: no significant exports",
-            "TRADE PROFILE: imports only, nothing outward",
-            "TRADE PROFILE: local production listed",
-            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
-            "CRITICAL IMPORT: a house needs what the land lacks",
-            "CRITICAL IMPORT: the land cannot give it",
-            "INCOME WEIGHT: the religious houses",
-            "INCOME WEIGHT: the practice of magic"
-          ]
-        },
-        {
-          "field": "eco.incomeSources.filter",
-          "attach": [
-            "INCOME MIX: one source carries the town",
-            "INCOME MIX: two or three sources between them",
-            "INCOME MIX: a broad spread, no leader",
-            "TRADE PROFILE: exports and imports both present",
-            "TRADE PROFILE: no significant exports",
-            "TRADE PROFILE: imports only, nothing outward",
-            "TRADE PROFILE: local production listed",
-            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
             "CRITICAL IMPORT: a house needs what the land lacks",
             "CRITICAL IMPORT: the land cannot give it",
             "INCOME WEIGHT: the religious houses",
@@ -62316,8 +62244,23 @@
         {
           "field": "incomeSources",
           "attach": [
-            "INCOME MIX: a criminal line is present",
-            "INCOME MIX: the criminal line leads",
+            "TRADE PROFILE: exports and imports both present",
+            "TRADE PROFILE: no significant exports",
+            "TRADE PROFILE: imports only, nothing outward",
+            "TRADE PROFILE: local production listed",
+            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
+            "CRITICAL IMPORT: a house needs what the land lacks",
+            "CRITICAL IMPORT: the land cannot give it",
+            "INCOME WEIGHT: the religious houses",
+            "INCOME WEIGHT: the practice of magic"
+          ]
+        },
+        {
+          "field": "incomeSources.filter",
+          "attach": [
+            "INCOME MIX: one source carries the town",
+            "INCOME MIX: two or three sources between them",
+            "INCOME MIX: a broad spread, no leader",
             "TRADE PROFILE: exports and imports both present",
             "TRADE PROFILE: no significant exports",
             "TRADE PROFILE: imports only, nothing outward",
@@ -62449,10 +62392,20 @@
     {
       "block": "DS-ECO-6",
       "spines": 7,
-      "facts": 7,
+      "facts": 8,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7551,
+      "meanReachBp": 7500,
       "byFact": [
+        {
+          "field": "amongFirst",
+          "attach": [
+            "TIER: a large share off the books (≥30)",
+            "FLAG: arcaneBlackMarket",
+            "FLAG: theocraticEconomy",
+            "FACET: an underground house",
+            "FACET: a clandestine house"
+          ]
+        },
         {
           "field": "eco.safetyProfile.blackMarketCapture",
           "attach": [
@@ -62834,24 +62787,14 @@
     },
     {
       "block": "DS-GEN-11",
-      "spines": 4,
-      "facts": 2,
-      "spinesReachedBp": 10000,
-      "meanReachBp": 5000,
+      "spines": 3,
+      "facts": 1,
+      "spinesReachedBp": 0,
+      "meanReachBp": 0,
       "byFact": [
         {
-          "field": "readings.criticalIssueCount",
-          "attach": [
-            "viable: true: the arithmetic closes",
-            "the MARGINAL arm: neither verdict returned",
-            "viable: false: the arithmetic does not close"
-          ]
-        },
-        {
           "field": "readings.viable",
-          "attach": [
-            "criticalIssueCount: critical contradictions on the record"
-          ]
+          "attach": []
         }
       ]
     },
@@ -64137,20 +64080,17 @@
     },
     {
       "block": "DS-SUP-3",
-      "spines": 7,
+      "spines": 4,
       "facts": 3,
       "spinesReachedBp": 10000,
-      "meanReachBp": 3810,
+      "meanReachBp": 4167,
       "byFact": [
         {
           "field": "readings.impairedInstitution",
           "attach": [
-            "COMPLETE FOR ITS TIER",
-            "ONE EXPECTED CATEGORY MISSING",
             "SEVERAL EXPECTED CATEGORIES MISSING",
             "THE HEALING GAP",
-            "THE FOOD GAP",
-            "A METROPOLIS-TIER CATALOG, COMPLETE"
+            "THE FOOD GAP"
           ]
         },
         {
@@ -64375,8 +64315,8 @@
   ],
   "factBudget": {
     "zeroK": 86,
-    "executable": 492,
-    "notExecutable": 369,
+    "executable": 488,
+    "notExecutable": 373,
     "byBlock": [
       [
         "DS-DEF-5",
@@ -64599,7 +64539,7 @@
         "DS-SUP-3",
         {
           "zeroK": 0,
-          "spines": 7
+          "spines": 4
         }
       ],
       [
@@ -64662,7 +64602,7 @@
         "DS-GEN-11",
         {
           "zeroK": 0,
-          "spines": 4
+          "spines": 3
         }
       ],
       [
@@ -64799,19 +64739,19 @@
       ],
       [
         1,
-        101
+        100
       ],
       [
         2,
-        305
+        302
       ]
     ]
   },
   "grains": {
     "branch": {
       "zeroK": 86,
-      "executable": 492,
-      "notExecutable": 369,
+      "executable": 488,
+      "notExecutable": 373,
       "histogram": [
         [
           -8,
@@ -64847,11 +64787,11 @@
         ],
         [
           1,
-          101
+          100
         ],
         [
           2,
-          305
+          302
         ]
       ],
       "blocksWithSpine": 55,
@@ -64863,6 +64803,7 @@
         "DS-ECO-8",
         "DS-FTH-2",
         "DS-FTH-3",
+        "DS-GEN-11",
         "DS-GEN-12",
         "DS-GEN-14",
         "DS-GEN-18",
@@ -64875,7 +64816,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 858,
+      "readPaths": 853,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -64883,7 +64824,7 @@
         ],
         [
           "viability",
-          41
+          42
         ],
         [
           "history",
@@ -64932,9 +64873,9 @@
       ]
     },
     "function": {
-      "zeroK": 170,
-      "executable": 492,
-      "notExecutable": 369,
+      "zeroK": 166,
+      "executable": 488,
+      "notExecutable": 373,
       "histogram": [
         [
           -8,
@@ -64962,7 +64903,7 @@
         ],
         [
           0,
-          85
+          81
         ],
         [
           1,
@@ -64984,6 +64925,7 @@
         "DS-ECO-8",
         "DS-FTH-2",
         "DS-FTH-3",
+        "DS-GEN-11",
         "DS-GEN-12",
         "DS-GEN-14",
         "DS-GEN-18",
@@ -64997,7 +64939,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 1159,
+      "readPaths": 1147,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -65005,7 +64947,7 @@
         ],
         [
           "viability",
-          40
+          42
         ],
         [
           "history",
@@ -65033,7 +64975,7 @@
         ],
         [
           "services",
-          12
+          13
         ],
         [
           "power",
@@ -65390,14 +65332,14 @@
     ],
     "summary": {
       "rows": {
-        "LICENSED": 131,
+        "LICENSED": 130,
         "OFFICE": 3,
-        "SOURCE-UNRESOLVED": 727
+        "SOURCE-UNRESOLVED": 728
       },
       "fields": {
-        "LICENSED": 233,
+        "LICENSED": 232,
         "OFFICE": 5,
-        "SOURCE-UNRESOLVED": 864
+        "SOURCE-UNRESOLVED": 860
       },
       "byKind": [
         [
@@ -65418,7 +65360,7 @@
         ],
         [
           "treasury",
-          21
+          20
         ],
         [
           "toll-bar",
@@ -65442,11 +65384,11 @@
         ]
       ],
       "unresolvedGrounds": {
-        "no-mapping": 864,
+        "no-mapping": 860,
         "no-institution-in-roster": 0
       },
       "twoSourceRows": 10,
-      "rowsWithNoReading": 369,
+      "rowsWithNoReading": 373,
       "kindsWithNoInstitution": [
         "tradition"
       ]
@@ -66864,6 +66806,11 @@
     ]
   },
   "fieldSynonyms": {
+    "amongFirst": [
+      "roll",
+      "rolls",
+      "watch"
+    ],
     "analysis.economicStrengths": [
       "book",
       "books",
@@ -66918,16 +66865,6 @@
       "book",
       "books",
       "toll"
-    ],
-    "eco.incomeSources": [
-      "books",
-      "chest",
-      "purse"
-    ],
-    "eco.incomeSources.filter": [
-      "books",
-      "chest",
-      "purse"
     ],
     "eco.isEntrepot": [
       "book",
@@ -67064,6 +67001,11 @@
       "chest",
       "purse"
     ],
+    "incomeSources.filter": [
+      "books",
+      "chest",
+      "purse"
+    ],
     "incomeSources.length": [
       "books",
       "chest",
@@ -67167,11 +67109,6 @@
       "book",
       "books",
       "stall"
-    ],
-    "readings.criticalIssueCount": [
-      "books",
-      "chest",
-      "purse"
     ],
     "readings.exploitation": [
       "book",
@@ -67412,6 +67349,16 @@
     {
       "tier": "MISSING",
       "block": "(composer-wide)",
+      "subject": "readings.criticalIssueCount",
+      "fields": [
+        "readings.criticalIssueCount"
+      ],
+      "readingFunction": "(no key function reads it)",
+      "count": "0 pools keyed on this fact"
+    },
+    {
+      "tier": "MISSING",
+      "block": "(composer-wide)",
       "subject": "readings.crossEngagements",
       "fields": [
         "readings.crossEngagements"
@@ -67515,6 +67462,16 @@
       "subject": "readings.readinessLabel",
       "fields": [
         "readings.readinessLabel"
+      ],
+      "readingFunction": "(no key function reads it)",
+      "count": "0 pools keyed on this fact"
+    },
+    {
+      "tier": "MISSING",
+      "block": "(composer-wide)",
+      "subject": "readings.recordClean",
+      "fields": [
+        "readings.recordClean"
       ],
       "readingFunction": "(no key function reads it)",
       "count": "0 pools keyed on this fact"
@@ -69944,7 +69901,7 @@
       "subject": "FOOD SOURCES: several, the largest named",
       "fields": [],
       "readingFunction": "foodSourcesPoolKey",
-      "count": "9 variant(s) · 4 grammar(s) · slots {good, settlement}"
+      "count": "10 variant(s) · 4 grammar(s) · slots {good, settlement}"
     },
     {
       "tier": "COVERED",
@@ -70415,7 +70372,7 @@
       "block": "DS-SUP-3",
       "subject": "COMPLETE FOR ITS TIER",
       "fields": [],
-      "readingFunction": "serviceCatalogPoolKey",
+      "readingFunction": "(unresolved)",
       "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
@@ -70423,7 +70380,7 @@
       "block": "DS-SUP-3",
       "subject": "ONE EXPECTED CATEGORY MISSING",
       "fields": [],
-      "readingFunction": "serviceCatalogPoolKey",
+      "readingFunction": "(unresolved)",
       "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
@@ -70471,7 +70428,7 @@
       "block": "DS-SUP-3",
       "subject": "A METROPOLIS-TIER CATALOG, COMPLETE",
       "fields": [],
-      "readingFunction": "serviceCatalogPoolKey",
+      "readingFunction": "(unresolved)",
       "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
@@ -71837,7 +71794,7 @@
       "block": "DS-GEN-11",
       "subject": "criticalIssueCount: critical contradictions on the record",
       "fields": [],
-      "readingFunction": "criticalIssuePoolKey",
+      "readingFunction": "(unresolved)",
       "count": "7 variant(s) · 1 grammar(s) · slots {band, settlement}"
     },
     {

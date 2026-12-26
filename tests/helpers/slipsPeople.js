@@ -5,7 +5,7 @@
  */
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { bondsOf } from '../../src/domain/voices/bonds.js';
-import { rootsLineOf } from '../../src/domain/voices/roots.js';
+import { rootsLineOf, rootsOf } from '../../src/domain/voices/roots.js';
 import { townRumorsOf } from '../../src/domain/rumors/townRumors.js';
 import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
@@ -89,7 +89,46 @@ export function slipsOfPeople(record) {
     if (/\bthe guild\b/i.test(`${c.activeConstraint || ''} ${c.structuralPosition || ''}`) && !holds(/guild/i)) find('a guild where none stands', `${c.activeConstraint || ''} ${c.structuralPosition || ''}`);
     if (/to taverns and by the jug/.test(c.presentation?.behaviour || '') && houses.filter((h) => /tavern|\binns?\b/i.test(h.name)).length === 0) find('a brewer who sells to taverns not there', c.presentation.behaviour);
   }
-  out.push(...rumourSlipsOf(s));
+  out.push(...rumourSlipsOf(s), ...classSlipsOf(s));
+  return out;
+}
+
+/** A danger to the whole place: of these, only what a page of the place tells may stand in the lines of one person. */
+const DANGER_TO_ALL = /\btribute\b.*\bdemands\b|\bsafe from what the omen\b|(?:dream|omen|prophecy) was about this place|not asleep any more|seen at the edge of the fields|take the sheep|in the settlement is drawing in more magic|(?:destroyed in|from) a flood|The flood was real|lost people in that raid/;
+/** A temper and the flaws that cannot be the same person's. */
+const DENIED = {
+  brave: ['cowardly'], generous: ['greedy'], honest: ['deceitful', 'mendacious'], humble: ['arrogant', 'vain', 'imperious'], diligent: ['lazy'], patient: ['wrathful'], compassionate: ['cruel', 'callous'], merciful: ['cruel'],
+  loyal: ['self-serving'], 'level-headed': ['volatile'], incorruptible: ['corrupt'], candid: ['deceitful'], gracious: ['dismissive', 'petty', 'cruel'], courteous: ['dismissive'], hospitable: ['suspicious', 'dismissive'], magnanimous: ['petty', 'bitter'],
+  optimistic: ['bitter'], 'good-humoured': ['bitter', 'wrathful'], 'warm-hearted': ['callous', 'cruel'], dependable: ['lazy', 'reckless'], prudent: ['reckless'], temperate: ['wrathful', 'greedy'], stalwart: ['cowardly'], steadfast: ['cowardly'],
+};
+const NEAR = new Set(['ally', 'friend', 'family', 'marriage', 'lover']);
+
+/** What stands on the cards of a settlement together: a danger one person alone knows, a want for what they know, a temper beside its contrary, one sentence on many cards. @param {Record<string, any>} s the settlement as printed */
+export function classSlipsOf(s) {
+  /** @type {Array<{ slip: string, of: string }>} */ const out = [];
+  const card = new Map(s.npcs.map((c) => [String(c.id), c]));
+  const bonds = bondsOf(s);
+  const powersOf = (c) => (c?.memberships || []).map((m) => String(m.power));
+  /** those a person knows well: a friend, kin, the one they share a life with */
+  const near = (c) => [...(s.relationships || []).filter((t) => NEAR.has(t.type) && [String(t.from), String(t.to)].includes(String(c.id))).map((t) => String(t.from) === String(c.id) ? t.to : t.from), bonds.get(String(c.id))?.present?.partnerId].filter(Boolean).map((id) => card.get(String(id))).filter(Boolean);
+  for (const c of s.npcs) {
+    const own = [c.goal?.short, c.goal?.long, c.activeConstraint, c.secret?.what, c.secret?.stakes, ...(c.plotHooks || []), c.presentation?.impression].filter((x) => typeof x === 'string');
+    for (const line of own) if (DANGER_TO_ALL.test(line)) out.push({ slip: 'a danger to all that one person alone knows', of: `${titleOf(c)}: ${line}` });
+    const want = String(c.goal?.short || ''); const known = [c, ...near(c)];
+    const rival = /friendly with (?:the )?(.+?), and why/.exec(want)?.[1];
+    if (rival && known.some((k) => powersOf(k).some((p) => p.replace(/^The /, '') === rival.replace(/^the /i, '')))) out.push({ slip: 'a want for what the person knows', of: `${titleOf(c)}: ${want}` });
+    if (/(?:have agreed in private, and who agreed it|decisions are really made in|Find a patron among those who lead)/.test(want) && (s.powerStructure?.factions || []).some((f) => want.includes(f.faction) && known.some((k) => (k.memberships || []).some((m) => m.power === f.faction && m.rank === 1)))) out.push({ slip: 'a want for what the person knows', of: `${titleOf(c)}: ${want}` });
+    if (/^Learn who really runs|^Find out what went wrong at/.test(want)) out.push({ slip: 'a want for what the page tells', of: `${titleOf(c)}: ${want}` });
+    const temper = String(c.personality?.dominant || '');
+    if ((DENIED[temper] || []).includes(String(c.personality?.flaw || ''))) out.push({ slip: 'a flaw against the temper', of: `${titleOf(c)}: ${temper}, ${c.personality.flaw}` });
+  }
+  for (const t of s.relationships || []) if (/have learned that .+ is family/.test(String(t.tension))) out.push({ slip: 'news of what the page tells openly', of: `${t.description} ${t.tension}` });
+  // one sentence on many cards while others of its kind go unused: those who came the same way, for the same reason, as long ago
+  const roots = rootsOf(s); /** @type {Map<string, string[]>} */ const alike = new Map();
+  for (const c of s.npcs) { const r = roots.get(String(c.id)); const line = rootsLineOf(s, c); if (r && line) { const k = [r.kind, r.why, r.how, Number(r.years) <= 2].join(' '); alike.set(k, [...(alike.get(k) || []), line]); } }
+  for (const lines of alike.values()) if (lines.length > 3 && new Set(lines).size < 4) out.push({ slip: 'one sentence on many cards', of: `${lines.length} cards: ${[...new Set(lines)].join(' / ')}` });
+  const looks = new Map(); for (const c of s.npcs) { const x = c.presentation?.impression; if (x) looks.set(x, (looks.get(x) || 0) + 1); }
+  for (const [x, n] of looks) if (n > 2) out.push({ slip: 'one sentence on many cards', of: `${n} cards: ${x}` });
   return out;
 }
 
@@ -111,10 +150,14 @@ export function rumourSlipsOf(s) {
       const secretOrCrime = /handler_leverage_(?:secret|crime|loved)/.test(tie.archetypeKey);
       if (secretOrCrime && /\bowes\b/.test(w.so) && [r.person, r.other].every((id) => w.so.includes(String(card.get(String(id))?.name).split(' ')[0]))) out.push({ slip: 'a hold told as a debt', of: all });
       const favour = tie.archetypeKey === 'old_debt' && !/coin|fine|surety/.test(tie.description);
-      if (favour && coin && w.kind === 'True') out.push({ slip: 'a kindness told as money owed', of: all });
+      const lent = [...ties.values()].some((t) => /money_on_account|gov_econ_dependence|econ_crim_exploitation|leverage_debt/.test(t.archetypeKey) && [t.from, t.to].map(String).includes(String(r.person)));
+      if (favour && coin && w.kind === 'True' && !lent) out.push({ slip: 'a kindness told as money owed', of: all });
       const second = String(card.get(String(r.other))?.name).split(' ')[0];
       if (/runs the other way/.test(w.so) && (!w.telling.includes(second) || /will hear about a debt/.test(w.telling))) out.push({ slip: 'the other way of a thing not said', of: all });
     }
+    // "at odds" is said of two only where their tie is one of enemies; what they are, a rumour's verdict says as the tie says it
+    const enemies = tie && [...ties.values()].some((t) => /^(?:bitter_history|mil_crim_suppression)$/.test(t.archetypeKey) && [t.from, t.to].every((id) => [tie.from, tie.to].includes(id)));
+    if (r.matter === 'cold-tie' && tie && !enemies && (w.kind === 'True' || /are at odds\.|at odds with [^.]*\bnot\b/.test(w.so.replace(/ over who gives the orders/, '')))) out.push({ slip: 'bad blood that the tie denies', of: `${tie.archetypeKey} ${all}` });
     if (r.matter === 'trouble' && r.kind === 'half' && w.kind === 'Half right') out.push({ slip: 'half right, of a thing that is wrong', of: all });
     if (r.matter === 'sweetheart' && bonds.get(String(r.target))?.present?.kind === 'courting') out.push({ slip: 'a sweetheart called false, and one on the card', of: all });
     if (/nothing ties .+ to the crime/.test(w.so) && r.wrongHouse) {

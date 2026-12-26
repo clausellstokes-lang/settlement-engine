@@ -100,7 +100,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 import { housesOnSpentGround, housesShortOf, ownGroundHeld, worksTheGround } from './houseInputAtHand.js';
 import { canonExports, canonImports } from '../canonicalAccessors.js';
-import { crisisOf } from './crisisKind.js';
+import { crisisOf } from './crisisKind.js'; import { accountMarksOf } from './accountMarks.js';
 import { houseDependenceOf } from '../../data/crisisDependence.js'; // BAR8-SCENES (item 1a): the dependence table's own reader (the lazy table houseInputAtHand.js reads)
 import { FIELD_WORK, GATES, GATES_WORK_HELD_BY_RECORD, GOODS, IMPORTED_INPUT, LIVESTOCK, SERVICE_DEPENDENCE, SERVICE_FREE_OF_HOUSE, SIEGE_TWINS_ON_OFFER, TRAVELLERS } from '../../data/crisisDependence.js'; // FAULTS-WATCH item 4 (a): the siege's stop, in the table's own words
 import { crisesActOn } from '../../data/crisisServices.js'; // the settled table: which services a crisis stops, where services have prices
@@ -211,6 +211,25 @@ function goodAtWork(record, good) {
   if (listed && arr(canonExports(/** @type {Parameters<typeof canonExports>[0]} */ (record))).some((x) => listed.test(itemText(x)))) return true;
   if (listed && good.imported && !crisisOf(record).has('under_siege') && arr(canonImports(/** @type {Parameters<typeof canonImports>[0]} */ (record))).some((x) => listed.test(itemText(x)))) return true;
   return false;
+}
+
+/** The trades a keeper's line may tell of work under way in (`data/people/titleSecretsPresentations.js`). */
+export const TRADES_AT_A_STAND = Object.freeze(['ironwork', 'cloth', 'woodwork', 'herbs']);
+/**
+ * ROUND 2, trade 15 (new vocabulary, vetoable by the owner): `trade at a stand: <trade>`: houses of the trade stand here, and the account of goods or a siege
+ * has stopped every one of them. False where one works, though it be with less, where none stands, and in a record that keeps no account: a line is
+ * refused only by a stop the page itself prints.
+ * @param {unknown} record @param {string} key one of `TRADES_AT_A_STAND` @returns {boolean | undefined}
+ */
+export function tradeAtAStandOf(record, key) {
+  if (!record || typeof record !== 'object' || !TRADES_AT_A_STAND.includes(key)) return undefined;
+  const words = /** @type {Record<string, { houses: ReadonlyArray<string> }>} */ (GOOD_TRADES)[key].houses;
+  const makers = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).filter((inst) => {
+    const name = String(nativeSemanticName(/** @type {object} */ (inst)) || /** @type {{ name?: unknown }} */ (inst)?.name || '').toLowerCase();
+    return !name.startsWith('access to') && words.some((w) => atWordStart(w, name));
+  });
+  const stopped = new Set((accountMarksOf(record) ?? []).filter(({ state }) => state === 'stopped').map(({ house }) => house));
+  return makers.length > 0 && makers.every((h) => stopped.has(rosterName(h)) || houseStoppedBySiege(record, h));
 }
 
 /**

@@ -107,8 +107,12 @@ describe('edit-rumours, through the one door', () => {
     const add = (/** @type {string} */ other) => /** @type {any} */ (edit(tiedTown, { added: [{ id: `${OWN_RUMOUR_PREFIX}1`, pool: 'tell.cold-tie', line: 0, people: { person: tied.person, other } }] })).town.settlement;
     const w1 = /** @type {any} */ (wordsOf(add(tied.other), `${OWN_RUMOUR_PREFIX}1`));
     expect(w1.telling).toContain(nameOf(tiedTown, tied.person).split(' ')[0]);
-    expect(w1.kind).toBe('True');
-    expect(w1.so).toMatch(/ are at odds\.$/);
+    // SET TO THE NEW TRUTH 2026-12-25: the pair is one of rivals, and a rumour of bad blood is read beside what their tie says
+    expect(tiedTown.relationships.find((/** @type {any} */ t) => t.id === tied.tie).archetypeKey).toBe('peer_rivalry');
+    expect(w1.kind).toBe('Half right');
+    expect(w1.so).toMatch(/ are rivals\.$/);
+    const foes = { ...add(tied.other), relationships: tiedTown.relationships.map((/** @type {any} */ t) => (t.id === tied.tie ? { ...t, type: 'enemy', archetypeKey: 'bitter_history' } : t)) };
+    expect([wordsOf(foes, `${OWN_RUMOUR_PREFIX}1`)?.kind, wordsOf(foes, `${OWN_RUMOUR_PREFIX}1`)?.so]).toEqual(['True', expect.stringMatching(/ are at odds\.$/)]);
     const w2 = /** @type {any} */ (wordsOf(add(/** @type {string} */ (loose)), `${OWN_RUMOUR_PREFIX}1`));
     expect(w2.kind).toBe('False');
     expect(w2.so).toMatch(/ are not at odds\.$/);

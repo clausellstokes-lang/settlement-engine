@@ -186,6 +186,7 @@ export function reconcileEconomy(ctx) {
       tier,
       economicState.primaryImports || [],
       effectiveConfig,
+      economicState.prosperity,
     );
     if (demandImports.length > 0) {
       // LIST P (the chair, 18:28 UTC): the pass's choice kept WHOLE, in its own order, before the cut at ten and before

@@ -826,7 +826,7 @@ the access.
 **COMBINATION C3: the middle rungs** {crisis-scoped}
 1. `[street · crisis: any · no place debt]` With a little money left over each year for people to argue about, {settlement} gets by on a {complexity}.
 2. `[ledger · no place debt]` {settlement} pays its way from year to year, and nobody here calls the town poor.
-3. `[visitor · no crisis · market]` The {access} at {settlement} is busy enough and the market is open. Nobody is building or selling up.
+3. `[visitor · no crisis · market]` The {access} at {settlement} is busy enough and the market is open.
 4. `[ledger · crisis: any · place debt]` {settlement} is neither rich nor poor, but it owes money, and the debt takes what a good year leaves over.
 5. `[street · crisis: any · place debt]` Each year {settlement} earns a middling living and puts what is left of it towards what it owes.
 6. `[ledger · crisis: any · no place debt]` In an ordinary year {settlement} pays its way and has a little money left over.
@@ -1426,7 +1426,8 @@ sentence in two voices. **No named deaths.**
 6. `[ledger · no crisis: famine · no crisis: under_siege · food: ≤ deficit · no source spent]` This year the {good} and {settlement}'s smaller sources together give less food than the town eats.
 7. `[ledger · crisis: under_siege · no crisis: famine · no source spent]` With the siege on, {settlement} has only what its own sources give, the {good} most of all, and what is stored.
 8. `[ledger · no crisis: famine · source spent]` {settlement} eats from more than one source, but the grounds its {good} came from are worked out, and the others now carry more of the load.
-9. `[ledger · no crisis: famine · no crisis: under_siege · food: ≥ importDependent · food: ≤ pressured · no source spent]` {settlement} eats a little more than the {good} and its lesser sources of food can give.
+9. `[ledger · no crisis: famine · no crisis: under_siege · food: ≥ importDependent · food: ≤ pressured · no source spent · grows nearly all]` {settlement} eats a little more than the {good} and its lesser sources of food can give.
+10. `[ledger · no crisis: famine · no crisis: under_siege · food: ≥ importDependent · food: ≤ pressured · no source spent · no grows nearly all]` {settlement} eats a good deal more than the {good} and its lesser sources of food can give.
 
 **FOOD SOURCES: four or more**
 1. `[ledger · colour]` {settlement} eats from many sources at once, the {good} first among them, and no single failure can empty its tables.
@@ -4205,12 +4206,12 @@ rows — the arm and the town. Both stand; **one per page, never both.**
 2. `[ledger · food: ≥ secure · no crisis: hunger · stores: ≥ 3]` {settlement} has more put by than a bad year would take, so it can do without a dependable road.
 3. `[street · food: ≥ secure · no crisis: hunger]` Traders seldom reach {settlement}, and people there seldom miss them: the town has more than enough to get through a hard year.
 4. `[ledger · food: ≤ importDependent]` In an ordinary year {settlement} would not miss the road, river or port it lacks, but this year it is not raising the food it needs.
-5. `[visitor · food: pressured · stores: ≥ 1]` {settlement} makes do without a dependable road, river or port. It raises a little less than it eats, and its stores make up the rest.
-6. `[street · food: pressured · stores: ≥ 1]` Few traders reach {settlement} and nobody much misses them, though the town eats a little more than it raises and draws on its stores for the rest.
+5. `[visitor · food: pressured · stores: ≥ 1]` {settlement} makes do without a dependable road, river or port. It raises less than it eats, and its stores make up the rest.
+6. `[street · food: pressured · stores: ≥ 1]` Few traders reach {settlement} and nobody much misses them, though the town eats more than it raises and draws on its stores for the rest.
 7. `[street · food: ≥ secure · crisis: hunger · stores: ≥ 3]` {settlement} had put by more than it needed, and it is living on those stores now.
 8. `[visitor · food: ≥ secure · crisis: hunger · stores: ≥ 1]` This year {settlement} lives on what it had put by. No dependable road, river or port reaches it.
-9. `[ledger · food: pressured · stores: ≥ 2]` {settlement}'s own food falls a little short, but its stores can make up the rest, so it manages without a dependable road.
-10. `[visitor · food: pressured · stores: < 1]` What {settlement} raises falls a little short of what it eats, and without a dependable road, river or port people make do.
+9. `[ledger · food: pressured · stores: ≥ 2]` {settlement}'s own food falls short, but its stores can make up the rest, so it manages without a dependable road.
+10. `[visitor · food: pressured · stores: < 1]` What {settlement} raises falls short of what it eats, and without a dependable road, river or port people make do.
 11. `[street · food: ≥ secure · crisis: hunger · stores: < 1]` With the crisis on, {settlement} has little put by to live on, and no dependable road, river or port reaches it.
 
 **CAPACITY: enough** {colour}
