@@ -37,7 +37,7 @@ import { tiePairPool } from '../../data/people/tiePairPool.js';
 import { splitTitleShown } from '../crisis/speakerOfTheSplit.js';
 import { defenseFactsOf, forceWordsOf } from '../defense/defenseFacts.js';
 import { powerNameWithArticle, powerVerb } from '../display/powerSentenceName.js';
-import { burnsItsDead, riteLineShown, titleShownIn } from '../display/churchLinesElsewhere.js';
+import { burnsItsDead, placeLineShown, riteLineShown, titleShownIn } from '../display/churchLinesElsewhere.js';
 import { isMakersWords } from '../display/makersWords.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
@@ -744,13 +744,37 @@ function withTheRiteOfThePlace(settlement) {
   return moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, npcs })) : settlement;
 }
 
+/**
+ * A PERSON'S SECRET AND WAY OF DEALING BY THE LAND, THE ROAD AND THE SIZE (`data/placeLines.js`; round 3 of 2026-12-26, lands.md classes 5, 6, 8 and 11):
+ * no stream runs in a desert, and nobody knows every family in a city. Said where a page reads the record, never at the birth; what a maker wrote or chose stands.
+ * @template T @param {T} settlement @returns {T}
+ */
+function withTheWordsOfThePlace(settlement) {
+  const s = /** @type {Rec} */ (/** @type {unknown} */ (settlement));
+  if (!Array.isArray(s.npcs)) return settlement;
+  let moved = false;
+  const npcs = s.npcs.map((/** @type {Rec} */ card) => {
+    if (!card || typeof card !== 'object') return card;
+    let out = card;
+    for (const [part, key] of [['secret', 'what'], ['secret', 'stakes'], ['presentation', 'impression'], ['presentation', 'behaviour']]) {
+      const was = card[part]?.[key];
+      if (typeof was !== 'string' || isChosen(card, `${part}.${key}`)) continue;
+      const now = placeLineShown(was, s);
+      if (now !== was) out = { ...out, [part]: { ...out[part], [key]: now } };
+    }
+    if (out !== card) moved = true;
+    return out;
+  });
+  return moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, npcs })) : settlement;
+}
+
 /** @template T @param {T} settlement the record a page or a document prints from @param {{ narrated?: boolean }} [options] @returns {T} */
 export function withPeopleShown(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object') return settlement;
   const told = options.narrated === true;
   const memo = MEMO.get(settlement);
   if (memo && memo.told === told) return /** @type {T} */ (memo.out);
-  const out = madeFrom(withTheRiteOfThePlace(withRolesOfTheCulture(peopleLinesThatFit(settlement, options))), settlement);
+  const out = madeFrom(withTheWordsOfThePlace(withTheRiteOfThePlace(withRolesOfTheCulture(peopleLinesThatFit(settlement, options)))), settlement);
   MEMO.set(settlement, { told, out });
   if (out !== settlement) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), { told, out });
   return out;

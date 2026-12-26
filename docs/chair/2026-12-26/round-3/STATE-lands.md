@@ -1,50 +1,16 @@
 # Round 3, lands: STATE
 
-## STOPPED 07:25 UTC, 2026-12-26
-Stopped on the chair's word, before the second half was done. This section is for somebody who knows nothing of the session. The lane is
-`lane/r3-lands-2026-12-26`; the finds are in lands.md beside this file; how to work is docs/chair/2026-12-25/round-2/ORDER.md.
+## WHERE IT STANDS
+Going on from the head of 07:25 UTC, under the owner's word of this morning: only what somebody meets who forges a settlement, reads it and changes one thing or two.
 
-**Finished.** The list (lands.md): a77a2732cc. The cures named "cured" below: 013b3057ef, 4e48df82fd and 0cdfd81b57.
-Proved so far: the unit tests of the three new leaves, the two sweep files green on this lane, and eslint on the changed files. Nothing more: see "Not run".
+Done since then:
+- The people's step: `src/domain/people/linesThatFit.js :: withTheWordsOfThePlace` says a person's secret, stakes, impression and behaviour through
+  `src/data/placeLines.js`, and leaves alone what a maker wrote or chose. The sweep reads `withPeopleShown` plainly.
+- Four stakes that spoke of a stream have a second saying for a desert.
+- Class 8, the great fair where no road goes. Class 12, the tension over bribed officials in a thorp or a hamlet.
+- lane/join-7-2026-12-25 merged at b2d019e5.
 
-**Half done, by file.**
-- Classes 5, 6, 8 and 11, on the People page. `src/data/placeLines.js` has the right rows for a person's secret and way of dealing (stream, woods, stolen
-  ship's stores, "knows every family"), but no page asks that table about a person, so those lines still print as they were. The cure: in
-  `src/domain/people/linesThatFit.js`, beside `withTheRiteOfThePlace`, a like step that says `secret.what`, `secret.stakes`, `presentation.impression` and
-  `presentation.behaviour` through PLACE_LINES. It skips a maker's own words (`isMakersWords`) and a line they chose (`isChosen`). It is called in
-  `withPeopleShown`. `src/domain/display/churchLinesElsewhere.js` holds `phrasesShownIn` with PLACE_LINES and needs to export a narrow reader of them.
-- The stakes that go with those secrets speak of the stream too, and have no row yet. In `src/data/people/titleSecretsPresentations.js`: "The families and
-  fishermen downstream can all see where it comes from", "Animals have sickened downstream, and their owners would not wait for the law", "The farmers
-  downstream would want paying for their dead animals", "Families downstream have lost animals to it". Each needs a second saying for a desert.
-- `tests/domain/coherence/round3Lands.test.js`: its helper `pagesOf` passes people's lines through the table, which the page does not. It is too kind there:
-  green on it is NOT proof for people's lines. Read `withPeopleShown(s)` plainly instead, and it should go red until the step above stands.
-- Class 8: "Merchants come from other lands, and letters of credit are taken." still prints where no road goes. It is put into plain words after the table is
-  asked: cure it in `src/domain/display/institutionDescPlain.js`.
-- Class 11: "Food is sold at the market, and meals are eaten together." has its own road, `foodwaysPrintSiblings.js`.
-- Class 12: two tensions over officials' corruption still print in the smallest places.
-
-**Next, in order.** 1. The people's step and the sweep. 2. The rest of 8, 11 and 12. 3. Class 15 (not begun): potions, reagents and ritual components in a world
-without magic, where a good's name is printed (`goodNamesPrinted.js` and its callers). 4. Prove both sweep files red on 9211ccf979, each under a minute.
-5. Merge lane/join-7-2026-12-25 again, and see whether the classes under G can be taken. 6. The whole proof of ORDER.md. 7. Print again at a birth and after a
-change, before and after. 8. The commit "R3 LANDS END:", then the board.
-
-**Not run.** The named tests of the touched files against the start commit; tests/domain/coherence and tests/domain/townEdit (a run was broken off part way,
-with no failure up to there); the spies' fence; types, strict types, the whole lint and the build, apart from what the push hook runs; the boot smoke.
-The sweeps have not been shown red on the start commit. Which goldens moved is not known: words are expected to move, and none was recorded again.
-
-**Red, and why.** Nothing is known to be red. tests/domain/tailCrisisBatch3.test.js was set to the new words of class 20 on purpose.
-
-**Open questions, each with my advice.**
-- Class 7, marsh, woodland and grain fields among the resources of a desert: ending it stops a draw, which is more than words. Leave it to the owner; I would stop it.
-- A partner settlement, caravans and a caravanserai where no road goes: leave them, tracks in a good season bear them.
-- `src/pdf/sections/EconomicsTrade.jsx` was touched on one line, so that the book calls an income as the page does. The book is with three other lanes: if it
-  meets their work, take theirs and lay that one call again.
-- "The Merchants' Assembly ... hold because": the verb is chosen in `src/domain/seat`. After the join.
-
-**Words of the chair not on the lane yet.** The nine closed test files stay closed to every tool, a search included. When the END is pushed, look at
-docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26 until this lane's row says CLEARED, or SENT BACK with points to cure as classes; push nothing
-while it says READING. The closing message has at most 30 lines: what is still wrong, then each class with its share before and after. Those shares belong
-there and never on the lane. No pull request, no push to another lane, no forced push. No pull request was opened, and no reminder is set.
+Next: class 15 (magical goods where magic does not exist), then the red proof on 9211ccf979, then the whole proof of ORDER.md.
 
 ## Merged in
 lane/join-7-2026-12-25 at 096f81229c, and lane/slips-people-2026-12-25 at cbde799d4d, which holds nearly every other lane at work (this lane's first cure stands

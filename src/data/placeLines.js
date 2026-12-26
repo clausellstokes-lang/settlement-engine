@@ -177,6 +177,10 @@ export const PLACE_LINES = Object.freeze([
   unless(/\bLocal forest is managed so that it can be felled every year\b/g, 'Local forest is managed so that it can be felled every year', ['terrain: desert'], 'The woodland here is managed so that it can be felled every year'),
   unless(/\bEmpties the tannery's waste into the stream after dark\b/g, 'Empties the tannery\'s waste into the stream after dark', ['terrain: desert'], 'Empties the tannery\'s waste on open ground after dark'),
   unless(/\bpoison the stream below the smelter\b/g, 'poison the stream below the smelter', ['terrain: desert'], 'poison the ground below the smelter'),
+  unless(/\bThe families and fishermen downstream can all see where it comes from\b/g, 'The families and fishermen downstream can all see where it comes from', ['terrain: desert'], 'Everybody who passes can see where it comes from'),
+  unless(/\bAnimals have sickened downstream, and their owners would not wait for the law\b/g, 'Animals have sickened downstream, and their owners would not wait for the law', ['terrain: desert'], 'Animals have sickened nearby, and their owners would not wait for the law'),
+  unless(/\bThe farmers downstream would want paying for their dead animals\b/g, 'The farmers downstream would want paying for their dead animals', ['terrain: desert'], 'The people nearby would want paying for their dead animals'),
+  unless(/\bFamilies downstream have lost animals to it\b/g, 'Families downstream have lost animals to it', ['terrain: desert'], 'Families nearby have lost animals to it'),
   unless(/\bby water power or with oxen\b/g, 'by water power or with oxen', ['terrain: desert'], 'with oxen'),
   unless(/\bdriven by water or ox,/g, 'driven by water or ox,', ['terrain: desert'], 'driven by oxen,'),
   unless(/\bWater or ox power turns\b/g, 'Water or ox power turns', ['terrain: desert'], 'Ox power turns'),
@@ -198,7 +202,9 @@ export const PLACE_LINES = Object.freeze([
   unless(/\bmeans to destroy the other supply route, so that goods grow scarce\b/g, 'means to destroy the other supply route, so that goods grow scarce', ['route: isolated'], 'means to destroy a store, so that goods grow scarce'),
   unless(/^The biggest trading days of the year, with merchants from distant regions\.$/g, 'The biggest trading days of the year, with merchants from distant regions.', ['route: isolated'], 'The biggest trading days of the year, with the few merchants who come.'),
   unless(/^Once-a-year market drawing merchants from across the region\.$/g, 'Once-a-year market drawing merchants from across the region.', ['route: isolated'], 'A market held once a year, for the people here and the few merchants who come.'),
-  unless(/\bMerchants come from other lands, and letters of credit are taken\./g, 'Merchants come from other lands, and letters of credit are taken.', ['route: isolated'], 'Few merchants come, and letters of credit are taken.'),
+  unless(/^International merchants\. Letters of credit accepted\.$/g, 'International merchants. Letters of credit accepted.', ['route: isolated'], 'Few merchants come, and letters of credit are taken.'), // as the house's line is stored
+  unless(/^Merchants from abroad\. Letters of credit are honoured\.$/g, 'Merchants from abroad. Letters of credit are honoured.', ['route: isolated'], 'Few merchants come, and letters of credit are honoured.'),
+  unless(/^Foreign traders attend, and credit by letter is taken\.$/g, 'Foreign traders attend, and credit by letter is taken.', ['route: isolated'], 'Few traders attend, and credit by letter is taken.'),
   // class 11: one taproom, one smithy and everybody known by name are no metropolis
   unless(/\bIn ([^.]+?)'s taproom they drink to\b/g, "In $1's taproom they drink to", ['several taverns'], "In $1's taverns they drink to"),
   where(/\bSpeaks gently, and knows every family by its children\./g, 'Speaks gently, and knows every family by its children.', ['tier: ≤ town'], 'Speaks gently, and remembers every child they brought into the world.'),
@@ -206,6 +212,10 @@ export const PLACE_LINES = Object.freeze([
   unless(/\band the smithy buys the metal\b/g, 'and the smithy buys the metal', ['several smithies'], 'and the smiths buy the metal'),
   unless(/\bLocal ore feeds the smithy, so metalwork here does not depend on the trade route\./g, 'Local ore feeds the smithy, so metalwork here does not depend on the trade route.', ['several smithies'], 'Local ore feeds the smithies, so metalwork here does not depend on the trade route.'),
   where(/\bFood is sold at the market, and meals are eaten together\./g, 'Food is sold at the market, and meals are eaten together.', ['tier: ≤ town'], 'Food is sold at the market, and families eat together.'),
+  // class 12: a thorp and a hamlet have no body of officials; those who are named there are "those who are said to have taken bribes" (tensionSidesHere.js)
+  where(/\bPowerful people (are resisting|resisted) an inquiry into officials whose corruption (has|had) come to light\b/g, 'Powerful people $1 an inquiry into officials whose corruption $2 come to light', ['tier: ≥ village'], 'Some of the leading households $1 questions about bribes that $2 come to light'),
+  where(/\bThere (is|was) proof that officials (took|had taken) bribes, and the ones named\b/g, 'There $1 proof that officials $2 bribes, and the ones named', ['tier: ≥ village'], 'There $1 proof that some of those in charge $2 bribes, and the ones named'),
+  where(/\bCorruption among officials (has|had) been exposed, but those in power (are|were) stifling the investigation\b/g, 'Corruption among officials $1 been exposed, but those in power $2 stifling the investigation', ['tier: ≥ village'], 'It $1 come out that bribes were taken here, but those in power $2 refusing to look into it'),
   // class 14: a stone worn nameless, a feud and a family older than memory want a place whose founding nobody living saw
   where(/ The oldest markers have lost their names to the weather and are kept clear anyway\./g, ' The oldest markers have lost their names to the weather and are kept clear anyway.', ['older than memory'], ''),
   where(/\bTwo families have been feuding over a boundary marker for longer than anyone can remember\./g, 'Two families have been feuding over a boundary marker for longer than anyone can remember.', ['older than memory'], 'Two families have been feuding over a boundary marker since the first years here.'),

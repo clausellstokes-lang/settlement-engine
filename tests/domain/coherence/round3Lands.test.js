@@ -3,7 +3,7 @@
  * 4 to 6, 8, 11 to 14 and 16 to 19). Seventy-two settlements are born as the Forge button sends them and their lines read as their pages print them.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
-import { churchLineShown } from '../../../src/domain/display/churchLinesElsewhere.js';
+import { churchLineShown, placeLineShown } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { deriveSupportingCapabilities, criminalOpNote } from '../../../src/domain/display/defenseDisplay.js';
 import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
@@ -27,7 +27,7 @@ function pagesOf(s) {
   return {
     history: [h.founding?.reason, h.founding?.initialChallenge, ...h.historicalEvents.map((/** @type {any} */ e) => e.description), ...h.currentTensions.map((/** @type {any} */ t) => t.description)].map(say).join('\n'),
     hooks: [...h.currentTensions, ...h.historicalEvents].flatMap((/** @type {any} */ t) => t.plotHooks || []).map((/** @type {any} */ x) => say(typeof x === 'string' ? x : x?.text)).join('\n'),
-    people: people.npcs.flatMap((/** @type {any} */ n) => [n.secret?.what, n.presentation?.behaviour, n.presentation?.impression, n.behaviour]).map(say).join('\n'),
+    people: people.npcs.flatMap((/** @type {any} */ n) => [n.secret?.what, n.secret?.stakes, n.presentation?.behaviour, n.presentation?.impression, n.behaviour]).join('\n'),
     houses: s.institutions.map((/** @type {any} */ i) => institutionDescShown(i, s, { audience: 'owner' })).join('\n'),
     services: Object.values(s.availableServices || {}).flat().map((/** @type {any} */ r) => say(r?.desc)).join('\n'),
     incomes: s.economicState.incomeSources.map((/** @type {any} */ r) => say(r.desc)).join('\n'),
@@ -63,7 +63,7 @@ describe('the sea, where no boat lands (5)', () => {
 describe('a desert (6)', () => {
   const desert = (/** @type {any} */ s) => land(s) === 'desert';
   test('has no stream to foul, no woods to talk of and no water to drive a hammer', () => {
-    expect(failing(desert, (x) => /into the stream|or the stream\.|about the woods/.test(x.p.people) || /water power|^Timber houses/m.test(x.p.houses))).toEqual([]);
+    expect(failing(desert, (x) => /into the stream|or the stream\.|downstream|about the woods/.test(x.p.people) || /water power|^Timber houses/m.test(x.p.houses))).toEqual([]);
   });
   test('calls no forest its own', () => {
     expect(failing(desert, (x) => /Local forest/.test(x.p.incomes))).toEqual([]);
@@ -75,6 +75,9 @@ describe('a place no road reaches (8)', () => {
   test('has no second supply route, no crossroads and no merchants from far away', () => {
     expect(failing(cutOff, (x) => /other supply route/.test(x.p.hooks) || /at the crossroads/.test(x.p.people + x.p.hooks) || /merchants from (?:distant regions|across the region)/.test(x.p.services))).toEqual([]);
   });
+  test('has no fair that merchants from other lands come to', () => {
+    expect(failing(cutOff, (x) => /^(?:Merchants come from other lands, and|Merchants from abroad\.|Foreign traders attend)/m.test(x.p.houses))).toEqual([]);
+  });
   test('lost no mountain trade where no mountain is', () => {
     expect(failing((s) => !['mountain', 'hills'].includes(land(s)), (x) => /mountain trade/.test(x.p.history))).toEqual([]);
   });
@@ -85,6 +88,11 @@ describe('the sizes (11 to 13)', () => {
   test('nobody knows everybody in a city, and its houses are not told as the only ones', () => {
     expect(failing(big, (x) => /knows every family by its children|Knows every household by the bread/.test(x.p.people) || /most people cross paths/.test(x.p.daily))).toEqual([]);
     expect(failing((s) => big(s) && s.institutions.filter((/** @type {any} */ i) => /smith/i.test(i.name) && /s \(|smiths/i.test(i.name)).length > 0, (x) => /and the smithy buys the metal/.test(x.p.houses) || /Local ore feeds the smithy,/.test(x.p.incomes))).toEqual([]);
+  });
+  test('a thorp and a hamlet have no body of officials to bribe', () => {
+    const lines = ['Powerful people are resisting an inquiry into officials whose corruption has come to light', 'There is proof that officials took bribes, and the ones named are blocking any inquiry', 'Corruption among officials has been exposed, but those in power are stifling the investigation'];
+    expect(failing((s) => ['thorp', 'hamlet'].includes(s.tier), (x) => lines.some((l) => /officials/.test(placeLineShown(l, x.s))) || /inquiry into officials|proof that officials|Corruption among officials/.test(x.p.history))).toEqual([]);
+    expect(failing((s) => !['thorp', 'hamlet'].includes(s.tier), (x) => lines.some((l) => placeLineShown(l, x.s) !== l))).toEqual([]);
   });
   test('no guard goes up and down by turns where nobody is paid to keep watch', () => {
     expect(failing((s) => !s.institutions.some((/** @type {any} */ i) => /watch|garrison|guard|barracks/i.test(i.name)), (x) => /night(?:'|’)s guard comes down off the walls/.test(x.p.daily))).toEqual([]);
