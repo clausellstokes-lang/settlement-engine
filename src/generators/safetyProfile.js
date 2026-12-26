@@ -157,7 +157,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
   if (hasStress('famine')) {
     const strainLabel = safetyRatio >= 2 ? 'Strained' : safetyRatio >= 1 ? 'Unsafe' : 'Dangerous';
     const foodRef = inst.hasGarrison
-      ? 'The garrison spends its days guarding the food'
+      ? 'The garrison spends its days on thefts of food'
       : 'Whoever controls the food now has the say';
     safetyStrains.push({ strain: strainLabel, condition: 'Famine Conditions' });
     safetyDescs.push(
@@ -592,7 +592,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     if (!crimeTypes.some((c) => c.desc === DESPERATION_THEFT_DESC)) {
       addCrimeIfMissing('desperation theft', DESPERATION_THEFT_DESC);
     }
-    addCrimeIfMissing('black market food', tiny ? "What food there is goes to whoever can pay the holder's price." // TAIL-DEFECON (#05801): no controls or channels in a thorp or a hamlet; TAIL-CORPUS-DEF-5: no stores named (the Defense tab prints none)
+    addCrimeIfMissing('black market food', tiny ? 'Food is sold to whoever can pay the most.' // TAIL-DEFECON (#05801): no controls or channels in a thorp or a hamlet; TAIL-CORPUS-DEF-5: no stores named (the Defense tab prints none)
       : 'Grain, salt and preserved meat are sold in secret at very high prices.');
   }
   if (hasStress('occupied')) {

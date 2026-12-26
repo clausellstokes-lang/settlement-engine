@@ -40,6 +40,7 @@ vi.mock('../../src/components/new/tabs/OverviewTab', () => ({ default: () => <di
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { CAST_EDIT_PATH, CAST_REASONS, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
+import { crisisNoteOnDefence } from '../../src/domain/display/defenseDisplay.js';
 import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
 
 function installMatchMedia(matches) {
@@ -222,9 +223,10 @@ describe('the crisis note has one home (G6 #10)', () => {
     const player = render(<DefenseTab settlement={s} narrativeNote={null} playerView />);
     const playerText = player.container.textContent;
     // the player's box prints a note of the crisis (the control that the box renders at all) ...
-    expect(notes.some((n) => playerText.includes(n))).toBe(true);
+    // ROUND 1 (2026-12-25, stored food): a siege's note ends before its last sentence on this page
+    expect(notes.some((n) => playerText.includes(crisisNoteOnDefence(n)))).toBe(true);
     // ... and the owner's prints none of them, the Crisis tab holding each
-    expect(notes.filter((n) => ownerText.includes(n))).toEqual([]);
+    expect(notes.filter((n) => ownerText.includes(crisisNoteOnDefence(n)))).toEqual([]);
   }, 120_000);
 });
 

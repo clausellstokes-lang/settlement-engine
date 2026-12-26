@@ -49,7 +49,7 @@ const GONE = [
   ['02876', 'r2s-wartime-town-117', "A part from the wizard's tower", SILENT],
   ['B03371', 'r2s-under_siege-metropolis-2', 'Smugglers move contraband', 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.'],
   // TAIL-CORPUS-DEF-5: the twin re-keyed to its cure's words (no stored food on the Defense tab: defenseWordsFindings)
-  ['05801', 'r2s-under_siege-thorp-2', 'Grain, salt and preserved meat are sold in secret', "What food there is goes to whoever can pay the holder's price."],
+  ['05801', 'r2s-under_siege-thorp-2', 'Grain, salt and preserved meat are sold in secret', 'Food is sold to whoever can pay the most.'], // ROUND 1, defence (2026-12-25): the food in store is the Food endurance line's to say
   ['18708', 'r2s-insurgency-thorp-2', 'rebel supporters and those who keep order', "The rebels' supporters brawl with people loyal to those in power."],
   ['16495', 'r2s-religious_conversion-thorp-0', 'nobody is sure who owns the religious buildings, land and endowments', SILENT],
   // BAR6-CRIME, 2026-11-16 (the chair's SV1): re-keyed by identity to its cure's words (the army's contracts, no crown named)

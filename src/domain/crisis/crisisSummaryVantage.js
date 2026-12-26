@@ -108,7 +108,7 @@ export const CRISIS_SUMMARY_POOLS = Object.freeze({
       newcomer: 'Nobody in {name} has food to spare for a newcomer, and there is no work going.',
     },
     defence: {
-      watch: 'What food there is in {name} is kept under watch, and quarrels over it turn ugly fast.',
+      watch: 'Quarrels over food in {name} turn ugly fast, and everyone keeps watch on everyone else.', // the food in store is the Food endurance line's to say
       official: '{name}\'s leaders spend their days settling quarrels over food, more of them every week.', // R3-CODE-C-3 #ww-15: no force is the kind's to promise
       local: 'Food is what gets stolen in {name} now, and neighbours who once shared bar their doors.',
       traveller: 'On the road into {name}, hungry people watch anyone who carries a sack or drives a cart.',

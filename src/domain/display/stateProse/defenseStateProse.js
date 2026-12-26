@@ -1166,7 +1166,7 @@ export function defenseCriminalProse(settlement, structureKey, options = {}) {
   // structure line, never alone, and only when the roster carries the fixture.
   const fixtureKey = criminalFixturePoolKey(settlement?.economicState?.compound?.inst);
   const fixture = structure && fixtureKey
-    ? composeStateProse(CORPUS, 'DS-DEF-4', { ...options, slots, spineKey: fixtureKey })
+    ? composeStateProse(corpus4, 'DS-DEF-4', { ...options, slots, spineKey: fixtureKey })
     : null;
 
   return Object.freeze({

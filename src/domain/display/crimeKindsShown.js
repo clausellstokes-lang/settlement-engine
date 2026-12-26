@@ -88,11 +88,11 @@ export const crimeDescShown = (desc, settlement) => /** @type {T} */ (isMakersWo
  */
 function smugglersComeIn(desc, settlement) {
   if (typeof desc !== 'string') return desc;
-  /** @type {string} */ let out = desc;
+  /** @type {string} */ let out = desc.replace("What food there is goes to whoever can pay the holder's price.", 'Food is sold to whoever can pay the most.'); // the food in store is the Food endurance line's to say
   const byShip = !/ overland\./.test(out); // the forge says one or the other
   if (byShip) out = out.replace(/ They get past the gates(?: and walls)? by bribing officials, by hidden ways in, or when the shift changes\./, ' They get past the port officials with bribes, or when the shift changes.')
     .replace(/ They get past the gates(?: and walls)? by bribing officials, or by hidden ways in\./, ' They get past the port officials with bribes.'); // nobody patrols, so no shift changes (`orderWordsShown.js`)
-  if (/There are no gates, so goods come and go easily\./.test(out) && tollTakenHere(settlement)) out = out.replace('There are no gates, so goods come and go easily.', 'There are no gates, and they know how to slip past the toll.');
+  if (/There are no gates, so goods come and go easily\./.test(out) && tollTakenHere(/** @type {Parameters<typeof tollTakenHere>[0]} */ (settlement))) out = out.replace('There are no gates, so goods come and go easily.', 'There are no gates, and they know how to slip past the toll.');
   if (/Those who keep order have trouble telling them from residents\./.test(out) && !orderForceOf(settlement).kept) out = out.replace('Those who keep order have trouble telling them from residents.', 'It is hard to tell them from residents.');
   return /** @type {T} */ (/** @type {unknown} */ (out));
 }

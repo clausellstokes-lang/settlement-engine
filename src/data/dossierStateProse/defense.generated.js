@@ -1015,7 +1015,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no threat",
             "crisis: any"
           ],
-          "text": "Whoever walks out of {settlement}, in any direction and at any hour, is unlikely to meet a beast.",
+          "text": "Whoever walks out of {settlement}, in any direction, is unlikely to meet a beast.",
           "slots": [
             "settlement"
           ],
