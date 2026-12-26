@@ -83,12 +83,14 @@ describe('item 3 and item 7 · the desks\' twins say a noun every tier bears', (
 
 describe('item 4 · the brewery\'s tavern lines declare the tavern', () => {
   const sets = Object.entries(DESC_LATE_SIBLINGS).filter(([k]) => /^(?:Commercial-scale ale and beer production|Brews ale and beer on a commercial scale)/.test(k));
-  test('two sets of three; every line that names the taverns needs one', () => {
+  test('two sets of four; every line that names the taverns needs one', () => {
     expect(sets.length).toBe(2);
     for (const [, set] of sets) {
-      expect(set.length).toBe(3);
+      expect(set.length).toBe(4);
       // ROUND 2, wealth: the original sells across the region, so it asks that ale is exported; the twin sells to the taverns here
-      for (const line of set) { expect(line.text).toMatch(/\btaverns\b/); expect(line.needs).toEqual(['institution: tavern', ...(line.twinOf ? [] : ['exported: ale'])]); }
+      // and its last line claims the brewing alone, for a place with neither a tavern nor a trade in ale
+      expect(set[3].text).not.toMatch(/tavern|region|sale/); expect(set[3].needs).toBeUndefined();
+      for (const line of set.slice(0, 3)) { expect(line.text).toMatch(/\btaverns\b/); expect(line.needs).toEqual(['institution: tavern', ...(line.twinOf ? [] : ['exported: ale'])]); }
     }
   });
   test('the declaration reads the roster: a tavern admits the original, no tavern refuses it', () => {
