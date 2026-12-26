@@ -5,7 +5,9 @@
 Two whole files to look at, forged for this alone, nobody's saved settlement: `look/town-a4-vellum.pdf` (A4, vellum) and `look/town-letter-plain.pdf`
 (US Letter, plain), in commit 619c5c397. The tree holds them no more since the commit before the last; `git show 619c5c397:<path>` gives them.
 
-## THE CLOSE
+## THE CLOSE: ENDED
+
+The three lanes of the print are closed in this one. What the first chair still has to do: the recorded surfaces and the joining, both told below.
 
 **Done**
 1. CHOICES (3e0f56bbf8) and SECTIONS (f7c86e10ca) are merged whole. The one clash, `tests/domain/tonightSheetCast.test.js`, keeps FRAME's form.
