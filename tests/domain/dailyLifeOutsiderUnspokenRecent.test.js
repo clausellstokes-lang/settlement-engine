@@ -42,6 +42,8 @@ import { fillAgreement, powerNameAfterArticle, powerNameWithArticle, powerPosses
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { linesOnItsSide } from '../../src/domain/display/moodOfPlace.js';
+import { seatLensOf } from '../../src/domain/spatial/cohesionWeave.js'; // ROUND 2 (2026-12-25)
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const BAD = ['strained', 'critical', 'collapsed'];
@@ -201,11 +203,16 @@ function expected(rec, P) {
   const row = top && (rec.powerStructure?.factions || []).find((/** @type {any} */ f) => f.faction === top.name);
   // the healing lens is admitted only where the word the Foundations print for healing falls short too: beside "adequate" no traveller finds ill care
   const healingShort = BAD.includes(foundationBandShown(rec, 'healing_capacity', deriveCausalState(rec).bands.healing_capacity));
-  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => BAD.includes(caps.bands[n]) && (n !== 'healing' || healingShort)).map((n) => `services.${n}`);
+  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => BAD.includes(caps.bands[n]) && (n !== 'healing' || healingShort)
+    && (n !== 'administrative' || seatLensOf(rec)?.rulingPower !== 'autocrat')) // ROUND 2 (2026-12-25): where one person rules, Power says that the hall is quick
+    .map((n) => `services.${n}`);
   const strained = CAPACITY_NAMES.filter((n) => BAD.includes(caps.bands[n])).length;
   /** @param {Set<string>} st @returns {{ parts: string[], real: boolean }} */
   const outsiderWith = (st) => {
     const out = [];
+    // the lines on the side the arrival scene and the other slots are on (ROUND 2, 2026-12-25: a birth here draws an ordinary one now)
+    const heard = Object.entries(deriveDailyLife(rec).slots).filter(([k]) => k !== 'outsider_impressions').map(([, x]) => String(x?.text ?? '')).join(' ');
+    const onSide = (/** @type {string} */ b) => ({ [b]: linesOnItsSide(filterDeclared(P.OUTSIDER_IMPRESSIONS[b], { facts }), b, rec, heard) });
     if (top && !isVeiledPower(row) && top.archetype !== 'criminal') {
       const lead = leaderLeadOfRecord(rec).leadOverSecond;
       const b = lead === null || lead > 6 ? 'power' : 'power.level';
@@ -226,7 +233,7 @@ function expected(rec, P) {
       .filter((b) => filterDeclared(P.OUTSIDER_IMPRESSIONS[b], { facts }).length > 0);
     let second = pickRendezvous(options, `${pickKeyOf(rec, rec.name)}::dailyLife.outsider_impressions::second`, (b) => b);
     if (second && yields(second, st)) second = pickRendezvous(options.filter((b) => !yields(b, st)), `${pickKeyOf(rec, rec.name)}::dailyLife.outsider_impressions::second`, (b) => b);
-    if (second) out.push(say('outsider_impressions', P.OUTSIDER_IMPRESSIONS, second, (t) => fillGov(t, gov)));
+    if (second) out.push(say('outsider_impressions', onSide(second), second, (t) => fillGov(t, gov)));
     return { parts: out.filter(Boolean), real };
   };
   const ruled = outsiderWith(stated);

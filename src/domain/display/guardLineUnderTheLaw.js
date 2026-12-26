@@ -90,7 +90,7 @@ export const SIEGE_ORDER_FRAME = Object.freeze({
   needs: Object.freeze([LAW_ANSWERS_ATOM]),
   /** @param {string} subject the writer's own subject @returns {string} */
   // the chair's read of 4275a997d (2026-11-17): the clause prints for a charter hall alone, so the twin presumes only the siege
-  twin: (subject) => `${subject} ${subject === 'Those holding the place' ? 'hold' : 'holds'} out, but order among the people has gone, and things get worse as the food runs down`,
+  twin: (subject) => `${subject} ${subject === 'Those holding the place' ? 'hold' : 'holds'} out, but order among the people has gone, and things get worse`,
 });
 
 /**
@@ -189,13 +189,14 @@ export function safetyLineAsPrinted(text, record) {
   }
   // the force's one reading (`orderForce.js`), not a word of the line, decides; a line without the claim is left as it is
   const f = orderForceOf(record);
+  // ROUND 1 (6): a muster that thins is asked first, on the line as stored, so it never overwrites the sentence of the militia alone
+  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps no regular patrol.');
   if (f.count.militia > 0 && f.count.garrison === 0 && f.count.watch === 0) out = out.replace(MILITIA_PRESENT, MILITIA_TURNS_OUT);
-  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps the peace.'); // ROUND 1 (6)
   // BAR7-ORDER (9a.order, C5430): the siege's order clause reads the band the page prints, as the guard line does
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
   }
-  return out;
+  return storesLeftToTheirHome(out);
 }
 
 // ─── BAR7-ORDER (BRIEF-BAR7's BAR7-ORDER item 2, the audit's low.hook-party, and the chair's read of 4275a997d; vetoable by
@@ -449,3 +450,11 @@ function wagesOfNobody(text, record) {
   const row = NO_WAGE.find(([re]) => re.test(text));
   return row && orderForceOf(record).volunteers ? text.replace(row[0], row[1]) : text;
 }
+
+/**
+ * STORED FOOD HAS ONE READING ON THE DEFENCE PAGE, the Food endurance line (the owner's word of 2026-11-03): the siege's order clause ends
+ * before it says how the food is going. Asked last, after the band's twin. The stored line stays as drawn. @param {string} text @returns {string}
+ */
+const storesLeftToTheirHome = (text) => text
+  .replace(/\bmore harshly as the food runs down/, 'harshly')
+  .replace(/ as the food runs down/g, '');

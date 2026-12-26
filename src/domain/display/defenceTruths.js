@@ -16,7 +16,8 @@ import { atomHolds } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
 import { orderForceOf } from '../facts/orderForce.js';
 import { criminalStructureKeyOf, decidesOnCrime } from '../facts/criminalStructureKey.js';
-import { rivalRingsOf } from '../corruption.js';
+import { isCriminalInstitution, rivalRingsOf } from '../corruption.js';
+import { strategicValueNamed } from './strategicValuePrinted.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -150,6 +151,14 @@ export function smallDealingOnly(r) {
     && !seats.some(decidesOnCrime);
 }
 
+/** A house, or a tie, that deals in goods. A smuggling house holds routes (`HOLDS_GROUND`), so it is none of these. */
+const DEALS_IN_GOODS = /\bfence\b|pawnbroker|bandit/i;
+/** Whether every crime house here deals in goods and nothing else; false where none stands. @param {Rec} r @returns {boolean} */
+export function dealersOnly(r) {
+  const houses = liveInstitutions(r).filter((i) => isCriminalInstitution(i) || DEALS_IN_GOODS.test(String(i?.name ?? '')) || /gambl/i.test(String(i?.name ?? '')));
+  return houses.length > 0 && houses.every((i) => DEALS_IN_GOODS.test(String(i?.name ?? '')));
+}
+
 // ── 3: THE WAY IN BY WATER ──
 /** The two houses at the water that the institutions' home does not count among the docks. */
 const AT_THE_WATER = /shipyard|landing/i;
@@ -166,9 +175,12 @@ export function openHarbour(r) {
 }
 
 // ── 4: SOMEBODY ON THE WAY IN ──
-const TOLL_TAKEN = /\btoll (?:bridge|road|house|gate)|\bferry\b|customs house|harbou?r ?master/i;
-/** Whether a toll, a fare or a duty is asked for on the way in, by a house that stands. @param {Rec} r @returns {boolean} */
+const TOLL_TAKEN = /\btoll (?:bridge|road|house|gate)|customs house/i;
+const FARE_ASKED = /\bferry\b|harbou?r ?master/i;
+/** Whether a toll or a duty is asked for on the way in, by a house that stands. A ferry's fare and a harbour master's dues are none. @param {Rec} r @returns {boolean} */
 export const tollTakenHere = (r) => standing(r).some((n) => TOLL_TAKEN.test(n));
+/** Whether whoever comes in meets somebody who asks for money: a toll, a duty, a fare or a due. @param {Rec} r @returns {boolean} */
+export const someoneMetHere = (r) => tollTakenHere(r) || standing(r).some((n) => FARE_ASKED.test(n));
 
 // ── 5: IS ANYBODY ARMED ──
 /** Whether an armed body of any kind stands: a garrison, a watch, a militia, hired swords or a charter hall. @param {Rec} r @returns {boolean} */
@@ -185,9 +197,11 @@ export const poorHere = (r) => holds(r, 'prosperity: \u2264 poor');
 /** The reason the record holds for an army to pass the place by, as a clause, or ''. @param {Rec} r @returns {string} */
 export function whyPassedBy(r) {
   if (tradeRouteOf(r) === 'isolated') return ', but few would come this far';
-  if (poorHere(r)) return ', but there is little here worth taking';
+  if (poorHere(r) && !groundWanted(r)) return ', but there is little here worth taking';
   return '';
 }
+/** Whether the Resources page says that others want the ground, by the reader that page asks. @param {Rec} r @returns {boolean} */
+export const groundWanted = (r) => strategicValueNamed(r?.resourceAnalysis?.strategicValue);
 
 // ── 6: IS THE MUSTER THINNING ──
 /** Whether the page says that fewer turn out for the defences each season: works stand and their upkeep is not paid in full. @param {Rec} r @returns {boolean} */
@@ -199,5 +213,5 @@ export function musterThins(r) {
 /** What the desks' table of struck lines asks (`stateProse/defenceLineDisqualifiers.js`). @param {Rec} r */
 export const defenceTruthsOf = (r) => ({
   lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
-  toll: tollTakenHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r), poor: poorHere(r), paidForce: orderForceOf(r).paid,
+  toll: tollTakenHere(r), met: someoneMetHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r) || groundWanted(r), poor: poorHere(r), paidForce: orderForceOf(r).paid,
 });

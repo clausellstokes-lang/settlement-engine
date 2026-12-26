@@ -927,13 +927,14 @@ function sickTendedByOne(settlement) {
 function headedPowerAmongRivals(row, settlement) {
   if (row.key !== 'semi-organized') return row;
   const head = headedPowerOf(settlement); if (!head) return row;
+  const held = head.seat.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
+  if (head.gangsServe && decidesOnCrime(/** @type {Parameters<typeof decidesOnCrime>[0]} */ (/** @type {unknown} */ (head.seat)))) return Object.freeze({ ...row, note: `${powerNameWithArticle(head.name, true)} answers to one head and ${held}.` }); // ROUND 2 (3)
   if (!head.rivals) {
     return Object.freeze({ ...row, note: `${powerNameWithArticle(head.name, true)} answers to one head, but it is too weak to decide what crime is allowed here.` });
   }
-  const held = head.seat.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
   return Object.freeze({ ...row, note: `${powerNameWithArticle(head.name, true)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
 }
-/** The one criminal power that does not govern, where a person of the roster holds its first seat, or null. @param {DefenseDisplaySettlement} settlement @returns {{ name: string, seat: { powerLabel?: unknown }, rivals: boolean } | null} */
+/** The one criminal power that does not govern, where a person of the roster holds its first seat, or null. @param {DefenseDisplaySettlement} settlement @returns {{ name: string, seat: { powerLabel?: unknown }, rivals: boolean, gangsServe: boolean } | null} */
 function headedPowerOf(settlement) {
   const rings = criminalSeatsNotGoverning(/** @type {ReadonlyArray<{ category?: unknown, isGoverning?: unknown, faction?: unknown } | null | undefined>} */ (
     weighedRecord(settlement)?.powerStructure?.factions || [])); // the crime home's reader (TAIL-CLOSE-SRC-4)
@@ -942,7 +943,8 @@ function headedPowerOf(settlement) {
   const headed = (Array.isArray(people) ? people : []).some((p) => (Array.isArray(p?.memberships) ? p.memberships : [])
     .some((/** @type {{ power?: unknown, rank?: unknown } | null} */ m) => m?.power === name && m?.rank === 1));
   if (!name || !headed) return null;
-  return { name, seat: /** @type {{ powerLabel?: unknown }} */ (rings[0]), rivals: factsOf(/** @type {never} */ (/** @type {unknown} */ (settlement))).rivalRings === true };
+  const gangsServe = gangsServeTheHead(settlement);
+  return { name, seat: /** @type {{ powerLabel?: unknown }} */ (rings[0]), gangsServe, rivals: !gangsServe && factsOf(/** @type {never} */ (/** @type {unknown} */ (settlement))).rivalRings === true };
 }
 /** SLIPS (20, 276): whether the structure's note says that the crime here answers to one head, with no rival ring. @param {unknown} settlement @returns {boolean} */
 export const crimeAnswersToOneHead = (settlement) => headedPowerOf(/** @type {DefenseDisplaySettlement} */ (settlement ?? {}))?.rivals === false;
@@ -995,7 +997,7 @@ export const RING_AMONG_RIVAL_GANGS_NOTE = 'Who runs crime here depends on the s
  * @returns {{ key: string, label: string, color: string, bg: string, note: string }}
  */
 function ringNoteAmongRivalGangs(row, settlement) {
-  if (row.key !== 'organized' || gangHousesOf(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (/** @type {unknown} */ (settlement)))) < 2) return row;
+  if (row.key !== 'organized' || gangHousesOf(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (/** @type {unknown} */ (settlement)))) < 2 || gangsServeTheHead(settlement)) return row; // ROUND 2 (3)
   return Object.freeze({ ...row, note: RING_AMONG_RIVAL_GANGS_NOTE });
 }
 
@@ -1094,7 +1096,9 @@ function guardLineShippedOf(settlement, stored) {
 import { saidOfMany } from './oneHouseOrMany.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { courtOfLaw, judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
+import { courtOfLaw, dealersOnly, judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
+import { gangsServeTheHead } from './gangsOfTheHead.js'; // ROUND 2 (3)
+import { decidesOnCrime } from '../facts/criminalStructureKey.js';
 /** (1) One ring where no law stands to be feared, or where violence is common all the same. */
 export const RING_WITH_NO_LAW_NOTE = 'One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money.';
 /** (2) A few people's dealing, and no gang. */
@@ -1107,6 +1111,6 @@ export const SMALL_DEALING_NOTE = 'A few people here deal in stolen or forbidden
  */
 function ringNoteAsTheLawStands(row, settlement) {
   if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/i.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
-  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
+  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) && dealersOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
 }
 import { defenceAsManned } from '../facts/worksManned.js'; // ROUND 2 (6)
