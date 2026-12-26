@@ -97,11 +97,15 @@ describe('the print gives the page\'s own accounts', () => {
   test('every paragraph of the settlement prints once, under the heading it speaks of, also where the heading has nothing else (row 1469)', () => {
     const economics = Object.fromEntries(['prosperityHeader', 'foodSecurity', 'commercialProfile', 'shadowEconomy', 'upstreamSupply', 'tradeFlow', 'exportPosture', 'craftReason'].map((k) => [`economics.${k}`, `Paragraph ${k}.`]));
     const under = { foodSecurity: /^Food security$/, commercialProfile: /^Income sources$/, shadowEconomy: /^Shadow economy$/, upstreamSupply: /^Supply chains/, tradeFlow: /^Live trade flow$/, exportPosture: /^Exports$/ };
+    // 2026-12-26: Exports and Imports stand side by side with their key lines, and the paragraph follows both under the one heading they share
+    const EXPORTS_UNDER = 'exportPosture';
     const bare = { name: 'Bare', tier: 'thorp', population: 12, institutions: [], config: {}, economicState: {} };
     for (const town of [TOWNS['r2r-city-0'], bare]) {
       const got = print(EconomicsTrade, town, { economics });
       for (const p of Object.values(economics)) expect(got.filter((l) => l === p), `${town.name}: ${p}`).toHaveLength(1);
-      for (const [k, head] of Object.entries(under)) expect(got[got.indexOf(`Paragraph ${k}.`) - 1], `${town.name}: ${k}`).toMatch(head);
+      const trade = got.indexOf('Trade profile');
+      if (trade > -1) expect([got.indexOf('Exports') > trade, got.indexOf(`Paragraph ${EXPORTS_UNDER}.`) > got.indexOf('Exports'), got.indexOf(`Paragraph ${EXPORTS_UNDER}.`) < got.indexOf('Produced locally')], town.name).toEqual([true, true, true]);
+      for (const [k, head] of Object.entries(under)) if (k !== EXPORTS_UNDER || trade < 0) expect(got[got.indexOf(`Paragraph ${k}.`) - 1], `${town.name}: ${k}`).toMatch(head);
       expect(got.indexOf('Paragraph craftReason.')).toBe(got.indexOf('Paragraph upstreamSupply.') + 1);
       const land = print(ResourcesProduction, town, { resources: { 'resources.groundAndWorkings': 'Paragraph ground.' } });
       expect(land[land.indexOf('Paragraph ground.') - 1]).toBe('Resource exploitation');

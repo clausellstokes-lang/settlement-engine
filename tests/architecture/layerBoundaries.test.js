@@ -368,9 +368,10 @@ describe('the print surface may not reach into the screen (src/pdf boundary)', (
     const crossings = pdfCrossings();
     expect(crossings.length).toBeGreaterThan(200);
     const anchored = crossings.filter(
-      (c) => c.file === 'src/pdf/sections/Relationships.jsx' && c.spec.endsWith('relationshipColors.js'),
+      // RE-AIMED 2026-12-26: Relationships prints no kind of tie in a colour of its own any more; the leaf moved down the same way since is the marks on goods
+      (c) => c.file === 'src/pdf/sections/EconomicsTrade.jsx' && c.spec.endsWith('goodsMarksShown.js'),
     );
-    expect(anchored, 'the moved palette must still be imported, and from domain/').toHaveLength(1);
+    expect(anchored, 'the moved leaf must still be imported, and from domain/').toHaveLength(1);
     expect(anchored[0].tree).toBe('domain');
     // And the sibling that started this: the shared case ladder, read from domain/display.
     expect(crossings.some((c) => c.spec.endsWith('domain/display/labelCase.js'))).toBe(true);

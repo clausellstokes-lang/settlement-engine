@@ -39,9 +39,10 @@ export function ChapterPart({ title, stateProse = null, tab = '', mounts = [], c
   );
 }
 
-/** One line of facts under an entry's name: its label, then its words. Nothing where there is no word. */
-export function FactLine({ label, value }) {
+/** One fact under an entry's name: its label, then its words. Nothing where there is no word. `run`: it runs on in the line of the facts before it (`after`: how many). */
+export function FactLine({ label, value, run = false, after = 0 }) {
   if (!value) return null;
+  if (run) return <Text><Text style={type.label_plain}>{`${after ? '   ' : ''}${label}: `}</Text>{safe(value)}</Text>;
   return (
     <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second }}>
       <Text style={{ color: palette.muted }}>{`${label}: `}</Text>{safe(value)}
@@ -84,7 +85,7 @@ function ChainRow({ chain, word, mark, yieldsAs, instNames, town }) {
 function FactsInOne({ facts }) {
   const said = facts.filter(([, v]) => v);
   if (!said.length) return null;
-  return <Text style={type.small}>{said.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{safe(v)}</Text>)}</Text>;
+  return <Text style={type.small}>{said.map(([k, v], i) => <FactLine key={k} run after={i} label={k} value={v} />)}</Text>;
 }
 
 /** One need: its name and how many chains serve it, then the chains. The name stays with its first chain. */

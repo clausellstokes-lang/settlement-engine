@@ -54,7 +54,9 @@ describe('a tie on the served page and in the print', () => {
     // THE WORDING PASS 2026-12-25: a kind of tie prints its own plain name (cardTies.js :: tieKindShown); the record keeps the stored one
     const kind = tieKindShown(shown.typeName);
     expect([shown.typeName, kind]).toEqual(['Pragmatic Alliance', 'Allies out of need']);
-    expect(print).toContain(`${shown.npc1Name} and ${shown.npc2Name} · ${kind}`);
+    // 2026-12-26: the ties stand sorted by their kind, the kind in the margin of the first, the two people beside it
+    const [margin, tie] = [print.indexOf(kind), print.indexOf(shown.npc1Name)];
+    expect([margin > -1, tie > margin, print.indexOf(shown.npc2Name) > -1]).toEqual([true, true, true]);
   });
 });
 

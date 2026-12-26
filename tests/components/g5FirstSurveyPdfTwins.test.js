@@ -59,8 +59,9 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
 
   test('the Structural violations and Reliance on magic headers carry no suffix', () => {
     const src = read(VIABILITY_PDF);
-    expect(src).toMatch(/Structural violations\s*<\/Text>/);
-    expect(src).toMatch(/Reliance on magic\s*<\/Text>/);
+    // 2026-12-26: both are headings of the page now
+    expect(src).toMatch(/>\s*Structural violations\s*<\/Heading>/);
+    expect(src).toMatch(/>\s*Reliance on magic\s*<\/Heading>/);
     expect(src).not.toMatch(/· FIRST SURVEY/); // anchored: the two bare headers are matched in this same source above
   });
 });

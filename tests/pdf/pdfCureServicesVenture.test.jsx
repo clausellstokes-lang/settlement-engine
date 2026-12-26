@@ -66,6 +66,8 @@ function pageRows(town) {
 const ABANDONED = ventureMarkText(/** @type {any} */ ({ venture: 'abandoned' }));
 const FAILING = ventureMarkText(/** @type {any} */ ({ venture: 'failing' }));
 const label = (svc) => humanize(institutionHouseLabel(svc));
+/** How the print sets a mark beside a service (2026-12-26): in smaller letters after the name, no brackets; `join`: what stands between two leaves of the text read. */
+const MARKED = (name, mark, join = '\n') => `${name}${join}  ${mark}`;
 
 /** The chapter's text and the figures the page's rows say it should print. @param {any} town */
 function read(town) {
@@ -94,7 +96,7 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Shoe repair', ABANDONED], ['Standard boots', ABANDONED]]);
     // the page's rows, the buy/hire seat's derived rows among them (Novoichi's were 39 and 37)
     expect(rows.length).toBe(53);
-    for (const r of marked) expect(text).toContain(`${label(r.svc)} (${r.mark})`);
+    for (const r of marked) expect(text).toContain(MARKED(label(r.svc), r.mark));
     expect([counted, kinds], 'the abandoned rows are not counted').toEqual([buyable, cats]);
     expect(buyable).toBe(51);
   });
@@ -109,7 +111,7 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     for (const r of marked) {
       expect(r.mark).toBe(FAILING);
       const price = priceOf?.(r.svc)?.words; // the price follows the mark in the same brackets
-      expect(text).toContain(price ? `${label(r.svc)} (${r.mark.replace(/\.$/, '')}, ${price})` : `${label(r.svc)} (${r.mark})`);
+      expect(text).toContain(MARKED(label(r.svc), price ? `${r.mark.replace(/\.$/, '')}, ${price}` : r.mark));
     }
     expect(buyable).toBe(rows.length);
     expect([counted, kinds]).toEqual([rows.length, cats]);
@@ -125,7 +127,7 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     const allCats = new Set(rows.map((r) => r.key)).size;
     expect(cats).toBe(allCats - 1);
     expect([counted, kinds]).toEqual([buyable, cats]);
-    for (const r of abandoned.filter((x) => x.key === key)) expect(text).toContain(`${label(r.svc)} (${ABANDONED})`);
+    for (const r of abandoned.filter((x) => x.key === key)) expect(text).toContain(MARKED(label(r.svc), ABANDONED));
   });
 });
 
@@ -172,6 +174,6 @@ describe('AR-14c (the chair\'s ruling, 2026-12-04): each kind\'s count in bracke
     const town = { ...born, availableServices: { ...born.availableServices, [key]: abandoned.filter((r) => r.key === key).map((r) => r.svc) } };
     const { cards } = expectCardCounts(town);
     expect(cards.get(key)).toMatch(/^[^(]+ \(0\)/);
-    for (const r of abandoned.filter((x) => x.key === key)) expect(cards.get(key)).toContain(`${label(r.svc)} (${ABANDONED})`);
+    for (const r of abandoned.filter((x) => x.key === key)) expect(cards.get(key)).toContain(MARKED(label(r.svc), ABANDONED, ''));
   });
 });
