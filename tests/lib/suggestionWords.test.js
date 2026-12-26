@@ -100,8 +100,8 @@ describe('sixty settlements, every kind of suggested line', () => {
     expect(found / shown).toBeGreaterThan(0.87);
   });
   test('it is filed under the field its page sends', () => {
-    // a trouble's hook that a past event of its kind has too is filed once
-    expect(Object.entries(count).flatMap(([field, r]) => Object.keys(r.other).map((other) => [field, other]))).toEqual([['tension_plot_hooks', 'event_plot_hooks']]);
+    // a trouble's hook that a past event of its kind has too is filed once, and so is a pressing line that is a tie's own two sentences (R2 PERSONS, class 8)
+    expect(Object.entries(count).flatMap(([field, r]) => Object.keys(r.other).map((other) => [field, other]))).toEqual([['tension_plot_hooks', 'event_plot_hooks'], ['pressure_pressure_sentence', 'tie_description']]);
     expect(Object.keys(count).filter((field) => !(/** @type {any} */ (COMPOSED)[field] === 0) && ![...known.values()].some((k) => k.field === field))).toEqual([]);
   });
   test("a code's words name nobody and no place of a settlement", () => {

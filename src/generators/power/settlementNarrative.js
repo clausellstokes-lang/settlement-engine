@@ -5,7 +5,8 @@
  */
 import { random as _rng } from '../../kernel/rngContext.js';
 import { pickRandom2, random01 } from '../helpers.js';
-import { tensionStandsAlone, tieToldAlone } from '../../domain/people/tieToldAlone.js'; import { sameWork, workKnown } from '../../data/people/workOf.js'; // BAR2-PEOPLE-2 (PP3b): one work, not one category
+import { tensionStandsAlone, tieToldAlone } from '../../domain/people/tieToldAlone.js';
+import { sameWork, workKnown } from '../../data/people/workOf.js'; // BAR2-PEOPLE-2 (PP3b): one work, not one category
 import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../../domain/display/powerSentenceName.js'; // NAMES-1 (CN1, the seventh chair's ruling of 2026-11-20, vetoable by the owner): a power in a sentence takes its article; on the blank line, so no cited line moves
 // STRESS_FLAVOR
 export const STRESS_FLAVOR = {
