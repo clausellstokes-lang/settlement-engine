@@ -84,6 +84,7 @@ import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
 import ReadSystemStateBar from '../../src/components/settlement/ReadSystemStateBar.jsx';
+import { type } from '../../src/pdf/theme.js';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import PlotHooksTab from '../../src/components/new/tabs/PlotHooksTab.jsx';
 import SummaryTab from '../../src/components/new/SummaryTab.jsx';
@@ -190,23 +191,26 @@ const LADDER_WORDS = Object.freeze(
  *
  * @param {unknown} node
  * @param {string} inherited the transform in force at this depth
- * @param {Array<{ text: string, transform: string }>} [out]
- * @returns {Array<{ text: string, transform: string }>}
+ * @param {Array<{ text: string, transform: string, fontFamily?: string, fontSize?: number }>} [out]
+ * @param {{ fontFamily?: string, fontSize?: number }} [face] the letters in force at this depth
+ * @returns {Array<{ text: string, transform: string, fontFamily?: string, fontSize?: number }>}
  */
-function collectStyled(node, inherited = 'none', out = []) {
+function collectStyled(node, inherited = 'none', out = [], face = {}) {
   if (node == null || typeof node === 'boolean') return out;
   if (typeof node === 'string' || typeof node === 'number') {
-    out.push({ text: String(node), transform: inherited });
+    out.push({ text: String(node), transform: inherited, fontFamily: face.fontFamily, fontSize: face.fontSize });
     return out;
   }
-  if (Array.isArray(node)) { for (const n of node) collectStyled(n, inherited, out); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectStyled(n, inherited, out, face); return out; }
   if (typeof node !== 'object') return out;
   const el = /** @type {{ type?: unknown, props?: Record<string, unknown> }} */ (node);
   if (typeof el.type === 'function') {
-    return collectStyled(/** @type {(p: unknown) => unknown} */ (el.type)(el.props), inherited, out);
+    return collectStyled(/** @type {(p: unknown) => unknown} */ (el.type)(el.props), inherited, out, face);
   }
   const next = transformOf(el.props?.style, inherited);
-  return collectStyled(/** @type {{ children?: unknown }} */ (el.props ?? {}).children, next, out);
+  // the face travels down with the transform (2026-12-26), so a word in capitals can be held to the label's own
+  const { fontFamily = face.fontFamily, fontSize = face.fontSize } = /** @type {any} */ (el.props?.style || {});
+  return collectStyled(/** @type {{ children?: unknown }} */ (el.props ?? {}).children, next, out, { fontFamily, fontSize });
 }
 
 /**
@@ -363,8 +367,10 @@ describe('the paid document descends the same label ladder as the screen', () =>
       // LEAF EQUALITY, NOT SUBSTRING. A status value is its own leaf; "CRITICAL
       // DEPENDENCIES" is a rung-1 eyebrow that legitimately keeps its capitals, and a
       // substring arm would convict it for containing the word CRITICAL.
+      // THE PRINT'S NEW LOOK (2026-12-26): a word beside an entry's name stands in the small red capitals of every label, by its style alone. The words
+      // themselves stay as the screen says them, so it is the string that may not shout; the style is held by the rung below.
       const shouting = leaves
-        .map((leaf) => rendered(leaf))
+        .map((leaf) => leaf.text.trim())
         .filter((word) => LADDER_WORDS.includes(word));
       expect(
         [...new Set(shouting)],
@@ -385,7 +391,7 @@ describe('the paid document descends the same label ladder as the screen', () =>
       const vm = viewModels.get(town);
       const svcLeaves = collectStyled(Services({
         settlement: settlements.get(town), narrativeMode: false, vm, stateProse: null,
-      })).map((leaf) => rendered(leaf));
+      })).map((leaf) => leaf.text.trim()); // the words; their capitals are the label's (2026-12-26)
       const present = Object.entries(vm.services?.available || {})
         .filter(([, list]) => Array.isArray(list) && list.length > 0).map(([key]) => key);
       expect(present.length, `${town}: no service category printed, so the label arm is vacuous`)
@@ -502,23 +508,22 @@ describe('the paid document descends the same label ladder as the screen', () =>
     expect(tokenCase('NPC'), 'tokenCase stopped preserving initialisms').toBe('NPC');
   });
 
-  test('the style rung is pinned too: a rung-2/3 word is never under an uppercase transform', () => {
-    // THE SECOND DEFECT CLASS, held directly. `type.label` carries
-    // `textTransform: 'uppercase'`; `type.label_plain` is its non-shouting sibling. A site
-    // that regresses to `type.label` reds here even though its STRING never changed.
+  test('the style rung is pinned too: a rung-2/3 word in capitals wears the label\'s own style and nothing else', () => {
+    // THE SECOND DEFECT CLASS, held directly. RE-AIMED 2026-12-26 (the print's new look): `type.label` is the one style that carries
+    // `textTransform: 'uppercase'`, and a status word may wear it; capitals from any other style, or typed, red here.
     const [town] = CASES[0];
     const leaves = printLeaves(town);
     const transformed = leaves.filter(
       (leaf) => leaf.transform === 'uppercase'
         && LADDER_WORDS.includes(leaf.text.trim().toUpperCase()),
     );
+    expect(transformed.length, 'the marks beside the names left the page, so the arm is vacuous').toBeGreaterThan(0);
     expect(
-      transformed.map((leaf) => leaf.text.trim()),
-      'a status word sits under textTransform:uppercase — use type.label_plain',
+      transformed.filter((leaf) => leaf.fontFamily !== type.label.fontFamily || leaf.fontSize !== type.label.fontSize || LADDER_WORDS.includes(leaf.text.trim())).map((leaf) => leaf.text.trim()),
+      'a status word sits in capitals that are not the label\'s — use type.label',
     ).toEqual([]);
 
     // The walker really can see a transform, or the arm above is blind rather than clean.
-    // The print shouts nothing now (row 1468), so the control is the plain label's own transform.
     const seen = leaves.filter((leaf) => leaf.transform === 'none');
     expect(seen.length, 'the walker saw no transform at all — it is not reading styles')
       .toBeGreaterThan(0);
@@ -745,7 +750,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
       primaryExports: [],
       tier: 'town',
     }));
-    const chainWords = chainLeaves.map((leaf) => rendered(leaf));
+    const chainWords = chainLeaves.map((leaf) => leaf.text.trim()); // 2026-12-26: the group's name wears the label's capitals by its style; the word stays "Food"
     expect(chainWords.length, 'the chain flow rendered nothing, so the rung-2 arm is vacuous')
       .toBeGreaterThan(4);
     expect(
@@ -753,16 +758,15 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
       'the chain group header stopped speaking its need label — rung 2 is a FIELD NAME and'
       + ' reads "Food", not "FOOD" and not the raw needKey',
     ).toContain('Food');
-    // …and it is quiet by its STYLE too, not merely by the string it was handed. A
-    // regression to `type.label` would leave this word untouched and still shout it.
-    const headerLeaf = chainLeaves.find((leaf) => rendered(leaf) === 'Food');
-    expect(headerLeaf.transform, 'the group header sits under an uppercase transform again')
-      .not.toBe('uppercase');
+    // …and its capitals are the label's, as every group's name in the print.
+    const headerLeaf = chainLeaves.find((leaf) => leaf.text.trim() === 'Food');
+    expect([headerLeaf.fontFamily, headerLeaf.fontSize], 'the group header wears another style than the label').toEqual([type.label.fontFamily, type.label.fontSize]);
 
     // ── RUNG 1: the chapter eyebrow, from the real chapter ──────────────────────
-    const econWords = collectStyled(
+    const econLeaves = collectStyled(
       EconomicsTrade({ settlement, narrativeMode: false, vm, stateProse: null }),
-    ).map((leaf) => rendered(leaf));
+    );
+    const econWords = econLeaves.map((leaf) => rendered(leaf));
     expect(econWords.length, 'the economics chapter rendered no text at all').toBeGreaterThan(30);
     expect(
       econWords,
@@ -777,7 +781,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
       'the heading shouts again (row 1468)',
     ).toBe(0);
     expect(
-      econWords.filter((w) => w === 'Food').length,
+      econLeaves.filter((leaf) => leaf.text.trim() === 'Food').length,
       'the chain group header no longer reaches the page through its real parent — the two'
       + ' rungs must BOTH be live for this arm to be proving anything',
     ).toBeGreaterThan(0);
@@ -880,7 +884,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     // THE COUNT REGISTER: a tag in lower case inside a phrase.
     for (const tag of ['hampered', 'vulnerable']) { // W3: "1 hampered"; "reduced" left the heads (the owner's number 124)
       expect(
-        countOf(bothWords, tag),
+        countOf(bothWords, `1 ${tag}`), // 2026-12-26: count and word are one line under the group's name
         `the category header's "${tag}" count tag is gone`,
       ).toBe(1);
     }

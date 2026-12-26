@@ -10,7 +10,8 @@
  *   5. Each settlement in brief (not the full sheet)
  *   6. State of the Realm (living-world chapter; SELF-GATES — legacy campaigns skip)
  *   7. What neighbours change (each effect in a word)
- * Same visual language as generateSettlementPDF.js at a higher altitude.
+ * Its look is its own and the World Book's: gold on light parchment, always A4. The settlement's dossier
+ * (generateSettlementPDF.js) has had the site's vellum and its choice of sheet since 2026-12-26; these two books have not.
  */
 import { jsPDF } from 'jspdf';
 import { formatCount } from '../domain/formatNumber.js';
@@ -60,7 +61,7 @@ const ML = 14, MR = 14, MT = 14, MB = 14;
 const CW = PW - ML - MR;
 const BOT = PH - MB;
 
-// ── Colour palette (matches settlement PDF) ───────────────────────────────────
+// ── Colour palette (this book's own; the settlement's dossier has another: src/pdf/theme.js) ──
 const INK   = [28,  20,  9];
 const PARCH = [250, 244, 232];
 const TAN   = [200, 184, 154];

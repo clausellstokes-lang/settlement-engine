@@ -16,14 +16,14 @@ import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { isMakersWords } from '../../domain/display/makersWords.js';
 import { powerCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
+import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import {
-  ChapterBand, ChapterHeadline, HairRule, Tag,
+  ChapterBand, ChapterHeadline, Ledger, RegisterHead,
 } from '../primitives/Dense.jsx';
 import { powerHeadline, powerTone } from '../lib/headlines.js';
 import { tickCalendarLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, factionColors, space, pt } from '../theme.js';
+import { type, palette, space, pt, SIZE } from '../theme.js';
 import { cap, label, humanize } from '../lib/format.js';
 import { anchorTarget } from '../primitives/EntityRef.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -42,7 +42,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
   const governingModifier = governing ? governingModifierWordsOf(settlement) : '';
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Power"
@@ -54,23 +54,14 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
         {powerHeadline(p, vm.identity)}
       </ChapterHeadline>
 
-      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
-      <StateProse stateProse={stateProse} tab="power" />
-
-      {/* ── Who runs this settlement (row 1507): plain lines, no box and no score ── */}
-      <PlainHead>Who runs this settlement</PlainHead>
-      {p.head ? (
-        <>
-          <Fact name="Government" value={p.head.governmentListed} />
-          <Fact name="The seat" value={withBand(p.head.seatListed, governing)} modifier={governingModifier} />
-          <Fact name="Ruler" value={p.head.ruler} />
-        </>
-      ) : (
-        <Fact name="Government" value={withBand(governing?.name, governing)} modifier={governingModifier} />
-      )}
-      <Fact name="Public legitimacy" value={sentenceCase(p.legitimacy?.label)} />
-      <Fact name="Stability" value={cap(stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability))} />
-      <Fact name="Criminal capture" value={cap(p.criminalCapture?.label)} />
+      <PlainHead line={false}>Who runs this settlement</PlainHead>
+      <Ledger rows={[
+        ...(p.head ? [{ label: 'Government', value: p.head.governmentListed }, { label: 'The seat', ...bandOf(p.head.seatListed, governing, governingModifier) }, { label: 'Ruler', ...rulerOf(p.head.ruler) }]
+          : [{ label: 'Government', ...bandOf(governing?.name, governing, governingModifier) }]),
+        { label: 'Public legitimacy', value: sentenceCase(p.legitimacy?.label), of: p.legitimacy?.score ?? null },
+        { label: 'Stability', value: cap(stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability)) },
+        { label: 'Criminal capture', value: cap(p.criminalCapture?.label) },
+      ]} />
 
       {/* How this government rules, and the line that says why (the governments, ONE 9): the words under the page's head. */}
       {[p.head?.how, p.head?.why].filter(Boolean).map((line) => (
@@ -95,10 +86,13 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
         );
       })()}
 
+      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
+      <StateProse stateProse={stateProse} tab="power" />
+
       {/* ── The powers (row 1505): a bloc stands under the power it leans on and is not counted beside it ── */}
-      <PlainHead>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
+      <PlainHead ahead={110}>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
       {p.factions.map((f, i) => (
-        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} says={says} settlement={settlement} />
+        <FactionCard key={`f-${i}`} faction={f} index={i} last={i === p.factions.length - 1} entityIndex={index} voices={voices} says={says} settlement={settlement} stood={chapter?.stood} />
       ))}
 
       {/* The current tensions print in the History chapter (UX consolidation 2026-10-30, RULINGS-CROSS X-4), the active
@@ -108,32 +102,25 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
       <RuleAndSuccession lineage={p.lineage} occupied={vm?.liveWorld?.occupied || null} />
 
       {/* ── Who really runs this town (the DM view, car 3; self-gating on vm.dm) ── */}
-      <WhoRunsThisTown dm={vm?.dm} settlement={settlement} />
+      <WhoRunsThisTown dm={vm?.dm} settlement={settlement} chapter={chapter} />
     </PageChrome>
   );
 }
 
 /** A heading of the chapter as the page writes it: a capital on its first word alone. */
-function PlainHead({ children }) {
-  return <GroupHead><Text style={{ ...type.label_em, color: palette.gold, marginBottom: 3, marginTop: space.sm }}>{children}</Text></GroupHead>;
+function PlainHead({ children, line = true, ahead = undefined }) {
+  return <Heading level={3} line={line} ahead={ahead}>{children}</Heading>;
 }
 
-/** One line of the chapter's head, "Government: Town Council"; nothing where the record holds nothing. */
-function Fact({ name, value, modifier = '' }) {
-  if (!value) return null;
-  return (
-    <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.ink, marginBottom: 2 }}>
-      <Text style={{ color: palette.muted }}>{name}: </Text>
-      <Text style={{ fontWeight: 700 }}>{value}</Text>
-      {modifier && <Text> · </Text>}
-      {modifier && <Text style={{ fontStyle: 'italic' }}>{modifier}</Text>}
-    </Text>
-  );
+/** The ruler as the page sets them: the name in bold, the office after it. A seat that stands empty is told in one sentence. @param {string} words */
+function rulerOf(words) {
+  const [, name, office] = /^([^,;.]+)(, [^,;.]+)$/.exec(String(words || '')) || [];
+  return name ? { value: name, after: office } : { value: words };
 }
 
-/** "Officials (strong)" @param {string|undefined} name @param {{ powerLabel?: string|null }|undefined} row */
-function withBand(name, row) {
-  return name && row?.powerLabel ? `${name} (${row.powerLabel.toLowerCase()})` : name;
+function bandOf(name, row, modifier = '') {
+  if (!name) return { value: '' };
+  return { value: name, after: [row?.powerLabel ? ` (${row.powerLabel.toLowerCase()})` : '', modifier ? ` · ${modifier}` : ''].join('') };
 }
 
 /** "Legitimacy Crisis" as the page says it, "Legitimacy crisis". @param {string|undefined} word */
@@ -149,40 +136,36 @@ function sentenceCase(word) {
  */
 function RuleAndSuccession({ lineage, occupied }) {
   if ((!lineage || lineage.length === 0) && !occupied) return null;
+  const rows = lineage || [];
   return (
-    <View style={{ marginTop: space.sm }} wrap={false}>
-      <HairRule />
+    <>
       <PlainHead>Rule and succession</PlainHead>
       {occupied && (
-        <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.second, marginBottom: 3 }}>
-          <Text style={{ ...type.body_em, color: palette.bad }}>Occupied. </Text>
+        <Text style={{ ...type.body, marginBottom: 4 }}>
+          <Text style={{ fontWeight: 700, color: palette.ink }}>{'Occupied. '}</Text>
           Held under {occupied.occupier} by right of conquest
           {occupied.sinceTick != null ? ` (since ${tickCalendarLabel(occupied.sinceTick)})` : ''}.
         </Text>
       )}
-      {(lineage || []).map((g, i) => (
-        <View key={`lin-${i}`} style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
-          <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, flex: 1 }}>
-            {g.government || 'Prior government'}
-          </Text>
-          {g.cause && (
-            <Tag tone={g.cause === 'conquest' ? 'bad' : g.cause === 'coup' ? 'warn' : 'muted'}>
-              {humanize(g.cause)}
-            </Tag>
-          )}
-          {g.tick != null && (
-            <Text style={{ ...type.caption, color: palette.faint, fontSize: pt['7.5'], marginLeft: 4 }}>
-              {tickCalendarLabel(g.tick)}
-            </Text>
-          )}
+      {rows.length > 0 && <RegisterHead cells={LINEAGE_HEADS} />}
+      {rows.map((g, i) => (
+        <View key={`lin-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 2, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+          <Text style={{ ...type.body_em, ...LINEAGE.rule }}>{g.government || 'Prior government'}</Text>
+          <Text style={{ ...type.body, ...LINEAGE.end }}>{g.cause ? humanize(g.cause) : ''}</Text>
+          <Text style={{ ...type.body, ...LINEAGE.when }}>{g.tick != null ? tickCalendarLabel(g.tick) : ''}</Text>
         </View>
       ))}
-    </View>
+    </>
   );
 }
 
-/** A power's card stands whole on one page; with more rows than these it would be taller than a page, and runs over. */
-const LONGEST_WHOLE = 24;
+/** The register of governments that ruled before this one: each, how its rule ended, and when. */
+const LINEAGE = { rule: { width: 210, paddingRight: 10 }, end: { flex: 1, paddingRight: 10 }, when: { width: 120, textAlign: 'right' } };
+/** @type {Array<[string, any]>} */
+const LINEAGE_HEADS = [['Government', LINEAGE.rule], ['Ended by', LINEAGE.end], ['When', LINEAGE.when]];
+
+/** A power with more rows than these runs on to the next sheet, its name said again there, so that no sheet stands a third empty for it. */
+const LONGEST_WHOLE = 4;
 
 /** What the description says beside the rows. @param {any} settlement @param {{ name: string, description: string | null }} faction @returns {string | null} */
 function descriptionBesideRows(settlement, faction) {
@@ -192,83 +175,37 @@ function descriptionBesideRows(settlement, faction) {
   return powerDescShownOf(settlement, row, row.desc) === faction.description ? powerDescShownOf(settlement, { ...row, desc: withoutRivalNotes(row.desc) }, withoutRivalNotes(row.desc)) : withoutRivalNotes(faction.description);
 }
 
-function FactionCard({ faction, index, entityIndex, voices = null, says = null, settlement = null }) {
+function FactionCard({ faction, index, last = false, entityIndex, voices = null, says = null, settlement = null, stood = null }) {
   const rows = powerSaysRowsOf(says, faction.name);
   // where the rows stand the description gives up its notes on one rival, as on the page; the maker's own words are never cut
   const f = { ...faction, description: rows.length ? descriptionBesideRows(settlement, faction) : faction.description };
-  const accent = factionColors[f.category] || (f.isGoverning ? palette.gold : palette.muted);
   // Phase-D: this card is the anchor TARGET for any faction id reference.
   const anchor = anchorTarget(entityIndex, f.id);
+  const mark = [f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).join(' · ');
+  const runsOn = rows.length > LONGEST_WHOLE; const of = `power-${index}`;
+  const foot = { borderBottom: last ? 'none' : `0.5pt solid ${palette.border}`, paddingBottom: 9 };
+  const rowsClose = runsOn && !(f.modifiers?.length > 0) && !(f.subFactions?.length > 0);
   return (
-    <View
-      id={anchor}
-      style={{
-        marginBottom: 6,
-        padding: 6,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${accent}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
-      }}
-      wrap={rows.length > LONGEST_WHOLE}
-    >
-      {/* row 1505: "Officials · Holds the seat · 47% · Strong"; the figures of a settlement add up to 100, so each is a share */}
-      <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.muted, marginBottom: 3 }}>
-        <Text style={{ ...type.body_em, fontSize: pt['10.5'], color: palette.ink }}>{f.listed}</Text>
-        {[f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).map((part) => ` · ${part}`).join('')}
-      </Text>
-      {f.crisisNote && (
-        <Text style={{ ...type.caption, color: palette.bad, fontSize: pt['8'], fontStyle: 'italic', marginTop: 2 }}>
-          {f.crisisNote}
-        </Text>
-      )}
-      {f.blurb && (
-        <EditableProse
-          name={`power.faction.${index}.blurb`}
-          defaultValue={f.blurb}
-          lines={2}
-          style={{ ...type.body, fontSize: pt['9'] }}
-        />
-      )}
-      {f.description && f.description !== f.blurb && (
-        <EditableProse
-          name={`power.faction.${index}.description`}
-          defaultValue={f.description}
-          lines={2}
-          style={{ ...type.caption, fontSize: pt['8.5'], color: palette.muted, marginTop: 2 }}
-        />
-      )}
-      {/* THE CARD'S ONE QUOTE (S-G1), as the screen's roster row carries it */}
+    <View id={anchor} wrap={runsOn} style={{ paddingTop: index ? 8 : 0, ...(rowsClose ? null : foot) }}>
+      {runsOn ? <View /> : null}{/* the name moves on with what follows it only where something stands before it */}
+      <View wrap={false} minPresenceAhead={runsOn ? 70 : undefined}>{/* whole, or what tells its sheet stays behind when the words move on */}
+        {runsOn ? <Again stood={stood} of={of} k={0} /> : null}
+        <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{f.listed}<Text style={{ ...type.label, fontWeight: 700 }}>{`   ${mark}`}</Text></Text>
+      </View>
+      {/* behind the name: a power that moved whole to the next sheet has told its new place by then, and is not said to run on */}
+      {runsOn ? <View fixed render={({ pageNumber }) => (pageNumber > (stood?.get(of)?.[0] ?? pageNumber) ? <View style={{ marginBottom: 3 }}><Continued>{f.listed}</Continued></View> : null)} /> : null}
+      {f.crisisNote && <Text style={{ ...type.small, color: palette.bad, fontStyle: 'italic' }}>{f.crisisNote}</Text>}
+      {f.blurb && <EditableProse name={`power.faction.${index}.blurb`} defaultValue={f.blurb} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
+      {f.description && f.description !== f.blurb && <EditableProse name={`power.faction.${index}.description`} defaultValue={f.description} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
       <CardVoice quotes={voices} kind="power" id={powerCardId(f.name, settlement)} />
-      <PowerSays rows={rows} />
-      {f.modifiers?.length > 0 && (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginTop: 3 }}>
-          {f.modifiers.map((m, mi) => (
-            <Tag
-              key={`mod-${index}-${mi}`}
-              tone={m.delta != null ? (m.delta > 0 ? 'good' : 'bad') : 'muted'}
-            >
-              {m.delta != null ? `${m.delta > 0 ? '+' : ''}${m.delta} ` : ''}
-              {m.label}
-            </Tag>
-          ))}
-        </View>
-      )}
-      {f.subFactions?.length > 0 && (
-        <View style={{ marginTop: 3 }}>
-          <Text style={{ ...type.label, fontSize: pt['7'], color: palette.muted }}>GROUPS WITHIN</Text>
-          {f.subFactions.map((sf, si) => (
-            <Text key={`sf-${index}-${si}`} style={{ ...type.caption, fontSize: pt['8'], color: palette.second }}>
-              · {label(sf)}
-              {Array.isArray(sf?.members) && sf.members.length > 0 && (
-                <Text style={{ color: palette.muted }}> - {sf.members.map(label).filter(Boolean).join(', ')}</Text>
-              )}
-            </Text>
-          ))}
-        </View>
-      )}
+      <PowerSays rows={rows} foot={rowsClose ? foot : null} />
+      {f.modifiers?.length > 0 && <Text style={type.small}>{f.modifiers.map((m) => `${m.delta != null ? `${m.delta > 0 ? '+' : ''}${m.delta} ` : ''}${m.label}`).join(' · ')}</Text>}
+      {f.subFactions?.length > 0 && f.subFactions.map((sf, si) => (
+        <Text key={`sf-${index}-${si}`} style={type.small}>{si === 0 ? <Text style={type.label}>{'Groups within: '}</Text> : null}{label(sf)}{Array.isArray(sf?.members) && sf.members.length > 0 ? `: ${sf.members.map(label).filter(Boolean).join(', ')}` : ''}</Text>
+      ))}
     </View>
   );
 }
 
 export default PowerStructure;
+

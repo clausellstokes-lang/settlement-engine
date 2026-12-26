@@ -311,7 +311,8 @@ describe('the PDF worker has a deadline (a silent worker cannot hang the export)
       const settled = generateSettlementPDF(generate());
       // anchored: the worker really was used, so the fallback below is a FALLBACK
       // and not just "the worker path was never taken in jsdom".
-      expect(posted).toHaveLength(1);
+      // 2026-12-26: asked once the pictures have come or been given up, so that wait is outside the worker's deadline.
+      await vi.waitFor(() => expect(posted).toHaveLength(1));
       await vi.advanceTimersByTimeAsync(PDF_WORKER_TIMEOUT_MS + 1000);
       await settled;
 

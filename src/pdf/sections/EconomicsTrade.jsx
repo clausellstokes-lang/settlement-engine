@@ -14,11 +14,8 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, StatStrip, ThreeCol, BulletList, SafeText } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, StatStrip, RegisterHead, SafeText, WordColumns, starred } from '../primitives/Dense.jsx';
 import { economicsHeadline, economicsTone } from '../lib/headlines.js';
-import { StatusCard } from '../primitives/Visuals.jsx';
-import { BarMeter } from '../primitives/BarMeter.jsx';
-import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { cap, num, smart, label, safe, humanize } from '../lib/format.js';
 import { flag } from '../../lib/flags.js';
@@ -29,6 +26,7 @@ import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js'; // §934.22 item 1(b): the PROC row
 import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-B item 1b (ruling R1): the PROC row's houses
 import { ChapterPart, EntryBlock, SupplyChainFlow } from './SupplyChainFlow.jsx';
+import { CUSTOM_MARK, Fixes, KeyLine } from './Register.jsx';
 import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
 import { printedName } from '../../domain/display/printedNames.js';
@@ -98,9 +96,11 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
   /** THE ORDER IS THE PAGE'S, A TO Z BY THE WORD PRINTED (LISTS 167); the view's own lists do not move: the cover names their first. @param {readonly unknown[]} list */
   const byWord = (list) => orderByName(list, (x) => String(label(x) || ''));
 
+  const eco = settlement?.economicState || {};
   const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
   const tooFew = importsTooFew(settlement, trade.imports);
   const listed = trade.exports.length > 0 || trade.imports.length > 0 || trade.local.length > 0 || neededNamesOf(trade.needed).length > 0;
+  const terrainCriticals = terrainCriticalsShown(settlement, trade);
   const { fb, food } = foodAccountOf(settlement, settlement?.economicState);
   const captured = shadowCaptureShown(settlement?.economicState?.safetyProfile);
   const said = { stateProse, tab: 'economics' };
@@ -109,7 +109,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
   const idleCustom = (e.customChains || []).length - activeCustom;
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Economics"
@@ -124,8 +124,8 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
 
       <StatStrip
         stats={[
-          { label: 'Prosperity', value: cap(e.prosperity) || '–', sublabel: cap(e.economicComplexity) || null, flex: 2 },
-          { label: 'Trade route', value: tokenCase(humanize(e.tradeAccess)) || '–' },
+          { label: 'Prosperity', value: cap(e.prosperity) || '–', sublabel: cap(e.economicComplexity) || null, flex: 1 },
+          { label: 'Trade route', value: tokenCase(humanize(e.tradeAccess)) || '–', flex: 1 },
         ]}
       />
       {/* The Prosperity tile's label, where a crisis in force lowered it, says what the place is in
@@ -146,22 +146,17 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
 
       {/* ── Income sources ─────────────────────────────────────── */}
       <ChapterPart title="Income sources" {...said} mounts={MOUNTS.income}>
-        {e.incomeSources?.length > 0 && e.incomeSources.map((s, i) => (
-          <View key={`inc-${i}`} style={{ marginBottom: 3 }} wrap={false}>
-            <BarMeter
-              label={safe(cap(churchLineShown(incomeDisplayName(s), settlement) || s.name || 'Source'))} /* CULTURE-TRUE 127 (C2): the label, the key stays */
-              value={s.percentage || 0}
-              sublabel={`${num(s.percentage || 0)}%`}
-              tone={s.isCriminal ? 'bad' : 'gold'}
-              height={3}
-            />
-            {/* The Economics page's row (economicsCrisisMarks.js :: incomeDescShown): its mark, crisis and short, and the
-                trade's ordinary line for a stored short twin under no mark (LEFT-PDF L1, PDF-2b item 4). */}
-            {((desc) => (desc ? (
-              <SafeText style={{ ...type.caption, marginTop: -2, marginLeft: 6 }}>{desc}</SafeText>
-            ) : null))(incomeDescShown(settlement, s, ordinaryIncomeLineOf))}
-          </View>
-        ))}
+        {e.incomeSources?.length > 0 && <RegisterHead cells={[['Source', { width: 146 }], ['What it comes from', { flex: 1 }], ['Share', { width: 40, textAlign: 'right' }]]} />}
+        {e.incomeSources?.length > 0 && e.incomeSources.map((s, i) => {
+          const desc = incomeDescShown(settlement, s, ordinaryIncomeLineOf);
+          return (
+            <View key={`inc-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 1.5, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+              <Text style={{ ...type.body_em, width: 146, paddingRight: 8 }}>{safe(cap(churchLineShown(incomeDisplayName(s), settlement) || s.name || 'Source'))}</Text>
+              <Text style={{ ...type.small, flex: 1, paddingTop: 1.4 }}>{desc || ''}</Text>
+              <Text style={{ ...type.body, width: 40, textAlign: 'right' }}>{`${num(s.percentage || 0)}%`}</Text>
+            </View>
+          );
+        })}
       </ChapterPart>
 
       {/* CENSUS-3c (R-P 2): the revenues that left the trade lists, where the record holds the
@@ -177,17 +172,21 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
 
       {/* ── Trade profile ─────────────────────────────────────── */}
       {listed ? (
-        <ChapterPart title="Trade profile">
-          <ThreeCol
-            a={
-              <GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => `${renderedTradeLabel(e, 'exports', item)}${exportTail(settlement, item)}`}>
-                <StateProse {...said} mounts={MOUNTS.exports} />
-              </GoodsList>
-            }
-            b={trade.tradeStopped ? null
-              : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => `${renderedTradeLabel(e, 'imports', item)}${tooFew.includes(item) ? TOO_FEW_TAIL : ''}`} />}
-            c={<GoodsList title="Produced locally" items={trade.local} empty="None recorded" word={(item) => cap(label(printedName(goodNamePrinted(item))))} />}
-          />
+        <ChapterPart title="Trade profile" ahead={64 + 14 * Math.max(trade.exports.length, trade.tradeStopped ? 0 : trade.imports.length)}>{/* the two lists stand whole: the head asks for as much as they take */}
+          <View wrap={false} style={{ flexDirection: 'row' }}>
+            <View style={{ flex: 1, paddingRight: 18 }}>
+              <GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => `${renderedTradeLabel(e, 'exports', item)}${exportTail(settlement, item)}`} mark={(item) => (isTransit(item) ? '†' : '')} custom={(item) => isMakersGood(e, 'exports', item)} />
+            </View>
+            <View style={{ flex: 1 }}>
+              {trade.tradeStopped ? null : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => `${renderedTradeLabel(e, 'imports', item)}${tooFew.includes(item) ? TOO_FEW_TAIL : ''}`} mark={(item) => (isTerrainCritical(item, terrainCriticals) ? '§' : isNecessity(item, eco) ? '‡' : '')} custom={(item) => isMakersGood(e, 'imports', item)} />}
+            </View>
+          </View>
+          <View style={{ marginTop: 5 }}><StateProse {...said} mounts={MOUNTS.exports} /></View>
+          <View wrap={false} style={{ borderTop: `0.5pt solid ${palette.border}`, paddingTop: 6, marginTop: 2 }}>
+            <Text style={{ ...type.label, marginBottom: 2 }}>Produced locally</Text>
+            {trade.local.length > 0 ? <WordColumns items={orderByName(trade.local, (item) => cap(label(printedName(goodNamePrinted(item))))).map((item) => cap(label(printedName(goodNamePrinted(item)))))} />
+              : <SafeText style={{ ...type.small, fontStyle: 'italic' }}>None recorded</SafeText>}
+          </View>
           <NeededLine needed={trade.needed} />
         </ChapterPart>
       ) : (
@@ -204,11 +203,12 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
               return acc;
             }, {}),
           ), ([partner]) => partner).map(([partner, g], i) => (
-            <Text key={`tl-${i}`} style={{ ...type.caption, color: palette.second, marginBottom: 1 }}>
-              {g.imports.length > 0 ? <>From <Text style={{ ...type.body_em, color: palette.ink }}>{safe(partner)}</Text>: {byWord(g.imports).map(label).join(', ')}.</> : null}
-              {g.imports.length > 0 && g.exports.length > 0 ? ' ' : null}
-              {g.exports.length > 0 ? <>To <Text style={{ ...type.body_em, color: palette.ink }}>{safe(partner)}</Text>: {byWord(g.exports).map(label).join(', ')}.</> : null}
-            </Text>
+            <View key={`tl-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 2.4, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+              <Text style={{ ...type.body_em, width: 146, paddingRight: 8 }}>{safe(partner)}</Text>
+              <Text style={{ ...type.body, flex: 1 }}>
+                {[g.imports.length > 0 && `Buys from it: ${byWord(g.imports).map(label).join(', ')}.`, g.exports.length > 0 && `Sells to it: ${byWord(g.exports).map(label).join(', ')}.`].filter(Boolean).join(' ')}
+              </Text>
+            </View>
           ))}
         </ChapterPart>
       )}
@@ -219,32 +219,26 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       </ChapterPart>
 
       {/* ── Supply chains ─────────────────────────────────────── */}
-      <ChapterPart title={e.chains?.length > 0 ? `Supply chains (${e.chains.length})` : 'Supply chains'} {...said} mounts={MOUNTS.chains}>
+      <ChapterPart title={e.chains?.length > 0 ? `Supply chains (${e.chains.length})` : 'Supply chains'} {...said} mounts={MOUNTS.chains} ahead={e.chains?.length > 0 ? CHAINS_ROOM : undefined}>
         {e.chains?.length > 0 && (flag('pdfVisualChains') ? (
           <SupplyChainFlow
             chains={chainsOnPage(settlement)}
             instNames={(settlement?.institutions || []).map((inst) => inst.name || '')}
-            tier={settlement?.tier} town={settlement}
+            tier={settlement?.tier} town={settlement} stood={chapter?.stood}
           />
         ) : orderByName(e.chains.map((c, i) => ({ c, i })), ({ c }) => c.name).map(({ c, i }) => (
-          <StatusCard
-            key={`ch-${i}`}
-            compact
-            name={c.name}
-            status={c.status}
-            statusLabel={cap(c.status)}
-            meta={[
+          <EntryBlock key={`ch-${i}`} name={c.name} facts={[cap(c.status)]}>
+            <SafeText style={type.small}>{[
               c.processingInstitutions?.length ? { label: 'PROC', value: byWord(chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean)).join(', ') } : null,
               // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
               // a chain whose card prints none keeps its row with no OUT cell
               outsShown(i).length ? { label: yieldLabelOf(chainLineShown(settlement, printedChains[i])) === NORMALLY_YIELDS ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: byWord(outsShown(i).map((o) => label(printedName(goodNamePrinted(o)))).filter(Boolean)).join(', ') } : null,
               c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
               c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
-            ].filter(b => b && b.value)}
-            description={c.description || null}
-            /* UX consolidation 2026-10-30 (RULINGS-CROSS X-2): a chain's hooks print in the
-               Plot Hooks chapter, not under the chain card. */
-          />
+            ].filter((m) => m && m.value).map((m) => `${m.label} ${m.value}`).join('  ·  ')}</SafeText>
+            {c.description ? <SafeText style={type.body}>{c.description}</SafeText> : null}
+            {/* UX consolidation 2026-10-30 (RULINGS-CROSS X-2): a chain's hooks print in the Plot Hooks chapter, not under its entry. */}
+          </EntryBlock>
         )))}
       </ChapterPart>
 
@@ -262,11 +256,12 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
             const why = c.activationReasons?.length > 0 ? c.activationReasons.join(' ') : c.activationSummary;
             return (
               <EntryBlock key={`cc-${i}`} name={`${c.name} *`} facts={[state]}>
-                {steps ? <SafeText style={{ ...type.body, fontSize: pt['9'] }}>{steps}</SafeText> : null}
-                {why ? <SafeText style={{ ...type.body, fontSize: pt['9'] }}>{why}</SafeText> : null}
+                {steps ? <SafeText style={type.body}>{steps}</SafeText> : null}
+                {why ? <SafeText style={type.small}>{why}</SafeText> : null}
               </EntryBlock>
             );
           })}
+          <KeyLine marks={[CUSTOM_MARK]} />
         </ChapterPart>
       )}
 
@@ -277,9 +272,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
           tab's floor (shadowCaptureShown), with the tab's figure. The kinds of crime stand in Defence (row 1525). */}
       <ChapterPart title="Shadow economy" {...said} mounts={MOUNTS.shadow}>
         {captured != null && (
-          <Text style={{ ...type.body, fontSize: pt['9'], marginBottom: 3 }}>
-            <Text style={{ fontWeight: 700 }}>{smart(captured)}%</Text> of trade unrecorded
-          </Text>
+          <Text style={type.body}><Text style={{ fontWeight: 700, color: palette.ink }}>{smart(captured)}%</Text> of trade unrecorded</Text>
         )}
       </ChapterPart>
 
@@ -288,32 +281,9 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
         <ChapterPart title="Economic issues">
           {orderByName(e.viabilityIssues, (iss) => iss.title).map((iss, i) => (
             <EntryBlock key={`iss-${i}`} name={iss.title || ''} facts={[iss.severity ? cap(label(iss.severity)) : null, iss.institution]}>
-              {iss.description && (
-                <EditableProse
-                  name={`economics.issue.${i}.description`}
-                  defaultValue={iss.description}
-                  lines={1}
-                  style={{ ...type.body, fontSize: pt['9'] }}
-                />
-              )}
-              {iss.priorityNote && (
-                <SafeText style={{ ...type.caption, fontStyle: 'italic' }}>{iss.priorityNote}</SafeText>
-              )}
-              {iss.suggestedFixes?.length > 0 && (
-                <View style={{ marginTop: 1, marginLeft: 6 }}>
-                  <Text style={{ ...type.label, fontSize: pt['8'] }}>Suggested fixes</Text>
-                  {iss.suggestedFixes.map((fix, fi) => (
-                    <View key={`fix-${i}-${fi}`} style={{ flexDirection: 'row' }}>
-                      <Text style={{ color: palette.second, marginRight: 3, fontSize: pt['8.5'] }}>•</Text>
-                      <EditableText
-                        name={`economics.issue.${i}.fix.${fi}`}
-                        defaultValue={typeof fix === 'string' ? fix : (fix?.text || fix?.description || '')}
-                        style={{ ...type.body, fontSize: pt['8.5'], flex: 1 }}
-                      />
-                    </View>
-                  ))}
-                </View>
-              )}
+              {iss.description && <SafeText style={type.body}>{iss.description}</SafeText>}
+              {iss.priorityNote && <SafeText style={{ ...type.small, fontStyle: 'italic' }}>{iss.priorityNote}</SafeText>}
+              {iss.suggestedFixes?.length > 0 && <Fixes fixes={iss.suggestedFixes.map((fix) => (typeof fix === 'string' ? fix : (fix?.text || fix?.description || ''))).filter(Boolean)} />}
             </EntryBlock>
           ))}
         </ChapterPart>
@@ -329,17 +299,24 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
   );
 }
 
+/** What the marks beside a good say, in the words of the page; the star is the maker's own (ORDER.md, ruling 5). @type {Array<[string, string]>} */
+const GOODS_MARKS = [['†', 'Brought in and sold on'], ['‡', 'The settlement cannot do without it'], ['§', 'The land gives too little of it']];
+/** Whether a line of the trade lists carries the star: a good the maker wrote, alone or among others. */
+const isMakersGood = (economy, direction, item) => { const own = tradeLabelOwnership(economy, direction, item); return Boolean(own.customOnly || own.mixed); };
+
 /** One list of goods, A to Z by the word printed, under its name; an empty one says so in words. */
-function GoodsList({ title, items, empty, word, children = null }) {
+function GoodsList({ title, items, empty, word, mark = () => '', custom = () => false }) {
+  // only a mark that stands on a line of this list is explained under it
+  const marks = [...(items.some(custom) ? [CUSTOM_MARK] : []), ...GOODS_MARKS.filter(([sign]) => items.some((item) => mark(item) === sign))];
   return (
     <View>
       {/* `fixed` in its own column: where the list goes over, its name goes with it (row 1471). It carries no
           lineHeight, as every fixed text (PageChrome.jsx says why). */}
       <Text fixed style={{ ...type.label, marginBottom: 2 }}>{title}</Text>
-      {children}
       {items.length > 0
-        ? <BulletList items={orderByName(items, word)} tone="muted" itemRender={word} />
+        ? orderByName(items, word).map((item, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{starred(word(item))}{mark(item) ? <Text style={{ fontWeight: 700, color: palette.gold }}>{` ${mark(item)}`}</Text> : null}</Text>)
         : <SafeText style={{ ...type.caption, fontStyle: 'italic' }}>{empty}</SafeText>}
+      <KeyLine marks={marks} />
     </View>
   );
 }
@@ -354,6 +331,8 @@ function NeededLine({ needed }) {
 /** The page's food account: its unit once, its rows, its sentence; then the land and the crisis in words. */
 /** About the height of the account of food, which stands in one piece. */
 const ACCOUNT_ROOM = 130;
+/** The chains' own sentences, the first need's name and its first chain: less room, and the head goes to the next sheet with them. */
+const CHAINS_ROOM = 120;
 
 function FoodAccount({ fb, food, view }) {
   // Both figures missing means the engine did not compute them: say so rather than "Production 0 / Need 0" (§1c).
@@ -363,25 +342,18 @@ function FoodAccount({ fb, food, view }) {
   const land = [farmlandWords(view?.agricultureModifier), crisisYieldWords(view?.stressModifier)].filter(Boolean).join(' ');
   return (
     <View wrap={false}>
-      <View style={{ width: 200 }}>
-        <Text style={{ ...type.caption, textAlign: 'right' }}>{FOOD_UNIT}</Text>
-        {food.rows.map((r) => (
-          <View key={r.name} style={{ flexDirection: 'row', justifyContent: 'space-between', ...(r.need ? { borderTop: `0.4pt solid ${palette.border}` } : {}) }}>
-            <Text style={type.body}>{safe(r.name)}</Text>
-            <Text style={type.body}>{r.figure}</Text>
+      <View style={{ width: 236 }}>
+        <Text style={{ ...type.label, color: palette.muted, textAlign: 'right', paddingBottom: 2, borderBottom: `0.75pt solid ${palette.muted}` }}>{FOOD_UNIT}</Text>
+        {food.rows.map((r, i) => (
+          <View key={r.name} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 1.6, borderTop: r.need ? `0.75pt solid ${palette.ink}` : i ? `0.5pt solid ${palette.border}` : 'none' }}>
+            <Text style={{ ...type.body, ...(r.need ? { fontWeight: 700, color: palette.ink } : {}) }}>{safe(r.name)}</Text>
+            <Text style={{ ...type.body, ...(r.need ? { fontWeight: 700, color: palette.ink } : {}) }}>{r.figure}</Text>
           </View>
         ))}
       </View>
-      <SafeText style={{ ...type.body, marginTop: 3 }}>{food.sentence}</SafeText>
-      {land ? <SafeText style={{ ...type.body, fontSize: pt['9'], marginTop: 2 }}>{land}</SafeText> : null}
-      {view?.summary && (
-        <EditableProse
-          name="economics.foodBalance.summary"
-          defaultValue={view.summary}
-          lines={1}
-          style={{ ...type.italic, fontSize: pt['9'], marginTop: 3 }}
-        />
-      )}
+      <SafeText style={{ ...type.body, marginTop: 5 }}>{food.sentence}</SafeText>
+      {land ? <SafeText style={{ ...type.body, marginTop: 2 }}>{land}</SafeText> : null}
+      {view?.summary && <SafeText style={{ ...type.italic, marginTop: 2 }}>{view.summary}</SafeText>}
     </View>
   );
 }
@@ -443,3 +415,5 @@ function crisisYieldWords(mod) {
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { magicalGoodOfferedHere } from '../../domain/display/tradeListDisplay.js';
 import { exportTail, importsTooFew, TOO_FEW_TAIL } from '../../domain/display/tradeToday.js';
+
+import { isTransit, isNecessity, isTerrainCritical, terrainCriticalsShown } from '../../domain/display/goodsMarksShown.js';

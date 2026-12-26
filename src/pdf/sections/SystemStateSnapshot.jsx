@@ -7,9 +7,9 @@
  * The rows are read from the settlement itself. A draft and a canon settlement print alike, and a
  * save that holds no stored system state prints its foundations too.
  */
-import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
+import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, FactColumns } from '../primitives/Dense.jsx';
 import { type, palette, space } from '../theme.js';
 import { activeConditionWords, conditionsSentence } from '../../domain/display/conditionWords.js';
 import { deriveMagicRelianceView } from '../../domain/display/dossierViewModel.js';
@@ -22,7 +22,7 @@ export function SystemStateSnapshot({ settlement, chapter = null, narrativeMode,
   const magicReliance = deriveMagicRelianceView(town);
   const conditionWords = activeConditionWords(town);
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Foundations"
@@ -32,20 +32,7 @@ export function SystemStateSnapshot({ settlement, chapter = null, narrativeMode,
       {rows.length === 0 && (
         <Text style={type.body}>The settlement’s underlying conditions have not been assessed.</Text>
       )}
-      {rows.map((row, i) => (
-        <View
-          key={row.key}
-          wrap={false}
-          style={{ paddingVertical: 3, ...(i > 0 ? { borderTop: `0.4pt solid ${palette.border}` } : {}) }}
-        >
-          <Text style={type.body}>
-            {safe(row.label)}: <Text style={{ color: palette.ink, fontWeight: 700 }}>{safe(row.word)}</Text>
-          </Text>
-        </View>
-      ))}
-      {rows.length > 0 && magicReliance.shown && (
-        <Text style={{ ...type.body, marginTop: space.sm }}>Reliance on magic: {safe(magicReliance.word)}</Text>
-      )}
+      <FactColumns rows={[...rows.map((row) => ({ label: safe(row.label), value: safe(row.word) })), ...(rows.length > 0 && magicReliance.shown ? [{ label: 'Reliance on magic', value: safe(magicReliance.word) }] : [])]} />
       {rows.length > 0 && conditionWords.length > 0 && (
         <Text style={{ ...type.body, marginTop: space.sm }}>{safe(conditionsSentence(conditionWords))}</Text>
       )}

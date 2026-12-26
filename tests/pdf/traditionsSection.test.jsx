@@ -1,16 +1,18 @@
 /**
  * @vitest-environment jsdom
  *
- * traditionsSection.test.jsx — THE TRADITIONS wave (T-5). The PDF Traditions register
- * (chapter 07B) is MIRROR-ONLY and self-gating: a settlement with no `traditions` mirror
- * (a draft, or any export while the layer is dark) renders NOTHING (byte-identical); a lit
- * settlement prints each observance's name, motif, window, owner, outcome, and provenance.
+ * traditionsSection.test.jsx — THE TRADITIONS wave (T-5). A lit settlement prints each observance's name, motif,
+ * window, owner, outcome, and provenance.
+ *
+ * SET TO THE NEW TRUTH 2026-12-26: the chapter draws the rows its caller composed (lib/printedPages.js), so each case
+ * composes them first, by the real function; it no longer reads the record itself, and a founding preview is printed too.
  *
  * PDF components are plain hook-free functions returning element trees, so we execute them
  * and collect the text leaves — never PDF bytes (react-pdf render is non-deterministic).
  */
 import { describe, it, expect } from 'vitest';
-import { Traditions } from '../../src/pdf/sections/Traditions.jsx';
+import { Traditions as Chapter } from '../../src/pdf/sections/Traditions.jsx';
+import { printedTraditionsOf } from '../../src/lib/printedPages.js';
 import { describeTraditionWindow, deriveFoundingTraditions } from '../../src/domain/traditions/genesis.js';
 import { describeTradition } from '../../src/domain/traditions/traditionDescription.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -27,6 +29,9 @@ function collectText(node, out = []) {
   return out;
 }
 
+/** The chapter over a settlement, its rows composed as the export composes them. */
+const Traditions = ({ settlement }) => Chapter({ settlement, page: printedTraditionsOf(settlement) });
+
 const MIRROR = [{
   id: 'tradition.ashford.0', name: 'The Founders’ Feast', coreMotif: { element: 'founding', act: 'feast' },
   window: { startWeekOfYear: 30, weeks: 1 }, scaleBand: 4, ownerKey: 'seat', ownerKind: 'seat',
@@ -35,11 +40,11 @@ const MIRROR = [{
   lastHeldYear: 40, lastOutcome: 'triumph', suppressedBy: null, adoptedFrom: null,
 }];
 
-describe('PDF Traditions section (07B) — mirror-only, self-gating', () => {
-  it('renders NOTHING for a settlement with no traditions mirror (byte-identical off-state)', () => {
-    expect(Traditions({ settlement: {} })).toBeNull();
-    expect(Traditions({ settlement: { traditions: [] } })).toBeNull();
-    expect(Traditions({ settlement: null })).toBeNull();
+describe('PDF Traditions section (07B) — the register of a lit town', () => {
+  it('renders NOTHING where the caller composed no page, whatever the record holds', () => {
+    expect(Chapter({ settlement: {} })).toBeNull();
+    expect(Chapter({ settlement: { traditions: MIRROR } })).toBeNull();
+    expect(Chapter({ settlement: null, page: null })).toBeNull();
   });
 
   it('prints the register — name, motif, window, owner, outcome, provenance — when the mirror is present', () => {

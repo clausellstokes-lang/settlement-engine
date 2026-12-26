@@ -13,8 +13,8 @@
  *
  * WHO READS EACH (POINT 128, the chair's ruling 128-S7 F6, 2026-12-01): every variant below is the OWNER's (the DM's
  * export: generateSettlementPDF prints the owner's record, printRecordOf audience 'owner'), so each declares
- * `audience: 'owner'`. In an UNLIT town (no traditions mirror) the Traditions chapter prints the DM's own authored rites in
- * EVERY owner variant, whatever the phase (`dmRitesChapterVisible`); a lit town's chapter keeps its row's rule below. A
+ * `audience: 'owner'`. Where a variant does not print the page Traditions, an UNLIT town (no traditions mirror) still prints the DM's own
+ * authored rites, and only them, whatever the phase (`dmRitesChapterVisible`). A
  * players' variant (none today: the shared page prints no PDF, the world export's player file carries no traditions)
  * would declare `audience: 'players'` and print none.
  *
@@ -42,9 +42,8 @@ export const PDF_VARIANTS = {
       // The Faith & War chapter is canon-only AND premium/self-gated — a draft
       // brief never carries live war/faith.
       faithWar: false,
-      // The Traditions register (07B, T-5): a LIT town's chapter is a live-campaign chapter (mirror-only), so never here;
-      // an UNLIT town's chapter of the DM's own rites prints in every owner variant (dmRitesChapterVisible, 128-S7 F6).
-      traditions: false,
+      // The page as the site shows it (2026-12-26): a draft's founding rites are its preview, so they are printed as one.
+      traditions: true,
       tonightAtTheTable: true,
       npcQuickRef: true,
       notableNpcs: true,
@@ -57,6 +56,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: true,
       defenseSecurity: true,
       historyFounding: true,
+      magic: true,
       viabilityAssessment: true,
       relationships: true,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
@@ -80,9 +80,8 @@ export const PDF_VARIANTS = {
       // the live-world slice is dormant ⇒ a peaceful / deity-free canon save is
       // byte-identical.
       faithWar: 'if-canon',
-      // THE TRADITIONS register (07B, T-5) — a LIT town's chapter: canon-only, self-gating on the settlement.traditions
-      // mirror. An UNLIT town prints the DM's own rites in any phase (dmRitesChapterVisible, 128-S7 F6), or no chapter.
-      traditions: 'if-canon',
+      // The page as the site shows it, in any phase (2026-12-26): a lit town's register, or an unlit town's preview.
+      traditions: true,
       tonightAtTheTable: true,
       npcQuickRef: true,
       notableNpcs: true,
@@ -95,6 +94,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: true,
       defenseSecurity: true,
       historyFounding: true,
+      magic: true,
       viabilityAssessment: true,
       relationships: true,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
@@ -127,6 +127,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: false,
       defenseSecurity: false,
       historyFounding: false,
+      magic: false,
       viabilityAssessment: false,
       relationships: false,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
@@ -165,6 +166,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: false,
       defenseSecurity: true,
       historyFounding: false,
+      magic: false,
       viabilityAssessment: false,
       relationships: true,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.

@@ -9,97 +9,65 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, HairRule } from '../primitives/Dense.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
+import { type, palette } from '../theme.js';
+import { NamedLine } from './Register.jsx';
 import { safe } from '../lib/format.js';
 
 export function Timeline({ settlement, chapter = null, narrativeMode, vm }) {
   const log = vm?.eventLog || [];
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Timeline"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
-      <ChapterHeadline tone="gold">
+      <ChapterHeadline>
         What has happened here since the campaign began.
       </ChapterHeadline>
 
       {log.length === 0 && (
-        <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No events recorded.
-        </Text>
+        <Text style={type.italic}>No events recorded.</Text>
       )}
 
       {log.map((entry, i) => (
-        <Entry key={`${entry.appliedAt}-${i}`} entry={entry} index={log.length - i} />
+        <Entry key={`${entry.appliedAt}-${i}`} entry={entry} first={i === 0} />
       ))}
     </PageChrome>
   );
 }
 
-function Entry({ entry }) {
+function Entry({ entry, first = false }) {
   const ts = new Date(entry.appliedAt);
   // timeZone is PINNED, like the locale beside it: appliedAt is a real-world
   // instant, and an unpinned toLocaleString renders it through the EXPORTING
   // MACHINE's zone — the same event log then prints a different stamp (and
   // sometimes a different calendar day) depending on who ran the export.
-  const tsLabel = ts.toLocaleString('en-GB', {
+  const tsLabel = Number.isNaN(ts.getTime()) ? '' : ts.toLocaleString('en-GB', {
     year: 'numeric', month: 'short', day: 'numeric',
     hour: '2-digit', minute: '2-digit', timeZone: 'UTC',
   });
+  const when = entry.event?.inWorldDate ? entry.event.inWorldDate : tsLabel;
+  const changes = (entry.deltas || []).slice(0, 4).filter((d) => d && d.explanation);
+  const answers = (entry.factionResponses || []).filter((r) => r && (r.response || r.hookSeed));
   return (
-    <View
-      wrap={false}
-      style={{
-        marginBottom: space.sm,
-        padding: 6,
-        borderLeft: `2pt solid ${palette.gold}`,
-        backgroundColor: palette.card,
-      }}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
-        <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], flex: 1 }}>
-          {safe(entry.narrativeSummary || entry.event?.type || 'Event')}
-        </Text>
-        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}>
-          {safe(entry.event?.inWorldDate ? entry.event.inWorldDate : tsLabel)}
-        </Text>
+    <View wrap={false} style={{ flexDirection: 'row', paddingVertical: 5, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
+      <Text style={{ ...type.label_plain, color: palette.ink, width: 104, paddingRight: 14, paddingTop: 2.6 }}>{safe(when)}</Text>
+      <View style={{ flex: 1 }}>
+        <Text style={type.body_em}>{safe(entry.narrativeSummary || entry.event?.type || 'Event')}</Text>
+        {entry.event?.description && <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(entry.event.description)}</Text>}
+        {changes.map((d, i) => (
+          <Text key={i} style={type.small}>{safe(d.explanation)}{d.before != null && d.after != null ? ` (${safe(d.before)} » ${safe(d.after)})` : ''}</Text>
+        ))}
+        {answers.map((r, i) => (
+          <View key={i} style={{ marginTop: 3 }}>
+            <Text style={type.small}><Text style={{ fontWeight: 700, color: palette.ink }}>{`${safe(r.factionName || 'A power')}: `}</Text>{safe(r.response)}</Text>
+            {r.hookSeed && <NamedLine name="Hook"><Text style={{ fontStyle: 'italic' }}>{safe(r.hookSeed)}</Text></NamedLine>}
+          </View>
+        ))}
       </View>
-      {entry.event?.description && (
-        <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, fontStyle: 'italic', marginBottom: 3 }}>
-          {safe(entry.event.description)}
-        </Text>
-      )}
-      {entry.deltas?.length > 0 && (
-        <View style={{ marginBottom: 3 }}>
-          {entry.deltas.slice(0, 4).map((d, i) => (
-            <Text key={i} style={{ ...type.body, fontSize: pt['8'], color: palette.ink, lineHeight: 1.4 }}>
-              • {safe(d.explanation)} ({safe(d.before)} » {safe(d.after)})
-            </Text>
-          ))}
-        </View>
-      )}
-      {entry.factionResponses?.length > 0 && (
-        <View style={{ marginTop: 3 }}>
-          <HairRule />
-          {entry.factionResponses.map((r, i) => (
-            <View key={i} style={{ marginTop: 2 }}>
-              <Text style={{ ...type.body, fontSize: pt['8'], lineHeight: 1.4 }}>
-                <Text style={{ ...type.body_em, color: palette.gold }}>{safe(r.factionName)}: </Text>
-                {safe(r.response)}
-              </Text>
-              {r.hookSeed && (
-                <Text style={{ ...type.body, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginTop: 1 }}>
-                  Hook: {safe(r.hookSeed)}
-                </Text>
-              )}
-            </View>
-          ))}
-        </View>
-      )}
     </View>
   );
 }

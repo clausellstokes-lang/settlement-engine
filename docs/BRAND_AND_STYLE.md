@@ -93,7 +93,7 @@ icon, the card of a link, the print and the mails keep the red one.
 |---|---|---|
 | The front page | As its first line, with a full stop | `src/copy/landing.js` |
 | The head of the About page | In type under the seal | `src/components/organic/HouseColophon.jsx` |
-| The foot of the printed cover | In small type, in the middle | `src/pdf/sections/Cover.jsx` |
+| The foot of the printed cover | In type beside the seal, under the name | `src/pdf/sections/Cover.jsx` |
 
 The card of a link to the site has lines of its own, and they stand nowhere else. "Living Worlds For Game Masters" is written
 large on its sheet, and "Our Towns Hold Together. Yours Can Too." runs in gold along its foot
@@ -113,7 +113,7 @@ wax are the same everywhere.
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
 | `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine, the seal in blue wax. | The head of every page in the dark look. |
 | `public/brand/arrow/arrow-filler-night.webp` | 372 × 70 | The same piece of wood in ebony. | Between the bindings in the dark look. |
-| `public/brand/seal.png` | 268 × 336 | The seal: red wax with an uneven rim and two drips, and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px wide), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px). The printed cover has it round: beside the name and small at the foot. |
+| `public/brand/seal.png` | 268 × 336 | The seal: red wax with an uneven rim and two drips, and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px wide), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px). The print has it round: at the foot of the cover, and small at the foot of every sheet. |
 | `public/brand/seal-night.png` | 268 × 336 | The same seal in blue wax. | The same places on the site in the dark look, and the end of a forging there. |
 | `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. On the card of a link it is cut along its brass, with nothing of the wood. |
 | `public/brand/seal-hot-wax.png` | 268 × 336 | The painting itself, the wax still fresh. The master of every seal. | The end of a forging. |
@@ -541,8 +541,8 @@ file says nothing.
 ### What the colours mean
 
 - **Black** and **grey** belong to choices. Section 6 has their rules.
-- **Red** is a label, a warning, an error or a loss. It is one red, `--oc-rubric`. A darker one, `#8B1A1A`, belongs to the
-  print and is drawn on no page. After a red *button*
+- **Red** is a label, a warning, an error or a loss. It is one red, `--oc-rubric`, on every page and
+  in the print. After a red *button*
   something is gone for good. A red *name* on a page that changes a settlement would not normally be there, and the page
   says so.
 - **Gold** is the main action, or a name on a dark bar. Each part of a page has one main action at most.
@@ -1724,37 +1724,60 @@ What carries over: the name and the voice. The look does not.
 
 ### The printed dossier
 
-The PDF is a small book on cream paper, drawn by `src/pdf/`. Its colours are the site's, made darker where a thin ink would
-fade in print.
+The PDF is the settlement's own record book: kept by a clerk, filed by a modern office. It is drawn by `src/pdf/` in the
+site's inks on the site's vellum. It has file tabs, page numbers and ruled registers with column heads. It has no cards, no
+boxes, no bar beside a text, no bullets and no handwriting. There is no green and no gold in print.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Name on the cover | 56 pt | `fontFamily: 'Lora', fontSize: 56, fontWeight: 700` | `src/pdf/theme.js` |
-| Contents, a large head | 28 pt | `fontFamily: 'Lora', fontSize: 28, fontWeight: 700, color: palette.ink, lineHeight: 1.2` | `src/pdf/theme.js` |
-| Head of a chapter | 16 pt, its number in gold before it at 10 pt | `fontSize: pt['16'] }}>{val(title)}` `marginRight: 8, fontSize: pt['10']` | `src/pdf/primitives/Dense.jsx` |
-| Section | 18 pt | `fontFamily: 'Lora', fontSize: 18, fontWeight: 700` | `src/pdf/theme.js` |
-| Part of a section | 12 pt, 800, gold | `fontFamily: 'Nunito', fontSize: 12, fontWeight: 800, color: palette.gold` | `src/pdf/theme.js` |
-| Running text | 10 pt, line 1.45 | `fontFamily: 'Lora', fontSize: 10, color: palette.second, lineHeight: 1.45` | `src/pdf/theme.js` |
-| Longer prose | 10.5 pt, line 1.55 | `fontSize: 10.5, color: palette.second, lineHeight: 1.55` | `src/pdf/theme.js` |
-| Label | 8.5 pt | `fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700` | `src/pdf/theme.js` |
-| Smallest print | 8 pt | `'6.5': 8, '7': 8, '7.5': 8` | `src/pdf/theme.js` |
-| Margins on A4 | above 51 pt, below 62 pt, sides 45 pt | `size: 'A4',` `marginTop: 51, marginBottom: 62, marginH: 45` | `src/pdf/theme.js` |
-| Margins on US Letter | above 51 pt, below 62 pt, sides 48 pt | `size: 'LETTER', marginTop: 51, marginBottom: 62, marginH: 48` | `src/pdf/theme.js` |
-| Body ink | `#3D2B1A` | `second: '#3d2b1a'` | `src/pdf/theme.js` |
-| Quiet ink | `#6B5340` | `muted: '#6b5340'` | `src/pdf/theme.js` |
-| Gold | `#A0762A` | `gold: '#a0762a'` | `src/pdf/theme.js` |
-| Red | `#8B1A1A` | `bad: '#8b1a1a'` | `src/pdf/theme.js` |
-| Lines | `#E0D0B0` | `border: '#e0d0b0'` | `src/pdf/theme.js` |
-| Paper | `#FFFBF5` | `CARD: '#FFFBF5'` | `src/design/tokens.js` |
+| Name on the cover, and on a title sheet | 46 pt; a longer name on the cover 34 pt, then 22 pt | `cover: 46, initial: 34, name: 22` | `src/pdf/theme.js` |
+| Name of a page | 22 pt, line 1.15, a double line under it | `fontSize: SIZE.name, fontWeight: 700, color: palette.ink, lineHeight: 1.15` `name: 22` | `src/pdf/theme.js` |
+| Part of a page | 14.5 pt, line 1.2, a black line above it | `fontSize: SIZE.section, fontWeight: 700, color: palette.ink, lineHeight: 1.2` `section: 14.5` | `src/pdf/theme.js` |
+| Name of an entry | 11 pt | `entry: 11` | `src/pdf/theme.js` |
+| Running text | 10 pt, line 1.5 | `fontSize: SIZE.body, color: palette.second, lineHeight: 1.5` `body: 10` | `src/pdf/theme.js` |
+| Smaller lines | 8.8 pt, line 1.42 | `fontSize: SIZE.small, color: palette.second, lineHeight: 1.42` `small: 8.8` | `src/pdf/theme.js` |
+| Label | 8 pt, 700, red capitals set 0.75 pt apart. Nothing is printed smaller. | `fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75` `label: 8` | `src/pdf/theme.js` |
+| Margins on A4 | above 58 pt, below 46 pt, sides 54 pt | `height: 841.89, marginTop: 58, marginBottom: 46, marginH: 54` | `src/pdf/theme.js` |
+| Margins on US Letter | above 51 pt, below 46 pt, sides 48 pt | `marginTop: 51, marginBottom: 46, marginH: 48` | `src/pdf/theme.js` |
+| Heads and names | `#1B1408` | `ink:     '#1B1408'` | `src/pdf/theme.js` |
+| Body ink | `#2C2210` | `const SECOND = '#2C2210'` | `src/pdf/theme.js` |
+| Quiet ink | `#5C4630` | `muted:   '#5C4630'` | `src/pdf/theme.js` |
+| Red, the site's own | `#8B2E2E` | `gold:    '#8B2E2E'` | `src/pdf/theme.js` |
+| Lines between rows | `#B09C70` | `border:  '#B09C70'` | `src/pdf/theme.js` |
+| Dotted lines for notes | `#8F7B54` | `dots:    '#8F7B54'` | `src/pdf/theme.js` |
+| Tall first letter | `#6B4E12`, 34 pt | `initial: '#6B4E12'` `initial: 34` | `src/pdf/theme.js` |
+| Vellum where no leaf lies | `#F5EBD3` | `export const PAPER = '#F5EBD3'` | `src/pdf/theme.js` |
 
-From the second page on, the settlement's name stands at the upper left and "Settlement dossier" at the upper right,
-"SettlementForge" and "Page 3 of 12" at the foot. The cover has the name in capitals, made smaller until it fits, with
-"Settlement dossier" over it and the seal beside it. At its foot stand the seal once more, small, the settlement's emblem, a line for
-the campaign and the day of printing. The print keeps its own darker red, and has cards with a thick line at the left that
-the site does not have. There is no green in print.
+The book follows the site. Each of the four tabs has a title sheet: the drawn map above and below, in the middle the tab's name
+between the settlement's emblem and a list of its pages. Every page of the dossier begins a new sheet. At the head of a sheet
+stands the settlement's name, from a page's second sheet on with the page's name and "continued", and at the right the tabs; the
+open one has no line under it. At the foot stand the seal, "SettlementForge" and "Page 3 of 46". Contents, the title sheets and
+the tabs can be pressed on a screen, and the file has the same pages as bookmarks.
 
-What carries over: fonts, inks, hairlines, red labels, the double line under a sum. What does not: paintings, blots, torn
-edges, everything that can be pressed.
+The cover shows the painting of the settlement's size. Under it stand the name, one line of what the place is, and ruled fields: who
+governs, prosperity, safety, a crisis, the day of printing, and a line for the campaign that can be typed in. At its foot stand
+the seal with the motto and, across from it, the settlement's emblem.
+
+Labels are red capitals: the name of a fact, of a group, of a part of a list. Inside an entry, under a name, they are quiet brown, and so are
+column heads.
+
+A list that runs on to another sheet says there what it is: its column heads, or the name it stands under and the word
+"continued". Free room at the end of a page is ruled for notes; where fewer than
+four lines fit, it stays bare. A mark on a word is explained under the list it stands in, and only where it stands.
+
+The paper is a choice, and so is its size: A4 or US Letter, vellum or plain. On vellum, sheets that lie open together show the same
+side of the skin: hair to hair, flesh to flesh. No two neighbours are the same sheet. Nothing flat is laid over it. Plain is a
+white sheet without vellum, painting or map, for a printer at home. Lines and words are the same.
+
+| File | Size | What it is |
+|---|---|---|
+| `public/print/leaf-hair-1.jpg` | 992 × 1403 | The hair side: yellower, with the marks of the hair. A second one, and two of the flesh side, stand beside it. Made by arithmetic (`scripts/gen-print-leaves.py`). |
+| `public/print/cover-town.jpg` | 1323 × 1870 | The cover of a town. Each of the six sizes has one, composed from its painting (`scripts/compose-print-art.mjs`). |
+| `public/print/title-summary.jpg` | 1323 × 1870 | The title sheet of a tab. Each of the four has one, from the drawn map and the same script. |
+
+A cover weighs at most 330 KB, a title sheet at most 210 KB and a leaf at most 100 KB. They are JPEG, since a PDF takes no WebP.
+
+What carries over from the site: fonts, inks, vellum, paintings, hairlines, red labels, the seal. What does not: blots, the arrow, movement.
 
 ### The Foundry export
 

@@ -89,7 +89,8 @@ describe('the logo and the motto, wherever they stand', () => {
     const colophon = read('src', 'components', 'organic', 'HouseColophon.jsx');
     expect(colophon).toMatch(/<HouseDevice size=\{size\} alt="" \/>[\s\S]*\{HOUSE_MOTTO\}/);
     const cover = read('src', 'pdf', 'sections', 'Cover.jsx');
-    expect(cover.match(/<Image src=\{BRAND_SEAL_PNG\}/g)).toHaveLength(2);
+    expect(cover.match(/<Image src=\{BRAND_SEAL_PNG\}/g)).toHaveLength(1); // 2026-12-26: one seal, at the foot; every other sheet has its own there
+    expect(read('src', 'pdf', 'primitives', 'PageChrome.jsx').match(/<Image src=\{BRAND_SEAL_PNG\}/g)).toHaveLength(1);
     expect(cover).toContain('{HOUSE_MOTTO}');
     const files = readdirSync(resolve(process.cwd(), 'src'), { recursive: true }).map(String).filter((f) => /\.jsx?$/.test(f));
     expect(files.length, 'presence control: the tree was read').toBeGreaterThan(1000);

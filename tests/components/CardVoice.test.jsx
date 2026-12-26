@@ -68,9 +68,10 @@ describe('CardVoice', () => {
       const screenBy = (await screen.findByTestId('card-voice-by')).textContent;
       unmount();
       const print = textsOf(CardVoicePdf({ quotes: map, kind, id }));
-      expect(print, key).toEqual([`“${map[key].text}”`, screenBy]);
+      // 2026-12-26: the print sets the byline on the quote's own line, a gap before it
+      expect(print.map((w) => w.trim()), key).toEqual([`“${map[key].text}”`, screenBy]);
     }
-    expect(textsOf(CardVoicePdf({ quotes: { 'person:x': { text: 'Hm.', name: 'Ada', role: '' } }, kind: 'person', id: 'x' }))).toEqual(['“Hm.”', 'Ada']);
+    expect(textsOf(CardVoicePdf({ quotes: { 'person:x': { text: 'Hm.', name: 'Ada', role: '' } }, kind: 'person', id: 'x' })).map((w) => w.trim())).toEqual(['“Hm.”', 'Ada']);
   });
 
   it('mounts no node at all for a silent card', async () => {

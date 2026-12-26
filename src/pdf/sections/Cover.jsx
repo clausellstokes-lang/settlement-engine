@@ -1,18 +1,19 @@
 /**
- * Cover — full-bleed first page of the dossier.
+ * Cover: the outside of the record book. The painting of a settlement of this size above, and under it, on the bare paper, what a clerk would
+ * write on the first leaf: the name, one line of what the place is, then ruled fields. At the foot the maker's seal and motto, and across from
+ * them the settlement's own emblem (HouseCountersealSeal, the mark the site gives it by its name).
  *
- * The DM picks this folder up at the table. The cover answers in one glance:
- * what is this place, how big, what shape is it in, what's actively going
- * wrong, who's in charge. Everything below the gold rule is data so a referee
- * can prep without flipping past page 1.
+ * THE PICTURE STANDS ON THE FOOT OF THE SHEET, never stretched: US Letter shows less of its sky. What a crisis, a long name or a sentence needs
+ * more, the picture gives by growing from its foot, so its paper reaches higher and the words with it (`roomFor`).
  *
- * Editable: cover.name, cover.subtitle, cover.tagline, cover.campaign.
+ * One field a reader can type in: cover.campaign.
  */
 import { statusCase } from '../../domain/display/labelCase.js'; import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { Page, View, Image } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
+import { palette, type, pageOf, bodyWidth, groundOf, SIZE } from '../theme.js';
 import { EditableText } from '../primitives/Editable.jsx';
+import { Ledger } from '../primitives/Dense.jsx';
 import { HouseCountersealSeal } from '../primitives/HouseCountersealSeal.jsx';
 import { HOUSE_MOTTO } from '../../design/organic/logo.js';
 import { BRAND_SEAL_PNG } from '../assets/brandSeal.js';
@@ -24,108 +25,46 @@ import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAG
 import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 
-/** The foot of the cover, small enough for a third of the line. */
-const COVER_FOOT = { ...type.cover_meta, fontSize: pt['9'], letterSpacing: 0, color: palette.muted };
+/** The composed picture's height for a width of 1, and the share of it, from its foot, that is bare enough for words (public/print/cover-*.jpg). */
+const PICTURE = { ratio: 1870 / 1323, words: 0.435 };
+/** What the foot of the cover keeps for the seal: its margin, its height and a little air. */
+const FOOT = { bottom: 34, seal: 46, air: 12 };
+const LABELS = 96;
 
-function StatCell({ label, value, sub }) {
-  return (
-    <View
-      style={{
-        flex: 1,
-        paddingRight: 10,
-      }}
-    >
-      <Text
-        style={{
-          fontFamily: 'Nunito',
-          fontSize: pt['7.5'],
-          fontWeight: 700,
-          color: palette.muted,
-        }}
-      >
-        {label}
-      </Text>
-      <Text
-        style={{
-          fontFamily: 'Lora',
-          fontSize: pt['16'],
-          fontWeight: 700,
-          color: palette.ink,
-          marginTop: 2,
-          lineHeight: 1.05,
-        }}
-      >
-        {value === 0 || value ? value : '–'}
-      </Text>
-      {sub && (
-        <Text
-          style={{
-            fontFamily: 'Nunito',
-            fontSize: pt['8'],
-            color: palette.muted,
-            marginTop: 5,
-          }}
-        >
-          {sub}
-        </Text>
-      )}
-    </View>
-  );
+/** About how many lines a text takes: `em` is the face's mean letter, on the generous side. */
+const linesOf = (text, size, width, em = 0.5) => (text ? Math.max(1, Math.ceil((String(text).length * size * em) / width)) : 0);
+
+/** The room under the name: its long letters reach below their line, the more the larger they are. @param {number} size */
+const underName = (size) => (size === SIZE.cover ? 12 : 7);
+
+/** The size of the name: the largest at which it stands on one line, else on two with no word wider than the sheet. */
+function nameSize(name, width) {
+  const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
+  if (linesOf(name, SIZE.cover, width, 0.58) <= 1) return SIZE.cover;
+  return linesOf(name, SIZE.initial, width, 0.58) <= 2 && linesOf('x'.repeat(longest), SIZE.initial, width, 0.62) <= 1 ? SIZE.initial : SIZE.name;
 }
 
-function CrisisRow({ chips }) {
-  if (!chips?.length) return null;
-  // Show up to two crises with summary text. More than that becomes wallpaper.
-  const top = chips.slice(0, 2);
-  return (
-    <View style={{ marginTop: 14 }}>
-      <Text
-        style={{
-          fontFamily: 'Nunito',
-          fontSize: pt['8'],
-          fontWeight: 800,
-          color: palette.bad,
-          marginBottom: 4,
-        }}
-      >
-        {chips.length === 1 ? 'Active crisis' : 'Active crises'}
-      </Text>
-      {top.map((c, i) => (
-        <View
-          key={`crisis-${i}`}
-          style={{
-            flexDirection: 'row',
-            marginBottom: 3,
-          }}
-        >
-          <Text style={{ fontFamily: 'Lora', fontSize: pt['11'], color: palette.ink, fontWeight: 700, marginRight: 6 }}>
-            {(() => { const stored = c.label || c.icon || 'Crisis'; const said = crisisNamePrinted(stored); return said === stored ? humanize(stored) : said; })()}
-          </Text>
-          {c.summary && (
-            <Text
-              style={{
-                fontFamily: 'Lora',
-                fontSize: pt['9.5'],
-                color: palette.second,
-                flex: 1,
-                fontStyle: 'italic',
-              }}
-            >
-              {stripZwnj(c.summary)}
-            </Text>
-          )}
-        </View>
-      ))}
-      {chips.length > top.length && (
-        <Text style={{ fontFamily: 'Nunito', fontSize: pt['8'], color: palette.muted, marginTop: 2 }}>
-          {`${chips.length - top.length} more inside.`}
-        </Text>
-      )}
-    </View>
-  );
+/** How high the words of this cover stand, in points: counted, since the picture has to be set before the renderer has laid them out. */
+function heightOf({ name, line, rows, width }) {
+  const size = nameSize(name, width); const beside = width - LABELS;
+  const row = (r) => 5.3 + 15 * Math.max(1, linesOf(`${r.value || ''}${[].concat(r.after || '').join('')}`, SIZE.body, beside)) + 12.5 * linesOf(r.note, SIZE.small, beside);
+  return 17 + linesOf(name, size, width, 0.58) * size * 1.05 + underName(size) + linesOf(line, SIZE.line, width) * 17 + 20 + rows.reduce((sum, r) => sum + row(r), 0);
 }
 
-export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, now = null }) {
+/** The crises as the cover names them: two in full, the rest by their number (more than two is wallpaper). */
+function crisisRows(chips) {
+  const top = chips.slice(0, 2); const more = chips.length - top.length;
+  return top.map((c, i) => {
+    const stored = c.label || c.icon || 'Crisis'; const said = crisisNamePrinted(stored);
+    return {
+      label: i ? '' : chips.length === 1 ? 'Active crisis' : 'Active crises',
+      value: said === stored ? humanize(stored) : said, // a custom crisis in its own words, never its key
+      note: [c.summary ? stripZwnj(c.summary) : '', i === top.length - 1 && more > 0 ? `${more} more inside.` : ''].filter(Boolean).join(' '),
+    };
+  });
+}
+
+export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, now = null, size = 'A4', paper = 'vellum', art = null }) {
   // The export date is the ONE non-reproducible byte on a cover, so it rides the
   // same injectable seam the World Book cover uses (generateWorldBook opts.now):
   // a caller/fixture may pass the already-formatted label, and omitting it keeps
@@ -141,7 +80,6 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   const tier = ident.tier || (settlement?.tier ? cap(settlement.tier) : '');
   const race = ident.dominantRace || settlement?.dominantRace || settlement?.race || '';
   const region = terrainPrinted(ident.terrain || settlement?.terrain) || settlement?.region || '';
-  const subtitle = [tier, race && cap(race), region && cap(region)].filter(Boolean).join('  ·  ');
 
   // Stat strip values
   // §69.4: `num()` returns an UNGROUPED String(Math.round(n)), so the cover read
@@ -171,186 +109,55 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
     ? (!econ.tradeStopped && econ.exportsShown[0] ? toLabel(econ.exportsShown[0]) : null)
     : (situation.economy?.topExport || null);
 
+  const geo = pageOf(size); const width = bodyWidth(size);
+  const id = vm?.identity || {}; const access = id.tradeAccess && id.tradeAccess !== 'random' ? cap(humanize(id.tradeAccess)) : null;
+  const line = [tier, race && cap(race), popValue && `population ${popValue}`, access, id.age ? `${id.age} years old` : null, region && cap(region)].filter(Boolean).join(' · ');
+  const rows = [
+    (govName || govLabel) && { label: 'Governed by', value: govName || govLabel, after: govName && govLabel ? [' · ', govLabel] : '' },
+    // Where a crisis in force lowered the word, the vm's one sentence says what the place is in ordinary years (ruling 1(a), REVIEW-UPKEEP-2).
+    prosperity && { label: 'Prosperity', value: cap(prosperity), after: topExport ? [' · ', `Top export: ${goodNamePrinted(topExport)}`] : '', note: overview.prosperityInCrisis ? prosperityInCrisisLed(overview.prosperityInCrisis) : null },
+    // Where the law stands two or more steps away, or the record holds what the word could not see, the owner's line (PAGE-1 SAFETY): in the DM's own document alone.
+    safety && { label: 'Safety', value: String(statusCase(safety)), after: defenseLabel ? [' · ', `Defence: ${statusCase(defenseLabel)}`] : '', note: vm?.safetyQualifier ? safetyQualifierLed(vm.safetyQualifier) : null },
+    ...crisisRows(crisis),
+    { label: 'Printed', after: date },
+    { label: 'Campaign', field: <EditableText name="cover.campaign" defaultValue="" showField hideIfEmpty={false} style={{ ...type.body, color: palette.ink }} /> },
+  ].filter(Boolean);
+  const shownName = stripZwnj(name);
+  const needed = heightOf({ name: shownName, line, rows, width }) + FOOT.bottom + FOOT.seal + FOOT.air;
+  // the picture as wide as the sheet, or wider where the words ask for more of its paper
+  const pictureW = Math.max(geo.width + 1, needed / (PICTURE.ratio * PICTURE.words)); const pictureH = pictureW * PICTURE.ratio;
+  const top = geo.height - pictureH * PICTURE.words;
+  // ⛔ ONE TIER WORD PER COVER (STYLE-RULINGS-2 B1(d), 2026-11-09): an anonymous export is the free preview, and a founder is a signed-in
+  // account, so the two never name one export; where a caller passes both, the preview's word stands. tests/pdf/restoredSubsections.test.js (B4)
+  const marks = [isAnonymous ? 'Free preview. Forge your own at settlementforge.com' : isFounder ? 'Founder edition' : null, narrativeMode ? 'Narrated' : null].filter(Boolean);
   return (
-    <Page size={pageGeo.A4.size} style={sheet.coverPage}>
-      <View
-        style={{
-          flex: 1,
-          paddingHorizontal: 60,
-          paddingVertical: 56,
-          position: 'relative',
-        }}
-      >
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ ...type.cover_meta, color: palette.muted }}>Settlement dossier</Text>
-          <View style={{ flexDirection: 'row', gap: 6 }}>
-            {/* Founder Edition mark — small gold-inked words, set
-                to the left of the AI badge when both are present so
-                "Founder + AI" reads naturally rather than stacking.
-                ⛔ ONE TIER WORD PER COVER (STYLE-RULINGS-2 B1(d), 2026-11-09): an anonymous export
-                is the free preview, and a founder is a signed-in account, so the two never name
-                one export; where a caller passes both, the cover prints the preview's word and
-                not this pill. tests/pdf/restoredSubsections.test.js (B4) */}
-            {isFounder && !isAnonymous && (
-              <View>
-                <Text style={{ ...type.label, color: palette.ink, fontSize: pt['8'] }}>Founder edition</Text>
-              </View>
-            )}
-            {narrativeMode && (
-              <View>
-                <Text style={{ ...type.label, color: palette.ai, fontSize: pt['8'] }}>Narrated</Text>
-              </View>
-            )}
-          </View>
-        </View>
-
-        {/* ── Title block ───────────────────────────────────────── */}
-        {/* Settlement name is plain Text, not a form field. The cover title
-            must always render visibly and be extractable by text tools.
-
-            THE HOUSE SEAL stands beside it (ODQ §934.17): the same painted wax the
-            tab icon and the share card carry, struck small at the head of the
-            dossier the way a seal is struck on a charter. It is an inline data URI
-            and not a /public URL — @react-pdf reads an <Image src> string off the
-            filesystem under node and over fetch in the worker, warns on failure and
-            draws NOTHING, so a URL would let the mark vanish from the paid surface
-            without one test going red. The title column takes flex so a long
-            settlement name wraps beside the seal rather than under it. */}
-        <View style={{ marginTop: 38, flexDirection: 'row', alignItems: 'flex-start' }}>
-          <View style={{ flex: 1 }}>
-            <Text style={{ ...type.cover_title, fontSize: pt['50'] }}>
-              {stripZwnj(name).toUpperCase()}
-            </Text>
-            <View style={{ height: 2, width: 80, backgroundColor: palette.gold, marginTop: 14, marginBottom: 12 }} />
-            <Text style={{ fontFamily: 'Lora', fontSize: pt['13'], color: palette.second, fontStyle: 'italic' }}>
-              {subtitle}
-            </Text>
-          </View>
-          <Image src={BRAND_SEAL_PNG} style={{ width: 44, height: 44, marginLeft: 20, marginTop: 6 }} />
-        </View>
-
-        {/* ── Headline stat strip ──────────────────────────────── */}
-        <View style={{ marginTop: 24, flexDirection: 'row' }}>
-          <StatCell
-            label="Population"
-            value={popValue}
-          />
-          {prosperity && (
-            <StatCell
-              label="Prosperity"
-              value={cap(prosperity)}
-              sub={topExport ? `Top export: ${goodNamePrinted(topExport)}` : null}
-            />
-          )}
-          {safety && (
-            <StatCell
-              label="Safety"
-              value={String(statusCase(safety))}
-              sub={defenseLabel ? `Defence: ${statusCase(defenseLabel)}` : null}
-            />
-          )}
-        </View>
-        {/* The Prosperity cell's label, where a crisis in force lowered it, says what the place is in
-            ordinary years (the chair's ruling 1(a), REVIEW-UPKEEP-2): the vm's one sentence. */}
-        {prosperity && overview.prosperityInCrisis && (
-          <Text style={{ fontFamily: 'Lora', fontSize: pt['10'], color: palette.second, fontStyle: 'italic', marginTop: 6 }}>
-            {prosperityInCrisisLed(overview.prosperityInCrisis)}
-          </Text>
-        )}
-        {/* The Safety cell's label, where the law stands two or more steps away or the record holds what the label could
-            not see, carries the owner's line (PAGE-1 SAFETY): present only in the DM's own document (vm.safetyQualifier). */}
-        {safety && vm?.safetyQualifier && (
-          <Text style={{ fontFamily: 'Lora', fontSize: pt['10'], color: palette.second, fontStyle: 'italic', marginTop: 6 }}>
-            {safetyQualifierLed(vm.safetyQualifier)}
-          </Text>
-        )}
-
-        {/* ── Power line ───────────────────────────────────────── */}
-        {(govLabel || govName) && (
-          <View style={{ marginTop: 14, flexDirection: 'row', alignItems: 'baseline' }}>
-            <Text
-              style={{
-                fontFamily: 'Nunito',
-                fontSize: pt['8'],
-                fontWeight: 800,
-                color: palette.muted,
-                marginRight: 6,
-              }}
-            >
-              Governed by
-            </Text>
-            <Text style={{ fontFamily: 'Lora', fontSize: pt['11'], color: palette.ink, fontWeight: 700 }}>
-              {govName || govLabel}
-            </Text>
-            {govName && govLabel && (
-              <Text style={{ fontFamily: 'Lora', fontSize: pt['9'], color: palette.muted, marginLeft: 6, fontStyle: 'italic' }}>
-                · {govLabel}
-              </Text>
-            )}
-          </View>
-        )}
-
-        {/* ── Crises ──────────────────────────────────────────── */}
-        <CrisisRow chips={crisis} />
-
-        {/* ── Spacer pushes footer to bottom ──────────────────── */}
-        <View style={{ flex: 1 }} />
-
-        {/* Anonymous watermark — small parchment-stripe footer above
-            the standard footer, only visible on PDFs exported without
-            an account. Discourages bulk scraping for resale and frames
-            the export as a "free preview" without being obnoxious.
-            Wanderer/Cartographer/Founder accounts get clean exports. */}
-        {isAnonymous && (
-          <View
-            style={{
-              marginTop: 8,
-            }}
-            wrap={false}
-          >
-            <Text style={{ ...type.cover_meta, color: palette.muted, fontSize: pt['8'] }}>
-              Free preview. Forge your own at settlementforge.com
-            </Text>
-          </View>
-        )}
-
-        <View
-          style={{
-            flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end',
-            paddingTop: 12, borderTop: `0.5pt solid ${palette.border}`,
-          }}
-        >
-          {/* The maker's seal, the logo (the owner, 2026-12-25), beside the subject's own seeded counterseal — the
-              charter close, now in the export too (V-27c structured-path refactor).
-              The counterseal seeds on the settlement name, the SAME seed the web
-              colophon uses, so a settlement's mark is identical across surfaces. */}
-          {/* Three thirds of one line (row 1483): the site, the campaign, the day. */}
-          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-            <Image src={BRAND_SEAL_PNG} style={{ width: 14, height: 14, marginRight: 5 }} />
-            {settlement?.name && (
-              <View style={{ marginRight: 5 }}><HouseCountersealSeal seed={settlement.name} size={30} /></View>
-            )}
-            <Text style={COVER_FOOT}>SettlementForge</Text>
-          </View>
-          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', paddingHorizontal: 6 }}>
-            <Text style={{ ...COVER_FOOT, marginRight: 6 }}>Campaign</Text>
-            <View style={{ flex: 1 }}>
-              <EditableText
-                name="cover.campaign"
-                defaultValue=""
-                showField
-                hideIfEmpty={false}
-                fallback="–"
-                style={{ ...type.cover_meta, color: palette.muted }}
-              />
+    <Page size={size} style={{ backgroundColor: groundOf(paper), padding: 0 }}>
+      <View style={{ height: geo.height - 1 }}>
+        {art && paper !== 'plain' && <Image src={art} style={{ position: 'absolute', top: geo.height + 1 - pictureH, left: (geo.width - pictureW) / 2, width: pictureW, height: pictureH }} />}
+        <View style={{ position: 'absolute', top, left: geo.marginH, right: geo.marginH }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
+            <Text style={type.label}>Settlement dossier</Text>
+            <View style={{ flexDirection: 'row' }}>
+              {marks.map((m) => <Text key={m} style={{ ...type.label_plain, color: palette.muted, marginLeft: 12 }}>{m}</Text>)}
             </View>
           </View>
-          <Text style={{ ...COVER_FOOT, flex: 1, textAlign: 'right' }}>{`Printed ${date}`}</Text>
+          {/* The name is plain Text, not a form field: it must always be seen, and be found by a search. */}
+          <Text style={{ ...type.cover_title, fontSize: nameSize(shownName, width) }}>{shownName}</Text>
+          <Text style={{ fontFamily: 'Lora', fontSize: SIZE.line, color: palette.second, marginTop: underName(nameSize(shownName, width)) }}>{line}</Text>
+          <View style={{ height: 1.1, backgroundColor: palette.second, marginTop: 12 }} /><View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4, marginBottom: 5 }} />
+          <Ledger rows={rows} labelWidth={LABELS} />
+          <View style={{ height: 0.5, backgroundColor: palette.border, marginTop: -8 }} />
         </View>
-        {/* The ceremonial motto caption — adjacent type, never inside the mark. */}
-        <Text style={{ ...type.cover_meta, color: palette.faint, textAlign: 'center', marginTop: 6, fontSize: pt['7'] || 7 }}>
-          {HOUSE_MOTTO}
-        </Text>
+        {/* The charter's close: the maker's seal, and the settlement's own emblem across from it. Both seals are inline pictures: an <Image>
+            that cannot be read draws NOTHING and says so to no test. */}
+        <View style={{ position: 'absolute', left: geo.marginH, right: geo.marginH, bottom: FOOT.bottom, flexDirection: 'row', alignItems: 'center' }}>
+          <Image src={BRAND_SEAL_PNG} style={{ height: FOOT.seal, marginRight: 11 }} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: SIZE.section, color: palette.ink }}>SettlementForge</Text>
+            <Text style={{ fontFamily: 'Lora', fontSize: SIZE.body, color: palette.muted, marginTop: 1 }}>{HOUSE_MOTTO}</Text>
+          </View>
+          {settlement?.name && <HouseCountersealSeal seed={settlement.name} size={30} ink={palette.muted} />}
+        </View>
       </View>
     </Page>
   );

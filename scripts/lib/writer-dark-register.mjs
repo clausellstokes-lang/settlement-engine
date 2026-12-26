@@ -152,24 +152,8 @@ export const WRITER_DARK_REGISTER = Object.freeze([
       + 'name, and showing a profile key to a player would be showing them the engine.',
     charter: '§7 WRWALKER, the drafted register row 3, adjudicated DARK by Car 0 at C-prime',
   }),
-  Object.freeze({
-    identity: 'proseVariant on relationships',
-    key: 'proseVariant',
-    shape: 'relationships',
-    writer: 'src/generators/people/ties.js', // PEOPLE-4 TIES (2026-11-07, R-P7): the tie writer moved here; npcGenerator.js :: generateRelationships retired
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/generators/generateSettlementPipeline.js',
-      symbol: 'refreshRelationshipProjections, which re-renders a tie\'s description and tension at its stored variant',
-    }),
-    why: 'A stored draw index for deterministic re-render; no customer surface reads it by design. GS-1 draws each '
-      + 'tie\'s description and tension WITHOUT REPLACEMENT across the whole town, so the line a tie carries depends '
-      + 'on the rest of the town and can no longer be re-derived from its own name pair. The generator stores the '
-      + 'index it drew, and the rename path re-renders both sentences at that index for the new names; that read sits '
-      + 'inside src/generators, behind the closure STOP. What a player is shown is the description and tension the '
-      + 'index selected, never the index.',
-    charter: 'ODQ §934.101 (the chair, 2026-10-31, ruling GS-1 on G-SEAMS S1 and the G3 item-1 ruling), consumer CONFIRMED at generateSettlementPipeline.js:250',
-  }),
+  // 2026-12-26 (the printed dossier): `proseVariant on relationships` LEFT this register by clause S: the instrument finds the identity LIT,
+  // and by the same row on the commit the print's work began from (src/data/people/debtorOf.js and domain/rumors/rumourEdits.js read it).
   // TAIL-CLOSE-REACH-1 (2026-11-15, the close of the round): `situationDesc on economicState` LEFT this register by clause S
   // (BANK THE WIN, the door's own text). The settlement quick guide reads the situation sentence (src/domain/summary/
   // settlementQuickGuide.js :: composeMaterialTruth, `cleanText(economy.situationDesc)`), and EXPORTS-B24 · B2 (70047b61, the

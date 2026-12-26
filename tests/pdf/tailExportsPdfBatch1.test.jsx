@@ -66,7 +66,7 @@ const NOT = [
   ['05842', 'r2s-succession_void-thorp-1', 'economics', /of trade unrecorded/, null], // capture under 3: the tab prints no Shadow Economy block
   ['05842/c', 'r2r-city-4', 'economics', /of trade unrecorded|criminal supply chains/i, null], // RE-AIMED, row 596: the list left the print
   ['32399', 'r2r-thorp-58', 'economics', /luxury goods/, null], // a thorp trades in no luxury goods; the tab prints no such need
-  ['32248', 'r2s-under_siege-town-2', 'overview', /imports cover/, /Food security: Deficit/], // the siege brings nothing in: the tab's row
+  ['32248', 'r2s-under_siege-town-2', 'overview', /imports cover/, /Food security:Deficit/], // the siege brings nothing in: the tab's row
   ['07849', 'r2s-succession_void-thorp-1', 'defense', /Defense relies on armed citizens\./, /No organized force\. Armed citizens are the only defence\./],
   ['07849/h', 'r2s-succession_void-thorp-1', 'defenseHeadline', /no one under arms/, /no walls and no organized force\./],
   // no criminal house, no crime pattern, no shadow share the tab prints: the Defense desk's own denial
@@ -74,9 +74,9 @@ const NOT = [
   // the crime key beside `criminalsStandHere`) now sets its covert fence and hired muscle (`covertCrimeHeld`, key `diffuse`) against
   // the watch, as the Defense tab prints the Diffuse block. Measured on the 720 at f19c3b28b: 7 towns stand guarded, with no criminal
   // the key or the tab names and the order-keeping ratio under 1 (where the old line printed "The criminals outmatch"); this is one.
-  ['26502', 'r2r-hamlet-27', 'overview', /The criminals outmatch those who keep order\./, /Defence: /],
-  ['29174', 'r2r-town-4', 'overview', /Those who keep order clearly outmatch the criminals\./, /Defence: /],
-  ['29175', 'r2r-thorp-4', 'overview', /Those who keep order roughly match the criminals\./, /Defence: /],
+  ['26502', 'r2r-hamlet-27', 'overview', /The criminals outmatch those who keep order\./, /Defence:[A-Z]/],
+  ['29174', 'r2r-town-4', 'overview', /Those who keep order clearly outmatch the criminals\./, /Defence:[A-Z]/],
+  ['29175', 'r2r-thorp-4', 'overview', /Those who keep order roughly match the criminals\./, /Defence:[A-Z]/],
   ['01243', 'r2r-village-13', 'powerHeadline', /pressing close behind/, /^The Elders hold the seat, but more weight lies with Religion\.$/],
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): r2r-city-21's Military rules now; r2r-city-1 is the lowest r2r-city whose seat stands under the Military's weight
   ['12107', 'r2r-city-1', 'powerHeadline', /Military\/Guard|pressing close behind/, /hold the seat, but more weight lies with the Military\./], // RE-AIMED 2026-12-21 (the chair's ruling: a simpler name takes its article)
@@ -96,8 +96,8 @@ const KEEP = [
   ['r2r-city-0', 'economics', /\d+% of trade unrecorded/],
   ['r2r-city-0', 'economics', /Needed, and not brought in: /], // row 1514: the tab's own line in the place of the marks
   ['r2r-city-0', 'economics', /Shadow economy/], // RE-AIMED, row 596: the heading stands over the capture line (was the criminal chains' list)
-  ['r2r-city-0', 'overview', /Defence: [A-Z]/], // row 1489: the page's words for the block; the line on enforcement left with it
-  ['r2r-city-16', 'overview', /Food security: [A-Z]/], // row 1489: the food word; its figures stand in Economics alone
+  ['r2r-city-0', 'overview', /Defence:[A-Z]/], // row 1489: the page's words for the block; the line on enforcement left with it
+  ['r2r-city-16', 'overview', /Food security:[A-Z]/], // row 1489: the food word; its figures stand in Economics alone
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): r2r-city-6 is the lowest r2r-city whose ruler has one close behind (was r2r-city-1)
   ['r2r-city-6', 'powerHeadline', /rules, with .+ pressing close behind\./],
   ['r2s-succession_void-thorp-1', 'defenseHeadline', /^[A-Z]/],
