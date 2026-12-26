@@ -77,6 +77,10 @@ AND WITH THE STEP'S END, tests/domain/townEdit/oneMarkAfter.test.js and the case
 CURED ON THE WAY: the door takes what the page lists where the unity of a power's people moves its figure (`asItStands` in door.js); the wants of a
 conflict that is over are asked half by half (houseCrisis.js); one who comes to be first of a trade is dealt no limit of a smaller house.
 
+TOUCHED IN OTHER LANES' FILES for this, a line or a small function each: townEdit/linesToday.js, generators/people/wantsStand.js (the memo of a
+warrant is kept by whom it is for), generators/npcStructure.js, townEdit/houseCrisis.js, townEdit/placesAnew.js (`servedToday`: whoever answered to a
+power that left answers to it again when it stands again), townEdit/peaceEnds.js (the names from newNames.js), townEdit/door.js. No new sentence is said.
+
 A LIMIT OF THE MEMORY, known and left: after two refusals in a row of one line only the first of the lines is remembered, and it is the first that
 comes back.
 

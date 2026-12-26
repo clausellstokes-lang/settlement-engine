@@ -51,7 +51,7 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - `src/domain/people/linesThatFit.js`: a way of dealing is asked twice, of the settlement (waysStillBorne) and then of the person's own flaw (dealingsThatFit, r2-persons).
   Each looks for the next line with the other's question too. r2-trade's reader of the same name is gone: a trade at a stand is one more need, and stillBorne asks it.
 - `src/domain/people/wantsThatFit.js` (r1-ties) says the next line of a list where a want cannot stand beside a tie, a house or a truce. It is asked at the print and at a
-  birth's end, after this lane's own question; a want that a maker chose is left alone there too (`townPlaces.chosen`).
+  birth's end, after this lane's own question; a want that a maker chose is left alone there too (the card's own mark since 2026-12-26: slips/STATE-people.md).
 - `src/domain/display/economicsCrisisMarks.js`: incomeDescShown asks the five readers of an income's line one after the other. The four lines on wool and on the catch stood
   in two files; they have one home, `incomeOrdinaryLines.js`.
 - `src/domain/summary/settlementQuickGuide.js`: r2-trade's question (a siege stops the passing trade), so that the first page loads no more.
@@ -59,7 +59,7 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - r2-persons asks `blocOfTheSplitStands` at every print, so the end of a change writes nothing for it. The tie grounds of r2-road are read by `factsOf`; nothing to add here.
 
 ## More than words (for the owner to strike)
-- A line a maker CHOOSES on a person's page (not only one they write) is marked in `townPlaces.chosen`, so that no later change deals it again. Until now nothing told
+- A line a maker CHOOSES on a person's page (not only one they write) is marked in the card's own ledger (`townPlaces.chosen` until 2026-12-26: slips/STATE-people.md), so that no later change deals it again. Until now nothing told
   a chosen line from a dealt one.
 - The record remembers in `townPlaces.lines` what a dealt line was.
 - Fresh births: where a birth's own want or place was denied by its finished record, it is another line now. The same people, houses, goods and powers, the same draws.
