@@ -22,7 +22,7 @@ export const SCENE_TRADES = Object.freeze(/** @type {Array<{ trade: Trade, said:
   { trade: 'ironwork in full', said: 'Forge smoke lies over the whole place, and the anvils ring all day long.', rest: 'Only a little forge smoke rises here, and the anvils ring now and then, when there is iron and the charcoal to work it.', back: true },
   { trade: 'ironwork in full', said: 'Racks of new ironwork stand outside the workshops, waiting for the carts.', rest: 'The racks outside the workshops are mostly empty. The smiths are short of what they work with.' },
   { trade: 'ironwork', said: 'A smithy can be heard at work down most of the lanes of {name}.', rest: 'The smithies of {name} are quieter than they ought to be, for want of iron or charcoal.', back: true },
-  { trade: 'ironwork', said: 'Spearheads and helms stand in racks outside the workshops for the carts to take.', rest: 'A few finished spearheads lie unsold on a workshop bench.' },
+  { trade: 'ironwork', said: 'Spearheads and helms stand in racks outside the workshops for the carts to take.', rest: 'A few finished spearheads lie on a workshop bench.' },
   { trade: 'ironwork', said: 'Every forge you pass is making something meant for a war, and the carts on the road out are full of it.', rest: 'The forges are cold, and nobody is hammering.' },
   { trade: 'ironwork', said: 'Every forge you pass is making something meant for a war, and the army takes all of it.', rest: 'The forges are cold, and nobody is hammering.' },
   { trade: 'ironwork', said: 'A smith tests a new blade against a post, frowns, and sends it back to the fire.', rest: 'The forge is cold, and a half-made blade lies on the anvil.', back: true },
