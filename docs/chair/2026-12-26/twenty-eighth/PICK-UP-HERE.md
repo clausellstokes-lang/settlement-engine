@@ -9,19 +9,19 @@ The work on contradictions PAUSES until after the deploy. Everything else is fin
 
 ## Where everything stands
 
-THE JOINED COPY: `lane/join-7-2026-12-25`, 111ab3966a. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what is in, how each clash was settled, and what the close owes, with each command.
+THE JOINED COPY: `lane/join-7-2026-12-25`, 4df813c034. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what is in, how each clash was settled, and what the close owes, with each command.
 
 Working now, and joined in about this order:
 
 | Lane | What it does | Head | State, and what comes next |
 |---|---|---|---|
-| `pdf-frame-2026-12-26` | the printed dossier in the look of the site | 4fea7c78ef | ended, looked at whole; being joined; read at the same time on `read-print-2026-12-26` |
-| `front-2026-12-25` | the look of the site; the card of a shared settlement | the commit after ddcceed445 | whole; joined next |
+| `pdf-frame-2026-12-26` | the printed dossier in the look of the site | 4fea7c78ef | ended, looked at whole; named to the join; read at the same time on `read-print-2026-12-26` |
+| `front-2026-12-25` | the look of the site; the card of a shared settlement | 101e42a20d | whole; named to the join |
 | `face-2026-12-26` | the reader's face, `272_readers_face.sql` | 7e17bb3d9c | at work; ends "FACE END:" |
-| `pdf-players-2026-12-26` | the print for the players, from what the server serves a reader | begins | cut from the print's head; ends "PLAYERS END:" |
+| `pdf-players-2026-12-26` | the print for the players, from what the server serves a reader | at work | cut from the print's head; ends "PLAYERS END:" |
 | `enhance-engine-2026-12-26` | the server of the Enhancement, `271_enhancements.sql` | 269d1e5254 | the contract stands; at work on the later orders; ends "ENHANCE ENGINE END:" |
 | `enhance-page-2026-12-26` | its pages, pop-ups, words, and the texts on money and law | 592ffe2466 | the page was looked at; at work on the later orders; ends "ENHANCE PAGE END:" |
-| `samples-2026-12-26` | the three example settlements and the film's village | not pushed yet | forged again and laid out by hand; their prose is written next; ends "SAMPLES END:" |
+| `samples-2026-12-26` | the three example settlements and the film's village | not pushed yet | forged again and laid out by hand; their prose is being written; ends "SAMPLES END:" |
 
 Paused, each with a last commit "STOPPED" and a STATE page that says how to go on. NONE of them is joined before the opening:
 
