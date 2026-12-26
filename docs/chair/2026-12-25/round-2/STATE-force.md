@@ -1,44 +1,30 @@
 # Round 2, force: STATE
 
-## STOPPED 2026-12-26 07:24 UTC
+## The end (2026-12-26)
 
-The work was stopped by order, between the fifth pass and its proof. The tree is whole: nothing lies outside this branch, no merge is open and no patch is needed. Read this section first, then "The fifth pass" below.
+The line of the chair for this end: a fault is cured where a maker who forges a place, reads its pages and makes one change or two meets it, and it is plainly false or denies another line on a matter that counts. The rest stands under "Left for after the opening".
 
-FINISHED AND PROVED. The four passes before the fifth: 2ab0435d5f. The join's head 9211ccf979 merged: 6313f4b292.
+CURED SINCE THE FIFTH PASS
+- A free company is a force (class 20 of the third round's copies). Its hall is in no bucket of the defence profile, so the guard's line spoke of a hired company while the rows, the pools, the head of the chapter and the weaknesses said that nobody stood there.
+  They read the one answer the guard's line reads now (defenseFacts.js :: hasMercenary): threatAssessment.js :: forceStands and raidSeenOff, defenceTruths.js :: someoneArmed, forceTruths.js, postureLineDisqualifiers.js, defenseStateProse.js,
+  noForceLine.js, headlines.js and guardLineUnderTheLaw.js :: fundingReasonAsPrinted. A free company that is the only force takes the contracted line of the pool, its own clause beside it. No new sentence; no figure moves.
+- The siege's hook on a house that holds the works or the watch is not said where an occupation stands beside it (crisisHooks.js). The hook on a granary stays.
+- Rumours: where the place keeps no force of its own, whoever tells one at the walls or the gates is no guard and no sergeant (rumorWords.js :: tellersOf, a file of the lane that holds the rumours).
+- Under an occupation the Power page no longer says that the gangs' word is the only law, or that people of the place are paid to keep order (the pool FLAG: crimeIsGovt, two marks). Found by the last sweep.
+- Under an occupation the kinds of crime no longer say that there is no guard, or that the garrison sees to the walls and gates first (crimeKindsShown.js). Found by the last sweep.
+- Set to the truth in the sweep's own words: "nowhere to hold them", said of offenders, is not a clause on the gates (tests/helpers/round2Force.js).
+Each has its row in the sweeps or in tests/components/round2ForceLines.test.jsx.
 
-WRITTEN AND PUSHED, PROVED IN PART. The fifth pass, all ten points of its list and what its sweep found besides: 96c1c6c6cc to a0b554bb46.
-- Green on 234a683134: some two hundred and seventy test files of tests/domain, generators, components, pdf and ui that name a touched file, but for the reds below. The two sweeps of this lane and
-  tests/components/round2ForceLines.test.jsx passed as the code grew; round2ForceChanged.test.js ran inside that list. Types and strict types passed at 234a683134, and the push hook's three gates at every push.
-- Cured after that run, and run by name alone: tailCrisisBatch2 (settlementQuickGuide.js), whatChangesFollows (followsTold.js), dailyLifeNewLines (one pinned line set to the new truth).
-- Births made at the merge and at 37b11eb86b were the same to the letter but for the card of the town watch under an occupation. The commits after it touch no generator, but this was not run again.
+WHAT WAS RUN: the last sweep over the six sizes is read; its walk of the pages and the book is finishing. The tests of the join's head merged are running. Read the last commit of the lane for what closed them.
 
-NOT RUN ON THE LAST COMMIT a0b554bb46: tests/domain/coherence as a whole, tests/domain/townEdit, tests/property/espionageRiderDormancyFence.test.js (its number was unmoved at the fourth pass), the wider list of the earlier
-passes, npm run build, node scripts/boot-smoke.mjs --dist dist.
-
-THE SWEEP IS NOT CLOSED. Its three scripts stand in force-sweep beside this file: lib.mjs lays the mixes, wide.mjs reads the texts through their functions, walk.jsx reads every tab and the book. Copy walk.jsx (as walk.test.jsx) and
-lib.mjs into a folder of their own under tests, never committed, and call them with the variables at their head. What is left of it:
-- Thorps and hamlets were walked before the later cures and without the book; metropolises without the book; not every mix was walked at every size, for the walk took every eighth to every fortieth.
-- The lines of Rumours and of the ties between people were read in the first walks only.
-- The last code has not been swept as a whole. A last sweep on fresh seeds was to follow the tests.
-
-WHAT WAS NEXT, IN ORDER
-1. Run what is named above as not run, on the last commit, and compare every red by name with 6313f4b292 and with 72c291af.
-2. Run the sweep once more on fresh seeds, over all six sizes, with the book; read what is flagged; cure what is left and bring the list of true sentences up to date.
-3. Merge the join if it has moved, and run the two sweeps again.
-4. The commit "R2 FORCE END A FIFTH TIME:", for the join to take.
-
-WHAT IS RED, AND WHY
-- Red at the merge 6313f4b292 too, seen there by name: titleKeyDoor127, storedTitleHonorific127, governmentNameClassifiers127, bar3CorpusGuards (one line on the food trades), ownLineHolds (one line on small groups). They
-  came with the join; this lane adds nothing to them.
-- Named below as red at the start commit, and not compared again at the merge: bar5SafetyLawBand (b), composeStateProse (two counts), stateProseKernel (two), finalRecordCensus, powerKindNameReads (two).
-- threatRowsTrueUnderBand ran out of time while four runs shared the machine; it passed with a longer limit.
-- The lists and recorded pages named under "What is red and why" stay for whoever holds the join; new marks on the pools move them further.
-
-OPEN QUESTIONS, EACH WITH ADVICE
-- Some pools say nothing under an occupation now, for each of their lines named the place's own people. Advice: leave it; the box on the crisis speaks.
-- "The siege turns on the village watch, run by" its head, beside an occupation: it was left as true, for it says whose side the house may be won to. Advice: leave it, or strike the hook where an occupation stands beside.
-- Rumours name a watch sergeant at the gates even where no watch is kept. That is older than this lane and is not of this class alone. Advice: the lane that holds the rumours.
-- factLayers.walker, POOLS: three pools ask a fact of a later layer (below). Advice: list them in the register, for they are asked at the print.
+LEFT FOR AFTER THE OPENING
+- Some pools say nothing under an occupation, for each of their lines named the place's own people; the box on the crisis speaks.
+- factLayers.walker, POOLS: three pools ask a fact of a later layer (below); for the close.
+- "Whatever the site was chosen for matters little to the people now deciding whether its walls can hold", under a siege and an occupation together; it does not say whose people.
+- Beside a militia alone a rumour can still be told by "a watch sergeant".
+- The drawn lines on alchemy count it among "the place's defence" under an occupation too.
+- In a village with a free company the guard's line says that there is no watch, and names no company.
+- "The walls of N have held so far", the siege's own summary, stands beside an occupation; it names no holder.
 
 THE CHAIR'S WORD FOR THE FIFTH PASS, which stood on no page. The class is one sentence: under an occupation no line says that the place's own people hold its walls, gates, watch, lookout, order or sea approaches. The points:
 1 the clause on the gates in the guard's line; 2 the summary of the box told by the occupation when a siege stands beside it; 3 the note on the warships; 4 the town watch's three lines about the gates, with proof that the
@@ -137,7 +123,7 @@ THE SWEEP. Real births as the button sends them, of all six sizes, several seeds
 hired company or a navy, with no work, a palisade, walls with gates or a lone citadel, under an occupation alone and beside a siege, a famine or a sickness. Read: every tab of the page as its owner sees it, each
 fold opened, and every chapter of the book; the guard, public order, the box with its summary and drawn line, the head, the rows, the notes, the weaknesses, the cards, the powers; the journal; tonight's sheet; and
 what a maker is offered for the guard and for public order. A navy stands in no catalogue: it was laid in the record as a maker's own house, with its port.
-The sweep was stopped before its last run (see the head of this file). Every sentence that names a holder beside a verb of holding, keeping, manning, guarding, watching, defending, commanding or deciding was read once by eye. These stay, because they are true:
+Its last run is told at the head of this file. Every sentence that names a holder beside a verb of holding, keeping, manning, guarding, watching, defending, commanding or deciding was read once by eye. These stay, because they are true:
 - What a house is, or a trade does: housing for the guards; gates with keepers, who watch all who come and go (whose keepers, nobody says); arrows for the guard by contract; guard hire and night watch as goods; a toll at
   the gates; "Defence: Palisade, Village watch" on the crisis page, which only sorts the houses.
 - What the force still does under the occupiers' eye: it walks the rounds they allow, enforces their curfew, catches offenders for the court, takes bribes, is thinly kept or short of pay; "The watch is small for the ground
@@ -147,8 +133,7 @@ The sweep was stopped before its last run (see the head of this file). Every sen
 - What people talk of, fear or offer: whether to hold out or give in; who should keep watch for fires; the young ones who offer to keep a lookout; what a power would like to be asked.
 - What the book says of the way a culture is governed ("bargain over who commands"), which is no word on this place's walls or watch.
 - What the leaders decide that is no matter of arms: rations, imports, petitions. The occupation's own lines say that every decision goes to the occupiers for approval.
-- "The siege turns on the village watch, run by" its head: it says whose side the house may be won to, and not who holds the place.
-- "Told at the town gates by a watch sergeant", and its kind, on Rumours: who told it and where. The page names no keeper of the gates by it.
+- "Told at the town gates by a watch sergeant", and its kind, on Rumours, where a force of the place stands: who told it and where. The page names no keeper of the gates by it.
 - What is said of the occupiers themselves, of the time before them, or of the ground.
 
 ## What is next

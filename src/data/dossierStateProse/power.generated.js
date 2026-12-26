@@ -2887,7 +2887,8 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "no guardPresence"
+            "no guardPresence",
+            "no crisis: occupied"
           ],
           "text": "The only law at {settlement} is what the gang bosses enforce. They charge for it, and whoever cannot pay goes unprotected.",
           "slots": [
@@ -2922,7 +2923,8 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         {
           "angle": "watch",
           "marks": [
-            "guardPresence"
+            "guardPresence",
+            "no crisis: occupied"
           ],
           "text": "{settlement} has people paid to keep order, but the gang bosses keep their own order alongside them, and charge the town for it.",
           "slots": [

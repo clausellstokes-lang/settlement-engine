@@ -347,8 +347,8 @@ const BESIDE_A_COMPANY = Object.freeze(/** @type {Array<[string, string]>} */ ([
  * @param {string} reason @param {unknown} record @returns {string}
  */
 export function fundingReasonAsPrinted(reason, record) {
-  if (record && activeCrisisTypes(record).includes('occupied')) return REASONS_OF_ITS_OWN.reduce((out, [was, is]) => out.replace(was, is), String(reason));
   if (defenceOf(/** @type {Parameters<typeof defenceOf>[0]} */ (record)).mercenary) reason = BESIDE_A_COMPANY.reduce((out, [was, is]) => out.replace(was, is), String(reason));
+  if (record && activeCrisisTypes(record).includes('occupied')) return REASONS_OF_ITS_OWN.reduce((out, [was, is]) => out.replace(was, is), String(reason));
   if (!String(reason).startsWith(FUNDED_EMBATTLED_SHOWN)) return reason;
   const f = orderForceOf(record);
   if (f.paid) return reason;

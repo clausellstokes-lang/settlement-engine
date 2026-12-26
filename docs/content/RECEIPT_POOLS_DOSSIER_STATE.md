@@ -2577,10 +2577,10 @@ and never an assertion that the feared thing is happening.
 4. `[street · garrison · crisis: threat]` Soldiers are posted all over {settlement} and nobody else is about. Ask about the {seat} or about the missing and there is no answer.
 
 **FLAG: crimeIsGovt** *(WIRING W3 C3: `safetyProfile.flags.crimeIsGovt`)*
-1. `[street · no guardPresence]` The only law at {settlement} is what the gang bosses enforce. They charge for it, and whoever cannot pay goes unprotected.
+1. `[street · no guardPresence · no crisis: occupied]` The only law at {settlement} is what the gang bosses enforce. They charge for it, and whoever cannot pay goes unprotected.
 2. `[ledger · colour]` The {seat} at {settlement} holds the title and little else. The gang bosses settle disputes, collect debts and hand out punishments, and the town pays them as it would pay a tax.
 3. `[visitor · colour]` Anyone new to {settlement} who goes to the {seat} with a grievance is sent to whoever runs their part of the place, and pays to be heard.
-4. `[watch · guardPresence]` {settlement} has people paid to keep order, but the gang bosses keep their own order alongside them, and charge the town for it.
+4. `[watch · guardPresence · no crisis: occupied]` {settlement} has people paid to keep order, but the gang bosses keep their own order alongside them, and charge the town for it.
 
 **FLAG: merchantArmy** *(WIRING W3 C4: `safetyProfile.flags.merchantArmy`)*
 1. `[ledger · no crisis: occupied · law: > collapsed]` The trading houses at {settlement} pay for their own armed guards, a private army that keeps order wherever the houses do business. Where the guards and the {seat} disagree, the guards usually win.

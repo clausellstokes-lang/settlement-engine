@@ -160,7 +160,7 @@ export const CLASSES = Object.freeze([
   ['4: under an occupation no row on the threats says who of the place holds, mans or meets anything', (p) => p.crises.includes('occupied') && /\b(?:garrison|militia|watch|company) (?:is holding|has to|meets them)|people nobody has trained|to man (?:them|it)\b|charter hall sends/.test(`${p.invasion}\n${p.beasts}`)
     || p.crises.includes('occupied') && /garrison|militia|the watch|a watch|company|walls|palisade|citadel|defences kept|organized/i.test(p.beasts.replace(/^\w+ \| /, ''))],
   ['4: under an occupation no drawn line has the place\'s own people hold its works, meet the danger, mend the wall or stand armed', (p) => p.crises.includes('occupied') && HELD_BY_ITS_OWN.test(p.drawn)],
-  ['4: under a siege and an occupation the guard and public order follow the occupiers', (p) => p.crises.includes('occupied') && /held for the defence|(?:hold|holds) them\.|No one is set to keep order here/.test(`${p.guard}\n${p.safety}`)],
+  ['4: under a siege and an occupation the guard and public order follow the occupiers', (p) => p.crises.includes('occupied') && /held for the defence|(?<!nowhere to )(?:hold|holds) them\.|No one is set to keep order here/.test(`${p.guard}\n${p.safety}`)],
   ['4: the head of the chapter names no holder of occupied works', (p) => p.crises.includes('occupied') && /held by|no one trained|stands guard|no organized force|to hold\b/.test(p.headline)],
   ['4: under an occupation the box on the crisis speaks of it, whatever leads', (p) => p.crises.includes('occupied') && !/occupiers|occupation/.test(p.box)],
   ['5: every crisis is named, a maker\'s own among them', (p, s) => p.crises.length > 0 && p.crisisNames.split(', ').length !== new Set([s.stress].flat().filter(Boolean).map((/** @type {any} */ x) => x.type)).size],
@@ -173,6 +173,7 @@ export const CLASSES = Object.freeze([
   ['2: the Power page sends no quarrel to the priests where another judges', (p) => !!p.judge && !/^the priests?$/.test(p.judge) && /takes its quarrels over land and law/.test(p.power)],
   ['13: a watch that was never meant for war does not keep the walls in one', (p) => /a watch to keep (?:them|it)\./.test(p.invasion)],
   ['7: a hired company that stands is a force, a free company among them', (p) => has(p, /free company|mercenary quarter/i) && /no organized force|no one trained to hold|nobody (?:is )?organized|nobody under arms|nobody to put on them|admit that nobody does|no military force|or military force|nobody can name anyone|people nobody has trained/.test([p.drawn, p.headline, p.beasts, p.invasion, p.weak].join('\n'))],
-  ['4: beside an occupation a siege turns on nobody of the place who holds its works', (p) => p.crises.includes('occupied') && /siege turns on the (?!granar)/.test(p.hooks)],
+  ['4: beside an occupation a siege turns on nobody of the place who holds its works', (p) => p.crises.includes('occupied') && /siege turns on the (?![^.:,]*granar)/.test(p.hooks)],
+  ['4: beside an occupation neither the gangs nor anyone paid here is named as the law', (p) => p.crises.includes('occupied') && /has people paid to keep order|The only law at|There is no guard, and nobody|the walls and gates come first/.test(`${p.power}\n${p.kinds}`)],
   ['4: under an occupation nobody of the place keeps its gates, its order or its lookout', (p) => p.crises.includes('occupied') && OWN_PEOPLE_KEEP.test([p.guard, p.safety, p.told, p.support, p.economy, p.scene, p.cards, p.pressure, p.powers, p.weak, p.hooks, p.heads].join('\n'))],
 ]);

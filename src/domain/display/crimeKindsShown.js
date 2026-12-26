@@ -78,7 +78,7 @@ export function crimeKindsShown(settlement, orderLine) {
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ──
 import { courtSaidByItsName, tollTakenHere } from './defenceTruths.js';
 import { crimeNamedAsItStands, hallAsItStands } from './forceTruths.js'; // ROUND 2 (3, 7)
-import { orderForceOf } from '../facts/orderForce.js'; import { isMakersWords } from './makersWords.js';
+import { orderForceOf } from '../facts/orderForce.js'; import { crisisOf } from '../facts/crisisKind.js'; import { isMakersWords } from './makersWords.js';
 /** A kind's stored line as the place lets it stand: the one reading of the page and the print. @template T @param {T} desc @param {unknown} settlement @returns {T} */
 export const crimeDescShown = (desc, settlement) => /** @type {T} */ (isMakersWords(/** @type {never} */ (settlement), /** @type {never} */ (desc)) ? desc : smugglersComeIn(courtSaidByItsName(crimeNamedAsItStands(hallAsItStands(chanceViolenceSaidNow(desc), settlement), settlement), settlement), settlement));
 /**
@@ -93,5 +93,7 @@ function smugglersComeIn(desc, settlement) {
   if (byShip) out = out.replace(/ They get past the gates(?: and walls)? by bribing officials, by hidden ways in, or when the shift changes\./, ' They get past the port officials with bribes, or when the shift changes.');
   if (/There are no gates, so goods come and go easily\./.test(out) && tollTakenHere(settlement)) out = out.replace('There are no gates, so goods come and go easily.', 'There are no gates, and they know how to slip past the toll.');
   if (/Those who keep order have trouble telling them from residents\./.test(out) && !orderForceOf(settlement).kept) out = out.replace('Those who keep order have trouble telling them from residents.', 'It is hard to tell them from residents.');
+  // ROUND 2 (force, 4): occupiers keep order and hold the works, so neither a missing guard nor the garrison's walls says why the gang is left alone
+  if (crisisOf(/** @type {Parameters<typeof crisisOf>[0]} */ (settlement)).has('occupied')) out = out.replace(/ (?:There is no guard, and nobody stands in the way|The garrison knows about it, but the walls and gates come first, and little is done inside them)\./, '');
   return /** @type {T} */ (/** @type {unknown} */ (out));
 }
