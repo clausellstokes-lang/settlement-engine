@@ -1,6 +1,30 @@
 # ROUND 2, CONFLICT PEOPLE: STATE (lane/conflict-people-2026-12-25, its fourth and fifth turns; lane/join-7-2026-12-25 merged before each proof)
 
-## THE SEVENTH TURN, UNDER WAY (2026-12-26): THE READER'S POINTS, UNDER THE LINE "GOOD ENOUGH"
+## STOPPED 2026-12-26 08:49 UTC
+
+All work on contradictions pauses until the site is open; nothing of this lane goes into the release. It is kept whole, and is taken up
+again from here. For whoever does, knowing nothing of the session that wrote it:
+
+THE COMMIT: the source and the tests stand at 0a3c8b425f, the merge of lane/join-7-2026-12-25 at a3f2e27b (it met no clash). After it came this page.
+
+DONE AND PROVED: the reader's points 1, 2, 3 and 5, and r2-after's question (THE SEVENTH TURN below: what, where, and by which case).
+Green on this source, each file whole: tests/domain/townEdit/{crisisQuarrels,peaceEnds,setQuarrel,removeEntry,lastWeighingPowers,conflictWalk,
+seatKept}.test.js, the lane's three sweeps (tests/domain/coherence/round2ConflictPeople*.test.js), tests/store/{quarrelMarks,namesFollow,
+townEditWordsFollow,lastChange,townEditSession}.test.js, tests/domain/factionRename.test.js, tests/domain/editKit/wordsFollowNames.test.js,
+tests/architecture/layerBoundaries.test.js, and the spies' fence, whose number did not move. Types, strict types and lint: with the push.
+The walk by hand over other seeds, before the last merge: clean but for the chain named under "Left for after the opening".
+
+NOT PROVED, AND NOT TO BE TAKEN FOR GREEN:
+- the whole of tests/domain/townEdit and of tests/domain/coherence on this source: neither was run in this turn. Run both by name, once;
+- `npm run build` and `node scripts/boot-smoke.mjs --dist dist`: the build was started and stopped by the pause;
+- the lane has no end line and no reader has read this turn: it is NOT CLEARED. Its row on the board (lane/reads-2026-12-26,
+  docs/chair/2026-12-26/reads/BOARD.md) still speaks of da6070c42d.
+
+HALF DONE: nothing. No file is left mid-change.
+
+OPEN: "Left for after the opening", below. Then the proof above, the commit "CONFLICTS END:", and the reader.
+
+## THE SEVENTH TURN (2026-12-26): THE READER'S POINTS, UNDER THE LINE "GOOD ENOUGH"
 
 The points: docs/chair/2026-12-26/reads/conflict-people.md on lane/reads-2026-12-26. lane/join-7-2026-12-25 merged first.
 
@@ -22,8 +46,26 @@ The points: docs/chair/2026-12-26/reads/conflict-people.md on lane/reads-2026-12
 5. THE WALK asks for numbers the door accepts, writes words on conflicts, gives them other powers or issues, chooses another
    government, renames the power in the seat, and fails where more than a twentieth of what it asks of the door is refused. A sixth
    law: what its maker wrote on or chose stands, once, and the words' address names it.
+   A seventh law: every other conflict is one the place bears.
+EACH CASE WAS RED on the source before this turn (in a second worktree) and is green: crisisQuarrels.test.js (the mark; the walls; the
+hook of a siege), conflictWalk.test.js (words or a choice, then another size, then a crisis or a ruler; another ruler, then a siege),
+tests/store/namesFollow.test.js (a village made a town, "Undo" and "Redo"). The case of a quarrel raised under another ruler came with
+r2-after's cure (seatKept.test.js).
+THE READER'S POINTS 4 AND 6, LOOKED AT: 4 is left (below). 6 needs no cure: a restored version is settled in one act by the server
+(migration 266, store/wholeStateWrite.js), which leaves nothing open that its maker can have closed.
 crisisQuarrels.js reads a maker's new names through setQuarrel.js :: todaysNames, which takes newNamesOf from newNames.js: the file
 is letter for letter the one of slips-people.
+
+### Left for after the opening
+
+- A want that names a person who has another name since, or has left, comes back as it was when its conflict does (another ruler, that
+  person changed, the first ruler again: three changes). Cure: keep the person's id beside the want and ask it at the return.
+- A famine, another ruler under it, the famine lifted and laid once more: the second famine leaves a conflict that the first had
+  taken out. No page is false by it; the walk's law c calls it another moment. Six changes in a row.
+- What stood on this page as left before: the place in the order after a crisis; a mark that comes back shut after its maker took it
+  off the passed conflict; a conflict that comes back worded with its two powers the other way round; after a change of size a
+  conflict that passed with the seat beside one the new size drew over the same issue.
+- Two powers that exchange their names: a maker's mark on a conflict of one of them is read by the name, so it goes with the name.
 
 ## STOPPED 2026-12-26 07:22 UTC
 
