@@ -185,12 +185,13 @@ function FactionCard({ faction, index, last = false, entityIndex, voices = null,
   const runsOn = rows.length > LONGEST_WHOLE; const of = `power-${index}`;
   return (
     <View id={anchor} wrap={runsOn} style={{ borderBottom: last ? 'none' : `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
-      {runsOn ? <View fixed render={({ pageNumber }) => (pageNumber > (stood?.get(of)?.[0] ?? pageNumber) ? <View style={{ marginBottom: 3 }}><Continued>{f.listed}</Continued></View> : null)} /> : null}
       {runsOn ? <View /> : null}{/* the name moves on with what follows it only where something stands before it */}
       <View minPresenceAhead={runsOn ? 70 : undefined}>
         {runsOn ? <Again stood={stood} of={of} k={0} /> : null}
         <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{f.listed}<Text style={{ ...type.label, fontWeight: 700 }}>{`   ${mark}`}</Text></Text>
       </View>
+      {/* behind the name: a power that moved whole to the next sheet has told its new place by then, and is not said to run on */}
+      {runsOn ? <View fixed render={({ pageNumber }) => (pageNumber > (stood?.get(of)?.[0] ?? pageNumber) ? <View style={{ marginBottom: 3 }}><Continued>{f.listed}</Continued></View> : null)} /> : null}
       {f.crisisNote && <Text style={{ ...type.small, color: palette.bad, fontStyle: 'italic' }}>{f.crisisNote}</Text>}
       {f.blurb && <EditableProse name={`power.faction.${index}.blurb`} defaultValue={f.blurb} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
       {f.description && f.description !== f.blurb && <EditableProse name={`power.faction.${index}.description`} defaultValue={f.description} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
