@@ -33935,7 +33935,7 @@
       "requiredSymbols": [
         {
           "path": "src/components/theme.js",
-          "symbol": "export const PARCH_100 = L.PARCH_100;"
+          "symbol": "export const PARCH_100 = named('color-parchment-100', L.PARCH_100);"
         },
         {
           "path": "src/components/nav/ArrowControl.jsx",
@@ -33943,7 +33943,7 @@
         },
         {
           "path": "tests/components/arrowHeader.test.jsx",
-          "symbol": "expect(ARROW_GLOW).toBe(`radial-gradient(closest-side, color-mix(in srgb, ${PARCH_100} 34%, transparent), transparent)`);"
+          "symbol": "expect(ARROW_GLOW).toBe(`radial-gradient(closest-side, color-mix(in srgb, ${dayOf(PARCH_100)} 34%, transparent), transparent)`);"
         },
         {
           "path": "tests/components/arrowHeader.test.jsx",
@@ -35427,11 +35427,11 @@
         },
         {
           "path": "src/components/theme.js",
-          "symbol": "export const PARCH_100 = L.PARCH_100;"
+          "symbol": "export const PARCH_100 = named('color-parchment-100', L.PARCH_100);"
         },
         {
           "path": "src/components/theme.js",
-          "symbol": "export const GOLD     = L.GOLD;"
+          "symbol": "export const GOLD     = named('color-gold-500', L.GOLD);"
         },
         {
           "path": "vite.config.js",
@@ -35593,19 +35593,19 @@
         },
         {
           "path": "src/components/theme.js",
-          "symbol": "export const BORDER   = L.BORDER;"
+          "symbol": "export const BORDER   = named('sem-card-border', L.BORDER);"
         },
         {
           "path": "src/components/theme.js",
-          "symbol": "export const CARD     = L.CARD;"
+          "symbol": "export const CARD     = named('flat-card', L.CARD);"
         },
         {
           "path": "src/components/theme.js",
-          "symbol": "export const INK      = L.INK;"
+          "symbol": "export const INK      = named('color-ink-900', L.INK);"
         },
         {
           "path": "src/components/theme.js",
-          "symbol": "export const MUTED    = L.MUTED;"
+          "symbol": "export const MUTED    = named('color-muted-500', L.MUTED);"
         },
         {
           "path": "src/components/theme.js",
@@ -36431,7 +36431,7 @@
         },
         {
           "path": "src/components/theme.js",
-          "symbol": "export const EDITOR_GROUND = 'color-mix(in srgb, var(--oc-ink-deepest) 76%, transparent)';"
+          "symbol": "export const EDITOR_GROUND = 'color-mix(in srgb, var(--stay-dark) 76%, transparent)';"
         }
       ],
       "_pinNote": "All four rows verified VERBATIM at count 1 at the read tip f00d44040 (EM-V10.evidence.md E-SYM): PoolField.jsx:73, :124, :68 and theme.js:102. Every one of them SURVIVES this packet's own edits untouched, because this packet edits no src/ file -- the post-edit simulation of LANE-EM-PREPROOF step 10 is therefore trivially discharged and retiredSymbols is EMPTY. `withoutEditKeys` is deliberately NOT a row: it is module-private and EM-B3f version 2 carries src/lib/accountData.js as a MODIFY row, so a verbatim pin on a body another packet may lawfully re-shape would refuse that packet for no safety gain. V3 pins the PROPERTY at runtime instead, which is what survives a re-shaping.",

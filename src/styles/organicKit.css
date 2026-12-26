@@ -11,13 +11,15 @@
    class turns the whole subtree into the field notebook. */
 .oc-surface {
   --_ground: var(--oc-page-ground, #fbf5e6);
-  --_panel: #fffbf5;
+  --_panel: var(--flat-card, #fffbf5);
   --_ink: var(--oc-ink-deepest);
   --_ink-strong: var(--oc-ink-strong);
+  --_rule: var(--oc-rule, var(--_ink-strong)); /* a strong line: by day the strong ink, by night a tone behind the letters (night.css) */
   --_ink-body: var(--oc-ink-body);
   --_ink-secondary: var(--oc-ink-secondary);
   --_hairline: var(--oc-ink-hairline);
   --_rubric: var(--oc-rubric);
+  --_red: var(--oc-red);
   --_entry: var(--oc-entry);
   /* Instrument fills — the operated register's own machined surfaces. */
   --_btn-fill: var(--oc-btn-fill);
@@ -40,6 +42,7 @@
   --_ink-secondary: var(--oc-field-secondary);
   --_hairline: var(--oc-field-hairline);
   --_rubric: var(--oc-field-rubric);
+  --_red: var(--oc-field-rubric);
   --_entry: var(--oc-field-entry);
   --_btn-fill: var(--oc-field-btn-fill);
   --_btn-ink: var(--oc-field-btn-ink);

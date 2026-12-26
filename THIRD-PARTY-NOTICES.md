@@ -658,6 +658,9 @@ art out.
 | `backgrounds/**`, **the undocumented cohort** | 17 + 6 `.orig.jpg` | **7,413,151** | **UNKNOWN** | **Nothing.** They entered on 2026-06-05 with no statement in the commit, no embedded metadata, and no notice. `public/BACKGROUND.md` documents which page shows which painting and says nothing about where any of them came from |
 | `evolution/*.jpg` | 6 | 837,563 | **AI-generated** | five of the six carry a Google credit string in the file itself; `village.jpg` carries none |
 | `textures/paper-grain-*.png` | 2 | 6,019 | **ours**, from a seeded generator | `scripts/gen-paper-grain.mjs`, deterministic noise |
+| `textures/vellum-*.png`, the paper under every page | 12 | 317,327 | **ours**, from a seeded generator | `scripts/gen-vellum.mjs`, arithmetic alone, nothing taken from a picture |
+| `print/leaf-*.jpg`, the vellum of the printed dossier | 4 | 368,059 | **ours**, from a seeded generator | `scripts/gen-print-leaves.py`, arithmetic alone, nothing taken from a picture |
+| `print/cover-*.jpg` and `print/title-*.jpg`, the covers and title sheets of the printed dossier | 10 | 2,597,086 | **AI-generated** paintings, composed by us over our own vellum | each is made from one painting of the documented cohort (`backgrounds/evolution-*.jpg`, `backgrounds/settlements.jpg`) by `scripts/compose-print-art.mjs`, and carries that painting's credit in the file; `cover-village.jpg` carries no Google credit, as its painting carries none |
 | `signin/google-g.webp` | 1 | 7,336 | **Google LLC**: its "G" logo, a trademark | Google's published logo file for its sign-in button, at half its size and otherwise unchanged; used only to mark "Sign in with Google". Discord's symbol beside "Sign in with Discord" is drawn in the page itself from Discord's published file, a trademark of Discord Inc., used only for that |
 | `public/` root: icons, OG images, sitemap, robots, and the status and notices pages | 12 | 213,273 | **ours** | `scripts/gen-organic-logo.mjs` (byte-goldened) for the imagery; the rest is authored here |
 
@@ -688,7 +691,9 @@ the `seedance_2_0` video model, which runs on BytePlus ModelArk's
 backdrops in `public/backgrounds/` and the six plates in `public/evolution/`
 were generated on the same day through the same service, using a Google image
 model. Ten of the source plates carry a Higgsfield job identifier and no
-Google attribution; which model produced those ten is not established.
+Google attribution; which model produced those ten is not established. Seven of
+the paintings also stand in the PDF of a dossier: the six of the settlement
+sizes on its cover, the drawn map on its title sheets.
 
 **Origin not recorded.** Several paintings in `public/backgrounds/` are older
 than that work. They are listed in `scripts/ai-media-provenance.json` with the

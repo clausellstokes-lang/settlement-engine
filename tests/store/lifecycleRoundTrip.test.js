@@ -1119,7 +1119,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       // stale-key arm at the end of this family, which is why moving the bag in either
       // direction is safe rather than a cohort fork. VAR-3 (T11) added
       // `instantKnobPins` — a current-shape blob carries it whole.
-      displayPrefs: { realmMagicChoice: 'yes', instantKnobPins: { realmSize: false, tone: false, mapKind: false }, bookmarksSide: 'left', dossierMarks: 'shown' }, // FIRST SCREEN 2 (T-26 point 3): the bookmarks' side; the maker's marks
+      displayPrefs: { realmMagicChoice: 'yes', instantKnobPins: { realmSize: false, tone: false, mapKind: false }, bookmarksSide: 'left', dossierMarks: 'shown', printSize: null, printPaper: 'vellum' }, // FIRST SCREEN 2 (T-26 point 3): the bookmarks' side; the maker's marks; the printed dossier's sheet (2026-12-26)
       advanceAutoResolve: true,
       // The anonymous-draft envelope is UNCONDITIONAL in the projection — always
       // present, null when there is no draft to keep — so a current-shape blob
@@ -1783,7 +1783,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
     store.getState().setRealmMagicChoice('no');
     // The persist hop, exactly as the store performs it: partialize → JSON → merge.
     const blob = JSON.parse(JSON.stringify(partializeOf(store.getState())));
-    expect(blob.displayPrefs).toEqual({ realmMagicChoice: 'no', instantKnobPins: { realmSize: false, tone: false, mapKind: false }, bookmarksSide: 'left', dossierMarks: 'shown' });
+    expect(blob.displayPrefs).toEqual({ realmMagicChoice: 'no', instantKnobPins: { realmSize: false, tone: false, mapKind: false }, bookmarksSide: 'left', dossierMarks: 'shown', printSize: null, printPaper: 'vellum' });
     const merged = mergePersistedState(blob, currentStub());
     expect(merged.displayPrefs.realmMagicChoice).toBe('no');
   });

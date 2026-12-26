@@ -621,7 +621,9 @@ async function arithmeticOf(rec, props, voices) {
     const want = counts ? ` (${counts})` : '';
     if (head !== `Supply chains${want}`) misses.push(`flows head "${head}" over ${counts || 'none'}`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
+      // SET TO THE NEW TRUTH 2026-12-26 (R1 ECONOMY): the services are counted by their states already, so their own filter alone bears no figure, and it shows them alone
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);
+      if (!m && button.textContent !== 'Service economy') { misses.push(`filter "${button.textContent}" bears no figure`); continue; }
       await act(async () => { fireEvent.click(button); });
       const shown = entries();
       // RE-AIMED 2026-12-22 (RUN 2, ed390b7f59, the second pass on Economics): the count stands in brackets after its label.
@@ -633,7 +635,8 @@ async function arithmeticOf(rec, props, voices) {
       }
       for (const [g, n] of under) if (g.querySelector('.lk-group__count')?.textContent !== `(${n})` || n === 0) misses.push(`filter "${button.textContent}": the label "${g.textContent}" over ${n} card(s)`);
       const services = shown.filter((e) => { let a = e.previousElementSibling; while (a && !a.classList.contains('lk-group')) a = a.previousElementSibling; return a?.querySelector('.lk-group__text')?.textContent === 'Service economy'; }).length;
-      const n = /^Service/.test(m[1]) ? services : shown.length;
+      if (!m) { if (services === 0 || services !== shown.length) misses.push(`filter "${button.textContent}" shows ${shown.length}, ${services} of them services`); continue; }
+      const n = shown.length;
       if (Number(m[2]) === n) continue;
       // RE-AIMED 2026-12-22 (RUN 2, ed390b7f59): the word is "Running" now and its filter shows what it counts, so the one known mismatch
       // ("Productive" counted fewer cards than it showed) is cured and its exception is gone: every filter is held.

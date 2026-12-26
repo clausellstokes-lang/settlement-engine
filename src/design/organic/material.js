@@ -22,8 +22,13 @@ import { seededPicker } from './ornament/fnv.js';
 /** What the material layer's marks mean (grammar doc, mirrors RULE_GRAMMAR). */
 export const MATERIAL_GRAMMAR = Object.freeze({
   grain: 'paper tooth — an alpha overlay on grounds, never under body text at more than ~4% peak',
+  skin: 'the vellum every page and every printed sheet stands on; the faintest text keeps 4.5 to 1 on its darkest spot',
   inkBite: 'plate edge weighting — the pressed line breathes; frames read printed, not drawn by tool',
 });
+
+/** THE SKIN'S TWO COLOURS (the owner, 2026-12-26: vellum under every page). A calf's skin is yellower on the side where the hair grew and
+ *  paler on the side of the flesh; a page lies on the one or on the other. Its marks are laid over it (scripts/gen-vellum.mjs). */
+export const SKIN = Object.freeze({ hair: '#F4E9CF', flesh: '#F7EED9' });
 
 /** Public paths of the pre-baked grain tiles (scripts/gen-paper-grain.mjs). */
 export const GRAIN_TILES = Object.freeze({

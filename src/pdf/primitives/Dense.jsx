@@ -19,9 +19,9 @@
  * All primitives default to wrap={false} where it makes sense. Use sparingly.
  */
 import React from 'react';
-import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
+import { View, Svg, Line as SvgLine, Rect as SvgRect } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { EditableText, EditableProse } from './Editable.jsx';
+import { EditableText, EditableProse } from './Editable.jsx'; import { GroupHead } from './Heading.jsx';
 import { proseToPlainText } from './ProseText.jsx';
 import { stripZwnj, safe, oneCapital } from '../lib/format.js';
 
@@ -54,43 +54,56 @@ export function SafeText({ children, ...props }) {
 // chapters that are printed (row 1475), and the ear for the page it begins on, which Contents
 // prints (row 1477). `chapter.note` is the passage a narration wrote for the page of that name
 // (row 1458). `eyebrow` stands for a caller with a number of its own.
-export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
-  const no = chapter?.no || eyebrow;
+/** @param {{ chapter?: any, title: any, sub?: any, [handed: string]: any }} props `accent` and `eyebrow` are still handed by some pages and draw nothing */
+export function ChapterBand({ chapter = null, title, sub = null }) {
+  // the page's own line in the file's bookmarks, under its tab's (PageChrome.jsx :: PartTitle)
+  const bookmark = chapter?.key && chapter?.tab ? { title: stripZwnj(String(chapter.title || title)), ref: `page-${chapter.key}`, parent: `tab-${chapter.tab}`, expanded: false } : undefined;
   const band = (
-    <View
-      style={{
-        marginBottom: space.sm,
-        paddingBottom: 4,
-        borderBottom: `0.6pt solid ${accent || palette.gold}`,
-        flexDirection: 'row',
-        alignItems: 'baseline',
-        justifyContent: 'space-between',
-      }}
-      wrap={false}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+    <GroupHead ahead={150} style={{ marginBottom: 9 }}>
+      <View id={chapter?.key ? `chapter-${chapter.key}` : undefined} bookmark={bookmark} style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         {chapter?.onPage && <View render={({ pageNumber }) => { chapter.onPage(pageNumber); return null; }} />}
-        {no && (
-          <Text style={{ ...type.label, color: accent || palette.gold, marginRight: 8, fontSize: pt['10'] }}>
-            {up(no)}
-          </Text>
-        )}
-        <Text style={{ ...type.section, color: palette.ink, fontSize: pt['16'] }}>{val(title)}</Text>
+        <Text style={{ ...type.page_head, flex: 1 }}>{val(title)}</Text>
+        {sub && <Text style={{ ...type.italic, color: palette.muted, paddingBottom: 3 }}>{val(sub)}</Text>}
       </View>
-      {sub && (
-        <Text style={{ ...type.caption, color: palette.muted, fontStyle: 'italic' }}>{val(sub)}</Text>
-      )}
-    </View>
+      <View style={{ height: 1.1, backgroundColor: palette.second, marginTop: 5 }} />
+      <View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4 }} />
+    </GroupHead>
   );
   if (!chapter?.note) return band;
   return (
     <>
       {band}
       <View style={{ marginBottom: space.sm }}>
-        <Text minPresenceAhead={24} style={{ ...type.label, color: palette.ai, fontSize: pt['10'], marginBottom: 3 }}>Narrated</Text>
+        <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 3 }}>Narrated</Text>
         <Text style={{ ...type.prose, fontStyle: 'italic' }}>{val(proseToPlainText(chapter.note))}</Text>
       </View>
     </>
+  );
+}
+
+/**
+ * Rows of a fact and its value, a hairline between them, as the site lists them. A row: { label, value, after, of, note, field }: `after`
+ * is words or a list of words, each a piece of its own in the line; `of` sets a
+ * small ruler beside the value, `note` a line of its own under it, `field` a field to type in instead of words.
+ */
+export function Ledger({ rows, labelWidth = 118 }) {
+  const list = (rows || []).filter((r) => r && (r.value || r.value === 0 || r.after || r.field));
+  if (!list.length) return null;
+  return (
+    <View style={{ marginBottom: 8 }}>
+      {list.map((r, i) => (
+        <View key={`${r.label}-${i}`} wrap={false} style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 2.4, borderBottom: i < list.length - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
+          <Text style={{ ...type.label, width: labelWidth, paddingRight: 8, paddingTop: 1.97 }}>{r.label ? `${r.label}:` : ''}</Text>
+          {r.field ? <View style={{ flex: 1 }}>{r.field}</View> : (
+            <View style={r.of != null ? { width: 96 } : { flex: 1 }}>
+              <Text style={type.body}>{r.value || r.value === 0 ? <Text style={{ fontWeight: 700, color: palette.ink }}>{val(r.value)}</Text> : null}{r.after ? <Text>{val(r.after)}</Text> : null}</Text>
+              {r.note ? <Text style={{ ...type.small, fontStyle: 'italic' }}>{val(r.note)}</Text> : null}
+            </View>
+          )}
+          {r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} /></View> : null}
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -100,72 +113,19 @@ export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
 // on the page, with no bar and no ground (row 1472).
 export function ChapterHeadline({ children }) {
   if (!children) return null;
-  return (
-    <View
-      style={{
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        marginBottom: space.sm,
-      }}
-      wrap={false}
-    >
-      <Text
-        style={{
-          fontFamily: 'Lora',
-          fontSize: pt['9.5'],
-          fontStyle: 'italic',
-          color: palette.second,
-          flex: 1,
-          lineHeight: 1.35,
-        }}
-      >
-        {typeof children === 'string' ? stripZwnj(children) : children}
-      </Text>
-    </View>
-  );
+  return <Text style={{ ...type.italic, marginBottom: 7 }}>{typeof children === 'string' ? stripZwnj(children) : children}</Text>;
 }
 
 // ── StatStrip: row of mini-stats ────────────────────────────────────────────
-export function StatStrip({ stats, marginBottom = space.sm }) {
+export function StatStrip({ stats, marginBottom = 8 }) {
   if (!stats?.length) return null;
   return (
-    <View
-      style={{
-        flexDirection: 'row',
-        borderBottom: `0.4pt solid ${palette.border}`,
-        marginBottom,
-      }}
-      wrap={false}
-    >
+    <View style={{ flexDirection: 'row', borderBottom: `0.5pt solid ${palette.border}`, borderTop: `0.5pt solid ${palette.border}`, marginBottom, marginTop: 4 }} wrap={false}>
       {stats.map((s, i) => (
-        <View
-          key={`s-${i}`}
-          style={{
-            flex: s.flex || 1,
-            paddingRight: 8,
-            paddingVertical: 5,
-          }}
-        >
-          {/* RUNG 2: the NAME of the figure beneath it. `label_plain` drops the capitals
-              and the tracking that served them; the 19 labels its four callers pass are
-              written as words at the call sites. */}
-          <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['7'] }}>{up(s.label)}</Text>
-          <Text
-            style={{
-              fontFamily: 'Lora',
-              fontSize: s.large ? 13 : 11,
-              fontWeight: 700,
-              color: s.tone ? palette[s.tone] || palette.ink : palette.ink,
-              marginTop: 1,
-            }}
-          >
-            {s.value === 0 || s.value ? val(s.value) : '–'}
-          </Text>
-          {s.sublabel && (
-            <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'], marginTop: 1 }}>
-              {val(s.sublabel)}
-            </Text>
-          )}
+        <View key={`s-${i}`} style={{ flex: s.flex || Math.max(String(s.label).length * 1.15, Math.min(String(s.value ?? '').length, 17)), paddingRight: 8, paddingVertical: 5 }}>
+          <Text style={type.label}>{up(s.label)}</Text>
+          <Text style={{ ...type.body_em, marginTop: 1 }}>{s.value === 0 || s.value ? val(s.value) : '–'}</Text>
+          {s.sublabel && <Text style={{ ...type.caption, marginTop: 1 }}>{val(s.sublabel)}</Text>}
         </View>
       ))}
     </View>
@@ -187,8 +147,8 @@ export function KeyValRow({ pairs, separator = ' · ', style }) {
             </Text>
           )}
           <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'] }}>
-            <Text style={{ color: palette.faint }}>{up(p.label)}</Text>
-            <Text style={{ color: palette.ink, fontWeight: 700 }}>{val(` ${p.value}`)}</Text>
+            <Text style={type.label_plain}>{up(p.label)}</Text>
+            <Text style={{ color: palette.second }}>{val(` ${p.value}`)}</Text>
           </Text>
         </React.Fragment>
       ))}
@@ -355,7 +315,7 @@ export function Tag({ tone = 'muted', children }) {
         marginBottom: 2,
       }}
     >
-      <Text style={{ ...type.pill, fontSize: pt['8'], color: fg }}>{typeof children === 'string' ? oneCapital(up(children)) : children}</Text>
+      <Text style={{ ...type.pill, color: fg }}>{typeof children === 'string' ? oneCapital(up(children)) : children}</Text>
     </View>
   );
 }
@@ -371,3 +331,78 @@ export default {
   ChapterBand, ChapterHeadline, StatStrip, KeyValRow, TwoCol, ThreeCol,
   BulletList, FieldRow, InlineMeta, GoldRule, HairRule, Tag,
 };
+
+/** The little ruler the site sets beside a reading: a line with five marks, and thick as far as the reading goes. */
+export function Ruler({ value = 0, max = 100, width = 62 }) {
+  const share = Math.max(0, Math.min(1, (Number(value) || 0) / max));
+  return (
+    <Svg width={width} height={9} viewBox={`0 0 ${width} 9`}>
+      <SvgLine x1={0} y1={6.6} x2={width} y2={6.6} strokeWidth={0.6} stroke={palette.muted} />
+      {[0, 0.25, 0.5, 0.75, 1].map((k) => <SvgLine key={k} x1={0.3 + k * (width - 0.6)} y1={2.6} x2={0.3 + k * (width - 0.6)} y2={6.6} strokeWidth={0.6} stroke={palette.muted} />)}
+      <SvgRect x={0} y={5.6} width={share * width} height={2} fill={palette.ink} />
+    </Svg>
+  );
+}
+
+/** A register's column heads: small brown capitals over a ruled line. @param {{ cells: Array<[string, any]> }} props each head and its column's own style */
+export function RegisterHead({ cells }) {
+  return (
+    <View style={{ flexDirection: 'row', borderBottom: `0.75pt solid ${palette.muted}`, paddingBottom: 2, marginTop: 4 }}>
+      {cells.map(([name, style]) => <Text key={name} style={{ ...type.label, color: palette.muted, ...style }}>{name}</Text>)}
+    </View>
+  );
+}
+
+/** A value of several words takes the room beside its label and wraps there; a word or two leaves the room to the label. */
+const isLong = (value) => String(value ?? '').length > 18;
+
+/** One-word facts in columns across the whole page, read down each, as the site sets them: the label at the left, its word at the right.
+ *  In two columns every word begins at one edge, whether a ruler stands behind it or not. */
+export function FactColumns({ rows, columns = 3 }) {
+  const list = rows.filter((r) => r && r.value); const per = Math.ceil(list.length / columns);
+  return (
+    <View style={{ flexDirection: 'row', marginBottom: 8 }}>
+      {Array.from({ length: columns }, (_, c) => (
+        <View key={c} style={{ flex: 1, marginRight: c < columns - 1 ? 18 : 0 }}>
+          {list.slice(c * per, (c + 1) * per).map((r) => (
+            <View key={r.label} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: columns > 2 ? 4 : 2.6, borderBottom: `0.5pt solid ${palette.border}` }}>
+              <Text style={{ ...type.label, letterSpacing: 0.5, ...(isLong(r.value) ? {} : { flex: 1 }), paddingTop: 1.97, paddingRight: 6 }}>{`${r.label}:`}</Text>
+              {columns > 2 ? <Text style={{ ...type.body, color: palette.ink, ...(isLong(r.value) ? { flex: 1, textAlign: 'right' } : {}) }}>{val(r.value)}</Text> : <><Text style={{ ...type.body, color: palette.ink, fontWeight: 700, width: r.of != null ? 58 : 110 }}>{val(r.value)}</Text>{r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} width={52} /></View> : null}</>}
+            </View>
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** A name and the star of a maker's own content behind it: the star in the red of every mark, wherever a list prints it. @param {string} words */
+export function starred(words) {
+  const own = typeof words === 'string' ? /^(.*\S)\s+\*$/s.exec(words) : null;
+  return own ? <>{own[1]}<Text style={{ fontWeight: 700, color: palette.gold }}>{' *'}</Text></> : words;
+}
+
+/** Words in columns, read down each: a list of goods or grounds, as the page sets it. */
+export function WordColumns({ items, columns = 3, style = undefined }) {
+  const per = Math.ceil(items.length / columns);
+  return (
+    <View style={{ flexDirection: 'row', ...style }}>
+      {Array.from({ length: columns }, (_, c) => (
+        <View key={c} style={{ flex: 1, paddingRight: c < columns - 1 ? 12 : 0 }}>
+          {items.slice(c * per, (c + 1) * per).map((w, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{starred(w)}</Text>)}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** A group and its name: the red name in a column of its own at the left, what belongs to it beside it, a hairline between two.
+ *  `labelTop` sets the name on the line of the first word beside it; smaller words ask for less. */
+export function LabelBlock({ label, first = false, children, labelWidth = 118, labelTop = 2, wrap = false }) {
+  return (
+    <View wrap={wrap} style={{ flexDirection: 'row', paddingVertical: 4.6, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
+      <Text style={{ ...type.label, width: labelWidth, paddingRight: 12, paddingTop: labelTop, letterSpacing: 0.6 }}>{label}</Text>
+      <View style={{ flex: 1 }}>{children}</View>
+    </View>
+  );
+}

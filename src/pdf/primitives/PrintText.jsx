@@ -14,6 +14,23 @@ import { townPrinted } from '../../domain/display/townPrinted.js';
 /** @param {unknown} v */
 const isWords = (v) => typeof v === 'string' || typeof v === 'number';
 
+/** Two pieces that touch without a space between them: the end of one word and the mark or the letters that go on in it. */
+const touch = (a, b) => /\S$/.test(a) && /^\S/.test(b);
+/** The marks a line begins with that belong to the word before it. */
+const MARKS = /^[.,:;!?)\]’”…]+/;
+
+/** Pieces that touch are one piece: between two the renderer may end the line, and it sets a hyphen there. @param {Array<string | number>} run */
+function whole(run) {
+  /** @type {Array<string | number>} */
+  const out = [];
+  for (const piece of run) {
+    const last = out[out.length - 1];
+    if (last !== undefined && touch(String(last), String(piece))) out[out.length - 1] = `${last}${piece}`;
+    else out.push(piece);
+  }
+  return out;
+}
+
 /** The children of a line as they are printed. @param {unknown} children @returns {any[]} */
 export function printedChildren(children) {
   const list = (Array.isArray(children) ? children : [children]).filter((c) => c != null && typeof c !== 'boolean');
@@ -23,7 +40,14 @@ export function printedChildren(children) {
   const close = () => {
     const words = run.join('');
     const said = townPrinted(words);
-    out.push(...(said === words ? run : [said]));
+    const pieces = said === words ? run : [said];
+    // a name in its own face and the mark behind it are one word too: the mark goes to the name, or a line may begin with it
+    const before = out[out.length - 1]; const mark = MARKS.exec(String(pieces[0] ?? ''))?.[0];
+    if (mark && React.isValidElement(before) && before.type === Text) {
+      out[out.length - 1] = React.cloneElement(before, {}, ...[].concat(before.props.children ?? []), mark);
+      pieces[0] = String(pieces[0]).slice(mark.length);
+    }
+    out.push(...whole(pieces.filter((piece) => piece !== '')));
     run = [];
   };
   for (const c of list) {

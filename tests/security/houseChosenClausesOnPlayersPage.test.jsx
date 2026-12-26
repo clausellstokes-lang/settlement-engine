@@ -43,7 +43,7 @@ import {
 import { causeHouseStands } from '../../src/domain/facts/causeHouses.js';
 import { criminalStructureKeyOf, footholdHouseOn } from '../../src/domain/facts/criminalStructureKey.js';
 import {
-  footholdAsShown, guardClausesAsShown, guardLineKeptAsWritten, safetyClausesAsShown, safetyLineKeptAsWritten,
+  footholdAsShown, guardClausesAsShown, guardLineKeptAsWritten, safetyClausesAsShown, safetyLineKeptAsWritten, wayInForReaders,
 } from '../../src/domain/display/hiddenHouseClauses.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { defenseSlice } from '../../src/pdf/lib/viewModelBodySlices.js';
@@ -212,8 +212,9 @@ describe('GUARD-LINE: a house-chosen safety clause on a players\' page reads the
       if (!twin) continue;
       pairs += 1;
       // ROUND 1 (2026-12-25): the clause says how people come in, by road alone or by water too, so each town is read by its own way in
-      if (!readerGuard(page).includes(gatesAndTheWater(gatesPassedBy(force), page))) wrong.push(`${seed}: not its twin ${twin.seed}'s clause`);
-      if (!readerGuard(twin.page).includes(gatesAndTheWater(gatesPassedBy(force), twin.page))) wrong.push(`${twin.seed}: the twin lost its clause`);
+      // ROUND 3 (2026-12-26): on every reader's page alike the clause knows the road alone, never that there is no other way in, which that page cannot know
+      if (!readerGuard(page).includes(wayInForReaders(gatesAndTheWater(gatesPassedBy(force), page), 'reader'))) wrong.push(`${seed}: not its twin ${twin.seed}'s clause`);
+      if (!readerGuard(twin.page).includes(wayInForReaders(gatesAndTheWater(gatesPassedBy(force), twin.page), 'reader'))) wrong.push(`${twin.seed}: the twin lost its clause`);
     }
     expect(wrong).toEqual([]);
     expect(pairs, 'no real same-tier, same-force house-free twin in the corpus').toBeGreaterThan(0);
@@ -254,8 +255,8 @@ describe('GUARD-LINE: a house-chosen safety clause on a players\' page reads the
     very.economicState.safetyProfile.safetyLabel = 'Very Safe';
     very.economicState.safetyProfile.safetyDesc = `Visitors can walk anywhere at any hour, and there is little crime.${GATES_KEPT_SMUGGLERS_BENEATH}`;
     const lifted = toggleVeilDelta([], cardAddressOf(very.institutions.find((h) => beneathTheWalls([h]))), defaultVeilFor(toPublicSafe(very)));
-    expectAbsentWithAnchor(readerSafety(pageAtRest(very)), GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, `${seed}: at rest`);
-    expectAbsentWithAnchor(readerSafety(unstampedAtRest(very)), GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, `${seed}: unstamped, at rest`);
+    expectAbsentWithAnchor(readerSafety(pageAtRest(very)), GATES_KEPT_SMUGGLERS_BENEATH, wayInForReaders(GATES_SEEN_BY_THE_GUARD, 'reader'), `${seed}: at rest`);
+    expectAbsentWithAnchor(readerSafety(unstampedAtRest(very)), GATES_KEPT_SMUGGLERS_BENEATH, wayInForReaders(GATES_SEEN_BY_THE_GUARD, 'reader'), `${seed}: unstamped, at rest`);
     expect(String(deriveSafetyLine(very, { audience: 'owner' })), seed).toContain(GATES_KEPT_SMUGGLERS_BENEATH);
     expect(readerSafety(pageWith(very, lifted)), seed).toContain(GATES_KEPT_SMUGGLERS_BENEATH);
   });
@@ -348,7 +349,8 @@ describe('GUARD-LINE: the leaf only ever makes a page say less', () => {
       out = out.slice(0, from) + out.slice(end + PASSED[1].length);
       from = out.indexOf(PASSED[0], from);
     }
-    for (const c of [GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, footholdClause(true), footholdClause(false), criminalGovernanceLead(true), criminalGovernanceLead(false)]) out = out.split(c).join('');
+    // ROUND 3 (2026-12-26): a copy saved before the stamp takes a reader's form of the two gate clauses as well, and that form is their twin
+    for (const c of [GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, wayInForReaders(gatesPassedBy('guard'), 'reader'), wayInForReaders(GATES_SEEN_BY_THE_GUARD, 'reader'), footholdClause(true), footholdClause(false), criminalGovernanceLead(true), criminalGovernanceLead(false)]) out = out.split(c).join('');
     return out;
   };
   /** How many held clauses (the house-chosen forms) a text carries. */

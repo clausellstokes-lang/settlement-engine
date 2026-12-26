@@ -16,7 +16,7 @@
 .lk-versions-page .lk-versions-head .lk-sechead { margin: 0; }
 
 /* An error said in the kit's rubric ink. */
-.lk-versions-page .lk-versions-error { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0 0 0.5rem; }
+.lk-versions-page .lk-versions-error { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_red); margin: 0 0 0.5rem; }
 
 /* The versions: one choice to a line, each at least 44px high, and beside a snapshot taken by hand the field for its name. */
 .lk-versions-page .lk-versions-set { display: flex; flex-direction: column; gap: 0.15rem; margin: 0.8rem 0 0; }

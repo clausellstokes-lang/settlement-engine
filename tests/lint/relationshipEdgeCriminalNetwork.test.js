@@ -122,7 +122,9 @@ describe('§67.2 — the relationship palette converges on ONE source', () => {
     // The other half of the same claim: a file with no table and no import is not
     // converged, it is colourless. Both halves or neither.
     const unreached = CONVERGED_SURFACES.filter((rel) =>
-      rel !== 'src/pdf/theme.js' && !/relationshipColors\.js/.test(readFileSync(join(ROOT, rel), 'utf8')));
+      // 2026-12-26: the printed chapter names a tie's kind in the red of every label and draws no colour of its own, so it needs no palette; the arm above still
+      // holds it to keeping no table
+      !['src/pdf/theme.js', 'src/pdf/sections/Relationships.jsx'].includes(rel) && !/relationshipColors\.js/.test(readFileSync(join(ROOT, rel), 'utf8')));
     expect(unreached, `these surfaces import no palette at all: ${unreached.join(', ')}`).toEqual([]);
   });
 

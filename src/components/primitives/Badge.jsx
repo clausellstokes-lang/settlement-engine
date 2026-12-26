@@ -16,7 +16,7 @@ const TONES = {
   gold: { fg: 'var(--oc-entry)' },
   success: { fg: 'var(--oc-ink-deepest)' },
   warning: { fg: 'var(--oc-entry)' },
-  danger: { fg: 'var(--oc-rubric)' },
+  danger: { fg: 'var(--oc-red)' },
   info: { fg: 'var(--oc-ink-strong)' },
   ai: { fg: 'var(--oc-ink-secondary)' },
 };

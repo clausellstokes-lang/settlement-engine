@@ -124,7 +124,8 @@ const SHORT_KEEP = [
   // RE-KEYED 2026-12-25: r2r-town-11 -> town-18; no brick is sold there now; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
   ['r2r-town-18', 'services', 'Kiln-fired clay bricks for construction.'],
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-village-3 makes no salt now; the first of the family that does
-  ['r2s-under_siege-village-74', 'services', 'Raw salt from evaporation, boiling, or mining, for keeping food.'], // RE-AIMED 2026-12-25: "Evaporation, boiling, or mining to produce raw salt." -> this line, by d3583ad1a8; // B06897: the page reads its salt as bought in (no gap line)
+  // RE-AIMED 2026-12-26: the row says the ware and names no way of winning it any more (src/data/placeLines.js, 6842e0c3f8); the same row in its new words
+  ['r2s-under_siege-village-74', 'services', 'Raw salt, for keeping food.'], // RE-AIMED 2026-12-25: "Evaporation, boiling, or mining to produce raw salt." -> this line, by d3583ad1a8; // B06897: the page reads its salt as bought in (no gap line)
   // BAR5-CHAINS (2026-11-16, BRIEF-BAR5 (b), the chair's direction under HW1; re-keyed by identity, the assertion unchanged): the
   // record's fault S7 named is cured: a good the terrain's need list names ("Needed, and not brought in: grapes") is no longer
   // brought by the route alone, so r2r-city-44's vintner and r2s-famine-town-1's glassblower are short, truly (each beside its

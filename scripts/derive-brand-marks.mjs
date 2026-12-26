@@ -1,42 +1,47 @@
 #!/usr/bin/env node
 /**
- * scripts/derive-brand-marks.mjs — THE BRAND DERIVATIVES, CUT FROM THE PAINTING
+ * scripts/derive-brand-marks.mjs — THE BRAND DERIVATIVES, CUT FROM THE PAINTINGS
  * (owner order 2026-09-19, ODQ §934.17: "i leace it to your best judgement").
  *
- * THE MARK IS NOT DRAWN ANY MORE. It is the owner's own painting. The arrow header
- * (public/brand/arrow/arrow-strip.webp) carries the full logo mid-shaft: a brass
- * plaque bearing the SettlementForge wordmark, with a crimson WAX SEAL struck in
- * place of the wordmark's `o`. Every icon, every social card and every small brand
- * mark this estate ships is now a CUT of that painting rather than a geometric
- * redraw of it — so the tab icon, the unfurl card and the header are one object
- * seen at three sizes instead of three drawings that resemble each other.
+ * THE MARK IS NOT DRAWN ANY MORE. It is the owner's own painting, two of them. The
+ * arrow header (public/brand/arrow/arrow-strip.webp) carries the full logo mid-shaft:
+ * a brass plaque bearing the SettlementForge wordmark, with a WAX SEAL struck in place
+ * of the wordmark's `o`. The SEAL ITSELF is the one that closes a forging
+ * (public/brand/seal-hot-wax.png): the owner's order of 2026-12-25, for it is the one
+ * painted large enough to show its sign. Every icon and every small brand mark is a cut
+ * of that seal, the plaque is a cut of the arrow, and the arrow's own `o`
+ * was painted over with the same seal on the same day — so the tab icon, the card, the
+ * header and the end of a forging are one object seen at four sizes.
  *
  * The geometric house device (src/design/organic/logo.js) was the owner-approved
- * mark of 2026-07-18 and is superseded HERE, for the shipped assets. It survives as
- * the documentation golden set (scripts/gen-organic-logo.mjs) and as the PDF's own
- * vector charter mark (src/pdf/primitives/HouseDeviceSeal.jsx), which this order
- * did not reach.
+ * mark of 2026-07-18 and is superseded HERE. It survives as the documentation golden
+ * set alone (scripts/gen-organic-logo.mjs): the owner's word of 2026-12-25 is that the
+ * logo is this seal, so the printed cover and the head of About wear it too.
  *
  * WHAT IT WRITES
- *   public/brand/seal.png        the wax seal, transparent outside the disc, 256px
+ *   public/brand/seal.png        the logo: the painting whole, with its two drips, in 256 colours, clear ground
+ *   public/brand/seal-night.png  the same in blue wax, for the site's pages and the end of a forging by night (lib/nightWax.mjs)
  *   public/brand/plaque.png      the whole plaque, feathered into transparency, 2x
- *   public/favicon.ico           16 + 32 PNG-in-ICO, the seal on parchment
+ *   public/favicon.ico           16 + 32 PNG-in-ICO, the seal on clear ground
  *   public/favicon-32.png        \
- *   public/favicon-192.png        > the declared PNG icon set, seal on parchment
+ *   public/favicon-192.png        > the declared PNG icon set, the seal on clear ground
  *   public/favicon-512.png       /
  *   public/apple-touch-icon.png  180, full-bleed parchment (the maskable ground)
- *   public/og-default.png        1200x630 share card, the plaque under Lora type
- *   public/og-craft.png          1200x630, the same card with its own tagline
+ *   public/og-craft.png          1200x630, the card of a link to the site (see THE CARD)
+ *   public/og-craft-night.png    the same page by night, for a link shared by somebody in the dark look
+ *   public/cards/*.jpg           what is the same on every shared settlement's card (lib/settlementCards.mjs)
  *
  * THE MEASURED RECTS. None of these live in src/components/nav/arrowGeometry.js —
  * that module maps the header's hit regions, not its ornament — so each was read
  * off the shipped strip's decoded pixels and is re-measured by
  * tests/build/brandDerivatives.test.js, which reds if the art is ever re-cut:
  *
- *   THE WAX SEAL   a disc at centre (387.0, 29.3), radius 21.0 strip px. Read as the
- *                  crimson/brass boundary: the wax is red-dominant with a collapsed
- *                  green channel (g <= 0.55r) while the brass field sits at g ~ 0.8r.
- *                  Square crop [365, 409) x [7, 51), 44 x 44.
+ *   THE WAX SEAL   on the arrow a disc at centre (387.3, 29.3), radius 21.6 strip px.
+ *                  Read as the crimson/brass boundary: the wax is red-dominant with a
+ *                  collapsed green channel (g <= 0.55r) while the brass field sits at
+ *                  g ~ 0.8r. Nothing is cut there any more: 42 px do not carry the sign.
+ *   THE HOT WAX    268 x 336. The wax without its drips fills a disc at centre (134, 132),
+ *                  radius 131.5 (WAX); the drips hang from row 252.
  *   THE WORDMARK   lettering ink at [191, 454) x [12, 49): capitals from row 12, the
  *                  baseline at row 41, the g of "Forge" down to row 48. Measured with
  *                  a PER-ROW threshold (0.55 x the row's median luma across the
@@ -50,20 +55,37 @@
  *                  its right, BINDINGS[0], starts at column 512), and it is the
  *                  feather's whole budget.
  *
- * THE LEGIBILITY CUT. The painted seal serves EVERY size, 16 px included. At 16 px
- * neither mark keeps its interior: the seal's triangle dissolves and the geometric
- * device's three concentric strokes merge. What survives is silhouette, and only the
- * seal has one a reader can name — a rimmed crimson disc on parchment, distinct in a
- * tab strip. The device at 16 px is an indistinct dark scribble. So the ICO's 16 px
- * layer is the seal too, and the device draws no shipped icon.
+ * THE RIM STAYS AT EVERY SIZE (the owner, 2026-12-25, shown four cuts side by side: the
+ * one "with the excess wax ... makes it look more legit"). A closer cut, the pressed
+ * ring alone, would show the sign a little larger in a tab; it is not used anywhere. The
+ * two tab sizes are a little lighter than the paint and crisper instead, since a dark red
+ * on a dark tab bar is a hole. The parchment square that stood under the icons is gone:
+ * it took a tenth of the width, and wax this red reads on a light bar and on a dark one.
+ * The touch icon keeps its parchment, for iOS paints clear ground black.
  *
- * DETERMINISM, AND WHY THE CARD TYPE IS OUTLINES. Every byte comes from the strip,
- * the two Lora faces under public/fonts and the constants below — no clock, no
+ * THE CARD (the owner's orders of 2026-12-26: "make it mirror the site where the top has the arrow
+ * without the lettering ... and the bottom has the black ribbon", "remove the seal and the
+ * SettlementForge and replace it with the plaque", "partition the arrow into three segments that we
+ * can then add lettering to", "Freedom, Consequence, and Exploration", "in the bottom border in gold
+ * lettering write" the line, "the edges need to fade too to a slight filter in the background", "the full card has to have the vellum grain, the picture
+ * as well", "full strength").
+ * It is a page of the site made small. Across its head lies the header's arrow with four of its
+ * twines (lib/bareArrow.mjs) and a word on each of the three lengths of wood between them; across its
+ * foot the footer's dark ribbon with its torn head and one line in gold. Between them, all on one skin, the Realm's table under a
+ * slight veil of the paper's tone and a sheet of the site's own vellum whose edge melts into it, and
+ * on the sheet the plaque with the name, cut out of the same arrow along its brass (lib/namePlate.mjs),
+ * and the card's own line in ink, each word with a capital, its small "For" light and leaning. The sheet's edge is the site's own
+ * recipe (scripts/generate-wash-outlines.mjs: a field from 1 in the middle to 0 outside, moved
+ * by a noise that is strongest half way out, eased at both ends), worked out in arithmetic here
+ * so that it does not hang on an SVG rasteriser.
+ *
+ * DETERMINISM, AND WHY THE CARD TYPE IS OUTLINES. Every byte comes from the paintings, the
+ * vellum's tiles, Lora's bold face under public/fonts and the constants below — no clock, no
  * randomness, no ambient font lookup. The card copy is NOT set with a text
  * rasteriser: sharp's text path goes through pango/fontconfig, and fontconfig
  * silently falls back when it has no config to load (measured 2026-09-19 on this
  * box: `font: 'Lora 40'`, `font: 'Nunito 40'` and a deliberately bogus family all
- * rendered the SAME 475 px run, and passing `fontfile` changed nothing — the cards
+ * rendered the SAME 475 px run, and passing `fontfile` changed nothing — the card
  * would have shipped in a substitute face with no error anywhere). So each line is
  * laid out by fontkit against the shipped TTF and emitted as GLYPH OUTLINES, which
  * need no font at raster time and cannot be substituted. Run the script twice and
@@ -73,10 +95,11 @@
  * estate-written XMP credit, and a crop of it is still that art. sharp cannot carry
  * XMP into a PNG (measured: .keepMetadata() through a WebP -> PNG re-encode drops the
  * packet), so the two painted crops are stamped explicitly with the committed
- * injector's own packet builder and registered in scripts/ai-media-provenance.json.
- * The icons and cards COMPOSE those crops with estate-authored parchment and type;
- * the register's `_derived_marks` block names them and what they descend from, and
- * tests/build/brandDerivatives.test.js keeps that block honest.
+ * injector's own packet builder and registered in scripts/ai-media-provenance.json, and
+ * so are the card, by day and by night, which shows most of a painting and parts of the arrow, and the pieces of a
+ * shared settlement's card. The icons COMPOSE the seal with a clear
+ * or a parchment ground; the register's `_derived_marks` block names them and what they
+ * descend from, and tests/build/brandDerivatives.test.js keeps that block honest.
  *
  * THE ENCODER IS NOT THE SAME ON EVERY PLATFORM, AND THAT IS WHY A MINT RECORD EXISTS.
  * Everything ABOVE this paragraph is about pixels, and the pixels are pure arithmetic:
@@ -99,7 +122,7 @@
  * happened to run the build tests on the minting platform.
  *
  * THE RECORD CARRIES NO TIMESTAMP, ON PURPOSE. Its provenance is the platform signature
- * and six input digests, all derived, so `--record` is byte-reproducible: re-run it and
+ * and its input digests, all derived, so `--record` is byte-reproducible: re-run it and
  * `git diff` is empty unless something it certifies really moved.
  *
  * CANNOT-CATCH: the record pins the inputs this file DECLARES in DERIVATION_INPUTS. A new
@@ -110,7 +133,7 @@
  *
  * Regenerate:  node scripts/derive-brand-marks.mjs
  * Verify:      node scripts/derive-brand-marks.mjs --out <dir>
- *   writes the same ten files under <dir>, mirroring their repo-relative paths and
+ *   writes the same nineteen files under <dir>, mirroring their repo-relative paths and
  *   touching nothing in the tree. That is how the test re-runs the derivation and
  *   diffs it against the committed bytes without racing another suite reading
  *   public/ — and it is how a reviewer checks the art without a dirty worktree.
@@ -128,20 +151,31 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildXmpPacket, injectPngXmp } from './inject-ai-provenance.mjs';
+import { buildXmpPacket, injectJpegXmp, injectPngXmp } from './inject-ai-provenance.mjs';
+import { field } from './lib/skinNoise.mjs';
+import { namePlate } from './lib/namePlate.mjs';
+import { arrowOf, onSkin, pixels, rgb, skinOf } from './lib/cardPaint.mjs';
+import { nightWax } from './lib/nightWax.mjs';
+import { PAINTINGS, settlementCards } from './lib/settlementCards.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = resolve(ROOT, 'public');
 const FONTS = resolve(PUBLIC, 'fonts');
 
-/** The master. Served as painted; never re-cut by this script. */
+/** The arrow. Served as painted; never re-cut by this script. */
 export const STRIP = 'public/brand/arrow/arrow-strip.webp';
 
-/** The wax seal's disc, in strip px (see THE MEASURED RECTS). */
-export const SEAL = Object.freeze({ cx: 387.0, cy: 29.3, r: 21.0 });
+/** The seal that closes a forging: the master of every seal. Served as painted too. */
+export const HOT_WAX = 'public/brand/seal-hot-wax.png';
 
-/** The square cut around the seal: the disc plus a single column of margin. */
-export const SEAL_CROP = Object.freeze({ left: 365, top: 7, width: 44, height: 44 });
+/** The plain wood beside the strip, for the shaft of the card's bare arrow. */
+export const FILLER = 'public/brand/arrow/arrow-filler.webp';
+
+/** The seal without its drips, in HOT_WAX px: the square cut and its disc. */
+export const WAX = Object.freeze({ left: 2, top: 0, width: 264, height: 264, r: 131.5 });
+
+/** The seal's disc on the arrow, in strip px (see THE MEASURED RECTS). Reported, not cut. */
+export const SEAL = Object.freeze({ cx: 387.3, cy: 29.3, r: 21.6 });
 
 /** The painted wordmark's ink, in strip px. Reported, not cut — the plaque carries it. */
 export const WORDMARK = Object.freeze({ x0: 191, x1: 454, capTop: 12, baseline: 41, bottom: 49 });
@@ -161,11 +195,9 @@ export const PLAQUE_PLATE = Object.freeze({ x0: 128, x1: 505, rowTop: 2, rowBott
  */
 export const PLAQUE_FEATHER = Object.freeze({ left: 7, right: 7, top: 3, bottom: 5 });
 
-/** The estate's parchment ground. Icons sit on it so one icon serves both tab schemes. */
+/** The estate's parchment ground: the touch icon's. */
 export const PARCHMENT = '#FBF5E6';
 
-/** The shipped sizes. */
-export const SEAL_PX = 256;
 export const PLAQUE_SCALE = 2;
 export const ICON_SIZES = Object.freeze([32, 192, 512]);
 export const ICO_SIZES = Object.freeze([16, 32]);
@@ -189,34 +221,72 @@ export const PDF_SEAL_MODULE = 'src/pdf/assets/brandSeal.js';
 
 export const CARD = Object.freeze({ w: 1200, h: 630 });
 
-/** The card's furniture geometry, carried over from the cards these replace. */
-const CARD_BAND_H = 150;
-const CARD_RULE_TOP_H = 4;
-const CARD_RULE_W = 300;
-const CARD_RULE_H = 3;
-const CARD_GAP_PLAQUE = 46;
-const CARD_GAP_LINE = 16;
-const CARD_GAP_RULE = 38;
-/** A block set on a field's true centre reads low; lift it. */
-const CARD_OPTICAL_LIFT = 12;
+/** What the card lies on: the Realm's table, the piece of it with the city, the compass and the lantern. */
+export const CARD_TABLE = Object.freeze({ file: 'public/backgrounds/realm-table.jpg', left: 329, top: 9, width: 1318, height: 692 });
 
-/** The two cards, each with the copy it carries today. */
-export const CARDS = Object.freeze({
-  'og-default.png': Object.freeze([
-    'Living settlements for game masters',
-    'Economies · factions · NPCs · history · simulated as a persistent world',
-  ]),
-  'og-craft.png': Object.freeze(['Living settlements for game masters']),
+/** The veil of the paper's tone over the table. A page's own veil is 0.62; a card is small, and its lantern has to glow. */
+export const CARD_VEIL = 0.34;
+
+/** The sheet: the hair side of the site's vellum in its own tone (design/organic/material.js :: SKIN), each tile at the size a page lays it. */
+export const CARD_SKIN = Object.freeze({
+  tone: '#F4E9CF',
+  tiles: Object.freeze([['public/textures/vellum-tone.png', 1152], ['public/textures/vellum-hair.png', 704], ['public/textures/vellum-tooth.png', 256]]),
 });
 
-/** Card furniture, carried over from the cards these replace. */
-const CARD_INK_TOP = '#2C2210';
-const CARD_INK_BOTTOM = '#1B1408';
-const CARD_GOLD_LEFT = '#D9B566';
-const CARD_GOLD_RIGHT = '#C9A24C';
-const CARD_HAIRLINE = '#E8D9B0';
-const CARD_LINE_1 = '#4A3B22';
-const CARD_LINE_2 = '#6A511F';
+/**
+ * The one skin runs under the whole card, the painting too, and its grain is laid three times as strong as on a page: a card
+ * is shown a third as large. The skin's slow clouds are no grain. They keep a page's strength on the sheet and half as much
+ * again under the paint. The grain is what a blur of nine pixels takes away.
+ */
+export const CARD_GRAIN = 3;
+const CARD_CLOUDS = 1.5;
+const CARD_GRAIN_BLUR = 9;
+
+/** Where the sheet stands at half its strength, how wide its edge fades on each side, and the noise that moves the edge. */
+const CARD_SHEET = Object.freeze({ left: 158, top: 132, width: 884, height: 400, side: 190, head: 96, foot: 104, slope: 0.7, amp: 0.7, noise: 'card:33', waves: [160, 600] });
+
+/** The palette's quality (measured 2026-12-26: 567,276 B and 181 colours at 80, the wax without a step in it; 623,497 B at 84). */
+const CARD_QUALITY = 80;
+
+/**
+ * Across the head of the card the bare arrow (lib/bareArrow.mjs), rim to rim, and on each of its three free lengths of wood
+ * one word, in the ink of the painted ones. `long`: how long it is in the painting's own pixels, drawn a quarter smaller than
+ * painted. At that length the feather ends first and the second twine binds bare wood just past its tip, as on a real arrow
+ * (the owner, 2026-12-26: "it has to come after it"); the first twine ends where the feather begins.
+ */
+export const CARD_ARROW = Object.freeze({ words: Object.freeze(['Freedom', 'Consequence', 'Exploration']), long: 1588, size: 33, colour: '#1E0801', baseline: 36 });
+
+/** Across its foot the ribbon: the middle of its torn head, how far that wanders and how softly it ends, and the ribbon's two tones, left to right. On it stands one line in the palette's gold, in the italic and leaning `lean` degrees more than that does by itself. */
+export const CARD_LINE = Object.freeze({ text: 'Our Towns Hold Together. Yours Can Too.', size: 34, colour: '#D9B566', top: 578, lean: 10 });
+export const CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) });
+
+/**
+ * The plaque with the name, cut out of the arrow by its own rim, and under it the card's own line, about as wide as the plaque, each centred on the
+ * sheet. `light`: the small word of that line, in the light italic, leaning `lean` degrees more than that does by itself, smaller than its
+ * neighbours and hung from the top of their letters (the owner, 2026-12-26); `gap`: the air between it and them.
+ */
+export const CARD_PLAQUE = Object.freeze({ width: 640, top: 176 });
+export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), size: 74, colour: '#1B1408', top: 293, step: 83, light: Object.freeze({ word: 'For', size: 52, lean: 12, gap: 17 }) });
+
+/**
+ * The same page by day and by night (the owner, 2026-12-26: "the darkmode card link is used when" the one who shares stands in the dark look). By
+ * night it lies on the night side of the site's vellum, the arrow is the night's with gold words on its black wood, and the line on the sheet is pale.
+ * `grain` and `clouds`: how strong the skin's are on the paint and on the sheet, `edge`: how the sheet's edge fades, where that is not the day's.
+ */
+export const CARD_LOOKS = Object.freeze({
+  day: Object.freeze({
+    file: 'public/og-craft.png', strip: STRIP, filler: FILLER, seal: 'public/brand/seal.png', skin: CARD_SKIN, veil: CARD_VEIL, edge: Object.freeze({}),
+    grain: Object.freeze([CARD_GRAIN, CARD_GRAIN]), clouds: Object.freeze([CARD_CLOUDS, 1]), words: CARD_ARROW.colour, headline: CARD_HEADLINE.colour, quality: CARD_QUALITY,
+  }),
+  night: Object.freeze({
+    file: 'public/og-craft-night.png', strip: 'public/brand/arrow/arrow-strip-night.webp', filler: 'public/brand/arrow/arrow-filler-night.webp', seal: 'public/brand/seal-night.png',
+    skin: Object.freeze({
+      tone: '#2A2217',
+      tiles: Object.freeze([['public/textures/vellum-tone-night.png', 1152], ['public/textures/vellum-hair-night.png', 704], ['public/textures/vellum-tooth-night.png', 256]]),
+    }),
+    veil: 0.5, edge: Object.freeze({ slope: 0.6, amp: 0.4 }), grain: Object.freeze([0.6, 1.8]), clouds: Object.freeze([0.4, 0.6]), words: '#E4B760', headline: '#ECE0C6', quality: 92,
+  }),
+});
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
  * See "THE ENCODER IS NOT THE SAME ON EVERY PLATFORM" in the header for why these
@@ -231,7 +301,8 @@ export const MINT_RECORD = 'tests/fixtures/brand-derivatives.mint.json';
  * Every file the derivation READS, repo-relative. The record pins each one's sha256,
  * so an edit to any of them reds on every platform until it is re-minted. Measured
  * 2026-09-20 from this file's own `readFileSync`/`openSync` sites and its local import
- * closure (`inject-ai-provenance.mjs`, which imports nothing but node builtins).
+ * closure (`inject-ai-provenance.mjs`, which imports nothing but node builtins, and
+ * `lib/skinNoise.mjs`, which imports nothing).
  * See CANNOT-CATCH in the header before adding a read.
  */
 export const DERIVATION_INPUTS = Object.freeze([
@@ -239,8 +310,20 @@ export const DERIVATION_INPUTS = Object.freeze([
   'scripts/inject-ai-provenance.mjs',
   'scripts/ai-media-provenance.json',
   STRIP,
+  HOT_WAX,
   'public/fonts/Lora-Bold.ttf',
-  'public/fonts/Lora-Regular.ttf',
+  'public/fonts/Lora-Italic.ttf',
+  'scripts/lib/skinNoise.mjs',
+  'scripts/lib/arrowPlates.mjs',
+  'scripts/lib/namePlate.mjs',
+  'scripts/lib/bareArrow.mjs',
+  'scripts/lib/nightWax.mjs',
+  'scripts/lib/cardPaint.mjs',
+  'scripts/lib/settlementCards.mjs',
+  'supabase/functions/og-image/card.js',
+  CARD_TABLE.file,
+  ...Object.values(CARD_LOOKS).flatMap((look) => [look.strip, look.filler, look.seal, ...look.skin.tiles.map(([file]) => file)]).filter((file) => file !== STRIP),
+  ...Object.values(PAINTINGS).map((painting) => painting.file),
 ]);
 
 /** The fields that decide whether comparing encoder BYTES means anything. */
@@ -388,42 +471,44 @@ export function featherMask(w, h, ramp) {
   return buf;
 }
 
-/** A vertical two-stop gradient as a raw RGBA buffer (the card's ink band). */
-function verticalGradient(w, h, from, to) {
-  const hex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
-  const [r0, g0, b0] = hex(from);
-  const [r1, g1, b1] = hex(to);
-  const buf = Buffer.alloc(w * h * 4);
-  for (let y = 0; y < h; y += 1) {
-    const t = h === 1 ? 0 : y / (h - 1);
-    const r = Math.round(r0 + (r1 - r0) * t);
-    const g = Math.round(g0 + (g1 - g0) * t);
-    const b = Math.round(b0 + (b1 - b0) * t);
-    for (let x = 0; x < w; x += 1) {
-      const i = (y * w + x) * 4;
-      buf[i] = r; buf[i + 1] = g; buf[i + 2] = b; buf[i + 3] = 255;
+/**
+ * How strong the card's sheet is at every pixel, 0 to 1: full in the middle, nothing outside, and between them a long
+ * soft fade that wanders. The recipe is the pages' own (scripts/generate-wash-outlines.mjs).
+ * @param {{ slope?: number, amp?: number }} [edge] a look's own fade @returns {Float64Array}
+ */
+export function cardSheet(edge = {}) {
+  const { left, top, width, height, side, head, foot, slope, amp, noise, waves: [lo, hi] } = { ...CARD_SHEET, ...edge };
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const eased = (v) => v * v * v * (v * (6 * v - 15) + 10);
+  const moved = field(noise, 2048, 1024, { beta: 1.6, lo, hi });
+  const out = new Float64Array(CARD.w * CARD.h);
+  for (let y = 0; y < CARD.h; y += 1) {
+    const down = Math.min(clamp((y - top + head / 2) / head), clamp((top + height + foot / 2 - y) / foot));
+    for (let x = 0; x < CARD.w; x += 1) {
+      const f = down * Math.min(clamp((x - left + side / 2) / side), clamp((left + width + side / 2 - x) / side));
+      const wild = 4 * f * (1 - f) * Math.max(-1, Math.min(1, moved[y * 2048 + x] / 2.2));
+      const v = clamp(slope * (f - 0.5 + amp * wild) + 0.5);
+      out[y * CARD.w + x] = eased(clamp((v - 0.5 + slope / 2) / slope));
     }
   }
-  return buf;
+  return out;
 }
 
-/** A horizontal two-stop gradient as a raw RGBA buffer (the card's gold rules). */
-function horizontalGradient(w, h, from, to) {
-  const hex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
-  const [r0, g0, b0] = hex(from);
-  const [r1, g1, b1] = hex(to);
-  const buf = Buffer.alloc(w * h * 4);
-  for (let x = 0; x < w; x += 1) {
-    const t = w === 1 ? 0 : x / (w - 1);
-    const r = Math.round(r0 + (r1 - r0) * t);
-    const g = Math.round(g0 + (g1 - g0) * t);
-    const b = Math.round(b0 + (b1 - b0) * t);
-    for (let y = 0; y < h; y += 1) {
-      const i = (y * w + x) * 4;
-      buf[i] = r; buf[i + 1] = g; buf[i + 2] = b; buf[i + 3] = 255;
+/**
+ * How strong the ribbon is at every pixel, 0 to 1: nothing above its torn head, whole below it.
+ * @returns {Float64Array}
+ */
+export function cardRibbon() {
+  const { top, wander, soft, noise, waves: [lo, hi] } = CARD_RIBBON;
+  const moved = field(noise, 2048, 1024, { beta: 1.6, lo, hi });
+  const out = new Float64Array(CARD.w * CARD.h);
+  for (let y = 0; y < CARD.h; y += 1) {
+    for (let x = 0; x < CARD.w; x += 1) {
+      const t = Math.min(1, Math.max(0, (y - top - wander * Math.max(-1.7, Math.min(1.7, moved[y * 2048 + x]))) / soft + 0.5));
+      out[y * CARD.w + x] = t * t * (3 - 2 * t);
     }
   }
-  return buf;
+  return out;
 }
 
 /**
@@ -437,7 +522,7 @@ function horizontalGradient(w, h, from, to) {
  * @param {string} color
  * @returns {{ svg: string, width: number, height: number }}
  */
-export function outlineLine(font, text, size, color) {
+export function outlineLine(font, text, size, color, lean = 0) {
   const run = font.layout(text);
   const scale = size / font.unitsPerEm;
   const parts = [];
@@ -456,6 +541,15 @@ export function outlineLine(font, text, size, color) {
   const width = Math.ceil(pen * scale);
   const ascent = font.ascent * scale;
   const height = Math.ceil(ascent - font.descent * scale);
+  if (lean) {
+    const slope = Math.tan((lean * Math.PI) / 180), under = Math.ceil(-font.descent * scale * slope), wide = width + under + Math.ceil(ascent * slope);
+    return {
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${height}">`
+        + `<g fill="${color}" transform="translate(${under} ${ascent}) skewX(${-lean})">${parts.join('')}</g></svg>`,
+      width: wide,
+      height,
+    };
+  }
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">`
       + `<g fill="${color}" transform="translate(0 ${ascent})">${parts.join('')}</g></svg>`,
@@ -481,6 +575,7 @@ async function main() {
   const scratch = recording ? mkdtempSync(join(tmpdir(), 'sf-brand-mint-')) : null;
   const OUT_ROOT = scratch ?? outGiven ?? ROOT;
   mkdirSync(resolve(OUT_ROOT, 'public', 'brand'), { recursive: true });
+  mkdirSync(resolve(OUT_ROOT, 'public', 'cards'), { recursive: true });
   mkdirSync(resolve(OUT_ROOT, dirname(PDF_SEAL_MODULE)), { recursive: true });
 
   const strip = readFileSync(resolve(ROOT, STRIP));
@@ -501,38 +596,49 @@ async function main() {
   /** Write a file, stamping the painted crops with the committed injector's credit. */
   const emit = (rel, buf) => {
     const row = register.assets[rel];
-    const out = row ? injectPngXmp(buf, buildXmpPacket(rel, row)) : buf;
+    const credit = rel.endsWith('.jpg') ? injectJpegXmp : injectPngXmp;
+    const out = row ? credit(buf, buildXmpPacket(rel, row)) : buf;
     writeFileSync(resolve(OUT_ROOT, rel), out);
     wrote.push(`${rel} ${out.length}`);
     produced.push({ rel, sha256: sha256(out), bytes: out.length });
     return out;
   };
 
-  /* ── 1. the wax seal, transparent outside the disc ─────────────────────────── */
-  const sealCut = await sharp(strip)
-    .extract({ left: SEAL_CROP.left, top: SEAL_CROP.top, width: SEAL_CROP.width, height: SEAL_CROP.height })
-    .png()
+  /* ── 1. the wax seal, round, transparent outside the disc: the icons and the print ── */
+  // The cut goes on as bare pixels: seal.png gets its own credit from emit(), and an icon
+  // carries none (the register's "why no packet"), so the painting's packet must not ride along.
+  const { data: waxCut, info: waxInfo } = await sharp(readFileSync(resolve(ROOT, HOT_WAX)))
+    .extract({ left: WAX.left, top: WAX.top, width: WAX.width, height: WAX.height })
+    .ensureAlpha()
     .keepMetadata()
-    .toBuffer();
+    .raw()
+    .toBuffer({ resolveWithObject: true });
 
-  /** The seal at n px, disc-masked. `ground` lays it on parchment (the icon form). */
-  const sealAt = async (n, ground) => {
-    const r = (SEAL.r / SEAL_CROP.width) * n;
-    const disc = await sharp(sealCut)
-      .resize(n, n, { kernel: 'lanczos3' })
-      .composite([{ input: discMask(n, r), raw: { width: n, height: n, channels: 4 }, blend: 'dest-in' }])
-      .png(PALETTE)
-      .keepMetadata()
-      .toBuffer();
-    if (!ground) return disc;
-    return sharp({ create: { width: n, height: n, channels: 4, background: PARCHMENT } })
-      .composite([{ input: disc }])
+  /**
+   * The seal at n px, disc-masked over the painting's own edge. `tab` is the tab's two
+   * sizes: lighter than the paint and crisper (see THE RIM STAYS).
+   */
+  const sealAt = async (n, { tab = false } = {}) => {
+    let face = sharp(waxCut, { raw: waxInfo }).resize(n, n, { kernel: 'lanczos3' });
+    if (tab) face = face.linear([1.12, 1, 1], [4, 2, 2]).sharpen({ sigma: 0.6, m1: 1, m2: 1.6 });
+    else if (n < WAX.width) face = face.sharpen({ sigma: 0.5, m1: 0.4, m2: 0.8 });
+    return sharp(await face.png().keepMetadata().toBuffer())
+      .composite([{ input: discMask(n, (WAX.r / WAX.width) * n), raw: { width: n, height: n, channels: 4 }, blend: 'dest-in' }])
       .png(PALETTE)
       .keepMetadata()
       .toBuffer();
   };
 
-  const seal = emit('public/brand/seal.png', await sealAt(SEAL_PX, false));
+  /* ── 1b. the logo as the pages draw it: the painting whole, with its drips, and by night in blue wax (lib/nightWax.mjs) ── */
+  const { data: hot, info: hotInfo } = await sharp(readFileSync(resolve(ROOT, HOT_WAX))).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
+  const inBlue = (raw) => {
+    const out = Buffer.from(raw);
+    for (let i = 0; i < out.length; i += 4) nightWax([out[i], out[i + 1], out[i + 2]]).forEach((v, c) => { out[i + c] = Math.round(v); });
+    return out;
+  };
+  const whole = (raw) => sharp(raw, { raw: hotInfo }).png(PALETTE).keepMetadata().toBuffer();
+  const seal = emit('public/brand/seal.png', await whole(hot));
+  emit('public/brand/seal-night.png', await whole(inBlue(hot)));
 
   /* ── 2. the plaque, feathered into transparency ────────────────────────────── */
   const pw = PLAQUE_CROP.width * PLAQUE_SCALE;
@@ -555,18 +661,18 @@ async function main() {
     .toBuffer();
   emit('public/brand/plaque.png', await sharp(plaqueRgba).png(PALETTE).keepMetadata().toBuffer());
 
-  /* ── 3. the icon set: the seal on parchment ────────────────────────────────── */
-  for (const n of ICON_SIZES) emit(`public/favicon-${n}.png`, await sealAt(n, true));
+  /* ── 3. the icon set: the seal on clear ground, the touch icon's on parchment ── */
+  for (const n of ICON_SIZES) emit(`public/favicon-${n}.png`, await sealAt(n, { tab: n <= 32 }));
   const inner = Math.round(APPLE_TOUCH_PX * APPLE_TOUCH_SAFE);
   emit('public/apple-touch-icon.png', await sharp({
     create: { width: APPLE_TOUCH_PX, height: APPLE_TOUCH_PX, channels: 4, background: PARCHMENT },
   })
-    .composite([{ input: await sealAt(inner, false), top: (APPLE_TOUCH_PX - inner) / 2, left: (APPLE_TOUCH_PX - inner) / 2 }])
+    .composite([{ input: await sealAt(inner), top: (APPLE_TOUCH_PX - inner) / 2, left: (APPLE_TOUCH_PX - inner) / 2 }])
     .png(PALETTE)
     .keepMetadata()
     .toBuffer());
   const ico = [];
-  for (const n of ICO_SIZES) ico.push({ size: n, png: await sealAt(n, true) });
+  for (const n of ICO_SIZES) ico.push({ size: n, png: await sealAt(n, { tab: true }) });
   emit('public/favicon.ico', packIco(ico));
 
   /* ── 4. the PDF's copy of the seal ─────────────────────────────────────────── */
@@ -575,11 +681,11 @@ async function main() {
   // draws nothing). A data URI is the one shape that is byte-identical in the
   // worker, in the main-thread fallback and under vitest's node environment — so
   // the seal travels WITH the module instead of being fetched from /public.
-  const pdfSeal = await sealAt(PDF_SEAL_PX, false);
+  const pdfSeal = await sealAt(PDF_SEAL_PX);
   const pdfModule = `/**\n`
     + ` * pdf/assets/brandSeal — THE WAX SEAL, as bytes the dossier carries.\n`
     + ` *\n`
-    + ` * GENERATED by scripts/derive-brand-marks.mjs from public/brand/arrow/arrow-strip.webp.\n`
+    + ` * GENERATED by scripts/derive-brand-marks.mjs from public/brand/seal-hot-wax.png.\n`
     + ` * Do not edit by hand; re-run the script. It is a data URI rather than a public/ URL\n`
     + ` * because @react-pdf reads an <Image src> string off the filesystem under node and\n`
     + ` * over fetch in the worker, warns on failure and draws nothing — a seal that silently\n`
@@ -597,66 +703,92 @@ async function main() {
     bytes: Buffer.byteLength(pdfModule),
   });
 
-  /* ── 5. the share cards: the plaque under Lora type ────────────────────────── */
-  const faces = {
-    bold: fontkit.openSync(resolve(FONTS, 'Lora-Bold.ttf')),
-    regular: fontkit.openSync(resolve(FONTS, 'Lora-Regular.ttf')),
+  /* ── 5. the card of a link, by day and by night: a page of the site made small (see THE CARD) ────── */
+  const lora = fontkit.openSync(resolve(FONTS, 'Lora-Bold.ttf'));
+  const italic = fontkit.openSync(resolve(FONTS, 'Lora-Italic.ttf'));
+  const table = await sharp(readFileSync(resolve(ROOT, CARD_TABLE.file)))
+    .extract({ left: CARD_TABLE.left, top: CARD_TABLE.top, width: CARD_TABLE.width, height: CARD_TABLE.height })
+    .resize(CARD.w, CARD.h, { kernel: 'lanczos3' })
+    .removeAlpha()
+    .keepMetadata()
+    .raw()
+    .toBuffer();
+  const ribbon = cardRibbon();
+  const dark = CARD_RIBBON.tones.map(rgb);
+
+  const mid = CARD_SHEET.left + CARD_SHEET.width / 2;
+  const line = async (text, { size, colour, lean }, top, font = lora) => {
+    const set = outlineLine(font, text, size, colour, lean);
+    return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), top, left: Math.round(mid - set.width / 2) };
   };
-  const LINE_SPECS = [
-    { face: faces.bold, size: 38, color: CARD_LINE_1 },
-    { face: faces.regular, size: 26, color: CARD_LINE_2 },
-  ];
-
-  for (const [name, lines] of Object.entries(CARDS)) {
-    const plaqueW = 900;
-    const plaqueH = Math.round((plaqueW * PLAQUE_CROP.height) / PLAQUE_CROP.width);
-
-    // Lay the copy out first: the whole stack is then centred as one object, so a
-    // one-line card and a two-line card are both balanced rather than both
-    // hand-nudged.
-    const set = lines.map((text, i) => outlineLine(...(([spec]) => [spec.face, text, spec.size, spec.color])(
-      [LINE_SPECS[Math.min(i, LINE_SPECS.length - 1)]],
-    )));
-    const stackH = plaqueH + CARD_GAP_PLAQUE
-      + set.reduce((sum, l, i) => sum + l.height + (i > 0 ? CARD_GAP_LINE : 0), 0)
-      + CARD_GAP_RULE + CARD_RULE_H;
-    // Centred in the parchment below the band, lifted by CARD_OPTICAL_LIFT: a block
-    // set on the true centre of a field reads low.
-    const top0 = Math.round(CARD_BAND_H + CARD_RULE_TOP_H
-      + ((CARD.h - CARD_BAND_H - CARD_RULE_TOP_H) - stackH) / 2 - CARD_OPTICAL_LIFT);
-
-    const layers = [
-      { input: verticalGradient(CARD.w, CARD_BAND_H, CARD_INK_TOP, CARD_INK_BOTTOM), raw: { width: CARD.w, height: CARD_BAND_H, channels: 4 }, top: 0, left: 0 },
-      { input: horizontalGradient(CARD.w, CARD_RULE_TOP_H, CARD_GOLD_LEFT, CARD_GOLD_RIGHT), raw: { width: CARD.w, height: CARD_RULE_TOP_H, channels: 4 }, top: CARD_BAND_H, left: 0 },
-      {
-        input: await sharp(plaqueRgba).resize(plaqueW, plaqueH, { kernel: 'lanczos3' }).png().keepMetadata().toBuffer(),
-        top: top0,
-        left: Math.round((CARD.w - plaqueW) / 2),
-      },
+  /** A line of letters as pixels, with the box its ink fills. */
+  const inked = async (set) => {
+    const { data, info } = await sharp(Buffer.from(set.svg)).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
+    const box = { x0: info.width, x1: 0, y0: info.height };
+    for (let y = 0; y < info.height; y += 1) for (let x = 0; x < info.width; x += 1) if (data[(y * info.width + x) * 4 + 3] > 127) { box.x0 = Math.min(box.x0, x); box.x1 = Math.max(box.x1, x + 1); box.y0 = Math.min(box.y0, y); }
+    return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), ...box };
+  };
+  // The small word of the headline stands light and leaning beside the bold ones, as old title pages set it, its top level with theirs
+  const headline = async (text, colour, top) => {
+    const { light, size } = CARD_HEADLINE;
+    if (!text.startsWith(`${light.word} `)) return [await line(text, { ...CARD_HEADLINE, colour }, top)];
+    const small = await inked(outlineLine(italic, light.word, light.size, colour, light.lean)), bold = await inked(outlineLine(lora, text.slice(light.word.length + 1), size, colour));
+    const left = Math.round(mid - (small.x1 - small.x0 + light.gap + bold.x1 - bold.x0) / 2);
+    return [
+      { input: small.input, top: top + bold.y0 - small.y0, left: left - small.x0 },
+      { input: bold.input, top, left: left + small.x1 - small.x0 + light.gap - bold.x0 },
     ];
+  };
 
-    let y = top0 + plaqueH + CARD_GAP_PLAQUE;
-    for (const [i, laid] of set.entries()) {
-      if (i > 0) y += CARD_GAP_LINE;
-      layers.push({
-        input: await sharp(Buffer.from(laid.svg)).png().keepMetadata().toBuffer(),
-        top: y,
-        left: Math.round((CARD.w - laid.width) / 2),
-      });
-      y += laid.height;
+  for (const look of Object.values(CARD_LOOKS)) {
+    // One skin under everything: the bare tone where the sheet is whole, the veiled painting where it is gone, and over both the skin's clouds and its grain.
+    const { skin, clouds } = await skinOf(sharp, ROOT, look.skin, CARD, CARD_GRAIN_BLUR);
+    const tone = rgb(look.skin.tone);
+    const strength = cardSheet(look.edge);
+    const ground = Buffer.alloc(CARD.w * CARD.h * 3);
+    for (let i = 0; i < ground.length; i += 1) {
+      const c = i % 3, k = (i - c) / 3, s = strength[k];
+      const veiled = table[i] * (1 - look.veil) + tone[c] * look.veil;
+      const black = dark[0][c] + (dark[1][c] - dark[0][c]) * ((k % CARD.w) / CARD.w);
+      const flat = (veiled * (1 - s) + tone[c] * s) * (1 - ribbon[k]) + black * ribbon[k];
+      ground[i] = onSkin(flat, tone[c], skin[i], clouds[i], look.clouds[0] * (1 - s) + look.clouds[1] * s, look.grain[0] + (look.grain[1] - look.grain[0]) * s);
     }
-    y += CARD_GAP_RULE;
-    layers.push({ input: horizontalGradient(CARD_RULE_W, CARD_RULE_H, CARD_GOLD_LEFT, CARD_GOLD_RIGHT), raw: { width: CARD_RULE_W, height: CARD_RULE_H, channels: 4 }, top: y, left: Math.round((CARD.w - CARD_RULE_W) / 2) });
-    // The parchment's own hairline frame, as the cards these replace carried.
-    layers.push({ input: horizontalGradient(CARD.w, 2, CARD_HAIRLINE, CARD_HAIRLINE), raw: { width: CARD.w, height: 2, channels: 4 }, top: CARD.h - 2, left: 0 });
 
-    const card = await sharp({ create: { width: CARD.w, height: CARD.h, channels: 4, background: PARCHMENT } })
-      .composite(layers)
-      .png(PALETTE)
+    // The arrow, whole across the card, and the plaque, cut out of the strip by its rim at the card's own size.
+    const arrow = await arrowOf(sharp, ROOT, look, CARD_ARROW.long, CARD.w);
+    const onWood = await Promise.all(CARD_ARROW.words.map(async (word, i) => {
+      const set = outlineLine(lora, word, CARD_ARROW.size, look.words);
+      const [a, b] = arrow.fields[i];
+      return {
+        input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(),
+        top: Math.round(CARD_ARROW.baseline - (lora.ascent * CARD_ARROW.size) / lora.unitsPerEm),
+        left: Math.round((a + b - set.width) / 2),
+      };
+    }));
+    const plate = namePlate(await pixels(sharp, resolve(ROOT, look.strip)), CARD_PLAQUE.width);
+    const card = await sharp(ground, { raw: { width: CARD.w, height: CARD.h, channels: 3 } })
+      .composite([
+        { input: arrow.png, top: 0, left: 0 },
+        ...onWood,
+        { input: plate.data, raw: { width: plate.width, height: plate.height, channels: 4 }, top: Math.round(CARD_PLAQUE.top - plate.above), left: Math.round(mid - plate.width / 2) },
+        ...(await Promise.all(CARD_HEADLINE.lines.map((text, i) => headline(text, look.headline, CARD_HEADLINE.top + i * CARD_HEADLINE.step)))).flat(),
+        await line(CARD_LINE.text, CARD_LINE, CARD_LINE.top, italic),
+      ])
+      .removeAlpha()
+      // WhatsApp asks for a picture under 600 KB, and grain weighs: fewer colours than PALETTE's 256, dithered into the grain
       .keepMetadata()
+      .png({ palette: true, quality: look.quality, compressionLevel: 9, effort: 10 })
       .toBuffer();
-    emit(`public/${name}`, card);
+    emit(look.file, card);
   }
+
+  /* ── 6. what is the same on every shared settlement's card (lib/settlementCards.mjs) ────── */
+  const letters = (text, size, colour) => {
+    const { minX, maxX } = lora.layout(text).bbox;
+    return { ...outlineLine(lora, text, size, colour), ink: [minX, maxX].map((x) => (x * size) / lora.unitsPerEm) };
+  };
+  const paint = { card: CARD, looks: CARD_LOOKS, blur: CARD_GRAIN_BLUR, dark, long: CARD_ARROW.long, letters, ascent: lora.ascent / lora.unitsPerEm };
+  for await (const [rel, picture] of settlementCards(sharp, ROOT, paint)) emit(rel, picture);
 
   if (recording) {
     // The record certifies the SHIPPED bytes. If what this run produced is not what is
@@ -708,7 +840,7 @@ async function main() {
     return;
   }
 
-  console.log(`[derive-brand-marks] ${wrote.length} files from ${STRIP}, seal ${seal.length} B\n  ${wrote.join('\n  ')}`);
+  console.log(`[derive-brand-marks] ${wrote.length} files from ${STRIP} and ${HOT_WAX}, seal ${seal.length} B\n  ${wrote.join('\n  ')}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

@@ -4,6 +4,7 @@
  * The I/O shell around the pure route-pattern resolver in _metaShell.js. The fold
  * connects the rewrites (see _metaShell.js header):
  *   /gallery        -> /api/meta-shell?gallery=1     (bare index + ?slug= unlisted)
+ *   /<page>?card=dark -> /api/meta-shell?site=1&path=<page>&card=dark (the site's card by night)
  * It fetches the served index.html, classifies the request, best-effort fetches
  * the item record, and stamps the per-item Open-Graph card in (via the shared
  * injector). Unlisted links get robots:noindex baked AND an X-Robots-Tag header,
@@ -22,6 +23,7 @@
  */
 import { cardFactsOf, injectGalleryMeta, sampleCardFacts } from './_galleryMeta.js';
 import { resolveMetaRoute, publicRouteOf, buildMetaForKind } from './_metaShell.js';
+import { hasCardMark } from '../src/lib/cardMark.js';
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
 const SUPABASE_ANON = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
@@ -79,7 +81,7 @@ async function fetchDataForRoute(route) {
   return null;
 }
 
-export default async function handler(request) {
+async function handler(request) {
   const url = new URL(request.url);
   const origin = url.origin;
   let route = resolveMetaRoute({ pathname: url.pathname, searchParams: url.searchParams });
@@ -100,7 +102,7 @@ export default async function handler(request) {
     const found = shared && (await fetchDataForRoute(shared));
     if (found) { route = shared; data = found; }
   }
-  const meta = buildMetaForKind(route, data, { origin, supabaseUrl: SUPABASE_URL });
+  const meta = buildMetaForKind(route, data, { origin, supabaseUrl: SUPABASE_URL, dark: hasCardMark(url.searchParams) });
 
   // Unknown pattern (kind 'none'): serve the shell unchanged so the SPA boots.
   if (!meta) {
@@ -119,8 +121,12 @@ export default async function handler(request) {
     // Unlisted: never cache a per-party card at the shared CDN.
     headers['cache-control'] = 'private, no-store';
   } else {
-    // Public kinds (the gallery index): cacheable, so the CDN may keep it.
+    // Public kinds (the gallery index, a page of the site by night): cacheable, so the CDN may keep it, each address with its query apart.
     headers['cache-control'] = 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400';
   }
   return new Response(out, { status: 200, headers });
 }
+
+// THE FORM VERCEL CALLS WITH A `Request`: a default export that has `fetch` (its Node.js runtime's documents name this and the named
+// GET, POST... and no other). A plain function is called with Node's own request and response, and `new URL(request.url)` then throws.
+export default Object.assign(handler, { fetch: handler });

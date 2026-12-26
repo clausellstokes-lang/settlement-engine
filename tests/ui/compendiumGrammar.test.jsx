@@ -977,8 +977,8 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
       // RE-AIMED 2026-12-22 (RUN 2, 6cc78bf585, "Hide marks"): op-setdossiermarks joins: undo 79 to 80, the 61 to 62, settlement 39 to 40, receipt with the keys 79 to 80
       // SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS): "undo" is a word of its own and not the start of "undone", 75 to 2; "can be undone" is asked by its one telling
       // word, the exact line first, 15 to 75; an operation is found by its own key though the keys are not shown, "applyevent" 0 to 2
-      canon: 8, macro: 12, event: 6, undo: 2, 'can be undone': 75, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
-      save: 17, receipt: 0, applyevent: 2, the: 59, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 37, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
+      canon: 8, macro: 12, event: 6, undo: 2, 'can be undone': 77, // 2026-12-26: 75 to 77, the two choices of the printed sheet (setPrintSize, setPrintPaper); // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
+      save: 17, receipt: 0, applyevent: 2, the: 61, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 39, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
     };
     const check = (want, q) => {
       const root = c.querySelector('[data-compendium-filter-root]');
@@ -993,7 +993,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
     fireEvent.change(field, { target: { value: '' } });
     fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    for (const [q, want] of Object.entries({ event: 6 /* 2026-12-25: 7 to 6, a key that only holds the letters */, save: 42, receipt: 75 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent'] /* 2026-12-25: a very name answers alone */ })) {
+    for (const [q, want] of Object.entries({ event: 6 /* 2026-12-25: 7 to 6, a key that only holds the letters */, save: 42, receipt: 77 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent'] /* 2026-12-25: a very name answers alone */ })) {
       fireEvent.change(field, { target: { value: q } }); check(want, `keys shown, ${q}`);
     }
   });

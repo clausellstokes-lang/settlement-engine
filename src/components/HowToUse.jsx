@@ -303,7 +303,7 @@ function ChangeSettlement() {
         <ol className="guide-steps">
           <Step>Open <Q>Institutions</Q>, <Q>Economics</Q>, <Q>Resources</Q> or <Q>Crisis</Q>.</Step>
           <Step>Under <Q>Actions</Q>, press <Q>Change institutions</Q>, <Q>Change trade goods</Q>, <Q>Change resources</Q> or <Q>Change crises</Q>.</Step>
-          <Step>A black ink blot marks what the settlement has. Press a marked name to remove it, or any other to add it. What it had before stays grey until you save.</Step>
+          <Step>An ink blot marks what the settlement has. Press a marked name to remove it, or any other to add it. What it had before stays grey until you save.</Step>
           <Step>Read <Q>What changes</Q>, then press <Q>Save</Q>.</Step>
         </ol>
         <p>A name in red would not normally be here, and the page says why.</p>
@@ -455,7 +455,7 @@ function AtTheTable() {
       {purchasesOpen() && (
       <div className="guide-group">
         <SubHead id="export-a-pdf">Export a dossier as a PDF</SubHead>
-        <p>On a tablet or larger screen, press <Q>Export dossier</Q> under <Q>Actions</Q>, then <Q>Export PDF</Q>. The PDF has a page called <Q>Tonight</Q> to run the session from. It also holds every secret, so give your players a private link instead.</p>
+        <p>On a tablet or larger screen, press <Q>Export dossier</Q> under <Q>Actions</Q>, then <Q>Export PDF</Q>. Choose the size, A4 or US Letter, and the paper, vellum or plain, before you export. The PDF has a page called <Q>Tonight</Q> to run the session from. It also holds every secret, so give your players a private link instead.</p>
         <p>Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} buys one settlement’s dossier as a PDF.</p>
         {NEW_CAMPAIGN_SHOWN && <p>With Cartographer, a campaign’s <Q>Books and export</Q> holds a <Q>World book</Q> and a short <Q>Campaign PDF</Q> for you, and a <Q>Player book</Q> for your players.</p>}
       </div>
@@ -526,7 +526,7 @@ function Account() {
         ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.', 'account-messages'],
         ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>, 'send-a-private-message'],
         ['Who can write to you', <>At the foot of <Q>Messages</Q>, choose <Q>Anyone</Q>, <Q>People with my account ID</Q> or <Q>No one</Q>. To stop one person, open their message and press <Q>Block</Q>: they are not told. <Q>Report</Q> lets staff read the message.</>, 'who-can-write-to-you'],
-        ['Preferences', <>The one optional email: <Q>Product updates</Q>, about new features. On a tablet or larger screen, also which side of a settlement’s page the bookmark is on.</>, 'account-preferences'],
+        ['Preferences', <>Whether the site is light or dark. On <Q>Automatic</Q> it turns dark at 8 pm and light at 7 am. The one optional email: <Q>Product updates</Q>, about new features. On a tablet or larger screen, also which side of a settlement’s page the bookmark is on.</>, 'account-preferences'],
         ['Security', <>Change your password, or link Google or Discord to sign in with. When you sign in, <Q>Email me a sign-in link</Q> lets you in without a password. Signing in on your phone signs your computer out; if you lose a device, press <Q>Sign out everywhere</Q>.</>, 'account-security'],
         ['Recovery questions', <>Set two now, under <Q>Security</Q>. If you forget your password, a right answer brings a reset link to your email; without them <Q>Reset password</Q> cannot help.</>, 'recovery-questions'],
         ['Subscription', <>Your plan, your credits and your receipts. On a paid plan, <Q>Manage subscription</Q> opens the billing page, where you change your card or cancel. <a href="/pricing">Pricing</a> answers the common questions.</>, 'account-subscription'],

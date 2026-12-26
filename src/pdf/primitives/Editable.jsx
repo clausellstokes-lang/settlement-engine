@@ -36,8 +36,7 @@ import { TextInput, View } from '@react-pdf/renderer'; import { Text } from './P
 import { palette, type, pt } from '../theme.js';
 import { noLig } from '../lib/format.js';
 
-// Visible-field treatment (only used when `showField=true`, i.e. NotesField).
-const FIELD_BG = '#fdf9f0';
+// A field to type in stands on the bare paper over a hairline, as a line left open in a form.
 
 /**
  * FNV-1a 32-bit — kept as a local 8-line copy (identical constants to
@@ -117,11 +116,8 @@ export function EditableText({
     color: flat.color || palette.ink,
     fontWeight: flat.fontWeight || 400,
     fontStyle: flat.fontStyle || 'normal',
-    backgroundColor: FIELD_BG,
-    paddingHorizontal: 2,
     paddingVertical: 0,
     minHeight: fs * 1.4,
-    borderBottom: `0.4pt dotted ${palette.border}`,
   };
   return (
     <TextInput
@@ -172,12 +168,9 @@ export function EditableProse({
     fontWeight: flat.fontWeight || 400,
     fontStyle: flat.fontStyle || 'normal',
     lineHeight,
-    backgroundColor: FIELD_BG,
-    paddingHorizontal: 4,
     paddingVertical: 2,
     minHeight,
-    border: `0.4pt solid ${palette.border}`,
-    borderRadius: 1,
+    borderBottom: `0.5pt solid ${palette.border}`,
   };
   return (
     <TextInput

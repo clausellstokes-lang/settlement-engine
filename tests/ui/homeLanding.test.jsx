@@ -31,7 +31,7 @@
  */
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
-import { render, cleanup, screen, within } from '@testing-library/react';
+import { render, cleanup, screen, waitFor, within } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import HomeLanding from '../../src/components/HomeLanding.jsx';
 import { NAV } from '../../src/lib/routes.js';
@@ -41,6 +41,8 @@ import { SAMPLE_SIZE_WORD } from '../../src/components/home/LandingArtifacts.jsx
 import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { SAMPLE_NAMES } from '../../src/data/samples/names.js';
+import { paperOffsets } from '../../src/design/paperNumber.js';
+import { sampleNamed } from '../../src/lib/sampleAddress.js';
 import { curly } from '../../src/domain/display/townText.js';
 import { BOTTOM_NAV_H, FOOTER_INSET, FS, SP } from '../../src/components/theme.js';
 
@@ -579,11 +581,8 @@ describe('HomeLanding — scrollable landing', () => {
 });
 
 /**
- * ⛔ THE PHONE LANDING IS THE HERO ALONE (the owner, ODQ §934.27).
- *
- * "for the landing page, I only want this part to show, not the other scroll down" — the
- * headline, the one paragraph, the two actions, the free line — "and its background image
- * as the only one."
+ * ⛔ THE PHONE LANDING IS THE HERO AND ONE PAPER WITH THE THREE SAMPLE SETTLEMENTS (the owner, 2026-12-26; RE-AIMED: until then
+ * ODQ §934.27 left the hero alone there). The rest of the desk's page stays off the phone.
  *
  * NOT HIDDEN, NOT MOUNTED. React.lazy requests its chunk on MOUNT, so a `display:none` or
  * a CSS media query would still make the phone fetch the below-fold chunk, the scroll
@@ -591,7 +590,7 @@ describe('HomeLanding — scrollable landing', () => {
  * and it is measurable in jsdom precisely because it is a MOUNT question and not a layout
  * one: the below-fold's root is either in the tree or it is not.
  */
-describe('HomeLanding — §934.27: at phone width the hero is the whole page', () => {
+describe('HomeLanding: at phone width the page is the hero and the three sample settlements, nothing else of the desk\'s', () => {
   /** The four texts the owner named, read from the registry rather than as literals. */
   const HERO_TEXTS = () => [landing.hero.h1a, landing.hero.sub, landing.hero.reassure];
 
@@ -611,7 +610,25 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     }
   });
 
-  test('the below-fold root is ABSENT — the chunk is never reached for', async () => {
+  test('under the picture stand the three samples, each with its "Visit", and the picture\'s last line leads to them', async () => {
+    const { container } = renderLanding({ isMobile: true });
+    const cue = container.querySelector('.sf-landing-hero .sf-landing-cue--light');
+    expect(cue.textContent).toBe(landing.scrollCue.samples);
+    expect(cue.getAttribute('href')).toBe('#samples');
+    const paper = await waitFor(() => { const el = container.querySelector('#samples'); expect(el).not.toBeNull(); return el; });
+    expect(paper.getAttribute('data-skin'), 'a sheet of the same skin as every paper').toMatch(/^(hair|flesh)$/);
+    expect(paper.style.getPropertyValue('--paper-ot'), 'its torn head by its own number').toBe(`${paperOffsets('/home#samples').t}px`);
+    const names = SAMPLE_SETTLEMENTS.map((s) => s.name);
+    expect(within(paper).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(names);
+    const doors = within(paper).getAllByRole('link', { name: /^Visit / });
+    expect(doors.map((a) => a.textContent)).toEqual(names.map((n) => `Visit ${n}`));
+    expect(doors.map((a) => a.getAttribute('href'))).toEqual(names.map((n) => `/gallery/${sampleNamed(n).slug}`));
+    // the hero comes first in the page, the samples after it, and nothing follows them
+    expect(container.querySelector('.sf-landing-hero').compareDocumentPosition(paper) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(paper.nextElementSibling).toBeNull();
+  });
+
+  test('the desk\'s below-fold root is ABSENT — its chunk is never reached for', async () => {
     const { container } = renderLanding({ isMobile: true });
     // ⛔ ANTI-VACUITY, and it is the whole arm: the negative is anchored on the hero,
     // which is asserted present on THIS render, so "the closer heading is missing"
@@ -621,7 +638,7 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
       rendered,
       landing.closer.h2,
       landing.hero.h1a,
-      'the phone landing renders the hero and nothing below the fold',
+      'the phone landing renders the hero and nothing of the desk\'s below-fold',
     );
     for (const id of ['forge', 'voice', 'realm', 'commons', 'closer']) {
       expect(container.querySelector(`#${id}`), `the below-fold section #${id} mounted on a phone`).toBeNull();
@@ -633,8 +650,10 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     expect(container.querySelector('#closer'), 'the below-fold arrived a tick later').toBeNull();
   });
 
-  test('the hero painting is the ONLY image on the page', () => {
+  test('the hero\'s painting is the only ground; the samples\' own three pictures wait until they are near', async () => {
     const { container } = renderLanding({ isMobile: true });
+    const pictures = await waitFor(() => { const all = [...container.querySelectorAll('img')]; expect(all.length).toBe(SAMPLE_SETTLEMENTS.length); return all; });
+    expect(pictures.every((img) => img.getAttribute('loading') === 'lazy' && img.closest('#samples'))).toBe(true);
     // ⚠ READ THE STYLE REACT RENDERED, NOT THE CSSOM. The hero's scene is a CUSTOM
     // PROPERTY (`--sf-scene`), and jsdom's CSSOM is lossy about those exactly as it is
     // about the mask declarations the cream-stop arm above reads this way; a CSSOM read
@@ -649,7 +668,7 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     });
     expect(urls.length, 'the phone landing paints no image at all — is the hero scene gone?').toBe(1);
     expect(urls[0]).toMatch(/still-0-desk/);
-    expect(container.querySelectorAll('img, picture, video')).toHaveLength(0);
+    expect(container.querySelectorAll('picture, video')).toHaveLength(0); // anchored: the one painting is found above
   });
 
   // RE-AIMED (2026-12-24): the painting ended the bar's height above the foot and the page's bare ground showed between them;
@@ -658,8 +677,8 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
   test('the painting reaches the foot; its words stand between the header and the bar', () => {
     const { container } = renderLanding({ isMobile: true });
     const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
-    expect(hero.style.minHeight).toBe('100vh');
-    expect(hero.style.paddingBottom).toBe(`calc(${SP.xxl}px + ${BOTTOM_NAV_H})`);
+    expect(hero.style.minHeight, 'the window while the phone browser\'s own bars show').toBe('100svh');
+    expect(hero.style.paddingBottom, 'room for the line that names the paper below').toBe(`calc(68px + ${BOTTOM_NAV_H})`);
     cleanup();
     const desk = renderLanding({ isMobile: false }).container.querySelector('section[aria-labelledby="sf-hero-title"]');
     expect([desk.style.minHeight, desk.style.paddingBottom], 'a tablet and a desk: the foot\'s room holds the line "Scroll down to see Forge" (48px until 2026-12-25)').toEqual([`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`, '84px']);
@@ -1125,9 +1144,11 @@ describe('HomeLanding: every paper but the last ends with "Scroll down" and the 
     }
     expect(landing.scrollCue.closer.toLowerCase()).toContain(landing.closer.waypoint.toLowerCase());
   });
-  test('phone: the opening picture alone, and no such line', () => {
+  test('phone: one such line, on the opening picture, to the one paper under it', async () => {
     const { container } = renderLanding({ isMobile: true });
-    expect(container.querySelectorAll('section')).toHaveLength(1);
-    expect(container.querySelector('.sf-landing-cue')).toBeNull();
+    const paper = await waitFor(() => { const el = container.querySelector('#samples'); expect(el).not.toBeNull(); return el; });
+    const cues = [...container.querySelectorAll('.sf-landing-cue')];
+    expect(cues.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([[landing.scrollCue.samples, '#samples']]);
+    expect(landing.scrollCue.samples.toLowerCase(), 'it names the paper by its own heading').toContain(within(paper).getByRole('heading', { level: 2 }).textContent.toLowerCase());
   });
 });

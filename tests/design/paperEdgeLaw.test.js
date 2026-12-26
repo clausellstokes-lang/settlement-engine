@@ -37,7 +37,11 @@ describe('the paper\'s recipe and the material law', () => {
 
   it('(c) the entry carries only the number, which writes no image and no filter', () => {
     const app = readFileSync(join(ROOT, 'src', 'App.jsx'), 'utf8');
-    expect(app).toMatch(/from '\.\/design\/paperNumber\.js'/);
+    // EDGES 1: the entry takes the number through the document's turn, which writes no image and no filter either
+    expect(app).toMatch(/from '\.\/lib\/edgeTurn\.js'/);
+    const turn = readFileSync(join(ROOT, 'src', 'lib', 'edgeTurn.js'), 'utf8');
+    expect(turn).toMatch(/from '\.\.\/design\/paperNumber\.js'/);
+    expect(turn).not.toMatch(/<\s*fe[A-Z]|<svg|data:image/); // anchored: the same source is found to import the number on the line above
     const num = readFileSync(join(ROOT, 'src', 'design', 'paperNumber.js'), 'utf8');
     expect(num).toMatch(/export /);
     expect(num).not.toMatch(/<\s*fe[A-Z]|<svg|data:image/); // anchored: the same source is found to hold an export on the line above

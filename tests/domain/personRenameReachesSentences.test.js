@@ -612,7 +612,8 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
     // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
     // K12-S6 every other tested one rode an edge's rule. C dp-thorp-135's own sentence, set in the two homes that hold no id.
     const s = born.T5200; const line = String(lineWith(s, ', and Torfason would like'));
-    expect(line, 'the premise: the later mention').toContain('Kolbrand Torfason\'s position');
+    // RE-AIMED 2026-12-26: the birth deals the line's twin, "envies Kolbrand Torfason's friends, and Torfason would like ...": the same later mention
+    expect(line, 'the premise: the later mention').toContain('Kolbrand Torfason\'s friends');
     const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
     rec0.prominentRelationship = { npc1: 'Kolbrand Torfason', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
     const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Kolbrand Torfason', NEW);

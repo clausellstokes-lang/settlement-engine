@@ -31,6 +31,9 @@
  * measured hairline a butt join showed at fractional device pixel ratios), and the feather
  * overlaps the hang for the same reason.
  *
+ * BY NIGHT (`night`) it is the same painting in ebony, gold and blue (scripts/derive-night-arrow.mjs): two other
+ * files, laid by the same numbers.
+ *
  * The paint is decoration: aria-hidden, every image alt="" and not draggable, and no pointer
  * events (the controls are the header's own buttons over it). Only the first band image asks
  * for high fetch priority (it is likely the page's largest paint on desktop). Styling is
@@ -41,7 +44,7 @@
  */
 import { INK } from '../theme.js';
 import {
-  ARROW_FILLER_SRC, ARROW_STRIP_SRC, BAND_H, FE, FEATHER_FROM, FEATHER_RAMP, FEATHER_X1,
+  ARROW_FILLER_NIGHT_SRC, ARROW_FILLER_SRC, ARROW_STRIP_NIGHT_SRC, ARROW_STRIP_SRC, BAND_H, FE, FEATHER_FROM, FEATHER_RAMP, FEATHER_X1,
   SEAM_BAND_TO, SEAM_HANG_FROM, STRIP_H, STRIP_W,
 } from './arrowGeometry.js';
 
@@ -86,10 +89,11 @@ export function hangMask(s, featherW) {
  * @param {{
  *   layout: import('./arrowGeometry.js').ArrowLayout,
  *   part?: 'band' | 'hang' | 'feather',
+ *   night?: boolean,
  *   style?: import('react').CSSProperties,
  * }} props
  */
-export default function ArrowPaint({ layout, part = 'band', style }) {
+export default function ArrowPaint({ layout, part = 'band', night = false, style }) {
   const band = part === 'band';
   const feather = part === 'feather';
   const { s } = layout;
@@ -126,7 +130,7 @@ export default function ArrowPaint({ layout, part = 'band', style }) {
         {layout.fillers.map((filler, i) => {
           if (filler.x >= clipW) return null;
           const tile = {
-            backgroundImage: `url("${ARROW_FILLER_SRC}")`,
+            backgroundImage: `url("${night ? ARROW_FILLER_NIGHT_SRC : ARROW_FILLER_SRC}")`,
             backgroundRepeat: 'repeat-x',
             backgroundSize: `${px(layout.fillerPx.w)} ${px(layout.fillerPx.h)}`,
             backgroundPosition: `${px(-filler.phase)} 0px`,
@@ -181,7 +185,7 @@ export default function ArrowPaint({ layout, part = 'band', style }) {
               }}
             >
               <img
-                src={ARROW_STRIP_SRC}
+                src={night ? ARROW_STRIP_NIGHT_SRC : ARROW_STRIP_SRC}
                 alt=""
                 draggable={false}
                 width={STRIP_W}

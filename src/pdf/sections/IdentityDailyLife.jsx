@@ -4,16 +4,12 @@
  *   1. One line of facts: food security, trade route, the active crisis where there is one.
  *   2. Daily life: the page's own lines, then the narrated passages where there are any.
  *   3. Culture.
- *
- * Editable fields:
- *   - daily.<time>
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
-import { ChapterBand, HairRule } from '../primitives/Dense.jsx';
-import { EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { ChapterBand, LabelBlock, Ledger } from '../primitives/Dense.jsx';
+import { type, palette, space } from '../theme.js';
 import { humanize, noLig } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { foodwaysLineOf } from '../../domain/foodways.js';
@@ -45,7 +41,7 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
   ].filter(Boolean).join(' · ');
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Daily life"
@@ -81,60 +77,30 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
       {/* ── Daily Life ───────────────────────────────────────── */}
       {(dailyLines.length > 0 || d.hasPassages) && (
         <View style={{ marginTop: space.sm }}>
-          <HairRule />
-          {dailyLines.map((line, i) => (
-            <Text key={`dl-${i}`} style={{ ...type.prose, fontSize: pt['9.5'], marginBottom: space.xs }}>
-              {line}
-            </Text>
-          ))}
-          {d.hasPassages ? (
-            d.passages.map((p, i) => (
-              <View key={`p-${i}`} style={{ marginBottom: space.sm }} wrap={false}>
-                <Text
-                  style={{
-                    ...type.label_plain,
-                    color: accent,
-                    fontSize: pt['9'],
-                    marginBottom: 2,
-                  }}
-                >
-                  {tokenCase(p.time)}
-                </Text>
-                <EditableProse
-                  name={`daily.${p.time.toLowerCase()}`}
-                  defaultValue={p.text || ''}
-                  lines={3}
-                  style={{ ...type.prose, fontSize: pt['9.5'] }}
-                />
-              </View>
-            ))
-          ) : null}
+          {dailyLines.length > 0 && (
+            <View style={{ borderTop: `0.75pt solid ${palette.ink}`, paddingTop: 6 }}>
+              {dailyLines.map((line, i) => <Text key={`dl-${i}`} style={{ ...type.prose, marginBottom: space.xs }}>{line}</Text>)}
+            </View>
+          )}
+          {/* the narrated hours of the day, each beside its name */}
+          {d.hasPassages && (
+            <View style={{ borderTop: `0.75pt solid ${palette.ink}`, marginTop: 4 }}>
+              {d.passages.map((p, i) => <LabelBlock key={`p-${i}`} first={i === 0} labelWidth={78} label={tokenCase(p.time)}><Text style={type.prose}>{p.text || ''}</Text></LabelBlock>)}
+            </View>
+          )}
         </View>
       )}
 
       {/* ── Structured cultural identity ─────────────────────── */}
       {(culture || cultureBlock.notesAuthored) && (
         <View style={{ marginBottom: space.sm }}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Culture</Text>
-          </GroupHead>
+          <Heading level={3}>Culture</Heading>
           {scopeLine && (
-            <Text
-              style={{
-                ...type.body,
-                color: palette.second,
-                fontSize: pt['8.5'],
-                fontStyle: 'italic',
-                marginBottom: 3,
-              }}
-            >
-              {scopeLine}
-            </Text>
+            <Text style={{ ...type.italic, marginBottom: 3 }}>{scopeLine}</Text>
           )}
           {/* the user's own notes are theirs and stay; the generated ones are two of the rows below, word for word */}
           {cultureBlock.notesAuthored && (
-            <Text style={{ ...type.body, fontSize: pt['8.5'], marginBottom: 3 }}>{noLig(cultureBlock.notes)}</Text>
+            <Text style={{ ...type.body, marginBottom: 3 }}>{noLig(cultureBlock.notes)}</Text>
           )}
           {culture && <CultureRows culture={culture} rawRows={cultureBlock.rows} foodwaysLine={foodwaysLineOf(settlement)} architectureLine={architectureLineOf(settlement, culture)} />}
         </View>
@@ -197,34 +163,7 @@ function CultureRows({ culture, rawRows, foodwaysLine, architectureLine }) {
 
   return (
     <View>
-      {rows.map(([label, value], index) => (
-        <View
-          key={`culture-${label}`}
-          style={{
-            flexDirection: 'row',
-            alignItems: 'flex-start',
-            paddingVertical: 2,
-            borderBottom: index < rows.length - 1
-              ? `0.3pt solid ${palette.border}`
-              : undefined,
-          }}
-        >
-          <Text
-            style={{
-              ...type.label_plain,
-              color: palette.muted,
-              width: 78,
-              fontSize: pt['7'],
-              marginRight: 5,
-            }}
-          >
-            {tokenCase(label)}
-          </Text>
-          <Text style={{ ...type.body, color: palette.ink, flex: 1, fontSize: pt['8.5'] }}>
-            {value}
-          </Text>
-        </View>
-      ))}
+      <Ledger labelWidth={78} rows={rows.map(([label, value]) => ({ label: tokenCase(label), value: '', after: value }))} />
     </View>
   );
 }

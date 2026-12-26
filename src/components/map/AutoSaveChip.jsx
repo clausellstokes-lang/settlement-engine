@@ -26,7 +26,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import { FS, swatch } from '../theme.js';
+import { FS, swatch, seenThrough } from '../theme.js';
 import { useStore } from '../../store';
 import { mapDirtyFingerprint } from './mapDirtyFingerprint.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -108,8 +108,8 @@ export default function AutoSaveChip({ saving = false }) {
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 6,
         padding: '3px 9px',
-        background: `${dotColor}10`,
-        border: `1px solid ${dotColor}45`,
+        background: seenThrough(dotColor, '10'),
+        border: `1px solid ${seenThrough(dotColor, '45')}`,
         fontSize: chromeFontSize(FS.xs, mobile), color: dirty || saving ? '#3A2F18' : MUTED,
         fontFamily: sans, fontWeight: 600,
         userSelect: 'none',
@@ -118,7 +118,7 @@ export default function AutoSaveChip({ saving = false }) {
       <span style={{
         width: 6, height: 6,
         background: dotColor,
-        boxShadow: saving ? `0 0 0 2px ${dotColor}30` : 'none',
+        boxShadow: saving ? `0 0 0 2px ${seenThrough(dotColor, '30')}` : 'none',
         animation: saving ? 'sf-asc-pulse 1.2s ease-in-out infinite' : 'none',
       }} />
       {label}

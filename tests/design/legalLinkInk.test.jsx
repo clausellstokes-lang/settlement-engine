@@ -36,7 +36,9 @@ const PAGES = [
   // Before: 1058b075…50e9.
   // Re-pinned (the owner's word, 2026-12-25): the account's file is gone, so the Terms no longer offer it (docs/chair/2026-12-25/account/STATE.md).
   // Before: 33154f64…50d8.
-  ['Terms', TermsPage, '4a5a23dc8dd11399d454f9937bbe45ce26408cab9c4433d47b8bfd367f961c41'],
+  // Re-pinned (a8befea783, 2026-12-25, the owner's order for short, plain pages): one sentence of the Founder's chair is said shorter, "There is nothing to
+  // renew or keep paying for, and no plan that can lapse." (was "There is no renewal, no plan that can lapse, and nothing to keep paying for."). Before: 4a5a23dc…1c41.
+  ['Terms', TermsPage, '4d1c884d9462b1e8b42d2d6638e601ddd47e14b5a960cf1972efced2e2bb9a27'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
@@ -66,7 +68,8 @@ const PAGES = [
   // Re-pinned the same day: nothing makes or reads the code of a sample settlement any more, so the page says it no more. Before: 1d0227ec…18e1.
   // Re-pinned on the joined copy (2026-12-25): with the sentence on pictures sent to Support, and the two lines on a settlement not saved,
   // and the pictures named where an account is deleted.
-  ['Privacy', PrivacyPage, '5a00e6919bddddf89e7f3d3cfb82afc0a4c331bc3ff2fda5d55a27bd1a5dff71'],
+  // Re-pinned (a8befea783, the same order): "We deliberately collect little." (was "We collect little, on purpose, and we tell you what."); the list of what is kept follows as before. Before: 5a00e691…ff71.
+  ['Privacy', PrivacyPage, '226e847ae282cff5f1deeda0b5734917cabce25ff2805611a8574d64d93ab864'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

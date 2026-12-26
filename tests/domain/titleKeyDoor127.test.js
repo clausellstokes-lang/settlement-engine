@@ -74,6 +74,8 @@ describe('127-17 (1): the door', () => {
  * file, reds here until it reads through the door or is listed with its reason.
  */
 const EXEMPT = Object.freeze({
+  // 2026-12-26, each read at its line
+  'src/domain/people/linesThatFit.js': { count: 2, reason: 'inert: the lord, the lady and the monarch stand in the pattern side by side; and whether a role begins "the ", as every face and every form does' },
   // 2026-12-22, the program's builds since, each read at its line
   'src/components/townPages/TownPersonPage.jsx': { count: 1, reason: 'the maker\'s own choice: whether the card\'s role is one of the list\'s rows (the row prints in its words, a typed one as typed)' },
   'src/domain/dossier/dossierSearch.js': { count: 1, reason: 'the search over the printed words: the words the page shows are what it must find' },

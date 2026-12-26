@@ -21,9 +21,10 @@ export function Callout({ tone = 'gold', title, kicker, children }) {
         </Text>
       )}
       {title && (
-        <Text minPresenceAhead={24} style={{ ...type.section, color: accent, fontSize: pt['13'], marginBottom: 4 }}>
-          {title}
-        </Text>
+        <View minPresenceAhead={40} style={{ marginTop: 9, marginBottom: 4 }}>
+          <View style={{ height: 0.75, backgroundColor: palette.ink, marginBottom: 7 }} />
+          <Text style={type.sub}>{title}</Text>
+        </View>
       )}
       {children}
     </View>

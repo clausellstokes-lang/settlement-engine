@@ -34,7 +34,7 @@
 .lk-ledger-necessity { color: var(--_rubric); }
 
 /* Food Security: a single rule sets the need apart from what comes in. */
-.lk-ledger-page tr:has(.lk-ledger-need) > * { border-top: 1px solid var(--_ink-strong); }
+.lk-ledger-page tr:has(.lk-ledger-need) > * { border-top: 1px solid var(--_rule); }
 
 /* Economic Flows: the filter words as plain-word tabs (real buttons), the one shown underlined. */
 .lk-ledger-filters { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0 0 0.4rem !important; }

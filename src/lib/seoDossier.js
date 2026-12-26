@@ -11,7 +11,7 @@
  * Seed-secret doctrine: only the public name + coarse enums the gallery page
  * already renders reach the head. No seed, DM note, or raw settlement blob.
  */
-import { ORIGIN, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
+import { ORIGIN, OG_IMAGE_DEFAULT, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
 import { makersWords, sharedDossierLine, sharedDossierTitle } from './sharedDossierLine.js';
 import { settlementCardImage } from '../domain/display/tierStockImage.js';
 
@@ -34,9 +34,11 @@ export function setSharedDossierMeta(dossier) {
 
   const cardTitle = sharedDossierTitle(name, dossier.maker?.displayName);
   const canonical = slug ? `${ORIGIN}/gallery/${encodeURIComponent(slug)}` : `${ORIGIN}/gallery`;
-  // the picture on the card: the one uploaded for the settlement, else the painting for its size (api/_galleryMeta.js, the crawler's head)
-  const own = settlementCardImage(dossier.imageUrl, dossier.tier);
-  const image = own ? (own.startsWith('/') ? `${ORIGIN}${own}` : own) : galleryCardImage(slug);
+  // the picture on the card, as in the crawler's head (api/_galleryMeta.js): the one uploaded for the settlement, else the card drawn for it,
+  // else (no server to draw one) the painting for its size
+  const drawn = galleryCardImage(slug);
+  const bare = settlementCardImage(dossier.imageUrl, drawn === OG_IMAGE_DEFAULT ? dossier.tier : null);
+  const image = bare ? (bare.startsWith('/') ? `${ORIGIN}${bare}` : bare) : drawn;
   const words = makersWords(dossier) || description;
 
   document.title = `${cardTitle} · ${SITE_NAME}`; // a card names the site on a line of its own, a browser's tab does not
@@ -46,7 +48,7 @@ export function setSharedDossierMeta(dossier) {
   upsertMeta('name', 'twitter:description', words);
   upsertMeta('name', 'description', words);
   setSocialImage(image, `${name}: a settlement shared on SettlementForge`);
-  if (own) for (const part of ['width', 'height', 'type']) document.querySelector(`meta[property="og:image:${part}"]`)?.remove(); // the house card's figures; the next page's head writes them again
+  if (image !== OG_IMAGE_DEFAULT) for (const part of bare ? ['width', 'height', 'type'] : ['type']) document.querySelector(`meta[property="og:image:${part}"]`)?.remove(); // the house card's figures (a drawn card has its size, and is no PNG); the next page's head writes them again
 
   upsertJsonLd('ld-gallery-item', {
     '@context': 'https://schema.org',

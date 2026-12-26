@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import SettlementDetail from '../SettlementDetail.jsx';
 import { OnCreateProvider } from '../settlementDetail/savedPlace.js';
+import { edgeStyle, savedAt } from '../../lib/edgeTurn.js';
 import { SR_ONLY } from '../settlements/LedgerHeads.jsx';
 
 /** The made draft's own bar (generate/WizardOutputToolbar.jsx): its seal's 38 px between two paddings of 12 px. */
@@ -21,8 +22,9 @@ export default function SavedOnCreate({ row, switched }) {
   const [said, setSaid] = useState('');
   useEffect(() => { if (slip) setSaid(slip); else if (switched) setSaid((now) => now || 'Saved to Library'); }, [slip, switched]);
   return (
-    <OnCreateProvider value>
-      <div data-saved-on-create="" style={AS_THE_DRAFTS_BAR}>
+    <OnCreateProvider value={String(row.id)}>
+      {/* THE SETTLEMENT'S OWN EDGE under Forge's address (EDGES 1): the draft's where it was saved from one in this visit, else its own, as in the Library */}
+      <div data-saved-on-create="" style={{ ...AS_THE_DRAFTS_BAR, ...edgeStyle(savedAt(row.id), true, true) }}>
         <p role="status" style={SR_ONLY}>{said}</p>
         <SettlementDetail detail={detail} setDetail={setDetail} />
       </div>

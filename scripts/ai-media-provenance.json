@@ -22,24 +22,20 @@
   },
   "_indemnity_standing_risk": "NOBODY INDEMNIFIES THE ESTATE. Higgsfield offers IP indemnification on the Enterprise plan only and the account was a paid consumer subscription; BytePlus's indemnity runs one way, toward BytePlus, and its section 7.5(c) voids protection where output was 'modified, transformed, or combined with products or services not provided by BytePlus' - which describes every file listed here. Not curable by any change in this repository; recorded so it is not re-found as a bug.",
   "_counts": {
-    "present": 71,
+    "present": 95,
     "absent": 0,
     "n/a": 23,
-    "total": 94
+    "total": 118
   },
   "_derived_marks": {
-    "what": "The brand derivatives the estate ships at the root of public/ are COMPOSITIONS: an estate-authored parchment ground, ink band, gold rule and Lora type, with a painted crop of the arrow header laid into them. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed those crops and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach.",
-    "cut_by": "scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp, deterministic and re-runnable (tests/build/brandDerivatives.test.js re-runs it and diffs).",
-    "from public/brand/seal.png": [
+    "what": "The icons the estate ships at the root of public/ are COMPOSITIONS: the painted seal round, without its two drips (of public/brand/seal-hot-wax.png the square at columns [2, 266) and rows [0, 264), masked to a disc of radius 131.5), on clear ground, the touch icon's on an estate-authored parchment. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed the seal and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach. The card of a link (public/og-craft.png, by night public/og-craft-night.png) shows most of a painting, so it is a row of its own, and so is each piece of a shared settlement's card under public/cards.",
+    "cut_by": "scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp and public/brand/seal-hot-wax.png, deterministic and re-runnable (tests/build/brandDerivatives.test.js re-runs it and diffs).",
+    "from public/brand/seal-hot-wax.png": [
       "public/favicon.ico",
       "public/favicon-32.png",
       "public/favicon-192.png",
       "public/favicon-512.png",
       "public/apple-touch-icon.png"
-    ],
-    "from public/brand/plaque.png": [
-      "public/og-default.png",
-      "public/og-craft.png"
     ],
     "why no packet": "An ICO has no metadata slot at all, and a 1.7 KB XMP packet on a 16 px tab icon is several times the icon. The origin is recorded here and in the two rows these descend from; the estate asserts nothing about these files that those rows do not already carry.",
     "from public/brand/ribbon/ribbon-body.png and ribbon-shadow.png": [
@@ -858,7 +854,7 @@
       "agent": "OpenAI",
       "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "the owner supplied the master on 2026-09-16; this tile (372x70, re-cut 2026-09-17) joins the eleven plain-wood gaps of the levelled strip cut from it, in painting order and then again in a different order, mirrored, leaves out the bright knot beside binding 7, matches each row's lighting and flattens the column brightness so it wraps seamlessly, no pixel synthesised, then one q90 WebP encode; on 2026-12-23 at the owner's order its light was evened with the strip's, with no picture model used",
+      "mapped_by": "the owner supplied the master on 2026-09-16; this tile (372x70, re-cut 2026-09-17) joins the eleven plain-wood gaps of the levelled strip cut from it, in painting order and then again in a different order, mirrored, leaves out the bright knot beside binding 7, matches each row's lighting and flattens the column brightness so it wraps seamlessly, no pixel synthesised, then one q90 WebP encode; on 2026-12-23 at the owner's order its light was evened with the strip's, with no picture model used; on 2026-12-26 at the owner's order its lower edge was set to the same straight line as the strip's: its outline alone was changed, the painting under it stays byte for byte",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",
@@ -873,6 +869,29 @@
       ],
       "restored": "2026-09-17"
     },
+    "public/brand/arrow/arrow-filler-night.webp": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71)",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "worked out from public/brand/arrow/arrow-filler.webp by scripts/derive-night-arrow.mjs on 2026-12-26 at the owner's order (by night the arrow's wood is ebony): the light and the grain of every pixel on a ramp of ebony, with no picture model used, then one q90 WebP encode",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
     "public/brand/arrow/arrow-strip.webp": {
       "origin": "openai:gpt-image@2026-09-16",
       "markers": "present",
@@ -881,7 +900,7 @@
       "agent": "OpenAI",
       "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "the owner supplied the master on 2026-09-16; this strip is cut from it (a subject mask, integer column shifts at the cord bindings to level the shaft, a crop at the top of the wooden shaft), then one q90 WebP encode; its first word was repainted from the painting's own pixels on 2026-12-16 at the owner's order; on 2026-12-23 at the owner's order its light was evened, its letters set near black, the wood beside the sign-in plate matched and each binding's threads varied from the painting's own, with no picture model used",
+      "mapped_by": "the owner supplied the master on 2026-09-16; this strip is cut from it (a subject mask, integer column shifts at the cord bindings to level the shaft, a crop at the top of the wooden shaft), then one q90 WebP encode; its first word was repainted from the painting's own pixels on 2026-12-16 at the owner's order; on 2026-12-23 at the owner's order its light was evened, its letters set near black, the wood beside the sign-in plate matched and each binding's threads varied from the painting's own, with no picture model used; on 2026-12-25 at the owner's order the seal in its plaque was painted over with the owner's hot wax seal (public/brand/seal-hot-wax.png, made with ChatGPT), without its drips and at the old seal's place and size, and one more q90 WebP encode; on 2026-12-26 at the owner's order the old paper that the first cut had left round the nock, the head and the feather and between the feather's barbs was taken out of the outline and the wood's lower edge was set to one straight line, from the painting's own pixels, with no picture model used, and one more q90 WebP encode",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",
@@ -896,6 +915,29 @@
       ],
       "restored": "2026-09-16"
     },
+    "public/brand/arrow/arrow-strip-night.webp": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71)",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "worked out from public/brand/arrow/arrow-strip.webp by scripts/derive-night-arrow.mjs on 2026-12-26 at the owner's order: by night the wood is ebony, the letters gold, the twine and the wax of the seal blue, and the fields of the two plates are blackened behind the letters; every pixel from the same pixel of the day's strip, its alpha unchanged, with no picture model used, then one q90 WebP encode",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
     "public/brand/plaque.png": {
       "origin": "openai:gpt-image@2026-09-16",
       "markers": "present",
@@ -904,7 +946,7 @@
       "agent": "OpenAI",
       "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs on 2026-09-19: the plaque at strip columns [121, 512) and rows [0, 63) - the plate's ornament tips [128, 505] plus the seven columns of plain wood that are all there is between the two cord bindings - scaled 2x with lanczos3 and feathered into transparency at its edges, no pixel synthesised",
+      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs on 2026-09-19: the plaque at strip columns [121, 512) and rows [0, 63) - the plate's ornament tips [128, 505] plus the seven columns of plain wood that are all there is between the two cord bindings - scaled 2x with lanczos3 and feathered into transparency at its edges, no pixel synthesised; cut again on 2026-12-25 from the strip whose seal is the owner's hot wax seal",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",
@@ -940,28 +982,47 @@
       ],
       "restored": "2026-12-22"
     },
-    "public/brand/seal.png": {
-      "origin": "openai:gpt-image@2026-09-16",
+    "public/brand/seal-night.png": {
+      "origin": "openai:chatgpt",
       "markers": "present",
-      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip.webp",
-      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "master": "the owner's painting, supplied in chat on 2026-12-18; the day it was made is not recorded; by way of public/brand/seal-hot-wax.png",
+      "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
       "agent": "OpenAI",
-      "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs on 2026-09-19: the wax seal struck in place of the wordmark's o, a disc measured at centre (387.0, 29.3) radius 21.0 strip px, squared at [365, 409) x [7, 51), scaled to 256 with lanczos3 and masked to the disc, no pixel synthesised",
-      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "mapped_by": "the same picture as public/brand/seal.png in blue wax, worked out by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order (by night the seal is blue): every pixel keeps its light and its place, and its hue is turned from crimson to blue (scripts/lib/nightWax.mjs), with no picture model used",
       "require": [
         "<x:xmpmeta",
         "trainedAlgorithmicMedia",
         "NOT a C2PA manifest",
-        "openai:gpt-image@2026-09-16",
-        "sfp:restoredOn=\"2026-09-19\""
+        "openai:chatgpt",
+        "sfp:restoredOn=\"2026-12-26\""
       ],
       "forbid": [
         "urn:c2pa",
         "Made with Google AI"
       ],
-      "restored": "2026-09-19"
+      "restored": "2026-12-26"
+    },
+    "public/brand/seal.png": {
+      "origin": "openai:chatgpt",
+      "markers": "present",
+      "master": "the owner's painting, supplied in chat on 2026-12-18; the day it was made is not recorded; by way of public/brand/seal-hot-wax.png",
+      "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
+      "agent": "OpenAI",
+      "credit": null,
+      "mapped_by": "the painting public/brand/seal-hot-wax.png whole, 268 by 336, with its two drips of wax, its colours brought to a palette of 256 so that a page loads it quickly, by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order (on the pages the seal has its drip, by day and by night), no pixel synthesised",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:chatgpt",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
     },
     "public/evolution/city.jpg": {
       "origin": "higgsfield:google-image@2026-07-18",
@@ -1303,6 +1364,28 @@
       ],
       "restored": "2026-08-24"
     },
+    "public/videos/realm-journey-night.mp4": {
+      "origin": "higgsfield:seedance_2_0@2026-07-18",
+      "markers": "present",
+      "master": "public/videos/realm-journey.mp4",
+      "model": "dreamina-seedance-2-0",
+      "agent": "BytePlus_ModelArk",
+      "generated": "2026-07-18",
+      "credit": null,
+      "mapped_by": "worked out from public/videos/realm-journey.mp4 frame by frame by scripts/derive-night-film.mjs on 2026-12-26 at the owner's order: the red road and its red star turned blue (scripts/lib/nightRoad.mjs), every other colour kept, encoded again with x264, with no picture model used; the signed manifest of the day's film cannot follow a changed copy, so this one carries the plain credit",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "seedance_2_0",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
     "public/videos/realm-journey.mp4": {
       "origin": "higgsfield:seedance_2_0@2026-07-18",
       "markers": "present",
@@ -1358,8 +1441,8 @@
     "public/backgrounds/compendium/powers.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
       "markers": "present",
-      "master": "references/site-plates/founders-charter.png",
-      "job": "9d74fc5a-2777-4d38-be28-d0a6d7e43b33",
+      "master": "references/site-plates/gallery-crier-alive.png",
+      "job": "01fe11c3-486c-41c2-9532-c6a3a188fa6e",
       "model": "Google (model not named by the master)",
       "agent": "Higgsfield",
       "generated": "2026-07-18",
@@ -1369,13 +1452,13 @@
         "trainedAlgorithmicMedia",
         "NOT a C2PA manifest",
         "Made with Google AI",
-        "9d74fc5a-2777-4d38-be28-d0a6d7e43b33"
+        "01fe11c3-486c-41c2-9532-c6a3a188fa6e"
       ],
       "forbid": [
         "urn:c2pa"
       ],
-      "derived_from": "public/backgrounds/founders-charter.jpg",
-      "derived_by": "COMPENDIUM-HUB 2026-11-10: a crop for the compendium landing tile, 800 x 320 webp q60, sharp .keepMetadata()"
+      "derived_from": "public/backgrounds/gallery.jpg",
+      "derived_by": "2026-12-26, the owner's order: another painting for this tile, the people in the square, 800 x 320 webp q60, sharp .keepMetadata()"
     },
     "public/backgrounds/compendium/institutions.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
@@ -1402,8 +1485,8 @@
     "public/backgrounds/compendium/magic-and-religion.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
       "markers": "present",
-      "master": "references/site-plates/dim-desk.png",
-      "job": "8c18ae5d-2072-40be-acd7-800bc412c8b2",
+      "master": "references/site-plates/evolution-4-town.png",
+      "job": "c4a06873-ecc2-45aa-b483-77daef5a1a48",
       "model": "Google (model not named by the master)",
       "agent": "Higgsfield",
       "generated": "2026-07-18",
@@ -1413,13 +1496,13 @@
         "trainedAlgorithmicMedia",
         "NOT a C2PA manifest",
         "Made with Google AI",
-        "8c18ae5d-2072-40be-acd7-800bc412c8b2"
+        "c4a06873-ecc2-45aa-b483-77daef5a1a48"
       ],
       "forbid": [
         "urn:c2pa"
       ],
-      "derived_from": "public/backgrounds/dim-desk.jpg",
-      "derived_by": "COMPENDIUM-HUB 2026-11-10: a crop for the compendium landing tile, 800 x 320 webp q60, sharp .keepMetadata()"
+      "derived_from": "public/backgrounds/evolution-4-town.jpg",
+      "derived_by": "2026-12-26, the owner's order: another painting for this tile, the standing stone beside the church, 800 x 320 webp q60, sharp .keepMetadata()"
     },
     "public/backgrounds/compendium/stress.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
@@ -1620,6 +1703,482 @@
         "Made with Google AI"
       ],
       "restored": "2026-12-12"
+    },
+    "public/og-craft.png": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/realm-table.png; by way of public/backgrounds/realm-table.jpg",
+      "job": "e07cddd5-2880-4ebb-9b36-e05a4fc0daaf",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the piece of public/backgrounds/realm-table.jpg at columns [329, 1647) and rows [9, 701), scaled to 1200x630 with lanczos3, under a veil of the paper's tone and with the grain of the site's own vellum; on it a sheet of that vellum and two lines in Lora; across the head the arrow of public/brand/arrow/arrow-strip.webp, a quarter smaller, with the plain wood of public/brand/arrow/arrow-filler.webp (both openai:gpt-image) in the place of its words and plates, and three words in Lora; under it the arrow's name plate, cut along its brass at 640 px, the small openwork in the middle of its head and foot taken from the arrow's other plate, where it is whole; across the foot the footer's dark ribbon with a line in Lora; one encode at quality 80",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "e07cddd5-2880-4ebb-9b36-e05a4fc0daaf",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/print/cover-thorp.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/evolution-1-thorp.png",
+      "job": "3d5ad072-5970-4b75-a589-6b4bd87d2c2b",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 2.88 vs runner-up 8.86",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "3d5ad072-5970-4b75-a589-6b4bd87d2c2b",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/evolution-1-thorp.jpg",
+      "derived_by": "2026-12-26, the printed dossier's cover: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/cover-hamlet.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/evolution-2-hamlet.png",
+      "job": "5415be9d-4843-4870-9ca6-5250720a67db",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 2.72 vs runner-up 9.48",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "5415be9d-4843-4870-9ca6-5250720a67db",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/evolution-2-hamlet.jpg",
+      "derived_by": "2026-12-26, the printed dossier's cover: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/cover-village.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/evolution-3-village.png",
+      "job": "671cab71-394c-402f-9e9c-693447dd83e4",
+      "model": "not established",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": null,
+      "mapped_by": "pixel RMS 2.67 vs runner-up 13.53",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "671cab71-394c-402f-9e9c-693447dd83e4",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/evolution-3-village.jpg",
+      "derived_by": "2026-12-26, the printed dossier's cover: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/cover-town.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/evolution-4-town.png",
+      "job": "c4a06873-ecc2-45aa-b483-77daef5a1a48",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 2.71 vs runner-up 10.71",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "c4a06873-ecc2-45aa-b483-77daef5a1a48",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/evolution-4-town.jpg",
+      "derived_by": "2026-12-26, the printed dossier's cover: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/cover-city.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/evolution-5-city.png",
+      "job": "a61706a3-1dc3-4415-92c2-8843eff2f4ee",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 2.56 vs runner-up 5.24",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "a61706a3-1dc3-4415-92c2-8843eff2f4ee",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/evolution-5-city.jpg",
+      "derived_by": "2026-12-26, the printed dossier's cover: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/cover-metropolis.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/evolution-6-metropolis.png",
+      "job": "16300457-ab0b-46ac-929a-3b05fd00f8e6",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 2.46 vs runner-up 5.58",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "16300457-ab0b-46ac-929a-3b05fd00f8e6",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/evolution-6-metropolis.jpg",
+      "derived_by": "2026-12-26, the printed dossier's cover: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/title-summary.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/settlements-mappa.png",
+      "job": "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 3.38 vs runner-up 49.27",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/settlements.jpg",
+      "derived_by": "2026-12-26, the printed dossier's title sheet: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/title-systems.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/settlements-mappa.png",
+      "job": "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 3.38 vs runner-up 49.27",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/settlements.jpg",
+      "derived_by": "2026-12-26, the printed dossier's title sheet: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/title-world.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/settlements-mappa.png",
+      "job": "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 3.38 vs runner-up 49.27",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/settlements.jpg",
+      "derived_by": "2026-12-26, the printed dossier's title sheet: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/print/title-notes.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/settlements-mappa.png",
+      "job": "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "pixel RMS 3.38 vs runner-up 49.27",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "9a56f06f-7304-456f-a7a5-84a1e4b48fad",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26",
+      "derived_from": "public/backgrounds/settlements.jpg",
+      "derived_by": "2026-12-26, the printed dossier's title sheet: the painting over a leaf of our own vellum, 1323 x 1870 jpeg q80, composed and credited by scripts/compose-print-art.mjs"
+    },
+    "public/og-craft-night.png": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/realm-table.png; by way of public/backgrounds/realm-table.jpg",
+      "job": "e07cddd5-2880-4ebb-9b36-e05a4fc0daaf",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "the same page as public/og-craft.png by night, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the same piece of public/backgrounds/realm-table.jpg at columns [329, 1647) and rows [9, 701), scaled to 1200x630 with lanczos3, under a heavier veil of the night's tone; what the night changes: the skin and the sheet are the night side of the site's own vellum, ebony (#2A2217), the arrow and its name plate are cut from public/brand/arrow/arrow-strip-night.webp with the plain wood of public/brand/arrow/arrow-filler-night.webp (both openai:gpt-image), so the wood is black and the seal in the plaque is blue wax, the three words on the wood are gold and the two lines on the sheet are cream, in Lora; the ribbon and its line are the day's; one encode at quality 92",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "e07cddd5-2880-4ebb-9b36-e05a4fc0daaf",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/thorpe.jpg": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "the origin given here is that of the arrow alone; the painting under it is public/backgrounds/thorpe.jpg, and the origin of that painting is not recorded (its own row says so, and this row claims nothing about it); the ground of the card of a shared settlement, for thorpes and hamlets by day, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the painting public/backgrounds/thorpe.jpg at columns [23, 1513) and rows [0, 782), scaled to 1200x630 with lanczos3 and moved down by 30 px, its own sky mirrored above it, under a slight veil of the paper's tone and with the grain of the site's own vellum; across its head the arrow of public/brand/arrow/arrow-strip.webp with the plain wood of public/brand/arrow/arrow-filler.webp in the place of its words and plates, no letter on it; one JPEG encode at quality 90",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/village.jpg": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "the origin given here is that of the arrow alone; the painting under it is public/backgrounds/village.jpg, and the origin of that painting is not recorded (its own row says so, and this row claims nothing about it); the ground of the card of a shared settlement, for villages and towns by day, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the painting public/backgrounds/village.jpg at columns [25, 1647) and rows [0, 852), scaled to 1200x630 with lanczos3 and moved down by 100 px, its own sky mirrored above it, under a slight veil of the paper's tone and with the grain of the site's own vellum; across its head the arrow of public/brand/arrow/arrow-strip.webp with the plain wood of public/brand/arrow/arrow-filler.webp in the place of its words and plates, no letter on it; one JPEG encode at quality 90",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/city.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/city-regraded.png; by way of public/backgrounds/city.jpg",
+      "job": "6e5ad398-c47f-40fa-8af1-0ee1b8258215",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "the ground of the card of a shared settlement, for cities and metropolises by day, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the painting public/backgrounds/city.jpg at columns [25, 1647) and rows [0, 852), scaled to 1200x630 with lanczos3 and moved down by 100 px, its own sky mirrored above it, under a slight veil of the paper's tone and with the grain of the site's own vellum; across its head the arrow of public/brand/arrow/arrow-strip.webp with the plain wood of public/brand/arrow/arrow-filler.webp (both openai:gpt-image) in the place of its words and plates, no letter on it; one JPEG encode at quality 90",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "6e5ad398-c47f-40fa-8af1-0ee1b8258215",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/sheet.jpg": {
+      "origin": "openai:chatgpt",
+      "markers": "present",
+      "master": "the owner's painting, supplied in chat on 2026-12-18; the day it was made is not recorded; by way of public/brand/seal.png",
+      "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
+      "agent": "OpenAI",
+      "credit": null,
+      "mapped_by": "two bands of the card of a shared settlement by day, one under the other, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the site's own vellum for the patch behind the name, and the dark ribbon with the site's name in Lora; of the painting it shows the seal alone, scaled from public/brand/seal.png with lanczos3, in the place of the name's o; the vellum, the ribbon and the letters are the site's own, with no picture model used; one JPEG encode at quality 90",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:chatgpt",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/thorpe-night.jpg": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip-night.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "the origin given here is that of the arrow alone; the painting under it is public/backgrounds/thorpe.jpg, and the origin of that painting is not recorded (its own row says so, and this row claims nothing about it); the ground of the card of a shared settlement, for thorpes and hamlets by night, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the painting public/backgrounds/thorpe.jpg at columns [23, 1513) and rows [0, 782), scaled to 1200x630 with lanczos3 and moved down by 30 px, its own sky mirrored above it, under a slight veil of the night's tone and with the grain of the site's own vellum; across its head the arrow of public/brand/arrow/arrow-strip-night.webp with the plain wood of public/brand/arrow/arrow-filler-night.webp in the place of its words and plates, no letter on it; one JPEG encode at quality 90",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/village-night.jpg": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip-night.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "the origin given here is that of the arrow alone; the painting under it is public/backgrounds/village.jpg, and the origin of that painting is not recorded (its own row says so, and this row claims nothing about it); the ground of the card of a shared settlement, for villages and towns by night, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the painting public/backgrounds/village.jpg at columns [25, 1647) and rows [0, 852), scaled to 1200x630 with lanczos3 and moved down by 100 px, its own sky mirrored above it, under a slight veil of the night's tone and with the grain of the site's own vellum; across its head the arrow of public/brand/arrow/arrow-strip-night.webp with the plain wood of public/brand/arrow/arrow-filler-night.webp in the place of its words and plates, no letter on it; one JPEG encode at quality 90",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/city-night.jpg": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/city-regraded.png; by way of public/backgrounds/city.jpg",
+      "job": "6e5ad398-c47f-40fa-8af1-0ee1b8258215",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "the ground of the card of a shared settlement, for cities and metropolises by night, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the painting public/backgrounds/city.jpg at columns [25, 1647) and rows [0, 852), scaled to 1200x630 with lanczos3 and moved down by 100 px, its own sky mirrored above it, under a slight veil of the night's tone and with the grain of the site's own vellum; across its head the arrow of public/brand/arrow/arrow-strip-night.webp with the plain wood of public/brand/arrow/arrow-filler-night.webp (both openai:gpt-image) in the place of its words and plates, no letter on it; one JPEG encode at quality 90",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "6e5ad398-c47f-40fa-8af1-0ee1b8258215",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/cards/sheet-night.jpg": {
+      "origin": "openai:chatgpt",
+      "markers": "present",
+      "master": "the owner's painting, supplied in chat on 2026-12-18; the day it was made is not recorded; by way of public/brand/seal-night.png",
+      "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
+      "agent": "OpenAI",
+      "credit": null,
+      "mapped_by": "two bands of the card of a shared settlement by night, one under the other, put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the site's own vellum for the patch behind the name, and the dark ribbon with the site's name in Lora; of the painting it shows the seal alone, in blue wax, scaled from public/brand/seal-night.png with lanczos3, in the place of the name's o; the vellum, the ribbon and the letters are the site's own, with no picture model used; one JPEG encode at quality 90",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:chatgpt",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
     }
   },
   "_originals": {

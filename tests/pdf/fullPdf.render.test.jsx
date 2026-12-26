@@ -268,10 +268,9 @@ describe('SettlementPDF full-document render lane', () => {
 // kind:
 //   'page' — component returns a <Page> (via PageChrome); wrap in <Document>.
 //   'view' — component returns a <View> fragment; wrap in <Document><Page>.
+// 2026-12-26: Contents lists the pages under their tabs, each with the number of its first sheet.
 const SAMPLE_TOC = [
-  { no: '01', title: 'Overview', note: 'systems' },
-  { no: '02', title: 'Tonight at the Table', note: 'quick prep' },
-  { no: '05', title: 'Plot Hooks & Quests' },
+  { title: 'Summary', chapters: [{ key: 'overview', title: 'Overview' }, { key: 'tonight', title: 'Tonight' }, { key: 'plotHooks', title: 'Plot hooks' }] },
 ];
 
 const SECTIONS = [
@@ -292,7 +291,7 @@ const SECTIONS = [
 
 function sectionProps(name) {
   if (name === 'TableOfContents') {
-    return { settlement: townSettlement, narrativeMode: false, entries: SAMPLE_TOC };
+    return { settlement: townSettlement, narrativeMode: false, parts: SAMPLE_TOC, pageNoOf: () => 4 };
   }
   if (name === 'SupplyChainFlow') {
     // Metropolis maximizes the town-plus grouping branch. Falls back to the town

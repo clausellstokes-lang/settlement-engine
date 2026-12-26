@@ -18,9 +18,8 @@
  *   docs/samples/organic-craft/logo/device-{light,dark,one-ink}.svg
  *   docs/samples/organic-craft/logo/device-heavy-{light,dark}.svg
  *
- * The device is still LIVE in the dossier: src/pdf/primitives/HouseDeviceSeal.jsx and
- * HouseCountersealSeal.jsx strike it as the charter's vector mark, and this file is
- * where its drawn form is proved not to have drifted.
+ * The device stands on no surface any more (the owner, 2026-12-25: the logo is the wax
+ * seal). This file is where its drawn form is proved not to have drifted.
  *
  * Regenerate: node scripts/gen-organic-logo.mjs
  */

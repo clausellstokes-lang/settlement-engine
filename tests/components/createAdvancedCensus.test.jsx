@@ -54,6 +54,7 @@ const held = (stored) => {
  * new name; every other row, and the number of rows, is the stored one.
  * RE-AIMED 2026-12-23 (RUN 9, 3faa094465, rows 336 and 393): the arena and the docks print one name on every page, "Great arena" (was "Colosseum and arena") and
  * "Docks and wharves" (was "Docks and port facilities").
+ * RE-AIMED 2026-12-26 (6842e0c3f8, the names the pages print): "and" is written out in the names of the bowyers, on this form as on every page.
  */
 const RENAMED_HEADS = Object.freeze({
   'Access to external mill': 'Access to a mill', 'Advanced water infrastructure': 'Great aqueducts', 'Aqueduct or water system': 'Aqueduct and cisterns',
@@ -63,6 +64,7 @@ const RENAMED_HEADS = Object.freeze({
   'Multiple garrisons': 'Garrisons', 'Multiple market squares': 'Market squares', 'Multiple monasteries': 'Monasteries',
   'Palace/government complex': 'Palace and government complex', 'Small prison/stocks': 'Small prison and stocks',
   'Warden\u2019s Lodge': 'Warden\u2019s lodge', 'Weavers/Textile workers': 'Weavers and textile workers',
+  'Bowyer & fletcher': 'Bowyer and fletcher', 'Bowyers & fletchers (guild)': 'Bowyers and fletchers (guild)',
 });
 /**
  * RE-AIMED 2026-12-24 (the names of resources): five resources print under a shorter name, and their group stands A to Z by the

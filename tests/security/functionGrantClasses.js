@@ -148,6 +148,8 @@
  * SUPPORT PICTURES (2026-12-25), by hand, by the grants migration 268 states: the Support page's call, its half that keeps the pictures, the list
  * and the storage rule's question, USER (revoked from public and anon, granted to authenticated by name), each in SIGNED_IN_ONLY; the two calls of
  * account-actions and the worker's list, SERVER; the one helper, NOBODY; the trigger function, TRIGGER. USER +4, SERVER +3, NOBODY +1, TRIGGER +1.
+ * AN EXAMPLE'S ADDRESS (2026-12-26), by hand, by the grants migration 270 states: set_example_address(uuid,text), USER (revoked from public, anon and
+ * authenticated, granted to authenticated by name; privileged people alone, checked inside), also in SIGNED_IN_ONLY. USER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -178,6 +180,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "send_support_message(text,text,text,text,text,text[])": "a message to Support with pictures: signed in alone; 268 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
+  "set_example_address(uuid,text)": "staff call it signed in from the browser; 270 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_founder_chair_bio(text)": "a holder's own line: a chair's holder alone, signed in; 255 revokes it from anon and public",
@@ -441,6 +444,11 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_holder_houses()": 'NOBODY', // 260
   "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
   "_priced_houses_here(jsonb)": 'NOBODY', // 264
+  "_economy_prose_faced(jsonb,text[],boolean)": 'NOBODY', // 272
+  "_pressing_line_faced(jsonb)": 'NOBODY', // 272
+  "_safety_line_faced(text,boolean,boolean,boolean,boolean)": 'NOBODY', // 272
+  "_safety_lines_faced(jsonb)": 'NOBODY', // 272
+  "_says_again(text,text)": 'NOBODY', // 272
   "_reader_lives_by(jsonb,text[])": 'NOBODY', // 260
   "_reader_move_kinds()": 'NOBODY', // 260
   "_reader_moves_unsaid(jsonb,jsonb,jsonb,text[],boolean)": 'NOBODY', // 260
@@ -846,6 +854,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_auto_reload_settings(boolean,integer,integer,integer)": 'USER',
   "set_curated(uuid,boolean,integer)": 'USER',
   "set_dossier_eye(uuid,text,boolean)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "set_example_address(uuid,text)": 'USER', // 270
   "set_featured(uuid,boolean,integer)": 'USER',
   "set_featured_map(uuid,boolean,integer)": 'USER',
   "set_founder_chair_bio(text)": 'USER', // 255

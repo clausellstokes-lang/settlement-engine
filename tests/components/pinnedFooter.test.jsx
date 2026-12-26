@@ -314,8 +314,8 @@ describe('(c) phones keep the in-flow footer; the landing hero letterboxes on de
     // bare ground between the painting and the foot, since the page itself is the window high. On a
     // phone the painting is therefore the whole window high and reaches the foot; the bar's height
     // is kept as room beneath its words, so they stand where they stood.
-    expect(heroSection.style.minHeight).toBe('100vh');
-    expect(heroSection.style.paddingBottom).toBe(`calc(${SP.xxl}px + ${BOTTOM_NAV_H})`);
+    expect(heroSection.style.minHeight).toBe('100svh');
+    expect(heroSection.style.paddingBottom).toBe(`calc(68px + ${BOTTOM_NAV_H})`);
   });
 
   test('640 to 1023 px /terms: the footer lies in the flow with its desktop look, and the page clears the bottom bar', () => {
@@ -566,8 +566,8 @@ describe('(g) the links row is the band: a stable hook, and the home button is t
     expect(container.querySelectorAll(`[${FOOTER_LINKS_ATTR}]`).length).toBe(1);
     const next = container.querySelector(`[${FOOTER_LINKS_ATTR}] + *`);
     expect(next.getAttribute('aria-label'), 'the band ends at the home button').toBe('SettlementForge home');
-    // RULED-1 row F: "© 2026 SettlementForge. Simulated from constraints." (two spans, the row's gap between them)
-    expect([...next.nextElementSibling.children].map((el) => el.textContent)).toEqual(['© 2026 SettlementForge.', 'Simulated from constraints.']);
+    // the owner, 2026-12-25: the copyright alone (the line beside it left the footer)
+    expect([...next.nextElementSibling.children].map((el) => el.textContent)).toEqual(['© 2026 SettlementForge.']);
     // The hook changes nothing about how the row looks.
     expect(nav.getAttribute('style')).toBe('display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;');
   });

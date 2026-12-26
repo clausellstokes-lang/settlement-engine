@@ -32,6 +32,7 @@ export function greensIn(text) {
 const LEAVE = [
   ['src/design/tokens.js', '', 'the values themselves: a colour is defined here and printed nowhere'],
   ['src/components/theme.js', '', 'the names the values are read by'],
+  ['src/styles/night.css', '', 'the night\'s values of the same greens: the same marks, printed nowhere here'],
   ['src/styles/organicVars.css', 'blotsuccess', 'the green blot under pale words ("Save to Library")'],
   ['src/design/organic/instruments.js', 'blotSuccess', 'the same blot'],
   ['src/components/primitives/Button.jsx', '--oc-btn-blotsuccess', 'the same blot'],

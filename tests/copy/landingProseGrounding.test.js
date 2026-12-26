@@ -360,12 +360,12 @@ describe('the keys the rewrite retired stay retired', () => {
     // them can pass because a whole copy block was emptied or renamed — which is
     // exactly how a "the key is gone" assertion outlives the thing it guards.
     expectAbsentWithAnchor(Object.keys(landing.realm), 'whyTraceTag', 'whyTraceTitle', 'landing.realm copy block');
-    // RE-AIMED 2026-12-26: `brief.visit` went with the forging visit (the button says "Visit Cnocby" from its own place), so it is held gone
-    // like the others, and the sibling they stand on is the line that names the plot hooks still in the dossier.
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'more', 'landing.brief copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'more', 'landing.brief copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'forgeExact', 'more', 'landing.brief copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'visit', 'more', 'landing.brief copy block');
+    // RE-AIMED 2026-12-26: the block's `visit` is gone (its press is the samples' own), so it is held gone like the others, and the sibling that
+    // travels is `library`.
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'library', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'library', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'forgeExact', 'library', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'visit', 'library', 'landing.brief copy block');
     expectAbsentWithAnchor(Object.keys(landing.forge), 'cta', 'waypoint', 'landing.forge copy block');
     expectAbsentWithAnchor(Object.keys(landing.commons), 'cta', 'waypoint', 'landing.commons copy block');
     // The two "Read on" hand-offs were cut as signposts (RULED-1 L7, 2026-12-08), keys and links together.

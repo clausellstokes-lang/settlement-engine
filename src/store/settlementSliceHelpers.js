@@ -20,6 +20,7 @@ import { makeActionResult } from './actionResult.js';
 import { remapNpcLocks, locksAfterFullGenerate } from '../domain/locksPreservation.js';
 import { persistCampaignState, persistSaveUpdate } from './campaignSliceShared.js';
 import { saves as savesService } from '../lib/saves.js';
+import { keepEdge } from '../lib/edgeTurn.js';
 
 // A+ P0.1: persistSaveUpdate is UNIFIED. The canon settlement path (applyEvent,
 // undoLastEvent, destroySavedSettlement) imports
@@ -387,6 +388,9 @@ export function remapPinnedNpcsAfterRegen(get, set, preservation) {
 export function bindActiveSaveId(_get, set, saveId) {
   if (saveId == null) return;
   set(state => {
+    // THE EDGE IT WAS FORGED WITH stays while this document is open, in the Library too; from the next load the settlement has its own (EDGES 1).
+    // A draft alone: a settlement opened from the Library has a save behind it already.
+    if (state.activeSaveId == null) keepEdge(saveId);
     state.activeSaveId = saveId;
     // THE WORLD IS NOW A ROW IN THE ACCOUNT'S LIBRARY, so it stops being this device's anonymous draft.
     // See claimSettlementForAccount for why one field beats a flag.

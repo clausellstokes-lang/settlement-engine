@@ -1,4 +1,4 @@
-import { GOLD, GOLD_DEEP, INK, MUTED, BORDER, CARD, FS, SP, sans } from '../theme.js';
+import { GOLD, GOLD_DEEP, INK, MUTED, BORDER, CARD, FS, SP, sans, seenThrough, STAYS } from '../theme.js';
 import { tx } from '../../copy/index.js';
 
 /**
@@ -34,9 +34,9 @@ function Step({ id, index, here, active, compact, onStep, label, hint }) {
       style={{
         width: dot, height: dot, borderRadius: '50%', flexShrink: 0,
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        background: here ? GOLD : active ? `${GOLD}2e` : CARD,
+        background: here ? GOLD : active ? seenThrough(GOLD, '2e') : CARD,
         border: `1.5px solid ${active ? GOLD : BORDER}`,
-        color: here ? INK : active ? GOLD_DEEP : MUTED,
+        color: here ? STAYS.INK : active ? GOLD_DEEP : MUTED,
         fontFamily: sans, fontSize: compact ? FS.micro : FS.xs, fontWeight: 800,
       }}
     >

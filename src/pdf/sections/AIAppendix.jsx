@@ -1,199 +1,79 @@
 /**
- * AIAppendix — chapter 13. ONLY rendered when narrativeMode is true.
+ * AIAppendix: the page Guidance, printed only on a narrated copy whose narration wrote it, last in the book.
  *
- * Four AI-only sub-sections, in order:
- *   • DM Compass       — 3 ready-to-run hooks, 2 red-flag warnings, 1 twist
- *   • Identity Markers — 4–6 concrete sensory / physical details
- *   • Friction Points  — 3–5 named small-scale interpersonal grievances
- *   • Connections Map  — 4–8 NPC ↔ faction / institution edges
- *
- * Visually distinct from the rest of the dossier: slate accent rule, its
- * tint background tones, and an "AI-AUTHORED" eyebrow on every sub-block so
- * the GM remembers this content was generated, not derived from raw rules.
+ * Four parts, in order: the DM's compass (red flags, adventure hooks, one turn for a slow evening), what sets the place apart, its
+ * small grievances, and who is tied to whom. The page stands under the head every narrated sheet carries.
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { Section } from '../primitives/Section.jsx';
+import { ChapterBand, LabelBlock } from '../primitives/Dense.jsx';
+import { PlainLines } from './Register.jsx';
 import { Heading } from '../primitives/Heading.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { type, palette } from '../theme.js';
 import { cap, oneCapital, safe } from '../lib/format.js';
+
+/** Whether the page has anything in it: with no guidance written it is left out of the book, its line in Contents and its tab's title sheet with it (ORDER.md, ruling 4). @param {any} vm */
+export function appendixHolds(vm) {
+  const a = vm?.aiAppendix; const c = a?.dmCompass;
+  const some = (list) => Array.isArray(list) && list.some((x) => textOf(x));
+  return !!a && (some(c?.hooks) || some(c?.redFlags) || !!textOf(c?.twist) || some(a.identityMarkers) || some(a.frictionPoints) || a.connectionsMap?.length > 0);
+}
 
 export function AIAppendix({ settlement, chapter = null, narrativeMode, vm }) {
   // Defence-in-depth: only render when narrative content actually exists.
-  if (!narrativeMode || !vm.aiAppendix) return null;
+  if (!narrativeMode || !appendixHolds(vm)) return null;
   const a = vm.aiAppendix;
-
-  const hasDmCompass = !!(a.dmCompass && (
-    (a.dmCompass.hooks || []).length ||
-    (a.dmCompass.redFlags || []).length ||
-    a.dmCompass.twist
-  ));
+  const hasFlags = a.dmCompass?.redFlags?.length > 0;
+  const hasHooks = a.dmCompass?.hooks?.length > 0;
+  const twist = textOf(a.dmCompass?.twist);
+  const hasDmCompass = hasFlags || hasHooks || !!twist;
   const hasIdentity = (a.identityMarkers || []).length > 0;
   const hasFriction = (a.frictionPoints || []).length > 0;
   const hasConnections = (a.connectionsMap || []).length > 0;
 
-  if (!hasDmCompass && !hasIdentity && !hasFriction && !hasConnections) {
-    return null;
-  }
-
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
-      <Section chapter={chapter} title="Guidance" accent={palette.ai}>
-        {/* ── DM COMPASS ──────────────────────────────────────────── */}
-        {hasDmCompass && (
-          <View style={{ marginBottom: space.lg }}>
-            {/* the groups A to Z by the words printed, the lines in each as written (LISTS 212) */}
-            {(a.dmCompass.redFlags || []).length > 0 && (
-              <View style={{ marginBottom: space.sm }}>
-                <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'], marginBottom: 6 }}>
-                  Red flags
-                </Text>
-                {a.dmCompass.redFlags.map((f, i) => (
-                  <View key={`rf-${i}`} style={{ flexDirection: 'row', marginBottom: 4 }} wrap={false}>
-                    <Text style={{ ...type.body_em, color: palette.bad, marginRight: 6 }}>•</Text>
-                    <Text style={{ ...type.body, flex: 1 }}>{textOf(f)}</Text>
-                  </View>
-                ))}
-              </View>
-            )}
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
+      <ChapterBand chapter={chapter} title="Guidance" />
+      {/* the groups A to Z by the words printed, the lines in each as written (LISTS 212) */}
+      {(hasFlags || hasHooks || twist) && (
+        <>
+          {hasFlags && <Part first title="Red flags"><PlainLines lines={a.dmCompass.redFlags.map(textOf)} /></Part>}
+          {hasHooks && <Part first={!hasFlags} title="Adventure hooks"><PlainLines lines={a.dmCompass.hooks.map(textOf)} /></Part>}
+          {twist && <Part first={!hasFlags && !hasHooks} title="If the session is dragging"><Text style={type.body}>{twist}</Text></Part>}
+        </>
+      )}
 
-            {(a.dmCompass.hooks || []).length > 0 && (
-              <View style={{ marginBottom: space.sm }}>
-                <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'], marginBottom: 6 }}>
-                  Adventure hooks
-                </Text>
-                {a.dmCompass.hooks.map((h, i) => (
-                  <View
-                    key={`h-${i}`}
-                    style={{
-                      flexDirection: 'row',
-                      alignItems: 'flex-start',
-                      paddingVertical: 6,
-                      borderBottom:
-                        i < a.dmCompass.hooks.length - 1
-                          ? `0.3pt solid ${palette.border}`
-                          : undefined,
-                    }}
-                    wrap={false}
-                  >
-                    <Text
-                      style={{
-                        ...type.label_em,
-                        color: palette.ai,
-                        width: 24,
-                        fontSize: pt['9'],
-                      }}
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </Text>
-                    <Text style={{ ...type.body, flex: 1 }}>{textOf(h)}</Text>
-                  </View>
-                ))}
-              </View>
-            )}
+      {hasIdentity && (
+        <Part first={!hasDmCompass} title="What sets it apart">
+          {a.identityMarkers.map((m, i) => (!textOf(m) ? null : m?.label
+            ? <LabelBlock key={`im-${i}`} first={i === 0} label={oneCapital(cap(safe(m.label)))}><Text style={type.body}>{textOf(m)}</Text></LabelBlock>
+            : <View key={`im-${i}`} wrap={false} style={{ paddingVertical: 4.6, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}><Text style={type.body}>{textOf(m)}</Text></View>))}
+        </Part>
+      )}
 
-            {a.dmCompass.twist && (
-              <View style={{ marginBottom: space.sm }}>
-                <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'], marginBottom: 6 }}>
-                  If the session is dragging
-                </Text>
-                <Text style={type.body}>{textOf(a.dmCompass.twist)}</Text>
-              </View>
-            )}
-          </View>
-        )}
-
-        {/* ── IDENTITY MARKERS ────────────────────────────────────── */}
-        {hasIdentity && (
-          <View style={{ marginBottom: space.lg }}>
-            <Heading level={3} color={palette.ai}>What sets it apart</Heading>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-              {a.identityMarkers.map((m, i) => (
-                <View
-                  key={`im-${i}`}
-                  style={{
-                    width: '48%',
-                    paddingBottom: 4,
-                    borderBottom: `0.3pt solid ${palette.border}`,
-                    marginBottom: 6,
-                  }}
-                  wrap={false}
-                >
-                  {m.label && (
-                    <Text style={{ ...type.label, color: palette.ai, fontSize: pt['7.5'], marginBottom: 2 }}>
-                      {oneCapital(cap(safe(m.label)))}
-                    </Text>
-                  )}
-                  <Text style={{ ...type.body, color: palette.ink }}>{textOf(m)}</Text>
-                </View>
-              ))}
+      {hasFriction && (
+        <Part first={!hasDmCompass && !hasIdentity} title="Grievances">
+          {orderByName(a.frictionPoints, whoOf).map((fp, i) => (
+            <View key={`fp-${i}`} wrap={false} style={{ paddingVertical: 3, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+              {(fp.who || fp.parties) && <Text style={type.body_em}>{whoOf(fp)}</Text>}
+              <Text style={type.body}>{textOf(fp)}</Text>
             </View>
-          </View>
-        )}
+          ))}
+        </Part>
+      )}
 
-        {/* ── FRICTION POINTS ─────────────────────────────────────── */}
-        {hasFriction && (
-          <View style={{ marginBottom: space.lg }}>
-            <Heading level={3} color={palette.ai}>Grievances</Heading>
-            {orderByName(a.frictionPoints, whoOf).map((fp, i) => (
-              <View
-                key={`fp-${i}`}
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'flex-start',
-                  paddingVertical: 6,
-                  borderBottom:
-                    i < a.frictionPoints.length - 1
-                      ? `0.3pt solid ${palette.border}`
-                      : undefined,
-                }}
-                wrap={false}
-              >
-                <Text
-                  style={{
-                    ...type.label_em,
-                    color: palette.ai,
-                    width: 24,
-                    fontSize: pt['9'],
-                  }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </Text>
-                <View style={{ flex: 1 }}>
-                  {(fp.who || fp.parties) && (
-                    <Text style={{ ...type.body_em, color: palette.ink, marginBottom: 1 }}>{whoOf(fp)}</Text>
-                  )}
-                  <Text style={type.body}>{textOf(fp)}</Text>
-                </View>
-              </View>
-            ))}
-          </View>
-        )}
-
-        {/* ── CONNECTIONS MAP ─────────────────────────────────────── */}
-        {hasConnections && (
-          <View>
-            <Heading level={3} color={palette.ai}>Connections</Heading>
-            {orderByName(orderByName(a.connectionsMap, (c) => endOf(c.to || c.target || c.b)), (c) => endOf(c.from || c.source || c.a)).map((c, i) => (
-              <View
-                key={`cm-${i}`}
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  paddingVertical: 5,
-                  borderBottom:
-                    i < a.connectionsMap.length - 1 ? `0.3pt solid ${palette.border}` : undefined,
-                }}
-                wrap={false}
-              >
-                <Text style={{ ...type.body, color: palette.ink, flex: 1 }}>{connectionLine(c, settlement)}</Text>
-              </View>
-            ))}
-          </View>
-        )}
-      </Section>
+      {hasConnections && (
+        <Part first={!hasDmCompass && !hasIdentity && !hasFriction} title="Connections">
+          <PlainLines lines={orderByName(orderByName(a.connectionsMap, (c) => endOf(c.to || c.target || c.b)), (c) => endOf(c.from || c.source || c.a)).map((c) => connectionLine(c, settlement))} />
+        </Part>
+      )}
     </PageChrome>
   );
+}
+
+/** One part of the page: its heading, then its lines. The first stands right under the page's own rule and draws none. */
+function Part({ title, first = false, children }) {
+  return <><Heading level={3} line={!first}>{title}</Heading>{children}</>;
 }
 
 function textOf(item) {

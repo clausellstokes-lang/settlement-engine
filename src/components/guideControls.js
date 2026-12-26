@@ -126,6 +126,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'New ticket': 'src/components/account/AccountTickets.jsx',
   'AI model': 'src/components/account/AccountModelPreferenceField.jsx',
   'Delete account': 'src/components/account/AccountDeleteAccount.jsx',
+  'Automatic': 'src/components/account/AccountLookSection.jsx',
   'Product updates': 'src/lib/emailPreferences.js',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
   'Hide marks': 'src/components/editKit/markedPages.js',

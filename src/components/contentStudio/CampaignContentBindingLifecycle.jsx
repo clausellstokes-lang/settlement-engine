@@ -14,7 +14,7 @@ import {
   FS,
   MUTED as MUT,
   SECOND as SEC,
-  swatch,
+  swatch, seenThrough,
 } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
@@ -98,8 +98,8 @@ function ReviewPanel({ review, currentBinding, busy, onCancel, onConfirm }) {
       role="group"
       aria-label="Campaign content binding confirmation"
       style={{
-        border: `1px solid ${swatch.magic}55`,
-        background: `${swatch.magic}08`,
+        border: `1px solid ${seenThrough(swatch.magic, '55')}`,
+        background: seenThrough(swatch.magic, '08'),
         padding: '9px 10px',
         marginTop: 8,
       }}

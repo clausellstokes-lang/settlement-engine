@@ -245,54 +245,12 @@ const CHART_CENSUS = Object.freeze([
     figure: 'model.storageMonths.toFixed(1)',
     verdict: 'one-source', sharedOn: ['storageMonths'],
   },
-  // ── PRINT
-  {
-    id: 'pdf-defense-threat-row',
-    path: 'src/pdf/sections/DefenseSecurity.jsx', dim: 'width',
-    drawn: '`${Math.max(0, Math.min(100, row.score))}%`',
-    figure: 'scoreWordPrinted(row.status)', // re-read at the join, 2026-12-22, as the screen's row above
-    // The chapter reads a VIEW-MODEL row, so the link is two hops: the body slice binds
-    // `threatReadiness` to the shared display reader, and that reader mints `status` from
-    // the very `score` this bar is drawn from. `through` pins the middle hop, so neither
-    // end can be re-wired without this row being re-read.
-    verdict: 'derived',
-    via: {
-      module: 'src/domain/display/defenseDisplay.js',
-      symbol: 'threatReadiness',
-      field: 'status: scoreBand(score)',
-      through: { module: 'src/pdf/lib/viewModelBodySlices.js', link: 'threatReadiness = deriveDefenseReadiness(' },
-    },
-  },
-  {
-    id: 'pdf-history-timeline-dot',
-    path: 'src/pdf/sections/HistoryFounding.jsx', dim: 'left',
-    drawn: '`${pct}%`',
-    figure: 'age === 1', // re-read at the join, 2026-12-22: the axis is named at its two ends, "Founding (… years ago)" and "Now"
-    // The dot's position and the axis it is read against are both cut from the settlement's `age`: the dot through
-    // (age − yearsAgo) / span, the axis' own end through `age`.
-    verdict: 'one-source', sharedOn: ['age'],
-  },
+  // ── PRINT: none. 2026-12-26, the print's new look: a score stands as a small ruler of strokes (Dense.jsx :: Ruler, handed the very score its word
+  // is read from), the years as strokes on the axis; the tiles of Faith and war went with their flex. Their four rows left with them.
   // `pdf-system-state-dimension` left with its bar (row 1501, 2026-12-22): the printed chapter is the
   // page's Foundations, a word for each and no drawn run. Its screen twin
   // (src/components/settlement/SystemStateBar.jsx) is outside CENSUS_TREES.
   // ── NOT CHARTS (the detector's own false positives, kept rather than filtered)
-  {
-    id: 'faithwar-stat-flex-default',
-    path: 'src/pdf/sections/FaithWar.jsx', dim: 'flex', drawn: 'flex = 1', figure: null,
-    verdict: 'layout',
-    why: 'A component PROP DEFAULT (`function Stat({ …, flex = 1 })`), not a drawn share. The'
-      + ' detector reads the assignment pattern as a dynamic flex value; it is kept in the census'
-      + ' rather than filtered out, because a filter that hides a shape also hides the day that'
-      + ' shape starts carrying a record.',
-  },
-  {
-    id: 'faithwar-stat-flex-passthrough',
-    path: 'src/pdf/sections/FaithWar.jsx', dim: 'flex', drawn: 'flex', figure: null,
-    verdict: 'layout',
-    why: 'The same prop, passed through to the View that draws the tile. No record is read on'
-      + ' either side of it: `flex` arrives from the call site as a layout weight and leaves as'
-      + ' one, so there is no figure for it to disagree with.',
-  },
   {
     id: 'workbench-arrow-clearance',
     path: 'src/components/dossier/SettlementWorkbench.jsx', dim: 'top',
@@ -567,7 +525,8 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
     // and `history-timeline-tick`. 17 + 2 = 19.
     // 19 → 17 (row 1515, 2026-12-22): LOST `pdf-economics-produced` and `pdf-economics-needed`; the print's food account is
     // the page's, rows of figures with no drawn run.
-    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(14); // and row 1501's bar, and the two food runs of the print's Overview (row 1489)
+    // 14 → 10 (the print's new look, 2026-12-26): the print's four rows left, see PRINT above
+    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(10); // and row 1501's bar, and the two food runs of the print's Overview (row 1489)
     expect(new Set(CHART_CENSUS.map((r) => r.id)).size).toBe(CHART_CENSUS.length);
     for (const row of CHART_CENSUS) {
       expect(typeof row.id, JSON.stringify(row)).toBe('string');
@@ -592,7 +551,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
 
   it('ARM 3 — a one-source pair really reads one field, and exactly the declared one', () => {
     const graded = CHART_CENSUS.filter((r) => r.verdict === 'one-source');
-    expect(graded.length).toBeGreaterThanOrEqual(7); // 12 → 7: row 1501's bar, the two food runs of the print's Overview (row 1489), and the two runs of the print's food block (row 1515)
+    expect(graded.length).toBeGreaterThanOrEqual(6); // 7 → 6 (2026-12-26): the print's axis of years. 12 → 7: row 1501's bar, the two food runs of the print's Overview (row 1489), and the two runs of the print's food block (row 1515)
     for (const row of graded) {
       const bindings = bindingsOf(row.path);
       const drawn = resolvedFields(row.drawn, bindings);
@@ -609,7 +568,8 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
     // THE SWITCH: 5 to 3, the five derived rows of the food bar left with the bar. SET TO THE LIVE COUNT, 3 → 2 (CURES AFTER 8,
     // 2026-12-18, the chair's ruling of 22:55 UTC, after the walk was widened): LOST the two History rows (LOOK WORLD A 1,
     // `d09b37a12`, merge 56); BROUGHT BACK `history-timeline-tick`. 1 + 1 = 2.
-    expect(derived.length).toBeGreaterThanOrEqual(2);
+    // 2 → 1 (2026-12-26): the print's row of a threat, whose bar is a ruler now.
+    expect(derived.length).toBeGreaterThanOrEqual(1);
     for (const row of derived) {
       const consumer = codeOf(row.path);
       expect(consumer.includes(row.via.symbol), `${row.id}: ${row.path} no longer reads ${row.via.symbol}`).toBe(true);

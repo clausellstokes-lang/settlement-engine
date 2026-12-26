@@ -120,11 +120,11 @@ describe('MS-1 ROUTES: the readers that escaped the printed lists read them', ()
     // is the last and the page's foot follows it; the row of the faith, first, prints none either, and the next row follows it directly
     const grain = text.indexOf('Grain and bread');
     expect(grain, 'the chain\'s row prints (non-vacuity)').toBeGreaterThan(-1);
-    expect(text[grain + 1]).toBe('Running');
+    expect(text[grain + 1]).toBe(' · Running'); // 2026-12-26: a chain's state stands in the line of its name, after a middle dot
     expectAbsentWithAnchor(text, 'OUT Baked goods', 'Grain and bread', 'the row reads whole, with no OUT cell');
     expect(text[grain + 2], 'the foot follows directly').toBe('SettlementForge');
     const faith = text.indexOf('Faith and worship');
-    expect(text.slice(faith, faith + 3), 'the next row follows directly').toEqual(['Faith and worship', 'Running', 'Foraging and smallholding']);
+    expect(text.slice(faith, faith + 3), 'the next row follows directly').toEqual(['Faith and worship', ' · Running', 'Foraging and smallholding']);
     const chain = town.economicState.activeChains.find((/** @type {any} */ c) => c.chainId === 'grain');
     expect(chain.outputs, 'the record holds the output (non-vacuity)').toContain('Baked goods');
     expect(chainOutputsShown(chain, town)).toEqual([]);

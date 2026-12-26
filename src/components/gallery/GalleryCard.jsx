@@ -17,6 +17,7 @@ import {
   SP,
   sans,
   serif_,
+  STAYS,
 } from '../theme.js';
 import { formatDate, formatNumber, human, populationLabel, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
@@ -93,7 +94,7 @@ export default function GalleryCard({ item, onOpen, onVote, voting }) {
               background: GOLD,
               // Ink-on-gold, the house AA badge pairing (7.6:1) — the
               // white-on-gold this carried was the retired 2.4:1 failure.
-              color: INK,
+              color: STAYS.INK,
               fontFamily: sans,
               fontSize: chromeFontSize(FS.xxs, mobile),
               fontWeight: 950,

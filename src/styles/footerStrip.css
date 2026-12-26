@@ -14,8 +14,8 @@
   height: calc(var(--wash-strip-dt) + 1px);
   pointer-events: none;
   background: var(--dark-strip-ground);
-  -webkit-mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
-  mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--wash-strip) calc(0px - var(--ribbon-x, 0px)) 0 / calc(100% + var(--ribbon-x, 0px)) 100% no-repeat;
+  mask: var(--wash-strip) calc(0px - var(--ribbon-x, 0px)) 0 / calc(100% + var(--ribbon-x, 0px)) 100% no-repeat;
 }
 @media print {
   .page-strip::before { content: none; }

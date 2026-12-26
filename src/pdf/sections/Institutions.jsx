@@ -11,19 +11,17 @@
  */
 import CardVoice from '../primitives/CardVoice.jsx'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { institutionCardId } from '../../domain/voices/cardIds.js';
-import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
+import { Text } from '../primitives/PrintText.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
-  ChapterBand, ChapterHeadline, KeyValRow, Tag,
+  ChapterBand, ChapterHeadline, 
 } from '../primitives/Dense.jsx';
 import { servicesHeadline } from '../lib/headlines.js';
-import { Pill } from '../primitives/Pill.jsx';
-import { type, palette, space, factionColors, pt } from '../theme.js';
+import { type, palette, space, pt, SIZE } from '../theme.js';
 import { cap, label, humanize, hookText } from '../lib/format.js';
 import { anchorTarget } from '../primitives/EntityRef.jsx';
 import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { institutionBackers } from '../../domain/dossier/powerSupport.js';
-import { edged } from '../../design/edgedBox.js';
 // TAIL-EXPORTS-PDF-2 (rulings E3/E17): under a crisis a house or a service row that lives on what it stops is marked by
 // the tabs' one leaf (domain/display/crisisStoppedRow.js), and the chapter says once that its descriptions are of
 // ordinary times. The words are the leaf's.
@@ -69,7 +67,7 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
   ]);
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Institutions"
@@ -93,265 +91,82 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
       {/* ── Per-category blocks ──────────────────────────────── */}
       {groups.map(({ members: list }) => {
         const cat = (list[0].category || 'other').toLowerCase();
-        const catStats = countStatuses(list);
-        return (
-          <View key={`cat-${cat}`} style={{ marginBottom: space.sm }}>
-            <CategoryHeader cat={cat} count={list.length} stats={catStats} />
-            <CategoryGrid items={list} catKey={cat} entityIndex={index} servicesByHouse={servicesByHouse} backsByHouse={backsByHouse} town={settlement} rawById={rawById} voices={voices} connectionFor={connectionFor} />
-          </View>
-        );
+        return list.map((inst, k) => (
+          <InstitutionCard key={`${cat}-${k}`} stood={chapter?.stood} group={groupPrinted(cat)} count={list.length} troubles={troublesOf(list)} at={k} inst={inst} idx={`${cat}-${k}`} entityIndex={index} services={servicesByHouse?.get(inst.name)} backs={backsByHouse?.get(institutionDisplayName(inst))} town={settlement} raw={rawById?.get(inst.id)} voices={voices} connection={connectionFor?.(rawById?.get(inst.id)?.name)} />
+        ));
       })}
+      {detailed.some(isCustom) && <KeyLine marks={[CUSTOM_MARK]} />}
     </PageChrome>
   );
 }
 
-/**
- * About the height of a tall row of cards: the head of a kind goes to the next page with its first row. Measured 2026-12-26 over 36 settlements: with 130 six heads
- * stood alone at a page's foot, with 160 three, with 190 none.
- */
-const CARD_ROW = 190;
+/** A house the maker wrote. @param {any} inst */
+const isCustom = (inst) => String(inst.source || '').toLowerCase() === 'custom';
 
-function CategoryHeader({ cat, count, stats }) {
-  return (
-    <GroupHead
-      ahead={CARD_ROW}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 3,
-        paddingBottom: 2,
-        borderBottom: `0.5pt solid ${palette.border}`,
-      }}
-    >
-      <View
-        style={{
-          width: 8,
-          height: 8,
-          borderRadius: 4,
-          backgroundColor: factionColors[cat] || palette.gold,
-          marginRight: 5,
-        }}
-      />
-      <Text style={{ ...type.label_em, color: palette.ink, fontSize: pt['9'] }}>
-        {`${groupPrinted(cat)} (${count})`}
-      </Text>
-      <View style={{ flex: 1 }} />
-      {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} hampered</Tag>}
-      {stats.degraded > 0 && <Tag tone="warn">{stats.degraded} degraded</Tag>}
-      {stats.vulnerable > 0 && <Tag tone="warn">{stats.vulnerable} vulnerable</Tag>}
-    </GroupHead>
-  );
+/** What the houses of a kind suffer from, counted, a line each: "1 hampered". None where all are well. @param {any[]} list */
+function troublesOf(list) {
+  const n = (/** @type {string} */ word) => list.filter((i) => (i.status || 'healthy').toLowerCase() === word).length;
+  return [['impaired', 'hampered'], ['degraded', 'degraded'], ['vulnerable', 'vulnerable']].map(([key, word]) => (n(key) ? `${n(key)} ${word}` : '')).filter(Boolean);
 }
 
-/**
- * 2-col grid of institution cards. Half the page width per card so the
- * category sections stack tighter and the chapter fits on one page in
- * the common case.
- */
-function CategoryGrid({ items, catKey, entityIndex, servicesByHouse, backsByHouse, town, rawById, voices = null, connectionFor = null }) {
-  const rows = [];
-  for (let i = 0; i < items.length; i += 2) {
-    rows.push([items[i], items[i + 1] || null]);
-  }
-  return (
-    <View>
-      {rows.map((pair, ri) => (
-        <View key={`r-${catKey}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }} wrap={false}>
-          <View style={{ flex: 1, marginRight: 4 }}>
-            {pair[0] && <InstitutionCard inst={pair[0]} idx={`${catKey}-${ri}-a`} entityIndex={entityIndex} services={servicesByHouse?.get(pair[0].name)} backs={backsByHouse?.get(institutionDisplayName(pair[0]))} town={town} raw={rawById?.get(pair[0].id)} voices={voices} connection={connectionFor?.(rawById?.get(pair[0].id)?.name)} />}
-          </View>
-          <View style={{ flex: 1 }}>
-            {pair[1] && <InstitutionCard inst={pair[1]} idx={`${catKey}-${ri}-b`} entityIndex={entityIndex} services={servicesByHouse?.get(pair[1].name)} backs={backsByHouse?.get(institutionDisplayName(pair[1]))} town={town} raw={rawById?.get(pair[1].id)} voices={voices} connection={connectionFor?.(rawById?.get(pair[1].id)?.name)} />}
-          </View>
-        </View>
-      ))}
-    </View>
-  );
-}
+/** The units a house is known for, A to Z. @param {any} inst @returns {string} */
+const notableOf = (inst) => (Array.isArray(inst.notableUnits) ? orderByName(inst.notableUnits.map(label).filter(Boolean), (w) => w).join(', ') : typeof inst.notableUnits === 'string' ? inst.notableUnits : '');
 
-function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
+const SMALL = { ...type.small, marginTop: 1 };
+/** A smaller line with its name before it, as the page's entries carry them. */
+function Line({ name, children }) {
+  return <Text style={SMALL}><Text style={type.label_plain}>{`${name}: `}</Text>{children}</Text>;
+}
+function InstitutionCard({ inst, idx, group = '', count = 0, troubles = [], at = 0, stood = null, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
   const status = (inst.status || 'healthy').toLowerCase();
-  // Phase-D: this card is the anchor TARGET for any institution id reference.
   const anchor = anchorTarget(entityIndex, inst.id);
   const tone = STATUS_TONE[status] || 'muted';
-  // §14 — custom institutions added by the user. Print equivalent of the web's
-  // shimmering gold row: a gold tint (goldBg) + gold outline + a ✦ marker.
-  const isCustom = String(inst.source || '').toLowerCase() === 'custom';
-  // E17: the leaf's mark leads the description of ordinary times, as the Institutions tab's card prints it.
   const description = markedOnPage(town, 'house', raw, inst.description);
-  const supply = supplyOfHouse(town, raw?.name)?.pill ?? null; // "Trade dependent", as the Institutions page's entry says it
+  const supply = supplyOfHouse(town, raw?.name)?.pill ?? null;
   const meta = [
-    inst.subCategory ? { label: 'Type', value: humanize(inst.subCategory) } : null,
-    inst.leader ? {
-      label: 'Head',
-      value: typeof inst.leader === 'string' ? inst.leader : (inst.leader.name || label(inst.leader)),
-    } : null,
-    inst.building ? {
-      label: 'Building',
-      value: typeof inst.building === 'string' ? inst.building : (inst.building.name || label(inst.building)),
-    } : null,
-    inst.staffing ? { label: 'Staff', value: inst.staffing } : null,
-    inst.capacity ? { label: 'Capacity', value: inst.capacity } : null,
-    inst.prominence ? { label: 'Scale', value: humanize(inst.prominence) } : null,
-    inst.chainDepth != null ? { label: 'Chain', value: `depth ${inst.chainDepth}` } : null,
-    // SW-8 RENAME-POWERS (the owner's map, B2): the source key `faction_boost` stays; its words leave the page.
-    // ROUND THREE, ruling (b): the other sources ("Required", "Generated", "Cascade", "Coherence Repair")
-    // are the generator's provenance, the PDF twin of the roster's "REQ": they leave the card. A house a
-    // power raised says so in words under this row (row 1535); a custom house keeps its own mark.
-    inst.founded ? {
-      label: 'Established',
-      value: typeof inst.founded === 'number' ? `${inst.founded}` : inst.founded,
-    } : null,
+    inst.subCategory ? ['Type', humanize(inst.subCategory)] : null,
+    inst.leader ? ['Head', typeof inst.leader === 'string' ? inst.leader : (inst.leader.name || label(inst.leader))] : null,
+    inst.building ? ['Building', typeof inst.building === 'string' ? inst.building : (inst.building.name || label(inst.building))] : null,
+    inst.staffing ? ['Staff', inst.staffing] : null, inst.capacity ? ['Capacity', inst.capacity] : null,
+    inst.prominence ? ['Scale', humanize(inst.prominence)] : null, inst.chainDepth != null ? ['Chain', `depth ${inst.chainDepth}`] : null, inst.founded ? ['Established', `${inst.founded}`] : null,
   ].filter(Boolean);
-
+  const [cName, ...cRest] = connection ? String(connection).split(': ') : [];
   return (
-    <View
-      id={anchor}
-      style={{
-        padding: 5,
-        ...edged(`0.4pt solid ${isCustom ? palette.gold : palette.border}`, `2pt solid ${palette[tone] || palette.muted}`),
-        borderRadius: 2,
-        backgroundColor: isCustom ? palette.goldBg : palette.card,
-        minHeight: 60,
-      }}
-      wrap={false}
-    >
-      {/* Title row */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
-          <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'] }}>
-            {/* ROUND THREE, ruling (a): the card's title is the house's label, the one display leaf. */}
-            {houseNameShownIn(raw || inst, town) /* NAMES BUILD 6 (CN-4): the door reads the record's own house, the stored name */}
-          </Text>
-          {isCustom && (
-            <Text style={{ color: palette.gold, fontSize: pt['9'], marginLeft: 3 }}>*</Text>
-          )}
-        </View>
-        {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
-        {supply && <Pill tone={supplyInkOf(supply) === 'quiet' ? 'muted' : 'bad'}>{supply}</Pill>}
-      </View>
-
-      {meta.length > 0 && <KeyValRow pairs={meta} />}
-      {inst.source === 'faction_boost' && (
-        <Text style={{ ...type.caption, color: palette.ink, fontSize: pt['8'] }}>Founded by a power</Text>
-      )}
-
-      {description && (
-        <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, marginTop: 2, lineHeight: 1.35 }}>
-          {description}
+    <KindRow id={anchor} wrap={String(description || '').length > 3000} stood={stood} of={`houses-${group}`} k={at} kind={group} sub={at === 0 ? troubles : []} count={count} width={96}>
+      <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>
+        {houseNameShownIn(raw || inst, town)}{isCustom(inst) ? <Text style={{ color: palette.gold }}>{' *'}</Text> : null}
+        {status !== 'healthy' ? <Text style={{ ...type.pill, color: palette[tone] }}>{`   ${status === 'impaired' ? 'Hampered' : cap(status)}`}</Text> : null}
+        {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.muted : palette.bad }}>{`   ${supply}`}</Text> : null}
+      </Text>
+      {meta.length > 0 && <Text style={SMALL}>{meta.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{v}</Text>)}</Text>}
+      {inst.source === 'faction_boost' && <Text style={SMALL}>Founded by a power</Text>}
+      {description && <Text style={{ ...type.body, lineHeight: 1.36 }}>{description}</Text>}
+      {raw && <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />}
+      {(connection || backs.length > 0) && (
+        <Text style={SMALL}>
+          {connection ? (cRest.length ? <><Text style={type.label_plain}>{`${cName}: `}</Text>{cRest.join(': ')}</> : connection) : null}
+          {backs.length > 0 ? <><Text style={type.label_plain}>{`${connection ? '   ' : ''}Backs: `}</Text>{orderByName(backs.map((b) => powerSentenceName(b)), (b) => b).join(', ')}</> : null}
         </Text>
       )}
-      {/* THE CARD'S ONE QUOTE (S-G1), as the screen's card carries it */}
-      {raw && (
-        <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />
-      )}
-
-      {connection ? (
-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second, marginTop: 2 }}>{connection}</Text>
-      ) : null}
-
-      {inst.statusReason && (
-        <Text style={{
-          ...type.caption,
-          color: palette[tone] || palette.muted,
-          fontSize: pt['7.5'],
-          fontStyle: 'italic',
-          marginTop: 1,
-        }}>
-          {inst.statusReason}
-        </Text>
-      )}
-
-      {/* X-40/X-45: the powers the house stands behind, the screen's Backs line in print. ONE
-          text line, label and names together: the two-text block in its own view (the shape
-          the Services block uses below) made the renderer emit an invalid border geometry
-          wherever a non-wrapping card met a page break once the heights changed (pdfkit
-          "unsupported number"); a single line never did, measured lane by lane. */}
-      {backs.length > 0 && (
-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second, marginTop: 2 }}>
-          <Text style={{ color: palette.muted }}>Backs: </Text>
-          {orderByName(backs.map((b) => powerSentenceName(b)), (b) => b).join(', ')}
-        </Text>
-      )}
-
+      {inst.statusReason && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.statusReason}</Text>}
       {services.length > 0 && (
-        <View style={{ marginTop: 2 }}>
-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted }}>Services</Text>
-          {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => (
-            <Text key={`sv-${idx}-${i}`} style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
-              <Text style={{ color: palette.ink }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>
-              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town)))}
-            </Text>
-          ))}
-        </View>
-      )}
-
-      {inst.products?.length > 0 && (
-        <View style={{ marginTop: 2 }}>
-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted }}>Produces</Text>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
-            {orderByName(inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean), (w) => w).join(', ')}
-          </Text>
-        </View>
-      )}
-
-      {inst.requirements?.length > 0 && (
-        <View style={{ marginTop: 2 }}>
-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.warn }}>Needs</Text>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
-            {orderByName(inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean), (w) => w).join(', ')}
-          </Text>
-        </View>
-      )}
-
-      {inst.notableUnits && (
-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, marginTop: 1 }}>
-          <Text style={{ color: palette.faint }}>Notable: </Text>
-          {typeof inst.notableUnits === 'string'
-            ? inst.notableUnits
-            : (Array.isArray(inst.notableUnits)
-              ? orderByName(inst.notableUnits.map(label).filter(Boolean), (w) => w).join(', ')
-              : '')}
-        </Text>
-      )}
-
-      {inst.pressures?.length > 0 && (
-        <View style={{ marginTop: 1 }}>
-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.bad }}>Pressures</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-            {inst.pressures.slice(0, 4).map((p, i) => (
-              <Tag key={`pr-${idx}-${i}`} tone="warn">{label(p) || humanize(String(p))}</Tag>
-            ))}
-          </View>
-        </View>
-      )}
-
-      {inst.plotHooks?.length > 0 && (
-        <View style={{ marginTop: 2 }}>
-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.gold }}>Hooks</Text>
-          {inst.plotHooks.slice(0, 2).map((h, i) => {
-            const t = hookText(h);
-            if (!t) return null;
-            return (
-              <View key={`ih-${idx}-${i}`} style={{ flexDirection: 'row', marginBottom: 1, alignItems: 'flex-start' }}>
-                <Text style={{ color: palette.gold, marginRight: 3, fontSize: pt['8'] }}>•</Text>
-                <Text style={{ ...type.body, fontSize: pt['8'], flex: 1, lineHeight: 1.3 }}>{t}</Text>
-              </View>
-            );
+        <Text style={SMALL}>
+          <Text style={type.label_plain}>{'Services: '}</Text>
+          {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => {
+            const said = markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town));
+            return <Text key={`sv-${idx}-${i}`}>{i > 0 ? ' ' : ''}<Text style={{ fontWeight: 700 }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>{said ? `: ${said}` : '.'}</Text>;
           })}
-        </View>
-      )}
-
-      {inst.notes && (
-        <Text style={{ ...type.italic, fontSize: pt['8'], color: palette.muted, marginTop: 2 }}>
-          {inst.notes}
         </Text>
       )}
-    </View>
+      {inst.products?.length > 0 && <Line name="Produces">{orderByName(inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean), (w) => w).join(', ')}</Line>}
+      {inst.requirements?.length > 0 && <Line name="Needs">{orderByName(inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean), (w) => w).join(', ')}</Line>}
+      {notableOf(inst) && <Line name="Notable">{notableOf(inst)}</Line>}
+      {inst.pressures?.length > 0 && <Line name="Pressures">{inst.pressures.slice(0, 4).map((p) => label(p) || humanize(String(p))).filter(Boolean).join(', ')}</Line>}
+      {inst.plotHooks?.length > 0 && inst.plotHooks.slice(0, 2).map((h, i) => (hookText(h) ? <Line key={`h-${i}`} name="Hook">{hookText(h)}</Line> : null))}
+      {inst.notes && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.notes}</Text>}
+    </KindRow>
   );
 }
-
-// ── Helpers ────────────────────────────────────────────────────
 
 /**
  * The service rows of `availableServices`, keyed by the DISPLAY name of the institution each
@@ -376,16 +191,8 @@ function servicesByDisplayName(availableServices) {
   return map;
 }
 
-function countStatuses(list) {
-  const out = { impaired: 0, degraded: 0, vulnerable: 0, healthy: 0 };
-  for (const i of list) {
-    const k = (i.status || 'healthy').toLowerCase();
-    if (out[k] != null) out[k]++;
-  }
-  return out;
-}
-
 export default Institutions;
+import { CUSTOM_MARK, KeyLine, KindRow } from './Register.jsx';
 import { serviceLinePrinted } from '../../domain/display/serviceLinePrinted.js'; import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves
 import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W4: the stored category as printed

@@ -35,14 +35,16 @@ describe('the head of the Power page, in print', () => {
   test('the government, the power in the seat and the ruler, each its own line, and the line why', () => {
     const vm = buildViewModel({ settlement: queen });
     const said = textOf(<PowerStructure settlement={queen} vm={vm} />);
-    const at = (label) => said[said.indexOf(label) + 2]; // "Government", ": ", the value
+    const at = (label) => said[said.indexOf(`${label}:`) + 1]; // 2026-12-26: a row of the ledger, "Government:", then the value
     expect(said).toContain('Who runs this settlement');
     expect(at('Government')).toBe('Merchant Queen');
     const seat = vm.power.factions.find((f) => f.isGoverning);
-    expect(at('The seat')).toBe(`Merchants (${seat.powerLabel.toLowerCase()})`);
+    expect([at('The seat'), said[said.indexOf('The seat:') + 2]]).toEqual(['Merchants', ` (${seat.powerLabel.toLowerCase()})`]);
     expect(at('Public legitimacy')).toBe(`${vm.power.legitimacy.label[0]}${vm.power.legitimacy.label.slice(1).toLowerCase()}`);
     expect(at('Stability')).toBeTruthy();
-    expect(at('Ruler')).toMatch(/^.+, Merchant Queen$/);
+    // 2026-12-26: as on the page the name alone is bold, the office a piece of its own behind it
+    expect(at('Ruler')).toBeTruthy();
+    expect(said[said.indexOf('Ruler:') + 2]).toBe(', Merchant Queen');
     // RE-AIMED 2026-12-25: "One family keeps the seat." was said after it with no reason; the Government row above says it, so it is gone, by 7772bd93b1
     expect(said).toContain('The Merchants rule because no other power here is as strong.');
     expectAbsentWithAnchor(said.join(''), 'One family keeps the seat', 'no other power here is as strong');
@@ -50,7 +52,7 @@ describe('the head of the Power page, in print', () => {
     expect(all).not.toMatch(/GOVERNING|GOVERNANCE|PUBLIC LEGITIMACY|STABILITY|POWER DISTRIBUTION|Governance fractured/); // anchored: the head's lines are asserted above
     const powers = vm.power.factions.filter((f) => !f.of);
     expect(all).toContain(`The powers (${powers.length})`);
-    expect(all).toContain(`Merchants · Holds the seat · ${seat.power}% · ${seat.powerLabel}`);
+    expect(all).toContain(`Merchants   Holds the seat · ${seat.power}% · ${seat.powerLabel}`);
     expect(all.split('Holds the seat ·')).toHaveLength(2);
   });
   test('the government is never a power: one row a power, and no card or segment bears its name', () => {
@@ -69,14 +71,14 @@ describe('the head of the Power page, in print', () => {
     expect(powerHeadline({ head: vm.power.head, factions: [{ name: 'Elders', isGoverning: true, power: 30 }, { name: 'Religion', power: 39 }] })).toBe('The Elders hold the seat, but more weight lies with Religion.');
     expect(powerHeadline({ head: vm.power.head, factions: [{ name: 'Elders', isGoverning: true, power: 30 }] })).toBe('The Elders rule.');
     const cover = textOf(<Cover settlement={council} vm={vm} />).join(' | ');
-    expect(cover).toContain('Governed by | Merchant Council | ·  | Merchants');
+    expect(cover).toContain('Governed by: | Merchant Council |  ·  | Merchants'); // 2026-12-26: a ruled field, its label with a colon
   });
   test('a record with no seat prints its government on one line, and no seat beside it', () => {
     expect(governmentHeadOf(plain)).toBeNull();
     const vm = buildViewModel({ settlement: plain });
     expect(vm.power.head).toBeNull();
-    expect(textOf(<PowerStructure settlement={plain} vm={vm} />)).toContain('Government');
-    expect(textOf(<PowerStructure settlement={plain} vm={vm} />)).not.toContain('The seat'); // anchored: the same chapter is asserted to print its government
+    expect(textOf(<PowerStructure settlement={plain} vm={vm} />)).toContain('Government:');
+    expect(textOf(<PowerStructure settlement={plain} vm={vm} />)).not.toContain('The seat:'); // anchored: the same chapter is asserted to print its government
   });
 });
 

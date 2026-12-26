@@ -51,6 +51,7 @@ import AccountSupportSection from './account/AccountSupportSection.jsx';
 import AccountDataPrivacySection from './account/AccountDataPrivacySection.jsx';
 import AccountEmailPreferencesSection from './account/AccountEmailPreferencesSection.jsx';
 import AccountBookmarksSideSection from './account/AccountBookmarksSideSection.jsx'; // FIRST SCREEN 2, T-26 point 2 (j)
+import AccountLookSection from './account/AccountLookSection.jsx';
 import AccountAiKeysSection from './account/AccountAiKeysSection.jsx';
 import AccountMessagesSection from './account/AccountMessagesSection.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
@@ -519,6 +520,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           stored changes. */}
       {section === 'preferences' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: space['space-7'] }}>
+          <AccountLookSection />
           <AccountEmailPreferencesSection />
           <AccountBookmarksSideSection />
         </div>

@@ -34,12 +34,12 @@ export const DEFAULT_DESCRIPTION = doorClosed(DOOR.REALM) ? 'Living tabletop-RPG
 
 // The site-default unfurl card (1200×630 PNG). Raster, because Facebook, X,
 // LinkedIn, Slack, Discord et al. do not rasterize SVG.
-// The PAINTED share card (ODQ §934.17): the arrow header's plaque — wordmark and
-// wax seal together — under Lora type, matching the static og:image in index.html.
-// It kept this path through the re-cut on purpose: og-craft.png is the URL every
+// The card of a link (scripts/derive-brand-marks.mjs, THE CARD): the name, the motto and
+// the seal on a sheet of the site's paper, matching the static og:image in index.html.
+// It kept this path through every new look on purpose: og-craft.png is the URL every
 // unfurl cache in the wild already holds, and moving it would blank them.
 export const OG_IMAGE_DEFAULT = `${ORIGIN}/og-craft.png`;
-export const OG_IMAGE_ALT_DEFAULT = 'SettlementForge: living settlements for game masters';
+export const OG_IMAGE_ALT_DEFAULT = 'SettlementForge: Living Worlds For Game Masters. Freedom, Consequence, Exploration. Our Towns Hold Together. Yours Can Too.';
 
 // Supabase project URL, inlined at build. The dynamic OG endpoint is a
 // verify_jwt=false edge function, so an unfurl bot fetches it keyless (the same
@@ -51,7 +51,7 @@ function supabaseUrl() {
 
 /**
  * The dynamic OG-card URL for a shared dossier. Points at the og-image edge
- * function, which renders that settlement's coarse public projection as a PNG.
+ * function, which renders that settlement's coarse public projection as a JPEG.
  * Falls back to the static default when the project URL is unavailable.
  * Exported for the lazy per-dossier enricher (seoDossier.js).
  */
@@ -222,7 +222,7 @@ export function siteGraph() {
 /** Set the OG + Twitter image trio (image, dimensions, type, alt) in one place. */
 export function setSocialImage(image, alt) {
   upsertMeta('property', 'og:image', image);
-  upsertMeta('property', 'og:image:type', 'image/png');
+  upsertMeta('property', 'og:image:type', image.includes('/og-image?') ? 'image/jpeg' : 'image/png'); // the drawn card is a JPEG
   upsertMeta('property', 'og:image:width', '1200');
   upsertMeta('property', 'og:image:height', '630');
   upsertMeta('property', 'og:image:alt', alt);

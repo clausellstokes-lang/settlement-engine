@@ -21,6 +21,7 @@ vi.mock('../../src/components/dossier/CascadePreviewPanel.jsx', () => ({ default
 
 import PendingChangesBar from '../../src/components/dossier/PendingChangesBar.jsx';
 import { SECOND } from '../../src/components/theme.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 afterEach(() => cleanup());
 
@@ -45,7 +46,7 @@ describe('the notice of unsaved changes is written on the paper', () => {
     expect(s.borderBottom, 'the kit\'s hairline at its foot').toMatch(/^1px solid/);
     expect(s.paddingTop, 'the words keep their place (the old 1 px top border joins the padding)').toBe('9px');
     expect(s.paddingLeft, 'the words keep their place (the old 3 px bar stood in place of the left border, so SP.md + 3)').toBe('15px');
-    const toRgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+    const toRgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(dayOf(hex).slice(i, i + 2), 16)).join(', ')})`;
     expect(lead.style.color, 'its lead in the second ink').toBe(toRgb(SECOND));
   });
 });

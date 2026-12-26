@@ -114,14 +114,29 @@ const register = JSON.parse(readFileSync(REGISTER_PATH, 'utf8'));
  * credited AI art and belong under the completeness arm, not beside it. A root that stopped
  * one directory short of them would have let two painted files enter uncatalogued — the
  * exact way the June 2026 cohort became unattributable.
+ *
+ * `public/cards` joined on 2026-12-26: what is the same on every shared settlement's card, three paintings under the paper's
+ * veil and the two bands of vellum and ribbon, by day and by night (scripts/lib/settlementCards.mjs).
  */
 const MEDIA_ROOTS = [
   'public/backgrounds',
   'public/brand',
+  'public/cards',
   'public/evolution',
   'public/media/journey-legs/bg',
   'public/videos',
 ];
+
+/**
+ * Two paintings that ship outside those roots: the card of a link to the site, by day and by night. The day's stands at the root of
+ * public/ because every app that has shown a link to the site knows it there, and since 2026-12-26 it
+ * shows the Realm's table, so it is held to the same rules as the paintings. The night's stands beside it.
+ */
+const MEDIA_FILES = ['public/og-craft.png', 'public/og-craft-night.png',
+  // The pictures of the printed dossier composed from the site's paintings (scripts/compose-print-art.mjs, 2026-12-26). The four leaves beside
+  // them in public/print are made by arithmetic alone (scripts/gen-print-leaves.py), no picture of anybody's in them, and owe no credit.
+  ...['cover-thorp', 'cover-hamlet', 'cover-village', 'cover-town', 'cover-city', 'cover-metropolis', 'title-summary', 'title-systems', 'title-world', 'title-notes']
+    .map((name) => `public/print/${name}.jpg`)];
 
 /**
  * The ceiling on unmarked AI files. SHRINK-ONLY: when a restore lands, flip the
@@ -146,9 +161,15 @@ const COHORT_A_COUNT = 23;
  * "imagery(chosen from our stock)"; sharp .keepMetadata(), each row names its source) + the 2 layers
  * of the shut rail's ribbon, the owner's picture, AI-made, credited by the committed injector on 2026-12-12 (LOOK FRAME 7,
  * unit G) + the house seal in hot wax on the forging screen, the owner's picture, made with ChatGPT (the owner's word of 2026-12-22),
- * credited by the committed injector the same day.
+ * credited by the committed injector the same day + the arrow by night, its strip and its filler, worked out from the credited
+ * arrow by day and credited the same way on 2026-12-26 (the owner's order of that day; scripts/derive-night-arrow.mjs)
+ * + the card of a link, which shows the Realm's table since the same day (scripts/derive-brand-marks.mjs).
+ * + the seal in blue wax, for the pages and the end of a forging by night, worked out of the hot wax seal the same day (the same script)
+ * + the journey film with its road in blue, for the same night, worked out of the day's film frame by frame (scripts/derive-night-film.mjs)
+ * + the six covers and the four title sheets of the printed dossier, composed the same day (scripts/compose-print-art.mjs)
+ * + the card of a link by night, and the eight pieces of a shared settlement's card, all laid the same day (scripts/derive-brand-marks.mjs).
  */
-const PRESENT_COUNT = 71;
+const PRESENT_COUNT = 95;
 
 /**
  * The six that never lost their marking. They are called out separately because
@@ -189,9 +210,9 @@ const SHARP_SCRIPTS = {
     mode: 'synthesise',
     reason: 'builds a paper-grain tile from a raw RGBA buffer it generates itself',
   },
-  'gen-parchment.mjs': {
+  'gen-vellum.mjs': {
     mode: 'synthesise',
-    reason: 'builds the parchment trial\'s two tiles from raw RGBA buffers it generates itself',
+    reason: 'builds the skin\'s tiles, by day and by night, from raw RGBA buffers it generates itself',
   },
   'capture-landing-realm.mjs': {
     mode: 'reencode',
@@ -203,13 +224,34 @@ const SHARP_SCRIPTS = {
       + 'sharp call that lived in e2e/ instead would be undeclared by accident rather than by '
       + 'decision, which is what this roster exists to prevent',
   },
+  'generate-edge-turns.mjs': {
+    mode: 'reencode',
+    reason:
+      'reads the pixels of screenshots it takes of its own masks, black on white, to measure the '
+      + 'papers\' edges (EDGES 1); it writes no picture, only the figures',
+  },
   'derive-brand-marks.mjs': {
     mode: 'reencode',
     reason:
-      'cuts the wax seal and the plaque out of the painted arrow header and builds the icon '
-      + 'set and the share cards from them, so it reads shipped AI art and its outputs carry '
-      + 'the credit (the two painted crops are registered rows; sharp cannot write XMP into a '
-      + 'PNG, so the script stamps them with the committed injector instead)',
+      'cuts the wax seal and the plaque out of the paintings, builds the icon set from the seal '
+      + 'and lays the card of a link over the Realm\'s table and the pieces of a shared settlement\'s card over the paintings of the sizes '
+      + '(scripts/lib/settlementCards.mjs), so it reads shipped AI art and its '
+      + 'outputs carry the credit (the crops, the two seals in blue wax, the two cards and the pieces are registered rows; sharp cannot '
+      + 'write XMP into a PNG, so the script stamps them with the committed injector instead)',
+  },
+  'compose-print-art.mjs': {
+    mode: 'reencode',
+    reason:
+      'encodes the covers and title sheets of the printed dossier, which Chromium composed from credited '
+      + 'paintings: each has a registered row and is stamped with the committed injector, since a '
+      + 'screenshot has no metadata to keep',
+  },
+  'derive-night-arrow.mjs': {
+    mode: 'reencode',
+    reason:
+      'works the arrow by night (ebony, gold letters, blue twine, blue wax) out of the arrow by day, pixel by '
+      + 'pixel, so it reads shipped AI art and its two outputs carry the credit: registered rows, '
+      + 'stamped with the committed injector, since a raw buffer has no metadata to keep',
   },
 };
 
@@ -239,6 +281,7 @@ function filesOnDisk() {
       out.push(relative(ROOT, abs).split(/[\\/]/).join(posix.sep));
     }
   }
+  out.push(...MEDIA_FILES.filter((rel) => existsSync(join(ROOT, rel))));
   return out.sort();
 }
 
@@ -418,7 +461,7 @@ describe('provenance that survived cannot be stripped again', () => {
     ).toEqual([]);
   });
 
-  it('the five files from masters with no Google attribution are exactly the ones that refuse it', () => {
+  it('the six files from masters with no Google attribution are exactly the ones that refuse it', () => {
     // The register names ten masters that carry a Higgsfield job id and no Google
     // marker. Two of them reach production; these are the shipped files they made,
     // established by pixel match, not by filename.
@@ -432,6 +475,7 @@ describe('provenance that survived cannot be stripped again', () => {
       'public/backgrounds/export-dispatch.jpg',
       'public/backgrounds/export-dispatch.webp',
       'public/evolution/village.jpg',
+      'public/print/cover-village.jpg', // composed from evolution-3-village, whose master names no Google
     ]);
     for (const path of refusing) {
       expect(register.assets[path].credit, `${path} must claim no credit`).toBeNull();

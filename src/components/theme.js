@@ -20,65 +20,71 @@
  *   padding: var(--space-4);
  */
 
-import { legacy as L } from '../design/tokens.js';
+import { legacy as L, named, swatch as SWATCH, GOLD_TXT as GOLD_TXT_DAY, GOLD_TXT_PAINTED as GOLD_TXT_PAINTED_DAY, GOLD_SOFT as GOLD_SOFT_DAY, BORDER_STRONG as BORDER_STRONG_DAY } from '../design/tokens.js';
 import { ARROW_CLEAR } from '../lib/chromeInsets.js';
 
 // ── Colors ──────────────────────────────────────────────────────────────────
-export const GOLD     = L.GOLD;
-export const GOLD_B   = L.GOLD_B;
-export const GOLD_BG  = L.GOLD_BG;
+/**
+ * THE COLOURS THAT STAY: a ground that is dark by day and by night (the site's ribbon, the phone's bar, the home page's pictures, the
+ * waiting films) and the letters on it. They are values and no names, so the night sheet (styles/night.css) does not reach them.
+ */
+export const STAYS = Object.freeze({ INK: L.INK, INK_DEEP: L.INK_DEEP, PARCH: L.PARCH, PARCH_100: L.PARCH_100, GOLD: L.GOLD, BORDER: L.BORDER });
+
+export const GOLD     = named('color-gold-500', L.GOLD);
+export const GOLD_B   = named('color-gold-400', L.GOLD_B);
+export const GOLD_BG  = named('flat-gold-bg', L.GOLD_BG);
 
 // §14 — "sparkling gold" tint marking a dossier row as the user's own custom
 // content (source === 'custom'). A subtle shimmering gold gradient + gold left
 // edge. Merge into a row's style. Keyframes `sf-goldShimmer` live in index.css.
 export const GOLD_TINT = Object.freeze({
-  background: 'linear-gradient(110deg, rgba(255,248,225,0.85) 0%, rgba(253,233,183,0.95) 45%, rgba(255,248,225,0.85) 80%)',
+  background: named('gold-tint', 'linear-gradient(110deg, rgba(255,248,225,0.85) 0%, rgba(253,233,183,0.95) 45%, rgba(255,248,225,0.85) 80%)'),
   backgroundSize: '220% 100%',
   animation: 'sf-goldShimmer 3.8s ease-in-out infinite',
   borderColor: L.GOLD,
 });
-export const INK      = L.INK;
-export const INK_DEEP = L.INK_DEEP;
-export const MUTED    = L.MUTED;
+export const INK      = named('color-ink-900', L.INK);
+export const INK_DEEP = named('color-ink-800', L.INK_DEEP);
+export const MUTED    = named('color-muted-500', L.MUTED);
 // BODY — WCAG-passing body-copy color (ink-600). Use this for prose,
 // description text, helper text, paragraph body. MUTED is too light
 // for body and fails 4.5:1; keep MUTED only for chrome (eyebrows,
 // subtitles, hint text in card headers).
-export const BODY     = L.BODY;
-export const SECOND   = L.SECOND;
-export const BORDER   = L.BORDER;
-export const BORDER2  = L.BORDER2;
-export const CARD     = L.CARD;
-export const PARCH    = L.PARCH;
-export const CARD_ALT = L.CARD_ALT;
-export const CARD_HDR = L.CARD_HDR;
+export const BODY     = named('color-ink-600', L.BODY);
+export const SECOND   = named('color-ink-800', L.SECOND);
+export const BORDER   = named('sem-card-border', L.BORDER);
+export const BORDER2  = named('flat-border-2', L.BORDER2);
+export const CARD     = named('flat-card', L.CARD);
+export const PARCH    = named('color-parchment-50', L.PARCH);
+export const CARD_ALT = named('flat-card-alt', L.CARD_ALT);
+export const CARD_HDR = named('flat-card-hdr', L.CARD_HDR);
 
 // Flat aliases for dashed-key palette colors (P120 / V-2 color burn-down).
-export const SLATE    = L.SLATE;
-export const SLATE_BG = L.SLATE_BG;
+export const SLATE    = named('color-slate-500', L.SLATE);
+export const SLATE_BG = named('color-slate-100', L.SLATE_BG);
 // SLATE_DEEP / AMBER_DEEP — legible TEXT foregrounds for the AI-slate/amber tint
 // surfaces (the -500 fills as text fail AA on their -100 tint). SLATE_DEEP
 // re-exports the reference token so THE SLATE CONVERSION (C13) has one value
 // source; this is a token DEFINITION file, exempt from no-raw-color.
 // (VIOLET*→SLATE* rename completed at fold batch 2, 2026-07-19 — no aliases.)
-export const SLATE_DEEP = L.SLATE_DEEP; // AI text on slate-100 (== color['slate-700'])
+export const SLATE_DEEP = named('color-slate-700', L.SLATE_DEEP); // AI text on slate-100 (== color['slate-700'])
 // THE LAUNCH REGISTER (the owner, 2026-11-01, ODQ §934.103; X-36, X-39): the teaser tabs and
 // every launch-locked control wear `launchSkin`, defined in tokens.js with its measured pairs.
 // The eight flat LAUNCH_* aliases left this eager shim on 2026-11-02: no app module read them,
 // and the first-paint closure paid for every one.
-export { launchSkin } from '../design/tokens.js';
-export const AMBER_DEEP  = '#8A5212'; // amber text on amber-100 (== color['amber-700'])
-export const GREEN_DEEP = L.GREEN_DEEP; // legible green text on green-100 tints (== color['green-700'])
-export const RED       = L.RED;
-export const RED_BG    = L.RED_BG;
-export const GREEN     = L.GREEN;
-export const GREEN_BG  = L.GREEN_BG;
-export const AMBER     = L.AMBER;
-export const AMBER_BG  = L.AMBER_BG;
-export const BLUE      = L.BLUE;
-export const BLUE_BG   = L.BLUE_BG;
-export const GOLD_DEEP = L.GOLD_DEEP;
-export const PARCH_100 = L.PARCH_100;
+export { launchSkin, seenThrough } from '../design/tokens.js';
+export const AMBER_DEEP  = named('color-amber-700', '#8A5212'); // amber text on amber-100 (== color['amber-700'])
+export const GREEN_DEEP = named('color-green-700', L.GREEN_DEEP); // legible green text on green-100 tints (== color['green-700'])
+export const RED       = named('color-red-600', L.RED);
+export const RED_BG    = named('color-red-100', L.RED_BG);
+export const GREEN     = named('color-green-600', L.GREEN);
+export const GREEN_BG  = named('sem-success-bg', L.GREEN_BG);
+export const AMBER     = named('color-amber-500', L.AMBER);
+export const AMBER_BG  = named('color-amber-100', L.AMBER_BG);
+export const BLUE      = named('sem-info', L.BLUE);
+export const BLUE_BG   = named('sem-info-bg', L.BLUE_BG);
+export const GOLD_DEEP = named('color-gold-700', L.GOLD_DEEP);
+export const PARCH_100 = named('color-parchment-100', L.PARCH_100);
 
 /**
  * THE HOUSE BLOOM — one recipe, read by the arrow's glow (nav/ArrowControl.jsx) and, from
@@ -104,18 +110,23 @@ export function houseBloom(tone) {
  * known at a glance". It mixes the SAME ink token organic.css's `.oc-m-warmdim` mixes at 58%,
  * through the house color-mix idiom — never a new hex, never a second recipe.
  */
-export const EDITOR_GROUND = 'color-mix(in srgb, var(--oc-ink-deepest) 76%, transparent)';
+export const EDITOR_GROUND = 'color-mix(in srgb, var(--stay-dark) 76%, transparent)';
 
 // GOLD_TXT / GOLD_SOFT / BORDER_STRONG are re-exported from their standalone
 // (tree-shakeable) token definitions — NOT the first-paint `legacy` object — so
 // the Realm/map chrome that consumes them keeps them in the lazy map chunk and
 // off the first-paint closure budget. See design/tokens.js.
-export { GOLD_TXT, GOLD_TXT_PAINTED, GOLD_SOFT, BORDER_STRONG } from '../design/tokens.js';
+export const GOLD_TXT = named('color-gold-800', GOLD_TXT_DAY);
+export const GOLD_TXT_PAINTED = named('color-gold-900', GOLD_TXT_PAINTED_DAY);
+export const GOLD_SOFT = named('color-gold-100', GOLD_SOFT_DAY);
+export const BORDER_STRONG = named('flat-border-strong', BORDER_STRONG_DAY);
 
 // swatch — exact-value migration swatchbook (see design/tokens.js). Routes the
 // long tail of raw inline hex colors through the token system with zero visual
 // change so no-raw-color can go to error.
-export { swatch } from '../design/tokens.js';
+/** A value from a table that draws no element itself (a rule's own colour, a category's), as an element reads it. @param {string} day @returns {string} */
+export const inked = (day) => (/^#[0-9a-f]{6}$/i.test(day) ? named(`sw-${day.slice(1).toUpperCase()}`, day) : day);
+export const swatch = Object.freeze(Object.fromEntries(Object.entries(SWATCH).map(([key, day]) => [key, inked(day)])));
 
 // ── Typography ──────────────────────────────────────────────────────────────
 export const sans   = L.sans;

@@ -17,12 +17,12 @@ import { secretSentences } from '../../src/domain/people/secretSentence.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
 import { NotableNPCs } from '../../src/pdf/sections/NotableNPCs.jsx';
-import { printedLines } from '../helpers/printedLines.js';
+import { labelledLines, printedLines } from '../helpers/printedLines.js';
 import { curlyMarks } from '../../src/domain/display/curlyMarks.js'; // row 1462: the book's marks
 
 const town = generateSettlementPipeline({ settType: 'town', culture: 'germanic' }, null, { seed: 'printed-people-held', customContent: {} });
 /** @param {Function} Chapter @param {any} settlement */
-const lines = (Chapter, settlement) => printedLines(Chapter({ settlement, narrativeMode: false, vm: buildViewModel({ settlement }) }));
+const lines = (Chapter, settlement) => labelledLines(printedLines(Chapter({ settlement, narrativeMode: false, vm: buildViewModel({ settlement }) })));
 
 /** The players' copy with one part hidden by the maker. @param {string} address */
 const hiding = (address) => projectShareVeil(toPublicSafe(town), writeShareVeil({}, [{ address, hidden: true }]));
@@ -31,7 +31,8 @@ const keeper = town.npcs.find((/** @type {any} */ n) => cardHouseOf(n) && houseC
 
 describe('1532: who keeps each institution', () => {
   test('the maker’s book names them on the card of the house', () => {
-    const printed = lines(Institutions, town);
+    // 2026-12-26: who keeps the house and what it backs stand on one line, three spaces between; the house's name may carry its supply's word after it
+    const printed = lines(Institutions, town).flatMap((l) => l.split('   '));
     const lineOf = houseConnectionLines(town);
     const kept = town.institutions.map((/** @type {any} */ i) => [i, lineOf(i.name)]).filter(([, line]) => line);
     expect(kept.length).toBeGreaterThan(5);
@@ -73,8 +74,9 @@ describe('1543: each person’s wants, dealings and secret', () => {
     const deals = curlyMarks(`How they deal: ${keeper.presentation.behaviour.trim()}`);
     expect(lines(NotableNPCs, town)).toContain(deals);
     const printed = lines(NotableNPCs, hiding(`card:npc:${galleryMemberKey(keeper)}`));
-    expect(printed).toContain('The most influential');
-    const at = printed.indexOf(keeper.name);
+    // 2026-12-26: the people stand under their powers, each one's title on the line of the name
+    expect(printed).toContain('NPCs');
+    const at = printed.findIndex((l) => l === keeper.name || l.startsWith(`${keeper.name},`) || l.startsWith(`${keeper.name} ·`));
     expect(at).toBeGreaterThan(-1);
     expect(printed).not.toContain(deals); // anchored: the name is on this render, a line above
     expect(printed.slice(at, at + 4).join(' ')).not.toContain(keeper.title); // anchored: the same card

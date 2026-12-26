@@ -1,11 +1,11 @@
 /**
  * printPaletteContract.test.js — pins the PDF palette's relationship to the
  * canonical screen tokens (design/tokens.js), so the print theme can no longer
- * silently drift from the brand.
+ * silently drift from the brand. Since 2026-12-26 the print is made of the site's vellum in the site's inks.
  *
  * Why this exists: pdf/theme.js used to carry a comment claiming its hexes
  * "match the on-screen UI" — they did NOT. The PDF palette is a deliberate
- * PRINT-TUNED variant (darker chromatic accents for ink density on white stock),
+ * PRINT-TUNED variant (accents never lighter than the screen's, for ink density on paper),
  * and the screen↔PDF parity contract already exempts tone COLOR as per-surface.
  * This test makes that relationship LOAD-BEARING instead of a prose claim:
  *   1. Neutrals that are meant to equal the screen token DO (a re-skin flows through).
@@ -14,8 +14,8 @@
  *      and naming the exact accent to re-tune.
  */
 import { describe, test, expect } from 'vitest';
-import { palette } from '../../src/pdf/theme.js';
-import { legacy as L } from '../../src/design/tokens.js';
+import { palette, PAPER, groundOf } from '../../src/pdf/theme.js';
+import { color, legacy as L, swatch } from '../../src/design/tokens.js';
 
 /** WCAG relative luminance (0 = black … 1 = white) of a #rrggbb hex. */
 function luminance(hex) {
@@ -33,13 +33,20 @@ describe('PDF print-palette contract (design/tokens lineage)', () => {
     // These are wired to the token in pdf/theme.js, so this is really asserting the
     // wiring survives a refactor — a re-skin of these tokens flows into the PDF.
     expect(palette.ink).toBe(L.INK);   // ink-900
-    expect(palette.card).toBe(L.CARD); // CARD (#FFFBF5)
-    expect(palette.cool).toBe(L.BLUE); // patron/client/infrastructure
+    // The new look (2026-12-26): a sheet is vellum, not the white card, and its red is the site's one red; "cool" is no blue any more, it is
+    // the ink of the running text, as every tone without a warning in it.
+    expect(palette.gold).toBe(color['red-600']);
+    expect(palette.bad).toBe(palette.gold);
+    expect(palette.cool).toBe(palette.second);
+    expect(palette.card).toBe(PAPER);
+    expect(groundOf('vellum')).toBe(PAPER);
+    expect(groundOf(undefined)).toBe(PAPER);
+    expect(groundOf('plain')).toBe(swatch.white);
   });
 
   test('chromatic accents stay at-or-darker than their screen token (print-tuned)', () => {
     // The design intent: print accents are darker than screen accents for ink density
-    // on white stock. If a re-skin darkens a screen token BELOW the print variant, this
+    // on paper. If a re-skin darkens a screen token BELOW the print variant, this
     // fails and names the accent whose print value must be re-tuned.
     const pairs = [
       ['gold', palette.gold, L.GOLD],

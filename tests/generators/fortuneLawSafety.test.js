@@ -288,9 +288,10 @@ const tupleOf = (legitimacy) => {
  *  (was three, each second). */
 // MEASURED AGAIN 2026-12-23 (every major power for every settlement, 81215189b0): village-0 and village-1 out (their rulers lead), thorp-1 and dials-hamlet-0 in
 // AND AGAIN THAT DAY (the tuning: which houses stand): seven towns; the two towns with random dials out (their rulers lead), dials-hamlet-1 in
-const PLACE_ROWS = Object.freeze({ 'u5s-thorp-1': -3, 'u5s-dials-hamlet-0': -6, 'u5s-dials-hamlet-1': -3, 'u5s-city-0': -10, 'u5s-dials-city-0': -6, 'u5s-city-1': -6, 'u5s-dials-city-1': -6 });
+// RE-MEASURED 2026-12-26 (JOIN 7, the births of the joined lanes): six towns of the 25 carry it
+const PLACE_ROWS = Object.freeze({ 'u5s-thorp-1': -3, 'u5s-dials-hamlet-0': -3, 'u5s-dials-city-0': -6, 'u5s-dials-city-1': -6, 'u5s-dials-metropolis-0': -3, 'hxd-city-13': -3 });
 /** Where each of those rulers stands among the powers. */
-const PLACES = Object.freeze({ 'u5s-thorp-1': 2, 'u5s-dials-hamlet-0': 3, 'u5s-dials-hamlet-1': 2, 'u5s-city-0': 4, 'u5s-dials-city-0': 3, 'u5s-city-1': 3, 'u5s-dials-city-1': 3 });
+const PLACES = Object.freeze({ 'u5s-thorp-1': 2, 'u5s-dials-hamlet-0': 2, 'u5s-dials-city-0': 3, 'u5s-dials-city-1': 3, 'u5s-dials-metropolis-0': 2, 'hxd-city-13': 2 });
 
 /** @type {Record<string, { lit: any, one: any, none: any }>} */
 const births = {};
@@ -354,7 +355,7 @@ describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of th
     });
   }
 
-  it('the place row, pinned: the seven towns of the arm that carry it, and none at the other eighteen', () => {
+  it('the place row, pinned: the six towns of the arm that carry it, and none at the other nineteen', () => {
     expect(SEEDS).toHaveLength(25);
     const rows = Object.fromEntries(SEEDS.map(({ seed }) => [seed, births[seed].lit.powerStructure.publicLegitimacy.breakdown[PLACE_BREAKDOWN_KEY]]).filter(([, row]) => row !== undefined));
     expect(rows).toEqual(PLACE_ROWS);

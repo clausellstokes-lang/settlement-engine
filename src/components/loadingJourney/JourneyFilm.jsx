@@ -28,7 +28,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { INK_DEEP } from '../theme.js';
+import { STAYS } from '../theme.js';
 import { legVideoUrl, stopStillUrl, JOURNEY_FILM_FINGERPRINT } from './journeyManifest.js';
 import { useJourneyConductor } from './useJourneyConductor.js';
 
@@ -122,7 +122,7 @@ export function JourneyFilmView({
     <div
       aria-hidden="true"
       data-journey-film={JOURNEY_FILM_FINGERPRINT}
-      style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', background: INK_DEEP }}
+      style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', background: STAYS.INK_DEEP }}
     >
       {/* z0 — THE FLOOR: the crisp stop still, always rendered (film-independent). */}
       <img
@@ -190,7 +190,7 @@ export function JourneyFilmView({
 
       {/* z2 — THE SCRIM: solid ink dimmed with opacity (no rgba wash). */}
       {scrimOpacity > 0 && (
-        <div style={{ position: 'absolute', inset: 0, background: INK_DEEP, opacity: scrimOpacity }} />
+        <div style={{ position: 'absolute', inset: 0, background: STAYS.INK_DEEP, opacity: scrimOpacity }} />
       )}
     </div>
   );

@@ -243,7 +243,7 @@ describe('who rules, and by what government (R82)', () => {
     expect(names(who)).toEqual(['Merchants', 'Officials', 'Religion']);
     expect(black(who)).toEqual(['Merchants']);
     expect([...grey(who), ...grey(rule)]).toEqual([]);
-    expect(page.querySelector('[data-town-ink-key]').textContent).toBe('A black ink blot marks what Orderby has, a grey one what it had.');
+    expect(page.querySelector('[data-town-ink-key]').textContent).toBe('An ink blot marks what Orderby has, a grey one what it had.');
     expect(names(rule)).toEqual([...names(rule)].sort());
     expect(black(rule)).toHaveLength(1);
     const said = () => page.querySelector('.tp-told').textContent;

@@ -9,6 +9,7 @@ import './styles/a11y.css';
 // grammar; the organic JS stays lazy (tests/design/organicVars.test.js pins it).
 import './styles/organic.css';
 import './styles/organicVars.css';
+import './styles/night.css';
 import { useStore } from './store';
 import { emitCssTokens } from './design/tokens.js';
 import { installAnalyticsProvider } from './lib/analyticsProvider.js';

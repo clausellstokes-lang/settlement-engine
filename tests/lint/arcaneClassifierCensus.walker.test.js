@@ -85,6 +85,13 @@ const ALLOWED = Object.freeze({
       '/(tower|sanctum|college|conclave|circle|guild.*mage|enclave|atheneum|library.*arcane)/i',
     ]),
   }),
+  // 2026-12-26 (who rules): the arcane power's own line, held against the houses of magic it names
+  'src/domain/seat/ownLineHolds.js': Object.freeze({
+    why: 'GREAT_MAGIC asks whether one of the two GREAT houses of magic stands, by the whole of its name ("academy of magic", never "academy"), before a power is said to hold more than hedge wizards; no house is told arcane by it.',
+    covers: Object.freeze([
+      "/\\bmages'|\\bacademy of magic\\b/i",
+    ]),
+  }),
   // 2026-12-25 (25762fa16a, the Magic page tells what this place has); moved, letter for letter, with the word of availability (round 1, magic)
   'src/domain/magicAtHand.js': Object.freeze({
     why: 'GREAT_HOUSE_OF_MAGIC sorts by SIZE inside a list the canonical census has already made: every name it reads comes out of practisingInstitutions(), so the word academy is never asked whether a house is arcane, only whether one arcane house alone makes magic easy to come by.',

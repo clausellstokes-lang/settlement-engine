@@ -38,8 +38,9 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 // GOLD_TXT_PAINTED on a light (paper) ground, the face both marks here take. A re-colouring there moves these pins with it.
 import { GOLD_TXT_PAINTED } from '../../src/components/theme.js';
 import { t } from '../../src/copy/index.js';
+import { dayOf } from '../helpers/dayColour.js';
 
-const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`; };
+const rgb = (hex) => { const n = parseInt(dayOf(hex).slice(1), 16); return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`; };
 const buttons = (c) => [...c.querySelectorAll('button')].map((b) => b.textContent);
 const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
 

@@ -62,7 +62,11 @@ describe('the dossier page on About is a real one', () => {
     expect(flat(section.textContent)).toContain(`On “Economics” the dossier says: “${quoted}”`);
     const drawing = section.querySelector('[data-testid="about-dossier-page"]');
     expect(flat(drawing.textContent)).toContain(quoted);
-    expect(flat(drawing.textContent)).toContain('Grain fields (depleted)');
+    // RE-AIMED 2026-12-26: a chain names its spent ground no longer; the imports of the same page do, and the text quotes them letter for letter
+    const spent = 'Bulk grain (local grain fields depleted)';
+    expect(flat(section.textContent)).toContain(`among the imports you come to “${spent}”`);
+    const economics = render(<EconomicsTab settlement={town} narrativeNote={null} />).container;
+    expect(flat(economics.textContent)).toContain(spent);
     expect(drawing.querySelectorAll('img')).toHaveLength(0);
     expect(drawing.querySelector('figcaption').textContent).toContain(aboutTown.name);
     cleanup();

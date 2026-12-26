@@ -85,6 +85,9 @@ export const DEFAULT_DISPLAY_PREFS = Object.freeze({
   // THE MAKER'S MARKS (the owner's order of 2026-12-22, about 15:18 UTC: "New action in bookmark show/hide marks which shows or hides the marks
   // for the DMs view"): whether the eyes and the quills are drawn on the maker's own pages, 'shown' or 'hidden'.
   dossierMarks: 'shown',
+  // THE PRINTED DOSSIER'S SHEET (2026-12-26): 'A4' or 'LETTER', null where none was chosen (the region's own: lib/printSheet.js); 'vellum' or 'plain'.
+  printSize: null,
+  printPaper: 'vellum',
 });
 
 /** Whether the maker's marks are put away on this device: only where the stored word is 'hidden'. */
@@ -130,6 +133,14 @@ export const createDisplayPrefsSlice = (set, get) => ({
   /** The bookmark's "Hide marks" and "Show marks": hidden only for 'hidden', anything else shown. */
   setDossierMarks: (marks) =>
     set(state => { state.displayPrefs.dossierMarks = marks === 'hidden' ? 'hidden' : 'shown'; }),
+
+  /** The panel "Export dossier", Size: 'A4' or 'LETTER'; anything else is no choice, and the region decides. */
+  setPrintSize: (size) =>
+    set(state => { state.displayPrefs.printSize = size === 'A4' || size === 'LETTER' ? size : null; }),
+
+  /** The panel "Export dossier", Paper: plain only for 'plain', anything else vellum. */
+  setPrintPaper: (paper) =>
+    set(state => { state.displayPrefs.printPaper = paper === 'plain' ? 'plain' : 'vellum'; }),
 
   /**
    * VAR-3 — pin (or unpin) one of the wizard's three basic knobs against the
