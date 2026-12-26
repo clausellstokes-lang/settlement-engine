@@ -32,11 +32,11 @@ import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, authReturnRefusal, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, INK, INK_DEEP, PARCH_100, BODY, sans, SP, FS, CHROME, FOOTER_TUCKED_BOTTOM,
-  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR,
+  BODY, sans, SP, FS, CHROME, FOOTER_TUCKED_BOTTOM,
+  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, STAYS,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
-import { paperOffsets } from './design/paperNumber.js';
+import { edgeStyle, skinSide } from './lib/edgeTurn.js';
 import NavFlowArrow from './components/nav/NavFlowArrow.jsx';
 import ArrowHeader from './components/nav/ArrowHeader.jsx';
 import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
@@ -657,8 +657,9 @@ export default function App() {
   const pageBg = resolveViewBackground({ view: routeFailed || staffOnly ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params: listAtItsAddress ? null : params, search: typeof window !== 'undefined' ? window.location.search : '' });
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
   // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
-  // the same edge every time.
-  const paper = pageBg.ground === 'wash' && typeof window !== 'undefined' ? paperOffsets(window.location.pathname) : null;
+  // the same edge until the site is loaded again (EDGES 1, lib/edgeTurn.js: another edge at each load; a saved or shared settlement its own).
+  const paper = pageBg.ground === 'wash' && typeof window !== 'undefined';
+  const worn = typeof window !== 'undefined' && edgeStyle(window.location, paper, pageBg.width === 'dossier');
 
   return (
     <>
@@ -685,7 +686,7 @@ export default function App() {
         // their own main and footer clearances).
         // `none` until the route settles (routeSettled above): `.page-bg` already
         // falls back to none, so the gradient still paints and only the IMAGE waits.
-        style={{ ...(paper && { '--paper-ol': `${paper.l}px`, '--paper-or': `${paper.r}px`, '--paper-ot': `${paper.t}px`, '--paper-ob': `${paper.b}px` }), '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
+        style={{ ...worn, '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
       >
 
         {/* ── The header: the owner's arrow painting (components/nav/ArrowHeader.jsx),
@@ -718,7 +719,7 @@ export default function App() {
         {narrow && (
           <nav aria-label="Primary" {...{ [BOTTOM_NAV_ATTR]: '' }} style={{
             position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 100,
-            background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+            background: `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})`,
             borderTop: BAR_RULE,
             display: 'flex',
             boxShadow: '0 -4px 20px rgba(0,0,0,0.4)',
@@ -767,7 +768,7 @@ export default function App() {
                     borderBottom: 'none',
                     borderLeft: opensReference ? BAR_RULE : 'none',
                     cursor: 'pointer',
-                    color: active ? GOLD : PARCH_100,
+                    color: active ? STAYS.GOLD : STAYS.PARCH_100,
                     // ⭐ THE CHROME FLOOR REACHES THE PRIMARY NAV (ODQ §934.22 item 2).
                     // Below 1024px the painted words leave the header and THIS bar is the
                     // whole of the primary nav — and it drew its destinations at 10px, the
@@ -809,7 +810,7 @@ export default function App() {
         {/* THE CONTENT RESERVE: the painted feather hangs ARROW_HANG below the header on a
             sticky layer, so every view but the landing starts below it at scroll top. The
             landing pulls its dark hero up under the transparent header instead. */}
-        <main id="main-content" ref={mainRef} tabIndex={-1} className="app-route-main" style={{
+        <main id="main-content" ref={mainRef} tabIndex={-1} data-skin={paper ? skinSide(worn) : undefined} className="app-route-main" style={{
           flex: 1, outline: 'none',
           paddingTop: (view === 'home' || SIGNIN_ADDRESS_MODE[view]) ? `${isMobile ? SP.md : SP.lg}px` : `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
           // THE PAGE'S HEADROOM (CURES LOOK B 1, unit (33); the owner's word of 2026-12-16): the room a settlement's page
@@ -904,7 +905,7 @@ export default function App() {
         <footer ref={footerRef} className={pageBg.ground === 'wash' ? undefined : 'page-strip'} style={{
           // THE STRIP'S HEAD FADES on a page that stands on the picture (DOSSIER GROUND 5; styles/siteWash.css): the
           // sheet draws this ground upward past the strip, dissolving, and over the line across its head.
-          '--dark-strip-ground': `linear-gradient(to right, ${INK}, ${INK_DEEP})`, background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+          '--dark-strip-ground': `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})`, background: `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})`,
           borderTop: '1px solid rgba(160,118,42,0.25)',
           padding: isMobile ? `${SP.lg}px ${SP.xl}px 88px` : `${SP.lg}px ${SP.xxl}px`, position: narrow ? 'relative' : 'sticky', bottom: FOOTER_TUCKED_BOTTOM, zIndex: narrow ? 2 : 50,
         }}>

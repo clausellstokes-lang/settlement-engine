@@ -15,7 +15,7 @@
  */
 import { useState, useMemo } from 'react';
 import { Plus, X } from 'lucide-react';
-import { GOLD, INK, MUTED, SECOND, BORDER, sans, FS, swatch, CARD_ALT } from '../theme.js';
+import { GOLD, INK, MUTED, SECOND, BORDER, sans, FS, swatch, CARD_ALT, seenThrough } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -104,7 +104,7 @@ export default function CatalogPicker({
               </div>
               {item.desc && <div style={{ fontSize:chromeFontSize(FS.micro, mobile), color:MUTED, lineHeight:1.3, marginTop:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{item.desc}</div>}
             </div>
-            {item.category && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), fontWeight:600, color:SECOND, background:`${SECOND}10`, padding:'1px 5px', flexShrink:0 }}>{printedGroupingOf(item.category)}</span>}
+            {item.category && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), fontWeight:600, color:SECOND, background:seenThrough(SECOND, '10'), padding:'1px 5px', flexShrink:0 }}>{printedGroupingOf(item.category)}</span>}
             {item.alreadyAdded && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), color:MUTED, fontStyle:'italic' }}>Added</span>}
           </button>
         ))}

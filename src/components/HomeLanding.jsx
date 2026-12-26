@@ -15,13 +15,13 @@
  * module — read here for the hero, and never rides the first-paint entry closure
  * (this module is itself lazy-loaded by AppViews).
  *
- * ⛔ ON A PHONE THE HERO IS THE WHOLE PAGE (the owner, ODQ §934.27: "for the landing
- * page, I only want this part to show, not the other scroll down … and its background
- * image as the only one"). Below the estate's mobile breakpoint the below-fold chunk is
- * NOT MOUNTED — not hidden — so the phone never reaches for it or for the paintings its
- * five scenes name, the hero fills the band between the arrow header and the bottom bar,
- * and the scroll cue leaves with the road it pointed down. Tablet and desktop are
- * unchanged. Pinned at both widths in tests/ui/homeLanding.test.jsx.
+ * ⛔ ON A PHONE THE PAGE IS THE HERO AND ONE PAPER (the owner, 2026-12-26, changing ODQ
+ * §934.27, which left the hero alone there): under the opening picture stand the site's
+ * three sample settlements, each with its "Visit" (home/HomePhoneSamples.jsx, a chunk of
+ * its own), and the picture's last line names them. Below the estate's mobile breakpoint
+ * the desk's below-fold chunk is still NOT MOUNTED — not hidden — so the phone never
+ * reaches for it, for its film or for the paintings its five scenes name. Tablet and
+ * desktop are unchanged. Pinned at both widths in tests/ui/homeLanding.test.jsx.
  *
  * ⚠ ONE CONSEQUENCE, DEFERRED AND WRITTEN DOWN: LandingBelowFold's own `isMobile`
  * branches are now unreachable, since its ONE mount is gated on `!isMobile`. Retiring
@@ -38,7 +38,7 @@ import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with the
 import { Suspense, useEffect } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js';
 import Button from './primitives/Button.jsx';
 import ScrollCue from './home/ScrollCue.jsx';
-import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
+import { FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H, STAYS } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
 import { requestForgeAtOnce } from '../lib/forgeAtOnce.js';
@@ -46,6 +46,8 @@ import { NoticeHead } from './SiteNotices.jsx';
 // Everything below the hero fold, code-split into ONE lazy chunk so the hero is
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
+// What a phone has under the opening picture, in place of all that.
+const HomePhoneSamples = lazy(() => import('./home/HomePhoneSamples.jsx'));
 
 // Desk type (site-page landing step 6, 2026-12-08): nothing under 14 px at desk width. The hero's button word takes it at a
 // phone's width too (LINK REACH 1, unit (38): the words' floor, 14 px for a pressed word at 390 and 360).
@@ -94,25 +96,12 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           // viewport height. It is inline here, in this lazy chunk, rather than a rule in
           // the injected sheet, because the first-paint entry closure has no bytes to spare.
           //
-          // ⭐ THE PHONE TAKES THE SAME RULE NOW (ODQ §934.27: "the hero fills the viewport
-          // between the arrow header … and the bottom bar"). It used to fall through to
-          // index.css's 86vh, which was right while five more scenes waited below — the
-          // short hero was the promise that scrolling was worth it. With nothing below the
-          // fold there is nothing to promise, and 14vh of page ground under the painting
-          // would read as the page having failed to load. The length is the same
-          // expression as desktop's: on a phone FOOTER_INSET is 0px (the footer is in the
-          // flow, pinnedFooter.test.jsx (d)) and BOTTOM_NAV_H is the bar plus its safe
-          // area (ArrowHeader.arrowVarValues), so it resolves to exactly the band between
-          // the two chromes at every phone height. The `.sf-landing-hero` 86vh rule in
-          // index.css stays: an inline min-height wins over it, and it is still the
-          // pre-hydration floor the eager sheet paints with.
-          //
-          // ON A PHONE THE PAINTING REACHES THE FOOT (2026-12-24): the page itself is never shorter
-          // than the window (`.app-route-main`), and with nothing below the hero its last 45 px, the
-          // bar's own height, stood bare between the painting and the foot. So there the hero is the
-          // whole window high and keeps the bar's height as room beneath its words, which stand
-          // where they stood: in the middle, between the header and the bar.
-          minHeight: isMobile ? '100vh' : `calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`,
+          // ON A PHONE THE PAINTING IS THE WHOLE WINDOW HIGH (2026-12-24) and keeps the bar's height as
+          // room beneath its words. `svh`, the window while the browser's own bars show, so the
+          // line to the paper below stands above them at the first look (2026-12-26); a browser that
+          // does not know it takes the `.sf-landing-hero` rule's 86vh, which is also the floor the
+          // page paints with before this runs.
+          minHeight: isMobile ? '100svh' : `calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`,
           // Lift the hero above the fixed film backdrop (zIndex 0, mounted in the
           // lazy below-fold): the hero owns its own eager still-0 paint (LCP), the
           // backdrop only shows through the transparent travel legs below.
@@ -122,7 +111,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           // A LOW WINDOW (a zoomed page is one): the room above the words, the title and the gaps under it give way with the
           // window's height, so that "Scroll down" and its arrow stay clear of the footer's torn head. From 800 px up nothing moves.
           paddingTop: `calc(${isMobile ? `${SP.xxl * 2}px` : 'clamp(8px, 23vh - 112px, 72px)'} + ${HEADER_H})`, paddingRight: `${isMobile ? SP.lg : 24}px`,
-          paddingBottom: isMobile ? `calc(${SP.xxl}px + ${BOTTOM_NAV_H})` : '84px', paddingLeft: `${isMobile ? SP.lg : 24}px`,
+          paddingBottom: isMobile ? `calc(68px + ${BOTTOM_NAV_H})` : '84px', paddingLeft: `${isMobile ? SP.lg : 24}px`,
         }}
       >
         <div style={{ maxWidth: 880, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -130,7 +119,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           <NoticeHead light />
           <h1 id="sf-hero-title" style={{
             margin: isMobile ? `0 0 ${SP.xl}px` : `0 0 min(${SP.xl}px, 3vh)`, fontFamily: serif_, fontSize: isMobile ? FS['34'] : `min(${FS['58']}px, 9.5vh)`,
-            fontWeight: 600, lineHeight: 1.12, color: PARCH, textWrap: 'balance',
+            fontWeight: 600, lineHeight: 1.12, color: STAYS.PARCH, textWrap: 'balance',
             textShadow: '0 2px 12px rgba(0,0,0,0.55)',
           }}>
             {tl('hero.h1a')}
@@ -158,27 +147,25 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             </div>
           )}
         </div>
-        {/* "Scroll down to see Forge", at the foot of the picture, in the hero's own bottom room, so it covers nothing. Not on a
-            phone, whose page ends here. */}
-        {!isMobile && <ScrollCue light to="forge" />}
+        {/* "Scroll down to see Forge", at the foot of the picture, in the hero's own bottom room, so it covers nothing; on a phone
+            the line names the paper that follows there. */}
+        <ScrollCue light to={isMobile ? 'samples' : 'forge'} />
       </section>
 
       {/* ══ Everything below the fold — one lazy chunk, and NOT MOUNTED ON A PHONE ══
-          ⛔ THE OWNER (ODQ §934.27): "for the landing page, I only want this part to show,
-          not the other scroll down … and its background image as the only one." The ruling
-          as built: "everything below the fold is NOT MOUNTED at phone width (so the phone
-          fetches none of it — the build's own law that the landing never fetches a painting
-          it does not show)".
+          ⛔ THE OWNER (ODQ §934.27): "everything below the fold is NOT MOUNTED at phone width
+          (so the phone fetches none of it — the build's own law that the landing never
+          fetches a painting it does not show)". What a phone has there since 2026-12-26 is
+          the one paper with the three sample settlements.
 
           NOT HIDDEN — NOT MOUNTED, and the difference is the whole order. React.lazy
           requests its chunk when the component MOUNTS, so `display:none` or a CSS
           media query would still have the phone pay for the film backdrop, the five
           scene sections and every painting they name. The gate is on the mount. */}
-      {!isMobile && (
-        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '50vh' }} />}>
-          <LandingBelowFold isMobile={isMobile} signedIn={signedIn} onNavigate={onNavigate} onSignIn={onSignIn} />
-        </Suspense>
-      )}
+      <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '50vh' }} />}>
+        {isMobile ? <HomePhoneSamples />
+          : <LandingBelowFold isMobile={isMobile} signedIn={signedIn} onNavigate={onNavigate} onSignIn={onSignIn} />}
+      </Suspense>
     </div>
   );
 }

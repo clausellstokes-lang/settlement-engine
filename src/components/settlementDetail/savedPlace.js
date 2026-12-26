@@ -14,10 +14,13 @@ import { viewToPath } from '../../lib/routes.js';
 
 /** @typedef {'preview' | 'version'} PreviewKind */
 
-const OnCreate = createContext(false);
+const OnCreate = createContext(/** @type {boolean | string} */ (false));
+/** Its value: the save's id, or `true` where a case names none. */
 export const OnCreateProvider = OnCreate.Provider;
 /** Whether the saved settlement's page stands on Create. */
-export const useStandsOnCreate = () => useContext(OnCreate);
+export const useStandsOnCreate = () => useContext(OnCreate) !== false;
+/** The id of the saved settlement whose page stands on Create; null elsewhere. Its sheet takes its edge by it (lib/edgeTurn.js). */
+export const useSavedOnCreateId = () => { const id = useContext(OnCreate); return typeof id === 'string' ? id : null; };
 
 const MARKED = 'sf:saved-preview';
 const markNow = () => (typeof window === 'undefined' ? null : window.history.state?.savedPreview ?? null);

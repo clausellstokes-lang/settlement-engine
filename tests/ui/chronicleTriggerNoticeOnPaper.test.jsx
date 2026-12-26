@@ -12,6 +12,7 @@ import { afterEach, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import ChroniclePanel from '../../src/components/ChroniclePanel.jsx';
 import { SECOND } from '../../src/components/theme.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 afterEach(() => cleanup());
 
@@ -35,7 +36,7 @@ describe('the chronicle entry\'s trigger line is written on the paper', () => {
     expect(s.border || '', 'no box').toBe('');
     expect(s.borderTop, 'the kit\'s hairline above').toMatch(/^1px solid/);
     expect(s.paddingLeft, 'the words keep their place (10 px and the old 3 px bar)').toBe('13px');
-    const toRgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+    const toRgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(dayOf(hex).slice(i, i + 2), 16)).join(', ')})`;
     expect(s.color, 'the second ink').toBe(toRgb(SECOND));
   });
 });

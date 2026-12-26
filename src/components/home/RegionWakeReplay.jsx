@@ -19,7 +19,7 @@
  */
 
 import { useMemo, useState } from 'react';
-import { FS, PARCH, INK_DEEP, INK, GOLD, GOLD_B, MUTED, BORDER, sans, serif_, swatch } from '../theme.js';
+import { FS, PARCH, INK_DEEP, INK, GOLD, GOLD_B, MUTED, BORDER, sans, serif_, swatch, seenThrough } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
@@ -39,7 +39,7 @@ function StepDot({ active, done }) {
       style={{
         width: active ? 10 : 8, height: active ? 10 : 8,
         borderRadius: '50%',
-        background: active ? GOLD : done ? `${GOLD}80` : BORDER,
+        background: active ? GOLD : done ? seenThrough(GOLD, '80') : BORDER,
         transition: 'all 120ms ease',
       }}
     />
@@ -252,7 +252,7 @@ function chip(color) {
   return {
     display: 'inline-flex', alignItems: 'center', gap: 4,
     padding: '3px 8px', borderRadius: 999,
-    background: `${color}14`, color, border: `1px solid ${color}40`,
+    background: seenThrough(color, '14'), color, border: `1px solid ${seenThrough(color, '40')}`,
     fontSize: FS.micro, fontWeight: 800, letterSpacing: '0.03em',
   };
 }

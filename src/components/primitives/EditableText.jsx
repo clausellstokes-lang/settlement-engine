@@ -27,19 +27,19 @@
  */
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { FS } from '../theme.js';
+import { FS, inked } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 const COLORS = Object.freeze({
-  inkDeep:    '#1b1408',
-  muted:      '#9c8068',
-  border:     '#d2bd96',
-  edited:     '#5a2a8a',
+  inkDeep:    inked('#1b1408'),
+  muted:      inked('#9c8068'),
+  border:     inked('#d2bd96'),
+  edited:     inked('#5a2a8a'),
   editedBg:   'transparent',
   editedBdr:  'rgba(90,42,138,0.35)',
-  focusBdr:   '#a0762a',
-  focusBg:    '#fffbf5',
+  focusBdr:   inked('#a0762a'),
+  focusBg:    inked('#fffbf5'),
 });
 
 export function EditableText({

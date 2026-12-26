@@ -43,7 +43,7 @@ describe('"Change settlement"', () => {
     const { container, page } = await open();
     expect(page.getAttribute('aria-label')).toBe('Change settlement');
     expect(page.querySelector('.ek-page__top').textContent).toMatch(/^Change settlementChoose what to change\. When you.re done, press Save/);
-    expect(page.querySelector('.tp-list').textContent).toContain(`A black ink blot marks what ${TOWN.name} has, a grey one what it had.`);
+    expect(page.querySelector('.tp-list').textContent).toContain(`An ink blot marks what ${TOWN.name} has, a grey one what it had.`);
     expect([...page.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Name', 'Size', 'Population', 'Terrain', 'Trade route', 'Regional threat']);
     expect(page.querySelector('textarea').value).toBe(TOWN.name);
     expect(people(page).value).toBe(String(TOWN.population));

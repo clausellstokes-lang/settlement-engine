@@ -16,8 +16,8 @@
  *
  * Fonts: an SVG loaded through an <img> renders in an isolated context that does
  * NOT see the page's @font-face web fonts, so the card uses robust system stacks
- * (Georgia serif for the name, system-ui sans for the rest) — the same posture
- * the static og-default card takes. Deterministic, with no font-loading race.
+ * (Georgia serif for the name, system-ui sans for the rest). Deterministic, with
+ * no font-loading race.
  *
  * Seed-secret doctrine: the card is built from a COARSE summary — name, tier,
  * terrain, population, and a couple of enum stats. It never reads the PRNG seed,

@@ -85,7 +85,8 @@ async function edges(page) {
       const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, im.width, im.height);
     };
     const [a, b] = await Promise.all(two.map(read));
-    const card = document.querySelector('.dossier-ground').getBoundingClientRect(); const foot = document.querySelector('.parchment-bg > footer').getBoundingClientRect().top;
+    const sheet = document.querySelector('.dossier-ground'); const card = sheet.getBoundingClientRect(); const foot = document.querySelector('.parchment-bg > footer').getBoundingClientRect().top;
+    const skin = getComputedStyle(sheet).getPropertyValue('--skin').trim(); const paperTone = [1, 3, 5].map((i) => parseInt(skin.slice(i, i + 2), 16)); // the side of the vellum this page lies on
     const at = (img, x, y) => { const i = 4 * (y * img.width + x); return [img.data[i], img.data[i + 1], img.data[i + 2]]; };
     const columns = (l, r) => Array.from({ length: Math.floor((r - l) / 7) }, (_, i) => Math.round(l + i * 7));
     const dark = (y, xs) => xs.filter((x) => { const [r, g, k] = at(a, x, y); return (r + g + k) / 3 < 90; }).length / xs.length;
@@ -94,7 +95,7 @@ async function edges(page) {
     for (let y = Math.round(card.bottom) - 40; y < foot && paper == null; y += 1) {
       let n = 0; let covered = 0;
       for (const x of under) { // how much of the paper lies on the painting, by what changes when it is taken away
-        const q = at(b, x, y); const most = Math.abs(251 - q[0]) + Math.abs(245 - q[1]) + Math.abs(230 - q[2]);
+        const q = at(b, x, y); const most = Math.abs(paperTone[0] - q[0]) + Math.abs(paperTone[1] - q[1]) + Math.abs(paperTone[2] - q[2]);
         if (most > 60) { const p = at(a, x, y); n += 1; covered += Math.min(1, (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2])) / most); }
       }
       if (n > 10 && covered / n < 0.5) paper = y;

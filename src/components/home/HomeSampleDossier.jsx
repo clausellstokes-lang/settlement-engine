@@ -19,7 +19,7 @@
  */
 
 import { useEffect } from 'react';
-import { FS, swatch, SLATE_DEEP, AMBER_DEEP } from '../theme.js';
+import { FS, swatch, SLATE_DEEP, AMBER_DEEP, seenThrough } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
@@ -132,7 +132,7 @@ export default function HomeSampleDossier({ compact = false }) {
               style={{
                 padding: M.calloutPad,
                 background: bg,
-                border: `1px solid ${accent}40`,
+                border: `1px solid ${seenThrough(accent, '40')}`,
                 borderLeft: `3px solid ${accent}`,
                 borderRadius: compact ? 0 : 5,
               }}

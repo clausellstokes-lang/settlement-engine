@@ -132,10 +132,10 @@ describe('THE CARD\'S CLIP (T-24 point 2 (c)) AND ITS LINE', () => {
     expect(line, 'the card carries the class').toBeTruthy();
     // RE-AIMED AT THE GROUND'S MEETING (DOSSIER GROUND 4): the ground's own paper is the page's token since DOSSIER GROUND 2 (T-37 point 4 (a)).
     // RE-AIMED BY DOSSIER GROUND 9 (unit C3) at the line as DOSSIER GROUND 6 unit B left it: the card's read of the dark bar's height
-    // (`ref={handSheetDark}`, ONE SHEET, ONE OUTLINE) stands between the class and the style.
+    // (`ref={handDark}`, ONE SHEET, ONE OUTLINE; by the number of its edge since EDGES 1) stands between the class and the style.
     // RE-AIMED BY PAPER 6, unit (3): the ground's paper is the page's token unless the paper's grain lies under the card, where the
     // wash's sheet hands `--dossier-ground-paint` (styles/siteWash.css, PAPER 6), so the layer under the card shows its grain.
-    expect(line).toMatch(/className="dossier-ground lk-dossier-card" ref=\{handSheetDark\} style=\{\{ background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)',/);
+    expect(line).toMatch(/className="dossier-ground lk-dossier-card" ref=\{handDark\} style=\{\{ background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)',/);
     expect(line.slice(0, line.indexOf('}}>'))).not.toMatch(/overflow|border:/); // anchored: the same line is found to hold the card's class and ground on the line above
     expect(RAIL_CSS).toMatch(/\.lk-dr\b/);
     expect(RAIL_CSS).not.toMatch(/\.lk-dossier-card \{[^}]*(background|border)/); // anchored: the same sheet is found to hold the rail's rules on the line above

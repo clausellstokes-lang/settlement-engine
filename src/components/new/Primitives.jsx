@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FS, BODY, swatch, MUTED } from '../theme.js';
+import { FS, BODY, swatch, MUTED, seenThrough } from '../theme.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import InfoPill from '../primitives/InfoPill.jsx';
@@ -103,8 +103,8 @@ export function Collapsible({ title, defaultOpen = true, children }) {
 export function Section({ title, collapsible = false, defaultOpen = true, accent, help, children }) {
   const [open, setOpen] = useState(defaultOpen);
   if (collapsible) {
-    const borderColor = accent ? `${accent}50` : '#e0d0b0';
-    const headerBg   = accent ? `${accent}12` : (open ? '#f5ede0' : '#faf8f4');
+    const borderColor = accent ? seenThrough(accent, '50') : '#e0d0b0';
+    const headerBg   = accent ? seenThrough(accent, '12') : (open ? '#f5ede0' : '#faf8f4');
     const titleColor = accent || '#1b1408';
     return (
       // marginBottom 0 (owner order 2026-07-22, flush sweep): flush dossier cards. FLUSH (X-44,
@@ -179,7 +179,7 @@ export function Tag({ color, bg, border, children }) {
   const mobile = useIsMobile();
   const c = color || '#6b5340';
   return (
-    <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600, color: c, background: bg || (c + '18'), border: '1px solid ' + (border || (c + '40')), padding: '2px 9px', display: 'inline-block', margin: '2px 3px 2px 0' }}>
+    <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600, color: c, background: bg || seenThrough(c, '18'), border: '1px solid ' + (border || seenThrough(c, '40')), padding: '2px 9px', display: 'inline-block', margin: '2px 3px 2px 0' }}>
       {children}
     </span>
   );

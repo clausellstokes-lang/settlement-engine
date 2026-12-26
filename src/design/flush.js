@@ -12,7 +12,7 @@
  *
  * A pure leaf: no imports but the token.
  */
-import { legacy as L } from './tokens.js';
+import { legacy as L, named } from './tokens.js';
 
 /** A stacked block: no gap below, its top edge over the previous block's bottom edge. */
 export const FLUSH = Object.freeze({ marginBottom: 0, marginTop: -1 });
@@ -22,7 +22,7 @@ export const FLUSH_STACK = Object.freeze({ display: 'flex', flexDirection: 'colu
 
 /** A block with no edge of its own: the hairline above it and a card's inner padding. */
 export const FLUSH_RULED = Object.freeze({
-  marginBottom: 0, marginTop: -1, borderTop: `1px solid ${L.BORDER}`, padding: '10px 14px',
+  marginBottom: 0, marginTop: -1, borderTop: `1px solid ${named('sem-card-border', L.BORDER)}`, padding: '10px 14px',
 });
 
 /** A page that stacks blocks: the panel's own edge is the blocks' edge, so the rule runs end to end. */

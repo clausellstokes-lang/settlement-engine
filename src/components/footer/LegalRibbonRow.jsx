@@ -2,7 +2,7 @@
  * LegalRibbonRow.jsx — the app's one legal/commercial footer row (LD-3).
  *
  * Pricing · Feedback & support · Terms · Privacy · About · Guide · Roadmap · Search, above the
- * copyright and the "Simulated from constraints." line. Lifted VERBATIM out of App.jsx's global
+ * copyright (the line beside it is gone by the owner's order of 2026-12-25). Lifted VERBATIM out of App.jsx's global
  * footer when LD-3 (2026-08-01) ordered the landing page to end on its painting:
  * the landing stopped rendering the global footer, so this row became something
  * the landing band could carry WITHOUT forking the copy or the routes.
@@ -56,7 +56,7 @@ import HouseDevice from '../brand/HouseDevice.jsx';
 import Button from '../primitives/Button.jsx';
 import { t } from '../../copy/footer.js';
 import { barNav, viewToPath } from '../../lib/routes.js';
-import { FOOTER_LINKS_ATTR, FS, PARCH_100, SP, sans } from '../theme.js';
+import { FOOTER_LINKS_ATTR, FS, SP, sans, STAYS } from '../theme.js';
 import { PRESSED_FLOOR } from '../../design/proseScale.js';
 
 const SEP = 'rgba(244,234,208,0.4)';
@@ -114,7 +114,7 @@ export function footerLinks(isMobile) {
 /** The shared link register — ghost buttons in the footer's parchment tone. */
 const linkStyle = (isMobile) => ({
   // THE WORDS' FLOOR (CURES LOOK 1, unit (12)): a pressed word at 14 px (it stood at 12)
-  color: PARCH_100, fontFamily: sans, fontSize: PRESSED_FLOOR, fontWeight: 500,
+  color: STAYS.PARCH_100, fontFamily: sans, fontSize: PRESSED_FLOOR, fontWeight: 500,
   letterSpacing: '0.04em', minHeight: isMobile ? 44 : undefined,
 });
 
@@ -150,7 +150,7 @@ export default function LegalRibbonRow({
       style={{
         display: 'flex', flexDirection: 'column', gap: SP.sm, alignItems: 'center',
         textAlign: 'center', fontFamily: sans, fontSize: FS.sm,
-        color: PARCH_100, letterSpacing: '0.04em', userSelect: 'none',
+        color: STAYS.PARCH_100, letterSpacing: '0.04em', userSelect: 'none',
         ...style,
       }}
     >
@@ -189,10 +189,9 @@ export default function LegalRibbonRow({
         </Button>
       )}
       {/* THE FLOORS (FIXES 1, row i-1, with i-60; the census's table, ruled by the chair at 12:59 UTC and its word of 14:20
-          UTC on 2026-12-19, the chrome is one): the two lines at 14 px on every page, size only. */}
+          UTC on 2026-12-19, the chrome is one): the line at 14 px on every page, size only. */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', fontSize: FS['14'] }}>
         <span>{t('footer.copyright', { year: 2026 })}</span>
-        <span style={{ fontStyle: 'italic' }}>{t('footer.antiAi')}</span>
       </div>
     </div>
   );

@@ -16,8 +16,8 @@
  * Pure presentational. No store, no rng, no effects.
  */
 
-import { INK, SECOND, FS, SP, sans, swatch } from '../theme.js';
-import { BAND_COLOR } from '../../domain/state/bands.js';
+import { INK, SECOND, FS, SP, sans, swatch, seenThrough } from '../theme.js';
+import { BAND_INK } from './livingWorldSignals.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -25,7 +25,7 @@ const RED = swatch.danger;
 // War-weary + standing hues reuse the AA-vetted band steps so the war/faith
 // pip text clears 4.5:1 on the card cream (the old #8a4010 / raw greens were
 // un-migrated copies of values the bands already darkened).
-const WAR_WEARY = BAND_COLOR.Vulnerable;  // #9a4a16, 6.05:1 — the war-scar amber
+const WAR_WEARY = BAND_INK.Vulnerable;  // #9a4a16, 6.05:1 — the war-scar amber
 const STANDING_WIN = INK;
 // Light text for the solid-fill crisis pip so the loudest state stays legible
 // (high contrast) on its saturated red fill.
@@ -48,7 +48,7 @@ function Pip({ color, children, title, crisis = false }) {
         display: 'inline-flex', alignItems: 'center', gap: 3,
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, fontFamily: sans,
         color: crisis ? CRISIS_TXT : color,
-        background: crisis ? color : `${color}14`,
+        background: crisis ? color : seenThrough(color, '14'),
         padding: '1px 6px', whiteSpace: 'nowrap',
       }}
     >

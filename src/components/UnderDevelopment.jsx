@@ -27,7 +27,7 @@
  */
 import { useId } from 'react';
 import { t } from '../copy/index.js';
-import { GOLD, INK } from './theme.js';
+import { STAYS } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { DOOR_LETTERING_PATH, DOOR_LETTERING_VIEWBOX } from './doorLetteringOutline.js';
 import Page from './primitives/Page.jsx';
@@ -82,8 +82,8 @@ export default function UnderDevelopment({ door, page = false }) {
     <div
       data-under-development={door}
       style={{
-        background: INK,
-        color: GOLD,
+        background: STAYS.INK,
+        color: STAYS.GOLD,
         padding: 'clamp(40px, 9vw, 88px) 16px',
         textAlign: 'center',
       }}

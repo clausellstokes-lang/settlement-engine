@@ -544,14 +544,14 @@ describe('(e) the hit rectangles', () => {
 });
 
 describe('(f) heights, mapX and padTarget', () => {
-  it('band 68s, hang 110s, barb 41s', () => {
+  it('band 68s, hang 110s, barb 40s', () => {
     for (const [cw, full] of [[390, false], [1024, true], [1920, true], [3840, true]]) {
       const l = layoutArrow({ clientWidth: cw, full });
       expect(l.bandPx).toBeCloseTo(68 * l.s, 12);
       expect(l.hangPx).toBeCloseTo(110 * l.s, 12);
-      expect(l.barbHangPx).toBeCloseTo(41 * l.s, 12);
+      expect(l.barbHangPx).toBeCloseTo(40 * l.s, 12);
     }
-    expect([BAND_H, HANG_H, BARB_HANG_H]).toEqual([68, 110, 41]);
+    expect([BAND_H, HANG_H, BARB_HANG_H]).toEqual([68, 110, 40]); // the barb was 41 until the old paper round it was cut away (2026-12-26)
   });
 
   it('mapX is monotone, starts at 0 and ends at the page width in both compositions', () => {

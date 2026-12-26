@@ -1,0 +1,31 @@
+/* homePhone.css: THE HOME PAGE'S ONE PAPER ON A PHONE (home/HomePhoneSamples.jsx; the owner, 2026-12-26): the three sample settlements under
+   the opening picture. It is laid as every page's paper is on a phone (siteWash.css, 4): edge to edge, its torn head dissolving over the picture's
+   foot, its foot running on under the ribbon's torn head, so no line of bare ground shows at either end. The head is the pages' own strip of
+   edge (paperPopStrips.css, generated), placed by this paper's number, so it is no other paper's; the skin is laid by `--skin-paper`
+   (night.css), by day and by night. The page carries no wash of its own, so the paper is this one layer. */
+@import './paperPopStrips.css';
+
+.sg.sf-home-phone {
+  --home-head: 50px; /* how deep the torn head is: a page's on a phone (wash-*.css, `--wash-dt`) */
+  position: relative;
+  z-index: 1; /* over the picture, as the desk's papers are over the film */
+  isolation: isolate;
+  padding: var(--space-3) var(--space-5) 40px;
+}
+.sg.sf-home-phone::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: calc(0px - var(--home-head)) 0 -40px; /* 40 px on, under the ribbon's head (footerStrip.css: 35 px) */
+  background: var(--skin-paper);
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-t);
+  mask-size: 100% 100%, var(--paper-strip-len) var(--home-head);
+  mask-position: 0 0, left calc(0px - var(--paper-ot)) top 0;
+  mask-repeat: no-repeat, repeat-x;
+  mask-composite: subtract;
+}
+.sg.sf-home-phone .sg-fw-paper { margin: 0; }
+/* one under the other, each with its button at its foot: room enough that a button is read with the settlement over it */
+.sg.sf-home-phone .sg-cards { row-gap: var(--space-8); }
+@media print { .sg.sf-home-phone::before { content: none; } }

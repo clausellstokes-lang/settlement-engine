@@ -10,7 +10,7 @@ const DestroySettlementControl = lazy(() => import('./DestroySettlementControl.j
 const generateSettlementPDF = (...args) =>
   import('../../utils/generateSettlementPDF.js').then(m => m.generateSettlementPDF(...args));
 import { EFFECT_CATEGORIES } from '../../lib/relationshipGraph.js';
-import { GOLD, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, FS, SP, swatch, sans, serif_ } from '../theme.js';
+import { GOLD, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, FS, SP, swatch, sans, serif_, seenThrough } from '../theme.js';
 import { isPlanInactiveSave, isSaveActive } from '../../lib/saveAccess.js';
 import { canonPhaseOf } from './helpers.js';
 import { settlementSignals, healthPip } from './livingWorldSignals.js';
@@ -460,7 +460,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                       {/* sorted before the cut (LISTS 143): the same three show each time */}
                       {orderByName(s.settlement.neighbourNetwork||[], n => n.neighbourName||n.name).slice(0,3).map((n,ni) => {
                         const nc = relColor(n.relationshipType);
-                        return <span key={ni} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:`${nc}12`, padding:'1px 6px', overflowWrap:'anywhere' }}>
+                        return <span key={ni} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:seenThrough(nc, '12'), padding:'1px 6px', overflowWrap:'anywhere' }}>
                           {n.neighbourName||n.name}, {(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ')}
                         </span>;
                       })}

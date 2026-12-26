@@ -34,7 +34,10 @@ import {
 import { computeAggressiveness } from '../../domain/worldPulse/disposition.js';
 import { healthOf } from '../../domain/state/healthWord.js';
 import { BAND_COLOR } from '../../domain/state/bands.js';
-import { INK } from '../theme.js';
+import { INK, inked } from '../theme.js';
+
+/** The scale's colours as an element reads them (light or dark); the PDF reads the table itself, whose paper is always light. */
+export const BAND_INK = Object.freeze(Object.fromEntries(Object.entries(BAND_COLOR).map(([word, day]) => [word, inked(day)])));
 
 // Alignment glyph + color for the faith pip. The deity snapshot carries
 // `alignmentAxis` (good|evil|neutral) — we color the pip by it, matching the
@@ -44,8 +47,8 @@ import { INK } from '../theme.js';
 // stale #a0762a copy was the same value the bands migrated AWAY from (3.98:1).
 const ALIGNMENT_STYLE = Object.freeze({
   good:    { color: INK,                 glyph: '☼' },
-  evil:    { color: BAND_COLOR.Critical, glyph: '☽' },   // #8b2e2e
-  neutral: { color: BAND_COLOR.Strained, glyph: '✦' },   // #8a5e10 (AA-vetted)
+  evil:    { color: BAND_INK.Critical, glyph: '☽' },   // #8b2e2e
+  neutral: { color: BAND_INK.Strained, glyph: '✦' },   // #8a5e10 (AA-vetted)
 });
 
 /** The words that mean "this settlement needs a DM's attention". */
@@ -79,7 +82,7 @@ export function healthPip(settlement) {
     health = null; // a record this old or this broken: the card shows its dash
   }
   if (!health) return null;
-  return { band: health.word, color: BAND_COLOR[health.word], severity: BAND_RANK[health.word], label: health.word };
+  return { band: health.word, color: BAND_INK[health.word], severity: BAND_RANK[health.word], label: health.word };
 }
 
 /** Whether a settlement's health warrants the "Needs attention" float. */
@@ -121,8 +124,8 @@ export function aggressionChip(mult) {
   // Hues reuse the AA-vetted band steps: belligerent/aggressive lean the war
   // reds/aged-gold (the 'Aggressive' gold was a stale 3.98:1 #a0762a copy →
   // Strained's 5.52:1 step), pacifist/cautious lean the Stable green.
-  if (mult > 1.18) return { label: 'Belligerent', color: BAND_COLOR.Critical };  // #8b2e2e
-  if (mult > 1.04) return { label: 'Assertive', color: BAND_COLOR.Strained };   // #8a5e10 (AA-vetted)
+  if (mult > 1.18) return { label: 'Belligerent', color: BAND_INK.Critical };  // #8b2e2e
+  if (mult > 1.04) return { label: 'Assertive', color: BAND_INK.Strained };   // #8a5e10 (AA-vetted)
   if (mult < 0.82) return { label: 'Pacific', color: INK };
   if (mult < 0.96) return { label: 'Cautious', color: INK };
   return null; // inside the even-handed dead-band ⇒ no chip

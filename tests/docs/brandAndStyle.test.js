@@ -5,9 +5,11 @@
  * this test reads the tables and looks every value up where the code holds it. A value that moves in the code turns
  * this red until the guide says the same, and the other way round. A token that the guide does not name turns it red too.
  *
- * Five kinds of table are read, by the words at their heads:
+ * Six kinds of table are read, by the words at their heads:
  *   "Name in the code | Value"      a custom property or a constant, and its value; "Between" beside it, in px
- *   "Text | On | Contrast"          two names, and the WCAG ratio, rounded down to two places
+ *   "Name in the code | By night"   a custom property, and the value the dark look gives it (src/styles/night.css)
+ *   "Text | On | Contrast"          two names, and the WCAG ratio, rounded down to two places; "By night" in place of
+ *                                   "Contrast": the same in the dark look
  *   "What | Value | Rule | File"    a selector with its declarations (a style sheet), or the words as the file holds them;
  *                                   a size that grows with the window names both its ends, and may name what it is "at" a width
  *   "File | Size"                   a picture, and its pixels
@@ -81,13 +83,19 @@ const PROPERTY_SHEETS = [
   'src/components/organic/dossierBar.css', 'src/styles/organicDevices.css',
 ];
 const INK_NAMES = [];
+/** A property that is read through another name holds, by day, the value that stands behind that name. */
+const byDay = (value) => /^var\(--[\w-]+,\s*(#[0-9a-f]{3,8})\)$/i.exec(value)?.[1] ?? value;
 for (const sheet of PROPERTY_SHEETS) {
   for (const [, name, value] of withoutComments(read(sheet)).matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
     if (HELD.has(name)) continue;
-    HELD.set(name, oneLine(value));
+    HELD.set(name, byDay(oneLine(value)));
     if (name.startsWith('--oc-')) INK_NAMES.push(name);
   }
 }
+
+/** What a name stands for by night, where the dark look gives it a value of its own. */
+const NIGHT_SHEET = withoutComments(read('src/styles/night.css'));
+const NIGHT = new Map([...NIGHT_SHEET.slice(NIGHT_SHEET.indexOf(':root[data-night]')).matchAll(/(--[\w-]+)\s*:\s*([^;{}]+?)(?:\s*!important)?;/g)].map(([, name, value]) => [name, oneLine(value)]));
 
 const same = (a, b) => oneLine(a).toLowerCase() === oneLine(b).toLowerCase();
 
@@ -230,6 +238,8 @@ describe('docs/BRAND_AND_STYLE.md says what the code holds', () => {
   it('has the tables this test reads', () => {
     expect(rowsWith('Name in the code', 'Value').length).toBeGreaterThan(100);
     expect(rowsWith('Text', 'On', 'Contrast').length).toBeGreaterThan(30);
+    expect(rowsWith('Name in the code', 'By night').length).toBeGreaterThan(25);
+    expect(rowsWith('Text', 'On', 'By night').length).toBeGreaterThan(15);
     expect(rowsWith('What', 'Value', 'Rule', 'File').length).toBeGreaterThan(60);
     expect(rowsWith('File', 'Size').length).toBeGreaterThan(25);
   });
@@ -256,12 +266,20 @@ describe('docs/BRAND_AND_STYLE.md says what the code holds', () => {
     expect(missing).toEqual([]);
   });
 
-  it('gives every pair its contrast, and allows words only where they can be read', () => {
+  it('gives every name its value by night', () => {
+    const wrong = rowsWith('Name in the code', 'By night').map((row) => [ticked(row['Name in the code'])[0], row['By night'].replace(/`/g, '')])
+      .filter(([name, value]) => !same(NIGHT.get(name) || 'no value by night', value));
+    expect(wrong.map(([name, value]) => `${name}: the guide says ${value}, the sheet ${NIGHT.get(name)}`)).toEqual([]);
+  });
+
+  it('gives every pair its contrast, and allows words only where they can be read, by day and by night', () => {
     const wrong = [];
-    for (const row of rowsWith('Text', 'On', 'Contrast')) {
-      const [text, on] = [row.Text, row.On].map((c) => HELD.get(ticked(c)[0]));
+    for (const row of [...rowsWith('Text', 'On', 'Contrast'), ...rowsWith('Text', 'On', 'By night')]) {
+      const night = 'By night' in row;
+      const said = night ? row['By night'] : row.Contrast;
+      const [text, on] = [row.Text, row.On].map((c) => (night && NIGHT.get(ticked(c)[0])) || HELD.get(ticked(c)[0]));
       const ratio = contrast(text, on);
-      if (ratio.toFixed(2) !== row.Contrast) wrong.push(`${row.Text} on ${row.On}: ${ratio.toFixed(2)}, the guide says ${row.Contrast}`);
+      if (ratio.toFixed(2) !== said) wrong.push(`${row.Text} on ${row.On}${night ? ' by night' : ''}: ${ratio.toFixed(2)}, the guide says ${said}`);
       if (row['Good for'] === 'all words' && ratio < 4.5) wrong.push(`${row.Text} on ${row.On}: too pale for words`);
       if (/^(large words|the )/.test(row['Good for']) && ratio < 3) wrong.push(`${row.Text} on ${row.On}: under 3 to 1`);
     }
@@ -334,7 +352,7 @@ describe('docs/BRAND_AND_STYLE.md says what the code holds', () => {
   });
 
   it('names no colour that its tables do not hold', () => {
-    const held = new Set([...HELD.values()].map((v) => v.toLowerCase()));
+    const held = new Set([...HELD.values(), ...NIGHT.values()].map((v) => v.toLowerCase()));
     for (const row of rowsWith('What', 'Value', 'Rule', 'File')) for (const h of row.Rule.match(/#[0-9a-f]{6}/gi) || []) held.add(h.toLowerCase());
     const loose = (guide.match(/#[0-9a-f]{6}\b/gi) || []).filter((h) => !held.has(h.toLowerCase()));
     expect(loose).toEqual([]);

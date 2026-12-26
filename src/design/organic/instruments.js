@@ -14,7 +14,7 @@
 export const INSTRUMENT = Object.freeze({
   fill:       '#F4EAD0',  // quiet instrument surface (= parchment-100)
   ink:        '#2C2210',  // ink ON the quiet fill (= ink-800; 13:1)
-  border:     '#A6863C',  // instrument boundary, perceivable on card + page (= BORDER_STRONG; ≥3:1)
+  border:     '#A1823A',  // instrument boundary, perceivable on card + page (= BORDER_STRONG; ≥3:1)
   primary:    '#C9A24C',  // the ONE primary/CTA fill (= gold-500)
   primaryInk: '#1B1408',  // ink ON the primary fill (= ink-900; ink-on-gold ≈7.6:1)
   // THE INK BLOTS (LOOK BUTTONS 1; the owner's words of 2026-12-15, the twenty-first chair's B2). A button that drew

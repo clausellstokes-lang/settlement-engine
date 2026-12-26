@@ -12,7 +12,7 @@
  */
 import { strengthsShown } from '../../../domain/display/strengthsShown.js';
 import { exportPotentialShown } from '../../../domain/display/exportPotentialShown.js';
-import { swatch } from '../../../design/tokens.js';
+import { swatch } from '../../theme.js';
 import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
 import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';

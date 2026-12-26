@@ -49,6 +49,7 @@ import { buildTownMapModel } from '../../src/domain/townMap/townMapModel.js';
 import { makeTownFixture } from '../fixtures/townMapFixtures.js';
 import { color, semantic } from '../../src/design/tokens.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 // THE LAUNCH PAIRS, named at their one home: the flat LAUNCH_* aliases left the eager theme
 // shim on 2026-11-02 (no app module read them; ODQ §934.103), so this file reads the same
@@ -66,7 +67,8 @@ function channel(c) {
   const s = c / 255;
   return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
 }
-function luminance(hex) {
+function luminance(value) {
+  const hex = dayOf(value); // a named colour is read by its day's value; the night's pairs stand in nightLook.test.js
   const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) throw new Error(`contrast test expects 6-digit hex, got: ${hex}`);
   const n = parseInt(m[1], 16);
@@ -105,7 +107,7 @@ describe('Button variant text legibility (WCAG AA 4.5:1)', () => {
     ['launch',    LAUNCH_INK, LAUNCH_SHEEN], // the launch skin — gold-400 on the gloss's lightest stop
   ];
   for (const [name, fg, bg] of pairs) {
-    test(`${name}: ${fg} on ${bg} >= ${AA_TEXT}:1`, () => {
+    test(`${name}: ${dayOf(fg)} on ${dayOf(bg)} >= ${AA_TEXT}:1`, () => {
       expect(ratio(fg, bg)).toBeGreaterThanOrEqual(AA_TEXT);
     });
   }
@@ -133,7 +135,7 @@ describe('Badge tinted-tone text legibility (WCAG AA 4.5:1)', () => {
     ['ai',      SLATE_DEEP, SLATE_BG], // slate-700 on slate-100
   ];
   for (const [name, fg, bg] of pairs) {
-    test(`${name}: ${fg} on ${bg} >= ${AA_TEXT}:1`, () => {
+    test(`${name}: ${dayOf(fg)} on ${dayOf(bg)} >= ${AA_TEXT}:1`, () => {
       expect(ratio(fg, bg)).toBeGreaterThanOrEqual(AA_TEXT);
     });
   }
@@ -275,7 +277,7 @@ describe('Resource-state chip legibility (WCAG AA 4.5:1)', () => {
     ['depleted', swatch['#C05000'], swatch['#FFF7F0']], // orange on warm-white
   ];
   for (const [name, fg, bg] of pairs) {
-    test(`${name}: ${fg} on ${bg} >= ${AA_TEXT}:1`, () => {
+    test(`${name}: ${dayOf(fg)} on ${dayOf(bg)} >= ${AA_TEXT}:1`, () => {
       expect(ratio(fg, bg)).toBeGreaterThanOrEqual(AA_TEXT);
     });
   }
@@ -298,7 +300,7 @@ describe('ServicesTab state-tint text legibility (WCAG AA 4.5:1)', () => {
     ['healthy',  swatch.inkMag3,    swatch['#F0EAD8']], // neutral ink on warm parchment
   ];
   for (const [name, fg, bg] of pairs) {
-    test(`${name}: ${fg} on ${bg} >= ${AA_TEXT}:1`, () => {
+    test(`${name}: ${dayOf(fg)} on ${dayOf(bg)} >= ${AA_TEXT}:1`, () => {
       expect(ratio(fg, bg)).toBeGreaterThanOrEqual(AA_TEXT);
     });
   }
@@ -344,7 +346,7 @@ describe('Organic rubric text legibility (WCAG AA 4.5:1)', () => {
     });
   }
   test('rubric oxblood and the destructive red-600 are one red', () => {
-    expect(RUBRIC.rubric).toBe(RED);
+    expect(RUBRIC.rubric).toBe(dayOf(RED));
   });
 });
 
@@ -481,7 +483,7 @@ describe('THE INK BLOTS: each ink carries the boundary, each word reads on its i
     expect(ratio(INSTRUMENT.primary, CARD)).toBeGreaterThanOrEqual(2.32);
     expect(ratio(INSTRUMENT.primary, PARCH)).toBeGreaterThanOrEqual(2.20);
     expect(ratio(INSTRUMENT.primaryInk, INSTRUMENT.primary)).toBeGreaterThanOrEqual(AA_TEXT);
-    expect(INSTRUMENT.primary).toBe(GOLD); // the blot's main ink is the main fill of today
+    expect(INSTRUMENT.primary).toBe(dayOf(GOLD)); // the blot's main ink is the main fill of today
   });
   test('not pressable: the words on the faint wash >= 4.5:1', () => {
     expect(ratio(INSTRUMENT.blotWashInk, INSTRUMENT.blotWash)).toBeGreaterThanOrEqual(AA_TEXT);
@@ -602,8 +604,8 @@ describe('THE PAINTED ARROW HEADER: the plate slip and the ring tones (the fourt
     // test measures both on the real pixels); between them the two-tone ring is ~15:1.
     expect(ratio(INK, PARCH_100)).toBeGreaterThanOrEqual(12);
     const control = READ('src/components/nav/ArrowControl.jsx');
-    expect(control).toMatch(/'--sf-focus': INK,/);
-    expect(control).toMatch(/outline: `2px solid \$\{PARCH_100\}`/);
+    expect(control).toMatch(/'--sf-focus': STAYS\.INK,/); // the wood is the same by night, so its ring's ink stays (theme.js, STAYS)
+    expect(control).toMatch(/outline: `2px solid \$\{STAYS\.PARCH_100\}`/);
     // The ring is the only place the header spends PARCH_100 over the painted shaft. The
     // active-page mark that also spent it — a 2 px rule, then a ten-row plaque — was removed
     // by the owner on 2026-09-19 ("remove that as well"), so ArrowHeader no longer imports

@@ -24,7 +24,7 @@ import { foldNameMarks } from '../domain/display/nameMarks.js';
 import { useId, useMemo, useState } from 'react';
 import { X, Search, AlertTriangle } from 'lucide-react';
 import { useStore } from '../store';
-import { GOLD, INK, MUTED, SECOND, BORDER, sans, FS, swatch } from './theme.js';
+import { GOLD, INK, MUTED, SECOND, BORDER, sans, FS, inked, swatch, seenThrough } from './theme.js';
 import { buildRegistry } from '../lib/customRegistry.js';
 import IconButton from './primitives/IconButton.jsx';
 import { temporaryText } from './searchTempText.js';
@@ -257,9 +257,9 @@ export default function EntityPicker({
               style={{
                 display: 'flex', alignItems: 'center', gap: 6, width: '100%',
                 padding: '5px 8px', border: 'none',
-                background: i === activeIdx ? '#faf6ef' : 'transparent',
+                background: i === activeIdx ? inked('#faf6ef') : 'transparent',
                 cursor: 'pointer', textAlign: 'left',
-                borderBottom: `1px solid ${BORDER}33`,
+                borderBottom: `1px solid ${seenThrough(BORDER, '33')}`,
               }}
               onMouseEnter={() => setActive(i)}
             >
