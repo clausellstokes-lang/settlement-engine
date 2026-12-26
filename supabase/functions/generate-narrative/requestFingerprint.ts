@@ -22,6 +22,6 @@ export async function requestFingerprint(type: unknown, settlement: unknown, gui
 /** What the handler says to a repeat of a claimed key; nothing is charged for it. */
 export function repeatRefusal(sameRequest: boolean): string {
   return sameRequest
-    ? 'This request is already being generated or has finished. No credits were charged for this attempt.'
-    : 'This request key was already used for a different request. No credits were charged.';
+    ? 'This order was given already. No credits were charged for this one.'
+    : 'This order could not be read. No credits were charged. Try again.';
 }

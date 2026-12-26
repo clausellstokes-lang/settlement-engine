@@ -1278,7 +1278,7 @@ ${stripGuidanceFences(thesis)}
 """
 
 SETTLEMENT CONTEXT (for grounding only — do not repeat):
-${JSON.stringify(stripFencesDeep(summary), null, 2)}`;
+${JSON.stringify(stripFencesDeep(summary))}`;
 }
 
 function buildRefinementPrompt(
@@ -1383,9 +1383,9 @@ RULES FOR EVERY PART BELOW:
 - Where two things you were shown disagree, write neither.
 - ${BRING_IN}let one note at the head of a page and one hook tell of it.
 ${PRESERVATION_RULES}${styled ? `\n\n${HOUSE_STYLE}` : ''}
-${guidanceBlock(aiGuidance)}${heldBlock(held)}${earlierBlock(earlier, true)}
+${guidanceBlock(aiGuidance)}${heldBlock(held)}${earlierBlock(earlier, true)}${parts.some((p) => p.key === 'identityMarkers') ? `
 
-${openRule('the part identityMarkers; the DM alone reads the other parts, and they may say all of this freely')}
+${openRule('the part identityMarkers; the DM alone reads the other parts, and they may say all of this freely')}` : ''}
 
 THE PARTS, each with its own task and its own items:
 

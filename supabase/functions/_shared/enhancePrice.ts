@@ -35,9 +35,9 @@ export type ChoiceProfile = {
 
 /** The three choices, cheapest first. Mirrored for the page in src/config/pricing.js (a test holds the two together). */
 export const ENHANCE_CHOICES: Readonly<Record<EnhanceChoice, Readonly<ChoiceProfile>>> = Object.freeze({
-  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 1_200, parts: 2_600, reading: 3_500 }) }),
-  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 1_200, parts: 3_500, reading: 2_500 }) }),
-  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 2_000, parts: 4_500, reading: 2_500 }) }),
+  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 1_000, parts: 2_000, reading: 5_000 }) }),
+  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 700, parts: 3_300, reading: 3_300 }) }),
+  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 900, parts: 4_200, reading: 3_300 }) }),
 });
 export const CHOICE_KEYS = Object.freeze(['quick', 'fine', 'finest'] as const);
 export const DEFAULT_CHOICE: EnhanceChoice = 'fine';
@@ -55,7 +55,7 @@ const COUNTED_LETTERS_PER_TOKEN = LETTERS_PER_TOKEN * 0.9;
 /** What one credit may cost in the model's bill. */
 export const CREDIT_CARRIES_USD = 0.10;
 /** The dearest price spend_credits_at (migration 271) takes. */
-export const MOST_CREDITS = 60;
+export const MOST_CREDITS = 80;
 
 export type PlannedCall = {
   kind: CallKind;

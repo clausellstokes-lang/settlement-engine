@@ -1,7 +1,7 @@
 /**
  * tests/security/enhancements.pglite.test.js: migration 271 on the whole chain, called as the browser and the server call it.
  *   1. THE SPEND AT A NAMED PRICE leaves the same rows as spend_credits (245) for the same price: random runs of grants and spends, walked twice.
- *   2. Its belts: a signed-in active account of a standing session, a price from 1 to 60, a run of its own that works, the staff never debited, and
+ *   2. Its belts: a signed-in active account of a standing session, a price from 1 to 80, a run of its own that works, the staff never debited, and
  *      a refund that gives back exactly what was taken.
  *   3. A RUN ends once: finished, with the enhancement and its two versions, or given back whole; one at a time; one that died is given back by itself.
  *   4. THE KEPT ENHANCEMENTS and their versions are read by their maker alone; they go with their settlement and their account.
@@ -38,7 +38,7 @@ describe('271: enhancements', () => {
   /** A run that works, of no settlement in particular, so that many may stand. @returns {Promise<string>} */
   const aRun = async (/** @type {string} */ who, asked = 5) => (await q("insert into public.settlement_enhancement_runs (user_id, request_key, choice, asked) values ($1, $2, 'fine', $3) returning id", [who, `r${presses += 1}`, asked]))[0].id;
   const spendAt = async (/** @type {number | null} */ cost, /** @type {string | null} */ who = MAKER, feature = 'narrative', /** @type {string | null | undefined} */ run = undefined) =>
-    (await as(who, 'select public.spend_credits_at($1, $2, $3) as r', [feature, cost, run === undefined ? await aRun(who ?? MAKER, cost && cost > 0 && cost <= 60 ? cost : 5) : run]))[0].r;
+    (await as(who, 'select public.spend_credits_at($1, $2, $3) as r', [feature, cost, run === undefined ? await aRun(who ?? MAKER, cost && cost > 0 && cost <= 80 ? cost : 5) : run]))[0].r;
   const balance = async (who = MAKER) => (await q('select public.get_credit_balance($1) as b', [who]))[0].b;
   /** Every row an account is left with, ids read as places. */
   const left = async (/** @type {string} */ who) => (await q(`with l as (
@@ -111,13 +111,13 @@ describe('271: enhancements', () => {
       expect([...seen].sort()).toEqual([false, true]); // both answers were met
     }, PGLITE_BOOT_TIMEOUT_MS);
 
-    it('takes a price from 1 to 60 and no other, and charges nothing but an enhancement', async () => {
+    it('takes a price from 1 to 80 and no other, and charges nothing but an enhancement', async () => {
       await grant(MAKER, 100);
-      for (const cost of [0, -5, 61, 100000, null]) expect(await refusal(spendAt(cost)), String(cost)).toBe('cost out of range');
+      for (const cost of [0, -5, 81, 100000, null]) expect(await refusal(spendAt(cost)), String(cost)).toBe('cost out of range');
       expect(await refusal(spendAt(5, MAKER, 'chronicle'))).toBe('unknown feature: chronicle');
       expect(await balance()).toBe(100);
-      expect((await spendAt(60)).balance).toBe(40);
-      expect((await spendAt(1)).balance).toBe(39);
+      expect((await spendAt(80)).balance).toBe(20);
+      expect((await spendAt(1)).balance).toBe(19);
     });
 
     it('spends for a run of the caller\'s own that works and has no spend yet, and for no other; the run knows of it', async () => {
@@ -219,7 +219,7 @@ describe('271: enhancements', () => {
       expect(await refusal(keep({ copy: wide(4 * 1024 * 1024) }))).toMatch(/settlement_enhancements_copy_size/);
       await keep({ copy: wide(3 * 1024 * 1024) });
       expect(await refusal(keep({ choice: 'best' }))).toMatch(/check constraint/);
-      expect(await refusal(keep({ credits: 61 }))).toMatch(/check constraint/);
+      expect(await refusal(keep({ credits: 81 }))).toMatch(/check constraint/);
       expect(await refusal(keep({ copy: null }))).toMatch(/null value|check constraint/);
       expect(await q('select 1 from public.settlement_enhancements')).toHaveLength(1);
     });
@@ -522,6 +522,7 @@ describe('271: enhancements', () => {
       await q("insert into public.money_events (event_key, user_id, occurred_at, kind, amount_cents, description) values ('sess:a', $1, now(), 'credit_pack', 499, 'Credit pack (25 credits)'), ('sess:b', $2, now(), 'subscription_start', 599, 'x')", [MAKER, OTHER]);
       await q("update public.profiles set tier = 'free' where id = $1", [MAKER]);
       for (const who of [MAKER, OTHER]) {
+        await db.exec('delete from public.ai_spend_reservations'); // the site's own day is another number, and not asked about here
         const told = [];
         for (let i = 0; i < 4; i += 1) told.push(await reserve(who));
         expect(told.map((r) => r.allowed)).toEqual([true, true, true, false]);
@@ -536,7 +537,7 @@ describe('271: enhancements', () => {
       try {
         await q("update public.system_config set value = '{\"unpaid_usd\": 2, \"paid_usd\": 90, \"note\": 1}' where key = 'ai_account_day'");
         await db.exec(readFileSync(FILE, 'utf8'));
-        expect((await q("select value from public.system_config where key = 'ai_account_day'"))[0].value).toEqual({ unpaid_usd: 7, paid_usd: 90, note: 1 });
+        expect((await q("select value from public.system_config where key = 'ai_account_day'"))[0].value).toEqual({ unpaid_usd: 9, paid_usd: 90, note: 1 });
       } finally { await q("update public.system_config set value = $1::jsonb where key = 'ai_account_day'", [JSON.stringify(value)]); }
     });
   });

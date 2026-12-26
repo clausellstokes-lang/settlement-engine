@@ -131,13 +131,15 @@ scopedEnv.test('the limit is the prompt itself: one just under it is narrated, o
 
 const planOf = (settlement: Row) => planEnhancement({ settlement, summary: augmentSummaryWithGrounding(settlement, summarizeSettlement(settlement)), dynamicPreservation: preservationBlockFor(settlement) });
 scopedEnv.test("an enhancement's limit is its plan's longest prompt, with a full field and a full chronicle: at it a town is narrated, a letter over it not", async () => {
-  // The outlook stands three times in the last reading's prompt: twice in the record, and among the texts that were left as they are.
+  // The outlook stands in every prompt, more than once in some: the longest it may be is looked for.
   const town = (n: number) => ({ ...TOWN, economicViability: { summary: 'x'.repeat(n) } });
   const planned = (n: number) => planOf(town(n)).longestPrompt;
-  const most = 50_000 + Math.floor((MAX_ENHANCEMENT_PROMPT_CHARS - planned(50_000)) / 3);
+  let most = 0;
+  for (let step = 2 ** 18; step >= 1; step /= 2) if (planned(most + step) <= MAX_ENHANCEMENT_PROMPT_CHARS) most += step;
   assertEquals([planned(most) <= MAX_ENHANCEMENT_PROMPT_CHARS, planned(most + 1) > MAX_ENHANCEMENT_PROMPT_CHARS], [true, true]);
+  // The reading is counted at the most that all it reads may be written to: some 16,000 letters more than this writer writes.
   const at = await run({ type: 'narrative', settlement: town(most), aiGuidance: 'g'.repeat(4_000) }, writer());
-  assertEquals([at.status, Math.max(...at.prompts) <= MAX_ENHANCEMENT_PROMPT_CHARS, Math.max(...at.prompts) > MAX_ENHANCEMENT_PROMPT_CHARS - 9_000], [200, true, true]);
+  assertEquals([at.status, Math.max(...at.prompts) <= MAX_ENHANCEMENT_PROMPT_CHARS, Math.max(...at.prompts) > MAX_ENHANCEMENT_PROMPT_CHARS - 16_000], [200, true, true]);
   assertEquals((await run({ type: 'narrative', settlement: town(most + 1) })).status, 400);
 });
 

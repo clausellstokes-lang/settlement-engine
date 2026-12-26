@@ -3,7 +3,7 @@
  * generate-narrative/enhancePlan.ts: THE CALLS OF AN ENHANCEMENT.
  *
  * One run is: the thesis (the opening account); then, side by side, the texts its maker could have written by hand, page by page in as few calls as
- * hold them, and one call for the notes and lists that have a place of their own; then the last reading, a slice of the lines to a call. This module says which calls a settlement asks
+ * hold them, and two calls for the notes and lists that have a place of their own; then the last reading, a slice of the lines to a call. This module says which calls a settlement asks
  * for, builds each prompt, reads each answer line by line through the gate, and takes the corrections of the last reading. The quote, the price at the
  * press and the run all stand on `planEnhancement`, so what is priced is what is sent.
  *
@@ -23,8 +23,9 @@ import { scrubRegister } from './register.ts';
 import { LETTERS_PER_TOKEN, type PlannedCall } from '../_shared/enhancePrice.ts';
 import { asLaid, makerTexts, partAt, PERSON_LINES, takenOver, withEnhancedWords } from '../_shared/enhancedWordsBundle.js';
 
-/** The parts that have a place of their own in an enhancement, all written by one call. */
-export const NOTE_PARTS = ['tabNotes', 'dmCompass', 'identityMarkers', 'frictionPoints', 'connectionsMap'] as const;
+/** The parts that have a place of their own in an enhancement, as the two calls that write them take them. */
+const NOTE_CALLS = [['tabNotes', 'identityMarkers'], ['dmCompass', 'frictionPoints', 'connectionsMap']] as const;
+export const NOTE_PARTS = NOTE_CALLS.flat();
 /**
  * The most letters of standing text one call writes anew. The trial set it: at the dearest choice such a call thinks and writes some 4,000 tokens, so it is
  * done in 70 seconds even where the model writes no more than sixty a second. Fewer letters, and the writer sees too few neighbours.
@@ -33,8 +34,8 @@ const CALL_LETTERS = 3_200;
 /** The most texts one call of the last reading holds against the record, for the same reason. */
 const READ_AT_ONCE = 150;
 
-/** The limit of the text the opening account may write, in tokens. */
-export const THESIS_TEXT_TOKENS = 600;
+/** The limit of the text the opening account may write, in tokens: twice what the trial saw it write. */
+export const THESIS_TEXT_TOKENS = 450;
 /** Tokens of an answer's line beside its text: its number and the marks around it. */
 const LINE_TOKENS = 14;
 /** The DM's field, and the longest chronicle digest the handler lets through: both are always counted whole. */
@@ -138,8 +139,8 @@ export function readingsOf(texts: Text[]): Text[][] {
   return Array.from({ length: many }, (_, i) => texts.slice(Math.round(i * texts.length / many), Math.round((i + 1) * texts.length / many)));
 }
 
-/** The most tokens a text may be written to: longer by a little more than half, a text of a few words up to a short sentence. */
-const roomOf = (t: Text) => Math.ceil(Math.max(t.words.length * 1.6, t.words.length + 60) / LETTERS_PER_TOKEN) + LINE_TOKENS;
+/** The most tokens a text is counted at: longer by a third, a text of a few words up to a short sentence. The trial's texts came to three quarters of it. */
+const roomOf = (t: Text) => Math.ceil(Math.max(t.words.length * 1.33, t.words.length + 45) / LETTERS_PER_TOKEN) + LINE_TOKENS;
 /** Longer than this is no text for that place, whatever it says. */
 const TOO_LONG = (words: string) => Math.max(words.length * 2.4, words.length + 160);
 export const textsTokens = (texts: Text[]): number => texts.reduce((sum, t) => sum + roomOf(t), 0);
@@ -198,7 +199,8 @@ export function textsPrompt(texts: Text[], thesis: string, run: EnhancementInput
   const asked = texts.map((t): AskedText => ({
     n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.gm ? { gm: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
   }));
-  return buildTextsPrompt(asked, thesis, run.summary, run.dynamicPreservation, guidance, heldNames(run.held), before?.earlier ?? null);
+  // the settlement's own list of names to keep is left out: each text says which it must hold, and the gate asks for them
+  return buildTextsPrompt(asked, thesis, run.summary, undefined, guidance, heldNames(run.held), before?.earlier ?? null);
 }
 
 export function notesPrompt(parts: AskedPart[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
@@ -214,6 +216,8 @@ export function askedNotes(settlement: any, ctx: PassContext): AskedPart[] {
     } catch { return []; }
   });
 }
+/** The notes as their calls take them; one that has nothing to write is not made. */
+export const noteCallsOf = (notes: AskedPart[]): AskedPart[][] => NOTE_CALLS.map((keys) => notes.filter((p) => (keys as readonly string[]).includes(p.key))).filter((c) => c.length > 0);
 export const notesTokens = (parts: AskedPart[]): number => parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0);
 
 // ── The answers ─────────────────────────────────────────────────────────────
@@ -449,7 +453,7 @@ export function planEnhancement(run: EnhancementInput): EnhancementPlan {
   const calls: PlannedCall[] = [
     { kind: 'thesis', letters: thesisPrompt(run, { before }, guidance, FULL_CHRONICLE).length, textTokens: THESIS_TEXT_TOKENS },
     ...pages.map((p): PlannedCall => ({ kind: 'parts', letters: textsPrompt(p, thesis, run, before, guidance).length, textTokens: textsTokens(p) })),
-    ...(notes.length ? [{ kind: 'parts' as const, letters: notesPrompt(notes, thesis, run, before, guidance).length, textTokens: notesTokens(notes) }] : []),
+    ...noteCallsOf(notes).map((c): PlannedCall => ({ kind: 'parts', letters: notesPrompt(c, thesis, run, before, guidance).length, textTokens: notesTokens(c) })),
   ];
   // The last reading reads every text once: at the most each may be written to, beside its number and what it is about.
   calls.push(...readings.map((slice, i): PlannedCall => ({

@@ -14,7 +14,7 @@ const scopedEnv = installScopedTestEnv({
   ANTHROPIC_API_KEY: 'sk-ant-stub', PURCHASES_OPEN: null, CREDITS_OPEN: null, CREDITS_TESTERS: null,
 });
 const { handleGenerateNarrative } = await import('./index.ts');
-const { callsOf, notesTokens, planEnhancement, readingTokens, textsOf, textsTokens } = await import('./enhancePlan.ts');
+const { callsOf, noteCallsOf, notesTokens, planEnhancement, readingTokens, textsOf, textsTokens, THESIS_TEXT_TOKENS } = await import('./enhancePlan.ts');
 const { ENHANCE_CHOICES, enhanceChoiceOf } = await import('../_shared/enhancePrice.ts');
 scopedEnv.release();
 
@@ -107,7 +107,7 @@ const untouched = (w: ReturnType<typeof world>['w']) => {
 
 /** Text of each kind the run asks for, in the order of the plan. */
 const PLAN = planEnhancement({ settlement: TOWN, summary: {}, dynamicPreservation: '' });
-const ALL = ['texts.1', 'tabNotes', 'dmCompass', 'identityMarkers', 'frictionPoints', 'connectionsMap'];
+const ALL = ['texts.1', 'tabNotes', 'identityMarkers', 'dmCompass', 'frictionPoints', 'connectionsMap'];
 
 // ── The quote ──
 
@@ -307,16 +307,16 @@ scopedEnv.test("each call names its choice's model and effort and room to think,
   for (const [choice, model, effort] of [['quick', 'claude-sonnet-5-6', 'medium'], ['fine', 'claude-opus-5-6', 'medium'], ['finest', 'claude-opus-5-6', 'high'], ['gpt', 'claude-opus-5-6', 'medium']]) {
     const { w, press } = world();
     await press({ choice, quotedCredits: 60, modelPreference: 'anthropic_claude_haiku_4_5' });
-    assertEquals(w.requests.length, 4); // the opening account; the texts and the notes; the last reading
+    assertEquals(w.requests.length, 5); // the opening account; the texts and two for the notes; the last reading
     for (const [i, { url, headers, body }] of w.requests.entries()) {
       // the last reading thinks little at every choice
-      assertEquals([url, headers['anthropic-version'], body.model, body.output_config], ['https://api.anthropic.com/v1/messages', '2026-10-21', model, { effort: i === 3 ? 'low' : effort }]);
+      assertEquals([url, headers['anthropic-version'], body.model, body.output_config], ['https://api.anthropic.com/v1/messages', '2026-10-21', model, { effort: i === 4 ? 'low' : effort }]);
       assertEquals(Object.keys(body).sort(), ['max_tokens', 'messages', 'model', 'output_config']);
       assertEquals(body.messages.map((m: Row) => m.role), ['user']);
     }
     // The limit of each call is its text's limit and the choice's room to think.
     const { room } = ENHANCE_CHOICES[enhanceChoiceOf(choice)];
-    assertEquals(w.requests.map((r) => r.body.max_tokens), [600 + room.thesis, textsTokens(PLAN.texts) + room.parts, notesTokens(PLAN.notes) + room.parts, readingTokens(PLAN.texts) + room.reading]);
+    assertEquals(w.requests.map((r) => r.body.max_tokens), [THESIS_TEXT_TOKENS + room.thesis, textsTokens(PLAN.texts) + room.parts, ...noteCallsOf(PLAN.notes).map((c) => notesTokens(c) + room.parts), readingTokens(PLAN.texts) + room.reading]);
     assertEquals(new Set(w.usage.map((u) => `${u.provider} ${u.model} ${u.model_preference}`)), new Set([`anthropic ${model} enhance_${['quick', 'finest'].includes(choice) ? choice : 'fine'}`]));
   }
 });
@@ -333,7 +333,7 @@ scopedEnv.test('a run never costs more than its reservation, and what it cost is
   assertEquals(most <= p_estimate, true);
   // And the run's own row says what it came to, in numbers alone.
   const came = [...w.runs.values()][0].cameTo;
-  assertEquals([came.bill_usd, came.tokens_in, came.tokens_out], [Math.round(bill * 10_000) / 10_000, 2_000, 160]);
+  assertEquals([came.bill_usd, came.tokens_in, came.tokens_out], [Math.round(bill * 10_000) / 10_000, 2_500, 200]);
   assertEquals([came.parts_asked, came.parts_plain, came.texts_asked, came.texts_plain, came.corrected, typeof came.seconds], [7, 0, PLAN.texts.length, 0, 0, 'number']);
 });
 
@@ -455,7 +455,7 @@ scopedEnv.test("the maker's own words: written anew from what they wrote, laid o
 scopedEnv.test('WHAT ONLY THE GM MAY READ is told to every writer, each text says whose it is, and the last reading looks for it', async () => {
   const { w, press } = world();
   await press({ quotedCredits: 60 });
-  const [account, texts, notes, reading] = w.prompts;
+  const [account, texts, notes, , reading] = w.prompts;
   for (const p of [account, texts, notes, reading]) {
     assertMatch(p, /THE PLAYERS READ THIS TOO \((?:the whole statement|every text below|the part identityMarkers|every line that is not marked "gm")/);
     for (const rule of ['a person\'s flaw', 'who is stronger than whom', 'at odds with whom', 'where the defences are thin', 'runs short of', 'a verdict on the state of the place', 'what a past event left behind']) assertEquals(p.includes(rule), true, rule);
@@ -527,8 +527,8 @@ scopedEnv.test('IT GOES ON FROM AN EARLIER ONE: the writers see what it said, pl
   assertEquals([r.status, w.spent, w.kept[0].continues_from], [200, [onward.finest], EARLIER]);
   assertEquals(w.prompts.flatMap(textsAsked).filter((t) => t.earlier || t.then).map((t) => [t.text, t.earlier, t.then]), [['Keep the Old Mill.', 'She would buy the Old Mill stone by stone.', 'Buy the Old Mill.']]);
   // What has changed goes to every writer; the earlier account and notes only to those who write them anew, for the texts have each their own.
-  const [account, texts, notes] = w.prompts;
-  for (const p of [account, texts, notes]) assertEquals(p.includes('power chosen: Millers and the seat (before: Gentry)'), true);
+  const [account, texts, notes, more] = w.prompts;
+  for (const p of [account, texts, notes, more]) assertEquals(p.includes('power chosen: Millers and the seat (before: Gentry)'), true);
   assertEquals([account, texts, notes].map((p) => p.includes('The mill was all it had.')), [true, false, true]);
 });
 

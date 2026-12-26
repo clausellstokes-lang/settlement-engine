@@ -285,7 +285,7 @@ const ended = (r: Awaited<ReturnType<typeof run>>) => ["finish_enhancement", "gi
 
 scopedEnv.test("the settlement here asks for ten parts, and a whole narration is spent, writing no daily life", async () => {
   const r = await run();
-  assertEquals(r.done!.succeededFields, ["texts.1", "tabNotes", "dmCompass", "identityMarkers", "frictionPoints", "connectionsMap"]);
+  assertEquals(r.done!.succeededFields, ["texts.1", "tabNotes", "identityMarkers", "dmCompass", "frictionPoints", "connectionsMap"]);
   assertEquals((r.done!.enhancement as { words: unknown[] }).words.length, 4);
   assertEquals(r.done!.failedFields, []);
   assertEquals(r.done!.refunded, false);

@@ -6,9 +6,9 @@
 /** The settlement every press here is made on, as its row's id. */
 export const SAVE = '11111111-2222-4333-8444-555555555555';
 
-/** A press as the page makes it: of a saved settlement, naming the price it showed. 60 is the most a spend may be, so no test is stopped by it. */
+/** A press as the page makes it: of a saved settlement, naming the price it showed. 80 is the most a spend may be, so no test is stopped by it. */
 export const asPressed = (body: any): any =>
-  (body && typeof body === 'object' && body.type === 'narrative' ? { quotedCredits: 60, settlementId: SAVE, ...body } : body);
+  (body && typeof body === 'object' && body.type === 'narrative' ? { quotedCredits: 80, settlementId: SAVE, ...body } : body);
 
 export type Run = { id: string; user: string; settlement: string; key: string; choice: string; asked: number; continues: string | null; state: 'working' | 'finished' | 'given_back'; spend: string | null; credits: number; how?: string; cameTo?: any };
 export type KeptRow = Record<string, any>;

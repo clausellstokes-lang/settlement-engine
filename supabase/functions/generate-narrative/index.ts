@@ -62,7 +62,7 @@ import {
 } from '../_shared/enhancePrice.ts';
 import type { CallKind, EnhanceChoice } from '../_shared/enhancePrice.ts';
 import {
-  finished, gateOf, notesPrompt, notesTokens, planEnhancement, readingPrompt, readingTokens, takeCorrections, takeNotes, takeSentences,
+  finished, gateOf, noteCallsOf, notesPrompt, notesTokens, planEnhancement, readingPrompt, readingTokens, takeCorrections, takeNotes, takeSentences,
   takeTexts, takeThesis, textsPrompt, textsTokens, THESIS_TEXT_TOKENS, thesisPrompt,
 } from './enhancePlan.ts';
 import type { EnhancementInput, EnhancementPlan, Notes, Refused as Refusals, ToContinue, Written } from './enhancePlan.ts';
@@ -598,7 +598,7 @@ function longestPromptChars(run: {
 
 function withTimeout(ms: number): { signal: AbortSignal; cancel: () => void } {
   const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(new DOMException('The narrative did not finish. Try again.', 'TimeoutError')), ms);
+  const id = setTimeout(() => ctrl.abort(new DOMException('The enhancement did not finish. Try again.', 'TimeoutError')), ms);
   return { signal: ctrl.signal, cancel: () => clearTimeout(id) };
 }
 
@@ -1705,7 +1705,7 @@ export async function handleGenerateNarrative(
               } catch (e) {
                 if (!firstError) firstError = e as Error;
                 logError('generate-narrative', user.id, `field '${fieldName}' failed: ${(e as Error).message}`, { stage: 'stream' });
-                send({ field: fieldName, error: 'This section could not be generated.' });
+                send({ field: fieldName, error: 'This part could not be written.' });
               }
             }));
 
@@ -1852,7 +1852,7 @@ export async function handleGenerateNarrative(
               } catch (e) {
                 failedFields.push(key);
                 console.error(`[generate-narrative] progression pass '${key}' failed:`, (e as Error).message);
-                send({ field: key, error: 'This section could not be generated.' });
+                send({ field: key, error: 'This part could not be written.' });
               }
             }));
 
@@ -1922,7 +1922,7 @@ export async function handleGenerateNarrative(
           const partFailed = (key: string, e: unknown) => {
             failedFields.push(key);
             console.error(`[generate-narrative] part '${key}' failed:`, (e as Error).message);
-            send({ field: key, error: 'This section could not be generated.' });
+            send({ field: key, error: 'This part could not be written.' });
           };
           const partDone = (key: string, refused: Refusals) => {
             if (refused.length) console.warn(`[generate-narrative] part '${key}' lines refused`, JSON.stringify(refused.slice(0, 8)));
@@ -1938,19 +1938,18 @@ export async function handleGenerateNarrative(
                 partDone(pageKeys[i], answered.refused);
               } catch (e) { partFailed(pageKeys[i], e); }
             }),
-            (async () => {
-              if (!plan.notes.length) return;
+            ...noteCallsOf(plan.notes).map(async (parts) => {
               let answers: Record<string, string>;
               try {
-                answers = partsOfAnswer(await ask('parts', notesPrompt(plan.notes, thesis, input, plan.before, confirmedAiGuidance), notesTokens(plan.notes), partsEnd));
+                answers = partsOfAnswer(await ask('parts', notesPrompt(parts, thesis, input, plan.before, confirmedAiGuidance), notesTokens(parts), partsEnd));
               } catch (e) {
-                for (const { key } of plan.notes) partFailed(key, e);
+                for (const { key } of parts) partFailed(key, e);
                 return;
               }
-              for (const { key } of plan.notes) {
+              for (const { key } of parts) {
                 try { partDone(key, takeNotes(key, answers[key], notes, gate).refused); } catch (e) { partFailed(key, e); }
               }
-            })(),
+            }),
           ]);
 
           // 3. The last reading. It can only mend: where it fails, the texts stand as they are.

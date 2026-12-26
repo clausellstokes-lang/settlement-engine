@@ -45,7 +45,7 @@
 --
 -- -- THE REFUSALS
 --   'not authenticated', 'account is not active' and the session's own, as spend_credits has them; 'unknown feature: ...' (only 'narrative' is
---   charged here); 'cost out of range' (1 to 60 credits); 'no such run'. Too few credits is an answer, not an error: { ok: false, reason:
+--   charged here); 'cost out of range' (1 to 80 credits); 'no such run'. Too few credits is an answer, not an error: { ok: false, reason:
 --   'insufficient_funds' }. begin_enhancement answers { ok: false, reason }: 'not_saved' (no settlement of that account that can be changed),
 --   'too_big' (a copy over 4 MB), 'running', 'repeated' (a press with that key was made before), 'continues_unknown'.
 --
@@ -76,7 +76,7 @@ create table if not exists public.settlement_enhancements (
   user_id        uuid not null, -- the maker
   made_at        timestamptz not null default now(),
   choice         text not null check (choice in ('quick', 'fine', 'finest')),
-  credits        integer not null check (credits between 0 and 60), -- what was charged; 0: the staff's
+  credits        integer not null check (credits between 0 and 80), -- what was charged; 0: the staff's
   spend_id       uuid, -- the ledger's row
   laid           boolean not null default false,
   continues_from uuid references public.settlement_enhancements(id) on delete set null,
@@ -104,8 +104,8 @@ create table if not exists public.settlement_enhancement_runs (
   begun_at       timestamptz not null default now(),
   state          text not null default 'working' check (state in ('working', 'finished', 'given_back')),
   ended_at       timestamptz,
-  asked          integer not null check (asked between 1 and 60), -- the price
-  credits        integer not null default 0 check (credits between 0 and 60), -- what was taken
+  asked          integer not null check (asked between 1 and 80), -- the price
+  credits        integer not null default 0 check (credits between 0 and 80), -- what was taken
   spend_id       uuid,
   enhancement_id uuid references public.settlement_enhancements(id) on delete set null,
   continues      boolean not null default false,
@@ -167,7 +167,7 @@ begin
     raise exception 'account is not active';
   end if;
   if p_feature is distinct from 'narrative' then raise exception 'unknown feature: %', p_feature; end if;
-  if p_cost is null or p_cost < 1 or p_cost > 60 then raise exception 'cost out of range'; end if;
+  if p_cost is null or p_cost < 1 or p_cost > 80 then raise exception 'cost out of range'; end if;
   perform 1 from public.settlement_enhancement_runs r
     where r.id = p_run and r.user_id = auth.uid() and r.state = 'working' and r.spend_id is null and r.asked = p_cost for update; -- the price is the run's own
   if not found then raise exception 'no such run'; end if;
@@ -1176,9 +1176,9 @@ revoke all on function public.purge_operator_records_on_profile_deletion() from 
 
 -- -- 10. the account's own day (247) ------------------------------------------------------------------------------------------------------
 -- Three runs at the dearest price a run can have, for an account that has paid anything; one for any other. A higher number stays as it was set.
-insert into public.system_config (key, value) values ('ai_account_day', '{"unpaid_usd": 7, "paid_usd": 20}'::jsonb)
+insert into public.system_config (key, value) values ('ai_account_day', '{"unpaid_usd": 9, "paid_usd": 25}'::jsonb)
   on conflict (key) do update set value = system_config.value || jsonb_build_object(
-    'unpaid_usd', greatest(coalesce((system_config.value ->> 'unpaid_usd')::numeric, 0), 7), 'paid_usd', greatest(coalesce((system_config.value ->> 'paid_usd')::numeric, 0), 20));
+    'unpaid_usd', greatest(coalesce((system_config.value ->> 'unpaid_usd')::numeric, 0), 9), 'paid_usd', greatest(coalesce((system_config.value ->> 'paid_usd')::numeric, 0), 25));
 
 -- -- 11. the numbers of the enhancements ---------------------------------------------------------------------------------------------------
 -- Two days, both counted, by UTC. Totals alone: no account, no settlement, no word of a text.

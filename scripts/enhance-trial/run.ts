@@ -67,7 +67,7 @@ async function run(name: string, choice: string, tag: string) {
   };
   globalThis.fetch = fetchHere as any;
   const started = Date.now();
-  const res = await press({ type: 'narrative', choice, quotedCredits: 60, settlementId: SAVE, ...(row.continues ? { continuesFrom: EARLIER } : null), settlement: town, aiGuidance: FIELD[name] ?? '' });
+  const res = await press({ type: 'narrative', choice, quotedCredits: 80, settlementId: SAVE, ...(row.continues ? { continuesFrom: EARLIER } : null), settlement: town, aiGuidance: FIELD[name] ?? '' });
   const lines = (await res.text()).trim().split('\n').map((l) => JSON.parse(l));
   const done = lines.find((l) => l.done) ?? lines.at(-1);
   const price = await (await press({ type: 'quote', settlementId: SAVE, ...(row.continues ? { continuesFrom: EARLIER } : null), settlement: town })).json();
