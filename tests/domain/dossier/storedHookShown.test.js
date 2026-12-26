@@ -19,6 +19,7 @@ import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { plotHookText } from '../../../src/lib/proseSeams.js';
 import { withStop } from '../../../src/domain/display/townText.js';
+import { eventHookBeside } from '../../../src/domain/display/historyBesideItself.js';
 
 /** @param {string} plan @param {string} seed */
 const bornTown = (plan, seed, as = seed, laws = {}) => {
@@ -28,7 +29,9 @@ const bornTown = (plan, seed, as = seed, laws = {}) => {
 };
 const GUILD_HOOK = 'Someone is sabotaging both guilds to destabilize the market for a third party';
 // RE-AIMED 2026-12-22: the collector now prints a stored hook with its stop (townText.js :: withStop); the record stores it without
-const GUILD_PRINTED = withStop(GUILD_HOOK);
+// RE-AIMED 2026-12-25 (slips-power): a hook of an event some years past is told as past (historyBesideItself.js :: eventHookBeside); the record stores it as it was drawn
+const GUILD_TOLD = eventHookBeside(GUILD_HOOK, { yearsAgo: 13 });
+const GUILD_PRINTED = withStop(GUILD_TOLD);
 const LOYALTY_STORED = 'Three guards went missing on night patrol in the same district, and the report calls them deserters.';
 const LOYALTY_HOOK = /^Three guards went missing on night patrol in the same district/;
 const LOYALTY_IN_TEXT = /Three guards went missing on night patrol in the same district/; // unanchored: for a chapter read as JSON
@@ -50,6 +53,7 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
 
   it('NOT VACUOUS: each named town stores the hook the final record refuses', () => {
     expect(factsOf(hamlet).guild).toBe(false);
+    expect(GUILD_TOLD).toBe('Someone sabotaged both guilds to upset the market for a third party');
     expect(hamlet.history.historicalEvents.flatMap((e) => (e.plotHooks || []).map(plotHookText))).toContain(GUILD_HOOK);
     expect(town.npcs.flatMap((n) => (n.plotHooks || []).map(plotHookText)).some((t) => LOYALTY_HOOK.test(t))).toBe(true);
   });
@@ -63,12 +67,12 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
   });
 
   it('THE PDF, handed the gated record (S-A-2: printRecordOf on the caller\'s thread), prints the owner\'s hooks; handed the raw record it prints what it is given', () => {
-    expect(JSON.stringify(buildViewModel({ settlement: hamlet }).hooks)).toContain(GUILD_HOOK); // handed the raw record, the PDF prints it
+    expect(JSON.stringify(buildViewModel({ settlement: hamlet }).hooks)).toContain(GUILD_TOLD); // handed the raw record, the PDF prints it
     expect(JSON.stringify(buildViewModel({ settlement: town }).hooks)).toMatch(LOYALTY_IN_TEXT);
-    expect(JSON.stringify(buildViewModel({ settlement: printRecordOf(hamlet, { audience: 'owner' }) }).hooks)).not.toContain(GUILD_HOOK); // anchored: two lines above, the same chapter of the raw record holds it
+    expect(JSON.stringify(buildViewModel({ settlement: printRecordOf(hamlet, { audience: 'owner' }) }).hooks)).not.toContain(GUILD_TOLD); // anchored: two lines above, the same chapter of the raw record holds it
     expect(JSON.stringify(buildViewModel({ settlement: printRecordOf(town, { audience: 'owner' }) }).hooks)).not.toMatch(LOYALTY_IN_TEXT); // anchored: two lines above, the same chapter of the raw record holds it
     expect(buildViewModel({ settlement: printRecordOf(hamlet, { audience: 'owner' }) }).hooks.all.map((h) => h.hook)).toEqual(texts(collectPlotHooksShown(hamlet)));
-    expect(JSON.stringify(buildViewModel({ settlement: hamlet }).hooks)).toContain(GUILD_HOOK);
+    expect(JSON.stringify(buildViewModel({ settlement: hamlet }).hooks)).toContain(GUILD_TOLD);
   });
 
   it('THE SHARED PAGE (the collector with no gate) prints every stored hook as stored', () => {
