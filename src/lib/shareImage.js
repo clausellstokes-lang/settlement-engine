@@ -66,7 +66,7 @@ function fitSize(text, room, full) {
  * card printed NO terrain for any wizard-generated settlement — the tier/terrain
  * subtitle silently degraded to the tier alone, while the SERVER-rendered OG card
  * for the same settlement (supabase/functions/og-image, which reads the
- * terrainType-first facet column) printed one. The card now matches the OG twin.
+ * terrainType-first facet column) printed one. Both now name one land, the OG card where a fact is not known.
  * @param {object} s the settlement object
  * @returns {{name:string,tier:string,terrain:string,population:(number|null),
  *            governmentType:string,magicLevel:string,stability:string}}

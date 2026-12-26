@@ -51,7 +51,7 @@
  *          own import closure are the inputs that record was minted over
  *                                                            — runs on every platform
  *   ARM C  a fresh run is byte-identical to the record ON THE MINTING STACK; on any
- *          other stack it must still produce all ten paths, each DECODING to the same
+ *          other stack it must still produce all nineteen paths, each DECODING to the same
  *          pixel size as its committed twin, and it prints one line to the CI log
  *          naming the foreign stack and what it did instead.
  *
@@ -69,12 +69,13 @@
  * touches nothing under public/. A doctored row in it reds ARM A all the same.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
@@ -83,7 +84,7 @@ import HouseDevice, { HOUSE_SEAL_NIGHT_SRC, HOUSE_SEAL_SRC } from '../../src/com
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
 import { namePlate } from '../../scripts/lib/namePlate.mjs';
 import {
-  CARD, CARD_ARROW, CARD_HEADLINE, CARD_LINE, CARD_PLAQUE, CARD_RIBBON, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
+  CARD, CARD_ARROW, CARD_HEADLINE, CARD_LINE, CARD_LOOKS, CARD_PLAQUE, CARD_RIBBON, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
   MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE, cardRibbon, cardSheet,
   SEAL, SIGNATURE_FIELDS, STRIP, WAX, WORDMARK,
   foreignStackLine, mintComparisonMode, runningSignature,
@@ -116,6 +117,8 @@ const DERIVED = Object.freeze([
   'public/favicon.ico',
   PDF_SEAL_MODULE,
   'public/og-craft.png',
+  'public/og-craft-night.png',
+  ...['', '-night'].flatMap((look) => ['thorpe', 'village', 'city', 'sheet'].map((piece) => `public/cards/${piece}${look}.jpg`)),
 ]);
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -269,9 +272,8 @@ let stripPixels;
 beforeAll(async () => {
   outA = mkdtempSync(join(tmpdir(), 'sf-brand-a-'));
   outB = mkdtempSync(join(tmpdir(), 'sf-brand-b-'));
-  for (const dir of [outA, outB]) {
-    execFileSync(process.execPath, [DERIVE, '--out', dir], { cwd: ROOT, stdio: 'pipe' });
-  }
+  // side by side: neither run knows of the other, and one takes most of a minute
+  await Promise.all([outA, outB].map((dir) => promisify(execFile)(process.execPath, [DERIVE, '--out', dir], { cwd: ROOT })));
   strip = readFileSync(join(ROOT, STRIP));
   const raw = await sharp(strip).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   stripPixels = raw;
@@ -416,7 +418,7 @@ describe('the derivation is deterministic and the committed bytes are its output
     ).toEqual([]);
   });
 
-  it('the mint record is readable and certifies exactly the ten files the script writes', () => {
+  it('the mint record is readable and certifies exactly the nineteen files the script writes', () => {
     // NON-VACUITY FIRST. Every arm below is a statement about this record's contents, so
     // a record that is missing, truncated or certifying nothing must red HERE, loudly,
     // rather than letting the three arms pass over an empty object.
@@ -524,7 +526,7 @@ describe('the derivation is deterministic and the committed bytes are its output
   });
 
   it('the run really produced files (the comparison is not comparing nothing)', () => {
-    expect(DERIVED.length).toBe(10);
+    expect(DERIVED.length).toBe(19);
     for (const rel of DERIVED) {
       expect(readFileSync(join(outA, rel)).length, `${rel} is empty`).toBeGreaterThan(1000);
     }
@@ -596,11 +598,13 @@ describe('the platform decision is pure, and every arm is proven able to see', (
   });
 
   it('PLANT: a derivative that is not on disk reds ARM A rather than being skipped', () => {
-    const stale = staleAgainst(MINT.outputs, (rel) => {
-      if (rel === 'public/og-craft.png') throw new Error('ENOENT (planted)');
-      return readFileSync(join(ROOT, rel));
-    });
-    expect(stale).toEqual(['public/og-craft.png: not on disk at all']);
+    for (const gone of ['public/og-craft.png', 'public/og-craft-night.png', 'public/cards/sheet-night.jpg']) {
+      const stale = staleAgainst(MINT.outputs, (rel) => {
+        if (rel === gone) throw new Error('ENOENT (planted)');
+        return readFileSync(join(ROOT, rel));
+      });
+      expect(stale).toEqual([`${gone}: not on disk at all`]);
+    }
   });
 
   it('PLANT: a doctored record row reds ARM A even when the file is untouched', () => {
@@ -723,10 +727,12 @@ describe('the card of a link is a page of the site made small, at the size the m
   it('the card is the declared 1200x630 raster, and light enough for a chat', () => {
     const declared = { w: Number(metaContent(INDEX_HTML, 'property', 'og:image:width')), h: Number(metaContent(INDEX_HTML, 'property', 'og:image:height')) };
     expect(declared).toEqual({ w: CARD.w, h: CARD.h });
-    const buf = readFileSync(join(ROOT, 'public', 'og-craft.png'));
-    expect(isPng(buf), 'og-craft.png is not a PNG').toBe(true);
-    expect(pngDims(buf), 'og-craft.png is not the declared card size').toEqual({ w: CARD.w, h: CARD.h });
-    expect(buf.length, 'over 600 KB some chats show a link without its picture').toBeLessThan(600_000);
+    for (const card of ['og-craft.png', 'og-craft-night.png']) {
+      const buf = readFileSync(join(ROOT, 'public', card));
+      expect(isPng(buf), `${card} is not a PNG`).toBe(true);
+      expect(pngDims(buf), `${card} is not the declared card size`).toEqual({ w: CARD.w, h: CARD.h });
+      expect(buf.length, `${card}: over 600 KB some chats show a link without its picture`).toBeLessThan(600_000);
+    }
   });
 
   it('the sheet is whole behind the plaque and every word, gone at the rim, and nowhere ends in a line', () => {
@@ -902,6 +908,27 @@ describe('the card of a link is a page of the site made small, at the size the m
     for (let y = 478; y < 514; y += 1) for (let x = 360; x < 840; x += 1, seen += 1) sheet += Math.abs(2 * at(x, y)[0] - at(x - 1, y)[0] - at(x + 1, y)[0]);
     expect(sheet / seen, 'the sheet shows no grain').toBeGreaterThan(3);
   });
+
+  it('by night it is the same page in the colours of the night: dark wood with its words in gold, a dark sheet with a pale line, blue wax', async () => {
+    const { data, info } = await sharp(readFileSync(join(ROOT, CARD_LOOKS.night.file))).raw().toBuffer({ resolveWithObject: true });
+    const count = (x0, x1, y0, y1, is) => {
+      let n = 0;
+      for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) if (is([0, 1, 2].map((c) => data[(y * info.width + x) * info.channels + c]))) n += 1;
+      return n;
+    };
+    const gold = ([r, g, b]) => r > 150 && g > 110 && r - b > 70;
+    const dark = ([r, g, b]) => Math.max(r, g, b) < 90;
+    const pale = ([r, g, b]) => r > 190 && g > 180 && b > 150;
+    const blue = ([r, g, b]) => b > 60 && b > 1.25 * r && b > g;
+    for (const [i, [a, b]] of [[97, 377], [411, 691], [731, 1011]].entries()) {
+      expect(count(a, b, 9, 46, gold), `"${CARD_ARROW.words[i]}" is not in gold`).toBeGreaterThan(900);
+      for (const [from, to] of [[a, a + 20], [b - 20, b]]) expect(count(from, to, 9, 44, dark) / (20 * 35), 'the wood is not dark').toBeGreaterThan(0.95);
+    }
+    expect(count(360, 840, 478, 514, dark) / (480 * 36), 'the sheet is not dark').toBeGreaterThan(0.95);
+    expect(count(270, 930, CARD_HEADLINE.top, CARD_HEADLINE.top + CARD_HEADLINE.step * 2, pale), 'the line on the sheet is not pale').toBeGreaterThan(14000);
+    expect(count(680, 760, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, blue), 'the seal in the plaque is not in blue wax').toBeGreaterThan(2500);
+    expect(count(150, 1050, CARD_LINE.top, CARD_LINE.top + 58, gold), 'the line in gold is not on the ribbon').toBeGreaterThan(2500);
+  });
 });
 
 describe('the eager mark and the dossier cover draw the same seal', () => {
@@ -984,10 +1011,14 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
 });
 
 describe('the register names every file the derivation ships', () => {
-  it('the two painted crops and the card are registered rows, and the compositions are declared', () => {
-    for (const rel of ['public/brand/seal.png', 'public/brand/seal-night.png', 'public/brand/plaque.png', 'public/og-craft.png']) {
+  it('the painted crops, the cards and their pieces are registered rows, and the compositions are declared', () => {
+    const painted = DERIVED.filter((rel) => /^public\/(?:brand|cards)\/|og-craft/.test(rel));
+    expect(painted).toHaveLength(13);
+    for (const rel of painted) {
       expect(register.assets[rel], `${rel} is not a register row`).toBeTruthy();
       expect(register.assets[rel].markers).toBe('present');
+      // the credit it carries is its own row's, not one that came along with a painting it was made of
+      expect(readFileSync(join(ROOT, rel)).includes(`sfp:asset="${rel}"`), `${rel} carries another file's credit`).toBe(true);
     }
     const declared = [...register._derived_marks['from public/brand/seal-hot-wax.png']].sort();
     const composed = DERIVED
@@ -1025,5 +1056,10 @@ describe('the register names every file the derivation ships', () => {
       expect(mapped.includes(said), `the register does not say ${said}`).toBe(true);
     }
     expect(credit, 'the painting\'s credit').toBe(register.assets[file].credit);
+    const night = register.assets[CARD_LOOKS.night.file];
+    for (const said of [file, `columns [${left}, ${left + width})`, `rows [${top}, ${top + height})`, CARD_LOOKS.night.strip, CARD_LOOKS.night.filler, CARD_LOOKS.night.skin.tone]) {
+      expect(night.mapped_by.includes(said), `the register does not say ${said} of the card by night`).toBe(true);
+    }
+    expect(night.credit, 'the painting\'s credit by night').toBe(credit);
   });
 });

@@ -55,6 +55,12 @@ describe('csp-report sink flood cap', () => {
     expect(line.reports.length).toBeLessThanOrEqual(2048);
   });
 
+  test('stands in the form Vercel calls with a Request: a default export that has `fetch`', async () => {
+    const res = await handler.fetch(makeReq({ body: '[]', contentType: 'application/reports+json' }));
+    expect(res.status).toBe(204);
+    expect(logSpy).toHaveBeenCalledTimes(1);
+  });
+
   test('a real report-uri payload still lands as one structured log line', async () => {
     const body = JSON.stringify({ 'csp-report': { 'violated-directive': 'script-src' } });
     const res = await handler(makeReq({ body, contentLength: body.length }));

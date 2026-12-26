@@ -397,6 +397,12 @@ describe('public release endpoint and secret-safe evidence', () => {
     });
   });
 
+  it('stands in the form Vercel calls with a Request: a default export that has `fetch`', async () => {
+    process.env.VERCEL_GIT_COMMIT_SHA = 'c'.repeat(40);
+    const response = await releaseHandler.fetch(new Request(`${APP_ORIGIN}/api/release`));
+    expect(response.status).toBe(200);
+  });
+
   it('fails closed instead of echoing a malformed environment value', async () => {
     process.env.VERCEL_GIT_COMMIT_SHA = 'secret-not-a-commit';
     delete process.env.VITE_RELEASE;

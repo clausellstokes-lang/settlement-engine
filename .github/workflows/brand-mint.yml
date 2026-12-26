@@ -1,9 +1,9 @@
 # ── THE BRAND MINT (re-mints tests/fixtures/brand-derivatives.mint.json on its own stack) ──
-# WHAT IT IS FOR. scripts/derive-brand-marks.mjs certifies the ten brand derivatives it cuts
-# from the painting with a MINT RECORD: the minting stack's signature, the sha256 of every
+# WHAT IT IS FOR. scripts/derive-brand-marks.mjs certifies the nineteen brand derivatives it cuts
+# from the paintings with a MINT RECORD: the minting stack's signature, the sha256 of every
 # input it reads, and the sha256 of every file it wrote. Any change to a declared input —
 # most often a new row in scripts/ai-media-provenance.json, which the derivation reads to
-# stamp the two painted crops' credit — reds tests/build/brandDerivatives.test.js on every
+# stamp the painted crops' and the cards' credit — reds tests/build/brandDerivatives.test.js on every
 # platform until the record is re-minted through its one door, `--record`.
 #
 # WHY IT RUNS ON LINUX. The record names linux/x64 as its minting stack, and `--record`
