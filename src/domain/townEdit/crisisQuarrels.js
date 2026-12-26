@@ -18,7 +18,7 @@
  *     that crisis (the forge's own table of what a crisis opens), unless another crisis that stands opens the same matter; one that came
  *     since by another road over any other matter stays;
  *   - a conflict goes for want of a power only where that power leaves in this very step, the maker's own too; none comes back whose
- *     power does not stand; a power renamed meanwhile is read by its name of today (a maker's name: houseKept.js :: newNamesOf; another
+ *     power does not stand; a power renamed meanwhile is read by its name of today (a maker's name: newNames.js; another
  *     size's name: laid on the memory by the change of size itself, `quarrelsRenamed`).
  * The ranks, the notes between the powers and the cards are laid on the conflicts at the step's end, as after every step (door.js).
  *
@@ -33,7 +33,7 @@
  */
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { nameOf } from '../rulingPower.js';
-import { newNamesOf } from './houseKept.js';
+import { newNamesOf } from './newNames.js';
 import { isMakersQuarrel, issuesOfCrisis } from './setQuarrel.js';
 
 /** @typedef {import('./setQuarrel.js').Rec} Rec */

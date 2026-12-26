@@ -33,7 +33,7 @@ import { CARD_KINDS } from '../display/cardKinds.js';
 import { pairsAtOdds, partiesOf, peaceMadeIn, pointPeopleOf } from '../people/pointPeople.js';
 import { goalOfQuarrelGone, isMakersQuarrel, quarrelBecomes, quarrelGone, quarrelPassed, quarrelStandsAgain } from './setQuarrel.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
-import { newNamesOf } from './houseKept.js';
+import { newNamesOf } from './newNames.js';
 import { nameOf } from '../rulingPower.js';
 
 export { goalOfQuarrelGone };

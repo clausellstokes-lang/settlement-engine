@@ -59,8 +59,10 @@ describe('a chain card states its need in one sentence (item 6)', () => {
     expect(liveInstitutionNames(town), 'anchored: the watch stands').toContain(garrison.dependency.institution);
     const t = tabText(town);
     for (const gone of ['· affects:', 'Needs Iron + fuel', 'Needs Timber']) expectAbsentWithAnchor(t, gone, ' here depend on ', 'the need box prints its sentence');
-    // SLIPS (2026-12-25): a round needs neither iron nor fuel; the arms and gear of the watch need iron
-    expect(t).toContain('The arms and gear of the watch here depend on iron brought in');
+    // SLIPS (2026-12-25): a round needs neither iron nor fuel; the arms and gear of the watch need iron. 2026-12-26: the garrison's card names who does its work
+    // (slips-economy, chainWorkers.js), and that is no watch, so the page leaves the watch's need to its own entry on Institutions; the sentence is asked of the record
+    expect(chainNeedLine(garrison, town)).toContain('The arms and gear of the watch here depend on iron brought in');
+    expectAbsentWithAnchor(t, 'The arms and gear of the watch', ' here depend on ', 'the card of a trade the watch does not work');
     expect(t).toContain('Construction, furniture and barrel making here depend on timber brought in');
     expect(t.split(', which a siege, a closed road or a blockade would cut off').length - 1, 'the shared clause once (X-50)').toBe(1);
   }, 60000);
@@ -70,7 +72,9 @@ describe('a chain card states its need in one sentence (item 6)', () => {
     expect(chainOf(town, 'garrison')?.dependency?.resource, 'anchored').toBe('Iron + fuel');
     const t = tabText(town);
     expectAbsentWithAnchor(t, '· affects:', 'which the siege has cut off', 'the need box under a siege');
-    expect(t).toContain('The arms and gear of the watch here depend on iron from outside, which the siege has cut off.');
+    // 2026-12-26: as above, asked of the record; the page says the siege of the trades whose own need it is
+    expect(chainNeedLine(chainOf(town, 'garrison'), town)).toBe('The arms and gear of the watch here depend on iron from outside, which the siege has cut off.');
+    expectAbsentWithAnchor(t, 'The arms and gear of the watch', 'which the siege has cut off', 'the card of a trade the watch does not work');
     expectAbsentWithAnchor(t, 'brought in, which a siege', 'which the siege has cut off', 'no present "brought in" under a siege');
   }, 60000);
 
