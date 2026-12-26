@@ -49,8 +49,9 @@ afterEach(cleanup);
 describe('the food sentence is true of the figures and the town (item 3)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('(a) 42 and 41 in a hundred are about two parts in five, not about a third (rr2s-thorp-famine-rand-1 #66, rr2s-metropolis-wartime-rand-1 #1251)', () => {
-    expectNoSeedFailures(collectSeedFailures(['rr2s-thorp-famine-rand-1', 'rr2s-metropolis-wartime-rand-1'], (seed) => {
+  test('(a) 42 and 41 in a hundred are about two parts in five, not about a third (rr2s-thorp-famine-rand-1 #66, rr2s-metropolis-wartime-rand-16 #1251)', () => {
+    // RE-KEYED 2026-12-26: rand-1 -> -16, the lowest of the family with 40 to 43 in a hundred that goes short: where nothing is wanting the page gives no share ("covers each day's food")
+    expectNoSeedFailures(collectSeedFailures(['rr2s-thorp-famine-rand-1', 'rr2s-metropolis-wartime-rand-16'], (seed) => {
       const town = birthApp(seed); const fb = fbOf(town);
       expect(Math.round((100 * fb.dailyProduction) / fb.dailyNeed), `${seed} anchored`).toBeGreaterThanOrEqual(40);
       const t = foodSentence(town);
