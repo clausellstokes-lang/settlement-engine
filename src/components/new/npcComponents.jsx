@@ -312,7 +312,7 @@ export function NPCInlineCard({
     ? humanizeNpcFacet(npc.role)
     : (officeAsHeld(personShownOf(place, npc)) || '')); // 127-33: printed through the door
   // R2 PERSONS, class 7: the title beside the name already says it, and it is said once
-  const besideName = cardDoor ? '' : titled || titleShownIn(npc.title, place, npc.gender);
+  const titleHere = titleShownIn(npc.title, placeSettlement || settlement, npc.gender), besideName = cardDoor ? '' : titled || titleHere;
   const nativeRole = saidBeside(ownRole, besideName) || saidBeside(ownRole, npc.title) ? '' : ownRole, honorific = saidBeside(ownHonorific, besideName) ? '' : ownHonorific;
   const showRoleArchetype = roleArchetype
     && String(roleFacet) !== String(npc.role || '');
@@ -404,7 +404,7 @@ export function NPCInlineCard({
         <div style={{flex:1,minWidth:0}}>
           <div style={{display:'flex',alignItems:'baseline',gap:6,flexWrap:'wrap'}}>
             <span style={{...serif,fontSize: FS['14'],fontWeight:700,color:swatch.inkMag}}>{rulerNameShown(place, npc)}</span>
-            {titled ? <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titled}</span> : !cardDoor && <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titleShownIn(npc.title, placeSettlement || settlement, npc.gender)}</span>}
+            {titled ? <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titled}</span> : !cardDoor && <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titleHere}</span>}
           </div>
         </div>
         <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,flexShrink:0}}>{open?'▾':'▴'}</span>

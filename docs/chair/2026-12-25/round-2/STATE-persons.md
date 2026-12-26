@@ -1,7 +1,7 @@
 # STATE: round 2, persons, ties and voices that deny another page
 
 Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to work is ORDER.md. lane/slips-people-2026-12-25 is merged in at its end,
-and lane/join-7-2026-12-25 up to be706a27f1 (r1-ties and slips-economy with it).
+and lane/join-7-2026-12-25 up to 7f91d9aa15 (r1-ties and slips-economy with it).
 
 ## What stands
 
@@ -9,6 +9,7 @@ and lane/join-7-2026-12-25 up to be706a27f1 (r1-ties and slips-economy with it).
   The tension of today reads every word of its own event back (src/data/historyData.js :: ownEventWords). At the print a stored "armed negotiation" is "armed coercion",
   and a tension told anew takes the event's words (src/domain/display/historyShown.js). The print knew the old sentences only where they said "town"; it knows them in a place of any size now.
 - 4 cured: the three scenes as the chair gave them (src/data/narrativeData.js); a stored one is said so at the print (src/domain/display/moodOfPlace.js).
+  What a war stops is read off the line of the paddocks (src/domain/facts/warReach.js): it knows the line as it is said now and as it was.
   Where no dog barks, no line of the same scene meets a dog, at the birth (src/generators/narrative/arrivalScene.js, no draw) and at the print.
 - 7 cured: what stands beside the name already is not said again (src/domain/people/cardDoor.js :: saidBeside; peopleView.js and the older card, npcComponents.jsx).
 
