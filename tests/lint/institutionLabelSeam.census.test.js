@@ -301,6 +301,11 @@ const ALLOWED_WORD_SITES = Object.freeze({
     count: 1,
     why: 'A LOOKUP KEY, never a value: the catalogue\'s stored line; the line printed beside it says "temples" (second pass, row 1307)',
   },
+  // ROUND 2, trade 7 (2026-12-25)
+  'src/domain/display/incomeLineOfPlace.js': {
+    count: 2,
+    why: 'CATALOGUE IDS, never values: the houses whose standing decides whether an income line may speak of the clergy; no id is printed',
+  },
   'src/domain/display/institutionDescChurchTwins.js': {
     count: 8,
     why: 'LOOKUP KEYS, never values: the identity of a stored description line (its catalogue or variant path), never printed; every reader-facing value carries no church word (tests/domain/display/institutionDescChurchTwins.test.js)',

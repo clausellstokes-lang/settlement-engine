@@ -331,6 +331,42 @@ export const RUMOR_LINES = deepFreeze({
   "so.half.cold-power": [
     { id: "RUM.so.half.cold-power.1", text: "The bad blood is between {power} and {rightPower}, not {otherPower}." },
   ],
+  "so.cold.rivals": [
+    { id: "RUM.so.cold.rivals.1", text: "{person} and {other} are rivals." },
+  ],
+  "so.cold.orders": [
+    { id: "RUM.so.cold.orders.1", text: "{person} and {other} are at odds over who gives the orders." },
+  ],
+  "so.cold.hold": [
+    { id: "RUM.so.cold.hold.1", text: "{person} and {other} have a hold on each other." },
+  ],
+  "so.cold.secret": [
+    { id: "RUM.so.cold.secret.1", text: "There is a secret between {person} and {other}." },
+  ],
+  "so.cold.half.rivals": [
+    { id: "RUM.so.cold.half.rivals.1", text: "{person} is a rival of {other}, not of {wrong}." },
+  ],
+  "so.cold.half.orders": [
+    { id: "RUM.so.cold.half.orders.1", text: "{person} is at odds with {other} over who gives the orders, not with {wrong}." },
+  ],
+  "so.cold.half.hold": [
+    { id: "RUM.so.cold.half.hold.1", text: "{person} and {other} have a hold on each other. {wrong} has no part in it." },
+  ],
+  "so.cold.half.secret": [
+    { id: "RUM.so.cold.half.secret.1", text: "There is a secret between {person} and {other}. {wrong} has no part in it." },
+  ],
+  "so.cold-powers.tense": [
+    { id: "RUM.so.cold-powers.tense.1", text: "{power} and {otherPower} are at odds." },
+  ],
+  "so.cold-powers.competitive": [
+    { id: "RUM.so.cold-powers.competitive.1", text: "{power} and {otherPower} compete." },
+  ],
+  "so.cold-powers.half.tense": [
+    { id: "RUM.so.cold-powers.half.tense.1", text: "The trouble is between {power} and {rightPower}, not {otherPower}." },
+  ],
+  "so.cold-powers.half.competitive": [
+    { id: "RUM.so.cold-powers.half.competitive.1", text: "The rivalry is between {power} and {rightPower}, not {otherPower}." },
+  ],
   "so.true.debt": [
     { id: "RUM.so.true.debt.1", text: "{person} owes {other}." },
   ],

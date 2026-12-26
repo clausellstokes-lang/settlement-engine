@@ -15,7 +15,7 @@
  */
 import { dangerComingOf } from './dangerComing.js'; // BAR4-CORPUS-DEF (D1)
 import { monsterFrontierOf } from './monsterFrontier.js'; // BAR6-DEFDESK (7a)
-import { growsMoreThanEatsOf } from './growsMoreThanEats.js'; // BAR6-DEFDESK (9c.nothing-over)
+import { growsMoreThanEatsOf, growsNearlyAllOf } from './growsMoreThanEats.js'; // BAR6-DEFDESK (9c.nothing-over)
 import { legacyRuinOf } from './legacyRuin.js'; // BAR6-CULTURE (10g-legacy)
 import { crisisOf } from './crisisKind.js';
 import { siegeMotionOf } from './siegeMotion.js'; // BAR4-SAFETY (F2)
@@ -44,7 +44,7 @@ import { seatMembersOf } from './seatMembers.js';
 import { ironAtHandOf } from './ironAtHand.js'; // BAR2-PLACES (VW2)
 import { timberAtHandOf, timberReachesSawmillOf } from './timberAtHand.js'; // BAR4-HOUSES (H1 (ii)); BAR4-SCENES-2: one home
 import { failedFoodSourceOf, enchantingOfferedOf } from './sceneSupply.js'; // BAR4-SCENES (kind A1)
-import { tradeAtWorkOf } from './tradeAtWork.js'; // BAR4-SCENES-2 (HW1)
+import { tradeAtAStandOf, tradeAtWorkOf } from './tradeAtWork.js'; // BAR4-SCENES-2 (HW1)
 import { goodExportedOf } from './goodExported.js'; // BAR6-SCENES (6b)
 import { legalHouseOf } from './legalHouse.js'; // BAR5-THINGS (LAW 4, the notary)
 import { appointedPostOf } from './appointedPost.js'; // BAR5-THINGS (LAW 4, the patron)
@@ -111,6 +111,8 @@ export function factsOf(record, options = {}) {
     get storesMonths() { return storesMonthsOf(record); },
     /** BAR6-DEFDESK (9c.nothing-over): the town grows more than it eats (`growsMoreThanEats.js`) */
     get growsMoreThanEats() { return growsMoreThanEatsOf(record); },
+    /** it grows nearly all it eats (`growsMoreThanEats.js`) */
+    get growsNearlyAll() { return growsNearlyAllOf(record); },
     /** some food comes from outside (`foodBroughtIn.js`) */
     get foodBroughtIn() { return foodBroughtInOf(record); },
     /** a crisis in force has lowered the word for prosperity (`display/prosperityInCrisis.js`) */
@@ -190,6 +192,8 @@ export function factsOf(record, options = {}) {
     get enchanting() { return enchantingOfferedOf(record); },
     /** BAR4-SCENES-2 (HW1): a trade the scene shows is at work, some house of it not short (`tradeAtWork.js`) */
     get tradeAtWork() { return (/** @type {string} */ key) => tradeAtWorkOf(record, key); },
+    /** every house of a trade stands still (`tradeAtWork.js`) */
+    get tradeAtAStand() { return (/** @type {string} */ key) => tradeAtAStandOf(record, key); },
     /** FAULTS-ROWS (FR12 (3)): the town's fish is bought in, the swap's own fact (`fishBoughtIn.js`) */
     get fishBoughtIn() { return fishBoughtIn(record); },
     /** BAR6-SCENES (6b): a good a scene sends out is on the export list (`goodExported.js`) */

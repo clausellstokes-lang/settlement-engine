@@ -257,8 +257,8 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Give {below} just enough to be happy in second place.',
       ]),
       long: cell([
-        'Stay at the head of {power} until they choose who comes after them.',
-        'Choose their own heir for {power}, and pass over {below}.',
+        'Stay at the head of {power} until they choose to step down.',
+        'Hand {power} on to somebody other than {below}.',
         'Lead {power} so long and so well that not even {below} thinks of replacing them.',
         'Make {power} so much their own that {power|it|they} could not run a week without them.',
         'Keep {below} loyal for life by making it pay.',
@@ -270,7 +270,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
       short: cell([
         'Do something for {power} that the people who lead {power|it|them} cannot ignore.',
         'Be in the room the next time {power} must decide something big.',
-        'Find a patron among those who lead {power}, and make {self} useful to them.',
+        'Make {self} useful to one of those who lead {power}.',
         'Bring {power} a piece of news before anyone else does.',
         'Do the work in {power} that no one else wants, without complaining.',
         'Be asked for an opinion by those who lead {power}, if only once.',
@@ -291,11 +291,11 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     tense: Object.freeze({
       short: cell([
         'Stop {rival} from taking anything more from {power} this season.',
-        'Learn the plans of {rival} against {power} before they can act on them.',
+        'Have {power} ready for whatever {rival} may do next.',
         'Win one ally of {rival} over to the side of {power}.',
         'Keep the quarrel between {power} and {rival} from turning into open trouble.',
         'Answer the next move by {rival} against {power}, quickly and in public.',
-        'Find out which members of {power} are still friendly with {rival}, and why.',
+        'Find out how many members of {power} are still friendly with {rival}.',
       ]),
       long: cell([
         'See {rival} too weak to threaten {power} again.',
@@ -327,7 +327,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     // either end of a corrupted relation: written so that both ends read true
     corrupted: Object.freeze({
       short: cell([
-        'Learn exactly what {power} and {rival} have agreed in private, and who agreed it.',
+        'Be in the room the next time {power} and {rival} agree on something in private.',
         'Keep the dealings between {power} and {rival} out of sight for another season.',
         'Get proof of what {power} and {rival} are doing, and keep it somewhere safe.',
         'Get a bigger share of what {power} and {rival} make between them.',
@@ -350,7 +350,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Bring one more ally to {power} in the quarrel over {issue}.',
         'Find a way to settle {issue} that leaves {rival} worse off than {power}.',
         'Keep the quarrel with {rival} over {issue} from coming to blows.',
-        'Find out what {rival} would settle for over {issue}.',
+        'Get {rival} to name terms over {issue} in public.',
         'Hold out against {rival} over {issue} until they give way.',
       ]),
       long: cell([
@@ -390,7 +390,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Get {house} back to full strength this season.',
         { line: 'Find a new supply for {house} before the season is out.', excludes: ['crisis: siege'] },
         'Keep every hand at {house} employed while the work is short.',
-        'Find out what went wrong at {house}, and put it right.',
+        'Put right what went wrong at {house}, and see that it stays right.',
         'Win back the people who stopped relying on {house} when the work fell short.',
         'Make do at {house} with what can be had, and waste none of it.',
       ]),
@@ -427,10 +427,10 @@ export const GOAL_FAMILY_LINES = Object.freeze({
       short: cell([
         'Buy a share in {otherHouse} before the season is out.',
         'Win over the best hands at {otherHouse} to work for {house}.',
-        'Find out how much is owed by {otherHouse}, and to whom.',
+        'Find out what it would cost to buy {otherHouse}.',
         'Win the next big piece of work away from {otherHouse}.',
         'Get {otherHouse} to rely on {house} for something no one else can supply.',
-        'Learn who really runs {otherHouse}, and what it would take to replace them.',
+        'Learn what it would take to put new people in charge of {otherHouse}.',
       ]),
       long: cell([
         'Bring {otherHouse} under the same roof as {house}.',
@@ -533,7 +533,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
       ]),
       long: cell([
         'Find a way to bring {resource} in to {house} and keep it open.',
-        'Persuade those who govern here to have {resource} brought in for {house}.',
+        'Have {resource} brought in for {house} season after season.',
       ]),
     }),
   }),
@@ -546,7 +546,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Find the weak spot in what {other} is doing, and press on it.',
         "Win over one of {other}'s friends.",
         'Keep {other} from getting the thing they want most.',
-        'Learn what {other} has been saying about them, and to whom.',
+        'Learn what {other} says about them when they are not there.',
       ]),
       long: cell([
         'Still be here when {other} is gone.',
@@ -562,7 +562,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Pay {other} back part of what is owed before the season ends.',
         'Do {other} a favour big enough to count against what is owed.',
         'Keep {other} from calling in the debt this season.',
-        'Find out what {other} really wants in return.',
+        'Ask {other} outright what would settle the debt.',
         'Make sure no one else learns how much is owed to {other}.',
       ]),
       long: cell([
@@ -677,7 +677,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Find out who has been asking about them, and why.',
         'Make sure nothing they did in the past can come back on them.',
         'Keep a bag packed and a way out ready.',
-        'Find someone stronger to protect them before trouble comes.',
+        'Make sure that someone stronger will protect them if trouble comes.',
       ]),
       long: cell([
         'Live somewhere no one can reach them uninvited.',
@@ -761,7 +761,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Bring one more person round to what they believe.',
         'Speak out for what they believe at the next gathering, whoever is listening.',
         'Keep faith with what they hold true, even when it costs them.',
-        'Find out who here believes as they do.',
+        'Bring together those here who believe as they do.',
       ]),
       long: cell([
         'See this place live by what they believe is right.',
@@ -903,7 +903,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     }),
     escape_fear: Object.freeze({
       short: cell([
-        'Find out exactly what {handler} holds over them, and where it is kept.',
+        'Find out what proof {handler} has, and where it is kept.',
         "Get the proof out of {handler}'s hands.",
         'Find someone in authority who would shield them if they talked.',
         'Gather something on {handler} to hold over them in turn.',
@@ -1080,7 +1080,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     commission: Object.freeze({
       short: cell([
         { line: "Carry a message for a dragon to the person it named, and come back alive.", needs: ['magic'] },
-        { line: 'Collect the tribute a distant dragon demands before it comes for it itself.', needs: ['magic'] },
+        { line: 'Pay the tribute they promised a distant dragon, before it sends for them.', needs: ['magic'] },
         { line: 'Find the thing a dragon once sent them to look for, and tell no one why.', needs: ['magic'] },
         { line: 'Deliver a sealed gift from a great power to the one it was meant for, unopened.', needs: ['magic'] },
         { line: "Learn where a dragon's old enemy is hiding, as the dragon told them to.", needs: ['magic'] },
@@ -1111,7 +1111,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         { line: 'Live long enough to see whether the prophecy comes true.', needs: ['magic'] },
         { line: 'Live up to the old prophecy, if it is about them.', needs: ['magic'] },
         { line: 'Learn to read the signs for themselves, so no one else has to tell them.', needs: ['magic'] },
-        { line: 'Keep this place safe from what the omen warns of.', needs: ['magic'] },
+        { line: 'Keep those they love safe from what the omen warns of.', needs: ['magic'] },
       ]),
     }),
     // a bargain with the fair folk or a spirit of the place, to fulfil or to escape
@@ -1149,7 +1149,7 @@ export const GOAL_RESERVE_LINES = Object.freeze({
   RANK: Object.freeze({
     enter: Object.freeze({
       short: cell([
-        'Learn how decisions are really made in {power}, and whose word settles them.',
+        'Learn how to sway {power} when there is something to decide.',
         'Get their name put forward for the next place that opens in {power}.',
         'Keep every promise they make inside {power}, however small.',
         'Speak up for {power} when it costs them something to do so.',
