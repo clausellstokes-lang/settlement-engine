@@ -101,6 +101,17 @@ describe("a maker's words are printed as written", () => {
     expect(out.prominentRelationship).toEqual({ npc1: 'Ana', npc2: 'Bo' });
     expect('pressureSentence' in out).toBe(false);
   });
+
+  it('nor its forged first sentence, where the Overview tells both (people/tieToldAlone.js)', () => {
+    const tie = { from: 'a', to: 'b', npc1Name: 'Ana', npc2Name: 'Bo', type: 'rival', description: 'Ana holds the note on the mill of Bo.', tension: 'The note falls due at midsummer.' };
+    const both = `${tie.description} ${tie.tension}`;
+    const t = { relationships: [tie], prominentRelationship: { npc1: 'Ana', npc2: 'Bo', phrasing: both, full: tie.description, tension: tie.tension }, pressureSentence: both };
+    const out = withOwnWords(t, [edit(listedPartAddress('tie', tie), ['description'], 'WRITTEN')]);
+    expect(out.relationships[0]).toMatchObject({ description: 'WRITTEN', tension: tie.tension });
+    expect(out.prominentRelationship).toEqual({ npc1: 'Ana', npc2: 'Bo' });
+    expect('pressureSentence' in out).toBe(false);
+    expect(withOwnWords(t, [])).toEqual(t);
+  });
 });
 
 describe('what says a reworded text again follows it', () => {

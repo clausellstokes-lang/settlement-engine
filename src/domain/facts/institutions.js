@@ -65,6 +65,7 @@ export const INSTITUTION_KIND_PATTERNS = Object.freeze({
   lordsSteward: /\blord's steward\b/i,
   // R2 PERSONS, class 6: a maltster's line names a brewer
   brewery: /\bbrew(?:er|ers|ery|eries|house|houses|ing)\b/i,
+  weaver: /\bweav(?:er|ers|ing)\b|\btextile workers\b/i,
 });
 
 /** The kinds a line may declare. @type {ReadonlyArray<string>} */

@@ -12,7 +12,6 @@
  *   a tie              nobody wants what the pair's own sentence says has happened already, or has been refused
  *   a truce            where the seat leaves the ring alone, and the ring keeps its head down, nobody waits for the next blow
  *   a dispute          the one who speaks for a power in an open conflict does not want to speak for it once
- *   a hearing          one who is first in another power does not want to be heard in this one
  *
  * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker wrote, one of a
  * crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
@@ -164,8 +163,6 @@ function asksOf(s, cards, facts) {
     if (family === 'INSTITUTION' && kind === 'solvency') return moneyOf(card)(line);
     if (family === 'POWER' && kind === 'tense') return TRUCE_LINES.has(line) || !truces.some((pair) => pair.includes(String(target?.id)) && pair.some((/** @type {string} */ p) => p !== String(target?.id) && powersOf(card).has(p)));
     if (family === 'RANK' && line === SPEAKS_ONCE) return !speaks(card);
-    // R2 PERSONS, class 9: one who is first in another power, the ruling one among them, asks nobody here to be heard (at a birth `generators/people/goals.js` refuses it)
-    if (family === 'RANK' && kind === 'enter') return !list(card.memberships).some((m) => text(m.power) !== String(target?.id) && Number(m.rank) === 1);
     const denied = Object.hasOwn(WANTS_DENIED_BY_TIE, line) ? WANTS_DENIED_BY_TIE[line] : null;
     if (denied && target?.kind === 'npc' && tiesOf(card, target.id).some((t) => denied.test(`${text(t.description)} ${text(t.tension)}`))) return false;
     if (family === 'TIES' && (kind === 'debtor' || kind === 'creditor')) { const debts = tiesOf(card, target?.id).filter((t) => t.type === 'debtor_creditor'); return !debts.length || debts.some((t) => kindOnTie(t, card) === kind); }

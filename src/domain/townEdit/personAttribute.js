@@ -220,6 +220,7 @@ function presentationRows(settlement, card) {
   const push = (/** @type {PresentationRow} */ r) => {
     const b = rec(rec(boundReflexives({ ...card, presentation: { ...r } })).presentation);
     const row = { impression: text(b.impression), disposition: text(b.disposition), behaviour: text(b.behaviour) };
+    if (!dealingFits(heldCardLine(row.behaviour), card)) return; // what the page would not say beside the person's flaw or temperament is not offered
     if (row.impression && row.impression !== own && !rows.some((x) => x.impression === row.impression)) rows.push(row);
   };
   if (lines && lines.presentations.length) {
@@ -972,3 +973,4 @@ import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves
 import { traitLine, traitWords } from '../../data/people/traitWords.js'; import { contraryToAny } from '../../data/people/contraryTraits.js'; // TRAIT CHOICES; at the end, so no cited line moves
+import { dealingFits } from '../people/linesThatFit.js'; // R2 PERSONS, class 13: what the page would refuse; at the end, so no cited line moves

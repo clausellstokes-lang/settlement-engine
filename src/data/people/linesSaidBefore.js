@@ -49,10 +49,7 @@ export const LINES_SAID_BEFORE = Object.freeze({
     'Arrests the people who complain loudest about the watch',
     'Owes a great deal to a brewer who has been taking the debt in cheap malt',
     'Lent money to a weaver at a rate that has taken half of everything the weaver earns for years',
-    "Owes rent on the rope walk for two years, and has been paying the landlord's steward instead of the landlord",
-    'Kept treating a fever with a remedy they had been warned against, and lost three patients in a week',
     'Owes so much to a lender that the yard and everything in it already belongs to someone else on paper',
-    'Owes a lender more than the forge is worth',
   ]),
   /** how a trade deals, by its old words @type {Readonly<Record<string, string>>} */
   dealings: Object.freeze({

@@ -1,29 +1,37 @@
 # STATE: round 2, persons, ties and voices that deny another page
 
-## STOPPED 2026-12-26 07:22 UTC
+## AFTER THE FIRST READING, 2026-12-26
 
-For somebody who knows nothing of the work so far. The owner's stop reached this lane after its end line; nothing was under way.
+The reader's points stand in docs/chair/2026-12-26/reads/persons.md on lane/reads-2026-12-26. lane/join-7-2026-12-25 is merged in at b2d019e5d6.
 
-- Finished and proved: all thirteen classes of persons.md, at 294b141953 (first line "R2 PERSONS END:"), pushed through the hook. "What stands" says how and where, class by class.
-  Run on 294b141953 or on the same tree before it was committed: types, strict types, lint, the build, the boot smoke, both sweeps, tests/domain/people,
-  espionageRiderDormancyFence, and the tests that the last merge touched.
-  Run on f439e9a579 only, the merge before it: the long list of named tests under "What is red, and why", and the wider measurement of the classes.
-  Between the two lie eight small commits of lane/join-7-2026-12-25 and one count in tests/lint/presumedThings.shared.mjs.
-- Half done: nothing. No patch is laid by, and nothing of this lane is unpushed.
-- Red, and why: see "What is red, and why". No red was found that is this lane's alone.
-- The sweeps know the phrases listed in tests/helpers/round2Persons.js and no others. A slip said in other words would pass them.
+- 1 cured: a line of the Overview that holds a tie's forged words anywhere leaves with them, the first sentence as well as the second
+  (src/domain/editKit/ownWords.js :: saysAgain). The server asks this already: `_text_repeats` in migration 259 finds the forged words wherever they stand.
+- 2 cured: the warning before the arrests, and the two lines of trust, are marked (src/domain/people/tieBesideTheRest.js). The sweep knows their words.
+- 3 cured: a way of dealing that the page would refuse beside the flaw or the temperament is not offered (src/domain/townEdit/personAttribute.js :: presentationRows).
+  The sweep takes what the editor offers and holds that the page says the same words.
+- 4 cured: the line in src/domain/people/wantsThatFit.js is struck. A birth refuses such a want still; a stored one stays, after a change too.
+- 5 cured: the rows named, and those that mean the same, are marked (src/data/people/dealingsShow.js). A row may show two traits now.
+- 6 cured: the ropemaker's and the smith's secret need no house: a landlord's own man and a lender may live anywhere. The hospitaller's keeps its secret, and where no
+  healer has a house its cost names nobody. The fuller's asks for a weaver's house, one more kind that a line may ask for.
+- 7 cured: the lines of the hunt are marked for every power that rules (src/domain/display/powerSaysNeeds.js), the merchants, the artisans, the priests and the mages among them.
+- 8 and 9 cured: a mark each.
+- Not yet checked, its first item: looked at. The page, the book and the journal read the line that was edited and never the two sentences beside it, so the page's code
+  needs no cure. To agree with it, the database's own function, `_gallery_carry_canonical_words` (migration 204), would need one more comparison: where `originalValue`
+  equals `full`, a space and `tension`, set `tension` to the current words and drop `full`. No migration is written here.
+
+### Left for after the opening
+
+- A secret that a maker picked before this lane, and whose house is not there, is still said as the title's next one: nothing on a saved settlement says that it was picked.
+  From the merge of lane/slips-people-2026-12-25 on, whose one mark (src/domain/people/chosenLines.js) says it, a picked one stands. Keep both sides' lines there.
+- One who comes to lead a power by a change keeps the hope to be heard in another, where they had it before (point 4).
+- A tie of one side between a ruler and a criminal may say that they share a side (shared_allegiance 0, 3 and 5): no run showed it, and with all three marked the kind has no line left.
+- The book, the journal and the text exports were not printed for these classes. They read the record that the page reads.
 
 Open questions, each with advice:
 
 1. A to F under "More than words" wait for the owner. Advice: keep all six. F must stay: without the pins the built site did not start.
 2. The lists that only shrink and the recorded settlements still hold the old state. Advice: close them once, on the joined copy, when every lane is in, and not on a lane.
-3. If lane/join-7-2026-12-25 has moved past 9211ccf979: merge it, make the census anew (node scripts/wiring-census.mjs, then npm run gen:dossier-prose), and run both sweeps.
-   Advice: look first at linesThatFit.js, historyShown.js and moodOfPlace.js, where every merge so far has met. Keep both sides' lines.
-4. A saved settlement is told rightly on every page, and its stored words are not written over. Advice: leave it so.
-
-Words of the chair that stood nowhere on this lane: finished lanes are read by a second chair, whose board was to be docs/chair/2026-12-26/reads/BOARD.md on
-lane/reads-2026-12-26 (the file was not there when it was looked for). A lane that is sent back cures the points as classes and ends again; one that is cleared
-is taken into the joined copy without more. No reading of this lane is known here.
+3. A saved settlement is told rightly on every page, and its stored words are not written over. Advice: leave it so.
 
 Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to work is ORDER.md. lane/slips-people-2026-12-25 is merged in at its end,
 and lane/join-7-2026-12-25 up to 9211ccf979 (the round of seven with it).
@@ -45,12 +53,12 @@ and lane/join-7-2026-12-25 up to 9211ccf979 (the round of seven with it).
 - 3 cured: src/domain/crisis/speakerOfTheSplit.js. FOR R2-AFTER, the one question: `blocOfTheSplitStands(settlement, card)`.
   The pages ask it at every print, so the record need not be written for them to be right. Under the law of the governments no split raises a
   bloc, so a birth makes the dissenters' speaker; in an older settlement the bloc's own first keeps the title while the bloc is listed.
-- 6 cured: eleven secrets and one way of dealing have their needs (TITLE_LINE_DECLARATIONS), with one new kind of house to ask for, `institution: brewery`.
+- 6 cured: eight secrets and one way of dealing have their needs (TITLE_LINE_DECLARATIONS), with two new kinds of house to ask for, `institution: brewery` and `institution: weaver`.
   The miller's secret had its twin already (TITLE_LINE_TWINS); the twin is asked at every print now as well (linesThatFit.js :: secretsThatFit).
   FOR R2-AFTER: the needs are asked at every print of the secrets listed in linesSaidBefore.js :: newlyDeclared; the record's own secret is yours.
 - 8 cured: src/domain/people/tieToldAlone.js, with a mark for every row (src/data/people/tensionsThatStandAlone.js); at the birth, after a change and at the print.
 - 9 cured: one line in src/generators/people/goals.js (R1-TIES holds the file): the wants of one who hopes to enter are marked refused, as the charters are.
-  A want that is stored already is asked the same at the print, by one line in src/domain/people/wantsThatFit.js (R1-TIES made the file), and the next want that fits is said.
+  A want that is stored already stays.
 - 11 cured: at the weave alone (src/domain/display/stateProse/weaveBlock.js).
 - 12 cured: one function at the end of src/domain/display/powerSaysNeeds.js (R1-VOICES holds the file), `andTheHunt`, and the one line of powerSays.js that asks it.
   That lane was fetched and read, not merged: its lines are added to the same files and none of the marked ones moved.
@@ -64,15 +72,15 @@ and lane/join-7-2026-12-25 up to 9211ccf979 (the round of seven with it).
 ## More than words, or than asking a fact again: for the owner to strike
 
 A. A title's row of first look, temper and way of dealing gives way whole (13). Where the way of dealing denies the flaw, the person gets the next row of the same title.
-B. One who hopes to enter a power and leads another gets another want at a birth (9). So does one whose stored want is that one, on every page; the stored want itself is not written over.
-C. A new kind of house that a line may ask for: the brewery (6). No house is new, only the question.
-D. A lender in a tie needs a bank, and the landlord's steward needs the lord's steward's house, before a line says so (2, 5, 10).
+B. One who hopes to enter a power and leads another gets another want at a birth (9). A stored one stays.
+C. Two new kinds of house that a line may ask for: the brewery and the weavers' (6). No house is new, only the question.
+D. A lender in a tie needs a bank before a line says so (2, 5, 10).
 E. Where no line of a kind of tie fits with the same trust, a line that says nothing of trust is taken (2, 5, 10).
 F. The pins in vite.config.js (above).
 
 ## What is next
 
-Nothing is left to do on this lane. The owner may strike A to F.
+A reader reads the lane again. The owner may strike A to F.
 
 ## What is red, and why
 
@@ -133,3 +141,7 @@ src/domain/crisis/speakerOfTheSplit.js, the voice of a split where no bloc stand
 
 5. the dissenters' speaker
 6. speaks for those who no longer accept the seat
+
+src/data/people/titleSecretsPresentations.js, what the hospitaller's secret would cost where no healer has a house:
+
+7. Whoever warned them still lives nearby

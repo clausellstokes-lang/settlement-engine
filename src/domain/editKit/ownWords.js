@@ -107,8 +107,12 @@ const NAMING = new Set(['name', 'issue']);
 /** The fields a quarrel's composed account (`desc`) is made of. */
 const NAMING_OR_AT_STAKE = new Set(['issue', 'stakes']);
 
-/** Whether a line of the Overview says a tie's words again: letter for letter, or after an opening sentence. @param {unknown} line @param {unknown} tie @returns {boolean} */
-export const saysAgain = (line, tie) => typeof line === 'string' && typeof tie === 'string' && !!tie.trim() && line.trim().endsWith(tie.trim());
+/**
+ * Whether a line of the Overview says a tie's words again, wherever they stand in it: alone, after an opening sentence, or as the first of the
+ * tie's two sentences with the second behind them (`people/tieToldAlone.js`). The server asks the same (migration 259, `_text_repeats`).
+ * @param {unknown} line @param {unknown} tie @returns {boolean}
+ */
+export const saysAgain = (line, tie) => typeof line === 'string' && typeof tie === 'string' && !!tie.trim() && line.includes(tie.trim());
 
 /**
  * The record with each edit laid at its own field, in every home of its part; a field whose words the maker took out is left out,

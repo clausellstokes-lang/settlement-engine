@@ -76,6 +76,12 @@ export const SAYS_LEFT_ALONE = Object.freeze([
   "We've decided everyone coming in gets searched. Them we help down off the cart.",
   "Nobody who gives orders here has ever given them one, that we've heard.",
   "Shouldn't somebody have a word with them? We'd supposed it was being done.",
+  // the merchants, the artisans and the priests as rulers, and the criminals under them
+  "There's a line in the accounts that we've agreed not to ask about.",
+  "We've not got round to making a rule about them, and whatever goes missing from us turns up again.",
+  "We've a {place} to look after. If what they take is small and stays small, we leave them alone.",
+  "There's things they do after dark that we've agreed not to see. They've been good to us.",
+  "They tell the whole {place} what it mustn't do, except us. With us they say they'll pray about it.",
 ]);
 /** Lines that say they are hunted: untrue where the page has them left alone, or has the hall or the guards in their pay. */
 export const SAYS_HUNTED = Object.freeze([
@@ -93,6 +99,23 @@ export const SAYS_HUNTED = Object.freeze([
   "They'll cry when you catch them, and you nearly let go. Then you check your pockets.",
   'When we search a house of theirs they hold the lamp for us, and we find nothing.',
   "If anything else goes missing, it's their door we'll have opened first.",
+  "We'd be rid of them tomorrow if anyone would say aloud what they've seen.",
+  // whoever else rules: the merchants, the artisans, the priests, the mages, the officials
+  "We run the {place} and we know who it is, and we still can't prove a thing.",
+  "We've fined one of them so often he turns up with the right money.",
+  "We put up an order about them and by morning there's only the nail left.",
+  'We have a lamp put up wherever they like to stand, and they keep breaking it.',
+  "They pay the fine the same day, out of somebody else's purse.",
+  'Whoever we send to ask them questions comes back without his hat.',
+  "If they could prove a thing against us we'd be sent out of the {place} by morning.",
+  'They pay somebody to walk them home at night, after a day of giving out orders about us.',
+  'They make the locks and they make the rules, both of them with us in mind.',
+  'They forbid anybody to deal with us, then half of them come round the back to say sorry.',
+  "They'd order us out tomorrow if they weren't so set on having us say sorry first.",
+  "They've ordered everyone to turn their backs on us. You should see people trying to do it politely.",
+  "They've sent for us by names we'd never told anybody, to let us know we're not wanted.",
+  "They'd have us whipped out of the {place} and still be in time for dinner.",
+  "They've fined us again. We've asked them to come and collect it, any night they like.",
 ]);
 const LEFT_ALONE = new Set(SAYS_LEFT_ALONE);
 const HUNTED = new Set(SAYS_HUNTED);

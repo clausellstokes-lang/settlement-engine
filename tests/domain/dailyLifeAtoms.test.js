@@ -40,6 +40,7 @@ const KIND_ROWS = Object.freeze({
   lordsSteward: "Lord's steward",
   // R2 PERSONS, class 6: the brewer a maltster's line names
   brewery: 'Brewery',
+  weaver: 'Weavers/Textile workers',
 });
 const planted = (/** @type {string[]} */ names) => ({ tier: 'village', institutions: names.map((name) => ({ name })) });
 

@@ -2314,11 +2314,8 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     'Takes the offerings left at the grove and sells them in the market': Object.freeze({ needs: Object.freeze(['market']) }),
     'Arrests the people who complain loudest about the watch': Object.freeze({ needs: Object.freeze(['watch']) }),
     'Owes a great deal to a brewer who has been taking the debt in cheap malt': Object.freeze({ needs: Object.freeze(['institution: brewery']) }),
-    'Lent money to a weaver at a rate that has taken half of everything the weaver earns for years': Object.freeze({ needs: Object.freeze(['trade at work: cloth']) }),
-    "Owes rent on the rope walk for two years, and has been paying the landlord's steward instead of the landlord": Object.freeze({ needs: Object.freeze(['institution: lordsSteward']) }),
-    'Kept treating a fever with a remedy they had been warned against, and lost three patients in a week': Object.freeze({ needs: Object.freeze(['institution: healer']) }),
+    'Lent money to a weaver at a rate that has taken half of everything the weaver earns for years': Object.freeze({ needs: Object.freeze(['institution: weaver']) }),
     'Owes so much to a lender that the yard and everything in it already belongs to someone else on paper': Object.freeze({ needs: Object.freeze(['institution: bank']) }),
-    'Owes a lender more than the forge is worth': Object.freeze({ needs: Object.freeze(['institution: bank']) }),
     // BAR6-PEOPLE (LAW 10 rule 10e-house, C200774): pay drawn for padded names needs someone paid to keep order
     // BAR6-PEOPLE (SV1, sovereign by XA1 from a804fa1b5): the reeve's lord's fields and meadow need a sovereign (a reeve's own house gives one)
     "Calls families out to the lord's fields on their own harvest days, unless they pay to be let off": Object.freeze({ needs: Object.freeze(['sovereign']) }),
@@ -2468,6 +2465,11 @@ export const TITLE_LINE_TWINS = Object.freeze({
     'Mixes ground chalk and bean meal into the flour in the lean months to make it go further': Object.freeze({
       needs: Object.freeze(['institution: bakery']),
       stakes: 'Every household that buys the flour would turn on the miller',
+    }),
+    // R2 PERSONS, class 6: where no healer has a house, whoever warned the hospitaller is told by no trade
+    'Kept treating a fever with a remedy they had been warned against, and lost three patients in a week': Object.freeze({
+      needs: Object.freeze(['institution: healer']),
+      stakes: 'Whoever warned them still lives nearby',
     }),
   }),
   presentation: DEALING_TWINS,

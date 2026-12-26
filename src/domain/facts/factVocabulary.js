@@ -182,8 +182,8 @@ export const INSTITUTION_WORDS = Object.freeze([
   'fishingLanding', 'rootCellar', 'shepherd', 'craftGuild',
   // WORDS-2 E6 (the tenth chair's leave, RULING G9 (3); vetoable by the owner): the steward's own house, for L12
   'lordsSteward',
-  // R2 PERSONS, class 6: the brewer a maltster's line names
-  'brewery',
+  // R2 PERSONS, class 6: the brewer a maltster's line names, and the weaver a fuller's line names
+  'brewery', 'weaver',
 ]);
 
 /** The terrain classes (`steps/resolveConfig.js`). */

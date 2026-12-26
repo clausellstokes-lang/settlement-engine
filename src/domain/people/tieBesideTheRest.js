@@ -24,18 +24,18 @@ import { heldCardLine } from '../../data/people/personMention.js';
 
 /** The lines that put somebody above one of the two. @type {Marks} */
 export const PUTS_SOMEBODY_ABOVE = Object.freeze({
-  peer_rivalry: Object.freeze({ 0: 'rs', 1: 'rs', 4: 'rs', 5: 'r', 7: 'rs' }),
+  peer_rivalry: Object.freeze({ 0: 'rs', 1: 'rs', 4: 'rs', 5: 'r', 6: 'rs', 7: 'rs' }),
   shared_calling: Object.freeze({ 3: 's' }),
   elder_counsel: Object.freeze({ 7: 's' }),
   patron_favour: Object.freeze({ 0: 's', 1: 's', 3: 's', 4: 's', 5: 's', 6: 's', 7: 's' }),
-  precedence_rivals: Object.freeze({ 0: 's', 1: 's', 3: 's', 5: 's' }),
+  precedence_rivals: Object.freeze({ 0: 's', 1: 's', 3: 's', 5: 's', 7: 's' }),
   gov_mil_friction: Object.freeze({ 1: 's', 4: 's', 6: 's', 7: 's' }),
 });
 
 /** The lines of open support, of full trust, or of arranged arrests, between one who hunts and one who is hunted. @type {Readonly<Record<string, ReadonlyArray<number>>>} */
 export const TOO_CLOSE_FOR_A_HUNT = Object.freeze({
   wary_alliance: Object.freeze([0, 1, 3, 4, 5, 6, 7]),
-  genuine_respect: Object.freeze([1, 3, 5, 6, 7]),
+  genuine_respect: Object.freeze([0, 1, 2, 3, 5, 6, 7]),
   elder_counsel: Object.freeze([0, 1, 2, 3, 7]),
   conscience_counsel: Object.freeze([1, 3, 5, 6, 7]),
   long_acquaintance: Object.freeze([5, 6]),
@@ -45,7 +45,7 @@ export const TOO_CLOSE_FOR_A_HUNT = Object.freeze({
   mutual_leverage: Object.freeze([4, 7, 10]),
   mentor_legacy: Object.freeze([5, 7]),
   old_debt: Object.freeze([5, 8]),
-  mil_crim_corruption: Object.freeze([2, 3, 4, 6, 7]),
+  mil_crim_corruption: Object.freeze([2, 3, 4, 5, 6, 7]),
   handler_patron: Object.freeze([5]),
   econ_crim_blur: Object.freeze([4, 6]),
   rel_crim_fraud: Object.freeze([5]),

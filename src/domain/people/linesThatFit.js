@@ -484,7 +484,9 @@ function looksInTurn(s, cards) {
 /** Whether a way of dealing goes with a person's flaw and temperament, by the one table of contraries. @param {string} way @param {Rec} card */
 export function dealingFits(way, card) {
   const shows = DEALING_SHOWS.get(way);
-  return !shows || !contraryToAny(shows, [card.personality?.flaw, card.personality?.dominant].flatMap(traitWords).filter(Boolean));
+  if (!shows) return true;
+  const traits = [card.personality?.flaw, card.personality?.dominant].flatMap(traitWords).filter(Boolean);
+  return !shows.some((trait) => contraryToAny(trait, traits));
 }
 /** The rows for a person whose secret is a danger or a hold on them, or who is more than they seem. @type {ReadonlyArray<ReadonlyArray<Rec>>} */
 const MODES = Object.values(NPC_PRESENTATION_MODES);

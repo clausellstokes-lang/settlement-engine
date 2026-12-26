@@ -75,14 +75,25 @@ describe('at a birth', () => {
 
 describe('a settlement that was saved before', () => {
   const stored = (/** @type {Record<string, any>} */ over) => ({ id: 'save-1', name: 'Ashby', tier: 'city', npcs: [], relationships: [], institutions: [], powerStructure: { factions: [] }, ...over });
-  test('a want to be heard, held by one who leads another power, gives way on the page; one who leads nothing keeps it', () => {
+  test('a want to be heard that is stored stays as it was, whoever holds it (a birth refuses it, a saved settlement keeps it)', () => {
     const want = 'Be asked for an opinion by those who lead the Merchants, if only once.';
     const wants = (/** @type {number | null} */ rank) => printRecordOf(stored({ npcs: [{ id: 'npc-1', name: 'Ada', category: 'government', personality: { dominant: 'cautious', flaw: 'stubborn' },
       memberships: [{ power: 'Officials', rank }, { power: 'Merchants', rank: null }],
       goal: { short: want, long: 'Rest.', intent: { short: { family: 'RANK', kind: 'enter', key: 'x', target: { kind: 'power', id: 'Merchants' } } } } }] }), { audience: 'owner' }).npcs[0].goal.short;
     expect(wants(null)).toBe(want);
-    expect(wants(1)).not.toBe(want);
-    expect(wants(1).length).toBeGreaterThan(10);
+    expect(wants(1)).toBe(want);
+  });
+  test('class 6: a stored secret that needs no house stands, and the one that warned is told by no trade where no healer has a house', () => {
+    const secretOf = (/** @type {string} */ title, /** @type {string[]} */ houses = []) => {
+      const row = TITLE_SECRETS[title].at(-1);
+      const card = { id: 'npc-1', name: 'Ada', title, category: 'economy', personality: { dominant: 'cautious', flaw: 'stubborn' }, memberships: [], secret: { what: row?.secret, stakes: row?.stakes } };
+      return [printRecordOf(stored({ npcs: [card], institutions: houses.map((name) => ({ name })) }), { audience: 'owner' }).npcs[0].secret, card.secret];
+    };
+    for (const title of ['the ropemaker', 'the smith']) { const [said, was] = secretOf(title); expect(said, title).toEqual(was); }
+    expect(secretOf('the hospitaller')[0].stakes).toBe('Whoever warned them still lives nearby');
+    expect(secretOf('the hospitaller', ['Healer (divine, 1st level)'])[0].stakes).toBe('The healer who warned them still lives nearby');
+    expect(secretOf('the fuller')[0].what).not.toMatch(/weaver/);
+    expect(secretOf('the fuller', ['Weavers/Textile workers'])[0].what).toMatch(/^Lent money to a weaver/);
   });
   test('one event with two sets of words is told with one', () => {
     const printed = printRecordOf(stored({ history: { age: 300, historicalEvents: [{ name: 'The Uprising', templateType: 'popular_uprising', yearsAgo: 20, description: 'The common people rose against the ruling powers over better wages, and people here still bring it up' },
@@ -130,7 +141,7 @@ describe('what was marked by reading is held to the lists it was read from', () 
   test('the ways of dealing, in the words of the one table of contraries', () => {
     const all = new Set([...Object.values(TITLE_PRESENTATIONS).flat().map((r) => r.behaviour), ...Object.values(NPC_PRESENTATION_MODES).flat().map((r) => r.behaviour), ...Object.values(NPC_DEALING_LINES).flatMap((f) => Object.values(f).flat())]);
     const words = new Set(Object.entries(FLAWS_CONTRARY_TO).flat(2));
-    expect([...DEALING_SHOWS].filter(([line, trait]) => !all.has(line) || !words.has(trait))).toEqual([]);
+    expect([...DEALING_SHOWS].filter(([line, traits]) => !all.has(line) || !traits.every((trait) => words.has(trait)))).toEqual([]);
   });
   test('the spoken lines of the hunt', () => {
     const all = new Set(Object.values(POWER_LINES).flatMap((s) => [...Object.values(s.pairs || {}).flatMap((c) => Object.values(c).flat()), ...Object.values(s.rest).flat()]));
@@ -141,9 +152,11 @@ describe('what was marked by reading is held to the lists it was read from', () 
     const KEEPER = /\b(?:[Tt]he|an?) (miller|bakers?|brewers?|weaver|smiths?|healer|innkeeper|tanner|butcher|fishmonger|lender|carpenter|potter|cooper|dyer|tailor|cobbler|chandler|midwife|apothecary|steward|landlord's steward)\b(?! who bought)|\b(?:the|The) (market|watch|mill|tavern|bakery|granary)\b/g;
     // read by hand: the house's own words, and a place far away
     const OWN = [/^the (?:baker|master baker)$/];
+    // a landlord's own man, and a lender, who may live anywhere: no house of the place is named (the reading of 2026-12-26, point 6)
+    const NOBODYS_HOUSE = /^Owes rent on the rope walk|^Owes a lender more than the forge/;
     const bare = titleSecrets.filter(({ title, secret, stakes }) => {
       const named = [...`${secret}. ${stakes}`.matchAll(KEEPER)].map((m) => (m[1] || m[2]).replace(/s$/, '')).filter((word) => !title.includes(word) && !(word === 'bakery' && OWN.some((re) => re.test(title))));
-      return named.length > 0 && !TITLE_LINE_DECLARATIONS.secret[secret]?.needs?.length && !TITLE_LINE_TWINS.secret[secret]?.needs?.length;
+      return named.length > 0 && !NOBODYS_HOUSE.test(secret) && !TITLE_LINE_DECLARATIONS.secret[secret]?.needs?.length && !TITLE_LINE_TWINS.secret[secret]?.needs?.length;
     });
     expect(bare.map(({ title, secret, stakes }) => `${title}: ${secret}. ${stakes}`)).toEqual([]);
   });

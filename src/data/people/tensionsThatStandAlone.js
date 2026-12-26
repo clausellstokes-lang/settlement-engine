@@ -20,7 +20,7 @@ export const TENSIONS_ALONE = Object.freeze({
   rel_mil_crusader: 'nynyyyyy',
   rel_crim_fraud: 'nnnyyyyn',
   mag_crim_market: 'nynnyyyy',
-  gov_econ_dependence: 'yynynnyy',
+  gov_econ_dependence: 'ynnynnyy',
   gov_mil_friction: 'yyyyyyyy',
   peer_rivalry: 'yynyyyyyny',
   mentor_legacy: 'ynyyyynyny',
