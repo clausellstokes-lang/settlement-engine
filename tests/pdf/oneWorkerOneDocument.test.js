@@ -118,6 +118,16 @@ describe('one worker, one document', () => {
     expect(workers[1].ended).toBe(true);
   }, 60_000);
 
+  test('a worker that dies while it stands ready costs the press nothing: the export starts another and draws in it', async () => {
+    const page = await exporter();
+    page.readyPdfWorker();
+    workers[0].onerror({ message: 'no network when the panel opened' });
+    expect(workers[0].ended).toBe(true);
+    await page.generateSettlementPDF(hamlet, { ...FIXED, variant: 'timeline_packet' });
+    expect(workers.map((w) => [w.asked, w.ended])).toEqual([[0, true], [1, true]]);
+    expect(files).toHaveLength(1);
+  }, 60_000);
+
   test('a document that cannot be drawn is the failure it was, and its worker is ended too', async () => {
     const page = await exporter();
     // the worker's own error goes to whoever pressed; it is not taken for a worker that cannot be used, and nothing is drawn again here
