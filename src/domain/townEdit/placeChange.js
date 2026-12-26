@@ -121,7 +121,7 @@ function workedOver(settlement, saved, write) {
   housesToldForSize(before, settlement);
   makersOwnStay(before, settlement);
   const renamed = calledOtherwiseAt(settlement, settlement.tier);
-  for (const [name, now] of renamed) applyFactionRenameToSettlement(settlement, name, now);
+  for (const [name, now] of renamed) { applyFactionRenameToSettlement(settlement, name, now); quarrelsRenamed(settlement, name, now); } // and what a crisis kept of the conflicts (crisisQuarrels.js)
   const today = (/** @type {unknown} */ name) => renamed.find(([was]) => was === name)?.[1] ?? name;
   const known = new Set(powersLeft(before).map((l) => JSON.stringify({ ...l, thing: l.thing.kind === 'power' ? { ...l.thing, name: today(l.thing.name) } : l.thing, ...(l.where ? { where: today(l.where) } : {}) })));
   // the way back is laid at the step's end (`atTheEnd`), so its home is named here
@@ -159,3 +159,4 @@ function applyResource(settlement, change, saved = settlement) {
 
 export const changePlace = { kind: CHANGE_PLACE, apply: applyPlace, atTheEnd: withTheWayBack };
 export const changeResource = { kind: CHANGE_RESOURCE, apply: applyResource, atTheEnd: withTheWayBack };
+import { quarrelsRenamed } from './crisisQuarrels.js'; // the one line of the conflicts' lane here; at the end, so no cited line moves

@@ -411,8 +411,8 @@ function withQuarrelHomes(s, lay) {
 /** Every conflict of a record, from both homes. @param {Rec} s @returns {Rec[]} */
 const quarrelsOf = (s) => quarrelHomes(s).flatMap((home) => home ?? []);
 /**
- * Whether a conflict goes with a power that leaves: for the reader's face, and where a crisis ends and takes its powers along.
- * With every other power that leaves it stays, that power by its name alone, and its page offers the ones that stand (setQuarrel.js).
+ * Whether a conflict OF ITS MAKER'S (chosen by hand, or with their words on it) goes with a power that leaves: for the reader's face, and where a crisis ends and takes its powers along.
+ * With every other power that leaves it stays, that power by its name alone; one that is not the maker's ends at the step's end (peaceEnds.js).
  * @param {Rec} quarrel @param {Rec} before @param {Rec} after
  */
 function goesWithItsPower(quarrel, before, after) {
