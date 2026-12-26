@@ -1,39 +1,50 @@
 /**
- * Magic: the site's page of that name, printed. Its words are composed by the caller as the page shows them; nothing is read here but `page`:
- *   { state: 'none-recorded' | 'no-magic' | 'magic', line: string,        the one line of a town with no magic, or none recorded
- *     standing: [[label, value]], uses: [[label, value]],                 "Magic in this settlement", "Uses of magic"
- *     reliance: { row: string[] | null, line: string | null, notes: string[] } | null,
- *     deity: string[] }
+ * Magic: the page of that name as the maker's own dossier shows it. Its words are composed by the caller
+ * (`lib/printedPages.js :: printedMagicOf`, whose `PrintedMagic` says the shape); nothing is read here but `page`. A
+ * settlement without magic, or with none on record, has the page's one line and nothing else.
  */
-import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
+import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, FactColumns } from '../primitives/Dense.jsx';
 import { Heading } from '../primitives/Heading.jsx';
 import { type, palette } from '../theme.js';
 
-const rowsOf = (pairs) => (pairs || []).map(([label, value]) => ({ label, value }));
+/** One part of the page: its name, a rule above it unless it is the first, and its labels and words in columns. */
+function Facts({ title, pairs, first = false }) {
+  if (!pairs.length) return null;
+  return (
+    <>
+      <Heading level={3} line={!first}>{title}</Heading>
+      <FactColumns rows={pairs.map(([label, value]) => ({ label, value }))} />
+    </>
+  );
+}
 
+/** @param {{ settlement: any, chapter?: any, narrativeMode?: boolean, page: import('../../lib/printedPages.js').PrintedMagic | null }} props */
 export function Magic({ settlement, chapter = null, narrativeMode = false, page }) {
   if (!page) return null;
-  const { line = '', standing = [], uses = [], reliance = null, deity = [] } = page;
+  const { state, line, standing, uses, reliance, deity } = page;
   return (
     <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand chapter={chapter} title="Magic" />
-      {line ? <Text style={{ ...type.body, marginBottom: 5 }}>{line}</Text> : null}
-      {standing.length > 0 && <Heading level={3} line={false}>Magic in this settlement</Heading>}
-      {standing.length > 0 && <FactColumns rows={rowsOf(standing)} />}
-      {uses.length > 0 && <Heading level={3}>Uses of magic</Heading>}
-      {uses.length > 0 && <FactColumns rows={rowsOf(uses)} />}
+      {line ? <Text style={{ ...type.body, fontStyle: state === 'none-recorded' ? 'italic' : 'normal' }}>{line}</Text> : null}
+      <Facts title="Magic in this settlement" pairs={standing} first />
+      <Facts title="Uses of magic" pairs={uses} />
       {reliance && (
-        <View>
+        <>
           <Heading level={3}>Reliance on magic</Heading>
-          {reliance.row?.length ? <Text style={{ ...type.body, marginBottom: 5 }}><Text style={{ fontWeight: 700, color: palette.ink }}>{reliance.row[0]}</Text>{reliance.row.slice(1).map((w) => ` · ${w}`).join('')}</Text> : null}
-          {reliance.line ? <Text style={{ ...type.italic, marginBottom: 5 }}>{reliance.line}</Text> : null}
-          {(reliance.notes || []).map((l) => <Text key={l} style={{ ...type.small, fontStyle: 'italic' }}>{l}</Text>)}
-        </View>
+          {reliance.row && (
+            <Text style={{ ...type.body, marginBottom: 5 }}>
+              <Text style={{ fontWeight: 700, color: palette.ink }}>{reliance.row[0]}</Text>
+              {reliance.row.slice(1).map((w) => ` · ${w}`).join('')}
+            </Text>
+          )}
+          {reliance.line && <Text style={{ ...type.italic, marginBottom: 5 }}>{reliance.line}</Text>}
+          {reliance.notes.map((note, i) => <Text key={i} style={{ ...type.small, fontStyle: 'italic' }}>{note}</Text>)}
+        </>
       )}
       {deity.length > 0 && <Heading level={3}>Deity and magic</Heading>}
-      {deity.map((l) => <Text key={l} style={type.body}>{l}</Text>)}
+      {deity.map((said, i) => <Text key={i} style={type.body}>{said}</Text>)}
     </PageChrome>
   );
 }

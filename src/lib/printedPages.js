@@ -10,7 +10,7 @@
  *
  * The site's last step but one (`thorpePrinted`) is taken here, where the page takes it; the last (`townPrinted`) is the
  * document's own, in its Text. Reached late, with the export; never from src/pdf.
- * @enforced-by tests/lib/printedPages.test.js, tests/pdf/sheetReachesTheDocument.test.jsx
+ * @enforced-by tests/lib/printedPages.test.jsx, tests/pdf/sheetReachesTheDocument.test.jsx
  */
 import {
   FACET_LABEL, FACET_ORDER, LEANS_ON_CASTERS, dependenceNotesOf, facetValueOf, facetWordOf, facetsShownOf, magicOf, roleLinesOf,
@@ -27,8 +27,8 @@ import { thorpePrinted } from '../domain/display/thorpePrinted.js';
  * @property {string | null} line the page's one line where there is nothing else to say ('none-recorded', 'no-magic')
  * @property {Array<[string, string]>} standing "Magic in this settlement": label and word
  * @property {Array<[string, string]>} uses "Uses of magic": label and band
- * @property {{ row: string[] | null, line: string | null, desk: boolean, notes: string[] } | null} reliance "Reliance on magic": the reading and what
- *   it is said of (the first is set bold), the line under it (`desk`: the desk's own, set in italics), a note for each chain
+ * @property {{ row: string[] | null, line: string | null, notes: string[] } | null} reliance "Reliance on magic": the reading and what it is
+ *   said of (the first is set bold), the line under it, a note for each chain
  * @property {string[]} deity "Deity and magic"
  */
 /**
@@ -71,7 +71,6 @@ export function printedMagicOf(record, { faithUnlocked = false } = {}) {
         supply.supply && `supplied by ${thorpePrinted(supply.supplyInSentence || supply.supply)}`,
       ].filter(Boolean) : null,
       line: magicLine || (magicFrozen ? LEANS_ON_CASTERS : null),
-      desk: !!magicLine,
       notes: magicFrozen ? dependenceNotesOf(record).map(({ label, note }) => `${label}: ${note}`) : [],
     } : null,
     deity: faithUnlocked ? magicCoupling.map((/** @type {string} */ line) => `${deity.name}: ${line}.`) : [],
