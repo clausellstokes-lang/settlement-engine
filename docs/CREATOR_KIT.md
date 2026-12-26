@@ -52,7 +52,7 @@ site keeps in its own set and can build again.
   [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Section 9 has the cards.
 - **Where from.** One script makes them all, `scripts/derive-brand-marks.mjs`: the seal and the icons out of
   `public/brand/seal-hot-wax.png`, the plaque out of `public/brand/arrow/arrow-strip.webp`, and the card out of the
-  hot wax seal, the site's paper and `public/backgrounds/realm-table.jpg`. Nobody redraws them by hand.
+  same arrow, the site's paper and `public/backgrounds/realm-table.jpg`. Nobody redraws them by hand.
 - **For the press.** `public/brand/seal.png` (the seal, clear ground), `public/brand/plaque.png` (seal and name) and
   `public/og-craft.png` (the card, 1200 by 630). The seal carries no letters.
 - **The drawn device** of ring and roofline belongs to the printed dossier

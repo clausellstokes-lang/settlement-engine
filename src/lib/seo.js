@@ -39,7 +39,7 @@ export const DEFAULT_DESCRIPTION = doorClosed(DOOR.REALM) ? 'Living tabletop-RPG
 // It kept this path through every new look on purpose: og-craft.png is the URL every
 // unfurl cache in the wild already holds, and moving it would blank them.
 export const OG_IMAGE_DEFAULT = `${ORIGIN}/og-craft.png`;
-export const OG_IMAGE_ALT_DEFAULT = 'SettlementForge: Living Settlements for Game Masters';
+export const OG_IMAGE_ALT_DEFAULT = 'SettlementForge: Living Settlements for Game Masters. Freedom, Consequence, Exploration.';
 
 // Supabase project URL, inlined at build. The dynamic OG endpoint is a
 // verify_jwt=false edge function, so an unfurl bot fetches it keyless (the same

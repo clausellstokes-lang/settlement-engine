@@ -110,8 +110,8 @@ wax are the same everywhere.
 | `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine. | The head of every page in the dark look. |
 | `public/brand/arrow/arrow-filler-night.webp` | 372 × 70 | The same piece of wood in ebony. | Between the bindings in the dark look. |
 | `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px), and the printed cover: beside the name and small at the foot. |
-| `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. |
-| `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging, and the card of a link to the site. |
+| `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. On the card of a link it is cut out along its own rim. |
+| `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
 | `public/brand/ribbon/ribbon-shadow.png` | 216 × 96 | The ribbon's shadow. | With the ribbon. |
 | `public/favicon.ico` | 16 × 16 and 32 × 32 | The seal. | The browser tab. |
@@ -119,7 +119,7 @@ wax are the same everywhere.
 | `public/favicon-192.png` | 192 × 192 | The seal. | A shortcut on a phone. |
 | `public/favicon-512.png` | 512 × 512 | The seal. | A shortcut on a large screen. |
 | `public/apple-touch-icon.png` | 180 × 180 | The seal on the page's paper. | An Apple home screen. |
-| `public/og-craft.png` | 1200 × 630 | A page of the site made small: on a sheet of vellum the name, the motto and the hot wax seal, over a painting under a veil. | The card of a link to the site. |
+| `public/og-craft.png` | 1200 × 630 | A page of the site made small: the arrow with three words of its own above, the plaque and the motto on a sheet of vellum over a painting under a veil, the dark ribbon below. | The card of a link to the site. |
 
 ### Room, ground and smallest size
 
@@ -128,7 +128,7 @@ wax are the same everywhere.
 | Arrow | A painting or plain paper. The shadow under the shaft is part of the picture. | The page begins below the hanging head of the arrow. | The painted words are never drawn under 0.48 of their full size (`WORD_FLOOR` in `src/components/nav/arrowGeometry.js`). Below that the short arrow stands in. |
 | Seal | Paper or dark ink. | A quarter of its own width on each side. | 16 px, as the favicon. On a page 20 px. |
 | Plaque | Plain paper. Its edge fades out over a few pixels, so a painting behind it would show through. | Half its own height on each side. | 196 px wide. Under that the letters close up. |
-| Hot wax seal | Vellum: the forging sheet and the card of a link. | Nothing beside it. | 67 × 84 px, the size of the forging sheet. On the card it is 134 × 168 px. |
+| Hot wax seal | Vellum: the forging sheet. | Nothing beside it. | 67 × 84 px, the size of the forging sheet. |
 
 ### How the smaller marks are made
 
@@ -1663,10 +1663,13 @@ house card `public/og-craft.png`. The title is "Name by maker". The text is what
 characters, or "Name, a village of 640 people. Forged and shared on SettlementForge." Nothing that is hidden from players
 ever reaches a card (`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
 
-Every other page shows the house card. It is a page of the site made small, all of it on one skin of vellum: the Realm's
-table under a slight veil of the paper's tone, and on it a sheet whose edge fades out softly. On the sheet stand the name in
-the site's red, the motto in ink with capitals and the hot wax seal with its drips, in the middle and in this order. Under
-the card a chat prints the title "Our Worlds Hold Together. Yours Can Too.".
+Every other page shows the house card. It is a page of the site made small. Across its head lies the arrow without its
+menu and its plates. Four of its twines stay: one behind the feather, one at the head, and two between them that part the
+shaft into three equal lengths. Each length carries one word: "Freedom", "Consequence", "Exploration". They stand on the
+card alone. Across its foot lies the dark ribbon with its torn head, without a word. Between them, on one skin of vellum,
+lies the Realm's table under a slight veil of the paper's tone, and on it a sheet whose edge fades out softly. On the sheet
+stand the plaque and the motto, in ink and with capitals. Under the card a chat prints the title "Our Worlds Hold Together.
+Yours Can Too.".
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1674,17 +1677,19 @@ the card a chat prints the title "Our Worlds Hold Together. Yours Can Too.".
 | Its painting | The Realm's table, the piece with the city, the compass and the lantern | `file: 'public/backgrounds/realm-table.jpg', left: 329, top: 9, width: 1318, height: 692` | `scripts/derive-brand-marks.mjs` |
 | The veil over it | 0.34 of the paper's tone, lighter than a page's, so that the lantern still glows | `CARD_VEIL = 0.34` | `scripts/derive-brand-marks.mjs` |
 | The sheet | The hair side of the vellum, `#F4E9CF` | `tone: '#F4E9CF'` | `scripts/derive-brand-marks.mjs` |
-| The fade of its edge | 190 px at the sides, 112 px above, 126 px below | `side: 190, head: 112, foot: 126` | `scripts/derive-brand-marks.mjs` |
+| The fade of its edge | 190 px at the sides, 96 px above, 104 px below | `side: 190, head: 96, foot: 104` | `scripts/derive-brand-marks.mjs` |
 | The grain, under the painting too | 3 times a page's own, since a card is shown small | `CARD_GRAIN = 3` | `scripts/derive-brand-marks.mjs` |
-| The name | Lora bold, 42 px, `#8B2E2E` | `text: 'SettlementForge', size: 42, colour: '#8B2E2E'` | `scripts/derive-brand-marks.mjs` |
-| The motto | Lora bold, 65 px, two lines, `#1B1408` | `size: 65, colour: '#1B1408', top: 176, step: 74` | `scripts/derive-brand-marks.mjs` |
-| The seal | 134 px by 168 px | `CARD_SEAL = Object.freeze({ width: 134, height: 168, top: 342 })` | `scripts/derive-brand-marks.mjs` |
+| The words on the arrow | Lora bold, 35 px, `#1E0801`, the ink of the painted words | `size: 35, colour: '#1E0801', baseline: 45` | `scripts/derive-brand-marks.mjs` |
+| The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 186 })` | `scripts/derive-brand-marks.mjs` |
+| The motto | Lora bold, 70 px, two lines, `#1B1408` | `size: 70, colour: '#1B1408', top: 304, step: 79` | `scripts/derive-brand-marks.mjs` |
+| The ribbon | From 566 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 566, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
 
 The drawn card (`supabase/functions/og-image/index.ts`) has a dark band 132 px high with the name of the site and "A shared
 settlement" in capitals, a gold rule under it, the name of the settlement large in brown gold Lora, and up to three facts in
 one row. Some of its colours are its own and stand in no table here. Take nothing from it.
 
-What carries over: the vellum and its soft edge, the inks, the red, Lora, the seal. What does not: blots, anything that can be pressed.
+What carries over: the arrow, the ribbon, the vellum and its soft edge, the inks, Lora, the plaque. What does not: the menu,
+blots, anything that can be pressed.
 
 ### Mails
 

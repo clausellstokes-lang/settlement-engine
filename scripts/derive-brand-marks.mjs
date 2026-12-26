@@ -60,16 +60,21 @@
  * it took a tenth of the width, and wax this red reads on a light bar and on a dark one.
  * The touch icon keeps its parchment, for iOS paints clear ground black.
  *
- * THE CARD (the owner's orders of 2026-12-26: "keep it consistent with the themes", "the seal
- * in the card should have the drip", "the edges need to fade too to a slight filter in the
- * background", "the full card has to have the vellum grain, the picture as well", "full strength").
- * It is a page of the site made small, all of it on one skin: the Realm's table under a slight veil of the
- * paper's tone, a sheet of the site's own vellum whose edge melts into it, the name in the
- * site's red, the motto in ink with a capital on each word that carries it, and the hot wax seal whole. The sheet's edge is the site's own
+ * THE CARD (the owner's orders of 2026-12-26: "make it mirror the site where the top has the arrow
+ * without the lettering ... and the bottom has the black ribbon without any words", "remove the seal
+ * and the SettlementForge and replace it with the plaque", "partition the arrow into three segments
+ * that we can then add lettering to", "Freedom, Consequence, Exploration", "the edges need to fade
+ * too to a slight filter in the background", "the full card has to have the vellum grain, the picture
+ * as well", "full strength").
+ * It is a page of the site made small. Across its head lies the header's arrow with four of its
+ * twines (lib/bareArrow.mjs) and a word on each of the three lengths of wood between them; across its
+ * foot the footer's dark ribbon with its torn head. Between them, all on one skin, the Realm's table under a
+ * slight veil of the paper's tone and a sheet of the site's own vellum whose edge melts into it, and
+ * on the sheet the plaque with the name, cut out of the same arrow by its rim (lib/arrowPlates.mjs),
+ * and the motto in ink with a capital on each word that carries it. The sheet's edge is the site's own
  * recipe (scripts/generate-wash-outlines.mjs: a field from 1 in the middle to 0 outside, moved
  * by a noise that is strongest half way out, eased at both ends), worked out in arithmetic here
- * so that it does not hang on an SVG rasteriser. Until that day a brass plaque stood there on a
- * parchment ground under a dark band, and a second card of the kind (og-default.png) lay spare.
+ * so that it does not hang on an SVG rasteriser.
  *
  * DETERMINISM, AND WHY THE CARD TYPE IS OUTLINES. Every byte comes from the paintings, the
  * vellum's tiles, Lora's bold face under public/fonts and the constants below — no clock, no
@@ -88,7 +93,7 @@
  * XMP into a PNG (measured: .keepMetadata() through a WebP -> PNG re-encode drops the
  * packet), so the two painted crops are stamped explicitly with the committed
  * injector's own packet builder and registered in scripts/ai-media-provenance.json, and
- * so is the card, which shows most of a painting. The icons COMPOSE the seal with a clear
+ * so is the card, which shows most of a painting and parts of the arrow. The icons COMPOSE the seal with a clear
  * or a parchment ground; the register's `_derived_marks` block names them and what they
  * descend from, and tests/build/brandDerivatives.test.js keeps that block honest.
  *
@@ -144,6 +149,8 @@ import { fileURLToPath } from 'node:url';
 
 import { buildXmpPacket, injectPngXmp } from './inject-ai-provenance.mjs';
 import { field } from './lib/skinNoise.mjs';
+import { NAME_PLATE, cover } from './lib/arrowPlates.mjs';
+import { bareArrow } from './lib/bareArrow.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = resolve(ROOT, 'public');
@@ -154,6 +161,9 @@ export const STRIP = 'public/brand/arrow/arrow-strip.webp';
 
 /** The seal that closes a forging: the master of every seal. Served as painted too. */
 export const HOT_WAX = 'public/brand/seal-hot-wax.png';
+
+/** The plain wood beside the strip, for the shaft of the card's bare arrow. */
+export const FILLER = 'public/brand/arrow/arrow-filler.webp';
 
 /** The seal without its drips, in HOT_WAX px: the square cut and its disc. */
 export const WAX = Object.freeze({ left: 2, top: 0, width: 264, height: 264, r: 131.5 });
@@ -229,15 +239,20 @@ const CARD_CLOUDS = 1.5;
 const CARD_GRAIN_BLUR = 9;
 
 /** Where the sheet stands at half its strength, how wide its edge fades on each side, and the noise that moves the edge. */
-const CARD_SHEET = Object.freeze({ left: 198, top: 58, width: 804, height: 504, side: 190, head: 112, foot: 126, slope: 0.7, amp: 0.7, noise: 'card:33', waves: [160, 600] });
+const CARD_SHEET = Object.freeze({ left: 158, top: 132, width: 884, height: 400, side: 190, head: 96, foot: 104, slope: 0.7, amp: 0.7, noise: 'card:33', waves: [160, 600] });
 
 /** The palette's quality (measured 2026-12-26: 567,276 B and 181 colours at 80, the wax without a step in it; 623,497 B at 84). */
 const CARD_QUALITY = 80;
 
-/** The two lines and the seal, top to bottom, each centred on the sheet. */
-export const CARD_NAME = Object.freeze({ text: 'SettlementForge', size: 42, colour: '#8B2E2E', top: 114 });
-export const CARD_MOTTO = Object.freeze({ lines: Object.freeze(['Living Settlements', 'for Game Masters']), size: 65, colour: '#1B1408', top: 176, step: 74 });
-export const CARD_SEAL = Object.freeze({ width: 134, height: 168, top: 342 });
+/** Across the head of the card the bare arrow (lib/bareArrow.mjs), rim to rim at the painting's own size, and on each of its three free lengths of wood one word, in the ink of the painted ones. */
+export const CARD_ARROW = Object.freeze({ words: Object.freeze(['Freedom', 'Consequence', 'Exploration']), size: 35, colour: '#1E0801', baseline: 45 });
+
+/** Across its foot the ribbon, bare too: the middle of its torn head, how far that wanders and how softly it ends, and the ribbon's two tones, left to right. */
+export const CARD_RIBBON = Object.freeze({ top: 566, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) });
+
+/** The plaque with the name, cut out of the arrow by its own rim, and under it the motto, each centred on the sheet. */
+export const CARD_PLAQUE = Object.freeze({ width: 640, top: 186 });
+export const CARD_MOTTO = Object.freeze({ lines: Object.freeze(['Living Settlements', 'for Game Masters']), size: 70, colour: '#1B1408', top: 304, step: 79 });
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
  * See "THE ENCODER IS NOT THE SAME ON EVERY PLATFORM" in the header for why these
@@ -264,6 +279,9 @@ export const DERIVATION_INPUTS = Object.freeze([
   HOT_WAX,
   'public/fonts/Lora-Bold.ttf',
   'scripts/lib/skinNoise.mjs',
+  'scripts/lib/arrowPlates.mjs',
+  'scripts/lib/bareArrow.mjs',
+  FILLER,
   CARD_TABLE.file,
   ...CARD_SKIN.tiles.map(([file]) => file),
 ]);
@@ -431,6 +449,23 @@ export function cardSheet() {
       const wild = 4 * f * (1 - f) * Math.max(-1, Math.min(1, moved[y * 2048 + x] / 2.2));
       const v = clamp(slope * (f - 0.5 + amp * wild) + 0.5);
       out[y * CARD.w + x] = eased(clamp((v - 0.5 + slope / 2) / slope));
+    }
+  }
+  return out;
+}
+
+/**
+ * How strong the ribbon is at every pixel, 0 to 1: nothing above its torn head, whole below it.
+ * @returns {Float64Array}
+ */
+export function cardRibbon() {
+  const { top, wander, soft, noise, waves: [lo, hi] } = CARD_RIBBON;
+  const moved = field(noise, 2048, 1024, { beta: 1.6, lo, hi });
+  const out = new Float64Array(CARD.w * CARD.h);
+  for (let y = 0; y < CARD.h; y += 1) {
+    for (let x = 0; x < CARD.w; x += 1) {
+      const t = Math.min(1, Math.max(0, (y - top - wander * Math.max(-1.7, Math.min(1.7, moved[y * 2048 + x]))) / soft + 0.5));
+      out[y * CARD.w + x] = t * t * (3 - 2 * t);
     }
   }
   return out;
@@ -633,14 +668,42 @@ async function main() {
   // One skin under everything: the bare tone where the sheet is whole, the veiled painting where it is gone, and over both the skin's clouds and its grain.
   const tone = [1, 3, 5].map((i) => parseInt(CARD_SKIN.tone.slice(i, i + 2), 16));
   const strength = cardSheet();
+  const ribbon = cardRibbon();
+  const dark = CARD_RIBBON.tones.map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
   const ground = Buffer.alloc(CARD.w * CARD.h * 3);
   for (let i = 0; i < ground.length; i += 1) {
-    const c = i % 3, s = strength[(i - c) / 3];
+    const c = i % 3, k = (i - c) / 3, s = strength[k];
     const veiled = table[i] * (1 - CARD_VEIL) + tone[c] * CARD_VEIL;
     const cloud = (clouds[i] / tone[c] - 1) * (CARD_CLOUDS * (1 - s) + s);
     const grain = ((skin[i] - clouds[i]) / tone[c]) * CARD_GRAIN;
-    ground[i] = Math.max(0, Math.min(255, Math.round((veiled * (1 - s) + tone[c] * s) * (1 + cloud + grain))));
+    const black = dark[0][c] + (dark[1][c] - dark[0][c]) * ((k % CARD.w) / CARD.w);
+    const flat = (veiled * (1 - s) + tone[c] * s) * (1 - ribbon[k]) + black * ribbon[k];
+    ground[i] = Math.max(0, Math.min(255, Math.round(flat * (1 + cloud + grain))));
   }
+
+  // The arrow, whole across the card, and the plaque, cut out of the strip by its rim at the card's own size.
+  const raw = async (rel) => {
+    const { data, info } = await sharp(readFileSync(resolve(ROOT, rel))).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
+    return { data, width: info.width, height: info.height };
+  };
+  const bare = bareArrow(await raw(STRIP), await raw(FILLER), CARD.w);
+  const arrow = await sharp(bare.data, { raw: { width: bare.width, height: bare.height, channels: 4 } }).keepMetadata().png().toBuffer();
+  const onWood = await Promise.all(CARD_ARROW.words.map(async (word, i) => {
+    const set = outlineLine(lora, word, CARD_ARROW.size, CARD_ARROW.colour);
+    const [a, b] = bare.fields[i];
+    return {
+      input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(),
+      top: Math.round(CARD_ARROW.baseline - (lora.ascent * CARD_ARROW.size) / lora.unitsPerEm),
+      left: Math.round((a + b - set.width) / 2),
+    };
+  }));
+  const rim = NAME_PLATE.rim.map(([x]) => x);
+  const from = Math.floor(Math.min(...rim)) - 1, across1 = Math.ceil(Math.max(...rim)) + 1 - from, deep = 64;
+  const size = CARD_PLAQUE.width / across1, plaqueH = Math.round(deep * size);
+  const { data: plate } = await sharp(strip).extract({ left: from, top: 0, width: across1, height: deep })
+    .resize(CARD_PLAQUE.width, plaqueH, { kernel: 'lanczos3', fit: 'fill' }).sharpen({ sigma: 0.8, m1: 0.5, m2: 1.2 }).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
+  const outline = NAME_PLATE.rim.map(([x, y]) => [(x - from) * size, y * size]);
+  for (let y = 0; y < plaqueH; y += 1) for (let x = 0; x < CARD_PLAQUE.width; x += 1) plate[(y * CARD_PLAQUE.width + x) * 4 + 3] = Math.round(255 * cover(outline, x, y));
 
   const mid = CARD_SHEET.left + CARD_SHEET.width / 2;
   const line = async (text, { size, colour }, top) => {
@@ -649,17 +712,14 @@ async function main() {
   };
   const card = await sharp(ground, { raw: { width: CARD.w, height: CARD.h, channels: 3 } })
     .composite([
-      await line(CARD_NAME.text, CARD_NAME, CARD_NAME.top),
+      { input: arrow, top: 0, left: 0 },
+      ...onWood,
+      { input: plate, raw: { width: CARD_PLAQUE.width, height: plaqueH, channels: 4 }, top: CARD_PLAQUE.top, left: Math.round(mid - CARD_PLAQUE.width / 2) },
       ...await Promise.all(CARD_MOTTO.lines.map((text, i) => line(text, CARD_MOTTO, CARD_MOTTO.top + i * CARD_MOTTO.step))),
-      {
-        input: await sharp(readFileSync(resolve(ROOT, HOT_WAX))).ensureAlpha()
-          .resize(CARD_SEAL.width, CARD_SEAL.height, { kernel: 'lanczos3' }).sharpen({ sigma: 0.5, m1: 0.4, m2: 0.8 }).keepMetadata().png().toBuffer(),
-        top: CARD_SEAL.top,
-        left: Math.round(mid - CARD_SEAL.width / 2),
-      },
     ])
     .removeAlpha()
     // WhatsApp asks for a picture under 600 KB, and grain weighs: fewer colours than PALETTE's 256, dithered into the grain
+    .keepMetadata()
     .png({ palette: true, quality: CARD_QUALITY, compressionLevel: 9, effort: 10 })
     .toBuffer();
   emit('public/og-craft.png', card);

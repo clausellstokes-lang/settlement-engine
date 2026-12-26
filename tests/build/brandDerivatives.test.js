@@ -80,11 +80,12 @@ import sharp from 'sharp';
 import HouseDevice, { HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
 import {
-  CARD, CARD_MOTTO, CARD_NAME, CARD_SEAL, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, HOT_WAX, MINT_MODES,
-  MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE, cardSheet,
+  CARD, CARD_ARROW, CARD_MOTTO, CARD_PLAQUE, CARD_RIBBON, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
+  MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE, cardRibbon, cardSheet,
   SEAL, SIGNATURE_FIELDS, STRIP, WAX, WORDMARK,
   foreignStackLine, mintComparisonMode, runningSignature,
 } from '../../scripts/derive-brand-marks.mjs';
+import { TWINES, bareArrow } from '../../scripts/lib/bareArrow.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const DERIVE = join(ROOT, 'scripts', 'derive-brand-marks.mjs');
@@ -724,15 +725,14 @@ describe('the card of a link is a page of the site made small, at the size the m
     expect(buf.length, 'over 600 KB some chats show a link without its picture').toBeLessThan(600_000);
   });
 
-  it('the sheet is whole behind every word and the seal, gone at the rim, and nowhere ends in a line', () => {
+  it('the sheet is whole behind the plaque and every word, gone at the rim, and nowhere ends in a line', () => {
     const strength = cardSheet();
     const at = (x, y) => strength[y * CARD.w + x];
-    const lines = [CARD_NAME.top, ...CARD_MOTTO.lines.map((_, i) => CARD_MOTTO.top + i * CARD_MOTTO.step)];
+    const foot = CARD_MOTTO.top + CARD_MOTTO.lines.length * CARD_MOTTO.step;
+    expect(CARD_PLAQUE.top + 110, 'the plaque and the motto lie on each other').toBeLessThanOrEqual(CARD_MOTTO.top);
     let words = 1;
-    for (let y = CARD_NAME.top; y < CARD_SEAL.top; y += 1) for (let x = 310; x < 892; x += 1) words = Math.min(words, at(x, y));
-    for (let y = CARD_SEAL.top; y < CARD_SEAL.top + CARD_SEAL.height; y += 1) for (let x = 530; x < 670; x += 1) words = Math.min(words, at(x, y));
-    expect(lines).toEqual([...lines].sort((a, b) => a - b));
-    expect(words, 'a word or the seal stands on the fading part').toBeGreaterThan(0.99);
+    for (let y = CARD_PLAQUE.top + 10; y < foot; y += 1) for (let x = 275; x < 925; x += 1) words = Math.min(words, at(x, y));
+    expect(words, 'a word or the plaque stands on the fading part').toBeGreaterThan(0.99);
     let rim = 0;
     for (let x = 0; x < CARD.w; x += 1) rim = Math.max(rim, at(x, 0), at(x, CARD.h - 1));
     for (let y = 0; y < CARD.h; y += 1) rim = Math.max(rim, at(0, y), at(CARD.w - 1, y));
@@ -742,7 +742,58 @@ describe('the card of a link is a page of the site made small, at the size the m
     expect(step, 'the edge does not fade, it ends').toBeLessThan(0.12);
   });
 
-  it('the shipped card shows the skin, the name in red, the seal with both its drips and the painting round them', async () => {
+  it('the ribbon is whole along the foot, never reaches the motto, and its head is torn softly', () => {
+    const strength = cardRibbon();
+    const at = (x, y) => strength[y * CARD.w + x];
+    const foot = CARD_MOTTO.top + CARD_MOTTO.lines.length * CARD_MOTTO.step;
+    const heads = [];
+    let step = 0;
+    for (let x = 0; x < CARD.w; x += 1) {
+      for (let y = 0; y < foot + 40; y += 1) if (at(x, y)) throw new Error(`the ribbon reaches the motto at ${x}, ${y}`);
+      for (let y = CARD_RIBBON.top + 30; y < CARD.h; y += 1) if (at(x, y) !== 1) throw new Error(`the ribbon has a hole at ${x}, ${y}`);
+      let y = foot;
+      while (at(x, y) < 0.5) y += 1;
+      heads.push(y);
+      for (let v = foot; v < CARD.h; v += 1) step = Math.max(step, at(x, v) - at(x, v - 1));
+    }
+    expect(Math.max(...heads) - Math.min(...heads), 'the ribbon ends in a straight line').toBeGreaterThan(8);
+    expect(step, 'the torn head does not fade, it ends').toBeLessThan(0.35);
+  });
+
+  it('the bare arrow is the header\'s own: no painted word, no plate, and four twines that part it into three equal lengths', async () => {
+    const pixels = async (rel) => {
+      const { data, info } = await sharp(readFileSync(join(ROOT, rel))).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      return { data, width: info.width, height: info.height };
+    };
+    const strip = await pixels(STRIP);
+    const arrow = bareArrow(strip, await pixels(FILLER), CARD.w);
+    expect([arrow.width, arrow.height]).toEqual([CARD.w, strip.height]);
+    const at = (p, x, y) => [...p.data.subarray((y * p.width + x) * 4, (y * p.width + x) * 4 + 4)];
+    // a column of the shaft is twine where its reds are nearly alone; the runs of such columns are the twines
+    const crimson = ([r, g, b]) => r > 40 && r > 2.6 * g && r > 1.7 * b;
+    const twine = (p, x) => { let n = 0; for (let y = 4; y < 60; y += 1) if (crimson(at(p, x, y))) n += 1; return n > 18; };
+    const runs = [];
+    for (let x = 0; x < CARD.w; x += 1) if (twine(arrow, x)) { if (runs.length && x - runs[runs.length - 1][1] <= 6) runs[runs.length - 1][1] = x; else runs.push([x, x]); }
+    const middles = runs.filter(([a, b]) => b - a > 12).map(([a, b]) => (a + b) / 2);
+    const { back, head } = TWINES;
+    const [one, two, three] = arrow.fields;
+    const want = [(back.x0 + back.x1) / 2, (one[1] + two[0]) / 2, (two[1] + three[0]) / 2, (head.x0 + head.x1) / 2 + CARD.w - strip.width];
+    expect(middles, 'behind the feather, two on the open shaft, at the head').toHaveLength(4);
+    middles.forEach((m, i) => expect(Math.abs(m - want[i]), `twine ${i + 1} stands at ${m}, not ${want[i]}`).toBeLessThan(8));
+    const lengths = arrow.fields.map(([a, b]) => b - a);
+    expect(Math.max(...lengths) - Math.min(...lengths), `three equal lengths: ${lengths}`).toBeLessThanOrEqual(1);
+    // between the twines the shaft is wood: no ink, no brass
+    let ink = 0;
+    for (const [from, to] of arrow.fields) {
+      for (let x = from + 10; x < to - 8; x += 1) for (let y = 10; y < 52; y += 1) { const [r, g, b] = at(arrow, x, y); if (r < 70 || (r - g < 24 && g - b > 24)) ink += 1; }
+    }
+    expect(ink, 'a letter or a plate is left on the wood').toBeLessThan(40);
+    // the feather and the head are the strip's, pixel for pixel
+    for (const [x, y] of [[60, 150], [160, 140], [300, 110]]) expect(at(arrow, x, y)).toEqual(at(strip, x, y));
+    for (const [x, y] of [[2000, 40], [2080, 30], [1960, 95]]) expect(at(arrow, x + CARD.w - strip.width, y)).toEqual(at(strip, x, y));
+  });
+
+  it('the shipped card shows the arrow with its three words, the plaque with its seal, the motto in ink, the bare ribbon, and the grain of the skin', async () => {
     const { data, info } = await sharp(readFileSync(join(ROOT, 'public', 'og-craft.png'))).raw().toBuffer({ resolveWithObject: true });
     const at = (x, y) => [0, 1, 2].map((c) => data[(y * info.width + x) * info.channels + c]);
     const count = (x0, x1, y0, y1, is) => {
@@ -755,22 +806,29 @@ describe('the card of a link is a page of the site made small, at the size the m
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) at(x, y).forEach((v, c) => { sum[c] += v; });
       return sum.map((v) => v / ((x1 - x0) * (y1 - y0)));
     };
-    // the bare sheet beside the seal keeps the skin's own colour, within what its grain moves
+    // the bare sheet beside the motto keeps the skin's own colour, within what its grain moves
     const skin = [1, 3, 5].map((i) => parseInt(CARD_SKIN.tone.slice(i, i + 2), 16));
-    mean(360, 500, 370, 480).forEach((v, c) => expect(Math.abs(v - skin[c]), `the sheet's colour, channel ${c}`).toBeLessThan(10));
-    const red = ([r, g, b]) => r > 110 && g < 80 && b < 80;
+    mean(360, 840, 478, 514).forEach((v, c) => expect(Math.abs(v - skin[c]), `the sheet's colour, channel ${c}`).toBeLessThan(10));
     const ink = ([r, g, b]) => r < 60 && g < 55 && b < 45;
-    expect(count(430, 770, CARD_NAME.top, CARD_NAME.top + 50, red), 'the name is not in the site\'s red').toBeGreaterThan(2500);
-    expect(count(310, 892, CARD_MOTTO.top, CARD_MOTTO.top + CARD_MOTTO.step * 2, ink), 'the motto is not in ink').toBeGreaterThan(15000);
-    // the wax: its disc, and under the disc the two drips the owner asked for
+    const brass = ([r, g, b]) => r > 130 && r - b > 60 && r > g && g > b;
     const wax = ([r, g, b]) => r > 70 && r > 2.2 * g && r > 2.2 * b;
-    const foot = CARD_SEAL.top + CARD_SEAL.height;
-    expect(count(533, 667, CARD_SEAL.top, CARD_SEAL.top + 130, wax), 'the seal is not on the card').toBeGreaterThan(7000);
-    expect(count(533, 600, foot - 32, foot - 6, wax), 'the long drip is gone').toBeGreaterThan(80);
-    expect(count(612, 660, foot - 46, foot - 28, wax), 'the short drip is gone').toBeGreaterThan(40);
-    // and the painting, under a veil: darker than the sheet in the corner where the table's wood is, never black
-    const wood = mean(0, 160, 0, 12);
-    expect(wood[0]).toBeLessThan(skin[0] - 60);
+    // each of the three lengths of wood carries its word, clear of the twines beside it
+    expect(CARD_ARROW.words).toEqual(['Freedom', 'Consequence', 'Exploration']);
+    for (const [i, [a, b]] of [[136, 371], [420, 655], [713, 948]].entries()) {
+      expect(count(a, b, 14, 58, ink), `"${CARD_ARROW.words[i]}" is not on the wood`).toBeGreaterThan(1100);
+      for (const [from, to] of [[a, a + 6], [b - 6, b]]) expect(count(from, to, 14, 50, ink), `"${CARD_ARROW.words[i]}" touches a twine`).toBe(0);
+    }
+    // the plaque, its letters and the seal in it
+    const mid = CARD.w / 2;
+    expect(count(mid - CARD_PLAQUE.width / 2, mid + CARD_PLAQUE.width / 2, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, brass), 'the plaque is not on the card').toBeGreaterThan(24000);
+    expect(count(380, 690, CARD_PLAQUE.top + 18, CARD_PLAQUE.top + 80, ink), 'the plaque has lost its letters').toBeGreaterThan(2500);
+    expect(count(680, 760, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, wax), 'the plaque has lost its seal').toBeGreaterThan(2500);
+    expect(count(270, 930, CARD_MOTTO.top, CARD_MOTTO.top + CARD_MOTTO.step * 2, ink), 'the motto is not in ink').toBeGreaterThan(17000);
+    // the ribbon: dark from rim to rim, and nothing written on it
+    expect(count(0, CARD.w, CARD.h - 40, CARD.h, ink)).toBe(CARD.w * 40);
+    // and the painting, under a veil: darker than the sheet at the right where the table's wood is, never black
+    const wood = mean(1090, 1190, 262, 280);
+    expect(wood[0]).toBeLessThan(skin[0] - 50);
     expect(wood[0]).toBeGreaterThan(90);
     // the skin's grain runs under the painting too (the owner: "the full card has to have the vellum grain, the picture as
     // well"): the card is rougher there than the table under the same veil without it, and rough on the sheet as well
@@ -778,13 +836,13 @@ describe('the card of a link is a page of the site made small, at the size the m
       .resize(CARD.w, CARD.h, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
     const rough = (px) => {
       let sum = 0, n = 0;
-      for (let y = 545; y < 610; y += 1) for (let x = 330; x < 560; x += 1, n += 1) sum += Math.abs(2 * px(x, y) - px(x - 1, y) - px(x + 1, y));
+      for (let y = 290; y < 340; y += 1) for (let x = 10; x < 100; x += 1, n += 1) sum += Math.abs(2 * px(x, y) - px(x - 1, y) - px(x + 1, y));
       return sum / n;
     };
     const veiled = rough((x, y) => bare[(y * CARD.w + x) * 3] * (1 - CARD_VEIL));
-    expect(rough((x, y) => at(x, y)[0]) / veiled, 'the painting shows no grain of the skin').toBeGreaterThan(1.5);
+    expect(rough((x, y) => at(x, y)[0]) / veiled, 'the painting shows no grain of the skin').toBeGreaterThan(1.3);
     let sheet = 0, seen = 0;
-    for (let y = 360; y < 480; y += 1) for (let x = 340; x < 500; x += 1, seen += 1) sheet += Math.abs(2 * at(x, y)[0] - at(x - 1, y)[0] - at(x + 1, y)[0]);
+    for (let y = 478; y < 514; y += 1) for (let x = 360; x < 840; x += 1, seen += 1) sheet += Math.abs(2 * at(x, y)[0] - at(x - 1, y)[0] - at(x + 1, y)[0]);
     expect(sheet / seen, 'the sheet shows no grain').toBeGreaterThan(3);
   });
 });
@@ -867,7 +925,7 @@ describe('the register names every file the derivation ships', () => {
   it('the card is what the register says of it', () => {
     const { mapped_by: mapped, credit } = register.assets['public/og-craft.png'];
     const { left, top, width, height, file } = CARD_TABLE;
-    for (const said of [file, `columns [${left}, ${left + width})`, `rows [${top}, ${top + height})`, `${CARD.w}x${CARD.h}`, HOT_WAX, `${CARD_SEAL.width}x${CARD_SEAL.height}`]) {
+    for (const said of [file, `columns [${left}, ${left + width})`, `rows [${top}, ${top + height})`, `${CARD.w}x${CARD.h}`, STRIP, FILLER, 'three words in Lora', `rim at ${CARD_PLAQUE.width} px`]) {
       expect(mapped.includes(said), `the register does not say ${said}`).toBe(true);
     }
     expect(credit, 'the painting\'s credit').toBe(register.assets[file].credit);

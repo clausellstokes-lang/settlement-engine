@@ -25,7 +25,7 @@ import { color } from '../../src/design/tokens.js';
 import { logoSamples, LOGO_DIR } from '../../scripts/gen-organic-logo.mjs';
 import { landing } from '../../src/copy/landing.js';
 import { OG_IMAGE_ALT_DEFAULT } from '../../src/lib/seo.js';
-import { CARD_MOTTO, CARD_NAME } from '../../scripts/derive-brand-marks.mjs';
+import { CARD_ARROW, CARD_MOTTO } from '../../scripts/derive-brand-marks.mjs';
 
 describe('the device — canonical geometry', () => {
   it('ring + skyline + triangle follow the approved geometry (hand-inked within tolerance)', () => {
@@ -80,7 +80,7 @@ describe('the logo and the motto, wherever they stand', () => {
     const onCard = CARD_MOTTO.lines.join(' ');
     expect(onCard).toBe('Living Settlements for Game Masters');
     expect(onCard.toLowerCase(), 'the card says another line than the motto').toBe(HOUSE_MOTTO.toLowerCase());
-    expect(OG_IMAGE_ALT_DEFAULT, 'the card is described in words it does not show').toBe(`${CARD_NAME.text}: ${onCard}`);
+    expect(OG_IMAGE_ALT_DEFAULT, 'the card is described in words it does not show').toBe(`SettlementForge: ${onCard}. ${CARD_ARROW.words.join(', ')}.`);
     const titles = [...read('index.html').matchAll(/<meta (?:property|name)="(?:og|twitter):title" content="([^"]*)"/g)].map((m) => m[1]);
     expect(titles).toEqual(['Our Worlds Hold Together. Yours Can Too.', 'Our Worlds Hold Together. Yours Can Too.']);
   });
