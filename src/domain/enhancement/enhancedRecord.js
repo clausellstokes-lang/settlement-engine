@@ -79,7 +79,8 @@ export function withPeopleTold(record, enhancement) {
 
 /** Two entries of the maker's words, letter for letter. @param {unknown} a @param {unknown} b */
 const sameEntry = (a, b) => {
-  const ordered = (/** @type {any} */ v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordered(v[k])])) : Array.isArray(v) ? v.map(ordered) : v);
+  /** @type {(v: any) => any} */
+  const ordered = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordered(v[k])])) : Array.isArray(v) ? v.map(ordered) : v);
   return JSON.stringify(ordered(a)) === JSON.stringify(ordered(b));
 };
 /** The maker's entries that are laid over the enhanced settlement: all but those a new text took the place of. @param {unknown} edits @param {Enhancement | null | undefined} enhancement @returns {any[]} */
@@ -88,7 +89,7 @@ export function editsOverEnhanced(edits, enhancement) {
   return enhancement?.over.length ? list.filter((e) => !enhancement.over.some((o) => sameEntry(o, e))) : list;
 }
 
-/** Every address of the kind an address is of, that a record holds. @param {any} record @param {string} part @returns {string[]} */
+/** Every address of the kind an address is of, that a record holds. @param {any} record @param {string} part @returns {any[]} */
 function addressesLike(record, part) {
   return Object.entries(PART_KINDS).flatMap(([kind, k]) => (k.item ? [k.item] : k.lists || []).flatMap((list) => {
     const items = at(record, list);
