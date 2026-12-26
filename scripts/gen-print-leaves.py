@@ -1,8 +1,13 @@
-# leaves.py OUTDIR [dpi] : the sheets the printed dossier stands on. Four leaves of vellum, made by arithmetic alone (no picture of anybody's):
-# two of the hair side (yellower, with the hair's own marks) and two of the flesh side (paler, smoother). A bound book lays hair to hair and flesh to flesh.
-import sys, numpy as np
+# scripts/gen-print-leaves.py [OUT] [dpi]: the sheets the printed dossier stands on. Four leaves of vellum, made by arithmetic alone (no picture
+# of anybody's goes in): two of the hair side (yellower, with the hair's own marks) and two of the flesh side (paler, smoother). A bound book lays
+# hair to hair and flesh to flesh; src/pdf/primitives/PageChrome.jsx :: Leaf does the same with them. Without OUT they go to public/print.
+#
+# WHY PYTHON, in a folder of node scripts: these four pictures were settled by eye, sheet by sheet, and this file makes them again byte for byte
+# (numpy's seeded generator, one seed a leaf). scripts/lib/skinNoise.mjs draws its noise otherwise, so a port would give four other skins. Needs
+# numpy and Pillow; no build step and no test runs it.
+import os, sys, numpy as np
 from PIL import Image, ImageDraw
-out = sys.argv[1]; dpi = float(sys.argv[2]) if len(sys.argv) > 2 else 120
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '../public/print'); dpi = float(sys.argv[2]) if len(sys.argv) > 2 else 120
 W, H = round(595.28/72*dpi), round(841.89/72*dpi); K = dpi/120
 hexa = lambda h: np.array([int(h[i:i+2], 16) for i in (1, 3, 5)], float)
 STOPS = [0, .34, .68, 1]; TONES = np.array([hexa(c) for c in ('#FCF6E7', '#F5EAD1', '#E3D1AB', '#C2A97F')])
@@ -49,5 +54,5 @@ def leaf(seed, hair):
     rgb *= (1 + .0090*s + .0105*f)[..., None]
     return Image.fromarray(np.clip(rgb + .5, 0, 255).astype('uint8'))
 for name, seed, hair in (('hair-1', 1187, True), ('hair-2', 2411, True), ('flesh-1', 3307, False), ('flesh-2', 4519, False)):
-    im = leaf(seed, hair); im.save(f'{out}/{name}.jpg', quality=74, subsampling=2, optimize=True); a = np.asarray(im).astype(float)
+    im = leaf(seed, hair); im.save(f'{out}/leaf-{name}.jpg', quality=74, subsampling=2, optimize=True); a = np.asarray(im).astype(float)
     m = a[int(H*.08):int(H*.92), int(W*.09):int(W*.91)]; print(name, im.size, 'mean where words stand', [round(v) for v in m.mean((0, 1))], 'darkest 0.1 percent', [round(v) for v in np.percentile(m, .1, axis=(0, 1))])
