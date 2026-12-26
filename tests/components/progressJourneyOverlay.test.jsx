@@ -56,6 +56,22 @@ describe('ProgressJourneyOverlay — dormant-safe socket', () => {
     expect(v.getAttribute('aria-hidden')).toBe('true');
   });
 
+  it('in the dark look it asks for the night copy alone, whose road is blue, and a named film stays the named one', async () => {
+    enableMotion();
+    document.documentElement.setAttribute('data-night', '');
+    try {
+      const asked = [];
+      const { container, unmount } = render(<ProgressJourneyOverlay progress={0.3} probe={(src) => { asked.push(src); return present(); }} />);
+      await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+      expect(container.querySelector('video').getAttribute('src')).toBe('/videos/realm-journey-night.mp4');
+      expect(asked).toEqual(['/videos/realm-journey-night.mp4']);
+      unmount();
+      const named = render(<ProgressJourneyOverlay progress={0.3} probe={present} videoSrc="/videos/another.mp4" />);
+      await waitFor(() => expect(named.container.querySelector('video')).not.toBeNull());
+      expect(named.container.querySelector('video').getAttribute('src')).toBe('/videos/another.mp4');
+    } finally { document.documentElement.removeAttribute('data-night'); }
+  });
+
   it('REDUCED MOTION → fallback even when present (no video, no 20 MB pull)', async () => {
     reducedMotion();
     const { container } = render(

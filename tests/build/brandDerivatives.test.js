@@ -75,9 +75,11 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
 
-import HouseDevice, { HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
+import HouseDevice, { HOUSE_SEAL_NIGHT_SRC, HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
 import { namePlate } from '../../scripts/lib/namePlate.mjs';
 import {
@@ -105,6 +107,8 @@ const STRIP_SHA256 = '136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9
 /** Every file the derivation writes, repo-relative, in the script's own order. */
 const DERIVED = Object.freeze([
   'public/brand/seal.png',
+  'public/brand/seal-night.png',
+  'public/brand/seal-hot-wax-night.png',
   'public/brand/plaque.png',
   'public/favicon-32.png',
   'public/favicon-192.png',
@@ -521,7 +525,7 @@ describe('the derivation is deterministic and the committed bytes are its output
   });
 
   it('the run really produced files (the comparison is not comparing nothing)', () => {
-    expect(DERIVED.length).toBe(9);
+    expect(DERIVED.length).toBe(11);
     for (const rel of DERIVED) {
       expect(readFileSync(join(outA, rel)).length, `${rel} is empty`).toBeGreaterThan(1000);
     }
@@ -903,14 +907,31 @@ describe('the card of a link is a page of the site made small, at the size the m
 
 describe('the eager mark and the dossier cover draw the same seal', () => {
   it('HouseDevice renders an img of the shipped seal', () => {
-    const el = HouseDevice({ size: 20, alt: '' });
-    expect(el.type).toBe('img');
-    expect(el.props.src).toBe(HOUSE_SEAL_SRC);
-    expect(HOUSE_SEAL_SRC).toBe('/brand/seal.png');
-    expect(existsSync(publicFile(HOUSE_SEAL_SRC)), 'the eager mark points at a file that is not shipped').toBe(true);
+    const drawn = renderToStaticMarkup(createElement(HouseDevice, { size: 20, alt: '' }));
+    expect(drawn.match(/<img /g)).toHaveLength(1);
+    expect(drawn).toContain(`src="${HOUSE_SEAL_SRC}"`);
+    expect([HOUSE_SEAL_SRC, HOUSE_SEAL_NIGHT_SRC]).toEqual(['/brand/seal.png', '/brand/seal-night.png']);
+    for (const src of [HOUSE_SEAL_SRC, HOUSE_SEAL_NIGHT_SRC]) expect(existsSync(publicFile(src)), `the eager mark points at ${src}, which is not shipped`).toBe(true);
     // The box is reserved before the bytes land, or the footer jumps on load.
-    expect(el.props.width).toBe(20);
-    expect(el.props.height).toBe(20);
+    expect(drawn).toContain('width="20" height="20"');
+  });
+
+  it('the two seals in blue wax are the red ones pixel for pixel, in place and in light', async () => {
+    for (const [day, night] of [['seal.png', 'seal-night.png'], ['seal-hot-wax.png', 'seal-hot-wax-night.png']]) {
+      const [a, b] = await Promise.all([day, night].map((name) => sharp(readFileSync(publicFile(`/brand/${name}`))).ensureAlpha().raw().toBuffer({ resolveWithObject: true })));
+      expect([b.info.width, b.info.height], night).toEqual([a.info.width, a.info.height]);
+      let outline = 0, red = 0, blue = 0, whole = 0;
+      for (let i = 0; i < a.data.length; i += 4) {
+        outline += Math.abs(a.data[i + 3] - b.data[i + 3]) > 12 ? 1 : 0;
+        if (a.data[i + 3] < 250 || b.data[i + 3] < 250) continue;
+        whole += 1;
+        red += a.data[i] > a.data[i + 2] + 8 ? 1 : 0;
+        blue += b.data[i + 2] > b.data[i] + 8 ? 1 : 0;
+      }
+      expect(outline / (a.info.width * a.info.height), `${night}: its outline`).toBeLessThan(0.01);
+      expect(red / whole, `${day} is red`).toBeGreaterThan(0.95);
+      expect(blue / whole, `${night} is blue`).toBeGreaterThan(0.95);
+    }
   });
 
   it('the PDF seal is a data URI of a real PNG, not a URL the worker cannot fetch', () => {
@@ -944,7 +965,7 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
 
 describe('the register names every file the derivation ships', () => {
   it('the two painted crops and the card are registered rows, and the compositions are declared', () => {
-    for (const rel of ['public/brand/seal.png', 'public/brand/plaque.png', 'public/og-craft.png']) {
+    for (const rel of ['public/brand/seal.png', 'public/brand/seal-night.png', 'public/brand/seal-hot-wax-night.png', 'public/brand/plaque.png', 'public/og-craft.png']) {
       expect(register.assets[rel], `${rel} is not a register row`).toBeTruthy();
       expect(register.assets[rel].markers).toBe('present');
     }

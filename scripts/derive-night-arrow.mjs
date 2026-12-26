@@ -11,8 +11,9 @@
  *   the letters   what is ink by day is gilt by night, lit from above, on the wood and on the name's plate;
  *   the twine     its light on a ramp of woad, the blue of the time's dyers;
  *   the plates    their rims, scrolls and rivets stay brass, a little dimmer; their fields are blackened,
- *                 since gold letters do not read on brass and "Sign in" stands in a dark slip there anyway.
- * The seal, the feather and the arrowhead are the day's, and so is every pixel's alpha: the header's
+ *                 since gold letters do not read on brass and "Sign in" stands in a dark slip there anyway;
+ *   the seal      its red wax is blue wax by night, as every seal of the site is then (lib/nightWax.mjs).
+ * The feather and the arrowhead are the day's, and so is every pixel's alpha: the header's
  * geometry (src/components/nav/arrowGeometry.js) holds for both, and the filler's tones too (SLOT_TONE).
  *
  * WHERE THINGS STAND is arrowGeometry's word (the bindings, the runs of plain wood and the words between
@@ -30,6 +31,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BINDINGS, SLOT_TONE, WOOD_RUNS } from '../src/components/nav/arrowGeometry.js';
 import { buildXmpPacket, injectWebpXmp } from './inject-ai-provenance.mjs';
 import { BLANK_PLATE, NAME_PLATE, brassOf, cover } from './lib/arrowPlates.mjs';
+import { nightWax } from './lib/nightWax.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -58,10 +60,13 @@ const WOAD = ramp([[0, [5, 8, 14]], [0.2, [15, 26, 43]], [0.45, [35, 58, 88]], [
 const GILT = ramp([[0, [138, 92, 30]], [0.35, [194, 142, 58]], [0.7, [228, 183, 96]], [1, [250, 222, 154]]]);
 const BLACKENED = ramp([[0, [10, 7, 4]], [0.5, [30, 22, 13]], [0.8, [48, 37, 22]], [1, [74, 58, 35]]]);
 const DIMMED = [0.93, 0.9, 0.84];
+/** Brass without the red of the wax beside it: its hue is brought to 34 degrees where it is redder, its light stays. */
+const unblushed = ([r, g, b]) => (r > g && g >= b && (60 * (g - b)) / (r - b) < 34 ? [r, b + ((r - b) * 34) / 60, b] : [r, g, b]);
 
 /** The seal in the name's plate, the name's letters on both sides of it, and the rows its letters and the words' take. */
 const SEAL = { x: 387, y: 31.5, core: 21, r: 25.5 };
-const NAME = { parts: [[188, 369], [406, 458]], rows: [12, 53] };
+/** The name's letters stand close by the wax: the F's upper arm ends at column 365, its middle one at 362, and the r begins at 410. */
+const NAME = { rows: [12, 53], holds: (x, y) => (x >= 186 && x < (y < 24 ? 366 : 363)) || (x >= 410 && x < 460) };
 const WORD_ROWS = [13, 54];
 /** The twine round the nock, which arrowGeometry does not list (no cut comes near it), and the last column of the shaft. */
 const NOCK_TWINE = { x0: 84, x1: 122, from: 79, to: 128 };
@@ -195,16 +200,19 @@ export function nightOf(strip, filler) {
         let metal = day.map((v, k) => v * DIMMED[k]);
         const from = Math.hypot(x + 0.5 - SEAL.x, y + 0.5 - SEAL.y);
         const field = plate.rivets.some(([a, b, r]) => Math.hypot(x + 0.5 - a, y + 0.5 - b) < r) ? 0 : cover(plate.field, x, y);
+        // the seal lies on the field: wax whole within its core, and out to its rim whatever is as red as wax; the red it throws on the brass goes with it
+        const lettered = plate === NAME_PLATE && y >= NAME.rows[0] && y < NAME.rows[1] && NAME.holds(x, y);
+        const wax = plate !== NAME_PLATE ? 0 : from < SEAL.core ? 1 : field && !lettered && from < SEAL.r + 2 && day[0] > 40 ? smooth(0.42, 0.62, red) : 0;
+        if (!field && from < SEAL.r + 16) metal = unblushed(metal);
         if (field) {
           let black = BLACKENED(0.08 + 0.72 * (light / 205) ** 1.5);
-          if (y >= NAME.rows[0] && y < NAME.rows[1] && from > 27 && NAME.parts.some(([a, b]) => x >= a - 2 && x < b + 2)) {
+          if (lettered) {
             const n = clamp((0.8 - light / brassLight[y]) / 0.56);
             black = blend(n > 0.03 ? BLACKENED(0.08 + 0.72 * (brassLight[y] / 205) ** 1.5) : black, GILT(1 - 0.6 * ((y - 13) / 38)), n);
           }
-          const wax = from < SEAL.core ? 1 : from < SEAL.r + 2 && day[0] > 40 ? smooth(0.42, 0.62, red) : 0;
-          metal = blend(metal, black, field * (1 - wax));
+          metal = blend(metal, black, field);
         }
-        if (from < SEAL.core) metal = day;
+        if (wax) metal = blend(metal, nightWax(day), wax);
         night = blend(night, metal, over);
       }
       for (let k = 0; k < 3; k += 1) out[i + k] = Math.round(clamp(night[k], 0, 255));

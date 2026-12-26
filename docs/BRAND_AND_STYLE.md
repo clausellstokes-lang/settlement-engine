@@ -82,6 +82,8 @@ sign-in form stands a small line that would be in capitals; since it holds the n
 
 **The logo is the seal**: the red wax with its uneven rim, `public/brand/seal.png`. There is no second sign. A mark drawn in
 lines stood in its place until December 2026; it is kept in `src/design/organic/logo.js` as a record, and no page draws it.
+In the dark look the same seal is blue wax, on every page and at the end of a forging (`public/brand/seal-night.png`). The tab
+icon, the card of a link, the print and the mails keep the red one.
 
 **The motto is "Living settlements for game masters".** It stands in three places:
 
@@ -107,11 +109,13 @@ wax are the same everywhere.
 |---|---|---|---|
 | `public/brand/arrow/arrow-strip.webp` | 2133 × 182 | The arrow: feather, plaque, wood, six painted words, brass plate, head. The master. | The head of every page. |
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
-| `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine. | The head of every page in the dark look. |
+| `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine, the seal in blue wax. | The head of every page in the dark look. |
 | `public/brand/arrow/arrow-filler-night.webp` | 372 × 70 | The same piece of wood in ebony. | Between the bindings in the dark look. |
 | `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px), and the printed cover: beside the name and small at the foot. |
+| `public/brand/seal-night.png` | 256 × 256 | The same seal in blue wax. | The same places on the site in the dark look. |
 | `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. On the card of a link it is cut along its brass, with nothing of the wood. |
 | `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging. |
+| `public/brand/seal-hot-wax-night.png` | 268 × 336 | The fresh seal in blue wax. | The end of a forging in the dark look. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
 | `public/brand/ribbon/ribbon-shadow.png` | 216 × 96 | The ribbon's shadow. | With the ribbon. |
 | `public/favicon.ico` | 16 × 16 and 32 × 32 | The seal. | The browser tab. |
@@ -143,6 +147,7 @@ and puts the card of a link together. Nobody redraws them by hand. The two drips
 | Plaque, enlarged | twice | `PLAQUE_SCALE = 2` | `scripts/derive-brand-marks.mjs` |
 | Apple icon | 180 px, the seal in the inner 0.8 | `APPLE_TOUCH_PX = 180` `APPLE_TOUCH_SAFE = 0.8` | `scripts/derive-brand-marks.mjs` |
 | Seal in the print | 192 px | `PDF_SEAL_PX = 192` | `scripts/derive-brand-marks.mjs` |
+| Blue wax | The hue turned from 25 to 258 degrees, 0.6 as full, 1.07 times as light | `NIGHT_WAX = Object.freeze({ from: 25, to: 258, play: 0.4, full: 0.6, lift: 1.07 })` | `scripts/lib/nightWax.mjs` |
 
 To change a mark, change its painting, run the script, commit the pictures, then run it once more with `--record`. That
 writes `tests/fixtures/brand-derivatives.mint.json`: the fingerprint of every input and output, and the machine they
@@ -152,8 +157,8 @@ fails when a mark and the record disagree.
 
 ### What is never done with a mark
 
-- No mark is recoloured, tilted, outlined, stretched or given a shadow of its own. The arrow in the dark look is the one
-  exception, and it has files of its own.
+- No mark is recoloured, tilted, outlined, stretched or given a shadow of its own. The arrow and the seal in the dark look are
+  the exceptions, and they have files of their own.
 - The arrow is made longer with plain wood. It is never scaled in one direction.
 - The seal carries no letters. The name stands beside it, or in the plaque.
 - The seal is the o of Forge in the plaque and nowhere else.
@@ -438,14 +443,21 @@ another page or come back to this one.
 
 - A painting. Only the veil over it takes the tone of the paper.
 - What is dark or brass by day already: the dark bar over a settlement, the foot of the page, a gold blot.
-- The marks.
 - Whatever leaves the screen: a printed page, a PDF, a mail, the card of a shared link.
 
 **The arrow.** By night its wood is ebony, its letters are gold and its twine is blue, the blue of woad. The two plates keep
-their brass rims; behind the letters their metal is blackened. The seal, the feather and the head are the same as by day.
+their brass rims; behind the letters their metal is blackened. The seal is blue wax. The feather and the head are the same as by day.
 `scripts/derive-night-arrow.mjs` works both pictures out from the arrow by day, pixel by pixel, so the grain, the threads and the
 letters stay the painting's own. To change the arrow by night, change the arrow by day or a colour in that script, run it again
 and commit the pictures. `tests/build/nightArrow.test.js` fails when they disagree.
+
+**The seal.** By night its wax is blue: beside ebony, gold and woad-blue twine a crimson seal was the one red thing on the page.
+`scripts/lib/nightWax.mjs` turns the hue of the painting and leaves its light alone, so the sign, the lip and the gloss read as they
+do by day. The arrow, the logo and the fresh wax at the end of a forging all take it from there.
+
+**The road.** The film behind a forging has a night copy too, in which the red road and its red star are the same blue
+(`public/videos/realm-journey-night.mp4`, worked out frame by frame by `scripts/derive-night-film.mjs`). Nothing else in it is
+changed. A page loads the one or the other, never both.
 
 **What is chosen.** On dark paper a black blot cannot be seen. By night it has the tone the paper has by day, with dark
 letters, and thins to grey under the mouse as the black one does. Every other blot keeps its meaning: gold is the main action,
@@ -1403,7 +1415,7 @@ box, no joke (`src/components/primitives/EmptyState.jsx`).
 
 While a page opens, the seal stands still over the words "Opening the page…" (`src/AppViews.jsx`). While a button works it
 shows a small wheel and cannot be pressed a second time. Forging has a sheet of its own: every step is brushed onto a black
-blot and stays there, the film of the valley plays behind the sheet, and at the end the wax falls and is stamped
+blot and stays there, the film of the road plays behind the sheet, and at the end the wax falls and is stamped
 (`src/components/generate/PipelineReveal.jsx`). No bars that guess, and no percentages.
 
 ### An error
@@ -1572,13 +1584,14 @@ sizes (`src/components/HomeHero.jsx`).
 | `public/evolution/city.jpg` | 800 × 446 | city |
 | `public/evolution/metropolis.jpg` | 800 × 446 | metropolis |
 
-### The film
+### The films
 
-One film shows a valley from an empty desk to a great city, in six parts of about 7 MB each, with a still picture at every
-join (`public/media/journey-legs/bg/`). It plays in two places. On the home page it follows the scrolling and stands still
-when the reader does. Behind the sheet of a forging it runs once. It has thick dark outlines and stronger greens and reds
-than a painting, because it moves and is seen for a moment only. No other page has a film, no picture is drawn in its
-manner, and a page never waits for it. A reader who asked for less movement sees still pictures.
+Two films move on the site. The first shows a valley from an empty desk to a great city, in six parts of about 7 MB each, with
+a still picture at every join (`public/media/journey-legs/bg/`). It plays on the home page, follows the scrolling and stands
+still when the reader does. The second lasts fifteen seconds and runs once behind the sheet of a forging: a red road runs over a
+map, from a table with a lantern to a rolled scroll (`public/videos/realm-journey.mp4`). Both have thick dark outlines and stronger
+colours than a painting, because they move and are seen for a moment only. No other page has a film, no picture is drawn in their
+manner, and a page never waits for one. A reader who asked for less movement sees still pictures, or the sheet alone.
 
 ### Under the pages
 

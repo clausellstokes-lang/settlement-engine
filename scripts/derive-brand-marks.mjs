@@ -20,6 +20,8 @@
  *
  * WHAT IT WRITES
  *   public/brand/seal.png        the wax seal without its two drips, clear ground, 256px
+ *   public/brand/seal-night.png          the same seal in blue wax, for the site's pages by night
+ *   public/brand/seal-hot-wax-night.png  the painting whole in blue wax, for the end of a forging by night (lib/nightWax.mjs)
  *   public/brand/plaque.png      the whole plaque, feathered into transparency, 2x
  *   public/favicon.ico           16 + 32 PNG-in-ICO, the seal on clear ground
  *   public/favicon-32.png        \
@@ -151,6 +153,7 @@ import { buildXmpPacket, injectPngXmp } from './inject-ai-provenance.mjs';
 import { field } from './lib/skinNoise.mjs';
 import { namePlate } from './lib/namePlate.mjs';
 import { bareArrow } from './lib/bareArrow.mjs';
+import { nightWax } from './lib/nightWax.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = resolve(ROOT, 'public');
@@ -161,6 +164,8 @@ export const STRIP = 'public/brand/arrow/arrow-strip.webp';
 
 /** The seal that closes a forging: the master of every seal. Served as painted too. */
 export const HOT_WAX = 'public/brand/seal-hot-wax.png';
+/** The same painting in blue wax, for the end of a forging by night; `seal-night.png` is its cut without the drips. */
+export const HOT_WAX_NIGHT = 'public/brand/seal-hot-wax-night.png';
 
 /** The plain wood beside the strip, for the shaft of the card's bare arrow. */
 export const FILLER = 'public/brand/arrow/arrow-filler.webp';
@@ -293,6 +298,7 @@ export const DERIVATION_INPUTS = Object.freeze([
   'scripts/lib/arrowPlates.mjs',
   'scripts/lib/namePlate.mjs',
   'scripts/lib/bareArrow.mjs',
+  'scripts/lib/nightWax.mjs',
   FILLER,
   CARD_TABLE.file,
   ...CARD_SKIN.tiles.map(([file]) => file),
@@ -588,8 +594,8 @@ async function main() {
    * The seal at n px, disc-masked over the painting's own edge. `tab` is the tab's two
    * sizes: lighter than the paint and crisper (see THE RIM STAYS).
    */
-  const sealAt = async (n, { tab = false } = {}) => {
-    let face = sharp(waxCut, { raw: waxInfo }).resize(n, n, { kernel: 'lanczos3' });
+  const sealAt = async (n, { tab = false, wax = waxCut } = {}) => {
+    let face = sharp(wax, { raw: waxInfo }).resize(n, n, { kernel: 'lanczos3' });
     if (tab) face = face.linear([1.12, 1, 1], [4, 2, 2]).sharpen({ sigma: 0.6, m1: 1, m2: 1.6 });
     else if (n < WAX.width) face = face.sharpen({ sigma: 0.5, m1: 0.4, m2: 0.8 });
     return sharp(await face.png().keepMetadata().toBuffer())
@@ -600,6 +606,16 @@ async function main() {
   };
 
   const seal = emit('public/brand/seal.png', await sealAt(SEAL_PX));
+
+  /* ── 1b. the two seals the site shows, by night: the same painting in blue wax (lib/nightWax.mjs) ── */
+  const inBlue = (raw) => {
+    const out = Buffer.from(raw);
+    for (let i = 0; i < out.length; i += 4) nightWax([out[i], out[i + 1], out[i + 2]]).forEach((v, c) => { out[i + c] = Math.round(v); });
+    return out;
+  };
+  emit('public/brand/seal-night.png', await sealAt(SEAL_PX, { wax: inBlue(waxCut) }));
+  const { data: hot, info: hotInfo } = await sharp(readFileSync(resolve(ROOT, HOT_WAX))).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
+  emit(HOT_WAX_NIGHT, await sharp(inBlue(hot), { raw: hotInfo }).png(PALETTE).keepMetadata().toBuffer());
 
   /* ── 2. the plaque, feathered into transparency ────────────────────────────── */
   const pw = PLAQUE_CROP.width * PLAQUE_SCALE;

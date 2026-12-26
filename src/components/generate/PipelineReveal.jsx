@@ -52,6 +52,7 @@ import {
 import '../../styles/wash/wash-forging.css';
 import { edgeTurn, paperEdge, skinSide } from '../../lib/edgeTurn.js';
 import { useTurnedEdges } from '../../lib/edgeSeeds.js';
+import { useNight } from '../../hooks/useNight.js';
 import { FORGING_SALTS } from '../../design/edgeSalts.js';
 import './pipelineReveal.css';
 
@@ -61,6 +62,7 @@ if (typeof document !== 'undefined') import('../../styles/blot.css').catch(() =>
 
 const MIN_TOTAL_MS = 2000;
 const SEAL_SRC = '/brand/seal-hot-wax.png';
+const SEAL_NIGHT_SRC = '/brand/seal-hot-wax-night.png'; // the same painting in blue wax (scripts/lib/nightWax.mjs)
 
 // Tier → [minSeconds, maxSeconds] display window. Larger settlements read as
 // "taking longer to forge": the overlay holds for a RANDOM time within the tier's
@@ -121,6 +123,7 @@ export default function PipelineReveal({ onComplete }) {
   // (taste-gate); the stills floor + reveal card are unchanged when off.
   const hasSettlement = useStore(s => !!s.settlement);
   const showFilm = flag('loadingJourneyFilm');
+  const night = useNight();
   const gooId = `pr-forge-goo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   // Stable label lookup. tx() returns the whole map; we read once.
@@ -284,7 +287,7 @@ export default function PipelineReveal({ onComplete }) {
             }}
           >
             <img
-              src={SEAL_SRC}
+              src={night ? SEAL_NIGHT_SRC : SEAL_SRC}
               alt=""
               draggable="false"
               style={{

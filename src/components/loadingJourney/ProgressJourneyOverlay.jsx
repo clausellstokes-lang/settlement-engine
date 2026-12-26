@@ -12,7 +12,8 @@
  * NEVER a re-encode (no ffmpeg on this machine).
  *
  * THE ASSET CONTRACT (dormant-safe socket):
- *   • Path       public/videos/realm-journey.mp4  (served at /videos/realm-journey.mp4)
+ *   • Path       public/videos/realm-journey.mp4  (served at /videos/realm-journey.mp4); in the dark look its copy
+ *                realm-journey-night.mp4, the red road in blue; a page loads one of the two, never both
  *                — present since 2026-07-22 (owner-supplied, 15.042 s, ~20 MB).
  *   • Encoding   all-keyframe H.264 is IDEAL for scrub smoothness (advisory only —
  *                the chase law reads a non-all-keyframe file smoothly regardless;
@@ -45,7 +46,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { STAYS } from '../theme.js';
-import { JOURNEY_VIDEO_SRC } from './journeyProgress.js';
+import { JOURNEY_VIDEO_NIGHT_SRC, JOURNEY_VIDEO_SRC } from './journeyProgress.js';
+import { useNight } from '../../hooks/useNight.js';
 import { useJourneyVideoAsset, probeJourneyVideo } from './useJourneyVideoAsset.js';
 import { computeChaseStep, CHASE } from './progressChase.js';
 
@@ -151,7 +153,7 @@ function VideoScrubLayer({ videoSrc, progress, onError }) {
 /**
  * ProgressJourneyOverlay
  * @param progress   real load progress 0..1 (monotone — the surface's own mapping)
- * @param videoSrc   asset URL (default the contract path)
+ * @param videoSrc   asset URL (default the contract path, and in the dark look its night copy)
  * @param probe      injectable asset probe (tests)
  * @param fallback   the CURRENT loading presentation, rendered when absent / reduced-motion
  * @param onDismiss  called once after the completion fade (the realm surface)
@@ -160,13 +162,15 @@ function VideoScrubLayer({ videoSrc, progress, onError }) {
  */
 export default function ProgressJourneyOverlay({
   progress = 0,
-  videoSrc = JOURNEY_VIDEO_SRC,
+  videoSrc: asked,
   probe = probeJourneyVideo,
   fallback = null,
   onDismiss,
   holdAtEnd = false,
   zIndex = 4,
 }) {
+  const night = useNight();
+  const videoSrc = asked ?? (night ? JOURNEY_VIDEO_NIGHT_SRC : JOURNEY_VIDEO_SRC);
   const present = useJourneyVideoAsset(videoSrc, probe);
   const motionOk = useMotionOk();
   const [videoFailed, setVideoFailed] = useState(false);

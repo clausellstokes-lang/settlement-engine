@@ -21,9 +21,9 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "597e11b7ebe4388a43942c9b7e7a491917339e659da03b540d6eff9f5d2c7383",
+    "scripts/derive-brand-marks.mjs": "a530380b45a952da5b10e1bbea5366157d63ea34f276519a14835f03b5d083eb",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "cc905e1b7cd0921fbb2edfd7b4d29178470475cb3a5cd6d291c039eb535677c0",
+    "scripts/ai-media-provenance.json": "d48a6255968938755e4a9d62a4cbbeb730d19bbc2a183c42b7a0fd4e20d708d8",
     "public/brand/arrow/arrow-strip.webp": "136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9a84078",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
@@ -32,6 +32,7 @@
     "scripts/lib/arrowPlates.mjs": "3efa81729e84dab6cdd93dc87f44a75af55dccb91c98ee16b9fe2c9db2c4e5ad",
     "scripts/lib/namePlate.mjs": "0a1ff5e948b9175ae43266c12fe1e5e3769cedee9c38cb13235a58659a128873",
     "scripts/lib/bareArrow.mjs": "bf31282e3edf386f7715052f68e5f27cb693d4f8ac98557329195e8d017a473a",
+    "scripts/lib/nightWax.mjs": "91d02149c3af837832491fbbcc035610efbba41aa2f04bce46c06578aab4e5d4",
     "public/brand/arrow/arrow-filler.webp": "1c61eadaf26fc5538d494e90fe64d28e4e555e06b613b96ab15af36c0387687a",
     "public/backgrounds/realm-table.jpg": "530e68d2f12bd4caf12aafdfbbbf16d28fdb15dbca8e87ba109abca71a4d0c01",
     "public/textures/vellum-tone.png": "1204a31ee344ef49f75947143dff8f5d3307a7e86a49cfe555f6836fceb1def7",
@@ -42,6 +43,14 @@
     "public/brand/seal.png": {
       "sha256": "e368250190f71f14bff439b5813ce2cc6fd50836ad27d4acfde25c0176bdf54a",
       "bytes": 43591
+    },
+    "public/brand/seal-night.png": {
+      "sha256": "e85fb0a9d1e250ecaa929a5bd547fa8e98fa7a8685607ba46ffa980643463245",
+      "bytes": 44603
+    },
+    "public/brand/seal-hot-wax-night.png": {
+      "sha256": "0fb0a3983b6d7e61ef5ae074e63a37a50938e1cf5214317d1ccace1b2f1a227b",
+      "bytes": 49963
     },
     "public/brand/plaque.png": {
       "sha256": "f4baf43709625202a816891efdd26f343ee9aa20851c94ddc0aa24246e330d7a",

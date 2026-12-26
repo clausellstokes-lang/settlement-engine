@@ -1,10 +1,11 @@
 /**
  * nightArrow.test.js: THE ARROW BY NIGHT (the owner, 2026-12-26: "In dark mode could you make the wood of the arrow ebony and the lettering
- * gold? ... And the twine a blue?"). Two files stand beside the day's, worked out from them by scripts/derive-night-arrow.mjs, never by hand.
+ * gold? ... And the twine a blue?", and then of the seal: "turn the darkmode crimson seal into the blue"). Two files stand beside the day's,
+ * worked out from them by scripts/derive-night-arrow.mjs, never by hand.
  *
  * What this file holds, read off the shipped pixels: they are what the script makes of today's painting; their outline is the day's to the
- * last pixel, so src/components/nav/arrowGeometry.js is true of both; the letters can be read; the wood is dark, the twine blue; and what the
- * order does not name (the seal, the feather, the arrowhead) is the day's.
+ * last pixel, so src/components/nav/arrowGeometry.js is true of both; the letters can be read; the wood is dark, the twine and the wax of the
+ * seal blue; and what the orders do not name (the feather, the arrowhead) is the day's.
  */
 import { statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -89,7 +90,7 @@ describe('what they show', () => {
     }
   });
 
-  it('the name is gold on a blackened plate, at 4.5 to 1, and its seal is the red one', () => {
+  it('the name is gold on a blackened plate, at 4.5 to 1, whole to its last serif beside the seal', () => {
     const field = [];
     each([176, 186, 14, 50], (x, y) => field.push(luminance(rgb(night.strip, x, y))));
     for (const part of [[191, 366], [410, 454]]) {
@@ -98,7 +99,27 @@ describe('what they show', () => {
       expect(r > g && g > b && r - b > 70, `gold at ${part}: ${r}, ${g}, ${b}`).toBe(true);
       expect(contrast(luminance([r, g, b]), middle(field)), `the name at ${part}`).toBeGreaterThanOrEqual(4.5);
     }
-    expect(apart(day.strip, night.strip, [375, 400, 18, 45])).toBeLessThan(6);
+    // the F's two arms end at columns 365 and 362, right beside the wax: their tips are gold too (the owner: "missing some pieces on the tongs")
+    for (const tip of [[362, 366, 17, 22], [361, 363, 25, 33]]) {
+      each(tip, (x, y) => {
+        if (luminance(rgb(day.strip, x, y)) >= 0.012) return;
+        const [r, g, b] = rgb(night.strip, x, y);
+        expect(r > 120 && r > g && g > b, `the F at ${x}, ${y}: ${r}, ${g}, ${b}`).toBe(true);
+      });
+    }
+  });
+
+  it('the seal in the name is blue wax, as light and dark as the red one, and throws no red on the brass', () => {
+    const box = [370, 405, 12, 47];
+    const wax = (img) => { const px = []; each(box, (x, y) => px.push(rgb(img, x, y))); return px; };
+    const [red, blue] = [wax(day.strip), wax(night.strip)];
+    expect(red.filter(([r, g, b]) => r > g && r > b).length / red.length, 'red by day').toBeGreaterThan(0.97);
+    expect(blue.filter(([r, g, b]) => b > g && b > r).length / blue.length, 'blue by night').toBeGreaterThan(0.97);
+    const light = (px) => px.map((c) => c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722);
+    const order = (list) => { const at = list.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]); const rank = []; at.forEach(([, i], n) => { rank[i] = n; }); return rank; };
+    const [a, b] = [order(light(red)), order(light(blue))];
+    const drift = a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length / a.length;
+    expect(drift, 'the sign is pressed as it was: light stays light and dark stays dark').toBeLessThan(0.12);
   });
 
   it('the wood is dark and warm, and every binding of the twine is blue', () => {
