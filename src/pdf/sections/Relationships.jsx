@@ -36,11 +36,11 @@ export const relationshipsHold = (r) => !!r && (
   r.neighbours?.length > 0 || r.interSettlement?.length > 0 || r.crossConflicts?.length > 0
   || r.internal?.length > 0 || r.emergentConditions?.length > 0 || !!r.neighborSingle);
 
-export function Relationships({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
+export function Relationships({ settlement, chapter = null, narrativeMode, vm, stateProse, callings = true }) { // `callings`: a variant without the page NPCs names people alone, as it always has
   const r = vm.relationships;
   if (!relationshipsHold(r)) return null;
   const titles = new Map((vm.npcs?.sorted || []).map((n) => [n.name, titleShownIn(n.title, settlement, n.gender)]));
-  const titleOf = (n) => titles.get(n) || '';
+  const titleOf = (n) => (callings && titles.get(n)) || '';
   const one = r.neighborSingle;
   const neighbours = r.neighbours?.length > 0 ? r.neighbours : one ? [{
     name: one.neighbourName || one.name, type: one.relationshipType, description: one.description, hooks: one.plotHooks || [], lastEvent: one.lastEvent, flavour: one.flavour || one.flavor,

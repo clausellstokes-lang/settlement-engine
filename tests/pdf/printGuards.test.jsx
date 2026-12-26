@@ -15,6 +15,7 @@ import { Relationships } from '../../src/pdf/sections/Relationships.jsx';
 import { tieKindShown } from '../../src/domain/relationships/cardTies.js';
 import { SystemStateSnapshot } from '../../src/pdf/sections/SystemStateSnapshot.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
+import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { RunningHead } from '../../src/pdf/primitives/PageChrome.jsx';
 import { FactColumns } from '../../src/pdf/primitives/Dense.jsx';
 import { bodyWidth, palette, PAPER } from '../../src/pdf/theme.js';
@@ -65,4 +66,14 @@ test('the exports that only pass through bear their mark, and no other', () => {
   const [node] = find(EconomicsTrade({ settlement: town, vm }), (n) => n.type?.name === 'GoodsList' && n.props.title === 'Exports');
   expect(node.props.items.length).toBeGreaterThan(1);
   expect(printedLines(node).filter((l) => / †$/.test(l)).length).toBe(node.props.items.filter(isTransit).length);
+});
+test('a variant without the page NPCs names the people of a tie and not what each of them is', () => {
+  const beside = (variant) => {
+    const [page] = find(SettlementPDF({ settlement: town, variant, phase: 'canon' }), (n) => n.type === Relationships);
+    const text = printedLines(page).join('\n');
+    expect(text, variant).toContain(vm.relationships.internal[0].npc1Name);
+    return vm.npcs.sorted.filter((n) => n.title && text.includes(`${n.name}, ${n.title}`)).length;
+  };
+  expect(beside('canon_dossier')).toBeGreaterThan(3);
+  expect(beside('campaign_state')).toBe(0);
 });
