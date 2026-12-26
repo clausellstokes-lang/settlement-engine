@@ -204,7 +204,8 @@ function backWithTheirPowers(before, s, worded, seed, stream) {
     if ((m.now && !passed && !chained.has(m)) || (passed && (makers(passed) || worded.has(quarrelIdOf(passed))))) continue;
     // nor where its two powers quarrel by another hand or its issue is taken: forgotten then, unless every conflict in its way is a
     // crisis's own, which leaves with that crisis: it waits for that
-    const inTheWay = others.filter((c) => pairOf(c) === pairOf(m.was) || c.issue === m.was.issue);
+    // (its issue is not in its own way where it comes back out of what it passed into: that one holds the same issue already)
+    const inTheWay = others.filter((c) => pairOf(c) === pairOf(m.was) || (!passed && c.issue === m.was.issue));
     if (inTheWay.length) { if (inTheWay.every((c) => ofACrisis.has(matterOf(c)))) away.push(m); continue; }
     const give = wantsBack(before, s, [...(chained.has(m) ? [/** @type {Gone} */ (chained.get(m))] : []), m]);
     if (passed) quarrelBecomes(s, passed, m.was, streamOf(seed, 'power-back', stream, m.was));

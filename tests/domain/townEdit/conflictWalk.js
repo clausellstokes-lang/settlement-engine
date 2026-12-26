@@ -79,7 +79,7 @@ function addressesOf(s, c, field) {
 const withMarks = (/** @type {unknown} */ marks, /** @type {Array<{ address: string, hidden: boolean }>} */ deltas) => (deltas.length ? writeShareVeil(marks ?? null, deltas) : null);
 
 /**
- * @typedef {{ s: Rec, marks: unknown, past: Rec[], future: Rec[], first: string, hidden: Array<{ c: Rec, field: string | null }>,
+ * @typedef {{ s: Rec, marks: unknown, past: Rec[], future: Rec[], first: string, hidden: Array<{ c: Rec, first: Rec, field: string | null }>,
  *   brought: Array<{ c: Rec, type: string }>, born: string[], marks0: Array<{ sig: string, base: string[] }>, taken: string[], named: number, seen: Set<string> }} Walk
  */
 /** @param {Rec} settlement @returns {Walk} */
@@ -172,7 +172,9 @@ export function take(w, step) {
   /** The walk's own book carried over a move of the record. @param {Rec} from @param {Rec} to */
   const carried = (from, to) => {
     w.marks = quarrelMarksCarried(w.marks, from, [{ town: { settlement: to } }]);
-    w.hidden = w.hidden.map((h) => ({ ...h, c: sameOne(h.c, from, to) ?? h.c }));
+    // a marked conflict that stands no more in the form it had passed into is known by its first form again: what a crisis draws
+    // later for the same two powers and issue as that passed form is another conflict
+    w.hidden = w.hidden.map((h) => ({ ...h, c: sameOne(h.c, from, to) ?? sameOne(h.first, from, to) ?? h.first }));
     w.brought = w.brought.map((b) => ({ ...b, c: sameOne(b.c, from, to) ?? b.c }));
   };
   if (step.kind === 'hide' || step.kind === 'open') {
@@ -182,7 +184,7 @@ export function take(w, step) {
     const kept = readShareVeil(w.marks).deltas.filter((d) => !at.has(d.address)).map((d) => ({ address: d.address, hidden: d.hidden === true }));
     w.marks = withMarks(w.marks, step.kind === 'hide' ? [...kept, ...[...at].map((address) => ({ address, hidden: true }))] : kept);
     w.hidden = w.hidden.filter((h) => !(matterOf(h.c) === matterOf(c) && h.field === step.field));
-    if (step.kind === 'hide') w.hidden.push({ c: wire(c), field: step.field });
+    if (step.kind === 'hide') w.hidden.push({ c: wire(c), first: wire(c), field: step.field });
     // an opened conflict may stay shut where another mark of its maker's still hides it: only what is hidden is asked
     return { ok: true, broken: [...recordLaws(w), ...readerLaws(w)] };
   }
