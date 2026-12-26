@@ -104,7 +104,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
       factions.push({
         faction: 'Resistance Network',
         power: 8,
-        desc: 'Small groups of people who already knew one another, with nobody over them all. For now they are careful.',
+        desc: 'Small groups of people who already knew one another, each knowing little of the rest. For now they are careful.',
       })),
     ke('politically_fractured') &&
       (factions.forEach((N) => {
@@ -273,7 +273,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           ? (factions.push({
               faction: "Newcomers' Settlement",
               power: 12,
-              desc: 'The incoming population has begun self-organizing. They have leaders of a sort, help one another and bargain together with landlords and employers. They have no place in politics yet, but they stick together well enough to count.',
+              desc: 'The incoming population has begun self-organizing. They have leaders of a sort, help one another and bargain together with landlords and employers. They hold no office yet, but they stick together well enough to count.',
             }),
             factions.forEach(function (he) {
               ((bornNameOf(he.faction).toLowerCase().includes('religious') ||

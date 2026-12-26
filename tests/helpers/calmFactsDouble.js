@@ -25,6 +25,9 @@ export const CALM_FACTS_ADMIT_ALL = Object.freeze({
   famine: Object.freeze({ famine: false, starvingAllowed: false, band: 'secure' }),
   magic: Object.freeze({ functions: true, level: 'medium' }),
   hasInstitution: () => true,
+  goodsByWater: true,
+  severalSmithies: true,
+  severalMills: true,
   warState: 'peace',
   hasOtherNpc: () => true,
   // R2-CODE-A-14 (the chair's ruling (s1)): the pair atom `shared power`; "every presence atom holds".

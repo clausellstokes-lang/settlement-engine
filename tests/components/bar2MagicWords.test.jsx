@@ -66,7 +66,8 @@ const RELIANCE_KEEP = [['r2r-village-13', 'Relied upon'], ['r2r-village-12', 'Re
 // [seed, the role row that must not print, a sibling role row that still prints there (the liveness anchor)]
 const ROLES = [
   ['r2r-village-13', 'Economy:Absent', 'Infrastructure:Absent'], ['r2r-village-13', 'Healing:Absent', 'Infrastructure:Absent'],
-  ['r2r-hamlet-27', 'Defence:Absent', 'Infrastructure:Common'], ['r2r-town-5', 'Defence:Absent', 'Infrastructure:Common'],
+  // round 1, magic: their anchors were Infrastructure:Common; a wizard carries nothing and builds nothing, so the row is Absent
+  ['r2r-hamlet-27', 'Defence:Absent', 'Infrastructure:Absent'], ['r2r-town-5', 'Defence:Absent', 'Infrastructure:Absent'],
 ];
 const ROLES_KEEP = [['r2r-village-3', 'Defence:Absent'], ['r2r-village-16', 'Defence:Absent']];
 // the towns whose headline read the record's level and not the availability, while there was a headline: [seed, availability, level]

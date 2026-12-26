@@ -238,7 +238,7 @@ describe('RUINS & REMEMBRANCE — the graveyard', () => {
 
   test('the DM threat read is likewise never built for an unproven session', () => {
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
-    expect(screen.getByText('Embattled')).toBeTruthy(); // owner session: built
+    expect(screen.getByText('Embattled region')).toBeTruthy(); // owner session: built
     cleanup();
     storeState.auth = null;
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
@@ -378,7 +378,7 @@ describe('DESK-1 — register⇄table toggle over the ONE deriver', () => {
     render(<HeraldGazetteer campaign={TABLE_CAMPAIGN} saves={TABLE_SAVES} />);
     fireEvent.click(screen.getByTestId('gazetteer-view-table'));
     const cells = [...screen.getAllByTestId('gazetteer-table-row')[0].querySelectorAll('td')].map((td) => td.textContent);
-    expect(cells).toEqual(['Ashford', 'Town', 'Prosperous', 'At peace', 'Embattled', '1200']);
+    expect(cells).toEqual(['Ashford', 'Town', 'Prosperous', 'At peace', 'Embattled region', '1200']);
   });
 
   test('the smallest size reads "Thorpe" in the list and "thorpe" in its sentence', () => {

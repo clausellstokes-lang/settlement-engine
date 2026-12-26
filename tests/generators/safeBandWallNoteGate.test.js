@@ -1,7 +1,7 @@
 /**
  * tests/generators/safeBandWallNoteGate.test.js — AR-5 (the chair's ruling of 2026-12-04; vetoable by the owner).
  *
- * THE GUARANTEE: the Safe band's walls sentence ("The walls keep most trouble outside.") is said only of walls that have
+ * THE GUARANTEE: the Safe band's walls sentence ("The walls keep most trouble outside." and its pool) is said only of walls that have
  * a gate of record, the fact the Very-safe band's cure (COHERENCE-AGREE-3 F5) reads (`domain/facts/defence.js`: the gate
  * home). A walled town with no gate prints none of it beside its own "…has a wall but no proper gate in it…".
  * AR-5b (the chair's ruling of 2026-12-04): in every band, a walled town with no gate of record takes the band's no-walls
@@ -14,9 +14,11 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { defenceOf } from '../../src/domain/facts/defence.js';
 import { configForIndex } from '../../scripts/audit/generation-certification-soak.mjs';
-import { MODERATE_WALLS, UNSAFE_WALLS } from '../../src/data/safetyDescLines.js';
+import { MODERATE_WALLS, SAFE_WALLS, UNSAFE_WALLS } from '../../src/data/safetyDescLines.js';
 
-const LINE = 'The walls keep most trouble outside.';
+// ROUND 1 (2026-12-25): the sentence is one of a pool of three; the claim is the same, only where the walls have a gate
+const LINES = SAFE_WALLS.map((l) => l.text.trim());
+const says = (desc) => LINES.some((t) => desc.includes(t));
 /** @type {Array<{ seed: string, label: string, walls: boolean, gate: boolean, desc: string }>} */
 const births = [];
 
@@ -39,11 +41,11 @@ describe("the Safe band's walls sentence follows the gate of record (AR-5)", () 
   });
 
   it('a Safe walled town with a gate says the walls keep trouble outside', () => {
-    expect(safeWalled().filter((b) => b.gate && !b.desc.includes(LINE)).map((b) => b.seed)).toEqual([]);
+    expect(safeWalled().filter((b) => b.gate && !says(b.desc)).map((b) => b.seed)).toEqual([]);
   });
 
   it('a Safe walled town with no gate never says it', () => {
-    expect(safeWalled().filter((b) => !b.gate && b.desc.includes(LINE)).map((b) => b.seed)).toEqual([]);
+    expect(safeWalled().filter((b) => !b.gate && says(b.desc)).map((b) => b.seed)).toEqual([]);
   });
 });
 

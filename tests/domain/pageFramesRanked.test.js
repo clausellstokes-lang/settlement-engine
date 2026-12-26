@@ -19,7 +19,7 @@ const idOf = (/** @type {{ id: string }} */ l) => l.id;
 const ring = { faction: "Thieves' Guild", category: 'criminal' };
 /** @param {string} seed @param {string} tier */
 const organised = (seed, tier) => ({
-  _seed: seed, tier, powerStructure: { factions: [ring] }, institutions: [],
+  _seed: seed, tier, powerStructure: { factions: [ring] }, institutions: [{ name: 'Town watch' }], // ROUND 1 (2026-12-25): the vantages speak of a law to fear, so a watch stands
   economicState: { safetyProfile: { safetyLabel: 'Safe', safetyDesc: 'Quiet.', crimeTypes: [], criminalInstitutions: [] } },
 });
 

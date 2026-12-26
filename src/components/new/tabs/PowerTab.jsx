@@ -36,7 +36,7 @@ import EntityLink from '../../primitives/EntityLink.jsx';
 import CardVoice from '../../primitives/CardVoice.jsx';
 import { DossierSelf } from '../../dossier/DossierEntityContext.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
-import { stabilityPrinted } from '../../../domain/display/stabilityWords.js';
+import { stabilityPrinted, stabilityShown } from '../../../domain/display/stabilityWords.js';
 import { tieLineShown } from '../../../domain/display/tieLineShown.js'; import { tieKindOnGround } from '../../../domain/seat/tieGround.js';
 import { captureLabelOf, kindLabelOf, kindWordOf, powerMarkOf, directionWordOf, seatListNamed, seatListTitle, shareKnown, chipDirection, titleAfter, seatShownOf, rosterShownOf, ladderShownOf, webShownOf, supportShownOf, houseNameShownOf } from './powerView.js';
 
@@ -498,7 +498,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
 
   if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded.</p></Surface>;
 
-  const { factions: pf = [], stability: m, publicLegitimacy: leg, criminalCaptureState: crimCapture } = r;
+  const { factions: pf = [], publicLegitimacy: leg, criminalCaptureState: crimCapture } = r;
   const deskReadings = publicDossier ? {} : powerDeskReadings(s, { playerView, worldState, settlementId: s?.id ?? null });
   const deskProse = powerDeskRead(s, { publicDossier, playerView, readings: deskReadings });
   const drawnBanner = drawnAtMount(LEGITIMACY_MOUNT, deskProse.legitimacyBanner);
@@ -526,7 +526,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...tieKindOnGround(t, s), narrative: churchLineShown(tieLineShown(t.narrative, t, s), s) } : t)));
   const factionSupport = deriveFactionSupport(s);
 
-  const standing = [{ label: 'Stability', value: stabilityPrinted(m) }];
+  const standing = [{ label: 'Stability', value: stabilityPrinted(stabilityShown(s)) }];
   if (crimCapture && crimCapture !== 'none' && !captureSpoken) standing.push({ label: 'Crime and the hall', value: <ClerksWord>{captureLabelOf(crimCapture)}</ClerksWord> });
 
   return (

@@ -186,7 +186,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
             </p>
           )))}</div>}
           {onImports.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={onImports.structuralPosition} selfId={selfId} /></p>}
-          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={constraintShown(onImports.activeConstraint, settlement)} selfId={selfId} /></FieldWords></Line>}
+          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={constraintShown(onImports.activeConstraint || npc.activeConstraint, settlement)} selfId={selfId} /></FieldWords></Line>}
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}

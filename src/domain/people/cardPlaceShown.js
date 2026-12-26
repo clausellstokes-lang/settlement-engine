@@ -25,6 +25,7 @@ import { isLimitOfASmallerHouse, isPlaceOfASmallerHouse, isWantOfASmallerHouse }
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
 import { isMakersWords } from '../display/makersWords.js';
 import { somebodyPatrols } from '../facts/patrols.js';
+import { lineOfTheForce } from './linesOfVolunteers.js';
 
 /** @typedef {{ power?: unknown, rank?: unknown }} Membership */
 /** @typedef {{ id?: unknown, name?: unknown, structuralPosition?: unknown, activeConstraint?: unknown, goal?: unknown, institution?: unknown, memberships?: unknown, _userEdits?: Record<string, unknown> | null }} PlacedCard */
@@ -113,7 +114,7 @@ export function cardPlaceShown(card, settlement, taken = new Set()) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
   const line = typeof c.structuralPosition === 'string' ? c.structuralPosition : '';
   if (!line || written(c, 'structuralPosition', settlement, line)) return line;
-  const said = lineSaidAnew(line);
+  const said = lineOfTheForce(lineSaidAnew(line), settlement); // ROUND 2, force (8): a commander of volunteers is short of no pay
   const power = firstOf(c);
   if (isPlaceOfASmallerHouse(said) && firstOfATrade(c, settlement, said)) {
     const free = FIRST_OF_A_TRADE_LINES.filter((x) => !taken.has(x));
@@ -141,8 +142,8 @@ export function cardRowShown(card, settlement, taken = new Set()) {
   const first = !!place && !written(c, 'structuralPosition', settlement, c.structuralPosition) && firstOfATrade(c, settlement, place);
   return {
     place,
-    limit: first && !written(c, 'activeConstraint', settlement, c.activeConstraint) && isLimitOfASmallerHouse(c.activeConstraint) ? pickedFor(LIMITS_OF_THE_FIRST, c, settlement, 'cardLimit') : c.activeConstraint,
-    want: first && !written(c, 'goal.short', settlement, want) && isWantOfASmallerHouse(want) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : want,
+    limit: written(c, 'activeConstraint', settlement, c.activeConstraint) ? c.activeConstraint : first && isLimitOfASmallerHouse(c.activeConstraint) ? pickedFor(LIMITS_OF_THE_FIRST, c, settlement, 'cardLimit') : lineOfTheForce(c.activeConstraint, settlement), // ROUND 2, force (8): by who bears the arms, as the place
+    want: written(c, 'goal.short', settlement, want) ? want : first && isWantOfASmallerHouse(want) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : lineOfTheForce(want, settlement),
   };
 }
 /** The limits that may stand on a card: the first of a trade takes none of a smaller house. @param {string[]} lines @param {unknown} card @param {unknown} settlement @returns {string[]} */

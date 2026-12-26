@@ -377,7 +377,7 @@ describe('EM-R2 — the roster is final inside enrichNpcCoherence under a held r
       pins: { npcs: held, relationships: record.settlement.relationships },
     });
     const heldCard = (heldRun.settlement?.npcs || []).find((npc) => npc.id === mover.id);
-    expect(heldCard?.memberships, 'the held card keeps its held standing').toEqual(moved);
+    expect(heldCard?.memberships, 'the held card has the standing it was held with').toEqual(moved);
     // THE CONTROL: the unpinned record stands the same card elsewhere, so the line above measured.
     expect(mover.memberships.map((m) => m.power)).not.toContain(target); // anchored: mover is the live roster's card whose memberships the held run moved to `moved` (toEqual above)
 

@@ -1,4 +1,5 @@
 /** orderWordsShown.test.js: nobody patrols where nobody keeps order (round 2 of the readings, who rules). */
+import { crimeLineShown } from '../../../src/domain/display/crimeKindsShown.js';
 import { expect, test } from 'vitest';
 import { crimeKindsShown } from '../../../src/domain/display/crimeKindsShown.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../../src/domain/display/defenseDisplay.js';
@@ -31,4 +32,9 @@ test('a maker who writes of a local guard keeps the words, and the forge\'s own 
   expect(said(head)).not.toContain('local guard');
   expect(said(head, { _userEdits: { 'economicState.safetyProfile.guardEffectivenessDesc': { original: 'x' } } })).toContain('local guard');
   for (const force of ['is well organized, and it works for the rulers\' purses and for whoever pays it.', 'exists on paper. Chronically underpaid and poorly equipped.', 'is disciplined but resource-constrained: motivated with inadequate equipment and irregular pay.', 'walks the usual rounds. That stops a pickpocket or a brawl.', 'is well paid, well equipped and patrols properly.', 'is well paid and well equipped, but walks only the rounds the occupiers allow.', 'still walks the rounds, but hunger is eroding the order it keeps.']) expect(said(`The local guard ${force}`), force).not.toContain('local guard');
+});
+test('goods that come by water pass no gate, and no shift changes where nobody patrols', () => {
+  const said = (houses) => crimeLineShown('Smugglers land goods at night. They get past the gates and walls by bribing officials, by hidden ways in, or when the shift changes.', place(houses));
+  expect(said(['Docks'])).toBe('Smugglers land goods at night. They get past the port officials with bribes.');
+  expect(said(['Docks', 'Town watch'])).toContain('when the shift changes');
 });

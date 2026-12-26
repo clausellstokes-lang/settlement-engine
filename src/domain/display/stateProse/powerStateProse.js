@@ -1134,7 +1134,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   const lensKey = legitimacyLensPoolKey(legitimacy);
   const glance = text(legitimacy.label);
 
-  const stabilityKey = stabilityPoolKey(power.stability);
+  const stabilityKey = stabilityPoolKey(stabilityShown(settlement));
   const stabilityLens = stabilityLensPoolKey(power.recentConflict, weighedRows(/** @type {import('../../seat/governmentRecord.js').SeatedSettlement} */ (settlement))); // a saved place's band as it was born
 
   // DS-POW-6. The ledger is the canonical reader for "is there a reading at all"; the
@@ -1191,7 +1191,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
     // an inch above it, and a second copy of one word is the page repeating itself.
     legitimacyLens: lensKey ? legibilityRung('', line(lensKey), []) : null,
     stabilityHeader: stabilityKey
-      ? legibilityRung(text(power.stability), line2(stabilityKey), [])
+      ? legibilityRung(text(stabilityShown(settlement)), line2(stabilityKey), [])
       : null,
     stabilityLens: stabilityLens ? legibilityRung('', line2(stabilityLens), []) : null,
     legitimacyReading: readingKey ? legibilityRung('', line6(readingKey), []) : null,
@@ -1234,3 +1234,4 @@ export function flagsBorne(flags, factions) {
   return crimeSignalOf({ seats: Array.isArray(factions) ? factions : [] }).seated ? flags : { ...flags, crimeIsGovt: false };
 }
 import { crimeSignalOf } from '../../crimeSignal.js';
+import { stabilityShown } from '../stabilityWords.js'; // ROUND 2 (force): the word on order beside the badge as printed

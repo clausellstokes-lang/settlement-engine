@@ -157,7 +157,8 @@ describe('THE ATOM: `magic reliance` reads the word the page prints, and the two
 });
 
 describe('THE ROLE ROW: no role prints "integral" under a reliance word that says nothing depends on magic', () => {
-  const PRESENT = { tier: 'city', config: { magicLevel: 40 }, institutions: [{ name: "Mages' guild", category: 'Magic', tags: ['arcane'] }], npcs: [], economicState: { activeChains: [] } };
+  // round 1, magic: a guild carries nothing and builds nothing by magic, so a circle stands beside it for the works
+  const PRESENT = { tier: 'city', config: { magicLevel: 40 }, institutions: [{ name: "Mages' guild", category: 'Magic', tags: ['arcane'] }, { name: 'Teleportation circle', category: 'Magic', tags: ['arcane'] }], npcs: [], economicState: { activeChains: [] } };
   it('under Present the integral band prints "common"; the other bands are the profile\'s', () => {
     for (const role of ['economic', 'infrastructure']) {
       expect(magicRoleBandShown(PRESENT, role, 'integral'), role).toBe('common');

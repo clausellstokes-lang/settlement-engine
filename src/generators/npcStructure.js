@@ -21,7 +21,7 @@
  * activeGoal replaces the existing goal.short field on enriched NPCs so
  * the DM sees one coherent goal derived from the current situation.
  */
-import { cardRowShown, limitsThatHold } from '../domain/people/cardPlaceShown.js';
+import { cardRowShown, limitsThatHold } from '../domain/people/cardPlaceShown.js'; import { lineOfTheForce } from '../domain/people/linesOfVolunteers.js';
 import { resolveDeclared, lineText, filterDeclared } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js';
@@ -833,7 +833,7 @@ export function constraintLinesOf(npc, settlement) {
   const own = String(lineText(post.tmpl.constraint) ?? '');
   if (post.looked === OTHER_STABLE_DOMINANT && post.cat !== 'other') return own ? [own] : [];
   const { candidates, slotsOf } = pooledRowsOf(CONSTRAINT_VARIANTS, post.looked, post.tmpl.constraint, npc, settlement, facts, CONSTRAINT_ROW_GATES);
-  return limitsThatHold([...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean))], npc, settlement);
+  return limitsThatHold([...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean))].map((line) => lineOfTheForce(line, settlement)), npc, settlement); // ROUND 2, force (8): by who bears the arms
 }
 
 /** The pooled wordings that hold a condition and name no thing of the town, by their text. */

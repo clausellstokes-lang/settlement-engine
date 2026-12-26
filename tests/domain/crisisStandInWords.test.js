@@ -76,12 +76,14 @@ describe('(2) the lever\'s want names a scarce thing the town has', () => {
   });
 });
 
-describe('(3) the plague hook names a stand-in without calling them a healer', () => {
+// R1 CRISIS, class 17 (2026-12-25): the hook tells of somebody who has gone quiet and cannot be reached, so it names neither the stand-in nor the
+// apothecary, who are both at work; where no healer is kept it still does not say "healer".
+describe('(3) the plague hook names nobody who is there', () => {
   const plagueHookOf = (s) => crisisHookFor(s, entriesOf(s).find((e) => e?.type === 'plague_onset'));
-  it('r2s-plague_onset-thorp-0 (no healer is kept here): the stand-in is named, the word "healer" is not', () => {
-    expect(plagueHookOf(born('r2s-plague_onset-thorp-0'))).toMatch(/^Lang Bingwen, the first to name the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same card (npc_temp_healer), was Zonghan Sato; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card (npc_temp_healer); was Jiahao Wu. No healer stands: the twin, the stand-in named
+  it('r2s-plague_onset-thorp-0 (no healer is kept here): neither the stand-in nor the word "healer"', () => {
+    expect(plagueHookOf(born('r2s-plague_onset-thorp-0'))).toMatch(/^The first person to name the outbreak has gone quiet\./);
   }, 60_000);
-  it('keep-guard: r2r-city-19\'s apothecary, a healer, keeps the word', () => {
-    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^Agata ingen Muiredach, the healer who first named the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_apothecary_district), was Bluinse ingen Muiredach; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same line; was Una Murray
+  it('r2r-city-19 keeps a healer: the word stands, and no name', () => {
+    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^The healer who first named the outbreak has gone quiet\./);
   }, 60_000);
 });

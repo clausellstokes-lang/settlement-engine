@@ -52,10 +52,12 @@ describe('W2-FIX-DATA: a description prints only where it is true, and the other
       some(printed(key, { terrain: 'forest' }), /woodland|woods/i);
     }
   });
-  it('the customs house names a port only where docks stand (c22, c18, c28, c27)', () => {
+  // 2026-12-25 (round 2, road, class 2): the goods come by water where the docks stand at water, never for the docks alone
+  it('the customs house names a port only where docks stand at water (c22, c18, c28, c27)', () => {
     for (const key of ['town|Economy|Customs house', 'city|Economy|Customs house', 'metropolis|Economy|Customs house']) {
       none(printed(key, {}), /\bport\b|harbour/i);
-      some(printed(key, { houses: ['Harbour'] }), /\bport\b|harbour/i);
+      none(printed(key, { houses: ['Harbour'] }), /\bport\b|harbour/i);
+      some(printed(key, { houses: ['Harbour'], port: 'maritime' }), /\bport\b|harbour/i);
     }
   });
   it('the pawnbroker speaks of the banks only where a bank stands (c18)', () => {

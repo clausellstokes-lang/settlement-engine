@@ -27,6 +27,7 @@ import { magicLedger } from './magicLedger.js';
 // Lane MAGIC (chair rulings 2 and 3, 2026-11-03): WHO PRACTISES is the one census in
 // magicReliance.js (catalogue identity, never this module's old private name regex), and
 // HOW MUCH THE PLACE RELIES ON MAGIC is its one reading, which caps every role line below.
+import { castersHere, healersByMagic, healingByMagicIsATrade, magicAvailabilityOf, magicServes, AVAILABILITY_BANDS } from './magicAtHand.js';
 import { deriveMagicReliance, magicDialAbsent, magicPractitioners, practisingInstitutions } from './magicReliance.js';
 import { HEALING_INSTITUTION_PATTERN as HEALING_PATTERN } from './healingLedger.js';
 import { nativeSemanticName } from './content/customContentSemanticAuthority.js';
@@ -36,8 +37,9 @@ import { nativeSemanticName } from './content/customContentSemanticAuthority.js'
 // mandate temper. deityAxes is a dependency-free leaf (no cycle; its bytes ride
 // the aiGrounding edge bundle, rebuilt with this change).
 import { deityTemper } from './worldPulse/deityAxes.js';
-import { keepOf, buysLessMagic } from './facts/keep.js';
 import { hasGoodsAccount } from './fortune/fortuneLaw.js';
+import { heresyStanceOf } from './facts/heresyStance.js';
+import { magesHoldTheSeat } from './facts/magic.js';
 
 const MAGIC_LEVEL_VALUES = Object.freeze({
   // Canonical bands the GENERATOR emits (getMagicLevel: 0=none, <=25 low, <=65 medium, else high).
@@ -52,17 +54,9 @@ const MAGIC_LEVEL_VALUES = Object.freeze({
   pervasive: { availability: 'pervasive',  baseRisk: 'high' },
 });
 
-// 'absent' is the dead-magic floor (config.magicExists === false): magic does not
-// function in the world, so there is nothing to band. Only the dead-magic short
-// circuit assigns it — up/down band steps never reach it.
-const AVAILABILITY_BANDS = Object.freeze([
-  'absent', 'rare', 'limited', 'moderate', 'common', 'broad', 'pervasive',
-]);
+// The words of availability, and the word itself, are the one reader's (`magicAtHand.js :: magicAvailabilityOf`). 'absent' is the dead-magic
+// floor (config.magicExists === false): only that short circuit assigns it, no band step reaches it.
 
-/** One person who works magic, not an institution of it. */
-const LONE_PRACTITIONER = /hedge wizard|druid circle|healer/i;
-/** The institutions that serve a whole town or more by themselves. */
-const GREAT_HOUSE_OF_MAGIC = /academy of magic|mages' district|teleportation circle/i;
 /** From how much of a place's power, in percent, a faith makes the rules without holding the seat. */
 const FAITH_MAKES_THE_RULES = 40;
 /** What magic costs by how easily it is had: easy is cheap, brought in is dear. */
@@ -124,63 +118,20 @@ function institutionsByPattern(s, pattern) {
 
 // ── Derivers ─────────────────────────────────────────────────────────────
 
-/**
- * @param {MagicSettlement} settlement
- * @param {MagicContributor[]} contributors
- * @returns {string}
- */
-function deriveAvailability(settlement, contributors) {
-  const magic = settlement.config?.magicLevel || 'low';
-  const tmpl = MAGIC_LEVEL_VALUES[/** @type {keyof typeof MAGIC_LEVEL_VALUES} */ (magic)] || MAGIC_LEVEL_VALUES.low;
-  contributors.push({ source: 'config.magicLevel', effect: 'baseline', reason: `Magic level: ${magic}.` });
-
-  // Arcane institutions raise availability one step
-  const arcane = practisingInstitutions(settlement);
-  if (arcane.length >= 1) {
-    contributors.push({
-      source: 'institutions',
-      effect: 'arcane_present',
-      reason: `${arcane.length} arcane institution(s) extend public availability.`,
-    });
-    // One wizard or healer serves few people. A shop, a guild or a tower serves more, a school, a mages' district, a teleportation
-    // circle or two institutions together the most.
-    const names = arcane.map((i) => nativeSemanticName(/** @type {MagicInstitution} */ (i))).filter((name) => !LONE_PRACTITIONER.test(name));
-    if (names.length === 0) return buyable(settlement, noMoreThan(tmpl.availability, 'moderate'), contributors);
-    const steps = names.length >= 2 || names.some((name) => GREAT_HOUSE_OF_MAGIC.test(name)) ? 2 : 1;
-    return buyable(settlement, upBand(AVAILABILITY_BANDS, tmpl.availability, steps), contributors);
-  }
-  // Nobody here works magic, so what there is comes from outside. A record without institutions doesn't say who lives there.
-  if (magic !== 'pervasive' && liveInstitutions(settlement).length > 0 && magicPractitioners(settlement).length === 0) {
-    contributors.push({ source: 'institutions', effect: 'nobody_practises', reason: 'Nobody here works magic: it has to be brought in.' });
-    return 'rare'; // SLIPS (144): Defence says that nobody here works magic, so what there is, is hard to come by
-  }
-  return buyable(settlement, tmpl.availability, contributors);
-}
-
 /** @param {MagicSettlement} settlement @returns {boolean} whether a power of faith holds the seat */
 function faithGoverns(settlement) {
   const powers = /** @type {{ powerStructure?: { factions?: Array<{ category?: string, isGoverning?: boolean }> } }} */ (settlement).powerStructure?.factions;
   return (powers || []).some((power) => power?.category === 'religious' && power.isGoverning === true);
 }
 
-/** @param {string} band @param {string} most @returns {string} the lower of the two */
-function noMoreThan(band, most) {
-  return AVAILABILITY_BANDS.indexOf(band) > AVAILABILITY_BANDS.indexOf(most) ? most : band;
-}
-
 /**
- * COHERENCE-UPKEEP (the chair's ruling 5 of 2026-11-12): magic is bought, and a place that keeps
- * too little to buy it (`buysLessMagic(keepOf(prosperity))`, the one home) finds it one band less
- * available. A pervasive world does not move: there the magic is in the air, not on the shelf.
- * @param {MagicSettlement} settlement @param {string} availability @param {MagicContributor[]} contributors
- * @returns {string}
+ * WHERE NOBODY GOVERNS MAGIC: a thorp or a hamlet in which nobody works it. No law was ever made for it, so it is let be and nobody
+ * oversees it. Where the faith hunts magic as heresy somebody does. A record without institutions doesn't say who lives there.
+ * @param {MagicSettlement} settlement @returns {boolean}
  */
-function buyable(settlement, availability, contributors) {
-  if ((settlement.config?.magicLevel || 'low') === 'pervasive') return availability;
-  const prosperity = /** @type {{ economicState?: { prosperity?: unknown } }} */ (settlement).economicState?.prosperity;
-  if (!buysLessMagic(keepOf(prosperity))) return availability;
-  contributors.push({ source: 'economicState.prosperity', effect: 'short_of_coin', reason: 'Too poor to keep magic stocked: one step less available.' });
-  return downBand(AVAILABILITY_BANDS, availability, 1);
+function magicUngoverned(settlement) {
+  const tier = String(/** @type {{ tier?: unknown }} */ (settlement).tier ?? '');
+  return ['thorp', 'hamlet'].includes(tier) && heresyStanceOf(settlement) !== 'hunted' && liveInstitutions(settlement).length > 0 && magicPractitioners(settlement).length === 0;
 }
 
 /**
@@ -200,7 +151,11 @@ function deriveLegality(settlement, profiles, contributors) {
                  (magic === 'moderate' || magic === 'common' || magic === 'medium') ? 'regulated' :
                  'restricted';
 
-  if (religious && religious.power >= 40) {
+  const ungoverned = magicUngoverned(settlement);
+  if (ungoverned) {
+    legality = 'tolerated';
+    contributors.push({ source: 'institutions', effect: 'ungoverned', reason: 'Nobody works magic in a place this small, so nothing was ever forbidden.' });
+  } else if (religious && religious.power >= 40) {
     legality = downBand(LEGALITY_BANDS, legality, 1);
     contributors.push({
       source: religious.id,
@@ -208,15 +163,16 @@ function deriveLegality(settlement, profiles, contributors) {
       reason: `${religious.name} (power ${religious.power}) restricts arcane practice.`,
     });
   }
-  if (arcane && arcane.power >= 35) {
+  const seated = magesHoldTheSeat(settlement); // then the law of magic is theirs
+  // a law nobody made is not loosened by a power that has nobody left to work magic
+  if (!ungoverned && (seated || (arcane && arcane.power >= 35))) {
     legality = upBand(LEGALITY_BANDS, legality, 1);
     contributors.push({
-      source: arcane.id,
+      source: arcane?.id || 'powerStructure',
       effect: 'normalizes',
-      reason: `${arcane.name} (power ${arcane.power}) normalizes arcane practice.`,
+      reason: arcane ? `${arcane.name} (power ${arcane.power}) normalizes arcane practice.` : 'Mages hold the seat and normalize arcane practice.',
     });
   }
-
   // A dominant major deity regulates magic (a theocracy polices arcane power).
   // One band tighter for any major god; a WARLIKE/EVIL orthodoxy tightens a second
   // step (it treats free magic as a rival authority). Gated on the embedded deity
@@ -231,6 +187,8 @@ function deriveLegality(settlement, profiles, contributors) {
       reason: `${deity.name || 'The patron deity'} (major${deityIsRegulatory(deity) ? `, ${deityTemper(deity) === 'warlike' ? 'warlike' : 'evil'}` : ''}) regulates arcane practice as a rival authority.`,
     });
   }
+  // Where mages hold the seat the law of magic is their own: they may order it, but neither forbid nor restrict what they live by, whatever their god asks.
+  if (seated && ['forbidden', 'restricted'].includes(legality)) legality = 'regulated';
   return legality;
 }
 
@@ -243,11 +201,11 @@ function deriveLegality(settlement, profiles, contributors) {
 function deriveInstitutionalControl(settlement, profiles, contributors) {
   const arcane = profiles.find(p => p.archetype === 'arcane');
   const arcaneInst = practisingInstitutions(settlement);
-  if (arcane && arcane.power >= 30 && arcaneInst.length >= 1) {
+  if (magesHoldTheSeat(settlement) || (arcane && arcane.power >= 30 && arcaneInst.length >= 1)) {
     contributors.push({
-      source: arcane.id,
+      source: arcane?.id || 'powerStructure',
       effect: 'controls',
-      reason: `${arcane.name} controls arcane training and practice through institutional presence.`,
+      reason: `${arcane?.name || 'The seat'} controls arcane training and practice through institutional presence.`,
     });
     return 'guild_controlled';
   }
@@ -389,8 +347,6 @@ function deriveRoles(settlement, profiles, capacity, contributors) {
   // reach 'integral'; legacy 'pervasive' configs are unchanged (both canon to 'high').
   const topBand = magicLedger(settlement).magicLevel === 'high';
   const arcanePower = profiles.find(p => p.archetype === 'arcane')?.power || 0;
-  const arcaneInstCount = practisingInstitutions(settlement).length;
-  const practitionerCount = magicPractitioners(settlement).length;
   const healingInstCount = institutionsByPattern(settlement, HEALING_PATTERN).length;
   // ⛔ THE SLIDER ALONE NEVER SAYS INTEGRAL (lane MAGIC, chair ruling 2). A role reaches
   // 'integral' only where the one reliance reading is 'integral' — a practitioner AND a
@@ -399,12 +355,15 @@ function deriveRoles(settlement, profiles, capacity, contributors) {
   const relianceIntegral = deriveMagicReliance(settlement).reading === 'integral';
 
   /**
-   * @param {string} name
+   * A use is said of a place only where something on the record serves it (`magicAtHand.js :: magicServes`): the power of the arcane
+   * party and the world's level alone put magic to no use.
+   * @param {'economic' | 'military' | 'medical' | 'infrastructure'} name
    * @param {boolean} present
    * @param {boolean} integral
    * @returns {string}
    */
   function role(name, present, integral) {
+    if (!magicServes(settlement, name)) return 'absent';
     if (integral && relianceIntegral) {
       contributors.push({ source: 'magicProfile', effect: `${name}_integral`, reason: `${name} role of magic is integral to settlement function.` });
       return 'integral';
@@ -413,16 +372,14 @@ function deriveRoles(settlement, profiles, capacity, contributors) {
       contributors.push({ source: 'magicProfile', effect: `${name}_common`, reason: `${name} role of magic is regular but not foundational.` });
       return 'common';
     }
-    if (magic !== 'rare' && magic !== 'low' && magic !== 'none') {
-      return 'occasional';
-    }
-    return 'absent';
+    return 'occasional';
   }
 
-  const economic     = role('economic',     arcanePower >= 30 || practitionerCount >= 1, topBand);
-  const military     = role('military',     arcanePower >= 35, topBand && arcanePower >= 50);
-  const medical      = role('medical',      healingInstCount >= 1 && magic !== 'rare' && magic !== 'low', healingInstCount >= 2 && topBand);
-  const infrastructure = role('infrastructure', arcaneInstCount >= 1, topBand && arcaneInstCount >= 1);
+  const economic     = role('economic',     castersHere(settlement) > 0, topBand);
+  const military     = role('military',     arcanePower >= 35 && magicPractitioners(settlement).length > 0, topBand && arcanePower >= 50);
+  // a parish church whose priests heal bears none of a healer's words: there the trade itself is asked
+  const medical      = role('medical',      healersByMagic(settlement) && (healingInstCount >= 1 || healingByMagicIsATrade(settlement)) && magic !== 'rare' && magic !== 'low', healingInstCount >= 2 && topBand);
+  const infrastructure = role('infrastructure', true, topBand);
 
   return { economic, military, medical, infrastructure };
 }
@@ -521,7 +478,7 @@ export function deriveMagicProfile(settlement) {
   const capacity = deriveCapacityProfile('magical', /** @type {any} */ (settlement));
   /** @type {MagicContributor[]} */
   const contributors = [];
-  const availability = deriveAvailability(settlement, contributors);
+  const availability = magicAvailabilityOf(settlement, contributors);
 
   return {
     magicExists:          true,

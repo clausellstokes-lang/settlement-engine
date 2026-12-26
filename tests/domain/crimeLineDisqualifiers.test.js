@@ -108,7 +108,8 @@ describe('F3b (the read of thirty): an official of the hall, and a hall the crim
 });
 
 describe('F3c: the organised ring\'s note reads nothing veiled and says what is true in every town', () => {
-  const ring = (state, npcs, seed) => deriveCriminalStructure({ _seed: seed, npcs, institutions: [{ name: "Thieves' guild" }], powerStructure: { criminalCaptureState: state } });
+  // ROUND 1 (2026-12-25): the vantages speak of a law to fear, so the town keeps a watch
+  const ring = (state, npcs, seed) => deriveCriminalStructure({ _seed: seed, npcs, institutions: [{ name: "Thieves' guild" }, { name: 'Town watch' }], powerStructure: { criminalCaptureState: state } });
   test('one note per vantage whatever the cast or the hall: "any official it can buy", never "bought officials"', () => {
     /** @type {string[]} */ const wrong = [];
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {

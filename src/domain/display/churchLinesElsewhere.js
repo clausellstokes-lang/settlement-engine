@@ -20,10 +20,10 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchNameHeld, churchWordsHeld, inWorshipWords, worshipHouseWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; import { LINES_SAID_ANEW, lineSaidAnew } from './linesSaidAnew.js'; // QUILLS 1: a maker's own words as written
+import { churchNameHeld, churchWordsHeld, inWorshipWords, worshipHouseWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, HOUSES_IN_A_DESERT, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; import { LINES_SAID_ANEW, lineSaidAnew } from './linesSaidAnew.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js'; import { arrivalShown } from './moodOfPlace.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
-import { factsOf } from '../facts/factsOf.js'; import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { factsOf } from '../facts/factsOf.js'; import { liveInstitutions } from '../institutions/institutionRoster.js'; import { crisisLineHere } from './crisisLinesHere.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
 import { HOUSE_LABEL_WORDS, earlierPrintedNames, institutionEarlierLabel, institutionHouseLabel } from './institutionDisplayName.js';
 // THE NAMES' SEAM (SOUTH ASIAN BUILD 3; the chair's N-17 point 8 (b)): the door's table, the lines a renamed house needs and
@@ -208,9 +208,9 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
-  const said = String(lineSaidAnew(line === /** @type {{ arrivalScene?: unknown } | null | undefined} */ (record)?.arrivalScene ? arrivalShown(line, /** @type {never} */ (record)) : line)); // a stored line another line of the same settlement denied (SLIPS POWER)
+  const said = String(crisisLineHere(lineSaidAnew(line === /** @type {{ arrivalScene?: unknown } | null | undefined} */ (record)?.arrivalScene ? arrivalShown(line, /** @type {never} */ (record)) : line), record)); // R1 CRISIS: a crisis's line by what stands here; a stored line another line of the same settlement denied (SLIPS POWER)
   const key = namesKeyOf(record);
-  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], said, record, PLACE_POOL);
+  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || []), ...HOUSES_IN_A_DESERT], said, record, PLACE_POOL);
   const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, key);
   const named = houseLines ? phrasesShownIn(houseLines, placed, record, HOUSE_LINES_POOL) : placed;
   const rows = !churchWordsHeld(record) ? CHURCH_PHRASES_ELSEWHERE : !churchNameHeld(record) ? CHURCH_HOUSE_PHRASES
@@ -254,8 +254,8 @@ export function houseNameShownIn(instOrName, record) {
   return namedByItsMaker(instOrName, record) ? name : ofItsSize(name, record);
 }
 
-/** The catalogue's two houses whose printed name says a village. */
-const VILLAGE_OFFICES = Object.freeze(['Citizen militia', 'Village headman']);
+/** The catalogue's houses whose printed name says a village, or a river. */
+const VILLAGE_OFFICES = Object.freeze(['Citizen militia', 'Village headman', 'River ferry', 'River boatyard']);
 /**
  * Is this a house its maker named? One the catalogue does not call so, and one of the maker's own making that happens to bear the
  * catalogue's name: its row says so, and a bare name is asked of the roster. @param {unknown} instOrName @param {unknown} record @returns {boolean}
@@ -274,9 +274,16 @@ function namedByItsMaker(instOrName, record) {
  * @param {string} name @param {unknown} record @returns {string}
  */
 function ofItsSize(name, record) {
+  if (Object.hasOwn(ON_ANY_WATER, name)) { // a record that names no land and no route answers nothing
+    const { config } = /** @type {{ config?: { terrainType?: unknown, tradeRouteAccess?: unknown } | null }} */ (record || {});
+    const known = Boolean(config?.terrainType || config?.tradeRouteAccess);
+    return known && factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (record)).water?.river === false ? ON_ANY_WATER[name] : name;
+  }
   const tier = String(/** @type {{ tier?: unknown } | null | undefined} */ (record)?.tier ?? '').toLowerCase();
   return tier && tier !== 'village' ? withoutVillage(name) : name;
 }
+/** Two houses that stand at a sea port too, where no river runs (round 1 of 2026-12-25, place.md class 9). @type {Readonly<Record<string, string>>} */
+const ON_ANY_WATER = Object.freeze({ 'River ferry': 'Ferry', 'River boatyard': 'Boatyard' });
 /** The two offices alone: a house a maker calls "Village green" keeps its name. @param {string} name @returns {string} */
 const withoutVillage = (name) => name.replace(/^Village (headman|militia)$/, (_, office) => office[0].toUpperCase() + office.slice(1));
 
@@ -312,7 +319,7 @@ export function houseNameFormsOf(instOrName) {
   const stored = storedNameOf(instOrName);
   const earlier = [institutionEarlierLabel(instOrName), ...(Object.hasOwn(HOUSE_LABEL_WORDS, stored) ? [stored] : []), ...(EARLIER_CELL_FORMS[stored] || []), ...earlierPrintedNames(stored)];
   const forms = [label, ...earlier, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))];
-  return [...new Set([...forms, ...forms.map(withoutVillage)])]; // and as a hamlet and a town print a village's office
+  return [...new Set([...forms, ...forms.map(withoutVillage), ...forms.flatMap((form) => (Object.hasOwn(ON_ANY_WATER, form) ? [ON_ANY_WATER[form]] : []))])]; // and as a hamlet and a town print a village's office
 }
 
 /**

@@ -22,8 +22,9 @@
  */
 
 import { flag } from '../../lib/flags.js';
+import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
-import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
+import { arrivalSceneShown } from '../../domain/display/arrivalSceneShown.js';
 import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from '../../domain/dossier/plotHooks.js';
@@ -233,7 +234,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
   const factions = s?.powerStructure?.factions || [];
   const npcs = (s?.npcs || []).slice().sort((a, b) => (b?.power || 0) - (a?.power || 0));
   const top4 = npcs.slice(0, 4);
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const ec = s?.economicState || {};
   const stress = stressArray(s).filter(Boolean);
 
@@ -292,7 +293,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
 
 function identitySlice(s, canonical = s) {
   const ec = s?.economicState || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   // A+ P1.8: source food via the shared deriveFoodBalance (clamped, screen-parity),
   // not the raw unclamped metrics.foodBalance — the anchor mirrors DailyLifeTab, so
   // it must show the same number the screen + the PDF overview do (one source per fact).
@@ -375,7 +376,7 @@ function overviewSlice(active, ai, useAi) {
     hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
   const ec = s?.economicState || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const sp = ec?.safetyProfile || {};
   const v = s?.economicViability || {};
   const ra = s?.resourceAnalysis || {};
@@ -402,7 +403,7 @@ function overviewSlice(active, ai, useAi) {
     safetyBand:         safetyShownOf(s).band, // row 1476: the one word a tile holds; the crisis stands by name below it
     thesis:             useAi ? (ai?.thesis || null) : null,
     // The scene the settlement's page opens on, in the page's own words (row 1488); a narrated copy opens on the narrated one.
-    arrivalScene:       (useAi && (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene)) || (typeof s?.arrivalScene === 'string' && s.arrivalScene ? churchLineShown(s.arrivalScene, s) : null),
+    arrivalScene:       (useAi && (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene)) || (typeof s?.arrivalScene === 'string' && s.arrivalScene ? arrivalSceneShown(s.arrivalScene, s) : null),
     pressureSentence:   useAi ? (ai?.pressureSentence || ai?.aiNarrative?.pressureSentence || null) : null,
     character:          s?.history?.historicalCharacter || null,
     prosperity,         prosperityInCrisis: deriveProsperityPosture(s).inCrisis, // ruling 1(a): the label's ordinary-years sentence, or null (one line: the line-keyed FPZ rows below stay put)
@@ -412,7 +413,7 @@ function overviewSlice(active, ai, useAi) {
     viability:          v?.viable,
     viabilityVerdict:   v?.verdict || null,
     viabilitySummary:   viabilitySummaryFor(s),
-    stability:          s?.powerStructure?.stability || null,
+    stability:          stabilityShown(s) || null,
     stress,
     tensions,
     conflicts,
@@ -549,7 +550,7 @@ function powerSlice(active) {
     factions,
     distribution,
     totalPower,
-    stability:       s?.powerStructure?.stability || null,
+    stability:       stabilityShown(s) || null,
     recentConflict:  s?.powerStructure?.recentConflict || null,
     legitimacy:      s?.powerStructure?.publicLegitimacy || null,
     // The engine emits breakdown as an object map ({ factor: delta }); normalize
@@ -611,7 +612,7 @@ function houseMarkOf(s, houseName) {
 function viabilitySlice(active) {
   const s = active || {};
   const v = s?.economicViability || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const stress = stressArray(s);
 
   // The engine doesn't emit stressConsequences / byDesignContradictions /
@@ -680,7 +681,7 @@ function viabilitySlice(active) {
     // so exclude them here — they must not double-print as apparent defects.
     // READER-R1 ruling 1: the structural validator's rule text never prints on a DM surface.
     structuralViolations:  [],
-    stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: pricedText(x?.summary, s), hook: crisisHookFor(s, x) })),
+    stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: crisisStoryOf(s, x), hook: crisisHookFor(s, x) })),
     stressConsequences:    stressConsequences.map(c => outlookItemShown(c)),
     magicDependency:       !!dp?.magicDependency,
     activeMagicChains:     v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
@@ -1060,7 +1061,8 @@ function tiesInOrder(ties) {
   const run = (/** @type {T[]} */ list) => orderByGroup(list, { nameOf: (t) => t.withName || '', groupOf: (t) => t.kind || '' }).flatMap((g) => g.members);
   return [...run(ties.filter((t) => t.direction === 'own')), ...run(ties.filter((t) => t.direction !== 'own'))];
 }
-import { pricedText } from '../../domain/display/priceLines.js'; // at the end, so no cited line moves
+import { crisisStoryOf } from '../../domain/crisis/crisisStory.js'; // at the end, so no cited line moves
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { stabilityShown } from '../../domain/display/stabilityWords.js'; // ROUND 2 (force): the word on order beside the badge as printed

@@ -98,7 +98,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
 
 export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town = null }) {
   // The chain the page's card renders and its state's word (SURFACES-1 item 1, PDF-2 items 5 and 6), A to Z by the name printed.
-  const list = orderByName((chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainLineShown(town, c)), (c) => String(chainPrintName(c.chain, town).label || ''));
+  const list = orderByName((chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainLineShown(town, c)), (c) => String(printedName(chainPrintName(c.chain, town).label) || ''));
   if (!list.length) return null;
 
   if (tier === 'town' || tier === 'city' || tier === 'metropolis') {

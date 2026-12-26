@@ -2033,19 +2033,20 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.", needs: Object.freeze(["terrain: forest"]) }),
     Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had.", twinOf: "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
+  // ROUND 2 (2026-12-25, road.md class 2): how goods come and go is asked of the water that brings them (`goods by water`), never of the docks alone
   "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.": Object.freeze([
-    Object.freeze({ text: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Levies duties on goods entering and leaving by the main roads. Run by royal or municipal officials.", twinOf: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", needs: Object.freeze(["goods by water"]), excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies duties on goods entering and leaving by the main roads. Run by royal or municipal officials.", twinOf: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", excludes: Object.freeze(["goods by water", "crisis: under_siege"]) }),
     Object.freeze({ text: "Levies duties on goods entering and leaving, which the siege has all but stopped. Run by royal or municipal officials.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.": Object.freeze([
-    Object.freeze({ text: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Duties are taken here on goods passing along the main roads. Royal or municipal officers run it.", twinOf: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
+    Object.freeze({ text: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", needs: Object.freeze(["goods by water"]), excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Duties are taken here on goods passing along the main roads. Royal or municipal officers run it.", twinOf: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", excludes: Object.freeze(["goods by water", "crisis: under_siege"]) }),
     Object.freeze({ text: "Duties on goods are taken here. Royal or municipal officers run it, and while the siege lasts there is little or nothing to take.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.": Object.freeze([
-    Object.freeze({ text: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Levies charged on all trade in and out by road, collected by officials of crown or town.", twinOf: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", needs: Object.freeze(["goods by water"]), excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies charged on all trade in and out by road, collected by officials of crown or town.", twinOf: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", excludes: Object.freeze(["goods by water", "crisis: under_siege"]) }),
     Object.freeze({ text: "Levies charged on trade in and out, collected by officials of crown or town. The siege leaves them little or nothing to collect.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.": Object.freeze([
@@ -2202,31 +2203,31 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", needs: Object.freeze(["coast"]) }),
     Object.freeze({ text: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", twinOf: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", excludes: Object.freeze(["coast"]) }),
   ]),
-  // SAMPLE CURES S9 (2026-12-23): a weapon is warded only where magic is; elsewhere the outfitter's gear is told without it.
+  // SAMPLE CURES S9 (2026-12-23): a weapon is warded only where somebody works magic (`caster`); elsewhere the outfitter's gear is told without it.
   "Specialized adventuring gear. Warded weapons, silver weapons, etc.": Object.freeze([
-    Object.freeze({ text: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", excludes: Object.freeze(["caster"]) }),
   ]),
   "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.": Object.freeze([
-    Object.freeze({ text: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", excludes: Object.freeze(["caster"]) }),
   ]),
   "Gear for those who go underground. Warded weapons, silver weapons, and such.": Object.freeze([
-    Object.freeze({ text: "Gear for those who go underground. Warded weapons, silver weapons, and such.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Gear for those who go underground. Warded weapons, silver weapons, and such.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Warded weapons, silver weapons, and such.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Gear for those who go underground. Warded weapons, silver weapons, and such.", excludes: Object.freeze(["caster"]) }),
   ]),
-  // COMPENDIUM TRUE (2026-12-25): where magic does not exist nothing compels the truth, so each of the three lines is told without it.
+  // COMPENDIUM TRUE (2026-12-25): where nobody here works magic nothing compels the truth, so each of the three lines is told without it.
   "Concentrated gaming houses. Play kept honest by compelled truth.": Object.freeze([
-    Object.freeze({ text: "Concentrated gaming houses. Play kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Concentrated gaming houses. Play kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Concentrated gaming houses. Play kept honest by compelled truth.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Concentrated gaming houses. Play kept honest by compelled truth.", excludes: Object.freeze(["caster"]) }),
   ]),
   "Gaming houses packed together, kept honest by compelled truth.": Object.freeze([
-    Object.freeze({ text: "Gaming houses packed together, kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Gaming houses packed together, kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Gaming houses packed together, kept honest by compelled truth.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Gaming houses packed together, kept honest by compelled truth.", excludes: Object.freeze(["caster"]) }),
   ]),
   "A great many gaming houses, with compelled truth to enforce fair play.": Object.freeze([
-    Object.freeze({ text: "A great many gaming houses, with compelled truth to enforce fair play.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "A great many gaming houses, with compelled truth to enforce fair play.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A great many gaming houses, with compelled truth to enforce fair play.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "A great many gaming houses, with compelled truth to enforce fair play.", excludes: Object.freeze(["caster"]) }),
   ]),
 });
 
@@ -2309,8 +2310,8 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "Turns malted grain into ale by the barrel. Only bread takes more of the grain. It supplies both alehouses and homes.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA-8 row 3 (ww-1415)
   "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA-8 row 3 (ww-1415)
   "Malts barley for brewing on a modest scale, supplying the alehouses nearby. It needs grain to spare before it can work at all.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.": Object.freeze({ needs: Object.freeze(["institution: docks"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.": Object.freeze({ needs: Object.freeze(["institution: docks"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.": Object.freeze({ needs: Object.freeze(["goods by water"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.": Object.freeze({ needs: Object.freeze(["goods by water"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Takes pledges and lends at steep interest, no questions asked. The customers are labourers, journeymen, and others the banks refuse.": Object.freeze({ needs: Object.freeze(["institution: bank"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "High-interest loans against pledged goods, with no questions. For labourers, journeymen, and anyone the banks will not serve, it is the only lender.": Object.freeze({ needs: Object.freeze(["institution: bank"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Shared grain stores that even out the harvests and hold off famine.": Object.freeze({ excludes: Object.freeze(["crisis: famine"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)

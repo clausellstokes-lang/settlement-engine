@@ -31,8 +31,8 @@ describe('the rarer pairs', () => {
     const s = born('dfa-city-17', 'city');
     expect(deriveCriminalStructure(s)?.note).toMatch(/answers to one head, but it is too weak/);
     const lines = drawn(s, (d) => d.criminal.structure);
-    expect(lines.join('\n')).toMatch(/work together well enough/);
-    expect(lines.filter((l) => /who it is changes|No one boss/.test(l))).toEqual([]);
+    // ROUND 1 (2): a power this weak, with no gang's house, holds no routes (lines 1, 2 and 7), and the other lines ask for rival rings: the note above speaks alone
+    expect(lines).toEqual(['']);
   });
   test('295: where a gang holds districts, crime does not stay small because everyone knows who does it', () => {
     const s = born('dfa-city-10', 'city');
@@ -71,7 +71,9 @@ describe('the rarer pairs', () => {
     expect(controlHeldBy({ institutionalControl: 'unregulated', legality: 'regulated' })).toBe('governed');
     expect(controlHeldBy({ institutionalControl: 'unregulated', legality: 'tolerated' })).toBe('unregulated');
     expect(controlHeldBy({ institutionalControl: 'fragmented', legality: 'regulated' })).toBe('fragmented');
-    expect(summarizeMagic(born('sl-thorp-1', 'thorp', true))).toContain('Control: The government.');
+    // round 1, magic (the chair's word): below a village, where nobody works magic, nobody governs it and no law was made for it
+    expect(summarizeMagic(born('sl-thorp-1', 'thorp', true))).toEqual(expect.arrayContaining(['Control: None.', 'Legality: tolerated.']));
+    expect(summarizeMagic({ ...born('sl-thorp-1', 'thorp', true), tier: 'village' })).toContain('Control: The government.');
   });
 });
 

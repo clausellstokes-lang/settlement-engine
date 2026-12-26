@@ -147,9 +147,12 @@ describe('a line of the tables is told in quiet times and not in the crisis that
 describe('a sentence built in code reads the crisis', () => {
   test('the siege\'s note: a port still has its sea', () => {
     const note = STRESS_TYPE_MAP.under_siege.viabilityNote;
-    const at = (/** @type {string} */ route) => crisisHooks.crisisNoteFor?.({ config: { tradeRouteAccess: route }, stress: [{ type: 'under_siege' }] }, { viabilityNote: note });
-    expect(at('road')).toBe(note);
-    expect(at('port')).toMatch(/^Trade by road and gate has stopped, little comes in by sea/);
+    // R1 CRISIS, class 16 (2026-12-25): the ways in that a line lists are the ways the place has, so gates are named only where a wall stands
+    const at = (/** @type {string} */ route, /** @type {string[]} */ ...houses) => crisisHooks.crisisNoteFor?.({ config: { tradeRouteAccess: route }, institutions: houses.map((name) => ({ name })), stress: [{ type: 'under_siege' }] }, { viabilityNote: note });
+    expect(at('river', 'City walls and gates')).toBe(note);
+    expect(at('road')).toMatch(/^Nothing comes in or goes out, and only part/);
+    expect(at('port', 'City walls and gates')).toMatch(/^Trade by road and gate has stopped, little comes in by sea/);
+    expect(at('port')).toMatch(/^Trade by road has stopped, little comes in by sea/);
   });
   test('the reason for being here: no traffic told as flowing under a siege or in an outbreak', () => {
     const pool = ORIGIN_POOLS.crossroads;
@@ -181,7 +184,7 @@ describe('a sentence built in code reads the crisis', () => {
 /** What no page of a besieged settlement says: people or goods coming in openly, or a trade told as running. */
 const NEVER_UNDER_SIEGE = Object.freeze([
   /any ship can sail in/, /come on market days/, /the (?:port brings|crossroads brings) in/, /The timber (?:rafts|carts) stopped coming a month ago/,
-  /The road trade is steady/, /Port trade is strong/, /sustained by strong \w+ trade/, /the people who buy from this place are going elsewhere/, /the place lives by being far away/, /held only by townsfolk who would/,
+  /The road trade is steady/, /Port trade is strong/, /sustained by strong \w+ trade/, /the people who buy from this place are going elsewhere/, /few would come this far|little here worth taking/, /* ROUND 1 (2026-12-25): the reason the record holds, for the line that is gone */ /held only by townsfolk who would/,
   /Mooring rights at the quay/, /The upkeep of the roads/, /International merchants\. Letters of credit accepted\./, /Merchants from abroad\. Letters of credit are honoured\./, /works? well enough: order kept and its own way paid/,
 ]);
 
@@ -191,7 +194,7 @@ describe('settlements born under a siege', () => {
     await loadGenerationLawPayloads();
     const born = (/** @type {string} */ seed, /** @type {string} */ settType, /** @type {string} */ tradeRouteAccess, /** @type {string[]} */ selectedStresses) => generateSettlementPipeline(
       birthConfig({ ...DEFAULT_CONFIG, settType, tradeRouteAccess, selectedStresses, selectedStressesRandom: false }), null, { seed, customContent: {} });
-    for (const size of ['hamlet', 'village', 'town', 'city', 'metropolis']) for (const route of ['road', 'river', 'port', 'crossroads']) {
+    for (const size of ['hamlet', 'village', 'town', 'city', 'metropolis']) for (const route of ['road', 'river', 'port', 'crossroads', 'isolated']) { // ROUND 1: an isolated place says that few would come this far
       const seed = `siege-lines-${size}-${route}`;
       towns.push({ seed, siege: born(seed, size, route, ['under_siege']), calm: born(seed, size, route, []) });
     }

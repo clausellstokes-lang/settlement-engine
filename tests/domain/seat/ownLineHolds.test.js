@@ -8,6 +8,7 @@ import { HOLDER_LINES, HOLDER_LINES_BEFORE, holderLineIn } from '../../../src/ge
 import { withTrueOwnLines } from '../../../src/generators/power/ownLines.js';
 import { isAnOpeningOfTheForge } from '../../../src/data/powerOpenings.js';
 import { inSeatWords } from '../../../src/generators/power/claimStanding.js';
+import { lineSaidAnew } from '../../../src/domain/display/linesSaidAnew.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT } from '../../../src/domain/factions/clergyLines.js';
 
@@ -84,7 +85,7 @@ describe('a power somebody stands first of', () => {
   test.each(LEADERLESS)('%s', (was, is) => {
     const rows = [row("The People's Cause", 20, `Organized. ${was} More.`, { of: 'government' })];
     expect(shown(place(rows, { npcs: [person("The People's Cause", 'Town crier')] }), "The People's Cause")).toBe(`Organized. ${is} More.`);
-    expect(shown(place(rows), "The People's Cause")).toContain(was);
+    expect(shown(place(rows), "The People's Cause")).toContain(lineSaidAnew(was)); // where nobody leads the claim stands, in today's words
     expect(is).not.toMatch(/no single leader|nobody over them/);
   });
 });

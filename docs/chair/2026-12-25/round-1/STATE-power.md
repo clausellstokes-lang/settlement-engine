@@ -127,3 +127,5 @@ Institutions:
 144. One of the lord's choosing governs here.
 Power, a power's card, by its culture:
 145. There are clergy here, but they have little say in how the place is run; organized crime has pushed them aside.
+Defence, a crime:
+146. They get past the port officials with bribes. (by water, where nobody patrols)
