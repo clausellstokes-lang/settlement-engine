@@ -37,7 +37,8 @@ Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The se
 ## Open, in this order
 1. THE CONTINUATION is not proved (see THE TRIAL): the second telling goes on from the first, but says some sentences again. Its prompt is the next to mend:
    scripts/enhance-trial/run.ts and readers.ts with `--only town,later`.
-2. Readers of contradictions over every choice as the prompts stand now (readers.ts --what contradictions,open), and the choices over hamlet and city, blind.
+2. The first choice: its contradictions since the cure (readers.ts --what contradictions --tag cured), and smaller calls for it, since it thinks as long as the
+   third now (enhancePrice.ts, callLetters; its rooms are then to be measured anew, and its price falls or rises with them). Hamlet and city, blind.
 3. A run of the worst metropolis at the third choice against the clock; until then the town and the city stand for it.
 4. The gates of the end commit (types, strict types, lint, deno check and lint, the edge tests, the migration tests, build), then "ENHANCE ENGINE END:".
 Next command: `deno run -A --config deno.json scripts/enhance-trial/run.ts --out <folder> --no-limit --only town,later` (README.md beside it).
@@ -106,29 +107,30 @@ The last reading thinks little at every choice: on the same texts it found as mu
 Seconds of the longest call of each stage in the trial, as measured, and in brackets what the same answers take at sixty tokens a second.
 | | account | texts and notes | last reading |
 |---|---|---|---|
-| town, first choice | 8 (17) | 32 (87) | 46 (95) |
+| town, first choice | 11 (25) | 47 (132) | 42 (108) |
 | town, second choice | 2 (3) | 35 (69) | 37 (72) |
 | town, third choice | 8 (13) | 35 (70) | 32 (61) |
-| city, first choice | 8 (17) | 32 (87) | 45 (113) |
+| city, first choice | 11 (25) | 47 (132) | 45 (113) |
 | city, second choice | 3 (3) | 20 (37) | 44 (87) |
-| city, third choice | 8 (13) | 35 (73) | 40 (79) |
-The first choice's first two stages were measured on a village after its cure (a call is as large there as in a city), and the city's third choice before its
-calls were made smaller, with the stage of the texts taken from town and village after it. The third choice's calls were cut from 3,200 letters to 2,200 because
-the longest needed some 100 seconds at sixty tokens a second; they need 70 to 73 now.
+| city, third choice | 7 (12) | 39 (71) | 45 (84) |
+The city's first choice was run before its cure; its first two stages are the town's after it, whose calls are as large. The third choice's calls were cut from
+3,200 letters to 2,200 because the longest needed some 100 seconds at sixty tokens a second; they need 70 to 73 now.
 The run ends at 130 s, its texts and notes at 80 s. As the models write today every run ends well inside it. At sixty tokens a second, less than half of today's
 speed, a run would not fit: the longest calls of the texts and most last readings would be cut off, their texts stand as they were or unread, and their share of
 the credits comes back.
 
 ## THE TRIAL
-AS IT STANDS on 2026-12-26, 12:35 UTC. Blind: fifteen votes for each settlement, three models as readers, passages without a mark; passed at two in three.
-| | no name lost, no number changed, no stranger | blind, village | blind, town | the new thing asked for |
-|---|---|---|---|---|
-| first choice (Apprentice) | PASS | PASS, 15 of 15, after its cure | being read after its cure (10 of 15 before) | PASS before its cure |
-| second choice (Scribe) | PASS | PASS, 14 of 15 | PASS, 14 of 15 | seen in five fitting places; one arguable contradiction |
-| third choice (Master Scribe) | PASS | PASS, 13 of 15 | PASS, 15 of 15 | not read yet |
+AS IT STANDS on 2026-12-26, 12:40 UTC. Blind: fifteen votes for each settlement, three models as readers, passages without a mark; passed at two in three.
+| | no name lost, no number changed, no stranger | blind, village | blind, town | contradictions, village and town | the new thing asked for |
+|---|---|---|---|---|---|
+| first choice (Apprentice) | PASS | PASS, 15 of 15, after its cure | PASS, 10 of 15, after its cure: just two in three | not read since its cure | PASS before its cure |
+| second choice (Scribe) | PASS | PASS, 14 of 15 | PASS, 14 of 15 | no certain new one, two arguable in the village; three old ones cured in each | five fitting places; one arguable contradiction |
+| third choice (Master Scribe) | PASS | PASS, 13 of 15 | PASS, 15 of 15 | PASS, no new one; four old ones cured in each | not read yet |
+- THE FIRST CHOICE IS THE WEAKEST. It wins, but in the town not as clearly as the other two, and it leaves about a third of the texts as they stood. Where it
+  lost, the plain page's history told better what of the past is still open. Whether that is enough for a choice that is sold is the first chair's.
 - THE CURE OF THE FIRST CHOICE: left alone it adorned, and readers took the plain text (6 of 15 for the village). Told to say it plainly it came to 9; with one
   step of effort more (medium to high) to 15. Both are in: the rule for this choice alone (prompts.ts, SAY_IT_PLAINLY), the effort in enhancePrice.ts.
-- NOT PROVED YET: contradictions as a clean reader finds them, on the prompts as they stand; the continuation. Of the continuation two choices were read: both go
+- NOT PROVED YET: contradictions at the first choice since its cure; the continuation. Of the continuation two choices were read: both go
   on from the first telling and tell of the new seat and the new rivals; the lost ware was told by the second choice and missed by the first (before its cure);
   sentences come back that stood in the first telling, so by the letter of the order it FAILS. Part of the contradictions found there are the trial's own: it
   swaps the seat and leaves the record's old line about the power that lost it.
@@ -136,12 +138,12 @@ AS IT STANDS on 2026-12-26, 12:35 UTC. Blind: fifteen votes for each settlement,
   earlier one:
   | | first | second | third | going on adds (first, second, third) |
   |---|---|---|---|---|
-  | thorp | 5 to 5 | 7 to 8 | 8 to 9 |  |
-  | hamlet | 5 to 6 | 7 to 9 | 9 to 12 |  |
-  | village | 6 to 10 | 9 to 15 | 11 to 18 | 0; 0 to 1; 0 to 1 |
-  | town | 8 to 15 | 12 to 24 | 15 to 29 | 0 to 1; 0 to 1; 0 to 1 |
-  | city | 13 to 26 | 21 to 42 | 25 to 52 |  |
-  | metropolis | 22 to 27 | 37 to 45 | 45 to 56 | 0 to 1; 1 to 2; 1 to 2 |
+  | thorp | 6 to 6 | 7 to 8 | 8 to 9 |  |
+  | hamlet | 6 to 7 | 7 to 9 | 9 to 12 |  |
+  | village | 7 to 12 | 9 to 15 | 11 to 18 | 0; 0 to 1; 0 to 1 |
+  | town | 10 to 18 | 12 to 24 | 15 to 29 | 0 to 1; 0 to 1; 0 to 1 |
+  | city | 16 to 31 | 21 to 42 | 25 to 52 |  |
+  | metropolis | 27 to 33 | 37 to 45 | 45 to 56 | 0 to 1; 1 to 2; 1 to 2 |
   The most a spend may be is 80, above the dearest of these going on from an earlier one; a settlement dearer than that is refused before anything is charged.
 
 What was changed in the words, and why (generate-narrative/prompts.ts):

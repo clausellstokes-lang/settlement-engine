@@ -361,7 +361,7 @@ function standingOf(s: any): ReadLine[] {
 
 const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is]), ...(t.gm ? { gm: true as const } : null), text });
 /** Tokens of corrections: a fixed room, and more where there is more to read. */
-export const readingTokens = (texts: Text[]) => Math.max(1_600, texts.length * 10);
+export const readingTokens = (texts: Text[]) => Math.max(1_700, texts.length * 10);
 
 /** Of the account and the notes, those the players read too. */
 const OPEN_NOTES = new Set(['thesis', 'identityMarkers']);

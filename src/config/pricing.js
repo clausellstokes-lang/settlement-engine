@@ -106,12 +106,12 @@ export const ENHANCEMENT_CHOICES = Object.freeze([
  * each size (the engine of src; scripts/enhance-trial/prices.ts reckons them for the engine the server carries). A settlement's own price is its quote, which the server works out; these are for a page that names no settlement.
  */
 export const ENHANCEMENT_EXAMPLES = Object.freeze([
-  Object.freeze({ size: 'thorp', quick: [5, 5], fine: [7, 8], finest: [8, 9] }),
-  Object.freeze({ size: 'hamlet', quick: [5, 6], fine: [7, 9], finest: [9, 12] }),
-  Object.freeze({ size: 'village', quick: [6, 10], fine: [9, 15], finest: [11, 18] }),
-  Object.freeze({ size: 'town', quick: [8, 15], fine: [12, 24], finest: [15, 29] }),
-  Object.freeze({ size: 'city', quick: [13, 26], fine: [21, 42], finest: [25, 52] }),
-  Object.freeze({ size: 'metropolis', quick: [22, 27], fine: [37, 45], finest: [45, 56] }),
+  Object.freeze({ size: 'thorp', quick: [6, 6], fine: [7, 8], finest: [8, 9] }),
+  Object.freeze({ size: 'hamlet', quick: [6, 7], fine: [7, 9], finest: [9, 12] }),
+  Object.freeze({ size: 'village', quick: [7, 12], fine: [9, 15], finest: [11, 18] }),
+  Object.freeze({ size: 'town', quick: [10, 18], fine: [12, 24], finest: [15, 29] }),
+  Object.freeze({ size: 'city', quick: [16, 31], fine: [21, 42], finest: [25, 52] }),
+  Object.freeze({ size: 'metropolis', quick: [27, 33], fine: [37, 45], finest: [45, 56] }),
 ]);
 /** What a press that names no choice is served as. */
 export const DEFAULT_ENHANCEMENT_CHOICE = 'fine';

@@ -267,7 +267,10 @@ scopedEnv.test('narrative: gone and out of time, it ends at its deadline inside 
   assertEquals([r.inTime, r.rpc.filter((fn) => fn === 'finish_enhancement').length, r.rpc.filter((fn) => fn === 'refund_credits').length], [true, 0, 1]);
   // Its calls were cut by the deadline: each is counted at no less than it can have cost.
   assertEquals(r.rows.length, r.calls.length);
-  r.rows.slice(1).forEach((row, i) => atMost(row, r.calls[i + 1]));
+  // Side by side they end in no order: each row is held against its own call, by what each was allowed to write.
+  const byOutput = <T>(list: T[], of: (x: T) => number) => [...list].sort((x, y) => of(x) - of(y));
+  const calls = byOutput(r.calls.slice(1), (c) => mostOf(JSON.parse(c.body)).output);
+  byOutput(r.rows.slice(1), (row) => Number(row.output_tokens)).forEach((row, i) => atMost(row, calls[i]));
 });
 
 scopedEnv.test('a wait before a retry ends with the reader: no second call goes out', async () => {

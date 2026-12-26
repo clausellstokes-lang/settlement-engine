@@ -45,7 +45,7 @@ Deno.test('the sum counts every call whole: its letters a tenth dearer than meas
   // As the trial left them (2026-12-26): what a call may write, by hand.
   assertEquals(LETTERS_PER_TOKEN, 2.7);
   assertEquals(CHOICE_KEYS.map((k) => ENHANCE_CHOICES[k].room), [
-    { thesis: 1_300, texts: 5_250, notes: 4_700, reading: 6_850 }, { thesis: 400, texts: 3_900, notes: 2_050, reading: 4_800 }, { thesis: 900, texts: 4_050, notes: 3_500, reading: 4_200 },
+    { thesis: 1_650, texts: 7_950, notes: 5_650, reading: 7_100 }, { thesis: 400, texts: 3_900, notes: 2_050, reading: 4_800 }, { thesis: 900, texts: 4_050, notes: 3_950, reading: 4_400 },
   ]);
   assertEquals(CHOICE_KEYS.map((k) => (['thesis', 'texts', 'notes', 'reading'] as const).map((kind) => effortOf(k, kind))), [['high', 'high', 'high', 'low'], ['medium', 'medium', 'medium', 'low'], ['high', 'high', 'high', 'low']]);
 });
