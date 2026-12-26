@@ -43,8 +43,8 @@
  *               its mark is "Curtailed by the war." No other crisis reads it
  *   working animals
  *               (WM1, the same ruling) the working animals a row hires out or keeps for hire: horse and cart hire, the
- *               stables' and the pack-animal trade's. A war stops it ONLY where the page prints the paddocks' line ("Every
- *               sound animal of working age has a receipt"; `warTakesOf`); its mark is "Curtailed by the war."
+ *               stables' and the pack-animal trade's. A war stops it ONLY where the page prints the paddocks' line ("Where
+ *               the sound ones stood there is a receipt now"; `warTakesOf`); its mark is "Curtailed by the war."
  *
  * EVERY KEY IS DECLARED: every service name of `institutionServices.js :: INSTITUTION_SERVICES` and of the informal rows
  * `servicesGenerator.js` writes, and every catalogue id of `institutionalCatalog.js` (the walker,

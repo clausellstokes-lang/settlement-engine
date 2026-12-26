@@ -44,7 +44,8 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-349 on the ties lane)
   // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-52, Oddkatla Vermundardóttir and Ásvé Kolbrandsdóttir)
   // RE-AIMED 2026-12-25 (R1 TIES: the line before it tells of votes too, so it asks a seat of the one who brings them): the lowest r2r-hamlet that prints it (was r2r-hamlet-57)
-  ['r2r-hamlet-86', 'Xiang Zihao voted against Yuan Yafang on a small matter', 'Xiang Zihao spoke against Yuan Yafang on a small matter last week, and she keeps asking why.'],
+  // RE-AIMED 2026-12-25 (R2 PERSONS: whoever rules does not back openly one whom the hall hunts): the lowest r2r-hamlet that prints it (was r2r-hamlet-86)
+  ['r2r-hamlet-145', 'Saqr ibn Kamāl al-Shahhāmī voted against Bushrā bint Thābit on a small matter', 'Saqr ibn Kamāl al-Shahhāmī spoke against Bushrā bint Thābit on a small matter last week, and she keeps asking why.'],
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
   // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the
   // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)

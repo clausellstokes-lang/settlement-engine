@@ -105,7 +105,7 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
 
   it('an old seizure of power goes no way that the hidden power alone goes', () => {
     leaves(forged(333, { priorityMilitary: 95 }), 'economy', 'economic pressure');
-    leaves(forged(189, { priorityMilitary: 95 }), 'military', 'armed negotiation');
+    leaves(forged(189, { priorityMilitary: 95 }), 'military', 'armed coercion');
   });
 
   it('with any power\'s card closed no note that rests on a share is told; every other stands', () => {
@@ -137,7 +137,7 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
   const renamed = (s, category) => ({ ...s, powerStructure: { ...s.powerStructure, factions: s.powerStructure.factions.map((f) => (f.category === category ? { ...f, faction: 'The Iron Hand', formerNames: [f.faction], hidden: true } : f)) } });
 
   it('an old seizure of power goes no way of a hidden power by a name it had', () => {
-    for (const [n, category, way] of [[333, 'economy', 'economic pressure'], [189, 'military', 'armed negotiation']]) {
+    for (const [n, category, way] of [[333, 'economy', 'economic pressure'], [189, 'military', 'armed coercion']]) {
       const s = forged(n, { priorityMilitary: 95 });
       expect(past(pageOf(s)), 'positive control').toContain(way);
       // anchored: the same words stand on the open page above

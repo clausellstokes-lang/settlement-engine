@@ -9,7 +9,7 @@
  *                     with", or its twin where no smith stands). The page prints it under Plot Hooks.
  *   working animals   the arrival scene the record holds (`arrivalScene`) is the war's line of the paddocks
  *                     (`data/narrativeData.js :: STRESS_DESCS.wartime`: "Most of the horses in … are old, or lame, or foals. Where
- *                     sound animal of working age has a receipt where it used to be"). The page prints it on the Overview.
+ *                     the sound ones stood there is a receipt now"), or that line as an older record holds it. The page prints it on the Overview.
  *
  * WHY THIS LEAF: a row that lives on iron (the smiths' forge work) or on working animals (horse and cart hire, the
  * stables, the pack-animal trade) printed bare beside the page's own word that the war took them (BAR5-AUDIT-B, LAW 2's
@@ -32,8 +32,8 @@ export const WAR_TAKES_IRON = 'iron';
 export const WAR_TAKES_ANIMALS = 'working animals';
 
 
-/** The fixed clause of the war's paddocks line (`narrativeData.js :: STRESS_DESCS.wartime`). */
-export const RECEIPTS = /\bEvery sound animal of working age has a receipt\b/;
+/** The fixed clause of the war's paddocks line (`narrativeData.js :: STRESS_DESCS.wartime`), and the one it had before R2 PERSONS, class 4, which saved settlements hold. */
+export const RECEIPTS = /\bWhere the sound ones stood there is a receipt now\b|\bEvery sound animal of working age has a receipt\b/;
 
 /** Each record's reading, once a record. @type {WeakMap<object, ReadonlyArray<string>>} */
 const READ = new WeakMap();
