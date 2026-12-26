@@ -2,6 +2,8 @@
 
 Lane `lane/r2-after-2026-12-25`, cut from the joined copy at 72c291af. The list is `after.md` beside this file (11 classes), the way of working `ORDER.md`.
 
+The eleven classes are closed. One test is red by this lane's merges and is left for the chair (`seatKept`, below).
+
 ## What stands
 - CLASS 11, cured. The pages named under "What changes" are the pages where the words stand.
   - One table says where each part of the record is printed, and each field that is printed elsewhere (`src/copy/townPages.js`: PART_PAGE, WORDS_PAGE, FIELD_PAGES,
@@ -94,6 +96,15 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
   `src/generators/people/wantsStand.js` (how often a want is dealt again): for the chair to close.
 - presumedThings.walker, red on the start commit too, gains two rows by this lane, for the chair to close: `src/generators/history/troubleHooksOf.js` (the pool of a trouble in
   its settled order, asked row by row after it) and `src/components/townPages/saidOnPages.js` (the incomes off the two lists, read as Economics prints them).
+- `goalSentencesOnceInTown`: a want that a birth's finished record refuses is marked there as one that the last pass says over; its count of sentences said twice is
+  untouched, and it found one fault of this lane, which is cured (a want dealt again could repeat a sentence that somebody had kept).
+- New against the start commit and red with the lanes merged in, not by this one:
+  - r1-crisis, red on that lane by the same names: `pageFramesRanked`, `siegeLinesCure` (one case), `factLayers.walker` (the register of the pools), `proseEntryContradiction.walker`,
+    `proseWaveGate.walker` and `samenessHideable.walker` (one count each), `ruinFilterRoster.walker` (one reader more).
+  - The joined copy, red there by the same names: `oneSpelling.walker` (three), `seedNeverRendered.walker`, `tuningRegister.walker` (two rows whose numbers live elsewhere now).
+  - `whatChangesFollows`: its largest settlement runs past the time limit of the test on the start commit too; under load the city does as well.
+- Every other red in the files that were run is red on the start commit too, by the same name; so is the size of the worker's bundle (`generationWorkerLazy`), which is only
+  measured where a build lies beside the tests.
 - `seatKept.test.js`, one case, "the Elders, on the list again, have their part of the whole": RED, and new against the start commit. In one village the Elders' figure is
   two points off where the test allows one. A famine that came while another power ruled raised a quarrel between that power's rivals; with the Elders back, that quarrel
   stands where the Elders' own would have (since r1-crisis a quarrel is over a matter that both of its powers could claim). The test is not touched: whether such a quarrel

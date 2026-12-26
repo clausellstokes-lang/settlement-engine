@@ -80,7 +80,7 @@ export function withWant(card, vantage, was) {
   return next;
 }
 
-/** How often the wants are dealt before a short and a long of one family are let stand. */
+/** How often the wants are dealt before a short and a long of one family, or one sentence of two people, are let stand. */
 const TRIES = 4;
 /**
  * The refused wants dealt again by the deal itself, whole cards at a time; the other want of the same person stays as it was.
@@ -104,6 +104,10 @@ export function dealtOverTheRefused(s, refused, stream, deal) {
       if (short && short === long) next.add(id); // two wants, two families, as at a birth
       return card;
     });
+    // no sentence twice in one settlement: the deal did not know the other want of whoever kept it
+    const heldBy = new Map();
+    for (const p of s.npcs) for (const v of VANTAGES) if (p.goal?.[v]) heldBy.set(p.goal[v], (heldBy.get(p.goal[v]) ?? 0) + 1);
+    for (const p of s.npcs) if (open.has(String(p.id)) && VANTAGES.some((v) => refused.get(String(p.id))?.has(v) && heldBy.get(p.goal?.[v]) > 1)) next.add(String(p.id));
     open = next;
   }
 }
