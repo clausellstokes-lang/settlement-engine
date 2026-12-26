@@ -1,5 +1,30 @@
 # STATE: round 2, persons, ties and voices that deny another page
 
+## STOPPED 2026-12-26 07:22 UTC
+
+For somebody who knows nothing of the work so far. The owner's stop reached this lane after its end line; nothing was under way.
+
+- Finished and proved: all thirteen classes of persons.md, at 294b141953 (first line "R2 PERSONS END:"), pushed through the hook. "What stands" says how and where, class by class.
+  Run on 294b141953 or on the same tree before it was committed: types, strict types, lint, the build, the boot smoke, both sweeps, tests/domain/people,
+  espionageRiderDormancyFence, and the tests that the last merge touched.
+  Run on f439e9a579 only, the merge before it: the long list of named tests under "What is red, and why", and the wider measurement of the classes.
+  Between the two lie eight small commits of lane/join-7-2026-12-25 and one count in tests/lint/presumedThings.shared.mjs.
+- Half done: nothing. No patch is laid by, and nothing of this lane is unpushed.
+- Red, and why: see "What is red, and why". No red was found that is this lane's alone.
+- The sweeps know the phrases listed in tests/helpers/round2Persons.js and no others. A slip said in other words would pass them.
+
+Open questions, each with advice:
+
+1. A to F under "More than words" wait for the owner. Advice: keep all six. F must stay: without the pins the built site did not start.
+2. The lists that only shrink and the recorded settlements still hold the old state. Advice: close them once, on the joined copy, when every lane is in, and not on a lane.
+3. If lane/join-7-2026-12-25 has moved past 9211ccf979: merge it, make the census anew (node scripts/wiring-census.mjs, then npm run gen:dossier-prose), and run both sweeps.
+   Advice: look first at linesThatFit.js, historyShown.js and moodOfPlace.js, where every merge so far has met. Keep both sides' lines.
+4. A saved settlement is told rightly on every page, and its stored words are not written over. Advice: leave it so.
+
+Words of the chair that stood nowhere on this lane: finished lanes are read by a second chair, whose board was to be docs/chair/2026-12-26/reads/BOARD.md on
+lane/reads-2026-12-26 (the file was not there when it was looked for). A lane that is sent back cures the points as classes and ends again; one that is cleared
+is taken into the joined copy without more. No reading of this lane is known here.
+
 Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to work is ORDER.md. lane/slips-people-2026-12-25 is merged in at its end,
 and lane/join-7-2026-12-25 up to 9211ccf979 (the round of seven with it).
 
@@ -51,7 +76,7 @@ Nothing is left to do on this lane. The owner may strike A to F.
 
 ## What is red, and why
 
-Every red below is red on lane/join-7-2026-12-25 at the merged commit too, by the same name; the texts were laid side by side as well.
+Every red below was found on f439e9a579 and is red on lane/join-7-2026-12-25 at 9df3f0578b too, by the same name; the texts were laid side by side as well.
 Run by name on the merged tree: every test that names a file of this lane, every test that reads the whole of src, tests/domain/coherence, tests/domain/townEdit,
 tests/domain/people, and the tests of the pressing line. espionageRiderDormancyFence is green and its number has not moved.
 
