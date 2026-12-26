@@ -81,7 +81,7 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
   tests/property/espionageRiderDormancyFence.test.js is green and its number has not moved.
 
 ## Red, and why
-- Set to the new truth, each with the reason in its line: `houseAdd`, `houseCrisis`, `houseGoods`, `removePerson`, `personAttribute`, `personAttributeConstraint`,
+- Set to the new truth, each with the reason in its line: `houseAdd`, `houseCrisis`, `houseGoods`, `importCures` (a want to buy iron goes with the iron), `removePerson`, `personAttribute`, `personAttributeConstraint`,
   `personAttributeGoal`, `personAttributePresentation`, `personAttributeSecret`, `townPlacePage`, `tailTies3Batch1` (two settlements re-keyed), `bar3PlacesRows` (the river line),
   `storedHookShown` (a birth stores no refused hook any more, so one is laid as an older settlement keeps it), `slipsEconomyWords` (one line, by r2-trade's class 12).
 - Lists that name every reader with its reason have a row for the lane's new files: `economyReadModelCoverage.walker`, `houseDescReader.walker`, `ruinFilterRoster.walker`,
