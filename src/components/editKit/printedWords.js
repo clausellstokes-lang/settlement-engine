@@ -1,4 +1,4 @@
-import { partAt, partFields } from '../../domain/editKit/partFields.js';
+import { itemPartAddress, partAt, partFields } from '../../domain/editKit/partFields.js';
 import { hookPlace } from '../../domain/editKit/hookSlots.js';
 import { churchLineShown, constraintShown } from '../../domain/display/churchLinesElsewhere.js'; import { arrivalSceneShown } from '../../domain/display/arrivalSceneShown.js'; import { crimeLineShown } from '../../domain/display/crimeKindsShown.js';
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js';
@@ -36,7 +36,7 @@ const SAID = Object.freeze({
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
   'crimePattern.desc': (words, _part, s) => crimeLineShown(words, s),
   'person.activeConstraint': (words, part, s) => constraintShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
-  'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf, incomeRowsToday(s)),
+  'income.desc': (_words, part, s) => { const rows = incomeRowsToday(s), at = itemPartAddress('income', part); return incomeDescShown(s, rows.find((row) => itemPartAddress('income', row) === at) ?? part, ordinaryIncomeLineOf, rows); },
 });
 const HOOKS = new Set(['plotHooks', 'hook', 'line']);
 

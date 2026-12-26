@@ -133,17 +133,17 @@ export function incomeDescShown(town, src, ordinaryOf = null, printed = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ source?: unknown, percentage?: unknown }} */ (src), printed))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ percentage?: unknown }} */ (src), printed))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */
 const LARGEST_CLAIM = ', one of the largest sources of public money', LARGEST_AMONG = 3;
-/** An income is called one of the largest by its share, not by its name: below the first three printed, or where it brings nothing in today, the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ source?: unknown, percentage?: unknown } | null | undefined} src @param {ReadonlyArray<unknown> | null} printed @returns {unknown} */
+/** An income is called one of the largest by its share, not by its name: below the first three printed, or where it brings nothing in today, the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ percentage?: unknown } | null | undefined} src a row of `printed` @param {ReadonlyArray<unknown> | null} printed @returns {unknown} */
 function bySize(desc, town, src, printed) {
   if (typeof desc !== 'string' || !desc.includes(LARGEST_CLAIM)) return desc;
-  const all = /** @type {ReadonlyArray<typeof src>} */ (printed ?? /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources ?? []);
-  const own = all.find((row) => row?.source === src?.source) ?? src, share = Number(own?.percentage);
-  return share > 0 && all.indexOf(own) < LARGEST_AMONG && all.filter((row) => Number(row?.percentage) > share).length < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
+  const told = /** @type {ReadonlyArray<typeof src>} */ (printed ?? /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources ?? []);
+  const share = Number(src?.percentage);
+  return share > 0 && told.indexOf(src) < LARGEST_AMONG && told.filter((row) => Number(row?.percentage) > share).length < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
 }
 
 /** The metal share's title (`crisisDependence.js :: INCOME_TRADE_HOUSES`). */

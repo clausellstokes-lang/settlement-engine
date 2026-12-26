@@ -98,6 +98,8 @@ New sentence 13: "The settlement is under siege. Little or no trade gets through
 
 Rows of the sweep: two under class 1 in tests/helpers/round2Trade.js, the rest in round2TradeGoods.test.js and round2TradeIncomes.test.js, all red on the join's head and green here. The sweep's own reading of a ground that a famine failed follows point 4.
 
+Register that moved: presumedThings, one row. The first note of coherenceNotePrinted.js stood there undeclared under its old wording and stands there now under its new one.
+
 # The second kind: an import taken off that nobody felt
 
 An import that its maker takes off, with nobody else bringing it, now runs down the line as in a siege: the ware stands at three times its price, every institution that works with it is short or stopped, and its goods and services follow. Nothing moves at a birth: a settlement is read this way only once a line was taken off its lists. No row, no heading, no kind of mark and no draw is new.
