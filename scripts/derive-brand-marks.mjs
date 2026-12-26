@@ -244,16 +244,21 @@ const CARD_SHEET = Object.freeze({ left: 158, top: 132, width: 884, height: 400,
 /** The palette's quality (measured 2026-12-26: 567,276 B and 181 colours at 80, the wax without a step in it; 623,497 B at 84). */
 const CARD_QUALITY = 80;
 
-/** Across the head of the card the bare arrow (lib/bareArrow.mjs), rim to rim at the painting's own size, and on each of its three free lengths of wood one word, in the ink of the painted ones. */
-export const CARD_ARROW = Object.freeze({ words: Object.freeze(['Freedom', 'Consequence', 'Exploration']), size: 35, colour: '#1E0801', baseline: 45 });
+/**
+ * Across the head of the card the bare arrow (lib/bareArrow.mjs), rim to rim, and on each of its three free lengths of wood
+ * one word, in the ink of the painted ones. `long`: how long it is in the painting's own pixels, drawn a quarter smaller than
+ * painted. At that length the feather ends first and the second twine binds bare wood just past its tip, as on a real arrow
+ * (the owner, 2026-12-26: "it has to come after it"); the first twine ends where the feather begins.
+ */
+export const CARD_ARROW = Object.freeze({ words: Object.freeze(['Freedom', 'Consequence', 'Exploration']), long: 1588, size: 33, colour: '#1E0801', baseline: 36 });
 
 /** Across its foot the ribbon: the middle of its torn head, how far that wanders and how softly it ends, and the ribbon's two tones, left to right. On it stands one line in the palette's gold, in the italic and leaning `lean` degrees more than that does by itself. */
 export const CARD_LINE = Object.freeze({ text: 'Our Towns Hold Together. Yours Can Too.', size: 34, colour: '#D9B566', top: 578, lean: 10 });
 export const CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) });
 
 /** The plaque with the name, cut out of the arrow by its own rim, and under it the card's own line, as wide as the plaque, each centred on the sheet. */
-export const CARD_PLAQUE = Object.freeze({ width: 640, top: 186 });
-export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), light: 'For', size: 74, colour: '#1B1408', top: 303, step: 83 });
+export const CARD_PLAQUE = Object.freeze({ width: 640, top: 176 });
+export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), light: 'For', size: 74, colour: '#1B1408', top: 293, step: 83 });
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
  * See "THE ENCODER IS NOT THE SAME ON EVERY PLATFORM" in the header for why these
@@ -699,11 +704,13 @@ async function main() {
     const { data, info } = await sharp(readFileSync(resolve(ROOT, rel))).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
     return { data, width: info.width, height: info.height };
   };
-  const bare = bareArrow(await raw(STRIP), await raw(FILLER), CARD.w);
-  const arrow = await sharp(bare.data, { raw: { width: bare.width, height: bare.height, channels: 4 } }).keepMetadata().png().toBuffer();
+  const bare = bareArrow(await raw(STRIP), await raw(FILLER), CARD_ARROW.long);
+  const small = CARD.w / CARD_ARROW.long;
+  const arrow = await sharp(bare.data, { raw: { width: bare.width, height: bare.height, channels: 4 } })
+    .resize(CARD.w, Math.round(bare.height * small), { kernel: 'lanczos3', fit: 'fill' }).keepMetadata().png().toBuffer();
   const onWood = await Promise.all(CARD_ARROW.words.map(async (word, i) => {
     const set = outlineLine(lora, word, CARD_ARROW.size, CARD_ARROW.colour);
-    const [a, b] = bare.fields[i];
+    const [a, b] = bare.fields[i].map((x) => x * small);
     return {
       input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(),
       top: Math.round(CARD_ARROW.baseline - (lora.ascent * CARD_ARROW.size) / lora.unitsPerEm),

@@ -86,7 +86,7 @@ import {
   SEAL, SIGNATURE_FIELDS, STRIP, WAX, WORDMARK,
   foreignStackLine, mintComparisonMode, runningSignature,
 } from '../../scripts/derive-brand-marks.mjs';
-import { TWINES, bareArrow } from '../../scripts/lib/bareArrow.mjs';
+import { FEATHER, TWINES, bareArrow } from '../../scripts/lib/bareArrow.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const DERIVE = join(ROOT, 'scripts', 'derive-brand-marks.mjs');
@@ -767,18 +767,18 @@ describe('the card of a link is a page of the site made small, at the size the m
       return { data, width: info.width, height: info.height };
     };
     const strip = await pixels(STRIP);
-    const arrow = bareArrow(strip, await pixels(FILLER), CARD.w);
-    expect([arrow.width, arrow.height]).toEqual([CARD.w, strip.height]);
+    const arrow = bareArrow(strip, await pixels(FILLER), CARD_ARROW.long);
+    expect([arrow.width, arrow.height]).toEqual([CARD_ARROW.long, strip.height]);
     const at = (p, x, y) => [...p.data.subarray((y * p.width + x) * 4, (y * p.width + x) * 4 + 4)];
     // a column of the shaft is twine where its reds are nearly alone; the runs of such columns are the twines
     const crimson = ([r, g, b]) => r > 40 && r > 2.6 * g && r > 1.7 * b;
     const twine = (p, x) => { let n = 0; for (let y = 4; y < 60; y += 1) if (crimson(at(p, x, y))) n += 1; return n > 18; };
     const runs = [];
-    for (let x = 0; x < CARD.w; x += 1) if (twine(arrow, x)) { if (runs.length && x - runs[runs.length - 1][1] <= 6) runs[runs.length - 1][1] = x; else runs.push([x, x]); }
+    for (let x = 0; x < arrow.width; x += 1) if (twine(arrow, x)) { if (runs.length && x - runs[runs.length - 1][1] <= 6) runs[runs.length - 1][1] = x; else runs.push([x, x]); }
     const middles = runs.filter(([a, b]) => b - a > 12).map(([a, b]) => (a + b) / 2);
     const { back, head } = TWINES;
     const [one, two, three] = arrow.fields;
-    const want = [(back.x0 + back.x1) / 2, (one[1] + two[0]) / 2, (two[1] + three[0]) / 2, (head.x0 + head.x1) / 2 + CARD.w - strip.width];
+    const want = [(back.x0 + back.x1) / 2, (one[1] + two[0]) / 2, (two[1] + three[0]) / 2, (head.x0 + head.x1) / 2 + arrow.width - strip.width];
     expect(middles, 'behind the feather, two on the open shaft, at the head').toHaveLength(4);
     middles.forEach((m, i) => expect(Math.abs(m - want[i]), `twine ${i + 1} stands at ${m}, not ${want[i]}`).toBeLessThan(8));
     const lengths = arrow.fields.map(([a, b]) => b - a);
@@ -789,9 +789,26 @@ describe('the card of a link is a page of the site made small, at the size the m
       for (let x = from + 10; x < to - 8; x += 1) for (let y = 10; y < 52; y += 1) { const [r, g, b] = at(arrow, x, y); if (r < 70 || (r - g < 24 && g - b > 24)) ink += 1; }
     }
     expect(ink, 'a letter or a plate is left on the wood').toBeLessThan(40);
-    // the feather and the head are the strip's, pixel for pixel
-    for (const [x, y] of [[60, 150], [160, 140], [300, 110]]) expect(at(arrow, x, y)).toEqual(at(strip, x, y));
-    for (const [x, y] of [[2000, 40], [2080, 30], [1960, 95]]) expect(at(arrow, x + CARD.w - strip.width, y)).toEqual(at(strip, x, y));
+    // the feather and the head are the strip's, pixel for pixel; the feather stands as far on as sets it free of the twine behind it
+    for (const [x, y] of [[60, 150], [160, 140], [300, 110]]) expect(at(arrow, x + FEATHER.shift, y)).toEqual(at(strip, x, y));
+    for (const [x, y] of [[2000, 40], [2080, 30], [1960, 95]]) expect(at(arrow, x + arrow.width - strip.width, y)).toEqual(at(strip, x, y));
+    // the feather lies between two twines and under neither (the owner, 2026-12-26: the second twine "has to come after it"; then "the back
+    // part of the feather is overlapping with the first twine"): under the wood it begins just after the first and ends just before the second
+    const seen = (x, y) => at(arrow, x, y)[3] > 24;
+    for (const y of [66, 68, 70, 72]) {
+      const row = [];
+      for (let x = back.x1 + 3; x < one[1]; x += 1) if (seen(x, y)) row.push(x);
+      expect(row[0] - back.x1, `row ${y}: from the first twine to the feather`).toBeLessThan(12);
+      expect(one[1] - row[row.length - 1], `row ${y}: from the feather to the second twine`).toBeGreaterThan(3);
+      expect(one[1] - row[row.length - 1], `row ${y}: from the feather to the second twine`).toBeLessThan(16);
+    }
+    // and where its vane sweeps back below the first twine there is air between the two
+    for (let x = back.x0 + 3; x < back.x1; x += 3) {
+      let foot = 60;
+      while (seen(x, foot + 1)) foot += 1;
+      expect(foot, `column ${x}: the twine runs on into the feather`).toBeLessThan(72);
+      for (let y = foot + 1; y < foot + 12; y += 1) expect(seen(x, y), `column ${x}, row ${y}: the feather touches the first twine`).toBe(false);
+    }
   });
 
   it('the shipped card shows the arrow with its three words, the plaque with its seal, the line on the sheet in ink, the ribbon with its line in gold, and the grain of the skin', async () => {
@@ -815,9 +832,9 @@ describe('the card of a link is a page of the site made small, at the size the m
     const wax = ([r, g, b]) => r > 70 && r > 2.2 * g && r > 2.2 * b;
     // each of the three lengths of wood carries its word, clear of the twines beside it
     expect(CARD_ARROW.words).toEqual(['Freedom', 'Consequence', 'Exploration']);
-    for (const [i, [a, b]] of [[136, 371], [420, 655], [713, 948]].entries()) {
-      expect(count(a, b, 14, 58, ink), `"${CARD_ARROW.words[i]}" is not on the wood`).toBeGreaterThan(1100);
-      for (const [from, to] of [[a, a + 6], [b - 6, b]]) expect(count(from, to, 14, 50, ink), `"${CARD_ARROW.words[i]}" touches a twine`).toBe(0);
+    for (const [i, [a, b]] of [[97, 377], [411, 691], [731, 1011]].entries()) {
+      expect(count(a, b, 9, 46, ink), `"${CARD_ARROW.words[i]}" is not on the wood`).toBeGreaterThan(900);
+      for (const [from, to] of [[a, a + 20], [b - 20, b]]) expect(count(from, to, 9, 44, ink), `"${CARD_ARROW.words[i]}" stands near a twine`).toBe(0);
     }
     // the plaque, its letters and the seal in it
     const mid = CARD.w / 2;

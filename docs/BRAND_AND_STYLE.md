@@ -1665,11 +1665,12 @@ ever reaches a card (`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
 
 Every other page shows the house card. It is a page of the site made small. Across its head lies the arrow without its
 menu and its plates. Four of its twines stay: one behind the feather, one at the head, and two between them that part the
-shaft into three equal lengths. Each length carries one word: "Freedom", "Consequence", "Exploration". They stand on the
-card alone. Across its foot lies the dark ribbon with its torn head, and on it, in gold, "Our Towns Hold Together. Yours
-Can Too." Between them, on one skin of vellum, lies the Realm's table under a slight veil of the paper's tone, and on it a
-sheet whose edge fades out softly. On the sheet stand the plaque and, as wide as it, "Living Worlds *For* Game Masters" in ink.
-Under the card a chat prints the title "Forge your next world today!".
+shaft into three equal lengths. The feather lies between two of them, as on a real arrow: it begins where the one behind it
+ends, and the next binds bare wood just past its tip. No twine lies across it. Each length carries one word: "Freedom",
+"Consequence", "Exploration". They stand on the card alone. Across its foot lies the dark ribbon with its torn head, and on
+it, in gold, "Our Towns Hold Together. Yours Can Too." Between them, on one skin of vellum, lies the Realm's table under a
+slight veil of the paper's tone, and on it a sheet whose edge fades out softly. On the sheet stand the plaque and, as wide as
+it, "Living Worlds *For* Game Masters" in ink. Under the card a chat prints the title "Forge your next world today!".
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1679,9 +1680,10 @@ Under the card a chat prints the title "Forge your next world today!".
 | The sheet | The hair side of the vellum, `#F4E9CF` | `tone: '#F4E9CF'` | `scripts/derive-brand-marks.mjs` |
 | The fade of its edge | 190 px at the sides, 96 px above, 104 px below | `side: 190, head: 96, foot: 104` | `scripts/derive-brand-marks.mjs` |
 | The grain, under the painting too | 3 times a page's own, since a card is shown small | `CARD_GRAIN = 3` | `scripts/derive-brand-marks.mjs` |
-| The words on the arrow | Lora bold, 35 px, `#1E0801`, the ink of the painted words | `size: 35, colour: '#1E0801', baseline: 45` | `scripts/derive-brand-marks.mjs` |
-| The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 186 })` | `scripts/derive-brand-marks.mjs` |
-| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408`; the small word "For" in light Lora italic | `light: 'For', size: 74, colour: '#1B1408', top: 303, step: 83` | `scripts/derive-brand-marks.mjs` |
+| The arrow | 1588 px of the painting from rim to rim, a quarter smaller than painted | `long: 1588` | `scripts/derive-brand-marks.mjs` |
+| The words on the arrow | Lora bold, 33 px, `#1E0801`, the ink of the painted words | `size: 33, colour: '#1E0801', baseline: 36` | `scripts/derive-brand-marks.mjs` |
+| The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 176 })` | `scripts/derive-brand-marks.mjs` |
+| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408`; the small word "For" in light Lora italic | `light: 'For', size: 74, colour: '#1B1408', top: 293, step: 83` | `scripts/derive-brand-marks.mjs` |
 | The line on the ribbon | Lora italic, 34 px, `#D9B566`, leaning 10 degrees more than by itself | `size: 34, colour: '#D9B566', top: 578, lean: 10` | `scripts/derive-brand-marks.mjs` |
 | The ribbon | From 556 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
 
