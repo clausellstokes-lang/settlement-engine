@@ -91,7 +91,9 @@ FOUND IN PASSING, NOT CURED: after a change of size, a conflict that had passed 
 the new size drew over the same issue (two conflicts, one issue). The working sets a conflict it did not draw aside by its two
 powers, not by its issue; it does the same with a conflict its maker gave other powers.
 
-RED AND WHY, THE FIFTH TURN. The joined lane was merged a fourth time before these runs, with no knot.
+RED AND WHY, THE FIFTH TURN. The joined lane was merged a fourth time before these runs, with no knot. It moved once more after them,
+by tests and its record alone (no file under src), and was merged a fifth time; on that tree the turn's own tests, the three sweeps,
+the fence and the census of streams were run again, green.
 - tests/domain/townEdit and tests/domain/coherence, every file by name, with the named tests of the store and the pages that the turn
   touches and tests/property/espionageRiderDormancyFence.test.js (138 files): green. The fence's number did not move.
 - The walkers of tests/lint and the tests of tests/build by name, without the nine closed files: every file that fails here was run on
