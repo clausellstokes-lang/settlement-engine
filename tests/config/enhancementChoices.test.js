@@ -4,9 +4,9 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  DEFAULT_ENHANCEMENT_CHOICE, ENHANCEMENT_CHOICES, FREE_FIRST_ENHANCEMENT_CHOICE, modelNameOf,
+  DEFAULT_ENHANCEMENT_CHOICE, ENHANCEMENT_CHOICES, modelNameOf,
 } from '../../src/config/pricing.js';
-import { CHOICE_KEYS, CLAUDE_RATES, DEFAULT_CHOICE, ENHANCE_CHOICES, FREE_FIRST_CHOICE } from '../../supabase/functions/_shared/enhancePrice.ts';
+import { CHOICE_KEYS, CLAUDE_RATES, DEFAULT_CHOICE, ENHANCE_CHOICES } from '../../supabase/functions/_shared/enhancePrice.ts';
 import { scrubRegister } from '../../supabase/functions/generate-narrative/register.ts';
 import { scrubClerkRegister } from '../../src/lib/ai.js';
 
@@ -14,7 +14,8 @@ describe('the choices of an enhancement', () => {
   it('are the same three on the page and on the server, in the same order', () => {
     expect(ENHANCEMENT_CHOICES.map(({ key, model, effort }) => ({ key, model, effort })))
       .toEqual(CHOICE_KEYS.map((key) => ({ key, model: ENHANCE_CHOICES[key].model, effort: ENHANCE_CHOICES[key].effort })));
-    expect([DEFAULT_ENHANCEMENT_CHOICE, FREE_FIRST_ENHANCEMENT_CHOICE]).toEqual([DEFAULT_CHOICE, FREE_FIRST_CHOICE]);
+    expect(DEFAULT_ENHANCEMENT_CHOICE).toBe(DEFAULT_CHOICE);
+    expect(ENHANCEMENT_CHOICES.map(({ name }) => name)).toEqual(['Apprentice', 'Scribe', 'Master Scribe']);
   });
   it('are served by Claude alone, by models whose rates are known, and each has a name a reader knows', () => {
     for (const { model, modelLabel } of ENHANCEMENT_CHOICES) {

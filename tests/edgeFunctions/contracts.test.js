@@ -1144,10 +1144,10 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
   let src;
   beforeAll(() => { src = readFunction('create-checkout'); });
 
-  it('exposes active credit packs (25 / 60 / 150)', () => {
+  it('exposes active credit packs (25 / 60 / 132)', () => {
     expect(src).toMatch(/credits_25/);
     expect(src).toMatch(/credits_60/);
-    expect(src).toMatch(/credits_150/);
+    expect(src).toMatch(/credits_132/);
   });
 
   it('exposes premium subscription product', () => {
@@ -1174,7 +1174,8 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
     expect(src).toMatch(/single_dossier:\s*Deno\.env\.get\(['"]STRIPE_PRICE_SINGLE_DOSSIER['"]\)/);
   });
 
-  it('keeps legacy SKUs reachable for refund/replay (5/15/40/10/50)', () => {
+  it('keeps legacy SKUs reachable for refund/replay (5/15/40/10/50/150)', () => {
+    expect(src).toMatch(/credits_150:/);
     expect(src).toMatch(/credits_5:/);
     expect(src).toMatch(/credits_15:/);
     expect(src).toMatch(/credits_40:/);
@@ -1185,6 +1186,7 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
   it('CREDIT_AMOUNTS map matches PRICE_MAP keys', () => {
     expect(src).toMatch(/credits_25:\s*25/);
     expect(src).toMatch(/credits_60:\s*60/);
+    expect(src).toMatch(/credits_132:\s*132/);
     expect(src).toMatch(/credits_150:\s*150/);
   });
 
@@ -1489,7 +1491,7 @@ describe('Tier 3.3 — product catalog drift between checkout + webhook', () => 
 
     // Each product MUST either be handled by the webhook, OR be a
     // credit pack (handled by the generic `credits > 0` branch).
-    const CREDIT_PACK_KEYS = ['credits_5', 'credits_10', 'credits_15', 'credits_25', 'credits_40', 'credits_50', 'credits_60', 'credits_150'];
+    const CREDIT_PACK_KEYS = ['credits_5', 'credits_10', 'credits_15', 'credits_25', 'credits_40', 'credits_50', 'credits_60', 'credits_132', 'credits_150'];
     for (const key of productKeys) {
       if (CREDIT_PACK_KEYS.includes(key)) continue;
       expect(webhook, `webhook missing handler for ${key}`).toMatch(new RegExp(`['"]${key}['"]`));

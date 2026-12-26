@@ -19,7 +19,9 @@ const scopedEnv = installScopedTestEnv({
   STRIPE_PRICE_SURVEYOR: 'price_surveyor',
   TURNSTILE_SECRET_KEY: null,
 });
-const { handleCreateCheckout } = await import('./index.ts');
+const { handleCreateCheckout: door } = await import('./index.ts');
+/** The single PDF is off sale (whatIsOnSale.test.ts); the road it was sold by stands, and is held open here to be tested. */
+const handleCreateCheckout: typeof door = (r, deps = {}) => door(r, { singleDossierOnSale: true, ...deps });
 scopedEnv.release();
 
 type Row = Record<string, unknown>;

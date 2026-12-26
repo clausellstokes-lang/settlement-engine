@@ -10,9 +10,23 @@ Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The se
 - Section 4: supabase/migrations/271_enhancements.sql, written, applied nowhere.
 - Section 5: create-checkout honours `returnTo` for signed-in credit packs (create-checkout/returnTo.ts).
 
-## Open
-- Section 6: the trial (scripts/enhance-trial) is running once more on the changed words; its verdict per choice.
-- The end commit. Rulings asked: below.
+## Amended (Amendments 1 to 6 read at 10:25 UTC: they had waited unread since 09:08, and nothing before this push knew of them)
+Stands since then:
+- pricing.js: `name` of the three choices (Apprentice, Scribe, Master Scribe); `SINGLE_DOSSIER_ON_SALE = false`, the same word in _shared/purchases.ts;
+  the packs 25, 60 and 132 (`credits_132`, secret `STRIPE_PRICE_CREDITS_132`), their price a credit and their discount worked out, never typed.
+- The two switches (`creditsOpen(userId?)`): `PURCHASES_OPEN`, `CREDITS_OPEN`, `CREDITS_TESTERS`. create-checkout answers 403 `purchases_not_open` or
+  403 `not_on_sale` (a past pack, the single PDF). Four states and a tester: create-checkout/whatIsOnSale.test.ts.
+- `STRIPE_AUTOMATIC_TAX`. scripts/deploy.sh and docs/DEPLOY.md ("Opening credits"); no secret is printed or shown while it is typed.
+- The grants row for 270's `set_example_address`.
+
+## Open, in this order
+1. First to stand: quote and press without anything free, `not_saved`, one run at a time, a run that goes on without its reader, the kept row with its two
+   versions, `continuesFrom` in the contract. The commit says "ENGINE CONTRACT STANDS, AMENDED:".
+2. The texts a maker can write by hand, `enhancement.words` and `over`, the reader's face, the players' copy.
+3. The events, the staff's numbers, the partial refund looked up.
+4. The trial, the prices for the six sizes, what a continuation adds.
+If time were short, what could wait until after the opening: the staff's numbers (the rows are written from the first run on, so nothing is lost by drawing
+them later) and `continuesFrom` (its column would stand, the choice not be drawn). Nothing of 1, nothing of 2 and none of the events could.
 
 ## THE CONTRACT, for the page
 - QUOTE. `{"type":"quote","settlement":...}` answers `{"ok":true,"choices":[{"key","credits"} x3],"free":"quick"|null}`. 429 above its own light limit.
