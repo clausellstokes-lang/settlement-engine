@@ -3,47 +3,36 @@
 Lane: lane/r3-crises-2026-12-26, cut from the joined copy at 9211ccf9. No pull request, by the order.
 Field: the five crises no round had read (recently_betrayed, infiltrated, insurgency, slave_revolt, wartime), two crises at once, and a crisis taken away again.
 
-## STOPPED 07:25 UTC, 2026-12-26
+## NOW (2026-12-26, taken up again at 08:05 UTC)
 
-All work was stopped by the chair. Whoever goes on needs only this file, crises.md beside it, and docs/chair/2026-12-25/round-2/ORDER.md.
+The owner's line binds this lane: what somebody meets who forges with the button, reads and makes one change or two is cured; the rest stands under "Left for after the opening". No new search.
 
-### Finished and proved
-- The reading, the list (crises.md) and crises.mjs, which forges and changes the settlements that were read.
-- The cures of classes 1 to 43, at commits 53b9e60538 and ff4ced4aa5; the joined copy is in at its head 096f81229c.
-- Their sweeps, tests/domain/coherence/round3Crises.test.js and round3CrisesChanged.test.js: written red on 9211ccf9 and green here for the helper's questions 1 to 40. Types, strict types and lint: green at ff4ced4aa5 (the push hook).
-- Compared with the start commit on seven of the settlements that were read, the stored record moved in the words of a tie (class 19) and in nothing else. That is a look at seven, no proof.
+### Done
+- The newest head of the joined copy, b2d019e5, is merged in.
+- The sweeps on this head: births green. Of the changed settlements one question was red, 18, and the question was wrong: rounds that were changed are walked still, so a night watch stands beside them. It asks that now of patrols that have stopped.
+- The sweep of changed settlements is two files, each under a minute: round3CrisesChanged.test.js (a crisis laid on) and round3CrisesTaken.test.js (one taken away). No birth and no question was dropped.
+- Two finds of other readers were asked in a run. Both stand; neither falls under the owner's line (see "Left for after the opening", 1 and 2).
 
-### Half done
-1. The questions 41 to 46 in tests/helpers/round3CrisesFaults.js and the births added for them at the end of TOWNS in round3Crises.test.js were run by hand, by a script outside the repository, and not yet as the test files. Run both files again on this head and on 9211ccf9: `npx vitest run --maxWorkers=2 tests/domain/coherence/round3`.
-2. The named tests of the touched files against the start commit: started twice, never finished (the machine ran out of memory with a type check beside three workers). NO RESULT IS KNOWN. Expect reds where a test holds an old sentence letter for letter; "New words" below says each new one.
-3. Not asked at all yet: tests/property/espionageRiderDormancyFence.test.js, the recorded settlements and view models, the build, boot-smoke, the ring check, the lists that only shrink.
-4. The time of each sweep file alone (it must stay under a minute; two at once beside other work took longer).
+### In hand
+1. The sweeps on 9211ccf979; the fence of the riders.
+2. The named tests of the touched files with the folders tests/domain/coherence and tests/domain/townEdit, in eight parts, two workers; their reds against the joined copy.
+3. Build, boot-smoke, types, strict types, lint. Then the end commit, "R3 CRISES END:".
 
-### What was to come next, in this order
-1. Point 1 and the fence. 2. The named tests in eight parts, two workers, nothing beside them; then the red files over 9211ccf9 in a second worktree. 3. Set the tests whose ground was changed on purpose to the new sentence, with one line of reason. 4. Fetch and merge the newest head of lane/join-7-2026-12-25, run the sweeps again. 5. Build, boot-smoke. 6. The end commit, "R3 CRISES END:".
+### After the join: THEIRS
+Six questions of tests/helpers/round3CrisesFaults.js (3, 12, 35, 37, 38, 40) are counted by nobody here, because other lanes cure their classes. When those lanes are joined: set `THEIRS = Object.freeze([])`, run `npx vitest run --maxWorkers=2 tests/domain/coherence/round3Crises`, and a question that is red then is open again. 35 stays in the list (below, 3).
 
-### Red, and why
-Nothing is known to be red. That is because the named tests have not been read, not because they are green.
-
-### Open questions, each with advice
-- The claimants of an empty seat and the creditor's agent stay when their crisis is taken away (see "For the owner", 2). Advice: let them stay; they are members of a standing power by the rule in src/generators/people/crisisPeople.js.
-- src/data/powerSays has lines that contradict a betrayal without a known culprit and an infiltration nobody knows of (crises.md, "After the join"). The order leaves that folder alone. Advice: ask the owner, for a reader meets them on the Power page.
-- The six questions in THEIRS (the helper) wait for other lanes. Advice: when those lanes are joined, empty THEIRS and run the sweeps; a question that is red then is open again.
-- An occupation laid on a settlement can name the old government wrongly in the pressure line (question 35). Seldom, and its root was not found. Look first at src/generators/narrativeGenerator.js :: townsRulersOf.
-
-### The chair's words for this lane that stand nowhere else on it
-- The second half: merge the joined copy's newest head before the last run, and again before the end; what the other lanes cured falls off the list. A class whose root lies in a file that a lane still at work holds waits under "After the join", unless the cure is one line there.
-- Musts first: a line that is plainly false, a page that breaks, a maker's word that is lost, a contradiction a reader meets on the first pages.
-- Each class ends with its sweep over fresh births and changed settlements, under a minute a file, red on the start commit.
-- src/pdf is being given a new look by three other lanes: a fault that stands only in the book goes into the list and is not cured here.
-- Words are cured, not figures; no draw moves; nothing new is built. What is more than words stands under "For the owner".
-- The last commit begins "R3 CRISES END:". The closing message has at most 30 lines: first what is still wrong, then the classes with their share before and after, which stand there and nowhere on the lane. After it a second chair reads the lane: docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26.
+## Left for after the opening
+1. A revolt laid on a settlement under an insurgency gives the insurgency's power another name, and its person leaves with the old one; when the revolt is taken away the power is back and nobody is named for it. No line denies another. Root: src/domain/townEdit/houseCrisis.js, the faces of powers that a crisis raises are made when one is laid on alone.
+2. After an occupation is laid and lifted the notable connection on Overview may be another one than before. It is a true tie of the same settlement. The memory would be new.
+3. The pressure line of an occupation can name the old government wrongly (question 35). Seldom; its root was not found. Look first at src/generators/narrativeGenerator.js :: townsRulersOf.
+4. src/data/powerSays has lines that contradict a betrayal without a known culprit and an infiltration nobody knows of (crises.md, "After the join"). Left alone by the order.
+5. The claimants of an empty seat and the creditor's agent stay when their crisis is taken away: decided, they are members of a standing power.
 
 ## What stands
 - crises.mjs beside this file forges sixteen settlements of the field and changes twelve of them. Their pages were read, one reader each.
 - crises.md beside this file: the classes, their roots, the cures meant.
 - THE CURES of classes 1 to 43 are laid, but for the ones named under "Left".
-- THE SWEEPS: tests/domain/coherence/round3Crises.test.js (births under each of the five and under eight pairs) and round3CrisesChanged.test.js (a crisis laid on, a second one, and the first or the second of two taken away). The questions, one a class, stand in tests/helpers/round3CrisesFaults.js; their numbers are the helper's own, not the list's. Red on 9211ccf9, green here. The helper also counts six classes that a lane still at work cures (THEIRS), which the sweeps leave to that lane.
+- THE SWEEPS: tests/domain/coherence/round3Crises.test.js (births under each of the five and under eight pairs), round3CrisesChanged.test.js (a crisis laid on, and a second one) and round3CrisesTaken.test.js (the first or the second of two taken away). The questions, one a class, stand in tests/helpers/round3CrisesFaults.js; their numbers are the helper's own, not the list's. Red on 9211ccf9, green here. The helper also counts six classes that a lane still at work cures (THEIRS), which the sweeps leave to that lane.
 
 ## Where each cure stands
 - The crisis page, its cast and its hooks: src/domain/crisis/{crisisCast,crisisPage,crisisHooks}.js. The record's words stay the keys; what is printed for them stands beside them.
@@ -55,11 +44,8 @@ Nothing is known to be red. That is because the named tests have not been read, 
 - People: src/domain/people/linesThatFit.js, src/domain/voices/roots.js, npcInteriorityRead.js.
 - A crisis taken away: src/domain/townEdit/{houseCrisis,goneWords}.js.
 
-## What is next
-- The named tests against the start commit; the newest head of the joined copy; the last run.
-
 ## Left
-- Whatever stands under "After the join, or not this lane's" in crises.md.
+- "Left for after the opening", above, and whatever stands under "After the join, or not this lane's" in crises.md.
 
 ## New words
 1. "Food is short already, and every newcomer has to be fed. There will not be work for everyone, and some newcomers will steal." Crisis and Overview, the newcomers beside a famine or a siege; the second sentence stood.
@@ -101,4 +87,4 @@ Nothing is known to be red. That is because the named tests have not been read, 
 2. Everybody whom an infiltration brings leaves with it, as the inquiry's leader and the newcomers' speaker already do. Two more kinds stay as they were, by the rule that a member of a standing power is that power's own: the claimants whom an empty seat brings stay as lords, and the creditor's agent as a merchant. If they too should leave when the crisis is taken away, say so.
 
 ## Red, and why
-See STOPPED, at the head.
+See NOW, at the head.
