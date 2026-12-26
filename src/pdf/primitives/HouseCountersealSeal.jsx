@@ -31,12 +31,12 @@ export function countersealEmblemName(seed) {
  * @param {number} [props.size=14]
  * @param {'light'|'dark'} [props.mode='light']
  */
-export function HouseCountersealSeal({ seed, size = 14, mode = 'light' }) {
+export function HouseCountersealSeal({ seed, size = 14, mode = 'light', ink = null }) {
   if (!seed) return null;
   const name = countersealEmblemName(seed);
   const nodes = EMBLEM_PATHS[name];
   if (!nodes) return null;
-  const p = devicePalette(mode);
+  const p = ink ? { ink } : devicePalette(mode);
   const strokeCommon = { fill: 'none', stroke: p.ink, strokeLineCap: 'round', strokeLineJoin: 'round' };
   return (
     <Svg width={size} height={size} viewBox={`0 0 ${EMBLEM_VIEWBOX} ${EMBLEM_VIEWBOX}`}>

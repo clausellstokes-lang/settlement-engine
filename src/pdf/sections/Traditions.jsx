@@ -61,9 +61,32 @@ function provenanceLine(rec, nameById = null) {
 }
 
 /**
- * @param {{ settlement?: { traditions?: unknown, name?: string }, narrativeMode?: boolean, vm?: unknown, customTraditions?: unknown }} props
+ * The page as the site shows it, composed by the caller: each row { name, word, when, text, quote: { text, name, role } | null, keptBy, lastHeld,
+ * provenance }; what is missing leaves its line out.
  */
-export function Traditions({ settlement, chapter = null, narrativeMode, voices = null, customTraditions = null, nameById = null }) {
+function ComposedTraditions({ settlement, chapter = null, narrativeMode = false, page }) {
+  return (
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
+      <ChapterBand chapter={chapter} title="Traditions" />
+      {page.map((t, i) => (
+        <View key={`${t.name}-${i}`} wrap={false} style={{ paddingTop: i ? 9 : 2, paddingBottom: 10, borderBottom: i < page.length - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
+          <Text style={{ ...type.sub, marginBottom: 2 }}>{t.name}</Text>
+          {t.when || t.word ? <Text style={{ ...type.small, color: palette.muted, marginBottom: 3 }}>{[t.word, t.when].filter(Boolean).join(' · ')}</Text> : null}
+          {t.text ? <Text style={type.body}>{t.text}</Text> : null}
+          {t.quote?.text ? <Text style={{ ...type.small, fontStyle: 'italic', marginTop: 3 }}>{`“${t.quote.text}”`}<Text style={{ fontStyle: 'normal', color: palette.muted }}>{`  ${[t.quote.name, t.quote.role].filter(Boolean).join(', ')}`}</Text></Text> : null}
+          {t.keptBy || t.lastHeld ? <Text style={type.small}>{[t.keptBy && `Kept by: ${t.keptBy}`, t.lastHeld && `Last held: ${t.lastHeld}`].filter(Boolean).join(' · ')}</Text> : null}
+          {t.provenance ? <Text style={{ ...type.small, fontStyle: 'italic', color: palette.muted }}>{t.provenance}</Text> : null}
+        </View>
+      ))}
+    </PageChrome>
+  );
+}
+
+/**
+ * @param {{ settlement?: { traditions?: unknown, name?: string }, chapter?: any, narrativeMode?: boolean, vm?: unknown, page?: any[]|null, voices?: any, nameById?: any, customTraditions?: unknown }} props
+ */
+export function Traditions({ settlement, chapter = null, narrativeMode, page = null, voices = null, customTraditions = null, nameById = null }) {
+  if (Array.isArray(page) && page.length) return <ComposedTraditions settlement={settlement} chapter={chapter} narrativeMode={narrativeMode} page={page} />;
   const mirror = settlement && Array.isArray(settlement.traditions) ? settlement.traditions : null;
   const lit = !!(mirror && mirror.length);
   const dmRites = !lit && Array.isArray(customTraditions) && customTraditions.length > 0 ? customTraditions : null;
@@ -72,7 +95,7 @@ export function Traditions({ settlement, chapter = null, narrativeMode, voices =
   const descriptionSet = descriptionSetOf(settlement, 'owner', lit ? [] : dmRites);
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Traditions"

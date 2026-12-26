@@ -17,7 +17,7 @@ export function Timeline({ settlement, chapter = null, narrativeMode, vm }) {
   const log = vm?.eventLog || [];
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Timeline"

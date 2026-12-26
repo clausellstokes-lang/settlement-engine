@@ -53,7 +53,7 @@ export function FactLine({ label, value }) {
 export function EntryBlock({ name, state = '', facts = [], children }) {
   const beside = facts.filter(Boolean);
   return (
-    <View wrap={false} style={{ paddingVertical: 3, borderBottom: `0.3pt solid ${palette.border}` }}>
+    <View wrap={false} style={{ paddingVertical: 2.7, borderBottom: `0.5pt solid ${palette.border}` }}>
       <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.second }}>
         <Text style={{ ...type.body_em, fontSize: pt['9.5'] }}>{safe(name)}</Text>
         {state ? <Text style={{ color: supplyInkOf(state) === 'quiet' ? palette.muted : palette.bad }}>{safe(` · ${state}`)}</Text> : null}
@@ -75,18 +75,23 @@ function ChainRow({ chain, word, mark, yieldsAs, instNames, town }) {
   return (
     <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} state={word}>
       {mark ? <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic' }}>{safe(mark)}</Text> : null}
-      <FactLine label="From" value={source ? `${printedName(goodNamePrinted(printedName(source)))}${chain.resourceDepleted ? ' (depleted)' : ''}` : ''} />
-      <FactLine label="Via" value={houses.join(', ')} />
-      <FactLine label={yieldsAs} value={outputs.join(', ')} />
+      <FactsInOne facts={[['From', source ? `${printedName(goodNamePrinted(printedName(source)))}${chain.resourceDepleted ? ' (depleted)' : ''}` : ''], ['Via', houses.join(', ')], [yieldsAs, outputs.join(', ')]]} />
     </EntryBlock>
   );
+}
+
+/** The facts under a chain's name, on one line one after the other. */
+function FactsInOne({ facts }) {
+  const said = facts.filter(([, v]) => v);
+  if (!said.length) return null;
+  return <Text style={type.small}>{said.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{safe(v)}</Text>)}</Text>;
 }
 
 /** One need: its name and how many chains serve it, then the chains. The name stays with its first chain. */
 function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
   return (
     <>
-      <Text minPresenceAhead={64} style={{ ...type.label, fontSize: pt['9'], color: palette.muted, marginTop: space.sm }}>
+      <Text minPresenceAhead={64} style={{ ...type.label, marginTop: 7.5, marginBottom: 1 }}>
         {tokenCase(printedName(printedGroupingOf(safe(needLabel || needKey))))} ({chains.length})
       </Text>
       {chains.map((c, i) => (

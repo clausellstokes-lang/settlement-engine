@@ -57,6 +57,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: true,
       defenseSecurity: true,
       historyFounding: true,
+      magic: true,
       viabilityAssessment: true,
       relationships: true,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
@@ -95,6 +96,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: true,
       defenseSecurity: true,
       historyFounding: true,
+      magic: true,
       viabilityAssessment: true,
       relationships: true,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
@@ -127,6 +129,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: false,
       defenseSecurity: false,
       historyFounding: false,
+      magic: false,
       viabilityAssessment: false,
       relationships: false,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
@@ -165,6 +168,7 @@ export const PDF_VARIANTS = {
       resourcesProduction: false,
       defenseSecurity: true,
       historyFounding: false,
+      magic: false,
       viabilityAssessment: false,
       relationships: true,
       // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.

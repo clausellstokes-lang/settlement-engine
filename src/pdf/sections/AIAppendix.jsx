@@ -18,26 +18,27 @@ import { Heading } from '../primitives/Heading.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { cap, oneCapital, safe } from '../lib/format.js';
 
+/** What the appendix has to say, part by part; the document prints the page and its tab only where one of them holds (ORDER, ruling 4). */
+function partsOf(vm) {
+  const a = vm?.aiAppendix;
+  return {
+    hasDmCompass: !!(a?.dmCompass && ((a.dmCompass.hooks || []).length || (a.dmCompass.redFlags || []).length || a.dmCompass.twist)),
+    hasIdentity: (a?.identityMarkers || []).length > 0,
+    hasFriction: (a?.frictionPoints || []).length > 0,
+    hasConnections: (a?.connectionsMap || []).length > 0,
+  };
+}
+/** @param {any} vm @returns {boolean} */
+export const appendixHolds = (vm) => Object.values(partsOf(vm)).some(Boolean);
+
 export function AIAppendix({ settlement, chapter = null, narrativeMode, vm }) {
   // Defence-in-depth: only render when narrative content actually exists.
-  if (!narrativeMode || !vm.aiAppendix) return null;
+  if (!narrativeMode || !appendixHolds(vm)) return null;
   const a = vm.aiAppendix;
-
-  const hasDmCompass = !!(a.dmCompass && (
-    (a.dmCompass.hooks || []).length ||
-    (a.dmCompass.redFlags || []).length ||
-    a.dmCompass.twist
-  ));
-  const hasIdentity = (a.identityMarkers || []).length > 0;
-  const hasFriction = (a.frictionPoints || []).length > 0;
-  const hasConnections = (a.connectionsMap || []).length > 0;
-
-  if (!hasDmCompass && !hasIdentity && !hasFriction && !hasConnections) {
-    return null;
-  }
+  const { hasDmCompass, hasIdentity, hasFriction, hasConnections } = partsOf(vm);
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <Section chapter={chapter} title="Guidance" accent={palette.ai}>
         {/* ── DM COMPASS ──────────────────────────────────────────── */}
         {hasDmCompass && (

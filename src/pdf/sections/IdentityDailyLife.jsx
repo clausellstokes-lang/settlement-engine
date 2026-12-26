@@ -9,9 +9,9 @@
  *   - daily.<time>
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
-import { ChapterBand, HairRule } from '../primitives/Dense.jsx';
+import { ChapterBand, HairRule, Ledger } from '../primitives/Dense.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { humanize, noLig } from '../lib/format.js';
@@ -45,7 +45,7 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
   ].filter(Boolean).join(' · ');
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Daily life"
@@ -115,10 +115,7 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
       {/* ── Structured cultural identity ─────────────────────── */}
       {(culture || cultureBlock.notesAuthored) && (
         <View style={{ marginBottom: space.sm }}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Culture</Text>
-          </GroupHead>
+          <Heading level={3}>Culture</Heading>
           {scopeLine && (
             <Text
               style={{
@@ -197,34 +194,7 @@ function CultureRows({ culture, rawRows, foodwaysLine, architectureLine }) {
 
   return (
     <View>
-      {rows.map(([label, value], index) => (
-        <View
-          key={`culture-${label}`}
-          style={{
-            flexDirection: 'row',
-            alignItems: 'flex-start',
-            paddingVertical: 2,
-            borderBottom: index < rows.length - 1
-              ? `0.3pt solid ${palette.border}`
-              : undefined,
-          }}
-        >
-          <Text
-            style={{
-              ...type.label_plain,
-              color: palette.muted,
-              width: 78,
-              fontSize: pt['7'],
-              marginRight: 5,
-            }}
-          >
-            {tokenCase(label)}
-          </Text>
-          <Text style={{ ...type.body, color: palette.ink, flex: 1, fontSize: pt['8.5'] }}>
-            {value}
-          </Text>
-        </View>
-      ))}
+      <Ledger labelWidth={78} rows={rows.map(([label, value]) => ({ label: tokenCase(label), value: '', after: value }))} />
     </View>
   );
 }

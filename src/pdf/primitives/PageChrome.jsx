@@ -1,85 +1,139 @@
 /**
- * PageChrome — wraps a Page with consistent header / footer / page-number.
+ * PageChrome: a page's frame. Every page of the dossier is a page of its own here too: it starts at the
+ * top of a new sheet, says at its head which settlement and which tab it belongs to, and the tab names there can be pressed on a screen.
  *
- * Every interior page in the dossier (everything except the cover) is built
- * by passing children to <PageChrome>. It renders an absolute-positioned
- * header (settlement name + edition badge) and footer (brand + page X / Y)
- * inside the marginTop / marginBottom regions of the page, leaving the body
- * area free for section content.
- *
- * The narrativeMode flag swaps the right-hand header chip for a slate
- * "Narrated" tag so a quick fan of the printed copy reads at-a-glance which
- * pages came from the AI lens vs raw data.
+ * All a frame knows comes in the page's `chapter` (its shape stands at the head of SettlementPDF.jsx). No hook stands here or anywhere under
+ * src/pdf, and no map lives in a module: the worker draws one document after another, and what one document knows must not reach the next.
  */
-import { Page, View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
-import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
+import { Page, View, Image, Link, Canvas } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
+import { palette, type, pageOf, groundOf, sheetStyle, SIZE } from '../theme.js';
+import { HouseCountersealSeal } from './HouseCountersealSeal.jsx';
+import { BRAND_SEAL_PNG } from '../assets/brandSeal.js';
+import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
+import NOTES_WORD from '../lib/notesWord.json';
 
-// ⛔ A FIXED TEXT CARRIES NO lineHeight (LANDING-7 lane C, 2026-11-06). @react-pdf/layout
-// re-resolves a page's ALREADY-resolved styles on every relayout of a page split
-// (relayoutPage → resolvePageStyles), and a resolved lineHeight is a bare number, so each
-// pass multiplies it by the fontSize again. A body node passes through a few relayouts; a
-// FIXED node is carried to every page of the chapter and compounds without bound —
-// `type.caption`'s 1.35 became 10.8 on page 1, 3.5e5 on page 2, ×64 a page after, and
-// 6.4e21 on page 11, where pdfkit refused the footer's border ("unsupported number"), so no
-// chapter of eleven pages or more could print (the metropolis Institutions chapter). The
-// footer is one line, so the font's own leading is the right one: the caption's family and
-// size, nothing to re-multiply. Pinned by tests/pdf/pageChromeFixedLeading.test.jsx.
-const FOOTER_TEXT = { fontFamily: type.caption.fontFamily, fontSize: type.caption.fontSize, color: palette.faint };
+// a fixed text carries no lineHeight (the renderer multiplies it at every relayout)
+const HEAD = { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.muted };
+const FOOT = { fontFamily: 'Nunito', fontSize: SIZE.label, color: palette.faint };
 
-export function PageChrome({ settlement, narrativeMode = false, children, ...pageProps }) {
-  const name = settlement?.name || 'Settlement';
-
+/** @param {{ size?: string }} props the sheet's size: its margins are the foot's too */
+export function Foot({ size = 'A4' }) {
+  const { marginH } = pageOf(size);
   return (
-    <Page size={pageGeo.A4.size} style={sheet.page} wrap {...pageProps}>
-      {/* ── Fixed header ──────────────────────────────────────────────── */}
-      <View
-        fixed
-        style={{
-          position: 'absolute',
-          top: 22,
-          left: pageGeo.A4.marginH,
-          right: pageGeo.A4.marginH,
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          borderBottom: `0.5pt solid ${palette.border}`,
-          paddingBottom: 6,
-        }}
-      >
-        <Text style={{ ...type.label, color: palette.muted }}>{name}</Text>
-        {narrativeMode ? (
-          <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ai }}>Narrated</Text>
-        ) : (
-          <Text style={{ ...type.label, color: palette.faint, fontSize: pt['8'] }}>
-            Settlement dossier
-          </Text>
-        )}
-      </View>
+    <View fixed style={{ position: 'absolute', bottom: 21, left: marginH, right: marginH, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}><Image src={BRAND_SEAL_PNG} style={{ height: 16, marginRight: 5 }} /><Text style={FOOT}>SettlementForge</Text></View>
+      <Text style={FOOT} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
+    </View>
+  );
+}
 
-      {/* ── Page body ─────────────────────────────────────────────────── */}
+/**
+ * The leaf a sheet stands on. In a bound book of vellum the yellower hair side always faces a hair side and the paler flesh side a flesh side, so
+ * two sheets that lie open together match and the next two differ. Four leaves, turned about for the left hand, give every sheet another than its neighbour.
+ * No leaves (plain paper, or a picture that could not be fetched): the sheet keeps its own ground.
+ * @param {{ leaves?: { hair1?: string|null, hair2?: string|null, flesh1?: string|null, flesh2?: string|null } | null }} props
+ */
+export function Leaf({ leaves = null }) {
+  if (!leaves) return null;
+  return (
+    <View fixed style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} render={({ pageNumber }) => {
+      const right = pageNumber % 2 === 1; const opening = Math.floor(pageNumber / 2); const n = Math.floor(opening / 2) % 2;
+      const src = leaves[`${opening % 2 ? 'hair' : 'flesh'}${(right ? n : 1 - n) + 1}`];
+      return src ? <Image src={src} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, ...(right ? {} : { transform: 'scale(-1, 1)' }) }} /> : null;
+    }} />
+  );
+}
+
+/**
+ * The head every page carries: whose dossier it is, the page's name from its second sheet on, and the tabs with the one it stands under.
+ * @param {{ name: string, title?: string, tab?: string, tabs?: string[], size?: string, narrated?: boolean }} props
+ */
+export function RunningHead({ name, title = '', tab = '', tabs = [], size = 'A4', narrated = false }) {
+  const line = `0.7pt solid ${palette.ink}`; const { marginH } = pageOf(size);
+  return (
+    <View fixed style={{ position: 'absolute', top: 21, left: marginH, right: marginH, height: 21, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'stretch' }}>
+      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'flex-end', borderBottom: line, paddingBottom: 5 }}>
+        <Text style={{ ...HEAD, fontWeight: 700, color: palette.ink }} render={({ subPageNumber }) => (subPageNumber > 1 && title ? `${name} · ${title}, continued` : name)} />
+        {narrated && <Text style={{ ...HEAD, fontStyle: 'italic', marginLeft: 9 }}>Narrated</Text>}
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'stretch' }}>
+        {tabs.map((t) => (t === tab
+          ? <View key={t} style={{ borderTop: line, borderLeft: line, borderRight: line, justifyContent: 'flex-end', paddingHorizontal: 9, paddingBottom: 5.7 }}><Text style={{ ...type.label, color: palette.ink, fontWeight: 800 }}>{t}</Text></View>
+          : <Link key={t} src={`#part-${t}`} style={{ textDecoration: 'none', justifyContent: 'flex-end', paddingHorizontal: 9, paddingBottom: 5, borderBottom: line }}><Text style={{ ...type.label, color: palette.faint }}>{t}</Text></Link>))}
+      </View>
+    </View>
+  );
+}
+
+const ROW = { fontFamily: 'Lora', fontSize: SIZE.entry, color: palette.second };
+/** A tab's title page: its name in the middle of a whole sheet, and under it the pages that belong to it, each with its number. */
+export function PartTitle({ part, name, pageNoOf, size = 'A4', paper = 'vellum', art = null }) {
+  const { width, height } = pageOf(size);
+  const rows = part.chapters.length; const block = 118 + rows * 23;
+  return (
+    <Page size={size} style={{ backgroundColor: groundOf(paper), padding: 0 }} id={`part-${part.title}`}>
+      <View style={{ height: height - 1 }}>
+      {art && paper !== 'plain' && <Image src={art} style={{ position: 'absolute', top: 0, left: 0, width: width + 1, height: height + 1 }} />}
+      <View style={{ position: 'absolute', top: (height - block) / 2, left: 0, right: 0, alignItems: 'center' }}>
+        <HouseCountersealSeal seed={name} size={20} ink={palette.muted} />
+        <Text style={{ ...type.label, marginTop: 9 }}>{name}</Text>
+        <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: SIZE.cover, color: palette.ink, marginTop: 2 }}>{part.title}</Text>
+        <View style={{ width: 268, marginTop: 10 }}>
+          <View style={{ height: 1.1, backgroundColor: palette.second }} /><View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4 }} />
+          {part.chapters.map((c, i) => (
+            <Link key={c.key} src={`#chapter-${c.key}`} style={{ textDecoration: 'none' }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4.5, borderBottom: i < rows - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
+                <Text style={ROW}>{c.title}</Text>
+                <Text style={{ ...ROW, width: 40, textAlign: 'right' }} render={() => `${pageNoOf(c.key) || ''}`} />
+              </View>
+            </Link>
+          ))}
+        </View>
+      </View>
+      </View>
+    </Page>
+  );
+}
+/** What a page leaves free on its last sheet: under the page's own rule the word Notes and dotted lines to write on. Too little room stays bare. */
+export function RuledRest() {
+  return (
+    <Canvas style={{ flexGrow: 1 }} paint={(painter, width, height) => {
+      const top = 15; const first = top + 38; const step = 21;
+      if (height < first + 3 * step) return null;
+      painter.moveTo(0, top).lineTo(width, top).lineWidth(0.75).strokeColor(palette.ink).stroke();
+      painter.save().translate(0, top + 14).path(NOTES_WORD.d).fill(palette.gold).restore();
+      painter.save(); for (let y = first; y <= height - 6; y += step) painter.moveTo(0, y).lineTo(width, y).lineWidth(0.7).dash(0.7, { space: 2.9 }).strokeColor(palette.dots).stroke(); painter.restore();
+      return null;
+    }} />
+  );
+}
+
+/**
+ * What a list says again at the head of a sheet it runs on to: its column heads, or the name of its group. `stood` is the page's
+ * `chapter.stood`, the document's own memory of where each row stood; `of` is the list's own name, `k` the row's place in it. The row before it
+ * stood on another sheet, so the reader is told again what he is reading. Without a memory nothing is said again.
+ * @param {Map<string, number[]>|null|undefined} stood @param {string} of @param {number} k @param {number} pageNumber
+ */
+export function movedOn(stood, of, k, pageNumber) {
+  if (!stood) return false;
+  const list = stood.get(of) || []; if (!stood.has(of)) stood.set(of, list);
+  const before = list[k - 1]; list[k] = pageNumber;
+  return k > 0 && before != null && before !== pageNumber;
+}
+export function Again({ stood, of, k, children }) {
+  return <View render={({ pageNumber }) => (movedOn(stood, of, k, pageNumber) ? children : null)} />;
+}
+
+/** The frame of one page. `chapter` tells it the tab, the page's name, the size and the paper; without one it is a bare A4 sheet. */
+export function PageChrome({ settlement, chapter = null, narrativeMode = false, children, ...pageProps }) {
+  const size = chapter?.size || 'A4';
+  return (
+    <Page size={size} style={sheetStyle(size, chapter?.paper)} wrap {...pageProps}>
+      <Leaf leaves={chapter?.leaves} />
+      {chapter?.tab && <RunningHead name={settlement?.name || UNTITLED_SETTLEMENT} title={chapter.title} tab={chapter.tab} tabs={chapter.tabs} size={size} narrated={narrativeMode} />}
       {children}
-
-      {/* ── Fixed footer ──────────────────────────────────────────────── */}
-      <View
-        fixed
-        style={{
-          position: 'absolute',
-          bottom: 24,
-          left: pageGeo.A4.marginH,
-          right: pageGeo.A4.marginH,
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          borderTop: `0.5pt solid ${palette.border}`,
-          paddingTop: 6,
-        }}
-      >
-        <Text style={FOOTER_TEXT}>SettlementForge</Text>
-        <Text
-          style={FOOTER_TEXT}
-          render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
-        />
-      </View>
+      <RuledRest />
+      <Foot size={size} />
     </Page>
   );
 }

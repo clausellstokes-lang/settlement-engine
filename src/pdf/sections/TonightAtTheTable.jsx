@@ -14,8 +14,7 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, GoldRule } from '../primitives/Dense.jsx';
-import { NotesField } from '../primitives/Editable.jsx';
+import { ChapterBand } from '../primitives/Dense.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { composeTonightSheet, hookGroupsOf, moreLinesOf, personTagOf, printsAsWant, reasonLineOf, secretLeadOf, urgentOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
 import { CrisisSections } from './CrisisSections.jsx';
@@ -42,7 +41,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
   const small = { ...type.body, color: palette.second, fontSize: pt['9'], lineHeight: 1.25 };
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title={TONIGHT_COPY.title}
@@ -136,10 +135,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
       <CrisisSections settlement={settlement} narrated={vm?.narrativeMode ? vm.active : null} printedFacts={sheet.facts} />
 
       {/* the rule and the notes field stand whole on one page; more crises, fewer lines of notes */}
-      <View wrap={false}>
-        <GoldRule />
-        <NotesField name="tonight.scratch" lines={[6, 6, 4][sheet.crisis?.count ?? 0] ?? 2} label="Notes for tonight" />
-      </View>
+      <Heading level={3} ahead={120}>Notes for tonight</Heading>
     </PageChrome>
   );
 }

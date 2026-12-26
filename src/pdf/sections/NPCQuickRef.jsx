@@ -11,63 +11,25 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx'; import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
-import { type, palette, pt } from '../theme.js';
+import { ChapterBand, ChapterHeadline, RegisterHead } from '../primitives/Dense.jsx';
+import { type, palette, SIZE } from '../theme.js';
 import { humanize } from '../lib/format.js';
-import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
+import { anchorTarget } from '../primitives/EntityRef.jsx';
+import { orderByName } from '../../design/organic/lookOrder.js';
+import { institutionHouseLabel, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 
-function NPCRow({ npc, index }) {
-  // Phase-D: each row is the anchor TARGET for this NPC; the faction cell links
-  // to the faction card when the affiliation resolves in-doc.
-  const anchor = anchorTarget(index, npc.id);
-  const factionLinks = !!(index && npc.factionLink && index.resolve?.(npc.factionLink));
+const ROW = { ...type.small, lineHeight: 1.25 };
+const WIDE = { name: 206, house: 120, power: 86, sex: 40 };
+const HEADS = [['Name', { width: WIDE.name }], ['At', { width: WIDE.house }], ['Member of', { width: WIDE.power }], ['Sex', { width: WIDE.sex }], ['Page', { flex: 1, textAlign: 'right' }]];
+function NPCRow({ npc, index, first = false, personPage = null }) {
+  const house = npc.house ? nameMarkPrinted(institutionHouseLabel(npc.house)) : '';
   return (
-    <View
-      id={anchor}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        paddingVertical: 3,
-        borderBottom: `0.3pt solid ${palette.border}`,
-      }}
-      wrap={false}
-    >
-      <View style={{ flex: 1.4, paddingRight: 4 }}>
-        <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9.5'] }}>
-          {npc.name || 'Unnamed'}
-        </Text>
-        {npc.title && (
-          <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8'] }}>
-            {npc.title}
-          </Text>
-        )}
-      </View>
-      <View style={{ flex: 1, paddingRight: 4 }}>
-        {npc.factionLabel && (
-          <Text style={{ ...type.caption, color: palette.cool, fontSize: pt['7.5'] }}>
-            {factionLinks
-              ? <EntityRef id={npc.factionLink} index={index} type="faction" fallback={npc.factionLabel} />
-              : npc.factionLabel}
-          </Text>
-        )}
-        {(npc.race || npc.gender) && (
-          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}>
-            {[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender)]
-              .filter(Boolean).join(' · ')}
-          </Text>
-        )}
-      </View>
-    </View>
-  );
-}
-
-/** The two words over one column of the table (row 1550): each column of the page has its own. */
-function ColumnHead() {
-  const word = { ...type.label_plain, color: palette.gold, fontSize: pt['7'] };
-  return (
-    <View style={{ flexDirection: 'row', paddingVertical: 3, borderBottom: `1pt solid ${palette.gold}`, marginBottom: 4 }} wrap={false}>
-      <View style={{ flex: 1.4 }}><Text style={word}>Name</Text></View>
-      <View style={{ flex: 1 }}><Text style={word}>Member of</Text></View>
+    <View id={anchorTarget(index, npc.id)} wrap={false} style={{ flexDirection: 'row', paddingVertical: 1.35, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
+      <Text style={{ ...ROW, width: WIDE.name, paddingRight: 8 }}><Text style={{ fontWeight: 700, fontSize: SIZE.register, color: palette.ink }}>{npc.name || 'Unnamed'}</Text>{npc.title ? `, ${npc.title}` : ''}</Text>
+      <Text style={{ ...ROW, width: WIDE.house, paddingRight: 8, color: palette.muted }}>{house}</Text>
+      <Text style={{ ...ROW, width: WIDE.power, paddingRight: 6, color: palette.muted }}>{npc.factionLabel || ''}</Text>
+      <Text style={{ ...ROW, width: WIDE.sex, color: palette.muted }}>{[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender)].filter(Boolean).join(' · ')}</Text>
+      <Text style={{ fontFamily: 'Lora', fontSize: SIZE.register, flex: 1, textAlign: 'right', color: palette.second }} render={() => `${personPage?.get(npc.id) || ''}`} />
     </View>
   );
 }
@@ -75,13 +37,9 @@ function ColumnHead() {
 export function NPCQuickRef({ settlement, chapter = null, narrativeMode, vm }) {
   const all = (vm?.npcs?.sorted || []).map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); return t === n?.title ? n : { ...n, title: t }; }); // SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm?.entityIndex; // Phase-D id»card resolver
-  // Two columns side-by-side, balanced
-  const half = Math.ceil(all.length / 2);
-  const left = all.slice(0, half);
-  const right = all.slice(half);
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="NPC quick reference"
@@ -98,22 +56,9 @@ export function NPCQuickRef({ settlement, chapter = null, narrativeMode, vm }) {
         </Text>
       )}
 
-      {/* ── Two-column listing ────────────────────────────────── */}
+      {/* the page of each person's own entry is told as the document is laid out (chapter.personPage) */}
       {all.length > 0 && (
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          <View style={{ flex: 1 }}>
-            <ColumnHead />
-            {left.map((npc, i) => (
-              <NPCRow key={`l-${i}`} npc={npc} index={index} />
-            ))}
-          </View>
-          <View style={{ flex: 1 }}>
-            {right.length > 0 && <ColumnHead />}
-            {right.map((npc, i) => (
-              <NPCRow key={`r-${i}`} npc={npc} index={index} />
-            ))}
-          </View>
-        </View>
+        <View><RegisterHead cells={HEADS} />{orderByName(all, (n) => n.name || '').map((npc, i) => <NPCRow key={i} first={i === 0} npc={npc} index={index} personPage={chapter?.personPage} />)}</View>
       )}
     </PageChrome>
   );

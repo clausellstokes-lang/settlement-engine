@@ -20,7 +20,7 @@
  * @enforced-by tests/pdf/cardVoicePdf.test.jsx, tests/build/pdfWorkerNoVoices.test.js
  */
 import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
-import { palette, type, pt } from '../theme.js';
+import { palette, type } from '../theme.js';
 
 /** @typedef {Record<string, { text: string, name: string, role: string }>} PrintedQuotes */
 
@@ -44,9 +44,7 @@ export default function CardVoice({ quotes, kind, id, byline = true }) {
   if (!q) return null;
   return (
     <View style={{ marginTop: 2 }}>
-      <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35, fontStyle: 'italic' }}>{`“${q.text}”`}</Text>
-      {/* R3-8: the attribution is a BYLINE on its own line, `Name, role`, no dash; the screen's slot says the same words */}
-      {byline && <Text style={type.caption}>{q.role ? `${q.name}, ${q.role}` : q.name}</Text>}
+      <Text style={{ ...type.small, fontStyle: 'italic' }}>{`“${q.text}”`}{byline ? <Text style={{ fontStyle: 'normal', color: palette.faint }}>{`  ${q.role ? `${q.name}, ${q.role}` : q.name}`}</Text> : null}</Text>
     </View>
   );
 }
@@ -62,11 +60,8 @@ export function CardRoots({ lines, id }) {
   if (!lines || typeof lines !== 'object' || !id || !Object.hasOwn(lines, id)) return null;
   const { roots = null, bond = null } = lines[id] || {};
   if (!roots && !bond) return null;
-  const style = { ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35 };
+  const style = type.small;
   return (
-    <View style={{ marginTop: 2 }}>
-      {roots ? <Text style={style}>{roots}</Text> : null}
-      {bond ? <Text style={style}>{bond}</Text> : null}
-    </View>
+    <Text style={{ ...style, marginTop: 1 }}>{[roots, bond].filter(Boolean).join(' ')}</Text>
   );
 }

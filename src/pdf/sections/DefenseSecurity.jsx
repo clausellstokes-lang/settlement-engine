@@ -17,12 +17,12 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, StatStrip, BulletList } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, StatStrip, BulletList, Ruler } from '../primitives/Dense.jsx';
 import { defenseHeadline, defenseTone } from '../lib/headlines.js';
 import { Callout } from '../primitives/Callout.jsx';
 import { GroupHead, Heading, HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { type, palette, space, pt, SIZE } from '../theme.js';
 import { statusCase } from '../../domain/display/labelCase.js'; import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { safetyBandOf } from '../../domain/display/labelBands.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the owner's line, led by its word
@@ -66,7 +66,7 @@ function PartHeading({ title, children = null }) {
 function GroupLabel({ children }) {
   return (
     <GroupHead>
-      <Text style={{ ...type.label_plain, fontSize: pt['8'], color: palette.muted, marginTop: 3, marginBottom: 2 }}>{children}</Text>
+      <Text style={{ ...type.label, marginTop: 6, marginBottom: 1 }}>{children}</Text>
     </GroupHead>
   );
 }
@@ -74,14 +74,14 @@ function GroupLabel({ children }) {
 /** One entry on the bare page, a hairline between it and the one before. */
 function Entry({ first = false, children }) {
   return (
-    <View wrap={false} style={{ paddingVertical: 3, ...(first ? {} : { borderTop: `0.4pt solid ${palette.border}` }) }}>
+    <View wrap={false} style={{ paddingVertical: 4, ...(first ? {} : { borderTop: `0.5pt solid ${palette.border}` }) }}>
       {children}
     </View>
   );
 }
 
-const NAME = { ...type.body_em, fontSize: pt['9.5'], color: palette.ink };
-const TEXT = { ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 };
+const NAME = { ...type.body_em, fontSize: SIZE.lead };
+const TEXT = type.small;
 
 export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const d = vm.defense;
@@ -97,7 +97,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
   // Criminal capture prints in Power Structure since the UX consolidation (T2-20 parity).
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Defence"
@@ -166,18 +166,9 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
       </Text>
       {orderByName(d.threatReadiness, (row) => threatPrinted(row.label)).map((row, i) => (
         <Entry key={`rd-${i}`} first={i === 0}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
-            <Text style={{ ...NAME, flex: 1, marginRight: 6 }}>
-              {safe(threatPrinted(row.label))}
-            </Text>
-            <View style={{ width: 56, height: 4, backgroundColor: palette.border, marginRight: 6, overflow: 'hidden' }}>
-              <View style={{ width: `${Math.max(0, Math.min(100, row.score))}%`, height: '100%', backgroundColor: palette.muted }} />
-            </View>
-            {/* `row.status` is `scoreBand(score)`, the frozen four words of `defenseScoreBands.js`:
-                they arrive in capitals and are re-cased at the print, as on the page. */}
-            <Text style={{ ...type.pill, fontSize: pt['8'], color: palette.ink }}>
-              {scoreWordPrinted(row.status)}
-            </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ ...NAME, width: 168 }}>{safe(threatPrinted(row.label))}</Text><Text style={{ ...type.label, width: 78 }}>{scoreWordPrinted(row.status)}</Text>
+            <Ruler value={row.score} />
           </View>
           {row.assess ? <Text style={TEXT}>{safe(row.assess)}</Text> : null}
         </Entry>
@@ -281,19 +272,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
           <PartHeading title="Supporting capabilities">{prose('supporting')}</PartHeading>
           {capabilities.map((sc, i) => (
             <Entry key={`sc-${i}`} first={i === 0}>
-              <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-                <Text style={{ ...NAME, marginRight: 6 }}>{safe(capabilityNameShown(sc.label))}</Text>
-                {capabilityStatusShown(sc)
-                  ? <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontWeight: 700, flex: 1 }}>{safe(capabilityStatusShown(sc))}</Text>
-                  : <View style={{ flex: 1 }} />}
-                {/* ⛔ THE BAND WORD, NEVER THE DIGIT (R-5b item #20): what `DefenseTab` prints for the same score,
-                    through the same two functions. */}
-                {sc.score != null && (
-                  <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.ink, fontWeight: 700, marginLeft: 6 }}>
-                    {scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, sc.score))))}
-                  </Text>
-                )}
-              </View>
+              <Text style={NAME}>{safe(capabilityNameShown(sc.label))}<Text style={type.label}>{`   ${[capabilityStatusShown(sc), sc.score != null ? scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, sc.score)))) : null].filter(Boolean).map((w) => safe(w)).join(' · ')}`}</Text></Text>
               {sc.note ? <Text style={TEXT}>{safe(sc.note)}</Text> : null}
             </Entry>
           ))}
@@ -323,3 +302,4 @@ import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameSh
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { threatPrinted } from '../../domain/display/threatAssessment.js'; // LISTS W3: the threat as printed
+
