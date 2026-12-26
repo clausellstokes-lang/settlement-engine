@@ -12,7 +12,9 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()), persistSaveUpdate: async () => true }));
 
 import { useStore } from '../../src/store/index.js';
+import { selectTownEdit } from '../../src/store/townEditSession.js';
 import { TOWN_PAGE_WORDS as W } from '../../src/copy/townPages.js';
+import { resourcesPrinted } from '../../src/domain/display/resourcesSaid.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { actOf, atWidth, chosenOf, closed, Dossier, forged, hadOf, laySaved, named, openPage, row, saveReady } from './placePagesSupport.jsx';
 
@@ -108,6 +110,24 @@ describe('"Change settlement"', () => {
       cleanup();
     }
   });
+
+  test('what changes names a resource only where the Resources page gains or loses it: a landing keeps its river on any land', async () => {
+    const at = (terrainType, tradeRouteAccess) => { const s = copy(TOWN); s.institutions = [...s.institutions, { name: "Fisher's landing", category: 'Economy', source: 'generated', desc: '' }];
+      s.config = { ...s.config, terrainType, terrainOverride: terrainType, tradeRouteAccess, nearbyResources: ['grain_fields', 'river_fish'], nearbyResourcesNative: ['grain_fields', 'river_fish'] }; return s; };
+    const also = (page, how) => page.querySelector(`[data-town-also="${how}"]`)?.textContent ?? '', fish = resourceDisplayName('river_fish');
+    for (const [terrain, route, press, added, removed] of [['riverside', 'river', 'terrain:plains', false, false], ['plains', 'river', 'terrain:riverside', false, false], ['plains', 'river', 'route:road', false, true], ['plains', 'road', 'route:river', true, false]]) {
+      const from = at(terrain, route);
+      act(() => { laySaved(from); });
+      const { container, page } = await open();
+      fireEvent.click(named(page, press));
+      await saveReady(container);
+      expect([`${terrain}, ${route}, ${press}`, also(page, 'added').includes(fish), also(page, 'removed').includes(fish)]).toEqual([`${terrain}, ${route}, ${press}`, added, removed]);
+      // and that is what the Resources page prints, before and after
+      const [was, now] = [from, selectTownEdit(useStore.getState())?.town?.settlement].map((s) => resourcesPrinted(s).includes('river_fish'));
+      expect([was, now]).toEqual([removed || !added, added || !removed]);
+      cleanup();
+    }
+  }, 60_000);
 
   test('a number outside the limits is said and not saved, and one typed back is no change', async () => {
     const { container, page } = await open();

@@ -5,10 +5,17 @@
 import { describe, expect, it } from 'vitest';
 import { RESOURCE_DATA } from '../../../src/data/goods/identity.js';
 import { TERRAINS } from '../../../src/data/worldFactOptions.js';
-import { SELECTABLE_ROUTE_VALUES } from '../../../src/domain/tradeRouteSemantics.js';
+import { SELECTABLE_ROUTE_VALUES, waterAccessKind } from '../../../src/domain/tradeRouteSemantics.js';
 import { getCompatibleResources } from '../../../src/domain/resourceTerrainCompatibility.js';
 import { nativeSemanticResourceKeys } from '../../../src/domain/content/customContentSemanticAuthority.js';
 import { impliedGroundsOnPage } from '../../../src/domain/facts/houseInputAtHand.js';
+import { sourceStoryOf } from '../../../src/domain/facts/supplyStory.js';
+import { resourceShortageImport } from '../../../src/domain/resourceSemantics.js';
+import { resourcesByState } from '../../../src/domain/display/resourcesSaid.js';
+import { rowMarkText } from '../../../src/domain/display/crisisStoppedRow.js';
+import { loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { FISH_EXPORT_LINE, FISH_LANDED_LINE, FISH_SOLD_LINE } from '../../../src/generators/economy/incomeLineSiblings.js';
+import { changedTown, roadTown } from '../../helpers/round2Road.js';
 import { PLACE_BOUND_GROUNDS, groundsStandingOf, groundStands, settingsStanding } from '../../../src/domain/facts/groundsStanding.js';
 
 describe('the grounds that stand', () => {
@@ -47,9 +54,41 @@ describe('the grounds that stand', () => {
     const landing = (/** @type {Record<string, unknown>} */ config) => impliedGroundsOnPage(/** @type {any} */ ({ config, institutions: [{ name: "Fisher's landing" }], economicState: { primaryImports: [], foodSecurity: { foodRecord: { foodSources: ['fish'] } } } }));
     const spent = { nearbyResources: ['river_fish'], nearbyResourcesDepleted: ['river_fish'] };
     for (const tradeRouteAccess of ['river', 'road', 'isolated']) expect(settingsStanding({ terrainType: 'riverside', tradeRouteAccess, ...spent }).nearbyResourcesDepleted).toEqual(['river_fish']);
-    expect(landing({ terrainType: 'plains', tradeRouteAccess: 'river', ...spent })).toEqual({ there: [], used: ['river_fish'] });
+    expect(landing({ terrainType: 'plains', tradeRouteAccess: 'river', ...spent }).there).toEqual([]);
+    expect(settingsStanding({ terrainType: 'plains', tradeRouteAccess: 'river', ...spent }).nearbyResourcesDepleted).toEqual(['river_fish']); // the record says it, to every reader alike
     expect(landing({ terrainType: 'plains', tradeRouteAccess: 'river', nearbyResources: [] }).there).toEqual(['river_fish']);
   });
+
+  it('a spent water is one water for every reader: the resources, the landing\'s story, its mark, and nowhere where the water itself is gone', () => {
+    const landing = { name: "Fisher's landing", catalogId: 'fisher_s_landing' };
+    const readAt = (/** @type {string} */ terrainType, /** @type {string} */ tradeRouteAccess, /** @type {string} */ key, spent = true) => {
+      const town = /** @type {any} */ ({ name: 'Here', tier: 'village', config: { terrainType, tradeRouteAccess, nearbyResources: [key], nearbyResourcesDepleted: spent ? [key] : [] }, institutions: [landing],
+        economicState: { primaryImports: [], primaryExports: [], activeChains: [], incomeSources: [] } });
+      return [resourcesByState(town).depleted, sourceStoryOf(town, landing, resourceShortageImport)?.story, rowMarkText(town, 'house', /** @type {any} */ (landing))];
+    };
+    for (const [terrain, route, key] of [['riverside', 'river', 'river_fish'], ['plains', 'river', 'river_fish'], ['forest', 'river', 'river_fish'], ['coastal', 'port', 'fishing_grounds'], ['hills', 'port', 'fishing_grounds']]) {
+      expect([terrain, ...readAt(terrain, route, key)]).toEqual([terrain, [key], 'idle', 'Short of fish.']);
+      expect([terrain, ...readAt(terrain, route, key, false)]).toEqual([terrain, [], 'local', null]);
+    }
+    for (const [route, key] of [['road', 'river_fish'], ['road', 'fishing_grounds'], ['river', 'fishing_grounds'], ['port', 'river_fish']]) expect([route, key, readAt('plains', route, key)[0]]).toEqual([route, key, []]);
+    // its water is the world law's own, over every land and every route
+    const law = TERRAINS.flatMap((terrainType) => SELECTABLE_ROUTE_VALUES.flatMap((tradeRouteAccess) => [['river_fish', 'river'], ['fishing_grounds', 'maritime']]
+      .filter(([key, kind]) => groundStands({ terrainType, tradeRouteAccess, nearbyResourcesDepleted: [key] }, key) !== (waterAccessKind(terrainType, tradeRouteAccess) === kind)).map(([key]) => `${key} ${terrainType} ${tradeRouteAccess}`)));
+    expect(law).toEqual([]);
+  });
+
+  it('a change of the land that leaves the water leaves a spent fishery spent, in the incomes too, by the forge\'s hand and by the maker\'s', async () => {
+    await loadGenerationLawPayloads();
+    const SOUND = [FISH_EXPORT_LINE, FISH_LANDED_LINE, FISH_SOLD_LINE], said = (/** @type {any} */ town) => town.economicState.incomeSources.map((/** @type {any} */ row) => row.desc).filter((/** @type {string} */ desc) => SOUND.includes(desc));
+    for (const [terrain, route, key, to, seed] of [['riverside', 'river', 'river_fish', 'plains', 'fish-hamlet-0'], ['riverside', 'river', 'river_fish', 'forest', 'fish-village-3'], ['coastal', 'port', 'fishing_grounds', 'hills', 'fish-hamlet-1']]) {
+      const born = roadTown(seed.split('-')[1], terrain, route, seed);
+      expect(born.institutions.some((/** @type {any} */ i) => /^(?:Fisher's landing|Fishing community)$/.test(i.name)), seed).toBe(true);
+      expect(said(born).length, seed).toBeGreaterThan(0);
+      const spent = changedTown(born, { kind: 'change-resource', key, state: 'depleted' });
+      const moved = changedTown(spent, { kind: 'change-place', terrain: to, resources: 'keep' });
+      for (const town of [spent, moved, changedTown(moved, { kind: 'change-place', terrain, resources: 'keep' })]) expect([seed, town.config.terrainType, resourcesByState(town).depleted.includes(key), said(town)]).toEqual([seed, town.config.terrainType, true, []]);
+    }
+  }, 120000);
 
   it('a landing at work proves the water it fishes: the sea its fishing grounds, any river the river\'s fish, and none where the water is gone', () => {
     const proves = (/** @type {string} */ terrainType, /** @type {string} */ tradeRouteAccess) => impliedGroundsOnPage(/** @type {any} */ ({ config: { terrainType, tradeRouteAccess, nearbyResources: [] },

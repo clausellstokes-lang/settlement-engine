@@ -44,8 +44,10 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
 5. Cured by the one reader (above). The pages read it, a stored toll chain and "Central trade hub" leave the page with the road (`chainStandingOf`,
    `strengthsShown.js`), and a landing proves the river's fish on any river, the sea's fishing grounds at the sea, and none where the water is gone (`houseInputAtHand.js`).
    River fish and sea fishing stand by the land alone (the chair's ruling of 2026-12-25): no road that is cut takes them away, uses them up or heals them.
-   A ground that the record holds as used up stays so through every change that leaves it standing, also beside a landing. "What changes" and the log of
-   changes read the grounds that stand, before and after, so that a crossroads is named as gone with its road and as come back with it.
+   A fish ground that the record holds as used up stands wherever its water still is, a river through any land or the sea at a port (`groundsStanding.js`), so the
+   resources, the landing's story and mark and the income line say the same. "What changes" and the log of changes name what the Resources page prints
+   (`resourcesSaid.js :: resourcesPrinted`), before and after: a crossroads goes with its road, a river that a landing fishes stays, and a house put in that proves a
+   ground (a mill its grain) brings that ground's name with it.
 6. Cured (`tollTaken.js`, asked by the income, by the chain and by the page). A hub where nobody takes a toll runs no toll chain. The row opens on a river, at a port
    and over a pass wherever a toll is taken, with the figure the toll row had. Rows at docks stand as they were on a river or port route.
    No toll and no dues stand where no road reaches (`tollTaken.js :: passedHere`): the rows of the docks, the river, the crossroads and the pass close by the test
@@ -209,6 +211,7 @@ and `src/data/placeLines.js`:
   toll and the chain asks for a house of its own list as well: no page contradicts another, and the chair may want the row to wait for the chain.
 - `tests/components/crisisStoppedRows.test.jsx`: one town re-keyed, since nobody takes a toll in the old one.
 - `tests/domain/facts/groundsStanding.test.js`: the two grounds of the fish stand by the land alone.
+- `tests/ui/changeLogTab.test.jsx`: a mill that came names the grain fields it proves, as the Resources page prints them.
 - `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
 
 ## The built site
