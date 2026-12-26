@@ -1,5 +1,15 @@
 # Round 3, copies: STATE
 
+## Taken up again, 08:05 UTC, 2026-12-26
+
+The owner's line of this morning holds: a fault is cured where somebody who forges, reads and makes one change or two meets it; the rest is left for after the opening. No new search.
+
+- Class 6, the reader's face: cured on every copy, the one saved before the stamp of the save as well as the one that carries it. The sweep read a copy without the stamp and the security test pinned the old line for it; both now hold one line.
+- The sweep of the doors stands (tests/domain/coherence/round3CopiesDoors.test.js): green here, red on 9211ccf979 in every class. Its three wrong checks are mended.
+- 8 was red because the sweep looked for a heading that the export keeps as the page's name; mended. 21 is refuted: since round 2 the defence page lists no finding of a house's size at all, so the line cannot stand there. Its cure was dead code and is out.
+
+Next: the sweeps of names and changes, the two tests of 17, then 23 and 24, then the joined copy and the proof.
+
 ## STOPPED 07:25 UTC, 2026-12-26
 
 Written for somebody who knows nothing of the session that worked here.
@@ -86,4 +96,3 @@ NOT run: any test on the second commit (17, 19, 21, 22) but lint; tests/domain/c
 9. "No arcane house stands here." [Outlook]
 10. "No one holds a firm grip on the leadership, and those who would take it have not won it yet" [Overview, History; linesSaidAnew.js]
 11. "Rival claimants, none of whom has won" [the sides of 10]
-12. "{House}: usually found in a {size}; here it stands in a {size}." [Defence; defenseDisplay.js]

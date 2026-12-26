@@ -16,7 +16,7 @@
  *
  * WHAT A READER IS TOLD OF THE GATES IS TRUE OF EVERY PLACE (ROUND 3, COPIES): "Everyone comes and goes by the gates, so smugglers
  * have to get past the garrison" says that there is no other way in, which a reader's page cannot know. So on every reader's page
- * alike the two gate clauses speak of the road alone; the maker's page keeps the birth's.
+ * alike, whether its copy carries the stamp or was saved before it, the two gate clauses speak of the road alone; the maker's page keeps the birth's.
  *
  * THE THREE STATES OF A READER'S PAGE (`ownWords.js`): a stamp that marks the field the game master's own: printed as written
  * (his words, his choice); a stamp that does not: the view-time re-reads, then this leaf (clause 3 is answered here BEFORE
@@ -138,7 +138,7 @@ function ownWordsKnown(record, audience) {
  * @param {unknown} text @param {unknown} record @param {'owner' | 'reader' | undefined} [audience] @returns {unknown}
  */
 export function guardLineKeptAsWritten(text, record, audience) {
-  return ownWordsKnown(record, audience) ? text : guardClausesAsShown(text, record, audience);
+  return ownWordsKnown(record, audience) ? text : wayInForReaders(guardClausesAsShown(text, record, audience), audience);
 }
 
 /**
@@ -146,5 +146,5 @@ export function guardLineKeptAsWritten(text, record, audience) {
  * @param {unknown} text @param {unknown} record @param {'owner' | 'reader' | undefined} [audience] @returns {unknown}
  */
 export function safetyLineKeptAsWritten(text, record, audience) {
-  return ownWordsKnown(record, audience) ? text : safetyClausesAsShown(footholdAsShown(text, record, audience), record, audience);
+  return ownWordsKnown(record, audience) ? text : wayInForReaders(safetyClausesAsShown(footholdAsShown(text, record, audience), record, audience), audience);
 }

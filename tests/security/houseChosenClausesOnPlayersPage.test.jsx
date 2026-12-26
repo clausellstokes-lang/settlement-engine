@@ -256,7 +256,7 @@ describe('GUARD-LINE: a house-chosen safety clause on a players\' page reads the
     very.economicState.safetyProfile.safetyDesc = `Visitors can walk anywhere at any hour, and there is little crime.${GATES_KEPT_SMUGGLERS_BENEATH}`;
     const lifted = toggleVeilDelta([], cardAddressOf(very.institutions.find((h) => beneathTheWalls([h]))), defaultVeilFor(toPublicSafe(very)));
     expectAbsentWithAnchor(readerSafety(pageAtRest(very)), GATES_KEPT_SMUGGLERS_BENEATH, wayInForReaders(GATES_SEEN_BY_THE_GUARD, 'reader'), `${seed}: at rest`);
-    expectAbsentWithAnchor(readerSafety(unstampedAtRest(very)), GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, `${seed}: unstamped, at rest`);
+    expectAbsentWithAnchor(readerSafety(unstampedAtRest(very)), GATES_KEPT_SMUGGLERS_BENEATH, wayInForReaders(GATES_SEEN_BY_THE_GUARD, 'reader'), `${seed}: unstamped, at rest`);
     expect(String(deriveSafetyLine(very, { audience: 'owner' })), seed).toContain(GATES_KEPT_SMUGGLERS_BENEATH);
     expect(readerSafety(pageWith(very, lifted)), seed).toContain(GATES_KEPT_SMUGGLERS_BENEATH);
   });
