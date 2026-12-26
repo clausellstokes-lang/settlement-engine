@@ -1,35 +1,23 @@
 # Rounds 1 and 2, the economy lists: the state of the lane
 
-## STOPPED 2026-12-26 07:24 UTC
-The owner stopped all work. Everything of this lane is committed; there is no patch and no half-made merge. The last commit of the work itself is f3468513d8.
+## NOW (2026-12-26, the one lane on money, food and trade)
+This lane holds lane/r1-wealth-2026-12-25 and lane/r2-trade-2026-12-25 as well; nobody else works on them. Their pages, STATE-wealth.md beside this file and docs/chair/2026-12-25/round-2/STATE-trade.md,
+say what each of them cured; what is open or red is said here alone.
 
-MERGED IN: lane/r1-wealth-2026-12-25 at 828e802fb3; lane/r2-trade-2026-12-25 at eb4fe3ee; lane/join-7-2026-12-25 at 9211ccf979. How their conflicts were settled stands under WHERE THE LANES MEET.
-STILL TO COME: lane/join-7-2026-12-25 has moved on since (it stood at 096f81229c when this was written). A trial merge shows no conflict; it was not made.
+THE LINE FOR EVERY CURE, by the chair: a fault is cured where somebody who forges with the button, reads the pages and makes one change or two meets it, and it is a line plainly false for the place, two lines that deny each other,
+a maker's words lost or changed, the reader's face, or a page that breaks. The rest stands under "Left for after the opening". No new search is made.
 
-FINISHED AND PROVED:
-- The eleven points of the second reading, commit 85853c18: every new case was red on f313491ff7 and is green; types, strict types and lint were green in the push hook.
-- The three merges (3e3e4c01, 268c56a5, 7e387287) and one cure after them (f3468513): types, strict types, lint, build and the start of the built site are green. All of tests/domain/coherence ran after the merges: two files were red,
-  round2TradeGoods and round2WealthChanges, and both are green since f3468513.
+MERGED IN: lane/join-7-2026-12-25 at b2d019e56c, lane/r1-wealth-2026-12-25 at 1f6833d96a, lane/r2-trade-2026-12-25 at 47514b8448.
+- Where they met: an income's line is asked in this order, of the exports as the page prints them (r1-wealth, soldAwayHere, which lives in display/incomeLinesHad.js now, since its other asker stands there), of the goods its work needs
+  (this lane, incomeLineHad), of its size among the rows as printed today (r2-trade), then of the place. Work held up (facts/workHeldUp.js) was cured alike on two lanes: r1-wealth's form stands.
 
-HALF DONE: only the last wide run by name. Three of its six parts ended, over a little more than half of the named files (architecture, build, data, components, and a part of domain); the rest of domain, and generators, lint, pdf, property, security
-and ui were not run after the merges. No red below was compared with the joined copy yet, so none may be called old or new.
-- Red and not compared: tests/architecture/powerKindNameReads, tests/build/generationWorkerLazy (the size of the worker), tests/data/dossierStateProseProjection.contract, tests/data/sampleRecords (red on this lane before the merges too),
-  tests/components/ crisisStoppedRows, dossierPhoneFloorAllViews, economicsFoodSentenceTrue, groveCircleSixSurfaces, magicAudience, magicMeasuresApart, pageCensus.walker, pdfCureIncomeMixServed,
-  tests/domain/ bar3CorpusGuards, bar5SafetyLawBand, personRenameReachesSentences (red on this lane before the merges too), stateProseKernel, titleKeyDoor127, worldFactRederive, facts/finalRecordCensus, seat/ownLineHolds.
-- tests/lint/factLayers.walker.test.js is red in four cases after the merges. It was red before them; whether the same rows are red was not looked at. tests/lib/suggestionWords is red on this lane before the merges too.
-- A guess, not a finding: most of these hold counts or samples that move with the words and figures of the merged lanes. crisisStoppedRows is the one to look at first, since this lane set it to a new truth before.
+DONE SINCE
+- The list of wants is worked out once in a deal of goals: the land's part is read once and handed on (goals.js, needNotBroughtIn.js). tests/generators/needListOnce.test.js is green as it was written.
+- A person's goal after a change of trade. It is not dealt anew. Where the page now lists its good as wanting, the page says the same goal as a want, in the words the goals' own table has for that (new leaf display/wantNamed.js,
+  asked by townPrinted.js at the last step). Nothing is stored, so with the import back the page reads as before; what a maker typed stands. Sweep: tests/domain/coherence/round2TradeWants.test.js.
+- An older save says its spearheads in today's words (linesResaid.js).
 
-NEXT, IN ORDER:
-1. Run the red files above over the joined copy at 9211ccf979 in a second worktree and compare the failing names; then over the two lanes' ends for what the joined copy does not hold yet. Cure what is red here alone.
-2. Run the named files that were not run: tests/generators, tests/lint, tests/pdf, tests/property, tests/security, tests/ui, tests/lib, and the rest of tests/domain. The riders' fence among them was unmoved before the merges and has not run since.
-3. Bring in the newest joined copy. If docs/content/wiring-census.json is in conflict, take either side and make it anew: node scripts/wiring-census.mjs, then node scripts/generate-dossier-state-prose.mjs.
-4. End with a commit "R1 ECONOMY END A SECOND TIME: ...".
-
-OPEN QUESTIONS, with advice:
-- The mood of the Overview reads the way in as it was dealt, not as the page says it today, so it may lean on a forge that stands still. Advice: leave it; a cure through moodOfPlace.js pulls the page's tables into the first page.
-- An older save may still print "A few finished spearheads lie unsold on a workshop bench.", which the scene now says without "unsold". Advice: one row in linesResaid.js.
-- A chain card that names no service keeps the crisis's mark of its institutions. Advice: keep it so.
-THE CHAIR'S WORDS NOT ON THE LANE YET: none but the end commit's name above.
+NEXT: see "What is next" below.
 
 Lane: lane/slips-economy-2026-12-25. The lists: economy.md beside this file (fourteen classes) and docs/chair/2026-12-25/round-2/again-economy.md on
 lane/r2-after-2026-12-25 (nine classes). What came before stands in docs/chair/2026-12-25/slips/STATE-economy.md. No pull request, by the order.
@@ -140,6 +128,7 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 83. Holds the seat while money is short. (saleNamed.js)
 84. The best of the trade is already spoken for. (saleNamed.js)
 85. Lives on trade, and would be the first to feel it if trade fell. (saleNamed.js)
+86. Find something to use in place of {resource}. (wantNamed.js, where the older line names no institution)
 
 ## Tests set to the new truth
 - tests/domain/facts/textOf.test.js: as on the joined copy again, for the twins are no beats of the draw.
@@ -169,7 +158,20 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 - The register of the annex's wiring (docs/content/wiring-census.json) is made anew.
 
 ## What is next
-The eleven points of the second reading are done. The two lanes and the joined copy are in. Nothing is open on this lane but what "Left" names above.
+1. The red files of the three lanes against the joined copy, name by name.
+2. The tests not yet run that name a file changed here since 9211ccf979.
+3. Two fresh readers over what the three lanes changed; what they show in a run and what falls under the line is cured.
+4. The proof: the named tests, tests/domain/coherence, types, strict types, lint, the build, the start of the built site, the riders' fence. Then the commit "TRADE END:".
+
+## Left for after the opening
+- The way in is dealt anew as a whole when an institution is put in, so a sentence about another trade can change with it.
+- The mood of the Overview reads the way in as it was dealt, not as the page says it today.
+- A chain card that names no service keeps the crisis's mark of its institutions.
+- The mark of the bakers beside a store, in a settlement born under a siege and a famine together: to put it right would move births.
+- A market that only passes a good on bears no mark when that good's import is taken off.
+- An import of which the settlement makes three quarters or more itself is taken off without a word.
+- Some settlements import what they make enough of: a matter of the choice of imports at the forging.
+- Tin and copper are one ware, so either label stands in for the other.
 
 ## What is red, and why
 The wide run by name, over the joined copy as it is merged in here: no test is red here that is green there. What is red here is red there too; the last runs went over every file that was red, and over tests/domain/coherence,
