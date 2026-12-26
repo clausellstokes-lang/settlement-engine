@@ -96,6 +96,28 @@ THE MEMORY, MORE: an entry of `townPlaces.goneQuarrels` may hold `who`, the two 
 power left with the seat; an entry of `townPlaces.crisisQuarrels` may hold `aside` until its list is noted anew. Neither is printed
 or given out. An entry of the crises' memory may also hold `cards`, the ids a renamed kept conflict's card had.
 
+RED AND WHY, THE SIXTH TURN. The joined lane was merged twice in this turn: before the proof, and once more after it (one knot, in
+crisisQuarrels.js: this lane's text and imports stand, the reader of a maker's new names taken from newNames.js as the joined lane has it).
+- tests/domain/townEdit and tests/domain/coherence, every file by name, with the named tests of the store and the pages and the
+  spies' fence: green on the tree of the first merge, on the last source. The fence's number did not move. One test went red there
+  first, tests/domain/townEdit/seatKept.test.js, "the Elders, on the list again ...", and is cured (above); none is red now.
+- After the second merge the turn's own tests, the walk, the three sweeps, the fence and the census of streams were run again: green.
+  The whole of the two folders was not run again on that tree.
+- The walkers of tests/lint and the tests of tests/build by name, without the nine closed files, on the tree of the first merge:
+  every file that fails here was run on the joined lane's head too, and the failing names and whole texts compared. The same on both
+  sides, but for the estate's count of files (the lane's own files more), one row fewer here in the walker of presumed things, and
+  tests/build/generationWorkerLazy.test.js, which reads a built site and found one here and none there. In the fifth turn both trees
+  were built and the worker's bundle was the same file on both; they were not both built again in this turn.
+  The wiring census is red on neither side alone now: the joined lane has taken it again.
+- Types and strict types: no regression, on the tree of the first merge; the push's own gates ask them of the last tree. Lint: clean.
+  The build: done, on the last tree. `node scripts/boot-smoke.mjs --dist dist`: PASS.
+- RECORDED GOLDENS AND VIEW MODELS MOVED BY THIS TURN: none. No draw of a birth moved.
+- No test was deleted, skipped or weakened. No test of another's was set to a new truth in this turn.
+- RED BEFORE THE CURE, on the head the fifth turn pushed, in a second worktree: the walk's own seeded chains, the chains that broke a
+  law (all but the one of Undo and Redo, which the walk's own book carries on both heads), the store's cases of Undo, Redo and the
+  wait, and the hand-made cases of the readers' cases 2 to 7. NOT RUN THERE: the hand-made case of the shared issue and the chain of
+  the kept conflict that another size renames, which were written after that worktree had moved on.
+
 ## THE FIFTH TURN: THE SECOND READERS' NINE POINTS, EACH WITH ITS CASE
 
 Two readers went over the fourth turn's two commits; the chair's message of the fifth turn names nine points and one missing proof.
@@ -381,3 +403,5 @@ Every run by name, through the gate's own wrapper and never through a pipe:
 - All of tests/domain/townEdit and tests/domain/coherence by name; the walkers of tests/lint and the tests of tests/build by name, but
   the nine closed files; tests/property/espionageRiderDormancyFence.test.js; `node scripts/check-full-typecheck.mjs`;
   `node scripts/check-domain-strict.mjs`; `npx eslint` on the changed files; `npm run build`; `node scripts/boot-smoke.mjs --dist dist`.
+
+CONFLICT PEOPLE END A SIXTH TIME: the head that holds the cures and the last merge is 25f2eb4081; the commit after it holds this record alone.
