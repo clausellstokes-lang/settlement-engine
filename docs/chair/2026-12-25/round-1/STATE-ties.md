@@ -138,6 +138,11 @@ shift, though no institution holds a push; at the end of the second the shift is
 person's want twice is enough. It is so on the start commit of this lane and on the joined copy. The place to look: src/domain/townEdit/backsFeed.js (feedBacks) and pushedPowers.js (settlePushed).
 For the chair.
 
+Read for the fifth order: every test that names a file it touched, the towns' pages, the walkers and the goldens, laid beside the joined copy at 23da231a name by name. What is red is red there
+too, but for the one of townPagesTraits named below, which came with r1-voices, and one count of tests/lint/presumedThings.walker.test.js: goalSecretRefusals.js reads one more than its row. It is
+green on this lane before the merges, on r1-voices and on the joined copy, and red from the merge of the first two on, though no line of that file differs. The count is the register's, for the
+chair to close. Births before and after this order are the same to the byte. In tests/helpers/round1WantRules.js the debtor's line has the joined copy's new words.
+
 ## Every new sentence
 
 {r} is the one the line names first, {s} the other.
@@ -222,3 +227,5 @@ None. src/domain/rumors/townRumors.js, rumourEdits.js and src/domain/voices/pers
 - Class 5: the chair asked for the next of the ordinary list by a key made of the two people. Every kind of that list but one moves a conflict or an
   institution's bond to a power, which are figures of the page, so that one kind stands in all such places (or the secret it widens into).
 - Class 1: "or the stores are deep" is read of the granaries alone. A full granary says nothing of the smith's purse.
+
+R1 TIES END A FIFTH TIME: 7dc1f75903 holds the code and the cases; the commit after it adds this record alone.
