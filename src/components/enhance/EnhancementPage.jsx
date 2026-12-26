@@ -148,7 +148,7 @@ export default function EnhancementPage({ note, foot, max }) {
         )}
         <div className="enh-verbs">
           {stands && !running && <Verb main onAction={press} disabled={!ready}>{enhanced ? ENHANCE.pressAgain : ENHANCE.press}</Verb>}
-          {foot}
+          {(signedIn || note.asking) && foot}
         </div>
         {!signedIn && <p className="enh-signin">{ENHANCE.signedOut} <Verb main onAction={() => useStore.getState().setAuthModalOpen?.(true)}>{ENHANCE.signIn}</Verb></p>}
       </div>
