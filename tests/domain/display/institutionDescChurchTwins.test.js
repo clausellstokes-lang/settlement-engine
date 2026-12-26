@@ -14,6 +14,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFai
 import { DESC_CHURCH_TWIN_SETS, poolLineOf, twinIdentityOf, twinPresumingNothing } from '../../../src/domain/display/institutionDescChurchTwins.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
 import { descPrintedBritish } from '../../../src/domain/display/institutionDescBritish.js';
+import { DESC_NEEDS } from '../../../src/data/institutionDescNeeds.js';
 import * as CATALOG from '../../../src/data/institutionalCatalog.js';
 import * as VARIANTS from '../../../src/data/institutionDescVariants.js';
 import { FROZEN_WORD_RE } from '../../helpers/cultureTrueWords.js';
@@ -40,6 +41,9 @@ const POOL = (() => {
   return out;
 })();
 
+/** The plain lines that take a refused line's place; since the second reading of the place (2026-12-26) they go through the culture's step too. */
+const PLAIN = new Set(DESC_NEEDS.flatMap((row) => row.plain.map((p) => p.text)));
+
 /** A town born as the product births it. */
 async function born(culture, seed) {
   const pre = { ...DEFAULT_CONFIG, culture };
@@ -60,7 +64,7 @@ describe('CL-3a: a house\'s description carries no church word in a town of the 
     for (const id of ids) {
       const line = poolLineOf(id);
       expect(line, `an identity the pools no longer hold: ${id}`).not.toBeNull();
-      expect(POOL.has(/** @type {string} */ (line)), id).toBe(true);
+      expect((id.startsWith('plain:') ? PLAIN : POOL).has(/** @type {string} */ (line)), id).toBe(true);
       expect(CHURCH.test(/** @type {string} */ (line)), `a line with no church word: ${line}`).toBe(true);
       expect(twinIdentityOf(/** @type {string} */ (line)), id).toBe(id);
       const set = DESC_CHURCH_TWIN_SETS[id];
