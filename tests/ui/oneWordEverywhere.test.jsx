@@ -89,7 +89,7 @@ describe('a house the siege has stopped: the mark, then the line of ordinary tim
     for (const audience of ['owner', 'reader']) {
       const [brewery, cathedral] = printRecordOf(city, { audience }).institutions;
       expect(brewery.desc).toContain('while the siege holds the roads');
-      expect(brewery.descOrdinary).toBe('Brews ale and beer on a commercial scale for the taverns here. It uses a great deal of grain and employs many people.'); // ROUND 2, wealth: no ale is exported
+      expect(brewery.descOrdinary).toBe('Brews ale and beer on a commercial scale to be drunk here. It uses a great deal of grain and employs many people.'); // ROUND 2, wealth: no ale is exported; 2026-12-26: one tavern stands here, and "the taverns" asks for several (slips-place)
       expect(cathedral.descOrdinary ?? cathedral.desc).not.toMatch(/siege|cathedral/i); // anchored: the next line reads the owner's words
       if (audience === 'owner') expect(cathedral.descOrdinary).toBe('The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.');
     }

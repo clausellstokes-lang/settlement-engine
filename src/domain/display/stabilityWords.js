@@ -6,6 +6,10 @@
  * @enforced-by tests/domain/display/stabilityWords.test.js
  */
 
+import { crisisOf } from '../facts/crisisKind.js';
+import { stabilityAsItStands } from '../facts/stabilityUnderLegitimacy.js';
+import { defenceAsManned } from '../facts/worksManned.js';
+
 const DASHED = /^([^\u2014();]+?) \u2014 ([^\u2014();]+)(;.*)?$/;
 
 /**
@@ -14,4 +18,24 @@ const DASHED = /^([^\u2014();]+?) \u2014 ([^\u2014();]+)(;.*)?$/;
 export function stabilityPrinted(stored) {
   if (typeof stored !== 'string') return stored;
   return stored.replace(DASHED, (_whole, word, reason, rest = '') => `${word} (${reason})${rest}`).replace(/^Enforced Order\b/, 'Enforced order');
+}
+
+/** The word of a strong armed force, whole or with its reason taken off for a reader, and what country with many creatures puts after it. */
+const STRONG_FORCE = /^Ordered(?: \(strong military presence\))?(; monsters on the roads)?$/;
+/** The badges beside which it may not stand (`governanceNarrative.js :: EXPOSED_READINESS_LABELS`). */
+const EXPOSED = Object.freeze(['Undefended', 'Lightly Defended', 'Vulnerable']);
+
+/**
+ * THE WORD ON ORDER AS THE PLACE BEARS IT (ROUND 2, force, 2026-12-26): the writer never says "strong military presence" beside a badge that
+ * says the place lies open, but it reads the stored badge, and the page prints a lower one where too few people live here to man the works
+ * (`facts/worksManned.js`). There the word is what the writer says without that arm: "Stable", or what stands in for it. Every surface that
+ * prints the word, or picks a line by it, reads it here; the record's own word stays.
+ * @param {any} record a settlement @returns {any} the word as stored, or the one that stands beside the badge printed
+ */
+export function stabilityShown(record) {
+  const ps = record?.powerStructure;
+  const said = typeof ps?.stability === 'string' ? STRONG_FORCE.exec(ps.stability.trim()) : null;
+  if (!said || !EXPOSED.includes(String(defenceAsManned(record)?.readiness?.label ?? ''))) return ps?.stability;
+  if (crisisOf(record).has('infiltrated')) return `Vulnerable (decisions shaped from outside)${said[1] ?? ''}`;
+  return said[1] ? 'Tense \u2014 regional monster threat' : stabilityAsItStands('Stable', ps);
 }

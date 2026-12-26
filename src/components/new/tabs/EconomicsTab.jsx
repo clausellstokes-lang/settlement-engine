@@ -29,7 +29,7 @@ import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { outputInWords } from '../../../domain/display/outputInWords.js';
 import { complexityLabelShown } from '../../../domain/display/labelBands.js';
-import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, servicesStanding, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
@@ -199,7 +199,7 @@ function LedgerTrade({ v, s, eco, posture }) {
 /** Economic Flows (EconomicsTab :: EconomicFlowsSection): the filter words, each card an entry, the service economy. */
 function LedgerFlows({ eco, town, offerAudience }) {
   const [flowFilter, setFlowFilter] = useCarriedState('economics.flow', 'all');
-  const services = eco.institutionalServices || [];
+  const services = servicesStanding(eco.institutionalServices || [], town);
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
   const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const sharesOf = incomeSharesOnPage(town ? { ...town, economicState: { ...eco, activeChains: eco.recordChains } } : town, f.safeIncome, incomeShareOfChain); const fg = flowGroupsOf(f.filtered, f.services, (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
   return (

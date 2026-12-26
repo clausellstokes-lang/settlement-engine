@@ -130,6 +130,7 @@ describe('institutionalControl', () => {
     const namesakes = [
       { name: "Mage's Tower" },
       { name: 'Hospital of the Dawn' },
+      { name: 'Teleportation circle' }, // round 1, magic: works need a house that carries or labours by magic
     ];
     const currentCustom = namesakes.map((institution, index) => ({
       ...institution,
@@ -155,7 +156,8 @@ describe('institutionalControl', () => {
     expect(legacy.availability).not.toBe(baseline.availability);
     expect(legacy.institutionalControl).toBe('fragmented');
     expect(legacy.roles.infrastructure).toBe('common');
-    expect(legacy.roles.medical).toBe('common');
+    expect(legacy.roles.medical).toBe('absent'); // round 1, magic: a hospital's name is no healing by magic; somebody has to heal by it
+    expect(deriveMagicProfile({ ...base, institutions: [...base.institutions, ...namesakes], defenseProfile: { traditions: { hasDivine: true } } }).roles.medical).toBe('common');
   });
 });
 
@@ -183,11 +185,12 @@ describe('roles', () => {
   it('pervasive magic produces integral roles', () => {
     const m = deriveMagicProfile({
       config: { magicLevel: 'pervasive' },
-      institutions: [{ name: "Grand Tower" }, { name: "Wizard's tower" }, { name: 'Temple of Light' }, { name: 'Apothecary' }],
+      // round 1, magic: integral is a weight (a fifth of the income here), and the works need a house that does them by magic
+      institutions: [{ name: "Grand Tower" }, { name: "Wizard's tower" }, { name: 'Golem workforce' }, { name: 'Temple of Light' }, { name: 'Apothecary' }],
       powerStructure: {
         factions: [{ faction: 'Arcane Conclave', power: 60 }],
       },
-      economicState: { activeChains: [{ chainId: 'spellcasting', label: 'Spellcasting Services' }, { chainId: 'magical_goods', label: 'Magical Items & Enchanting' }] },
+      economicState: { incomeSources: [{ source: 'Arcane Industry', percentage: 20 }], activeChains: [{ chainId: 'spellcasting', label: 'Spellcasting Services' }, { chainId: 'magical_goods', label: 'Magical Items & Enchanting' }] },
     });
     expect(m.roles.economic).toBe('integral');
     expect(m.roles.infrastructure).toBe('integral');
@@ -200,7 +203,7 @@ describe('roles', () => {
     // present-but-not-integral → 'common'.
     const m = deriveMagicProfile({
       config: { magicLevel: 'moderate' },
-      institutions: [{ name: "Mage's Tower" }],
+      institutions: [{ name: "Mage's Tower" }, { name: 'Teleportation circle' }], // round 1, magic: a tower alone does no works
       powerStructure: { factions: [] },
     });
     expect(m.roles.infrastructure).toBe('common');

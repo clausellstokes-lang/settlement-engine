@@ -49,9 +49,9 @@ describe('the waterside forms are untouched', () => {
       .toBe('Norse-inspired, built by the water, on kin, oath and the assembly.'); // TAIL-CRISIS-2 batch 2 (READ-ALL 15015): no hall; re-keyed
     // STYLE-2 A·O2: a riverside city with no forest is "by the river"; the forest prints only on forest ground
     expect(cultureScopeLine({ ...soak1k52, institutions: [], config: { terrainType: 'riverside', tradeRouteAccess: 'road' } }))
-      .toBe('Slavic-inspired, built in timber compounds on common land, by the river.');
+      .toBe('Slavic-inspired, built in timber compounds beside common land, by the river.');
     expect(cultureScopeLine({ ...soak1k52, institutions: [], config: { terrainType: 'forest', tradeRouteAccess: 'river' } }))
-      .toBe('Slavic-inspired, built in timber compounds on common land, between river and forest.');
+      .toBe('Slavic-inspired, built in timber compounds beside common land, between river and forest.');
   });
   it('a record with no config reads as it always did', () => {
     expect(cultureScopeLine({ culturalIdentity: NORSE })).toMatch(/the hall and the water/);

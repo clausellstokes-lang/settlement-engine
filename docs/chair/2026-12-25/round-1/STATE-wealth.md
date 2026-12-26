@@ -107,9 +107,9 @@ Round 2:
 24. "Grain from local fields, sold here. How much there is depends on the season." [incomeSoldAway.js]
 25. "Local forest is cut, and the timber is sold here." [incomeSoldAway.js]
 26. "Money from the sale of local honey here." (the good by its name) [incomeSoldAway.js]
-27. "Brews ale and beer on a commercial scale for the taverns here. It uses a great deal of grain and employs many people." [institutionDescVariants.js]
-28. "Brews ale and beer at commercial scale for the taverns here. It employs a lot of people and buys a lot of grain." [the same]
-29. "Ale and beer, brewed in bulk for the taverns here. Many people work here, and it takes grain by the cartload." [the same]
+27. "Brews ale and beer on a commercial scale for the taverns. It uses a great deal of grain and employs many people." [institutionDescVariants.js]
+28. "Brews ale and beer at commercial scale for the taverns. It employs a lot of people and buys a lot of grain." [the same]
+29. "Ale and beer, brewed in bulk for the taverns. Many people work here, and it takes grain by the cartload." [the same]
 Two that lost words: "A few finished spearheads lie on a workshop bench." and "Here and there someone works cloth behind a shutter in {settlement}."
 [arrivalProse.js]
 

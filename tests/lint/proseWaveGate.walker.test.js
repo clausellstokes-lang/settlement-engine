@@ -120,7 +120,7 @@ describe('the CARTESIAN unit set is the attach set times the spines times the fa
     // their faces, and a spine's attach set is empty on all 708 by construction. Under the old
     // rule the gate composed NOTHING for the very pools the wave is about.
     const units = unitsOfPool('DS-DEF-11', 'WALLED-STRAINED');
-    expect(units.length, 'seven variants, one face each').toBe(7); // W2-WRITE round 1, the cold list's corpus variants (2026-11-13): 2 -> 4, the pool's two siege lines // W2-WRITE-3 the round's touched lines still false (2026-11-13): 4 -> 8, v2 declared guardPresence and four lines for the cases with no guard and with guards but no watch // W2-WRITE-7 B: DS-DEF-11 WALLED-STRAINED v8 struck (last row) (2026-11-14): 8 -> 7
+    expect(units.length, 'eight variants, one face each').toBe(8); // ROUND 1 defence (2026-12-25): 7 -> 8, the militia's line of a wall with nobody paid on it // W2-WRITE round 1, the cold list's corpus variants (2026-11-13): 2 -> 4, the pool's two siege lines // W2-WRITE-3 the round's touched lines still false (2026-11-13): 4 -> 8, v2 declared guardPresence and four lines for the cases with no guard and with guards but no watch // W2-WRITE-7 B: DS-DEF-11 WALLED-STRAINED v8 struck (last row) (2026-11-14): 8 -> 7
     for (const unit of units) {
       expect(unit.pieces, 'a bare spine is ONE piece').toHaveLength(1);
       expect(unit.pieces[0].role).toBe('spine');

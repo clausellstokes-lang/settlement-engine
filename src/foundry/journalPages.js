@@ -33,7 +33,7 @@ import {
   cap, humanize, hookText, label, noteText, stripZwnj,
   prominentPair, prominentType, prominentProse,
 } from '../pdf/lib/format.js';
-import { crisisNameShown } from '../domain/display/defenseDisplay.js';
+import { crisisNameShown } from '../domain/display/defenseDisplay.js'; import { crisesNamed } from '../domain/display/crisesShown.js';
 import { criminalHouseShown, criminalPowerNamed } from '../domain/display/defenceWordsShown.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
 import { composeTonightSheet, moreLinesOf, personTagOf, printsAsWant, reasonLineOf, secretLeadOf, urgentOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
@@ -428,12 +428,13 @@ function defensePage(vm, settlement = vm.raw) {
   const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane']
     .flatMap(k => d.armedForces?.[k] || []);
   const endurance = foodEnduranceLine(settlement);
+  const crisesHere = crisesNamed(d.stress); // ROUND 2 (5): every crisis in force
   return md(
     lede(defenseHeadline(d, vm.identity, settlement)),
     '',
     kv('Defensive posture', statusCase(d.readiness?.label)),
     kv('Safety', statusCase(d.safetyLabel)),
-    d.militaryStress ? kv('Active crisis', statusCase(crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || humanize(d.militaryStress.type)))) : null,
+    d.militaryStress ? kv(crisesHere.word, statusCase(crisesHere.names || crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || humanize(d.militaryStress.type)))) : null,
     d.guardAssessment ? md('', '## Guard assessment', esc(d.guardAssessment)) : null,
     (d.threatReadiness || []).length ? md('', '## Threat assessment', orderByName(d.threatReadiness, row => threatPrinted(row.label)).map(row =>
       `- **${esc(threatPrinted(row.label))}** (${esc(scoreWordPrinted(row.status))})${row.assess ? `: ${esc(row.assess)}` : ''}`)) : null, // no sentence: the band alone, as the page

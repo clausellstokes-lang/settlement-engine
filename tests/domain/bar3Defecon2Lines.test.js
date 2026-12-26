@@ -114,9 +114,13 @@ describe('BAR3-DEFECON-2: the crime lines read the crime wave and the rival gang
 
   test('NOT C30870 (T28b): beside several gangs the organized structure prints the rival-gangs note, not one ring', () => {
     const failures = collectSeedFailures(RIVALS, (seed) => {
-      const row = /** @type {{ key: string, note: string }} */ (deriveCriminalStructure(town(seed)));
+      const t = town(seed);
+      const row = /** @type {{ key: string, note: string }} */ (deriveCriminalStructure(t));
       expect(row.key, `${seed}: the key stays as T28 ruled it`).toBe('organized');
-      expect(row.note, `${seed}: the rival-gangs note`).toBe(RING_AMONG_RIVAL_GANGS_NOTE);
+      // ROUND 2 (2026-12-25): the gangs that back the one power at the head of the crime are no rivals of it; beside a second power they are
+      expect(row.note, `${seed}: the gangs serve the head`).not.toBe(RING_AMONG_RIVAL_GANGS_NOTE);
+      const second = { ...t, powerStructure: { ...t.powerStructure, factions: [...t.powerStructure.factions, { faction: 'The Night Hands', category: 'criminal', power: 4 }] } };
+      expect(deriveCriminalStructure(second)?.note, `${seed}: the rival-gangs note`).toBe(RING_AMONG_RIVAL_GANGS_NOTE);
     });
     expectNoSeedFailures(failures);
   }, 600_000);

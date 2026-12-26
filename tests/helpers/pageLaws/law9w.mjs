@@ -65,7 +65,7 @@ const MONEY_WAR = /\bThe war takes most of the money\b/;
 const MONEY_RECONCILED = /\b(had money laid by (?:before|when))\b/;
 // (e) the first food source (C41850), against the page's own source line
 const SOURCE_FIRST = /\b(?:own food )?comes first of all from its (\w+)/;
-const SOURCE_LINE = /\bIts own (fields|herds|flocks|nets|boats|waters|gardens|orchards|pastures) give it (\w+), and beyond that its food is (\w+)/;
+const SOURCE_LINE = /\bIts own (fields|herds|flocks|nets|boats|waters|gardens|orchards|pastures) give it (\w+), and (?:beyond that its food is|there is) (\w+)/;
 const SRC = (w) => (/^(fish|fishing|nets|boats|waters)$/.test(w) ? 'fish' : /^(fields|farming|harvest|grain|crops|gardens|orchards)$/.test(w) ? 'fields'
   : /^(herds|flocks|pastures|grazing|livestock|herding)$/.test(w) ? 'herds' : /^(hunting|game)$/.test(w) ? 'game' : /^(foraging|gathering)$/.test(w) ? 'forage' : w);
 

@@ -171,5 +171,45 @@ export const QUARREL_KINDS = Object.freeze({
 /** The kind of every issue, the forge's and the house's own. @type {ReadonlyMap<string, string>} */
 const KIND_OF = new Map(Object.entries(QUARREL_KINDS).flatMap(([key, { issues, lines }]) => [...issues, ...lines.map((line) => line.issue)].map((issue) => /** @type {[string, string]} */ ([issue, key]))));
 
+/** The text an issue was first written with, and the text the forge's table gives it now (`id` and `issue` in generators/power/conflictIssues.js). @type {ReadonlyArray<readonly [string, string]>} */
+export const ISSUE_TEXTS_BEFORE = Object.freeze([
+  ['Control of the market licensing process', 'The licensing of market stalls'],
+  ['Jurisdiction over a disputed arrest', 'Jurisdiction in a disputed arrest'],
+  ['Arcane research permit regulations', 'The licensing of magical research'],
+  ['Control of the dock taxation authority', 'The dock tax'],
+  ["Access to the criminal network's intelligence", 'Access to what the criminal network knows'],
+  ['A mercenary contract being disputed by both parties', 'The mercenary contract'],
+  ['Control of a key trade route checkpoint', 'The toll post on the trade route'],
+  ['Who speaks for the place to outsiders', 'What outsiders are told about the place'],
+  ['Rules of the trade, and who has broken them', 'The breaking of trade rules'],
+  ['A ruling one power refuses to obey', 'A ruling that one power refuses to obey'],
+  ['Repairs to the walls, and who must pay for them', 'The cost of repairs to the walls'],
+  ['Alms, and who decides who receives them', 'The choice of who receives alms'],
+  ['Service owed by tenants, and how much', 'The amount of service owed by tenants'],
+  ['A curfew, and who is exempt from it', 'Exemption from the curfew'],
+  ['Rights to a lucrative war supply contract', 'The contract for war supplies'],
+  ['Authority over military conscription lists', 'The conscription list'],
+  ['Control of the requisition enforcement apparatus', 'Enforcement of the requisitions'],
+  ['Legitimacy of the current governing authority', 'The legitimacy of those in charge'],
+  ['Whether to open back-channel negotiations with the insurgency', 'Opening secret talks with the insurgents'],
+  ['Control of the intelligence on insurgent cells', 'Information about the insurgents'],
+  ['Allocation of housing and resources between established residents and newcomers', 'Housing and supplies for newcomers'],
+  ['Control of the documentation and registration process for new arrivals', 'The registration of new arrivals'],
+  ["Custody of the settlement's religious records and property", "The settlement's religious records and property"],
+  ['Whether the governing authority should formally declare a religious allegiance', 'An official faith for the settlement'],
+  ['Whether to suppress, contain, or negotiate with the revolt leadership', 'Dealing with the leaders of the revolt'],
+  ['Accountability for the conditions that produced the revolt', 'Blame for what led to the revolt'],
+  ['Control of the escape routes and networks supporting the revolt', 'Control of the escape routes used in the revolt'],
+  ['Degree of collaboration with the occupying authority', 'Collaboration with the occupying authority'],
+  ['Control of the remaining grain stores', 'The grain that is left'],
+].map(([was, is]) => Object.freeze(/** @type {const} */ ([was, is]))));
+const NOW_OF = new Map(ISSUE_TEXTS_BEFORE);
+/**
+ * ONE ISSUE UNDER TWO TEXTS: a conflict of a settlement saved before keeps the text its issue was first written with. Whoever asks which issue it is
+ * (its kind, its row, whether the settlement holds it already) asks by the text it has now; the stored text is not written over.
+ * @param {unknown} issue @returns {string}
+ */
+export const issueAsNow = (issue) => NOW_OF.get(String(issue ?? '')) ?? String(issue ?? '');
+
 /** The kind an issue is of, or null for one neither table holds (an older settlement's). @param {unknown} issue */
-export const quarrelKindOf = (issue) => KIND_OF.get(String(issue ?? '')) ?? null;
+export const quarrelKindOf = (issue) => KIND_OF.get(issueAsNow(issue)) ?? null;

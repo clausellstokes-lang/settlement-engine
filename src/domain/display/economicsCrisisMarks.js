@@ -363,8 +363,8 @@ export function serviceOutputsOnCard(svc, town, options = {}) {
 }
 /** Who keeps the law and holds the walls: neither is for hire. */
 const NOT_FOR_HIRE = /watch|garrison/i;
-/** Who hires out swords (`computeActiveChains.js`, the row of the same label: the card stands only beside one of them). */
-const FOR_HIRE = /mercenary quarter|free company hall|hireling hall|hired blades/i;
+/** Who hires out swords (`computeActiveChains.js`, the row of the same label: the card stands only beside one of them). A hireling hall hires out torchbearers and porters (ROUND 2, force, 7). */
+const FOR_HIRE = /mercenary quarter|free company hall|hired blades/i;
 /**
  * The institutions a service card names under `Via`: swords are hired from those who hire them out, though the record may file only the watch or the
  * garrison. @param {{ label?: unknown, institutions?: unknown } | null | undefined} svc @param {unknown} town @returns {string[]}
@@ -380,6 +380,16 @@ export function serviceHousesOnCard(svc, town) {
 import { magicalGoodOfferedHere } from './tradeListDisplay.js';
 import { servicesShownOf } from './townOffers.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+
+/**
+ * ROUND 2, force (7): the cards of the service economy as the place bears them. "Military Contracts" stands only beside a house that hires out
+ * swords; a settlement saved before may hold the card for a hireling hall beside the watch. The record keeps its row.
+ * @template T @param {ReadonlyArray<T>} services @param {unknown} town @returns {T[]}
+ */
+export function servicesStanding(services, town) {
+  const forHire = () => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).some((h) => FOR_HIRE.test(String(h?.name ?? '')));
+  return services.filter((svc) => /** @type {{ label?: unknown } | null | undefined} */ (svc)?.label !== 'Military Contracts' || !town || forHire());
+}
 
 /** The harvest row's second sentence (`economy/incomeLineSiblings.js :: OWN_HARVEST_LINE`). */
 const LIVED_BY = ' Most people here live by it.';

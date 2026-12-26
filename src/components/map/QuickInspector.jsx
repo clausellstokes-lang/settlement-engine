@@ -36,6 +36,7 @@ import { useStore } from '../../store';
 import { formatCount } from '../../domain/formatNumber.js';
 import { settlementSizeLabel } from '../../domain/display/humanizeEngineTokens.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const GOLD = swatch['#C9A24C'];
@@ -66,7 +67,7 @@ export default function QuickInspector() {
   const name = s.name || save.name || 'Unnamed';
   const size = settlementSizeLabel(s.tier || save.tier, EMPTY_VALUE);
   const pop = formatCount(s.population || 0);
-  const pressure = s.pressureSentence || '';
+  const pressure = churchLineShown(s.pressureSentence || '', s);
   const topHook = (() => {
     const hooks = Array.isArray(s.plotHooks) ? s.plotHooks
                 : Array.isArray(s.hooks) ? s.hooks : [];

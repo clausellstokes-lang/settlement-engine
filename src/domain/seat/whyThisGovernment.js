@@ -117,6 +117,7 @@ export function seatKeyOnTheShares(s, key) {
   if (!key || !NOBODY_STRONGER_KEYS.includes(key)) return key;
   const { seat, others } = sharesOf(s);
   if (!seat || !others[0] || others[0].share <= seat.share) return key;
+  if (key === 'alone' && others.every((o) => o.leans)) return key; // a bloc is no power and takes no seat, however large
   return Number(s?.powerStructure?.publicLegitimacy?.govMultiplier) > 1 ? 'good_name' : 'old_order_over';
 }
 
@@ -204,7 +205,8 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   if (!holder) return null;
   // "No other power stands here" is said only of a page that shows none.
   const stored = seatKeyOnTheShares(settlement, why.seat);
-  const seatKey = stored && !(stored === 'alone' && others.length) ? stored : others.length ? 'strongest' : 'alone';
+  const powers = others.some((o) => !o.leans);
+  const seatKey = stored && !(stored === 'alone' && powers) ? stored : powers ? 'strongest' : 'alone';
   const first = seatSentence(settlement, holder, others, seatKey, holder.share);
   if (seatKey === 'occupied') return first || null;
   const words = wordsKeyOf(settlement, kind);

@@ -20,6 +20,8 @@
  */
 /** A service of enchanting or identification, by its name. */
 const ENCHANTING = /enchant|identif/i;
+/** An alchemist's identifying of substances: no magic is asked for it. */
+const OF_SUBSTANCES = /^component identification$/i;
 
 /**
  * THE ONE READER of `failed: <source>`: the source the famine failed, or null where none failed.
@@ -42,5 +44,5 @@ export function enchantingOfferedOf(record) {
   const services = /** @type {{ availableServices?: unknown }} */ (record)?.availableServices;
   if (!services || typeof services !== 'object') return undefined;
   return Object.values(services).some((rows) => Array.isArray(rows)
-    && rows.some((r) => ENCHANTING.test(String(/** @type {{ name?: unknown }} */ (r)?.name ?? ''))));
+    && rows.some((r) => { const name = String(/** @type {{ name?: unknown }} */ (r)?.name ?? '').trim(); return ENCHANTING.test(name) && !OF_SUBSTANCES.test(name); }));
 }

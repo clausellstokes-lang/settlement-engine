@@ -17,6 +17,7 @@
  *
  * @enforced-by tests/domain/supplyStoryLaw.test.js
  */
+import { settingsStanding } from './groundsStanding.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { hasTradeRouteConnection } from '../tradeRouteSemantics.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -121,7 +122,7 @@ function liveNative(record) {
 
 /** The stored grounds: every key on the record, the live ones, the spent ones. @param {StoryRecord | null | undefined} record */
 function storedGrounds(record) {
-  const config = record?.config || {};
+  const config = settingsStanding(record?.config || {});
   const custom = new Set(arr(config.nearbyResourcesCustom).map(str));
   const spent = arr(config.nearbyResourcesDepleted).map(str).filter(Boolean);
   // the land list as the Nearby Resources section prints it (`ResourcesTab.jsx`: the record's grounds, the depleted ones
