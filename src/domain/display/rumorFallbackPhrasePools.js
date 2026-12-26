@@ -516,7 +516,7 @@ const TRADE_FALLBACK_POOLS = Object.freeze({
   food_anchor_lost: Object.freeze([
     'the mill that fed the town gone',
     "a granary struck from the town's own rolls",
-    'bread that has to come from somewhere else now',
+    'food that has to come from somewhere else now',
     'a shortage with a single cause',
     'a wheel that has stopped turning',
     'carters sent further for what used to be at hand',

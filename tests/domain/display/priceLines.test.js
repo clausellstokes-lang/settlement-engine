@@ -59,7 +59,7 @@ describe('a settlement that stores prices', () => {
     const iron = 'Iron has doubled in price this season, and tools are being mended with scrap. Work slows, and people are starting to complain.';
     expect(pricedText(iron, priced({ bar_iron: 'double' }))).toMatch(/^Iron costs at least double this season/);
     expect(pricedText(iron, priced({ bar_iron: 'half_more' }))).toMatch(/^The iron carts are three weeks late/);
-    expect(pricedText(iron, priced({ bread: 'triple' }))).toMatch(/^The iron carts are three weeks late/);
+    expect(pricedText(iron, priced({ bread: 'triple' }))).toMatch(/^The carters who bring the iron want guards/); // SLIPS ECONOMY E6, 2026-12-25: a cart is late only where iron is dear or somebody is short of it (wantingLines.js)
     for (const ware of ['bread', 'flour', 'grain']) expect(pricedText('Food prices have doubled.', priced({ [ware]: 'double' }))).toBe('Food costs at least double.');
     expect(pricedText('Food prices have doubled.', priced({ meat: 'triple' }))).toBe('The fields are short of hands.');
     expect(pricedText('army contracts pay, prices are high, and those with', priced({}))).toBe('army contracts pay, and those with');

@@ -42,8 +42,8 @@ const TABLES = Object.freeze([
     const printedTold = [90, 5].flatMap((yearsAgo) => rows.flatMap((/** @type {any} */ r) => [r.description, ...(/** @type {any} */ (HISTORY_DESC_VARIANTS)[r.type] || [])].map((description) => ({ [r.type]: [eventAsPrinted({ yearsAgo, description, lastingEffects: [], plotHooks: [] }, null).description] }))));
     /** The shortage told with the good the place is short of: each good a place can be short of, as the page's own reader writes it. */
     const goods = [...new Set([...Object.values(TERRAIN_DATA).flatMap((/** @type {any} */ t) => t.mustImport || []), ...Object.values(RESOURCE_CHAINS).map((/** @type {any} */ c) => c.rawResource)])];
-    const shortOf = goods.flatMap((good) => [scarcity.SCARCITY_STORED_PAST, scarcity.SCARCITY_STORED_LIVE].map((description) => String(scarcity.tensionDescriptionShown(
-      { resourceAnalysis: { imports: { critical: [good], reasons: { [good]: 'This terrain cannot produce this locally' } } } }, { description }))));
+    const shortOf = goods.flatMap((good) => [scarcity.shortageTalkedOf(good), ...[scarcity.SCARCITY_STORED_PAST, scarcity.SCARCITY_STORED_LIVE].map((description) => String(scarcity.tensionDescriptionShown(
+      { resourceAnalysis: { imports: { critical: [good], reasons: { [good]: 'This terrain cannot produce this locally' } } } }, { description })))]);
     return {
       event_name: [partOf(rows, 'name'), EVENT_TYPE_NAMES], event_description: [told(EVENT_TELLING_LINES), told(Object.fromEntries(rows.map((r) => [r.type, r.description]))), told(HISTORY_DESC_VARIANTS), printedTold.map(told)],
       event_lasting_effects: [EVENT_EFFECT_LINES, partOf(rows, 'lastingEffects'), STANDING_EFFECTS.map((r) => r.habit)], event_plot_hooks: [EVENT_HOOK_LINES, partOf(rows, 'plotHooks'), printed],

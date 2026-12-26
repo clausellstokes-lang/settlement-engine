@@ -176,7 +176,8 @@ describe('4. a folded category opens for its focused row', () => {
 void useState;
 
 describe('5. the institution carries one state; its services carry no pill (X-41)', () => {
-  const supplied = (state) => ({ ...SETTLEMENT, config: { _fortuneLawVersion: 3 }, economicState: { supplyMarks: [{ house: 'Granary', state, wares: ['grain'] }] } });
+  // 2026-12-25 (slips-economy): "from outside" is said only where the list of imports names the ware, so the settlement brings grain in
+  const supplied = (state) => ({ ...SETTLEMENT, config: { _fortuneLawVersion: 3 }, economicState: { primaryImports: ['Grain'], supplyMarks: [{ house: 'Granary', state, wares: ['grain'] }] } });
   const cardOf = (settlement) => {
     const house = institutionsWithServices(settlement).find((h) => h.inst.name === 'Granary');
     return render(<InstitutionCard {...house} settlement={settlement} />).container;

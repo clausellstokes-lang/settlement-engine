@@ -465,7 +465,7 @@ SLOTS: {settlement}, {counterpart}, {band}
 AUDIENCE: public
 1. {settlement}'s banners stand on {counterpart}'s walls and its own granaries hold {band}.
 2. The couriers bring victories and the reeve brings the accounts; only one of them is believed in the market.
-3. The victory dispatch is read out in the market square, where the price of bread answers it.
+3. The victory dispatch is read out in the market square, where the price of food answers it.
 4. Every field taken has been paid for with a road, a craftsman, and a market.
 5. The gains abroad are real. So is the strain at home, and home is nearer.
 

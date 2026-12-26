@@ -24,6 +24,7 @@
  */
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { pricesOf } from '../facts/prices.js';
+import { goodIsWanting, wantingText } from './wantingLines.js';
 import { goodsOfListName } from '../supply/listNameGoods.js';
 
 /** @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> }>} PriceLine */
@@ -183,11 +184,17 @@ export function pricedText(text, record, named) {
     const [line] = filterDeclared(PRICE_LINES[said], { facts: { prices }, poolId: 'priceLines:PRICE_LINES', surface: 'prices', drawKind: 'T' });
     out = out.split(said).join(line ? String(lineText(line)) : '');
   }
-  return /** @type {T} */ (/** @type {unknown} */ (out));
+  return /** @type {T} */ (/** @type {unknown} */ (wantingText(out, record))); // and a good is late or short only where it is felt
 }
 
 /** The goods the resource table names that the goods' own table does not. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 const PLAIN_GOODS = Object.freeze({ metal: Object.freeze(['bar_iron']), 'metal ore': Object.freeze(['iron_ore']), gems: Object.freeze(['gems']), livestock: Object.freeze(['livestock']), game: Object.freeze(['meat']) });
+
+/** Whether the settlement feels the want of a good, by its printed name: it is dear, or somebody is marked short of it. @param {unknown} good @param {unknown} record @returns {boolean | undefined} undefined where no prices are stored */
+export function goodIsShort(good, record) {
+  const name = String(good ?? '').trim().toLowerCase();
+  return goodIsWanting([name, ...name.split(/ (?:and|or) /)].flatMap((n) => goodsOfListName(n) || PLAIN_GOODS[n] || []), record);
+}
 
 /**
  * Whether a good, by its printed name, costs one and a half times the usual or more. Two goods in one name ("wool and flax"): either.
