@@ -417,6 +417,7 @@ function ShareSettlement() {
         <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>Notes</Q> and <Q>Crisis</Q> are never on it.</p>
         <p>To hide more, press the eye beside a thing. It acts at once, on a page you have already shared too. A hidden person, institution, power, past event or tension stays there by its name alone; anything else you hide is not shown.</p>
         <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook, what each person wants and what people say. A private link shows none of these.</p>
+        <p>What a stranger could not know stays with you: a person’s flaw, who is tied to whom, how strong each power is, where the defences are thin, what the trade depends on, and what an old event left behind. Set <Q>Hide all secrets</Q> to <Q>Off</Q> and the Gallery shows these too. A private link never does.</p>
       </div>
       <div className="guide-group">
         <SubHead id="update-or-stop-sharing">Update a shared page, or stop sharing</SubHead>

@@ -26,7 +26,7 @@ export const SHARING = Object.freeze({
   newLinkFailed: SHARE_SETTINGS.newLinkFailed,
   linkCaption: 'It stays the same until you make a new link. It shows the settlement as of your last update.',
   /** On Private, in place of the switch's own line (the chair's P1): the old caption's second sentence, letter for letter. */
-  privateWithholds: 'A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.',
+  privateWithholds: 'A private link never shows secrets, flaws, private ties, shares of power, weak points or criminal institutions, even where the eye is open.',
   /** The narrated switch (a town with a narration only), its label as it stood, and its lines, each where true. */
   narrated: 'Share the AI-narrated dossier',
   narratedOnWithheld: 'The page will show your AI-narrated dossier. Secrets, hooks and notes stay removed.',
@@ -39,16 +39,16 @@ export const SHARING = Object.freeze({
   /** Where the browser does not let the page copy (NEW WORDS 4, row 208). */
   copyFailed: 'The link was not copied. Select it and copy it.',
   hideAll: 'Hide all secrets',
-  hideAllLine: 'Keeps every secret off the shared page. To show one, open its eye.',
+  hideAllLine: 'Keeps secrets, flaws, private ties, shares of power and weak points off the shared page. To show one secret, open its eye.',
   /** Under Public alone (MEND 2 (I)): whether a reader may take a copy; the line is the chair's, HELD. */
   allowImport: 'Let others import a copy',
   allowImportLine: 'Anyone with the Cartographer plan can add the version readers see to their Library. A copy once taken stays theirs, even after you stop sharing.',
   /** Off pressed, and Off standing only because an eye is open (rows 199 and 200). */
-  hideAllOffLine: 'Shows the secrets, the plot hooks, what each person wants and what people say. To hide one secret, close its eye.',
-  hideAllOffLinePhone: 'Shows the secrets, the plot hooks, what each person wants and what people say.',
+  hideAllOffLine: 'Shows the secrets, the plot hooks, flaws, private ties, shares of power, weak points, what each person wants and what people say. To hide one secret, close its eye.',
+  hideAllOffLinePhone: 'Shows the secrets, the plot hooks, flaws, private ties, shares of power, weak points, what each person wants and what people say.',
   hideAllEyesLine: 'Shows the secrets and rumours whose eyes are open, and no others.',
   /** The same line at a phone's width, where no eye is drawn (NEW WORDS 4, row 217). */
-  hideAllLinePhone: 'Keeps every secret off the shared page.',
+  hideAllLinePhone: 'Keeps secrets, flaws, private ties, shares of power and weak points off the shared page.',
   yes: 'On',
   no: 'Off',
   galleryTitle: 'Gallery title',
