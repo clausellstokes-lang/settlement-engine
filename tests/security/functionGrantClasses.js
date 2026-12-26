@@ -394,6 +394,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_party_link_served_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_private_forward_gone()": 'TRIGGER', // 263
   "_reader_faced_row_as_worded(settlements,boolean)": 'NOBODY', // 271
+  "_refund_spend_row(uuid,text)": 'NOBODY', // 271
   "_reads_as_an_id(text)": 'NOBODY', // 263
   "_refuse_site_like_name()": 'TRIGGER', // 263
   "_private_thread_unpaired()": 'TRIGGER', // 263
@@ -649,7 +650,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "fail_operator_message_delivery_job(uuid,uuid,text)": 'SERVER',
   "finalize_application_command(uuid,text,text,text,jsonb,text)": 'NOBODY',
   "find_person_to_write(text)": 'USER', // 263
-  "finish_enhancement(uuid,jsonb,jsonb,text,jsonb,jsonb)": 'SERVER', // 271
+  "finish_enhancement(uuid,jsonb,jsonb,text,jsonb,jsonb,integer)": 'SERVER', // 271
   "first_hundred_roll()": 'ANYONE', // 230 (HUNDRED 1, the chair's named order): granted to anon and authenticated by name
   "format_ticket_number(bigint)": 'ANYONE',
   "founder_buyback_enabled()": 'USER',

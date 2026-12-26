@@ -12,6 +12,7 @@
  *
  * Pure: no clock, no network, no database.
  */
+import { CACHE_BREAKPOINT } from './promptCache.ts';
 import { getByPath, isEmptyPayload, safeJsonParse } from './jsonUtils.ts';
 import { stripTokens, wrapEntityRefsInProse } from './entityRefWrapper.ts';
 import { faultsOf, type Gate, type Held, makeGate, namesOfRecord, NOTHING_HELD, plainName } from './lineGate.ts';
@@ -34,8 +35,8 @@ const CALL_LETTERS = 3_200;
 /** The most texts one call of the last reading holds against the record, for the same reason. */
 const READ_AT_ONCE = 150;
 
-/** The limit of the text the opening account may write, in tokens: twice what the trial saw it write. */
-export const THESIS_TEXT_TOKENS = 450;
+/** The limit of the text the opening account may write, in tokens: a quarter more than the longest of the trial, for without it there is no run. */
+export const THESIS_TEXT_TOKENS = 300;
 /** Tokens of an answer's line beside its text: its number and the marks around it. */
 const LINE_TOKENS = 14;
 /** The DM's field, and the longest chronicle digest the handler lets through: both are always counted whole. */
@@ -191,20 +192,21 @@ export function earlierOf(continues: ToContinue | null | undefined, texts: Text[
 /** Who is held back, by name, as every writer is told it. */
 const heldNames = (held?: Held) => [...new Set((held ?? NOTHING_HELD).cards.map((h) => h.name))];
 
+const sharedOf = (run: EnhancementInput, before: Before | null) => ({ preservation: run.dynamicPreservation, held: heldNames(run.held), earlier: before?.earlier ?? null });
+
 export function thesisPrompt(run: EnhancementInput, plan: { before: Before | null }, guidance: string, chronicle: Record<string, unknown> | null): string {
-  return buildThesisPrompt(run.summary, guidance, chronicle, heldNames(run.held), plan.before?.earlier ?? null);
+  return buildThesisPrompt(run.summary, guidance, chronicle, sharedOf(run, plan.before));
 }
 
 export function textsPrompt(texts: Text[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
   const asked = texts.map((t): AskedText => ({
     n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.gm ? { gm: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
   }));
-  // the settlement's own list of names to keep is left out: each text says which it must hold, and the gate asks for them
-  return buildTextsPrompt(asked, thesis, run.summary, undefined, guidance, heldNames(run.held), before?.earlier ?? null);
+  return buildTextsPrompt(asked, thesis, run.summary, guidance, sharedOf(run, before));
 }
 
 export function notesPrompt(parts: AskedPart[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
-  return buildPartsPrompt(parts.map((p) => ({ ...p, instruction: REFINEMENT_PASSES[p.key].instruction })), thesis, run.summary, run.dynamicPreservation, guidance, heldNames(run.held), before?.earlier ?? null);
+  return buildPartsPrompt(parts.map((p) => ({ ...p, instruction: REFINEMENT_PASSES[p.key].instruction })), thesis, run.summary, guidance, sharedOf(run, before));
 }
 
 /** The notes and lists this settlement can have. One that cannot be read stays out. */
@@ -218,7 +220,8 @@ export function askedNotes(settlement: any, ctx: PassContext): AskedPart[] {
 }
 /** The notes as their calls take them; one that has nothing to write is not made. */
 export const noteCallsOf = (notes: AskedPart[]): AskedPart[][] => NOTE_CALLS.map((keys) => notes.filter((p) => (keys as readonly string[]).includes(p.key))).filter((c) => c.length > 0);
-export const notesTokens = (parts: AskedPart[]): number => parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0);
+/** The most the notes of a call may write: the fullest of the trial's came to a little over half of what each part may write by itself, and a tenth more is left. */
+export const notesTokens = (parts: AskedPart[]): number => Math.ceil(parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0) * 0.62);
 
 // ── The answers ─────────────────────────────────────────────────────────────
 
@@ -235,21 +238,22 @@ function wrongWith(gate: Gate, t: Text, text: string | null): string[] {
   return [...(text.length > TOO_LONG(t.words) ? ['too long'] : []), ...faultsOf(gate, text, t.words, t.card)];
 }
 
-/** One call's answer, line by line. Throws where nothing of it could be read, or every line was refused: that part has failed. */
-export function takeTexts(answer: string, asked: Text[], gate: Gate, written: Written): { taken: number; kept: number; refused: Refused } {
+/** One call's answer, line by line; `absent`: the texts it says nothing of. Throws where nothing of it could be read, or every line was refused: that part has failed. */
+export function takeTexts(answer: string, asked: Text[], gate: Gate, written: Written): { taken: number; kept: number; refused: Refused; absent: Text[] } {
   const lines = textsOfAnswer(answer);
   const refused: Refused = [];
+  const absent: Text[] = [];
   let taken = 0, kept = 0;
   for (const t of asked) {
     const text = lines.get(t.n);
-    if (text === undefined) continue; // it did not come
+    if (text === undefined) { absent.push(t); continue; } // it did not come
     const clean = text === null ? null : cleaned(text);
     if (text === null || clean === t.words) { kept += 1; continue; } // it could not be bettered
     const faults = wrongWith(gate, t, clean);
     if (faults.length) refused.push({ address: placeOf(t.part, t.field), faults }); else { written.set(t.n, clean!); taken += 1; }
   }
   if (taken + kept === 0) throw new Error(refused.length ? `every text was refused: ${refused[0].faults.join('; ')}` : 'nothing of the answer could be read');
-  return { taken, kept, refused };
+  return { taken, kept, refused, absent };
 }
 
 const NOTE_HOME: Record<string, string> = { identityMarkers: 'identityMarkers', frictionPoints: 'frictionPoints', connectionsMap: 'connectionsMap', dmCompass: 'dmCompass', tabNotes: 'narrativeNotes' };
@@ -450,10 +454,13 @@ export function planEnhancement(run: EnhancementInput): EnhancementPlan {
   const notes = askedNotes(run.settlement, { pinnedNpcIds: run.pinnedNpcIds ?? [] });
   const before = earlierOf(run.continues, texts);
   const facts = factsOf(run.settlement, run.summary);
+  // The first call is answered before any other goes out, so it alone writes the head they all begin with, and the others read it.
+  const opening = thesisPrompt(run, { before }, guidance, FULL_CHRONICLE);
+  const head = opening.indexOf(CACHE_BREAKPOINT);
   const calls: PlannedCall[] = [
-    { kind: 'thesis', letters: thesisPrompt(run, { before }, guidance, FULL_CHRONICLE).length, textTokens: THESIS_TEXT_TOKENS },
-    ...pages.map((p): PlannedCall => ({ kind: 'parts', letters: textsPrompt(p, thesis, run, before, guidance).length, textTokens: textsTokens(p) })),
-    ...noteCallsOf(notes).map((c): PlannedCall => ({ kind: 'parts', letters: notesPrompt(c, thesis, run, before, guidance).length, textTokens: notesTokens(c) })),
+    { kind: 'thesis', letters: opening.length, writtenLetters: head, textTokens: THESIS_TEXT_TOKENS },
+    ...pages.map((p): PlannedCall => ({ kind: 'texts', letters: textsPrompt(p, thesis, run, before, guidance).length, readLetters: head, textTokens: textsTokens(p) })),
+    ...noteCallsOf(notes).map((c): PlannedCall => ({ kind: 'notes', letters: notesPrompt(c, thesis, run, before, guidance).length, readLetters: head, textTokens: notesTokens(c) })),
   ];
   // The last reading reads every text once: at the most each may be written to, beside its number and what it is about.
   calls.push(...readings.map((slice, i): PlannedCall => ({

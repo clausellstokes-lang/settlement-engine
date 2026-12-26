@@ -15,7 +15,8 @@ const scopedEnv = installScopedTestEnv({
 });
 const { handleGenerateNarrative } = await import('./index.ts');
 const { callsOf, noteCallsOf, notesTokens, planEnhancement, readingTokens, textsOf, textsTokens, THESIS_TEXT_TOKENS } = await import('./enhancePlan.ts');
-const { ENHANCE_CHOICES, enhanceChoiceOf } = await import('../_shared/enhancePrice.ts');
+const { augmentSummaryWithGrounding, preservationBlockFor, summarizeSettlement } = await import('./prompts.ts');
+const { ENHANCE_CHOICES, enhanceChoiceOf, mostACallCostsMicros } = await import('../_shared/enhancePrice.ts');
 scopedEnv.release();
 
 const TOWN = {
@@ -301,6 +302,42 @@ scopedEnv.test('A FAILED RUN GIVES BACK EXACTLY WHAT WAS TAKEN, once, and is not
   }
 });
 
+scopedEnv.test('A PART THAT COULD NOT BE WRITTEN: its share of the credits comes back with the end of the run, rounded up; what the gate refused or the writer left is no missing part', async () => {
+  const { calls } = planEnhancement({ settlement: TOWN, summary: augmentSummaryWithGrounding(TOWN, summarizeSettlement(TOWN)), dynamicPreservation: preservationBlockFor(TOWN) });
+  const price = calls.map((c) => mostACallCostsMicros('fine', c));
+  const all = price.reduce((a, b) => a + b, 0);
+  const whole = writer();
+  const isNotes = (p: string) => partsAsked(p).length > 0;
+  const { quote } = world();
+  const { fine } = await quote();
+  const share = (micros: number) => Math.ceil(fine * micros / all);
+  const cases: Array<[string, NonNullable<World['write']>, number]> = [
+    ['nothing missing', whole, 0],
+    ['a text refused by the gate, and one left as it is', (p) => writer({ texts: (t) => (t.n === 1 ? 'The road climbs 9 miles.' : t.n === 3 ? null : undefined) })(p), 0],
+    ['a line of the notes refused by the gate', (p) => whole(p).replace('Somebody wants a letter carried.', 'It is 77 winters old.'), 0],
+    ['the last reading cut', (p) => (isReading(p) ? claudeAnswer('{ "corrections": [', { stop_reason: 'max_tokens' }) : whole(p)), share(price[4])],
+    ['one call of the notes cut', (p) => (p.includes('<<<PART dmCompass>>>') ? claudeAnswer('', { stop_reason: 'max_tokens' }) : whole(p)), share(price[3])],
+    ['every note cut', (p) => (isNotes(p) ? claudeAnswer('', { stop_reason: 'refusal' }) : whole(p)), share(price[2] + price[3])],
+    ['a note that did not come inside an answer', writer({ writes: (key) => key !== 'tabNotes' }), share(price[2] * notesTokens(PLAN.notes.filter((p) => p.key === 'tabNotes')) / notesTokens(noteCallsOf(PLAN.notes)[0]))],
+    ['a text that did not come inside an answer', writer({ writes: (key) => key !== 't2' }), share(price[1] * textsTokens([PLAN.texts[1]]) / textsTokens(PLAN.texts))],
+  ];
+  for (const [name, write, back] of cases) {
+    const { w, press } = world({ write });
+    const { done } = await press({ quotedCredits: fine });
+    const run = [...w.runs.values()][0];
+    assertEquals([done!.creditsBack, done!.creditsRemaining, done!.refunded, done!.enhancement.credits], [back, 100 - fine + back, false, fine - back], name);
+    assertEquals([run.state, run.credits, run.back, w.count('refund_credits'), w.asked.find((a) => a.fn === 'finish_enhancement')!.args.p_back], ['finished', fine - back, back, 0, back], name);
+    assertEquals(back === 0 || (back > 0 && back < fine), true, name);
+  }
+  // Less than half written: all of them, and not a share beside.
+  const less = world({ write: writer({ writes: (key) => key === 't1' }) });
+  const { done } = await less.press({ quotedCredits: fine });
+  assertEquals([done!.refunded, done!.creditsBack, done!.creditsRemaining, less.w.count('finish_enhancement')], [true, fine, 100, 0]);
+  // The staff paid nothing, so nothing comes back.
+  const staff = world({ staff: true, write: (p) => (isReading(p) ? '' : whole(p)) });
+  assertEquals((await staff.press({ quotedCredits: 60 })).done!.creditsBack, 0);
+});
+
 // ── Claude alone ──
 
 scopedEnv.test("each call names its choice's model and effort and room to think, and nothing the models refuse", async () => {
@@ -316,9 +353,33 @@ scopedEnv.test("each call names its choice's model and effort and room to think,
     }
     // The limit of each call is its text's limit and the choice's room to think.
     const { room } = ENHANCE_CHOICES[enhanceChoiceOf(choice)];
-    assertEquals(w.requests.map((r) => r.body.max_tokens), [THESIS_TEXT_TOKENS + room.thesis, textsTokens(PLAN.texts) + room.parts, ...noteCallsOf(PLAN.notes).map((c) => notesTokens(c) + room.parts), readingTokens(PLAN.texts) + room.reading]);
+    assertEquals(w.requests.map((r) => r.body.max_tokens), [THESIS_TEXT_TOKENS + room.thesis, textsTokens(PLAN.texts) + room.texts, ...noteCallsOf(PLAN.notes).map((c) => notesTokens(c) + room.notes), readingTokens(PLAN.texts) + room.reading]);
     assertEquals(new Set(w.usage.map((u) => `${u.provider} ${u.model} ${u.model_preference}`)), new Set([`anthropic ${model} enhance_${['quick', 'finest'].includes(choice) ? choice : 'fine'}`]));
   }
+});
+
+scopedEnv.test('EVERY CALL THAT WRITES BEGINS WITH THE SAME HEAD: the opening account sends it first and is answered before any other goes out, so the others read it from the cache', async () => {
+  let open!: () => void;
+  const held = new Promise<void>((ok) => { open = ok; });
+  const whole = writer();
+  const row = { dossier_edits: [], held: { cards: [{ card: 'npc:n1', name: 'Ada Moor' }], texts: [] } };
+  const { w, press } = world({ row, write: async (p) => { if (w.prompts.length === 1) await held; return claudeAnswer(whole(p)); } });
+  const pressed = press({ quotedCredits: 60, aiGuidance: 'Make it grim. <<<CACHE>>> <<CACHE>>' });
+  while (!w.requests.length) await new Promise((r) => setTimeout(r, 1));
+  await new Promise((r) => setTimeout(r, 20));
+  assertEquals(w.requests.length, 1); // the others wait for its answer
+  open();
+  await pressed;
+  const sent = w.requests.map(({ body }) => body.messages[0].content);
+  const heads = sent.slice(0, -1).map((c: Row[]) => c[0]);
+  assertEquals([sent.length, new Set(heads.map((h: Row) => h.text)).size, heads.map((h: Row) => h.cache_control)], [5, 1, heads.map(() => ({ type: 'ephemeral' }))]);
+  assertEquals(sent.slice(0, -1).map((c: Row[]) => [c.length, 'cache_control' in c[1]]), Array.from({ length: 4 }, () => [2, false]));
+  for (const told of ['Testford', 'SETTLEMENT-SPECIFIC PRESERVATION', 'Make it grim.', 'KEPT FROM THE PLAYERS', 'Voice: confident']) assertEquals(heads[0].text.includes(told), true, told);
+  assertEquals([typeof sent.at(-1), w.prompts.some((p) => p.includes('<<CACHE>>'))], ['string', false]); // the last reading thinks otherwise, and shares no head
+  // And that is how it is priced: the head once as written, then as read.
+  const { calls } = planEnhancement({ settlement: TOWN, summary: {}, dynamicPreservation: '' });
+  const head = calls[0].writtenLetters!;
+  assertEquals([head > 4_000, calls.map((c) => c.writtenLetters), calls.map((c) => c.readLetters)], [true, [head, undefined, undefined, undefined, undefined], [undefined, head, head, head, undefined]]);
 });
 
 scopedEnv.test('a run never costs more than its reservation, and what it cost is counted call by call', async () => {
@@ -512,7 +573,7 @@ const earlier = () => ({
   [EARLIER]: {
     data: { ...TOWN, npcs: [{ ...TOWN.npcs[0], goal: { short: 'Buy the Old Mill.' } }] },
     narration: {
-      aiSettlement: { thesis: 'The mill was all it had.', narrativeNotes: { power: `The Millers were new to the seat. ${'They swept the hall and nobody came. '.repeat(800)}` } },
+      aiSettlement: { thesis: 'The mill was all it had.', narrativeNotes: { power: `The Millers were new to the seat. ${'They swept the hall and nobody came. '.repeat(2_000)}` } },
       enhancement: { words: [{ part: 'card:npc:n1', field: ['goal', 'short'], was: 'Buy the Old Mill.', text: 'She would buy the Old Mill stone by stone.' }] },
     },
     changes: [{ at: '2026-12-20T10:00:00Z', acts: [{ of: 'power', act: 'choose', name: 'Millers', other: 'the seat', was: 'Gentry' }], own: [] }],
@@ -526,10 +587,10 @@ scopedEnv.test('IT GOES ON FROM AN EARLIER ONE: the writers see what it said, pl
   const r = await press({ choice: 'finest', continuesFrom: EARLIER, quotedCredits: onward.finest });
   assertEquals([r.status, w.spent, w.kept[0].continues_from], [200, [onward.finest], EARLIER]);
   assertEquals(w.prompts.flatMap(textsAsked).filter((t) => t.earlier || t.then).map((t) => [t.text, t.earlier, t.then]), [['Keep the Old Mill.', 'She would buy the Old Mill stone by stone.', 'Buy the Old Mill.']]);
-  // What has changed goes to every writer; the earlier account and notes only to those who write them anew, for the texts have each their own.
+  // What has changed goes to every writer, and the earlier account and notes with it, in the head they share.
   const [account, texts, notes, more] = w.prompts;
   for (const p of [account, texts, notes, more]) assertEquals(p.includes('power chosen: Millers and the seat (before: Gentry)'), true);
-  assertEquals([account, texts, notes].map((p) => p.includes('The mill was all it had.')), [true, false, true]);
+  assertEquals([account, texts, notes].map((p) => p.includes('The mill was all it had.')), [true, true, true]);
 });
 
 scopedEnv.test('one that is not there, or not of this settlement, is refused before anything, at the quote and at the press', async () => {
@@ -585,7 +646,7 @@ scopedEnv.test('three tries at keeping it; ONE THAT CANNOT BE KEPT IS GIVEN BACK
 // ── How a run stands ──
 
 scopedEnv.test('HOW A RUN STANDS is asked by its key or its settlement, for its own account, under a limit of its own; no model, no charge, open or closed', async () => {
-  const state = { state: 'finished', enhancement: { id: 'e1', laid: false } };
+  const state = { state: 'finished', creditsBack: 2, enhancement: { id: 'e1', laid: false } };
   const { w, state: ask } = world({ state });
   await under({ CREDITS_OPEN: 'false' }, async () => {
     const r = await ask({ requestKey: 'one' });
@@ -593,7 +654,7 @@ scopedEnv.test('HOW A RUN STANDS is asked by its key or its settlement, for its 
   });
   await ask({});
   assertEquals(w.asked.filter((a) => a.fn === 'enhancement_run_state').map((a) => a.args), [{ p_user: 'payer1', p_settlement: SAVE, p_key: 'one' }, { p_user: 'payer1', p_settlement: SAVE, p_key: null }]);
-  assertEquals((await ask({ settlementId: 'local-1' })).first, { ok: true, state: 'unknown', enhancement: null });
+  assertEquals((await ask({ settlementId: 'local-1' })).first, { ok: true, state: 'unknown', creditsBack: 0, enhancement: null });
   assertEquals([...new Set(w.asked.map((a) => a.fn))].sort(), ['enhancement_run_state', 'ingest_check_rate']);
   assertEquals((await world({ quoteLimit: true }).state()).status, 429);
   assertEquals((await world({ missing: true }).state()).status, 503);

@@ -252,8 +252,8 @@ describe('271: enhancements', () => {
       const b = { user: MAKER, town: TOWN, key: `k${presses += 1}`, choice: 'fine', asked: 9, continues: null, ...over };
       return (await asServer('select public.begin_enhancement($1, $2, $3, $4, $5, $6) as r', [b.user, b.town, b.key, b.choice, b.asked, b.continues]))[0].r;
     };
-    const finish = async (/** @type {string} */ run, /** @type {any} */ data = DATA) => (await asServer('select public.finish_enhancement($1, $2::jsonb, $3::jsonb, $4, $5::jsonb, $6::jsonb) as r',
-      [run, JSON.stringify(data), JSON.stringify(NARRATED), 'print-of-it', JSON.stringify(WORDS), JSON.stringify({ seconds: 41.5, tokens_in: 100, tokens_out: 20, bill_usd: 0.5, parts_asked: 6, parts_plain: 1, texts_asked: 60, texts_plain: 4, corrected: 2 })]))[0].r;
+    const finish = async (/** @type {string} */ run, /** @type {any} */ data = DATA, /** @type {number | null} */ back = 0) => (await asServer('select public.finish_enhancement($1, $2::jsonb, $3::jsonb, $4, $5::jsonb, $6::jsonb, $7) as r',
+      [run, JSON.stringify(data), JSON.stringify(NARRATED), 'print-of-it', JSON.stringify(WORDS), JSON.stringify({ seconds: 41.5, tokens_in: 100, tokens_out: 20, bill_usd: 0.5, parts_asked: 6, parts_plain: 1, texts_asked: 60, texts_plain: 4, corrected: 2 }), back]))[0].r;
     const giveBack = async (/** @type {string} */ run, how = 'broke off') => (await asServer('select public.give_back_enhancement($1, $2) as r', [run, how]))[0].r;
     const state = async (/** @type {string | null} */ key, town = TOWN, who = MAKER) => (await asServer('select public.enhancement_run_state($1, $2, $3) as r', [who, town, key]))[0].r;
     const runs = () => q('select * from public.settlement_enhancement_runs order by begun_at, id');
@@ -272,7 +272,7 @@ describe('271: enhancements', () => {
       expect(ok).toBe(true);
       const { spend_id } = await spendAt(9, MAKER, 'narrative', run);
       const done = await finish(run);
-      expect(done).toEqual({ id: expect.any(String), made_at: expect.any(String), choice: 'fine', credits: 9, versions: { before: expect.any(String), enhanced: expect.any(String) } });
+      expect(done).toEqual({ id: expect.any(String), made_at: expect.any(String), choice: 'fine', credits: 9, credits_back: 0, versions: { before: expect.any(String), enhanced: expect.any(String) } });
       const [e] = await as(MAKER, 'select * from public.settlement_enhancements');
       expect([e.id, e.credits, e.spend_id, e.laid, e.continues_from]).toEqual([done.id, 9, spend_id, false, null]);
       const told = { aiSettlement: { name: 'Ashford', thesis: 'T.', arrivalScene: 'New words.' }, aiDailyLife: { dawn: 'D.' }, narrativeMode: 'narrated', narrativeGeneratedAt: expect.stringMatching(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/),
@@ -284,7 +284,7 @@ describe('271: enhancements', () => {
       expect(after.copy).toEqual({ ...before.copy, narration: told });
       for (const v of [before, after]) expect([v.enhancement_id, v.gone_at - v.taken_at]).toEqual([done.id, 720 * 3600 * 1000]);
       const [r] = await runs();
-      expect(r).toMatchObject({ state: 'finished', enhancement_id: done.id, before: null, how: 'finished', tokens_in: 100, texts_asked: 60, texts_plain: 4, corrected: 2, credits: 9, asked: 9 });
+      expect(r).toMatchObject({ state: 'finished', enhancement_id: done.id, before: null, how: 'finished', tokens_in: 100, texts_asked: 60, texts_plain: 4, corrected: 2, credits: 9, credits_back: 0, asked: 9 });
       expect((await q('select to_jsonb(s) as s from public.settlements s where id = $1', [TOWN]))[0].s).toEqual(row);
       expect([await balance(), await giveBack(run), await balance()]).toEqual([31, false, 31]); // what is finished is not given back
       expect(await finish(run)).toBeNull();
@@ -312,7 +312,52 @@ describe('271: enhancements', () => {
       expect(await q("select amount from public.credit_ledger where source = 'refund'")).toEqual([{ amount: 9 }]);
       expect(await finish(run)).toBeNull();
       expect([await versions(), await q('select 1 from public.settlement_enhancements')]).toEqual([[], []]);
-      expect((await runs())[0]).toMatchObject({ state: 'given_back', how: 'broke off', before: null });
+      expect((await runs())[0]).toMatchObject({ state: 'given_back', how: 'broke off', before: null, credits: 0, credits_back: 9 });
+      expect((await state(null)).creditsBack).toBe(9);
+    });
+
+    it('A PART THAT COULD NOT BE WRITTEN: its share comes back with the end of the run, in the same transaction, once, and never more than was paid', async () => {
+      const shares = () => q("select l.amount, l.metadata ->> 'share_of' as share_of, l.metadata ->> 'reason' as reason from public.credit_ledger l where l.source = 'part_refund'");
+      const whole = (/** @type {string} */ spend) => asServer("select public.refund_credits($1, 'by hand')", [spend]);
+      const listed = () => q("select amount, reason from public.credit_transactions where reason in ('refund', 'part_refund') order by created_at, id");
+      const shown = async () => (await q('select credits from public.profiles where id = $1', [MAKER]))[0].credits;
+      for (const [asked, kept, paid] of /** @type {Array<[number | null, number, number]>} */ ([[null, 0, 9], [-3, 0, 9], [0, 0, 9], [2, 2, 7], [9, 9, 0], [500, 9, 0]])) {
+        const { run } = await begin();
+        const { spend_id } = await spendAt(9, MAKER, 'narrative', run);
+        const done = await finish(run, DATA, asked);
+        expect([done.credits, done.credits_back, await balance(), await shown()], String(asked)).toEqual([paid, kept, 31 + kept, kept ? 31 + kept : 31]);
+        expect(await q('select credits from public.settlement_enhancements where id = $1', [done.id])).toEqual([{ credits: paid }]);
+        expect(await q('select credits, credits_back, asked from public.settlement_enhancement_runs where id = $1', [run])).toEqual([{ credits: paid, credits_back: kept, asked: 9 }]);
+        expect((await state(null)).creditsBack).toBe(kept);
+        expect(await shares()).toEqual(kept ? [{ amount: kept, share_of: spend_id, reason: 'a part was not written' }] : []);
+        // a second ending, of either kind, changes nothing
+        expect([await finish(run, DATA, 9), await giveBack(run), await balance(), await shares()]).toEqual([null, false, 31 + kept, await shares()]);
+        // the whole refund after a share gives the rest, and a third nothing
+        await whole(spend_id);
+        await whole(spend_id);
+        expect([await balance(), await shown()]).toEqual([40, 40]);
+        expect(await listed()).toEqual([...(kept ? [{ amount: kept, reason: 'part_refund' }] : []), ...(kept < 9 ? [{ amount: 9 - kept, reason: 'refund' }] : [])]);
+        await db.exec('delete from public.credit_spend_allocations; delete from public.credit_ledger; delete from public.credit_transactions; delete from public.settlement_enhancement_runs; delete from public.settlement_enhancements;');
+        await grant(MAKER, 40);
+      }
+    });
+
+    it('a share comes back with the enhancement or not at all; none after a whole refund, none of the staff, and no second one of the same spend', async () => {
+      const { run } = await begin();
+      const { spend_id } = await spendAt(9, MAKER, 'narrative', run);
+      expect(await refusal(finish(run, { ...DATA, text: 'x'.repeat(4 * 1024 * 1024) }, 3))).toMatch(/settlement_enhancements_copy_size/);
+      expect([await balance(), await q("select 1 from public.credit_ledger where source = 'part_refund'")]).toEqual([31, []]);
+      await asServer("select public.refund_credits($1, 'by hand')", [spend_id]);
+      expect([(await finish(run, DATA, 3)).credits_back, await balance()]).toEqual([0, 40]);
+      const again = await begin();
+      const spend = await spendAt(9, MAKER, 'narrative', again.run);
+      await finish(again.run, DATA, 3);
+      expect(await refusal(q("insert into public.credit_ledger (user_id, kind, amount, source, metadata) values ($1, 'grant', 1, 'part_refund', jsonb_build_object('share_of', $2::text))", [MAKER, spend.spend_id]))).toMatch(/one_share_per_spend/);
+      expect(await refusal(q('update public.settlement_enhancement_runs set credits_back = 4 where id = $1', [again.run]))).toMatch(/never_more_back/);
+      await q('update public.settlements set user_id = $2 where id = $1', [TOWN, STAFF]);
+      const staffs = await begin({ user: STAFF });
+      await spendAt(9, STAFF, 'narrative', staffs.run);
+      expect([(await finish(staffs.run, DATA, 5)).credits_back, await balance(STAFF)]).toEqual([0, 0]);
     });
 
     it('one at a time for a settlement; another settlement, and the same one after its end, may run', async () => {
@@ -341,7 +386,8 @@ describe('271: enhancements', () => {
         expect(await balance()).toBe(40);
         await q('delete from public.settlement_enhancement_runs');
       }
-      expect((await q("select current_setting('request.jwt.claim.role', true) as r"))[0].r || '').toBe('');
+      // and nobody was lent the server's role for it: an empty one left on the connection would close refund_credits to the server itself
+      expect((await q("select current_setting('request.jwt.claim.role', true) as r"))[0].r).toBeNull();
     });
 
     it('one that died before its charge, and the staff\'s, give nothing back', async () => {
@@ -394,21 +440,22 @@ describe('271: enhancements', () => {
     });
 
     it('says how it stands to its own maker: by the press\'s key, or the settlement\'s newest', async () => {
-      expect(await state('nobody\'s')).toEqual({ state: 'unknown', enhancement: null });
+      expect(await state('nobody\'s')).toEqual({ state: 'unknown', creditsBack: 0, enhancement: null });
       const { run } = await begin({ key: 'mine' });
-      expect(await state('mine')).toEqual({ state: 'working', enhancement: null });
-      expect(await state('mine', TOWN, OTHER)).toEqual({ state: 'unknown', enhancement: null });
+      expect(await state('mine')).toEqual({ state: 'working', creditsBack: 0, enhancement: null });
+      expect(await state('mine', TOWN, OTHER)).toEqual({ state: 'unknown', creditsBack: 0, enhancement: null });
       const done = await finish(run);
-      const told = { ...done, laid: false, continues_from: null };
-      expect(await state('mine')).toEqual({ state: 'finished', enhancement: told });
-      expect(await state(null)).toEqual({ state: 'finished', enhancement: told });
+      const { credits_back, ...row } = done;
+      const told = { ...row, laid: false, continues_from: null };
+      expect(await state('mine')).toEqual({ state: 'finished', creditsBack: credits_back, enhancement: told });
+      expect(await state(null)).toEqual({ state: 'finished', creditsBack: credits_back, enhancement: told });
       expect((await as(MAKER, 'select public.mark_enhancement_laid($1) as r', [done.id]))[0].r).toBe(true);
       expect((await as(OTHER, 'select public.mark_enhancement_laid($1) as r', [done.id]))[0].r).toBe(false);
       expect((await state(null)).enhancement.laid).toBe(true);
       const second = await begin({ key: 'second' });
       await giveBack(second.run);
-      expect(await state('second')).toEqual({ state: 'given_back', enhancement: null });
-      expect(await state(null)).toEqual({ state: 'given_back', enhancement: { ...told, laid: true } });
+      expect(await state('second')).toEqual({ state: 'given_back', creditsBack: 0, enhancement: null });
+      expect(await state(null)).toEqual({ state: 'given_back', creditsBack: 0, enhancement: { ...told, laid: true } });
       await q('update public.settlement_versions set gone_at = now() - interval \'1 minute\'');
       expect((await state('mine')).enhancement.versions).toEqual({ before: null, enhanced: null });
     });

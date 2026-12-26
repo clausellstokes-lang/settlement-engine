@@ -52,7 +52,8 @@ async function run(name: string, choice: string, tag: string) {
   }), { userClient: () => user, adminClient: () => admin, runDeadlineMs: 3_600_000, keepWaitMs: 1 });
   const fetchHere = async (_url: unknown, init: any) => {
     const body = JSON.parse(init.body);
-    const prompt = body.messages[0].content;
+    const { content } = body.messages[0];
+    const prompt = typeof content === 'string' ? content : content.map((b: { text: string }) => b.text).join('');
     const said = await ask(prompt, body.model, effortNow || body.output_config.effort);
     const texts = [...prompt.matchAll(/^\{"n":(\d+),"about"/gm)].length;
     const kind = prompt.startsWith('You are the last reader') ? 'reading' : texts ? 'texts' : prompt.includes('<<<PART ') ? 'notes' : 'thesis';

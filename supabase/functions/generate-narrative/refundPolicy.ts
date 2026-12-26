@@ -23,7 +23,8 @@
  *
  * AN ENHANCEMENT HAS A RULE OF ITS OWN (`enhancementIsSpent`), since it goes on to its end without
  * its reader and is kept: ended, kept, and at least half of its parts made: SPENT; in every other
- * case, whoever was or was not there: BACK, whole.
+ * case, whoever was or was not there: BACK, whole. Of one that stands, the share of a part that could
+ * not be written comes back (`creditsBackOf`).
  *
  * This is the ONE place that decides; index.ts asks it at every ending, and
  * refundPolicy.test.ts pins the table so that an edit which changes who is charged
@@ -60,4 +61,15 @@ export function enhancementIsSpent(run: { ended: boolean; kept: boolean; made: n
 /** Fewer than half of the parts asked for were made. The closing line says so, whoever paid. */
 export function mostPartsMissing(made: number, failed: number): boolean {
   return made * 2 < made + failed;
+}
+
+/**
+ * The credits that come back of an enhancement that stands: for each call by how much of it failed (0 to 1), its share of what all calls were priced at,
+ * rounded up, and never more than was paid.
+ */
+export function creditsBackOf(paid: number, calls: ReadonlyArray<{ price: number; failed: number }>): number {
+  const all = calls.reduce((sum, c) => sum + c.price, 0);
+  const lost = calls.reduce((sum, c) => sum + c.price * Math.min(1, Math.max(0, c.failed)), 0);
+  if (!(paid > 0) || !(lost > 0)) return 0;
+  return Math.min(paid, Math.max(1, Math.ceil(paid * lost / all - 1e-9)));
 }

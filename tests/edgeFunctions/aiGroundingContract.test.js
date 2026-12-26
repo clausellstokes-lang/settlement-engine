@@ -281,11 +281,12 @@ describe('Tier 6.9 — assemblePromptSections returns sections in injection-safe
 
 describe('Tier 6.9 — edge function thesis prompt builds in injection-safe order', () => {
   it('thesis prompt declares the authorial voice BEFORE the settlement context', () => {
-    // buildThesisPrompt opens with the role assignment, THEN the
-    // instruction, THEN the settlement context JSON. The role + instr
-    // gate the model's interpretation of the facts.
-    const roleIdx     = EDGE.indexOf('You are the authorial voice');
-    const contextIdx  = EDGE.indexOf('Settlement context:');
+    // buildThesisPrompt opens with the head of the run: the role
+    // assignment, THEN the settlement context JSON; its own instruction
+    // stands last, behind the cache mark.
+    const headIdx     = EDGE.indexOf('function runHead');
+    const roleIdx     = EDGE.indexOf('You are the authorial voice', headIdx);
+    const contextIdx  = EDGE.indexOf('SETTLEMENT CONTEXT', headIdx);
     expect(roleIdx).toBeGreaterThan(0);
     expect(contextIdx).toBeGreaterThan(0);
     expect(roleIdx).toBeLessThan(contextIdx);
@@ -398,7 +399,13 @@ describe('Tier 6.8 — edge function uses the shared composer at request time', 
     // the specific MUST PRESERVE lines BEFORE the prose voice instructions.
     // Find the FIRST occurrence of each anchor inside refinementGrounding, which every refinement prompt begins with.
     expect(EDGE).toMatch(/function buildRefinementPrompt[\s\S]{0,2200}refinementGrounding\(thesis, summary, dynamicPreservationBlock\)/);
-    expect(EDGE).toMatch(/function buildPartsPrompt[\s\S]{0,1200}refinementGrounding\(thesis, summary, dynamicPreservationBlock\)/);
+    // The calls of an enhancement take it in the head they share, which stands before the opening account.
+    for (const name of ['buildThesisPrompt', 'buildPartsPrompt', 'buildTextsPrompt']) {
+      expect(EDGE).toMatch(new RegExp(`function ${name}[\\s\\S]{0,900}\\$\\{runHead\\(summary, aiGuidance, run\\)\\}`));
+    }
+    const headIdx = EDGE.indexOf('function runHead');
+    expect(EDGE.indexOf('SETTLEMENT-SPECIFIC PRESERVATION', headIdx)).toBeGreaterThan(headIdx);
+    expect(EDGE.indexOf('SETTLEMENT-SPECIFIC PRESERVATION', headIdx)).toBeLessThan(EDGE.indexOf('const thesisBlock', headIdx));
     const buildIdx = EDGE.indexOf('function refinementGrounding');
     expect(buildIdx).toBeGreaterThan(0);
     const dynamicIdx = EDGE.indexOf('SETTLEMENT-SPECIFIC PRESERVATION', buildIdx);

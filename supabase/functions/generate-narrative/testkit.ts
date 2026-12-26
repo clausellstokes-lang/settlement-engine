@@ -10,7 +10,7 @@ export const SAVE = '11111111-2222-4333-8444-555555555555';
 export const asPressed = (body: any): any =>
   (body && typeof body === 'object' && body.type === 'narrative' ? { quotedCredits: 80, settlementId: SAVE, ...body } : body);
 
-export type Run = { id: string; user: string; settlement: string; key: string; choice: string; asked: number; continues: string | null; state: 'working' | 'finished' | 'given_back'; spend: string | null; credits: number; how?: string; cameTo?: any };
+export type Run = { id: string; user: string; settlement: string; key: string; choice: string; asked: number; continues: string | null; state: 'working' | 'finished' | 'given_back'; spend: string | null; credits: number; back: number; how?: string; cameTo?: any };
 export type KeptRow = Record<string, any>;
 type Fault = { code?: string; message: string } | null;
 export type Of271 = {
@@ -57,7 +57,7 @@ export function with271<C extends { rpc: any; from?: any }>(client: C, o: Of271 
         if (args.p_continues && !row!.earlier?.[args.p_continues]) return no('continues_unknown');
         if (o.strict && [...runs.values()].some((r) => r.settlement === args.p_settlement && r.state === 'working')) return no('running');
         const id = crypto.randomUUID();
-        runs.set(id, { id, user: args.p_user, settlement: args.p_settlement, key: args.p_key, choice: args.p_choice, asked: args.p_asked, continues: args.p_continues, state: 'working', spend: null, credits: 0 });
+        runs.set(id, { id, user: args.p_user, settlement: args.p_settlement, key: args.p_key, choice: args.p_choice, asked: args.p_asked, continues: args.p_continues, state: 'working', spend: null, credits: 0, back: 0 });
         return answer({ ok: true, run: id, begun_at: '2026-12-26T12:00:00+00:00' });
       }
       case 'spend_credits_at':
@@ -68,10 +68,11 @@ export function with271<C extends { rpc: any; from?: any }>(client: C, o: Of271 
         const broken = o.finishFails?.shift();
         if (broken) return fault(broken);
         if (run?.state !== 'working') return answer(null);
-        Object.assign(run, { state: 'finished', cameTo: args.p_came_to });
+        const back = Math.min(run.credits, Math.max(0, args.p_back ?? 0)); // a share of what was paid, never more
+        Object.assign(run, { state: 'finished', cameTo: args.p_came_to, credits: run.credits - back, back });
         o.kept?.push({ run: run.id, settlement_id: run.settlement, user_id: run.user, choice: run.choice, credits: run.credits, continues_from: run.continues, data: args.p_data, narrated: args.p_narrated, enhancement: args.p_enhancement, fingerprint: args.p_fingerprint, came_to: args.p_came_to });
         const n = o.kept?.length ?? 1;
-        return answer({ id: `kept_${n}`, made_at: '2026-12-26T12:00:00+00:00', choice: run.choice, credits: run.credits, versions: { before: `before_${n}`, enhanced: `enhanced_${n}` } });
+        return answer({ id: `kept_${n}`, made_at: '2026-12-26T12:00:00+00:00', choice: run.choice, credits: run.credits, credits_back: back, versions: { before: `before_${n}`, enhanced: `enhanced_${n}` } });
       }
       case 'give_back_enhancement': {
         if (!run || run.state === 'finished') return answer(false);
@@ -81,7 +82,7 @@ export function with271<C extends { rpc: any; from?: any }>(client: C, o: Of271 
           const back = await under('refund_credits', { spend_ledger_row: run.spend, refund_reason: 'enhancement given back' });
           if (back?.error) return fault(back.error);
         }
-        Object.assign(run, { state: 'given_back', how: args.p_how, cameTo: args.p_came_to });
+        Object.assign(run, { state: 'given_back', credits: 0, back: run.credits, how: args.p_how, cameTo: args.p_came_to });
         return answer(true);
       }
       default: return said;

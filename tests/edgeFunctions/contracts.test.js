@@ -923,9 +923,12 @@ describe('generate-narrative DM campaign context contract', () => {
   });
 
   it('every prompt builder interpolates guidanceBlock', () => {
-    // thesis, refinement, progression-thesis, daily-life, the texts of an enhancement, its notes, its last reading — 7 builders.
+    // 7 builders: refinement, progression-thesis, daily-life and an enhancement's last reading each by itself; its opening account,
+    // its texts and its notes through the one head they share.
     const interpolations = [...src.matchAll(/\$\{guidanceBlock\(aiGuidance\)\}/g)];
-    expect(interpolations.length).toBe(7);
+    expect(interpolations.length).toBe(4 + 1);
+    expect(src).toMatch(/function runHead\([\s\S]{0,900}\$\{guidanceBlock\(aiGuidance\)\}/);
+    expect([...src.matchAll(/return `\$\{runHead\(summary, aiGuidance, run\)\}/g)]).toHaveLength(3);
   });
 });
 

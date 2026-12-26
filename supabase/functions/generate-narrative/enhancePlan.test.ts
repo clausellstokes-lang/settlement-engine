@@ -79,7 +79,7 @@ Deno.test('the answer of the notes is read part by part, by the lines that open 
 });
 
 Deno.test('the plan prices the last reading at all the texts written to their limits, and every call at what it is sent', () => {
-  assertEquals(PLAN.calls.map((c) => c.kind), ['thesis', 'parts', 'parts', 'parts', 'reading']);
+  assertEquals(PLAN.calls.map((c) => c.kind), ['thesis', 'texts', 'notes', 'notes', 'reading']);
   assertEquals(PLAN.calls.at(-1)!.promptTokens, PLAN.calls.slice(0, -1).reduce((sum, c) => sum + c.textTokens, 0));
   assertEquals(PLAN.calls[1].textTokens, textsTokens(PLAN.texts));
   // more texts than one call can read in its time are read in slices, side by side, each text once; the account and the notes with the first

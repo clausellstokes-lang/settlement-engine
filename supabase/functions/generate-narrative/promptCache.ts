@@ -1,6 +1,6 @@
 // generate-narrative/promptCache.ts — the prompt cache-breakpoint marker and the
 // provider-side helpers that split/strip it (Anthropic cache_control blocks /
-// marker-free prompt). Extracted verbatim from index.ts; behaviour-identical.
+// marker-free prompt).
 // A pure leaf shared by prompts.ts (which inserts the marker) and index.ts's
 // provider calls (which consume it).
 
@@ -19,7 +19,7 @@ export function buildAnthropicUserContent(prompt: string): string | AnthropicTex
   const idx = prompt.indexOf(CACHE_BREAKPOINT);
   if (idx === -1) return prompt;
   const prefix = prompt.slice(0, idx);
-  const rest = prompt.slice(idx + CACHE_BREAKPOINT.length);
+  const rest = stripCacheBreakpoint(prompt.slice(idx + CACHE_BREAKPOINT.length)); // one that somebody wrote into a text is no mark
   // A degenerate empty prefix can't cache and isn't a valid block — fall back.
   if (!prefix) return rest;
   return [

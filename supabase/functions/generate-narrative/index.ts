@@ -30,7 +30,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { enhancementIsSpent, mostPartsMissing, shouldRefundOnFailure } from './refundPolicy.ts';
+import { creditsBackOf, enhancementIsSpent, mostPartsMissing, shouldRefundOnFailure } from './refundPolicy.ts';
 import { repeatRefusal, requestFingerprint } from './requestFingerprint.ts';
 // Deterministic entity-link post-processor: wraps known entity names found in
 // refined free-form prose with id-bearing tokens the client tokenizer parses.
@@ -57,7 +57,7 @@ import { runDetached } from '../_shared/edgeLifetime.ts';
 
 import { safeJsonParse, deepClone, getByPath, applyMutated, isEmptyPayload } from './jsonUtils.ts';
 import {
-  CHOICE_KEYS, effortOf, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, maxTokensOf, MOST_CREDITS,
+  CHOICE_KEYS, effortOf, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, maxTokensOf, MOST_CREDITS, mostACallCostsMicros,
   mostARunCostsMicros, usdOfUse,
 } from '../_shared/enhancePrice.ts';
 import type { CallKind, EnhanceChoice } from '../_shared/enhancePrice.ts';
@@ -66,7 +66,7 @@ import {
   takeTexts, takeThesis, textsPrompt, textsTokens, THESIS_TEXT_TOKENS, thesisPrompt,
 } from './enhancePlan.ts';
 import type { EnhancementInput, EnhancementPlan, Notes, Refused as Refusals, ToContinue, Written } from './enhancePlan.ts';
-import { finishEnhancement, giveBackEnhancement, isUuid, markLaid } from './keepEnhancement.ts';
+import { type Finished, finishEnhancement, giveBackEnhancement, isUuid, markLaid } from './keepEnhancement.ts';
 import { type Held, makeGate, NOTHING_HELD } from './lineGate.ts';
 import { creditsOpen, PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
 import { CACHE_BREAKPOINT, buildAnthropicUserContent, stripCacheBreakpoint } from './promptCache.ts';
@@ -773,7 +773,7 @@ async function callClaude(
         model,
         max_tokens: maxTokens,
         output_config: { effort },
-        messages: [{ role: 'user', content: call.prompt }],
+        messages: [{ role: 'user', content: call.kind === 'reading' ? stripCacheBreakpoint(call.prompt) : buildAnthropicUserContent(call.prompt) }],
       }),
     }, 4, runSignal, call.until);
     if (!res.ok) throw new Error(`AI API error: ${res.status} ${(await res.text()).slice(0, 200)}`);
@@ -802,12 +802,12 @@ async function callClaude(
     }
     usageTelemetry.push({
       featureType: 'narrative',
-      phase: call.kind === 'parts' ? 'refinement' : call.kind,
+      phase: call.kind === 'texts' || call.kind === 'notes' ? 'refinement' : call.kind,
       provider: 'anthropic',
       model,
       modelPreference: `enhance_${choice}`,
       maxTokens,
-      inputChars: call.prompt.length,
+      inputChars: stripCacheBreakpoint(call.prompt).length,
       outputChars: text.length,
       inputTokens: use.input + use.cacheWrite + use.cacheRead,
       outputTokens: use.output,
@@ -1140,7 +1140,7 @@ export async function handleGenerateNarrative(
       const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       if (!under) return reply({ error: 'Too many requests. Try again later.' }, 429);
       const key = typeof requestKey === 'string' && requestKey ? requestKey : null;
-      if (!key && !isUuid(settlementId)) return reply({ ok: true, state: 'unknown', enhancement: null });
+      if (!key && !isUuid(settlementId)) return reply({ ok: true, state: 'unknown', creditsBack: 0, enhancement: null });
       const { data, error } = await admin.rpc('enhancement_run_state', { p_user: user.id, p_settlement: isUuid(settlementId) ? settlementId : null, p_key: key });
       if (error) {
         logError('generate-narrative', user.id, error.message, { stage: 'run-state' });
@@ -1919,6 +1919,10 @@ export async function handleGenerateNarrative(
           const failedFields: string[] = [];
           const succeededFields: string[] = [];
           let textsAnswered = 0;
+          // How much of each call failed (0 to 1), in the order of the plan: its share of the credits comes back with the end of the run.
+          const calls = plan.calls.map((call) => ({ price: mostACallCostsMicros(choice, call), failed: 0 }));
+          const noteCalls = noteCallsOf(plan.notes);
+          const [firstNotes, firstReading] = [1 + plan.pages.length, 1 + plan.pages.length + noteCalls.length];
           const partFailed = (key: string, e: unknown) => {
             failedFields.push(key);
             console.error(`[generate-narrative] part '${key}' failed:`, (e as Error).message);
@@ -1933,27 +1937,34 @@ export async function handleGenerateNarrative(
           await Promise.all([
             ...plan.pages.map(async (texts, i) => {
               try {
-                const answered = takeTexts(await ask('parts', textsPrompt(texts, thesis, input, plan.before, confirmedAiGuidance), textsTokens(texts), partsEnd), texts, gate, written);
+                const answered = takeTexts(await ask('texts', textsPrompt(texts, thesis, input, plan.before, confirmedAiGuidance), textsTokens(texts), partsEnd), texts, gate, written);
                 textsAnswered += answered.taken + answered.kept;
+                calls[1 + i].failed = textsTokens(answered.absent) / textsTokens(texts);
                 partDone(pageKeys[i], answered.refused);
-              } catch (e) { partFailed(pageKeys[i], e); }
+              } catch (e) { calls[1 + i].failed = 1; partFailed(pageKeys[i], e); }
             }),
-            ...noteCallsOf(plan.notes).map(async (parts) => {
+            ...noteCalls.map(async (parts, i) => {
               let answers: Record<string, string>;
               try {
-                answers = partsOfAnswer(await ask('parts', notesPrompt(parts, thesis, input, plan.before, confirmedAiGuidance), notesTokens(parts), partsEnd));
+                answers = partsOfAnswer(await ask('notes', notesPrompt(parts, thesis, input, plan.before, confirmedAiGuidance), notesTokens(parts), partsEnd));
               } catch (e) {
+                calls[firstNotes + i].failed = 1;
                 for (const { key } of parts) partFailed(key, e);
                 return;
               }
-              for (const { key } of parts) {
-                try { partDone(key, takeNotes(key, answers[key], notes, gate).refused); } catch (e) { partFailed(key, e); }
+              for (const part of parts) {
+                const { key } = part;
+                try { partDone(key, takeNotes(key, answers[key], notes, gate).refused); } catch (e) {
+                  calls[firstNotes + i].failed += notesTokens([part]) / notesTokens(parts);
+                  partFailed(key, e);
+                }
               }
             }),
           ]);
 
           // 3. The last reading. It can only mend: where it fails, the texts stand as they are.
           let corrected = 0;
+          for (const reading of calls.slice(firstReading)) reading.failed = 1; // until it has been read
           if (succeededFields.length > 0 && !runSignal.aborted) {
             send({ status: 'phase', phase: 'reading' });
             await Promise.all(plan.readings.map(async (texts, i) => {
@@ -1961,6 +1972,7 @@ export async function handleGenerateNarrative(
                 const { prompt, addresses } = readingPrompt(input, plan, texts, written, i === 0 ? notes : null, confirmedAiGuidance);
                 const taken = takeCorrections(await ask('reading', prompt, readingTokens(texts), readingEnds), plan, written, notes, gate, addresses);
                 corrected += taken.taken;
+                calls[firstReading + i].failed = 0;
                 if (taken.refused.length) console.warn('[generate-narrative] corrections refused', JSON.stringify(taken.refused.slice(0, 8)));
               } catch (e) {
                 console.error('[generate-narrative] the last reading failed:', (e as Error).message);
@@ -1982,17 +1994,22 @@ export async function handleGenerateNarrative(
             ...cameToOf(), parts_asked: 1 + askedKeys.length, parts_plain: failedFields.length,
             texts_asked: plan.texts.length, texts_plain: plan.texts.length - written.size, corrected,
           };
-          const kept = mostMissing ? null : await finishEnhancement(supabaseAdmin, begunRun!, {
+          const ended = mostMissing ? null : await finishEnhancement(supabaseAdmin, begunRun!, {
             p_data: settlement, p_narrated: result, p_fingerprint: typeof sourceFingerprint === 'string' ? sourceFingerprint.slice(0, 200) : null,
-            p_enhancement: { words, over }, p_came_to: cameTo,
+            p_enhancement: { words, over }, p_came_to: cameTo, p_back: creditsBackOf(charged, calls),
           }, user.id, deps.keepWaitMs);
+          const { credits_back: back = 0, ...keptRow } = ended ?? {};
+          const kept = ended && keptRow as Omit<Finished, 'credits_back'>;
           const spent = enhancementIsSpent({ ended: true, kept: kept !== null, made, failed });
           const refunded = spent ? false : await giveBack(mostMissing ? 'most parts missing' : 'not kept', cameTo);
+          const creditsBack = refunded ? charged : back; // as the database gave it back
           if (spent) scheduleAutoReload(supabaseAdmin, user.id);
           const delivered = send({
             done: true,
             result,
-            creditsRemaining: refunded ? postSpendBalance + charged : postSpendBalance,
+            creditsRemaining: postSpendBalance + creditsBack,
+            // What came back of the credits: a share for each part that could not be written, or all of them.
+            creditsBack,
             // Most of the parts could not be written; and whether the credits went back for it.
             mostMissing,
             refunded,
@@ -2027,7 +2044,7 @@ export async function handleGenerateNarrative(
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
           // The program's own words are for the log above, never for the reader.
-          if (!resultSent) send({ error: enhancement && refunded ? NOT_FINISHED : NOT_NARRATED, refunded, aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
+          if (!resultSent) send({ error: enhancement && refunded ? NOT_FINISHED : NOT_NARRATED, refunded, ...(enhancement ? { creditsBack: refunded ? charged : 0 } : null), aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
           close();
         } finally {
           clearTimeout(runDeadline);
