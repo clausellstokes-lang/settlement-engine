@@ -60,7 +60,7 @@ describe('a want and the rest of the settlement', () => {
       const owes = debts.map((/** @type {any} */ t) => /^(.+?) (?:pays for|pays old bills|still owes|owes|borrowed|holds office on|lives on)\b/.exec(t.description)?.[1]).filter(Boolean);
       if (debts.length !== 1 || !owes.length || ![c.name, card(intent.target.id)?.name].includes(owes[0])) return false;
       read += 1;
-      const asDebtor = /^(?:Pay .+ back|Do .+ a favour big|Keep .+ from calling|Find out what .+ wants|Find out what .+ really|Make sure no one|Be out of debt|Repay|Turn the debt|Get .+ to need|Clear the debt)/.test(want);
+      const asDebtor = /^(?:Pay .+ back|Do .+ a favour big|Keep .+ from calling|Find out what .+ wants|Find out what .+ really|Ask .+ outright what would settle|Make sure no one|Be out of debt|Repay|Turn the debt|Get .+ to need|Clear the debt)/.test(want);
       return asDebtor !== (owes[0] === c.name);
     })).toEqual([]);
     expect(read).toBeGreaterThan(5);

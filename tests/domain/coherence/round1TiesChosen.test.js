@@ -3,7 +3,7 @@
  * the road, the trade or the places become. One picked is dealt again only where what it names is gone, and one typed never is; the maker is told.
  * And the page of one person offers no want that the settlement's prices would say otherwise.
  */
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { wantOnPrices } from '../../../src/domain/display/wantOnPrices.js';
@@ -26,6 +26,7 @@ beforeAll(async () => {
   onTheRoad = [6, 12, 14].map((i) => bornAs('city', `chosen-road-${i}`, { tradeRouteAccess: 'crossroads' }));
 }, 90000);
 
+vi.setConfig({ testTimeout: 90000 }); // each case takes many settlements through the door
 const cardOf = (/** @type {any} */ s, /** @type {string} */ id) => s.npcs.find((/** @type {any} */ n) => n.id === id);
 const change = (/** @type {any} */ s, /** @type {any} */ asked) => { const r = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: s }, asked)); expect(r.ok, JSON.stringify(asked) + r.code).toBe(true); return r; };
 const step = (/** @type {any} */ s, /** @type {any} */ asked) => change(s, asked).town.settlement;

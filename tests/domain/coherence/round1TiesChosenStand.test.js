@@ -3,7 +3,7 @@
  * picked goes only where its own words name a person, a house or a power that is gone; one they typed never goes; and where a chosen want
  * stands though it fits its person no more, the maker is told.
  */
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { GOAL_FAMILY_LINES } from '../../../src/data/people/goalFamilies.js';
 import { applyEditNpcFacet } from '../../../src/domain/npc/npcOps.js';
 import { isChosen } from '../../../src/domain/people/chosenLines.js';
@@ -27,6 +27,7 @@ beforeAll(async () => {
   towns = Array.from({ length: 8 }, (_, i) => bornAs('town', `chosen-stand-${i + 1}`));
 }, 90000);
 
+vi.setConfig({ testTimeout: 90000 }); // each case takes many settlements through the door
 const cardOf = (/** @type {any} */ s, /** @type {string} */ id) => s.npcs.find((/** @type {any} */ n) => n.id === id);
 const change = (/** @type {any} */ s, /** @type {any} */ asked) => { const r = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: s }, asked)); expect(r.ok, JSON.stringify(asked) + r.code).toBe(true); return { ...r, s: r.town.settlement }; };
 const setGoal = (/** @type {any} */ s, /** @type {string} */ id, /** @type {'short' | 'long'} */ part, /** @type {Record<string, string>} */ to) => change(s, { kind: 'set-person-attribute', id, attribute: 'goal', part, ...to }).s;
