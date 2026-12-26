@@ -12,7 +12,7 @@ for the reds that stood before. Read by eye: Defence and Overview at 1440x900, E
 green. STILL RUNNING: the wider list, 2500 files by name in parts (what names a file the round changed, and the other half of
 the files the join had never run). What it finds is written here when it is read.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth), be706a27f1 (r1-ties, slips-economy), 38c6c9e79d and 7f91d9aa15 (the wider list read, tests set to the page), 483b509c11 (r2-trade), 9df3f0578b (the round of seven).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth), be706a27f1 (r1-ties, slips-economy), 38c6c9e79d and 7f91d9aa15 (the wider list read, tests set to the page), 483b509c11 (r2-trade), 9df3f0578b (the round of seven), 23da231a7c (slips-place's second end).
 
 ## The lanes that are in
 
@@ -235,6 +235,19 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
   src/generators/services/serviceCategoryTables.js share a line, for the file had reached its ceiling of 800. The other half runs with the round.
 - THE CHAIR'S: tests/components/pageCensus.walker.test.jsx. Its grid lost P16three for r2s-succession_void-city-0 (lowered here); r2r-metropolis-0 gained P18 and is red, over the start commit too.
   old-reds STATE-pages.md read it already: the instrument reads a stored count the page does not print, and a row that rises goes in with the chair's word.
+
+## What the wider list of the round found (2500 files by name, in 42 parts; 16 are read)
+
+- IN THE SOURCE, FOUR. A circle of imports among the edit files (crisisQuarrels.js, houseCrisis.js, houseKept.js; it came with conflict-people's commit inside r2-trade): newNamesOf stands in a leaf of its
+  own, src/domain/townEdit/newNames.js. WHEN conflict-people COMES, its crisisQuarrels.js must import from there again.
+  THE PRINT: the head of a kind of institutions stood alone at a page's foot (six of 36 settlements read); it keeps 190 points for its first row now, not 130, and none is left (src/pdf/sections/Institutions.jsx).
+  The arrival scene's pattern and the order's stored word held a mark that no string of the source may hold (arrivalSceneShown.js, stabilityWords.js); both are spelt by number, the lines print as before.
+- A LINE THAT NO PAGE PRINTS ANY MORE: "The arms and gear of the watch here depend on iron brought in" (Economics). slips-economy's cards name who does the work of a trade, and the watch does not work the
+  garrison's; in 78 cities read no force's need prints there. The watch's own entry on Institutions still says that it is short or trade dependent. Is that meant? The sentence stands in chainNeedShown.js.
+- Set to the new truth, the reason on each line: bar3LabelWords2 ("water transport", slips-place), oneWordEverywhere (one tavern is not "the taverns"), seatAloneOnTheList (a bloc that outweighs the ruler counts,
+  slips-power), economicsImpactOnce (a floor, 92 measured), economicsNeedSentence (above), foodSurplusResidue (a gap of three in a hundred reads Secure, slips-economy), tailNarrativeRows (one town keyed anew),
+  round1DefenceLines, round2Road and tailCrisisBatch2 (see the merges), frameFloatingPanel (its first load has 15 s, as at every such boundary).
+- tests/lint/tuningRegister.walker.test.js, three cases: the register is a list for the close.
 
 ## What is red and why
 

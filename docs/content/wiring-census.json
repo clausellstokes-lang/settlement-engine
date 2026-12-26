@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1941
+    "producerIndexFiles": 1942
   },
   "totals": {
     "pools": 861,
@@ -55086,7 +55086,7 @@
       "name": "INSTITUTION_DESC_VARIANTS",
       "drawKind": "H",
       "drawSite": "assembleInstitutions.js:65 shipFreeDesc + :1004 kernel/proseHash.js pickVariant over [catalogDesc, ...variants]",
-      "lines": 1166,
+      "lines": 1172,
       "declares": [],
       "lineDeclares": {
         "caster": 6,
@@ -55103,7 +55103,7 @@
         "guild": 25,
         "institution: bank": 6,
         "institution: smith": 6,
-        "institution: tavern": 18,
+        "institution: tavern": 20,
         "market": 23,
         "mercenary": 10,
         "navigable": 8,
@@ -55140,7 +55140,7 @@
         "walls": 8,
         "watch": 7
       },
-      "undeclared": 120,
+      "undeclared": 118,
       "crisisScoped": false
     },
     {
