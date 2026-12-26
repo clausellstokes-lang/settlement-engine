@@ -777,11 +777,13 @@ describe('the classifier — what KIND of movement, per cell', () => {
   // council's twin v6 is its original v2 less the word "whole", so v6's `{seat}` swallowed "whole Free Elder Council"
   // and 260 cells read as matching two. The twin's words stand; the reader resolves to the longest literal text.
   const COUNCIL = pools.get('DS-POW-5 :: council') || [];
-  const councilV2 = COUNCIL.find((v) => /goes to the whole \{seat\}, and everybody/.test(v.text));
-  const councilV6 = COUNCIL.find((v) => /goes to the \{seat\}, and everybody/.test(v.text));
+  // RE-AIMED 2026-12-26: the wording pass of 2026-12-25 took the pair apart, and no pool of today holds two lines of one angle where the shorter takes a sentence of the longer
+  // (every pair of every pool read). So the pair stands here as it was, planted; the third case below still asks the recorder of a live line of the pool.
+  const councilV2 = { vid: 2, angle: 'street', text: "At {settlement} the town's business goes to the whole {seat}, and everybody has learned how long the answer takes." };
+  const councilV6 = { vid: 6, angle: 'street', text: "At {settlement} the town's business goes to the {seat}, and everybody has learned how long the answer takes." };
   /** @param {string} sentence @param {string} angle */
   const readSentence = (sentence, angle) => resolveCandidates(
-    COUNCIL.filter((v) => v.angle === angle && templateMatches(v.text, sentence)),
+    [councilV2, councilV6].filter((v) => v.angle === angle && templateMatches(v.text, sentence)),
   );
   test('a sentence of the original reads the original, though the shorter twin matches it too (DS-POW-5 council v2, v6)', () => {
     expect([councilV2?.vid, councilV6?.vid], 'the two rows, found by their own words').toEqual([2, 6]);
@@ -807,12 +809,12 @@ describe('the classifier — what KIND of movement, per cell', () => {
     expect(tied.map((t) => [literalLength(t.text), templateMatches(t.text, 'A small town.')])).toEqual([[8, true], [8, true]]);
     expect(resolveCandidates(tied).ambiguous).toBe(true);
     expect(resolveCandidates([tied[0], { text: 'A small {y}.' }])).toEqual({ chosen: { text: 'A small {y}.' }, ambiguous: false });
-    // AND THROUGH THE RECORDER ITSELF: a town that prints v2, read against a pool with a second row of v2's own
+    // AND THROUGH THE RECORDER ITSELF: a town that prints a line, read against a pool with a second row of its own
     // literal text, records ambiguous cells (the arm's figure), and none against the shipped pool.
-    const v2 = /** @type {any} */ (councilV2);
     const v2Cell = run.cells.find((c) => /** @type {any} */ (c).block === 'DS-POW-5' && /** @type {any} */ (c).pool === 'council'
-      && /** @type {any} */ (c).vid === v2.idx);
-    expect(v2Cell, 'a cell of the drift corpus prints v2').toBeTruthy();
+      && COUNCIL.some((/** @type {any} */ v) => v.idx === /** @type {any} */ (c).vid));
+    expect(v2Cell, 'a cell of the drift corpus prints a line of the council').toBeTruthy();
+    const v2 = /** @type {any} */ (COUNCIL.find((/** @type {any} */ v) => v.idx === /** @type {any} */ (v2Cell).vid));
     const [key, audience] = String(/** @type {any} */ (v2Cell).cell).split('::');
     const config = /** @type {any} */ (goldenCorpus().find((c) => keyOf(c) === key));
     const { settlement, seed } = townOf(config);
