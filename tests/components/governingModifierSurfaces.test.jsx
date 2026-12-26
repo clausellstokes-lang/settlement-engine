@@ -67,7 +67,8 @@ describe('the ruling power\'s modifier prints through one reader on the Power ta
       expect(pdf.join(' '), 'anchored: the PDF chapter names the ruler').toContain(String(ruler.faction));
       expect(pdf.filter((t) => t.includes(key)), 'the PDF prints no stored key').toEqual([]);
       const ALL_WORDS = ['mage counsel', 'armed sway', 'armed backing', 'church sway', 'church guidance', 'temple sway', 'temple guidance', 'merchant sway', 'criminal sway'];
-      expect(pdf.filter((t) => ALL_WORDS.includes(t)), 'the PDF prints the Power tab\'s words, or none').toEqual(words ? [words] : []);
+      // 2026-12-26: the words stand on the seat's own line after its band, "Merchants (strong) · merchant sway"
+      expect(pdf.flatMap((t) => t.split(' · ')).filter((t) => ALL_WORDS.includes(t)), 'the PDF prints the Power tab\'s words, or none').toEqual(words ? [words] : []);
       const { container } = render(<SummaryTab settlement={s} />);
       const text = container.textContent || '';
       expect(text, 'anchored: the Summary legend names the ruler').toContain(String(ruler.faction));

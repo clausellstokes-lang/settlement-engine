@@ -35,6 +35,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
   // descriptions and the historical character live there; without it (campaign_state), here in full.
   const o = vm.overview;
   const id = vm.identity;
+  const character = historyPrinted ? '' : o.character;
   const health = systemsHealthWords(vm.active);
   // The crisis's paragraph stands under the crises; without one there, it prints with the rest.
   const said = o.stress.length > 0 ? CRISIS_PROSE : [];
@@ -178,14 +179,14 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
         </>
       )}
 
-      {(o.settlementReason || (o.character && !historyPrinted) || o.prominentRelationship) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
-      {(o.settlementReason || (o.character && !historyPrinted)) && (
+      {(o.settlementReason || character || o.prominentRelationship) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
+      {(o.settlementReason || character) && (
         <View style={{ flex: 1, paddingRight: 18 }}>
           <Heading level={3} line={false} marginTop={6} marginBottom={3}>
             {/* THE OWNER'S VETO 3 (2026-11-09, "No." to the ORIGIN heading): the prior label stands, whichever lines print under it. */}
             Character and origin
           </Heading>
-          {o.character && !historyPrinted ? <Text style={{ ...type.prose, fontSize: pt['9.5'] }}>{safe(o.character)}</Text> : null}
+          {character ? <Text style={type.prose}>{safe(character)}</Text> : null}
           {o.settlementReason ? <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 3 }}>
             <Text style={{ color: palette.muted }}>Settlement origin: </Text>{/* TAIL-EXPORTS-PDF-3 (ruling E23): the origin line says where, not why: the heading the Overview tab prints over it */}
             {safe(o.settlementReason)}
@@ -291,6 +292,9 @@ function levelOf(r, name) {
   const n = { 'Monster defence': s.monster, 'Economic resilience': s.economic, 'Magical capability': s.magical, 'Food security': r?.economicState?.foodSecurity?.resilienceScore }[name];
   return n == null ? null : Math.min(100, Math.max(0, Number(n) || 0));
 }
+/** A fact's place in the grid: a quarter of the page, the last of a row all that is left. */
+const ONE_FACT = { width: '25%', paddingRight: 10 };
+const LAST_FACT = { flex: 1, paddingRight: 10 };
 /** The first facts in an even grid, four to a row, the name over its word; the last one takes what its row leaves. */
 function FactGrid({ facts }) {
   const list = facts.filter((f) => f && f.value); const rows = [list.slice(0, 4), list.slice(4)].filter((r) => r.length);
@@ -299,7 +303,7 @@ function FactGrid({ facts }) {
       {rows.map((row, i) => (
         <View key={i} style={{ flexDirection: 'row', borderBottom: `0.5pt solid ${palette.border}`, paddingTop: 3, paddingBottom: 2 }}>
           {row.map((f, k) => (
-            <View key={f.label} style={{ width: k === row.length - 1 ? undefined : '25%', flex: k === row.length - 1 ? 1 : undefined, paddingRight: 10 }}>
+            <View key={f.label} style={k === row.length - 1 ? LAST_FACT : ONE_FACT}>
               <Text style={type.label}>{f.label}</Text><Text style={{ ...type.body_em, marginTop: 0.5 }}>{f.value}</Text>
             </View>
           ))}

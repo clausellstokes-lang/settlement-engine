@@ -39,19 +39,20 @@ export function WhoRunsThisTown({ dm, settlement, chapter = null }) {
   /** @type {Array<[string, any[]]>} */
   const groups = [
     [WHO_RUNS_HEADS.hall, [<Text key="hall" style={rowStyle}>{`${shown.hall.label}. ${shown.hall.line}`}</Text>]],
-    [WHO_RUNS_HEADS.answers, shown.answers.map((g) => (
-      <View key={g.guild}>
-        <Text style={rowStyle}>{headed(g.guild, g.strength)}</Text>
-        {g.handled.map((h, i) => (
-          <View key={h.through?.id || i} style={{ marginLeft: 10 }}>
+    // a handler and those they handle stand together; the guild's own name leads the first of them
+    [WHO_RUNS_HEADS.answers, shown.answers.flatMap((g) => (g.handled.length ? g.handled : [null]).map((h, i) => (
+      <View key={`${g.guild}-${h?.through?.id || i}`}>
+        {i === 0 && <Text style={rowStyle}>{headed(g.guild, g.strength)}</Text>}
+        {h && (
+          <View style={{ marginLeft: 10 }}>
             {h.through && <Text style={rowStyle}>{`through ${housed(h.through)}`}</Text>}
             {h.agents.map((a) => (
               <Text key={a.id} style={h.through ? { ...rowStyle, marginLeft: 10 } : rowStyle}>{`${housed(a, a.place)}${agentWords(a)}`}</Text>
             ))}
           </View>
-        ))}
+        )}
       </View>
-    ))],
+    )))],
     [WHO_RUNS_HEADS.fronts, shown.fronts.map((f) => (
       <Text key={f.id} style={rowStyle}>{`${house(f.house)} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}`}</Text>
     ))],
@@ -69,8 +70,7 @@ export function WhoRunsThisTown({ dm, settlement, chapter = null }) {
       <Heading level={3}>{`Who really runs this ${shown.tierNoun}`}</Heading>
       <Text style={{ ...rowStyle, marginBottom: 6 }}>{CLERKS_INFERENCE}</Text>
       {groups.map(([head, rows]) => rows.map((row, k) => (
-        // a guild with a long roll of agents may run over the page; every other row is short
-        <KindRow stood={chapter?.stood} key={`${head}-${k}`} of={`runs-${head}`} k={k} kind={head} wrap={head === WHO_RUNS_HEADS.answers}>{row}</KindRow>
+        <KindRow stood={chapter?.stood} key={`${head}-${k}`} of={`runs-${head}`} k={k} kind={head}>{row}</KindRow>
       )))}
     </>
   );

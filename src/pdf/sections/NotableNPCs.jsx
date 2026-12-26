@@ -92,8 +92,8 @@ const roomOf = (npc, brief) => (lettersOf(npc) > LONGEST_WHOLE ? 96 : Math.ceil(
 /** One person, as the page's entry reads: the name and where they stand on one line, then their smaller lines. */
 function Person({ chapter = null, npc, group = '', at = 0, last = false, opens = '', count = 0, index, voices, lines, town, brief = false }) {
   const house = npc.born && !npc.powerLine ? npc.born : [npc.born ? BORN_OPENS_LINE : npc.house ? nameMarkPrinted(institutionHouseLabel(npc.house)) : '', npc.powerLine].filter(Boolean).join(' · ');
-  // the power beside the name, where the line of standing does not name it already
-  const power = npc.factionLabel && !house.includes(npc.factionLabel) ? npc.factionLabel : '';
+  // the power beside the name: the line of standing names every one, and where the record holds no such line the power itself stands there
+  const power = npc.powerLine ? '' : npc.factionLabel || '';
   const grouped = group !== UNRANKED_GROUP && group !== NO_POWER_GROUP;
   const row = (name, value) => (value ? <Field key={name} name={name}>{value}</Field> : null);
   return (
@@ -109,7 +109,7 @@ function Person({ chapter = null, npc, group = '', at = 0, last = false, opens =
         <Text style={{ ...type.body, fontSize: SIZE.body }}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}{power ? <Text style={{ color: palette.muted }}>{' · '}<EntityRef id={npc.factionLink} index={index} type="faction" fallback={power} style={{ color: palette.muted, fontWeight: 400 }} /></Text> : null}</Text>
         {!brief && <CardRoots lines={lines} id={personCardId(npc)} />}
         {!brief && <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />}
-        {!brief && npc.houseMark && <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(npc.houseMark)}</Text>}
+        {npc.houseMark && <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(npc.houseMark)}</Text>}
         {!brief && npc.blurb && <Text style={type.small}>{safe(npc.blurb)}</Text>}
         {!brief && <EntryFacts pairs={[npc.race ? { label: 'Race', value: humanize(npc.race) } : null, npc.gender ? { label: 'Sex', value: humanize(npc.gender) } : null, npc.temperament ? { label: 'Temperament', value: npc.temperament } : null, npc.flaw ? { label: 'Flaw', value: npc.flaw } : null, npc.standingLine ? { label: 'Standing', value: npc.standingLine } : null].filter(Boolean)} />}
         {!brief && !npc.temperament && !npc.flaw && <PersonLine label="Personality" value={npc.personality} />}

@@ -147,7 +147,7 @@ describe('BAR7-CARDS: a person\'s card says its house\'s state once; the PDF pri
         byMark.set(houseLine, mark);
       }
       for (let i = 0; i < L.length; i++) {
-        const mark = byMark.get(L[i]);
+        const mark = byMark.get(L[i].replace(/^ · /, '')); // 2026-12-26: the house stands on the name's own line, after a dot
         if (!mark) continue;
         printed += 1;
         expect(L[i + 1], `${seed}: under "${L[i]}" the house's mark`).toBe(mark);

@@ -101,17 +101,20 @@ const PRINTS = {
   'the journal': (s) => buildJournalPages(buildViewModel({ settlement: s }), { settlement: s }).find((p) => p.name === 'Services').markdown.replace(/\\([\\`*_{}[\]()#+\-.!|>~<])/g, '$1'),
 };
 
+/** How each print sets a price beside its name: the journal in brackets, the PDF in smaller letters after it, no brackets (2026-12-26). */
+const priced = (print, name, words) => (print === 'the PDF' ? `${name}\n  ${words}` : `${name} (${words})`);
+
 describe('the prints', () => {
   for (const [print, of] of Object.entries(PRINTS)) {
     test(`${print}: a price follows the name only where it isn't the usual one, after the entry's mark`, () => {
       const text = of(town);
       expect(text.split(USUAL_UNLESS_GIVEN).length, 'said once').toBe(2);
-      for (const words of ['Fresh bread (double, short of grain)', 'Stabling (half, more room for animals than needed)', 'Spell scrolls (triple, needs reagents from outside)', 'Wound treatment (one and a half times the usual, short of healers)', 'Accommodation (a quarter more, the migration raises demand)']) expect(text).toContain(words);
+      for (const [name, words] of [['Fresh bread', 'double, short of grain'], ['Stabling', 'half, more room for animals than needed'], ['Spell scrolls', 'triple, needs reagents from outside'], ['Wound treatment', 'one and a half times the usual, short of healers'], ['Accommodation', 'a quarter more, the migration raises demand']]) expect(text).toContain(priced(print, name, words));
       expect(text).toContain('Fresh meat');
-      expect(text).not.toMatch(/Fresh meat \(|\(usual|Price: /); // anchored: toContain('Fresh meat') on the same text
+      expect(text).not.toMatch(/Fresh meat(?: \(|\n {2}\S)|[(\n] *usual|Price: /); // anchored: toContain('Fresh meat') on the same text
       const besieged = of(siege);
-      expect(besieged).toContain('Grain grinding (curtailed, a quarter more, the siege raises demand)');
-      expect(besieged).toContain('Fresh bread (stopped)'); // a stopped entry has no price, whatever its row stores
+      expect(besieged).toContain(priced(print, 'Grain grinding', 'curtailed, a quarter more, the siege raises demand'));
+      expect(besieged).toContain(priced(print, 'Fresh bread', 'stopped')); // a stopped entry has no price, whatever its row stores
     });
     test(`${print}: a settlement of an earlier law prints letter for letter as without the steps`, () => {
       const early = of(ofTheLawBefore(town));
@@ -129,7 +132,7 @@ test('the page, the search, the prints and every shared copy give one reason for
     expect(theirs.size, door).toBeGreaterThan(10);
     expect([...theirs].filter(([key, line]) => mine.get(key) !== line), door).toEqual([]);
     for (const reason of ['Short of grain.', 'Short of healers.', 'Needs reagents from outside.']) expect([...theirs.values()].some((line) => line?.endsWith(reason)), `${door}: ${reason}`).toBe(true);
-    for (const [print, of] of Object.entries(PRINTS)) expect(of(copy), `${door}, ${print}`).toContain('Fresh bread (double, short of grain)');
+    for (const [print, of] of Object.entries(PRINTS)) expect(of(copy), `${door}, ${print}`).toContain(priced(print, 'Fresh bread', 'double, short of grain'));
     cleanup();
   }
 });
