@@ -39,7 +39,6 @@ const scopedEnv = installScopedTestEnv({
   // `Deno.env.delete` calls, which leak in the opposite direction (stripping a value a later
   // suite relies on); `null` puts them under the same scoped apply/restore as a value.
   ANTHROPIC_API_KEY: null,
-  OPENAI_API_KEY: null,
 });
 // No model keys → the thesis call throws on the real path, exercising the refund.
 
@@ -439,7 +438,7 @@ scopedEnv.test('a REPEAT of a claimed key for the SAME request is refused before
   );
   // No stream opens: the refusal is a plain 400 with its reason.
   assertEquals(res.status, 400);
-  assertEquals((await res.json()).error, 'This request is already being generated or has finished. No credits were charged for this attempt.');
+  assertEquals((await res.json()).error, 'This order was given already. No credits were charged for this one.');
   assertRepeatChargedNothing(user, admin);
 });
 
@@ -454,7 +453,7 @@ scopedEnv.test('a REPEAT of a claimed key for a DIFFERENT request is refused bef
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 400);
-  assertEquals((await res.json()).error, 'This request key was already used for a different request. No credits were charged.');
+  assertEquals((await res.json()).error, 'This order could not be read. No credits were charged. Try again.');
   assertRepeatChargedNothing(user, admin);
 });
 

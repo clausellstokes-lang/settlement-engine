@@ -4,7 +4,7 @@
  *   1. The enhanced copy is what the roads that serve it serve; a shared map's member stays simulated, with every entry laid.
  *   2. An entry the enhanced text took the place of is not laid over it; one written since is, at every row of the table.
  *   3. What its maker hides is hidden in the enhanced copy too, before the run or after it: neither the record's words nor the new ones are sent.
- *   4. `ai_data.enhancement` leaves by no road.
+ *   4. `ai_data.enhancement` leaves by no road, and neither do the notes at the heads of the pages: they are the maker's alone.
  *   5. The players' copy: the same doors with today's hides, every secret hidden, for its maker alone, and nothing of it stays.
  */
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -12,6 +12,8 @@ import { newBench, TOWN, ROWS, ROADS, WHOLE, entry, words, says } from './newWor
 import { OWNER, READER, T } from './makersOwnWordsBench.js';
 import { withOwnWords } from '../../src/domain/editKit/ownWords.js';
 import { MAKERS_WORDS } from '../../src/domain/display/makersWords.js';
+import { makerTexts, withEnhancedWords } from '../../src/domain/editKit/enhancedWords.js';
+import { PERSON_LINES } from '../../src/domain/editKit/personLines.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 /** The rows an enhancement writes: every one but a name (a quarrel's issue). */
@@ -20,6 +22,7 @@ const NEW = (k) => `ENHANCED ${k.toUpperCase()} END`;
 /** The roads that serve the enhanced copy where the maker shares it. */
 const TOLD = ROADS.filter((r) => r !== 'map');
 const CANARY = 'CANARY OF THE LIST';
+const HEAD = 'NOTE AT THE HEAD OF A PAGE';
 const SECRET = 'SECRET OF ANA';
 const PEOPLE = [{ id: 'n1', name: 'Ana', role: 'Ferry warden', secret: { what: SECRET, stakes: 'x' }, goal: { short: 'FORGED WISH OF ANA' } }, { id: 'n2', name: 'Bo', role: 'Toll keeper' }];
 const RECORD = { ...TOWN, npcs: PEOPLE };
@@ -29,6 +32,8 @@ function narration(over = [], record = RECORD) {
   const told = withOwnWords(record, WRITTEN.map((k) => ({ part: ROWS[k].part, field: ROWS[k].field, html: NEW(k) })));
   delete told[MAKERS_WORDS];
   told.thesis = 'ENHANCED OPENING';
+  told.narrativeNotes = { economics: HEAD, power: HEAD, defense: HEAD };
+  told.tabNotes = told.narrativeNotes;
   return { aiSettlement: told, narrativeMode: 'narrated',
     enhancement: { id: CANARY, made_at: '2026-12-26T00:00:00Z', choice: 'fine', over, words: WRITTEN.map((k) => ({ part: ROWS[k].part, field: ROWS[k].field, was: ROWS[k].forged, text: `${NEW(k)} ${CANARY}` })) } };
 }
@@ -54,8 +59,40 @@ describe('271: the reader\'s face of an enhancement', () => {
         for (const k of WRITTEN.filter((x) => sent(x, road, whole) && !ROWS[x].crime)) expect(says(all[road], NEW(k)), `${road} ${k}`).toBe(true);
       }
       for (const k of WRITTEN.filter((x) => !ROWS[x].hook && !ROWS[x].crime)) expect([says(all.map, ROWS[k].forged), says(all.map, NEW(k))], `map ${k}`).toEqual([true, false]);
-      for (const [road, v] of Object.entries(all)) expect(says(v, CANARY) || says(v, '"over"') || says(v, 'made_at'), road).toBe(false);
+      for (const [road, v] of Object.entries(all)) expect(says(v, CANARY) || says(v, '"over"') || says(v, 'made_at') || says(v, HEAD), road).toBe(false);
     }
+  });
+
+  it('AN ENHANCED TEXT BELONGS TO ITS PLACE: over a whole enhanced town, where the reader is not given a place in the plain copy, its new words do not go out either', async () => {
+    const LINES = PERSON_LINES.map(({ field }) => field);
+    const put = (o, path, v) => { const [k, ...rest] = path; if (!rest.length) { o[k] = v; return; } o[k] = o[k] ?? (typeof rest[0] === 'number' ? [] : {}); put(o[k], rest, v); };
+    const people = ['n1', 'n2'].map((id, n) => {
+      const p = { id, name: ['Ana', 'Bo'][n], role: ['Ferry warden', 'Toll keeper'][n] };
+      for (const f of LINES) put(p, f, `PLAIN ${id} ${f.join(' ').toUpperCase()} END`);
+      return p;
+    });
+    const town = { ...TOWN, npcs: people };
+    const texts = makerTexts(town, []);
+    const fresh = (i) => `FRESH TEXT ${i} END`;
+    const laid = { ...withEnhancedWords(town, texts.map((t, i) => ({ part: t.part, field: t.field, text: fresh(i) }))), thesis: 'ENHANCED OPENING' };
+    const ai = { aiSettlement: laid, narrativeMode: 'narrated', enhancement: { id: CANARY, over: [], words: texts.map((t, i) => ({ part: t.part, field: t.field, was: t.was, text: fresh(i) })) } };
+    await w.share(town);
+    let withheld = 0, given = 0;
+    for (const hide of [[], ['card:npc:n1'], [ROWS.fair.part, 'block:history.founding']]) {
+      const all = await told({ ai, hide });
+      await w.q('update public.settlements set gallery_share_narrated = false where id = $1', [T]);
+      await w.press();
+      const plain = await w.read();
+      for (const road of ROADS) {
+        texts.forEach((t, i) => {
+          // the same words on two cards are one text to look for: only where neither stands is the place not given
+          if (says(plain[road], t.was)) { given += 1; return; }
+          withheld += 1;
+          expect([road, t.part, t.field, says(all[road], fresh(i))]).toEqual([road, t.part, t.field, false]);
+        });
+      }
+    }
+    expect([withheld > 50, given > 50]).toEqual([true, true]);
   });
 
   it('an entry the new text took the place of is not laid; on the simulated copy and on the map it is', async () => {
@@ -141,7 +178,7 @@ describe('271: the reader\'s face of an enhancement', () => {
       expect(await w.row()).toEqual(before);
       expect(says(c, 'ENHANCED OPENING')).toBe(true);
       for (const k of WRITTEN.filter((x) => !ROWS[x].hook && !ROWS[x].crime)) expect([k, says(c, NEW(k))]).toEqual([k, true]);
-      for (const gone of ['LATER ARRIVAL', words('reason'), words('character'), CANARY, SECRET, 'FORGED COURT DESCRIPTION', 'Raven Court']) expect([gone, says(c, gone)]).toEqual([gone, false]);
+      for (const gone of [HEAD, 'LATER ARRIVAL', words('reason'), words('character'), CANARY, SECRET, 'FORGED COURT DESCRIPTION', 'Raven Court']) expect([gone, says(c, gone)]).toEqual([gone, false]);
       for (const k of WRITTEN.filter((x) => ROWS[x].hook)) expect([k, says(c, NEW(k)) || says(c, ROWS[k].forged)]).toEqual([k, false]);
       // letter for letter what the link serves of a row that stands so
       const all = await told({ over: [entry('reason')] });

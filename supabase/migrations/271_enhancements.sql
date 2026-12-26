@@ -23,26 +23,31 @@
 --   7. public.enhancement_players_copy(p_enhancement): the enhanced settlement as a reader by link would see it, with today's hides, every secret hidden.
 --   8. NO ENHANCEMENT IS FREE: the claim of 118 is closed to every caller, and a sign-up gives no credit any more.
 --   9. The deletion of an account (266's function) takes its enhancements with it at once.
+--  10. THE ACCOUNT'S OWN DAY (247): its two numbers rise, so that a day holds three runs of the dearest choice on the largest settlement for an account
+--      that has paid anything, and one for any other. A higher number that the operator set stays.
+--  11. public.enhancement_numbers(p_from, p_to): the enhancements, the packs and the credits of a range of days, in totals, for the server alone.
 --
 -- -- WHAT HOLDS
 --   spend_credits_at has every belt of the original: the session's belt, the active account, the lock on the profile, the staff's bypass (never
 --   debited), the grants spent in the same order, and the same rows in the ledger, its allocations and the transactions, with the same answer.
 --   For the same price the two leave the same rows. It spends for a run of the caller's own that is working and has no spend yet, and for no other.
 --   A RUN ENDS ONCE: finished, with the enhancement and its two versions written in one transaction, or given back, with its spend refunded in one
---   transaction; never both, whoever comes first. One run at a time for a settlement.
+--   transaction; never both, whoever comes first. One run at a time for a settlement. The share of a part that could not be written comes back with the
+--   end of a finished run; what comes back of a spend, in a share, whole or both, is never more than was paid.
 --   A kept enhancement is read by its maker alone: nobody else, no visitor of a shared page, no staff through the table, no file. Nobody writes,
 --   changes or deletes a row directly. A settlement that is deleted takes its enhancements with it, and so does an account.
 --   Nothing of ai_data but the narrated settlement leaves by a reader's door, and `enhancement` never does.
 --   A balance that stands is not touched, nor is an old mark of the free one.
 --
 -- -- WHAT IT DOES NOT DO
---   It changes no price of spend_credits, no grant and no refund: refund_credits gives a spend made here back as it does any other.
+--   It changes no price of spend_credits and no grant. refund_credits gives a spend made here back as it does any other, less the share of it that
+--   came back before (a part that was not written).
 --   It writes nothing to public.settlements but in the players' copy, whose every write is undone: no date moves, and nothing of a share.
 --   A version made of an enhancement does not count among the 100 snapshots by hand, and takes no name.
 --
 -- -- THE REFUSALS
 --   'not authenticated', 'account is not active' and the session's own, as spend_credits has them; 'unknown feature: ...' (only 'narrative' is
---   charged here); 'cost out of range' (1 to 60 credits); 'no such run'. Too few credits is an answer, not an error: { ok: false, reason:
+--   charged here); 'cost out of range' (1 to 80 credits); 'no such run'. Too few credits is an answer, not an error: { ok: false, reason:
 --   'insufficient_funds' }. begin_enhancement answers { ok: false, reason }: 'not_saved' (no settlement of that account that can be changed),
 --   'too_big' (a copy over 4 MB), 'running', 'repeated' (a press with that key was made before), 'continues_unknown'.
 --
@@ -57,9 +62,11 @@
 --   alter function public._reader_faced_row_as_worded(public.settlements, boolean) rename to _reader_faced_row; drop function
 --   public._enhanced_copy_served(public.settlements), public.enhancement_players_copy(uuid), public.mark_enhancement_laid(uuid),
 --   public.enhancement_run_state(uuid, uuid, text), public.give_back_dead_enhancements(uuid), public.give_back_enhancement(uuid, text, jsonb),
---   public.finish_enhancement(uuid, jsonb, jsonb, text, jsonb, jsonb), public._enhancement_run_came_to(uuid, text, jsonb),
+--   public.finish_enhancement(uuid, jsonb, jsonb, text, jsonb, jsonb, integer), public._enhancement_run_came_to(uuid, text, jsonb),
 --   public.begin_enhancement(uuid, uuid, text, text, integer, uuid), public.enhancement_stands_on(uuid, uuid, uuid), public._enhancement_held(public.settlements),
---   public.spend_credits_at(text, integer, uuid); delete from public.settlement_versions where kind in ('before', 'enhanced'); alter table
+--   public.spend_credits_at(text, integer, uuid); run 131's refund_credits again; drop function
+--   public._refund_spend_row(uuid, text); drop index
+--   public.credit_ledger_one_share_per_spend_idx; delete from public.settlement_versions where kind in ('before', 'enhanced'); alter table
 --   public.settlement_versions drop column enhancement_id and its kind's check back to 266's; drop table public.settlement_enhancement_runs,
 --   public.settlement_enhancements (DESTRUCTIVE: every kept enhancement goes). The spends made stay in the ledger.
 -- -----------------------------------------------------------------------------
@@ -73,7 +80,7 @@ create table if not exists public.settlement_enhancements (
   user_id        uuid not null, -- the maker
   made_at        timestamptz not null default now(),
   choice         text not null check (choice in ('quick', 'fine', 'finest')),
-  credits        integer not null check (credits between 0 and 60), -- what was charged; 0: the staff's
+  credits        integer not null check (credits between 0 and 80), -- what was charged; 0: the staff's
   spend_id       uuid, -- the ledger's row
   laid           boolean not null default false,
   continues_from uuid references public.settlement_enhancements(id) on delete set null,
@@ -101,8 +108,9 @@ create table if not exists public.settlement_enhancement_runs (
   begun_at       timestamptz not null default now(),
   state          text not null default 'working' check (state in ('working', 'finished', 'given_back')),
   ended_at       timestamptz,
-  asked          integer not null check (asked between 1 and 60), -- the price
-  credits        integer not null default 0 check (credits between 0 and 60), -- what was taken
+  asked          integer not null check (asked between 1 and 80), -- the price
+  credits        integer not null default 0 check (credits between 0 and 80), -- what was paid, and in the end stays paid
+  credits_back   integer not null default 0 check (credits_back between 0 and 80), -- what came back at its end, a share or all of it
   spend_id       uuid,
   enhancement_id uuid references public.settlement_enhancements(id) on delete set null,
   continues      boolean not null default false,
@@ -118,7 +126,8 @@ create table if not exists public.settlement_enhancement_runs (
   parts_plain    integer, -- of them, those that kept their plain words
   texts_asked    integer,
   texts_plain    integer,
-  corrected      integer -- by the last reading
+  corrected      integer, -- by the last reading
+  constraint settlement_enhancement_runs_never_more_back check (credits + credits_back <= asked)
 );
 create unique index if not exists settlement_enhancement_runs_one_at_a_time_idx on public.settlement_enhancement_runs (settlement_id) where state = 'working';
 create unique index if not exists settlement_enhancement_runs_key_idx on public.settlement_enhancement_runs (user_id, request_key);
@@ -164,7 +173,7 @@ begin
     raise exception 'account is not active';
   end if;
   if p_feature is distinct from 'narrative' then raise exception 'unknown feature: %', p_feature; end if;
-  if p_cost is null or p_cost < 1 or p_cost > 60 then raise exception 'cost out of range'; end if;
+  if p_cost is null or p_cost < 1 or p_cost > 80 then raise exception 'cost out of range'; end if;
   perform 1 from public.settlement_enhancement_runs r
     where r.id = p_run and r.user_id = auth.uid() and r.state = 'working' and r.spend_id is null and r.asked = p_cost for update; -- the price is the run's own
   if not found then raise exception 'no such run'; end if;
@@ -336,7 +345,9 @@ revoke all on function public._enhancement_run_came_to(uuid, text, jsonb) from p
 
 -- THE END OF A RUN THAT SUCCEEDED: the enhancement, `before` and `enhanced`, all three or none. Null where the run is not working any more (it was given
 -- back meanwhile) or its settlement has gone. `p_data`: the settlement as it was sent; `p_words` and `p_over` as `enhancement` holds them.
-create or replace function public.finish_enhancement(p_run uuid, p_data jsonb, p_narrated jsonb, p_fingerprint text, p_enhancement jsonb, p_came_to jsonb)
+-- A PART THAT COULD NOT BE WRITTEN: `p_back`, its share of the credits, comes back in the same transaction, never more than was paid: one row of the ledger
+-- with a source of its own (part_refund), which names the spend it is a share of. The run and the enhancement carry what was paid in the end.
+create or replace function public.finish_enhancement(p_run uuid, p_data jsonb, p_narrated jsonb, p_fingerprint text, p_enhancement jsonb, p_came_to jsonb, p_back integer default 0)
 returns jsonb
 language plpgsql
 security definer
@@ -349,10 +360,22 @@ declare
   v_told  jsonb;
   v_was   uuid;
   v_new   uuid;
+  v_back  integer := 0;
   r       public.settlement_enhancement_runs;
 begin
   select * into r from public.settlement_enhancement_runs x where x.id = p_run for update;
   if not found or r.state <> 'working' or r.settlement_id is null or r.user_id is null then return null; end if;
+  if r.credits > 0 and p_back > 0 then
+    perform 1 from public.credit_ledger l where l.id = r.spend_id for update; -- as refund_credits holds it: the two wait for each other
+    if not exists (select 1 from public.credit_ledger l where l.source = 'refund' and l.metadata ->> 'refund_of' = r.spend_id::text) then
+      v_back := least(p_back, r.credits);
+      insert into public.credit_ledger (user_id, kind, amount, source, metadata)
+        values (r.user_id, 'grant', v_back, 'part_refund', jsonb_build_object('share_of', r.spend_id, 'reason', 'a part was not written'));
+      insert into public.credit_transactions (user_id, amount, reason) values (r.user_id, v_back, 'part_refund');
+      update public.profiles set credits = public.get_credit_balance(r.user_id), updated_at = now() where id = r.user_id;
+      r.credits := r.credits - v_back;
+    end if;
+  end if;
   v_told := jsonb_build_object(
     'aiSettlement', p_narrated - 'publicProse', 'aiDailyLife', r.before #> '{narration,aiDailyLife}', 'narrativeMode', 'narrated',
     'narrativeGeneratedAt', to_char(v_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), 'narrativeSourceFingerprint', left(p_fingerprint, 200),
@@ -365,13 +388,152 @@ begin
     values (r.settlement_id, r.user_id, r.begun_at, r.begun_at + c_month, 'before', v_id, r.before) returning id into v_was;
   insert into public.settlement_versions (settlement_id, user_id, taken_at, gone_at, kind, enhancement_id, copy)
     values (r.settlement_id, r.user_id, v_at, v_at + c_month, 'enhanced', v_id, r.before || jsonb_build_object('narration', v_told)) returning id into v_new;
-  update public.settlement_enhancement_runs set state = 'finished', ended_at = v_at, enhancement_id = v_id, before = null, continues_from = null where id = r.id;
+  update public.settlement_enhancement_runs set state = 'finished', ended_at = v_at, credits = r.credits, credits_back = v_back, enhancement_id = v_id, before = null, continues_from = null where id = r.id;
   perform public._enhancement_run_came_to(r.id, 'finished', p_came_to);
-  return jsonb_build_object('id', v_id, 'made_at', v_at, 'choice', r.choice, 'credits', r.credits, 'versions', jsonb_build_object('before', v_was, 'enhanced', v_new));
+  return jsonb_build_object('id', v_id, 'made_at', v_at, 'choice', r.choice, 'credits', r.credits, 'credits_back', v_back, 'versions', jsonb_build_object('before', v_was, 'enhanced', v_new));
 end;
 $$;
-revoke all on function public.finish_enhancement(uuid, jsonb, jsonb, text, jsonb, jsonb) from public, anon, authenticated;
-grant execute on function public.finish_enhancement(uuid, jsonb, jsonb, text, jsonb, jsonb) to service_role;
+revoke all on function public.finish_enhancement(uuid, jsonb, jsonb, text, jsonb, jsonb, integer) from public, anon, authenticated;
+grant execute on function public.finish_enhancement(uuid, jsonb, jsonb, text, jsonb, jsonb, integer) to service_role;
+
+-- No spend gives back two shares, and what comes back whole after a share is the rest.
+create unique index if not exists credit_ledger_one_share_per_spend_idx on public.credit_ledger ((metadata ->> 'share_of')) where source = 'part_refund';
+
+-- 131's refund in two: who may ask for it, letter for letter; and the refund itself, the lines marked 271 new or changed, which the end of a run asks for
+-- without a sign-in and without lending itself the server's role (a role set for one call leaves an empty one on the connection behind it).
+create or replace function public._refund_spend_row(spend_ledger_row uuid, refund_reason text)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  spend_row record;
+  is_admin boolean := public.current_user_is_privileged();
+  new_balance integer;
+  back integer; -- 271
+begin
+  select * into spend_row from public.credit_ledger where id = spend_ledger_row and kind = 'spend' for update;
+  if not found then raise exception 'spend row not found'; end if;
+
+  -- Elevated-spend skip (087). An ELEVATED (dev/admin) spend never debited credits
+  -- or wrote allocations (spend_credits skips both for metadata.elevated=true), so
+  -- refunding it would MINT phantom credits. No-op + return the live balance.
+  -- Placed AFTER the ownership gate so a caller can't probe another user's balance
+  -- via a non-owned elevated spend id.
+  if coalesce(spend_row.metadata->>'elevated', 'false') = 'true' then
+    return (select credits from public.profiles where id = spend_row.user_id);
+  end if;
+
+  -- 271: what came back as a share already is not given a second time
+  back := spend_row.amount - coalesce((select sum(g.amount) from public.credit_ledger g
+                                        where g.source = 'part_refund' and g.metadata->>'share_of' = spend_ledger_row::text), 0);
+  if back <= 0 then return public.get_credit_balance(spend_row.user_id); end if;
+
+  -- Idempotency is STRUCTURAL (ux_credit_ledger_one_refund_per_spend), not a
+  -- check-then-act guard. Attempt the refund grant; a duplicate — including one
+  -- racing a concurrent retry — trips the unique index, which we treat as a NO-OP
+  -- returning the current balance (OUR 050 semantics). Refund is safe to retry
+  -- (the edge functions deliver at-least-once), so a second call MUST NOT be an
+  -- error: their 085/087 raise-on-duplicate would fire false
+  -- {refund:'failed', supportNote:'contact support'} alarms on the refund path
+  -- (see generate-narrative). DO NOT restore this to a raise.
+  begin
+    insert into public.credit_ledger (user_id, kind, amount, source, metadata)
+      values (
+        spend_row.user_id,
+        'grant',
+        back, -- 271
+        'refund',
+        jsonb_build_object('refund_of', spend_ledger_row, 'reason', refund_reason)
+      );
+  exception when unique_violation then
+    -- Duplicate refund (this call or a concurrent one). Return the recomputed
+    -- balance so the caller sees the settled state, and DO NOT write the legacy
+    -- mirror row again — exactly one refund per spend, everywhere.
+    return public.get_credit_balance(spend_row.user_id);
+  end;
+
+  -- Mirror into legacy table for dual-write parity (winning insert only).
+  insert into public.credit_transactions (user_id, amount, reason)
+    values (spend_row.user_id, back, 'refund'); -- 271
+
+  -- RECOMPUTE profiles.credits from the ledger — the SAME canonical expression as
+  -- spend_credits / system_grant_credits (018). Incremental `credits + amount`
+  -- arithmetic (085/087) carries any pre-existing drift forward and can diverge
+  -- from get_credit_balance(); recompute keeps the counter and the balance reader
+  -- in lockstep (OUR 050 semantics). SAFE under the 110 IDOR guard: this SECURITY
+  -- DEFINER reaches get_credit_balance with auth.uid()=NULL (service_role/system)
+  -- or as owner/admin — all exempt from 110's cross-user raise (system_grant_
+  -- credits, 116, is a live post-110 precedent for a definer reading a target's
+  -- balance).
+  new_balance := public.get_credit_balance(spend_row.user_id);
+  update public.profiles
+    set credits = new_balance,
+        updated_at = now()
+    where id = spend_row.user_id;
+
+  -- Audit if a privileged HUMAN initiated it (service-role refunds are system
+  -- actions, audited via the edge-function logs). is_admin implies a non-null
+  -- auth.uid() (current_user_is_privileged matches a profile row for auth.uid()).
+  if is_admin and auth.uid() <> spend_row.user_id then
+    perform public._audit_action(
+      auth.uid(),
+      spend_row.user_id,
+      'refund_credits',
+      jsonb_build_object('spend_row', spend_ledger_row, 'amount', back),
+      jsonb_build_object('new_balance', new_balance),
+      refund_reason
+    );
+  end if;
+
+  return new_balance;
+end;
+$$;
+revoke all on function public._refund_spend_row(uuid, text) from public, anon, authenticated, service_role;
+
+create or replace function public.refund_credits(spend_ledger_row uuid, refund_reason text default null)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  spend_row record;
+  is_admin boolean;
+  is_service boolean;
+begin
+  -- Service-role is a FIRST-CLASS caller (085/047): the edge functions refund via
+  -- the service-role client (auth.uid() NULL) after a server-verified failure.
+  is_service := coalesce(current_setting('request.jwt.claim.role', true), auth.role()) = 'service_role';
+
+  if not is_service and auth.uid() is null then
+    raise exception 'not authenticated';
+  end if;
+
+  -- FOR UPDATE (087): serialize concurrent refunds of the SAME spend so the
+  -- idempotency below is atomic. A redelivered refund blocks until the first
+  -- COMMITs, then trips the unique index — caught as a no-op (below).
+  select * into spend_row
+    from public.credit_ledger
+    where id = spend_ledger_row
+    for update;
+
+  if not found or spend_row.kind <> 'spend' then
+    raise exception 'spend row not found';
+  end if;
+
+  is_admin := public.current_user_is_privileged();
+
+  -- Ownership gate — human callers only. The service role is trusted (reaches this
+  -- path only after a server-verified generation failure; refunds by spend_id).
+  if not is_service and spend_row.user_id <> auth.uid() and not is_admin then
+    raise exception 'not authorized to refund this spend';
+  end if;
+
+  return public._refund_spend_row(spend_ledger_row, refund_reason); -- 271: from here on in a function of its own
+end;
+$$;
 
 -- THE END OF A RUN THAT DID NOT: its whole spend goes back, in the same transaction. True where the run is given back, now or before; false where it
 -- was finished or is not known.
@@ -382,25 +544,31 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_role text := current_setting('request.jwt.claim.role', true);
-  r      public.settlement_enhancement_runs;
+  r public.settlement_enhancement_runs;
 begin
   select * into r from public.settlement_enhancement_runs x where x.id = p_run for update;
   if not found or r.state = 'finished' then return false; end if;
   if r.state = 'given_back' then return true; end if;
-  update public.settlement_enhancement_runs set state = 'given_back', ended_at = clock_timestamp(), before = null, continues_from = null where id = r.id;
+  update public.settlement_enhancement_runs set state = 'given_back', ended_at = clock_timestamp(), credits = 0, credits_back = r.credits, before = null, continues_from = null where id = r.id;
   perform public._enhancement_run_came_to(r.id, coalesce(p_how, 'given back'), p_came_to);
   if r.spend_id is not null and r.credits > 0 then
-    -- refund_credits (131) takes the server's word; the job below has no sign-in of its own, so it is said here, for this call alone
-    perform set_config('request.jwt.claim.role', 'service_role', true);
-    perform public.refund_credits(r.spend_id, 'enhancement given back');
-    perform set_config('request.jwt.claim.role', coalesce(v_role, ''), true);
+    perform public._refund_spend_row(r.spend_id, 'enhancement given back');
   end if;
   return true;
 end;
 $$;
 revoke all on function public.give_back_enhancement(uuid, text, jsonb) from public, anon, authenticated;
 grant execute on function public.give_back_enhancement(uuid, text, jsonb) to service_role;
+
+-- The longest a run may live, said here and nowhere else in the database: the hosting's limit on its smallest plan. The function ends its runs before it
+-- (generate-narrative/index.ts :: RUN_DEADLINE_MS).
+create or replace function public._enhancement_run_longest()
+returns interval
+language sql
+immutable
+set search_path = public, pg_temp
+as $$ select interval '150 seconds' $$;
+revoke all on function public._enhancement_run_longest() from public, anon, authenticated;
 
 -- A RUN THAT DIED: the hosting ends a request within 150 seconds on its smallest plan, and a run ends itself before that. What still works after it has no
 -- end coming. Asked at every press on the settlement, at every question after a run, and every minute by the job. It answers how many it gave back.
@@ -415,7 +583,7 @@ declare
   d   record;
 begin
   for d in select x.id from public.settlement_enhancement_runs x
-            where x.state = 'working' and x.begun_at < now() - interval '150 seconds' and (p_settlement is null or x.settlement_id = p_settlement)
+            where x.state = 'working' and x.begun_at < now() - public._enhancement_run_longest() and (p_settlement is null or x.settlement_id = p_settlement)
             order by x.begun_at limit 200 for update skip locked loop
     begin
       if public.give_back_enhancement(d.id, 'died') then v_n := v_n + 1; end if;
@@ -452,7 +620,7 @@ begin
   select * into r from public.settlement_enhancement_runs x
    where x.user_id = p_user and case when p_key is not null then x.request_key = p_key else x.settlement_id = p_settlement end
    order by x.begun_at desc limit 1;
-  if r.state = 'working' and r.begun_at < now() - interval '150 seconds' then
+  if r.state = 'working' and r.begun_at < now() - public._enhancement_run_longest() then
     perform public.give_back_dead_enhancements(r.settlement_id);
     select * into r from public.settlement_enhancement_runs x where x.id = r.id;
   end if;
@@ -462,7 +630,7 @@ begin
     into e from public.settlement_enhancements x
    where x.user_id = p_user and case when p_key is not null then x.id = r.enhancement_id else x.settlement_id = p_settlement end
    order by x.made_at desc, x.id desc limit 1;
-  return jsonb_build_object('state', coalesce(r.state, 'unknown'), 'enhancement', e);
+  return jsonb_build_object('state', coalesce(r.state, 'unknown'), 'creditsBack', coalesce(r.credits_back, 0), 'enhancement', e);
 end;
 $$;
 revoke all on function public.enhancement_run_state(uuid, uuid, text) from public, anon, authenticated;
@@ -1015,7 +1183,8 @@ end;
 $$;
 revoke all on function public._own_words_placed(jsonb, public.settlements, text[], text) from public, anon, authenticated;
 
--- An entry the enhanced text took the place of, letter for letter, is not laid over it; asked before the face moves an entry's address or words.
+-- An entry the enhanced text took the place of, letter for letter, is not laid over it; asked before the face moves an entry's address or words. And no
+-- reader is sent the notes at the heads of the pages.
 create or replace function public._reader_faced_row(s public.settlements, always boolean)
 returns public.settlements
 language plpgsql
@@ -1023,6 +1192,10 @@ stable
 set search_path = public, pg_temp
 as $$
 begin
+  -- the notes at the heads of the pages are the maker's alone, on every road and for a page shared whole
+  if s.gallery_share_narrated and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object' and (s.ai_data -> 'aiSettlement') ?| array['narrativeNotes', 'tabNotes'] then
+    s.ai_data := s.ai_data #- '{aiSettlement,narrativeNotes}' #- '{aiSettlement,tabNotes}';
+  end if;
   if (s.shared_copy -> '$laid') = 'true'::jsonb and public._enhanced_copy_served(s) and jsonb_typeof(s.dossier_edits) = 'array'
      and jsonb_typeof(s.ai_data #> '{enhancement,over}') = 'array' then
     s.dossier_edits := (select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb) from jsonb_array_elements(s.dossier_edits) with ordinality as e(v, n)
@@ -1155,3 +1328,56 @@ begin
 end;
 $$;
 revoke all on function public.purge_operator_records_on_profile_deletion() from public, anon, authenticated, service_role;
+
+-- -- 10. the account's own day (247) ------------------------------------------------------------------------------------------------------
+-- Three runs at the dearest price a run can have, for an account that has paid anything; one for any other. A higher number stays as it was set.
+insert into public.system_config (key, value) values ('ai_account_day', '{"unpaid_usd": 9, "paid_usd": 25}'::jsonb)
+  on conflict (key) do update set value = system_config.value || jsonb_build_object(
+    'unpaid_usd', greatest(coalesce((system_config.value ->> 'unpaid_usd')::numeric, 0), 9), 'paid_usd', greatest(coalesce((system_config.value ->> 'paid_usd')::numeric, 0), 25));
+
+-- -- 11. the numbers of the enhancements ---------------------------------------------------------------------------------------------------
+-- Two days, both counted, by UTC. Totals alone: no account, no settlement, no word of a text.
+--   choices: by choice, the runs that were pressed and how they ended, the credits they kept, the model's bill of all of them, the same for one credit, and
+--            the seconds of the finished ones, the middle one and the slowest of ten.
+--   packs:   by pack, how many were sold and for how much, and how many of them were returned or disputed.
+--   credits: what packs brought in, what was spent and what went back in these days; `outstanding`: what all accounts but the staff's hold now.
+--   pdfs, texts_edited: what the page told of them (enhancement_pdf, enhancement_text_edited); raw events are kept for 90 days (262).
+create or replace function public.enhancement_numbers(p_from date, p_to date)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  with span as (select p_from::timestamp at time zone 'utc' as a, (p_to + 1)::timestamp at time zone 'utc' as b),
+       runs as (select r.* from public.settlement_enhancement_runs r, span where r.begun_at >= span.a and r.begun_at < span.b),
+       choices as (
+         select r.choice, count(*) as ordered, count(*) filter (where r.state = 'finished') as finished, count(*) filter (where r.state = 'given_back') as given_back,
+                count(*) filter (where r.continues) as continued, coalesce(sum(r.credits) filter (where r.state = 'finished'), 0) as credits, coalesce(sum(r.bill_usd), 0) as bill_usd,
+                percentile_cont(0.5) within group (order by r.seconds) filter (where r.state = 'finished') as seconds_middle,
+                percentile_cont(0.9) within group (order by r.seconds) filter (where r.state = 'finished') as seconds_slowest_of_ten,
+                coalesce(sum(r.texts_asked), 0) as texts_asked, coalesce(sum(r.texts_plain), 0) as texts_plain, coalesce(sum(r.corrected), 0) as corrected
+           from runs r group by r.choice),
+       packs as (
+         select coalesce(substring(m.description from '[(]([0-9]+) credits[)]')::integer, 0) as credits, count(*) as sold, sum(m.amount_cents) as cents,
+                count(*) filter (where m.status <> 'paid') as returned
+           from public.money_events m, span where m.kind in ('credit_pack', 'auto_reload') and m.occurred_at >= span.a and m.occurred_at < span.b group by 1),
+       ledger as (select l.* from public.credit_ledger l, span where l.created_at >= span.a and l.created_at < span.b),
+       told as (select e.event, e.props from public.analytics_events e, span
+                 where e.event in ('enhancement_pdf', 'enhancement_text_edited') and e.created_at >= span.a and e.created_at < span.b)
+  select jsonb_build_object(
+    'choices', (select coalesce(jsonb_agg(to_jsonb(c) || jsonb_build_object('bill_usd_per_credit', case when c.credits > 0 then round(c.bill_usd / c.credits, 4) end)
+                         order by array_position(array['quick', 'fine', 'finest'], c.choice)), '[]'::jsonb) from choices c),
+    'packs', (select coalesce(jsonb_agg(to_jsonb(p) order by p.credits), '[]'::jsonb) from packs p),
+    'credits', jsonb_build_object(
+      'bought', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'grant' and l.source in ('purchase', 'auto_reload')),
+      'spent', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'spend' and l.source <> 'purchase_clawback' and coalesce(l.metadata ->> 'elevated', 'false') <> 'true'),
+      'given_back', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'grant' and l.source in ('refund', 'part_refund')),
+      'returned', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'spend' and l.source = 'purchase_clawback'),
+      'outstanding', (select coalesce(sum(p.credits), 0) from public.profiles p where p.credits > 0 and coalesce(p.role, '') not in ('developer', 'admin'))),
+    'pdfs', (select jsonb_build_object('full', count(*) filter (where t.props ->> 'kind' = 'full'), 'players', count(*) filter (where t.props ->> 'kind' = 'players'))
+               from told t where t.event = 'enhancement_pdf' and t.props ->> 'outcome' = 'made'),
+    'texts_edited', (select count(*) from told t where t.event = 'enhancement_text_edited'));
+$$;
+revoke all on function public.enhancement_numbers(date, date) from public, anon, authenticated;
+grant execute on function public.enhancement_numbers(date, date) to service_role;

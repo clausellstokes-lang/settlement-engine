@@ -30,7 +30,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { enhancementIsSpent, mostPartsMissing, shouldRefundOnFailure } from './refundPolicy.ts';
+import { creditsBackOf, enhancementIsSpent, mostPartsMissing, shouldRefundOnFailure } from './refundPolicy.ts';
 import { repeatRefusal, requestFingerprint } from './requestFingerprint.ts';
 // Deterministic entity-link post-processor: wraps known entity names found in
 // refined free-form prose with id-bearing tokens the client tokenizer parses.
@@ -57,16 +57,16 @@ import { runDetached } from '../_shared/edgeLifetime.ts';
 
 import { safeJsonParse, deepClone, getByPath, applyMutated, isEmptyPayload } from './jsonUtils.ts';
 import {
-  CHOICE_KEYS, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, maxTokensOf, MOST_CREDITS,
+  CHOICE_KEYS, effortOf, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, maxTokensOf, MOST_CREDITS, mostACallCostsMicros,
   mostARunCostsMicros, usdOfUse,
 } from '../_shared/enhancePrice.ts';
 import type { CallKind, EnhanceChoice } from '../_shared/enhancePrice.ts';
 import {
-  finished, gateOf, notesPrompt, notesTokens, planEnhancement, readingPrompt, readingTokens, takeCorrections, takeNotes, takeSentences,
+  finished, gateOf, noteCallsOf, notesPrompt, notesTokens, planEnhancement, readingPrompt, readingTokens, takeCorrections, takeNotes, takeSentences,
   takeTexts, takeThesis, textsPrompt, textsTokens, THESIS_TEXT_TOKENS, thesisPrompt,
 } from './enhancePlan.ts';
 import type { EnhancementInput, EnhancementPlan, Notes, Refused as Refusals, ToContinue, Written } from './enhancePlan.ts';
-import { finishEnhancement, giveBackEnhancement, isUuid, markLaid } from './keepEnhancement.ts';
+import { type Finished, finishEnhancement, giveBackEnhancement, isUuid, markLaid } from './keepEnhancement.ts';
 import { type Held, makeGate, NOTHING_HELD } from './lineGate.ts';
 import { creditsOpen, PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
 import { CACHE_BREAKPOINT, buildAnthropicUserContent, stripCacheBreakpoint } from './promptCache.ts';
@@ -81,21 +81,19 @@ import type { PassContext } from './prompts.ts';
 export { CACHE_BREAKPOINT, buildAnthropicUserContent, stripCacheBreakpoint };
 
 const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY') || '';
-const OPENAI_API_KEY = Deno.env.get('OPENAI_API_KEY') || '';
 
 const DEFAULT_MODEL_PREFERENCE = 'anthropic_claude_opus_4_8';
 const MODEL_ALIASES: Record<string, string> = {
   claude_best: 'anthropic_claude_opus_4_8',
   claude_fast: 'anthropic_claude_haiku_4_5',
-  chatgpt_best: 'openai_gpt_5_2',
-  chatgpt_fast: 'openai_gpt_5_mini',
 };
 
 type ModelPreference = string;
 type ModelPhase = 'thesis' | 'refinement' | 'dailyLife';
 /** What a row of the ledger of use calls a call: the phases above, and the enhancement's last reading. */
 type UsePhase = ModelPhase | 'reading';
-type Provider = 'anthropic' | 'openai';
+/** Claude alone, for every kind of run: what a feature works on goes to Anthropic and to nobody else (the Privacy page says so). */
+type Provider = 'anthropic';
 
 type ModelProfile = {
   provider: Provider;
@@ -122,7 +120,7 @@ type AiUsageRecord = {
   estimatedCostUsd: number;
   durationMs: number;
   ok: boolean;
-  /** true when a same-tier peer provider served this call after a provider-down fallback. */
+  /** Whether another provider served the call. There is none any more: the column stands for the older rows. */
   fellBack: boolean;
 };
 
@@ -146,41 +144,6 @@ const MODEL_PROFILES: Record<string, ModelProfile> = {
     thesis: Deno.env.get('ANTHROPIC_CLAUDE_HAIKU_4_5_MODEL') || 'claude-haiku-4-5-20251001',
     refinement: Deno.env.get('ANTHROPIC_CLAUDE_HAIKU_4_5_MODEL') || 'claude-haiku-4-5-20251001',
     dailyLife: Deno.env.get('ANTHROPIC_CLAUDE_HAIKU_4_5_MODEL') || 'claude-haiku-4-5-20251001',
-    costTier: 'fast',
-  },
-  openai_gpt_5_2: {
-    provider: 'openai',
-    thesis: Deno.env.get('OPENAI_GPT_5_2_MODEL') || 'gpt-5.2',
-    refinement: Deno.env.get('OPENAI_GPT_5_2_MODEL') || 'gpt-5.2',
-    dailyLife: Deno.env.get('OPENAI_GPT_5_2_MODEL') || 'gpt-5.2',
-    costTier: 'standard',
-  },
-  openai_gpt_5_mini: {
-    provider: 'openai',
-    thesis: Deno.env.get('OPENAI_GPT_5_MINI_MODEL') || 'gpt-5-mini',
-    refinement: Deno.env.get('OPENAI_GPT_5_MINI_MODEL') || 'gpt-5-mini',
-    dailyLife: Deno.env.get('OPENAI_GPT_5_MINI_MODEL') || 'gpt-5-mini',
-    costTier: 'fast',
-  },
-  openai_gpt_5_nano: {
-    provider: 'openai',
-    thesis: Deno.env.get('OPENAI_GPT_5_NANO_MODEL') || 'gpt-5-nano',
-    refinement: Deno.env.get('OPENAI_GPT_5_NANO_MODEL') || 'gpt-5-nano',
-    dailyLife: Deno.env.get('OPENAI_GPT_5_NANO_MODEL') || 'gpt-5-nano',
-    costTier: 'fast',
-  },
-  openai_gpt_4_1: {
-    provider: 'openai',
-    thesis: Deno.env.get('OPENAI_GPT_4_1_MODEL') || 'gpt-4.1',
-    refinement: Deno.env.get('OPENAI_GPT_4_1_MODEL') || 'gpt-4.1',
-    dailyLife: Deno.env.get('OPENAI_GPT_4_1_MODEL') || 'gpt-4.1',
-    costTier: 'standard',
-  },
-  openai_gpt_4_1_mini: {
-    provider: 'openai',
-    thesis: Deno.env.get('OPENAI_GPT_4_1_MINI_MODEL') || 'gpt-4.1-mini',
-    refinement: Deno.env.get('OPENAI_GPT_4_1_MINI_MODEL') || 'gpt-4.1-mini',
-    dailyLife: Deno.env.get('OPENAI_GPT_4_1_MINI_MODEL') || 'gpt-4.1-mini',
     costTier: 'fast',
   },
 };
@@ -216,10 +179,6 @@ const ESTIMATED_AI_PRICES_PER_MTOK: Record<Provider, Record<string, { input: num
     haiku: { input: 1, output: 5 },
     default: { input: 3, output: 15 },
   },
-  openai: {
-    mini: { input: 0.4, output: 1.6 },
-    default: { input: 2, output: 8 },
-  },
 };
 
 function estimateTokens(text: string): number {
@@ -228,13 +187,9 @@ function estimateTokens(text: string): number {
 
 function priceBucket(provider: Provider, model: string): { input: number; output: number } {
   const normalized = model.toLowerCase();
-  if (provider === 'anthropic') {
-    if (normalized.includes('opus')) return ESTIMATED_AI_PRICES_PER_MTOK.anthropic.opus;
-    if (normalized.includes('haiku')) return ESTIMATED_AI_PRICES_PER_MTOK.anthropic.haiku;
-    return ESTIMATED_AI_PRICES_PER_MTOK.anthropic.default;
-  }
-  if (normalized.includes('mini')) return ESTIMATED_AI_PRICES_PER_MTOK.openai.mini;
-  return ESTIMATED_AI_PRICES_PER_MTOK.openai.default;
+  if (normalized.includes('opus')) return ESTIMATED_AI_PRICES_PER_MTOK[provider].opus;
+  if (normalized.includes('haiku')) return ESTIMATED_AI_PRICES_PER_MTOK[provider].haiku;
+  return ESTIMATED_AI_PRICES_PER_MTOK[provider].default;
 }
 
 // Price a token count. `priceOverride` (from the calibrated ai_price_book, keyed
@@ -366,7 +321,9 @@ async function persistAiUsageEvents(
 function normalizeModelPreference(value: unknown): ModelPreference {
   const raw = typeof value === 'string' ? value : '';
   const key = MODEL_ALIASES[raw] || raw;
-  return key in MODEL_PROFILES ? key : DEFAULT_MODEL_PREFERENCE;
+  if (key in MODEL_PROFILES) return key;
+  // A choice an account still holds from when there was a second provider: Claude at the same tier, so its price does not rise.
+  return /mini|nano|_fast$/.test(raw) ? MODEL_ALIASES.claude_fast : DEFAULT_MODEL_PREFERENCE;
 }
 
 function spendFeatureFor(type: string, modelPreference: ModelPreference): string {
@@ -497,7 +454,7 @@ async function resolveModelPreference(admin: any, userId: string): Promise<Model
   } catch (_) { /* config read failure → fall through to defaults */ }
 
   // A forced override short-circuits everything (kill-switch / deprecation).
-  if (forcedOverride && normalizeModelPreference(forcedOverride) === forcedOverride) {
+  if (forcedOverride && forcedOverride in MODEL_PROFILES) {
     return forcedOverride;
   }
 
@@ -510,7 +467,7 @@ async function resolveModelPreference(admin: any, userId: string): Promise<Model
     userPref = typeof profile?.model_preference === 'string' ? profile.model_preference : null;
   } catch (_) { /* profile read failure → fall through */ }
 
-  if (userPref && userPref in MODEL_PROFILES) return userPref;
+  if (userPref) return normalizeModelPreference(userPref);
   if (globalDefault && globalDefault in MODEL_PROFILES) return globalDefault;
   return DEFAULT_MODEL_PREFERENCE;
 }
@@ -553,7 +510,7 @@ const NOT_FINISHED = 'The enhancement was not finished. Your credits are back.';
 /** The credits do not reach (the page says the same of its own, src/store/aiRequestLifecycle.js :: creditsShortWords). */
 const creditsShortWords = (cost: number, balance: unknown) => `You need ${cost} ${cost === 1 ? 'credit' : 'credits'} for this. You have ${balance}.`;
 /** An enhancement's three stages share the run's time: the parts must end this long before the run does, for the last reading. */
-const LAST_READING_MS = 40_000;
+const LAST_READING_MS = 50_000;
 /** What is left of the run's time when the last reading must have ended: for its corrections, the row that is kept, and the closing line. */
 const CLOSING_MS = 5_000;
 const UNAVAILABLE = 'The enhancement is unavailable for now. No credits were charged. Try again later.';
@@ -641,7 +598,7 @@ function longestPromptChars(run: {
 
 function withTimeout(ms: number): { signal: AbortSignal; cancel: () => void } {
   const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(new DOMException('The narrative did not finish. Try again.', 'TimeoutError')), ms);
+  const id = setTimeout(() => ctrl.abort(new DOMException('The enhancement did not finish. Try again.', 'TimeoutError')), ms);
   return { signal: ctrl.signal, cancel: () => clearTimeout(id) };
 }
 
@@ -717,11 +674,8 @@ async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, 
 // The complete()-style boundary: each provider impl returns a NORMALIZED
 // { text, usage } where usage carries REAL provider-reported token counts when
 // present (estimated:false) and falls back to a len/4 floor only when the
-// provider omits them (estimated:true). Anthropic and OpenAI are EQUAL
-// first-class peers here — neither is "primary"; selection happens in callModel.
-
-// What a reasoning model may write unseen, beside the answer (callOpenAI says why).
-const REASONING_HEADROOM_TOKENS = 2_000;
+// provider omits them (estimated:true). There is one provider: a call that fails
+// has failed, and nobody else is asked.
 
 type NormalizedUsage = {
   inputTokens: number;
@@ -741,8 +695,7 @@ type CompletionResult = {
 // summary + thesis as fresh input. Builders place a CACHE_BREAKPOINT between that
 // per-run STABLE prefix (byte-identical across a run's passes) and the per-pass
 // VARYING tail. callAnthropic turns the prefix into a cache_control:ephemeral
-// content block so passes 2..N read it at ~0.1x input price; callOpenAI strips the
-// marker (the Responses API caches identical prefixes automatically). The marker
+// content block so passes 2..N read it at ~0.1x input price. The marker
 // is ALWAYS removed before send, so the model receives the exact same text it
 // would without caching — the blocks concatenate to the original prompt.
 /**
@@ -776,7 +729,11 @@ async function callAnthropic(prompt: string, maxTokens: number, model: string, r
 
   const json = await res.json();
   const text = (json.content?.[0]?.text || '').trim();
-  return { text, usage: normalizeProviderUsage(json?.usage, prompt, text) };
+  const usage = normalizeProviderUsage(json?.usage, prompt, text);
+  // Cut at its limit: half an answer is none, so the caller takes the road of a call that failed and never keeps it as a success.
+  // It was written and is paid for: what the provider reports of it goes with the error.
+  if (json?.stop_reason === 'max_tokens') throw Object.assign(new Error('the answer was cut at its limit'), { usage });
+  return { text, usage };
 }
 
 // ── The enhancement's own call ──────────────────────────────────────────────
@@ -798,7 +755,8 @@ async function callClaude(
   usageTelemetry: AiUsageRecord[],
   runSignal: AbortSignal,
 ): Promise<string> {
-  const { model, effort } = ENHANCE_CHOICES[choice];
+  const { model } = ENHANCE_CHOICES[choice];
+  const effort = effortOf(choice, call.kind);
   const maxTokens = maxTokensOf(choice, call.kind, call.textTokens);
   runSignal.throwIfAborted(); // a run that has stopped asks nobody, and counts no call that did not go out
   const started = Date.now();
@@ -815,7 +773,7 @@ async function callClaude(
         model,
         max_tokens: maxTokens,
         output_config: { effort },
-        messages: [{ role: 'user', content: call.prompt }],
+        messages: [{ role: 'user', content: call.kind === 'reading' ? stripCacheBreakpoint(call.prompt) : buildAnthropicUserContent(call.prompt) }],
       }),
     }, 4, runSignal, call.until);
     if (!res.ok) throw new Error(`AI API error: ${res.status} ${(await res.text()).slice(0, 200)}`);
@@ -839,17 +797,17 @@ async function callClaude(
   } finally {
     const told = use;
     if (!use) {
-      const u = ok ? normalizeProviderUsage(undefined, call.prompt, text) : usageWithoutAnswer(failure, 'anthropic', call.prompt, maxTokens);
+      const u = ok ? normalizeProviderUsage(undefined, call.prompt, text) : usageWithoutAnswer(failure, call.prompt, maxTokens);
       use = { input: u.inputTokens, cacheWrite: 0, cacheRead: 0, output: u.outputTokens };
     }
     usageTelemetry.push({
       featureType: 'narrative',
-      phase: call.kind === 'parts' ? 'refinement' : call.kind,
+      phase: call.kind === 'texts' || call.kind === 'notes' ? 'refinement' : call.kind,
       provider: 'anthropic',
       model,
       modelPreference: `enhance_${choice}`,
       maxTokens,
-      inputChars: call.prompt.length,
+      inputChars: stripCacheBreakpoint(call.prompt).length,
       outputChars: text.length,
       inputTokens: use.input + use.cacheWrite + use.cacheRead,
       outputTokens: use.output,
@@ -863,78 +821,8 @@ async function callClaude(
 }
 
 /**
- * OpenAI Responses API impl. The Responses API reports usage as
- * `usage.input_tokens` / `usage.output_tokens` (same field names as Anthropic,
- * different envelope), so normalizeProviderUsage handles both. Falls back to
- * estimate when usage is absent.
- * @param prompt The full prompt to send as the `input`.
- * @param maxTokens Provider max_output_tokens budget.
- * @param model Resolved OpenAI model id.
- * @returns Normalized { text, usage }.
- */
-async function callOpenAI(prompt: string, maxTokens: number, model: string, reqSignal?: AbortSignal | null): Promise<CompletionResult> {
-  if (!OPENAI_API_KEY) throw new Error('OpenAI API key is not configured');
-  // GPT-5-class reasoning models spend hidden reasoning tokens out of the SAME
-  // max_output_tokens budget as the visible answer. These passes are short prose,
-  // so we (a) pin reasoning to the minimal effort the Responses API accepts and
-  // (b) add headroom to the token budget, so reasoning can't starve the visible
-  // output and return status:'incomplete' with an empty output_text (a billed-but-
-  // blank run — the money bug finding #2 guards). Non-reasoning models (gpt-4.1)
-  // ignore the reasoning field and the extra headroom is harmless slack.
-  const res = await fetchAiWithRetry('https://api.openai.com/v1/responses', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${OPENAI_API_KEY}`,
-    },
-    body: JSON.stringify({
-      model,
-      input: stripCacheBreakpoint(prompt),
-      max_output_tokens: maxTokens + REASONING_HEADROOM_TOKENS,
-      reasoning: { effort: 'low' },
-    }),
-  }, 4, reqSignal);
-
-  if (!res.ok) {
-    const errBody = await res.text();
-    throw new Error(`AI API error: ${res.status} ${errBody.slice(0, 200)}`);
-  }
-
-  const json = await res.json();
-  const outputText = typeof json.output_text === 'string' ? json.output_text : '';
-  let text = outputText.trim();
-  if (!text) {
-    const content = Array.isArray(json.output)
-      ? json.output.flatMap((item: any) => Array.isArray(item?.content) ? item.content : [])
-      : [];
-    text = content
-      .map((item: any) => item?.text || '')
-      .filter(Boolean)
-      .join('\n')
-      .trim();
-  }
-  // status:'incomplete' means the model stopped without a usable answer — most
-  // often reasoning burned the whole budget (incomplete_details.reason ===
-  // 'max_output_tokens'). Treat it as a hard failure so the caller routes into
-  // the refund path instead of persisting a truncated/blank thesis as success.
-  // A truthy `text` from an 'incomplete' run is still partial garbage, so we
-  // reject on the status regardless of what leaked out.
-  if (json?.status === 'incomplete') {
-    const reason = typeof json?.incomplete_details?.reason === 'string'
-      ? json.incomplete_details.reason
-      : 'unknown';
-    // It was written and is paid for: what the provider reports of it goes with the error.
-    throw Object.assign(new Error(`OpenAI response incomplete (${reason})`), { usage: normalizeProviderUsage(json?.usage, prompt, text) });
-  }
-  return { text, usage: normalizeProviderUsage(json?.usage, prompt, text) };
-}
-
-/**
  * Normalize a provider `usage` object into { inputTokens, outputTokens,
- * estimated }. Anthropic and OpenAI Responses both use input_tokens /
- * output_tokens; OpenAI Chat-style sometimes uses prompt_tokens /
- * completion_tokens, so accept both spellings. When no usable counts are
- * present, fall back to the len/4 estimate and flag estimated:true.
+ * estimated }. When no usable counts are present, fall back to the len/4 estimate and flag estimated:true.
  * @param usage Raw provider usage object (may be undefined).
  * @param prompt Prompt text, for the estimate floor.
  * @param output Output text, for the estimate floor.
@@ -945,8 +833,8 @@ function normalizeProviderUsage(usage: any, prompt: string, output: string): Nor
   // at full input price — conservative, so the cap trips no later than reality).
   const cacheRead = typeof usage?.cache_read_input_tokens === 'number' ? usage.cache_read_input_tokens : 0;
   const cacheWrite = typeof usage?.cache_creation_input_tokens === 'number' ? usage.cache_creation_input_tokens : 0;
-  const inRaw = usage?.input_tokens ?? usage?.prompt_tokens;
-  const outRaw = usage?.output_tokens ?? usage?.completion_tokens;
+  const inRaw = usage?.input_tokens;
+  const outRaw = usage?.output_tokens;
   const inNum = typeof inRaw === 'number' && Number.isFinite(inRaw) ? inRaw + cacheRead + cacheWrite : null;
   const outNum = typeof outRaw === 'number' && Number.isFinite(outRaw) ? outRaw : null;
   if (inNum != null && outNum != null) {
@@ -959,79 +847,31 @@ function normalizeProviderUsage(usage: any, prompt: string, output: string): Nor
   };
 }
 
-/** Same-tier peer for provider-down fallback (deliberately a PEER swap, not a
- *  Claude-primary fallback). Maps a preference to its cross-provider sibling at
- *  the matching cost tier. Returns null when there's no sensible peer. */
-const PEER_FALLBACK_PREFERENCE: Record<string, string> = {
-  anthropic_claude_opus_4_8: 'openai_gpt_5_2',
-  anthropic_claude_sonnet_4_6: 'openai_gpt_5_2',
-  anthropic_claude_haiku_4_5: 'openai_gpt_5_mini',
-  openai_gpt_5_2: 'anthropic_claude_opus_4_8',
-  openai_gpt_5_mini: 'anthropic_claude_haiku_4_5',
-  openai_gpt_5_nano: 'anthropic_claude_haiku_4_5',
-  openai_gpt_4_1: 'anthropic_claude_opus_4_8',
-  openai_gpt_4_1_mini: 'anthropic_claude_haiku_4_5',
-};
-
-/** Classify an error as "provider down" (network/timeout/5xx/unconfigured) vs.
- *  a content/usage error. Only provider-down errors justify a peer fallback —
- *  we don't want to silently double-bill a bad-prompt error onto the peer. */
-function isProviderDownError(e: unknown): boolean {
-  const name = (e as any)?.name || '';
-  const msg = (e as Error)?.message || '';
-  if (name === 'AbortError' || name === 'TimeoutError') return true;
-  if (/not configured/i.test(msg)) return true;
-  // fetchAiWithRetry surfaces non-ok statuses as "AI API error: <status> …".
-  const m = msg.match(/AI API error:\s*(\d{3})/);
-  if (m) {
-    const status = Number(m[1]);
-    return status >= 500 || status === 429;
-  }
-  // Bare network failures (DNS, connection reset) throw TypeError from fetch.
-  if (name === 'TypeError') return true;
-  return false;
-}
-
 /**
  * What a call that gave no answer is counted at. A provider that reported its use is believed. A call cut short on its
  * way (the reader gone, the time out) may have been written whole: it is counted at the most it can have cost, no more
  * tokens in than its bytes, no more out than it was allowed. One that was refused, or never reached a provider, is
  * counted at the words sent.
  */
-function usageWithoutAnswer(err: unknown, provider: Provider, prompt: string, maxTokens: number): NormalizedUsage {
+function usageWithoutAnswer(err: unknown, prompt: string, maxTokens: number): NormalizedUsage {
   const e = err as { name?: string; usage?: NormalizedUsage } | null;
   if (e?.usage) return e.usage;
   if (e?.name === 'AbortError' || e?.name === 'TimeoutError') {
     return {
       inputTokens: new TextEncoder().encode(stripCacheBreakpoint(prompt)).length,
-      outputTokens: maxTokens + (provider === 'openai' ? REASONING_HEADROOM_TOKENS : 0),
+      outputTokens: maxTokens,
       estimated: true,
     };
   }
   return { inputTokens: estimateTokens(prompt), outputTokens: 0, estimated: true };
 }
 
-/** Dispatch a single completion to the provider for `preference`+`phase`. The
- *  optional reqSignal (opt2) is threaded into the provider fetch so a client
- *  disconnect aborts the in-flight model call. */
-function dispatch(preference: ModelPreference, phase: ModelPhase, prompt: string, maxTokens: number, reqSignal?: AbortSignal | null): Promise<CompletionResult> {
-  const profile = MODEL_PROFILES[preference] || MODEL_PROFILES[DEFAULT_MODEL_PREFERENCE];
-  const model = profile[phase];
-  return profile.provider === 'openai'
-    ? callOpenAI(prompt, maxTokens, model, reqSignal)
-    : callAnthropic(prompt, maxTokens, model, reqSignal);
-}
-
 /**
- * The normalizing routing wrapper. SELECTS the provider from the resolved
- * preference (a deliberate peer choice), dispatches, and records a usage row.
- * On a PROVIDER-DOWN error (not a content error) it retries ONCE on the
- * same-tier peer provider so a single provider outage doesn't fail the user;
- * the fallback is flagged in the usage record. Returns the prose text.
+ * One call of the two older kinds, on the model its account's preference names, with one row for the ledger of use whatever comes of it.
+ * There is no peer: a call that fails has failed. Returns the prose text.
  * @param usageTelemetry Optional sink the caller drains into ai_usage_events.
  * @param pricing Optional loaded pricing config for COGS telemetry.
- * @param reqSignal Optional inbound-request signal (opt2): a client disconnect
- *   aborts the in-flight model fetch (primary + peer), routing the still-
+ * @param reqSignal Optional signal of the run (opt2): a client disconnect aborts the in-flight fetch, routing the still-
  *   generating case into the refund path instead of billing an abandoned run.
  */
 async function callModel(
@@ -1044,12 +884,12 @@ async function callModel(
   pricing?: PricingConfig,
   reqSignal?: AbortSignal | null,
 ): Promise<string> {
-  const record = (preference: ModelPreference, started: number, result: CompletionResult | null, ok: boolean, fellBack: boolean, err?: unknown) => {
+  const profileKey = normalizeModelPreference(modelPreference);
+  const profile = MODEL_PROFILES[profileKey];
+  const model = profile[phase];
+  const record = (started: number, result: CompletionResult | null, ok: boolean, err?: unknown) => {
     if (!usageTelemetry) return;
-    const profileKey = normalizeModelPreference(preference);
-    const profile = MODEL_PROFILES[profileKey] || MODEL_PROFILES[DEFAULT_MODEL_PREFERENCE];
-    const model = profile[phase];
-    const usage = result?.usage ?? usageWithoutAnswer(err, profile.provider, prompt, maxTokens);
+    const usage = result?.usage ?? usageWithoutAnswer(err, prompt, maxTokens);
     // Price the metered COGS at the calibrated ai_price_book rate for this profile
     // when config is present, else the historical substring bucket (unchanged).
     const priceOverride = pricing
@@ -1060,7 +900,7 @@ async function callModel(
       phase,
       provider: profile.provider,
       model,
-      modelPreference: preference,
+      modelPreference: profileKey,
       maxTokens,
       inputChars: prompt.length,
       outputChars: result?.text.length ?? 0,
@@ -1070,43 +910,23 @@ async function callModel(
       estimatedCostUsd: estimateUsd(profile.provider, model, usage.inputTokens, usage.outputTokens, priceOverride),
       durationMs: Date.now() - started,
       ok,
-      fellBack,
+      fellBack: false,
     });
   };
 
   // A run that has stopped asks nobody, and counts no call that did not go out.
   reqSignal?.throwIfAborted();
 
-  // ── Primary: the SELECTED preference (peer, not a default) ──
-  const startedPrimary = Date.now();
+  const started = Date.now();
   try {
-    const result = await dispatch(modelPreference, phase, prompt, maxTokens, reqSignal);
-    record(modelPreference, startedPrimary, result, true, false);
+    const result = await callAnthropic(prompt, maxTokens, model, reqSignal);
+    record(started, result, true);
     return result.text;
-  } catch (primaryErr) {
-    record(modelPreference, startedPrimary, null, false, false, primaryErr);
-
-    // ── Safety-net peer fallback: ONLY on a provider-down class error ──
-    // Never once the run has stopped: the peer serves a reader who is there.
-    const peer = PEER_FALLBACK_PREFERENCE[modelPreference];
-    if (!peer || reqSignal?.aborted || !isProviderDownError(primaryErr)) throw primaryErr;
-
-    const startedPeer = Date.now();
-    try {
-      const result = await dispatch(peer, phase, prompt, maxTokens, reqSignal);
-      record(peer, startedPeer, result, true, true);
-      return result.text;
-    } catch (peerErr) {
-      record(peer, startedPeer, null, false, true, peerErr);
-      // Surface the ORIGINAL error: the user's selected provider is what
-      // failed; the peer was a best-effort rescue.
-      throw primaryErr;
-    }
+  } catch (e) {
+    record(started, null, false, e);
+    throw e;
   }
 }
-
-
-// ── Main handler ────────────────────────────────────────────────────────────
 
 /** Default user-scoped client (anon key + the caller's JWT) — verifies identity
  *  and runs the user-context spend_credits RPC. */
@@ -1320,7 +1140,7 @@ export async function handleGenerateNarrative(
       const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       if (!under) return reply({ error: 'Too many requests. Try again later.' }, 429);
       const key = typeof requestKey === 'string' && requestKey ? requestKey : null;
-      if (!key && !isUuid(settlementId)) return reply({ ok: true, state: 'unknown', enhancement: null });
+      if (!key && !isUuid(settlementId)) return reply({ ok: true, state: 'unknown', creditsBack: 0, enhancement: null });
       const { data, error } = await admin.rpc('enhancement_run_state', { p_user: user.id, p_settlement: isUuid(settlementId) ? settlementId : null, p_key: key });
       if (error) {
         logError('generate-narrative', user.id, error.message, { stage: 'run-state' });
@@ -1865,7 +1685,7 @@ export async function handleGenerateNarrative(
           // ── DAILY LIFE: 5 parallel Opus paragraphs ────────────────────────
           if (type === 'dailyLife') {
             const entries = Object.entries(DAILY_LIFE_FIELDS);
-            const dayHeld = (await standsOn(supabaseAdmin as unknown as Asks, user.id, settlementId, null).catch(() => null))?.held ?? NOTHING_HELD;
+            const dayHeld = (await standsOn(supabaseAdmin as unknown as Asks, user.id, settlementId, null))?.held ?? NOTHING_HELD;
             send({ status: 'started', type, totalFields: entries.length });
             const results: Record<string, string> = {};
             let firstError: Error | null = null;
@@ -1885,7 +1705,7 @@ export async function handleGenerateNarrative(
               } catch (e) {
                 if (!firstError) firstError = e as Error;
                 logError('generate-narrative', user.id, `field '${fieldName}' failed: ${(e as Error).message}`, { stage: 'stream' });
-                send({ field: fieldName, error: 'This section could not be generated.' });
+                send({ field: fieldName, error: 'This part could not be written.' });
               }
             }));
 
@@ -2032,7 +1852,7 @@ export async function handleGenerateNarrative(
               } catch (e) {
                 failedFields.push(key);
                 console.error(`[generate-narrative] progression pass '${key}' failed:`, (e as Error).message);
-                send({ field: key, error: 'This section could not be generated.' });
+                send({ field: key, error: 'This part could not be written.' });
               }
             }));
 
@@ -2099,10 +1919,14 @@ export async function handleGenerateNarrative(
           const failedFields: string[] = [];
           const succeededFields: string[] = [];
           let textsAnswered = 0;
+          // How much of each call failed (0 to 1), in the order of the plan: its share of the credits comes back with the end of the run.
+          const calls = plan.calls.map((call) => ({ price: mostACallCostsMicros(choice, call), failed: 0 }));
+          const noteCalls = noteCallsOf(plan.notes);
+          const [firstNotes, firstReading] = [1 + plan.pages.length, 1 + plan.pages.length + noteCalls.length];
           const partFailed = (key: string, e: unknown) => {
             failedFields.push(key);
             console.error(`[generate-narrative] part '${key}' failed:`, (e as Error).message);
-            send({ field: key, error: 'This section could not be generated.' });
+            send({ field: key, error: 'This part could not be written.' });
           };
           const partDone = (key: string, refused: Refusals) => {
             if (refused.length) console.warn(`[generate-narrative] part '${key}' lines refused`, JSON.stringify(refused.slice(0, 8)));
@@ -2113,38 +1937,47 @@ export async function handleGenerateNarrative(
           await Promise.all([
             ...plan.pages.map(async (texts, i) => {
               try {
-                const answered = takeTexts(await ask('parts', textsPrompt(texts, thesis, input, plan.before, confirmedAiGuidance), textsTokens(texts), partsEnd), texts, gate, written);
+                const answered = takeTexts(await ask('texts', textsPrompt(texts, thesis, input, plan.before, confirmedAiGuidance), textsTokens(texts), partsEnd), texts, gate, written);
                 textsAnswered += answered.taken + answered.kept;
+                calls[1 + i].failed = textsTokens(answered.absent) / textsTokens(texts);
                 partDone(pageKeys[i], answered.refused);
-              } catch (e) { partFailed(pageKeys[i], e); }
+              } catch (e) { calls[1 + i].failed = 1; partFailed(pageKeys[i], e); }
             }),
-            (async () => {
-              if (!plan.notes.length) return;
+            ...noteCalls.map(async (parts, i) => {
               let answers: Record<string, string>;
               try {
-                answers = partsOfAnswer(await ask('parts', notesPrompt(plan.notes, thesis, input, plan.before, confirmedAiGuidance), notesTokens(plan.notes), partsEnd));
+                answers = partsOfAnswer(await ask('notes', notesPrompt(parts, thesis, input, plan.before, confirmedAiGuidance), notesTokens(parts), partsEnd));
               } catch (e) {
-                for (const { key } of plan.notes) partFailed(key, e);
+                calls[firstNotes + i].failed = 1;
+                for (const { key } of parts) partFailed(key, e);
                 return;
               }
-              for (const { key } of plan.notes) {
-                try { partDone(key, takeNotes(key, answers[key], notes, gate).refused); } catch (e) { partFailed(key, e); }
+              for (const part of parts) {
+                const { key } = part;
+                try { partDone(key, takeNotes(key, answers[key], notes, gate).refused); } catch (e) {
+                  calls[firstNotes + i].failed += notesTokens([part]) / notesTokens(parts);
+                  partFailed(key, e);
+                }
               }
-            })(),
+            }),
           ]);
 
           // 3. The last reading. It can only mend: where it fails, the texts stand as they are.
           let corrected = 0;
+          for (const reading of calls.slice(firstReading)) reading.failed = 1; // until it has been read
           if (succeededFields.length > 0 && !runSignal.aborted) {
             send({ status: 'phase', phase: 'reading' });
-            try {
-              const { prompt, addresses } = readingPrompt(input, plan, written, notes, confirmedAiGuidance);
-              const taken = takeCorrections(await ask('reading', prompt, readingTokens(plan.texts), readingEnds), plan, written, notes, gate, addresses);
-              corrected = taken.taken;
-              if (taken.refused.length) console.warn('[generate-narrative] corrections refused', JSON.stringify(taken.refused.slice(0, 8)));
-            } catch (e) {
-              console.error('[generate-narrative] the last reading failed:', (e as Error).message);
-            }
+            await Promise.all(plan.readings.map(async (texts, i) => {
+              try {
+                const { prompt, addresses } = readingPrompt(input, plan, texts, written, i === 0 ? notes : null, confirmedAiGuidance);
+                const taken = takeCorrections(await ask('reading', prompt, readingTokens(texts), readingEnds), plan, written, notes, gate, addresses);
+                corrected += taken.taken;
+                calls[firstReading + i].failed = 0;
+                if (taken.refused.length) console.warn('[generate-narrative] corrections refused', JSON.stringify(taken.refused.slice(0, 8)));
+              } catch (e) {
+                console.error('[generate-narrative] the last reading failed:', (e as Error).message);
+              }
+            }));
           }
 
           const { result, words, over } = finished(input, plan, written, notes);
@@ -2161,17 +1994,22 @@ export async function handleGenerateNarrative(
             ...cameToOf(), parts_asked: 1 + askedKeys.length, parts_plain: failedFields.length,
             texts_asked: plan.texts.length, texts_plain: plan.texts.length - written.size, corrected,
           };
-          const kept = mostMissing ? null : await finishEnhancement(supabaseAdmin, begunRun!, {
+          const ended = mostMissing ? null : await finishEnhancement(supabaseAdmin, begunRun!, {
             p_data: settlement, p_narrated: result, p_fingerprint: typeof sourceFingerprint === 'string' ? sourceFingerprint.slice(0, 200) : null,
-            p_enhancement: { words, over }, p_came_to: cameTo,
+            p_enhancement: { words, over }, p_came_to: cameTo, p_back: creditsBackOf(charged, calls),
           }, user.id, deps.keepWaitMs);
+          const { credits_back: back = 0, ...keptRow } = ended ?? {};
+          const kept = ended && keptRow as Omit<Finished, 'credits_back'>;
           const spent = enhancementIsSpent({ ended: true, kept: kept !== null, made, failed });
           const refunded = spent ? false : await giveBack(mostMissing ? 'most parts missing' : 'not kept', cameTo);
+          const creditsBack = refunded ? charged : back; // as the database gave it back
           if (spent) scheduleAutoReload(supabaseAdmin, user.id);
           const delivered = send({
             done: true,
             result,
-            creditsRemaining: refunded ? postSpendBalance + charged : postSpendBalance,
+            creditsRemaining: postSpendBalance + creditsBack,
+            // What came back of the credits: a share for each part that could not be written, or all of them.
+            creditsBack,
             // Most of the parts could not be written; and whether the credits went back for it.
             mostMissing,
             refunded,
@@ -2206,7 +2044,7 @@ export async function handleGenerateNarrative(
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
           // The program's own words are for the log above, never for the reader.
-          if (!resultSent) send({ error: enhancement && refunded ? NOT_FINISHED : NOT_NARRATED, refunded, aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
+          if (!resultSent) send({ error: enhancement && refunded ? NOT_FINISHED : NOT_NARRATED, refunded, ...(enhancement ? { creditsBack: refunded ? charged : 0 } : null), aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
           close();
         } finally {
           clearTimeout(runDeadline);

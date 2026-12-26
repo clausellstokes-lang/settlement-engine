@@ -73,7 +73,6 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
-  OPENAI_API_KEY: 'sk-openai-stub',
 });
 
 const { handleGenerateNarrative } = await import('./index.ts');
@@ -163,7 +162,7 @@ const SETTLEMENT = {
 };
 
 const reply = (text: string) =>
-  new Response(JSON.stringify({ status: "completed", output_text: text, usage: { input_tokens: 500, output_tokens: 40 } }), {
+  new Response(JSON.stringify({ content: [{ type: "text", text }], stop_reason: "end_turn", usage: { input_tokens: 500, output_tokens: 40 } }), {
     status: 200,
     headers: { "Content-Type": "application/json" },
   });
@@ -195,7 +194,7 @@ async function run(o: Opts = {}) {
   let finish!: () => void;
   const finished = new Promise<void>((r) => { finish = r; });
   const user = makeUserClient(o.spend ?? { ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
-  const admin = makeAdminClient("openai_gpt_5_2", (fn) => { if (fn === "release_ai_spend_reservation") finish(); });
+  const admin = makeAdminClient("anthropic_claude_opus_4_8", (fn) => { if (fn === "release_ai_spend_reservation") finish(); });
   const client = admin.adminClient();
   const rpc = client.rpc;
   client.rpc = (fn: string, args: unknown) =>
@@ -210,9 +209,9 @@ async function run(o: Opts = {}) {
   let parts = 0;
   const write = writer({ writes: () => (parts += 1) <= (o.written ?? Infinity) });
   // deno-lint-ignore no-explicit-any
-  (globalThis as any).fetch = async (url: unknown, init?: RequestInit) => {
+  (globalThis as any).fetch = async (_url: unknown, init?: RequestInit) => {
     calls += 1;
-    const claude = String(url).includes("api.anthropic.com");
+    const claude = (o.body?.type ?? "narrative") === "narrative"; // an enhancement's answer; the older kinds read the first block alone
     if (calls === 1) return claude ? claudeAnswer(o.blank ? "" : THESIS) : reply(o.blank ? "" : THESIS);
     const n = calls - 1;
     if (o.gate) {
@@ -286,7 +285,7 @@ const ended = (r: Awaited<ReturnType<typeof run>>) => ["finish_enhancement", "gi
 
 scopedEnv.test("the settlement here asks for ten parts, and a whole narration is spent, writing no daily life", async () => {
   const r = await run();
-  assertEquals(r.done!.succeededFields, ["texts.1", "tabNotes", "dmCompass", "identityMarkers", "frictionPoints", "connectionsMap"]);
+  assertEquals(r.done!.succeededFields, ["texts.1", "tabNotes", "identityMarkers", "dmCompass", "frictionPoints", "connectionsMap"]);
   assertEquals((r.done!.enhancement as { words: unknown[] }).words.length, 4);
   assertEquals(r.done!.failedFields, []);
   assertEquals(r.done!.refunded, false);
@@ -417,7 +416,7 @@ scopedEnv.test("nothing is free: a first enhancement is charged and given back a
 
 scopedEnv.test("a request already claimed charges nothing and gives nothing back", async () => {
   const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
-  const admin = makeAdminClient("openai_gpt_5_2");
+  const admin = makeAdminClient("anthropic_claude_opus_4_8");
   const client = admin.adminClient();
   const rpc = client.rpc;
   client.rpc = (fn: string, args: unknown) =>

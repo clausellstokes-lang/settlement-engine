@@ -699,12 +699,16 @@ describe('Tier 3.3 — generate-narrative AI invariants', () => {
     expect(src).toMatch(/DEFAULT_MODEL_PREFERENCE\s*=\s*['"]anthropic_claude_opus_4_8['"]/);
     expect(src).toMatch(/MODEL_PROFILES/);
     expect(src).toMatch(/anthropic_claude_opus_4_8/);
-    expect(src).toMatch(/openai_gpt_5_2/);
+  });
+
+  it('knows one provider: no other host, key or model stands anywhere in the function', () => {
+    expect(src).toMatch(/https:\/\/api\.anthropic\.com\//);
+    expect(src).not.toMatch(/openai|gpt-?\d|chatgpt/i); // anchored: the one provider's address is found in the same source above
   });
 
   it('keeps legacy preference aliases as forward-only migration shims', () => {
     expect(src).toMatch(/claude_best:\s*['"]anthropic_claude_opus_4_8['"]/);
-    expect(src).toMatch(/chatgpt_fast:\s*['"]openai_gpt_5_mini['"]/);
+    expect(src).toMatch(/claude_fast:\s*['"]anthropic_claude_haiku_4_5['"]/);
   });
 
   it('uses the selected preference model for thesis, refinement, and daily life calls', () => {
@@ -913,15 +917,18 @@ describe('generate-narrative DM campaign context contract', () => {
     const refinementSites = [...src.matchAll(/dynamicPreservation,\s*confirmedAiGuidance,?\s*\)/g)];
     expect(refinementSites.length).toBe(1);
     expect(src).toMatch(/textsPrompt\(texts, thesis, input, plan\.before, confirmedAiGuidance\)/);
-    expect(src).toMatch(/notesPrompt\(plan\.notes, thesis, input, plan\.before, confirmedAiGuidance\)/);
+    expect(src).toMatch(/notesPrompt\(parts, thesis, input, plan\.before, confirmedAiGuidance\)/);
     // The last reading is told what the DM asked for too.
-    expect(src).toMatch(/readingPrompt\(input, plan, written, notes, confirmedAiGuidance\)/);
+    expect(src).toMatch(/readingPrompt\(input, plan, texts, written, i === 0 \? notes : null, confirmedAiGuidance\)/);
   });
 
   it('every prompt builder interpolates guidanceBlock', () => {
-    // thesis, refinement, progression-thesis, daily-life, the texts of an enhancement, its notes, its last reading — 7 builders.
+    // 7 builders: refinement, progression-thesis, daily-life and an enhancement's last reading each by itself; its opening account,
+    // its texts and its notes through the one head they share.
     const interpolations = [...src.matchAll(/\$\{guidanceBlock\(aiGuidance\)\}/g)];
-    expect(interpolations.length).toBe(7);
+    expect(interpolations.length).toBe(4 + 1);
+    expect(src).toMatch(/function runHead\([\s\S]{0,900}\$\{guidanceBlock\(aiGuidance\)\}/);
+    expect([...src.matchAll(/return `\$\{runHead\(summary, aiGuidance, run\)\}/g)]).toHaveLength(3);
   });
 });
 

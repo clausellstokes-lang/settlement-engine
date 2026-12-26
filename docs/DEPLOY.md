@@ -643,7 +643,8 @@ RELEASE                      # release id echoed by health; VITE_RELEASE is its 
 VITE_RELEASE
 ```
 
-**AI providers.** Model names all carry an in-code default, so an unset model
+**AI provider: Anthropic alone.** An `OPENAI_API_KEY` that is still set is read by nothing and can go.
+Model names all carry an in-code default, so an unset model
 override is safe; an unset **key** is not.
 
 ```
@@ -653,17 +654,10 @@ ANTHROPIC_API_KEY            # generate-narrative, generate-chronicle, ai-analys
 # entry `surveyor_byok_secret` is read first (migration 251), the DB setting
 # `app.settings.byok_secret` second; where keys were already saved under the setting, give the
 # entry that same word. BYOK is fail-closed/unavailable until one of them is configured.
-OPENAI_API_KEY               # ⛔ generate-narrative's OpenAI arm (never an enhancement).
-                             #   Unset => '' => that provider path cannot authenticate.
 ANTHROPIC_CLAUDE_OPUS_4_8_MODEL     # optional per-deploy model overrides
 ANTHROPIC_CLAUDE_SONNET_4_6_MODEL
 ANTHROPIC_CLAUDE_SONNET_4_5_MODEL
 ANTHROPIC_CLAUDE_HAIKU_4_5_MODEL
-OPENAI_GPT_5_2_MODEL
-OPENAI_GPT_5_MINI_MODEL
-OPENAI_GPT_5_NANO_MODEL
-OPENAI_GPT_4_1_MODEL
-OPENAI_GPT_4_1_MINI_MODEL
 SURVEYOR_CANARY_SECRET       # ⛔ seeds the per-account canary every Surveyor compiler
                              #   stamps. Unset => '' => every account shares one canary,
                              #   so a leaked prompt cannot be attributed.

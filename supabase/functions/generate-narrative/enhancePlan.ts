@@ -3,7 +3,7 @@
  * generate-narrative/enhancePlan.ts: THE CALLS OF AN ENHANCEMENT.
  *
  * One run is: the thesis (the opening account); then, side by side, the texts its maker could have written by hand, page by page in as few calls as
- * hold them, and one call for the notes and lists that have a place of their own; then the last reading. This module says which calls a settlement asks
+ * hold them, and two calls for the notes and lists that have a place of their own; then the last reading, a slice of the lines to a call. This module says which calls a settlement asks
  * for, builds each prompt, reads each answer line by line through the gate, and takes the corrections of the last reading. The quote, the price at the
  * press and the run all stand on `planEnhancement`, so what is priced is what is sent.
  *
@@ -12,6 +12,7 @@
  *
  * Pure: no clock, no network, no database.
  */
+import { CACHE_BREAKPOINT } from './promptCache.ts';
 import { getByPath, isEmptyPayload, safeJsonParse } from './jsonUtils.ts';
 import { stripTokens, wrapEntityRefsInProse } from './entityRefWrapper.ts';
 import { faultsOf, type Gate, type Held, makeGate, namesOfRecord, NOTHING_HELD, plainName } from './lineGate.ts';
@@ -23,13 +24,19 @@ import { scrubRegister } from './register.ts';
 import { LETTERS_PER_TOKEN, type PlannedCall } from '../_shared/enhancePrice.ts';
 import { asLaid, makerTexts, partAt, PERSON_LINES, takenOver, withEnhancedWords } from '../_shared/enhancedWordsBundle.js';
 
-/** The parts that have a place of their own in an enhancement, all written by one call. */
-export const NOTE_PARTS = ['tabNotes', 'dmCompass', 'identityMarkers', 'frictionPoints', 'connectionsMap'] as const;
-/** The most letters of standing text one call writes anew: more, and it runs too long; fewer, and the writer sees too few neighbours. */
-const CALL_LETTERS = 6_500;
+/** The parts that have a place of their own in an enhancement, as the two calls that write them take them. */
+const NOTE_CALLS = [['tabNotes', 'identityMarkers'], ['dmCompass', 'frictionPoints', 'connectionsMap']] as const;
+export const NOTE_PARTS = NOTE_CALLS.flat();
+/**
+ * The most letters of standing text one call writes anew. The trial set it: at the dearest choice such a call thinks and writes some 4,000 tokens, so it is
+ * done in 70 seconds even where the model writes no more than sixty a second. Fewer letters, and the writer sees too few neighbours.
+ */
+const CALL_LETTERS = 3_200;
+/** The most texts one call of the last reading holds against the record, for the same reason. */
+const READ_AT_ONCE = 150;
 
-/** The limit of the text the opening account may write, in tokens. */
-export const THESIS_TEXT_TOKENS = 600;
+/** The limit of the text the opening account may write, in tokens: a quarter more than the longest of the trial, for without it there is no run. */
+export const THESIS_TEXT_TOKENS = 300;
 /** Tokens of an answer's line beside its text: its number and the marks around it. */
 const LINE_TOKENS = 14;
 /** The DM's field, and the longest chronicle digest the handler lets through: both are always counted whole. */
@@ -42,7 +49,7 @@ const THESIS_LETTERS = Math.ceil(THESIS_TEXT_TOKENS * LETTERS_PER_TOKEN * 1.5);
 
 type Field = Array<string | number>;
 /** One text of the run: `was` the record's words, `words` those that are printed there now, `card` the card it stands on, if on one. */
-export type Text = { n: number; part: string; field: Field; page: string; kind: string; was: string; words: string; own: boolean; card?: string; about: string; is: string; held: boolean };
+export type Text = { n: number; part: string; field: Field; page: string; kind: string; was: string; words: string; own: boolean; card?: string; about: string; is: string; gm: boolean };
 export type AskedPart = { key: string; payload: unknown };
 /** An earlier enhancement of the same settlement, as enhancement_to_continue (271) hands it out. */
 export type ToContinue = { data?: any; narration?: any; changes?: Array<{ at?: string; acts?: any[] | null; own?: any[] | null } | null> };
@@ -65,6 +72,13 @@ const said = (parts: unknown[]) => parts.filter((x) => typeof x === 'string' && 
 
 const FOUNDING: Record<string, string> = { reason: 'why it was founded', foundedBy: 'who founded it', initialChallenge: 'its first trial', overcoming: 'how it came through', stressNote: 'what the founding left behind' };
 const LEADS = new Map<string, string>(PERSON_LINES.map((l: { field: Field; lead: string }) => [l.field.join('.'), l.lead]));
+
+/**
+ * The kinds of text the maker alone reads (the owner's rule of 2026-12-26): a person's lines, who is tied to whom or at odds with whom, what threatens, what
+ * an event left behind, and every hook. Every other text is read by the players too, but on a card its maker has closed.
+ */
+const GM_KINDS = new Set(['person', 'tie', 'powerTie', 'quarrel', 'recentConflict', 'tension', 'defenseHook', 'outlookHook']);
+const GM_FIELDS = new Set(['plotHooks', 'lastingEffects', 'stressNote']);
 
 /** What a text is about, and what it is, as the writer is told it. */
 function toldOf(settlement: any, part: string, field: Field, kind: string): { about: string; is: string } {
@@ -97,7 +111,7 @@ export function textsOf(run: EnhancementInput): Text[] {
     // an item's row of the table is its list, without the mark
     const row = t.part.startsWith('item:') ? t.part.slice(0, -9) : t.part;
     return { ...t, n: i + 1, ...(card ? { card } : null), ...toldOf(run.settlement, t.part, t.field, t.kind),
-      held: (!!card && cards.has(card)) || alone.has(row) || (t.kind === 'person' && t.field[0] === 'secret') || t.field[0] === 'plotHooks' || t.kind === 'defenseHook' || t.kind === 'outlookHook' };
+      gm: GM_KINDS.has(t.kind) || GM_FIELDS.has(String(t.field[0])) || (!!card && cards.has(card)) || alone.has(row) };
   });
 }
 
@@ -120,8 +134,14 @@ export function callsOf(texts: Text[]): Text[][] {
   return out;
 }
 
-/** The most tokens a text may be written to: longer by a little more than half, a text of a few words up to a short sentence. */
-const roomOf = (t: Text) => Math.ceil(Math.max(t.words.length * 1.6, t.words.length + 60) / LETTERS_PER_TOKEN) + LINE_TOKENS;
+/** The texts as the last reading takes them: in the order of the dossier, in slices of about the same size. There is always one, for the account and the notes. */
+export function readingsOf(texts: Text[]): Text[][] {
+  const many = Math.max(1, Math.ceil(texts.length / READ_AT_ONCE));
+  return Array.from({ length: many }, (_, i) => texts.slice(Math.round(i * texts.length / many), Math.round((i + 1) * texts.length / many)));
+}
+
+/** The most tokens a text is counted at: longer by a third, a text of a few words up to a short sentence. The trial's texts came to three quarters of it. */
+const roomOf = (t: Text) => Math.ceil(Math.max(t.words.length * 1.33, t.words.length + 45) / LETTERS_PER_TOKEN) + LINE_TOKENS;
 /** Longer than this is no text for that place, whatever it says. */
 const TOO_LONG = (words: string) => Math.max(words.length * 2.4, words.length + 160);
 export const textsTokens = (texts: Text[]): number => texts.reduce((sum, t) => sum + roomOf(t), 0);
@@ -172,19 +192,21 @@ export function earlierOf(continues: ToContinue | null | undefined, texts: Text[
 /** Who is held back, by name, as every writer is told it. */
 const heldNames = (held?: Held) => [...new Set((held ?? NOTHING_HELD).cards.map((h) => h.name))];
 
+const sharedOf = (run: EnhancementInput, before: Before | null) => ({ preservation: run.dynamicPreservation, held: heldNames(run.held), earlier: before?.earlier ?? null });
+
 export function thesisPrompt(run: EnhancementInput, plan: { before: Before | null }, guidance: string, chronicle: Record<string, unknown> | null): string {
-  return buildThesisPrompt(run.summary, guidance, chronicle, heldNames(run.held), plan.before?.earlier ?? null);
+  return buildThesisPrompt(run.summary, guidance, chronicle, sharedOf(run, plan.before));
 }
 
 export function textsPrompt(texts: Text[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
   const asked = texts.map((t): AskedText => ({
-    n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.held ? { held: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
+    n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.gm ? { gm: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
   }));
-  return buildTextsPrompt(asked, thesis, run.summary, run.dynamicPreservation, guidance, heldNames(run.held), before?.earlier ?? null);
+  return buildTextsPrompt(asked, thesis, run.summary, guidance, sharedOf(run, before));
 }
 
 export function notesPrompt(parts: AskedPart[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
-  return buildPartsPrompt(parts.map((p) => ({ ...p, instruction: REFINEMENT_PASSES[p.key].instruction })), thesis, run.summary, run.dynamicPreservation, guidance, heldNames(run.held), before?.earlier ?? null);
+  return buildPartsPrompt(parts.map((p) => ({ ...p, instruction: REFINEMENT_PASSES[p.key].instruction })), thesis, run.summary, guidance, sharedOf(run, before));
 }
 
 /** The notes and lists this settlement can have. One that cannot be read stays out. */
@@ -196,7 +218,10 @@ export function askedNotes(settlement: any, ctx: PassContext): AskedPart[] {
     } catch { return []; }
   });
 }
-export const notesTokens = (parts: AskedPart[]): number => parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0);
+/** The notes as their calls take them; one that has nothing to write is not made. */
+export const noteCallsOf = (notes: AskedPart[]): AskedPart[][] => NOTE_CALLS.map((keys) => notes.filter((p) => (keys as readonly string[]).includes(p.key))).filter((c) => c.length > 0);
+/** The most the notes of a call may write: the fullest of the trial's came to a little over half of what each part may write by itself, and a tenth more is left. */
+export const notesTokens = (parts: AskedPart[]): number => Math.ceil(parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0) * 0.62);
 
 // ── The answers ─────────────────────────────────────────────────────────────
 
@@ -213,21 +238,22 @@ function wrongWith(gate: Gate, t: Text, text: string | null): string[] {
   return [...(text.length > TOO_LONG(t.words) ? ['too long'] : []), ...faultsOf(gate, text, t.words, t.card)];
 }
 
-/** One call's answer, line by line. Throws where nothing of it could be read, or every line was refused: that part has failed. */
-export function takeTexts(answer: string, asked: Text[], gate: Gate, written: Written): { taken: number; kept: number; refused: Refused } {
+/** One call's answer, line by line; `absent`: the texts it says nothing of. Throws where nothing of it could be read, or every line was refused: that part has failed. */
+export function takeTexts(answer: string, asked: Text[], gate: Gate, written: Written): { taken: number; kept: number; refused: Refused; absent: Text[] } {
   const lines = textsOfAnswer(answer);
   const refused: Refused = [];
+  const absent: Text[] = [];
   let taken = 0, kept = 0;
   for (const t of asked) {
     const text = lines.get(t.n);
-    if (text === undefined) continue; // it did not come
+    if (text === undefined) { absent.push(t); continue; } // it did not come
     const clean = text === null ? null : cleaned(text);
     if (text === null || clean === t.words) { kept += 1; continue; } // it could not be bettered
     const faults = wrongWith(gate, t, clean);
     if (faults.length) refused.push({ address: placeOf(t.part, t.field), faults }); else { written.set(t.n, clean!); taken += 1; }
   }
   if (taken + kept === 0) throw new Error(refused.length ? `every text was refused: ${refused[0].faults.join('; ')}` : 'nothing of the answer could be read');
-  return { taken, kept, refused };
+  return { taken, kept, refused, absent };
 }
 
 const NOTE_HOME: Record<string, string> = { identityMarkers: 'identityMarkers', frictionPoints: 'frictionPoints', connectionsMap: 'connectionsMap', dmCompass: 'dmCompass', tabNotes: 'narrativeNotes' };
@@ -338,23 +364,30 @@ function standingOf(s: any): ReadLine[] {
   return out;
 }
 
-const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is, t.held ? 'held' : '']), text });
+const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is]), ...(t.gm ? { gm: true as const } : null), text });
 /** Tokens of corrections: a fixed room, and more where there is more to read. */
-export const readingTokens = (texts: Text[]) => Math.max(2_000, Math.min(6_000, texts.length * 8));
+export const readingTokens = (texts: Text[]) => Math.max(1_500, texts.length * 10);
 
-/** The last reading's prompt over the whole dossier as it stands. */
-export function readingPrompt(run: EnhancementInput, plan: EnhancementPlan, written: Written, notes: Notes, guidance: string): { prompt: string; addresses: Set<string> } {
+/** Of the account and the notes, those the players read too. */
+const OPEN_NOTES = new Set(['thesis', 'identityMarkers']);
+
+/** The last reading, one call of it: `texts` as they stand, and the account and the notes where they are handed over. */
+export function readingPrompt(run: EnhancementInput, plan: { facts: Record<string, unknown> }, texts: Text[], written: Written, notes: Notes | null, guidance: string): { prompt: string; addresses: Set<string> } {
   const lines: ReadLine[] = [
-    ...noteLines(notes).map(({ part: _part, ...l }) => ({ ...l, text: String(stripTokens(l.text)) })),
-    ...plan.texts.map((t) => numbered(t, written.get(t.n) ?? t.words)),
+    ...noteLines(notes ?? {}).map(({ part, text, ...l }) => ({ ...l, ...(OPEN_NOTES.has(part) ? null : { gm: true as const }), text: String(stripTokens(text)) })),
+    ...texts.map((t) => numbered(t, written.get(t.n) ?? t.words)),
   ];
   return { prompt: buildLastReadingPrompt(plan.facts, lines, standingOf(run.settlement), guidance, heldNames(run.held)), addresses: new Set(lines.map((l) => l.address)) };
 }
 
-/** Lays the corrections: only at an address that was read, and only through the gate. */
+/**
+ * Lays the corrections: only at an address that was read, and only through the gate. A line that told what the players may not read, and whose
+ * correction may not stand either, does not stand as it is: a text goes back to the words before the run, a marker goes.
+ */
 export function takeCorrections(answer: string, plan: EnhancementPlan, written: Written, notes: Notes, gate: Gate, addresses: Set<string>): { taken: number; refused: Refused } {
   const refused: Refused = [];
   let taken = 0;
+  const gone = new Set<string>();
   for (const c of rows(safeJsonParse(answer)?.corrections).slice(0, 200)) {
     if (typeof c?.address !== 'string' || typeof c.text !== 'string' || !addresses.has(c.address)) {
       refused.push({ address: String(c?.address).slice(0, 80), faults: ['no such line'] });
@@ -365,15 +398,20 @@ export function takeCorrections(answer: string, plan: EnhancementPlan, written: 
       const t = plan.texts[Number(n[1]) - 1];
       const text = cleaned(c.text);
       const faults = wrongWith(gate, t, text);
-      if (faults.length) refused.push({ address: placeOf(t.part, t.field), faults }); else { written.set(t.n, text!); taken += 1; }
+      if (!faults.length) { written.set(t.n, text!); taken += 1; continue; }
+      if (c.told === true && !t.gm) written.delete(t.n);
+      refused.push({ address: placeOf(t.part, t.field), faults });
       continue;
     }
     const text = scrubRegister(c.text);
     const faults = faultsOf(gate, text);
     const keys = c.address.split('.');
     const home = keys.length > 1 ? getByPath(notes, keys.slice(0, -1).join('.')) : notes;
-    if (!faults.length && home && typeof home[keys.at(-1)!] === 'string') { home[keys.at(-1)!] = text; taken += 1; } else refused.push({ address: c.address, faults });
+    if (!faults.length && home && typeof home[keys.at(-1)!] === 'string') { home[keys.at(-1)!] = text; taken += 1; continue; }
+    if (c.told === true && keys[0] === 'identityMarkers') gone.add(c.address);
+    refused.push({ address: c.address, faults });
   }
+  if (gone.size) notes.identityMarkers = rows(notes.identityMarkers).filter((_, i) => !gone.has(`identityMarkers.${i}`));
   return { taken, refused };
 }
 
@@ -397,6 +435,8 @@ export type EnhancementPlan = {
   texts: Text[];
   /** The texts each call writes. */
   pages: Text[][];
+  /** The texts each call of the last reading reads; the first reads the account and the notes as well. */
+  readings: Text[][];
   notes: AskedPart[];
   before: Before | null;
   facts: Record<string, unknown>;
@@ -410,22 +450,26 @@ export function planEnhancement(run: EnhancementInput): EnhancementPlan {
   const thesis = 't'.repeat(THESIS_LETTERS);
   const texts = textsOf(run);
   const pages = callsOf(texts);
+  const readings = readingsOf(texts);
   const notes = askedNotes(run.settlement, { pinnedNpcIds: run.pinnedNpcIds ?? [] });
   const before = earlierOf(run.continues, texts);
   const facts = factsOf(run.settlement, run.summary);
+  // The first call is answered before any other goes out, so it alone writes the head they all begin with, and the others read it.
+  const opening = thesisPrompt(run, { before }, guidance, FULL_CHRONICLE);
+  const head = opening.indexOf(CACHE_BREAKPOINT);
   const calls: PlannedCall[] = [
-    { kind: 'thesis', letters: thesisPrompt(run, { before }, guidance, FULL_CHRONICLE).length, textTokens: THESIS_TEXT_TOKENS },
-    ...pages.map((p): PlannedCall => ({ kind: 'parts', letters: textsPrompt(p, thesis, run, before, guidance).length, textTokens: textsTokens(p) })),
-    ...(notes.length ? [{ kind: 'parts' as const, letters: notesPrompt(notes, thesis, run, before, guidance).length, textTokens: notesTokens(notes) }] : []),
+    { kind: 'thesis', letters: opening.length, writtenLetters: head, textTokens: THESIS_TEXT_TOKENS },
+    ...pages.map((p): PlannedCall => ({ kind: 'texts', letters: textsPrompt(p, thesis, run, before, guidance).length, readLetters: head, textTokens: textsTokens(p) })),
+    ...noteCallsOf(notes).map((c): PlannedCall => ({ kind: 'notes', letters: notesPrompt(c, thesis, run, before, guidance).length, readLetters: head, textTokens: notesTokens(c) })),
   ];
   // The last reading reads every text once: at the most each may be written to, beside its number and what it is about.
-  calls.push({
+  calls.push(...readings.map((slice, i): PlannedCall => ({
     kind: 'reading',
-    letters: buildLastReadingPrompt(facts, texts.map((t) => numbered(t, '')), standingOf(run.settlement), guidance, heldNames(run.held)).length,
-    promptTokens: calls.reduce((sum, c) => sum + c.textTokens, 0),
-    textTokens: readingTokens(texts),
-  });
-  return { texts, pages, notes, before, facts, calls, longestPrompt: Math.max(...calls.map((c) => c.letters + (c.promptTokens ?? 0) * LETTERS_PER_TOKEN)) };
+    letters: buildLastReadingPrompt(facts, slice.map((t) => numbered(t, '')), standingOf(run.settlement), guidance, heldNames(run.held)).length,
+    promptTokens: textsTokens(slice) + (i === 0 ? THESIS_TEXT_TOKENS + notesTokens(notes) : 0),
+    textTokens: readingTokens(slice),
+  })));
+  return { texts, pages, readings, notes, before, facts, calls, longestPrompt: Math.max(...calls.map((c) => c.letters + (c.promptTokens ?? 0) * LETTERS_PER_TOKEN)) };
 }
 
 /** The gate of a run: what the writers were shown is what they may name and count, and what is held back is named by nobody else's text. What has

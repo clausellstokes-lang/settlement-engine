@@ -77,8 +77,10 @@ export { EDIT_KINDS };
  *  rev 16: suggestions_seen and names_picked join, and generation_completed says which fields
  *  were chosen by hand (chosen, age, content, neighbour, resources). Codes alone.
  *  rev 17: place_changed joins (a saved change of a settlement's own place or of its resources). Codes alone.
- *  rev 18: settlement_measured joins (how a settlement stands when it is forged, and at each Save that changes it). Codes alone. */
-export const EVENTS_REV = 18;
+ *  rev 18: settlement_measured joins (how a settlement stands when it is forged, and at each Save that changes it). Codes alone.
+ *  rev 19: the Enhancement: its page, its order, the credits, its PDFs and what is written over it; ai_generation_* say the choice.
+ *  Each is taken with exactly its fields, each from a closed list (ingest-events/enhancementEvents.ts), or not at all. */
+export const EVENTS_REV = 19;
 
 export const EVENTS = Object.freeze({
   // ── Minimum 4-event funnel ─────────────────────────────────────────────
@@ -336,6 +338,24 @@ export const EVENTS = Object.freeze({
   // settlement holds: dearer, cheaper, top_price, stopped, short, bought, prosperity, health, food, safety, defence, legitimacy, strongest,
   // lead, unity, conflicts }. Every value is a code of a closed list; shares, counts and points are bands.
   SETTLEMENT_MEASURED:            'settlement_measured',
+
+  // ── The Enhancement (rev 19) ───────────────────────────────────────────
+  // The fields of each, and the closed list of every field: supabase/functions/ingest-events/enhancementEvents.ts. An event with another
+  // field, or another value, is not stored. Never a word of the maker's field, never a text, never a name.
+  ENHANCEMENT_PAGE_VIEWED:        'enhancement_page_viewed',
+  ENHANCEMENT_QUOTED:             'enhancement_quoted',
+  ENHANCEMENT_CHOICE_CHANGED:     'enhancement_choice_changed',
+  ENHANCEMENT_ORDER_SHOWN:        'enhancement_order_shown',
+  ENHANCEMENT_ORDER_CLOSED:       'enhancement_order_closed',
+  ENHANCEMENT_ORDERED:            'enhancement_ordered',
+  ENHANCEMENT_PRICE_CHANGED:      'enhancement_price_changed',
+  CREDITS_WINDOW_SHOWN:           'credits_window_shown',
+  CREDITS_PACK_CHOSEN:            'credits_pack_chosen',
+  CREDITS_CHECKOUT_STARTED:       'credits_checkout_started',
+  CREDITS_CHECKOUT_RETURNED:      'credits_checkout_returned',
+  ENHANCEMENT_PDF:                'enhancement_pdf',
+  ENHANCEMENT_TEXT_EDITED:        'enhancement_text_edited',
+  ENHANCEMENT_REMOVED:            'enhancement_removed',
 });
 
 /**

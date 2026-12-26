@@ -6,10 +6,9 @@
  *
  *  1. RUNTIME behaviour of the pure abstraction helpers. The edge function is
  *     Deno TS that vitest can't import wholesale, so we EXTRACT the genuine
- *     source of the pure functions (normalizeProviderUsage, isProviderDownError,
- *     PEER_FALLBACK_PREFERENCE, estimateTokens), transpile them, and execute
- *     them — exercising the production logic, not a reimplementation. This
- *     proves the abstraction normalizes BOTH providers' usage shapes.
+ *     source of the pure functions (normalizeProviderUsage,
+ *     normalizeModelPreference, estimateTokens), transpile them, and execute
+ *     them — exercising the production logic, not a reimplementation.
  *
  *  2. STRUCTURAL contracts the handler source must satisfy (the regressions
  *     that cost money or break the trust boundary): spend_credits is called
@@ -42,7 +41,7 @@ function extractDecl(source, signature, endMarker) {
 }
 
 // ── Layer 1: real runtime behaviour of the pure helpers ─────────────────────
-describe('provider abstraction — normalizes both providers\' usage shapes', () => {
+describe('what a call is counted at: the provider\'s own word where it gives one', () => {
   let mod;
 
   beforeAll(() => {
@@ -50,15 +49,11 @@ describe('provider abstraction — normalizes both providers\' usage shapes', ()
     // functions, transpile to JS, and eval into a module object.
     const estimateTokens = extractDecl(src, 'function estimateTokens', '}\n');
     const normalize = extractDecl(src, 'function normalizeProviderUsage', '\n}');
-    const peerMap = extractDecl(src, 'const PEER_FALLBACK_PREFERENCE', '};');
-    const isDown = extractDecl(src, 'function isProviderDownError', '\n}');
 
     const snippet = `
       ${estimateTokens}
       ${normalize}
-      ${peerMap}
-      ${isDown}
-      export { estimateTokens, normalizeProviderUsage, PEER_FALLBACK_PREFERENCE, isProviderDownError };
+      export { estimateTokens, normalizeProviderUsage };
     `;
     const js = ts.transpileModule(snippet, {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
@@ -73,14 +68,9 @@ describe('provider abstraction — normalizes both providers\' usage shapes', ()
     expect(u).toEqual({ inputTokens: 1234, outputTokens: 567, estimated: false });
   });
 
-  it('captures REAL OpenAI Responses usage (same field names, different envelope)', () => {
-    const u = mod.normalizeProviderUsage({ input_tokens: 80, output_tokens: 20, total_tokens: 100 }, 'p', 'o');
-    expect(u).toEqual({ inputTokens: 80, outputTokens: 20, estimated: false });
-  });
-
-  it('accepts the OpenAI Chat-style spelling (prompt_tokens/completion_tokens)', () => {
-    const u = mod.normalizeProviderUsage({ prompt_tokens: 40, completion_tokens: 10 }, 'p', 'o');
-    expect(u).toEqual({ inputTokens: 40, outputTokens: 10, estimated: false });
+  it('what was read from and written to a cache counts as read: the day\'s cap is never undercounted', () => {
+    const u = mod.normalizeProviderUsage({ input_tokens: 80, output_tokens: 20, cache_read_input_tokens: 300, cache_creation_input_tokens: 40 }, 'p', 'o');
+    expect(u).toEqual({ inputTokens: 420, outputTokens: 20, estimated: false });
   });
 
   it('falls back to the len/4 floor (estimated:true) when usage is absent', () => {
@@ -98,13 +88,11 @@ describe('provider abstraction — normalizes both providers\' usage shapes', ()
   });
 });
 
-describe('provider routing — peer fallback only on provider-down', () => {
+describe('one provider: what a feature works on goes to Anthropic and to nobody else', () => {
   let mod;
   beforeAll(() => {
-    const peerMap = extractDecl(src, 'const PEER_FALLBACK_PREFERENCE', '};');
-    const isDown = extractDecl(src, 'function isProviderDownError', '\n}');
     const js = ts.transpileModule(
-      `${peerMap}\n${isDown}\nexport { PEER_FALLBACK_PREFERENCE, isProviderDownError };`,
+      `${extractDecl(src, 'const DEFAULT_MODEL_PREFERENCE', ';')}\n${extractDecl(src, 'const MODEL_ALIASES', '};')}\nconst Deno = { env: { get: () => '' } };\n${extractDecl(src, 'const MODEL_PROFILES', '\n};')}\n${extractDecl(src, 'function normalizeModelPreference', '\n}')}\nexport { MODEL_PROFILES, normalizeModelPreference };`,
       { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } },
     ).outputText;
     const exports = {};
@@ -112,29 +100,25 @@ describe('provider routing — peer fallback only on provider-down', () => {
     mod = exports;
   });
 
-  it('maps each preference to a CROSS-provider peer (not same-provider)', () => {
-    // Anthropic prefs fall back to OpenAI and vice-versa.
-    expect(mod.PEER_FALLBACK_PREFERENCE.anthropic_claude_opus_4_8).toMatch(/^openai_/);
-    expect(mod.PEER_FALLBACK_PREFERENCE.openai_gpt_5_2).toMatch(/^anthropic_/);
-    expect(mod.PEER_FALLBACK_PREFERENCE.anthropic_claude_haiku_4_5).toMatch(/^openai_/);
-    expect(mod.PEER_FALLBACK_PREFERENCE.openai_gpt_5_mini).toMatch(/^anthropic_/);
+  it('every profile is Anthropic\'s, and every address the function writes to is Anthropic\'s', () => {
+    expect(Object.values(mod.MODEL_PROFILES).map((p) => p.provider)).toEqual(['anthropic', 'anthropic', 'anthropic']);
+    const asked = [...src.matchAll(/fetchAiWithRetry\('(https:[^']+)'/g)].map((m) => m[1]);
+    expect(asked).toEqual(['https://api.anthropic.com/v1/messages', 'https://api.anthropic.com/v1/messages']);
   });
 
-  it('classifies provider-DOWN errors (5xx, 429, timeout, unconfigured, network)', () => {
-    expect(mod.isProviderDownError(new Error('AI API error: 503 overloaded'))).toBe(true);
-    expect(mod.isProviderDownError(new Error('AI API error: 500 boom'))).toBe(true);
-    expect(mod.isProviderDownError(new Error('AI API error: 429 slow down'))).toBe(true);
-    expect(mod.isProviderDownError(new Error('OpenAI API key is not configured'))).toBe(true);
-    const abort = new Error('aborted'); abort.name = 'AbortError';
-    expect(mod.isProviderDownError(abort)).toBe(true);
-    const net = new Error('fetch failed'); net.name = 'TypeError';
-    expect(mod.isProviderDownError(net)).toBe(true);
+  it('a preference an account still holds of the other provider is read as Claude\'s at the same tier', () => {
+    for (const small of ['chatgpt_fast', 'openai_gpt_5_mini', 'openai_gpt_5_nano', 'openai_gpt_4_1_mini', 'claude_fast', 'anthropic_claude_haiku_4_5']) {
+      expect([small, mod.normalizeModelPreference(small)]).toEqual([small, 'anthropic_claude_haiku_4_5']);
+    }
+    for (const large of ['chatgpt_best', 'openai_gpt_5_2', 'openai_gpt_4_1', 'claude_best', '', null, 'x']) {
+      expect([large, mod.normalizeModelPreference(large)]).toEqual([large, 'anthropic_claude_opus_4_8']);
+    }
   });
 
-  it('does NOT classify content errors as provider-down (no silent peer double-bill)', () => {
-    expect(mod.isProviderDownError(new Error('Invalid JSON from model: bad'))).toBe(false);
-    expect(mod.isProviderDownError(new Error('AI API error: 400 bad request'))).toBe(false);
-    expect(mod.isProviderDownError(new Error('Empty response'))).toBe(false);
+  it('a call that fails has failed: the wrapper asks once and hands the error on', () => {
+    const fn = extractDecl(src, 'async function callModel(', '\n}\n');
+    expect(fn.match(/await callAnthropic\(/g)).toHaveLength(1);
+    expect(fn).toMatch(/catch \(e\) \{\s*record\(started, null, false, e\);\s*throw e;/);
   });
 });
 
@@ -219,18 +203,14 @@ describe('generate-narrative — single spend + safety ordering contracts', () =
 describe('generate-narrative — provider fetches are abort-bounded', () => {
   it('every provider call routes through fetchAiWithRetry (no raw, unbounded fetch)', () => {
     // The only fetch() calls in the file must be inside fetchAiWithRetry. A new
-    // provider impl that calls fetch() directly would skip the AbortController.
-    const directInProvider = /async function call(?:Anthropic|OpenAI|Claude)[\s\S]*?\n}/g;
+    // call that uses fetch() directly would skip the AbortController.
     const anthropic = src.match(/async function callAnthropic[\s\S]*?\n}/)?.[0] || '';
-    const openai = src.match(/async function callOpenAI[\s\S]*?\n}/)?.[0] || '';
     const claude = src.match(/async function callClaude[\s\S]*?\n}/)?.[0] || '';
     expect(claude).toContain('fetchAiWithRetry(');
     expect(claude).not.toMatch(/await\s+fetch\(/); // anchored: the call it makes instead is asserted on the line above
-    void directInProvider;
     expect(anthropic).toContain('fetchAiWithRetry(');
-    expect(openai).toContain('fetchAiWithRetry(');
     expect(anthropic).not.toMatch(/await\s+fetch\(/);
-    expect(openai).not.toMatch(/await\s+fetch\(/);
+    expect(src.match(/await\s+fetch\(/g)).toHaveLength(1);
   });
 
   it('fetchAiWithRetry binds an AbortController per attempt AND an overall deadline', () => {

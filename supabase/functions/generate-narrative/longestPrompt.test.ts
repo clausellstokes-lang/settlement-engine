@@ -13,7 +13,6 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
-  OPENAI_API_KEY: 'sk-openai-stub',
 });
 const { handleGenerateNarrative, MAX_BODY_BYTES, MAX_ENHANCEMENT_PROMPT_CHARS } = await import('./index.ts');
 const { planEnhancement } = await import('./enhancePlan.ts');
@@ -37,6 +36,7 @@ const TOWN: Row = {
 
 /** One run: the answer, what the database was asked, and the length of each prompt sent. */
 async function run(body: Row | string, write: (prompt: string) => string = () => '{}') {
+  const kind = (typeof body === 'string' ? JSON.parse(body) : body).type;
   let finish!: () => void;
   const finished = new Promise<void>((r) => { finish = r; });
   const rpc: string[] = [];
@@ -61,7 +61,7 @@ async function run(body: Row | string, write: (prompt: string) => string = () =>
   const admin: any = {
     rpc: ask,
     from: (table: string) => ({
-      select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: 'openai_gpt_5_2' } } : null, error: null }) }) }),
+      select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: 'anthropic_claude_opus_4_8' } } : null, error: null }) }) }),
       insert: () => Promise.resolve({ error: null }),
     }),
   };
@@ -70,9 +70,12 @@ async function run(body: Row | string, write: (prompt: string) => string = () =>
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
   // deno-lint-ignore no-explicit-any
   (globalThis as any).fetch = (url: unknown, init?: RequestInit) => {
-    if (String(url).includes('api.anthropic.com')) { prompts.push(promptOf(init).length); return Promise.resolve(claudeAnswer(write(promptOf(init)))); }
-    prompts.push(String(JSON.parse(String(init?.body)).input).length);
-    return Promise.resolve(new Response(JSON.stringify({ status: 'completed', output_text: '{}', usage: { input_tokens: 5, output_tokens: 5 } }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    assertEquals(new URL(String(url)).host, 'api.anthropic.com');
+    const prompt = promptOf(init);
+    prompts.push(prompt.length);
+    const text = write(prompt);
+    // the two older kinds read the first block, an enhancement the block of text behind the thinking
+    return Promise.resolve(kind !== 'narrative' ? claudeAnswer(text, { content: [{ type: 'text', text }] }) : claudeAnswer(text));
   };
   console.info = console.error = console.warn = () => {};
   try {
@@ -128,13 +131,15 @@ scopedEnv.test('the limit is the prompt itself: one just under it is narrated, o
 
 const planOf = (settlement: Row) => planEnhancement({ settlement, summary: augmentSummaryWithGrounding(settlement, summarizeSettlement(settlement)), dynamicPreservation: preservationBlockFor(settlement) });
 scopedEnv.test("an enhancement's limit is its plan's longest prompt, with a full field and a full chronicle: at it a town is narrated, a letter over it not", async () => {
-  // The outlook stands three times in the last reading's prompt: twice in the record, and among the texts that were left as they are.
+  // The outlook stands in every prompt, more than once in some: the longest it may be is looked for.
   const town = (n: number) => ({ ...TOWN, economicViability: { summary: 'x'.repeat(n) } });
   const planned = (n: number) => planOf(town(n)).longestPrompt;
-  const most = 50_000 + Math.floor((MAX_ENHANCEMENT_PROMPT_CHARS - planned(50_000)) / 3);
+  let most = 0;
+  for (let step = 2 ** 18; step >= 1; step /= 2) if (planned(most + step) <= MAX_ENHANCEMENT_PROMPT_CHARS) most += step;
   assertEquals([planned(most) <= MAX_ENHANCEMENT_PROMPT_CHARS, planned(most + 1) > MAX_ENHANCEMENT_PROMPT_CHARS], [true, true]);
+  // The reading is counted at the most that all it reads may be written to: some 16,000 letters more than this writer writes.
   const at = await run({ type: 'narrative', settlement: town(most), aiGuidance: 'g'.repeat(4_000) }, writer());
-  assertEquals([at.status, Math.max(...at.prompts) <= MAX_ENHANCEMENT_PROMPT_CHARS, Math.max(...at.prompts) > MAX_ENHANCEMENT_PROMPT_CHARS - 9_000], [200, true, true]);
+  assertEquals([at.status, Math.max(...at.prompts) <= MAX_ENHANCEMENT_PROMPT_CHARS, Math.max(...at.prompts) > MAX_ENHANCEMENT_PROMPT_CHARS - 16_000], [200, true, true]);
   assertEquals((await run({ type: 'narrative', settlement: town(most + 1) })).status, 400);
 });
 
@@ -145,7 +150,7 @@ for (const size of ['city', 'metropolis']) {
       const settlement = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} }) as Row;
       assertEquals(settlement.tier, size);
       const told = await run({ type: 'narrative', settlement });
-      assertEquals([told.status, told.prompts.length], [200, planOf(settlement).calls.length - 1]); // nothing was written, so nothing is read over
+      assertEquals([told.status, told.prompts.length], [200, planOf(settlement).calls.filter((c) => c.kind !== 'reading').length]); // nothing was written, so nothing is read over
       const changed = await run({ type: 'progression', settlement, changeType: 'addStressor', changeLabel: 'A siege.', priorNarrative: { ...settlement, thesis: 'Before.' } });
       assertEquals([changed.status, changed.prompts.length > 1], [200, true]);
       assertEquals(Math.max(...told.prompts, ...changed.prompts) < LIMIT, true);

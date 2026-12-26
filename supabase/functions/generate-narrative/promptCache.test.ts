@@ -43,13 +43,13 @@ scopedEnv.test('breakpoint → cached prefix block + plain tail; no content lost
   assertEquals(content[0].text + content[1].text, stable + varying);
 });
 
-scopedEnv.test('both providers see identical text (Anthropic blocks == OpenAI input)', () => {
+scopedEnv.test('the blocks and the marker-free prompt are the same text', () => {
   const prompt = 'GROUNDING' + CACHE_BREAKPOINT + 'PASS-SPECIFIC TASK';
   const blocks = buildAnthropicUserContent(prompt) as Array<{ text: string }>;
   const anthropicText = blocks.map((b) => b.text).join('');
-  const openaiText = stripCacheBreakpoint(prompt);
-  assertEquals(anthropicText, openaiText);
-  assertEquals(openaiText, 'GROUNDINGPASS-SPECIFIC TASK');
+  const plainText = stripCacheBreakpoint(prompt);
+  assertEquals(anthropicText, plainText);
+  assertEquals(plainText, 'GROUNDINGPASS-SPECIFIC TASK');
 });
 
 scopedEnv.test('a degenerate empty prefix falls back to a bare string (no invalid block)', () => {

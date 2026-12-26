@@ -15,8 +15,8 @@ in `src/lib/analyticsEvents.js`, and carries a class in the parallel `EVENT_CLAS
 Props are coarse by construction — enums, bands, counts, booleans, hashes; never names,
 prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamps).
 
-- **EVENTS_REV:** 18
-- **Events:** 108 total — 105 essential, 3 research
+- **EVENTS_REV:** 19
+- **Events:** 122 total — 119 essential, 3 research
 - **Research class** requires explicit opt-in (built + mirrored only under `research` consent, re-clamped server-side).
 - **Enriched props** below are the actual top-level keys the bound extractor emits (code-derived); events built inline at the call site show `—` and are documented in the taxonomy.
 
@@ -99,9 +99,9 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 
 | Constant | Event | Class | Enriched props (code-derived) |
 |---|---|---|---|
-| `AI_GENERATION_STARTED` | `ai_generation_started` | essential | — |
-| `AI_GENERATION_COMPLETED` | `ai_generation_completed` | essential | — |
-| `AI_GENERATION_FAILED` | `ai_generation_failed` | essential | — |
+| `AI_GENERATION_STARTED` | `ai_generation_started` | essential | `choice` |
+| `AI_GENERATION_COMPLETED` | `ai_generation_completed` | essential | `choice` |
+| `AI_GENERATION_FAILED` | `ai_generation_failed` | essential | `choice` |
 | `AI_VERIFIER_REPORT` | `ai_verifier_report` | essential | — |
 | `NARRATIVE_VIEW_TOGGLED` | `narrative_view_toggled` | essential | — |
 
@@ -217,6 +217,25 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `NAMES_PICKED` | `names_picked` | essential | — |
 | `PLACE_CHANGED` | `place_changed` | essential | — |
 | `SETTLEMENT_MEASURED` | `settlement_measured` | essential | — |
+
+## The Enhancement (rev 19)
+
+| Constant | Event | Class | Enriched props (code-derived) |
+|---|---|---|---|
+| `ENHANCEMENT_PAGE_VIEWED` | `enhancement_page_viewed` | essential | `from` · `state` · `enhanced` |
+| `ENHANCEMENT_QUOTED` | `enhancement_quoted` | essential | `outcome` · `size_band` · `wait_band` |
+| `ENHANCEMENT_CHOICE_CHANGED` | `enhancement_choice_changed` | essential | `choice` |
+| `ENHANCEMENT_ORDER_SHOWN` | `enhancement_order_shown` | essential | `choice` · `credits` · `enough` · `field_band` |
+| `ENHANCEMENT_ORDER_CLOSED` | `enhancement_order_closed` | essential | `choice` · `enough` |
+| `ENHANCEMENT_ORDERED` | `enhancement_ordered` | essential | `choice` · `credits` · `again` · `continues` · `field_band` · `own_words_band` |
+| `ENHANCEMENT_PRICE_CHANGED` | `enhancement_price_changed` | essential | `choice` · `credits` |
+| `CREDITS_WINDOW_SHOWN` | `credits_window_shown` | essential | `from` · `balance_band` |
+| `CREDITS_PACK_CHOSEN` | `credits_pack_chosen` | essential | `pack` |
+| `CREDITS_CHECKOUT_STARTED` | `credits_checkout_started` | essential | `pack` · `from` |
+| `CREDITS_CHECKOUT_RETURNED` | `credits_checkout_returned` | essential | `outcome` · `pack` |
+| `ENHANCEMENT_PDF` | `enhancement_pdf` | essential | `kind` · `outcome` · `age_band` |
+| `ENHANCEMENT_TEXT_EDITED` | `enhancement_text_edited` | essential | `kind` |
+| `ENHANCEMENT_REMOVED` | `enhancement_removed` | essential | `age_band` |
 
 ## Simulation class (simulation) — engine evidence, never user telemetry
 

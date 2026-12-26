@@ -12,7 +12,6 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: null,
-  OPENAI_API_KEY: null,
 });
 const { handleGenerateNarrative } = await import('./index.ts');
 scopedEnv.release();
@@ -88,7 +87,7 @@ scopedEnv.test('a second press of one key is refused and charges nothing', async
   const { db, press } = account(100);
   assertEquals((await press('one-press')).status, 200);
   const again = await press('one-press');
-  assertEquals([again.status, again.error], [400, 'This request is already being generated or has finished. No credits were charged for this attempt.']);
+  assertEquals([again.status, again.error], [400, 'This order was given already. No credits were charged for this one.']);
   assertEquals([db.spends, db.balance], [1, 100 - db.price]);
 });
 

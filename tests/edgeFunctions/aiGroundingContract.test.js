@@ -281,11 +281,12 @@ describe('Tier 6.9 — assemblePromptSections returns sections in injection-safe
 
 describe('Tier 6.9 — edge function thesis prompt builds in injection-safe order', () => {
   it('thesis prompt declares the authorial voice BEFORE the settlement context', () => {
-    // buildThesisPrompt opens with the role assignment, THEN the
-    // instruction, THEN the settlement context JSON. The role + instr
-    // gate the model's interpretation of the facts.
-    const roleIdx     = EDGE.indexOf('You are the authorial voice');
-    const contextIdx  = EDGE.indexOf('Settlement context:');
+    // buildThesisPrompt opens with the head of the run: the role
+    // assignment, THEN the settlement context JSON; its own instruction
+    // stands last, behind the cache mark.
+    const headIdx     = EDGE.indexOf('function runHead');
+    const roleIdx     = EDGE.indexOf('You are the authorial voice', headIdx);
+    const contextIdx  = EDGE.indexOf('SETTLEMENT CONTEXT', headIdx);
     expect(roleIdx).toBeGreaterThan(0);
     expect(contextIdx).toBeGreaterThan(0);
     expect(roleIdx).toBeLessThan(contextIdx);
@@ -398,7 +399,13 @@ describe('Tier 6.8 — edge function uses the shared composer at request time', 
     // the specific MUST PRESERVE lines BEFORE the prose voice instructions.
     // Find the FIRST occurrence of each anchor inside refinementGrounding, which every refinement prompt begins with.
     expect(EDGE).toMatch(/function buildRefinementPrompt[\s\S]{0,2200}refinementGrounding\(thesis, summary, dynamicPreservationBlock\)/);
-    expect(EDGE).toMatch(/function buildPartsPrompt[\s\S]{0,1200}refinementGrounding\(thesis, summary, dynamicPreservationBlock\)/);
+    // The calls of an enhancement take it in the head they share, which stands before the opening account.
+    for (const name of ['buildThesisPrompt', 'buildPartsPrompt', 'buildTextsPrompt']) {
+      expect(EDGE).toMatch(new RegExp(`function ${name}[\\s\\S]{0,900}\\$\\{runHead\\(summary, aiGuidance, run\\)\\}`));
+    }
+    const headIdx = EDGE.indexOf('function runHead');
+    expect(EDGE.indexOf('SETTLEMENT-SPECIFIC PRESERVATION', headIdx)).toBeGreaterThan(headIdx);
+    expect(EDGE.indexOf('SETTLEMENT-SPECIFIC PRESERVATION', headIdx)).toBeLessThan(EDGE.indexOf('const thesisBlock', headIdx));
     const buildIdx = EDGE.indexOf('function refinementGrounding');
     expect(buildIdx).toBeGreaterThan(0);
     const dynamicIdx = EDGE.indexOf('SETTLEMENT-SPECIFIC PRESERVATION', buildIdx);
@@ -472,23 +479,21 @@ describe('Tier 6 — AI model strategy is explicit', () => {
     expect(EDGE).toMatch(/DEFAULT_MODEL_PREFERENCE\s*=\s*['"]anthropic_claude_opus_4_8['"]/);
   });
 
-  it('declares provider/model profiles for Anthropic and OpenAI', () => {
+  it('declares its model profiles, all of one provider', () => {
     expect(EDGE).toMatch(/anthropic_claude_opus_4_8[\s\S]{0,240}claude-opus-4-8/);
     expect(EDGE).toMatch(/anthropic_claude_haiku_4_5[\s\S]{0,260}claude-haiku-4-5-20251001/);
-    expect(EDGE).toMatch(/openai_gpt_5_2[\s\S]{0,220}gpt-5\.2/);
+    expect([...EDGE.matchAll(/provider: '(\w+)',/g)].map((m) => m[1])).toEqual(['anthropic', 'anthropic', 'anthropic', 'anthropic']); // the three profiles, and an enhancement's row of use
   });
 
   it('normalizes old preference keys to the explicit catalog', () => {
     expect(EDGE).toMatch(/MODEL_ALIASES/);
     expect(EDGE).toMatch(/claude_best:\s*['"]anthropic_claude_opus_4_8['"]/);
-    expect(EDGE).toMatch(/chatgpt_fast:\s*['"]openai_gpt_5_mini['"]/);
+    expect(EDGE).toMatch(/claude_fast:\s*['"]anthropic_claude_haiku_4_5['"]/);
   });
 
   it('chooses the model from the requested phase on the selected profile', () => {
-    // The provider dispatch resolves the profile from the preference and the
-    // model from the requested phase (moved into dispatch() by the provider-
-    // abstraction refactor; callModel now layers a peer fallback on top).
-    expect(EDGE).toMatch(/MODEL_PROFILES\[preference\]\s*\|\|\s*MODEL_PROFILES\[DEFAULT_MODEL_PREFERENCE\]/);
+    // The profile comes from the preference, one that is no longer served read as Claude's at the same tier.
+    expect(EDGE).toMatch(/const profileKey = normalizeModelPreference\(modelPreference\);\s*const profile = MODEL_PROFILES\[profileKey\];/);
     expect(EDGE).toMatch(/const model = profile\[phase\]/);
   });
 });

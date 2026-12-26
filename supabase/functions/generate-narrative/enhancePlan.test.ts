@@ -29,13 +29,18 @@ Deno.test('the texts of a run are those a maker can write by hand: no house, no 
   for (const w of ['The harbour is deep.', 'The road ends here.', 'was founded for its harbour', 'Two claims on one field.', 'It outlasts its neighbours.', 'Keep the Old Mill.', 'He owes Ada Moor.', 'They set prices.', 'Land', 'The church asks for a veto.', 'Purses are cut.']) assertEquals(words.includes(w), true, w);
   for (const w of ['It grinds grain.', 'The Siege holds the road.', 'The bread runs out.', 'It can last.', 'The mill is idle.', 'The granary is full.', 'A deed']) assertEquals(words.includes(w), false, w);
   assertEquals(PLAN.texts.map((t) => t.n), words.map((_, i) => i + 1));
-  assertEquals([by('Land').about, by('Land').is, by('He owes Ada Moor.').held, by('Keep the Old Mill.').held], ['Merchants and Gentry: A deed', 'what is at stake', true, false]);
+  assertEquals([by('Land').about, by('Land').is], ['Merchants and Gentry: A deed', 'what is at stake']);
   for (const settlement of [null, {}, { npcs: {}, stress: 7, history: [] }]) assertEquals(textsOf({ ...RUN, settlement }), []);
 });
 
-Deno.test('a pinned person is asked for nowhere; what is held back is marked for the writer', () => {
+Deno.test('a pinned person is asked for nowhere; what the maker alone reads is marked for the writer: persons, ties, quarrels, tensions, hooks, and every closed card', () => {
   assertEquals(textsOf({ ...RUN, pinnedNpcIds: ['n1'] }).some((t) => t.part === 'card:npc:n1'), false);
-  assertEquals(textsOf({ ...RUN, held: { cards: [{ card: 'npc:n1', name: 'Ada Moor' }], texts: [] } }).filter((t) => t.held).map((t) => t.words), ['Keep the Old Mill.', 'He owes Ada Moor.']);
+  const gm = ['Two claims on one field.', 'The church asks for a veto.', 'Land', 'Keep the Old Mill.', 'He owes Ada Moor.'];
+  assertEquals(PLAN.texts.filter((t) => t.gm).map((t) => t.words), gm);
+  const power = by('They set prices.').part.slice(5);
+  const closed = textsOf({ ...RUN, held: { cards: [{ card: power, name: 'Merchants' }], texts: ['block:history.founding'] } });
+  assertEquals(closed.filter((t) => t.gm && !gm.includes(t.words)).map((t) => t.words), ['They set prices.']);
+  assertEquals(textsOf({ ...RUN, held: { cards: [], texts: [by('It outlasts its neighbours.').part] } }).find((t) => t.words === 'It outlasts its neighbours.')!.gm, true);
 });
 
 Deno.test('an answer is read line by line: each text stands or falls alone, and a line that cannot be read falls alone', () => {
@@ -74,21 +79,26 @@ Deno.test('the answer of the notes is read part by part, by the lines that open 
 });
 
 Deno.test('the plan prices the last reading at all the texts written to their limits, and every call at what it is sent', () => {
-  assertEquals(PLAN.calls.map((c) => c.kind), ['thesis', 'parts', 'parts', 'reading']);
+  assertEquals(PLAN.calls.map((c) => c.kind), ['thesis', 'texts', 'notes', 'notes', 'reading']);
   assertEquals(PLAN.calls.at(-1)!.promptTokens, PLAN.calls.slice(0, -1).reduce((sum, c) => sum + c.textTokens, 0));
   assertEquals(PLAN.calls[1].textTokens, textsTokens(PLAN.texts));
+  // more texts than one call can read in its time are read in slices, side by side, each text once; the account and the notes with the first
+  const town = planEnhancement({ ...RUN, settlement: { ...TOWN, npcs: Array.from({ length: 200 }, (_x, i) => ({ id: `p${i}`, name: `Person ${i}`, goal: { short: 'x' }, secret: { what: 'y' } })) } });
+  assertEquals(town.readings.flat().map((t) => t.n), town.texts.map((t) => t.n));
+  assertEquals([town.readings.length, town.readings.every((r) => r.length <= 150), town.calls.filter((c) => c.kind === 'reading').length], [3, true, 3]);
+  assertEquals([readingPrompt(RUN, town, town.readings[1], new Map(), null, '').addresses.size, planEnhancement({ ...RUN, settlement: { name: 'X' } }).readings], [town.readings[1].length, [[]]]);
   assertEquals(PLAN.texts.every((t) => textsTokens([t]) * 2.7 > t.words.length * 1.5), true);
   // a page is cut where a call would grow too long, never inside a person
   const many = { ...TOWN, npcs: Array.from({ length: 40 }, (_x, i) => ({ id: `p${i}`, name: `Person ${i}`, goal: { short: 'x'.repeat(300) }, secret: { what: 'y'.repeat(300) } })) };
   const calls = callsOf(textsOf({ ...RUN, settlement: many }));
-  assertEquals([calls.length > 3, calls.every((c) => c.reduce((n, t) => n + t.words.length, 0) <= 6_500)], [true, true]);
+  assertEquals([calls.length > 3, calls.every((c) => c.reduce((n, t) => n + t.words.length, 0) <= 3_200)], [true, true]);
   assertEquals(calls.every((c, i) => i === 0 || c[0].part !== calls[i - 1].at(-1)!.part), true);
 });
 
 Deno.test('the last reading reads every text as it stands now, and corrects at an address it was shown and through the gate', () => {
   const written: Written = new Map([[by('They set prices.').n, 'They set prices, loudly.']]);
   const notes: Notes = { thesis: 'A town by the sea.' };
-  const { prompt, addresses } = readingPrompt(RUN, PLAN, written, notes, '');
+  const { prompt, addresses } = readingPrompt(RUN, PLAN, PLAN.texts, written, notes, '');
   assertEquals([addresses.size, prompt.includes('They set prices, loudly.'), prompt.includes('"text":"They set prices."')], [PLAN.texts.length + 1, true, false]);
   // what no maker writes is shown beside, and is no line to correct
   assertEquals([prompt.includes('The bread runs out.'), addresses.has('stress.crisisHook')], [true, false]);

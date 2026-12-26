@@ -31,13 +31,13 @@ async function asked(admin: any, fn: string, args: Record<string, unknown>, user
   return undefined;
 }
 
-export type Finished = { id: string; made_at: string; choice: string; credits: number; versions: { before: string; enhanced: string } };
+export type Finished = { id: string; made_at: string; choice: string; credits: number; credits_back: number; versions: { before: string; enhanced: string } };
 
-/** Keeps a finished run: the enhancement and its two versions, all three or none. Null where they are not kept: the run is then given back. */
+/** Keeps a finished run: the enhancement and its two versions, all three or none, and with them the credits that come back for a part not written. Null where they are not kept: the run is then given back. */
 export async function finishEnhancement(
   admin: any,
   run: string,
-  args: { p_data: unknown; p_narrated: unknown; p_fingerprint: string | null; p_enhancement: unknown; p_came_to: unknown },
+  args: { p_data: unknown; p_narrated: unknown; p_fingerprint: string | null; p_enhancement: unknown; p_came_to: unknown; p_back: number },
   userId: string,
   waitMs = 300,
 ): Promise<Finished | null> {

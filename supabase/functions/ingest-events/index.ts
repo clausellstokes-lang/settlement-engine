@@ -4,6 +4,7 @@ import { botGuard } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
 import { countedCaller, takeFromSharedBucket } from '../_shared/rateLimit.ts';
 import { EVENTS, EVENT_CLASS, EVENT_NAME_RE, EDIT_KINDS } from '../_shared/analyticsEventsBundle.js';
+import { fieldsRefused } from './enhancementEvents.ts';
 // The ONE writer of the two actor mapping tables — first-contact claiming that
 // yields to the stored row instead of discarding a losing insert. Import-free so
 // tests/edgeFunctions/ingestActorLinks.test.js can execute the race for real.
@@ -335,6 +336,8 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
     const name = typeof e?.event === 'string' ? e.event : '';
     if (!EVENT_NAME_RE.test(name) || !KNOWN_EVENTS.has(name)) { rejected.push({ seq: e?.seq, reason: 'unknown_event' }); continue; }
     if (RESEARCH_NAMES.has(name) && tier !== 'research') { rejected.push({ seq: e?.seq, reason: 'consent_insufficient' }); continue; }
+    const refused = fieldsRefused(name, e.props);
+    if (refused) { rejected.push({ seq: e?.seq, reason: refused }); continue; }
     eventRows.push({
       event: name, actor_id: actorId, session_id: sessionId, subject_id: uuidOrNull(e.subjectId),
       // Enrich (not a new event): stamp the coarse velocity band only when the
