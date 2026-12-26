@@ -312,6 +312,7 @@ describe('SettlementsPanel: a visit to a sample writes no row', () => {
     return state;
   }
 
+  // RE-AIMED AGAIN 2026-12-25 (SAMPLE WORDS I): a sample has a page of its own in the Gallery, so "Visit" is a link to it and nothing is forged for it.
   // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): a visit writes no row and binds
   // none, for a keeper who can save as for one who cannot. Was: a member's fork wrote a row, bound it and claimed the world.
   // The binding of a first save is held where the save is pressed (SaveToLibraryButton, BuyThisDossier, the sign-in's own save).
@@ -319,12 +320,13 @@ describe('SettlementsPanel: a visit to a sample writes no row', () => {
     storeState = forkStore({ id: 'owner-A' });
     storeState.canSave = () => canSave;
     saves.list.mockResolvedValueOnce([]);
-    const onNavigate = vi.fn();
-    render(<SettlementsPanel onNavigate={onNavigate} />);
-    fireEvent.click((await screen.findAllByRole('button', { name: /^Visit / }))[0]);
-    await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
-    expect(storeState.generateSettlement).toHaveBeenCalledTimes(1);
-    expect(storeState.settlement, 'the sample was not opened').toBe(forkedWorld);
+    render(<SettlementsPanel onNavigate={vi.fn()} />);
+    const link = (await screen.findAllByRole('link', { name: /^Visit / }))[0];
+    expect(link.getAttribute('href')).toMatch(/^\/gallery\/[a-z-]+$/);
+    fireEvent.click(link);
+    await waitFor(() => expect(window.location.pathname, 'the sample was not opened').toBe(link.getAttribute('href')));
+    expect(storeState.generateSettlement).not.toHaveBeenCalled();
+    expect(storeState.settlement).toBe(null);
     await new Promise((r) => { setTimeout(r, 20); }); // a save behind the page's back would have been asked for by now
     expect(saves.save).not.toHaveBeenCalled();
     expect(storeState.activeSaveId, 'no row was written, so nothing may be bound').toBe(null);

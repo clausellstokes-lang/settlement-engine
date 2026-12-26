@@ -132,6 +132,8 @@ const SITES = Object.freeze({
   'src/components/new/publicProseCompose.js :: composePublicProse → projectShareVeil': 'publicProseCompose.js :: composePublicProse (the served record)',
   'src/lib/gallery.js :: atRestDossier → sanitizeDossier': 'gallery.js :: atRestDossier',
   'src/lib/gallery.js :: fetchPublicDossier → sanitizeDossier': 'gallery.js :: fetchPublicDossier (a gallery share)',
+  // The server's row of a Gallery share, read by fetchPublicDossier (SAMPLE WORDS, 2026-12-25: the read has a function of its own): the gallery-share arm holds it
+  'src/lib/gallery.js :: servedDossier → sanitizeDossier': 'gallery.js :: fetchPublicDossier (a gallery share)',
   // The party link's read (the first open, by fetchPublicDossier's miss, and every live refresh): held by the party-link arm,
   // which reaches it through fetchPublicDossier's miss.
   'src/lib/gallery.js :: fetchPartyLinkDossier → sanitizeDossier': 'gallery.js :: fetchPublicDossier (the party link)',
@@ -195,7 +197,7 @@ describe('C1. every producer of a players\' record under src is listed with its 
   it('the producer census (count pinned): each call site of a producer is a site listed here', () => {
     const census = callCensus(['applyVeil', 'projectShareVeil', 'sanitizeDossier', 'atRestDossier']);
     expect(census).toEqual(Object.keys(SITES).sort());
-    expect(census).toHaveLength(9);
+    expect(census).toHaveLength(10); // 9 -> 10, 2026-12-25: servedDossier, named above
   });
   it('every site is held by a producer arm below, and every producer arm holds a site or is a road of one', () => {
     expect(Object.values(SITES).filter((arm) => !Object.hasOwn(PRODUCERS, arm))).toEqual([]);
@@ -214,8 +216,10 @@ describe('C1. every producer of a players\' record under src is listed with its 
     expect(writers).toHaveLength(6);
     expect(callCensus(['markVeiled'])).toEqual(['src/domain/display/galleryVeil.js :: applyVeil → markVeiled']);
   });
-  it('the carry is called at projectShareVeil\'s two returns, at its cut of the seat, and at the copy the page opens, and nowhere else (each call site, in code)', () => {
+  it('the carry is called at projectShareVeil\'s two returns, at its cut of the seat, and at the copies the page opens and shows, and nowhere else (each call site, in code)', () => {
     expect(callSites('withVeilMarksOf')).toEqual([
+      // 2026-12-25: the page says stored lines anew in a copy of the record it was handed (withHistoryShown, withPeopleShown), and that copy keeps the marks
+      'src/components/OutputContainer.jsx :: OutputContainer → withVeilMarksOf',
       'src/domain/display/galleryVeil.js :: projectShareVeil → return withVeilMarksOf',
       'src/domain/display/galleryVeil.js :: projectShareVeil → return withVeilMarksOf',
       // the cut of the seat makes a copy inside the same function, and the second return carries on from that copy
