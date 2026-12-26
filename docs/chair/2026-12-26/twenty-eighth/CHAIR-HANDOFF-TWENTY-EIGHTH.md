@@ -163,3 +163,9 @@
 
 11. ADDED AT 21:10 UTC, ONE SENTENCE FOR THE PRICING PAGE, not built: "However long the writing takes, you pay no more." It stands right after the first paragraph of the credit packs (`src/copy/pricingPage.js`, band3.packs.lead), which says already that the price is seen before the order. It holds because
    the press takes the price that was shown, and a price that has changed since is shown anew before anything is taken (the engine's STATE, PRESS). It belongs to `lane/enhance-page-2026-12-26` or the join after it.
+
+12. ADDED AT 22:15 UTC, THE OWNER'S WORD FOR THE NEXT CHAIR: the enhancement reconciles what a maker has forced into the settlement too, the maker's word first. Not built, never tried. What is there: a typed text reaches the writer marked `dms`, and all it says stays.
+   What is missing, on `lane/enhance-engine-2026-12-26`: the last reading is not told which lines are the maker's (`enhancePlan.ts :: numbered`) and lets the record decide (`prompts.ts :: buildLastReadingPrompt`), so it may write the maker's idea out again; the head that all calls share does not hold `dossier_edits`, so a call sees the typed texts of its own pages alone;
+   what the maker added is named there as to be kept, but nothing says how to make it fit, and what they took away is said nowhere (271 hands the log of changes out only to a run that goes on from an earlier one);
+   the trial had no settlement with a maker's words in it. The rule: the maker's word wins over the record and over every other line; where a printed number or list stands against it, or two of the maker's lines clash, the text gives one plain reason under which both hold, with no new name and no new number.
+   It is proved like the choices were, with things forced into a village and a town at each of the three, before it is sold; no page says it before that.
