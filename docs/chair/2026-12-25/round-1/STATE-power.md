@@ -54,9 +54,14 @@ NO DRAW MOVES: 330 births compared before and after have the same people, houses
 4. Critical, line 4, in the approved words (sentence 64 of the second round's list).
 5. "has pushed them aside" of the clergy (`churchLinesElsewhere.js`).
 
+Where the merge met round 2's force: "the local guard" that is not there has one reader, `forceTruths.js :: guardAsItStands`, which now knows the
+forge's own heads and no word alone; a crime's line asks who patrols first (`crimeKindsShown.js :: crimeLineShown`), and goods that come by water pass
+no gate and no shift. A card's row asks both the house and who bears the arms (`cardPlaceShown.js`).
+
 ## What is red and why
-The last run read the folders lint, architecture, build, seat, people, display, dossier and the sweeps, and every test that reads the prose or was
-red before, on this lane with join 7 at 483b509c11 in it. Every red test was then run on the join tip alone: no test is red here that is green there.
+The last wide run read the folders lint, architecture, seat, people, display, dossier and the sweeps, and every test that reads the prose, the crime
+or the power page or was red before, on this lane with join 7 at 23da231a7c in it. Every red test was then run on the join tip alone: no test is
+red here that is green there. Join 7 at 096f8122 came in after it; the sweeps, the types, the build, the boot and the tests it touched were run again.
 What is this lane's own in them, to be set at the joining, where a file is made anew or a list is measured:
 - the goldens and the engine bundle, since the words of a birth move (the draws do not);
 - the counts of the prose (`composeStateProse`, `dossierStateProseProjection.contract`, `proseComposed`, `proseEntryContradiction`, `proseMoveGrammar`,
@@ -65,7 +70,7 @@ What is this lane's own in them, to be set at the joining, where a file is made 
   hold rows for the lines and the readers that are new here (patrols, tieGround, orderWordsShown, ownLineHolds, linesOfASmallerHouse, powerOpenings);
 - `claimRungsCommanding`, `powerEconomyFreshness`, `tailTies3Batch1`: red on the join tip in the same words.
 Cured in the last run, set to the new truth with the reason beside each: `crimeLineDisqualifiers`, `powerStateProseDesk`, `corpusCureGuards`,
-`tailTies4Batch2`, `ruinFilterRoster`. Three late chunks stand over their limit, on both trees.
+`tailTies4Batch2`, `ruinFilterRoster` (red still for `townEdit/seatKept.js`, on the join tip too), `defenseStateProseDesk`. Three late chunks stand over their limit, on both trees.
 Left, with the reason: `conflicts.js :: carryBornQuarrels` compares causes by their stored text and is not this lane's; a saved settlement keeps its
 stored words and prints the cured ones, so an export of the raw record still holds the old.
 
