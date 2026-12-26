@@ -1,7 +1,7 @@
 # STATE: ties, wants, votes and debts
 
 Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1, at d86fb4d2, at be706a27 and at 7f91d9aa. The lane
-r1-voices-2026-12-25 is merged in at c7cb07c2 and again at its newest head, ed3dd0b0, for its mark of what a maker chose. The lists are ties.md beside this file and
+r1-voices-2026-12-25 is merged in at c7cb07c2 and again at its newest heads, ed3dd0b0 and 28e3f23a, for its mark of what a maker chose. The lists are ties.md beside this file and
 again-ties.md of round 2 (on lane/r2-after-2026-12-25).
 
 ## What stands
@@ -126,7 +126,7 @@ src/domain/crisis/crisisCast.js:
   but for the nine closed files. Read again with 666032f1 in, after the class of round 2: the four sweeps, tests/domain/townEdit, tests/domain/coherence and tests/domain/people, the
   named tests of the files that class touched, the spies' fence, both type gates, lint, the build and the boot smoke. With d86fb4d2 in: the four sweeps, tests/domain/people, the
   tests of rumours, voices and wants, the witnesses named below, the spies' fence, both type gates, lint, the build and the boot smoke.
-  With 7f91d9aa and ed3dd0b0 in: the same again, and every test that names a file this order touched.
+  With 7f91d9aa, ed3dd0b0 and, for the rumours, the chosen wants and the steps of an edit, 28e3f23a in: the same again, and every test that names a file this order touched.
 
 ## What is next
 
