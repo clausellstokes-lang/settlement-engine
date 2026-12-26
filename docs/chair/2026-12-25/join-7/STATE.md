@@ -2,30 +2,33 @@
 
 ## FOR THE FIRST CHAIR
 
-- tests/property/statecraftExposureBand.test.js, the seeded run. ASKED, AND THIS IS WHAT MOVED. The two merges were asked one after the other, each on its own commit.
-  r2-trade (483b509c11) moved it. r2-force (321d36a99e) moved nothing there: the twenty years after it are the same, kind of news by kind of news.
-  In the four courts at their birth no power's share and no power's name moved, no government, no institution, no figure of a purse and no tie. What r2-trade moved:
-  a. the temperament of a few people of one of the four courts, none of them its ruler, whose flaw denied it (a paranoid person is not hospitable any more, a vindictive one not warm-hearted). Its cause is the one table of contraries, src/data/people/contraryTraits.js, which births
-     ask now as the editor does. MEANT: the rulings above name it, a temper dealt at a birth may move.
-  b. one good that a town's power wants and that is brought in for it: costly fittings before, plain food now, for the town is not rich (src/generators/demandProfile.js :: COSTLY_WANTS). MEANT: trade, class 11.
-  c. words alone: wants for now and wants in life of the same kind said otherwise, two first looks, one import's name.
-  ASKED FURTHER, by giving r2-trade's births each of the three back as it was before, one at a time: with the old temperaments the twenty years are again what they were at 7f91d9aa15, to the last scandal and the
-  last mobilization; with the old good, or the old words, nothing comes back. So a. alone moved the test, and a. was meant. The years add up the temperaments of a court's people into its will to make war (src/domain/worldPulse/disposition.js :: personalityDrive).
-  DECIDED BY THE FIRST CHAIR, 08:20 UTC: the move is meant, and the bounds are measured anew ONCE, by the test's own note and nothing else, after the last of the builders' lanes that move a birth is in (the front
-  lane and the print's move none). Until then it stays red and holds no merge back. How: the test's own seeded run at three settings on the joined tree, live (EXPOSE_BASE 0.01), the head dark
-  (infoStatecraftEnabled false), the mutant (0.06 planted, run, taken out, the file proved unchanged by git diff). The ceiling two under the mutant's scandals; the floor at live x 5/7, rounded as before; the
-  mobilization floor the dark twin less 10; the headless pace is not touched. ONLY IF the mutant is still caught by the ceiling and the live figure lies at least 10 below it; else nothing is touched and it is
-  written here. One more paragraph in the test's note (date, cause, the figures of each setting, the relations used). The commit says "measured anew".
+- A QUESTION: THE BAND OF THE SPIES (tests/property/statecraftExposureBand.test.js, the seeded run). Measured as you decided, on a3f2e27b3f (births frozen), and NOTHING IS TOUCHED, for one of the relations cannot
+  be keyed. Scandals and mobilizations: live 46 and 172; the head dark, none and 369; the mutant 117 and 435 (planted in a tree of its own, taken out, the file proved unchanged by git diff).
+  THE SCANDALS KEY AS DECIDED: the ceiling 115 (117 - 2), which the mutant still breaks and under which live lies far; the floor 33 (46 x 5/7).
+  THE MOBILIZATIONS DO NOT: the dark twin less 10 is 359, and live is 172, so the test would be red as soon as it is keyed. No figure in the test's note has live so far under its twin.
+  Asked further. Before r2-trade it was 306 beside the same 369, so live lay under its twin then too. With the head dark the twenty years are the same, kind of news by kind of news, before r2-trade and now: the
+  temperaments reach this realm through the statecraft alone. The same four courts, their years dealt on three other seeds (the campaign's rngSeed), live beside dark: 27 and 27; 377 and 114; 65 and 59.
+  So the statecraft holds no wars back as a rule; this one realm swings, as the note says of it.
+  ADVICE: key the scandals as decided, and the mobilization floor at live x 5/7 (122), the relation the scandal floor has; the dark twin's figure and the three seeds go into the note as recorded, not pinned.
+  Say which, and it is done in one commit, "measured anew".
+- ANSWERED BEFORE: what moved the test. r2-trade (483b509c11) did, r2-force moved nothing there. In the four courts no power's share or name, no government, no institution, no purse and no tie moved. The
+  temperament of a few people of one court did, none of them its ruler, whose flaw denied it (src/data/people/contraryTraits.js, the one table that births ask now as the editor does). MEANT, and allowed by the
+  rulings. The one import and the words that moved beside it have no part in it: each was given back alone, and only the old temperaments brought the old years back.
 
 ## WHERE THE JOIN STANDS
 
 - THE OWNER'S ORDER, 08:26 UTC: the work on contradictions pauses until the site is open. What is joined stays in; no further lane of it comes in before the opening (conflict-people, r2-persons, slips-defence,
   the newer r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies, r2-after). BIRTHS ARE FROZEN AT THIS HEAD: no draw, no table of a birth and no seeded text is changed, unless a red
   test proves a real fault and the first chair is asked first.
-- THE HEAD THAT STANDS: the merge of lane/front-2026-12-25 at ddcceed445. No file of a birth, of the data or of the domain moved with it.
-  Green on it: the build, the boot check (no ring of chunks), the spies' fence with its number unmoved, validate:packets, the edges' record, the outlines; types, strict types and lint with the push.
-- STILL TO COME, each at the commit the first chair names: the front lane's second end (the card of a shared settlement), lane/links-2026-12-26, and the print's lane/pdf-frame-2026-12-26.
-- AT WORK: the band of the spies measured anew on this head; the wide list of tests to its end.
+- THE HEAD THAT STANDS: lane/front-2026-12-25 at ddcceed445 and lane/links-2026-12-26 at 3e19b4caf8, each a true merge. No file of a birth, of the data or of the domain moved with either.
+  Green after each: the build, the boot check (no ring of chunks), the spies' fence with its number unmoved, validate:packets, the edges' record, the outlines; types, strict types and lint with the push.
+- STILL TO COME, each at the commit the first chair names, in this order: lane/pdf-frame-2026-12-26; lane/front-2026-12-25, second end; lane/enhance-engine-2026-12-26 and lane/enhance-page-2026-12-26;
+  lane/samples-2026-12-26. No birth may move from a3f2e27b3f on.
+- AT WORK: the wide list of tests to its end, in three parts (what names a file the front lane changed; the other tests of the pages; the rest).
+- THE FILES OF property, simulation AND soak-harness THAT NO LIST HAD NAMED: all run. Nothing of theirs is red that was not red at 7f91d9aa15. Red there and here, all of them recorded settlements or figures
+  counted over them, for the close: dmLayerGoldenIsolation, dossierProseManifest, editCorpusRatchet (six counts; its two promises hold), espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
+  heraldKnowledgeDeskGolden, presetLightingWitness, and tierInertiaEnvelope (villages answer trouble a little less often than the floor asks; older than the round, not read further).
+- THE SERVER'S BUNDLE: supabase/functions/engine-generate does not build with the bundle in the record, which lacks applyTownChange; it must be built anew (npm run build:edge-shared) before any deploy.
 - RED ON THIS HEAD: "Red on this head, and why" below still holds.
 
 FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
@@ -46,6 +49,7 @@ FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
 - Defence, Economic survival, says twice that money is short.
 - History says "a generation old" of a siege nineteen years ago.
 - "mapEdits" in the recorded examples: gone when they are made anew.
+- A priest who lives in a small place could be told as "Keeping the priest in repair takes alms" (src/data/npcStructureVariants.js); not met in the small places forged for it.
 
 ## What the hand before left, 07:30 UTC, 2026-12-26
 
@@ -90,7 +94,7 @@ For 3 to 10 no dry merge was made; the files named are those that both sides are
 - For the close, the chair's: the engine's bundle (aiGroundingBundle.freshness), the recorded examples and the landing record, the golden records, generationWorkerLazy's ceiling, the registers tuningRegister,
   defenceFactReaders, factLayers (pools), presumedThings, presumptionClasses, proseCorpusBytes, the page census (r2r-metropolis-0 gains P18), the news contract, settlementMapSurfaceAllowlist ("mapEdits" in the
   recorded examples), and record:conflicts.plotHooks in scripts/census/pool-dominance.register.json (r1-crisis; the chair raises it). The rest is under "What is red and why".
-- NOT RUN: 124 files of property, simulation and soak-harness that no list of the join had named (their run was stopped). Not run again since the last merges: the whole of tests/domain/coherence
+- RUN SINCE, see the top: the 124 files of property, simulation and soak-harness that no list of the join had named. Not run again since the last merges: the whole of tests/domain/coherence
   (slips-place's second end ran its own sweeps and those of the crisis).
 
 ### Open questions, each with advice
@@ -187,6 +191,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | slips-place | 7cf8c9676f, then db851423fe | institutionDescNeeds.js, npcData.js, historyShown.js, npcInteriorityRead.js, linesThatFit.js, institutionDescPlain (test), wiring-census.json | the rows of both; a tension's sides are asked by its kind and then by the place; an old event by its thing, its wealth, its crisis and who rules; the plain descriptions counted anew (213); the second end met the crisis in historyShown.js: the maker's words are asked first in all three places |
 | r1-magic | b4c925180c | printedWords.js, SummaryTab.jsx, DefenseTab.jsx, OverviewTab.jsx, crimeKindsShown.js, generate-dossier-state-prose.mjs, wiring-census.json | a crime's line has one reader for the page, the print and the editor (crimeLineShown), with every step of slips-defence and r2-force in it before the one of magic; the arrival scene one reader (arrivalSceneShown), which asks the place's and the crisis's steps first |
 | front | ddcceed445 | SummaryTab.jsx, PowerStrata.jsx, both in their imports | both sides' imports; the crisis card keeps the story the crisis tells (r1-crisis) with the look's see-through colour; nine rows of the packets' record quote theme.js as it is now |
+| links | 3e19b4caf8 | nothing | |
 
 ## Cures that are the join's own
 
