@@ -31,7 +31,7 @@
  *
  * @enforced-by tests/generators/bar4RecordHouseInput.test.js
  */
-import { groundsStandingOf, settingsStanding } from './groundsStanding.js';
+import { groundsStandingOf, landOf, settingsStanding } from './groundsStanding.js'; import { atItsFirstPlace } from './placeAtFirst.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceKeyForLabel } from '../resourceSemantics.js';
 import { hasTradeRouteConnection, waterAccessKind } from '../tradeRouteSemantics.js';
@@ -948,7 +948,8 @@ export function neverHeldGroundsUsed(record) {
   if (hit) return hit;
   /** @type {Set<string>} */
   const out = new Set();
-  if (!hasTradeRouteConnection(str(record?.config?.tradeRouteAccess))) {
+  // ROUND 3 (lands.md class 3): where a road reached the place at first, the material came by it, and no ground of it was ever worked out here
+  if (!hasTradeRouteConnection(str(record?.config?.tradeRouteAccess)) && !hasTradeRouteConnection(str(atItsFirstPlace(record).config?.tradeRouteAccess))) {
     const c = settingsStanding(/** @type {Record<string, unknown>} */ (record.config || {}));
     const held = [...arr(c.nearbyResources), ...arr(c.nearbyResourcesNative), ...arr(c.nearbyResourcesDepleted)].map(str)
       .concat([...impliedGroundsOf(/** @type {Parameters<typeof impliedGroundsOf>[0]} */ (record)).states.keys()])
@@ -965,7 +966,7 @@ export function neverHeldGroundsUsed(record) {
       const family = BUYS_AND_WORKS.has(id) && Object.prototype.hasOwnProperty.call(MATERIAL_OF, id) ? MATERIAL_OF[id] : '';
       if (!family || held.some((g) => groundGives(g, family)) || (byAccount && !namesInput([short.get(name) ?? ''], family))) continue;
       const ground = groundOfFamily(family);
-      if (ground && !(byAccount && ground === 'grain_fields')) out.add(ground); // what the fields bear is the food record's to say
+      if (ground && !(byAccount && ground === 'grain_fields') && !(ground === 'managed_forest' && landOf(c) === 'desert')) out.add(ground); // what the fields bear is the food record's to say
     }
   }
   const list = Object.freeze([...out].sort());

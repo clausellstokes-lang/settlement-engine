@@ -87,7 +87,7 @@ export const LINE_ROLE_CLAUSE = Object.freeze({
   brunt: (h) => `${h} takes the worst of it`,
   lever: (h) => `${h} holds the key to it`,
   instigator: (h) => `${h} is stirring it`,
-  target: (h) => `it is aimed at ${h}`,
+  target: (h) => `the target is ${h}`,
   defender: (h) => `${h} leads the defence`,
   treater: (h) => `${h} is the one who would come to terms`,
   // SW-6 CRISIS-SURFACES (W4 row 262; B3's garbled line "Occupation Authority speaks for the occupier here: leads

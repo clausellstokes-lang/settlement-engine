@@ -35,6 +35,9 @@ import { atItsFirstPlace } from '../facts/placeAtFirst.js';
 import { goodsByWaterOf } from '../facts/water.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 
+/** Whether a card keeps a house that is itself a visitor's round: the travelling hedge wizard comes now and then, and belongs to no family here (round 3 of 2026-12-26). @param {any} npc @returns {boolean} */
+const isAVisitor = (npc) => npc?.institution?.key === 'Traveling hedge wizard';
+
 /** The kinds, in the mix table's order. */
 export const ROOT_KINDS = Object.freeze(['old-family', 'born-here', 'came-child', 'came-young', 'founding', 'came-grown', 'withheld']);
 /** Why one came grown. */
@@ -178,7 +181,7 @@ function composeRoots(s) {
   for (const npc of npcs) {
     const lower = ageLowerOf(npc.physical?.age);
     if (lower === null) continue;
-    if (secretIsPast(npc)) { out.set(str(npc.id), { kind: 'withheld', years: null, why: null, how: null }); continue; }
+    if (secretIsPast(npc) || isAVisitor(npc)) { out.set(str(npc.id), { kind: 'withheld', years: null, why: null, how: null }); continue; }
     const fam = familyNameOf(str(npc.name)) || `#${str(npc.id)}`;
     if (!families.has(fam)) families.set(fam, []);
     /** @type {Array<{ npc: Record<string, any>, lower: number, upper: number }>} */ (families.get(fam)).push({ npc, lower, upper: /** @type {number} */ (ageUpperOf(npc.physical?.age)) });

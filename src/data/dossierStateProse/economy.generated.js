@@ -3373,6 +3373,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
+            "food brought in",
             "no crisis: under_siege"
           ],
           "text": "{settlement} is the poorer for what it spends on bringing food in or making up the shortfall.",
@@ -4232,6 +4233,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
+            "tier: ≤ town",
             "no crisis: plague_onset",
             "no crisis: under_siege"
           ],
@@ -7593,10 +7595,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "critical import brought in"
           ],
-          "text": "What {good} {settlement}'s work needs comes in from outside, because the country around the place cannot supply enough of it.",
+          "text": "{settlement}'s work needs {good} from outside, because the country around the place cannot supply enough.",
           "slots": [
-            "good",
-            "settlement"
+            "settlement",
+            "good"
           ],
           "vid": 8
         },

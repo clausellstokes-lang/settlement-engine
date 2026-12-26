@@ -107,7 +107,7 @@ export const DAWN_WORK = Object.freeze({
     { id: 'M2', text: 'Before light, goods are carried out of the warehouses to where they will be sold.', needs: ['institution: warehouse'] },
     { id: 'M3', text: 'The merchants are out before light themselves, seeing their loads made ready and sent off.', needs: ['route open'] },
     { id: 'M4', text: 'Boats are loaded and unloaded at {docks} from first light, and the merchants are there to watch.', needs: ['docks', 'navigable'] },
-    { id: 'M5', text: 'The first bargains of the day are struck at the merchants\' stalls before it is light.', needs: ['market'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
+    { id: 'M5', text: 'The first bargains of the day are struck at the merchants\' stalls before it is light.', needs: ['market', 'tier: ≥ village'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'M6', text: 'The merchants are up before anyone else and already doing business.', needs: [] },
   ]),
 
@@ -130,7 +130,7 @@ export const DAWN_WORK = Object.freeze({
     { id: 'B14', text: 'The first boats are being unloaded at {docks} as it grows light.', needs: ['docks', 'navigable'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'B15', text: 'The stores are opened, and the first grain goes out to be ground.', needs: ['institution: granary', 'institution: mill'] },
     { id: 'B16', text: 'The fires under {bathhouse} are lit before dawn, so the water is hot when the first bathers come.', needs: ['institution: bathhouse'] },
-    { id: 'B17', text: 'The night\'s guard comes down off the walls at first light, and the day\'s guard goes up.', needs: ['walls', 'guardPresence'] },
+    { id: 'B17', text: 'The night\'s guard comes down off the walls at first light, and the day\'s guard goes up.', needs: ['walls', 'paid watch'] },
     { id: 'B18', text: 'People walk the fields first to see how they stand.', needs: ['institution: farmland', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },
     { id: 'B19', text: 'Before they start work, people stop at the elder\'s door to talk it over.', needs: ['office: elders'] }, // WORDS-2 E5 (intake 3): the elders' own form, never a headman's
     { id: 'B20', text: 'Someone is always up early to let the beasts out.', needs: ['livestock', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },

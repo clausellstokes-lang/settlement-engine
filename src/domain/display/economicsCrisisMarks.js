@@ -22,7 +22,7 @@ import { soldAwayLineIn } from './incomeSoldAway.js'; // ROUND 2, wealth
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
 import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
 import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow, yieldLabelOf } from './supplyShown.js';
-import { isCriminalLine, criminalLineWords } from './incomeDisplayName.js'; // CRIME 7: the criminal line carries no house's mark or words
+import { incomeDisplayName, isCriminalLine, criminalLineWords } from './incomeDisplayName.js'; import { institutionHouseLabelShownIn } from './institutionDisplayNameShown.js'; // CRIME 7: the criminal line carries no house's mark or words
 import { liveHouseOf } from '../facts/presence.js'; // BAR3-LABELS-2 L3: the roster house a chain's catalogue house answers to
 import { serviceRowsOf } from '../dossier/entityLinks.js'; // BAR5-CHAINS CC1: the service rows as the Services and Institutions tabs read them
 
@@ -133,7 +133,18 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(incomeLineHad(harvestLineShown(town, soldAwayLineIn(ordinary ?? src?.desc, town)), town), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(incomeLineHad(harvestLineShown(town, soldAwayLineIn(ordinary ?? src?.desc, town), /** @type {{ percentage?: unknown }} */ (src)?.percentage), town), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+}
+
+/**
+ * THE NAME OF AN INCOME'S ROW AS THIS PLACE PRINTS IT (round 3 of 2026-12-26, lands.md class 9): a row that a house brings by itself carries that
+ * house's name on every page, never the catalogue's key with its count; any other row its own label.
+ * @param {unknown} town @param {{ source?: unknown, institution?: unknown } | null | undefined} src @returns {string}
+ */
+export function incomeNameShown(town, src) {
+  const house = src?.institution;
+  if (typeof house === 'string' && house && house === src?.source) return institutionHouseLabelShownIn(house, /** @type {never} */ (town));
+  return String(churchLineShown(incomeDisplayName(src), /** @type {never} */ (town)));
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */
@@ -393,11 +404,15 @@ export function servicesStanding(services, town) {
 
 /** The harvest row's second sentence (`economy/incomeLineSiblings.js :: OWN_HARVEST_LINE`). */
 const LIVED_BY = ' Most people here live by it.';
+/** The share of the income under which nobody can say that most people live by the harvest: a third (round 3 of 2026-12-26, lands.md class 10). */
+const LIVED_BY_FROM = 100 / 3;
 /**
- * The harvest's line where a famine took the food most people lived by (ROUND 1, wealth): what the households grow, and no word on who lives by it now.
- * @param {unknown} town @param {unknown} desc @returns {unknown}
+ * The harvest's line where a famine took the food most people lived by (ROUND 1, wealth), or where the harvest is a small part of what comes in: what the
+ * households grow, and no word on who lives by it.
+ * @param {unknown} town @param {unknown} desc @param {unknown} [share] the row's own share @returns {unknown}
  */
-function harvestLineShown(town, desc) {
+function harvestLineShown(town, desc, share) {
+  if (typeof desc === 'string' && typeof share === 'number' && share < LIVED_BY_FROM && desc.endsWith(LIVED_BY)) return desc.slice(0, -LIVED_BY.length);
   const failed = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { failedSource?: unknown } | null } | null } | null } | null | undefined} */ (town)?.economicState?.foodSecurity?.foodRecord?.failedSource;
   return typeof desc === 'string' && failed && stoppingCrisesOf(/** @type {object} */ (town)).includes('famine') && desc.endsWith(LIVED_BY) ? desc.slice(0, -LIVED_BY.length) : desc;
 }

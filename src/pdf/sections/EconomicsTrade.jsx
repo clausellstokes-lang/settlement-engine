@@ -40,11 +40,9 @@ import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.j
 import { shadowCaptureShown } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's floor
 import { neededNamesOf } from '../../domain/display/criticalImportsShown.js'; // row 1514: the names of the page's line
 import { ordinaryTimesOnPage } from '../lib/crisisMarksOnPage.js';
-import { incomeDescShown, chainOutputsOnCard, exportsEmptyLineShown, NO_EXPORTS_LINE } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L1: the tab's income row
+import { incomeDescShown, incomeNameShown, chainOutputsOnCard, exportsEmptyLineShown, NO_EXPORTS_LINE } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L1: the tab's income row
 import { ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js'; // PDF-2b item 4: the trade's ordinary line, the tab's reading
-import { incomeDisplayName } from '../../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
 import { chainPrintName } from '../../domain/display/chainPrintName.js'; // PDF-CURE MS-1 ROUTES: the slice's own chain filter
-import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page
 
 /** The positions each part of the chapter carries; any other prints at the chapter's end under its own heading. */
@@ -149,7 +147,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
         {e.incomeSources?.length > 0 && e.incomeSources.map((s, i) => (
           <View key={`inc-${i}`} style={{ marginBottom: 3 }} wrap={false}>
             <BarMeter
-              label={safe(cap(churchLineShown(incomeDisplayName(s), settlement) || s.name || 'Source'))} /* CULTURE-TRUE 127 (C2): the label, the key stays */
+              label={safe(cap(incomeNameShown(settlement, s) || s.name || 'Source'))} /* CULTURE-TRUE 127 (C2): the label, the key stays */
               value={s.percentage || 0}
               sublabel={`${num(s.percentage || 0)}%`}
               tone={s.isCriminal ? 'bad' : 'gold'}

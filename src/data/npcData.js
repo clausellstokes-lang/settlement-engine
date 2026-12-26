@@ -3001,8 +3001,13 @@ const TAKES_MONEY_TO_BETRAY = /\bpaid to (?:lose|keep|look|report)\b|\bbeen paid
 const LIES_AND_FORGES = /\blies\b|\blied\b|\bforged\b|\bforging\b|\bfalsif|\bfraudulent|\bmade up\b|\bmaking up\b|\bfabricat/i;
 /** @param {...RegExp} kinds @returns {RegExp} */
 const anyOf = (...kinds) => new RegExp(kinds.map((k) => k.source).join('|'), 'i');
-const WRONGS_ALL = anyOf(TAKES_MONEY_TO_BETRAY, SELLS_PEOPLE_OUT, CHEATS_THOSE_WHO_PAY, ROBS_THOSE_IN_CARE);
-const WRONGS_THOSE_SERVED = anyOf(SELLS_PEOPLE_OUT, CHEATS_THOSE_WHO_PAY, ROBS_THOSE_IN_CARE);
+/** Round 3 of 2026-12-26 (lands.md class 18): the wrongs for gain that the words above missed, read over the whole table of the titles' secrets
+ * (`people/titleSecretsPresentations.js`): what is owed to all is sold to those who pay, stolen goods are dealt in, false things are made to order. */
+const DEALS_FOR_GAIN = /\bsells? (?:the \w+'s )?places\b|\bstolen\b|\bsteals\b|\bfalse (?:floor|bottoms|seals|notes)\b|\bunder a famous mark\b|\bfor (?:someone|those|a family|the family|people|families|buyers) who (?:pays?|paid)\b|\bunless they pay\b|\bif they bring gifts\b|\bthe better gift\b|\bfor a gift\b|\btook a gift\b|\btakes (?:a )?coin\b|\bfor a purse of gold\b|\bkeeps the pay\b|\bdraws pay\b|\bpockets part\b|\bto people who have no right\b|\bbecause its owner paid\b|\bforbidden goods\b|\bthe hides with the brands\b|\bwith the brands cut\b|\bfrom forbidden land\b/i;
+/** And the poor goods sold as sound. */
+const SELLS_POOR_FOR_SOUND = /\banimals that died of sickness\b|\bsweetens sour wine\b|\bbricks short\b|\bsawdust and chalk\b|\bpast its true size\b|\bsold flawed\b|\bbutter from a sick cow\b|\bpoor oak\b|\bgreen timber\b/i;
+const WRONGS_ALL = anyOf(TAKES_MONEY_TO_BETRAY, SELLS_PEOPLE_OUT, CHEATS_THOSE_WHO_PAY, ROBS_THOSE_IN_CARE, DEALS_FOR_GAIN, SELLS_POOR_FOR_SOUND);
+const WRONGS_THOSE_SERVED = anyOf(SELLS_PEOPLE_OUT, CHEATS_THOSE_WHO_PAY, ROBS_THOSE_IN_CARE, SELLS_POOR_FOR_SOUND);
 const DECEIVES = anyOf(LIES_AND_FORGES, CHEATS_THOSE_WHO_PAY);
 /**
  * BAR6-PEOPLE (LAW 10 rule 10e-temper; BRIEF-BAR6 fact (e); vetoable by the owner): A SECRET NEVER DENIES ITS HOLDER'S

@@ -23,7 +23,7 @@ import { groundsStandingOf } from '../facts/groundsStanding.js';
 import { PASS_CHAIN, TOLL_CHAIN, passedHere, tollTakenHere } from '../facts/tollTaken.js';
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
-import { CAMELS_WANTED, LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
+import { CAMELS_WANTED, LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD, VESSEL_TIMBER_WANTED } from '../../data/tradeListDeclarations.js';
 import { goodBucketOf } from '../../data/goodBuckets.js';
 import { goodsOfListName } from '../supply/supplyLaws.js';
 import { REVENUE_HOMES } from '../../data/revenueHomes.js';
@@ -66,6 +66,7 @@ const LUXURY_BY_LABEL = new Map(LUXURY_CLASS.map((row) => [fold(row.text), row])
  */
 function luxuryRowOf(label) {
   if (fold(label) === CAMELS_WANTED.text) return CAMELS_WANTED;
+  if (fold(label) === VESSEL_TIMBER_WANTED.text) return VESSEL_TIMBER_WANTED;
   const goods = goodsOfListName(label);
   if (goods) return goods.some((g) => goodBucketOf(g) === 'luxury') ? { needs: LUXURY_BAND } : null;
   return LUXURY_BY_LABEL.get(fold(label)) ?? null;

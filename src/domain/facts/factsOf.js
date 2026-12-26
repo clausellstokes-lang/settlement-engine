@@ -35,6 +35,7 @@ import { rulingBodyOf } from './rulingBody.js';
 import { sovereignOf } from './sovereign.js'; // BAR6-HOUSES (SV1)
 import { migrationOf } from './migration.js';
 import { warStateOf } from './warState.js';
+import { olderThanMemoryOf } from './olderThanMemory.js';
 import { hasInstitution, liveInstitutionNames, severalStand, severalTavernsStand } from './institutions.js';
 import { populationBandOf } from './populationBand.js';
 import { rivalPowerOf } from './rivalPower.js';
@@ -180,6 +181,8 @@ export function factsOf(record, options = {}) {
     get severalSmithies() { return severalStand(record, 'smith'); },
     get severalMills() { return severalStand(record, 'mill'); },
     get severalTaverns() { return severalTavernsStand(record); },
+    /** nobody living saw the founding (`olderThanMemory.js`) */
+    get olderThanMemory() { return olderThanMemoryOf(record); },
     get stewardRules() { return /** @type {{ powerStructure?: { seat?: { way?: unknown } | null } | null } | null | undefined} */ (record)?.powerStructure?.seat?.way === 'steward'; },
     /** R-AE (CENSUS-1f): THE ONE composite sacred house — a temple-kind house (church, cathedral, shrine, chapel, abbey) ∨ a monastery-kind house (monastery, friary), as the roster names them; `temple` stays narrow */
     get sacredHouse() { return hasInstitution(record, 'temple') || hasInstitution(record, 'monastery'); },

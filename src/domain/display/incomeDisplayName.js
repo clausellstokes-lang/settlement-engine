@@ -11,8 +11,10 @@
  * ⛔ A PRINT goes through the seam; a MATCH never does (the same line `institutionDisplayName.js` draws). A name the map
  * does not hold passes through UNCHANGED, so a DM's own income row is never reworded.
  *
- * A zero-import leaf.
+ * It imports the houses' own label seam alone, which imports nothing.
  */
+
+import { institutionHouseLabel } from './institutionDisplayName.js';
 
 /** @type {Readonly<Record<string, string>>} */
 export const INCOME_DISPLAY_NAMES = Object.freeze({
@@ -60,6 +62,9 @@ export function incomeDisplayName(rowOrName) {
     : (rowOrName && typeof rowOrName === 'object' ? /** @type {{ source?: unknown }} */ (rowOrName).source : null);
   if (typeof raw !== 'string' || !raw) return '';
   if (isCriminalLine(rowOrName)) return CRIMINAL_LINE_NAME;
+  // round 3 of 2026-12-26 (lands.md class 9): a row that a house brings by itself (`townEdit/townWeight.js`) is called as the house's own page calls it
+  const house = /** @type {{ institution?: unknown } | null} */ (typeof rowOrName === 'object' ? rowOrName : null)?.institution;
+  if (typeof house === 'string' && house === raw) return institutionHouseLabel(house) || raw;
   if (Object.hasOwn(INCOME_DISPLAY_NAMES, raw)) return INCOME_DISPLAY_NAMES[raw];
   return Object.hasOwn(INCOME_SENTENCE_CASE, raw) ? INCOME_SENTENCE_CASE[raw] : raw;
 }

@@ -9703,6 +9703,9 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
+          "marks": [
+            "route: isolated"
+          ],
           "text": "No great road feeds {settlement}'s market; it serves the town itself, no more.",
           "slots": [
             "settlement"
@@ -10477,6 +10480,9 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "tier: ≥ village"
+          ],
           "text": "{settlement} still knows why it was first built, and the town has grown well past that since.",
           "slots": [
             "settlement"
@@ -10509,6 +10515,9 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "newcomer",
+          "marks": [
+            "tier: ≥ village"
+          ],
           "text": "People in {settlement} will tell you why it was founded, though the place has long outgrown the reason.",
           "slots": [
             "settlement"
@@ -11809,7 +11818,8 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         {
           "angle": "local",
           "marks": [
-            "institution: monastery"
+            "institution: monastery",
+            "tier: ≤ town"
           ],
           "text": "Those in the monastery keep their own hours, and the rest of {settlement} leaves them to it.",
           "slots": [
@@ -11833,7 +11843,8 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         {
           "angle": "official",
           "marks": [
-            "institution: monastery"
+            "institution: monastery",
+            "tier: ≤ town"
           ],
           "text": "The monastery answers to its own order before it answers to whoever governs {settlement}.",
           "slots": [

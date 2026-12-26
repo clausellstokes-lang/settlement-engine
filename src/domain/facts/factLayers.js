@@ -105,6 +105,7 @@ export const LEAVES = Object.freeze({
   severalSmithies: home('severalSmithies', 1, ['institutions']),
   severalMills: home('severalMills', 1, ['institutions']),
   severalTaverns: home('severalTaverns', 1, ['institutions']),
+  olderThanMemory: home('olderThanMemory', 4, ['history']), // nobody living saw the founding (`olderThanMemory.js`)
   sacredHouse: home('sacredHouse', 1, ['institutions']),
   market: home('market', 1, ['institutions']),
   legalHouse: home('legalHouse', 2, ['availableServices', 'institutions']), // BAR5-THINGS (LAW 4): a house of written law (`legalHouse.js`); layer 2: it reads the services (CLOSE-SWEEP S2)

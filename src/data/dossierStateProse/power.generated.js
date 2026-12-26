@@ -3491,6 +3491,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "angle": "street",
           "marks": [
             "dm-only",
+            "tier: ≥ village",
             "no crisis: occupied"
           ],
           "text": "Officials at {settlement} are badly paid and hardly watched, and a bribe would not be turned away.",

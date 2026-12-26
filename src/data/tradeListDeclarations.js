@@ -54,6 +54,10 @@ export const LUXURY_CLASS = Object.freeze(LUXURY_LABELS.map((text) => Object.fre
 export const CAMELS_WANTED = Object.freeze({ text: 'camel_herds', needs: Object.freeze([]),
   excludes: Object.freeze(['terrain: plains', 'terrain: hills', 'terrain: forest', 'terrain: riverside', 'terrain: coastal', 'terrain: mountain']) });
 
+/** GREAT SHIPS ARE BUILT IN A TOWN AT THE LEAST (round 3 of 2026-12-26, lands.md class 12): a shore's list of what it must bring in is one for every size
+ * (`geographyData.js`), and a thorp with a rough jetty wants no timber for large vessels. @type {Readonly<{ text: string, needs: ReadonlyArray<string>, excludes: ReadonlyArray<string> }>} */
+export const VESSEL_TIMBER_WANTED = Object.freeze({ text: 'timber (for large vessels)', needs: Object.freeze(['tier: ≥ town']), excludes: Object.freeze([]) });
+
 /** @type {ReadonlyArray<string>} */
 export const NOT_A_GOOD = Object.freeze([
   'Transit trade', 'Toll revenue', 'Pass transit trade', 'Toll income', 'Market taxes', 'Transit trade profit',

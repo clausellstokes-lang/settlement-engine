@@ -5,10 +5,9 @@ import { chainFlowFacts } from '../new/SupplyChainsPanel.jsx';
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { chainNeedLine } from '../../domain/display/chainNeedShown.js';
 import { neededNamesOf } from '../../domain/display/criticalImportsShown.js';
-import { chainOutputsOnCard, incomeDescShown, serviceOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js';
+import { chainOutputsOnCard, incomeDescShown, incomeNameShown, serviceOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { printedName } from '../../domain/display/printedNames.js';
-import { incomeDisplayName } from '../../domain/display/incomeDisplayName.js';
 import { revenuesOffTheLists } from '../../domain/display/tradeListDisplay.js';
 import { housesStillNeeded } from '../../domain/display/validationOnPage.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
@@ -30,7 +29,7 @@ function economicsSaid(s) {
     ...v.shownExports.map((e) => goodNamePrinted(tradePillWord(e, 'exports'))), ...v.shownImports.map((e) => goodNamePrinted(tradePillWord(e, 'imports'))),
     ...neededNamesOf(v.unmetNeeds), ...v.shownLocal.map((e) => goodNamePrinted(String(e).replace(/_/g, ' '))),
     ...list(v.food?.rows).map((r) => r.name), v.food?.sentence, v.storesLine, v.foodwaysLine, v.shadow?.dragDesc,
-    ...list(s.economicState.incomeSources).flatMap((src) => [incomeDisplayName(src), incomeDescShown(s, src)]), ...revenuesOffTheLists(s).flatMap((r) => [r.text, r.desc]),
+    ...list(s.economicState.incomeSources).flatMap((src) => [incomeNameShown(s, src), incomeDescShown(s, src)]), ...revenuesOffTheLists(s).flatMap((r) => [r.text, r.desc]),
     ...v.chains.flatMap((chain) => {
       const shown = chainPrintName(chain, s);
       const facts = chainFlowFacts(chain, list(s.institutions).map((i) => i?.name || ''), shown, s);

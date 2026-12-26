@@ -160,6 +160,41 @@ export const PLACE_LINES = Object.freeze([
   // the Celtic roundhouses stand to the size of a village (data/houseNamesByCulture.js): old foundations belong to a town
   where(/\bOld round foundations and earth banks still show between the newer halls\b/g, 'Old round foundations and earth banks still show between the newer halls', ['tier: ≥ town'], 'Old earth banks still show between the houses'),
   where(/\bold round foundations and earth banks still show between the newer halls\b/g, 'old round foundations and earth banks still show between the newer halls', ['tier: ≥ town'], 'old earth banks still show between the houses'),
+  // ROUND 3 OF 2026-12-26, lands (docs/chair/2026-12-26/round-3/lands.md). Class 5: a ship is robbed, and a boat fishes, only where one lands
+  where(/\bbuying stolen ship's stores at night\b/g, 'buying stolen ship\'s stores at night', ['goods by water'], 'buying stolen goods at night'),
+  where(/\bknows what every ship and household in the area has been buying\b/g, 'knows what every ship and household in the area has been buying', ['goods by water'], 'knows what every household in the area has been buying'),
+  where(/\bBuys fish from boats that fished where they are forbidden to, and never asks where the catch came from\b/g, 'Buys fish from boats that fished where they are forbidden to, and never asks where the catch came from', ['navigable'], 'Buys fish at the back door, and never asks where it came from'),
+  where(/\bKeeps the best fishing waters for their own family's boats by telling the others they are fished out\b/g, 'Keeps the best fishing waters for their own family\'s boats by telling the others they are fished out', ['navigable'], 'Keeps the best of what comes in for their own family by telling the others that there was none'),
+  where(/\bThe timber rafts are a month late\b/g, 'The timber rafts are a month late', ['goods by water'], 'The timber carts are a month late'),
+  // class 6: no stream runs in a desert, and no wood grows there
+  unless(/\bPours the dye vats into the stream at night, and the water downstream runs red and blue\b/g, 'Pours the dye vats into the stream at night, and the water downstream runs red and blue', ['terrain: desert'], 'Pours the dye vats out on open ground at night, and the ground there has turned red and blue'),
+  unless(/\bLets the tanning pits drain into the stream, and the water below has turned\b/g, 'Lets the tanning pits drain into the stream, and the water below has turned', ['terrain: desert'], 'Lets the tanning pits drain where they should not, and the ground there has turned foul'),
+  unless(/\bTalks about the trade, but not about the workers or the stream\./g, 'Talks about the trade, but not about the workers or the stream.', ['terrain: desert'], 'Talks about the trade, but not about the workers.'),
+  unless(/\bEasy to talk to, mostly about the woods and where the hunting has been best\./g, 'Easy to talk to, mostly about the woods and where the hunting has been best.', ['terrain: desert'], 'Easy to talk to, mostly about where the hunting has been best.'),
+  unless(/, often with water power, so that it lasts\b/g, ', often with water power, so that it lasts', ['terrain: desert'], ' so that it lasts'),
+  unless(/ here, often by water power, and comes out hard-wearing\b/g, ' here, often by water power, and comes out hard-wearing', ['terrain: desert'], ' here, and comes out hard-wearing'),
+  unless(/, often by water power, so that it wears well\b/g, ', often by water power, so that it wears well', ['terrain: desert'], ' so that it wears well'),
+  unless(/\bLocal forest is managed so that it can be felled every year\b/g, 'Local forest is managed so that it can be felled every year', ['terrain: desert'], 'The woodland here is managed so that it can be felled every year'),
+  // class 8: no road crosses another, and nobody comes from far away, where no road reaches
+  unless(/\bSomething is left at the crossroads at each new moon\./g, 'Something is left at the crossroads at each new moon.', ['route: isolated'], 'Something is left on the path outside at each new moon.'),
+  unless(/\bdestroyed the other supply route to make the goods scarce\b/g, 'destroyed the other supply route to make the goods scarce', ['route: isolated'], 'destroyed a store to make the goods scarce'),
+  unless(/\bmeans to destroy the other supply route, so that goods grow scarce\b/g, 'means to destroy the other supply route, so that goods grow scarce', ['route: isolated'], 'means to destroy a store, so that goods grow scarce'),
+  unless(/^The biggest trading days of the year, with merchants from distant regions\.$/g, 'The biggest trading days of the year, with merchants from distant regions.', ['route: isolated'], 'The biggest trading days of the year, with the few merchants who come.'),
+  unless(/^Once-a-year market drawing merchants from across the region\.$/g, 'Once-a-year market drawing merchants from across the region.', ['route: isolated'], 'A market held once a year, for the people here and the few merchants who come.'),
+  unless(/\bMerchants come from other lands, and letters of credit are taken\./g, 'Merchants come from other lands, and letters of credit are taken.', ['route: isolated'], 'Few merchants come, and letters of credit are taken.'),
+  // class 11: one taproom, one smithy and everybody known by name are no metropolis
+  unless(/\bIn ([^.]+?)'s taproom they drink to\b/g, "In $1's taproom they drink to", ['several taverns'], "In $1's taverns they drink to"),
+  where(/\bSpeaks gently, and knows every family by its children\./g, 'Speaks gently, and knows every family by its children.', ['tier: ≤ town'], 'Speaks gently, and remembers every child they brought into the world.'),
+  where(/\bKnows every household by the bread it buys, and talks while serving\./g, 'Knows every household by the bread it buys, and talks while serving.', ['tier: ≤ town'], 'Knows the regulars by the bread they buy, and talks while serving.'),
+  unless(/\band the smithy buys the metal\b/g, 'and the smithy buys the metal', ['several smithies'], 'and the smiths buy the metal'),
+  unless(/\bLocal ore feeds the smithy, so metalwork here does not depend on the trade route\./g, 'Local ore feeds the smithy, so metalwork here does not depend on the trade route.', ['several smithies'], 'Local ore feeds the smithies, so metalwork here does not depend on the trade route.'),
+  where(/\bFood is sold at the market, and meals are eaten together\./g, 'Food is sold at the market, and meals are eaten together.', ['tier: ≤ town'], 'Food is sold at the market, and families eat together.'),
+  // class 14: a stone worn nameless, a feud and a family older than memory want a place whose founding nobody living saw
+  where(/ The oldest markers have lost their names to the weather and are kept clear anyway\./g, ' The oldest markers have lost their names to the weather and are kept clear anyway.', ['older than memory'], ''),
+  where(/\bTwo families have been feuding over a boundary marker for longer than anyone can remember\./g, 'Two families have been feuding over a boundary marker for longer than anyone can remember.', ['older than memory'], 'Two families have been feuding over a boundary marker since the first years here.'),
+  where(/\bThe same family has led this place for as long as anyone remembers\./g, 'The same family has led this place for as long as anyone remembers.', ['older than memory'], 'The same family has led this place since the founding.'),
+  where(/\bfilled generations ago, so\b/g, 'filled generations ago, so', ['older than memory'], 'are full, so'),
+  where(/\bfilled generations back, so\b/g, 'filled generations back, so', ['older than memory'], 'are full, so'),
 ]);
 
 /**
@@ -215,4 +250,8 @@ export const HOUSES_IN_A_DESERT = Object.freeze([
   unless(HOUSES.hamlet, '$&', ['terrain: desert'], 'Small houses with low, flat roofs.'),
   unless(HOUSES.village, '$&', ['terrain: desert'], 'Low houses with flat roofs and thick walls.'),
   unless(HOUSES.town, '$&', ['terrain: desert'], 'Houses of more than one floor, with flat roofs and thick walls.'),
+  // a people whose own word for its houses is timber (round 3 of 2026-12-26)
+  unless(/^Timber houses of more than one floor, each in its own yard\.$/g, '$&', ['terrain: desert'], 'Houses of more than one floor, each in its own yard.'),
+  unless(/^Timber houses of several storeys, set round yards\. The poor rent by the room\.$/g, '$&', ['terrain: desert'], 'Houses of several storeys, set round yards. The poor rent by the room.'),
+  unless(/^Timber houses of several storeys, packed close round their yards, with suburbs all about\.$/g, '$&', ['terrain: desert'], 'Houses of several storeys, packed close round their yards, with suburbs all about.'),
 ]);

@@ -78,7 +78,7 @@ export const FOOD_CULTURE = Object.freeze({
     { id: 'A5', text: 'Most days there is a simple stew, and whatever else can be had.', needs: [] },
     { id: 'A6', text: 'Supper is a pot of stew over the fire, and there is usually enough to go round.', needs: [] },
     { id: 'A7', text: 'Nobody here goes hungry, though few eat richly.', needs: ['prosperity: < comfortable'], excludes: ['theft for want', 'food: = pressured'] }, // WORDS-2, G6 #8: a printed Pressured says the place falls short
-    { id: 'A8', text: 'Most meals here are fish, fresh or dried.', needs: ['fish'] },
+    { id: 'A8', text: 'Most meals here are fish, fresh or dried.', needs: ['fish'], excludes: ['source spent'] },
     { id: 'A9', text: 'People live mostly on bread, with whatever else they can add to it.', needs: ['grain'] },
     { id: 'A10', text: 'What the hunters bring home goes into the common pot and is made to last.', needs: ['game'] },
     { id: 'A11', text: 'What the herds give fills out plain meals.', needs: ['livestock'] },

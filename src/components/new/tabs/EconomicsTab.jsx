@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'; import { useCarriedState } from '../../dossier/carriedOver.js'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import React, { useMemo } from 'react'; import { useCarriedState } from '../../dossier/carriedOver.js';
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; import { usedTool } from '../../../lib/usage.js';
 import FilterChoice from '../../organic/FilterChoice.jsx';
 import '../../../styles/organicDevices.css';
@@ -29,9 +29,9 @@ import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { outputInWords } from '../../../domain/display/outputInWords.js';
 import { complexityLabelShown } from '../../../domain/display/labelBands.js';
-import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, servicesStanding, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { econOrdinaryTimesLine, incomeDescShown, incomeNameShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, servicesStanding, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
-import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
+import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
   economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner,
   FOOD_UNIT, upperFirst,
@@ -227,7 +227,7 @@ function LedgerFlows({ eco, town, offerAudience, exports }) {
           needLine && <p key="n">{needLine}</p>,
           chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
           chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
-          ...incomeEntries.filter((incomeEntry) => !f.incomeStopped(incomeEntry)).map((incomeEntry) => <p key={`i-${incomeEntry.source}`}>Contributes {incomeDisplayName(incomeEntry) === printed ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}.</p>), // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
+          ...incomeEntries.filter((incomeEntry) => !f.incomeStopped(incomeEntry)).map((incomeEntry) => <p key={`i-${incomeEntry.source}`}>Contributes {incomeNameShown(town, incomeEntry) === printed ? null : <>to <strong>{incomeNameShown(town, incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}.</p>), // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
         ].filter(Boolean);
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
@@ -321,7 +321,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
-              const at = itemPartAddress('income', src); const printed = String(churchLineShown(incomeDisplayName(src), s)); const kept = own(at, ['desc']) ? stands(at, ['desc']) : !!shownDesc;
+              const at = itemPartAddress('income', src); const printed = incomeNameShown(s, src); const kept = own(at, ['desc']) ? stands(at, ['desc']) : !!shownDesc;
               return { name: <>{printed}{src.desc && at && <PartMarks address={at} label={printed} quill />}</>, note: kept ? <FieldWords part={at} field={['desc']}>{shownDesc}</FieldWords> : null, figure: String(src.percentage) };
             })}
             closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {orderByName(revenuesOffTheLists(s), (r) => r.text).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />

@@ -37,7 +37,7 @@ import { FAMILY_WORDS, LUXURY_NEED, familiesOf, meets, wordsOf } from './critica
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { idOfHouse, impliedGroundsOf, ventureOnPage } from './supplyStory.js'; // NEED-ATOM: two more of its names (no new module)
 import { chainPrintName } from '../display/chainPrintName.js';
-import { CAMELS_WANTED, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js'; // their home (imports nothing; FR13 (a))
+import { CAMELS_WANTED, LUXURY_CLASS, NOT_A_GOOD, VESSEL_TIMBER_WANTED } from '../../data/tradeListDeclarations.js'; // their home (imports nothing; FR13 (a))
 import { RESOURCE_DISPLAY_LABELS } from '../display/resourceDisplayName.js'; // RULING-R (R8 luxury): the Resources tab's own labels
 import { filterDeclared, lineText } from './drawDeclared.js'; // the kernel's door the luxury pool is read through (FR15)
 
@@ -82,7 +82,7 @@ function keptOnImports(list, record, exports) {
     const label = fold(labelOf(raw));
     return !NOT_A_GOOD_SET.has(label) && !exported.has(label);
   });
-  const declared = kept.map((raw) => { const label = fold(labelOf(raw)); if (label === CAMELS_WANTED.text) return { ...CAMELS_WANTED, text: raw }; const row = luxuryRowOf(label); return row ? { text: raw, needs: row.needs } : raw; });
+  const declared = kept.map((raw) => { const label = fold(labelOf(raw)); if (label === CAMELS_WANTED.text) return { ...CAMELS_WANTED, text: raw }; if (label === VESSEL_TIMBER_WANTED.text) return { ...VESSEL_TIMBER_WANTED, text: raw }; const row = luxuryRowOf(label); return row ? { text: raw, needs: row.needs } : raw; });
   const tier = typeof record.tier === 'string' ? record.tier : undefined;
   return filterDeclared(declared, { facts: () => ({ tier, terrain: landOf(/** @type {{ config?: Record<string, unknown> | null }} */ (record).config) }), poolId: 'trade-list:imports', surface: 'economics', drawKind: 'A' })
     .map((line) => String(lineText(line)));

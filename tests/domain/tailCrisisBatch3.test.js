@@ -64,7 +64,7 @@ const FALSE = [
   ['r2s-slave_revolt-thorp-2', 'Elders: holds the seat', 'of the Rebels, who speaks for a power that the crisis brought forward, is stirring it.'], // 11668
   // RE-KEYED 2026-12-25: city-30 -> city-2, why: the treater of 30 is of the Arcane since ad7bff3717 (the people of a conflict, the ranks); the lowest of its family whose holder is of the Officials
   ['r2s-indebted-city-2', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
-  ['r2r-thorp-25', 'Elders: holds the seat', 'it is aimed at Tlacoton of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
+  ['r2r-thorp-25', 'Elders: holds the seat', 'the target is Tlacoton of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
   ['r2r-hamlet-4', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, who speaks for a power that the crisis brought forward, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's; R1 CRISIS, class 7: the split itself raised the bloc
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall
   // ("whoever wins it over decides how the insurgency goes"); the lowest r2s-insurgency-town whose hook names the Guard as the loser is

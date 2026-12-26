@@ -13,7 +13,8 @@
  *      by what stands here (`crisisLinesHere.js`);
  *   6. a line that another line of the same history denies, in the words both bear (`historyBesideItself.js`);
  *   7. a lasting effect that claims an office, a court, a law or a second congregation of today, asked of the record (`standsToday.js`),
- *      and an event whose sentence told another moment than its name and its years (`data/historySaidOfToday.js`).
+ *      and an event whose sentence told another moment than its name and its years (`data/historySaidOfToday.js`);
+ *   8. a harbour, a river, a wood or a mountain trade that the land of today denies (`historyOnTheLand.js`).
  * A line the maker edited is never touched. The record handed back is the same object where nothing moves; memoised.
  * Pure: no randomness, no clock, no write.
  *
@@ -33,6 +34,7 @@ import { stressTypesOf } from '../people/stressPowerFaces.js';
 import { effectHere, sidesHere } from './tensionSidesHere.js'; import { crisisLineHere } from './crisisLinesHere.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 import { madeFrom } from './storedRecord.js';
+import { eventOnTheLand, reasonOnTheLand, trialOnTheLand } from './historyOnTheLand.js';
 
 /** @typedef {Record<string, unknown>} Row */
 /** @typedef {{ templateType?: unknown, description?: unknown }} EventRow */
@@ -53,6 +55,8 @@ const SPELLINGS = Object.freeze([
   [/\bagricultural market center\b/g, 'agricultural market centre'],
   [/\bthe neighboring kingdom\b/g, 'the neighbouring kingdom'],
   [/\bto audit officials afterward\b/g, 'to audit officials afterwards'],
+  [/\ba great trade house that outgrew every other settlement in the region\b/g, 'a great trade house that outgrew every rival in the region'], // round 3: a house outgrows no settlement
+  [/\broyal decree, and a century of money forced into the place\b/g, "royal decree, with the crown's money behind it"], // round 3: no place is founded by a century
   [/\barmed negotiation\b/g, 'armed coercion'], // R2 PERSONS, class 1: the tension of today called it so already
 ]);
 
@@ -201,7 +205,7 @@ function mapped(rows, each) {
 function eventShown(event, h, s) {
   const row = turned(event, (line, key) => {
     if (isMakersWords(s, line)) return line;
-    const said = spelled(key === 'lastingEffects' || key === 'description' ? historyLineToday(line, s) : line);
+    const said = key === 'lastingEffects' || key === 'description' ? eventOnTheLand(spelled(historyLineToday(line, s)), s) : spelled(line); // round 3: the land of today bears it
     if (key === 'lastingEffects') return effectHere(effectOfToday(effectBeside(said, event, standsToday(s)), s), s); // the place asks first whether the thing stands, then the wealth whether it is still kept up
     return key === 'description' ? occupiersBeside(eventAtItsMoment(eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h), event, standsToday(s)), stressTypesOf(s).has('occupied')) : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
@@ -263,13 +267,13 @@ export function withHistoryShown(settlement) {
   const each = (/** @type {Row} */ event) => eventShown(event, h, s);
   const history = {
     ...own,
-    ...('founding' in h ? { founding: turned(h.founding, (line, key) => (isMakersWords(s, line) ? line : key === 'initialChallenge' ? trialBeside(spelled(line), /** @type {Row} */ (h.founding)) : key === 'foundedBy' ? founderBeside(spelled(line), /** @type {Row} */ (h.founding))
+    ...('founding' in h ? { founding: turned(h.founding, (line, key) => (isMakersWords(s, line) ? line : key === 'initialChallenge' ? trialOnTheLand(trialBeside(spelled(line), /** @type {Row} */ (h.founding)), s) : key === 'reason' ? reasonOnTheLand(spelled(line), s) : key === 'foundedBy' ? founderBeside(spelled(line), /** @type {Row} */ (h.founding))
       : key === 'stressNote' ? crisisLineHere(spelled(line), s) : spelled(line)), (key) => mine(`founding.${key}`)) } : {}),
     ...('historicalEvents' in h ? { historicalEvents: mapped(h.historicalEvents, each) } : {}),
     ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, each) } : {}),
     ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, (line, key) => (key === 'annotation' ? legacyNoteBeside(spelled(line), row, standsToday(s)) : spelled(line)), () => false)) } : {}),
     ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => ofToday(turned(row, (line, key) => (isMakersWords(s, line) ? line :
-      key === 'description' ? placeLineShown(dangerBeside(eventLineBeside(spelled(toldToday(row, h.historicalEvents)), {}, h), s), s) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
+      key === 'description' ? eventOnTheLand(placeLineShown(dangerBeside(eventLineBeside(spelled(toldToday(row, h.historicalEvents)), {}, h), s), s), s) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
   };
   const told = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
   const origin = originShown(s, /** @type {Row | null | undefined} */ (h.founding));

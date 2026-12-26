@@ -1295,7 +1295,7 @@ contradict** it (R-DST-C).
 3. `[unfolding · colour]` {settlement}'s fortunes will not mend for as long as it stays hungry; the next good harvest matters more to them than any trade.
 
 **FOOD AND PROSPERITY: the cost of food weighs on the town** *(type penalty)*
-1. `[ledger · no crisis: under_siege]` {settlement} is the poorer for what it spends on bringing food in or making up the shortfall.
+1. `[ledger · food brought in · no crisis: under_siege]` {settlement} is the poorer for what it spends on bringing food in or making up the shortfall.
 2. `[street · colour]` A good part of what households at {settlement} earn goes on food, and that leaves the town a little poorer than its trades alone would make it.
 3. `[unfolding · colour]` {settlement} will not do as well as its work deserves for as long as food costs it this much.
 
@@ -1402,7 +1402,7 @@ sentence in two voices. **No named deaths.**
 **HOW THE NEED IS MET: much of it brought in**
 1. `[visitor · no crisis: plague_onset · no crisis: under_siege]` Food comes into {settlement} most days, since a good part of what the town eats is grown elsewhere.
 2. `[ledger · no crisis: plague_onset · no crisis: famine · no crisis: under_siege]` {settlement} grows only part of what it eats; the rest is brought in.
-3. `[street · no crisis: plague_onset · no crisis: under_siege]` A good part of what {settlement} eats is brought in, and everyone knows when the next load is due.
+3. `[street · tier: ≤ town · no crisis: plague_onset · no crisis: under_siege]` A good part of what {settlement} eats is brought in, and everyone knows when the next load is due.
 4. `[ledger · crisis: under_siege]` {settlement} grew only part of what it ate before the siege, and since then hardly any of the rest gets through.
 
 **HOW THE NEED IS MET: part of it by magic**
@@ -1903,7 +1903,7 @@ shape.
 5. `[street · no crisis: under_siege · critical import brought in]` Everyone at {settlement} who works with {good} knows the country here does not give enough of it, and that the rest must come from outside.
 6. `[counterforce · no crisis: under_siege]` No amount of work brings enough {good} out of the country around {settlement} for what the place does with it.
 7. `[threshold · no crisis: under_siege · critical import brought in]` Some of {settlement}'s work stops when its {good} runs out, since too little comes from nearby.
-8. `[unfolding · no crisis: under_siege · critical import brought in]` What {good} {settlement}'s work needs comes in from outside, because the country around the place cannot supply enough of it.
+8. `[unfolding · no crisis: under_siege · critical import brought in]` {settlement}'s work needs {good} from outside, because the country around the place cannot supply enough.
 9. `[ledger · no crisis: under_siege · critical import brought in]` {settlement} buys {good} as a matter of course, since its work needs it and the land around does not give it.
 
 **CRITICAL IMPORT: the land cannot give it** *(the `reasons` entry names the terrain alone)*
@@ -2637,7 +2637,7 @@ own entailment and licenses nothing about who runs it.
 **capture pressure ADVANCING (weak security, poor prosperity)** *(every variant `dm-only`)* {colour}
 1. `[unfolding · dm-only · tier: ≥ village · no crisis: threat · no crisis: wartime · no watch]` Criminal money would go a long way with the officials of {settlement}. The town is poor and its streets are badly watched.
 2. `[ledger · dm-only · tier: ≥ village · no crisis: threat · no crisis: wartime · no watch]` It gets easier each season to buy an official at {settlement}. The town stays poor, the streets stay badly guarded, and the {seat} does nothing about either.
-3. `[street · dm-only · no crisis: occupied]` Officials at {settlement} are badly paid and hardly watched, and a bribe would not be turned away.
+3. `[street · dm-only · tier: ≥ village · no crisis: occupied]` Officials at {settlement} are badly paid and hardly watched, and a bribe would not be turned away.
 4. `[ledger · dm-only · tier: ≤ hamlet]` {settlement} is too poor to pay the few people who hold office here, and anyone with money to spare could buy their goodwill cheaply.
 5. `[ledger · dm-only · tier: ≥ village · crisis: threat · no crisis: occupied]` Whoever holds {settlement}'s streets now, nobody is watching its officials, and they are paid poorly enough to be bought.
 6. `[unfolding · dm-only · tier: ≥ village · crisis: wartime]` The war has everyone's attention, and {settlement}'s officials are left to themselves on pay that makes a bribe hard to refuse.
@@ -7149,7 +7149,7 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 **`MARKET-NARROW`** {colour · market}
 1. `[ledger]` {settlement}'s market serves the town itself; little passes through that was not always coming here.
 2. `[street · market]` {settlement}'s market is where its own people trade with each other, more than with anyone from outside.
-3. `[counterforce]` No great road feeds {settlement}'s market; it serves the town itself, no more.
+3. `[counterforce · route: isolated]` No great road feeds {settlement}'s market; it serves the town itself, no more.
 
 **`ENTREPOT`** {crisis-scoped · market}
 1. `[ledger · crisis: any · no crisis: under_siege · no crisis: plague_onset · no crisis: hunger · tier: ≥ town]` {settlement}'s market handles more than the town could ever use; the difference is the town's living.
@@ -7222,11 +7222,11 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 
 **`FOUNDED-OLD`** {colour}
 1. `[elder]` {settlement} was made for a purpose that is {timeband_age} now, and has been added to every year since.
-2. `[ledger]` {settlement} still knows why it was first built, and the town has grown well past that since.
+2. `[ledger · tier: ≥ village]` {settlement} still knows why it was first built, and the town has grown well past that since.
 3. `[visitor]` Generations of patching and rebuilding have nearly hidden the plan {settlement} was laid out to.
 4. `[traveller]` The oldest part of {settlement} is its middle, and the newer houses have been built outward from there.
 5. `[local]` Families in {settlement} still point out where the first houses stood, though few of them look as they first did.
-6. `[newcomer]` People in {settlement} will tell you why it was founded, though the place has long outgrown the reason.
+6. `[newcomer · tier: ≥ village]` People in {settlement} will tell you why it was founded, though the place has long outgrown the reason.
 7. `[official]` {settlement} has been added to so often that little of its first building is left standing.
 
 **`GROWN-UNRECORDED`** {colour}
@@ -7567,9 +7567,9 @@ no compass word, no real-world place, no named analogy.*
 
 **`GREAT HOUSE: monastery`**
 1. `[traveller · institution: monastery · no crisis: under_siege]` Robed monks and nuns are a common sight on the way into {settlement}.
-2. `[local · institution: monastery]` Those in the monastery keep their own hours, and the rest of {settlement} leaves them to it.
+2. `[local · institution: monastery · tier: ≤ town]` Those in the monastery keep their own hours, and the rest of {settlement} leaves them to it.
 3. `[newcomer · institution: monastery · no institution: tavern · no crisis: under_siege]` Anyone new to {settlement} who needs a meal or a bed is sent to the monastery.
-4. `[official · institution: monastery]` The monastery answers to its own order before it answers to whoever governs {settlement}.
+4. `[official · institution: monastery · tier: ≤ town]` The monastery answers to its own order before it answers to whoever governs {settlement}.
 
 ---
 

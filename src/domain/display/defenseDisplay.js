@@ -181,7 +181,7 @@ export function criminalOpNote(name) {
     return 'Honest-looking houses that clean criminal money and hide what goes on behind them.';
   // BAR6-CRIME (LAW 5 widened, office): "the law", not "the watch": a gang house stands where no watch does
   if (n.includes('gang') || n.includes('street'))
-    return 'Some streets are held by violence, and the businesses on them pay to be left alone.';
+    return 'A gang wants money from the businesses on some of the streets, and they pay to be left alone.'; // round 3 of 2026-12-26 (lands.md class 19): true beside "Safe" too
   if (n.includes('gambling'))
     return 'Gambling without a licence. The takings feed the wider criminal network, and the debts drive people to crime.';
   if (n.includes('underground'))
@@ -304,6 +304,16 @@ function twoPractitioners(names, settlement) {
 }
 
 /**
+ * WHAT THOSE WHO WORK MAGIC HERE CAN DO FOR THE DEFENCE (round 3 of 2026-12-26, lands.md class 16). A hedge wizard has the smallest spells alone, as the
+ * house's own page says; one who travels is here now and then.
+ * @param {ReadonlyArray<string>} names the houses and people as the record names them @returns {string}
+ */
+function whatTheyWard(names) {
+  if (!names.length || !names.every((name) => /^(?:Traveling |Travelling )?hedge wizard$/i.test(name))) return 'detection, wards and counterspells.';
+  return names.every((name) => /^Travell?ing /i.test(name)) ? 'small spells only, and only on the days of a visit.' : 'small spells only, and no match for a trained mage.';
+}
+
+/**
  * Supporting-capabilities cards (economic backing, arcane support, legal, medical,
  * logistics, and naval when coastal). Computed from defense scores + institution
  * presence flags (economicState.compound.inst). Returns an array of
@@ -415,7 +425,7 @@ export function deriveSupportingCapabilities(settlement) {
       // `hasMagicInst === false` while being anything but conventional. The note now says
       // what is missing (arcane practitioners) and what follows from that specifically.
       note: arcane
-        ? `${twoPractitioners(wardersNamed(r), r)}: detection, wards and counterspells.`
+        ? `${twoPractitioners(wardersNamed(r), r)}: ${whatTheyWard(wardersNamed(r))}`
         // BAR2-LABELS (C1229, LB1's one home): where a magical service is made here (`magicServiceMade`), someone works
         // magic, so the row says only what the defence lacks.
         : magicServiceMade(r) || magicSpokenOfHere(r) ? ARCANE_NONE_WITH_SERVICE : ARCANE_NONE,

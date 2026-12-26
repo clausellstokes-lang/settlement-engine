@@ -839,6 +839,7 @@ const WORD_CORRECTIONS = Object.freeze([
   { pool: 'DS-GEN-17 :: GREAT HOUSE: monastery', vid: 2, from: 'af30febb25006fb246cee188a046363742c36d80a356a5ac07bc007811e27a50', to: 'c0c26559976150e0122d881db30047b40fc5ad6d72a99bef0f668ed873b0385b', ruling: 'SLIPS PLACE (2026-12-25), round 1 of the place: the monastery whoever lives there, and help that may come from elsewhere' },
   { pool: 'DS-GEN-17 :: GREAT HOUSE: monastery', vid: 3, from: '99e6da369c37d54a771a379c4bfcb2df0e5f4e746fe456df07a70190d32aa7d5', to: '40f7ca6af76fda145db1f90c3f8e3bee5230877bafdbc00fdfabff73fc86713a', ruling: 'SLIPS PLACE (2026-12-25), round 1 of the place: the monastery whoever lives there, and help that may come from elsewhere' },
   { pool: 'DS-GEN-17 :: GREAT HOUSE: monastery', vid: 4, from: '6e6b90d1eb064aa356dfb09954c27a131960455c0c4f5039c909ee48fd6e95ec', to: '0dc22993e6fe0c3b60cffb0e744d003ac47f5b9085854eab05b9a2d75a83d6e8', ruling: 'SLIPS PLACE (2026-12-25), round 1 of the place: the monastery whoever lives there, and help that may come from elsewhere' },
+  { pool: 'DS-ECO-12 :: CRITICAL IMPORT: a house needs what the land lacks', vid: 8, from: '47efc7ccef142381d4b8a4ee2e6539736c476d5d465208304a9a58567aaee319', to: 'f5c7f49ad6767e695eba6e9a9de26f5ceccf92bc450a6c365b717f5242c49fb3', ruling: 'R3 LANDS (2026-12-26), class 20: a good in the plural beside a verb in the singular' },
 ]);
 
 async function readNumberingBaseline() {
