@@ -56,7 +56,7 @@ export const GATHERING_NAMED = frozen([
   { id: 'N14', text: 'In the evenings people are at {inn} or out on the common.', needs: ['institution: commonGrazing', 'institution: tavern'], excludes: ['crisis: under_siege', 'crisis: occupied', 'crisis: slave_revolt', 'crisis: plague_onset'] },
   { id: 'N15', text: 'Most of the talk goes on by {sacred} or out on the common.', needs: ['institution: commonGrazing', 'sacredHouse'], excludes: ['crisis: under_siege'] },
   { id: 'N16', text: 'After a service people stay talking on the steps of {church}. On other days they meet where the water is drawn.', needs: ['church', 'institution: waterSource'], excludes: ['crisis: plague_onset'] },
-  { id: 'N17', text: 'People talk in the fields while they work, and gather by {sacred} when the work is done.', needs: ['sacredHouse', 'institution: farmland', 'tier: ≤ village'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
+  { id: 'N17', text: 'People talk in the fields while they work, and gather by {sacred} when the work is done.', needs: ['sacredHouse', 'institution: farmland', 'tier: ≤ village'], excludes: ['crisis: under_siege', 'crisis: occupied', 'crisis: slave_revolt', 'crisis: plague_onset'] },
   { id: 'N18', text: 'Of an evening people sit out at their doors, and by day they meet by {sacred}.', needs: ['sacredHouse', 'institution: dwellings'], excludes: ['crisis: occupied', 'crisis: slave_revolt', 'crisis: plague_onset'] },
   { id: 'N19', text: 'People talk in the queue at {mill}, and again where the water is drawn.', needs: ['institution: mill', 'institution: waterSource'] },
   { id: 'N20', text: 'At {mill} and at {market} the talk is of prices and of one another.', needs: ['institution: mill', 'market'] },

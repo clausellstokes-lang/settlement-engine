@@ -162,7 +162,7 @@ export const TIE_LINE_ASKS = Object.freeze({
     0: all(bothLongHere, (r, s, f) => f.aged(r, 24) && f.aged(s, 24)), 1: bothLongHere, 2: all(bothLongHere, (r, s, f) => f.aged(r, 40) && f.aged(s, 40)), 5: bothLongHere,
   }),
   mutual_leverage: Object.freeze({ 5: all((r, s) => keepsWord(r) && keepsWord(s)) }),
-  wary_alliance: Object.freeze({ 1: loneTie, 9: loneTie, 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal'), 8: (r, s, f) => !f.opposed(r, s) }), // 8, ROUND 3, crises (19): who stirs a crisis and whom it is aimed at want no same thing
+  wary_alliance: Object.freeze({ 1: loneTie, 9: loneTie, 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal'), 8: all((r, s, f) => !f.opposed(r, s)) }), // 8, ROUND 3, crises (19): who stirs a crisis and whom it is aimed at want no same thing
   genuine_respect: Object.freeze({ 2: all((r, s) => keepsWord(r) && keepsWord(s)), 4: bothLongHere, 7: all((_r, s) => keepsWord(s)) }),
   patron_favour: Object.freeze({ 1: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 5: bothLongHere }),
   elder_counsel: Object.freeze({ 0: all((r) => keepsWord(r)), 1: all(elder(4), bothLongHere), 3: all((r) => keepsWord(r)), 4: all((r, _s, f) => !f.isNew(r)), 7: all((r, s, f) => f.bestPlace(r) < f.bestPlace(s)) }),
@@ -333,6 +333,8 @@ function hooksThatFit(s, stored, f, facts) {
 // ── A SECRET, A LOOK, A WANT, A PLACE ────────────────────────────────────────────────────────────────────────────────
 /** A secret that rests on public money or public orders. */
 const OF_PUBLIC_OFFICE = /embezzling civic funds|taxes they collect|enforcing the rationing order|emergency stores three months ago|false harvest figures|They falsified the count|They signed alone under pressure|side payments to the creditor|a default they will have to answer for|Enforces the quarantine order|Falsified the first count|closed the settlement to new arrivals|selling residency papers|^Diverted the (?:relief|coin)|under-declaring the settlement|conscription rolls|^Authorized (?:the seizure|an illegal sortie)|contact inside the council|in exchange for opening a gate|governing power has refused to authorize|work they authorized six months ago|^Sent out the band|surrender terms|supplies they declared destroyed|falsified the reports to record|defence they organize|quartermasters and their own|Owes their position under the occupation/;
+/** A secret about the stores or the seat of the place itself. */
+const OF_THE_SEAT = /^Has been under-declaring the settlement's stores to the requisition officers|^Has agreed to hand over authority to an outside power/;
 /** A secret of the old faith's own people. */
 const OF_THE_FAITH = /deeds and endowments of the old religious|senior figure in the old faith|^Staged the 'miracle'/;
 /** @type {ReadonlyArray<readonly [RegExp, OwnAsk]>} */
@@ -343,7 +345,7 @@ const SECRET_ASKS = Object.freeze([
   [/^Is themselves a newcomer/, (c, f) => f.aged(c, 26)],
   [/for decades$/, (c, f) => f.aged(c, 40)],
   [/^Is the infiltrator, placed here by outsiders before/, (c, f) => !f.rules(c) && f.fromHere(c) !== true],
-  [/^Has been under-declaring the settlement's stores to the requisition officers|^Has agreed to hand over authority to an outside power/, (c, f) => f.inPublicOffice(c)], // only who answers for the stores or the seat can do either
+  [OF_THE_SEAT, (c, f) => f.inPublicOffice(c) && !(Array.isArray(c.memberships) && !c.memberships.length)], // only who answers for the stores or the seat can do either, and nobody who stands outside the powers
   // ROUND 3, crises (18): whoever leads today came to power after the one who was placed here
   [/^Has a gift for magic that they have always hidden/, (c) => !isPractisingNpc(c) && !(c.institution?.kind === 'house' && isArcaneInstitution({ name: c.institution.key }))], // who lives by magic hides no gift for it
 ]);

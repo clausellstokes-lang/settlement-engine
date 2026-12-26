@@ -26,7 +26,39 @@ Field: the five crises no round had read (recently_betrayed, infiltrated, insurg
 - Whatever stands under "After the join, or not this lane's" in crises.md.
 
 ## New words
-PENDING
+1. "Food is short already, and every newcomer has to be fed. There will not be work for everyone, and some newcomers will steal." Crisis and Overview, the newcomers beside a famine or a siege; the second sentence stood.
+2. "No one can earn a normal living while the famine lasts, and what coin people still have goes on food." Crisis, a famine beside a war, a debt or an occupation.
+3. "People are afraid, and more is spent on defence." Crisis, the raids beside a siege; the first half of the old line is gone.
+4. "Taxes are disputed, and some households no longer pay at all. Only force keeps the government going." Crisis, a rising beside an occupation; the first sentence stood.
+5. "... has grown bolder: beasts go missing from the fields, and ..." Crisis, the account of the raids beside a siege; the forge's own words where nothing is brought in.
+6. "The opposition to {seat} in {place} is patient. It keeps to the rules where it can, and it means to take the settlement over whole." Overview, the pressure of a rising; "It is not far off." stands after it.
+7. "Some of those who defy the government are armed. Patrols have changed their routes, and nobody is sure whose side a neighbour is on." Defence, public order; in a small place without the patrols.
+8. "{place}'s gate stands open. Further in ..." Overview, the arrival; "and unmanned" is gone where a guard stands.
+9. "From the gate of {place} you can see the market, deserted and ringed by guards. Chains lie on the ground, but nobody is in them." Overview, the arrival in a slave revolt.
+10. "Many of {place}'s young men have left. Much of the work at the stalls and in the fields falls to the old, the very young and the women, and ..." Overview, the arrival in a war that took a third of them.
+11. "Sooner or later they will have to bargain, and neither will say so first." Overview, the pressure of a slave revolt.
+12. "Whoever has food is listened to now." Defence, public order in a famine.
+13. "it already carries more weight than whoever holds the seat", "they already carry ...", "it holds what the crisis makes scarce", "they hold ..." Crisis, the stakes; the subject is new.
+14. "the outsiders are using it", "the outsiders are using them". Crisis, the stakes of an infiltration.
+15. "the one with the least say in a power that the crisis hits", "the only one named here of their own power, which the crisis hits", "one of a power that the crisis hits". Crisis, Plot hooks.
+16. "a merchant, while the right to the seat is in dispute", "a member of a power that lives by trade, while the right to the seat is in dispute". The same.
+17. "The {crisis} is aimed at {name}, who holds the seat." Plot hooks; "it" was the subject.
+18. "In the {crisis}, the defence rests on the {house}, and no one is named to lead it." Plot hooks.
+19. "... if they give way ..." Plot hooks, of houses that are many.
+20. "The {force} has changed its rounds since the betrayal." and "have changed their". Defence, the guard; "is well paid and well equipped, but" may stand before it.
+21. "(beasts and raiders in the country around)" after the word for stability. Overview, Power.
+22. "The {event} is the one great event in its past, and travellers remember the place kindly". The headline, in a young place or under a rising.
+23. "Since the {event} the local clergy have been careful to put everything in writing". The headline, where the clergy govern.
+24. "{The force} still answers to {the seat}, but while the war lasts the crown's orders come first." Power, the tie of the two.
+25. "Whether those in charge have any right to rule is argued openly here, but never with outsiders." Daily life.
+26. "People argue about the present rulers among themselves, and change the subject when an outsider joins in." Daily life.
+27. "An outsider who takes a side over who has the right to rule here is not thanked for it." Daily life.
+28. "People do not talk openly about what the place is short of, least of all with outsiders." Daily life.
+29. "People argue in private over what to do if the war reaches them." Daily life.
+30. "The enemy stands outside, and the people are divided over whether to hold out, bargain or give in". History and Overview, a tension under a siege.
+31. "What was feared has happened, and the people are divided over whether to resist, bargain or lie low". The same, under an occupation.
+32. "they approve every decision of weight, or undo it". Power, the Occupiers' entry.
+33. "held the seat", "kept the seat", "was appointed to the seat", "was trusted to decide", "One old family led". Power, why this government, while the seat is empty.
 
 ## For the owner
 1. Who stirs a crisis, who gains by it and who wavers may be another person than before, in a settlement forged from now on: whoever holds the seat gains nothing by the seat's weakness, and neither the ruler nor an occupier's officer wavers. No draw moves.
