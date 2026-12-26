@@ -1,6 +1,6 @@
 # Pick up here: the twenty-eighth chair's page for whoever comes next
 
-Written 22:56 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
+Written 23:04 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
 before stands at `docs/chair/2026-12-25/twenty-seventh/PICK-UP-HERE.md`. Fetch the lanes first: a head newer than this table means that somebody works there.
 
 ## What the owner decided on 2026-12-26
