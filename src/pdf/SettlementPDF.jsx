@@ -205,7 +205,7 @@ export function SettlementPDF({
     inc('viabilityAssessment') && { tab: 'Systems', key: 'viability', title: 'Outlook', draw: (chapter) => <ViabilityAssessment {...common} chapter={chapter} stateProse={stateProse} magicPrinted={showMagic} /> },
     inc('npcQuickRef') && { tab: 'World', key: 'npcQuickRef', title: 'NPC quick reference', draw: (chapter) => <NPCQuickRef {...common} chapter={chapter} /> },
     inc('notableNpcs') && { tab: 'World', key: 'npcs', title: 'NPCs', draw: (chapter) => <NotableNPCs {...common} chapter={chapter} voices={voiceQuotes} lines={cardLines} /> },
-    inc('relationships') && relationshipsHold(vm.relationships) && { tab: 'World', key: 'relationships', title: 'Relationships', draw: (chapter) => <Relationships {...common} chapter={chapter} stateProse={stateProse} /> },
+    inc('relationships') && relationshipsHold(vm.relationships) && { tab: 'World', key: 'relationships', title: 'Relationships', draw: (chapter) => <Relationships {...common} chapter={chapter} stateProse={stateProse} callings={inc('notableNpcs')} /> },
     inc('identityDailyLife') && { tab: 'World', key: 'dailyLife', title: 'Daily life', draw: (chapter) => <IdentityDailyLife {...common} chapter={chapter} stateProse={stateProse} /> },
     rites && { tab: 'World', key: 'traditions', title: 'Traditions', draw: (chapter) => <Traditions settlement={safe} narrativeMode={useAi} chapter={chapter} page={rites} voices={voiceQuotes} /> },
     inc('historyFounding') && { tab: 'World', key: 'history', title: 'History', draw: (chapter) => <HistoryFounding {...common} chapter={chapter} stateProse={stateProse} voices={voiceQuotes} /> },

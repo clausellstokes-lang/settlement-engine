@@ -66,6 +66,18 @@ describe('the sheet', () => {
 });
 
 describe('the two composed pages', () => {
+  test('the page Magic names a deity only where the export may name one, and an overlord has the name the campaign knows', async () => {
+    const whole = town;
+    try {
+      town = { ...whole, config: { ...whole.config, primaryDeitySnapshot: { name: 'Orthos', rankAxis: 'major', alignmentAxis: 'evil', temperamentAxis: 'warlike' } } };
+      expect(JSON.stringify((await exported({ faithUnlocked: true })).magic)).toContain('Orthos');
+      expect(JSON.stringify((await exported()).magic)).not.toContain('Orthos'); // anchored: the line above finds it in the same town
+      town = { ...whole, traditions: [{ id: 'r::imposed', name: 'The Long Vigil', coreMotif: { element: 'hearth', act: 'vigil' }, mutationLog: [{ year: 4, kind: 'imposition', cause: 'imposed under vassalage to save_9f2' }] }] };
+      const said = async (campaign) => JSON.stringify((await exported({ phase: 'canon', campaign })).traditions);
+      expect(await said({ nameById: { save_9f2: 'Oakham' } })).toContain('imposed by Oakham');
+    } finally { town = whole; }
+  });
+
   test('Magic and Traditions are handed over, and the whole of it can be cloned to the worker', async () => {
     const props = await exported();
     expect(props.magic).toMatchObject({ state: 'magic' });

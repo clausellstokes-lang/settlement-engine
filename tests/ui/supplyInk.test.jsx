@@ -101,7 +101,7 @@ test('the print: the same words in the same two inks', () => {
   const chains = (/** @type {any} */ t) => inked(SupplyChainFlow({ chains: t.economicState.activeChains, instNames: t.institutions.map((i) => i.name), tier: 'town', town: t }));
   expect(chainLineShown(short, short.economicState.activeChains.find((c) => c.status === 'impaired')).word).toBe('Short of iron');
   const all = [...chains(bought), ...chains(short), ...inked(Institutions({ settlement: bought, narrativeMode: false, vm: buildViewModel({ settlement: bought }) }))];
-  const said = (/** @type {string} */ word) => all.filter(({ text }) => text === word).map(({ colour }) => colour);
+  const said = (/** @type {string} */ word) => all.filter(({ text }) => text.trim() === word).map(({ colour }) => colour);
   expect(said('Trade dependent').length).toBeGreaterThan(1);
   expect([...new Set(said('Trade dependent'))]).toEqual([palette.muted]);
   expect([...new Set(said('Short of iron'))]).toEqual([palette.bad]);

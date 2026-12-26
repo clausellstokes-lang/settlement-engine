@@ -82,7 +82,7 @@ export function economicsSlice(active) {
   const shadow = sp?.shadowEconomy || s?.shadowEconomy || {};
 
   return {
-    prosperity:         ec.prosperity || null,
+    prosperity:         prosperityLabelOf(ec.prosperity) || null,
     prosperityInCrisis: deriveProsperityPosture(s).inCrisis, // ruling 1(a): the label's ordinary-years sentence, or null
     economicComplexity: complexityLabelShown(ec) || null,
     outputInWords:      outputInWords(s), // PAGE-1 OUTPUT (F3b): no grade out of 100; what the town's work yields, in words (the tab's one reader)
@@ -497,3 +497,4 @@ function exploitationEntriesOf(s) {
 }
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { exportPotentialShown } from '../../domain/display/exportPotentialShown.js';
+import { prosperityLabelOf } from '../../domain/prosperityRank.js'; // the oldest saves hold { tier }

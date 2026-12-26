@@ -74,8 +74,8 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
 
 /** The two columns of the register of hooks. */
 const HOOK_HEADS = [['Source', { width: 128 }], ['Hook', { flex: 1 }]];
-/** A source with more hooks than half a page holds may break over a page's foot, its row with it. */
-const isLong = (card) => !!card && card.hooks.length > 6;
+/** A source with more hooks, or more words, than half a page holds may break over a page's foot, its row with it. */
+const isLong = (card) => !!card && (card.hooks.length > 6 || card.hooks.map((h) => hookText(h.hook)).join('').length > 3000);
 
 /** The cards of a group: one source and its hooks. */
 const cardsOf = (items) => groupHooksBySource(items.map((h) => ({ source: h.sourceName, hook: h.hook })));

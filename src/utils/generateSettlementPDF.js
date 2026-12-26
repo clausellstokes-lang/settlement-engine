@@ -156,7 +156,7 @@ export function readyPdfWorker() {
   const worker = startPdfWorker();
   if (!worker) return;
   idleWorker = worker;
-  worker.onerror = (event) => { idleWorker = null; workerScriptFailed(worker, event); };
+  worker.onerror = () => { idleWorker = null; endWorker(worker); }; // nobody pressed yet: the press tries once itself, and says then whether workers can be used
 }
 
 /** The panel is gone: the worker nobody asked anything of is ended. One that draws is not idle and draws on. */

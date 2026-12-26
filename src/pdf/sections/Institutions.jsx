@@ -132,11 +132,11 @@ function InstitutionCard({ inst, idx, group = '', count = 0, troubles = [], at =
   ].filter(Boolean);
   const [cName, ...cRest] = connection ? String(connection).split(': ') : [];
   return (
-    <KindRow id={anchor} stood={stood} of={`houses-${group}`} k={at} kind={group} sub={at === 0 ? troubles : []} count={count} width={96}>
+    <KindRow id={anchor} wrap={String(description || '').length > 3000} stood={stood} of={`houses-${group}`} k={at} kind={group} sub={at === 0 ? troubles : []} count={count} width={96}>
       <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>
         {houseNameShownIn(raw || inst, town)}{isCustom(inst) ? <Text style={{ color: palette.gold }}>{' *'}</Text> : null}
         {status !== 'healthy' ? <Text style={{ ...type.pill, color: palette[tone] }}>{`   ${status === 'impaired' ? 'Hampered' : cap(status)}`}</Text> : null}
-        {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.faint : palette.bad }}>{`   ${supply}`}</Text> : null}
+        {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.muted : palette.bad }}>{`   ${supply}`}</Text> : null}
       </Text>
       {meta.length > 0 && <Text style={SMALL}>{meta.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{v}</Text>)}</Text>}
       {inst.source === 'faction_boost' && <Text style={SMALL}>Founded by a power</Text>}
