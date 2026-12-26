@@ -57,3 +57,27 @@ One settlement seen through every door: the maker's page, the players' link, the
 - The search inside a dossier finds people, houses, services, powers and events, and does not find an income, a supply chain, a resource or a threat. A new reach. For the owner.
 - The phone says what the desk says. No page breaks on a settlement saved before.
 - In the book alone: its headline counts fewer powers than the page, by an earlier ruling.
+
+## Finds not checked yet
+
+Met by one reader each, not put over many settlements and not compared with the lanes at work. The six changes in a row were read on the head of r2-after before the join; the joined copy may answer some of them already.
+
+- 18 above: the steward's government counts as a lord's rule, and a steward answers for an estate. My advice: leave it.
+- 20 above: r2-force holds this field. Ask on its head first.
+- 24 above: the joined copy has one reader of the grounds that stand (src/domain/facts/groundsStanding.js). Ask there first; it is probably cured.
+- Exports: a truth that sends the reader to a card not printed; supply chains missing; the timeline export holds only the foundations; the headline counts fewer powers; bare kinds of crime.
+- A crisis page says that no house holds a famine, where a store of grain stands. A new cellar is not named on the food page.
+- The cause of a famine turns from the hunt to the harvest when the hunting grounds are spent.
+- A new resource stands as used up after the road is cut, though the land did not change.
+- The overview says that people live on goods brought by magic, or that nothing depends on it, against the page Magic, after the road is cut.
+- "The work done here earns all that it should", where most crafts are short.
+- An officer of a lifted occupation keeps the occupier's title and stands in a power.
+- The rule is still called a church's rule after criminals take the seat.
+- A strong power, a gain by a crisis, "bound to" a power and "could contend for" it: told one way in "What changes" and another on Power.
+- A power named with a capital "The" in the middle of a sentence; "Religion have not yet moved".
+- "The village" or "villager" left in a place that became a town; "the city" in one that became a town.
+- A house by its plain name on Outlook and in the incomes, by the culture's name on Institutions (the root of 8).
+- "What changes" leaves out: prosperity, food, safety and services that fell; imports and exports that came; yearly feasts. It tells exports that no page shows.
+- A straight apostrophe in a name on the phone's People page.
+- The land's gifts after a change of size: a market day in a place without a market; the pay of an unpaid watch cut.
+- Small rewordings of the same fact after a change, on many pages.
