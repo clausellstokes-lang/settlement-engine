@@ -36,6 +36,6 @@ export function coldBetween(s, p, q, magicPage = true) {
   if (recordsOf(powerStructure.factionRelationships).some((r) => FAVOUR_OF[str(r.type)] === 'cold' && both(r.pair, p, q))) return true;
   if ([...recordsOf(s.conflicts), ...recordsOf(powerStructure.conflicts)].some((c) => both(c.parties, p, q))) return true;
   if (!magicPage) return false;
-  const kinds = recordsOf(powerStructure.factions).filter((f) => [p, q].includes(str(f.faction))).map((f) => str(f.category));
-  return kinds.includes('religious') && kinds.includes('magic') && faithIsHostile(s);
+  const kinds = recordsOf(powerStructure.factions).filter((f) => str(f.faction) === p || str(f.faction) === q).map((f) => str(f.category));
+  return kinds.sort().join(' ') === 'magic religious' && faithIsHostile(s);
 }

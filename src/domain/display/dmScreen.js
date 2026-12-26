@@ -10,6 +10,7 @@
  * the gallery/player-export uses (the V-11 pin), not a parallel redaction, taken
  * through playersRecordAtRest (the players' page at rest).
  */
+import { withTiesLaid } from '../people/linesThatFit.js';
 import { playersRecordAtRest } from './playersRecordAtRest.js';
 
 /** The two faces of the screen. */
@@ -26,7 +27,7 @@ export const SCREEN_AUDIENCES = Object.freeze(['dm', 'player']);
 export function toScreenView(settlement, audience) {
   if (audience === 'dm') return settlement || {};
   // A file made for players is made from the same record as the players' page at rest.
-  return playersRecordAtRest(settlement);
+  return playersRecordAtRest(withTiesLaid(settlement || {}));
 }
 
 /** True iff the audience is the DM (the only face that may see secrets).

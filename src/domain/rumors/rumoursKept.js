@@ -10,13 +10,13 @@
  */
 import { madeFrom, storedRecordOf } from '../display/storedRecord.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {Record<string, unknown>} Rec */
 /** @type {WeakMap<object, Map<string, object>>} */
 const MEMO = new WeakMap();
-/** @param {any} v @returns {Rec} */
-const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-/** @param {any} s @param {string[]} kept @returns {any} */
-const naming = (s, kept) => ({ ...s, dmNotes: { ...rec(s.dmNotes), rumours: { ...rec(rec(s.dmNotes).rumours), kept } } });
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
+/** @param {object} s @param {string[]} kept @returns {Rec} */
+const naming = (s, kept) => ({ ...s, dmNotes: { ...rec(rec(s).dmNotes), rumours: { ...rec(rec(rec(s).dmNotes).rumours), kept } } });
 
 /** @template T @param {T} settlement @param {Iterable<string> | null | undefined} ids @returns {T} */
 export function withRumoursKept(settlement, ids) {

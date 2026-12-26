@@ -128,10 +128,14 @@ describe('F10 unit 4 · the declared sibling sets (CENSUS-1c unit 1)', () => {
     const NAMES_NO_DEFENCE = 'Find out who here is sending word to the besiegers';
     expect(Object.keys(DEFENCE_SIBLINGS)).toContain(NAMES_NO_DEFENCE);
     expect(defenseWordsFindings(BARE, NAMES_NO_DEFENCE)).toEqual([]); // anchored: the line stands in the table, one line above
+    // 2026-12-25: the walls of a caravans' stop are the house's own (`defenseWordsFindings.js :: HOUSE_OWN_AFTER`), so the check finds no claim of the town's in it
+    const ITS_OWN_WALLS = Object.keys(DEFENCE_SIBLINGS).filter((line) => line.startsWith('An overnight stop behind walls for caravans'));
+    expect(ITS_OWN_WALLS.length).toBe(1);
+    expect(defenseWordsFindings(BARE, ITS_OWN_WALLS[0])).toEqual([]);
     const wrong = [];
     for (const line of Object.keys(DEFENCE_SIBLINGS)) {
       const twin = twinOf(line);
-      if (line !== NAMES_NO_DEFENCE && defenseWordsFindings(BARE, line).length === 0) wrong.push(`not a finding: ${line}`);
+      if (line !== NAMES_NO_DEFENCE && !ITS_OWN_WALLS.includes(line) && defenseWordsFindings(BARE, line).length === 0) wrong.push(`not a finding: ${line}`);
       if (defenseWordsFindings(BARE, twin).length !== 0) wrong.push(`twin is a finding: ${twin}`);
     }
     expect(wrong).toEqual([]);
