@@ -171,7 +171,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
 
       {/* ── Trade profile ─────────────────────────────────────── */}
       {listed ? (
-        <ChapterPart title="Trade profile" ahead={250}>
+        <ChapterPart title="Trade profile" ahead={64 + 14 * Math.max(trade.exports.length, trade.tradeStopped ? 0 : trade.imports.length)}>{/* the two lists stand whole: the head asks for as much as they take */}
           <View wrap={false} style={{ flexDirection: 'row' }}>
             <View style={{ flex: 1, paddingRight: 18 }}>
               <GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => renderedTradeLabel(e, 'exports', item)} mark={(item) => (isTransit(item) ? '†' : '')} custom={(item) => isMakersGood(e, 'exports', item)} />

@@ -34,6 +34,9 @@ const LABELS = 96;
 /** About how many lines a text takes: `em` is the face's mean letter, on the generous side. */
 const linesOf = (text, size, width, em = 0.5) => (text ? Math.max(1, Math.ceil((String(text).length * size * em) / width)) : 0);
 
+/** The room under the name: its long letters reach below their line, the more the larger they are. @param {number} size */
+const underName = (size) => (size === SIZE.cover ? 12 : 7);
+
 /** The size of the name: the largest at which it stands on one line, else on two with no word wider than the sheet. */
 function nameSize(name, width) {
   const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
@@ -45,7 +48,7 @@ function nameSize(name, width) {
 function heightOf({ name, line, rows, width }) {
   const size = nameSize(name, width); const beside = width - LABELS;
   const row = (r) => 5.3 + 15 * Math.max(1, linesOf(`${r.value || ''}${[].concat(r.after || '').join('')}`, SIZE.body, beside)) + 12.5 * linesOf(r.note, SIZE.small, beside);
-  return 17 + linesOf(name, size, width, 0.58) * size * 1.05 + 7 + linesOf(line, SIZE.line, width) * 17 + 20 + rows.reduce((sum, r) => sum + row(r), 0);
+  return 17 + linesOf(name, size, width, 0.58) * size * 1.05 + underName(size) + linesOf(line, SIZE.line, width) * 17 + 20 + rows.reduce((sum, r) => sum + row(r), 0);
 }
 
 /** The crises as the cover names them: two in full, the rest by their number (more than two is wallpaper). */
@@ -140,7 +143,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
           </View>
           {/* The name is plain Text, not a form field: it must always be seen, and be found by a search. */}
           <Text style={{ ...type.cover_title, fontSize: nameSize(shownName, width) }}>{shownName}</Text>
-          <Text style={{ fontFamily: 'Lora', fontSize: SIZE.line, color: palette.second, marginTop: 7 }}>{line}</Text>
+          <Text style={{ fontFamily: 'Lora', fontSize: SIZE.line, color: palette.second, marginTop: underName(nameSize(shownName, width)) }}>{line}</Text>
           <View style={{ height: 1.1, backgroundColor: palette.second, marginTop: 12 }} /><View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4, marginBottom: 5 }} />
           <Ledger rows={rows} labelWidth={LABELS} />
           <View style={{ height: 0.5, backgroundColor: palette.border, marginTop: -8 }} />

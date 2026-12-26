@@ -56,7 +56,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
 
       <PlainHead line={false}>Who runs this settlement</PlainHead>
       <Ledger rows={[
-        ...(p.head ? [{ label: 'Government', value: p.head.governmentListed }, { label: 'The seat', ...bandOf(p.head.seatListed, governing, governingModifier) }, { label: 'Ruler', value: p.head.ruler }]
+        ...(p.head ? [{ label: 'Government', value: p.head.governmentListed }, { label: 'The seat', ...bandOf(p.head.seatListed, governing, governingModifier) }, { label: 'Ruler', ...rulerOf(p.head.ruler) }]
           : [{ label: 'Government', ...bandOf(governing?.name, governing, governingModifier) }]),
         { label: 'Public legitimacy', value: sentenceCase(p.legitimacy?.label), of: p.legitimacy?.score ?? null },
         { label: 'Stability', value: cap(stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability)) },
@@ -92,7 +92,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
       {/* ── The powers (row 1505): a bloc stands under the power it leans on and is not counted beside it ── */}
       <PlainHead ahead={110}>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
       {p.factions.map((f, i) => (
-        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} says={says} settlement={settlement} stood={chapter?.stood} />
+        <FactionCard key={`f-${i}`} faction={f} index={i} last={i === p.factions.length - 1} entityIndex={index} voices={voices} says={says} settlement={settlement} stood={chapter?.stood} />
       ))}
 
       {/* The current tensions print in the History chapter (UX consolidation 2026-10-30, RULINGS-CROSS X-4), the active
@@ -110,6 +110,12 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
 /** A heading of the chapter as the page writes it: a capital on its first word alone. */
 function PlainHead({ children, line = true, ahead = undefined }) {
   return <Heading level={3} line={line} ahead={ahead}>{children}</Heading>;
+}
+
+/** The ruler as the page sets them: the name in bold, the office after it. A seat that stands empty is told in one sentence. @param {string} words */
+function rulerOf(words) {
+  const [, name, office] = /^([^,;.]+)(, [^,;.]+)$/.exec(String(words || '')) || [];
+  return name ? { value: name, after: office } : { value: words };
 }
 
 function bandOf(name, row, modifier = '') {
@@ -169,7 +175,7 @@ function descriptionBesideRows(settlement, faction) {
   return powerDescShownOf(settlement, row, row.desc) === faction.description ? powerDescShownOf(settlement, { ...row, desc: withoutRivalNotes(row.desc) }, withoutRivalNotes(row.desc)) : withoutRivalNotes(faction.description);
 }
 
-function FactionCard({ faction, index, entityIndex, voices = null, says = null, settlement = null, stood = null }) {
+function FactionCard({ faction, index, last = false, entityIndex, voices = null, says = null, settlement = null, stood = null }) {
   const rows = powerSaysRowsOf(says, faction.name);
   // where the rows stand the description gives up its notes on one rival, as on the page; the maker's own words are never cut
   const f = { ...faction, description: rows.length ? descriptionBesideRows(settlement, faction) : faction.description };
@@ -178,7 +184,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, says = null, 
   const mark = [f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).join(' · ');
   const runsOn = rows.length > LONGEST_WHOLE; const of = `power-${index}`;
   return (
-    <View id={anchor} wrap={runsOn} style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
+    <View id={anchor} wrap={runsOn} style={{ borderBottom: last ? 'none' : `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
       {runsOn ? <View fixed render={({ pageNumber }) => (pageNumber > (stood?.get(of)?.[0] ?? pageNumber) ? <View style={{ marginBottom: 3 }}><Continued>{f.listed}</Continued></View> : null)} /> : null}
       {runsOn ? <View /> : null}{/* the name moves on with what follows it only where something stands before it */}
       <View minPresenceAhead={runsOn ? 70 : undefined}>

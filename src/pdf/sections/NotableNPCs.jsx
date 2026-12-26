@@ -15,7 +15,7 @@ import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/
 import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { npcsHeadline } from '../lib/headlines.js'; import { BORN_OPENS_LINE } from '../../domain/seat/rulerTitleShown.js';
-import { type, palette, SIZE } from '../theme.js';
+import { type, palette, SIZE } from '../theme.js'; import { typedByMaker } from './Register.jsx';
 import { humanize, safe } from '../lib/format.js';
 import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
 import { ProseText, proseToPlainText } from '../primitives/ProseText.jsx';
@@ -35,11 +35,19 @@ function PersonLine({ label: l, value, index = null, record = null }) {
   );
 }
 
+/** What a person wants, near and far: a sentence each, with its full stop. Between two that end on one no dot is needed; words the maker typed stand as typed. @param {any} motivation @param {any} town */
+function wantsSaid(motivation, town) {
+  const said = resourceKeysInLine(motivation);
+  if (typeof said !== 'string' || typedByMaker(town, said)) return said;
+  const parts = said.split(' · ');
+  return parts.some((part) => typedByMaker(town, part)) ? said : parts.map((part) => (/[.!?…”’]$/.test(part) ? part : `${part}.`)).join(' ');
+}
+
 /** What a person wants, how they deal with strangers and their secret: a line each, in the order of the page's card. */
 function PersonLines({ npc, index = null, record = null }) {
   return (
     <>
-      <PersonLine label="Wants" value={resourceKeysInLine(npc.motivation)} index={index} record={record} />
+      <PersonLine label="Wants" value={wantsSaid(npc.motivation, record)} index={index} record={record} />
       <PersonLine label="How they deal" value={npc.dealing} />
       {(npc.secrets || []).map((s, i) => <PersonLine key={`sec-${i}`} label="Secret" value={secretPrinted(s)} />)}
     </>

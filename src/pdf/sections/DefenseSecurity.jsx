@@ -59,7 +59,7 @@ const PLACED = Object.values(PROSE_UNDER).flat();
  */
 function PartHeading({ title, children = null }) {
   const heading = <Heading level={3} marginTop={space.sm} marginBottom={3}>{title}</Heading>;
-  return children ? <View wrap={false}>{heading}{children}</View> : heading;
+  return children ? <><View /><View wrap={false} minPresenceAhead={HEADING_AHEAD}>{heading}{children}</View></> : heading; // the sentences under a heading keep the first entry behind them
 }
 
 /** A small label over a list inside a part. */

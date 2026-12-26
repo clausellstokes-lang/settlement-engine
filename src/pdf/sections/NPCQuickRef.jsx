@@ -22,14 +22,16 @@ const ROW = { ...type.small, lineHeight: 1.25 };
 const WIDE = { name: { flex: 1, paddingRight: 8 }, house: { width: 118, paddingRight: 8 }, power: { width: 82, paddingRight: 6 }, folk: { width: 82, paddingRight: 4 }, page: { width: 26, textAlign: 'right' } };
 /** @type {Array<[string, any]>} */
 const HEADS = [['Name', WIDE.name], ['At', WIDE.house], ['Member of', WIDE.power], ['Race, sex', WIDE.folk], ['Page', WIDE.page]];
+/** The heads over the rows: where no person has a race the column says what it holds. @param {any[]} people @returns {Array<[string, any]>} */
+const headsFor = (people) => (people.some((n) => n.race) ? HEADS : HEADS.map(([name, style]) => [name === 'Race, sex' ? 'Sex' : name, style]));
 /** One person's row: who, where, under which power, and the sheet their own entry stands on. The name leads to that entry. */
-function NPCRow({ npc, k, index, chapter = null }) {
+function NPCRow({ npc, k, index, heads = HEADS, chapter = null }) {
   const page = { fontFamily: 'Lora', fontSize: SIZE.register, color: palette.second }; // told by `render`: no lineHeight, which the renderer would multiply at every relayout
   const anchor = anchorTarget(index, npc.id);
   const name = <Text style={ROW}><Text style={{ fontWeight: 700, fontSize: SIZE.register, color: palette.ink }}>{npc.name || 'Unnamed'}</Text>{npc.title ? `, ${npc.title}` : ''}</Text>;
   return (
     <View wrap={false}>
-      <Again stood={chapter?.stood} of="quick" k={k}><RegisterHead cells={HEADS} /></Again>
+      <Again stood={chapter?.stood} of="quick" k={k}><RegisterHead cells={heads} /></Again>
       <View style={{ flexDirection: 'row', paddingVertical: 1.35, borderTop: k ? `0.5pt solid ${palette.border}` : 'none' }}>
         <View style={WIDE.name}>{anchor ? <Link src={`#${anchor}`} style={{ textDecoration: 'none' }}>{name}</Link> : name}</View>
         <Text style={{ ...ROW, ...WIDE.house, color: palette.muted }}>{npc.house || ''}</Text>
@@ -65,7 +67,7 @@ export function NPCQuickRef({ settlement, chapter = null, narrativeMode, vm }) {
 
       {/* the page of each person's own entry is told as the document is laid out (chapter.personPage) */}
       {all.length > 0 && (
-        <View><RegisterHead cells={HEADS} />{orderByName(all, (n) => n.name || '').map((npc, i) => <NPCRow key={i} k={i} npc={npc} index={index} chapter={chapter} />)}</View>
+        <View><RegisterHead cells={headsFor(all)} />{orderByName(all, (n) => n.name || '').map((npc, i) => <NPCRow key={i} k={i} heads={headsFor(all)} npc={npc} index={index} chapter={chapter} />)}</View>
       )}
     </PageChrome>
   );

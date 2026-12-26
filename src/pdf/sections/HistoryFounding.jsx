@@ -5,11 +5,11 @@
  * parties + severity. Their hooks print in the Plot Hooks chapter (X-2, F12).
  */
 import { withStop } from '../../domain/display/townText.js'; import { statusCase, upperFirst } from '../../domain/display/labelCase.js';
-import { isMakersWords } from '../../domain/display/makersWords.js';
+import { typedByMaker } from './Register.jsx';
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
 import { View, Svg, Line as SvgLine } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
+import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, Ledger,
 } from '../primitives/Dense.jsx';
@@ -36,8 +36,6 @@ const FOUNDING_FIELDS = [
 /** The position that speaks of the founding stands under the founding's own heading. */
 const FOUNDED = ['history.founded'];
 
-/** Whether the maker wrote this line, laid in the record or kept beside it as an edit. @param {any} town @param {string} words */
-const typedByMaker = (town, words) => isMakersWords(town, words) || Object.values(town?._userEdits || {}).some((e) => e?.value === words);
 /** A stored line as a sentence with its full stop, the maker's own words as typed; '' for an empty one, and the words of one kept in an entry of its own. @param {any} town @param {any} v @returns {string} */
 const sentence = (town, v) => { const words = String((typeof v === 'string' ? v : v?.text || v?.description || v?.name) || '').trim(); return !words || typedByMaker(town, words) ? words : withStop(words); };
 
@@ -115,7 +113,7 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
           <Heading level={3}>{`Past events (${events.length})`}</Heading>
           <Timeline size={chapter?.size} events={events} age={h.age} />
           {events.map((ev, i) => (
-            <EventRow key={`ev-${i}`} ev={ev} idx={i} town={settlement} />
+            <EventRow key={`ev-${i}`} ev={ev} idx={i} town={settlement} stood={chapter?.stood} />
           ))}
         </View>
       )}
@@ -126,12 +124,14 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
 
 // ── Sub-components ─────────────────────────────────────────────
 
-function EventRow({ ev, idx, town }) {
+function EventRow({ ev, idx, town, stood = null }) {
   const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'Past');
   const kind = ev.title ? kindShownBeside(ev.title, ev.type) : null;
   const fact = (name, words) => (words ? <Text key={name} style={type.small}><Text style={{ ...type.label, color: palette.muted }}>{`${name}: `}</Text>{words}</Text> : null);
   return (
-    <View wrap={false} style={{ flexDirection: 'row', paddingVertical: 1.3, borderTop: idx ? `0.5pt solid ${palette.border}` : 'none' }}>
+    <View wrap={false}>
+    <Again stood={stood} of="events" k={idx}><View style={{ marginBottom: 4 }}><Continued>Past events</Continued></View></Again>
+    <View style={{ flexDirection: 'row', paddingVertical: 1.3, borderTop: idx ? `0.5pt solid ${palette.border}` : 'none' }}>
       <View style={{ width: 104, paddingRight: 14, alignItems: 'flex-end' }}>
         <Text style={{ ...type.label_plain, fontSize: SIZE.small, color: palette.ink }}>{yearLabel}</Text>
         {ev.open && <Text style={{ ...type.label_plain, marginTop: 1 }}>Still relevant today</Text>}
@@ -144,6 +144,7 @@ function EventRow({ ev, idx, town }) {
         {fact('Cause', sentence(town, ev.cause))}{fact('Outcome', sentence(town, ev.outcome))}
         {ev.lastingEffects?.length > 0 && fact('Lasting effects', ev.lastingEffects.map((le) => sentence(town, le)).filter(Boolean).join(' '))}
       </View>
+    </View>
     </View>
   );
 }
@@ -169,11 +170,25 @@ function TensionRow({ tension, town, first = false, voices = null, cardId = '' }
 // Horizontal axis: founding (left) to the present (right), a stroke for each event where its year falls, the year under it. Years that
 // would run into each other are moved apart, in order; an event with an open thread stands heavier.
 const YEAR = 28;
+/** The least room from one year's word to the next. */
+const STEP = 22;
 /** Where each year's word begins, so that none runs into the next or off the line. @param {number[]} at the strokes, left to right @param {number} W @returns {number[]} */
 function apart(at, W) {
-  const step = Math.min(YEAR, W / at.length); const x = at.map((p) => p - YEAR / 2);
-  for (let i = 0; i < x.length; i += 1) x[i] = Math.max(x[i], i ? x[i - 1] + step : 0);
-  for (let i = x.length - 1; i >= 0; i -= 1) x[i] = Math.min(x[i], i < x.length - 1 ? x[i + 1] - step : W - YEAR);
+  const step = Math.min(STEP, W / at.length);
+  // years that crowd make one group, and the group stands about the middle of its strokes: none is pushed far from its own
+  /** @type {Array<{ from: number, n: number }>} */
+  const groups = [];
+  at.forEach((p) => {
+    groups.push({ from: p - YEAR / 2, n: 1 });
+    while (groups.length > 1) {
+      const b = groups[groups.length - 1]; const a = groups[groups.length - 2];
+      if (a.from + a.n * step <= b.from) break;
+      groups.splice(-2, 2, { from: (a.from * a.n + (b.from - a.n * step) * b.n) / (a.n + b.n), n: a.n + b.n });
+    }
+  });
+  const x = groups.flatMap((g) => Array.from({ length: g.n }, (_, i) => g.from + i * step));
+  for (let i = 0; i < x.length; i += 1) x[i] = Math.max(x[i], i ? x[i - 1] + step : -4);
+  for (let i = x.length - 1; i >= 0; i -= 1) x[i] = Math.min(x[i], i < x.length - 1 ? x[i + 1] - step : W - YEAR + 4);
   return x;
 }
 function Timeline({ events, age, size = 'A4' }) {

@@ -27,21 +27,24 @@ export function TownRumors({ settlement, chapter = null, narrativeMode = false, 
   return (
     <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand chapter={chapter} title={head} accent={narrativeMode ? palette.ai : palette.gold} />
-      {list.map((r, i) => <Rumor key={`rumor-${i}`} rumor={r} />)}
+      {list.map((r, i) => <Rumor key={`rumor-${i}`} rumor={r} last={i === list.length - 1} />)}
     </PageChrome>
   );
 }
 
-/** One rumor, as the tab's card holds it. HOOK-FREE. @param {{ rumor: PrintedRumor }} props */
-function Rumor({ rumor }) {
+/** On paper a person has no card but an entry: the page's one sentence that sends the reader there names it so. The maker's own rumours carry no kind and are never reworded. @param {string} so */
+const onPaper = (so) => String(so || '').replace(/^(What .+ has to hide is) on their card\.$/, '$1 in their entry under NPCs.');
+
+/** One rumor, as the tab's card holds it. HOOK-FREE. @param {{ rumor: PrintedRumor, last?: boolean }} props */
+function Rumor({ rumor, last = false }) {
   return (
-    <View wrap={false} style={{ paddingTop: 5, paddingBottom: 7, borderBottom: `0.5pt solid ${palette.border}` }}>
+    <View wrap={false} style={{ paddingTop: 5, paddingBottom: 7, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
       <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{safe(rumor.telling)}</Text>
       <Text style={type.small}>{safe(rumor.heard)}</Text>
       <Text style={{ ...type.label_plain, fontSize: SIZE.small, marginTop: 4 }}>{OFF_THE_RECORD}</Text>
       <Text style={type.small}>
         {rumor.kind ? <Text style={{ fontWeight: 700, color: palette.ink }}>{`${safe(rumor.kind)}.`}</Text> : null}
-        {rumor.kind ? ` ${safe(rumor.so)}` : safe(rumor.so)}
+        {rumor.kind ? ` ${safe(onPaper(rumor.so))}` : safe(rumor.so)}
       </Text>
       {rumor.card?.tab ? <Text style={{ ...type.small, color: palette.muted }}>{`${safe(rumor.card.tab)}: ${safe(rumor.card.name)}`}</Text> : null}
     </View>

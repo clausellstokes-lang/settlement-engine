@@ -4,8 +4,8 @@
  * with its small label before it; and the key to the marks a list carries. HOOK-FREE, as every section.
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { type, palette } from '../theme.js';
-import { movedOn } from '../primitives/PageChrome.jsx';
+import { type, palette } from '../theme.js'; import { isMakersWords } from '../../domain/display/makersWords.js';
+import { movedOn, Again, Continued } from '../primitives/PageChrome.jsx';
 
 const HAIR = `0.5pt solid ${palette.border}`;
 
@@ -23,7 +23,7 @@ export function KindRow({ stood = null, of, k, kind, sub = [], count = 0, width 
     <View id={id} wrap={wrap} style={{ flexDirection: 'row', borderTop: first ? `0.75pt solid ${palette.ink}` : 'none' }}>
       <View style={{ width, paddingRight: 10, paddingTop: 5 }}>
         {first ? <View render={({ pageNumber }) => { movedOn(stood, of, k, pageNumber); return null; }} /> : null}{/* where the kind begins, or its second row would not know that it moved on */}
-        {first ? <Text style={label}>{count ? `${kind} (${count})` : kind}</Text> : <Text style={label} render={({ pageNumber }) => (movedOn(stood, of, k, pageNumber) ? kind : '')} />}
+        {first ? <Text style={label}>{count ? `${kind} (${count})` : kind}</Text> : <Again stood={stood} of={of} k={k}><Continued style={label}>{kind}</Continued></Again>}
         {first ? sub.map((line) => <Text key={line} style={{ ...type.label_plain, marginTop: 1.5 }}>{line}</Text>) : null}
       </View>
       <View style={{ flex: 1, paddingTop: 2.8, paddingBottom: 3.6, borderTop: first ? 'none' : HAIR }}>{children}</View>
@@ -66,6 +66,9 @@ export function KeyLine({ marks }) {
     </Text>
   );
 }
+
+/** Whether the maker wrote this line, laid in the record or kept beside it as an edit: such a line is printed as typed. @param {any} town @param {string} words */
+export const typedByMaker = (town, words) => isMakersWords(town, words) || Object.values(town?._userEdits || {}).some((e) => /** @type {any} */ (e)?.value === words);
 
 /** The star beside a name, in print, everywhere: the maker's own content, in the site's own words (ORDER.md, ruling 5). @type {[string, string]} */
 export const CUSTOM_MARK = ['*', 'Custom content'];

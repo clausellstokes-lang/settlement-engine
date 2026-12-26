@@ -123,7 +123,7 @@ function CategoryCard({ cat, town, priceOf, first = false }) {
   });
   const per = Math.ceil(said.length / 2);
   return (
-    <LabelBlock first={first} labelWidth={88} label={`${tokenCase(stripZwnj(serviceLabel(cat.key)))} (${buyable})`}>
+    <LabelBlock first={first} labelWidth={88} labelTop={1.4} label={`${tokenCase(stripZwnj(serviceLabel(cat.key)))} (${buyable})`}>
       <View style={{ flexDirection: 'row' }}>
         {[said.slice(0, per), said.slice(per)].map((half, c) => (
           <View key={c} style={{ flex: 1, paddingRight: c ? 0 : 14 }}>

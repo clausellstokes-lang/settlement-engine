@@ -50,7 +50,11 @@ export function headLine(name, title, room) {
   const tail = title ? `${title}, continued` : '';
   const whole = tail ? `${name} · ${tail}` : name;
   if (fits(whole)) return whole;
-  if (tail && title.includes(name)) return tail;
+  if (tail && title.includes(name)) { // a page whose title holds the name says it once; a longer one is cut at a word, and still says that it goes on
+    if (fits(tail)) return tail;
+    const end = '… continued'; const piece = title.slice(0, Math.max(8, Math.floor(room / (SIZE.small * 0.56)) - end.length)); const word = piece.lastIndexOf(' ');
+    return `${(word > piece.length / 2 ? piece.slice(0, word) : piece).trimEnd()}${end}`;
+  }
   const left = Math.max(8, Math.floor(room / (SIZE.small * 0.56)) - (tail ? tail.length + 4 : 1));
   const piece = name.slice(0, left); const word = piece.lastIndexOf(' ');
   const cut = name.length > left ? `${(word > left / 2 ? piece.slice(0, word) : piece).trimEnd()}…` : name; // at a word's end, where there is one
@@ -140,9 +144,9 @@ export function Again({ stood, of, k, children }) {
   return <View render={({ pageNumber }) => (movedOn(stood, of, k, pageNumber) ? children : null)} />;
 }
 
-/** What a list that runs on is called at the head of its next sheet, the same words on every page: the group's name, and that it goes on. @param {{ children: any }} props */
-export function Continued({ children }) {
-  return <Text style={type.label}>{children}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text>;
+/** What a list that runs on is called at the head of its next sheet, the same words on every page: the group's name, and that it goes on. The comma is the name's own: between two faces a line may end. @param {{ children: string, style?: any }} props */
+export function Continued({ children, style = type.label }) {
+  return <Text style={style}>{`${children},`}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>{' continued'}</Text></Text>;
 }
 
 /** The frame of one page. `chapter` tells it the tab, the page's name, the size and the paper; without one it is a bare A4 sheet. */

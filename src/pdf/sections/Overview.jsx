@@ -8,10 +8,11 @@ import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { View } from '@react-pdf/renderer'; import { Text, printedChildren } from '../primitives/PrintText.jsx';
 // The Systems Health vintage, the byte-for-byte twin of the screen's ? pill (X-42; the G5 vintage law).
 import { SYSTEMS_HEALTH_VINTAGE } from '../../copy/sectionHelp.js';
+import { coherenceNotePrinted } from '../../domain/display/coherenceNotePrinted.js'; import { sideShown } from '../../domain/display/sideShown.js';
 import { tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js';
 import WIDTHS from '../lib/loraItalicWidths.json';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import {
   ChapterBand, ChapterHeadline, FactColumns,
@@ -144,10 +145,11 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
               style={{
                 marginBottom: 2.2,
                 paddingBottom: 2,
-                borderBottom: `0.5pt solid ${palette.border}`,
+                borderBottom: i === o.tensions.length - 1 && !(o.conflicts?.length > 0) ? 'none' : `0.5pt solid ${palette.border}`,
               }}
               wrap={false}
             >
+              <Again stood={chapter?.stood} of="tensions" k={i}><View style={{ marginBottom: 3 }}><Continued>Tensions and conflicts</Continued></View></Again>
               <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{tensionNameOf(t.label || t.type) || 'Tension'}{t.severity ? <Text style={type.label}>{`   ${humanize(t.severity)}`}</Text> : null}</Text>
               {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the description prints once per export, on History
                   where the variant has it, else here. tests/pdf/restoredSubsections.test.js (B4) */}
@@ -165,10 +167,11 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
               style={{
                 marginBottom: 2.2,
                 paddingBottom: 2,
-                borderBottom: `0.5pt solid ${palette.border}`,
+                borderBottom: i === o.conflicts.length - 1 ? 'none' : `0.5pt solid ${palette.border}`,
               }}
               wrap={false}
             >
+              <Again stood={chapter?.stood} of="tensions" k={o.tensions.length + i}><View style={{ marginBottom: 3 }}><Continued>Tensions and conflicts</Continued></View></Again>
               <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{(Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' against ') : '') || 'Conflict'}{c.intensity ? <Text style={type.label}>{`   ${humanize(c.intensity)} tension`}</Text> : null}</Text>
               {c.issue || c.stakes ? <Text style={type.small}>{c.issue ? safe(c.issue) : ''}{c.issue && c.stakes ? ' · ' : ''}{c.stakes ? <Text style={{ fontStyle: 'italic' }}>At stake: {safe(c.stakes)}</Text> : null}</Text> : null}
               {c.description ? <Text style={type.small}>{safe(c.description)}</Text> : null}
@@ -210,11 +213,11 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
           plat to read; no text surface prints a quarter's name. tests/pdf/quartersNotPrinted.test.jsx */}
 
       {/* ── A warning, under no heading; then what the facts leave out (row 1494) ── */}
-      {warnings.length > 0 && <View style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, paddingTop: 3 }}><PlainLines lines={warnings} /></View>}
+      {warnings.length > 0 && <View style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, paddingTop: 3 }}><PlainLines lines={warnings.map((note) => coherenceNotePrinted(note))} /></View>}
       {leftOut.length > 0 && (
         <>
           <Heading level={3}>What the facts leave out</Heading>
-          <PlainLines lines={leftOut} />
+          <PlainLines lines={leftOut.map((note) => coherenceNotePrinted(note))} />
         </>
       )}
     </PageChrome>
@@ -224,7 +227,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
 // ── helpers ─────────────────────────────────────────────────────────────────
 
 /** A tension's sides on one line. @param {any} t */
-const sidesOf = (t) => (t.parties || []).map(label).filter(Boolean).join(' / ');
+const sidesOf = (t) => (t.parties || []).map(label).filter(Boolean).map(sideShown).join(' / ');
 
 /** The paragraph that speaks of the crisis stands with the crises (row 1469). */
 const CRISIS_PROSE = ['overview.crisisBanners'];
@@ -301,7 +304,7 @@ function FactGrid({ facts }) {
   return (
     <View wrap={false} style={{ marginTop: 3, marginBottom: 4, borderTop: `0.5pt solid ${palette.border}` }}>
       {rows.map((row, i) => (
-        <View key={i} style={{ flexDirection: 'row', borderBottom: `0.5pt solid ${palette.border}`, paddingTop: 3, paddingBottom: 2 }}>
+        <View key={i} style={{ flexDirection: 'row', borderBottom: i < rows.length - 1 ? `0.5pt solid ${palette.border}` : 'none', paddingTop: 3, paddingBottom: 2 }}>
           {row.map((f, k) => (
             <View key={f.label} style={k === row.length - 1 ? LAST_FACT : ONE_FACT}>
               <Text style={type.label}>{f.label}</Text><Text style={{ ...type.body_em, marginTop: 0.5 }}>{f.value}</Text>

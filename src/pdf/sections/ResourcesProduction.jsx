@@ -98,7 +98,7 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
       {/* ── What the land yields and who works it (row 1516) ───── */}
       <ChapterPart title="Resource exploitation" stateProse={stateProse} tab="resources" mounts={GROUND}>
         {worked.length > 0 && worked.map((e, i) => (
-          <EntryBlock key={`w-${i}`} name={e.name} facts={[e.state, e.value]}>
+          <EntryBlock key={`w-${i}`} last={i === worked.length - 1} name={e.name} facts={[e.state, e.value]}>
             <FactLine label="Needs" value={e.needs} />
             <FactLine label="Goods" value={e.goods} />
             <FactLine label="Draws on" value={e.drawsOn} />

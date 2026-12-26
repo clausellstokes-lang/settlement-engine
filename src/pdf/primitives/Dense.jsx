@@ -356,7 +356,8 @@ export function RegisterHead({ cells }) {
 /** A value of several words takes the room beside its label and wraps there; a word or two leaves the room to the label. */
 const isLong = (value) => String(value ?? '').length > 18;
 
-/** One-word facts in columns across the whole page, read down each, as the site sets them: the label at the left, its word at the right. */
+/** One-word facts in columns across the whole page, read down each, as the site sets them: the label at the left, its word at the right.
+ *  In two columns every word begins at one edge, whether a ruler stands behind it or not. */
 export function FactColumns({ rows, columns = 3 }) {
   const list = rows.filter((r) => r && r.value); const per = Math.ceil(list.length / columns);
   return (
@@ -366,7 +367,7 @@ export function FactColumns({ rows, columns = 3 }) {
           {list.slice(c * per, (c + 1) * per).map((r) => (
             <View key={r.label} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: columns > 2 ? 4 : 2.6, borderBottom: `0.5pt solid ${palette.border}` }}>
               <Text style={{ ...type.label, letterSpacing: 0.5, ...(isLong(r.value) ? {} : { flex: 1 }), paddingTop: 1.97, paddingRight: 6 }}>{`${r.label}:`}</Text>
-              {columns > 2 ? <Text style={{ ...type.body, color: palette.ink, ...(isLong(r.value) ? { flex: 1, textAlign: 'right' } : {}) }}>{val(r.value)}</Text> : <><Text style={{ ...type.body, color: palette.ink, fontWeight: 700, width: r.of != null ? 58 : undefined }}>{val(r.value)}</Text>{r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} width={52} /></View> : null}</>}
+              {columns > 2 ? <Text style={{ ...type.body, color: palette.ink, ...(isLong(r.value) ? { flex: 1, textAlign: 'right' } : {}) }}>{val(r.value)}</Text> : <><Text style={{ ...type.body, color: palette.ink, fontWeight: 700, width: r.of != null ? 58 : 110 }}>{val(r.value)}</Text>{r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} width={52} /></View> : null}</>}
             </View>
           ))}
         </View>
@@ -395,11 +396,12 @@ export function WordColumns({ items, columns = 3, style = undefined }) {
   );
 }
 
-/** A group and its name: the red name in a column of its own at the left, what belongs to it beside it, a hairline between two. */
-export function LabelBlock({ label, first = false, children, labelWidth = 118, wrap = false }) {
+/** A group and its name: the red name in a column of its own at the left, what belongs to it beside it, a hairline between two.
+ *  `labelTop` sets the name on the line of the first word beside it; smaller words ask for less. */
+export function LabelBlock({ label, first = false, children, labelWidth = 118, labelTop = 2, wrap = false }) {
   return (
     <View wrap={wrap} style={{ flexDirection: 'row', paddingVertical: 4.6, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
-      <Text style={{ ...type.label, width: labelWidth, paddingRight: 12, paddingTop: 3, letterSpacing: 0.6 }}>{label}</Text>
+      <Text style={{ ...type.label, width: labelWidth, paddingRight: 12, paddingTop: labelTop, letterSpacing: 0.6 }}>{label}</Text>
       <View style={{ flex: 1 }}>{children}</View>
     </View>
   );

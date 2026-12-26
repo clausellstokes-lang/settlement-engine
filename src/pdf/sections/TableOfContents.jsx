@@ -5,7 +5,7 @@ import { sheetStyle, pageOf, type, palette, SIZE } from '../theme.js';
 import { safe } from '../lib/format.js';
 
 // no lineHeight on a text that is resolved again
-const NUMBER = { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, width: 40, textAlign: 'right', paddingTop: 1.2 };
+const NUMBER = { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, width: 40, textAlign: 'right' };
 
 /** The air over and under a row: 5.5 points, or as much as lets every row stand on this one sheet. */
 function airOf(parts, size) {
