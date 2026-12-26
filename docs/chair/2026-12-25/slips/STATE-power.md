@@ -59,7 +59,7 @@ Left, with the reason:
 - "Trade is brisk, and the coffers fill steadily" (`economy/prosperity.js`) may stand beside a dispute over trade in the quick guide; the line and its readers are the economy's.
 
 ## What is next
-Nothing of this order is left open. The joining takes the recorded settlements, the shrinking lists and the engine bundle.
+The list of round 1 and the classes met again in round 2: `docs/chair/2026-12-25/round-1/STATE-power.md`. Nothing of this order is left open. The joining takes the recorded settlements, the shrinking lists and the engine bundle.
 
 ## Each number
 Cured, with the place:
@@ -82,7 +82,7 @@ Left:
 - A maker's own list of a settlement's houses, and the examples in `src/data/samples`, are as they were.
 
 ## What is red and why
-Of the tests nearest to the files (677 files, and those of `tests/build` and `tests/architecture`, run by name against 14e1cbe8, the name of each red case and its message compared), nothing is red that
+Of the tests nearest to the files (783 files with those of `tests/architecture`, run by name against d86fb4d2, and those of `tests/build` against 14e1cbe8; the name of each red case and its message compared), nothing is red that
 is not red there by the same name. `powerKindNameReads.test.js`, red there, is green here: three joins by a power's name are listed.
 - The recorded settlements move by the cured words, and are not recorded again: `generator-golden-master.json`, `dossier-prose-manifest-golden.json`, the snapshot of
   `goldenViewModel`. That only words moved is shown by the 330 births above, field by field.
@@ -101,7 +101,7 @@ is not red there by the same name. `powerKindNameReads.test.js`, red there, is g
   fence and the tests of the touched files were run again (77 files): ten cases are red, in `proseWiringCensus.walker` and `dossierProseManifest`, the same ten as on that lane alone.
   The 330 births were compared with that lane again, field by field: nothing but words differs, and in four of them the waverer of a crisis.
 
-- The second round on the merged tree: the 330 births compared with 14e1cbe8 field by field differ in words, and in the reason why a government rules in four of them; the sweep's rules hold over all of them,
+- The second round on the merged tree: the 330 births compared with 14e1cbe8 and with d86fb4d2 field by field differ in words, and in the reason why a government rules in four of them; the sweep's rules hold over all of them,
   and over the same 330 forged at 14e1cbe8 and only opened here. The pages of twelve were printed, forged on each side.
 
 ## How to run the proof again
