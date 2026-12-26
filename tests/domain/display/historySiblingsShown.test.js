@@ -21,6 +21,27 @@ describe('a line of the history beside the record of today', () => {
       expect(historyLineToday(row.text, town('city', ['Craft guilds (30-80)', 'Great cathedral', 'Town hall']))).toBe(row.text);
     }
   });
+  test('a house laid today builds nothing in the years of an old event, and one taken away leaves what it did', () => {
+    const plain = 'For some years the settlement built in local quarry stone on a scale it had never tried, and put up its walls and civic buildings. The quarry workers became a political force.';
+    expect(historyLineToday(plain, town('town', ['Town hall']))).toBe(plain);
+    expect(historyLineToday(plain, town('town', ['Town hall', 'Parish churches (2-5)']))).toBe(plain);
+    const temple = 'For some years the settlement built in local quarry stone on a scale it had never tried: civic buildings and a temple. The quarry workers became a political force.';
+    expect(historyLineToday(temple, town('town', ['Town hall']))).toBe(temple);
+    expect(historyLineToday(temple, town('village'))).toMatch(/put up its larger houses/);
+  });
+  test('no member of any set becomes a fuller one for the sake of a house, but for what a crisis decides', () => {
+    const FULL = ['Parish churches (2-5)', 'Craft guilds (30-80)', 'Town hall', 'Courthouse', 'Mine', 'Granary', 'Garrison', 'Weekly market', 'City walls'];
+    const crisis = (/** @type {any} */ r) => /crisis/.test(JSON.stringify([r.needs, r.excludes])) || r.crisis;
+    let seen = 0;
+    for (const set of Object.values(HISTORY_DESC_SIBLINGS)) for (const row of /** @type {any[]} */ (set)) for (const houses of [[], FULL]) for (const tier of ['village', 'town', 'city']) {
+      const said = historyLineToday(row.text, town(tier, houses));
+      if (said === row.text) continue;
+      seen += 1;
+      const to = /** @type {any} */ (set.find((r) => r.text === said));
+      expect(to?.twinOf || crisis(to) || crisis(row), `${row.text} -> ${said}`).toBeTruthy();
+    }
+    expect(seen).toBeGreaterThan(5);
+  });
   test('a maker\'s own sentence is no line of the sets', () => {
     expect(historyLineToday('My fire took whole districts', town('village'))).toBe('My fire took whole districts');
   });
