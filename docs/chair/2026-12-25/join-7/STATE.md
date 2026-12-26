@@ -3,6 +3,9 @@
 ## FOR THE FIRST CHAIR
 
 - NOTHING IS ASKED at this line.
+- TO KNOW: the two legal pages each say one sentence shorter since a8befea783 (the order for short, plain pages), and are pinned again. Terms: "There is nothing to renew or keep paying for, and no plan that can
+  lapse." (was "There is no renewal, no plan that can lapse, and nothing to keep paying for."). Privacy: "We deliberately collect little." (was "We collect little, on purpose, and we tell you what."). If the older
+  words are wanted, say so.
 - THE BAND OF THE SPIES (tests/property/statecraftExposureBand.test.js, the seeded run) is measured anew by your word: the scandals between 33 and 115, the mobilizations from 122 up (live x 5/7, rounded down, by
   a ruling, since the dark twin less ten no longer describes this one realm). The note in the test holds every figure, the three other seeds, and the better arm for after the opening: a relation pooled over the
   four seeds.
@@ -47,6 +50,7 @@ FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
 3. THE RECORDED EXAMPLES: `node scripts/sample-records.mjs` writes src/data/samples/*.record.json; lane/samples-2026-12-26 brings the words of the four.
 4. THE RECORDED SETTLEMENTS AND WHAT IS COUNTED OVER THEM, and the lists that only shrink: under "Red on this head, and why" and "What is red and why" below, with the files of property named above.
 5. The page census: tests/components/pageCensus.walker (r2r-metropolis-0 gains P18).
+6. Digests of recorded births, by each file's own note: tests/domain/editWorldFactResources (three rows), tests/data/sampleRecords, tests/design/organicHousesTowns, organicPeopleTowns and organicSamples.
 
 ## Left for after the opening
 
