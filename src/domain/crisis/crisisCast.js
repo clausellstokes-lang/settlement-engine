@@ -568,7 +568,7 @@ export function rosterOf(s) {
  * category, so the archetype alone (category first) misses it; the name decides too.
  * @param {CastFaction} f @returns {boolean}
  */
-function isOccupier(f) {
+export function isOccupier(f) {
   // POINT 124b K3-2 (4): the stored verdict where the DM renamed the power (facts/powerKind.js), else the name
   return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.occupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex|^the occupiers$/i.test(factionName(f)));
 }

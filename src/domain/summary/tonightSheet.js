@@ -46,7 +46,7 @@ import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.
 import { CRISIS_ROLE_LABEL, effectiveCastOf } from '../crisis/crisisCast.js';
 import { crisisSummaryForSurface } from '../crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../display/pickKey.js';
 import { factsOf } from '../facts/factsOf.js';
-import { CRISIS_NOUN, LINE_ROLE_CLAUSE, occupiersHold, wouldLeadIn, wouldLeadTheDefence } from '../crisis/crisisHooks.js';
+import { CRISIS_NOUN, LINE_ROLE_CLAUSE, defenderWaits, wouldLeadIn, wouldLeadTheDefence } from '../crisis/crisisHooks.js';
 import { CAST_WANTS, castWantFactsOf, castWantOf } from '../crisis/castWants.js';
 export { CAST_WANTS, castWantFactsOf, castWantOf };
 import { firstRankMembershipOf, powerOrderOf, rankIn } from '../people/membership.js';
@@ -359,12 +359,13 @@ function crisisOf(source) {
   const type = labels.length > 1 ? crisesInOneSentence(labels) : crisisNamePrinted(labels[0]);
   const place = clean(source.name);
   /** @type {Array<{ name: string, role: string, roleLabel: string, crisis: string, kind: string }>} */
-  const persons = [];
+  const persons = [], waiting = new Set();
   for (const { label, kind, cast } of castsOf(source)) {
     for (const role of LINE_ROLES[cast.nature] || []) {
       const row = cast.roles.find((r) => r.role === role && r.kind === 'npc' && clean(r.name));
       if (!row) continue;
       if (!persons.some((p) => p.name === clean(row.name))) persons.push({ name: clean(row.name), role, roleLabel: CRISIS_ROLE_LABEL[role], crisis: label, kind });
+      if (defenderWaits(row, source)) waiting.add(clean(row.name));
       break;
     }
   }
@@ -376,7 +377,7 @@ function crisisOf(source) {
   const official = lead && place ? crisisSummaryForSurface(lead, place, 'tonight', /** @type {Parameters<typeof crisisSummaryForSurface>[3]} */ (factsOf(source)), pickKeyOf(source, place), source) : null;
   const said = official && official !== clean(lead?.summary) ? official : null;
   const head = said ? `${type}. ${said}` : place ? `${place}: ${type}` : type;
-  const tail = castTail(persons, occupiersHold(source));
+  const tail = castTail(persons, waiting);
   const line = tail ? `${said ? head : `${head}.`} ${tail}` : head;
   return { type, count: labels.length, place, person: persons[0]?.name || null, persons, line };
 }
@@ -387,10 +388,10 @@ function crisisOf(source) {
  * ("Macrina Denter (bears the brunt); Hortensia Denter (bears the brunt)."). Each person is attributed to their
  * own crisis only where the sheet carries more than one (each person was read off that crisis's cast).
  * @param {Array<{ name: string, role: string, kind?: string }>} persons
- * @param {boolean} [occupied] an occupation is in force (ROUND 2, force, 4)
+ * @param {ReadonlySet<unknown>} [waiting] the defenders who wait for the occupiers' leave (ROUND 2, force, 4)
  * @returns {string}
  */
-function castTail(persons, occupied = false) {
+function castTail(persons, waiting = new Set()) {
   if (!persons.length) return '';
   const several = new Set(persons.map((p) => p.kind || '')).size > 1;
   /** @param {{ kind?: string }} p */
@@ -401,7 +402,7 @@ function castTail(persons, occupied = false) {
       : `The worst of it falls on ${listOf(persons.map((p) => p.name))}.`;
   }
   const parts = persons.map((p) => {
-    const clause = occupied && p.role === 'defender' ? wouldLeadTheDefence : /** @type {Record<string, (h: string) => string>} */ (LINE_ROLE_CLAUSE)[p.role];
+    const clause = p.role === 'defender' && waiting.has(p.name) ? wouldLeadTheDefence : /** @type {Record<string, (h: string) => string>} */ (LINE_ROLE_CLAUSE)[p.role];
     const said = clause ? clause(p.name) : p.name;
     return several ? `in the ${nounOf(p)}, ${said}` : said;
   });
@@ -658,7 +659,7 @@ function pressingPeopleOf(source, hooks) {
       const here = castHolderOf(of, role);
       if (!here) continue;
       const part = partOf.get(here.hit.npc) || { held: here, role, kind: of.kind };
-      add(here.hit, 'cast', part.role === 'defender' && occupiersHold(source) ? wouldLeadIn(crisisInSentence(part.kind)) : reasonOf(part.role, { it: crisisInSentence(part.kind) }), { castLabel: CRISIS_ROLE_LABEL[part.role], castId: part.held.castId, castKind: part.held.castKind, line: part.held.own.line, says: part.held.own.says });
+      add(here.hit, 'cast', defenderWaits({ role: part.role, kind: 'npc', id: part.held.castId }, source) ? wouldLeadIn(crisisInSentence(part.kind)) : reasonOf(part.role, { it: crisisInSentence(part.kind) }), { castLabel: CRISIS_ROLE_LABEL[part.role], castId: part.held.castId, castKind: part.held.castKind, line: part.held.own.line, says: part.held.own.says });
     }
   }
   /** @type {Array<{ row: typeof npcs[number], power?: import('./tonightPressing.js').Anchor | null }>} */

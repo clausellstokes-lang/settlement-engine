@@ -317,7 +317,7 @@ export function crisisHooksOf(settlement, entry, facts = settlementHookFacts(set
       facts: () => factsOf(settlement), poolId: `LINE_ROLE_CLAUSE.${holder.role}`, surface: 'crisis',
     }).line)
     : null;
-  const clauseOf = roleClause && holder?.role === 'defender' && occupiersHold(settlement) ? wouldLeadTheDefence : roleClause; // ROUND 2 (force, 4)
+  const clauseOf = roleClause && defenderWaits(holder, settlement) ? wouldLeadTheDefence : roleClause; // ROUND 2 (force, 4)
   if (holder && clauseOf && str(holder.reason) && !pluralHouseHolder(holder, s)) {
     const text = speakTrue((n) => inHolderNumber(castSentenceOf(n, clauseOf, holderWords(s, holder, kind, cast), holder), holder), noun, facts);
     if (text) out.push({ text, bound: 'cast', link: linkOf(holder) });
@@ -466,13 +466,25 @@ import { institutionBackers } from '../dossier/powerSupport.js'; // R1 CRISIS, c
 // occupation may be in force beside the siege. The works and the arms are the occupiers' then, so the part is told as one that its holder would have. The
 // stored cast stays as it is. (Held by tests/domain/coherence/round2ForceChanged.test.js.)
 import { activeCrisisTypes } from '../facts/crisisKind.js';
-import { CRISIS_ROLE_LABEL } from './crisisCast.js';
+import { CRISIS_ROLE_LABEL, factionsOf, isOccupier } from './crisisCast.js';
+import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 
 /** Is an occupation in force? @param {unknown} record @returns {boolean} */
 export const occupiersHold = (record) => !!record && typeof record === 'object' && activeCrisisTypes(record).includes('occupied');
+/**
+ * Does the defender wait for the occupiers' leave? The place's own people do, and its houses; one whose first power is the occupying one gives the orders.
+ * @param {{ role?: unknown, kind?: unknown, id?: unknown } | null | undefined} row a row of the cast, or a part nobody holds @param {unknown} record @returns {boolean}
+ */
+export function defenderWaits(row, record) {
+  if (row?.role !== 'defender' || !occupiersHold(record)) return false;
+  const s = /** @type {Parameters<typeof factionsOf>[0]} */ (record);
+  const card = row.kind === 'npc' ? (Array.isArray(s.npcs) ? s.npcs : []).find((n) => !!n && (str(n.id) || str(n.name)) === row.id) : null;
+  const power = row.kind === 'faction' ? row.id : firstRankMembershipOf(card, powerOrderOf(s))?.power;
+  return !factionsOf(s).some((f) => isOccupier(f) && (f.faction || f.name) === power);
+}
 /** The defender's part as a clause naming its holder. VETOABLE wording. @param {string} holder @returns {string} */
 export const wouldLeadTheDefence = (holder) => `${holder} would lead the defence if the occupiers allowed it`;
 /** The same as the reason a person stands on tonight's sheet. @param {string} it the crisis in a sentence @returns {string} */
 export const wouldLeadIn = (it) => `Would lead the defence in ${it} if the occupiers allowed it.`;
-/** A part's label on the crisis page. @param {string} role @param {unknown} record @returns {string} */
-export const roleLabelHere = (role, record) => (role === 'defender' && occupiersHold(record) ? 'would defend' : /** @type {Record<string, string>} */ (CRISIS_ROLE_LABEL)[role] || role);
+/** A part's label on the crisis page. @param {{ role: string, kind?: unknown, id?: unknown }} row @param {unknown} record @returns {string} */
+export const roleLabelHere = (row, record) => (defenderWaits(row, record) ? 'would defend' : /** @type {Record<string, string>} */ (CRISIS_ROLE_LABEL)[row.role] || row.role);

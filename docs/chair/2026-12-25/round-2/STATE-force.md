@@ -12,6 +12,9 @@ CURED SINCE THE FIFTH PASS
 - Rumours: where the place keeps no force of its own, whoever tells one at the walls or the gates is no guard and no sergeant (rumorWords.js :: tellersOf, a file of the lane that holds the rumours).
 - Under an occupation the Power page no longer says that the gangs' word is the only law, or that people of the place are paid to keep order (the pool FLAG: crimeIsGovt, two marks). Found by the last sweep.
 - Under an occupation the kinds of crime no longer say that there is no guard, or that the garrison sees to the walls and gates first (crimeKindsShown.js). Found by the last sweep.
+- The reader's three points, read ahead of this end. One whose first power is the occupying one gives the orders and defends; only the place's own people "would" (crisisHooks.js :: defenderWaits, asked by the hook, the crisis page and tonight's sheet).
+  The book takes a person's secret as the card has it (viewModel.js :: npcsSlice). Under a siege and an occupation the Power page no longer sends every pair of hands to the defence (crisisLinesHere.js).
+- "The barracks guard Command filed a formal protest": the forge took the name of a government for its force, and wrote it over (governanceNarrative.js :: rewriteFactionPhrasing). The name stays; a record that holds the older words is answered at the print (crisisLinesHere.js).
 - Set to the truth in the sweep's own words: "nowhere to hold them", said of offenders, is not a clause on the gates (tests/helpers/round2Force.js).
 Each has its row in the sweeps or in tests/components/round2ForceLines.test.jsx.
 
@@ -23,6 +26,9 @@ LEFT FOR AFTER THE OPENING
 - "Whatever the site was chosen for matters little to the people now deciding whether its walls can hold", under a siege and an occupation together; it does not say whose people.
 - Beside a militia alone a rumour can still be told by "a watch sergeant".
 - The drawn lines on alchemy count it among "the place's defence" under an occupation too.
+- The card of a free company names its hire by the day under an occupation; the list of services beside it says that the hire is stopped.
+- The hook of the raids can still turn on the watch or the walls beside an occupation.
+- The crisis editor's list says "defends" where the page says "Would defend"; a reader's search finds a house by its stored card.
 - In a village with a free company the guard's line says that there is no watch, and names no company.
 - "The walls of N have held so far", the siege's own summary, stands beside an occupation; it names no holder.
 
@@ -34,7 +40,7 @@ together with an occupation. To close: one sweep of real births over sizes, cult
 each flagged sentence read once, and the true ones listed here with the reason. The rules: words and printed marks alone, no figure and no draw moves, no new row, heading or feature, a maker's own words are never changed,
 an older saved settlement is said right at the print, no test is weakened, the closed files stay closed.
 
-Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: the last commits of lane/slips-defence-2026-12-25 (0b3d1abc) and lane/slips-power-2026-12-25 (fd6e05d8), both at their END, and through them the join as they had it. The join has gone on since; it meets this lane in npcData.js, linesSaidAnew.js, npcInteriorityRead.js and linesThatFit.js. Keep the meaning of both sides there. The list is force.md beside this file.
+Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 (0b3d1abc, and at this end 0b291034ef) and lane/slips-power-2026-12-25 (fd6e05d8), both at their END, and through them the join as they had it. The join has gone on since; it meets this lane in npcData.js, linesSaidAnew.js, npcInteriorityRead.js and linesThatFit.js. Keep the meaning of both sides there. The list is force.md beside this file.
 
 ## What stands
 
@@ -331,3 +337,5 @@ The powers, the weaknesses and the crisis's people:
 101. Keeps order under the occupiers' eye, on less pay than before, and there is more trouble to stop. (Or: with neighbours who have less time to give.)
 102. Commands those under arms. (The older sentence's beginning.)
 103. It is treason, and they would be killed on the spot if it were known.
+The end:
+The settlement is under siege. What is left in its stores is counted every day, and people talk of little else. (Power, the book and the shared copy; the older sentence's beginning.)

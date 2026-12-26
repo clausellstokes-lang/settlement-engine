@@ -174,7 +174,7 @@ const rewriteFactionPhrasing = (
       match => preserveSentenceCase(match, `${guardLabel}'s commander`),
     )
     .replace(
-      /\bthe garrison\b/gi,
+      /\bthe garrison\b(?! Command\b)/gi, // a government's name is no force
       match => preserveSentenceCase(match, guardLabel),
     )
     .replace(
@@ -182,7 +182,7 @@ const rewriteFactionPhrasing = (
       match => preserveSentenceCase(match, watchLabel),
     )
     .replace(
-      /\bthe watch\b/gi,
+      /\bthe watch\b(?! Command\b)/gi,
       match => preserveSentenceCase(match, watchLabel),
     )
     .replace(

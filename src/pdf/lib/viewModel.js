@@ -760,8 +760,9 @@ function npcsSlice(active) {
     // Engine puts secrets as singular `secret: { what, stakes }` not array `secrets[]`
     const sec = n?.secrets;
     const secretsArr = Array.isArray(sec) ? sec.slice() : [];
-    if (n?.secret && typeof n.secret === 'object' && n.secret.what) {
-      secretsArr.push(secretSentences(n.secret.what, n.secret.stakes));
+    const secret = npcOnImportsOf(s, n)?.secret; // the secret as the page's card has it
+    if (secret && typeof secret === 'object' && secret.what) {
+      secretsArr.push(secretSentences(secret.what, secret.stakes));
     }
     // Drop empty/blank entries so the SECRETS subsection vanishes when no real
     // content is present (was rendering an empty header strip otherwise).
@@ -1048,7 +1049,7 @@ export default buildViewModel;
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
-import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { bornToTheTitle, BORN_TO_IT, personShownOf, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { orderByGroup } from '../../design/organic/lookOrder.js'; // LISTS 213; at the end of the file, so no cited line moves
 

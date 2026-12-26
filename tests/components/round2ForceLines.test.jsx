@@ -42,7 +42,13 @@ import { standingDefenseForces } from '../../src/domain/institutions/defenseInst
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { fundingReasonAsPrinted } from '../../src/domain/display/guardLineUnderTheLaw.js';
-import { crisisHooksOf } from '../../src/domain/crisis/crisisHooks.js';
+import { crisisHooksOf, defenderWaits } from '../../src/domain/crisis/crisisHooks.js';
+import { effectiveCastOf } from '../../src/domain/crisis/crisisCast.js';
+import { composeCrisisPage } from '../../src/domain/crisis/crisisPage.js';
+import { composeTonightSheet } from '../../src/domain/summary/tonightSheet.js';
+import { printRecordOf } from '../../src/domain/display/printRecord.js';
+import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
+import { firstRankMembershipOf, powerOrderOf } from '../../src/domain/people/membership.js';
 
 afterEach(cleanup);
 /** @type {any} */ let hungry;
@@ -182,6 +188,40 @@ describe('the third reading: what stands beside the printed page', () => {
     const hooks = (/** @type {any} */ s) => crisisHooksOf(s, [s.stress].flat().find((/** @type {any} */ e) => e.type === 'under_siege')).map((h) => h.text).join(' ');
     expect(hooks(watched)).toMatch(/siege turns on the/);
     expect(hooks(both)).not.toMatch(/siege turns on the/);
+  });
+  test('the occupiers\u2019 own head leads the defence, and only the place\u2019s own people wait for leave', () => {
+    let own = 0; let theirs = 0;
+    for (const s of [0, 1, 2, 3, 4, 5].flatMap((i) => ['village', 'town', 'city'].map((z) => born(`x-under_siege+occupied-${z}-${i}`)))) {
+      const siege = [s.stress].flat().find((/** @type {any} */ e) => e.type === 'under_siege');
+      const row = effectiveCastOf(s, siege).cast?.roles.find((r) => r.role === 'defender');
+      if (row?.kind !== 'npc') continue;
+      const waits = defenderWaits(row, s);
+      const first = firstRankMembershipOf(s.npcs.find((/** @type {any} */ n) => n.id === row.id), powerOrderOf(s))?.power;
+      expect(waits).toBe(first !== 'The Occupiers');
+      if (waits) own += 1; else theirs += 1;
+      const page = composeCrisisPage(s).find((/** @type {any} */ x) => x.type === 'under_siege')?.cast.find((/** @type {any} */ r) => r.role === 'defender');
+      expect(page?.roleLabel).toBe(waits ? 'would defend' : 'defends');
+      const texts = [...crisisHooksOf(s, siege).map((h) => h.text), JSON.stringify(composeTonightSheet(printRecordOf(s, { audience: 'owner' }), { audience: 'owner' }))].join(' ');
+      if (!waits) expect(texts).not.toMatch(/would lead the defence|Would lead the defence/);
+    }
+    expect(theirs).toBeGreaterThan(0);
+    expect(own + theirs).toBeGreaterThan(3);
+  }, 60_000);
+  test('the book tells a traitor\u2019s stake as the card does, and the Power page sends no hands to a defence that is the occupiers\u2019', () => {
+    const s = born('x-under_siege+occupied-town-1');
+    const stake = 'It is treason, and the defenders would kill them on the spot if they knew.';
+    const told = { ...s, npcs: s.npcs.map((/** @type {any} */ n, /** @type {number} */ i) => (i ? n : { ...n, secret: { what: 'Sends word to the besiegers.', stakes: stake } })) };
+    const book = JSON.stringify(buildViewModel({ settlement: told, phase: 'canon' }).npcs);
+    expect([book.includes('defenders would kill them'), book.includes('they would be killed on the spot if it were known')]).toEqual([false, true]);
+    const line = 'The settlement is under siege. Its stores and every able pair of hands now go to the defence, and nothing else is discussed.';
+    expect(churchLineShown(line, s)).toBe('The settlement is under siege. What is left in its stores is counted every day, and people talk of little else.');
+    expect(churchLineShown(line, born('x-under_siege-town-1'))).toBe(line);
+  });
+  test('a government named for its watch keeps its name in a sentence, at the forge and in an older record', () => {
+    const line = 'An occupying officer arrested a local elder for "seditious speech". The Watch Command filed a formal protest. The protest was returned unread.';
+    expect(born('x-occupied-town-12').powerStructure.recentConflict).toContain('The Garrison Command filed a formal protest.');
+    expect(churchLineShown(line.replace('Watch Command', 'barracks guard Command'), { ...place(['Barracks'], {}), stress: [{ type: 'occupied' }] })).toBe(line.replace('Watch', 'Garrison'));
+    for (const was of ['neighbours', 'watch', 'guard', 'militia']) expect(churchLineShown(line.replace('Watch Command', `${was} Command`), { ...place(['Village watch'], {}), stress: [{ type: 'occupied' }] })).toBe(line);
   });
   test('nobody of a watch tells a rumour where the place keeps none', () => {
     const heard = (/** @type {any} */ s) => townRumorWordsOf(s).map((r) => r.heard).filter((x) => /watch sergeant|sentry|recruit|gatekeeper|guard off duty/.test(x));

@@ -138,6 +138,10 @@ export const CRISIS_LINES_HERE = Object.freeze(/** @type {LineHere[]} */ ([
   { was: /(is surrounded and its supply lines are cut\. People are losing heart), and .+? (?:is|are) deciding whether to ask for terms or wait for relief that may not come\./, stands: ownWorks, is: ([, cut]) => `${cut}, and relief may not come.` },
   { was: words('and the people on the walls have stopped trusting each other.'), stands: ownWorks, is: 'and people have stopped trusting each other.' },
   { was: words(' The soldiers enforce the law and have no part in making it.'), stands: ownWorks, is: '' },
+  { was: words('Its stores and every able pair of hands now go to the defence, and nothing else is discussed.'), stands: ownWorks, is: 'What is left in its stores is counted every day, and people talk of little else.' },
+  // a protest by a government named for its watch or its garrison, whose own name an older forge changed with the force's
+  { was: /The (?:watch|guard|militia|neighbours) Command filed a formal protest/, stands: () => false, is: 'The Watch Command filed a formal protest' },
+  { was: /The (?:barracks guard|professional guard|mercenary company|able-bodied|garrison) Command filed a formal protest/, stands: () => false, is: 'The Garrison Command filed a formal protest' },
   // who holds the rationing and the gates, where the seat is not obeyed or an armed power is stronger (class 4)
   { was: /^The siege has entered its second week, and .+? controls? the rationing and the gates, and through them nearly everything else\./, stands: (s) => obeyedHere(s) && !strongerArms(s),
     is: (_m, s) => { const arms = strongerArms(s);
