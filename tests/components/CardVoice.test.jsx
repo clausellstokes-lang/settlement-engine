@@ -67,10 +67,11 @@ describe('CardVoice', () => {
       const { unmount } = mount(<CardVoice settlement={town} kind={kind} id={id} />);
       const screenBy = (await screen.findByTestId('card-voice-by')).textContent;
       unmount();
-      const print = textsOf(CardVoicePdf({ quotes: map, kind, id }));
+      // 2026-12-26: in print the byline runs on in the quote's own line, two spaces before it; its words are the same
+      const print = textsOf(CardVoicePdf({ quotes: map, kind, id })).map((words) => words.trim());
       expect(print, key).toEqual([`“${map[key].text}”`, screenBy]);
     }
-    expect(textsOf(CardVoicePdf({ quotes: { 'person:x': { text: 'Hm.', name: 'Ada', role: '' } }, kind: 'person', id: 'x' }))).toEqual(['“Hm.”', 'Ada']);
+    expect(textsOf(CardVoicePdf({ quotes: { 'person:x': { text: 'Hm.', name: 'Ada', role: '' } }, kind: 'person', id: 'x' })).map((words) => words.trim())).toEqual(['“Hm.”', 'Ada']);
   });
 
   it('mounts no node at all for a silent card', async () => {

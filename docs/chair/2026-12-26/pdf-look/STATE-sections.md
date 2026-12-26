@@ -1,6 +1,6 @@
 # STATE of SECTIONS (lane/pdf-sections-2026-12-26)
 
-Merged so far: FRAME ONE, and from CHOICES the leaf with the marks on goods.
+Merged so far: FRAME to a8f104c9, CHOICES to ceaa9ca9.
 
 ## What stands
 - In the new look, no box, coloured bullet, bar or typed capital left: the crisis blocks, Tonight, Faith and war, Timeline, Guidance, Outlook,
@@ -18,18 +18,26 @@ Merged so far: FRAME ONE, and from CHOICES the leaf with the marks on goods.
   not run into each other, "Founding (N years ago)").
 - Marks on goods: star, dagger, double dagger, section sign, each explained only where it stands.
 
-## Next
-The tests of my files, by tests.md; then every state once more on the newest FRAME.
+## What was compared
+Seven settlements (a thorpe to a metropolis, one, two and three crises, one with every state states.md names, that one also on US Letter, plain),
+the start commit's export against this one, word by word: nothing of today's print is gone but the numbers of chapters and of lines, "Each tension is
+described in chapter N" (now "Described in History" at each), the head "Notes for tonight", the three heads over the people.
 
-## Red, and why
-The tests are being worked through; no list yet.
+## The tests
+- Set to the new truth, each with its reason in a line: the pdf, ui, lint, data, domain and architecture files of tests.md that read these chapters.
+- `.prose-numerics-baseline.json`: the rows of `src/pdf` follow the files, seven fewer than before; every other row is as it stood.
+- Red, and red on the start commit by the same names: goldenViewModel (2), recordBatteryReceiptOnly (1), cultureTrueGrid.owner,
+  groveCircleSixSurfaces, storedHookShown (3), finalRecordCensus (1), oneSpelling (2), presumedThings (5), proseNumerics (3), styleLaw (1).
 
-## Asked of the others
-- FRAME, `RuledRest`: a page whose words end within about 24 points of the foot gets a sheet more with nothing on it but notes. The canvas is
-  measured with no height, and `height < first + 3 * step` is false for undefined, so it claims the rule and the word. Cure, tried on a thorpe
-  and a metropolis: `if (!(height >= first + 3 * step)) return null;`.
-- FRAME, `Ledger`: the longest word before a ruler ("Legitimacy crisis") touches the ruler; 84 points are too few, 96 are enough.
-- FRAME, `ChapterBand`: the label "Narrated" over a page's passage still wears the slate; on Overview it is the red of every label.
+## Asked of FRAME
+- Primitives without a caller now: `Callout`, `Section`, `BarMeter`, `StatTile`, `Visuals`, the print's `Pill`; in `Dense` the GoldRule, HairRule,
+  BulletList, KeyValRow, TwoCol, ThreeCol, FieldRow, InlineMeta, Tag; in `Editable` EditableLine and NotesField. Four tests still read some of them.
+
+## Known, and left
+- Where fewer than 117 points are left under Tonight, its notes stand on a sheet of their own: the field to type in is never cut, as before.
+
+## How to run the proof again
+`npx vitest run tests/pdf` and the files under "Set to the new truth" (`git diff --name-only c2ecf2ea -- tests`).
 
 ## Decided here
 - A government that has ended stands in a small register: Government, Ended by, When.
@@ -39,3 +47,4 @@ The tests are being worked through; no list yet.
 - The three heads "The most influential", "Others with influence", "Everyone else" stay out: the people stand under their powers, as the tab
   groups them and as the draft was accepted.
 - Trade with a neighbour reads "Buys from it: ... Sells to it: ..." beside the neighbour's name.
+- A power with more than four lines under "What they say" runs on to the next sheet, its name said again there; a shorter one stands whole.
