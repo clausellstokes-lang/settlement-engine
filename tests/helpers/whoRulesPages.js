@@ -74,6 +74,8 @@ export const WHO_RULES = Object.freeze([
   ['1.1: the head of a crew beside those who keep order, where nobody does', (p) => !p.patrolled && card(p, /those who keep order/, (c) => c.who.category === 'criminal')],
   ['1.2: orders, rules or taxes of a seat that stands empty', (p) => p.vacant && tie(p, /carries out what|the orders and|under the rules|collects? the taxes|uphold the law|in earnest/)],
   ['1.2: how the government decides, while nobody is in the seat', (p) => p.vacant && said(p.power, /^Decisions come quickly|waits long for an answer|is run by the houses that keep|One audience with/)],
+  ['1.2: one person who rules, in a seat that stands empty', (p) => p.vacant && !p.s.powerStructure.seat?.crisis?.government && ['office', 'crown', 'steward'].includes(p.s.powerStructure.seat?.way)
+    && ((p.head?.line || '') || (/\. One (?:of|old|family)\b/.test(p.head?.why || '') && p.head.why))],
   ['1.3: the faith of a large place led by somebody who does not keep its largest house', (p) => card(p, /^Leads the faith across a large place/, (c) => p.s.institutions.some((i) => i.category === 'Religious' && weightOf(i.name) > weightOf(c.who.institution?.key)))],
   ['1.4: a crisis power behind a house that another power has more of, or one of the seat or of the faith', (p) => p.backs.flatMap(([name, list]) => list.filter((b) => raisedByCrisis(b.faction) && b.basis === 'crisis'
     && (list.some((o) => o.share > b.share) || ['Religious', 'Government'].includes(p.s.institutions.find((i) => i.name === name)?.category))).map((b) => `${name}: ${b.faction}`))[0]],

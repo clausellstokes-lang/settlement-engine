@@ -14,7 +14,8 @@ Round 1:
 - 1, cured. The ties ask force, court or prison, and weight. The sentences of a card on arrests (`cardOnGround`) with them, so the forge's list and its two mirrors keep their words. The arrest book, the record of
   arrests and the hall that moves against the criminals ask the force by their marks in the corpus, with one new line for a place that has nobody to send. The head of a crew: `cardPlaceShown.js`. Patrol
   routes to sell, and somebody one is told to arrest: `linesThatFit.js`. The occupiers have soldiers of their own, so their hunt stands. `governanceAccount.js` names no hunt; nothing to cure there.
-- 2, cured. An empty seat gives no orders, sets no rules and takes no taxes in any tie; the lines on how a government decides are silent while nobody sits in it, as the lines on the succession were.
+- 2, cured. An empty seat gives no orders, sets no rules and takes no taxes in any tie; the lines on how a government decides are silent while nobody sits in it, as the lines on the succession were. Found
+  by reading the pages, beside the list: the government's own line and the reason, where they tell of one person who rules (an office, a crown, a steward), are not said while the seat is empty.
 - 3, cured by the chair's word: the backing stays; "Leads the faith across a large place" is the keeper's of the faith's largest house, by the weight the houses have.
 - 4, cured. What a crisis moved of a house puts it on another power's list only where no power has more of it; a house of the seat or of the faith, a wall and a gate never stand on a crisis power's list. No share moves.
 - 5, cured in `ownLineHolds.js`, `tieGround.js` and, already in the second round, the clergy pushed aside and "close to the ruling power". "Always at the table" is a power's whose word is Significant or more. The line of the
@@ -22,13 +23,13 @@ Round 1:
 - 6, cured. Beside a government of the crisis the first sentence stands alone. The clause on what the town was used to is gone from the appointee's line; a settlement saved before prints it so too.
 - 7, cured by the chair's word. Local is whoever keeps an institution of the place; an officer whom the crisis brought keeps today's line. "External administrative body" and the two secrets that name a commander stay: a local may
   stand first of a body from outside, and somebody commands it. What the occupiers say is the voices'.
-- 8, cured. A thorp, a hamlet and the Elders of any place have no paid officials: one new line in each of the two pools.
+- 8, cured (`PAID_RULE_DISQUALIFIERS`). A thorp, a hamlet and the Elders of any place have no paid officials: one new line in each of the two pools.
 - 9, cured. The last thing a power has to say of itself is never dropped (`powerStrata.js :: descBesideShown`).
 Round 2:
 - 1, cured in `tieGround.js`. The words alone change in the record's place; the kind of the tie changes on the page alone (its heading, and "bound to"), for the wants read the record's. The merchants, the faith and the noble families are asked too.
 - 2, cured. "They have their routes, and nobody patrols them." is the chair's. Walls and a citadel alone print the forge's own line of a place without a watch.
-- 3, cured. The rival a reason was drawn on is kept with it (`seat.why.way[].rival`, its kind and not its name, so a new name moves nothing); a record without it is not asked. "The only tower here" stands where one does.
-- 4, cured for every audience: the live tension that officials took bribes strikes the four lines. "Nobody disputes it" has been struck beside a questioned right since the second round.
+- 3, cured (`whyThisGovernment.js :: reasonSaid`). The rival a reason was drawn on is kept with it (`seat.why.way[].rival`, its kind and not its name, so a new name moves nothing); a record without it is not asked. "The only tower here" stands where one does.
+- 4, cured for every audience (`crimeLineDisqualifiers.js`): the live tension that officials took bribes strikes the four lines. "Nobody disputes it" has been struck beside a questioned right since the second round.
 - 5, cured in `TIE_LINE_ASKS`; the kind of the tie stays. Two sentences more a side for the bought officer, reached only by a pair whose first keeps no order, so no draw moves.
 - 6, cured in the second round; held now for changed settlements too.
 
@@ -36,7 +37,7 @@ NO DRAW MOVES: 330 births compared before and after have the same people, houses
 
 ## How to run the proof again
 - `npx vitest run tests/domain/coherence/round1Power.test.js` (births) and `tests/domain/coherence/round2Power.test.js` (settlements changed through the one door in twelve ways), under a minute together; one list of rules for both,
-  `tests/helpers/whoRulesPages.js`. Before the cures 21 of the 25 rules are red in each. The other four (how a government decides in an empty seat, the faith of a large place, the right nobody disputes, the limit of a
+  `tests/helpers/whoRulesPages.js`. Before the cures 22 of the 26 rules are red in each. The other four (how a government decides in an empty seat, the faith of a large place, the right nobody disputes, the limit of a
   smaller house) are held by `whoRulesLines.test.js` and `slipsPowerSecond.test.js`.
 - `npx vitest run tests/domain/seat/tieGround.test.js tests/domain/display/orderWordsShown.test.js tests/domain/seat/whoRulesLines.test.js tests/domain/seat/whyThisGovernment.test.js tests/domain/seat/ownLineHolds.test.js`
 

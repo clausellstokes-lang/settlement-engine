@@ -234,6 +234,7 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const first = seatSentence(settlement, holder, others, seatKey, holder.share);
   if (seatKey === 'occupied') return first || null;
   if (seat.crisis?.government && first) return first; // a government of the crisis rules in the way of another: the ordinary seat's way and its reasons are not said beside it
+  if (seat.vacant === true && first && seat.way !== 'council' && seat.way !== 'assembly') return first; // "one of the clergy holds the seat", while nobody does
   const words = wordsKeyOf(settlement, kind);
   const ways = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
   if (!ways) return first || null;
