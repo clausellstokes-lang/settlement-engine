@@ -17,3 +17,8 @@ What is good: at a birth no person, house, good, power, order or figure moves be
 Not yet checked: carryCanonicalWords in publicSafe.js knows both sentences of a tie and its twin on the server compares the second alone (an edited line's forged words may stay in what is served; no page was found that prints them); shared_allegiance 0, 3 and 5 between a ruler and a criminal; the book, the journal and the text exports, which were not printed; the shared copy, which was searched for the split's words alone.
 
 Proposed: SENT BACK for 1 to 5, or cured by the reader on the lane: 2, 4, 5, 8 and 9 are marks or one line each.
+
+Read since, at 294b141953: "does it reach every page". The nine points stand as they are; point 1 was met again, on the pressing line and the notable connection alike, on the pages and in the journal.
+
+10. MUST, certain. src/generators/power/settlementNarrative.js :: genRelNarrative, for the pressing line: the reader's face. NOT FOR THE BUILDER: the cure is made and tried (one question more at a pick that is there
+    already; no draw moves, and nothing but that line in the births that were compared). The reader lays it on this lane after its end line.
