@@ -83,7 +83,7 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
 - G 29, left. A telling chosen by its number for a rookery's rumour was chosen from the lines of a house of thieves; the record does not say under which frame a number was chosen, so
   no rule could tell an old one from a new one. Its other words, its id and its place stand.
 
-## Taken up with the joined copy (lane/join-7-2026-12-25 at 483b509c11)
+## Taken up with the joined copy (lane/join-7-2026-12-25, last at 9211ccf979)
 
 - Both sides' words are kept. Who owes is read as the tie's sentence says it (src/data/people/debtorOf.js), in the half right tale of a debt too; that tale is passed over where the one
   it names owes somebody by a tie or by their own card. The deal in which a maker's changed rumour is looked for reads the tie as it is stored, as it did when they wrote.
@@ -98,8 +98,25 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
   clear nobody, by the chair's word under class 1 (243 to 248 below). The joined copy's other want of the dragon's tribute gave way to the sentence the chair gave this lane (242).
 - The joined copy's new passes over a card (a hook, a secret, a want or a look said anew, the looks in turn, the dealing beside a trade at a stand) ask the mark of a chosen line too.
 
+## The third reading (the chair's word on the second end of this lane)
+
+- 1. A power is spoken of as one that a crisis raised only while that crisis stands (cameWithACrisis in src/domain/display/powerSays.js); after it, as any other. The case ends the crisis
+  by the event of the session ledger, for each crisis that raises a power, at a birth and after a change.
+- 2, 3. The maker's choices on rumours are read where they are stored, whatever copy is asked: the narrated page, its search, the print, the narrated share (editsHeldOf in
+  src/domain/rumors/rumorWords.js). What is remembered of a copy stands beside the stored record it was read with, and is read again when that changes. Two things more were met by the
+  sweep. A share is made from the reader's face, a copy of its own, which had lost its stored record (src/components/new/publicProseCompose.js). And an open narrated page stayed the same
+  page when the record behind it changed, so the tab kept its old words (src/components/OutputContainer.jsx).
+  A person who came or was named anew since the narration is known to the copy's rumours by the stored record too. What a share lifts must be allowed on both, the copy and the stored
+  record, and all it names must stand on the page of both, so that a reader is told no more than before.
+- 4. The maker's PDF and the Foundry module are handed the record with the shown rumours kept (src/components/settlements/recordForExport.js).
+- 5. The proof of a change lets a mark pass only with its own line; the lines one choice lays together go together (marksComeWithTheirLines in tests/helpers/townEditProof.js).
+- 6. Sentence 153 below.
+- 7. G 29 stays left, and so does the share that is served live: both under Left.
+- The five passes over a card ask for a chosen line still. constraintShown, dealingShown, npcGoalShownOf and npcOnImportsOf are left as they are, for the lane on people's lines.
+
 ## Left, and why
 
+- A telling chosen by its number for a rookery's rumour (G 29 above): the record does not say under which frame a number was chosen.
 - A share that is served live, and the players' link, are cut by the server from the stored row: a tie that the maker's page says anew stands there as it is stored. The frozen
   copy of a share, the files for players and the players' record are cut after the ties are laid. The server's side is a migration, which is the owner's hand.
 - Two powers of one kind can still say the same line of a third, as they could before: they draw from one pool, and to pass a line over because the other said it would move a draw.
@@ -108,7 +125,7 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
 ## What is red and why
 
 Every test file that names a file of this lane, and the scans of tests/lint, tests/architecture and tests/build, were laid beside the joined copy without this lane, test name by
-test name and message by message. What touches the files changed since was laid beside 483b509c11 once more, with every file that was red before. Red there and not on the joined copy: the one of
+test name and message by message. What names a file changed since was laid beside 9211ccf979 once more, with every file that was red before. Red there and not on the joined copy: the one of
 stablePickIds below. Every other red is red on the joined copy too. The number of tests/property/espionageRiderDormancyFence.test.js stands. Types, strict types and lint are clean.
 
 Tests set to the new truth, each with its reason on the line:
@@ -117,8 +134,8 @@ Tests set to the new truth, each with its reason on the line:
   another village, a chain of moved speakers is held by a mouth and the tab's cap, the groups of families are two more, and a made card with two tiers holds the temper link.
 - tests/domain/voices/voicesLiarKind.test.js: the rookery is a house of secrets. tests/data/voicesLines.test.js: eleven lines and one pool more.
 - tests/domain/rumors/rumourEdits.test.js: its witness is a rumour of a tie, no dead wrong one.
-- tests/domain/display/powerSays.test.js, tests/property/powerSaysForge.test.js, tests/helpers/powerSaysStandIn.js: the cell `raised`, and a line said for the pyre only where the dead are burned.
-- tests/domain/townEdit/personAttributeConstraint.test.js, tests/helpers/townEditProof.js: a line the maker chose brings its mark in the card's ledger.
+- tests/domain/display/powerSays.test.js, tests/property/powerSaysForge.test.js, tests/helpers/powerSaysStandIn.js: the cell `raised`, asked under the crisis that raises the power, and a line said for the pyre only where the dead are burned.
+- tests/domain/townEdit/personAttributeConstraint.test.js, tests/helpers/townEditProof.js: a line the maker chose brings its mark in the card's ledger, and no other.
 
 For the chair to close, the lane has not touched them:
 
@@ -141,7 +158,8 @@ Not looked at: the pages in a browser and a printed file. Both were read through
 ## How to run the proof again
 
 - npx vitest run tests/domain/coherence/round1VoicesRumours.test.js tests/domain/coherence/round1VoicesRite.test.js tests/domain/coherence/round1VoicesQuotes.test.js
-  tests/domain/coherence/round1VoicesChanged.test.js tests/domain/coherence/round1VoicesChosen.test.js tests/domain/coherence/round1VoicesSurfaces.test.js (each about a minute when it runs alone; births and changed settlements both)
+  tests/domain/coherence/round1VoicesChanged.test.js tests/domain/coherence/round1VoicesChosen.test.js tests/domain/coherence/round1VoicesSurfaces.test.js
+  tests/domain/coherence/round1VoicesNarrated.test.js tests/ui/narratedRumoursToday.test.jsx (each about a minute when it runs alone; births and changed settlements both)
 - npx vitest run tests/domain/display/powerSaysNeeds.test.js (every line of the pools against what the need looks for)
 - npx vitest run tests/domain/rumors tests/domain/voices tests/data/voicesLines.test.js tests/domain/display/powerSays.test.js
 
