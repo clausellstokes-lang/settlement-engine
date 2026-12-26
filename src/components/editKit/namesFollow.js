@@ -12,6 +12,7 @@ import { readEdits } from '../../domain/editKit/editEntry.js';
 import { withOwnWords } from '../../domain/editKit/ownWords.js';
 import { namesMoved, wordsFollowBeside, wordsFollowInRecord } from '../../domain/editKit/wordsFollowNames.js';
 import { townNameRewrite } from '../../domain/townRename.js';
+import { wordsMovedWith } from '../../store/quarrelMarks.js';
 import { partEntriesOf, rememberChange, rowOfSave } from '../../store/lastChange.js';
 
 /** The record's writer is handed in by the caller: the store's file that holds it asks for this one.
@@ -21,11 +22,20 @@ import { partEntriesOf, rememberChange, rowOfSave } from '../../store/lastChange
 /**
  * Each part whose words changed, written and remembered.
  * @param {Get} get @param {Set_} set @param {string} saveId @param {Edits} before the list as the change found it @param {Edits} stood as it stands
- * @param {Edits} now as it is to stand, entry for entry
+ * @param {Edits} now as it is to stand, entry for entry @param {ReadonlyMap<string, string>} [cards] each card the change gave another address: the
+ *   one it had to the one it has. Its words are laid there and leave the old one; where they cannot be, they stand where they stood
  */
-async function layWords(get, set, saveId, before, stood, now) {
+async function layWords(get, set, saveId, before, stood, now, cards = new Map()) {
   const onRow = (/** @type {any} */ partial) => { get().updateSavedSettlement?.(saveId, partial); };
   for (const address of new Set(stood.map((edit) => edit.part))) {
+    const to = cards.get(address);
+    if (to && !stood.some((edit) => edit.part === to)) {
+      const after = partEntriesOf(now, address);
+      if (!(await moveRowHalf(saveId, { words: [{ part: to, entries: after }], hides: [] }, { back: true, onRow }))) continue;
+      await moveRowHalf(saveId, { words: [{ part: address, entries: [] }], hides: [] }, { back: true, onRow });
+      rememberChange(get, set, saveId, { road: 'part', address: to, addressBefore: address, before: partEntriesOf(before, address), after });
+      continue;
+    }
     // a power's words moved with its name (the server keeps the list's order, so an entry is found again by its place): "Undo" lays them where the
     // older record looks for them
     const earlier = before.length === stood.length ? before[stood.findIndex((edit) => edit.part === address)].part : address;
@@ -37,10 +47,10 @@ async function layWords(get, set, saveId, before, stood, now) {
   }
 }
 
-/** After a Save of the record. @param {Get} get @param {Set_} set @param {any} row the row as it stood @param {any[]} towns the record after each step of the Save */
-export async function wordsFollowTheSave(get, set, row, towns) {
+/** After a Save of the record. @param {Get} get @param {Set_} set @param {any} row the row as it stood @param {any[]} steps the steps of the Save, each with the record after it */
+export async function wordsFollowTheSave(get, set, row, steps) {
   const stood = readEdits(rowOfSave(get(), row.id)?.dossier_edits);
-  await layWords(get, set, row.id, readEdits(row.dossier_edits), stood, wordsFollowBeside(stood, [row.settlement, ...towns]));
+  await layWords(get, set, row.id, readEdits(row.dossier_edits), stood, wordsFollowBeside(stood, [row.settlement, ...steps.map((s) => s.town.settlement)]), wordsMovedWith(row.settlement, steps));
 }
 
 /** After one part's own words landed: a past event's may give it another name. @param {Get} get @param {Set_} set @param {string} saveId @param {string} address @param {any[]} before the part's entries as they were @param {WriteRecord} writeRecord */

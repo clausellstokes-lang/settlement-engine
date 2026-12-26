@@ -11,7 +11,8 @@
  *   - a conflict that stood before the crisis and stands still is as it was before, word for word; where its maker chose it meanwhile
  *     (setQuarrel.js :: isMakersQuarrel) it stays as they made it;
  *   - one that stood before it and that the crisis took out comes back, in its old place, unless its two powers quarrel by another hand now,
- *     or its issue is taken;
+ *     or its issue is taken, or the place bears it no more (its walls are gone meanwhile: setQuarrel.js :: quarrelBorne): that one waits
+ *     with those whose power is away (below). A hook that is so no more gives way to one that is (setQuarrel.js :: hooksAsBorne);
  *   - one that stood before it, stood under it and is gone since was ended by its maker (deleted, given other powers or another cause, or peace
  *     was made): it is not brought back;
  *   - one the crisis brought leaves with it, unless its maker chose it; so does one that was drawn later under the crisis over a matter of
@@ -24,7 +25,8 @@
  *
  * WHAT WENT WITH A POWER MEANWHILE (peaceEnds.js; `townPlaces.goneQuarrels`, whose reader and writer stand here, for both files keep it):
  * when the crisis leaves, what that crisis brought leaves that memory too, and so does a conflict it had passed into; and a conflict of
- * before the crisis that cannot come back only because its power is away is handed on to that memory, to come back with its power.
+ * before the crisis that cannot come back only because its power is away, or because the place does not bear it, is handed on to that
+ * memory, to come back once it can.
  *
  * WHICH CRISIS: the one that came last of those that stand. One that leaves from under later ones goes by the working as before, and each
  * later one keeps its list with that crisis's part taken out of it, and without what stood under it and ended since: a conflict its
@@ -39,9 +41,7 @@
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { nameOf } from '../rulingPower.js';
-import { GRID_POWER_OF_ROW } from '../seat/majorPowers.js';
-import { newNamesOf } from './newNames.js';
-import { isMakersQuarrel, issuesOfCrisis } from './setQuarrel.js';
+import { hooksAsBorne, isMakersQuarrel, issuesOfCrisis, quarrelBorne, quarrelGround, todaysNames } from './setQuarrel.js';
 
 /** @typedef {import('./setQuarrel.js').Rec} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -65,29 +65,6 @@ const markOf = (c) => ({ ...(c.id == null ? {} : { id: c.id }), parties: structu
 const powersOf = (s) => new Set(list(s?.powerStructure?.factions).map((f) => String(nameOf(f))));
 /** The crises a record holds, by type. @param {Rec | null | undefined} s @returns {string[]} */
 const crisesOf = (s) => list(Array.isArray(s?.stress) ? s?.stress : [s?.stress]).map((e) => String(e.type ?? '')).filter(Boolean);
-
-/**
- * THE NAME A KEPT POWER BEARS TODAY, for each power some kept conflicts name that is no power of the place under that name: the name its
- * maker gave it since (newNames.js :: newNamesOf); else the name of the row that is the same power at another size, where one stands
- * (the Elders of a village are the Officials of a town; the Manor, the Gentry, the Nobility: seat/majorPowers.js). A change of size
- * renames only the powers that stand (placeChange.js, which lays those names on the memory itself: `quarrelsRenamed`); a power that is
- * away has no row to be renamed by, and comes back under whichever of its names the place gives it. One that is away under every name
- * keeps the name it was kept by. @param {Rec | null | undefined} settlement @param {Rec[]} quarrels @returns {Map<string, string>}
- */
-function todaysNames(settlement, quarrels) {
-  const [renamed, stands] = [newNamesOf(settlement ?? {}), powersOf(settlement)];
-  /** @type {Map<string, string>} */
-  const sameAt = new Map();
-  for (const name of stands) if (Object.hasOwn(GRID_POWER_OF_ROW, name) && !sameAt.has(GRID_POWER_OF_ROW[name])) sameAt.set(GRID_POWER_OF_ROW[name], name);
-  /** @type {Map<string, string>} */
-  const out = new Map();
-  for (const name of new Set(quarrels.flatMap((c) => (Array.isArray(c?.parties) ? c.parties.map(String) : [])))) {
-    if (stands.has(name)) continue;
-    const now = renamed.get(name) ?? (Object.hasOwn(GRID_POWER_OF_ROW, name) ? sameAt.get(GRID_POWER_OF_ROW[name]) : undefined);
-    if (now !== undefined && now !== name) out.set(name, now);
-  }
-  return out;
-}
 
 /** The key in `townPlaces` of the conflicts that went with a power (peaceEnds.js). */
 export const GONE_QUARRELS = 'goneQuarrels';
@@ -208,7 +185,7 @@ export function quarrelsRenamed(settlement, old, now) {
  *   that leave in this very step; `standing`: the crises that stand on; `whoever`: asked of a kept list while a later crisis stands still,
  *   which may hold a power away that comes back with its end, so no conflict is kept out for want of a power; `gone`: what went with a power
  * @returns {{ conflicts: Rec[], away: Array<{ was: Rec, at: number }>, brought: (c: Rec) => boolean, goesWithIt: (c: Rec) => boolean }} the
- *   list; the conflicts of before the crisis that are kept out only because a power is away, each with its place; whether the crisis
+ *   list; the conflicts of before the crisis that are kept out only because a power is away or the place does not bear them, each with its place; whether the crisis
  *   brought a conflict; and whether a conflict that stands leaves with the crisis (it brought it, or what it passed out of)
  */
 function without(settlement, now, memory, { leaves = new Set(), standing = [], whoever = false, gone = [] } = {}) {
@@ -241,12 +218,15 @@ function without(settlement, now, memory, { leaves = new Set(), standing = [], w
   const out = [];
   /** @type {Array<{ was: Rec, at: number }>} */
   const away = [];
+  // what the place bears is asked of the record alone, never of a kept list while a later crisis stands still
+  const ground = whoever || !was.length ? null : quarrelGround(settlement);
+  const asBorne = (/** @type {Rec} */ c) => (ground ? hooksAsBorne(ground, c) : c);
   for (const [at, old] of was.entries()) {
     const here = staying.find((c) => matterOf(c) === matterOf(old));
-    if (here) { out.push(makers(here) ? here : old); continue; }
+    if (here) { out.push(makers(here) ? here : asBorne(old)); continue; }
     if (keptAway.has(matterOf(old)) || goes(old) || under.has(matterOf(old)) || pairs.has(pairOf(old)) || issues.has(String(old.issue))) continue;
-    if (!mayComeBack(old)) { if (two(old)) away.push({ was: old, at }); continue; }
-    out.push(old);
+    if (!mayComeBack(old) || (ground && !makers(old) && !quarrelBorne(ground, old))) { if (two(old)) away.push({ was: old, at }); continue; }
+    out.push(asBorne(old));
   }
   for (const c of staying) if (!out.some((x) => matterOf(x) === matterOf(c))) out.push(c);
   return { conflicts: out, away, brought, goesWithIt: (c) => !makers(c) && !stoodBefore(c) && ofTheCrisis(c) };

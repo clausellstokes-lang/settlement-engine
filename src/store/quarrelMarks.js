@@ -11,9 +11,13 @@
  *   - AFTER THE RECORD HAS LANDED: the carried marks are written (shareVeilFirst.js :: writeCarried).
  * With no cloud the carried marks are laid on the store's row once the record has landed. A row with no marks, and a save none of whose
  * steps moved a conflict's card, reads nothing and writes nothing here.
+ * THE MAKER'S OWN WORDS GO THE SAME WAY (`wordsMovedWith`), once the record has landed, by the hand that lays a new name in them
+ * (components/editKit/namesFollow.js).
  * Lazy: fetched by the save at its press; it rides no first-paint byte.
  */
 import { quarrelCardsMoved } from '../domain/townEdit/peaceEnds.js';
+import { factionIdFromName } from '../lib/entities.js';
+import { calledAnewBetween } from '../domain/seat/majorPowers.js';
 import { carryWritingsTo } from '../domain/display/veilRename.js';
 import { servedCardIdSetsOf } from '../domain/display/unseenCaptureIds.js';
 import { readShareVeil } from '../domain/display/galleryVeil.js';
@@ -50,6 +54,32 @@ export function quarrelMarksCarried(overrides, base, steps) {
     before = after;
   }
   return out;
+}
+
+/**
+ * THE CARDS WHOSE WORDS A SAVE MOVES, by address: a conflict's card that a step moved, and the card of a power another size calls otherwise
+ * (the Manor of a village, the Gentry of a town), which says of no former name, so the row's own rule does not follow it. A conflict that its
+ * maker gives other powers takes its words along by its own page (townPages/pairSave.js).
+ * @param {unknown} base the record the working copy began from
+ * @param {ReadonlyArray<{ change?: any, town?: { settlement?: unknown } }>} steps oldest first
+ * @returns {Map<string, string>} the address a card had to the one it has now
+ */
+export function wordsMovedWith(base, steps) {
+  /** @type {Map<string, string>} */
+  const now = new Map();
+  let before = base;
+  for (const { change, town } of Array.isArray(steps) ? steps : []) {
+    const after = town?.settlement ?? before;
+    if (change?.kind !== 'set-quarrel') {
+      const moves = [...quarrelCardsMoved(/** @type {any} */ (before), /** @type {any} */ (after)).map(([from, to]) => [`card:conflict:${from}`, `card:conflict:${to}`]),
+        ...calledAnewBetween(before, after).map(([from, to]) => [`card:faction:${factionIdFromName(from)}`, `card:faction:${factionIdFromName(to)}`])];
+      const step = new Map(/** @type {Array<[string, string]>} */ (moves));
+      for (const [from, at] of now) now.set(from, step.get(at) ?? at);
+      for (const [from, to] of step) if (!now.has(from)) now.set(from, to);
+    }
+    before = after;
+  }
+  return new Map([...now].filter(([from, to]) => from !== to));
 }
 
 /**

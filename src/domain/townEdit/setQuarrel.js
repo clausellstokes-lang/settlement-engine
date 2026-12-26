@@ -26,14 +26,16 @@ import { withQuarrel, withoutQuarrel } from '../../generators/factionDynamics.js
 import { createGenerationWorldLaw } from '../../generators/generationContext.js';
 import { getStressFlags } from '../../generators/helpers.js';
 import { onStream } from '../../generators/people/representatives.js';
-import { buildConflictPlotHooks, issueTemplatesOf, issuesOpenTo, quarrelFlagsOf, quarrelPowersOf, quarrelSentence } from '../../generators/power/conflicts.js';
+import { buildConflictPlotHooks, GUARD_TALLY_HOOK_ROTA_TWIN, issueTemplatesOf, issuesOpenTo, quarrelFlagsOf, quarrelPowersOf, quarrelSentence, UNPAID_GUARD_HOOK_PAID_TWIN, UNPAID_GUARD_HOOK_ROTA_TWIN } from '../../generators/power/conflicts.js';
 import { CARD_KINDS } from '../display/galleryVeil.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
-import { drawDeclared } from '../facts/drawDeclared.js';
+import { drawDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { guardPayOf } from '../facts/guardPay.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nameOf } from '../rulingPower.js';
+import { GRID_POWER_OF_ROW } from '../seat/majorPowers.js';
+import { newNamesOf } from './newNames.js';
 import { dealGoalPart } from './personAttribute.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -57,25 +59,58 @@ const homesOf = (settlement) => [list(settlement.conflicts), list(settlement.pow
 const paired = (quarrels, a, b) => quarrels.some((c) => Array.isArray(c.parties) && c.parties.includes(a) && c.parties.includes(b));
 
 /**
+ * THE NAME A KEPT POWER BEARS TODAY, for each power some kept conflicts name that is no power of the place under that name: the name its
+ * maker gave it since (newNames.js :: newNamesOf); else the name of the row that is the same power at another size, where one stands
+ * (the Elders of a village are the Officials of a town; the Manor, the Gentry, the Nobility: seat/majorPowers.js). A change of size
+ * renames only the powers that stand (placeChange.js, which lays those names on the memory itself: `quarrelsRenamed`); a power that is
+ * away has no row to be renamed by, and comes back under whichever of its names the place gives it. One that is away under every name
+ * keeps the name it was kept by. @param {Rec | null | undefined} settlement @param {Rec[]} quarrels @returns {Map<string, string>}
+ */
+export function todaysNames(settlement, quarrels) {
+  const [renamed, stands] = [newNamesOf(settlement ?? {}), new Set(list(settlement?.powerStructure?.factions).map((f) => String(nameOf(f))))];
+  /** @type {Map<string, string>} */
+  const sameAt = new Map();
+  for (const name of stands) if (Object.hasOwn(GRID_POWER_OF_ROW, name) && !sameAt.has(GRID_POWER_OF_ROW[name])) sameAt.set(GRID_POWER_OF_ROW[name], name);
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  for (const name of new Set(quarrels.flatMap((c) => (Array.isArray(c?.parties) ? c.parties.map(String) : [])))) {
+    if (stands.has(name)) continue;
+    const now = renamed.get(name) ?? (Object.hasOwn(GRID_POWER_OF_ROW, name) ? sameAt.get(GRID_POWER_OF_ROW[name]) : undefined);
+    if (now !== undefined && now !== name) out.set(name, now);
+  }
+  return out;
+}
+
+/**
  * A CONFLICT ITS MAKER CHOSE IS THEIRS: the record remembers it beside the ties its maker chose (`townPlaces.madeQuarrels`, as
- * `townPlaces.made` for a tie: placesMade.js), by its issue, which no two conflicts of a settlement share and a power's new name leaves as
- * it is. No page prints the mark and it is on no face a reader is given. Peace never ends such a conflict (peaceEnds.js).
+ * `townPlaces.made` for a tie: placesMade.js), by its two powers, whichever is named first and by their names of today, and its issue: a
+ * crisis may bring two others a conflict over the same issue, and that one is the crisis's. A mark of an older save holds the issue alone
+ * and is read by it. No page prints the mark and it is on no face a reader is given. Peace never ends such a conflict (peaceEnds.js).
  * @param {Rec | null | undefined} settlement @returns {(quarrel: Rec) => boolean}
  */
 export const isMakersQuarrel = (settlement) => {
-  const made = new Set(marksOf(settlement).map((m) => String(m.issue)));
-  return (quarrel) => made.has(String(quarrel?.issue));
+  const marks = marksOf(settlement);
+  if (!marks.length) return () => false;
+  return (quarrel) => marks.some((mark) => markIsOf(settlement, mark, quarrel));
 };
+/** Is this mark the one of this conflict? @param {Rec | null | undefined} s @param {Rec} mark @param {Rec | null | undefined} quarrel @returns {boolean} */
+function markIsOf(s, mark, quarrel) {
+  if (String(mark.issue) !== String(quarrel?.issue)) return false;
+  if (!Array.isArray(mark.parties)) return true;
+  const names = todaysNames(s, [mark, quarrel ?? {}]);
+  const two = (/** @type {unknown} */ parties) => (Array.isArray(parties) ? parties.map((name) => names.get(String(name)) ?? String(name)).sort().join('\u0000') : '');
+  return two(mark.parties) === two(quarrel?.parties);
+}
 /** The marks as the record keeps them (the memory's own readers spell it so: seatKept.js, houseKept.js). @param {Rec | null | undefined} s @returns {Rec[]} */
 const marksOf = (s) => list(s?.townPlaces?.madeQuarrels);
 /**
- * The mark of a conflict its maker deletes goes with it (removeEntry.js): the mark is kept by the issue alone, so one left behind would
- * make a later conflict of the site's own over the same issue the maker's. @param {Rec} settlement written in place @param {Rec} quarrel
+ * The mark of a conflict its maker deletes goes with it (removeEntry.js): one left behind would make a later conflict of the site's own
+ * between the same two over the same issue the maker's. @param {Rec} settlement written in place @param {Rec} quarrel
  * @returns {boolean} whether a mark went
  */
 export function makersMarkGone(settlement, quarrel) {
   const marks = marksOf(settlement);
-  const kept = marks.filter((m) => String(m.issue) !== String(quarrel?.issue));
+  const kept = marks.filter((m) => !markIsOf(settlement, m, quarrel));
   if (kept.length === marks.length) return false;
   const { madeQuarrels: _was, ...rest } = rec(settlement.townPlaces);
   const next = kept.length ? { ...rest, madeQuarrels: kept } : rest;
@@ -85,9 +120,8 @@ export function makersMarkGone(settlement, quarrel) {
 /** The mark written: the conflict as it stands now, for the one it was; a mark of a conflict that stands no more goes. @param {Rec} settlement written in place @param {Rec} old @param {Rec} next @param {Rec[]} others */
 function makersQuarrel(settlement, old, next, others) {
   const places = rec(settlement.townPlaces);
-  const stand = new Set(others.map((c) => String(c.issue)));
-  const kept = marksOf(settlement).filter((m) => m.issue !== old.issue && m.issue !== next.issue && stand.has(String(m.issue)));
-  settlement.townPlaces = { ...places, madeQuarrels: [...kept, { issue: String(next.issue) }] };
+  const kept = marksOf(settlement).filter((m) => !markIsOf(settlement, m, old) && !markIsOf(settlement, m, next) && others.some((c) => markIsOf(settlement, m, c)));
+  settlement.townPlaces = { ...places, madeQuarrels: [...kept, { parties: next.parties.map(String), issue: String(next.issue) }] };
 }
 
 /**
@@ -121,8 +155,9 @@ export function quarrelGround(settlement) {
 /** @typedef {ReturnType<typeof quarrelGround>} Ground */
 
 /** The issues the forge could give these two here, but those held already. @param {Ground} ground @param {Power} a @param {Power} b @param {ReadonlySet<string>} held @returns {any[]} */
-export const openIssues = (ground, a, b, held) => issuesOpenTo(a, b, ground).offered.filter((row) => !held.has(row.issue)
-  && drawDeclared([row], { facts: ground.facts, key: `${ground.seed}::${a.name}>${b.name}::set-quarrel`, poolId: 'conflicts:ISSUES', surface: 'power', draw: () => row, drawKind: 'H' }).line === row);
+export const openIssues = (ground, a, b, held) => issuesOpenTo(a, b, ground).offered.filter((row) => !held.has(row.issue) && admits(ground, a, b, row));
+/** Whether the facts of the place admit an issue. @param {Ground} ground @param {Power} a @param {Power} b @param {any} row @returns {boolean} */
+const admits = (ground, a, b, row) => drawDeclared([row], { facts: ground.facts, key: `${ground.seed}::${a.name}>${b.name}::set-quarrel`, poolId: 'conflicts:ISSUES', surface: 'power', draw: () => row, drawKind: 'H' }).line === row;
 
 /**
  * The hook an issue has between these two: always the same one, on this page and among its ready texts, but where another is asked for by a key.
@@ -130,6 +165,40 @@ export const openIssues = (ground, a, b, held) => issuesOpenTo(a, b, ground).off
  */
 export const quarrelHooks = (ground, a, b, row, key = `${ground.seed}::quarrel-hook`) => (row.hook ? [row.hook]
   : onStream(createPRNG(key), () => buildConflictPlotHooks(a, b, row, /** @type {any} */ (ground.instFlags), ground.stressFlags, /** @type {any} */ (ground.facts), /** @type {any} */ (ground.pay))));
+
+/**
+ * DOES THE PLACE BEAR THIS CONFLICT AS IT STANDS (its walls, its water, its magic, the crisis it is in)? The forge's own filter, asked of its
+ * issue. Not which kinds of power may have it: the two have it already, and one of them may hold the seat no more. A line of the house's
+ * own is true of any two, and an issue no table knows any more (an older save's) is left be.
+ * @param {Ground} ground @param {Rec} quarrel its two powers stand @returns {boolean}
+ */
+export function quarrelBorne(ground, quarrel) {
+  const issue = issueAsNow(quarrel.issue);
+  const about = quarrelKindOf(issue);
+  if (about === null || !Array.isArray(quarrel.parties) || QUARREL_KINDS[about].lines.some((line) => line.issue === issue)) return true;
+  const [a, b] = quarrel.parties.map((/** @type {unknown} */ name) => powerAt(ground, String(name)));
+  return issuesOpenTo(a, b, ground).applicableTemplates.some((row) => row.issue === issue && admits(ground, a, b, row));
+}
+
+/** The guard's hooks as its pay lets them stand (power/conflicts.js): lines of an issue's own, though its row spells another. */
+const GUARD_TWINS = new Set([UNPAID_GUARD_HOOK_PAID_TWIN, UNPAID_GUARD_HOOK_ROTA_TWIN, GUARD_TALLY_HOOK_ROTA_TWIN]);
+/**
+ * A conflict that comes back, with a hook that is so today: a hook of its issue's own that the place does not bear any more (a boat at the
+ * quay of a siege that is over) gives way to the one the forge would give it here; every other stays.
+ * @param {Ground} ground @param {Rec} quarrel @returns {Rec} the same object where its hooks stay
+ */
+export function hooksAsBorne(ground, quarrel) {
+  const row = ground.issueTemplates.find((r) => r.issue === issueAsNow(quarrel.issue));
+  const own = Array.isArray(row?.hooks) ? row.hooks : [];
+  if (!own.length || !Array.isArray(quarrel.plotHooks) || !Array.isArray(quarrel.parties)) return quarrel;
+  const [a, b] = quarrel.parties.map((/** @type {unknown} */ name) => powerAt(ground, String(name)));
+  // each hook of the issue asked alone, with no hook of the settlement's flags beside it
+  const bare = { ...ground, stressFlags: {}, instFlags: { ...ground.instFlags, criminalEffective: 0 } };
+  const borne = new Set(own.flatMap((/** @type {any} */ line) => quarrelHooks(/** @type {any} */ (bare), a, b, { ...row, hooks: [line] })));
+  const texts = new Set(own.map((/** @type {any} */ line) => String(lineText(line))));
+  if (!quarrel.plotHooks.some((hook) => (texts.has(String(hook)) || GUARD_TWINS.has(String(hook))) && !borne.has(String(hook)))) return quarrel;
+  return { ...quarrel, plotHooks: quarrelHooks(ground, a, b, row) };
+}
 
 /** A power as the roster has it; one that has left it, by its name alone. @param {Ground} ground @param {unknown} name @returns {Power} */
 const powerAt = (ground, name) => ground.powers.find((p) => p.name === name) ?? { name: String(name ?? '') };

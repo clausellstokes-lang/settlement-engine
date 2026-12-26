@@ -1,5 +1,30 @@
 # ROUND 2, CONFLICT PEOPLE: STATE (lane/conflict-people-2026-12-25, its fourth and fifth turns; lane/join-7-2026-12-25 merged before each proof)
 
+## THE SEVENTH TURN, UNDER WAY (2026-12-26): THE READER'S POINTS, UNDER THE LINE "GOOD ENOUGH"
+
+The points: docs/chair/2026-12-26/reads/conflict-people.md on lane/reads-2026-12-26. lane/join-7-2026-12-25 merged first.
+
+1. CURED. A conflict with its maker's words stands once and under the new name after a change of size (houseWorking.js ::
+   wordedQuarrelsStay, by the names of today). Its words' address follows once the record has landed (store/quarrelMarks.js ::
+   wordsMovedWith, laid by components/editKit/namesFollow.js as halves of the same change, so "Undo" takes them back); the words on
+   the card of a power that another size calls otherwise go the same way. Until then, and in a working copy of more steps, such a
+   conflict is known by every id its card had (peaceEnds.js :: wordedQuarrelsOf).
+2. CURED. What comes back is asked of the place as it stands (setQuarrel.js :: quarrelBorne: the forge's own filter without the
+   kinds of power, which a change of ruler moves): what it does not bear is kept on. A hook that is so no more gives way to the one
+   the forge would give (hooksAsBorne). The same class met in the measuring: a conflict that had passed with the seat stood on
+   under a siege that stops it, for no working moves it; it ends where a step takes its ground, and is kept (peaceEnds.js ::
+   borneNoMore).
+3. CURED. The maker's mark holds the two powers and the issue, read by the names of today (setQuarrel.js :: isMakersQuarrel); a
+   mark of an older save holds the issue alone and is read by it. Two tests of the mark are set to the new truth.
+4. LAID IN FROM r2-after: raisedUnderAnother (peaceEnds.js), asked before what comes back, with its memory (seatKept.js ::
+   rememberSeat) and its case. The memory holds here also the conflicts that waited when the seat was lost (for a crisis's end, or
+   for a power that was away), else one that a crisis gave back under the other ruler went with the first ruler's return.
+5. THE WALK asks for numbers the door accepts, writes words on conflicts, gives them other powers or issues, chooses another
+   government, renames the power in the seat, and fails where more than a twentieth of what it asks of the door is refused. A sixth
+   law: what its maker wrote on or chose stands, once, and the words' address names it.
+crisisQuarrels.js reads a maker's new names through setQuarrel.js :: todaysNames, which takes newNamesOf from newNames.js: the file
+is letter for letter the one of slips-people.
+
 ## STOPPED 2026-12-26 07:22 UTC
 
 All work on this lane stopped here by order; the release goes on under another account. For whoever takes it over, knowing nothing

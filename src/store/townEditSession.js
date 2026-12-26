@@ -511,7 +511,7 @@ async function writeTownEdit(get, set, also = {}) {
     rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: (named && rowOf(get(), edit.saveId)?.settlement) || settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town, delta: s.delta, left: s.left })), ...(also.hides?.length ? { hides: also.hides } : {}) });
     // R119: the maker's words beside the record take the names this Save moved, as halves of the same change
     if (Array.isArray(row.dossier_edits) && row.dossier_edits.length) {
-      await (await import('../components/editKit/namesFollow.js')).wordsFollowTheSave(get, set, row, edit.steps.map((s) => s.town.settlement));
+      await (await import('../components/editKit/namesFollow.js')).wordsFollowTheSave(get, set, row, edit.steps);
     }
   }).catch((error) => { tellBroken('edit.save', error, settlement?._seed, ['after']); });
   set((draft) => { if (mine(draft)) draft[TOWN_EDIT_KEY] = null; });

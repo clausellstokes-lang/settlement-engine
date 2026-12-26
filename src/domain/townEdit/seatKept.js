@@ -32,6 +32,7 @@ import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord
  * @property {{ box: string, name: string, folk: { box: string, name: string } | null }} by   the government, by its key and its name in the grid, and the folk's beside it
  * @property {Rec[]} way          the reasons for its way
  * @property {true} [born]       this power held the seat at the birth
+ * @property {{ parties: string[], issue: string }[]} [quarrels]   the conflicts that stood when the seat left it, and those that waited then, each by its two powers and its issue (peaceEnds.js :: raisedUnderAnother)
  * @property {{ at: number, was: number[], left: number[], raw: number | null } | null} weighs   for a power that left the list: its place there, every figure before and after it left, its own weight
  */
 
@@ -88,7 +89,10 @@ export function rememberSeat(before, s) {
   if (!rulesOn) {
     const seats = list(kept.seats);
     const born = !seats.length || seats.some((e) => e.power === power && e.born); // the first seat a change took was the birth's
-    s.townPlaces = { ...kept, seats: [...seats.filter((e) => e.power !== power), { ...entry, ...(born ? { born } : {}) }] };
+    // those that stood, and those that waited then: for the end of a crisis, or for a power that was away (crisisQuarrels.js, peaceEnds.js)
+    const { crisisQuarrels, goneQuarrels } = before.townPlaces ?? {};
+    const quarrels = [...list(before.conflicts ?? before.powerStructure.conflicts), ...list(crisisQuarrels).flatMap((m) => list(m.was)), ...list(goneQuarrels).map((m) => m.was)].map((c) => ({ parties: structuredClone(c.parties), issue: c.issue }));
+    s.townPlaces = { ...kept, seats: [...seats.filter((e) => e.power !== power), { ...entry, ...(born ? { born } : {}), quarrels }] };
   }
   else if (entry.way.length || entry.words || entry.wore) {
     s.townPlaces = { ...kept, governments: [...list(kept.governments).filter((e) => e.power !== power || !same(e.by, entry.by)), entry] };

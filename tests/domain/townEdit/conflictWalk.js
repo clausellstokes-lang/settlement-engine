@@ -2,28 +2,35 @@
  * conflictWalk.js: ONE WALK OVER THE CONFLICTS (the chair's order of 2026-12-26). A forged settlement, and over it a chain of a maker's
  * steps in an order drawn by a fixed seed: a crisis added, one taken off (also from under another), another ruler chosen, the first one
  * again, a person, an institution or a tie taken out, an institution built again, a power renamed, another size, a conflict deleted, a
- * conflict or one of its fields hidden, opened again, a step undone, done again. After every step five laws are asked:
+ * conflict or one of its fields hidden, opened again, words written on a conflict, a conflict given other powers or another issue, another
+ * government, a new name for the power in the seat, a step undone, done again. After every step six laws are asked:
  *
  *   a. a conflict's two sides are two powers that stand, and no conflict stands twice (two powers, whichever is named first, one issue);
  *   b. what a crisis brought is gone when that crisis is gone, however it was passed on, also for a settlement born in the crisis;
  *   c. a conflict that no crisis brought is never lost by a crisis or a ruler coming and going: with the same powers back, the same
  *      ruler and the same crises, the same conflicts stand;
  *   d. what the maker hid is hidden in the copy a reader gets, under whatever id the conflict stands now, until the maker opens it;
- *   e. a step undone gives back the record before it, done again the record after it, and law d holds across both.
+ *   e. a step undone gives back the record before it, done again the record after it, and law d holds across both;
+ *   f. a conflict its maker wrote words on or chose stands, once, and the words' address names it, until its maker deletes it or gives it
+ *      other powers, or a crisis ends that takes one of its powers along; laws a, b and c leave such a conflict be.
+ *
+ * A STEP THE DOOR REFUSES IS COUNTED (`asked`): a walk whose steps are refused proves nothing.
  *
  * THE WALK KEEPS ITS OWN BOOK, apart from the code it asks: which conflict is which across a step is read off the records alone (the
  * same two powers by today's names and the same issue; or the same issue with one side kept, the other gone and the seat's holder in
  * its place). The record goes through the one door; the marks are carried as the one save carries them (store/quarrelMarks.js).
  */
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
+import { quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
 import { removalStepOf } from '../../../src/domain/townEdit/removalStep.js';
 import { issuesOfCrisis } from '../../../src/domain/townEdit/setQuarrel.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { CARD_KINDS, galleryPayloadFor, projectShareVeil, readShareVeil, writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { servedCardIdSetsOf } from '../../../src/domain/display/unseenCaptureIds.js';
 import { calledAnewBetween, GRID_POWER_OF_ROW } from '../../../src/domain/seat/majorPowers.js';
-import { quarrelMarksCarried } from '../../../src/store/quarrelMarks.js';
+import { quarrelMarksCarried, wordsMovedWith } from '../../../src/store/quarrelMarks.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -35,7 +42,7 @@ const powersOf = (/** @type {Rec} */ s) => new Set((s.powerStructure?.factions ?
 const crisesOf = (/** @type {Rec} */ s) => [s.stress].flat().filter(Boolean).map((/** @type {Rec} */ e) => String(e.type));
 const said = (/** @type {Rec} */ c) => `${c.parties.join(' v ')}: ${c.issue}`;
 export const CRISES = Object.freeze(['famine', 'insurgency', 'occupied', 'wartime', 'plague_onset', 'succession_void', 'under_siege']);
-const PEOPLE = Object.freeze({ thorp: 60, hamlet: 200, village: 700, town: 2400, city: 9000, metropolis: 40000 });
+const PEOPLE = Object.freeze({ thorp: 20, hamlet: 60, village: 300, town: 2400, city: 9000, metropolis: 40000 });
 /** Every issue only a crisis opens, to the kinds of crisis that open it. @type {Map<string, string[]>} */
 const CRISIS_ISSUES = new Map();
 for (const type of Object.keys(STRESS_TYPE_MAP)) for (const issue of issuesOfCrisis(type)) CRISIS_ISSUES.set(issue, [...(CRISIS_ISSUES.get(issue) ?? []), type]);
@@ -53,12 +60,8 @@ export function drawsOf(seed) {
  * @param {Rec} c @param {Rec} before @param {Rec} after @returns {Rec | null}
  */
 export function sameOne(c, before, after) {
-  const names = new Map(calledAnewBetween(before, after));
   const stands = powersOf(after);
-  for (const f of after.powerStructure?.factions ?? []) for (const was of Array.isArray(f.formerNames) ? f.formerNames : []) if (!stands.has(was) && !names.has(was)) names.set(was, String(f.faction));
-  // a power that is away under its own name and stands under the name another size gives it
-  for (const name of c.parties) if (!stands.has(name) && !names.has(name) && Object.hasOwn(GRID_POWER_OF_ROW, name)) { const there = [...stands].find((n) => GRID_POWER_OF_ROW[n] === GRID_POWER_OF_ROW[name]); if (there) names.set(name, there); }
-  const today = { ...c, parties: c.parties.map((/** @type {string} */ n) => names.get(n) ?? n) };
+  const today = calledNow(c, before, after);
   const list = after.conflicts ?? [];
   const same = list.find((/** @type {Rec} */ x) => matterOf(x) === matterOf(today));
   if (same) return same;
@@ -67,6 +70,15 @@ export function sameOne(c, before, after) {
   if (lost.length !== 1) return null;
   const kept = today.parties.find((/** @type {string} */ n) => n !== lost[0]);
   return list.find((/** @type {Rec} */ x) => x.issue === c.issue && x.parties.includes(kept) && x.parties.includes(holder) && kept !== holder) ?? null;
+}
+/** A conflict with its two powers by the names they bear after the step. @param {Rec} c @param {Rec} before @param {Rec} after @returns {Rec} */
+function calledNow(c, before, after) {
+  const names = new Map(calledAnewBetween(before, after));
+  const stands = powersOf(after);
+  for (const f of after.powerStructure?.factions ?? []) for (const was of Array.isArray(f.formerNames) ? f.formerNames : []) if (!stands.has(was) && !names.has(was)) names.set(was, String(f.faction));
+  // a power that is away under its own name and stands under the name another size gives it
+  for (const name of c.parties) if (!stands.has(name) && !names.has(name) && Object.hasOwn(GRID_POWER_OF_ROW, name)) { const there = [...stands].find((n) => GRID_POWER_OF_ROW[n] === GRID_POWER_OF_ROW[name]); if (there) names.set(name, there); }
+  return { ...c, parties: c.parties.map((/** @type {string} */ n) => names.get(n) ?? n) };
 }
 
 /** The copy a reader gets of a record under its marks. @param {Rec} s @param {unknown} marks @returns {Rec} */
@@ -79,13 +91,14 @@ function addressesOf(s, c, field) {
 const withMarks = (/** @type {unknown} */ marks, /** @type {Array<{ address: string, hidden: boolean }>} */ deltas) => (deltas.length ? writeShareVeil(marks ?? null, deltas) : null);
 
 /**
- * @typedef {{ s: Rec, marks: unknown, past: Rec[], future: Rec[], first: string, hidden: Array<{ c: Rec, first: Rec, field: string | null }>,
+ * @typedef {{ s: Rec, edits: string[], theirs: Array<{ c: Rec, words: boolean }> }} Stood a record, the addresses of the words on its conflicts, and the conflicts that are their maker's (`words`: by their words)
+ * @typedef {{ s: Rec, edits: string[], theirs: Stood['theirs'], asked: { all: number, refused: string[] }, marks: unknown, past: Stood[], future: Stood[], first: string, hidden: Array<{ c: Rec, first: Rec, field: string | null }>,
  *   brought: Array<{ c: Rec, type: string }>, born: string[], marks0: Array<{ sig: string, base: string[] }>, taken: string[], named: number, seen: Set<string> }} Walk
  */
 /** @param {Rec} settlement @returns {Walk} */
 export function walkOf(settlement) {
   const s = wire(settlement);
-  return { s, marks: null, past: [], future: [], first: String(s.powerStructure.governingName), hidden: [], brought: [], born: crisesOf(s), marks0: [], taken: [], named: 0, seen: new Set((s.conflicts ?? []).map(matterOf)) };
+  return { s, edits: [], theirs: [], asked: { all: 0, refused: [] }, marks: null, past: [], future: [], first: String(s.powerStructure.governingName), hidden: [], brought: [], born: crisesOf(s), marks0: [], taken: [], named: 0, seen: new Set((s.conflicts ?? []).map(matterOf)) };
 }
 
 /**
@@ -112,6 +125,10 @@ export function nextStep(w, draw) {
     () => { const open = (s.conflicts ?? []).filter((/** @type {Rec} */ c) => !w.hidden.some((h) => !h.field && matterOf(h.c) === matterOf(c))); const c = pick(open); return c ? { kind: 'hide', issue: c.issue, parties: c.parties, field: null } : null; },
     () => { const open = (s.conflicts ?? []).filter((/** @type {Rec} */ c) => c.stakes && !w.hidden.some((h) => matterOf(h.c) === matterOf(c))); const c = pick(open); return c ? { kind: 'hide', issue: c.issue, parties: c.parties, field: 'stakes' } : null; },
     () => { const here = w.hidden.filter((h) => (s.conflicts ?? []).some((/** @type {Rec} */ c) => matterOf(c) === matterOf(h.c))); const h = pick(here); return h ? { kind: 'open', issue: h.c.issue, parties: h.c.parties, field: h.field } : null; },
+    () => { const c = pick(plainOnes(w)); return c ? { kind: 'words', issue: c.issue, parties: c.parties } : null; },
+    () => { const c = pick(s.conflicts ?? []); return c ? chosenFor(s, c, pick, draw) : null; },
+    () => { const box = pick(governmentChoicesOf(s).filter((/** @type {Rec} */ g) => !g.on)); return box ? { kind: 'choose-government', change: { kind: 'choose-government', name: box.id } } : null; },
+    () => { const f = (s.powerStructure.factions ?? []).find((/** @type {Rec} */ x) => x.isGoverning); return f && s.powerStructure.seat?.kind !== 'occupation' && !/^The Quiet Hands/.test(f.faction) ? { kind: 'rename-powers', change: { kind: 'rename-powers', renames: [[f.faction, `The Quiet Hands ${w.named + 1}`]] } } : null; },
     () => (w.past.length ? { kind: 'undo' } : null),
     () => (w.future.length ? { kind: 'redo' } : null),
   ];
@@ -121,6 +138,21 @@ export function nextStep(w, draw) {
   return { kind: 'undo' };
 }
 
+/** The conflicts no words of the maker's stand on. @param {Walk} w @returns {Rec[]} */
+const plainOnes = (w) => (w.s.conflicts ?? []).filter((/** @type {Rec} */ c) => !w.edits.includes(idOf(c)));
+/** A conflict given another power or another issue, of what its page offers. @param {Rec} s @param {Rec} c @param {(list: any[]) => any} pick @param {() => number} draw @returns {Rec | null} */
+function chosenFor(s, c, pick, draw) {
+  const id = idOf(c);
+  const now = quarrelChoices(s, id);
+  if (!now) return null;
+  const to = draw() < 0.5 ? pick(now.second.filter((name) => name !== now.to && name !== now.from)) ?? now.to : now.to;
+  const kinds = (quarrelChoices(s, id, { from: now.from, to })?.kinds ?? []).filter((k) => k.fits && (to !== now.to || k.key !== now.about));
+  const about = pick(kinds)?.key;
+  return about ? { kind: 'set-quarrel', change: { kind: 'set-quarrel', id, from: now.from, to, about } } : null;
+}
+
+/** Is this conflict its maker's, by the walk's book? @param {Walk} w @param {Rec} c @returns {boolean} */
+const isTheirs = (w, c) => w.theirs.some((t) => matterOf(t.c) === matterOf(c));
 /** The laws that the record alone answers, after any step. @param {Walk} w @returns {string[]} what is broken */
 function recordLaws(w) {
   const { s } = w;
@@ -128,14 +160,20 @@ function recordLaws(w) {
   const broken = [];
   const stands = powersOf(s);
   const list = s.conflicts ?? [];
-  for (const c of list) if (c.parties.length !== 2 || !c.parties.every((/** @type {string} */ n) => stands.has(n))) broken.push(`a: a side that is no power of the place: ${said(c)}`);
+  for (const c of list) if (c.parties.length !== 2 || (!isTheirs(w, c) && !c.parties.every((/** @type {string} */ n) => stands.has(n)))) broken.push(`a: a side that is no power of the place: ${said(c)}`);
   const seen = new Set();
   for (const c of list) { if (seen.has(matterOf(c))) broken.push(`a: a conflict stands twice: ${said(c)}`); seen.add(matterOf(c)); }
   if (JSON.stringify(s.powerStructure?.conflicts ?? list) !== JSON.stringify(list)) broken.push('a: the two homes of the conflicts differ');
   // b: an issue that only a crisis opens, with none of those crises standing
   const held = crisesOf(s);
-  for (const c of list) { const of = CRISIS_ISSUES.get(String(c.issue)); if (of && !of.some((t) => held.includes(t))) broken.push(`b: an issue of ${of.join(' or ')}, none of which stands: ${said(c)}`); }
-  for (const b of w.brought) if (!held.includes(b.type) && list.some((/** @type {Rec} */ c) => matterOf(c) === matterOf(b.c))) broken.push(`b: brought by ${b.type}, which is gone: ${said(b.c)}`);
+  for (const c of list) { const of = CRISIS_ISSUES.get(String(c.issue)); if (of && !isTheirs(w, c) && !of.some((t) => held.includes(t))) broken.push(`b: an issue of ${of.join(' or ')}, none of which stands: ${said(c)}`); }
+  for (const b of w.brought) if (!held.includes(b.type) && !isTheirs(w, b.c) && list.some((/** @type {Rec} */ c) => matterOf(c) === matterOf(b.c))) broken.push(`b: brought by ${b.type}, which is gone: ${said(b.c)}`);
+  // f: what is its maker's stands, once (law a), and the words' address names it
+  for (const t of w.theirs) {
+    const here = list.find((/** @type {Rec} */ c) => matterOf(c) === matterOf(t.c));
+    if (!here) broken.push(`f: its maker ${t.words ? 'wrote words on it' : 'chose it'}, and it stands no more: ${said(t.c)}`);
+    else if (t.words && !w.edits.includes(idOf(here))) broken.push(`f: its maker's words stand at another address: ${said(here)}`);
+  }
   return broken;
 }
 /** Law d. @param {Walk} w @returns {string[]} */
@@ -163,6 +201,9 @@ const baseOf = (w) => (w.s.conflicts ?? []).filter((/** @type {Rec} */ c) => !CR
 const plain = (m) => m.split('\u0000').join(' | ').split('\u0001').join(' | ');
 const sigOf = (/** @type {Rec} */ s) => JSON.stringify([[...powersOf(s)].sort(), crisesOf(s).sort(), s.powerStructure.governingName, s.tier]);
 
+/** @param {Walk} w @returns {Stood} */
+const stoodOf = (w) => ({ s: w.s, edits: w.edits, theirs: w.theirs });
+
 /**
  * ONE STEP TAKEN. @param {Walk} w written in place @param {Rec} step
  * @returns {{ ok: boolean, broken: string[] }} `ok` false: the door refused the step and nothing moved
@@ -188,23 +229,41 @@ export function take(w, step) {
     // an opened conflict may stay shut where another mark of its maker's still hides it: only what is hidden is asked
     return { ok: true, broken: [...recordLaws(w), ...readerLaws(w)] };
   }
+  if (step.kind === 'words') {
+    const c = (before.conflicts ?? []).find((/** @type {Rec} */ x) => x.issue === step.issue && pairOf(x) === [...step.parties].sort().join('\u0000'));
+    if (!c) return { ok: false, broken: [] };
+    w.edits = [...new Set([...w.edits, idOf(c)])];
+    w.theirs = [...w.theirs.filter((t) => matterOf(t.c) !== matterOf(c)), { c: wire(c), words: true }];
+    w.marks0 = [];
+    return { ok: true, broken: [...recordLaws(w), ...readerLaws(w)] };
+  }
   if (step.kind === 'undo' || step.kind === 'redo') {
     const [from, to] = step.kind === 'undo' ? [w.past, w.future] : [w.future, w.past];
     const next = from.pop();
     if (!next) return { ok: false, broken: [] };
-    to.push(before);
-    w.s = next;
-    carried(before, next);
+    to.push(stoodOf(w));
+    Object.assign(w, next); // the record, and with it the words and what was its maker's then, as "Undo" lays them
+    carried(before, next.s);
     w.marks0 = [];
     return { ok: true, broken: [...recordLaws(w), ...readerLaws(w)].map((line) => line.replace(/^([a-d]):/, 'e ($1):')) };
   }
-  const done = /** @type {any} */ (applyTownChange({ id: 'walk', settlement: before }, step.change));
-  if (!done.ok) return { ok: false, broken: [] };
+  const done = /** @type {any} */ (applyTownChange({ id: 'walk', settlement: before, dossier_edits: w.edits.map((id) => ({ part: `card:conflict:${id}` })) }, step.change));
+  w.asked.all += 1;
+  if (!done.ok) { w.asked.refused.push(`${step.kind}: ${done.code}`); return { ok: false, broken: [] }; }
   const after = wire(done.town.settlement);
-  w.past.push(before); w.future = []; w.s = after;
+  w.past.push(stoodOf(w)); w.future = []; w.s = after;
   if (step.kind === 'remove-institution') w.taken.push(step.change.name);
-  if (step.kind === 'rename-powers') w.named += 1;
+  if (step.kind === 'rename-powers') { w.named += 1; for (const [from, to] of step.change.renames) if (from === w.first) w.first = to; }
   carried(before, after);
+  if (step.kind !== 'set-quarrel') {
+    // the words' address goes with the card, as the save carries it; a crisis that ends takes along the power it brought, and with it a conflict of its maker's
+    const moved = wordsMovedWith(before, [{ change: step.change, town: { settlement: after } }]);
+    w.edits = w.edits.map((id) => (moved.get(`card:conflict:${id}`) ?? `card:conflict:${id}`).slice('card:conflict:'.length));
+    const [had, has] = [powersOf(before), powersOf(after)];
+    const ended = crisesOf(before).some((t) => !crisesOf(after).includes(t));
+    w.theirs = w.theirs.map((t) => ({ ...t, c: calledNow(t.c, before, after) }))
+      .filter((t) => !(ended && t.c.parties.some((/** @type {string} */ n) => had.has(n) && !has.has(n))));
+  }
   // what a crisis that came brought: each conflict that stands after its step and is none of those that stood before it
   // and what the working drew when a crisis left from under others: it is of the crisis that came last of those that stand on
   const heldNow = crisesOf(after);
@@ -214,14 +273,19 @@ export function take(w, step) {
     // one that stood before, at some moment of this walk, and was no crisis's then, has come back: no crisis brought it
     for (const c of after.conflicts ?? []) if (!stood.includes(matterOf(c)) && !w.seen.has(matterOf(c)) && !w.brought.some((x) => matterOf(x.c) === matterOf(c))) w.brought.push({ c: wire(c), type });
   }
-  if (step.kind === 'remove-quarrel') {
-    // a deleted conflict takes its marks along, as the deleting page takes them off the row; the walk's book lets go of it
+  if (step.kind === 'remove-quarrel' || step.kind === 'set-quarrel') {
+    // a conflict given other powers is another: what stood at the old card goes as a deleted one's does (townPages/pairSave.js). A deleted conflict takes its marks along, as the deleting page takes them off the row; the walk's book lets go of it
     const gone = (before.conflicts ?? []).find((/** @type {Rec} */ c) => idOf(c) === step.change.id);
     if (gone) {
       const at = new Set(['stakes', null].flatMap((field) => addressesOf(before, gone, field)));
       w.marks = withMarks(w.marks, readShareVeil(w.marks).deltas.filter((d) => !at.has(d.address)).map((d) => ({ address: d.address, hidden: d.hidden === true })));
       w.hidden = w.hidden.filter((h) => matterOf(h.c) !== matterOf(gone));
       w.brought = w.brought.filter((b) => matterOf(b.c) !== matterOf(gone));
+      const worded = w.edits.includes(idOf(gone));
+      w.edits = w.edits.filter((id) => id !== idOf(gone));
+      w.theirs = w.theirs.filter((t) => matterOf(t.c) !== matterOf(gone));
+      const next = step.kind === 'set-quarrel' ? (after.conflicts ?? []).find((/** @type {Rec} */ c) => !(before.conflicts ?? []).some((/** @type {Rec} */ x) => matterOf(x) === matterOf(c))) : null;
+      if (next) { w.theirs.push({ c: wire(next), words: worded }); if (worded) w.edits.push(idOf(next)); }
     }
     w.marks0 = [];
   }
@@ -241,7 +305,8 @@ export function take(w, step) {
 
 /**
  * A CHAIN WALKED from a settlement, by a seed. @param {Rec} settlement @param {string} seed @param {number} length
- * @returns {{ steps: Rec[], broken: string[] }} the steps taken, up to and with the first that broke a law
+ * @returns {{ steps: Rec[], broken: string[], asked: Walk['asked'], sizes: string[] }} the steps taken, up to and with the first that broke a law;
+ *   what the door was asked and refused; and the sizes the settlement was made
  */
 export function walked(settlement, seed, length) {
   const draw = drawsOf(seed);
@@ -254,10 +319,11 @@ export function walked(settlement, seed, length) {
     const done = take(w, step);
     if (!done.ok) continue;
     steps.push(step);
-    if (done.broken.length) return { steps, broken: done.broken };
+    if (done.broken.length) return { steps, broken: done.broken, asked: w.asked, sizes: sizesOf(steps) };
   }
-  return { steps, broken: [] };
+  return { steps, broken: [], asked: w.asked, sizes: sizesOf(steps) };
 }
+const sizesOf = (/** @type {Rec[]} */ steps) => steps.flatMap((step) => (step.kind === 'change-place' ? [String(step.change.size)] : []));
 
 /** The same steps taken again from the settlement, some left out: the laws broken at the last step, or null where a step is refused. */
 export function replayed(/** @type {Rec} */ settlement, /** @type {Rec[]} */ steps) {

@@ -33,6 +33,8 @@ import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { passingRootOf } from '../facts/passingHere.js';
 import { issueAsNow } from '../../data/readyLines/quarrels.js';
+import { byTodaysNames } from './crisisQuarrels.js';
+import { wordedQuarrelsOf } from './peaceEnds.js';
 import { decisionUnderForgeNames, makersNamesOf, namesAway, standsAgain, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -434,18 +436,22 @@ function makersQuarrelsAside(stored, first, second, lateRef) {
 
 /**
  * A CONFLICT ITS MAKER WROTE WORDS ON STAYS: the words are kept on the saved row under the conflict's address, so a conflict that a working
- * moved from under them is laid back where it stood.
+ * moved from under them is laid back where it stood. Where the change calls one of its powers otherwise (the Manor of a village, the Gentry
+ * of a town), the conflict is known by the names of today and stands once, under the new one: the words' address follows it with the save
+ * (editKit/namesFollow.js).
  * @param {Rec} row the saved row @param {Rec} before the record before the change @param {Rec} after the record after it
  * @returns {Rec} the record after it, the same object where nothing is laid back
  */
-export function wordedQuarrelsStay({ dossier_edits: edits }, before, after) {
-  const address = (/** @type {Rec} */ c) => `card:conflict:${CARD_KINDS.conflict.idOf(c)}`;
-  const written = new Set((Array.isArray(edits) ? edits : []).map((entry) => String(rec(entry).part ?? '')));
-  const gone = (/** @type {Rec} */ c, /** @type {Rec[]} */ now) => written.has(address(c)) && !now.some((x) => address(x) === address(c)) && !goesWithItsPower(c, before, after);
-  if (!quarrelsOf(before).some((c) => gone(c, quarrelsOf(after)))) return after;
+export function wordedQuarrelsStay(row, before, after) {
+  const worded = wordedQuarrelsOf(row, before);
+  if (!worded.size) return after;
+  /** The conflicts of a home its maker wrote on, by the names of today, each with its place. @param {Rec[] | null} home */
+  const theirs = (home) => { const named = byTodaysNames(after, home ?? []); return (home ?? []).flatMap((c, i) => (worded.has(String(CARD_KINDS.conflict.idOf(c))) ? [{ c: named[i], i }] : [])); };
+  const gone = (/** @type {Rec} */ c, /** @type {Rec[]} */ now) => !now.some((x) => quarrelKey(x) === quarrelKey(c) && x.issue === c.issue) && !goesWithItsPower(c, before, after);
+  if (!theirs(quarrelsOf(before)).some(({ c }) => gone(c, quarrelsOf(after)))) return after;
   return withQuarrelHomes(after, (home, which) => {
     const next = [...home];
-    (quarrelHomes(before)[which] ?? []).forEach((c, i) => {
+    theirs(quarrelHomes(before)[which]).forEach(({ c, i }) => {
       if (!gone(c, home)) return;
       const at = next.findIndex((x) => quarrelKey(x) === quarrelKey(c));
       next.splice(at < 0 ? i : at, at < 0 ? 0 : 1, copy(c));

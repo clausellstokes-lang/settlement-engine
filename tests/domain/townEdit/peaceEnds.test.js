@@ -356,7 +356,8 @@ describe('through the door, on forged settlements', () => {
       if (!chosen.ok) continue;
       const mine = /** @type {any} */ (chosen.town.settlement);
       const now = mine.conflicts.find((/** @type {any} */ x) => String(x.parties) === String(c.parties));
-      expect(mine.townPlaces.madeQuarrels).toEqual([{ issue: now.issue }]);
+      // SET TO THE NEW TRUTH 2026-12-26: the mark is known by its two powers and its issue
+      expect(mine.townPlaces.madeQuarrels).toEqual([{ parties: now.parties, issue: now.issue }]);
       expect(chosen.delta).toContainEqual({ op: 'change', thing: { kind: 'part', name: 'townPlaces' }, cause: 'attribute_set' });
       expect('townPlaces' in playersRecordAtRest(mine)).toBe(false);
       if (pairs(mine, now).length !== 1) continue; // the goals dealt again moved nobody; where the step's end did, another town shows it

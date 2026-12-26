@@ -156,7 +156,8 @@ describe('what a choice writes', () => {
     expect([row.issue, row.stakes, row.plotHooks]).toEqual([quarrel.issue, quarrel.stakes, quarrel.plotHooks]);
     // SET TO THE NEW TRUTH 2026-12-25 (CONFLICT PEOPLE, the chair's ruling): the record remembers that its maker chose the conflict, and nothing else is other
     const back = changed(turned, { id: idOf(row), from: may.from, to: may.to, about: may.about }).after;
-    expect(back.townPlaces.madeQuarrels).toEqual([{ issue: quarrel.issue }]);
+    // SET TO THE NEW TRUTH 2026-12-26: the mark is known by its two powers and its issue, for a crisis may bring two others a conflict over the same
+    expect(back.townPlaces.madeQuarrels).toEqual([{ parties: [may.from, may.to], issue: quarrel.issue }]);
     const { madeQuarrels: _mark, ...places } = back.townPlaces;
     const { townPlaces: _places, ...rest } = back;
     expect(Object.keys(places).length ? { ...rest, townPlaces: places } : rest).toEqual(s);

@@ -1,5 +1,5 @@
 /**
- * conflictWalk.test.js: ONE WALK OVER THE CONFLICTS (conflictWalk.js, beside this file: the steps, the five laws and the walk's own book).
+ * conflictWalk.test.js: ONE WALK OVER THE CONFLICTS (conflictWalk.js, beside this file: the steps, the six laws and the walk's own book).
  * The suite walks a few chains of a fixed seed over forged settlements, as many as take a few seconds, and takes again the chains that
  * broke a law before their cure. More chains and other seeds are walked by hand: `WALK_SEED=<any word> WALK_CHAINS=<how many a settlement>
  * WALK_STEPS=<how long>` with this file's name; a chain that breaks a law is printed at its shortest.
@@ -20,14 +20,17 @@ const TOWNS = [];
 beforeAll(async () => { for (const size of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) if (SIZES.includes(size) || size === 'city') TOWNS.push([size, await forged(size, `seat-kept-${size.length % 2}`)]); }, 120_000);
 
 describe('a chain of a maker\'s steps, in an order drawn by a fixed seed', () => {
-  test('after every step the five laws hold', () => {
+  test('after every step the six laws hold, and the door takes the steps', () => {
     /** @type {string[]} */
     const broke = [];
-    let steps = 0;
+    let steps = 0, asked = 0;
+    /** @type {string[]} */
+    const refused = [];
+    const sizes = new Set();
     for (const [size, born] of TOWNS.filter(([name]) => SIZES.includes(name))) {
       for (let i = 0; i < CHAINS; i += 1) {
         const out = walked(born, `${SEED}-${size}-${i}`, STEPS);
-        steps += out.steps.length;
+        steps += out.steps.length; asked += out.asked.all; refused.push(...out.asked.refused); out.sizes.forEach((size_) => sizes.add(size_));
         for (const line of out.broken) {
           const chain = shortest(born, out.steps, line.slice(0, line.indexOf(':')));
           broke.push(`${size}, chain ${i}: ${line}\n${chain.map((step) => `   - ${told(step)}`).join('\n')}`);
@@ -36,6 +39,8 @@ describe('a chain of a maker\'s steps, in an order drawn by a fixed seed', () =>
     }
     expect(broke.join('\n\n')).toBe('');
     expect(steps).toBeGreaterThan(SIZES.length * CHAINS * 3);
+    expect(refused.length / asked, `refused: ${refused.join(', ')}`).toBeLessThan(0.05);
+    if (steps > 200) expect([...sizes].filter((size) => ['thorp', 'hamlet', 'village'].includes(String(size))).length, 'places are made small too').toBeGreaterThan(0);
   }, 600_000);
 });
 
