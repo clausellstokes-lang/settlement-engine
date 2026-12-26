@@ -69,11 +69,11 @@ const unmarkedMovers = (held) => held.filter((h) => !h.mark && h.wording !== h.d
   .map((h) => `${h.seed} ${h.id}.${h.v}: drew "${h.drawn}", prints "${h.wording}", and its receipt marks neither a repeat nor a refusal`);
 const RESTS_ON_GOOD_TIMES = ['short', 'long'].flatMap((v) => /** @type {any} */ (GOAL_FAMILY_LINES).SUPPLY.expansion[v].map((/** @type {any} */ l) => (typeof l === 'string' ? l : l.line)));
 /** RE-AIMED 2026-12-25: a want to buy "while the price is still fair" -> said over where the settlement's own prices have the good dear (2162e3583d): it is read as
- * the line the card drew, only where the record's prices make that very sentence of it. @param {string} goal @param {any} town @param {string | null} [drawn] @returns {string} */
-const beforeItsPrice = (goal, town, drawn = null) => {
+ * the line the card drew, only where the record's prices make that very sentence of it. @param {string} goal @param {any} town @param {string | null} [drawn] @param {unknown} [own] the holder's house @returns {string} */
+const beforeItsPrice = (goal, town, drawn = null, own = undefined) => {
   // R1 TIES: every want that rests on good times is said over where trade is slow at its house, so the one the card drew is looked for among them
   const slow = /^Keep (.+) going until trade picks up, and put something by\.$/.exec(goal);
-  const rested = slow ? RESTS_ON_GOOD_TIMES.find((line) => line.replace('{house}', '\u00a7') === drawn && wantOnPrices(line.replace('{house}', slow[1]), town) === goal) : null;
+  const rested = slow ? RESTS_ON_GOOD_TIMES.find((line) => line.replace('{house}', '\u00a7') === drawn && wantOnPrices(line.replace('{house}', slow[1]), town, own) === goal) : null;
   if (slow && rested) return rested.replace('{house}', slow[1]);
   const fair = goal.replace(/, before it costs even more\.$/, ', while the price is still fair.')
     // the two more that slips-economy says over (2026-12-25): a good that is not to be had, and good times where trade is slow
@@ -106,7 +106,7 @@ function measure(size, law1) {
     // (u) each goal as printed beside what its card drew; the want's `{self}` is read as the deal holds it ("themselves")
     for (const c of town.npcs || []) for (const v of /** @type {const} */ (['short', 'long'])) {
       const r = receipts.get(String(c.id));
-      if (c.goal?.[v]) held.push({ seed, id: String(c.id), v, wording: wordingOf(beforeItsPrice(String(c.goal[v]), town, r?.[v]?.drawn ?? null).replace(/\b(?:him|her)self\b/g, 'themselves')), drawn: r?.[v]?.drawn ?? null, mark: markOf(r, v, c.goal) || (fitted.ids.has(`${c.id}.${v}`) ? 'fitted: the finished record' : '') });
+      if (c.goal?.[v]) held.push({ seed, id: String(c.id), v, wording: wordingOf(beforeItsPrice(String(c.goal[v]), town, r?.[v]?.drawn ?? null, c.institution?.key).replace(/\b(?:him|her)self\b/g, 'themselves')), drawn: r?.[v]?.drawn ?? null, mark: markOf(r, v, c.goal) || (fitted.ids.has(`${c.id}.${v}`) ? 'fitted: the finished record' : '') });
     }
     // (t) no pass-one wording is a PERSONALITY reserve line
     for (const r of receipts.values()) for (const v of ['short', 'long']) if (PERSONALITY_RESERVE.has(r?.[v]?.drawn)) drawnReserve.push(`${seed} ${r.id}.${v}: ${r[v].drawn}`);

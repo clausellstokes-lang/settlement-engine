@@ -28,7 +28,8 @@ their kinds, their strengths and every number stand as the seed gives them.
 
 THE MARK. A line of a person's card that its maker chose or typed is marked in the card's own ledger of edits (`_userEdits`), at the line's own
 path, by src/domain/people/chosenLines.js: markChosen, unmark, isChosen, withChosenKept, and isPicked, which says that the line was taken
-from the list and not typed. It came with lane/r1-voices-2026-12-25, merged in at 5442a76a.
+from the list and not typed. It came with lane/r1-voices-2026-12-25, merged in at 5442a76a. The question
+of the wants (`mayDealAgain`, and wantWriters.walker.test.js beside it) came with lane/r1-ties-2026-12-25, merged in at cf9afd11, and stands as that lane wrote it.
 
 GONE: `handLines` on a card, which was this lane's. Nothing had shipped, so nothing is moved over. TO GO: `townPlaces.chosen` of
 lane/r2-after-2026-12-25, when that lane is merged in; its `townPlaces.lines` stays.
@@ -41,13 +42,12 @@ THE RULE, for every kind of line:
 - a chosen line that the settlement no longer gives stands: the guard gone, a siege laid, the road cut, another temper.
 
 THE WALKER, tests/lint/chosenLineWriters.walker.test.js, lists every file of src that writes a want, a secret, a hook, a limit or a way of
-coming across, and every reader that prints one otherwise. Eight files ask the mark; the others say why they need not. A new one reds until
+coming across, and every reader that prints one otherwise. Eleven files ask the mark; the others say why they need not. A new one reds until
 it asks or says why.
 
 THE WALK, tests/domain/coherence/chosenLinesWalk.test.js: twelve settlements of all sizes and twelve peoples, a line of every kind chosen for one
 person and typed for another, a chain of eleven kinds of change, and after each the page, Plot hooks, the PDF's record, the export, the
-session sheet and the settlement saved and opened again. It is red on 332ca612. The two wants are read in it once the ties lane is in: its lane
-is at work on every writer of them.
+session sheet and the settlement saved and opened again. It is red on 332ca612 in eight of the twelve.
 
 ONE CASE EACH, tests/domain/townEdit/chosenLinesPoints.test.js: a hook whose guard is gone; a manner and a limit at print; a chosen want when a
 crisis comes; a want for life beside a new want for now; a want beside a new secret; whom a change took away; an institution a typed line
@@ -56,7 +56,8 @@ names; and that every line the person's page offers is taken by the door (listed
 WHAT THE JOIN MUST KEEP when it takes this lane in place of four:
 
 - chosenLines.js with isPicked, and `{ picked: true }` at the six places of `apply` in src/domain/townEdit/personAttribute.js;
-- the questions in the eight files of the walker, crisisCastsAnew.js among those that ask before they hand anyone over;
+- the questions in the eleven files of the walker;
+- a chosen want for life that shares the family of a new want for now stands and is named as what is left (personAttribute.js, `clash`);
 - the third argument of constraintShown (the card), at its five callers;
 - ownWordsLeft in door.js; the fourth argument of secretsAnew (does the secret name what is gone);
 - dealingThatFits of the trade lane asks the mark, where it asked the older ledger alone.
@@ -105,6 +106,7 @@ Tests set to the new truth, each with its reason on the line:
 - tests/generators/people/titleLinesClaimTheTrade.test.js, tests/generators/people/boundCardLines.test.js: a secret is asked whether it fits the
   person, so one witness moved and one more birth is read.
 - tests/ui/townPagesTraits.test.jsx: the card's own ledger marks the line that was typed; the flaw put in and taken out leaves no mark.
+- tests/helpers/round1WantRules.js: a debtor's want as it is now said, and today's words of the family trouble.
 - tests/domain/people/wantsThatFit.test.js: the want of a truce as it is now said, and a want chosen on the person's page.
 
 The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json

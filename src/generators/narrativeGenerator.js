@@ -1161,7 +1161,7 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   // SECRETS-1 (2026-11-17, the owner's word; ruling RS1): the very rare secrets, dealt beside the goals by the seed's keyed hash, no draw taken
   // GOALS-2 (the chair's rulings of 12:05 and 12:37 UTC): the deal, the rare deal, then ONE post-pass by each card's final
   // secret (the want refused beside the card's own secret, no other card touched; people/goals.js)
-  const dealtGoals = npcsHeld ? mergedNpcs : dealGoals(settlement, mergedNpcs, relationships, coherenceRng?.fork ? coherenceRng : getActiveRng());
+  const dealtGoals = npcsHeld ? mergedNpcs : dealGoals(settlement, mergedNpcs, relationships, coherenceRng?.fork ? coherenceRng : getActiveRng(), { asDrawn: true });
   const goaledNpcs = npcsHeld ? mergedNpcs : dealingLinesOfTown(refuseWantsBesideSecrets(settlement, dealRareSecrets(settlement, dealtGoals, relationships, { seed: seed ?? settlement._seed }), relationships, { receiptsOf: dealtGoals }).map(boundReflexives), seed ?? settlement._seed); // E8b, then E13b: after the last draw
   const withTies = { ...settlement, npcs: goaledNpcs, relationships };
 

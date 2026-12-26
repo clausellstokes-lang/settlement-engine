@@ -176,9 +176,15 @@ export function placesAnew(before, after, { own = new Set(), ownQuarrels = new S
         if (!same(hall, s.powerStructure)) s.powerStructure = hall;
       }
       const people = new Map(s.npcs.map((/** @type {Rec} */ p) => [String(p.id), p]));
-      const stale = s.npcs.filter((/** @type {Rec} */ p) => !p._userEdits?.goal && !Object.keys(p._userEdits ?? {}).some((k) => k.startsWith('goal')) && ['short', 'long'].some((v) => !goalStands(p, p.goal?.intent?.[v], people)));
+      const powers = new Set(rowsOf(s).map((f) => nameOf(f)));
+      const stale = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => !goalStands(p, p.goal?.intent?.[v], people);
+      const gone = (/** @type {string} */ words, /** @type {Rec} */ intent) => {
+        const target = String(intent.target?.id);
+        const name = people.has(target) || powers.has(target) ? '' : String(list(before.npcs).find((x) => String(x.id) === target)?.name ?? target).replace(/\s*\(.*\)$/, '').trim();
+        return name !== '' && words.includes(name);
+      };
       const seed = s._seed ?? s.id;
-      if (stale.length && seed != null && seed !== '') goalsAnew(s, new Set(stale.map((/** @type {Rec} */ p) => String(p.id))), createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream));
+      if (seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream), gone);
     }
   } else if (!laid) return after;
   return reasonsToday(before, withPowersWords(before, layUnity(s), laid));

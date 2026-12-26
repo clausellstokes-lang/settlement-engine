@@ -10,8 +10,6 @@ import { CHAIN, KINDS, chooseAll, saidOtherwise, stepOf, twoOf, typeAll } from '
 
 const TOWNS = /** @type {ReadonlyArray<readonly [string, string]>} */ ([['thorp', 'slavic'], ['hamlet', 'norse'], ['village', 'south_asian'], ['town', 'arabic'], ['city', 'east_asian'], ['town', 'germanic'],
   ['village', 'mesoamerican'], ['hamlet', 'celtic'], ['city', 'latin'], ['town', 'greek'], ['metropolis', 'steppe'], ['village', 'turkic']]);
-/** The two wants wait for the ties lane, which is at work on every writer of them; they are read here once its lane is in. */
-const WAITS = new Set(['short', 'long']);
 beforeAll(loadGenerationLawPayloads);
 
 describe('a line its maker chose or typed', () => {
@@ -24,8 +22,7 @@ describe('a line its maker chose or typed', () => {
     expect(Object.keys(second.words).length, 'and one of every kind typed').toBe(KINDS.length);
     let s = second.s;
     const lines = Object.values(first.words).join(' ');
-    const [chosenLines, typedLines] = [first.words, second.words].map((w) => Object.fromEntries(Object.entries(w).filter(([k]) => !WAITS.has(k))));
-    const read = () => [...saidOtherwise(s, chose, chosenLines).map((x) => `chosen, ${x}`), ...saidOtherwise(s, typed, typedLines).map((x) => `typed, ${x}`)];
+    const read = () => [...saidOtherwise(s, chose, first.words).map((x) => `chosen, ${x}`), ...saidOtherwise(s, typed, second.words).map((x) => `typed, ${x}`)];
     /** @type {string[]} */ const wrong = read().map((x) => `at once: ${x}`);
     let steps = 0;
     for (const [name, changes] of CHAIN) {

@@ -1,6 +1,8 @@
 # STATE: ties, wants, votes and debts
 
-Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb and again at 5a4a0a8f. The list is ties.md beside this file.
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1, at d86fb4d2, at be706a27 and at 7f91d9aa. The lane
+r1-voices-2026-12-25 is merged in at c7cb07c2 and again at its newer heads, ed3dd0b0, 28e3f23a and 5442a76a, for its mark of what a maker chose. The lists are ties.md beside this file and
+again-ties.md of round 2 (on lane/r2-after-2026-12-25).
 
 ## What stands
 
@@ -49,6 +51,73 @@ Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at
    A want offered to a maker to choose is one the page would say as it is (wantStandsOn, asked by personAttribute.js).
 16. The next blow under a truce: cured (TRUCE_LINES), read from the stored tie.
 
+## Round 2, its one class
+
+The road's own ground and the road's houses, when the road goes: the wants are cured, and they alone are this lane's. A house whose own road or water is gone wants no
+good times, no more hands and no growth, of its own or by the house beside it (SUPPLY.expansion and INSTITUTION.takeover, whole).
+- The question is one function, ownRouteGone(settlement, name) in src/domain/institutions/ownRoute.js. It asks the catalogue's row (forbiddenTradeRoutes,
+  tradeRouteRequired with its terrainAccess) of today's route and land, as the page that adds a house does (institutionFit.js); the test holds the two equal.
+- The deal marks such lines refused (goals.js, noGrowth), so whoever asks the deal again at the end of a change gets another want by itself. At a birth no house stands so,
+  and no draw moves. A stored want is said over at the print (wantsThatFit.js): the house's own work is to be kept alive, by the lines of the cell rebuilding.
+- No mark is laid on the house, and no new sentence is said. The ground and the toll chain are r2-road's.
+
+For r2-after, which asks the wants again at the end of a change:
+- goalContextOf and dealGoals read who owes by debtorOf now, so a want of a debt is offered at the end the tie's sentence gives it. A birth's own deal alone reads the end
+  its tie was drawn from (`asDrawn`, one call in narrativeGenerator.js), that none of its draws move; its last pass says the want at the right end.
+- wantStandsOn(settlement, cards, facts) in wantsThatFit.js answers for one line of a want whether the page would say it as it is.
+
+THE SIXTEEN CLASSES AFTER A CHANGE: the rules of both sweeps are asked of changed settlements too (round2Ties and round2TiesWants), and they hold. One gap was found and closed: a
+house that a want calls by its place (the charcoal kilns, the dairy) was not found by its name, so its good times stood beside a mark that denied them. The want is read with the house
+of the one who holds it now (wantOnPrices.js), at a birth and after a change.
+
+## The third order: what a maker picked or typed stands word for word
+
+The mark is r1-voices' own, src/domain/people/chosenLines.js; this lane makes no second one. The merges clashed in imports, in one table of ties and in the rumours of a debt, and every clash was settled by
+  keeping both sides.
+
+- A want that was picked is passed over by wantsThatFit.js, and one that was picked or typed by npcInteriorityRead.js, so it reads the same on the person's page, on the People
+  page and in the print. Words with no want of the forge's beside them (typed before the mark was kept) are passed over by the prices too.
+- The page of one person offers no line that wantOnPrices would say otherwise at that person's own house (personAttribute.js, goalCandidates).
+- The passes at a step's end ask one file, src/domain/townEdit/wantsThatStand.js, one want at a time and no longer the whole card:
+  a picked want is dealt again only where who or what its own words name is gone from the settlement, and it loses its mark (one aimed at the next in line, which names nobody, stands); a typed one is never dealt again, whatever want of the forge's is still
+  stored beside it, and the maker is told where it names what is gone. Where one of a person's two wants stands so and the other is stale, the other alone is dealt, of another family.
+  Asked by placesAnew.js, crisisCastsAnew.js, goneWords.js, removePerson.js, houseRemove.js, houseKept.js and setQuarrel.js. The last five were not in the order: they dealt both wants
+  again where one of them named what was gone, and the removal of a house left the old mark on the new line.
+- The mark of a typed want is told from a picked one by its words: a line of the want stored beside it was picked (typedWant in personAttribute.js, isLineOfIntent in wantsThatFit.js).
+- FOUND BY THE MERGE, and closed: a rumour of a debt that its maker wrote on, in a settlement saved before this lane, was dealt by the ends the tie is stored with. Since who owes is read from the
+  sentence, its number was found no more, and the maker's words were lost with it. r1-voices closed the same at ed3dd0b0 in the same way, and its words stand (townRumors.js); two witnesses of a debt
+  are added to tests/domain/coherence/round1VoicesRumours.test.js.
+- The sweep of round 2 asks that somebody in it holds a house whose own road or water is gone.
+- No draw of a birth moves.
+
+## The fourth order: one question for every step that deals a want again
+
+MAY THIS WANT BE DEALT AGAIN is mayDealAgain in src/domain/townEdit/personAttribute.js. One of the forge's may. One its maker typed may not. One they picked may only where its own words name a
+person, a house or a power that is no longer here. tests/domain/townEdit/wantWriters.walker.test.js names every file that writes a want, with the words by which it asks; a new one is red there
+until it is listed. Each point was seen as a fault first: its case is red without the cure (tests/domain/coherence/round1TiesChosenStand.test.js, but for point 6 and point 9).
+
+1. A chosen want in life stands when a want of now of its family is chosen after it. Two of one family contradict nothing, so nothing is told.
+2. A chosen want of a crisis stands when a crisis is lifted, that one or another, and when its person comes back with their house. Where it was the crisis of that want, the maker is told.
+3. Words with no want of the forge's beside them are typed words, marked or not, and the person's other want is judged for itself. The forge deals both wants with what they are beside
+   them, at a birth and in a crisis, so none of its own is taken for a typed one. A successor that the world's own working makes has none: their first wants count as typed, as in
+   crisisWants.js and setQuarrel.js before.
+4. A chosen want stands below a change of the person's temperament, flaw, secret or tie, at both ends of a tie. Where it fits no more, the maker is told.
+5. What an institution remembers of a want holds the marks of that want, and the two come back together or not at all. The other marks of the card are kept, sealed and given back without
+   them, so another line chosen meanwhile costs neither its mark (houseKept.js, marksOf and given).
+6. The maker's own words are printed where a line of the forge's that holds the same name is withheld (npcInteriorityRead.js; tests/components/goalNotCrossed.test.jsx).
+7. A chosen want that speaks of a conflict is not said over when the conflict gets another matter or another side. The maker is told. Where the power it names leaves the list, the rule above holds.
+8. The list of wants on People writes a want as the page of one person does, by one function, writeWant in chosenLines.js: the mark, and no want of the forge's left beside it.
+9. The case of the recast picks a want as well as typing one, for the people whom the recast gives a want of the crisis or takes one from, and counts them (round1TiesChosen.test.js).
+
+goal_unfit told the maker nothing before: the page had no words for it. It has a line now where the want is a chosen one (sentence 16), and none, as before, where the forge found no other. A
+want that went after all by the step's end is not told as standing, and none is told twice (gonePowers.js, stillLeft).
+
+One finding of the house that leaves counts as naming it: where the record's own check finds that a want speaks of what the settlement no longer has, by another noun than the house's name.
+
+The joined copy at 483b509c is not merged in. It clashes with r1-voices, which this lane holds, in what a rumour's verdict says of a bad feeling told of the wrong two: r1-voices names nobody
+who is not in it, and the joined copy's new lines do. Keeping both sides would break r1-voices' own test. The files: gen-rumor-lines.mjs, R1-rumor-lines.tsv, rumorWords.js, cardsOf.js,
+linesThatFit.js, linesSaidBefore.js and one want of a dragon's tribute in goalFamilies.js. None of the nine points touches them. For the chair or r1-voices to settle.
+
 ## Every new sentence
 
 {r} is the one the line names first, {s} the other.
@@ -74,16 +143,27 @@ src/generators/factionDynamics.js, and src/domain/display/linesSaidAnew.js for s
 src/domain/crisis/crisisCast.js:
 15. the only one named here of their own power, which loses by the crisis
 
+src/copy/townPages.js, in the list of what a change leaves:
+16. {person}, with the want you chose
+
 ## How to run the proof again
 
 - npx vitest run tests/domain/coherence/round1Ties.test.js tests/domain/coherence/round1TiesWants.test.js tests/domain/people
-- Both sweeps are red on the start commit.
-- Read last on the tree with the joined copy at 5a4a0a8f in: both sweeps, the named tests of every file touched, tests/domain/coherence, tests/lint, tests/architecture,
-  tests/data and tests/copy but for the nine closed files, the spies' fence, both type gates, lint, the build and the boot smoke.
+- npx vitest run tests/domain/coherence/round2Ties.test.js tests/domain/coherence/round2TiesWants.test.js tests/domain/institutions/ownRoute.test.js
+- npx vitest run tests/domain/coherence/round1TiesChosenStand.test.js tests/components/goalNotCrossed.test.jsx tests/domain/coherence/round1TiesChosen.test.js tests/domain/coherence/round1VoicesChosen.test.js tests/domain/townEdit
+- The sweeps are red on the start commit. The rules stand once, in tests/helpers/round1TieRules.js and round1WantRules.js; the settlements in tests/helpers/round1Ties.js.
+- Read on the tree with the joined copy at 5a4a0a8f in: both sweeps of round 1, the named tests of every file touched, tests/lint, tests/architecture, tests/data and tests/copy
+  but for the nine closed files. Read again with 666032f1 in, after the class of round 2: the four sweeps, tests/domain/townEdit, tests/domain/coherence and tests/domain/people, the
+  named tests of the files that class touched, the spies' fence, both type gates, lint, the build and the boot smoke. With d86fb4d2 in: the four sweeps, tests/domain/people, the
+  tests of rumours, voices and wants, the witnesses named below, the spies' fence, both type gates, lint, the build and the boot smoke.
+  With 7f91d9aa, ed3dd0b0 and, for the rumours, the chosen wants and the steps of an edit, 28e3f23a in: the same again, and every test that names a file this order touched.
+  The fourth order, with 5442a76a in: every test that names a file it touched, tests/domain/townEdit, coherence, people and npc, the pages of a town, the spies' fence, both type gates, the
+  build and the boot smoke. What is red there is red without it, name by name; engineTownChange.test.js waits for the bundle of the edge, as before.
+  tests/ui/townPagesTraits.test.jsx has one red that is of the mark itself: it compares a card with a typed hook to one without its mark. That is r1-voices' to set to the new truth.
 
 ## What is next
 
-Nothing of this list is open. The chair closes the registers and the goldens named below.
+Nothing of either list is open. The chair closes the registers and the goldens named below.
 
 ## What is red and why
 
@@ -107,7 +187,7 @@ For the chair to close, the lane has not touched them:
   in one reason of a crisis, and in the kind and the strength's word of the ties of class 5. No person, house, power, conflict, share, price or figure moved.
 - The records of the samples (src/data/samples) hold the words of the forge before this lane, as before.
 - tests/lint/tuningRegister.walker.test.js: one named number more, DEEP_STORES in src/domain/people/wantsThatFit.js, the months of food at which a granary is not said to want money.
-- tests/lint/sovereigntyLightingContract.walker.test.js: its count of files is older than the estate; the lane adds seven.
+- tests/lint/sovereigntyLightingContract.walker.test.js: its count of files is older than the estate; the lane adds its own.
 - The generation worker's file is past its ceiling, as before; the lane adds less than one part in two hundred. The first page loads no more than it did.
 - supabase/functions/_shared/engineBundle.js is older than the source, as before: it is built anew where the lanes meet.
 
@@ -122,3 +202,5 @@ None. src/domain/rumors/townRumors.js, rumourEdits.js and src/domain/voices/pers
 - Class 5: the chair asked for the next of the ordinary list by a key made of the two people. Every kind of that list but one moves a conflict or an
   institution's bond to a power, which are figures of the page, so that one kind stands in all such places (or the secret it widens into).
 - Class 1: "or the stores are deep" is read of the granaries alone. A full granary says nothing of the smith's purse.
+
+R1 TIES END A FOURTH TIME: 957f94f65a holds the code and the cases; the commit after it adds this record alone.

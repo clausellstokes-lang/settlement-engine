@@ -8,13 +8,14 @@
  * WHAT IS ASKED
  *   a house's money    a custom without a till keeps no books; a house of crime shows none; in a place that does well a house is not said to be
  *                      short of money, unless its own page says so
+ *   a house's road     one whose own road or water is gone wants no good times, no new hands and no growth (`institutions/ownRoute.js`)
  *   a debt             whose want is the debtor's and whose the creditor's is read as the tie's sentence says it (`data/people/debtorOf.js`)
  *   a tie              nobody wants what the pair's own sentence says has happened already, or has been refused
  *   a truce            where the seat leaves the ring alone, and the ring keeps its head down, nobody waits for the next blow
  *   a dispute          the one who speaks for a power in an open conflict does not want to speak for it once
  *
- * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker wrote, one of a
- * crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
+ * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker picked or typed
+ * (`chosenLines.js`), one of a crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/coherence/round1TiesWants.test.js
  */
 import { debtorOf } from '../../data/people/debtorOf.js';
@@ -25,6 +26,7 @@ import { traitWords } from '../../data/people/traitWords.js';
 import { isMakersWords } from '../display/makersWords.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { ownRouteGone } from '../institutions/ownRoute.js';
 import { criminalHousesOf } from './allegiance.js';
 import { isChosen } from './chosenLines.js';
 import { pointPeopleOf } from './pointPeople.js';
@@ -63,6 +65,8 @@ function patternOf(line) {
 }
 /** The rows of a cell, the drawn ones and then the reserve. @param {string} family @param {string} kind @param {Vantage} v @returns {Row[]} */
 const cellOf = (family, kind, v) => [GOAL_FAMILY_LINES, GOAL_RESERVE_LINES].flatMap((table) => /** @type {ReadonlyArray<Row>} */ (at(table, family, kind, v) ?? []));
+/** Whether these words are a line of the list their intent names, in the form a list holds or the person's own. @param {unknown} words @param {unknown} intent @param {Vantage} v */
+export const isLineOfIntent = (words, intent, v) => { const [was, it] = [heldCardLine(text(words)), rec(intent)]; return !!was && cellOf(text(it.family), text(it.kind), v).some((row) => patternOf(lineOf(row)).re.test(was)); };
 /** A line with its slots filled; null where one has no words or takes its power's number, which is not known here. @param {string} line @param {Rec} slots */
 function filled(line, slots) {
   if (line.includes('|')) return null;
@@ -101,7 +105,8 @@ function moneyAsks(s, facts, card) {
   const ofMaker = house?.isCustom === true || house?.source === 'custom';
   if (NO_TILL.test(key) || (ofMaker && !TILL_SHELVES.has(text(house?.category).toLowerCase()))) return () => false;
   const crooked = list(criminalHousesOf(s)).some((i) => i.name === key);
-  const lacking = list(economy.supplyMarks).some((m) => m.house === key && m.state !== 'bought');
+  // a house in trouble of its own may well be short of money in a place that does well
+  const lacking = ownRouteGone(s, key) || list(economy.supplyMarks).some((m) => m.house === key && m.state !== 'bought');
   const indebted = [s.stressors, s.stress].flat().some((x) => /debt/.test(String(rec(x).type ?? x ?? '')));
   const wellOff = (rec(rec(s.defenseProfile).economicGates).economic === 1 && !indebted && declarationAdmits(declarationOf({ needs: ['prosperity: \u2265 comfortable'], excludes: [] }), facts()).admitted)
     || (STORES.test(key) && Number(rec(economy.foodSecurity).storageMonths) >= DEEP_STORES);
@@ -129,6 +134,8 @@ export const KEY_OF_WANT = Object.freeze({
   TIES: Object.freeze({ rival_enemy: 'settle_rivalry', debtor: 'repay_debt', creditor: 'collect_debt', ally: 'protect_ally', family: 'protect_ally', mentor_student: 'protect_ally' }),
   PERSONALITY: Object.freeze(Object.fromEntries(Object.keys(GOAL_FAMILY_LINES.PERSONALITY).map((k) => [k, 'indulge_trait']))),
 });
+/** The lists of wants that see a house grow: its own work, and the house beside it. @type {Readonly<Record<string, string>>} */
+const GROWTH = Object.freeze({ SUPPLY: 'expansion', INSTITUTION: 'takeover' });
 const SPEAKS_ONCE = 'Speak for {power} in one dispute this season where {above} would usually speak.';
 
 // ── A TRUCE ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -161,6 +168,7 @@ function asksOf(s, cards, facts) {
   /** @param {Rec} card @param {string} family @param {string} kind @param {string} line @param {Rec | null} target @returns {boolean} */
   const stands = (card, family, kind, line, target) => {
     if (family === 'INSTITUTION' && kind === 'solvency') return moneyOf(card)(line);
+    if (GROWTH[family] === kind) return !ownRouteGone(s, text(rec(card.institution).key));
     if (family === 'POWER' && kind === 'tense') return TRUCE_LINES.has(line) || !truces.some((pair) => pair.includes(String(target?.id)) && pair.some((/** @type {string} */ p) => p !== String(target?.id) && powersOf(card).has(p)));
     if (family === 'RANK' && line === SPEAKS_ONCE) return !speaks(card);
     const denied = Object.hasOwn(WANTS_DENIED_BY_TIE, line) ? WANTS_DENIED_BY_TIE[line] : null;
@@ -245,7 +253,9 @@ export function wantsThatFit(s, cards, facts) {
       const otherEnd = family === 'TIES' && (kind === 'debtor' || kind === 'creditor') && stands(card, family, kind === 'debtor' ? 'creditor' : 'debtor', '', target) ? (kind === 'debtor' ? 'creditor' : 'debtor') : null;
       const beside = text(rec(rec((next ?? goal).intent)[v === 'short' ? 'long' : 'short']).family);
       const own = otherEnd ? firstOf(family, otherEnd, here, fill, target) : firstOf(family, kind, here + 1, fill, target);
-      const got = own ?? (beside === 'PERSONALITY' ? ofTies() ?? ofSelf() : ofSelf() ?? ofTies());
+      // a house that cannot grow has its work to keep alive
+      const mending = GROWTH[family] === kind && beside !== 'INSTITUTION' ? firstOf('INSTITUTION', 'rebuilding', v === 'short' ? 2 : 1, { house: fill.house }, { kind: 'house', id: text(rec(card.institution).key) }) : null;
+      const got = own ?? mending ?? (beside === 'PERSONALITY' ? ofTies() ?? ofSelf() : ofSelf() ?? ofTies());
       if (!got) continue;
       taken.said.add(got.said);
       taken.lines.add(got.line);

@@ -332,12 +332,15 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement));
-  const long = houseWordsPrinted(wantOnPrices(goal.long, settlement));
+  const own = /** @type {{ key?: unknown } | null | undefined} */ (card?.institution)?.key;
+  const intent = /** @type {Record<string, unknown> | null | undefined} */ (goal.intent);
+  // what its maker picked or typed stands word for word; words with no intent of the forge's beside them are no line of the forge's to say otherwise
+  const said = (/** @type {'short' | 'long'} */ part) => (isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${part}`) ? goal[part] : houseWordsPrinted(intent?.[part] ? wantOnPrices(goal[part], settlement, own) : goal[part]));
+  const [short, long] = [said('short'), said('long')];
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
-  for (const k of withheld ?? []) shown[k] = '';
+  for (const k of withheld ?? []) if (!isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${k}`)) shown[k] = ''; // what its maker chose is theirs to say
   return /** @type {T} */ ({ ...card, goal: shown });
 }
 

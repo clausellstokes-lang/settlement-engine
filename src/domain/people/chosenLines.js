@@ -8,6 +8,7 @@
  *   isChosen(card, path)              whether the line at the path, or a whole it is part of, is the maker's
  *   isPicked(card, path)              whether it is one the maker took from the list, and not their own words
  *   withChosenKept(card, said)        a card said anew, with those lines put back
+ *   writeWant(card, part, words)      a want in the maker's own words, with none of the forge's left beside it; no words, no want
  *
  * PICKED OR TYPED. Both stand, whatever the settlement comes to give. A typed line is nobody's but the maker's and is never dealt again; where it names
  * what is gone, the maker is told. A picked one is a line of a list, so one that names a person, a house or a power that is gone is dealt again, and
@@ -42,6 +43,15 @@ export function markChosen(card, paths, before, how = {}) {
     const now = getAtPath(card, path);
     if (typeof now === 'string' && now) markUserEdit(card, path, getAtPath(before, path), NO_TIME, how.picked === true); else forgetUserEdit(card, path);
   }
+}
+
+/** @param {Card} card @param {'short' | 'long'} part @param {string} words */
+export function writeWant(card, part, words) {
+  const was = { goal: card.goal };
+  const { [part]: _said, intent, ...goal } = /** @type {Card} */ (card.goal ?? {});
+  const { [part]: _dealt, ...others } = /** @type {Card} */ (intent ?? {});
+  card.goal = { ...goal, ...(words ? { [part]: words } : {}), ...(Object.keys(others).length ? { intent: others } : {}) };
+  markChosen(card, [`goal.${part}`], was);
 }
 
 /**

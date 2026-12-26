@@ -19,7 +19,6 @@ import { createPRNG } from '../../kernel/prng.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { castsToday, crisesStanding, withCasts, withItsOwn } from '../../generators/people/crisisCastToday.js';
 import { layCrisisWants, partsInCrisis } from '../../generators/people/crisisWants.js';
-import { isChosen } from '../people/chosenLines.js';
 import { goalsAnew } from './wordsAnew.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -75,8 +74,8 @@ export function crisisCastsAnew(before, after, stream = '', renamed = null) {
   const seed = s._seed ?? s.id;
   for (const type of moved.keys()) {
     const parts = partsInCrisis(s, crisesStanding(s).find((e) => String(e.type) === type) ?? {});
-    const stale = new Set(list(s.npcs).filter((p) => !isChosen(p, 'goal.short') && wantsForNoPart(p, type, parts)).map((p) => String(p.id)));
-    if (stale.size && seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('crisis-cast').fork(stream).fork(type));
+    // a want its maker chose stands: the crisis it speaks of does
+    if (seed != null && seed !== '') goalsAnew(s, (p, part) => part === 'short' && wantsForNoPart(p, type, parts), createPRNG(String(seed)).fork('town-edit').fork('crisis-cast').fork(stream).fork(type));
     layCrisisWants(s, { crisis: type });
   }
   return /** @type {T} */ (s);

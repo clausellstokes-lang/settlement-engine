@@ -11,8 +11,8 @@ import { describe, expect, test } from 'vitest';
 const LINE = '(?:goal|secret|presentation|plotHooks|activeConstraint)';
 /** A line set on an object, a copy of an object with a line of it anew, a line taken off. */
 const WRITES = [new RegExp(String.raw`\.${LINE}(?:\.\w+|\[[^\]]+\])?\s=\s(?!=)`), new RegExp(String.raw`\{\s*\.\.\.[^{}]*,\s*(?:\.\.\.\([^)]*\?\s*\{\s*)?${LINE}(?::|,|\s*\})`), new RegExp(String.raw`delete\s+[\w.]+\.${LINE}\b`)];
-/** What a file that asks calls. */
-const ASKS = /\b(?:isChosen|secretIsChosen|withChosenKept|markChosen|unchosen|unmark)\(/;
+/** What a file that asks calls (`mayDealAgain`: the question of the wants, wantWriters.walker.test.js). */
+const ASKS = /\b(?:isChosen|secretIsChosen|withChosenKept|markChosen|unchosen|unmark|mayDealAgain)\(/;
 
 /** The files that ask, by the number of their writes. */
 const ASKING = Object.freeze({
@@ -20,7 +20,10 @@ const ASKING = Object.freeze({
   'src/domain/display/printRecord.js': 2,
   'src/domain/people/linesThatFit.js': 11,
   'src/domain/people/wantsThatFit.js': 1,
-  'src/domain/townEdit/personAttribute.js': 19,
+  'src/domain/people/chosenLines.js': 1,
+  'src/domain/townEdit/houseRemove.js': 2,
+  'src/domain/townEdit/personAttribute.js': 18,
+  'src/domain/townEdit/setQuarrel.js': 1,
   'src/domain/townEdit/wordsAnew.js': 1,
   'src/generators/people/crisisWants.js': 1,
   'src/generators/settlePriceLines.js': 1,
@@ -34,13 +37,11 @@ const NEEDS_NONE = Object.freeze({
   'src/domain/coherence/hookTruthRecord.js': [3, 'hooks of events, of the outlook and of the order of the place'],
   'src/domain/display/historyShown.js': [1, 'a hook of an event of the past'],
   'src/domain/display/publicSafe.js': [1, 'the stored secret of a card its owner reveals, carried whole'],
-  'src/domain/npc/npcOps.js': [1, 'a maker\'s own press on a card of the living world'],
   'src/domain/personRename.js': [1, 'a copy read for the names left in it, never stored'],
   'src/domain/seat/readerFace.js': [2, 'the copy for readers, which holds no mark; what a reader may see is that file\'s own rule'],
   'src/domain/summary/tonightSheet.js': [1, 'a copy to test how a want reads aloud'],
   'src/domain/townEdit/addPerson.js': [3, 'the card of the person being added'],
-  'src/domain/townEdit/houseRemove.js': [2, 'the wants, written by the ties\' rule'],
-  'src/domain/townEdit/setQuarrel.js': [1, 'the wants, written by the ties\' rule'],
+  'src/domain/townEdit/houseKept.js': [1, 'a want given back as it stood, its mark with it'],
   'src/domain/worldPulse/npcLadderContest.js': [7, NOT_A_CARD],
   'src/domain/worldPulse/npcLadderKernel.js': [4, NOT_A_CARD],
   'src/domain/worldPulse/npcLadderState.js': [1, NOT_A_CARD],
@@ -59,7 +60,6 @@ const NEEDS_NONE = Object.freeze({
   'src/generators/people/poolMap.js': [4, BIRTH],
   'src/generators/people/rareSecrets.js': [2, 'a very rare secret is never on a maker\'s list, and typed words are no row of it'],
   'src/generators/people/representatives.js': [1, BIRTH],
-  'src/store/settlementPendingEditWriters.js': [1, 'a maker\'s own press on a card of the living world'],
 });
 /** The readers that print a stored line of a card otherwise, each by the name of what asks in it. */
 const SAY_OTHERWISE = Object.freeze({

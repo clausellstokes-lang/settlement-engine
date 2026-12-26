@@ -2,7 +2,8 @@
  * domain/townEdit/wordsAnew.js: A PERSON'S GOAL OR SECRET WRITTEN AGAIN BY ITS OWN WRITER, every other card kept (moved out of
  * removePerson.js's R-1 by REMOVING 1, so that a crisis's removal and an institution's use the same two). Each writes on the record it is
  * handed, on the stream it is handed; nothing else of the record moves.
- *   goals     people/goals.js :: dealGoals with every other card kept, then the post-passes the forge runs after it, for those cards
+ *   goals     people/goals.js :: dealGoals with every other card kept, then the post-passes the forge runs after it, for those cards; a want its
+ *             maker picked or typed stands (wantsThatStand.js), and the other want of that person is dealt alone (personAttribute.js :: dealGoalPart)
  *   secrets   a rare secret by people/rareSecrets.js :: dealRareSecrets (every card kept: it names the row again); any other by
  *             npcGenerator.js :: generateCrimeLevel, asked a few times, then the rows the person's birth draws from (personAttribute.js ::
  *             secretRows); a secret none of them has is emptied
@@ -16,7 +17,8 @@ import { generateCrimeLevel } from '../../generators/npcGenerator.js';
 import { genSettSummary } from '../../generators/narrativeGenerator.js';
 import { factsOf } from '../facts/factsOf.js';
 import { nameOf } from '../rulingPower.js';
-import { secretRows } from './personAttribute.js';
+import { dealGoalPart, secretRows } from './personAttribute.js';
+import { partsGone } from './wantsThatStand.js';
 import { isChosen, isPicked, unmark } from '../people/chosenLines.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -32,8 +34,8 @@ const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
 /** @param {unknown} v @returns {string} */
 const text = (v) => (typeof v === 'string' ? v : '');
 
-/** A card whose lines at these paths the engine wrote again: no choice of its maker's stands on them. @param {Rec} card @param {string[]} paths @returns {Rec} */
-const unchosen = (card, paths) => { const own = { ...card }; for (const path of paths) unmark(own, path); return own; };
+/** A card whose lines at these paths the engine wrote again: no choice of its maker's stands on them. @param {Rec} card @param {ReadonlyArray<string>} paths @returns {Rec} */
+export const unchosen = (card, paths) => { const own = { ...card }; for (const path of paths) unmark(own, path); return own; };
 
 /**
  * The record as a goal is dealt on: a conflict keeps a power that left the list, by its name alone, and gives nobody a goal of it.
@@ -49,19 +51,42 @@ function onWhoStands(settlement) {
 }
 
 /**
- * The goals of these people dealt again.
- * @param {Rec} settlement @param {ReadonlySet<string>} ids @param {any} stream
+ * A want dealt again beside one its maker chose, which stands. Writes on `settlement`.
+ * @param {Rec} settlement @param {ReadonlyMap<string, ReadonlyArray<'short' | 'long'>>} half whose, and which @param {{ fork: (label: string) => { random: () => number } }} stream
  */
-export function goalsAnew(settlement, ids, stream) {
-  if (!ids.size) return;
+export function goalsBesideChosen(settlement, half, stream) {
+  for (const [id, parts] of half) {
+    const card = { ...rec(list(settlement.npcs).find((p) => String(p.id) === id)) };
+    settlement.npcs = list(settlement.npcs).map((p) => (String(p.id) === id ? card : p));
+    for (const part of parts) dealGoalPart(onWhoStands(settlement), card, part, stream.fork(`beside-chosen-${id}-${part}`));
+  }
+}
+
+/**
+ * The goals that say what is no longer so dealt again: both of a person's, or the one alone where the other is their maker's choice.
+ * @param {Rec} settlement @param {(card: Rec, part: 'short' | 'long') => boolean} says does this want say it? @param {Stream} stream
+ * @param {import('./wantsThatStand.js').Gone} [gone] do these words name a person, a house or a power that is gone? (asked of one its maker picked)
+ * @returns {ReadonlySet<string>} whose were asked for again
+ */
+export function goalsAnew(settlement, says, stream, gone) {
   const people = list(settlement.npcs);
+  const { whole: ids, half } = partsGone(people, says, gone);
+  const asked = new Set([...ids, ...half.keys()]);
+  if (!asked.size) return asked;
+  if (ids.size) wholeGoalsAnew(settlement, people, ids, stream);
+  goalsBesideChosen(settlement, half, stream);
+  layCrisisWants(settlement, { may: (id) => asked.has(id) }); // whoever has a part in a crisis that stands wants something because of it still
+  return asked;
+}
+
+/** @param {Rec} settlement @param {Rec[]} people @param {ReadonlySet<string>} ids @param {Stream} stream */
+function wholeGoalsAnew(settlement, people, ids, stream) {
   const relationships = list(settlement.relationships);
   const keep = new Set(people.map((p) => String(p.id)).filter((pid) => !ids.has(pid)));
   const view = onWhoStands(settlement);
   const dealt = list(dealGoals(view, people, relationships, stream, { keep }));
   const refused = list(refuseWantsBesideSecrets(view, dealt, relationships, { keep, receiptsOf: dealt }));
   settlement.npcs = refused.map((p) => (ids.has(String(p.id)) ? unchosen(rec(boundReflexives(p)), ['goal.short', 'goal.long']) : p));
-  layCrisisWants(settlement, { may: (id) => ids.has(id) }); // whoever has a part in a crisis that stands wants something because of it still
 }
 
 /**
