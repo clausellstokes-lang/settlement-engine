@@ -346,7 +346,7 @@ src/data/riteLines.js, lines that speak of graves, where the dead are burned ($1
 150. Sold a man's family green wood for his pyre at the price of dry, and told no one
 151. The man's family has begun to ask why the pyre was so slow to catch
 152. The memorial stone of one founder has been defaced
-153. Two families came to set a stone in the same place. Somebody sold it twice.
+153. Two families came to set a stone in the same place. Somebody sold the place twice.
 154. dead were burned, and people walk around it
 155. Fresh ash marks a row of pyres at the edge of $1, all built in the same week. The people who built them still glance at the treeline while they work.
 156. New memorial stones stand along the road to $1 in neat rows. They have no names on them, but somebody tends them.

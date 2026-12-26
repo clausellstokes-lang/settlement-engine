@@ -198,13 +198,15 @@ const UNAVAILABLE = new Set([...NPC_UNAVAILABLE_STATUSES, 'missing']);
  * @property {Record<string, unknown>} s the record
  */
 
-/** @type {WeakMap<object, RumorFacts>} */ const FACTS = new WeakMap();
+// beside what was read of a copy stands the stored record it was read with: the record behind a copy can change while the copy stands
+/** @type {WeakMap<object, { of: object, facts: RumorFacts }>} */ const FACTS = new WeakMap();
 /** @type {WeakMap<object, ReadonlyArray<Rumor>>} */ const SETS = new WeakMap();
 
-/** @param {Record<string, unknown>} s @returns {RumorFacts} */
+/** @param {Record<string, unknown>} s a narrated copy also knows whoever came to the settlement since @returns {RumorFacts} */
 export function rumorFactsOf(s) {
+  const of = storedRecordOf(s);
   const held = FACTS.get(s);
-  if (held) return held;
+  if (held?.of === of) return held.facts;
   const config = rec(s.config);
   const institutions = recordsOf(s.institutions);
   const excludedHouses = new Set();
@@ -222,6 +224,7 @@ export function rumorFactsOf(s) {
     if (house && excludedHouses.has(str(house.catalogId) || str(house.name))) { excludedPeople.add(str(n.id)); continue; }
     if (str(n.name) && !n.ousted && !UNAVAILABLE.has(str(n.status))) people.set(str(n.id), n);
   }
+  if (of !== s) for (const [id, n] of rumorFactsOf(of).people) if (!npcs.some((x) => str(x.id) === id)) people.set(id, n);
   const strata = derivePowerStrata(/** @type {never} */ (s), { audience: 'owner' });
   const ruler = strata.powers.find((p) => p.role === 'ruler') || null;
   const seatNames = new Set([ruler ? str(ruler.name) : '', ruler ? str(ruler.seatOf) : '', str(rec(s.powerStructure)?.governingName)].filter(Boolean));
@@ -235,7 +238,7 @@ export function rumorFactsOf(s) {
   const first = (/** @type {string} */ name) => firstNames.get(name) ?? name;
   const troubles = [...new Set(stressesOf(s).map((st) => str(st.type)).filter((type) => TROUBLE_SOURCES.includes(type)))];
   const facts = { key: str(s.id) || str(s.name), seeded: seedDrawOf(s, 'rumors.seeded') !== null, tier: str(s.tier) || str(config?.settType), people, excludedPeople, excludedHouses, seatHeads, seatNames, places, roster, first, troubles, s };
-  FACTS.set(s, facts);
+  FACTS.set(s, { of, facts });
   return facts;
 }
 
@@ -431,11 +434,12 @@ export function rumorMattersOf(s) {
  */
 export function townRumorsOf(settlement) {
   if (!settlement || typeof settlement !== 'object') return Object.freeze([]);
-  const held = SETS.get(settlement);
-  if (held) return held;
   // every surface draws from the record as it is stored, whatever copy of it the surface prints (`display/storedRecord.js`)
   const stored = storedRecordOf(settlement);
-  const out = stored === settlement ? Object.freeze(composeRumors(settlement)) : townRumorsOf(stored);
+  if (stored !== settlement) return townRumorsOf(stored);
+  const held = SETS.get(settlement);
+  if (held) return held;
+  const out = Object.freeze(composeRumors(settlement));
   SETS.set(settlement, out);
   return out;
 }

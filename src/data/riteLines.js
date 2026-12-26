@@ -34,7 +34,7 @@ export const RITE_LINES = Object.freeze(/** @type {Array<[RegExp, string]>} */ (
   [/\bThe man's family is planning to move the body\b/g, 'The man\'s family has begun to ask why the pyre was so slow to catch'],
   // quarrels
   [/\bThe grave of one founder has been defaced\b/g, 'The memorial stone of one founder has been defaced'],
-  [/\bA grave opened for a new burial was already occupied\. Somebody sold the plot twice\./g, 'Two families came to set a stone in the same place. Somebody sold it twice.'],
+  [/\bA grave opened for a new burial was already occupied\. Somebody sold the plot twice\./g, 'Two families came to set a stone in the same place. Somebody sold the place twice.'],
   // the way in
   [/\bdead were buried, and people walk around it\b/g, 'dead were burned, and people walk around it'],
   [/\bFresh earth marks a row of graves at the edge of (.+?), all dug in the same week\. The people who dug them still glance at the treeline while they work\./g, 'Fresh ash marks a row of pyres at the edge of $1, all built in the same week. The people who built them still glance at the treeline while they work.'],

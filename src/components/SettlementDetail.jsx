@@ -9,6 +9,7 @@ const generateSettlementPDF = (...args) =>
 // W-Session: Foundry VTT module export (zip of journal JSON + manifest).
 // Same lazy doctrine — the builder chunk (view model + zip writer) loads on
 // the user's export click, never up front (tests/build/foundryLazy.test.js).
+const recordForExport = (...args) => import('./settlements/recordForExport.js').then((m) => m.recordForExport(...args)); // a rumour a share shows stays the one it was
 const generateFoundryModule = (settlement, options = {}) =>
   // SURVEY S-A-2: the module is handed the record gated on this thread (it may not reach the tables)
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
@@ -433,7 +434,7 @@ export default function SettlementDetail({
         ...(editKitOwner && liveSaveEntry?.dossier_edits?.length ? { dossierEdits: liveSaveEntry.dossier_edits } : {}),
       };
       if (kind === 'foundry') {
-        await generateFoundryModule(currentSettlement, exportOpts);
+        await generateFoundryModule(await recordForExport(currentSettlement, liveSaveEntry?.gallery_member_overrides), exportOpts);
       } else {
         // THE FUNNEL'S DENOMINATOR (see analyticsEvents.js:88). Emitted here, in the
         // PDF branch only — the Foundry branch above produces a different artifact
@@ -441,7 +442,7 @@ export default function SettlementDetail({
         // import, so a chunk that never loads still counts as an export the user
         // asked for.
         track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'settlement' });
-        await generateSettlementPDF(currentSettlement, {
+        await generateSettlementPDF(await recordForExport(currentSettlement, liveSaveEntry?.gallery_member_overrides), {
           ...exportOpts,
           isFounder: liveStore.isFounder?.() ?? false,
           customTraditions: shownCustomTraditions(liveStore) ?? null,

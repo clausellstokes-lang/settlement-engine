@@ -11,7 +11,7 @@
 import { madeFrom, storedRecordOf } from '../display/storedRecord.js';
 
 /** @typedef {Record<string, unknown>} Rec */
-/** @type {WeakMap<object, Map<string, object>>} */
+/** The copies made of a record, each beside the stored record it was made with. @type {WeakMap<object, Map<string, { of: object, copy: object }>>} */
 const MEMO = new WeakMap();
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
@@ -26,12 +26,11 @@ export function withRumoursKept(settlement, ids) {
   let held = MEMO.get(s);
   if (!held) MEMO.set(s, (held = new Map()));
   const key = kept.join('|');
-  let copy = held.get(key);
-  if (!copy) {
-    copy = /** @type {object} */ (naming(s, kept));
-    const stored = storedRecordOf(s);
-    if (stored !== s) madeFrom(copy, withRumoursKept(stored, kept));
-    held.set(key, copy);
-  }
+  const of = storedRecordOf(s);
+  const before = held.get(key);
+  if (before?.of === of) return /** @type {T} */ (/** @type {unknown} */ (before.copy));
+  const copy = /** @type {object} */ (naming(s, kept));
+  if (of !== s) madeFrom(copy, withRumoursKept(of, kept));
+  held.set(key, { of, copy });
   return /** @type {T} */ (/** @type {unknown} */ (copy));
 }

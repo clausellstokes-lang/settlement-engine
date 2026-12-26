@@ -42,7 +42,7 @@ import { projectShareVeil, writeShareVeil } from '../../domain/display/galleryVe
 import { sharedTraditionRowsOf } from '../../domain/traditions/shownTraditions.js';
 
 
-/** @typedef {readonly [string, (settlement: any, publicDossier: boolean, ctx: {veiledRecord: any, servedRecord?: any, memberOverrides?: any}) => any]} PublicProseSite */
+/** @typedef {readonly [string, (settlement: any, publicDossier: boolean, ctx: {veiledRecord: any, servedRecord?: any, memberOverrides?: any, storedOverrides?: any}) => any]} PublicProseSite */
 
 /**
  * THE SITES: one entry per desk call site whose public branch reads `publicProseOf(r, site)`.
@@ -136,7 +136,7 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // text becomes a key and the alias pass leaves it whole. The DM's custom traditions are the owner's library: not shipped.
   ['traditions', (s, publicDossier) => (publicDossier ? null : sharedTraditionRowsOf(s))],
   // THE LIFT (N-145): the rumours the share lifts, each its telling and where it is heard alone, as the maker's page tells it
-  ['town:rumors', (s, publicDossier, ctx) => (publicDossier ? null : liftedRumorRowsOf(s, ctx?.memberOverrides))],
+  ['town:rumors', (s, publicDossier, ctx) => (publicDossier ? null : liftedRumorRowsOf(s, ctx?.memberOverrides, ctx?.storedOverrides))],
 ]).map((entry) => /** @type {PublicProseSite} */ (Object.freeze(entry))));
 
 /**
@@ -166,6 +166,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   if (stored) madeFrom(settlement, stored); // a narrated copy's rumours are those of the settlement as it is stored
   // ONE 4: what is composed here is served, so every block is drawn from the reader's face of the town, the maker's hides with it
   const faced = withoutStandingless(readerFaceOf(settlement));
+  if (stored) madeFrom(faced, withoutStandingless(readerFaceOf(stored))); // and so are those of its face: a face is a copy of its own
   const facedOverrides = readerFaceOverridesOf(memberOverrides, settlement);
   /** @type {Record<string, unknown>} */
   const blocks = {};
@@ -177,11 +178,12 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // economy sites count the exports that page prints. The resting veil hides a criminal house, and the export it bears out
   // (a contraband transit) leaves the printed column with it; neither `toPublicSafe` nor the veiled record drops it. A share
   // whose veil the owner moves after the save prints by its own veil until the next save composes the stamp again.
-  /** @type {{veiledRecord: any, servedRecord: any, memberOverrides: any}} */
+  /** @type {{veiledRecord: any, servedRecord: any, memberOverrides: any, storedOverrides: any}} */
   const ctx = {
     veiledRecord: publicDossier ? null : publicVeiledRecordOf(faced),
     servedRecord: publicDossier ? null : projectShareVeil(toPublicSafe(faced), writeShareVeil({}, [])),
     memberOverrides: facedOverrides,
+    storedOverrides: stored ? readerFaceOverridesOf(memberOverrides, stored) : facedOverrides,
   };
   for (const [site, draw] of PUBLIC_PROSE_SITES) {
     try {
@@ -198,7 +200,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
 
 import { townRumorWordsOf, rumorLiftable, rumourNamesOf } from '../../domain/rumors/rumorWords.js'; // THE LIFT: at the END, so no cited line moves
-import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js'; import { withRumoursKept } from '../../domain/rumors/rumoursKept.js'; import { madeFrom } from '../../domain/display/storedRecord.js';
+import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js'; import { withRumoursKept } from '../../domain/rumors/rumoursKept.js'; import { madeFrom, storedRecordOf } from '../../domain/display/storedRecord.js';
 import { readerFaceOf, readerFaceOverridesOf } from '../../domain/seat/readerFace.js'; // ONE 4: at the END, so no cited line moves
 
 /**
@@ -206,13 +208,23 @@ import { readerFaceOf, readerFaceOverridesOf } from '../../domain/seat/readerFac
  * FAILS CLOSED: a rumour is stamped only where the share lifts it, the one judge (`rumorWords.js :: rumorLiftable`) admits
  * it, and every person, power and house it names stands on the page the share serves (the share's own veil, at rest).
  * Its kind, what is so, its card and its id are never stamped.
- * @param {any} record the maker's record @param {unknown} memberOverrides the share's stored overrides
+ * @param {any} record the maker's record @param {unknown} memberOverrides the share's stored overrides @param {unknown} [storedOverrides] the same, as the face of the stored settlement reads them
  * @returns {Array<{ telling: string, heard: string }> | null}
  */
-function liftedRumorRowsOf(record, memberOverrides) {
+function liftedRumorRowsOf(record, memberOverrides, storedOverrides = memberOverrides) {
   const lifted = liftedRumorIdsOf(memberOverrides);
   if (!lifted.size) return null;
   const settlement = withRumoursKept(record, lifted); // one the share shows stays the one it was
+  // a narrated copy is judged beside the settlement as it is stored: the maker's words can be younger than the copy, and what they name must stand on both
+  const stored = storedRecordOf(settlement);
+  const faces = [shownOnFace(settlement, memberOverrides), ...(stored === settlement ? [] : [shownOnFace(stored, storedOverrides)])];
+  const rows = townRumorWordsOf(settlement)
+    .filter((w) => lifted.has(w.id) && faces.every((shown) => shown(w.id)))
+    .map((w) => ({ telling: String(w.telling), heard: String(w.heard) }));
+  return rows.length ? rows : null;
+}
+/** @param {any} settlement @param {unknown} memberOverrides @returns {(id: string) => boolean} whether a rumour may be lifted from this record, and all it names stands on the page the share serves of it */
+function shownOnFace(settlement, memberOverrides) {
   const page = /** @type {any} */ (projectShareVeil(toPublicSafe(settlement), memberOverrides));
   const named = (/** @type {any[]} */ list, /** @type {string} */ key) => new Set((Array.isArray(list) ? list : []).map((x) => x?.[key]).filter((v) => typeof v === 'string' && v));
   const people = named(page?.npcs, 'id');
@@ -220,14 +232,10 @@ function liftedRumorRowsOf(record, memberOverrides) {
   const houses = named(page?.institutions, 'name');
   // RUMOURS EDIT 1 (the chair's ruling Q2): what a rumour names is read AFTER the maker's choices (`rumourNamesOf`): an edited
   // rumour is stamped with the maker's words, and an added one at its own address, each only where all it names stands on the page
-  const shown = (/** @type {string} */ id) => {
+  return (id) => {
     const n = rumourNamesOf(settlement, id);
-    return !!n && n.people.every((x) => people.has(x)) && n.powers.every((x) => powers.has(x)) && (!n.place || houses.has(n.place));
+    return rumorLiftable(settlement, id) && !!n && n.people.every((x) => people.has(x)) && n.powers.every((x) => powers.has(x)) && (!n.place || houses.has(n.place));
   };
-  const rows = townRumorWordsOf(settlement)
-    .filter((w) => lifted.has(w.id) && rumorLiftable(settlement, w.id) && shown(w.id))
-    .map((w) => ({ telling: String(w.telling), heard: String(w.heard) }));
-  return rows.length ? rows : null;
 }
 import { guardLineToShip, withGuardLineShipped } from '../../domain/display/defenseDisplay.js'; // at the END, so no cited line moves
 

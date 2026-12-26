@@ -251,7 +251,7 @@ export function withHistoryShown(settlement) {
   const h = s?.history;
   if (!s || !h || typeof h !== 'object') return settlement;
   const held = MEMO.get(s);
-  if (held) return /** @type {T} */ (held);
+  if (held) return madeFrom(/** @type {T} */ (held), s);
   const mine = (/** @type {string} */ path) => isEdited(/** @type {never} */ (s), `history.${path}`);
   const own = turned(h, (line, key) => (key === 'historicalCharacter' && !isMakersWords(s, line) ? characterBeside(spelled(line), h, standsToday(s)) : spelled(line)), mine);
   const each = (/** @type {Row} */ event) => eventShown(event, h, s);

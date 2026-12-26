@@ -43,7 +43,7 @@ export function printRecordOf(settlement, options = {}) {
   settlement = withPeopleShown(withHistoryShown(settlement)); // the history's stored lines, and the people's, as every page prints them
   let byAudience = MEMO.get(/** @type {object} */ (settlement));
   const held = byAudience?.get(audience);
-  if (held) return /** @type {T} */ (held);
+  if (held) return madeFrom(/** @type {T} */ (held), settlement);
   /** @typedef {Record<string, unknown> & { desc?: unknown, plotHooks?: unknown, type?: unknown }} Row */
   const s = /** @type {{ institutions?: unknown, npcs?: unknown, history?: { historicalEvents?: unknown } | null } & Record<string, unknown>} */ (/** @type {unknown} */ (settlement));
   const gate = storedHookGate(/** @type {Parameters<typeof storedHookGate>[0]} */ (/** @type {unknown} */ (s)));
