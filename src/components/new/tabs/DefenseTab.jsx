@@ -1,4 +1,5 @@
 import { MentionText } from '../../ProseParagraph.jsx';
+import { defenceAsManned } from '../../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; import { crisisNoteFor } from '../../../domain/crisis/crisisHooks.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
@@ -8,13 +9,14 @@ import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfold
 import {buildThreatAssessment, disasterReadinessScore, threatLabelPrinted} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
 import {NarrativeNote} from '../NarrativeNote';
-import { deriveArmedForces, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, crisisNameShown, crisisNoteOnDefence, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
+import { deriveArmedForces, blockListsCrime, criminalOpNote, crimeStructureServed, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, crisisNoteOnDefence, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
 import { capabilityNameShown, capabilityStatusShown, crimeKindShown, criminalPowerNamed, organizedShown } from '../../../domain/display/defenceWordsShown.js';
 import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../../domain/display/noForceLine.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { scoreWordPrinted } from '../../../domain/display/townText.js'; import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
-import { statusCase } from '../labelLadder.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js';
+import { crisesNamed, leadingCrisisOf } from '../../../domain/display/crisesShown.js';
+import { statusCase } from '../labelLadder.js';
 // THE DEFENSE DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns all eight reads, each gated in its own statement.
 import { defenseDeskRead, criminalRingNoteRead, orderLineStandsBeside } from '../defenseDeskRead.js';
@@ -161,7 +163,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const own = useOwnEdit(); const stands = useFieldStands(); const { editing } = useEditKit(); // QUILLS 1: the kit's reads, above the early return
   if (!r) return null;
 
-  const d = r.defenseProfile || {};
+  const d = defenceAsManned(r) || {};
   const scores = d.scores || {};
   const readiness = d.readiness || {label:'Unknown',color:'#9c8068',background:'#faf8f4',border:'#e0d0b0'};
   const sp = r.economicState?.safetyProfile || {};
@@ -171,7 +173,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // "no organized crime" line, no faction line. Public order stays.
   const crimeVeiled = isVeiled(r, 'block:defense.criminalStructure');
   // Criminal structure classification (shared with the PDF viewModel, and handed to the desk)
-  const csd = criminalStructureOf(r, crimeVeiled);
+  const csd = publicDossier && !crimeVeiled ? crimeStructureServed(r, criminalStructureOf(r)) : criminalStructureOf(r, crimeVeiled);
   const crimStructure = csd?.key || null;
   // The organized-ring note as the owner's seed drew it (VEIL-FIX R3): projected on a shared page.
   const csdNote = criminalRingNoteRead(r, csd, { publicDossier, playerView });
@@ -232,7 +234,6 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const supportingLines = ['logistics', 'naval']
     .map((k) => drawnAtMount(SUPPORTING_MOUNT, supportingProse[k])?.sentence).filter(Boolean);
   const stresses = (Array.isArray(r.stress)?r.stress:r.stress?[r.stress]:[]).filter(Boolean);
-  const stressTypes = stresses.map(s=>s?.type).filter(Boolean);
 
   // Score colour + band word come from the shared defenseScoreBands ladder
   // (R-5b item #20). The local twins that used to live here are deleted, so
@@ -302,7 +303,8 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // Stress military status — the shared DEFENSE_STRESS_STATUS set (pdf-4), so the
   // screen and the PDF defenseSlice raise the SAME active-military-status callouts.
   const STRESS_STATUS = DEFENSE_STRESS_STATUS;
-  const activeStress = stressTypes.find(t=>STRESS_STATUS[t]);
+  const activeStress = leadingCrisisOf(stresses.filter((s) => STRESS_STATUS[s?.type]))?.type; // ROUND 2 (5): the crisis that leads, by rank; every one is named below
+  const crisesHere = crisesNamed(stresses);
   const stressStatus = activeStress ? STRESS_STATUS[activeStress] : null;
   const stressEntry  = stresses.find(s=>s?.type===activeStress);
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the Crisis tab keeps the full text.
@@ -367,7 +369,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       </div>
 
       {/* ── ACTIVE MILITARY STATUS (stress override): an entry, its posture the clerk's word, the kit's one rubric rule. ── */}
-      {stressStatus&&<Entry className="lk-defense-status" crisis name="Active crisis" word={crisisNamePrinted(crisisNameShown(activeStress))}>
+      {stressStatus&&<Entry className="lk-defense-status" crisis name={crisesHere.word} word={crisesHere.names}>
         {stressObj?.summary&&<p>{stressObj.summary}</p>}
         {/* WORDS-2, the tenth chair's RULING G6 #10 (one home): the crisis's own note ("if nothing is done") is printed by the
             Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a
@@ -499,7 +501,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               // repeats a sentence the public-order paragraph above already printed (a slave
               // revolt's "Active armed conflict between revolt participants …") keeps its name
               // and the rest of its description; the sentence is said once, up there.
-              const desc = sentencesNotIn(organizedShown(churchLineShown(crimeDescShown(ct.desc, r), r)), orderOwn ? '' : safetyLine); // SOUTH ASIAN BUILD 1, U1
+              const desc = sentencesNotIn(crimeLineShown(ct.desc, r), orderOwn ? '' : safetyLine); // SOUTH ASIAN BUILD 1, U1
               const at = itemPartAddress('crimePattern', ct);
               const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (
@@ -619,7 +621,7 @@ import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'
 /** A vulnerability's word as its entry prints it. @param {any} v */
 const violationWordOf = (v) => (v.severity==='error'||v.severity==='critical' ? 'Critical' : 'Warning');
 import { criminalHouseNameShown } from '../../../domain/display/criminalHouseNameShown.js'; // one house, one name: a listed operation under its house's printed name; at the END, so no cited line moves
-import { crimeDescShown, sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // the lines of a kind of crime, as the print says them too; at the END, so no cited line moves
+import { crimeLineShown, sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // the lines of a kind of crime, as the print says them too; at the END, so no cited line moves
 export { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // moved to the leaf the print reads
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 

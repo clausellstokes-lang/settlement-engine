@@ -57,12 +57,12 @@ const FRAMES = Object.freeze({
   // where a house of the roster says its households till holdings for their own table and the food record names no grain
   // (`tilledOneFrame`, read where the line prints): it names both, the holdings' own table and the source (the frame's
   // index kept). Never drawn: a print-time reading of the drawn 'one' frame.
-  oneTilled: Object.freeze(['Each holding grows for its own table, and beyond that its food is {A}.', 'Each holding eats what it grows, and beyond that the place has {A}.']),
+  oneTilled: Object.freeze(['Each holding grows for its own table, and there is {A} besides.', 'Each holding eats what it grows, and beyond that the place has {A}.']),
   // BAR5-FOOD (LAW 3's `L3.foodModel`; the chair's standing ruling: the food ledger's figures are not opened, the wording
   // is made true; vetoable by the owner): the one-source frame where a live farmland house of the roster sells its grain
   // and the food record names no grain (`farmedOneFrame`, read where the line prints): it names the fields' grain first
   // (the frame's index kept). Never drawn: a print-time reading of the drawn 'one' frame.
-  oneFarmed: Object.freeze(['Its own fields give it grain, and beyond that its food is {A}.', 'Its own fields give it grain, and it puts {A} on the table as well.']),
+  oneFarmed: Object.freeze(['Its own fields give it grain, and there is {A} besides.', 'Its own fields give it grain, and it puts {A} on the table as well.']),
   two: Object.freeze(['People here live on {A} and {B}.', 'The table is {A}, with {B} beside it.']),
   more: Object.freeze(['People here live on {A} and {B}, and in winter on {C}.', 'The table is {A} and {B}, with {C} for the lean months.']),
 });
@@ -289,8 +289,8 @@ function kindsLineOf(staple) {
   return st.lean === true ? KINDS_LINES.lean : '';
 }
 
-/** The nearby resources that are woodland (RULING-R, R8: the measure's own four). */
-const WOODLAND_RESOURCES = Object.freeze(['managed_forest', 'ancient_grove', 'shipbuilding_timber', 'mountain_timber']);
+/** The nearby resources that are woodland (RULING-R, R8); one ancient grove is no wood to hunt in (round 1 of 2026-12-25, place.md class 16). */
+const WOODLAND_RESOURCES = Object.freeze(['managed_forest', 'shipbuilding_timber', 'mountain_timber']);
 
 /**
  * RULING-R (the eleventh chair, 2026-11-27), R8 woods: "game from the woods" names a woodland the record may not hold. Where

@@ -474,6 +474,9 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // 6k (LL-SIZE-1 as amended, 2026-11-30): 6d's criminal income leaf; its importers (a generator, the veil, the economy prose) are all lazy.
   '/src/domain/criminalIncome.js',
   '/src/domain/crisis/crisisCast.js',
+  // R1 CRISIS (2026-12-25): six small readings beside it. The generators reach them, no first-page module does, and each one kept here would bring the
+  // modules it reads (crisisCast.js, factsOf.js) to the first page with it.
+  '/src/domain/crisis/castHash.js', '/src/domain/crisis/powerOfReason.js', '/src/domain/crisis/crisisStory.js', '/src/domain/display/crisisLinesHere.js', '/src/domain/display/hiredAtWork.js', '/src/domain/seat/crisisCurb.js',
   '/src/domain/crisis/crisisHooks.js',
   '/src/domain/defense/defenseFacts.js',
   '/src/domain/dossier/faithReading.js',
@@ -487,7 +490,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/seat/majorPowers.js',
   '/src/domain/institutions/houseBonds.js',
   // The same ring (2026-12-25): a person's want on the prices reads the ventures and the houses' names, which ride here; a generator reads it too.
-  '/src/domain/display/wantOnPrices.js',
+  '/src/domain/display/wantOnPrices.js', '/src/domain/seat/ownLineHolds.js', // the second: a power's own line, weighed by the facts that ride here, for powerStrata.js and for the generators
   '/src/domain/display/institutionSentenceNoun.js',
   // The answers of the houses are read by the engine alone, and read the law of fortune: by the derivation they stood for a first-load file and
   // drew fortuneLaw.js into the first-paint closure (tests/build/engineChunkLazy.test.js, FORTUNE U6).
@@ -496,6 +499,9 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // derivation it rode `engine-shared-lazy`, which then waited for this chunk while this chunk waits for it, and the built site did not start.
   // @guarded-by tests/build/bootSmoke.test.js (stage 1).
   '/src/domain/people/linesThatFit.js',
+  // WHO TAKES A TOLL (round 2 of 2026-12-25): asked by the forge, by the chains and by the lazy pages; it reads defenseFacts.js above, so by the derivation
+  // it closed the same ring. @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/facts/tollTaken.js',
   '/src/domain/voices/roots.js', // where a person comes from and whom they are married to: read by the lines of the people, by the lazy cards and the rumours
   '/src/domain/voices/bonds.js',
   '/src/domain/dossier/powerStrata.js',
@@ -709,6 +715,12 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // (tests/architecture/engineCoreLazyEdge.test.js reddened on the edge). Its importers: facts/factsOf.js and display/solvencyShown.js
   // (a re-export), neither eager. @guarded-by tests/architecture/engineCoreLazyEdge.test.js.
   '/src/domain/facts/nothingLaidBy.js',
+  // MAGIC TOLD ONE WAY (2026-12-25). THE SAME PREMISE: the one reader of the magic at hand and the crimes said by it are leaves of
+  // facts/factsOf.js and of the forge's safety lines, and both read facts/magic.js (pinned here). By the derivation they rode
+  // `engine-shared-lazy`, which then waited for this chunk while this chunk waits for it, and the built site did not start.
+  // @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/magicAtHand.js',
+  '/src/domain/crimeOfMagic.js',
   // THE CAST AND THE QUARRELS (2026-12-24). THE SAME PREMISE: a generator imports each of these three, so the derivation seeded them, and
   // walked from them through facts/factsOf.js and display/governanceAccount.js (pinned here) into the first page's own list: the fortune
   // law, its merits and data/crisisServices.js with them. Left to `engine-shared-lazy` they made that chunk wait for this one, which waits
@@ -1323,7 +1335,7 @@ export default defineConfig({
           // its outside consumer is components/new/generalDeskRead.js, whose
           // 21,497 B chunk had to fetch the engine to read it. Zero imports, so
           // the chunk cannot drag anything. MUST stay before /src/generators/.
-          if (id.includes('/src/generators/stressPriority.js'))
+          if (id.includes('/src/data/stressPriority.js') || id.includes('/src/generators/stressPriority.js')) // its home is the data since ROUND 2, force (5)
             return 'stress-priority';
 
           // ══ FIX-B2, THE MED PAIR (TOOL-12 moves 2 and 3) ═════════════════

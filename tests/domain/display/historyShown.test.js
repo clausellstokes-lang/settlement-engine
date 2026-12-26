@@ -10,6 +10,9 @@ import { eventIdFor } from '../../../src/domain/dossier/entityLinks.js';
 import { HISTORICAL_EVENTS_DATA } from '../../../src/data/historyData.js';
 import { historyDescsBefore } from '../../../src/data/historyDescBefore.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
+import { placeLineShown } from '../../../src/domain/display/churchLinesElsewhere.js';
+/** ROUND 1 of 2026-12-25: a line of today is said as the place bears it (a town with no timber of its own does not quarrel over timber and thatch). @param {string} line */
+const inThePlace = (line) => placeLineShown(line, /** @type {any} */ (town({})));
 
 const event = (over) => ({ name: 'The Migration', type: 'demographic', templateType: 'population_friction', yearsAgo: 92, severity: 'major',
   description: 'Newcomers and long-settled residents disliked each other for years without coming to blows', lastingEffects: [], plotHooks: [], ...over });
@@ -86,7 +89,7 @@ describe('a settlement saved before the wording pass of 2026-12-25', () => {
     for (const e of HISTORICAL_EVENTS_DATA) {
       const live = e.type === 'population_friction' ? FRICTION_TODAY : e.byMemory?.unanchored?.description;
       if (!live) continue;
-      for (const line of historyDescsBefore(e.type)) { seen += 1; expect(todayOf(e.type, line.replace(/\{\w+\}/g, 'grain')), `${e.type}: ${line}`).toBe(live.replace(/\{\w+\}/g, 'grain')); }
+      for (const line of historyDescsBefore(e.type)) { seen += 1; expect(todayOf(e.type, line.replace(/\{\w+\}/g, 'grain')), `${e.type}: ${line}`).toBe(inThePlace(live.replace(/\{\w+\}/g, 'grain'))); }
     }
     expect(seen).toBeGreaterThan(40);
   });
@@ -101,7 +104,7 @@ describe('the whole table, by kind', () => {
     for (const e of HISTORICAL_EVENTS_DATA) {
       const live = e.type === 'population_friction' ? FRICTION_TODAY : e.byMemory?.unanchored?.description;
       if (!live) continue;
-      for (const line of lines(e)) { seen += 1; expect(toldPast(e.type, line), `${e.type}: ${line}`).toBe(live.replace(/\{\w+\}/g, 'grain')); }
+      for (const line of lines(e)) { seen += 1; expect(toldPast(e.type, line), `${e.type}: ${line}`).toBe(inThePlace(live.replace(/\{\w+\}/g, 'grain'))); }
     }
     expect(seen).toBeGreaterThan(60);
   });

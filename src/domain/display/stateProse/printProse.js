@@ -99,6 +99,7 @@ import { generalDeskLines } from '../../../components/new/generalDeskRead.js';
 import { economyDeskRead } from '../../../components/new/economyDeskRead.js';
 import { relationshipsDeskLists } from './relationshipsDeskRead.js';
 import { FALL_SENTENCE, faithPanelModel, trimFaithDeskToPanel } from '../../../components/settlement/faithPanelModel.js';
+import { looseCrimeServed, withoutStructureLine } from './looseCrimeForReaders.js'; import { isServedCopy } from '../galleryVeil.js';
 import { HOOK_FRAMING } from '../hookFraming.js'; import { pickKeyOf } from '../pickKey.js';
 
 /**
@@ -425,7 +426,8 @@ export function buildPrintProse(settlement, ctx = {}) {
   // DS-DEF-12, as ViabilityTab: the isolation-support finding, silent where it does not apply.
   const isolation = defenseIsolationSupportProse(r, opts);
   const criminalKey = deriveCriminalStructure(r)?.key || null;
-  const criminal = defenseCriminalProse(r, criminalKey, opts);
+  const drawnCrime = defenseCriminalProse(r, criminalKey, opts);
+  const criminal = isServedCopy(r) && looseCrimeServed(r, criminalKey) ? withoutStructureLine(drawnCrime) : drawnCrime; // as its page prints it
   // R-D2 (RUNG-2 LANDING phase D; F9's law extended), as DefenseTab: the `structure null` reading
   // is a denial and is never printed beside the block's own crime patterns or operations.
   const criminalDenialListed = !criminalKey && blockListsCrime(r);

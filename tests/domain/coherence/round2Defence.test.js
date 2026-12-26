@@ -10,9 +10,8 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
-import { composePublicProse } from '../../../src/components/new/publicProseCompose.js';
-import { criminalRingNoteRead, defenseDeskRead } from '../../../src/components/new/defenseDeskRead.js';
-import { SMALL_DEALING_NOTES, crisisNoteOnDefence, deriveCriminalStructure, deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../../src/domain/display/defenseDisplay.js';
+import { defenseDeskRead } from '../../../src/components/new/defenseDeskRead.js';
+import { crisisNoteOnDefence, deriveCriminalStructure, deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../../src/domain/display/defenseDisplay.js';
 import { crimeDescShown, crimeKindsShown } from '../../../src/domain/display/crimeKindsShown.js';
 import { foundationRowsShown } from '../../../src/domain/display/foundationRowsShown.js';
 import { governanceAccountOf } from '../../../src/domain/display/governanceAccount.js';
@@ -91,13 +90,11 @@ const CLASSES = [
   ['3: gangs that back the power at the head of the crime are not its rivals', (p) => p.gangLines.some((/** @type {string} */ l) => !/among themselves|one another/.test(l)) || p.served && /rival gangs contest|Rival gangs dispute|Rival crews|fighting over who runs/.test(p.defence)],
 ];
 
-/** @type {any} */ let BORN_TOWN = null;
 /** @type {Array<{ seed: string, page: ReturnType<typeof read> }>} */ const BORN = []; /** @type {typeof BORN} */ const CHANGED = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   BIRTHS.forEach(([seed, settType, more], i) => {
     const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...BUTTON, settType, ...more }), null, { seed, customContent: {} }));
-    if (seed === 'r2d-town-0') BORN_TOWN = s;
     BORN.push({ seed, page: read({ ...s, id: s.id ?? seed }) });
     for (let k = 0; k < CHANGES.length; k++) { // the next kind where this one is refused here
       const row = { id: 'save-1', settlement: s }; const change = CHANGES[(i + k) % CHANGES.length](s);
@@ -137,16 +134,5 @@ describe('round 2, defence: one page does not deny another, at a birth and after
     expect(said({})).toBe(line);
     for (const more of [{ relationships: [{ description: 'Ada sets a curfew, and Bern enforces it or not. They have not agreed on one in a year.' }] }, { availableServices: { legal: [{ name: 'Curfew enforcement' }] } },
       { conflicts: [{ issue: 'Exemption from the curfew' }] }, { stress: [{ type: 'wartime' }] }]) expect(said(more)).toBe('Visitors can walk anywhere by day, and there is little crime.');
-  });
-  test('a page that is not its maker\'s own says nothing of the trade the crime here lives by', () => {
-    const at = (/** @type {string} */ name) => ({ ...BORN_TOWN, institutions: [{ name, category: 'Criminal', priorityCategory: 'criminal' }], powerStructure: { ...BORN_TOWN.powerStructure, factions: BORN_TOWN.powerStructure.factions.filter((/** @type {any} */ f) => f.category !== 'criminal') } });
-    for (const [house, own] of /** @type {const} */ ([['Gambling den', 'gambling'], ['Black market', 'goods'], ["Assassins' guild", 'other']])) {
-      const s = at(house); const row = deriveCriminalStructure(s);
-      expect(row?.note).toBe(SMALL_DEALING_NOTES[own]);
-      expect(composePublicProse(s)?.blocks?.['defense:criminal']?.ringNote, `${house}: what is shared`).toBe(SMALL_DEALING_NOTES.other);
-      expect(criminalRingNoteRead(s, row, { playerView: true }), `${house}: the players' view`).toBe(SMALL_DEALING_NOTES.other);
-      expect(criminalRingNoteRead({ ...s, publicProse: { blocks: { 'defense:criminal': { ringNote: SMALL_DEALING_NOTES[own] } } } }, row, { publicDossier: true }), `${house}: a copy shared before`).toBe(SMALL_DEALING_NOTES.other);
-      expect(criminalRingNoteRead(s, row, {})).toBe(SMALL_DEALING_NOTES[own]);
-    }
   });
 });

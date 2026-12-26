@@ -173,8 +173,8 @@ R1 DEFENCE END A SECOND TIME: the cures of the chair's two readings are in, and 
 | A curfew | Read from the quarrels, the ties, the services and three crises. verySafeLineShown.js |
 | Beasts, the open country | The line names no hour |
 | Stored food | The famine's line in the crisis box, the garrison's line in a famine, and the small places' line on food sold in secret no longer speak of the food there is, at the forge and at the print. The siege's note ends before its last sentence on the Defence page (crisisNoteOnDefence); the crisis page and the Compendium keep it whole |
-| Tolls | The three lines of smuggling and the black market that name a toll stand only where a toll is taken. No twin was added, and no word of them moved: a crime pool takes no new line (samenessHideable.walker.test.js, RULE 1), and a shared page knows these lines by their words, on the server too (veilHeldHouseLines.js). Without a toll the black market keeps its other line, and smuggling has none |
-| The note on loose crime, on a shared page | It names no trade: every page that is not its maker's own prints sentence 132 where the maker reads 64 or 131. crimeNoteForReaders, on the shared copy, a copy shared before, the players' view and a reader's print |
+| Tolls | The three lines of smuggling and the black market that name a toll stand only where a toll is taken. No twin was added, and no word of them moved: a crime pool takes no new line (samenessHideable.walker.test.js, RULE 1). Without a toll the black market keeps its other line, and smuggling has none |
+| The reader's face | See "A fourth time" below |
 | Poverty as a reason | ", but there is little here worth taking" prints at no birth now, for every land has something that others want. No true line is lost, and nothing is to be done |
 
 New sentences:
@@ -187,6 +187,22 @@ New sentences:
 136. "Food is sold to whoever can pay the most." Defence, kinds of crime.
 
 R1 DEFENCE END A THIRD TIME: the seven points above are closed.
+
+## A fourth time
+
+| Point | How it is closed |
+|---|---|
+| The reader's face | One note for every loose structure. round2DefenceReaders.test.js |
+| Smugglers and no gang | The note is sentence 137, and the two lines of the pool that share out the ground are struck. smugglersOnly, smallDealingKind |
+| Tolls at a gate | Asked of the one home of the toll, domain/facts/tollTaken.js, which the join brought: a gate where a toll is taken counts, as a toll house does. The sweep of round1Defence.test.js asks it too |
+| "Tolls are counted at the gates in {settlement}'s wall ..." | Stands only where a toll is taken. Its words are unmoved. defenceLineDisqualifiers.js, DS-DEF-5 |
+
+New sentences:
+
+137. "Smugglers work the routes here, and nobody rules them." Defence, criminal structure.
+138. "Nobody rules all the crime here." The same.
+
+R1 DEFENCE END A FOURTH TIME: the four points above are closed.
 
 ## What is left, and why
 
@@ -211,6 +227,10 @@ tests/design/organicHousesTowns.test.jsx. The frozen samples of the last two mov
 Round 2 set to the new truth, each with its reason in the line: bar3Defecon2Lines, bar6SeamDesks, bar7OrderUnderTheLaw, tailDisplayCivic4BatchB, tensionCause, dailyLifeFoodResentments,
 dailyLifeOutsiderUnspokenRecent and dailyLifeNoRepeat. The last two now also ask which side the place is on, as the page does, for a birth of theirs draws such a line now.
 
+The fourth time set to the new truth, each with its reason in the line: crisisTab (a siege's note ends before its last sentence on this page), bar3CorpusGuards (one line of the food trades,
+sentence 104), publicProseVeilInvariance (the reader's face). Red on the join's 23da231a7 without this lane as well: tests/domain/facts/finalRecordCensus.test.js, tests/lint/ruinFilterRoster.walker.test.js
+(seatKept.js), tests/components/searchCardAudience.test.jsx (the customs house), tests/security/houseDescEyeClosed.test.jsx (three thorps) and tests/pdf/headingsKeepTheirRow.test.jsx (one heading of Institutions).
+
 Recorded surfaces that move by the cured words, red before this round and not recorded again: tests/property/espionageDormancyFence.test.js (the driven corpus),
 tests/ui/safetyReaderBytes.test.jsx, tests/data/dossierStateProseProjection.contract.test.js, and the counts of composeStateProse, stateProseKernel, proseComposed,
 proseEntryContradiction, proseMoveGrammar, proseWaveGate, proseWiringCensus and proseCorpusBytes. tests/property/espionageRiderDormancyFence.test.js is green, its number unmoved.
@@ -230,9 +250,9 @@ Closed registers, not edited. What this round moves in them, for the chair:
 
 ## What is next
 
-Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 483b509c1: the sweeps, tests/domain/coherence, every test file that names a touched
+Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 23da231a7: the sweeps, tests/domain/coherence, every test file that names a touched
 file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again
 
-npx vitest run tests/domain/coherence/round2Defence.test.js tests/domain/coherence/round1Defence.test.js tests/domain/coherence/round1DefenceLines.test.js
+npx vitest run tests/domain/coherence/round2DefenceReaders.test.js tests/domain/coherence/round2Defence.test.js tests/domain/coherence/round1Defence.test.js tests/domain/coherence/round1DefenceLines.test.js

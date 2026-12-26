@@ -108,7 +108,7 @@ describe('(b) a rival of the density law carries its own standing, never its hos
     const HOSTS = 'The Merchant oligarchy has more say now: the noble families keep their titles, their land and their precedence, but the money has moved.';
     expect(String(host?.desc), 'premise: the host carries its own standing sentence').toContain(HOSTS);
     expectAbsentWithAnchor(String(circle.desc), HOSTS, 'Landed families increasingly outpaced by merchant capital; they compete for council seats, marriage alliances, and royal appointments to maintain relevance.',
-      'the rival keeps its host\'s general description, never its host\'s standing');
+      'of its host the rival has the general description, never the standing');
     expect(String(circle.desc), 'the rival\'s own settled standing').toContain('They have a say on only a few matters; on everything else they side with whoever will deal with them that week.');
   }, 60_000);
 });

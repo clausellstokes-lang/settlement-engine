@@ -136,7 +136,8 @@ describe('collectPlotHooks: a crisis\'s cast hooks come first', () => {
   const cast = {
     nature: 'natural', rank: 1,
     roles: [{ role: 'brunt', kind: 'npc', id: 'n1', name: 'Mara Vell', reason: 'the hunger falls first on its people', temporary: false }],
-    absent: [], stakes: [{ factionId: 'Town Council', stake: 'loses', reason: 'the crisis hits its base' }],
+    absent: [], // R1 CRISIS, class 18 (2026-12-25): the person is named of the power whose people the reason speaks of, so that power loses here too
+    stakes: [{ factionId: 'Town Council', stake: 'loses', reason: 'the crisis hits its base' }, { factionId: 'Millers', stake: 'loses', reason: 'the crisis hits its base' }],
     levers: [{ institution: 'Town granary', holderId: 'n1', holderName: 'Mara Vell' }],
   };
   // RE-KEYED (PEOPLE-2 CAST-DERIVED, 3aa160a70): a person's house is read from its first-rank membership; the retired `factionAffiliation` became `memberships`.
@@ -144,7 +145,8 @@ describe('collectPlotHooks: a crisis\'s cast hooks come first', () => {
     { id: 'n1', name: 'Mara Vell', role: 'Miller', power: 10, influence: 'high', memberships: [{ power: 'Millers', rank: 1 }], plotHooks: ['Mara keeps a second ledger.'] },
     { id: 'n2', name: 'Oswin Hale', role: 'Mayor', power: 4, memberships: [{ power: 'Town Council', rank: 1 }], plotHooks: ['Oswin owes a debt he cannot name.'] },
   ];
-  const crisisTown = () => ({ name: 'Vellbrook', tier: 'town', npcs, stress: [{ type: 'famine', label: 'Famine', cast }] });
+  // R1 CRISIS, class 6 (2026-12-25): a loser is named only where the house stands behind it, so the granary is the council's
+  const crisisTown = () => ({ name: 'Vellbrook', tier: 'town', npcs, powerStructure: { factions: [{ faction: 'Town Council', power: 60, isGoverning: true }, { faction: 'Millers', power: 40 }] }, institutions: [{ name: 'Town granary', factionSource: 'Town Council' }], stress: [{ type: 'famine', label: 'Famine', cast }] });
   const OWN = ['Mara keeps a second ledger.', 'Oswin owes a debt he cannot name.'];
 
   test('a hand-built town with one crisis and a cast: the hook list leads with the hook naming the holder', () => {
@@ -155,7 +157,7 @@ describe('collectPlotHooks: a crisis\'s cast hooks come first', () => {
       links: [{ kind: 'npc', id: 'n1', label: 'Mara Vell' }],
     });
     expect(hooks[1]).toMatchObject({
-      text: 'The famine turns on the town granary, run by Mara Vell: if it gives way, the Town Council loses most, because the crisis hits its base.',
+      text: 'The famine turns on the town granary, run by Mara Vell: if it gives way, the Town Council loses by it, because the crisis hits its base.', // two powers lose: neither is said to lose the most
       crisis: 'famine', links: [{ kind: 'faction', id: 'Town Council', label: 'Town Council' }],
     });
     // the place's own hooks follow, in the order they always had: the count above them is a floor

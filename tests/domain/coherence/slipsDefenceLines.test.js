@@ -71,7 +71,9 @@ describe('the rarer pairs', () => {
     expect(controlHeldBy({ institutionalControl: 'unregulated', legality: 'regulated' })).toBe('governed');
     expect(controlHeldBy({ institutionalControl: 'unregulated', legality: 'tolerated' })).toBe('unregulated');
     expect(controlHeldBy({ institutionalControl: 'fragmented', legality: 'regulated' })).toBe('fragmented');
-    expect(summarizeMagic(born('sl-thorp-1', 'thorp', true))).toContain('Control: The government.');
+    // round 1, magic (the chair's word): below a village, where nobody works magic, nobody governs it and no law was made for it
+    expect(summarizeMagic(born('sl-thorp-1', 'thorp', true))).toEqual(expect.arrayContaining(['Control: None.', 'Legality: tolerated.']));
+    expect(summarizeMagic({ ...born('sl-thorp-1', 'thorp', true), tier: 'village' })).toContain('Control: The government.');
   });
 });
 

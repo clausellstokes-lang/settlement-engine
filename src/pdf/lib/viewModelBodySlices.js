@@ -13,10 +13,13 @@
  * ./viewModelPrimitives.js, which the head reads too; nothing here imports the
  * head, so there is no cycle.
  */
+import { strengthsShown } from '../../domain/display/strengthsShown.js';
 import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
+import { leadingCrisisOf } from '../../domain/display/crisesShown.js';
+import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
-import { criminalOpNote, crimeNoteForReaders, deriveCriminalStructure, deriveSupportingCapabilities,
+import { criminalOpNote, crimeStructureServed, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
   deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
@@ -46,7 +49,7 @@ import { safetyShownOf } from '../../domain/display/safetyShown.js'; // PAGE-1 S
 import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameShown.js'; // one house, one name
 import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
 import { crimeKindsShown } from '../../domain/display/crimeKindsShown.js';
-import { isVeiled, veilGroupingsOf } from '../../domain/display/galleryVeil.js';
+import { isServedCopy, isVeiled, veilGroupingsOf } from '../../domain/display/galleryVeil.js';
 import { complexityLabelShown } from '../../domain/display/labelBands.js'; // SEAM-PDF item 3: the tab's label (the chapter and the journal read it)
 
 export function economicsSlice(active) {
@@ -162,7 +165,7 @@ export function economicsSlice(active) {
 
 export function defenseSlice(active) {
   const s = active || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const sp = s?.economicState?.safetyProfile || {};
   const stress = stressArray(s);
 
@@ -176,7 +179,7 @@ export function defenseSlice(active) {
   // so print and screen can never drift (pdf-4).
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the crisis
   // page keeps the full text.
-  const militaryEntry = stress.find(x => DEFENSE_STRESS_STATUS[x?.type]);
+  const militaryEntry = leadingCrisisOf(stress.filter(x => DEFENSE_STRESS_STATUS[x?.type])) || undefined; // ROUND 2 (5): the one that leads, by rank; the page names every one
   const militaryStress = militaryEntry ? { ...militaryEntry, summary: crisisSummaryForSurface(militaryEntry, s?.name, 'defence', undefined, pickKeyOf(s, s?.name), s) } : militaryEntry;
 
   // Criminal architecture. Operations come from the safety profile's criminal
@@ -198,7 +201,7 @@ export function defenseSlice(active) {
   const audience = veilGroupingsOf(s).length > 0 ? 'reader' : 'owner';
   const crimeVeiled = isVeiled(s, 'block:defense.criminalStructure');
   const structure = crimeVeiled ? null : deriveCriminalStructure(s);
-  const criminalStructure = structure && audience === 'reader' ? { ...structure, note: crimeNoteForReaders(structure.note) } : structure; // a reader's copy names no trade
+  const criminalStructure = !crimeVeiled && isServedCopy(s) ? crimeStructureServed(s, structure) : structure; // as its page prints it
   const safetyLine = safetyLineSaidOnce(deriveSafetyLine(s, { audience }), s, { audience });
   const criminalFaction = (s?.powerStructure?.factions || []).find(f => (f?.category || '').toLowerCase() === 'criminal') || null;
   const orderHooks = sp?.plotHooks || [];
@@ -393,7 +396,7 @@ export function resourcesSlice(active) {
   return {
     terrain:            ra.terrain || null,
     strategicValue:     ra.strategicValue || null,
-    economicStrengths:  ra.economicStrengths || [],
+    economicStrengths:  strengthsShown(s),
     exploitation:       exp,
     imports:            ra.imports || {},
     chainRows,

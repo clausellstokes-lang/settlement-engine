@@ -61,12 +61,26 @@ describe('the reasons, the way in and the force', () => {
     expect(whyPassedBy(place([], { economicState: { prosperity: 'Poor' } }))).toBe(', but there is little here worth taking');
     expect(whyPassedBy(place([], { economicState: { prosperity: 'Poor' }, resourceAnalysis: { strategicValue: 'High - it lies on the coast' } })), 'the Resources page says that others want it').toBe('');
   });
+  test('2: smugglers alone share no ground out, and no line of theirs says so', () => {
+    const texts = (/** @type {string[]} */ names) => /** @type {any} */ (corpusAdmittingDefenceLines({ 'DS-DEF-4': /** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE)['DS-DEF-4'] }, 'DS-DEF-4', place(names)))['DS-DEF-4'].pools['structure semi-organized'].length;
+    expect([texts(['Smuggling operation']) < texts(['Street gang']), texts(['Smuggling operation']) > 0]).toEqual([true, true]);
+  });
+  test('4: tolls are counted at the gates only where one is taken', () => {
+    const counted = 'Tolls are counted at the gates';
+    const texts = (/** @type {string} */ wall) => /** @type {any} */ (corpusAdmittingDefenceLines({ 'DS-DEF-5': /** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE)['DS-DEF-5'] }, 'DS-DEF-5', place([wall])))['DS-DEF-5'].pools['FIXTURE: gates'].map((/** @type {any} */ v) => v.text);
+    expect(['Town walls', 'City walls and gates', 'Gates (if walled)', 'Massive walls and fortifications'].map((w) => texts(w).some((/** @type {string} */ t) => t.startsWith(counted)))).toEqual([true, true, true, false]);
+    expect(texts('Massive walls and fortifications').length).toBeGreaterThan(0);
+  });
   test('3, 4: the water and the toll are read off the route and the houses', () => {
     expect([comesByWater(place([])), comesByWater(place([], { config: { tradeRouteAccess: 'river' } })), comesByWater(place(["Fisher's landing"]))]).toEqual([false, true, true]);
     expect(openHarbour(place([], { config: { tradeRouteAccess: 'port' }, economicState: { compound: { inst: { hasPort: true, hasNavy: true } } } }))).toBe(false);
     // a ferry asks a fare and a harbour master a due: somebody is met there, and no toll is taken
     expect(['Toll bridge', 'Customs house', 'River ferry', "Harbour master's office", 'Inn'].map((n) => [tollTakenHere(place([n])), someoneMetHere(place([n]))]))
       .toEqual([[true, true], [true, true], [false, true], [false, true], [false, false]]);
+    // a wall with a gate where a toll is taken counts as a toll house does; a wall without one takes none
+    const GATES = ['Town walls', 'City walls and gates', 'Gates (if walled)'];
+    const WALLS = ['Massive walls and fortifications', 'Palisade'];
+    expect([...GATES, ...WALLS].map((n) => tollTakenHere(place([n])))).toEqual([true, true, true, false, false]);
     const easy = 'Smugglers move contraband overland. There are no gates, so goods come and go easily.';
     expect(crimeDescShown(easy, place(['River ferry']))).toBe(easy);
     expect(crimeDescShown(easy, place(['Toll bridge']))).toBe('Smugglers move contraband overland. There are no gates, and they know how to slip past the toll.');
@@ -84,7 +98,9 @@ describe('the reasons, the way in and the force', () => {
     // each case by the note that prints: people who deal in goods, people who live by gambling, houses of another kind or of several, and a gang
     const loose = { economicState: { safetyProfile: { criminalInstitutions: ['Stolen goods'] } } }; // what makes the structure "semi-organized"
     const noteOf = (/** @type {string[]} */ names) => deriveCriminalStructure(place(names, loose))?.note;
-    const { goods, gambling, other } = SMALL_DEALING_NOTES;
+    const { goods, gambling, other, routes } = SMALL_DEALING_NOTES;
+    expect(['Smuggling waypoint', 'Smuggling operation', 'Smuggling network', 'Underground network'].map((n) => noteOf([n]))).toEqual([routes, routes, routes, routes]);
+    expect(noteOf(['Smuggling operation', 'Street gang'])).not.toBe(routes);
     expect([['Pawnbroker'], ['Black market'], ['Black market', 'Pawnbroker'], ['Gambling den'], ['Gambling halls'], ["Assassins' guild"], ['Pawnbroker', 'Gambling den'], ['Black market', "Assassins' guild"], []].map(noteOf))
       .toEqual([goods, goods, goods, gambling, gambling, other, other, other, other]);
     expect(noteOf(['Street gang'])).toMatch(/^The criminals are organized enough to hold routes and streets, but nobody rules them all\. Gangs may be at odds/);
@@ -116,7 +132,8 @@ describe('a line is drawn only where both things it speaks of stand', () => {
     const under = (/** @type {string} */ type) => place([], { stress: [{ type }], defenseProfile: { scores: { military: 45 } }, config: { monsterThreat: 'heartland', tradeRouteAccess: 'road' } });
     expect(may('DS-DEF-2', 'Beasts & Monsters: settled, defenses beyond the need', { ...under('under_siege'), institutions: [{ name: 'Palisade' }] })).not.toContain(7);
     const said = (/** @type {any} */ r) => deriveDefenseReadiness(r).find((x) => x.label === 'Invasion & War')?.assess;
-    expect(['under_siege', 'occupied', 'wartime'].map((t) => said(under(t)))).toEqual(Array(3).fill('No walls, and no force that could keep an army out.'));
+    expect(['under_siege', 'wartime'].map((t) => said(under(t)))).toEqual(Array(2).fill('No walls, and no force that could keep an army out.'));
+    expect(said(under('occupied'))).toBe('The occupiers already hold the place.'); // 2026-12-26, the two joined (round 2, force, class 4): the army is inside already
     expect(said(under('monster_pressure'))).toBe('No walls, and nobody under arms. An army could not be kept out.');
     expect(said({ ...under(''), stress: [] })).toBe('No walls, and nobody under arms. The country around is quiet, but an army could not be kept out.');
   });

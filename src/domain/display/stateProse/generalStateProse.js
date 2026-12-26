@@ -83,7 +83,7 @@ import { generalStateProseCandidates } from './generalStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js'; import { craftReasonCorpus } from './craftWorkshopLine.js'; // PDF-CURE AR-14e
 import { powerNameInSentence, powerSentenceName, withBornPowerLine, withPossessiveTurnedLine } from '../powerSentenceName.js'; // d2's pools: a simpler base name's words
 import { wallsAnswered } from '../../defense/defenseFacts.js';
-import { defenceOf } from '../../facts/defence.js';
+import { defenceOf } from '../../facts/defence.js'; import { learnedHouseStands } from '../../magicAtHand.js';
 import { bankByName, marketOf } from '../../facts/market.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf, ruleSaidOf } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { foodGapCounts } from '../../facts/foodGap.js'; import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
@@ -456,7 +456,7 @@ export function yearBand(years) {
   // and the page printed "a decade old" beside "23y ago". In years, past fifteen a span is a generation.
   // BAR7-LINES (the LOW "a generation old" of 40 to 60 years, 100 towns of the 720): from forty years the generation band
   // says two generations; it keeps its id, so a reader that asks which band it is reads what it read before
-  const generation = band.id === 'a_decade' && years > 15 ? (TIME_BANDS.find((b) => b.id === 'a_generation') ?? band) : band;
+  const generation = band.id === 'a_decade' && years > 15 ? (TIME_BANDS.find((b) => b.id === 'a_generation') ?? band) : band; if (generation.id === 'a_generation' && years <= 22) return /** @type {typeof band} */ (/** @type {unknown} */ (Object.freeze({ ...generation, attributive: "some twenty years'", span: 'some twenty years', since: 'some twenty years on', predicate: 'some twenty years old' }))); // ROUND 1 (place.md 17, the chair's word): a generation from 23 years; the band keeps its id
   return generation.id === 'a_generation' && years >= 40 ? /** @type {typeof band} */ (/** @type {unknown} */ (Object.freeze({ ...generation, attributive: "two generations'", span: 'two generations', since: 'two generations on', predicate: 'two generations old' }))) : generation;
 }
 
@@ -1298,7 +1298,7 @@ export function institutionsPoolKey(inst, record = undefined) {
     : inst.hasMilitaryInst === true || inst.hasNavy === true || inst.hasWatch === true;
   const key = (inst.hasCourtSystem === true && inst.hasPrison === true) ? 'ADMINISTERED'
     : paidHands ? 'GARRISONED'
-      : inst.hasMagicInst === true ? 'LETTERED'
+      : inst.hasMagicInst === true && (!defence || learnedHouseStands(record)) ? 'LETTERED'
         : (inst.hasGranary === true || hasHospital) ? 'PROVISIONED'
           : 'BARE';
   return CORPUS['DS-GEN-17'].pools[key] ? key : null;

@@ -93,8 +93,9 @@ export function lawBandOf(record) {
   const band = bandForVariable(/** @type {never} */ (record), 'law_order');
   const at = LAW_ORDER_RUNGS.indexOf(String(band));
   if (at < 0) return undefined;
-  const capped = crimeWave(record) || ownCrimeUnsafe(record) ? Math.min(at, LAW_ORDER_RUNGS.indexOf(CRIME_WAVE_CAP)) // WORDS-2 G9 (1): the place's own crime
-    : quietPlaceKeepsLaw(record) ? Math.max(at, LAW_ORDER_RUNGS.indexOf(QUIET_PLACE_FLOOR)) : at;
+  const held = nobodyEnforcesTheLaw(record) ? Math.min(at, LAW_ORDER_RUNGS.indexOf(NOBODY_ENFORCES_CAP)) : at; // ROUND 2 (1): below
+  const capped = crimeWave(record) || ownCrimeUnsafe(record) || nobodyHoldsTheRule(record) ? Math.min(held, LAW_ORDER_RUNGS.indexOf(CRIME_WAVE_CAP)) // WORDS-2 G9 (1): the place's own crime
+    : quietPlaceKeepsLaw(record) ? Math.max(held, LAW_ORDER_RUNGS.indexOf(QUIET_PLACE_FLOOR)) : held;
   return /** @type {'collapsed'|'critical'|'strained'|'adequate'|'surplus'} */ (LAW_ORDER_RUNGS[capped]);
 }
 
@@ -124,4 +125,36 @@ export function quietPlaceKeepsLaw(record) {
  */
 export function lawCollapsedOf(record) {
   return lawBandOf(record) === 'collapsed';
+}
+
+// ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/force.md, class 1) ── at the END, so no cited line above moves.
+import { orderForceOf } from './orderForce.js';
+
+/** The row's cap where nobody enforces the law: "the law is weak". */
+const NOBODY_ENFORCES_CAP = 'critical';
+/** The safety words below Moderate (`display/safetyShown.js :: SAFETY_RUNG`, its two lowest rungs), a crisis's own label among them. */
+const UNSAFE_WORD = /^(?:Unsafe|Strained|Restricted|Suspicious|Dangerous|Desperate|Volatile|Critical)(?![A-Za-z])/;
+
+/**
+ * NOBODY ENFORCES THE LAW: no garrison, watch, militia or hired company stands, and the page's own Safety word is below Moderate, so the
+ * sentence under it says that there is no law enforcement to speak of. A small calm place has no force either, and its sentence says that the
+ * neighbours keep order themselves: that is law of its own, and the band is left as it is.
+ * @param {unknown} record @returns {boolean}
+ */
+export function nobodyEnforcesTheLaw(record) {
+  const label = /** @type {{ economicState?: { safetyProfile?: { safetyLabel?: unknown } } } | null} */ (record)?.economicState?.safetyProfile?.safetyLabel;
+  if (typeof label !== 'string' || !UNSAFE_WORD.test(label.trim())) return false;
+  const force = orderForceOf(record);
+  return !force.kept && force.count.mercenary === 0;
+}
+
+/**
+ * NOBODY HOLDS THE RULE: the seat stands empty, a crisis has split the rule or left it without an heir, or the page says that no stable
+ * authority governs. The crisis writes its own safety label ("Tense", "Volatile"), which the plain words above do not name.
+ * @param {unknown} record @returns {boolean}
+ */
+export function nobodyHoldsTheRule(record) {
+  const ps = /** @type {{ powerStructure?: { seat?: { vacant?: unknown } | null, stability?: unknown } | null } | null} */ (record)?.powerStructure;
+  return ps?.seat?.vacant === true || /no stable governing authority/i.test(String(ps?.stability ?? ''))
+    || canonStressors(/** @type {never} */ (record)).some((e) => ['politically_fractured', 'succession_void'].includes(String(/** @type {{ type?: unknown } | null} */ (e)?.type ?? '')));
 }

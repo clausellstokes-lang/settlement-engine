@@ -5,8 +5,8 @@
  *   · L1 C36557 C37313 C13260 C27624: a magic role row prints "absent" where the record holds nothing of that role
  *     (`magicProvisionShown.js :: magicRoleBandShown`, reading LB1's one home `magicRoleHeld`), never the dial's
  *     "occasional" or a healing house's "common";
- *   · L1 C18609 C36799 C4414: "Integral" needs two SEPARATE things held up by magic below the top band; a town's own magic
- *     trade (spellcasting, enchanting, alchemy) counts once (`relianceDepth`);
+ *   · L1 C18609 C36799 C4414: "Integral" was said of a town whose one dependent is its own magic trade. Round 1, magic: the weight decides
+ *     (`relianceReadingShown`): 15% of the food or of the income, and somebody who works magic;
  *   · L1 C12975 C53812: "Healing capacity" is not printed above "strained" where the defence's Medical Readiness is None;
  *   · L2 C15810 C21298: "Law and order" and "Criminal opportunity" are not printed above "strained" under a crime wave;
  *   · L2 C39624: "Labor capacity" is not printed above "strained" where the crisis says conscription took the hands
@@ -73,7 +73,7 @@ const ROLES = [
   ['r2r-metropolis-7', 'Defence:Occasional', 'Defence:Absent'],
   ['r2s-under_siege-thorp-1', 'Defence:Occasional', 'Defence:Absent'],
   ['r2r-thorp-4', 'Healing:Common', 'Healing:Absent'],
-  ['r2r-metropolis-1', 'Healing:Common', 'Healing:Absent'],
+  ['r2r-metropolis-5', 'Healing:Common', 'Healing:Absent'], // round 1, magic: was r2r-metropolis-1, whose clergy heal by prayer: that is a use of magic now
   ['r2r-city-1', 'Healing:Integral', 'Healing:Absent'],
 ];
 // [seed, the row that still prints] (the record holds the role)
@@ -87,7 +87,8 @@ const RELIANCE = [
 ];
 // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2r-town-56 and r2r-city-5 lean on one thing now;
 // the first r2r town and the first r2r city of two or more.
-const RELIANCE_KEEP = [['r2r-town-1', 'Integral'], ['r2r-city-1', 'Integral']]; // were: the trade and the food; a marsh note and the food
+// round 1, magic (the chair's word): Integral is a weight, not a count of kinds; a town and a city that magic feeds through a famine
+const RELIANCE_KEEP = [['r2s-famine-town-7', 'Integral'], ['r2s-famine-city-2', 'Integral']]; // were: the trade and the food; a marsh note and the food
 const FOUNDATIONS = [
   ['r2r-thorp-4', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2r-hamlet-1', 'Healing capacityAdequate', 'Healing capacityStrained'],

@@ -13,6 +13,7 @@ import {
   nativeSemanticNames,
   nativeSemanticResourceKeys,
 } from '../../domain/content/customContentSemanticAuthority.js';
+import { groundStands } from '../../domain/facts/groundsStanding.js';
 import { availableNativeResourceKeys } from '../../domain/resourceSemantics.js';
 
 /**
@@ -22,7 +23,7 @@ import { availableNativeResourceKeys } from '../../domain/resourceSemantics.js';
 export function resolveNativeEconomicInputs(config, institutions) {
   const institutionNames = nativeSemanticNames(institutions);
   const nearbyResources = nativeSemanticResourceKeys(config);
-  const depletedResources = nativeSemanticDepletedResourceKeys(config);
+  const depletedResources = nativeSemanticDepletedResourceKeys(config).filter((key) => groundStands(config, key));
   const availableResources = availableNativeResourceKeys(config);
 
   return {

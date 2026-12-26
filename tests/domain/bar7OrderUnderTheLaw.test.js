@@ -23,6 +23,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
+import { quarrelJudgeOf } from '../../src/domain/display/whoJudges.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
 import { lawBandOf } from '../../src/domain/facts/lawBand.js';
 import { GUARD_LAW_SIBLINGS, SIEGE_ORDER_FRAME, guardLineUnderTheLaw, safetyLineAsPrinted } from '../../src/domain/display/guardLineUnderTheLaw.js';
@@ -220,7 +221,10 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
       const printed = String(deriveGuardAssessment(t, { audience: 'owner' }) ?? '');
       expect(printed, `${seed}: prints as the place with no such hook prints`).toBe(String(deriveGuardAssessment(bare, { audience: 'owner' }) ?? ''));
       expectPresentThenAbsent(stored, printed, /** @type {RegExpExecArray} */ (PARTY_WORDS.exec(stored))[0], `${seed}: stored, then printed`);
-      expect(printed, `${seed}: every place's words`).toMatch(/\bThe neighbours\b|\bthe heads of households\b/);
+      // SET TO THE NEW TRUTH 2026-12-25 (round 2, force, 2): where the page says who settles a quarrel, the line names them; every place's words stand where nobody does
+      const judge = quarrelJudgeOf(t);
+      if (judge) expect(printed, `${seed}: the one who judges here`).toContain(judge.who);
+      else expect(printed, `${seed}: every place's words`).toMatch(/\bThe neighbours\b|\bthe heads of households\b/);
     });
     expectNoSeedFailures(failures);
     // the other direction: the true holder's sides name the old families, so the families' line stands, with its hooks or without

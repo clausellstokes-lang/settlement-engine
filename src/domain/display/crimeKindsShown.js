@@ -7,6 +7,7 @@
  * architecture on carries no kinds, so none is said. Pure: no draw, no clock, no write.
  * @enforced-by tests/pdf/crimeSaidInPrint.test.jsx
  */
+import { crimeOfMagicLine } from '../crimeOfMagic.js';
 import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crimeKindShown, organizedShown } from './defenceWordsShown.js';
 import { orderByName } from './nameOrder.js';
@@ -48,6 +49,13 @@ export function wholeSentencesWithin(text, maxChars) {
 const chanceViolenceSaidNow = (desc) => (typeof desc === 'string'
   ? desc.replace(/^Petty theft, small frauds and chance violence (go on all the time, mostly the work of)/, 'Petty theft and small frauds $1') : desc);
 
+/**
+ * A crime's line as this settlement prints it, one reading for the page and the print: first as the place lets it stand (`crimeDescShown`, below), then by who
+ * works magic, then by the house of worship.
+ * @param {unknown} desc the line as stored @param {unknown} settlement @returns {unknown}
+ */
+export const crimeLineShown = (desc, settlement) => organizedShown(churchLineShown(crimeOfMagicLine(crimeDescShown(desc, settlement), settlement), /** @type {never} */ (settlement)));
+
 /** The longest a kind's lines run, in letters: whole sentences up to it. */
 const LINES_WITHIN = 200;
 
@@ -63,15 +71,16 @@ export function crimeKindsShown(settlement, orderLine) {
     ?.economicState?.safetyProfile?.crimeTypes;
   return orderByName((Array.isArray(kinds) ? kinds : []).filter((k) => k && typeof k === 'object').map((k) => ({
     type: crimeKindShown(k.type),
-    said: wholeSentencesWithin(sentencesNotIn(organizedShown(churchLineShown(crimeDescShown(k.desc, settlement), /** @type {never} */ (settlement))), orderLine), LINES_WITHIN),
+    said: wholeSentencesWithin(sentencesNotIn(crimeLineShown(k.desc, settlement), orderLine), LINES_WITHIN),
   })), (k) => k.type);
 }
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ──
 import { courtSaidByItsName, tollTakenHere } from './defenceTruths.js';
+import { crimeNamedAsItStands, hallAsItStands } from './forceTruths.js'; // ROUND 2 (3, 7)
 import { orderForceOf } from '../facts/orderForce.js'; import { isMakersWords } from './makersWords.js';
 /** A kind's stored line as the place lets it stand: the one reading of the page and the print. @template T @param {T} desc @param {unknown} settlement @returns {T} */
-export const crimeDescShown = (desc, settlement) => /** @type {T} */ (isMakersWords(/** @type {never} */ (settlement), /** @type {never} */ (desc)) ? desc : smugglersComeIn(courtSaidByItsName(chanceViolenceSaidNow(desc), settlement), settlement));
+export const crimeDescShown = (desc, settlement) => /** @type {T} */ (isMakersWords(/** @type {never} */ (settlement), /** @type {never} */ (desc)) ? desc : smugglersComeIn(courtSaidByItsName(crimeNamedAsItStands(hallAsItStands(chanceViolenceSaidNow(desc), settlement), settlement), settlement), settlement));
 /**
  * How the smugglers come in, as the place lies, and who can tell a stranger: goods that come through the port do not pass the gates (3), a
  * toll stands on an open way in (4), and nobody keeps order where no force stands (8). The stored line stays as drawn.

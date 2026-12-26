@@ -19,7 +19,7 @@ import { HELD_GRAIN_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/de
 import { scoreBand, scoreColor, SCORE_BAND_CUTS } from './defenseScoreBands.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
-import { magicPractitioners } from '../magicReliance.js';
+import { magicPractitioners } from '../magicReliance.js'; import { wardersNamed } from '../magicAtHand.js';
 import { magicServiceMade, magicSpokenOfHere } from './magicProvisionShown.js';
 import { crimeSignalOf, criminalSeatsNotGoverning } from '../crimeSignal.js';
 import { criminalStructureKeyOf, ringHousesOf, runningCriminalChains } from '../facts/criminalStructureKey.js';
@@ -103,6 +103,23 @@ export const crisisNameShown = (type) => /** @type {Record<string, { label?: str
  */
 
 const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|structural|survival/i;
+/** The findings that are of the place's defence, by the kind of the finding (`generators/structuralValidator.js`). */
+const DEFENCE_FINDINGS = Object.freeze(['survival_crisis', 'structural_gap']);
+/** The findings that are of a house's size, its trade or its neighbours, whatever words tell them. */
+const OTHER_FINDINGS = Object.freeze(['tier_violation', 'out_of_tier', 'dependency_violation', 'exclusion_violation', 'exclusivity_violation', 'exclusivity_conflict', 'access_violation', 'context_warning',
+  'resource_access_violation', 'isolation_violation', 'subsistence_economy', 'subsistence_struggle', 'suggestion']);
+/** The works that are no defence without another: a gate with no wall, an inner fortress with nothing before it. */
+const WORKS_THAT_LEAN = Object.freeze(['Gates (if walled)', 'Citadel']);
+/**
+ * Whether a finding is a weakness of the place's defence (round 2 of 2026-12-25, again-place.md class 8): by its kind and its house, never
+ * by a word in its text. What a house is too large for, or grows out of, is no weakness. A row of no kind the generator knows is read by its words.
+ * @param {{ type?: unknown, institution?: unknown, reason?: unknown }} row @returns {boolean}
+ */
+const isDefenceFinding = (row) => {
+  const kind = String(row.type ?? '');
+  if (!OTHER_FINDINGS.includes(kind)) return DEFENCE_FINDINGS.includes(kind) || DEFENSE_VULNERABILITY_RE.test(String(row.reason));
+  return kind === 'dependency_violation' && WORKS_THAT_LEAN.includes(String(row.institution));
+};
 
 /**
  * The guard assessment is authored by the safety-profile generator and is the
@@ -133,7 +150,7 @@ export function deriveDefenseVulnerabilities(settlement) {
     : [];
   return rows.filter((row) => (
     typeof row?.reason === 'string'
-    && DEFENSE_VULNERABILITY_RE.test(row.reason)
+    && isDefenceFinding(row)
   )).map((found) => { // BAR6-CRIME (6d-paid, C203044): "forces are present and paid" reads the force that keeps order
     const row = found.severity === 'by_design' ? /** @type {{ reason?: unknown, severity?: unknown }} */ (choiceShown(found)) : found; // sheet 10, row 1139
     const reason = fundingReasonAsPrinted(String(row.reason), settlement);
@@ -398,7 +415,7 @@ export function deriveSupportingCapabilities(settlement) {
       // `hasMagicInst === false` while being anything but conventional. The note now says
       // what is missing (arcane practitioners) and what follows from that specifically.
       note: arcane
-        ? `${twoPractitioners(practitioners, r)}: detection, wards and counterspells.`
+        ? `${twoPractitioners(wardersNamed(r), r)}: detection, wards and counterspells.`
         // BAR2-LABELS (C1229, LB1's one home): where a magical service is made here (`magicServiceMade`), someone works
         // magic, so the row says only what the defence lacks.
         : magicServiceMade(r) || magicSpokenOfHere(r) ? ARCANE_NONE_WITH_SERVICE : ARCANE_NONE,
@@ -503,7 +520,7 @@ const READINESS_GATE_FOR = Object.freeze({
  */
 export function deriveDefenseReadiness(settlement) {
   const r = settlement || {};
-  const scores = r.defenseProfile?.scores || {};
+  const scores = defenceAsManned(r)?.scores || {}; // ROUND 2 (6)
   const gates = r.defenseProfile?.economicGates || {};
   /** @type {Record<string, number>} */
   const scoreFor = {
@@ -1096,24 +1113,46 @@ function guardLineShippedOf(settlement, stored) {
 import { saidOfMany } from './oneHouseOrMany.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { courtOfLaw, judgesByNameOf, lawFearedHere, smallDealingKind, smallDealingOnly } from './defenceTruths.js';
+import { courtOfLaw, judgesByNameOf, lawFearedHere, noGangHere, smallDealingKind } from './defenceTruths.js';
 import { gangsServeTheHead } from './gangsOfTheHead.js'; // ROUND 2 (3)
 import { decidesOnCrime } from '../facts/criminalStructureKey.js';
 /** (1) One ring where no law stands to be feared, or where violence is common all the same. */
 export const RING_WITH_NO_LAW_NOTE = 'One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money.';
 /** (2) A few people's dealing, and no gang. */
 export const SMALL_DEALING_NOTE = 'A few people here deal in stolen or forbidden goods. They hold no ground, and nobody rules them.';
-/** The three notes where no gang stands: people who deal in goods, people who live by gambling, and crime houses of another kind or of several. */
+/** The notes where no gang stands: people who deal in goods, people who live by gambling, crime houses of another kind or of several, and smugglers. */
 export const SMALL_DEALING_NOTES = Object.freeze({
   goods: SMALL_DEALING_NOTE,
   gambling: 'A few people here live by gambling and petty crime. They hold no ground, and nobody rules them.',
   other: 'No gang holds ground here, and nobody rules the crime.',
+  routes: 'Smugglers work the routes here, and nobody rules them.',
 });
+/** The reader's face: one note for every loose structure. */
+export const LOOSE_NOTE_FOR_READERS = 'Nobody rules all the crime here.';
+const LOOSE_KEY = 'semi-organized';
+/** @param {unknown} note @returns {boolean} whether a note is one of a loose structure */
+export const isLooseNote = (note) => typeof note === 'string'
+  && (note === LOOSE_NOTE_FOR_READERS || note === CRIM_STRUCTURE_DATA[LOOSE_KEY].note || /** @type {string[]} */ (Object.values(SMALL_DEALING_NOTES)).includes(note) || /\banswers to one head\b/.test(note));
 /**
- * The structure's note for every page that is not its maker's own: where a note says what trade the crime here lives by, the one that names
- * none stands in its place. @template T @param {T} note @returns {T | string}
+ * The reader's face: one note for every loose structure. Any other structure keeps its own.
+ * @param {string | null | undefined} note @param {unknown} [key] the structure's key @returns {string | null}
  */
-export const crimeNoteForReaders = (note) => (/** @type {unknown[]} */ ([SMALL_DEALING_NOTES.goods, SMALL_DEALING_NOTES.gambling]).includes(note) ? SMALL_DEALING_NOTES.other : note);
+export const crimeNoteForReaders = (note, key = null) => (key === LOOSE_KEY || isLooseNote(note) ? LOOSE_NOTE_FOR_READERS : note ?? null);
+/**
+ * The reader's face of the note, for the page and the print.
+ * @param {unknown} settlement the served record @param {{ key?: unknown, note?: unknown } | null | undefined} structure the structure read off it @returns {string | null}
+ */
+export function crimeNoteServed(settlement, structure) {
+  const shipped = /** @type {{ ringNote?: unknown } | null} */ (publicProseOf(/** @type {never} */ (settlement), 'defense:criminal'))?.ringNote;
+  const note = typeof shipped === 'string' && shipped ? shipped : typeof structure?.note === 'string' ? structure.note : null;
+  return crimeNoteForReaders(note, structure?.key);
+}
+/** The reader's face of the structure, its one note with it. @template {{ key: string, note: string }} T @param {unknown} settlement @param {T | null | undefined} structure @returns {T | null} */
+export function crimeStructureServed(settlement, structure) {
+  const note = crimeNoteServed(settlement, structure);
+  if (isLooseNote(note)) return /** @type {T} */ (/** @type {unknown} */ (Object.freeze({ ...CRIM_STRUCTURE_DATA[LOOSE_KEY], note })));
+  return structure ? /** @type {T} */ ({ ...structure, note }) : null;
+}
 /**
  * The structure's note as the law and the size of the trade let it stand: every vantage of the one ring says that it keeps violence down
  * for fear of the law, and the loose structure's own note speaks of gangs, routes and streets.
@@ -1122,7 +1161,7 @@ export const crimeNoteForReaders = (note) => (/** @type {unknown[]} */ ([SMALL_D
  */
 function ringNoteAsTheLawStands(row, settlement) {
   if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/i.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
-  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTES[smallDealingKind(settlement)] }) : row;
+  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && noGangHere(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTES[smallDealingKind(settlement)] }) : row;
 }
 
 /**
@@ -1130,3 +1169,4 @@ function ringNoteAsTheLawStands(row, settlement) {
  * says there. The Crisis page and the Compendium keep the whole note. @param {string} note @returns {string}
  */
 export const crisisNoteOnDefence = (note) => String(note ?? '').replace(/ The [a-z]+ can hold out as long as food and water last\.$/, '');
+import { defenceAsManned } from '../facts/worksManned.js'; // ROUND 2 (6)

@@ -23,7 +23,7 @@ import { personAttributeOptions } from '../../domain/townEdit/personAttribute.js
 import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
 import { resourceStateOf } from '../../domain/townEdit/placeFit.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
-import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js'; import { resourcesPrinted } from '../../domain/display/resourcesSaid.js';
 import { PLACE_PARTS } from '../../domain/changeLog/changeLog.js';
 import { likeness, linesMoved, plainWords } from '../../domain/changeLog/compareReadings.js';
 import { addressAt } from '../../store/lastChangeReads.js';
@@ -448,7 +448,7 @@ function thingsOf(state) {
     ...run(list(s?.economicState?.primaryImports).map((label) => ({ label })), 'goods', ({ label }) => [`import:${label}`, String(goodNamePrinted(tradeMarkOf(label).label)), goodName(label, 'import')]),
     ...run(list(history?.historicalEvents), 'history', (e) => [`event:${CARD_KINDS.event.idOf(e)}`, eventOf(e, history || {}).name]),
     ...run(list(history?.currentTensions), 'history', (t) => [`tension:${CARD_KINDS.tension.idOf(t)}`, tensionOf(t, s).label]),
-    ...run(list(s?.config?.nearbyResources).map((key) => ({ key })), 'settlement', ({ key }) => [`resource:${key}`, resourceDisplayName(String(key))]),
+    ...run(resourcesPrinted(s).map((key) => ({ key })), 'settlement', ({ key }) => [`resource:${key}`, resourceDisplayName(String(key))]),
   ].filter((t) => t.name);
 }
 

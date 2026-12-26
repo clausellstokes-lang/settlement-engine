@@ -9,6 +9,7 @@
  * @enforced-by tests/pdf/foundationsChapter.test.jsx
  */
 import { activeConditionWords, conditionsSentence } from './conditionWords.js';
+import { defenceAsManned } from '../facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { foundationWord, deriveCausalState, variablePolarity } from '../causalState.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { offersFoodSurplus } from '../foodSurplus.js';
@@ -68,7 +69,7 @@ function healthOrientedScore(row) {
  */
 function recordWordOf(settlement, key, band = '') {
   if (key === 'defense_readiness') {
-    const label = settlement?.defenseProfile?.readiness?.label;
+    const label = defenceAsManned(settlement)?.readiness?.label;
     return typeof label === 'string' && label.trim() ? String(statusCase(label.trim())) : null;
   }
   const good = band === 'adequate' || band === 'surplus';

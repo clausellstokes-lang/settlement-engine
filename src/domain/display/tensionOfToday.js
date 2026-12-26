@@ -9,6 +9,7 @@
  * @enforced-by tests/domain/display/historyBesideItself.test.js
  */
 import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
+import { stressTypesOf } from '../people/stressPowerFaces.js';
 import { hookWithPapers, LAST_CENTURY } from './historyBesideItself.js';
 
 /** @typedef {import('./historyBesideItself.js').EventRow} EventRow */
@@ -22,6 +23,25 @@ const templateOf = (type) => HISTORICAL_EVENTS_DATA.find((e) => e.type === type)
 
 /** The timeline's event of a tension's own kind, more than a generation old. @param {{ type?: unknown }} tension @param {HistoryRow} history @returns {EventRow | undefined} */
 const oldEventOf = (tension, history) => eventsOf(history).find((e) => e.templateType === tension?.type && Number(e.yearsAgo) > LAST_CENTURY);
+
+/** The line that foretells a danger, and what is said once it is here: the words of its own causes (`data/tensionCauses.js :: external_threat`), by the crisis in force. */
+const DANGER_FORETOLD = /^There is news of approaching danger, and people disagree about what to do(?=\.?$)/;
+/** @type {ReadonlyArray<readonly [ReadonlyArray<string>, string]>} */
+const DANGER_HERE = Object.freeze([
+  [['wartime', 'under_siege', 'occupied'], 'The war has come close, and the people are divided over whether to fight, bargain or flee'],
+  [['monster_pressure'], 'Beasts and raiders are pressing on the place, and the people cannot agree on how to answer them'],
+]);
+
+/**
+ * The general danger beside the crisis in force (round 2 of 2026-12-25, again-place.md class 6): nobody has news of what stands at the door.
+ * @param {string} line @param {unknown} settlement @returns {string}
+ */
+export function dangerBeside(line, settlement) {
+  if (!DANGER_FORETOLD.test(line)) return line;
+  const crises = stressTypesOf(settlement);
+  const here = DANGER_HERE.find(([kinds]) => kinds.some((kind) => crises.has(kind)));
+  return here ? line.replace(DANGER_FORETOLD, here[1]) : line;
+}
 
 /** The table's words for a tension that lives on when its event is long over, or null. @param {{ type?: unknown }} tension @param {HistoryRow} history */
 const wordsOfToday = (tension, history) => (oldEventOf(tension, history) ? templateOf(tension.type)?.byMemory?.unanchored ?? null : null);

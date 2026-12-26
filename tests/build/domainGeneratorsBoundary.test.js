@@ -100,7 +100,7 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/editKit/ready/powerTie.js': ['../../../generators/factionDynamics.js'],
   'src/domain/editKit/ready/recentConflict.js': ['../../../generators/factionDynamics.js', '../../../generators/helpers.js', '../../../generators/power/governanceLabelRoster.js', '../../../generators/power/governanceNarrative.js', '../../../generators/power/tiesToday.js'],
   // safety.js: the forge's one reader of which forces stand (`getInstFlags`), as the guard's own writer reads them
-  'src/domain/editKit/ready/safety.js': ['../../../generators/economy/guardPaidFromDefence.js', '../../../generators/priorityHelpers.js', '../../../generators/safetyProfile.js'],
+  'src/domain/editKit/ready/safety.js': ['../../../generators/economy/guardPaidFromDefence.js', '../../../generators/safetyProfile.js'],
   'src/domain/editKit/ready/handful.js': ['../../../generators/recordBatteryFindings.js'],
   'src/domain/editKit/ready/tension.js': ['../../../generators/history/tensionByMemory.js', '../../../generators/history/troubleHooksOf.js', '../../../generators/historyGenerator.js', '../../../generators/historyTemplate.js'],
   'src/domain/editKit/ready/tie.js': ['../../../generators/power/relationshipArchetypes.js'],

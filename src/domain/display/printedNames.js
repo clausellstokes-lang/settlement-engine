@@ -16,7 +16,7 @@ const CHAIN_WORDS = {
   'Livestock & Dairy': 'Livestock and dairy',
   'Salt & Preservation': 'Salt and preservation',
   'Foraging & Smallholding': 'Foraging and smallholding',
-  'Fishing & Seafood': 'Fishing and seafood',
+  'Fishing & Seafood': 'Fishing',
   'River Fishing': 'River fishing',
   'Hunting & Trapping': 'Hunting and trapping',
   'Brewing & Malting': 'Brewing and malting',
@@ -29,7 +29,7 @@ const CHAIN_WORDS = {
   'Clay & Ceramics': 'Clay and ceramics',
   'Smelting & Refining': 'Smelting and refining',
   'Reed & Marsh Harvest': 'Reed and marsh harvest',
-  'Boatbuilding & River Transport': 'Boatbuilding and river transport',
+  'Boatbuilding & River Transport': 'Boatbuilding and water transport',
   'Mining & Coinage': 'Mining and coinage',
   'Mining & Quarrying': 'Mining and quarrying',
   'Harbour and Maritime': 'Harbour and maritime',
@@ -72,7 +72,8 @@ const CHAIN_WORDS = {
   'Mountain Pass Control': 'Mountain pass control',
   'Mountain Pass': 'Mountain pass',
   'Defense & Security': 'Defence and security',
-  'Standing Garrison': 'Standing garrison', 'Standing Watch': 'Standing watch',
+  'Standing Garrison': 'Standing garrison', 'Standing Watch': 'Keeping watch', 'Almshouse Care': 'Care of the poor', // round 1, place.md class 10: the work, whichever house carries it
+ 
   'Mercenary Forces': 'Mercenary forces',
   'Adventuring & Escort': 'Adventuring and escort',
   'Healing & Medicine': 'Healing and medicine',
@@ -115,6 +116,8 @@ const CHAIN_WORDS = {
 const OTHER_WORDS = {
   'Advanced weapons and armor': 'Advanced weapons and armour',
   'advanced weapons and armor': 'advanced weapons and armour',
+  // round 1 of 2026-12-25, place.md class 9: the stored goods are of a river or of the sea, and either water may be here
+  'River craft': 'Small boats', 'River barges': 'Barges', 'Smoked seafood': 'Smoked fish',
   'Import/export bypass': 'Goods moved past customs',
   'Military services — standing army leasing, siege engineering, garrison contracts':
     'Military services (army hire, siege engineering, garrison contracts)',

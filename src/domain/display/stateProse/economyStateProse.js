@@ -72,6 +72,7 @@
  *
  * @enforced-by tests/domain/economyStateProseDesk.test.js
  */
+import { strengthsShown } from '../strengthsShown.js';
 import { prosperityRank } from '../../../data/constants.js';
 import { compareCodepoint } from '../../deterministicSort.js'; import { LEANING_SHARE } from '../../magicReliance.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../../data/dossierStateProse/economy.generated.js';
@@ -706,6 +707,12 @@ export function criticalImportPoolKey(row) {
 const INFLUENCE_WEIGHS_FROM = 60;
 
 /**
+ * The score of magic rests on what the world allows; it weighs on a place's dealings only where much of it is at hand.
+ * @param {string|null} key @param {unknown} settlement @returns {string|null}
+ */
+const weighsHere = (key, settlement) => (key?.endsWith('the practice of magic') && magicAtHandOf(settlement) !== 'plenty' ? null : key);
+
+/**
  * DS-ECO-12's income-weight lens (construction C10): the compound's religion and magic
  * influence scores, read where the income lines rest on them. Faith first when both weigh.
  * @param {{religionInfluence?: unknown, magicInfluence?: unknown}|null|undefined} compound
@@ -1165,7 +1172,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const analysis = settlement?.resourceAnalysis || null;
   const terrainNamed = !analysis?.error && !!text(analysis?.terrain);
   const terrainKey = terrainNamed ? terrainPoolKey(settlement?.config?.terrainType) : null;
-  const strengthsKey = terrainNamed ? economicStrengthsPoolKey(analysis?.economicStrengths) : null;
+  const strengthsKey = terrainNamed ? economicStrengthsPoolKey(Array.isArray(analysis?.economicStrengths) ? strengthsShown(settlement) : null) : null;
   const strategicKey = strategicValuePoolKey(analysis?.strategicValue);
   const leading = leadingExploitation(/** @type {ResourceAnalysisView} */ (exploitationForDesk(/** @type {Parameters<typeof exploitationForDesk>[0]} */ (settlement)))); // W2-C-LEAVES-3 P1-c (SHARED FILE, this one read): the grade the cards print
   const exploitKey = leading ? partialUnderNoExport(exploitationPoolKey(leading.row, leading.bucket), settlement) : null; // BAR6-ECON (9d.no-exports): the export list the page prints
@@ -1214,7 +1221,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const conditionKey = resourceConditionPoolKey(depletedRow);
   const criticalRow = criticalImportRow(analysis?.imports, shortestGoodOf(settlement));
   const criticalKey = criticalImportPoolKey(criticalRow);
-  const weightKey = incomeWeightPoolKey(eco.safetyProfile?.compound);
+  const weightKey = weighsHere(incomeWeightPoolKey(eco.safetyProfile?.compound), settlement);
   const upstreamNoun = weakUpstreamNoun(eco.activeChains);
   const upstreamKey = upstreamWeakPoolKey(upstreamNoun);
   // Each lens's own slot bag (the R-DST-ROLE rule the exploitation lens set): the slot means
@@ -1330,7 +1337,7 @@ export function partialUnderNoExport(key, settlement) {
 /** The twin pool's key in DS-ECO-11 (the annex). */
 export const PARTIAL_NO_EXPORT_KEY = 'EXPLOITATION: partiallyExploited, nothing exported';
 import { tradeListsAsPrinted, exportsAsPrinted } from '../tradeListDisplay.js';
-import { waresPassHere } from '../chainsOnPage.js';
+import { waresPassHere } from '../chainsOnPage.js'; import { magicAtHandOf } from '../../magicAtHand.js';
 /**
  * DS-ECO-10's {good} IS AN EXPORT THE PAGE PRINTS (PDF-CURE D-8, the fifteenth chair's ruling, 2026-12-05; CLOSE 2's
  * finding at AR-2b). The posture's pool is chosen by the count of exports the page prints (`economyDeskRead.js ::

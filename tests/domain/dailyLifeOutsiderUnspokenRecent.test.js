@@ -134,6 +134,9 @@ const fillGov = (t, gov) => fillAgreement(t, { gov }).replace(/\{gov\}/g, powerN
 /** @param {string} t @param {string} ev */
 const fillEvent = (t, ev) => { const bare = ev.replace(/^the\s+/i, ''); return t.replace(/\{Event\}/g, `The ${bare}`).replace(/\{event\}/g, `the ${bare}`); };
 
+/** What each crisis of a place's own would be told as, if it were told as news from elsewhere (the condition a birth keeps it as). @type {Record<string, string>} */
+const TOLD_AS_ELSEWHERE = { indebted: 'regional_tax_revenue_disruption', infiltrated: 'regional_criminal_pressure', mass_migration: 'regional_migration_pressure', politically_fractured: 'regional_authority_instability', religious_conversion: 'regional_religious_pressure' };
+
 /** @param {any} t the threat's form, as LINES-2 § 3 splits it @param {any} rec */
 const formOf = (t, rec) => {
   if (t.type === 'unrest') return t.originSurface === 'activeConditions' ? 'void' : 'stressor';
@@ -175,9 +178,9 @@ function expected(rec, P) {
   // RE-AIMED 2026-12-25: old, every new condition with a pool; new, but those a crisis leaves at the birth whose lines speak of something else, by 7277e8227d (a debt is no lost tax, a split no
   // office nobody obeys, raids no war)
   const crises = [rec.stress].flat().map((/** @type {any} */ x) => String(x?.type ?? ''));
-  const ofAnother = (/** @type {any} */ c) => c.triggeredAt?.sourceEventType === 'GENERATION' && ((c.archetype === 'regional_tax_revenue_disruption' && crises.includes('indebted'))
-    || (c.archetype === 'regional_authority_instability' && crises.includes('politically_fractured'))
-    || (c.archetype === 'war_pressure' && crises.includes('monster_pressure') && !crises.includes('wartime') && !crises.includes('under_siege')));
+  // R1 CRISIS, class 15 (2026-12-25): the place's own trouble is never told as one from elsewhere; the test's own rule, so that a line wrongly left out is seen
+  const ofAnother = (/** @type {any} */ c) => (c.archetype === 'war_pressure' ? c.triggeredAt?.sourceEventType === 'GENERATION' && crises.includes('monster_pressure') && !crises.includes('wartime') && !crises.includes('under_siege')
+    : crises.some((x) => TOLD_AS_ELSEWHERE[x] === c.archetype) && !(c.archetype === 'regional_migration_pressure' && [rec.stress].flat().some((/** @type {any} */ x) => x?.type === 'mass_migration' && x.direction === 'influx')));
   for (const c of fresh.slice(0, 2)) { if (ofAnother(c)) continue; const b = `condition.${c.archetype}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }
   const acuteOf = (/** @type {any} */ t) => !isRating(t) && (t.currentStage === 'imminent' || t.currentStage === 'realized');
   const acute = threats.filter((t) => t.visibility === 'open' && acuteOf(t)).sort((a, b) => b.severity - a.severity);

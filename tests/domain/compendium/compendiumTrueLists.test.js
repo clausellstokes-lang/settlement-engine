@@ -130,14 +130,15 @@ describe('the institutions', () => {
       expect(institutionSizes(name).sizes.length, name).toBeGreaterThan(1);
     }
   });
-  it('the gaming quarter: each of its three stored lines is told without compelled truth where magic does not exist', () => {
+  it('the gaming quarter: each of its three stored lines is told without compelled truth where nobody works magic', () => {
+    // round 1, magic: magic that exists somewhere compels no truth here; somebody has to work it (`caster`)
     expect(Object.keys(WORLD_TEXTS)).toEqual(['Gambling district']);
     const lines = [rows.find((i) => i.name === 'Gambling district').desc, ...INSTITUTION_DESC_VARIANTS['metropolis|Entertainment|Gambling district']];
     expect(lines).toHaveLength(3);
     for (const line of lines) {
       const [told, twin] = DESC_VARIANT_SIBLINGS[line];
-      expect([told.text, [...told.needs]]).toEqual([line, ['magic']]);
-      expect([twin.twinOf, [...twin.excludes]]).toEqual([line, ['magic']]);
+      expect([told.text, [...told.needs]]).toEqual([line, ['caster']]);
+      expect([twin.twinOf, [...twin.excludes]]).toEqual([line, ['caster']]);
       expect(twin.text).not.toMatch(/truth|magic|spell/i);
     }
   });

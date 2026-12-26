@@ -43,7 +43,7 @@ import { wantOnPrices } from './wantOnPrices.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
-import { cardPlaceShown } from '../people/cardPlaceShown.js';
+import { cardRowShown } from '../people/cardPlaceShown.js';
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
 // the stored `influence` band in words, and that band is a keyword misread at birth (npcGenerator.js:59-76; 88.6% of the
@@ -332,7 +332,7 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement));
+  const short = houseWordsPrinted(wantOnPrices(/** @type {string} */ (cardRowShown(card, settlement).want), settlement)); // with the place and the limit of the same row
   const long = houseWordsPrinted(wantOnPrices(goal.long, settlement));
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
@@ -353,21 +353,36 @@ function comesIn(good, settlement) {
   return imports.some((label) => plain(label) === plain(good) || waresBroughtBy(String(label)).some((w) => wares.includes(w)));
 }
 
+/** What a place is said to live on, and the words of the income lines that are of it where they are not its own. */
+const LIVES_ON = /\bin a place that lives on what it gets for its (.+?)(?=\.$)/;
+const INCOME_WORDS = Object.freeze(/** @type {Record<string, string>} */ ({ grain: 'harvest', flour: 'harvest', bread: 'harvest', fish: 'maritime', cloth: 'textile', wool: 'textile', timber: 'wood', stone: 'quarry', ale: 'brew', gold: 'metal', silver: 'metal', tools: 'metal', weapons: 'metal', herbs: 'apothecary', remedies: 'apothecary', potions: 'alchemy' }));
+/** A place lives on a good where the first line of its income is of that good, and elsewhere it sells it (round 2 of 2026-12-25, again-place.md class 7). @param {string} line @param {unknown} settlement */
+function livesOnOrSells(line, settlement) {
+  const good = LIVES_ON.exec(line)?.[1];
+  const incomes = good ? asRecord(asRecord(settlement).economicState).incomeSources : null;
+  if (!good || !Array.isArray(incomes) || !incomes.length) return line;
+  const first = String(asRecord([...incomes].sort((a, b) => (Number(asRecord(b).percentage) || 0) - (Number(asRecord(a).percentage) || 0))[0]).source ?? '').toLowerCase();
+  const leads = good.toLowerCase().split(/[^a-z]+/).some((word) => word.length > 2 && (first.includes(word) || (Object.hasOwn(INCOME_WORDS, word) && first.includes(INCOME_WORDS[word]))));
+  return leads ? line : line.replace(LIVES_ON, 'in a place that sells $1');
+}
+
 /**
  * A person's position and constraint on the imports of the day: people stay as they are stored, and once nothing brings a good in any more no card says
  * that it must be bought in. The constraint goes; of the position the half that names the good.
- * The position is read beside the rest of the record as well (`people/cardPlaceShown.js`): a settlement saved before holds places that its powers or its ties deny.
+ * The position is read beside the rest of the record as well (`people/cardPlaceShown.js`), and the constraint with it: a settlement saved before holds places that its powers or its ties deny.
  * @template T @param {unknown} settlement @param {T} npc @returns {T} the card itself where nothing is left out
  */
 export function npcOnImportsOf(settlement, npc) {
   const card = /** @type {Record<string, unknown> | null} */ (npc && typeof npc === 'object' ? npc : null);
-  const [stored, constraint] = [card?.structuralPosition, card?.activeConstraint];
-  const position = typeof stored === 'string' ? cardPlaceShown(card, settlement) : stored;
+  const stored = card?.structuralPosition;
+  const { place, limit: constraint } = cardRowShown(card, settlement);
+  const position = typeof stored === 'string' ? livesOnOrSells(place, settlement) : stored;
   const half = typeof position === 'string' ? HOLDS_AND_BUYS_IN.exec(position) : null;
   const whole = typeof constraint === 'string' ? BUYS_IN.exec(constraint) : null;
   /** @type {Record<string, unknown>} */
   const over = {};
   if (position !== stored) over.structuralPosition = position;
+  if (constraint !== card?.activeConstraint) over.activeConstraint = constraint;
   if (half && !comesIn(half[1], settlement)) over.structuralPosition = String(position).replace(HOLDS_AND_BUYS_IN, '.');
   if (whole && !comesIn(whole[1], settlement)) over.activeConstraint = '';
   return Object.keys(over).length ? /** @type {T} */ ({ ...card, ...over }) : npc;

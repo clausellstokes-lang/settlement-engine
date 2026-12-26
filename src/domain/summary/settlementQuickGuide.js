@@ -12,6 +12,7 @@
  * about who matters, what is urgent, or where play begins.
  */
 
+import { churchLineShown } from '../display/churchLinesElsewhere.js';
 import { crisisHookFor } from '../crisis/crisisHooks.js';
 import { resolveSibling } from '../facts/drawDeclared.js';
 import { bornNameOf } from '../../data/basePowerNames.js';
@@ -19,7 +20,7 @@ import { factsOf } from '../facts/factsOf.js'; import { guildHouseStands } from 
 import { atomHolds } from '../facts/factVocabulary.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored guild and estate verdicts
 import { collectPlotHooks } from '../dossier/plotHooks.js';
-import { formatCount } from '../formatNumber.js'; import { stabilityPrinted } from '../display/stabilityWords.js';
+import { formatCount } from '../formatNumber.js'; import { stabilityPrinted, stabilityShown } from '../display/stabilityWords.js';
 // NAMES BUILD 2, unit 2 (CN-4): the seat of government is named through the door, handed the guide's record.
 import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -239,7 +240,7 @@ export const SCOPE_LINE_FRAMES = Object.freeze([
   // [local] where people live
   Object.freeze({ id: 'local', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. It is ${phrase}` }),
   // [newcomer] what you are told when you ask
-  Object.freeze({ id: 'newcomer', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. The whole place is ${phrase}` }),
+  Object.freeze({ id: 'newcomer', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. The place is ${phrase}` }),
   // [official] the plain description, headed
   Object.freeze({ id: 'official', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}: ${phrase}` }),
 ]);
@@ -592,7 +593,7 @@ function seatIntoPhrase(phrase, source) {
 export function governsLine(settlement) {
   const source = settlement && typeof settlement === 'object' ? settlement : {};
   const governing = cleanText(capitalGovernmentName(governmentNameOf(/** @type {Parameters<typeof governmentNameOf>[0]} */ (source)))); // ONE 4: the government, never the power in the seat
-  const stability = cleanText(stabilityPrinted(source.powerStructure?.stability));
+  const stability = cleanText(stabilityPrinted(stabilityShown(source)));
   return [governing, stability].filter(Boolean).join(' · ');
 }
 
@@ -856,7 +857,7 @@ const SCOPE_PHRASE = Object.freeze({
   celtic: 'built around kin districts and an assembly ground, among pastures and earthworks',
   arabic: 'built around courtyards and waterworks, living on endowments and the caravan road',
   norse: 'built around the hall and the water, on assembly and what the season allows',
-  slavic: 'built in timber compounds on common land, between river and forest',
+  slavic: 'built in timber compounds beside common land, between river and forest',
   east_asian: 'built in wards and courtyards, kept in order by officials and old families',
   mesoamerican: 'built around a plaza for rites and public business, on tribute, a market and waterworks',
   south_asian: 'built around the tank and the bazaar, in quarters by trade, under temple and guild',
@@ -972,7 +973,7 @@ function composeFoundationTruth(settlement) {
  */
 function composeAuthorityTruth(settlement) {
   const governing = cleanText(capitalGovernmentName(governmentNameOf(/** @type {Parameters<typeof governmentNameOf>[0]} */ (settlement)))); // ONE 4: the government, never the power in the seat
-  const stability = cleanText(settlement.powerStructure?.stability);
+  const stability = cleanText(stabilityShown(settlement));
 
   let text = 'No governing authority is recorded.';
   if (governing && stability) {
@@ -1114,7 +1115,7 @@ function foodSecurityClause(label, settlement) {
  * @returns {QuickGuideFact}
  */
 function composePressure(settlement) {
-  const direct = cleanText(settlement.pressureSentence);
+  const direct = cleanText(churchLineShown(settlement.pressureSentence, /** @type {never} */ (settlement))); // R1 CRISIS
   if (direct) {
     return fact(
       'immediate_pressure',
@@ -1129,7 +1130,7 @@ function composePressure(settlement) {
     : (Array.isArray(settlement.stress) ? settlement.stress : []);
   const stress = stressors.find(Boolean);
   const stressText = cleanText(
-    pricedText(stress?.summary, settlement)
+    crisisStoryOf(settlement, stress)
       || stress?.description
       || crisisHookFor(settlement, stress)
       || stress?.label
@@ -1309,6 +1310,7 @@ import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
 import { crisisOf } from '../facts/crisisKind.js'; // at the end, so no cited line moves
+import { crisisStoryOf } from '../crisis/crisisStory.js'; // at the end, so no cited line moves
 
 /** The incomes that passing trade brings (`generators/economy/incomeShares.js`), without the market's own dues. */
 const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties', 'Entrep\u00f4t Trade', 'River Tolls', 'International Commerce']);

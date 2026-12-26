@@ -101,14 +101,14 @@ describe('BAR4-HOUSES H1: a house\'s description and the foodways line presume n
     const tab = foodwaysLineOf({ ...rec, economicState: rec.economicState }); // EconomicsTab.jsx: `s ? { ...s, economicState: eco } : …`
     const pdfAndFoundry = foodwaysLineOf(rec); // IdentityDailyLife.jsx, journalPages.js: the record
     const stored = foodwaysLineOf({ institutions: rec.institutions, economicState: rec.economicState }); // assembleSettlement.js (the culturalIdentity call): the roster and the economy
-    expect(tab).toBe('Each holding grows for its own table, and beyond that its food is game from the woods.');
+    expect(tab).toBe('Each holding grows for its own table, and there is game from the woods besides.' /* round 1 of 2026-12-25: the frame no longer says that there is no other food */);
     expect(pdfAndFoundry).toBe(tab);
     expect(stored).toBe(tab);
     // and over the 720 the stored identity is the reader's own line, read as assembly reads it (the roster and the economy).
     // RULING-R (the eleventh chair, 2026-11-27), R8 woods: the surfaces, which hand the record's config, print "the hunters'
     // game" in place of "game from the woods" where the record holds no woodland (a print-time cure: the stored lines stay),
     // and differ from the stored identity there alone.
-    const WOODLAND = ['managed_forest', 'ancient_grove', 'shipbuilding_timber', 'mountain_timber'];
+    const WOODLAND = ['managed_forest', 'shipbuilding_timber', 'mountain_timber']; // round 1 of 2026-12-25: one ancient grove is no wood to hunt in
     /** @param {any} s */
     const woodless = (s) => !(s.config.nearbyResources || []).some((/** @type {string} */ r) => WOODLAND.includes(r)) && !/forest|jungle|wood/.test(String(s.config.terrainType || ''));
     /** @type {string[]} */ const swapped = [], bought = [];

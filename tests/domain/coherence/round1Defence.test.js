@@ -53,6 +53,8 @@ function pagesOf(s) {
 const ARMED = /watch|garrison|militia|levy|barracks|mercenar|company|charter|guard/i;
 const TOLL = /toll (?:bridge|road|house|gate)|\bferry\b|customs house|harbou?r ?master/i;
 const TOLL_ALONE = /toll (?:bridge|road|house|gate)|customs house/i; // a ferry's fare and a harbour master's dues are no toll
+/** A toll house, or a wall whose gate takes one. @param {any} p */
+const tollHere = (p) => TOLL_ALONE.test(p.stored) || defenseFactsOf(p.record).hasTollGate;
 const GUARD = /watch|garrison|barracks/i;
 const LOW = ['Subsistence', 'Struggling', 'Poor'];
 const RING_KEEPS_PEACE = /random violence is put down|because trouble brings the law|would bring the law|put down any violence|puts down random violence/;
@@ -82,7 +84,7 @@ const CLASSES = [
   ['3: the gates are not the only way in where people come by water', (p, all, s) => byWater(s, p) && /Everyone comes and goes by the gates|Everyone comes in by the gates, where|leave few ways in, so|from outside rarely gets in|has to pass the gates, so|keep most trouble outside|gets past the walls|most of what comes from outside|its day starts when the gates/.test(all)],
   ['3: a place is not strong by its walls alone where any ship can sail in', (p, all) => /any ship can sail in/.test(all) && /much time thinking about being attacked|would be hard to threaten|raiders and rivals look elsewhere|would think again about the cost|most armies think twice(?! about)|raiders keep their distance|believe the \w+ could be held/.test(all)],
   ['4: somebody is met on the way in where a toll is taken', (p, all) => TOLL.test(p.stored) && /pass nobody on the way in|no narrow place to stop|stopped, challenged or counted|no gate to count them|nobody stands at it to count/.test(all)],
-  ['4: goods do not come and go easily past a toll, and no toll is asked for where none is taken', (p, all) => (TOLL_ALONE.test(p.stored) ? /There are no gates, so goods/ : /only the toll is asked for|slip past the toll|toll book|paid a toll/).test(all)],
+  ['4: goods do not come and go easily past a toll, and no toll is asked for where none is taken', (p, all) => (tollHere(p) ? /There are no gates, so goods/ : /only the toll is asked for|slip past the toll|toll book|paid a toll|Tolls are counted/).test(all)],
   ['1: works are not in good order where no wall stands', (p, all) => !defenseFactsOf(p.record).hasWalls && /has built are both in good order|its works are both in good order/.test(all)],
   ['4: nobody is not on the way in beside a watch or a garrison', (p, all) => GUARD.test(p.stored) && /Nobody guards the way into|nobody stands at it to count/.test(all)],
   ['5: works are not manned, and raiders not turned away, by nobody', (p, all) => !ARMED.test(p.stored) && /works are manned|enough here to turn away raiders|would stop a raid/.test(all)],

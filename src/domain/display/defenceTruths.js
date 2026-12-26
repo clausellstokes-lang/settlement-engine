@@ -17,12 +17,15 @@ import { factsOf } from '../facts/factsOf.js';
 import { orderForceOf } from '../facts/orderForce.js';
 import { criminalStructureKeyOf, decidesOnCrime } from '../facts/criminalStructureKey.js';
 import { isCriminalInstitution, rivalRingsOf } from '../corruption.js';
+import { tollTakenHere } from '../facts/tollTaken.js';
 import { strategicValueNamed } from './strategicValuePrinted.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
 import { titleShownIn } from './churchLinesElsewhere.js';
+import { quarrelJudgeOf } from './whoJudges.js';
+import { supplyOfHouse } from './crisisStoppedRow.js';
 
 /** @typedef {any} Rec a settlement as a page is handed it */
 
@@ -77,6 +80,18 @@ const DENIES_A_COURT = Object.freeze([
   Object.freeze(/** @type {const} */ ([' There is no court or prison, and most offenders get away with it.', ' There is no prison, and most offenders get away with it.'])),
   Object.freeze(/** @type {const} */ ([' There is no court, and most offenders get away with it.', ' Few offenders come before {who}, and most get away with it.'])),
 ]);
+/**
+ * ROUND 2, force (2): the stored sentences that say nobody settles a quarrel, and what each says where the government, a house or a card
+ * says who does (`whoJudges.js`); a third form where a gaol stands without a court.
+ * @type {ReadonlyArray<readonly [string, string, string?]>}
+ */
+const NOBODY_JUDGES = Object.freeze([
+  Object.freeze(/** @type {const} */ ([' With no court, quarrels are settled with fists and knives.', ' Quarrels go to {who}, but no court or gaol stands behind the judgement.', ' Quarrels go to {who}, but no court stands behind the judgement.'])),
+  Object.freeze(/** @type {const} */ ([' Without a court, there is nowhere to settle a dispute peacefully.', ' A dispute can go to {who}, but no court stands behind the answer.'])),
+  Object.freeze(/** @type {const} */ ([' Whoever is stronger wins a dispute, and people keep only what they can defend.', ' Not everyone waits for a judgement, and people keep only what they can defend.'])),
+  Object.freeze(/** @type {const} */ (['When a quarrel turns violent, the neighbours or whoever is strongest nearby step in.', 'When a quarrel turns violent, the neighbours step in, and {who} {settle} it.'])),
+  Object.freeze(/** @type {const} */ (['There is no watch and nobody in charge of order; people look after themselves and their own.', 'There is no watch. Quarrels go to {who}; for the rest, people look after themselves and their own.'])),
+]);
 /** The older words that hint at a court which is only unreliable, where none stands at all (ROUND 1, 1). @type {ReadonlyArray<readonly [string, string, string]>} */
 const NO_RELIABLE_COURT = Object.freeze([
   Object.freeze(/** @type {const} */ ([' There is no reliable court to fear, so it hardly troubles to hide.', ' There is no court to fear, so it hardly troubles to hide.', ' There is no court to fear, so it hardly troubles to hide.'])),
@@ -90,12 +105,16 @@ const NO_RELIABLE_COURT = Object.freeze([
  * @template T @param {T} text @param {Rec} r @returns {T}
  */
 export function courtSaidByItsName(text, r) {
-  if (typeof text !== 'string' || !/\bcourt\b/.test(text)) return text;
+  if (typeof text !== 'string' || !/\bcourt\b|\bquarrel|\bdispute|in charge of order/.test(text)) return text;
   /** @type {string} */ let out = text;
   for (const [was, neither, gaolOnly] of NO_RELIABLE_COURT) if (out.includes(was)) out = out.replace(was, defenceOf(r).prison ? gaolOnly : neither);
   if (DENIES_A_COURT.some(([was]) => out.includes(was))) {
     const j = judgesByNameOf(r);
     if (j) for (const [was, is] of DENIES_A_COURT) out = out.replace(was, is.replace('{Who}', j.who.charAt(0).toUpperCase() + j.who.slice(1)).replace('{who}', j.who).replace('{hear}', j.many ? 'hear' : 'hears'));
+  }
+  if (NOBODY_JUDGES.some(([was]) => out.includes(was)) && !casesHeardHere(r)) { // ROUND 2 (2): the priest, the elders, the lord or an assembly settles quarrels with no court
+    const j = quarrelJudgeOf(r);
+    if (j) for (const [was, is, beside] of NOBODY_JUDGES) out = out.replace(was, (beside && defenceOf(r).prison ? beside : is).replaceAll('{who}', j.who).replaceAll('{settle}', j.many ? 'settle' : 'settles'));
   }
   return /** @type {T} */ (/** @type {unknown} */ (courtOfLaw(out, r)));
 }
@@ -120,28 +139,33 @@ export function lawFearedHere(r) {
 }
 
 // ── 2: A FEW DEALERS ARE NO GANG ──
-/** A house that holds streets or routes, by its stored name. */
-const HOLDS_GROUND = /\bgangs?\b|smuggl|thieves|criminal factions|underground|syndicate/i;
+/** A house of a gang or a guild of thieves, by its stored name; and one of smugglers, who work routes and hold no streets. */
+const GANG = /\bgangs?\b|thieves|criminal factions|underground(?! network)|syndicate/i;
+const SMUGGLERS = /smuggl|underground network/i;
 /**
- * Whether the loose crime here is only a few people's small dealing: the structure reads "semi-organized", no gang, guild or smuggling
- * house stands, no two rings are rivals, and no criminal power holds a twentieth of the place's power.
+ * Whether the loose crime here is nobody's gang: the structure reads "semi-organized", no gang or guild stands, no two rings are rivals, and no
+ * criminal power is strong enough to decide what crime goes on.
  * @param {Rec} r @returns {boolean}
  */
-export function smallDealingOnly(r) {
+export function noGangHere(r) {
   if (criminalStructureKeyOf(r) !== 'semi-organized') return false;
   const seats = weighedRecord(r)?.powerStructure?.factions || [];
-  return !standing(r).some((n) => HOLDS_GROUND.test(n)) && !rivalRingsOf(seats, liveInstitutions(r))
-    && !seats.some(decidesOnCrime);
+  return !standing(r).some((n) => GANG.test(n)) && !rivalRingsOf(seats, liveInstitutions(r)) && !seats.some(decidesOnCrime);
 }
+/** No gang, and smugglers. @param {Rec} r @returns {boolean} */
+export const smugglersOnly = (r) => standing(r).some((n) => SMUGGLERS.test(n)) && noGangHere(r);
+/** No gang and no smugglers: a few people's small dealing. @param {Rec} r @returns {boolean} */
+export const smallDealingOnly = (r) => !standing(r).some((n) => SMUGGLERS.test(n)) && noGangHere(r);
 
-/** A house, or a tie, that deals in goods. A smuggling house holds routes (`HOLDS_GROUND`), so it is none of these. */
+/** A house, or a tie, that deals in goods. A smuggling house works routes (`SMUGGLERS`), so it is none of these. */
 const DEALS_IN_GOODS = /\bfence\b|pawnbroker|bandit|black market/i;
 const GAMBLING = /gambl/i;
 /**
- * What the few people of a small dealing (`smallDealingOnly`) do: they deal in goods, they live by gambling, or neither is all of it (houses of
- * several kinds, or of another kind, or none by name). @param {Rec} r @returns {'goods' | 'gambling' | 'other'}
+ * What the few people of a small dealing (`noGangHere`) do: they smuggle, they deal in goods, they live by gambling, or neither is all of it (houses of
+ * several kinds, or of another kind, or none by name). @param {Rec} r @returns {'routes' | 'goods' | 'gambling' | 'other'}
  */
 export function smallDealingKind(r) {
+  if (standing(r).some((n) => SMUGGLERS.test(n))) return 'routes';
   const houses = liveInstitutions(r).map((i) => ({ name: String(i?.name ?? ''), crime: isCriminalInstitution(i) }))
     .filter(({ name, crime }) => crime || DEALS_IN_GOODS.test(name) || GAMBLING.test(name));
   if (!houses.length) return 'other';
@@ -164,10 +188,9 @@ export function openHarbour(r) {
 }
 
 // ── 4: SOMEBODY ON THE WAY IN ──
-const TOLL_TAKEN = /\btoll (?:bridge|road|house|gate)|customs house/i;
 const FARE_ASKED = /\bferry\b|harbou?r ?master/i;
-/** Whether a toll or a duty is asked for on the way in, by a house that stands. A ferry's fare and a harbour master's dues are none. @param {Rec} r @returns {boolean} */
-export const tollTakenHere = (r) => standing(r).some((n) => TOLL_TAKEN.test(n));
+// whether a toll or a duty is asked for: the one reader (`facts/tollTaken.js`). A ferry's fare and a harbour master's dues are none
+export { tollTakenHere };
 /** Whether whoever comes in meets somebody who asks for money: a toll, a duty, a fare or a due. @param {Rec} r @returns {boolean} */
 export const someoneMetHere = (r) => tollTakenHere(r) || standing(r).some((n) => FARE_ASKED.test(n));
 
@@ -199,8 +222,35 @@ export function musterThins(r) {
   return defenceOf(r).walls && typeof paid === 'number' && Number.isFinite(paid) && paid < 1;
 }
 
+// ── R1 CRISIS (the chair's round 2, class 1; 2026-12-25): IS WHAT STANDS KEPT UP, AND IS THE FORCE ARMED ──
+/** What an institution lacks, where the lack is arms or what arms are made of. */
+const ARMING = /\b(?:iron|weapons|arms|armour|steel)\b/i;
+/**
+ * Whether a body that would fight here goes short of arms, by the words its own entry on Institutions prints (`supplyOfHouse`): the garrison, the
+ * watch, the militia or the hired company. The same with a crisis and without one.
+ * @param {Rec} r @returns {boolean}
+ */
+export function armsShortHere(r) {
+  const f = standingDefenseForces(r);
+  return [f.garrison, f.watch, f.militia, f.mercenary].some((g) => g.names.some((name) => {
+    const lack = supplyOfHouse(r, name);
+    return lack !== null && lack.state !== 'bought' && ARMING.test(lack.words);
+  }));
+}
+/**
+ * Whether the works here are not kept in full repair: they stand, and the page says that their upkeep is not paid in full, or that nothing gets
+ * decided and repairs are put off (`stressTypes.js`, the split between the powers).
+ * @param {Rec} r @returns {boolean}
+ */
+export function worksWantRepair(r) {
+  if (!defenceOf(r).walls) return false;
+  const paid = r?.defenseProfile?.economicGates?.military;
+  return (typeof paid === 'number' && Number.isFinite(paid) && paid < 1) || holds(r, 'crisis: politically_fractured');
+}
+
 /** What the desks' table of struck lines asks (`stateProse/defenceLineDisqualifiers.js`). @param {Rec} r */
 export const defenceTruthsOf = (r) => ({
-  lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
+  lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), smugglersOnly: smugglersOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
   toll: tollTakenHere(r), met: someoneMetHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r) || groundWanted(r), poor: poorHere(r), paidForce: orderForceOf(r).paid,
+  armsShort: armsShortHere(r), worksWant: worksWantRepair(r),
 });

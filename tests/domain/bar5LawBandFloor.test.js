@@ -154,8 +154,15 @@ describe('G9 (1): the place\'s own crime caps the law\'s band', () => {
       expect(lawBandOf(s), seed).toBe('strained');
     }
   });
-  test('the control: C dp-city-34 (a succession crisis set its rung) keeps "adequate"', () => {
+  // SET ANEW 2026-12-25 (round 2, force, class 1): a rule that nobody holds is told as "strained" at most, whatever word the crisis gave the label
+  test('C dp-city-34 (a succession crisis set its rung): no crime of its own, and nobody holds the rule', () => {
     const s = C('dp-city-34');
+    expect(ownCrimeUnsafe(s)).toBe(false);
+    expect(bandForVariable(s, 'law_order'), 'the model\'s band is unchanged').toBe('adequate');
+    expect(lawBandOf(s)).toBe('strained');
+  });
+  test('the control: C dp-city-14 (creatures set its rung, a force stands and the rule is held) keeps "adequate"', () => {
+    const s = C('dp-city-14');
     expect(ownCrimeUnsafe(s)).toBe(false);
     expect(lawBandOf(s)).toBe('adequate');
   });

@@ -552,6 +552,34 @@ export const SIEGE_MOTION_TWINS = Object.freeze({
   }),
 });
 
+/**
+ * R1 CRISIS, class 2: THE OCCUPIERS TAKE THE LOCAL FORCE OVER WHERE ONE STANDS. The line that has order kept by the occupiers alone, the
+ * locals not trusted to help, stood beside a guard that serves on under their orders (`safetyLineTruth.js :: patrolTwin`; the
+ * safety line's "now under occupier command"). Its twin is said where the place has a force of its own that walks its rounds (`localForceServes`).
+ * Read only where a caller hands the settlement. The twin's words are the chair's.
+ */
+export const FORCE_TWINS = Object.freeze({
+  occupied: Object.freeze({
+    defence: Object.freeze({ official: String(lineText({ text: 'The occupiers decide how order is kept in {name}, and the local force does it under their eye.', needs: ['crisis: occupied', 'guardPresence'] })) }),
+  }),
+});
+/**
+ * Whether the guard paragraph of this place speaks of a force of its own that serves: a garrison, a watch, or a militia the paragraph itself names.
+ * A levy of the households that the paragraph passes over, and a hired company whose work the occupiers stopped, serve under nobody's eye.
+ * @param {unknown} record the settlement @returns {boolean}
+ */
+export function localForceServes(record) {
+  if (!record || typeof record !== 'object') return false;
+  const { garrison, watch, militia } = orderForceOf(record).count;
+  const said = /** @type {{ economicState?: { safetyProfile?: { guardEffectivenessDesc?: unknown } } }} */ (record).economicState?.safetyProfile?.guardEffectivenessDesc;
+  return garrison > 0 || watch > 0 || (militia > 0 && /\bmilitia\b/i.test(String(said ?? '')));
+}
+/** @param {string} kind @param {string} surface @param {string} vantage @param {unknown} record @returns {string} */
+function forceTwin(kind, surface, vantage, record) {
+  const line = /** @type {Record<string, Record<string, Record<string, string>>>} */ (FORCE_TWINS)[kind]?.[surface]?.[vantage];
+  return line && localForceServes(record) ? line : '';
+}
+
 /** @param {string} kind @param {string} surface @param {string} vantage @param {unknown} facts @returns {string} */
 function siegeMotionTwin(kind, surface, vantage, facts) {
   const byMotion = /** @type {Record<string, Record<string, Record<string, Record<string, string>>>>} */ (SIEGE_MOTION_TWINS)[kind]?.[surface]?.[vantage];
@@ -580,10 +608,15 @@ export function crisisSummaryForSurface(entry, name, surface, facts, key, record
   if (!columns || !set || !place) return stored;
   const kind = clean(entry?.type);
   const vantage = columns[summaryColumnOf(clean(key) || place, kind)];
+  // R1 CRISIS, class 2: a caller that hands the settlement and no facts has them read from it, so that every surface tells the same
+  if (!facts && record && typeof record === 'object') facts = /** @type {Parameters<typeof atomHolds>[1]} */ (/** @type {unknown} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (record))));
   const twins = /** @type {Record<string, Record<string, Record<string, string>>>} */ (NO_GRAIN_TWINS)[kind]?.[surface];
   const twin = (twins?.[vantage] && facts && atomHolds('grain', facts) === false ? twins[vantage] : '')
-    || siegeMotionTwin(kind, surface, vantage, facts);
+    || siegeMotionTwin(kind, surface, vantage, facts) || forceTwin(kind, surface, vantage, record);
   const line = clean(twin || set[/** @type {keyof SurfacePools} */ (surface)]?.[vantage]);
-  return line ? pricedText(line, record).replace(/\{name\}/g, place) : stored;
+  return line ? crisisLineHere(pricedText(line, record).replace(/\{name\}/g, place), record) : stored; // R1 CRISIS, class 5
 }
 import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
+import { factsOf } from '../facts/factsOf.js'; // R1 CRISIS, class 2
+import { crisisLineHere } from '../display/crisisLinesHere.js';
+import { orderForceOf } from '../facts/orderForce.js';

@@ -19,9 +19,11 @@
  *
  * @enforced-by tests/domain/display/tradeListDisplay.test.js
  */
+import { groundsStandingOf } from '../facts/groundsStanding.js';
+import { PASS_CHAIN, TOLL_CHAIN, passedHere, tollTakenHere } from '../facts/tollTaken.js';
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
-import { LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
+import { CAMELS_WANTED, LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
 import { goodBucketOf } from '../../data/goodBuckets.js';
 import { goodsOfListName } from '../supply/supplyLaws.js';
 import { REVENUE_HOMES } from '../../data/revenueHomes.js';
@@ -60,9 +62,10 @@ const LUXURY_BY_LABEL = new Map(LUXURY_CLASS.map((row) => [fold(row.text), row])
  * luxury by the goods' buckets (`data/goodBuckets.js`); an entry that names no good, a stored town's old label, keeps
  * today's label match (`LUXURY_CLASS`), so both forms are read.
  * @param {string} label the item's label, its trade mark struck
- * @returns {{ needs?: ReadonlyArray<string> } | null}
+ * @returns {{ needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> } | null}
  */
 function luxuryRowOf(label) {
+  if (fold(label) === CAMELS_WANTED.text) return CAMELS_WANTED;
   const goods = goodsOfListName(label);
   if (goods) return goods.some((g) => goodBucketOf(g) === 'luxury') ? { needs: LUXURY_BAND } : null;
   return LUXURY_BY_LABEL.get(fold(label)) ?? null;
@@ -99,7 +102,7 @@ export function displayTradeList(list, settlement, options = {}) {
   const declared = kept.map((raw) => {
     const row = luxuryRowOf(tradeMarkOf(raw).label);
     if (exported && ARCANE_SUPPLIES.test(raw)) return { text: raw, needs: ['magic practitioner'] }; // nobody buys in what nobody here can use
-    return row ? { text: raw, needs: row.needs } : raw;
+    return row ? { text: raw, needs: row.needs, excludes: row.excludes } : raw;
   });
   return filterDeclared(declared, {
     facts: () => factsOf(settlement),
@@ -597,8 +600,8 @@ function rawCardStoppedByCrisis(good, chains, settlement) {
 function landFailed(settlement, grounds) {
   const failed = failedGroundsOf(settlement);
   if (failed.length === 0) return false;
-  const near = /** @type {{ config?: { nearbyResources?: unknown } }} */ (settlement || {}).config?.nearbyResources;
-  const mine = grounds.filter((g) => (Array.isArray(near) ? near.map(String) : []).includes(g));
+  const near = groundsStandingOf(/** @type {{ config?: Record<string, unknown> }} */ (settlement || {}).config).map(String);
+  const mine = grounds.filter((g) => near.includes(g));
   return mine.length > 0 && mine.every((g) => failed.includes(g));
 }
 
@@ -1315,7 +1318,9 @@ export function chainStandingOf(chain, settlement) {
   const row = Object.prototype.hasOwnProperty.call(PASSING_TRADE, id) ? PASSING_TRADE[id] : null;
   if (!key && !row) return 'house';
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null }} */ (settlement && typeof settlement === 'object' ? settlement : {});
-  if (key && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(key)) return 'own';
+  if (id === TOLL_CHAIN && !tollTakenHere(/** @type {Parameters<typeof tollTakenHere>[0]} */ (settlement))) return 'off'; // nobody here takes a toll
+  if (id === PASS_CHAIN && !passedHere(s.config?.tradeRouteAccess)) return 'off'; // nobody comes over the pass
+  if (key && groundsStandingOf(s.config).map(String).includes(key)) return 'own';
   if (c.substituteActive === true) return 'own';
   const route = String(s.config?.tradeRouteAccess ?? '');
   const ground = /** @type {Record<string, { requires?: unknown, commodities?: unknown }>} */ (/** @type {unknown} */ (RESOURCE_DATA))[key];

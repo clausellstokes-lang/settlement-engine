@@ -18,6 +18,7 @@
 import { rulerTitleOn } from '../../src/domain/seat/rulerTitleShown.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { LOOSE_NOTE_FOR_READERS } from '../../src/domain/display/defenseDisplay.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
 import { governanceAccountRead } from '../../src/components/new/powerDeskRead.js';
@@ -95,7 +96,9 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
       const dmLine = dmCriminal(owner).capture?.sentence;
       expect(typeof dmLine === 'string' && dmLine.length > 0, `soak1k-${i}: anchored, the DM view draws the capture sentence`).toBe(true);
       const shipped = composePublicProse(owner).blocks['defense:criminal'];
-      expect(typeof shipped.structure?.sentence === 'string' && shipped.structure.sentence.length > 0, `soak1k-${i}`).toBe(true);
+      // 2026-12-26, the reader's face: a loose structure ships its one note, any other its sentence
+      if (criminalStructureOf(owner)?.key === 'semi-organized') expect([shipped.structure, shipped.ringNote], `soak1k-${i}`).toEqual([null, LOOSE_NOTE_FOR_READERS]);
+      else expect(typeof shipped.structure?.sentence === 'string' && shipped.structure.sentence.length > 0, `soak1k-${i}`).toBe(true);
       expect(shipped.capture ?? null, `soak1k-${i}`).toBeNull();
       expect(JSON.stringify(composePublicProse(owner).blocks).includes(dmLine), `soak1k-${i}`).toBe(false);
     }
