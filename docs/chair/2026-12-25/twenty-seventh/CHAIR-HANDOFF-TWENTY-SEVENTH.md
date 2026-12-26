@@ -312,3 +312,7 @@
 8. WAITS ON THE OWNER, asked once each: whether the grain of the paper also lies over the background paintings; whether the seal in print gets its spilled wax; whether other languages come before or after the opening.
 
 9. NEXT: PICK-UP-HERE.md, "In this order".
+
+10. ADDED AT 07:50 UTC, after the stop, on the owner's word: the readings of point 6 go on after round 3, round after round, until a round finds nothing that matters at a table or the owner ends it. This chair had
+    advised to end them with round 3 and one last look; the owner decided otherwise, and that is settled. Each round also reads some fresh settlements that nobody has changed, so that it is known how many
+    faults are left in an ordinary one. The four example settlements, the one full run and the opening wait for the last round; the two cards of point 3 and the print do not.
