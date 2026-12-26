@@ -182,7 +182,7 @@ export const GOAL_SECRET_REFUSAL_ROWS = Object.freeze({
   'title:the beekeeper[0]': 'Waters the honey and sells it at full price',
   'title:the waystation keeper[0]': 'Has let the well go foul and sells water from a barrel at a price',
   'stress:under_siege[8]': 'Has been skimming from the {food} reserves to pay a personal debt that predates the siege',
-  'stress:famine[1]': "Sold off the settlement's emergency stores three months ago and reported them destroyed in a flood",
+  'stress:famine[1]': "Sold off the settlement's emergency stores three months ago and reported them lost to the damp",
   'stress:famine[8]': 'Has documentation proving the famine was made worse by decisions taken by {faction}, and has been paid to lose it',
   'stress:indebted[3]': 'Has been embezzling civic funds to pay a debt of their own, owed to the same creditors',
   'stress:indebted[4]': 'Sold commercial information that {faction} considers confidential to a foreign merchant house, to cover an interest payment',

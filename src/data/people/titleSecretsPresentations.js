@@ -2040,7 +2040,7 @@ const ROWS = [
     S("Reports more patrols than were made, and keeps the pay for the rest",
       "Nobody has patrolled some of those paths in a long time"),
     S("Let a raiding party through once to save their own patrol, and told no one",
-      "The families who lost people in that raid are still asking how the raiders got through"),
+      "The travellers who were robbed on the road are still asking how the raiders got through"),
   ], [
     P("cautious", "Weathered and watchful, with a bow and a patrol's dust on the boots.",
       "Asks where you have come from and where you are going."),
@@ -2358,6 +2358,8 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // secret sells to the taverns and charges them, so it needs a tavern-kind house to stand (`institution: tavern`, the
     // EXISTING atom its two presentations took: a tavern, an inn or an ale house); where none stands the title's next
     // admitted secret prints (the grain bought up, the still in the back: neither names a house of another kind)
+    // ROUND 2, trade 15: work that is sold is work that is done
+    'Buys cheap iron and sells the work as good steel': Object.freeze({ excludes: Object.freeze(['trade at a stand: ironwork']) }),
     'Thins the ale with water after it is sold by the barrel and charges for full strength': Object.freeze({ needs: Object.freeze(['institution: tavern']) }),
   }),
   presentation: Object.freeze({
@@ -2418,6 +2420,19 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // hears the taverns, and its transactional line sells to them, so each needs a tavern-kind house to stand (`institution:
     // tavern`, the EXISTING atom: a tavern, an inn or an ale house, `institutions.js`); where none stands the title's next
     // admitted line is the cautious one, which names only the brewery's own vats and store
+    // ROUND 2, trade 15: a way of dealing that tells of work under way is no way of dealing where every house of the trade stands still for want of a good: the
+    // title's next line is dealt (every title keeps one that tells of none). A trade that is only short goes on, and so does its line
+    "Heavy forearms, burn scars and a leather apron. They do not stop working to talk.": Object.freeze({ excludes: Object.freeze(['trade at a stand: ironwork']) }),
+    "Treats anyone who is not buying as noise. The hammer keeps time while you speak.": Object.freeze({ excludes: Object.freeze(['trade at a stand: ironwork']) }),
+    "Broad-armed and cheerful, with soot on the face and a forge always burning behind them.": Object.freeze({ excludes: Object.freeze(['trade at a stand: ironwork']) }),
+    "Busy and gruff. The fire is hot and there is a horse waiting.": Object.freeze({ excludes: Object.freeze(['trade at a stand: ironwork']) }),
+    "Short and hot-tempered, with no patience for anyone who gets in the way of the work.": Object.freeze({ excludes: Object.freeze(['trade at a stand: ironwork']) }),
+    "Talkative and proud. The shop is loud with looms and they speak over them easily.": Object.freeze({ excludes: Object.freeze(['trade at a stand: cloth']) }),
+    "Busy and impatient. The saws run all day and every stop costs money.": Object.freeze({ excludes: Object.freeze(['trade at a stand: woodwork']) }),
+    "Busy and short. Three jobs are waiting and you are not one of them.": Object.freeze({ excludes: Object.freeze(['trade at a stand: woodwork']) }),
+    "Short and busy. The yard is full of half-made casks and every one is late.": Object.freeze({ excludes: Object.freeze(['trade at a stand: woodwork']) }),
+    "Easy and chatty, with the steady rhythm of hammer and hoop behind every sentence.": Object.freeze({ excludes: Object.freeze(['trade at a stand: woodwork']) }),
+    "Neat, quick, and used to people who are frightened and in a hurry.": Object.freeze({ excludes: Object.freeze(['trade at a stand: herbs']) }),
     'Smells of malt and hops, round and good-humoured. Offers you a taste before anything else.': Object.freeze({ needs: Object.freeze(['institution: tavern']) }),
     'Practical, with the red hands of someone who works hot vats all day.': Object.freeze({ needs: Object.freeze(['institution: tavern']) }),
   }),

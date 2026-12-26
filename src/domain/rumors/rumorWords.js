@@ -252,6 +252,13 @@ function tell(s, r, said) {
 function soOf(s, r, fill, line = '') {
   const matter = str(r.matter);
   if (matter === 'debt' && r.kind !== 'false') return truthWordsOf(s, matter, { person: str(r.person), other: str(r.other) }, line) || { kind: '', so: '' };
+  // bad blood is so only where the tie of the two says so: the verdict reads the tie's own kind (`rumourEdits.js`)
+  const between = matter === 'cold-tie' && r.kind !== 'false' ? coldBetweenTwo(/** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships.filter((t) => rec(t)) : []), str(r.person), str(r.other)) : null;
+  if (between && between !== 'enemies') return { kind: label(r.kind === 'half' ? 'kind.false' : 'kind.half'), so: put(label(r.kind === 'half' ? `so.cold.half.${between}` : `so.cold.${between}`), fill) };
+  if (matter === 'cold-power' && r.kind !== 'false') {
+    const { held, fits } = coldBetweenPowers(s, str(r.power), str(r.kind === 'half' ? r.rightPower : r.otherPower), line);
+    if (held !== 'hostile') return { kind: label(r.kind === 'half' ? (fits ? 'kind.half' : 'kind.false') : fits ? 'kind.true' : 'kind.half'), so: put(label(`so.cold-powers.${r.kind === 'half' ? 'half.' : ''}${held}`), fill) };
+  }
   const pool = r.kind === 'false' ? (label(`so.false.${matter}`) ? `so.false.${matter}` : `so.false.${r.so === 'something' ? 'something' : 'nothing'}`)
     : `so.${r.kind}.${matter.startsWith('crime.') ? 'crime' : matter}`;
   return { kind: label(r.kind === 'half' && matter === 'trouble' ? 'kind.false' : `kind.${r.kind}`), so: put(label(pool), fill) };
@@ -369,7 +376,8 @@ function layRumourEdits(s, made) {
       return { ...w, telling, heard, kind: '', so: e.truth || '', card };
     }
     if (e.truth) return { ...w, telling, heard, kind: '', so: e.truth }; // the maker's truth of a rumour told as the settlement tells it
-    const truth = e.people && frame ? truthWordsOf(s, matterOfPool(frame.pool), { ...toldIdsOf(r), ...e.people }, lines[at]?.id) : null;
+    // another line of the pool says another thing: what is so is read beside the line that is told
+    const truth = e.people && frame ? truthWordsOf(s, matterOfPool(frame.pool), { ...toldIdsOf(r), ...e.people }, lines[at]?.id) : e.line !== undefined && lines[at] ? soOf(s, r, fillOf(s, r).fill, lines[at].id) : null;
     return { ...w, telling, heard, ...(truth || {}) };
   });
   for (const a of added) {
@@ -384,7 +392,7 @@ function layRumourEdits(s, made) {
   }
   return out;
 }
-import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
+import { coldBetweenPowers, coldBetweenTwo, rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
 import { houseFamilyOf } from '../voices/houseFamily.js'; import { smallTaleHeld } from './heldByTheCard.js'; import { riteLineShown } from '../display/riteOfTheDead.js';
 
 /**

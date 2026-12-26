@@ -30,7 +30,7 @@ import { madeFrom } from './storedRecord.js';
 
 /** The two plural names, and the name each prints by. @type {Readonly<Record<string, string>>} */
 export const EVENT_NAMES_SHOWN = Object.freeze({ 'The Plague Years': 'The Plague', 'The Heresy Trials': 'The Heresy Trial' });
-const NAMES_RE = /\b(Plague) Years\b|\b(Heresy Trial)s\b/g;
+const NAMES_RE = /\b(Plague) Years\b( are\b)?|\b(Heresy Trial)s\b( are\b)?/g; // with the verb the plural name took, which follows the name to one thing (generators/narrative/siegeCapability.js :: eventVerb)
 
 /** The forged lines in another spelling, each by enough of its words to be that line and no other. */
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -50,7 +50,7 @@ const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 
 
 /** @param {string} line @returns {string} the line spelled as the site spells, an event by its one name */
 function spelled(line) {
-  let out = line.replace(NAMES_RE, (_, plague, trial) => plague || trial);
+  let out = line.replace(NAMES_RE, (_, plague, are, trial, their) => `${plague || trial}${are || their ? ' is' : ''}`);
   for (const [from, to] of SPELLINGS) out = out.replace(from, to);
   return out.replace(/\b(for|lingered) ([1-9]) seasons\b/gi, (_, lead, n) => `${lead} ${SMALL_NUMBERS[Number(n)]} season${n === '1' ? '' : 's'}`);
 }
