@@ -149,3 +149,9 @@
    same trap has caught the chair and the join today. THE RULE FROM NOW ON, in every builder's first order: look with `git ls-remote` that the remote is older before a push, and make no commit while a push runs.
    Commits ebbc30717e to 4850565d21 of that lane end without the two trailer lines; they are pushed and stand as they are.
    `lane/own-mark-2026-12-26` has ended too (f8d5442954, MARK END: tests, a small change in rumourEdit.js, its pictures out of the tree); its STATE names what is red on it and why.
+
+9. ADDED AT 20:30 UTC: A SECOND WORD OF THE OWNER on what only the GM sees, not built yet; it stands in the private hand-over with its places in the code, for the lanes gm-only and pdf-players. Beside it: one example drawn whole as a PDF
+   from the joined copy and the players' print together, in a throwaway copy that was never pushed. What it showed: (a) a PDF exported from one of the four examples prints the forge's plain words and not the written ones, because the print never asks
+   `src/domain/display/writtenWords.js`; it must before the opening; (b) a written secret takes the place of the forge's whole line there, both halves of it, or its last sentence is printed twice; (c) where the day has been written, the
+   forge's sentence on the guard at dawn leaves the players' print, since it can speak against the written text; (d) the join meets three small clashes with `lane/pdf-players-2026-12-26`; how they were settled once is in the private hand-over;
+   (e) the draft of the Terms still names the last pack before the final one: for the last reading of every line on money.
