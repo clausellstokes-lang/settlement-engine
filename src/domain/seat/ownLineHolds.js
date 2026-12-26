@@ -208,7 +208,7 @@ const KIND_OF_NAME = Object.freeze(/** @type {Record<string, keyof typeof POWER_
 /** Which ready lines are true of a kind whose people are missing: they say nothing of arms carried or of magic at work. */
 export const OF_NOBODY = Object.freeze({ Military: Object.freeze([POWER_DESCRIPTION_LINES.Military[5]]), Arcane: Object.freeze([0, 2, 5].map((i) => POWER_DESCRIPTION_LINES.Arcane[i])) });
 
-/** The ready line a power prints in the place of one that does not hold: the birth's own choice (`ownLines.js :: readyLineOf`). @param {Rec} s @param {Rec} row @returns {string | null} */
+/** The ready line a power prints in the place of one that does not hold: from the birth's own table (`ownLines.js :: readyLineOf`), picked by the settlement's id: a public copy carries the id and not the seed. @param {Rec} s @param {Rec} row @returns {string | null} */
 function readyLine(s, row) {
   const name = String(row.faction ?? row.name ?? '');
   const now = nameNow(name);
