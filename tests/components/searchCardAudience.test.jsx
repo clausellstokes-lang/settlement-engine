@@ -51,7 +51,8 @@ describe('S-A-4 (1): the search card on a reader\'s page prints the tab\'s line'
     const served = partyLink(metro);
     const house = served.institutions.find((i) => i.name === 'Customs house');
     const tab = institutionDescription(house, served, { audience: 'reader' });
-    expect(tab).toMatch(/through the port or the main roads/); // S-E-2: the floor holds the docks
+    // 2026-12-26 (r2-road): goods come by water and by road here, and the line says so in one form for a port and a river
+    expect(tab).toMatch(/come and go by water or by road/); // S-E-2: the floor holds the docks
     const text = searchText(served, 'Customs house');
     expect(text).toContain(tab);
   });

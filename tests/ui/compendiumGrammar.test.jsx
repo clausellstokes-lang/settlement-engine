@@ -290,6 +290,12 @@ describe('the Institutions section in the sample\'s form', () => {
       for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
       pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
     }
+    // THE LANES OF 2026-12-26 (slips-place, r2-road): no line says that a guild may pay the crier, and the mill's names no village.
+    const PLAIN = { Guild: { gone: ['inst-town-crier'], come: [] }, Village: { gone: ['inst-mill'], come: [] } };
+    for (const [q, { gone, come }] of Object.entries(PLAIN)) {
+      for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
+      pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
+    }
     expect(Object.keys(pinned)).toEqual(expect.arrayContaining(['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']));
     expect(pinned.trade).toHaveLength(43);
     const c = page();

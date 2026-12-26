@@ -133,6 +133,7 @@ describe('127-31 F3: NO NEW RENAMED-WORD TEST LITERAL WHERE A POWER\'S NAME IS R
       [join('src', 'domain', 'events', 'mutateEntities.js')]: 1,
       [join('src', 'domain', 'factionArchetypes.js')]: 1,
       [join('src', 'domain', 'facts', 'registeredWords.js')]: 13,
+      [join('src', 'domain', 'magicAtHand.js')]: 1, // 2026-12-26 (r1-magic): the houses whose magic heals and does no more; an institution's name, no power's
       [join('src', 'domain', 'npcProfile.js')]: 3,
       [join('src', 'domain', 'people', 'allegiance.js')]: 1,
       [join('src', 'domain', 'seat', 'seatTable.js')]: 6,
