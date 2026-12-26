@@ -251,6 +251,19 @@ describe('injectGalleryMeta', () => {
     expect(out).not.toContain('<script>');
   });
 
+  test('a dollar sign in a name or an address stands as it is, and copies nothing of the page into the head', () => {
+    const odd = "Coin$& $' $1 $$ Hollow";
+    const at = `${ORIGIN}/x$'$&$1`;
+    for (const html of [SAMPLE_HTML, '<html><head><title>SF</title></head><body></body></html>']) {
+      const out = injectGalleryMeta(html, { title: odd, description: odd, url: at });
+      expect(out).toContain(`<title>${odd.replace('&', '&amp;')}</title>`);
+      expect(out).toContain(`<meta property="og:title" content="${odd.replace('&', '&amp;')}" />`);
+      expect(out).toContain(`<link rel="canonical" href="${at.replace('&', '&amp;')}" />`);
+      expect(out).toContain(`<meta property="og:url" content="${at.replace('&', '&amp;')}" />`);
+      expect(out.match(/<body>/g)).toHaveLength(1);
+    }
+  });
+
   test('inserts a missing tag before </head> rather than dropping it', () => {
     const noOgUrl = SAMPLE_HTML.replace(/\s*<meta property="og:url"[^>]*>/, '');
     const out = injectGalleryMeta(noOgUrl, { url: `${ORIGIN}/gallery/x` });

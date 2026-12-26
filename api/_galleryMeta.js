@@ -170,7 +170,8 @@ function escapeText(value) {
 /**
  * Replace the `content="…"` of an existing `<meta {attr}="{key}" …>` tag, in
  * either attribute order; if the tag is absent, insert a fresh one before
- * `</head>`. Only the FIRST match is rewritten (there is one per key).
+ * `</head>`. Only the FIRST match is rewritten (there is one per key). Here and below what goes in is given by a function: a name or an
+ * address may hold a `$`, which a replacement given as text would read as an order of its own.
  */
 function upsertMeta(html, attr, key, value) {
   const esc = escapeAttr(value);
@@ -179,15 +180,15 @@ function upsertMeta(html, attr, key, value) {
     `(<meta\\s+[^>]*\\b${attr}=["']${key}["'][^>]*\\bcontent=["'])[^"']*(["'])`,
     'i',
   );
-  if (keyThenContent.test(html)) return html.replace(keyThenContent, `$1${esc}$2`);
+  if (keyThenContent.test(html)) return html.replace(keyThenContent, (_, before, after) => before + esc + after);
   // <meta … content="…" … attr="key" …>  (content before key attr)
   const contentThenKey = new RegExp(
     `(<meta\\s+[^>]*\\bcontent=["'])[^"']*(["'][^>]*\\b${attr}=["']${key}["'])`,
     'i',
   );
-  if (contentThenKey.test(html)) return html.replace(contentThenKey, `$1${esc}$2`);
+  if (contentThenKey.test(html)) return html.replace(contentThenKey, (_, before, after) => before + esc + after);
   // Absent — inject before </head>.
-  return html.replace(/<\/head>/i, `    <meta ${attr}="${key}" content="${esc}" />\n  </head>`);
+  return html.replace(/<\/head>/i, () => `    <meta ${attr}="${key}" content="${esc}" />\n  </head>`);
 }
 
 /**
@@ -201,8 +202,8 @@ function upsertMeta(html, attr, key, value) {
 function upsertCanonical(html, href) {
   const tag = `<link rel="canonical" href="${escapeAttr(href)}" />`;
   const re = /<link\s+[^>]*rel=["']canonical["'][^>]*>/i;
-  if (re.test(html)) return html.replace(re, tag);
-  return html.replace(/<\/head>/i, `    ${tag}\n  </head>`);
+  if (re.test(html)) return html.replace(re, () => tag);
+  return html.replace(/<\/head>/i, () => `    ${tag}\n  </head>`);
 }
 
 /**
@@ -233,7 +234,7 @@ export function injectGalleryMeta(html, meta) {
 
   if (meta.title) {
     const card = meta.cardTitle || cardTitleOf(meta.title);
-    out = out.replace(/<title>[^<]*<\/title>/i, `<title>${escapeText(meta.title)}</title>`);
+    out = out.replace(/<title>[^<]*<\/title>/i, () => `<title>${escapeText(meta.title)}</title>`);
     out = upsertMeta(out, 'property', 'og:title', card);
     out = upsertMeta(out, 'name', 'twitter:title', card);
   }

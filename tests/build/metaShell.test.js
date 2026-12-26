@@ -281,6 +281,7 @@ describe('an address shared in the dark look', () => {
     for (const path of ['//evil.test/x', 'https://evil.test', '/\\evil.test', '..//evil.test', '"><script>']) {
       const { html } = await serve(`/api/meta-shell?site=1&card=dark&path=${encodeURIComponent(path)}`);
       expect(new URL(head(html).url).origin, path).toBe('https://x.test');
+      // anchored: the line above reads the page's own address out of the same head
       expect(html, path).not.toContain('<script>');
     }
   });
