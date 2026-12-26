@@ -17,7 +17,7 @@ import { readDossier } from '../../src/components/changeLog/readPages.jsx';
 import { forged } from '../helpers/forgedTown.js';
 
 const town = await forged('village', 'chronicle-pages', ['under_siege']);
-const NOT_READ = ['dm_notes', 'ai_notes', 'chronicle', 'versions', 'neighbours'];
+const NOT_READ = ['dm_notes', 'ai_notes', 'exports', 'chronicle', 'versions', 'neighbours'];
 
 describe('the pages of the dossier', () => {
   it('stand in the dossier\'s order', () => {

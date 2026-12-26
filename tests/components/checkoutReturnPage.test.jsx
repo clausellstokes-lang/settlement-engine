@@ -111,7 +111,7 @@ import App from '../../src/App.jsx';
 import { clearPendingDossier, stashPendingDossier } from '../../src/lib/pendingDossier.js';
 
 
-const PAID = 'Your dossier PDF is unlocked. Download it with “Export dossier”.';
+const PAID = 'Your dossier PDF is unlocked. You find it under GM’s Tab, then Exports.';
 const CANCELLED = 'The purchase was cancelled.';
 const at = (address, view, params = {}) => { window.history.replaceState(null, '', address); H.route = { view, params, legacy: false, notFound: false }; };
 const seat = () => { H.storeState = makeState({ clearDossierEntitlements: vi.fn(), refreshDossierEntitlement: vi.fn(() => Promise.resolve(true)), setSettlement: vi.fn(),

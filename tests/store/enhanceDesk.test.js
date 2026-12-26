@@ -5,7 +5,12 @@
  */
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-const server = vi.hoisted(() => ({ quoteEnhancement: vi.fn(), listEnhancements: vi.fn() }));
+const server = vi.hoisted(() => ({ quoteEnhancement: vi.fn(), listEnhancements: vi.fn(), askRun: vi.fn(), readEnhancementCopy: vi.fn(), markLaid: vi.fn() }));
+const run = vi.hoisted(() => ({ layEnhancement: vi.fn(async () => ({})) }));
+vi.mock('../../src/store/enhanceRun.js', () => run);
+vi.mock('../../src/store/campaignSliceShared.js', () => ({ persistSaveUpdate: vi.fn(async () => true) }));
+const way = vi.hoisted(() => ({ changeOnItsWay: vi.fn(() => false) }));
+vi.mock('../../src/store/wholeStateWrite.js', () => way);
 vi.mock('../../src/lib/enhanceServer.js', () => server);
 const held = vi.hoisted(() => ({ state: /** @type {any} */ ({}), hear: /** @type {any} */ (null) }));
 vi.mock('../../src/store/heldStore.js', () => {
@@ -13,12 +18,12 @@ vi.mock('../../src/store/heldStore.js', () => {
   return { heldStore: () => store, whenStoreHeld: (/** @type {any} */ fn) => fn(store) };
 });
 
-import { askPrice, chooseCare, costOf, openOrder, pressEnhance, readKept, useEnhanceDesk } from '../../src/store/enhanceDesk.js';
+import { askPrice, askWhileClosed, chooseCare, chooseFrom, continuesFrom, costOf, openOrder, pressEnhance, readKept, rememberFrom, takeUpRun, useEnhanceDesk } from '../../src/store/enhanceDesk.js';
 
 const desk = () => useEnhanceDesk.getState();
 const start = desk();
 const TOWN = { name: 'Saarbrook', tier: 'town', population: 896 };
-const QUOTE = { choices: { quick: 6, fine: 12, finest: 22 }, free: null };
+const QUOTE = { choices: { quick: 6, fine: 12, finest: 22 }, open: true };
 const settled = () => vi.waitFor(() => expect(desk().prices['1'].status).not.toBe('working'));
 
 beforeEach(() => {
@@ -26,7 +31,10 @@ beforeEach(() => {
   useEnhanceDesk.setState({ ...start, choice: 'fine' }, true);
   server.quoteEnhancement.mockReset().mockResolvedValue(QUOTE);
   server.listEnhancements.mockReset().mockResolvedValue([]);
-  held.state = { settlement: TOWN, savedSettlements: [{ id: 1, dossier_edits: ['an edit'] }], requestNarrative: vi.fn() };
+  server.askRun.mockReset().mockResolvedValue({ state: 'unknown', enhancement: null });
+  server.markLaid.mockReset().mockResolvedValue(undefined);
+  run.layEnhancement.mockClear(); way.changeOnItsWay.mockReset().mockReturnValue(false);
+  held.state = { settlement: TOWN, savedSettlements: [{ id: 1, dossier_edits: ['an edit'] }], requestNarrative: vi.fn(), setAiError: vi.fn(), activeSaveId: '1' };
 });
 
 describe('the price', () => {
@@ -35,9 +43,9 @@ describe('the price', () => {
     await settled();
     askPrice('1', TOWN);
     expect(server.quoteEnhancement).toHaveBeenCalledTimes(1);
-    expect(costOf(desk().prices['1'], 'fine')).toEqual({ credits: 12, free: false });
+    expect(costOf(desk().prices['1'], 'fine')).toBe(12);
     askPrice('1', { ...TOWN, name: 'Saarford' });
-    expect(costOf(desk().prices['1'], 'fine').credits).toBeNull(); // the old price is not shown for the changed settlement
+    expect(costOf(desk().prices['1'], 'fine')).toBeNull(); // the old price is not shown for the changed settlement
     await settled();
     expect(server.quoteEnhancement).toHaveBeenCalledTimes(2);
   });
@@ -64,14 +72,14 @@ describe('the press', () => {
     held.state.requestNarrative.mockImplementation(async (/** @type {any} */ _id, /** @type {any} */ asked) => {
       expect(desk().pressing).toBe(true);
       asked.onBegun();
-      return { result: { thesis: 'x' }, enhancement: { id: 'new', made_at: '2026-12-26T10:00:00Z', choice: 'fine', credits: 12 } };
+      return { result: { thesis: 'x' }, enhancement: { id: 'new', made_at: '2026-12-26T10:00:00Z', choice: 'fine', credits: 12 }, creditsBack: 3 };
     });
     openOrder();
     await pressEnhance('1');
-    expect(held.state.requestNarrative).toHaveBeenCalledWith(1, expect.objectContaining({ choice: 'fine', quotedCredits: 12, free: false }));
+    expect(held.state.requestNarrative).toHaveBeenCalledWith(1, expect.objectContaining({ choice: 'fine', quotedCredits: 12 }));
     expect(desk().open).toBeNull();
     expect(desk().kept['1'].rows.map((/** @type {any} */ r) => r.id)).toEqual(['new', 'old']);
-    expect(desk().finished['1']).toEqual({ choice: 'fine', madeAt: '2026-12-26T10:00:00Z' });
+    expect(desk().finished['1']).toEqual({ choice: 'fine', madeAt: '2026-12-26T10:00:00Z', creditsBack: 3 });
   });
   test('with a price that rose: the order stays, says the new price and waits for a second press', async () => {
     askPrice('1', TOWN); await settled();
@@ -79,19 +87,37 @@ describe('the press', () => {
     openOrder();
     await pressEnhance('1');
     expect(desk()).toMatchObject({ open: 'order', pressing: false, risen: true });
-    expect(costOf(desk().prices['1'], 'fine')).toEqual({ credits: 13, free: false });
+    expect(costOf(desk().prices['1'], 'fine')).toBe(13);
     expect(held.state.requestNarrative).toHaveBeenCalledTimes(1);
     await pressEnhance('1');
     expect(held.state.requestNarrative).toHaveBeenLastCalledWith(1, expect.objectContaining({ quotedCredits: 13 }));
   });
-  test('of the free one is sent as 0 credits, and the price is let go afterwards', async () => {
-    server.quoteEnhancement.mockResolvedValue({ ...QUOTE, free: 'quick' });
+  test('waits while a change of the settlement is on its way to the server, and says so', async () => {
     askPrice('1', TOWN); await settled();
-    chooseCare('quick');
-    held.state.requestNarrative.mockResolvedValue({ result: { thesis: 'x' } });
+    way.changeOnItsWay.mockReturnValue(true);
+    openOrder();
     await pressEnhance('1');
-    expect(held.state.requestNarrative).toHaveBeenCalledWith(1, expect.objectContaining({ choice: 'quick', quotedCredits: 0, free: true }));
-    expect(desk().prices['1']).toBeUndefined();
+    expect(held.state.requestNarrative).not.toHaveBeenCalled();
+    expect(desk()).toMatchObject({ open: 'order', pressing: false, refusal: 'Your last change is still being saved. Try again in a moment.' });
+  });
+  test('goes on from the enhancement that was chosen, which is remembered here until the server has begun; one that has gone is let go', async () => {
+    chooseFrom('1', 'e-7');
+    useEnhanceDesk.setState({ from: {} });
+    rememberFrom('1');
+    expect(continuesFrom('1')).toBe('e-7');
+    askPrice('1', TOWN); await settled();
+    expect(server.quoteEnhancement).toHaveBeenLastCalledWith('1', TOWN, 'e-7');
+    held.state.requestNarrative.mockResolvedValueOnce({ fromGone: true });
+    openOrder();
+    await pressEnhance('1');
+    expect(held.state.requestNarrative).toHaveBeenLastCalledWith(1, expect.objectContaining({ continuesFrom: 'e-7' }));
+    expect(desk()).toMatchObject({ open: 'order', fromGone: true, from: { 1: null } });
+    await settled();
+    expect(server.quoteEnhancement).toHaveBeenLastCalledWith('1', TOWN, null);
+    chooseFrom('1', 'e-8'); askPrice('1', TOWN); await settled();
+    held.state.requestNarrative.mockImplementationOnce(async (/** @type {any} */ _id, /** @type {any} */ asked) => { asked.onBegun(); return { result: { thesis: 'x' } }; });
+    await pressEnhance('1');
+    expect(continuesFrom('1')).toBeNull();
   });
   test('without a price sends nothing', async () => {
     await pressEnhance('1');
@@ -104,6 +130,49 @@ describe('the press', () => {
     expect(desk().loose['1'].copy).toMatchObject({ name: 'Saarbrook', tier: 'town', dossier_edits: ['an edit'], narration: { aiSettlement: { thesis: 'x' } } });
     expect(desk().kept['1']).toBeUndefined();
   });
+});
+
+describe('a run whose reader was not there', () => {
+  const ROW = { id: 'e9', madeAt: '2026-12-26T10:00:00Z', choice: 'fine', credits: 12, laid: false };
+  const NARRATION = { aiSettlement: { thesis: 'x' }, enhancement: { id: 'e9' } };
+  test('is laid at the next look, once; one that was laid already never again', async () => {
+    server.readEnhancementCopy.mockResolvedValue({ narration: NARRATION });
+    server.listEnhancements.mockResolvedValue([ROW]);
+    readKept('1');
+    await vi.waitFor(() => expect(run.layEnhancement).toHaveBeenCalledTimes(1));
+    expect(run.layEnhancement.mock.calls[0].slice(2)).toEqual(['1', { result: NARRATION.aiSettlement, enhancement: NARRATION.enhancement, madeAt: ROW.madeAt }]);
+    await vi.waitFor(() => expect(desk().finished['1']).toMatchObject({ choice: 'fine', madeAt: ROW.madeAt }));
+    server.listEnhancements.mockResolvedValue([{ ...ROW, laid: true }]);
+    readKept('1', { anew: true });
+    await vi.waitFor(() => expect(desk().kept['1'].rows[0].laid).toBe(true));
+    // this very text stands on the row: only its mark was lost
+    held.state.savedSettlements[0].aiData = { enhancement: { id: 'e9', made_at: ROW.madeAt } };
+    server.listEnhancements.mockResolvedValue([ROW]);
+    readKept('1', { anew: true });
+    await vi.waitFor(() => expect(server.markLaid).toHaveBeenCalledWith('e9'));
+    expect(run.layEnhancement).toHaveBeenCalledTimes(1);
+  });
+  test('whose connection broke goes on, is asked after, and its credits that came back are said once', async () => {
+    askPrice('1', TOWN); await settled();
+    held.state.requestNarrative.mockImplementation(async (/** @type {any} */ _id, /** @type {any} */ asked) => { asked.onBegun(); return { away: true }; });
+    server.askRun.mockResolvedValue({ state: 'given_back', enhancement: null });
+    await pressEnhance('1');
+    await vi.waitFor(() => expect(held.state.setAiError).toHaveBeenCalledWith('The enhancement was not finished. Your credits are back.'));
+    expect(desk().away['1']).toBe(false);
+    await takeUpRun('1');
+    expect(held.state.setAiError).toHaveBeenCalledTimes(1);
+  });
+});
+
+test('while credits are closed the maker\'s own tab asks once whether they are open to this account; open, it asks nothing', async () => {
+  askWhileClosed('1', TOWN);
+  expect(server.quoteEnhancement).not.toHaveBeenCalled();
+  vi.stubEnv('VITE_CREDITS_OPEN', 'false');
+  askWhileClosed('1', TOWN); askWhileClosed('1', TOWN);
+  await settled();
+  expect(server.quoteEnhancement).toHaveBeenCalledTimes(1);
+  expect(desk().openToMe).toBe(true);
+  vi.unstubAllEnvs();
 });
 
 test('the choice is remembered in this browser, and one that does not exist is not taken', () => {

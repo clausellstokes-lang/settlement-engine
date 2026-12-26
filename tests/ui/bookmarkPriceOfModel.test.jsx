@@ -12,15 +12,17 @@ import { useStore } from '../../src/store/index.js';
 import { tellLine } from '../../src/store/enhanceDesk.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 
+/** Who hears that the window has become a phone's, or a desk's again (hooks/useIsMobile.js). @type {Array<(e: { matches: boolean }) => void>} */
+const widths = [];
 beforeAll(() => {
-  if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  window.matchMedia = /** @type {any} */ (() => ({ matches: false, addEventListener: (/** @type {string} */ _on, /** @type {any} */ hear) => { widths.push(hear); }, removeEventListener() {} }));
   window.HTMLElement.prototype.scrollIntoView = function () {};
 });
 afterEach(() => { cleanup(); act(() => tellLine(null)); vi.unstubAllEnvs(); });
 
 const handlers = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn() };
 async function rail({ narrated, told = null, open = true }) {
-  vi.stubEnv('VITE_PURCHASES_OPEN', open ? 'true' : '');
+  vi.stubEnv('VITE_CREDITS_OPEN', open ? '' : 'false'); // credits are open with no switch set (2026-12-26)
   handlers.onRegenerateAi.mockClear(); handlers.onPolishAi.mockClear();
   useStore.setState({ phase: 'draft', eventLog: [], aiSettlement: null, aiDailyLife: null, aiLoading: false, aiRegenerating: false,
     isElevated: () => false, canExport: () => true, dossierEntitlements: {} });
@@ -49,10 +51,14 @@ describe('the price on the bookmark', () => {
       expect(handlers.onPolishAi).not.toHaveBeenCalled();
     });
   }
-  test('where the enhancement is free, the line says so and names no credits', async () => {
-    const line = await rail({ narrated: false, told: { saveId: 'p-save', price: 'Free', ready: true, press: vi.fn() } });
-    expect(line.textContent).toContain('Free');
-    expect(line.textContent).not.toContain('credits'); // anchored: the same line's own word stands above
+  test('on a phone a settlement is read: no line there asks for an enhancement', async () => {
+    await rail({ narrated: false });
+    cleanup();
+    act(() => { for (const hear of widths) hear({ matches: true }); });
+    expect(await rail({ narrated: false })).toBeUndefined();
+    act(() => { for (const hear of widths) hear({ matches: false }); });
+    cleanup();
+    expect((await rail({ narrated: false })).textContent).toBe('Enhance');
   });
   test('another settlement\'s price is never shown, and a price not here yet leaves the line at rest', async () => {
     expect((await rail({ narrated: false, told: { saveId: 'other', price: '12 credits', ready: true, press: vi.fn() } })).textContent).toBe('Enhance');
@@ -60,7 +66,7 @@ describe('the price on the bookmark', () => {
     const line = await rail({ narrated: false, told: { saveId: 'p-save', price: null, ready: false, press: vi.fn() } });
     expect(line.querySelector('button').getAttribute('aria-disabled') === 'true' || line.querySelector('button').disabled).toBe(true);
   });
-  test('while purchases are closed the line is hidden, on an enhanced settlement too', async () => {
+  test('while credits are closed the line is hidden, on an enhanced settlement too', async () => {
     for (const narrated of [false, true]) { expect(await rail({ narrated, open: false })).toBeUndefined(); cleanup(); }
   });
 });

@@ -123,7 +123,7 @@ export default function EnhancementPage({ note, max }) {
   ) : (
     <>
       {stands && !phone && price?.status === 'failed' && <p role="alert" className="enh-row__error">{ENHANCE.priceFailed} <Verb onAction={again}>{ENHANCE.again}</Verb></p>}
-      {stands && finished && !loose ? <p role="status">{ENHANCE.done} <Verb onAction={openExportsPage}>{ENHANCE.exports}</Verb>.</p>
+      {stands && finished && !loose ? <p role="status">{ENHANCE.done} <Verb onAction={openExportsPage}>{ENHANCE.exports}</Verb>.{finished.creditsBack ? ` ${ENHANCE.partBack(finished.creditsBack)}` : ''}</p>
         : stands && last && <p>{ENHANCE.last(last.when)}</p>}
       {stands && plain > 0 && <p>{ENHANCE.plainAgain(plain)}</p>}
       {stands && loose && <p>{ENHANCE.notKept} <PdfLink id="enh-loose" words={ENHANCE.full} of={formatTs(loose.madeAt)} make={() => import('../../utils/enhancementPdf.js').then((pdf) => pdf.saveFullPdf(loose.copy, loose.madeAt))} /></p>}

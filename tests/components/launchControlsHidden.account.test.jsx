@@ -90,7 +90,7 @@ describe('the switch is off in this build, purchases closed', () => {
 });
 
 describe('the Account, with the switch off', () => {
-  test('row 5 and row 6: "See Cartographer" is not drawn, nor the credit packs block, its heading and its three tiles', () => {
+  test('row 5 and row 6: "See Cartographer" is not drawn; the way to the credit packs stands, for credits are open while the plan is not, and is gone where they are closed', () => {
     render(
       <AccountSubscriptionSection
         {...SUBSCRIPTION_PROPS}
@@ -101,10 +101,15 @@ describe('the Account, with the switch off', () => {
       />,
     );
     expect(screen.queryByRole('button', { name: /See Cartographer/i })).toBeNull();
-    expect(screen.queryByText(t('account.seeCreditPacks'))).toBeNull();
+    expect(screen.getByRole('button', { name: t('account.seeCreditPacks') }).disabled).toBe(false);
     for (const p of Object.values(getActivePacks())) expect(screen.queryByText(p.price), p.key).toBeNull();
     expect(document.querySelector('[data-skin="launch"]')).toBeNull();
     expect(document.querySelector('[data-launch-pill]')).toBeNull();
+    cleanup();
+    vi.stubEnv('VITE_CREDITS_OPEN', 'false');
+    render(<AccountSubscriptionSection {...SUBSCRIPTION_PROPS} auth={{ tier: 'free', loading: false }} isElevated={false} handleManageBilling={vi.fn()} onNavigatePricing={vi.fn()} />);
+    expect(screen.queryByText(t('account.seeCreditPacks'))).toBeNull();
+    vi.unstubAllEnvs();
   });
 
   test('row 7: the auto-reload panel is not drawn whole, its fields with it', async () => {

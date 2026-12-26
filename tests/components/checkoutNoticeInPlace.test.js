@@ -37,7 +37,7 @@ describe('MONEY $5: the checkout notice is a line in the page\'s flow', () => {
 
   test('its words, letter for letter', () => {
     for (const words of [
-      'Your dossier PDF is unlocked. Download it with “Export dossier”.', // RE-AIMED (sheet 7, row 760)
+      'Your dossier PDF is unlocked. You find it under GM’s Tab, then Exports.', // RE-AIMED (sheet 7, row 760)
       'The purchase was cancelled.', // row 762
       'Confirming your purchase\u2026',
       'You are on Cartographer.',

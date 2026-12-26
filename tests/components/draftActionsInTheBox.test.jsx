@@ -14,6 +14,10 @@
  */
 import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+// The line itself is closed for good (config/bookmarkLines.js; the owner, 2026-12-26). What stands behind it is still held here, with the line open.
+// The last case of each state reads the box as it ships, with the line closed.
+const LINE = vi.hoisted(() => ({ on: true }));
+vi.mock('../../src/config/bookmarkLines.js', async (orig) => ({ .../** @type {any} */ (await orig()), get EXPORT_LINE_SHOWN() { return LINE.on; } }));
 import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, render, fireEvent } from '@testing-library/react';
 // THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
@@ -49,7 +53,7 @@ beforeAll(() => {
   if (!window.requestAnimationFrame) window.requestAnimationFrame = (f) => setTimeout(() => f(Date.now()), 0);
   window.HTMLElement.prototype.scrollIntoView = function () {};
 });
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); SAVE.pending = null; SAVE.calls = 0; });
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); SAVE.pending = null; SAVE.calls = 0; LINE.on = true; });
 
 /** THE STATES OF UNIT 2 (the reader, the save, the launch gate), each set as the live store holds it. */
 const KINDS = [
@@ -142,11 +146,10 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       const box = boxControls(container);
       // THE WAITING LINE (the chair's T-39 point 5 (b)): in the box, where a save is possible, the purchase control's "save it first"
       // line is not drawn, since the save above it is the same act; the row drew it. Every other state: the row's controls as drawn.
-      // RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): the row's export
-      // control is no line of the box until purchases open, for any tier, the staff included; then it is back as the row drew it.
-      const stands = k.purchases ? row : row.filter((c) => c.words !== 'Export dossier');
-      const expected = (k.tier === 'free' && !k.saveId && k.canSave ? stands.filter((c) => c.words !== WAITING) : stands).map(asLine(k));
-      expect(box.some((b) => b.words === 'Export dossier'), 'the export, where the reader may export and purchases are open').toBe(!!(k.exportRight && k.purchases));
+      // RE-AIMED 2026-12-26 (the owner: the export is a page of the dossier, and the line stands in no bookmark): the line is
+      // one constant now, closed as it ships. With it open the box draws the row's export wherever the row drew it.
+      const expected = (k.tier === 'free' && !k.saveId && k.canSave ? row.filter((c) => c.words !== WAITING) : row).map(asLine(k));
+      expect(box.some((b) => b.words === 'Export dossier'), 'the export, where the reader may export').toBe(!!k.exportRight);
       expect(box.map(({ words, help, disabled, launch }) => ({ words, help, disabled, launch }))).toEqual(expected);
       // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): a title that is not held is absent from the page, words and mark; a line with no held explanation draws no "?", no "About" button and no tooltip. Was: the title equal to the words behind the line's "?".
       const page = textOf(container);
@@ -164,6 +167,18 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       for (const b of box) expect(b.title, `${b.words}: its title moved into its mark`).toBeNull();
     });
   }
+
+  test('as it ships: the export is no line of the box in any state, and every other line stands', async () => {
+    const wrong = [];
+    for (const [label, k] of KINDS) {
+      setStore(k); LINE.on = true;
+      const open = boxControls((await mount(railOf(k, draftOf(k)))).container).map((c) => c.words); cleanup();
+      setStore(k); LINE.on = false;
+      const shipped = boxControls((await mount(railOf(k, draftOf(k)))).container).map((c) => c.words); cleanup();
+      if (shipped.length === 0 || shipped.join('|') !== open.filter((w) => w !== 'Export dossier').join('|')) wrong.push(`${label}: ${shipped.join(', ')}`);
+    }
+    expect(wrong).toEqual([]);
+  });
 
   // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
   // section links in the bookmark as well"): a page of two heads now lists them, so the tab with no list is a page that prints no

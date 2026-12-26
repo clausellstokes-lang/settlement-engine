@@ -14,7 +14,7 @@
  *   3. a button with neither keeps its own variant.
  */
 import React from 'react';
-import { describe, it, expect, afterEach, beforeAll } from 'vitest';
+import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
 import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, cleanup, screen } from '@testing-library/react';
 import Button from '../../src/components/primitives/Button.jsx';
@@ -80,23 +80,16 @@ describe('the Button primitive and the launch skin', () => {
     expect(b.style.color).toBe('transparent');
   });
 
-  it('a locked credit-pack tile gives its parchment inks to the skin (the price shimmers, the rest is gold)', () => {
+  it('a credit pack is sold with no switch set, so its press wears no launch skin and no pill', () => {
+    // RE-AIMED (the owner, 2026-12-26: "open the credits though"): the packs' rows are drawn only while credits are open (PricingPage.jsx), and then they are pressed
     const pack = { key: 'starter', credits: 25, price: '$4.99', perCredit: '$0.20', discount: null, tier: 'starter' };
-    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the tile is now a row of the packs' ruled table (PackRow); its
-    // locked control is the row's buy button, whose words ARE the price. The price shimmers as the button's own
-    // text (the skin clips its gold gradient to the button's direct text node); the rest of the control (the pill)
-    // keeps the skin's gold. The per-credit figure has left the control: it is the row's "each" cell.
-    render(<table><tbody><PackRow pack={pack} onBuy={() => {}} loading={false} /></tbody></table>);
-    const tile = screen.getByRole('button', { name: new RegExp(AVAILABLE_AT_LAUNCH) });
-    expect(skinned(tile)).toBe(true);
-    const priceText = [...tile.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
-    // The button names its act beside the price (the strict pass, unit B, row 113).
-    // RE-AIMED (sheet 7, row 730): the price has a column of its own; the button says its act alone.
-    expect(priceText).toBe('Buy');
-    expect(blotSkinned(tile), 'both layers, the ground under the patch').toBe(true);
-    expect(tile.style.color).toBe('transparent');
-    const inked = [...tile.querySelectorAll('*')].filter((el) => !el.closest('[data-launch-pill]') && el.style.color && el.style.color !== 'transparent');
-    expect(inked.map((el) => el.style.color.toLowerCase()).filter((c) => c !== cssColor(launchSkin.ink).toLowerCase())).toEqual([]);
+    const buy = vi.fn();
+    render(<table><tbody><PackRow pack={pack} onBuy={buy} loading={false} /></tbody></table>);
+    const tile = screen.getByRole('button', { name: 'Buy 25 credits for $4.99' });
+    expect(tile.textContent).toBe('Buy');
+    expect(skinned(tile)).toBe(false);
+    expect(tile.querySelector('[data-launch-pill]')).toBeNull();
+    expect(screen.queryByRole('button', { name: new RegExp(AVAILABLE_AT_LAUNCH) })).toBeNull();
   });
 
   it('variant="launch" wears the skin without the pill (the AI pass button), and a disabled one dims nothing', () => {

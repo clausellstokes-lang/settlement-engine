@@ -72,7 +72,7 @@ export async function layEnhancement(get, set, saveId, { result, enhancement, ma
  * The press of the order (store/enhanceDesk.js :: pressEnhance), by the slice's key `requestNarrative`.
  * @param {() => any} get @param {(fn: (draft: any) => void) => void} set @param {any} saveId
  * @param {{ choice?: string, quotedCredits?: number, continuesFrom?: string, onBegun?: () => void }} order
- * @returns {Promise<undefined | { priceNow: number } | { fromGone: true } | { away: true } | { result: any, enhancement: any, kept?: boolean }>} `away`: it goes on
+ * @returns {Promise<undefined | { priceNow: number } | { fromGone: true } | { away: true } | { result: any, enhancement: any, kept?: boolean, creditsBack: number }>} `away`: it goes on
  *   with the server, or one went on already; nothing is lost and the next look finds it
  */
 export async function runEnhancement(get, set, saveId, { choice, quotedCredits, continuesFrom, onBegun } = {}) {
@@ -125,7 +125,7 @@ export async function runEnhancement(get, set, saveId, { choice, quotedCredits, 
     release();
     await layEnhancement(get, set, saveId, { result: answer.result, enhancement: answer.enhancement });
     if (typeof answer.creditsRemaining === 'number') get().setCreditBalance(answer.creditsRemaining); else rereadCreditBalance(get);
-    if (!here) { endedAction('narration', 'stopped', { reason: 'moved_on', ms: Date.now() - startedAt }); return { result: answer.result, enhancement: answer.enhancement, kept: answer.kept }; }
+    if (!here) { endedAction('narration', 'stopped', { reason: 'moved_on', ms: Date.now() - startedAt }); return { result: answer.result, enhancement: answer.enhancement, kept: answer.kept, creditsBack: answer.creditsBack ?? 0 }; }
     get().bumpLifetimeNarrate?.();
     endedAction('narration', 'done', { ms: Date.now() - startedAt });
     track(EVENTS.AI_GENERATION_COMPLETED, { type: 'narrative', choice, duration_band: durationBand(Date.now() - startedAt), partial_failure: !!answer.partialFailure, failed_field_count: answer.failedFields?.length ?? 0 });
@@ -135,7 +135,7 @@ export async function runEnhancement(get, set, saveId, { choice, quotedCredits, 
     import('../lib/generationTelemetry.js').then(({ recordGenerationMilestone }) => recordGenerationMilestone('narrate', settlement, { generationId: get().generationId, seed: get().lastSeed, stampIso: get().generatedAt })).catch(() => {});
     // the AI's own history of the settlement; the text itself is kept already
     await get()._appendChronicleEntry(saveId, { reason: again ? 'regenerate' : 'initial', aiSettlement: answer.result, aiDailyLife: get().aiDailyLife ?? null }).catch((/** @type {unknown} */ error) => console.error('Chronicle append failed:', error));
-    return { result: answer.result, enhancement: answer.enhancement, kept: answer.kept };
+    return { result: answer.result, enhancement: answer.enhancement, kept: answer.kept, creditsBack: answer.creditsBack ?? 0 };
   } catch (error) {
     const e = /** @type {any} */ (error);
     // THE CONNECTION WENT, NOT THE RUN: the server finishes it, or gives its credits back

@@ -25,6 +25,8 @@
  * build for anyone, each control works as before.
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+// The line itself is closed for good (config/bookmarkLines.js; the owner, 2026-12-26). What stands behind it is still held here, with the line open.
+vi.mock('../../src/config/bookmarkLines.js', async (orig) => ({ .../** @type {any} */ (await orig()), EXPORT_LINE_SHOWN: true }));
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 
 const { storeRef, gate } = vi.hoisted(() => ({ storeRef: { current: {} }, gate: { open: false } }));

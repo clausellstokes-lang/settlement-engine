@@ -8,6 +8,8 @@
  * case runs the real library read: an entry as the site holds it, not one built by hand.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+// The line itself is closed for good (config/bookmarkLines.js; the owner, 2026-12-26). What stands behind it is still held here, with the line open.
+vi.mock('../../src/config/bookmarkLines.js', async (orig) => ({ .../** @type {any} */ (await orig()), EXPORT_LINE_SHOWN: true }));
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const generateSettlementPDF = vi.fn(() => Promise.resolve());

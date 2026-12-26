@@ -39,7 +39,7 @@ const HEADS = { dm: 'GM notes', ai: 'Enhancement' }; // RE-AIMED (WORDS 2, group
 const FIELD = { dm: HEADS.dm, ai: 'What should it know or change?' }; // the enhancement's field has its question as its label (2026-12-26)
 const PLACEHOLDER = {
   dm: 'Private prep, table rulings, secrets, reminders.',
-  ai: 'For example: an orc warband camps to the north, the baron owes the party a debt, and the tone should be darker.',
+  ai: 'An orc warband camps to the north. The baron owes the party a debt. Make the tone darker.',
 };
 
 /** Every element under `root` that draws a box of its own by an inline style (a border, a ground, a padding). */
@@ -58,7 +58,8 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
       const page = container.firstElementChild;
       expect(page.classList.contains('lk-page')).toBe(true);
       // The head: a section head the frame's door reads, in the head's own words, one per routed tab.
-      expect(headsIn(container).map((h) => h.words)).toEqual([HEADS[section]]);
+      // RE-AIMED (the owner's order of 2026-12-26): the enhancement's name stands right above its page, so its head is a screen reader's alone
+      expect(section === 'dm' ? headsIn(container).map((h) => h.words) : [screen.getByRole('heading', { level: 2 }).textContent]).toEqual([HEADS[section]]);
       // The field: the kit's feint field, named by its label, its placeholder the section's own.
       const field = screen.getByRole('textbox', { name: FIELD[section] });
       expect(field.classList.contains('lk-feint')).toBe(true);
@@ -67,7 +68,7 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
       expect(screen.queryByText(HEADS[section === 'dm' ? 'ai' : 'dm'])).toBeNull();
       // None of the old tab's own boxes, and no drawn icon.
       expect(inlineBoxes(page)).toEqual([]);
-      expect(container.querySelectorAll('svg')).toHaveLength(0);
+      expect([...container.querySelectorAll('svg')].filter((el) => !el.closest('.lk-rule'))).toHaveLength(0); // the kit's drawn rules between the page's parts are no icon
     });
   }
 
@@ -76,7 +77,9 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
     // The legacy face prints both sections: both heads, each with its own address, in page order, read by the door.
     const { container } = render(<NotesTab saveId={null} notes={null} />);
     const heads = headsIn(container);
-    expect(heads).toEqual([{ id: 'notes-dm', words: HEADS.dm }, { id: 'notes-ai', words: HEADS.ai }]);
+    expect(heads).toEqual([{ id: 'notes-dm', words: HEADS.dm }]);
+    // the enhancement's head is read by a screen reader alone, and keeps its address
+    expect(container.querySelector('h2#notes-ai.lk-visually-hidden')?.textContent).toBe(HEADS.ai);
     // Every printed head is one the door reads: no head of the page goes without an address.
     expect(container.querySelectorAll('h2.lk-sechead__text')).toHaveLength(heads.length);
     // Each address is the one element of its id, and its section is labelled by it.
@@ -90,11 +93,11 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
     // RE-AIMED (the owner's order of 2026-12-26): the paragraph beneath the field is the order's own line (enhance/OrderSheet.jsx)
     mocks.storeState.updateDossierNotes = vi.fn();
     const { container } = render(<NotesTab saveId={null} notes={null} section="ai" />);
-    expect(container.querySelector('section.lk-block').classList.contains('lk-slate')).toBe(true);
+    expect(container.querySelector('section.enh-words').classList.contains('lk-slate')).toBe(true);
     cleanup();
-    render(<OrderSheet place="Hand, a town of 896" choice={{ name: 'Fine', by: 'Claude Opus 5.6' }} words="" today="26 December 2026" replaces={null} cost={{ credits: 12, free: false }}
+    render(<OrderSheet place="Hand, a town of 896" choice={{ name: 'Scribe', by: 'Claude Opus 5.6' }} words="" continues={null} credits={12} fromGone={false} refusal={null}
       balance={42} unlimited={false} risen={false} pressing={false} paid={null} onPress={() => {}} onClose={() => {}} packs={{}} />);
-    expect(screen.getByRole('dialog').textContent).toMatch(/The settlement’s facts stay as they are, and GM notes are never sent\.$/);
+    expect(screen.getByRole('dialog').textContent).toMatch(/Today’s text stays under Simulated, and GM notes are never sent\.$/);
   });
 });
 
@@ -127,15 +130,18 @@ describe('THE NOTES ARE SAVED AS THEY WERE: every word typed stays the person\'s
   });
 
   test('a failed save prints the error\'s own line and keeps the words in the field', async () => {
-    mocks.storeState.updateDossierNotes = vi.fn(() => Promise.reject(new Error('cloud write failed')));
+    mocks.storeState.updateDossierNotes = vi.fn(async () => {}).mockRejectedValueOnce(new Error('cloud write failed'));
     mocks.storeState.auth = { user: { id: 'u1' } }; // the enhancement's quiet "Save" is a signed-in maker's
     render(<NotesTab saveId="save-1" notes={{ dmNotes: '', aiGuidance: '' }} section="ai" />);
     const field = screen.getByRole('textbox', { name: FIELD.ai });
     fireEvent.change(field, { target: { value: 'The baron owes the party a debt.' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Save' })); });
-    expect(screen.getByRole('alert').textContent).toBe(t('errors.notesSaveFail'));
+    await act(async () => { fireEvent.blur(field); }); // the enhancement's words save themselves as the field is left (2026-12-26)
+    expect(screen.getByRole('alert').textContent).toBe(`${t('errors.notesSaveFail')} Try again`);
     expect(screen.getByRole('textbox', { name: FIELD.ai }).value).toBe('The baron owes the party a debt.');
-    expect(screen.getByRole('button', { name: 'Save' }).disabled).toBe(false);
+    // one press tries again, and the line goes once it is saved
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(mocks.storeState.updateDossierNotes).toHaveBeenLastCalledWith('save-1', { dmNotes: '', aiGuidance: 'The baron owes the party a debt.' });
   });
 });
 
@@ -154,9 +160,9 @@ describe('THE NOTES GROW WITH THE PAPER', () => {
     const { container } = render(<NotesTab saveId="save-1" notes={{ dmNotes: '', aiGuidance: 'An orc hold.' }} section="ai" />);
     const field = screen.getByRole('textbox', { name: FIELD.ai });
     expect(field.maxLength).toBe(4000);
-    expect(container.querySelector('.lk-notes-count').textContent).toBe('12 / 4,000'); // RE-AIMED (WORDS 2, group A row 129)
+    expect(container.querySelector('.lk-notes-count').lastElementChild.textContent).toBe('12 / 4,000'); // RE-AIMED (WORDS 2, group A row 129)
     fireEvent.change(field, { target: { value: 'x'.repeat(4000) } });
-    expect(container.querySelector('.lk-notes-count').textContent).toBe('4,000 / 4,000');
+    expect(container.querySelector('.lk-notes-count').lastElementChild.textContent).toBe('4,000 / 4,000');
   });
   test('GM notes stop at 100,000 characters, the counter shown from 90,000 on', () => {
     mocks.storeState.updateDossierNotes = vi.fn();

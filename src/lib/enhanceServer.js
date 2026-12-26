@@ -77,12 +77,12 @@ export async function readPlayersCopy(id) {
   return row;
 }
 
-/** The server's word on a settlement's newest run. @param {string} saveId @returns {Promise<{ state: 'working' | 'finished' | 'given_back' | 'unknown', enhancement: any }>} */
+/** The server's word on a settlement's newest run. @param {string} saveId @returns {Promise<{ state: 'working' | 'finished' | 'given_back' | 'unknown', enhancement: any, creditsBack: number }>} */
 export async function askRun(saveId) {
-  if (!isConfigured) return { state: 'unknown', enhancement: null };
+  if (!isConfigured) return { state: 'unknown', enhancement: null, creditsBack: 0 };
   const { data, error } = await supabase.functions.invoke('generate-narrative', { body: { type: 'run', settlementId: saveId } });
   if (error) throw error;
-  return { state: data?.state ?? 'unknown', enhancement: data?.enhancement ?? null };
+  return { state: data?.state ?? 'unknown', enhancement: data?.enhancement ?? null, creditsBack: Number.isInteger(data?.creditsBack) && data.creditsBack > 0 ? data.creditsBack : 0 };
 }
 
 /** An enhancement that stands on its settlement is not laid again by itself. @param {string} id */

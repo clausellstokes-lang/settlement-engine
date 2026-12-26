@@ -162,7 +162,8 @@ const priceNow = (said) => (said?.code === 'price_changed' && Number.isInteger(s
  *   risen it takes none, and the call rejects with an error whose `code` is 'price_changed' and whose `credits` is the new price.
  * @param {string} [opts.continuesFrom] - the kept enhancement this one goes on from
  * @param {string} [opts.sourceFingerprint] - what the settlement stood at when it was sent, kept with the text
- * @returns {Promise<{ result: object, creditsRemaining: number|null, type: string, partialFailure?: boolean, failedFields?: string[], succeededFields?: string[], refunded?: boolean, mostMissing?: boolean, enhancement?: any, kept?: boolean }>}
+ * @returns {Promise<{ result: object, creditsRemaining: number|null, type: string, partialFailure?: boolean, failedFields?: string[], succeededFields?: string[], refunded?: boolean, mostMissing?: boolean, creditsBack?: number, enhancement?: any, kept?: boolean }>}
+ *   `creditsBack`: the share of the price that came back for the parts that could not be written.
  *   `enhancement` is the row its copy is kept in for its two PDFs; `kept` is false where it could not be kept.
  *   A run that stops early after some of its text arrived rejects with an error that carries it: `result` (the server's
  *   own text as it stood, or the parts received laid over a copy of the settlement) and `refunded` (the server's word).
@@ -268,6 +269,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   let sawDone = false;
   let refunded = false;
   let mostMissing = false;
+  let creditsBack = 0;
   /** @type {any} */
   let enhancement = null;
   let kept = true;
@@ -371,6 +373,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
       if (typeof msg.creditsRemaining === 'number') creditsRemaining = msg.creditsRemaining;
       refunded = msg.refunded === true;
       mostMissing = msg.mostMissing === true;
+      creditsBack = Number.isInteger(msg.creditsBack) && msg.creditsBack > 0 ? msg.creditsBack : 0;
       if (msg.type) finalType = msg.type;
       if (typeof msg.partialFailure === 'boolean') partialFailure = msg.partialFailure;
       if (Array.isArray(msg.failedFields)) failedFields = msg.failedFields;
@@ -466,7 +469,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   if (!sawDone) {
     throw withText(new Error(NARRATION_NOT_WHOLE, { cause: new Error('no completion marker: truncated') }));
   }
-  return { result, creditsRemaining, type: finalType, partialFailure, failedFields, succeededFields, refunded, mostMissing, enhancement, kept };
+  return { result, creditsRemaining, type: finalType, partialFailure, failedFields, succeededFields, refunded, mostMissing, creditsBack, enhancement, kept };
 }
 
 // ── Mock for local dev ──────────────────────────────────────────────────────

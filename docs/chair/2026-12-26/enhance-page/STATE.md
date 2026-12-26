@@ -5,6 +5,10 @@
   /dev/null). It therefore read the nine files that no tool may open or search. Nothing of them was printed, seen or used, and none was
   run. Every other search went through a wrapper that leaves the nine out, and every later one does.
 
+## TWO TRAILER LINES MISSING, FOR THE FIRST CHAIR TO KNOW
+- My commits from ebbc30717e to 4850565d21 (merges beside) end without the two trailer lines the order asks for: the small script I commit with left them
+  out. They are pushed, and a cure would need a force push, so they stand as they are. Every commit since 355224a13a carries both.
+
 ## BUILT (the visible part, as amended up to 10:48 UTC)
 - The page Enhancement from the top down: the credits on the brass plate with the ink blot "Purchase more credits"; the three scribes with model and price; "Continue
   from" where an enhancement is finished; the sum; what stands of the price or the run; the field, which saves itself. No verb on the page: "Enhance"
@@ -31,7 +35,8 @@
 
 ## NOT BUILT YET
 - The events of telemetry. The Admin page and the dictionary's companions wait until after the opening.
-- The tests of the old shape are still red; they follow the new one next.
+- The tests of the old shape: being turned to the new one, file by file. tests/components/dossierPhoneFloorAllViews.test.jsx holds Summary/Overview at 20,
+  as the joined copy measured it; this lane and its base alone measure 19.
 
 ## THE PHOTOGRAPHS (docs/chair/2026-12-26/enhance-page/look/)
 01 and 02 the page at 1180, day and night. 03 "Actions" open at 820. 04 the page at 820 by night. 05 and 06 a phone of 402. 07 Exports at 1180, 08 at
@@ -88,6 +93,7 @@ Terms
      you see it before you order. The credits are taken when you press "Enhance", and given back if the enhancement fails. The work starts at once, so a
      finished enhancement cannot be returned. It goes on if you leave the page, and the text is kept when it is done. When you change what a text
      tells of, that text goes back to plain words. If credits that should come back do not, write to Support and we will correct the charge.
+     AND (the first chair, 11:59 UTC): If a part of it could not be written, its share of the credits comes back. The same on Pricing.
      GONE WITH IT: the free first one, and the text that a broken run had left (a broken run is given back whole).
 - T4 NEW: Each enhancement comes with two PDFs, a full one and one for your players, kept under "Exports" for as long as the settlement. Two versions of
      the settlement, from before and from after, are kept for 30 days.

@@ -122,8 +122,10 @@ const SHORT_PANELS = Object.freeze({
   // Save notes control alone. The maker's walk only (the shared page draws no Notes).
   dm_notes: { text: 'GM notesSave notes', makerOnly: true },
   // THE PAGE "Enhancement" TO A READER WHO IS NOT SIGNED IN, as this walk's is (the owner's order of 2026-12-26: "signed out", one line and one verb):
-  // its head, its field with its count, the quiet save and that line. Signed in it is far longer (tests/ui/narrationPriceOfTheModel.test.jsx).
-  ai_notes: { text: 'EnhancementWhat should it know or change?0 / 4,000SaveSign in to enhance this settlement. Sign in', makerOnly: true },
+  // on a phone, where it is read, its head and that line; at a desk its field with its count besides. Signed in it is far longer (tests/ui/narrationPriceOfTheModel.test.jsx).
+  ai_notes: { text: 'EnhancementSign in to enhance this settlement. Sign in', desk: 'EnhancementSign in to enhance this settlement. Sign inWhat should it know or change?0 / 4,000', makerOnly: true },
+  // ADDED (the owner's order of 2026-12-26): the page Exports of a settlement that has no enhancement: its head and its one line
+  exports: { text: 'ExportsNo PDFs yet. Each enhancement puts two here.', makerOnly: true },
   // RE-AIMED 2026-12-24 (VERSIONS): at a phone's width Versions is read, not changed: on a save that holds no version it is the heading and
   // its two lines, letter for letter. The desk keeps the 100-character floor.
   versions: { text: `${VERSIONS.title}${VERSIONS.lead}${VERSIONS.none}`, makerOnly: true, phoneOnly: true },
@@ -555,7 +557,8 @@ async function walkEveryView(container, W = viewport.matches ? 390 : 1440, { mak
   const shortOf = (tabId) => {
     if (maker && tabId === 'rumors') return null;
     const form = SHORT_PANELS[tabId];
-    return form && ((form.makerOnly && !maker) || (form.phoneOnly && W >= 600)) ? null : form;
+    if (!form || (form.makerOnly && !maker) || (form.phoneOnly && W >= 600)) return form ? null : form;
+    return form.desk && W >= 600 ? { ...form, text: form.desk } : form;
   };
   const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
   const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
@@ -919,7 +922,8 @@ const DESKTOP_BASELINE = Object.freeze({
   "World/History":       { measured: 20, sub14: 0 },
   "Summary/Crisis": { measured: 15, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "GM’s Tab/GM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "GM’s Tab/Enhancement": { measured: 6, sub14: 0 }, // 1 -> 6 (2026-12-26: the question over the field, the count, the save, the line to a reader not signed in, its verb) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Enhancement": { measured: 5, sub14: 0 }, // 6 -> 5 (2026-12-26, THE ENHANCEMENT PAGE anew) // 1 -> 6 (2026-12-26: the question over the field, the count, the save, the line to a reader not signed in, its verb) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Exports": { measured: 2, sub14: 0 }, // ADDED 2026-12-26: the Exports page, read in its short form
   "GM’s Tab/Chronicle": { measured: 2, sub14: 0 },
   "GM’s Tab/Versions": { measured: 1, sub14: 0 }, // 1 -> 3 (VERSIONS, 2026-12-24: the page's two lines, and the one of an empty list) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
@@ -1142,6 +1146,7 @@ const MOBILE_BASELINE = Object.freeze({
   "Summary/Crisis": { prose: 14, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "GM’s Tab/GM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "GM’s Tab/Enhancement": { prose: 6, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Exports": { measured: 2, sub14: 0 }, // ADDED 2026-12-26: the Exports page, read in its short form
   "GM’s Tab/Chronicle": { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
   "GM’s Tab/Versions": { prose: 3, chrome: 0, sub14: 0, sub12: 0 }, // 2 -> 4 (VERSIONS, 2026-12-24: the head and the page's three lines) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
