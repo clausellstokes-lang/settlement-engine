@@ -1,5 +1,16 @@
 # JOIN 7: all lanes into one copy
 
+## STOPPED 12:44 UTC, by the first chair
+
+- THE HEAD ON GITHUB: 591930c199, and over it this record alone. No merge is open and nothing is half settled.
+- WHAT IS IN IT: every lane named under "THE HEAD THAT STANDS" and in the table; last the signature 08b166c7a4 (273), the Enhancement's engine 1a06eb9334 (271 changed) and its page 355224a13a.
+- WHAT THE LAST TESTS SAID: over 591930c199 types 167, strict types 1113, lint, the build, the boot check (849 chunks) and the spies' fence are green. The nearest tests of these last three merges (177 and 86
+  files) were stopped before their end, so NOTHING IS KNOWN OF THEM: run them first. The clash of the signature with the page (SettlementDetail.jsx, editKitState.js) is therefore proven by the types and the
+  build alone; look first at tests/components/signature, tests/domain/editKit/typedByMaker, tests/domain/enhancement/enhancedRecord and tests/store/enhancedFollows. At a051618d92 every red of the page's
+  nearest tests was red at the page lane's own head too.
+- WHAT COMES NEXT, in this order: lane/run-cures-2026-12-26 at 32f1a3fac1; lane/enhance-engine-2026-12-26 at d3ce833331; lane/enhance-page-2026-12-26 at its newest head; lane/own-mark-2026-12-26 at 3864d38d6a
+  (tests); then lane/pdf-players-2026-12-26, what only the GM sees with 274, and the samples' last texts. How: "THE NEXT COMMAND" below. What the close owes stands under its own head.
+
 ## FOR THE FIRST CHAIR
 
 - NOTHING IS ASKED at this line.
@@ -21,14 +32,12 @@
 - THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d, read-print 889ab8929e, face be8e882126 (database change 272), front-2 4c435c4b26,
   the Enhancement's engine a1b332ae44 (database change 271), the four example settlements 947a80fd26, the page Enhancement fd70e3cd85, the signature 08b166c7a4 (database change 273),
   the Enhancement's engine again 1a06eb9334 (271 has changed) and its page again 355224a13a.
-  Green after each: the build, the boot check (847 chunks now, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
+  Green after each: the build, the boot check (849 chunks now, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
   og-image were not run here, for no Deno stands on this machine; the lane ran them.
 - BIRTHS: no draw moves. face be8e882126 lets the pressing line of a birth be another one now and then (one line in one metropolis of the births read before and after it); the three example settlements on the
   tree are the same to the letter.
-- THE NEXT STEP, named by the first chair and not begun: lane/run-cures-2026-12-26 at 32f1a3fac1 (it was not on GitHub at 12:38 UTC). Births the same before and after, by its own hash over 420. It may meet the
-  workflow's twelve browser parts, tests that the page's builder follows as well (keep the page's), and three new small modules under src/generators/economy.
-- AFTER IT, each at the commit the first chair names: the Enhancement's engine (93749661ed and on) and page (1400a96768 and on), the players' PDF (lane/pdf-players-2026-12-26), what only the GM sees with 274,
-  and the last words of the four example settlements.
+- THE NEXT STEP: at the top of this page. run-cures keeps births the same before and after, by its own hash over 420. It may meet the workflow's twelve browser parts, tests that the page's builder follows as
+  well (keep the page's), and three new small modules under src/generators/economy.
 - THE NEXT COMMAND: `git fetch origin <lane>`, `git merge --no-ff --no-commit <id>`, the generators and checks under "The rules for clashes", the build, the boot check, the spies' fence, the nearest tests, then
   `git push -u origin lane/join-7-2026-12-25` with the hook.
 - THE CHAIN OF DATABASE CHANGES IS WHOLE TO 273. Once, after 274: the wave and the head in scripts/ops/migrationRehearsalCore.mjs with tests/ops/migrationRehearsal.test.js, the head line of docs/DEPLOY.md,
@@ -37,8 +46,6 @@
 - THE FILES OF property, simulation AND soak-harness THAT NO LIST HAD NAMED: all run. Nothing of theirs is red that was not red at 7f91d9aa15. Red there and here, all of them recorded settlements or figures
   counted over them, for the close: dmLayerGoldenIsolation, dossierProseManifest, editCorpusRatchet (six counts; its two promises hold), espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
   heraldKnowledgeDeskGolden, presetLightingWitness, and tierInertiaEnvelope (villages answer trouble a little less often than the floor asks; older than the round, not read further).
-- NOT READ YET at 12:39 UTC: the nearest tests of own-mark (177 files) and of the engine's and the page's second heads (86 files), started and not at their end. Types, strict types, lint, the build, the boot
-  check and the spies' fence are green over 591930c199. Whoever goes on runs them again: the test files each merge changed, and those that name the changed files; what is red at the lane's own head is not the join's.
 - RED ON THIS HEAD: "Red on this head, and why" below still holds, and since the page Enhancement (fd70e3cd85) 145 more tests in 59 of its 215 nearest files. Every one was red at fd70e3cd85 itself: the tests of
   the page's older shape (its own lane cures them), the four legal pins and the two legal hashes (the first chair renews them), registers of tests/lint, dossierPhoneFloorAllViews, dossierDeviceCeilings,
   siteSearchProof (pdf and print), guideControls.guard. Do not cure here what that lane cures; compare with a run at the lane's own head.
