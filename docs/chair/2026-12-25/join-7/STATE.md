@@ -1,5 +1,66 @@
 # JOIN 7: all lanes into one copy
 
+## STOPPED 07:30 UTC, 2026-12-26
+
+For somebody who knows nothing of the session that stopped. All work was stopped by the owner's order. No merge is open. The source of this head is that of 808e90240b, which built, passed the boot check and
+had no ring of chunks; after it came tests and this record only. The branch is pushed by plain pushes, never forced, with the hook. No pull request, by the order.
+
+### In the join, each at the ids merged (the table below says what clashed)
+
+wide-pages 95145dedf6; wide-site fe2f1f63f2; wide-forms c1ed1dae19; wide-text e706d9d3c0; wide-compendium c034efed61; chair-tests 8e531c9ba9; visit-tests 090feee67d; guidelines 044377fcce; import-cut d221dec7b0; support-pictures 66b454f055; what-changes 7f31791187; site-search 73d33cb027; cards-true a6b6760730; saved-on-create dcfa0894cd; last-checks (more commits) 09438fcfc4; leaving-create d5e2ac1756; tonight 2d353a052c; account 2be9c2fbf7; wide-dossier 46bf1e6360; chair-cures 8faf307069; chair-late dfc6d4ff0a (five turns); economics-true e9df6d86eb, then a0859fa4bf; import-cures 2e9fa6c185 then 45e8538559; trait-choices 50606ede07; conflict-people edbf1beca9, then 01b5382cea; search-words b364d04b05; words-registers 9419e8243a; words-forge 61fdd98d2a; words-pages b11768f300; compendium-true a4a0700407; guide d894a2c292; search-ideas 540ad4c881; chair-words b9b0c80d16; power-says 33842d5b13; audit aaca2ae9d3; chair-small 0fe243dc93; last-looks 887f33c680; sample-words f82ebd20ba; old-reds-pages 4989cff632; old-reds-people 399ef2b258; old-reds-forge-1 d0a69fb80b; old-reds-lists 42a07dce4a; old-reds-facts c4e6575e4f; old-reds-domain d2c309a584; slips-place 6051b62eac; slips-economy 7b458bf4e2; slips-power 3ee045d0f9; old-reds-forge-2 cd47ef2a36; slips-defence 95f4d61c8e; browser-cases e55ba8c878; reports 4a5c6055c5; last-small 55dbfc9a58; r1-wealth 1bb1b79ff2; r1-ties 70c2f3097c; r2-trade 0371a951ca; r2-force 71033e00c9; r2-road f258db1ae3, then 41754ee835; slips-defence dae723defe; r1-crisis 0c94015961; slips-place 7cf8c9676f, then db851423fe; r1-magic b4c925180c.
+
+### Still outside, in the order to take them
+
+Take a lane only at an id that its reader calls cleared. The verdicts stand on lane/reads-2026-12-26 in docs/chair/2026-12-26/reads/BOARD.md; when last read here none of these was cleared.
+1. conflict-people (being read at da6070c42d). A dry merge onto e898df95b0 met no clash. ONE HAND CURE: its src/domain/townEdit/crisisQuarrels.js imports newNamesOf from houseKept.js; it must import it from
+   ./newNames.js, or three edit files wait for each other again (tests/architecture/layerBoundaries.test.js is red then). seatKept waits for this lane.
+2. r2-persons (being read at 294b141953). The dry merge clashed in tests/generators/bar3People2Rows.test.js alone: a wrathful person is dealt "plain-dealing" now, not "good-humoured"; measure it on the merged tree.
+3. r2-force, a newer end in place of 71033e00c9. 4. slips-defence, a newer end in place of dae723defe. 5. slips-power (its end is to begin "R1 POWER END:").
+6. slips-people, ONE lane for r2-after, r1-voices and r1-ties, which are not taken by themselves (its end is to begin "R1 PEOPLE END A SECOND TIME:"). It makes one mark of three for a line its maker chose or
+   typed (src/domain/people/chosenLines.js). It strikes the row "proseVariant on relationships" of scripts/lib/writer-dark-register.mjs. Expect it to meet linesThatFit.js, npcData.js, historyShown.js, saidLines.js.
+7. slips-economy, ONE lane for r1-wealth and the newer r2-trade (in place of 0371a951ca). Expect it to meet economicsCrisisMarks.js, crisisStoppedRow.js, linesResaid.js, tradeListDisplay.js, historyShown.js.
+8. r3-crises, r3-lands, r3-copies (lane/<name>-2026-12-26): on the board, "after the older lanes"; not looked at here.
+9. LAST: lane/front-2026-12-25. The dark, the edges and the seal are in it and are never merged on their own. 10. One lane for the PDF after it, not cut when last heard of.
+For 3 to 10 no dry merge was made; the files named are those that both sides are known to hold.
+
+### The rules for clashes
+
+- Read both sides; both cures stand wherever both can be true, one after the other. Where one has to give way, write the line that prints no longer under "Where one cure gave way to another". Where a slips lane
+  and another lane reword one line, the slips lane's wording stands.
+- Never by hand: docs/content/wiring-census.json (take either side, then `node scripts/wiring-census.mjs`), then `node scripts/generate-dossier-state-prose.mjs`; the Compendium's copy
+  (`npm run gen:compendium-data`), the search's text (`npm run gen:site-search`). In generate-dossier-state-prose.mjs both lists of reworded lines stay. A count in a test is measured anew on the merged tree.
+- linesSaidAnew.js: both tables, and the one HINT holds the opening words of both. crimeKindsShown.js: every step of a crime's line goes through crimeLineShown. The arrival scene: through arrivalSceneShown, which
+  asks the place's and the crisis's steps first. historyShown.js: isMakersWords(s, line) is asked FIRST for the founding, for today's tensions and for a tension's sides; the sides by their kind, then by the place.
+- display/townPrinted.js: the staple's step comes after the steps that say a line anew. defenseDisplay.js keeps HELD_GRAIN_WORDS, moneyShortShown and sickHouseWord side by side. isOrAre (facts/shapingEvent.js) stays.
+- threatAssessment.js: beastsNow and beastsTooFew first in their row; under an occupation the shortage of arms is not said. Keep the pins of vite.config.js; no chunk may wait for another in a ring.
+- After every merge: types (167), strict types (1113), lint, validate:packets, the riders' fence (its number never moves; if it does, stop), tests/domain/coherence and tests/domain/townEdit, build, boot-smoke,
+  no ring; then push. The wide list of tests runs beside it and holds no merge back. A test runner that is handed no name starts everything: refuse an empty list, and leave the nine closed files out by name.
+
+### Red on this head, and why
+
+- NEW, FOUND AT THE STOP, NOT CURED: tests/property/statecraftExposureBand.test.js, the seeded run: scandals (and at the head measured, mobilizations too) fall under their floors. Green at 7f91d9aa15, red at
+  321d36a99e, so it came with r2-trade or r2-force; which of the two was not asked. The bounds are measurements that follow the four courts' births, and the test's own note says how to measure them anew (live,
+  the head dark, the mutant). Advice: ask first whether a power's figure moved on purpose, then key it anew by that note; do not lower the floor alone.
+- For the close, the chair's: the engine's bundle (aiGroundingBundle.freshness), the recorded examples and the landing record, the golden records, generationWorkerLazy's ceiling, the registers tuningRegister,
+  defenceFactReaders, factLayers (pools), presumedThings, presumptionClasses, proseCorpusBytes, the page census (r2r-metropolis-0 gains P18), the news contract, settlementMapSurfaceAllowlist ("mapEdits" in the
+  recorded examples), and record:conflicts.plotHooks in scripts/census/pool-dominance.register.json (r1-crisis; the chair raises it). The rest is under "What is red and why".
+- NOT RUN: 124 files of property, simulation and soak-harness that no list of the join had named (their run was stopped). Not run again since the last merges: the whole of tests/domain/coherence
+  (slips-place's second end ran its own sweeps and those of the crisis).
+
+### Open questions, each with advice
+
+- Economics says nowhere any more that the watch depends on iron brought in, for the garrison's card names who does its work. Advice: leave it; the watch's own entry says it.
+- A village in a desert quarrels over "the marsh" and sells reeds. Advice: let both lines ask the land.
+- Defence, Economic survival, says twice that money is short. Advice: keep the line with the figure.
+- "mapEdits" in the recorded examples. Advice: make the records without the key when they are made anew.
+- createSearchHeldRest.json is recorded again once the Forge page is final ("What cure j is", below).
+- Whether the Compendium's front page and the site's search should read the facts printed under a row. Advice: yes, later; it is no fault.
+
+### Words of the chair that stand nowhere else
+
+- The bundles under supabase/functions/_shared hold older words and are built again at the end, by the chair. The last commit of a finished join begins "JOIN 7 ENDS:", after a full proof and a look at the site at
+  1440x900, 820x1180, 390x844 and 2560x1440; it was not to be ended before the chair's word. The merge into master, the deploy and every migration are the owner's hand.
+
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
 THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it. THE ROUND the chair cleared is in, all seven, each a true merge of its own, in this order:
@@ -10,7 +71,7 @@ validate:packets, the census, the state prose, the Compendium's copy and the sea
 for the reds that stood before. Read by eye: Defence and Overview at 1440x900, Economics at 390x844, nothing cut. Measured alone, those and History, Daily life and NPCs at 390x844, 820x1180, 1440x900 and
 2560x1440: no sideways scroll. The pages were seen before slips-place's second end, whose own sweeps, build and gates are
 green. The wider list, 2500 files by name (what names a file the round changed, and the other half of the files the join had never
-run), is read to its end: see "What the wider list of the round found". Of the files the join had never run, 124 of property, simulation and soak-harness are running now.
+run), is read to its end: see "What the wider list of the round found". Of the files the join had never run, 124 of property, simulation and soak-harness were not run (their run was stopped).
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
 96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth), be706a27f1 (r1-ties, slips-economy), 38c6c9e79d and 7f91d9aa15 (the wider list read, tests set to the page), 483b509c11 (r2-trade), 9df3f0578b (the round of seven), 23da231a7c (slips-place's second end), 9211ccf979 (the first finds of the wide list).
 
