@@ -91,7 +91,8 @@ function linesOf(name, kind, parts) {
  * @param {GoodsAccount} account @param {string} name @param {ReadonlyArray<string>} sold the wares the entry is @param {ReadonlyArray<string>} lacks @returns {string[][]}
  */
 function linesCut({ goods }, name, sold, lacks) {
-  const own = Object.hasOwn(SERVICE_NEEDS_STRUCK, name) ? SERVICE_NEEDS_STRUCK[name].map((line) => line.flatMap((good) => waresOfUse(wareOfUse(good) ?? '')).filter(Boolean)) : [];
+  // these lines name wares, not uses: copper is priced as iron in a service, and is missed as copper
+  const own = Object.hasOwn(SERVICE_NEEDS_STRUCK, name) ? SERVICE_NEEDS_STRUCK[name].map((line) => line.map((good) => WARE_OF_GOOD.get(good) ?? '').filter(Boolean)) : [];
   const into = sold.flatMap((w) => (GOODS_TABLE[w].of || []).map(({ any }) => [...any])).filter((any) => any.some((w) => lacks.includes(w)));
   return [...own, ...into].filter((line) => line.some((w) => goods[w].cut));
 }

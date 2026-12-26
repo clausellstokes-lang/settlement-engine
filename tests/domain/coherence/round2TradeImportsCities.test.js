@@ -12,7 +12,9 @@ const BIRTHS = [['city', [0, 1, 2, 3, 4, 5, 6, 7]]];
 describe.each(BIRTHS)('%s: each import taken off alone', (size, births) => {
   /** @type {Awaited<ReturnType<typeof importsTakenOff>>} */ let found;
   beforeAll(async () => { found = await importsTakenOff(size, births); }, 180000);
-  test('somebody feels it', () => { expect(found.asked).toBeGreaterThan(births.length); expect(found.silent).toEqual([]); });
+  test('the door takes every one of them off, and somebody feels it', () => { expect(found.asked).toBeGreaterThan(births.length); expect(found.refused).toEqual([]); expect(found.silent).toEqual([]); });
+  test('what is gone costs three times as much, and what is short is dearer', () => { expect(found.cheap).toEqual([]); });
+  test('a service that can\'t be done without it costs three times as much', () => { expect(found.unpriced).toEqual([]); });
   test('nothing of it is cheaper, and no line joins', () => { expect(found.cheaper).toEqual([]); expect(found.joined).toEqual([]); });
   test('whoever works with it and has too little is marked', () => { expect(found.unmarked).toEqual([]); });
   test('no household makes it of nothing', () => { expect(found.homespun).toEqual([]); });

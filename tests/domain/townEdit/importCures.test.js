@@ -224,20 +224,50 @@ describe('two lines that name one ware', () => {
     expect(bringsWareOf('constructor', 'Constructor', 'Mint')).toBeNull();
     expect(struckLines({ customTradeGoods: { removed: ['Constructor'], removedImports: ['Constructor'] } }, ['toString'])).toEqual([]);
   });
-  it('a culture\'s own word is read as the first ware it is wanted for, only where it is taken off or stays', () => {
+  it('a culture\'s own word is read as the first ware it is wanted for, or as every ware it names, only where it is taken off or stays', () => {
     const lines = (removed, imports) => struckLines({ customTradeGoods: { removed, removedImports: removed } }, imports).flatMap(({ wares }) => wares);
-    for (const [plain, own, ware] of [['Salt', 'Bars of rock salt', 'salt'], ['Incense', 'Copal resin incense', 'incense'], ['Precious metals', 'Gold dust and worked gold', 'precious_metals'], ['Paper', 'Paper materials', 'paper']]) {
+    for (const [plain, own, ware] of [['Salt', 'Bars of rock salt', 'salt'], ['Incense', 'Copal resin incense', 'incense'], ['Paper', 'Paper materials', 'paper']]) {
       expect(waresOfLabel(own)).toEqual([]);
       expect([lines([plain], [own]), lines([own], [plain]), lines([plain, own], [])]).toEqual([[], [], [ware, ware]]);
     }
+    // a word that joins several goods is every one of them: what another line still brings is not missed, the rest is
+    expect([lines(['Gold dust and worked gold'], []), lines(['Gold dust and worked gold'], ['Precious metals'])]).toEqual([['jewellery', 'precious_metals'], ['jewellery']]);
+    expect([lines(['Millet and dried fish'], ['Bulk grain']), lines(['Grain and dried meat'], ['Grain']), lines(['Beeswax candles'], [])]).toEqual([['salted_fish'], ['meat'], ['candles']]);
     // words that name no ware say what is missing once they are taken off, and nothing before
     for (const [label, ware] of [['Preserved provisions', 'salted_fish'], ['Luxury materials', 'gems'], ['Spices and rare aromatics', 'incense'], ['Lead and tin', 'copper'], ['Tin and copper ingots', 'copper']]) {
       expect([label, waresBroughtBy(label), lines([label], [])]).toEqual([label, [], [ware]]);
     }
     expect(lines(['Capital', 'Warehousing and logistics services'], [])).toEqual([]);
+    // and such words, standing, excuse no ware that is taken off beside them; the metals of bronze alone are one ware under several labels
+    for (const [off, stays, ware] of [['Incense and frankincense', 'Spices and rare aromatics', 'incense'], ['Gemstones', 'Luxury materials', 'gems'], ['Precious stones and gems', 'Luxury materials', 'gems'],
+      ['Salted fish', 'Preserved provisions', 'salted_fish'], ['Salted provisions and hardtack', 'Preserved provisions', 'salted_fish']]) expect([off, lines([off], [stays])]).toEqual([off, expect.arrayContaining([ware])]);
+    expect([lines(['Copper'], ['Lead and tin']), lines(['Luxury materials'], ['Gemstones'])]).toEqual([[], []]);
     // a line of the exports is no line that comes in
     expect(struckLines({ customTradeGoods: { removed: ['Salt'], removedExports: ['Salt'] } }, ['Salt slabs'])).toEqual([{ wares: ['salt'], side: 'exports' }]);
   });
+});
+
+describe('a label is asked whole, and a service by its own ware', () => {
+  it('words that name a good only together are asked together', () => {
+    const off = (/** @type {string} */ label) => ({ customTradeGoods: { removed: [label], removedImports: [label] } });
+    for (const [words, label] of [['Rare spices and exotic dyes', 'Dyes'], ['Tin and copper ingots', 'Tin and copper ingots'], ['Lead and tin', 'Tin and lead'], ['Spices and rare aromatics', 'Incense']]) expect([words, namesTakenOff(words, off(label), [])]).toEqual([words, true]);
+    expect(namesTakenOff('Rare spices and exotic dyes', off('Salt'), [])).toBe(false);
+  });
+  it('without tin the metalworkers sell neither their alloys nor their fine work at the old price; put back, all is as it was', () => {
+    let asked = 0;
+    for (let i = 0; i < 12 && asked < 2; i += 1) {
+      const s = born('city', `tin-${i}`, { culture: 'latin' });
+      const rows = (/** @type {any} */ of) => Object.values(of.availableServices).flat().filter((row) => row && ['Alloy production', 'Precision metalwork'].includes(row.name) && row.institution === 'Specialized metalworkers');
+      const label = s.economicState.primaryImports.find((/** @type {string} */ l) => l === 'Tin and lead');
+      if (!label || !rows(s).length) continue;
+      asked += 1;
+      const without = off(s, label);
+      expect(rows(without).map((row) => [row.name, row.price])).toEqual(rows(s).map((row) => [row.name, 'triple']));
+      expect(without.economicState.supplyMarks.find((/** @type {any} */ mark) => mark.house === 'Specialized metalworkers').wares).toContain('copper');
+      expect(back(without, label)).toEqual(s);
+    }
+    expect(asked, 'some city buys tin and works it').toBeGreaterThan(0);
+  }, 240_000);
 });
 
 describe('what follows on other pages', () => {

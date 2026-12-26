@@ -22,6 +22,9 @@ import { supplyOfHouse } from '../../src/domain/display/supplyShown.js';
 import { exportsAsPrinted, importsAsPrinted, localProductionAsPrinted, tradeListsAsPrinted, tradeMarkOf } from '../../src/domain/display/tradeListDisplay.js';
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { tradePillWord } from '../../src/domain/display/tradePillWord.js';
+import { TITLE_LINE_DECLARATIONS } from '../../src/data/people/titleSecretsPresentations.js';
+import { tradeAtAStandOf } from '../../src/domain/facts/tradeAtWork.js';
+import { withPeopleShown } from '../../src/domain/people/linesThatFit.js';
 import { hasMarketInstitution } from '../../src/domain/facts/market.js';
 import { groundHeldByMagic } from '../../src/domain/magicReliance.js';
 import { WARE_OF_GOOD, waresBroughtBy, waresOfLabel } from '../../src/domain/supply/goodsTownInputs.js';
@@ -152,6 +155,14 @@ export const CHECKS = Object.freeze({
       if ((stopped ? AT_WORK : AT_A_STAND).test(straight(quote.text))) out.push(`${words} beside: ${quote.text}`);
     }
     return any ? out : null;
+  },
+  '15 a line that tells of work, in a trade at a stand': ({ s }) => {
+    const still = ['ironwork', 'cloth', 'woodwork', 'herbs'].filter((trade) => tradeAtAStandOf(s, trade));
+    if (!still.length) return null;
+    const refused = (/** @type {any} */ rows, /** @type {unknown} */ line) => list(rows[straight(line)]?.excludes).some((/** @type {string} */ atom) => still.some((trade) => atom === `trade at a stand: ${trade}`));
+    return list(withPeopleShown(s).npcs).flatMap((n) => [
+      ...(refused(TITLE_LINE_DECLARATIONS.presentation, n.presentation?.impression) ? [`the way of dealing: ${n.presentation.impression}`] : []),
+      ...(refused(TITLE_LINE_DECLARATIONS.secret, n.secret?.what) ? [`the secret: ${n.secret.what}`] : [])]);
   },
   '15 a keeper at work in a trade at a stand (births)': ({ s }) => {
     const smiths = list(s.institutions).filter((i) => /blacksmith|smelter|metalwork/i.test(i.name));
