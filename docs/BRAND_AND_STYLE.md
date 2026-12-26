@@ -85,7 +85,7 @@ sign-in form stands a small line that would be in capitals; since it holds the n
 lines stood in its place until December 2026; it is kept in `src/design/organic/logo.js` as a record, and no page draws it.
 The seal stands round, without its drips, where it is the o of the name in the plaque, in the tab icon and in print. In the
 dark look the same seal is blue wax, on every page and at the end of a forging (`public/brand/seal-night.png`). The tab
-icon, the card of a link, the print and the mails keep the red one.
+icon, the print and the mails keep the red one. The card of a link has both, one by day and one by night (section 9).
 
 **The motto is "Living settlements for game masters".** It stands in three places:
 
@@ -125,6 +125,11 @@ wax are the same everywhere.
 | `public/favicon-512.png` | 512 × 512 | The seal. | A shortcut on a large screen. |
 | `public/apple-touch-icon.png` | 180 × 180 | The seal on the page's paper. | An Apple home screen. |
 | `public/og-craft.png` | 1200 × 630 | A page of the site made small: the arrow with three words of its own above, the plaque and the motto on a sheet of vellum over a painting under a veil, the dark ribbon with a line in gold below. | The card of a link to the site. |
+| `public/og-craft-night.png` | 1200 × 630 | The same page by night: black wood with words in gold, a dark sheet, blue wax. | The same card in the dark look. |
+| `public/cards/thorpe.jpg`, `public/cards/village.jpg`, `public/cards/city.jpg` | 1200 × 630 | The three paintings of the sizes under a slight veil, each with the arrow across its head. No letter stands on them. | Under the card of a shared settlement. |
+| `public/cards/thorpe-night.jpg`, `public/cards/village-night.jpg`, `public/cards/city-night.jpg` | 1200 × 630 | The same three by night, with the arrow of the night. | The same card in the dark look. |
+| `public/cards/sheet.jpg` | 1200 × 460 | Two bands, one under the other: plain vellum, and the dark ribbon with the site's name, the seal as its o. | The patch behind the settlement's name, and the foot of the card. |
+| `public/cards/sheet-night.jpg` | 1200 × 460 | The same two by night, the vellum dark and the seal in blue wax. | The same card in the dark look. |
 
 ### Room, ground and smallest size
 
@@ -138,7 +143,7 @@ wax are the same everywhere.
 ### How the smaller marks are made
 
 `scripts/derive-brand-marks.mjs` cuts the seal and every icon out of the hot wax seal and the plaque out of the arrow,
-and puts the card of a link together. Nobody redraws them by hand. On the pages the seal keeps its two drips; in the icons and in print it is
+and puts the card of a link together, and the pieces of a shared settlement's card. Nobody redraws them by hand. On the pages the seal keeps its two drips; in the icons and in print it is
 cut round and they fall away. The uneven rim stays at every size, down to the tab.
 
 | What | Value | Rule | File |
@@ -445,7 +450,7 @@ another page or come back to this one.
 
 - A painting. Only the veil over it takes the tone of the paper.
 - What is dark or brass by day already: the dark bar over a settlement, the foot of the page, a gold blot.
-- Whatever leaves the screen: a printed page, a PDF, a mail, the card of a shared link.
+- Whatever leaves the screen: a printed page, a PDF, a mail. The card of a shared link alone has a look by night too (section 9).
 
 **The arrow.** By night its wood is ebony, its letters are gold and its twine is blue, the blue of woad. The two plates keep
 their brass rims; behind the letters their metal is blackened. The seal is blue wax. The feather and the head are the same as by day.
@@ -1629,6 +1634,7 @@ A picture at the head of a Compendium chapter is 800 × 320 px and lies in `publ
 - Width and height are always written, so that the page does not jump.
 - A picture is cut to its frame from the middle (`object-fit: cover`). It is never squeezed.
 - Every picture that a machine helped to make carries that in its own data. The list is `scripts/ai-media-provenance.json`.
+  The card of a shared settlement is drawn when it is asked for, and takes over what its painting carries.
 
 ### Drawings and signs
 
@@ -1708,10 +1714,38 @@ it, "Living Worlds *For* Game Masters" in ink. Under the card a chat prints the 
 | Its small word "For" | Light Lora italic, 52 px, leaning 12 degrees more than by itself, its top level with the words beside it | `word: 'For', size: 52, lean: 12` | `scripts/derive-brand-marks.mjs` |
 | The line on the ribbon | Lora italic, 34 px, `#D9B566`, leaning 10 degrees more than by itself | `size: 34, colour: '#D9B566', top: 578, lean: 10` | `scripts/derive-brand-marks.mjs` |
 | The ribbon | From 556 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
+| By night, the sheet | The dark side of the vellum, `#2A2217` | `tone: '#2A2217'` | `scripts/derive-brand-marks.mjs` |
+| By night, the veil | 0.5 of that tone | `veil: 0.5` | `scripts/derive-brand-marks.mjs` |
+| By night, the letters | `#E4B760` on the arrow, `#ECE0C6` on the sheet; the ribbon's line stays as it is | `words: '#E4B760', headline: '#ECE0C6'` | `scripts/derive-brand-marks.mjs` |
 
-The drawn card (`supabase/functions/og-image/index.ts`) has a dark band 132 px high with the name of the site and "A shared
-settlement" in capitals, a gold rule under it, the name of the settlement large in brown gold Lora, and up to three facts in
-one row. Some of its colours are its own and stand in no table here. Take nothing from it.
+The drawn card (`supabase/functions/og-image/index.ts`) is the same page with a settlement's own words on it. On the three
+lengths of the arrow's wood stand its size, its people and its age ("Town", "2,400 people", "312 years"); where one of them is
+not known, the land takes its place. In the middle of the card stands its name on a patch of vellum, and round it the painting
+of its size. On the ribbon stand the site's name with the seal in it, at the left, and "by" with the maker's name, at the right.
+Blanks too many in a name are left out. A name that Lora cannot write gets the site's own card, and so does every link whose
+settlement cannot be read.
+
+No two settlements have the same fades. How far the paper reaches, how softly it ends, where its edge wanders and how the ribbon
+is torn are worked out from the settlement's own link: the same link always gives the same card. The paper never fades from
+under a letter.
+
+A link that ends in `look=night` gets the card by night: the same painting under a darker veil, the arrow in ebony with its
+words in gold, dark vellum with the name in cream, and the seal in blue wax. The fades are those of the day.
+
+What is the same for all settlements lies ready in `public/cards/`, laid by `scripts/derive-brand-marks.mjs` with
+`scripts/lib/settlementCards.mjs`. The card itself is put together when somebody asks for it.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Its painting | Thorpe for a thorpe and a hamlet, village for a village and a town, city for a city and a metropolis | `thorp: 'thorpe', thorpe: 'thorpe', hamlet: 'thorpe', village: 'village', town: 'village', city: 'city', metropolis: 'city'` | `supabase/functions/og-image/card.js` |
+| The veil over it | 0.22 of the paper's tone, by night 0.3 | `veil: 0.22` `veil: 0.3` | `scripts/lib/settlementCards.mjs` |
+| The words on the arrow | Lora bold, 33 px, `#1E0801`, by night `#E4B760`; smaller where one is wider than 264 px | `room: 264, size: 33, baseline: 36, day: '#1E0801', night: '#E4B760'` | `supabase/functions/og-image/card.js` |
+| The name | Lora bold, 104 px, `#1B1408`, by night `#ECE0C6`; smaller where it is wider than 900 px | `x: 600, y: 315, room: 900, size: 104` `day: '#1B1408', night: '#ECE0C6'` | `supabase/functions/og-image/card.js` |
+| A long name | On two lines of at most 80 px, where one line alone would be under 66 px | `small: 66, two: 80` | `supabase/functions/og-image/card.js` |
+| The patch's edge | Half gone 50 to 120 px beside the name, 26 to 50 px above and below it | `name.wide / 2 - some(50, 120)` `name.high / 2 - some(26, 50)` | `supabase/functions/og-image/card.js` |
+| How softly it ends | Over 110 to 230 px at the sides, 66 to 116 px above and below | `left: some(110, 230), right: some(110, 230), top: some(66, 116), bottom: some(66, 116)` | `supabase/functions/og-image/card.js` |
+| The site's name on the ribbon | Lora bold, 40 px, in the gold of the maker's name, the seal 1.66 times as wide as a capital is high | `size: 40, left: 30` `wide: 1.66` `colour: MAKER.colour` | `scripts/lib/settlementCards.mjs` |
+| The maker | Lora italic, 33 px, `#D9B566`, leaning 10 degrees more than by itself, at most 640 px wide | `right: 1168, room: 640, size: 33, baseline: 604, lean: 10, colour: '#D9B566'` | `supabase/functions/og-image/card.js` |
 
 What carries over: the arrow, the ribbon, the vellum and its soft edge, the inks, Lora, the plaque. What does not: the menu,
 blots, anything that can be pressed.
@@ -1889,6 +1923,7 @@ The Guide says so at its head; a sentence where a reader would look for them is 
 | Marks | `public/brand/` |
 | How marks are made | `scripts/derive-brand-marks.mjs` |
 | The card of a shared link | `api/_galleryMeta.js` |
+| The drawn card of a settlement | `supabase/functions/og-image/card.js` |
 | Mails | `supabase/functions/send-email/index.ts` |
 | The PDF | `src/pdf/theme.js` |
 | Foundry | `src/foundry/moduleBuilder.js` |

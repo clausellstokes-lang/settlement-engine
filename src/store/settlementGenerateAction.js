@@ -495,7 +495,9 @@ async function forge(set, get, seedOverride, options, run) {
       _randomizePriorities: prioritiesRolled(state, options) });
   const seed = offered || generateSeed(); run.seed = seed;
 
-  const birthInputs = { ...config, ...(drawnName ? { customName: drawnName.text } : {}) };
+  // Blanks round a typed name are cut from the choices kept with the town, as the generator cuts them from its name (the owner, 2026-12-26).
+  const typedName = typeof config.customName === 'string' ? { customName: config.customName.trim() } : {};
+  const birthInputs = { ...config, ...(drawnName ? { customName: drawnName.text } : typedName) };
   delete birthInputs.seed;
   // ⛔ A STORED PATRON IS NOT GIVEN TO A NEW TOWN WHILE THE CUSTOM CONTENT PAGE IS CLOSED
   // (lib/customContentDraw.js). Every deity embed is custom content, and the stored config

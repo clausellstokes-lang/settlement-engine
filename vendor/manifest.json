@@ -140,6 +140,12 @@
         "x-typescript-types": "https://esm.sh/iceberg-js@0.8.1/dist/index.d.ts"
       }
     },
+    "https://esm.sh/jpeg-js@0.4.4": {
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "x-typescript-types": "https://esm.sh/jpeg-js@0.4.4/index.d.ts"
+      }
+    },
     "https://esm.sh/math-intrinsics@1.1.0/abs?target=deno": {
       "headers": {
         "content-type": "application/javascript; charset=utf-8",

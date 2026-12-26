@@ -40,7 +40,7 @@ const MAX_REPORT_BYTES = 32 * 1024;
 // bounded prefix — never let a garbage body become a multi-KB log line.
 const MAX_RAW_LOG_CHARS = 2048;
 
-export default async function handler(req) {
+async function handler(req) {
   // Only POST carries reports; reject everything else cheaply (and don't leak a
   // body on a probe). 405 with Allow is the correct, boring answer.
   if (req.method !== 'POST') {
@@ -108,3 +108,7 @@ function parseReport(raw, contentType) {
   void contentType;
   return [parsed];
 }
+
+// THE FORM VERCEL CALLS WITH A `Request`: a default export that has `fetch` (its Node.js runtime's documents name this and the named
+// GET, POST... and no other). A plain function is called with Node's own request and response, and what it returns is thrown away.
+export default Object.assign(handler, { fetch: handler });

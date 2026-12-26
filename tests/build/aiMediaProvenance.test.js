@@ -114,21 +114,25 @@ const register = JSON.parse(readFileSync(REGISTER_PATH, 'utf8'));
  * credited AI art and belong under the completeness arm, not beside it. A root that stopped
  * one directory short of them would have let two painted files enter uncatalogued — the
  * exact way the June 2026 cohort became unattributable.
+ *
+ * `public/cards` joined on 2026-12-26: what is the same on every shared settlement's card, three paintings under the paper's
+ * veil and the two bands of vellum and ribbon, by day and by night (scripts/lib/settlementCards.mjs).
  */
 const MEDIA_ROOTS = [
   'public/backgrounds',
   'public/brand',
+  'public/cards',
   'public/evolution',
   'public/media/journey-legs/bg',
   'public/videos',
 ];
 
 /**
- * A painting that ships outside those roots: the card of a link to the site. It stands at the root of
+ * Two paintings that ship outside those roots: the card of a link to the site, by day and by night. The day's stands at the root of
  * public/ because every app that has shown a link to the site knows it there, and since 2026-12-26 it
- * shows the Realm's table, so it is held to the same rules as the paintings.
+ * shows the Realm's table, so it is held to the same rules as the paintings. The night's stands beside it.
  */
-const MEDIA_FILES = ['public/og-craft.png'];
+const MEDIA_FILES = ['public/og-craft.png', 'public/og-craft-night.png'];
 
 /**
  * The ceiling on unmarked AI files. SHRINK-ONLY: when a restore lands, flip the
@@ -157,9 +161,10 @@ const COHORT_A_COUNT = 23;
  * arrow by day and credited the same way on 2026-12-26 (the owner's order of that day; scripts/derive-night-arrow.mjs)
  * + the card of a link, which shows the Realm's table since the same day (scripts/derive-brand-marks.mjs).
  * + the seal in blue wax, for the pages and the end of a forging by night, worked out of the hot wax seal the same day (the same script)
- * + the journey film with its road in blue, for the same night, worked out of the day's film frame by frame (scripts/derive-night-film.mjs).
+ * + the journey film with its road in blue, for the same night, worked out of the day's film frame by frame (scripts/derive-night-film.mjs)
+ * + the card of a link by night, and the eight pieces of a shared settlement's card, all laid the same day (scripts/derive-brand-marks.mjs).
  */
-const PRESENT_COUNT = 76;
+const PRESENT_COUNT = 85;
 
 /**
  * The six that never lost their marking. They are called out separately because
@@ -224,8 +229,9 @@ const SHARP_SCRIPTS = {
     mode: 'reencode',
     reason:
       'cuts the wax seal and the plaque out of the paintings, builds the icon set from the seal '
-      + 'and lays the card of a link over the Realm\'s table, so it reads shipped AI art and its '
-      + 'outputs carry the credit (the crops, the two seals in blue wax and the card are registered rows; sharp cannot '
+      + 'and lays the card of a link over the Realm\'s table and the pieces of a shared settlement\'s card over the paintings of the sizes '
+      + '(scripts/lib/settlementCards.mjs), so it reads shipped AI art and its '
+      + 'outputs carry the credit (the crops, the two seals in blue wax, the two cards and the pieces are registered rows; sharp cannot '
       + 'write XMP into a PNG, so the script stamps them with the committed injector instead)',
   },
   'derive-night-arrow.mjs': {

@@ -132,3 +132,13 @@ describe('a stray config `seed` never breaks generation', () => {
     }
   });
 });
+
+describe('blanks round a typed name go no further than the form (the owner, 2026-12-26)', () => {
+  test('the town\'s name and the name kept in its choices are cut alike, and it is the town of the clean name', async () => {
+    // CONTROL: without the cut in settlementGenerateAction the town is "Ashford" and its kept choices say "Ashford  ".
+    const typed = await storeWith({ ...TOWN, customName: ' Ashford  ' }).getState().generateSettlement('fresh-roll-1');
+    const clean = await storeWith({ ...TOWN, customName: 'Ashford' }).getState().generateSettlement('fresh-roll-1');
+    expect([typed.name, typed.config.customName]).toEqual(['Ashford', 'Ashford']);
+    expect(typed.npcs.map((npc) => npc.name)).toEqual(clean.npcs.map((npc) => npc.name));
+  });
+});

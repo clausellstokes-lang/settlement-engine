@@ -264,6 +264,8 @@
     "https://esm.sh/get-proto@1.0.1?target=deno": "83f51966cf09fb32279fe2a3ff2bd8efa6f3a5098bb509de3f665498ec000c5d",
     "https://esm.sh/iceberg-js@0.8.1/denonext/iceberg-js.mjs": "d839d81a2e3966500ca2cdd0c1cb458e9608bacfc91f7bb67a69b2e878dcdb4f",
     "https://esm.sh/iceberg-js@0.8.1?target=denonext": "58c849d7fe2bf4eca4a84eb501e83c161a7d8c34ca1bec15a962b3bec3062633",
+    "https://esm.sh/jpeg-js@0.4.4": "42a7c0c44335295014457724ddd096d3bf93696ab24f52391aae8be50e4cb732",
+    "https://esm.sh/jpeg-js@0.4.4/denonext/jpeg-js.mjs": "a17c0569461f12e5270b82d8ca4ecad2bec0e77e6575e737a8c09cf270a6e959",
     "https://esm.sh/math-intrinsics@1.1.0/abs?target=deno": "467673fd69238e6e575b9d9efd05713f42893c60af48b22471ffeb4fc258cb3c",
     "https://esm.sh/math-intrinsics@1.1.0/deno/abs.mjs": "08304368394a36ee89a52def8a533da1f7c602891647a3e10543a8bbdb746c8b",
     "https://esm.sh/math-intrinsics@1.1.0/deno/floor.mjs": "c5e41bb95fa47641ca012faa0a093eef6401d3ace4479a85e39cf726eb184785",

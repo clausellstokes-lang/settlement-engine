@@ -74,6 +74,18 @@ describe('the name\'s line', () => {
     expect(line().value, 'it follows the tradition again').toMatch(/^norse /);
   });
 
+  test('blanks before and after a typed name go when the line is left; the ones between its words stay', async () => {
+    const { line, type } = await open();
+    type(' Black  Crag  ');
+    expect(typed(), 'while it is typed nothing is taken away').toBe(' Black  Crag  ');
+    fireEvent.blur(line());
+    expect([line().value, typed()]).toEqual(['Black  Crag', 'Black  Crag']);
+    type('   ');
+    fireEvent.blur(line());
+    expect(typed(), 'blanks alone are no name').toBe('');
+    expect(line().value).toMatch(/ \d+$/);
+  });
+
   test('one letter taken from a drawn name makes it the maker\'s', async () => {
     const { line, press, type } = await open();
     type(line().value.slice(0, -1));

@@ -93,12 +93,14 @@ describe('applyDocumentHead — per-route OG + Twitter', () => {
       'https://proj.supabase.co/functions/v1/og-image?slug=ashford-9f2',
     );
     expect(meta('name', 'twitter:image')).toContain('og-image?slug=ashford-9f2');
+    expect(meta('property', 'og:image:type'), 'the drawn card is a JPEG').toBe('image/jpeg');
   });
 
   it('a gallery item falls back to the default card when the project URL is unset', () => {
     vi.stubEnv('VITE_SUPABASE_URL', '');
     applyDocumentHead('gallery', { slug: 'ashford-9f2' });
     expect(meta('property', 'og:image')).toBe('https://settlementforge.com/og-craft.png');
+    expect(meta('property', 'og:image:type')).toBe('image/png');
   });
 
   it('leaving a gallery item clears the per-item CreativeWork graph', () => {

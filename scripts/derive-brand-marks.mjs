@@ -28,6 +28,8 @@
  *   public/favicon-512.png       /
  *   public/apple-touch-icon.png  180, full-bleed parchment (the maskable ground)
  *   public/og-craft.png          1200x630, the card of a link to the site (see THE CARD)
+ *   public/og-craft-night.png    the same page by night, for a link shared by somebody in the dark look
+ *   public/cards/*.jpg           what is the same on every shared settlement's card (lib/settlementCards.mjs)
  *
  * THE MEASURED RECTS. None of these live in src/components/nav/arrowGeometry.js —
  * that module maps the header's hit regions, not its ornament — so each was read
@@ -94,7 +96,8 @@
  * XMP into a PNG (measured: .keepMetadata() through a WebP -> PNG re-encode drops the
  * packet), so the two painted crops are stamped explicitly with the committed
  * injector's own packet builder and registered in scripts/ai-media-provenance.json, and
- * so is the card, which shows most of a painting and parts of the arrow. The icons COMPOSE the seal with a clear
+ * so are the card, by day and by night, which shows most of a painting and parts of the arrow, and the pieces of a
+ * shared settlement's card. The icons COMPOSE the seal with a clear
  * or a parchment ground; the register's `_derived_marks` block names them and what they
  * descend from, and tests/build/brandDerivatives.test.js keeps that block honest.
  *
@@ -119,7 +122,7 @@
  * happened to run the build tests on the minting platform.
  *
  * THE RECORD CARRIES NO TIMESTAMP, ON PURPOSE. Its provenance is the platform signature
- * and six input digests, all derived, so `--record` is byte-reproducible: re-run it and
+ * and its input digests, all derived, so `--record` is byte-reproducible: re-run it and
  * `git diff` is empty unless something it certifies really moved.
  *
  * CANNOT-CATCH: the record pins the inputs this file DECLARES in DERIVATION_INPUTS. A new
@@ -130,7 +133,7 @@
  *
  * Regenerate:  node scripts/derive-brand-marks.mjs
  * Verify:      node scripts/derive-brand-marks.mjs --out <dir>
- *   writes the same nine files under <dir>, mirroring their repo-relative paths and
+ *   writes the same nineteen files under <dir>, mirroring their repo-relative paths and
  *   touching nothing in the tree. That is how the test re-runs the derivation and
  *   diffs it against the committed bytes without racing another suite reading
  *   public/ — and it is how a reviewer checks the art without a dirty worktree.
@@ -148,11 +151,12 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildXmpPacket, injectPngXmp } from './inject-ai-provenance.mjs';
+import { buildXmpPacket, injectJpegXmp, injectPngXmp } from './inject-ai-provenance.mjs';
 import { field } from './lib/skinNoise.mjs';
 import { namePlate } from './lib/namePlate.mjs';
-import { bareArrow } from './lib/bareArrow.mjs';
+import { arrowOf, onSkin, pixels, rgb, skinOf } from './lib/cardPaint.mjs';
 import { nightWax } from './lib/nightWax.mjs';
+import { PAINTINGS, settlementCards } from './lib/settlementCards.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = resolve(ROOT, 'public');
@@ -264,6 +268,26 @@ export const CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise:
 export const CARD_PLAQUE = Object.freeze({ width: 640, top: 176 });
 export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), size: 74, colour: '#1B1408', top: 293, step: 83, light: Object.freeze({ word: 'For', size: 52, lean: 12, gap: 17 }) });
 
+/**
+ * The same page by day and by night (the owner, 2026-12-26: "the darkmode card link is used when" the one who shares stands in the dark look). By
+ * night it lies on the night side of the site's vellum, the arrow is the night's with gold words on its black wood, and the line on the sheet is pale.
+ * `grain` and `clouds`: how strong the skin's are on the paint and on the sheet, `edge`: how the sheet's edge fades, where that is not the day's.
+ */
+export const CARD_LOOKS = Object.freeze({
+  day: Object.freeze({
+    file: 'public/og-craft.png', strip: STRIP, filler: FILLER, seal: 'public/brand/seal.png', skin: CARD_SKIN, veil: CARD_VEIL, edge: Object.freeze({}),
+    grain: Object.freeze([CARD_GRAIN, CARD_GRAIN]), clouds: Object.freeze([CARD_CLOUDS, 1]), words: CARD_ARROW.colour, headline: CARD_HEADLINE.colour, quality: CARD_QUALITY,
+  }),
+  night: Object.freeze({
+    file: 'public/og-craft-night.png', strip: 'public/brand/arrow/arrow-strip-night.webp', filler: 'public/brand/arrow/arrow-filler-night.webp', seal: 'public/brand/seal-night.png',
+    skin: Object.freeze({
+      tone: '#2A2217',
+      tiles: Object.freeze([['public/textures/vellum-tone-night.png', 1152], ['public/textures/vellum-hair-night.png', 704], ['public/textures/vellum-tooth-night.png', 256]]),
+    }),
+    veil: 0.5, edge: Object.freeze({ slope: 0.6, amp: 0.4 }), grain: Object.freeze([0.6, 1.8]), clouds: Object.freeze([0.4, 0.6]), words: '#E4B760', headline: '#ECE0C6', quality: 92,
+  }),
+});
+
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
  * See "THE ENCODER IS NOT THE SAME ON EVERY PLATFORM" in the header for why these
  * exist. Everything here is pure: no I/O, no sharp, no process state except through
@@ -294,9 +318,12 @@ export const DERIVATION_INPUTS = Object.freeze([
   'scripts/lib/namePlate.mjs',
   'scripts/lib/bareArrow.mjs',
   'scripts/lib/nightWax.mjs',
-  FILLER,
+  'scripts/lib/cardPaint.mjs',
+  'scripts/lib/settlementCards.mjs',
+  'supabase/functions/og-image/card.js',
   CARD_TABLE.file,
-  ...CARD_SKIN.tiles.map(([file]) => file),
+  ...Object.values(CARD_LOOKS).flatMap((look) => [look.strip, look.filler, look.seal, ...look.skin.tiles.map(([file]) => file)]).filter((file) => file !== STRIP),
+  ...Object.values(PAINTINGS).map((painting) => painting.file),
 ]);
 
 /** The fields that decide whether comparing encoder BYTES means anything. */
@@ -447,10 +474,10 @@ export function featherMask(w, h, ramp) {
 /**
  * How strong the card's sheet is at every pixel, 0 to 1: full in the middle, nothing outside, and between them a long
  * soft fade that wanders. The recipe is the pages' own (scripts/generate-wash-outlines.mjs).
- * @returns {Float64Array}
+ * @param {{ slope?: number, amp?: number }} [edge] a look's own fade @returns {Float64Array}
  */
-export function cardSheet() {
-  const { left, top, width, height, side, head, foot, slope, amp, noise, waves: [lo, hi] } = CARD_SHEET;
+export function cardSheet(edge = {}) {
+  const { left, top, width, height, side, head, foot, slope, amp, noise, waves: [lo, hi] } = { ...CARD_SHEET, ...edge };
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const eased = (v) => v * v * v * (v * (6 * v - 15) + 10);
   const moved = field(noise, 2048, 1024, { beta: 1.6, lo, hi });
@@ -548,6 +575,7 @@ async function main() {
   const scratch = recording ? mkdtempSync(join(tmpdir(), 'sf-brand-mint-')) : null;
   const OUT_ROOT = scratch ?? outGiven ?? ROOT;
   mkdirSync(resolve(OUT_ROOT, 'public', 'brand'), { recursive: true });
+  mkdirSync(resolve(OUT_ROOT, 'public', 'cards'), { recursive: true });
   mkdirSync(resolve(OUT_ROOT, dirname(PDF_SEAL_MODULE)), { recursive: true });
 
   const strip = readFileSync(resolve(ROOT, STRIP));
@@ -568,7 +596,8 @@ async function main() {
   /** Write a file, stamping the painted crops with the committed injector's credit. */
   const emit = (rel, buf) => {
     const row = register.assets[rel];
-    const out = row ? injectPngXmp(buf, buildXmpPacket(rel, row)) : buf;
+    const credit = rel.endsWith('.jpg') ? injectJpegXmp : injectPngXmp;
+    const out = row ? credit(buf, buildXmpPacket(rel, row)) : buf;
     writeFileSync(resolve(OUT_ROOT, rel), out);
     wrote.push(`${rel} ${out.length}`);
     produced.push({ rel, sha256: sha256(out), bytes: out.length });
@@ -674,7 +703,7 @@ async function main() {
     bytes: Buffer.byteLength(pdfModule),
   });
 
-  /* ── 5. the card of a link: a page of the site made small (see THE CARD) ────── */
+  /* ── 5. the card of a link, by day and by night: a page of the site made small (see THE CARD) ────── */
   const lora = fontkit.openSync(resolve(FONTS, 'Lora-Bold.ttf'));
   const italic = fontkit.openSync(resolve(FONTS, 'Lora-Italic.ttf'));
   const table = await sharp(readFileSync(resolve(ROOT, CARD_TABLE.file)))
@@ -684,54 +713,8 @@ async function main() {
     .keepMetadata()
     .raw()
     .toBuffer();
-
-  // The skin is laid on a sheet of two of its largest tiles, since a tile may not be larger than what it is laid on.
-  const across = 2 * CARD_SKIN.tiles[0][1], tall = CARD_SKIN.tiles[0][1];
-  const tiles = [];
-  for (const [file, size] of CARD_SKIN.tiles) {
-    tiles.push({ input: await sharp(readFileSync(resolve(ROOT, file))).resize(size, size, { kernel: 'lanczos3' }).keepMetadata().png().toBuffer(), tile: true, top: 0, left: 0 });
-  }
-  const laid = await sharp({ create: { width: across, height: tall, channels: 4, background: CARD_SKIN.tone } }).composite(tiles).keepMetadata().png().toBuffer();
-  const cut = { left: 0, top: 0, width: CARD.w, height: CARD.h };
-  const skin = await sharp(laid).extract(cut).removeAlpha().keepMetadata().raw().toBuffer();
-  const blurred = await sharp(laid).blur(CARD_GRAIN_BLUR).keepMetadata().png().toBuffer();
-  const clouds = await sharp(blurred).extract(cut).removeAlpha().keepMetadata().raw().toBuffer();
-
-  // One skin under everything: the bare tone where the sheet is whole, the veiled painting where it is gone, and over both the skin's clouds and its grain.
-  const tone = [1, 3, 5].map((i) => parseInt(CARD_SKIN.tone.slice(i, i + 2), 16));
-  const strength = cardSheet();
   const ribbon = cardRibbon();
-  const dark = CARD_RIBBON.tones.map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
-  const ground = Buffer.alloc(CARD.w * CARD.h * 3);
-  for (let i = 0; i < ground.length; i += 1) {
-    const c = i % 3, k = (i - c) / 3, s = strength[k];
-    const veiled = table[i] * (1 - CARD_VEIL) + tone[c] * CARD_VEIL;
-    const cloud = (clouds[i] / tone[c] - 1) * (CARD_CLOUDS * (1 - s) + s);
-    const grain = ((skin[i] - clouds[i]) / tone[c]) * CARD_GRAIN;
-    const black = dark[0][c] + (dark[1][c] - dark[0][c]) * ((k % CARD.w) / CARD.w);
-    const flat = (veiled * (1 - s) + tone[c] * s) * (1 - ribbon[k]) + black * ribbon[k];
-    ground[i] = Math.max(0, Math.min(255, Math.round(flat * (1 + cloud + grain))));
-  }
-
-  // The arrow, whole across the card, and the plaque, cut out of the strip by its rim at the card's own size.
-  const raw = async (rel) => {
-    const { data, info } = await sharp(readFileSync(resolve(ROOT, rel))).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
-    return { data, width: info.width, height: info.height };
-  };
-  const bare = bareArrow(await raw(STRIP), await raw(FILLER), CARD_ARROW.long);
-  const small = CARD.w / CARD_ARROW.long;
-  const arrow = await sharp(bare.data, { raw: { width: bare.width, height: bare.height, channels: 4 } })
-    .resize(CARD.w, Math.round(bare.height * small), { kernel: 'lanczos3', fit: 'fill' }).keepMetadata().png().toBuffer();
-  const onWood = await Promise.all(CARD_ARROW.words.map(async (word, i) => {
-    const set = outlineLine(lora, word, CARD_ARROW.size, CARD_ARROW.colour);
-    const [a, b] = bare.fields[i].map((x) => x * small);
-    return {
-      input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(),
-      top: Math.round(CARD_ARROW.baseline - (lora.ascent * CARD_ARROW.size) / lora.unitsPerEm),
-      left: Math.round((a + b - set.width) / 2),
-    };
-  }));
-  const plate = namePlate(await raw(STRIP), CARD_PLAQUE.width);
+  const dark = CARD_RIBBON.tones.map(rgb);
 
   const mid = CARD_SHEET.left + CARD_SHEET.width / 2;
   const line = async (text, { size, colour, lean }, top, font = lora) => {
@@ -746,9 +729,9 @@ async function main() {
     return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), ...box };
   };
   // The small word of the headline stands light and leaning beside the bold ones, as old title pages set it, its top level with theirs
-  const headline = async (text, top) => {
-    const { light, size, colour } = CARD_HEADLINE;
-    if (!text.startsWith(`${light.word} `)) return [await line(text, CARD_HEADLINE, top)];
+  const headline = async (text, colour, top) => {
+    const { light, size } = CARD_HEADLINE;
+    if (!text.startsWith(`${light.word} `)) return [await line(text, { ...CARD_HEADLINE, colour }, top)];
     const small = await inked(outlineLine(italic, light.word, light.size, colour, light.lean)), bold = await inked(outlineLine(lora, text.slice(light.word.length + 1), size, colour));
     const left = Math.round(mid - (small.x1 - small.x0 + light.gap + bold.x1 - bold.x0) / 2);
     return [
@@ -756,20 +739,56 @@ async function main() {
       { input: bold.input, top, left: left + small.x1 - small.x0 + light.gap - bold.x0 },
     ];
   };
-  const card = await sharp(ground, { raw: { width: CARD.w, height: CARD.h, channels: 3 } })
-    .composite([
-      { input: arrow, top: 0, left: 0 },
-      ...onWood,
-      { input: plate.data, raw: { width: plate.width, height: plate.height, channels: 4 }, top: Math.round(CARD_PLAQUE.top - plate.above), left: Math.round(mid - plate.width / 2) },
-      ...(await Promise.all(CARD_HEADLINE.lines.map((text, i) => headline(text, CARD_HEADLINE.top + i * CARD_HEADLINE.step)))).flat(),
-      await line(CARD_LINE.text, CARD_LINE, CARD_LINE.top, italic),
-    ])
-    .removeAlpha()
-    // WhatsApp asks for a picture under 600 KB, and grain weighs: fewer colours than PALETTE's 256, dithered into the grain
-    .keepMetadata()
-    .png({ palette: true, quality: CARD_QUALITY, compressionLevel: 9, effort: 10 })
-    .toBuffer();
-  emit('public/og-craft.png', card);
+
+  for (const look of Object.values(CARD_LOOKS)) {
+    // One skin under everything: the bare tone where the sheet is whole, the veiled painting where it is gone, and over both the skin's clouds and its grain.
+    const { skin, clouds } = await skinOf(sharp, ROOT, look.skin, CARD, CARD_GRAIN_BLUR);
+    const tone = rgb(look.skin.tone);
+    const strength = cardSheet(look.edge);
+    const ground = Buffer.alloc(CARD.w * CARD.h * 3);
+    for (let i = 0; i < ground.length; i += 1) {
+      const c = i % 3, k = (i - c) / 3, s = strength[k];
+      const veiled = table[i] * (1 - look.veil) + tone[c] * look.veil;
+      const black = dark[0][c] + (dark[1][c] - dark[0][c]) * ((k % CARD.w) / CARD.w);
+      const flat = (veiled * (1 - s) + tone[c] * s) * (1 - ribbon[k]) + black * ribbon[k];
+      ground[i] = onSkin(flat, tone[c], skin[i], clouds[i], look.clouds[0] * (1 - s) + look.clouds[1] * s, look.grain[0] + (look.grain[1] - look.grain[0]) * s);
+    }
+
+    // The arrow, whole across the card, and the plaque, cut out of the strip by its rim at the card's own size.
+    const arrow = await arrowOf(sharp, ROOT, look, CARD_ARROW.long, CARD.w);
+    const onWood = await Promise.all(CARD_ARROW.words.map(async (word, i) => {
+      const set = outlineLine(lora, word, CARD_ARROW.size, look.words);
+      const [a, b] = arrow.fields[i];
+      return {
+        input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(),
+        top: Math.round(CARD_ARROW.baseline - (lora.ascent * CARD_ARROW.size) / lora.unitsPerEm),
+        left: Math.round((a + b - set.width) / 2),
+      };
+    }));
+    const plate = namePlate(await pixels(sharp, resolve(ROOT, look.strip)), CARD_PLAQUE.width);
+    const card = await sharp(ground, { raw: { width: CARD.w, height: CARD.h, channels: 3 } })
+      .composite([
+        { input: arrow.png, top: 0, left: 0 },
+        ...onWood,
+        { input: plate.data, raw: { width: plate.width, height: plate.height, channels: 4 }, top: Math.round(CARD_PLAQUE.top - plate.above), left: Math.round(mid - plate.width / 2) },
+        ...(await Promise.all(CARD_HEADLINE.lines.map((text, i) => headline(text, look.headline, CARD_HEADLINE.top + i * CARD_HEADLINE.step)))).flat(),
+        await line(CARD_LINE.text, CARD_LINE, CARD_LINE.top, italic),
+      ])
+      .removeAlpha()
+      // WhatsApp asks for a picture under 600 KB, and grain weighs: fewer colours than PALETTE's 256, dithered into the grain
+      .keepMetadata()
+      .png({ palette: true, quality: look.quality, compressionLevel: 9, effort: 10 })
+      .toBuffer();
+    emit(look.file, card);
+  }
+
+  /* ── 6. what is the same on every shared settlement's card (lib/settlementCards.mjs) ────── */
+  const letters = (text, size, colour) => {
+    const { minX, maxX } = lora.layout(text).bbox;
+    return { ...outlineLine(lora, text, size, colour), ink: [minX, maxX].map((x) => (x * size) / lora.unitsPerEm) };
+  };
+  const paint = { card: CARD, looks: CARD_LOOKS, blur: CARD_GRAIN_BLUR, dark, long: CARD_ARROW.long, letters, ascent: lora.ascent / lora.unitsPerEm };
+  for await (const [rel, picture] of settlementCards(sharp, ROOT, paint)) emit(rel, picture);
 
   if (recording) {
     // The record certifies the SHIPPED bytes. If what this run produced is not what is
