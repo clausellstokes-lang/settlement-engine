@@ -69,7 +69,7 @@ export const routeCode = (view) => oneOf(ROUTE_PAGES, asCode(view));
 /** The pages of a settlement, by their tabs (components/OutputContainer.jsx). */
 export const DOSSIER_PAGES = Object.freeze(['overview', 'crisis', 'substrate', 'plot_hooks', 'dm_compass', 'institutions', 'services', 'economics', 'resources',
   'power', 'defense', 'magic', 'viability', 'npcs', 'relationships', 'daily_life', 'traditions', 'history', 'rumors', 'war', 'faith', 'chronicle',
-  'dm_notes', 'ai_notes', 'versions', 'community_sharing', 'community_comments', 'community_description', 'community_maker', 'other'].map((id) => `dossier_${id}`));
+  'dm_notes', 'ai_notes', 'exports', 'versions', 'community_sharing', 'community_comments', 'community_description', 'community_maker', 'other'].map((id) => `dossier_${id}`));
 /** @param {string} tab */
 export const dossierCode = (tab) => (DOSSIER_PAGES.includes(`dossier_${asCode(tab)}`) ? `dossier_${asCode(tab)}` : 'dossier_other');
 /** The same code as a report names the page: without its first word. @param {string} tab */

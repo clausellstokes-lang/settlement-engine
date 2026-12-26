@@ -66,7 +66,7 @@ beforeEach(() => {
     savedSettlements: [], savedSettlementsLoaded: true, savedSettlementsOwnerId: null,
     savedSettlementsHydrationGeneration: 0, setSavedSettlements: vi.fn(), toggleLayer: vi.fn(),
     setPurchaseModalOpen: vi.fn(), setActivePricingMoment: vi.fn(),
-    productPrefs: { aiPolishDefault: false, pdfStyle: 'classic', campaignMapAutosave: true }, setProductPref: vi.fn(),
+    productPrefs: { pdfStyle: 'classic', campaignMapAutosave: true }, setProductPref: vi.fn(),
     charterUserRoute: vi.fn(async () => ({ ok: true })),
     campaigns: [{ id: 'c1', settlementIds: ['a', 'b'], worldState: { tick: 1 } }],
   };

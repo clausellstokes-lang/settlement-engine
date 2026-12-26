@@ -8,7 +8,7 @@ import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
 import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
-import { askWhileClosed, holdEnhancementPage, lookAfterRun, openEnhancementPage, useCreditsOpen, useExportsStand } from '../store/enhanceDesk.js';
+import { askWhileClosed, holdEnhancementPage, lookAfterRun, openEnhancementFromPage, useCreditsOpen, useExportsStand } from '../store/enhanceDesk.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
@@ -366,7 +366,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const creditsAreOpen = useCreditsOpen(); const exportsStand = useExportsStand(saveId);
   const setTabRef = useRef(setActiveTab); useEffect(() => { setTabRef.current = setActiveTab; }); useEffect(() => holdEnhancementPage((tab) => setTabRef.current(tab, 'bookmark_line')), []);
   const runNarrativeLayer = async () => {
-    if (isConfigured) { openEnhancementPage(); return; }
+    if (isConfigured) { openEnhancementFromPage(); return; }
     setLocalAiLoading(true);
     setLocalAiError(null);
     setAiProgress('');

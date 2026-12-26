@@ -39,7 +39,7 @@ export const ENHANCE = Object.freeze({
   last: (when) => `Last enhanced: ${when}`,
   done: 'Enhanced. The PDFs are under',
   /** @param {number} n */
-  partBack: (n) => `A part could not be written. ${creditsWords(n)} ${n === 1 ? 'is' : 'are'} back.`,
+  partBack: (n) => `A part could not be finished. ${creditsWords(n)} ${n === 1 ? 'is' : 'are'} back.`,
   /** @param {number} n */
   plainAgain: (n) => (n === 1 ? '1 text is plain again, because what it told of has changed.' : `${formatCount(n)} texts are plain again, because what they told of has changed.`),
   notKept: 'The PDFs of this enhancement were not kept. Save the full one now.',

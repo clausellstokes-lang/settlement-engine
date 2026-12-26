@@ -35,8 +35,7 @@ describe('the Library detail without "Apply Saved Configuration & Regenerate"', 
     expect(src('src/components/generate/WizardOutputToolbar.jsx')).toMatch(/'Forge again'/);
     // RE-AIMED (the owner's order of 2026-12-26): the three questions "Enhance again" asked are the order's own rows; its words stay, each printed by its file
     expect(src('src/components/dossier/DossierNarrativeButtons.jsx')).toMatch(/'Enhance again'/);
-    expect(src('src/copy/enhance.js')).toMatch(/pressAgain: 'Enhance again'/);
-    expect(src('src/components/enhance/OrderSheet.jsx')).toMatch(/ENHANCE\.replaces/);
+    expect(src('src/components/enhance/OrderSheet.jsx')).toMatch(/ENHANCE\.confirm\(/);
     expect(src('src/components/map/WorldMapOverlays.jsx')).toMatch(/confirmLabel="Regenerate"/);
   });
 });

@@ -8,6 +8,7 @@
  */
 import { whenStoreHeld } from './heldStore.js';
 import { persistSaveUpdate } from './campaignSliceShared.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 /** @type {Map<string, any>} by saved settlement: its record before the first change that is not followed yet */
 const waiting = new Map();
@@ -39,7 +40,7 @@ whenStoreHeld((store) => store.subscribe((state, was) => {
     if (!old || old === row || old.settlement === row.settlement || old.aiData !== row.aiData) continue;
     const id = String(row.id);
     if (!waiting.has(id)) waiting.set(id, old.settlement);
-    tail = tail.then(() => follow(store.getState, /** @type {any} */ (store.setState), id)).catch((error) => { console.error('[enhancement] not laid again', error); });
+    tail = tail.then(() => follow(store.getState, /** @type {any} */ (store.setState), id)).catch((error) => { console.error('[enhancement] not laid again', error); tellBroken('edit.enhanced', error, row.settlement?._seed); });
   }
 }));
 

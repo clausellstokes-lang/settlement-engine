@@ -13,6 +13,7 @@ import { isSaveActive } from '../../lib/saveAccess.js';
 import { partEntriesOf } from '../../store/lastChange.js';
 import { writtenOnce } from './writtenOnce.js';
 import { tellBroken } from '../../lib/brokenDossier.js';
+import { wroteOver } from '../../lib/enhanceEvents.js';
 
 /** The entries of one part as they are saved from the enhanced view: the maker's earlier words there, which its texts took the place of, stay under "Simulated" but where the same field is written anew. */
 const withKept = (/** @type {string} */ address, /** @type {any} */ entries, /** @type {unknown} */ edits, /** @type {any} */ enhancement) => {
@@ -455,6 +456,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!signedIn) { onSignIn?.(); return null; }
     const began = Date.now(); const list = await Promise.resolve(saveEdits(saveId, address, withKept(address, entries, edits, enhancement))).catch((/** @type {unknown} */ e) => { tellBroken('edit.words', e, seedOf(record)); endedAction('save_changes', 'failed', { reason: sendReason(e) }); throw e; }); endedAction('save_changes', 'done', { ms: Date.now() - began });
     updateSavedSettlement?.(saveId, { dossier_edits: list });
+    if (enhancement && record && entries.some((/** @type {any} */ e) => enhancedTextAt(record, enhancement, address, e.field) != null)) wroteOver(partKindOf(address));
     // the words have landed: remembered for "Undo" (UNDO 1), what the part held before and what it holds now
     await Promise.resolve(onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) })).catch(() => {});
     return list;

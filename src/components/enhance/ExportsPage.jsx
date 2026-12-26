@@ -12,15 +12,16 @@ import { enhanceChoiceOf } from '../../config/enhanceChoices.js';
 import { formatTs } from '../settlement/versionsView.js';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { endedAction } from '../../lib/usage.js';
+import { madePdf } from '../../lib/enhanceEvents.js';
 
 /** The enhancements as every page names them: "12 Dec 2026, 09:03, Scribe". @template {{ madeAt: string, choice: string }} T @param {T[]} rows */
 export const rowsAsDrawn = (rows) => rows.map((r) => ({ ...r, when: [formatTs(r.madeAt), enhanceChoiceOf(r.choice)?.name].filter(Boolean).join(', ') }));
 
 /**
  * One PDF of an enhancement, a press that makes it; while it is made, and where it was not, the press's own place says so.
- * @param {{ id: string, words: string, of: string, make: () => Promise<void> }} props
+ * @param {{ id: string, words: string, of: string, kind: 'full' | 'players', madeAt: string, make: () => Promise<void> }} props
  */
-export function PdfLink({ id, words, of, make }) {
+export function PdfLink({ id, words, of, kind, madeAt, make }) {
   const [state, setState] = useState(/** @type {'making' | 'failed' | null} */ (null));
   const press = async () => {
     setState('making');
@@ -29,10 +30,12 @@ export function PdfLink({ id, words, of, make }) {
     try {
       await make();
       endedAction('export', 'done', { reason: 'pdf', ms: Date.now() - began });
+      madePdf(kind, true, madeAt);
       setState(null);
     } catch (error) {
       console.error('[enhancement] its PDF', error);
       endedAction('export', 'failed', { reason: 'pdf' });
+      madePdf(kind, false, madeAt);
       setState('failed');
     }
   };
@@ -90,8 +93,8 @@ export default function ExportsPage({ saveId }) {
               <li key={r.id} className="enh-exports__row">
                 <span className="enh-exports__day">{r.when}</span>
                 <span className="enh-links">
-                  <PdfLink id={`enh-${r.id}-full`} words={ENHANCE.full} of={r.when} make={full(r)} />
-                  <PdfLink id={`enh-${r.id}-players`} words={ENHANCE.players} of={r.when} make={players(r)} />
+                  <PdfLink id={`enh-${r.id}-full`} words={ENHANCE.full} of={r.when} kind="full" madeAt={r.madeAt} make={full(r)} />
+                  <PdfLink id={`enh-${r.id}-players`} words={ENHANCE.players} of={r.when} kind="players" madeAt={r.madeAt} make={players(r)} />
                 </span>
               </li>
             ))}

@@ -67,7 +67,6 @@ import { purchasesOpen } from '../../src/lib/launchGate.js';
 import { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';
 import { PRODUCTS } from '../../src/lib/stripe.js';
 import { getActivePacks } from '../../src/config/pricing.js';
-import { SINGLE_DOSSIER_PRICE } from '../../src/config/tierFacts.js';
 import { t } from '../../src/copy/index.js';
 
 /** A hydrated, signed-in free reader on a configured build, plus the moment openers. */
@@ -120,15 +119,15 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     expect(screen.queryByRole('button', { name: /Current plan/ })).toBeNull();
   });
 
-  test('every credit pack tile is disabled and wears the pill', () => {
+  // RE-AIMED 2026-12-26 (the owner: "open the credits though"): the packs are sold before the plan is. Was: every tile disabled, with the pill.
+  test('every credit pack can be bought, and none wears the pill', () => {
     render(<PricingPage onNavigate={() => {}} />);
     const packs = Object.values(getActivePacks());
     expect(packs.length, 'no active packs: the scan broke').toBeGreaterThan(0);
     for (const pack of packs) {
-      const name = `Buy ${t('pricing.creditPacks.pack', { credits: pack.credits })} for ${pack.price}, ${AVAILABLE_AT_LAUNCH}`;
-      const tile = screen.getByRole('button', { name });
-      expect(tile.disabled, `pack ${pack.key} can still be bought before launch`).toBe(true);
-      expect(within(tile).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
+      const tile = screen.getByRole('button', { name: `Buy ${t('pricing.creditPacks.pack', { credits: pack.credits })} for ${pack.price}` });
+      expect(tile.disabled, `pack ${pack.key} cannot be bought`).toBe(false);
+      expect(within(tile).queryByText(AVAILABLE_AT_LAUNCH)).toBeNull();
     }
   });
 
@@ -139,13 +138,12 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const manage = screen.getByRole('button', { name: /^Manage subscription$/ });
     expect(manage.disabled, 'a subscriber must always be able to reach billing').toBe(false);
     expect(within(manage).queryByText(AVAILABLE_AT_LAUNCH)).toBeNull();
-    // ANCHOR: the pill does render on this same page (a pack tile), so its absence
-    // above is a fact about the manage CTA, not about a pill that never renders.
-    const firstPack = Object.values(getActivePacks())[0];
-    const tile = screen.getByRole('button', {
-      name: new RegExp(`^Buy ${escapeRe(t('pricing.creditPacks.pack', { credits: firstPack.credits }))}`),
-    });
-    expect(within(tile).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
+    // ANCHOR: the pill does render on this same page (beside the plan's price, for a reader without the plan), so its absence above is
+    // a fact about the manage CTA, not about a pill that never renders.
+    cleanup();
+    setStore();
+    render(<PricingPage onNavigate={() => {}} />);
+    expect(within(screen.getByRole('button', { name: /^Subscribe/ })).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
   });
 
   /**
@@ -162,7 +160,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
    * "1 sample per settlement", and none of those is an offer. So this pins BOTH: the cells
    * that quote a currency mark carry it, and every other cell carries none.
    */
-  test('the entitlement ladder marks its priced cells and only its priced cells', () => {
+  test('the entitlement ladder quotes no figure, and marks no cell that quotes none', () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     // The ladder's own section, by the heading it is labelled from — not by the table,
     // which has no accessible name of its own and would match the task menu's table too.
@@ -175,19 +173,11 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const cells = [...section.querySelectorAll('tr:not(.pr-price-row):not(.pr-act-row):not(.pr-note) td')];
     expect(cells.length, 'the ladder rendered no cells: the scan broke').toBeGreaterThanOrEqual(12);
 
+    // RE-AIMED 2026-12-26 (the owner: the single PDF is off sale): its row was the ladder's one figure. No cell quotes money now, so no
+    // cell wears the mark; the mark itself still stands on this page, on the plan's own press.
     const priced = cells.filter((td) => /[$£€]/.test(td.textContent || ''));
-    expect(
-      priced.length,
-      'the ladder no longer quotes a figure anywhere, so the arm below is vacuous',
-    ).toBe(1);
-    expect(priced[0].textContent).toBe(`${SINGLE_DOSSIER_PRICE} per settlement${AVAILABLE_AT_LAUNCH}`);
-
-    for (const td of priced) {
-      expect(
-        td.querySelector('[data-launch-pill]'),
-        `a ladder cell prints "${td.textContent}" with no lock mark while purchases are closed`,
-      ).toBeTruthy();
-    }
+    expect(priced.map((td) => td.textContent)).toEqual([]);
+    expect(container.querySelectorAll('[data-launch-pill]').length, 'the mark is drawn on this page').toBeGreaterThan(0);
     const unpriced = cells.filter((td) => !/[$£€]/.test(td.textContent || ''));
     expect(unpriced.length, 'every ladder cell quotes money: the control has no population').toBeGreaterThanOrEqual(10);
     for (const td of unpriced) {
@@ -203,7 +193,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
    * 2026-12-14: "a price line without its launch mark takes the mark"). The free card's "$2.99" line was the
    * one `$` in a card's list with no mark, while the ladder's same price wore it. Both directions, as above.
    */
-  test("the tier cards' priced lines wear the mark and only their priced lines", () => {
+  test("the tier cards' lines quote no figure, and wear no mark", () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     // RE-AIMED (SITE-PAGE PRICING 9, at the merge of the join, on T-25 point 2's four conditions): the lane's page
     // has no tier cards; a card's lines stand in its plan's column of the plan table, either as a kept line
@@ -214,13 +204,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     )];
     expect(lines.length, 'the tier cards rendered no lines: the scan broke').toBeGreaterThanOrEqual(8);
     const priced = lines.filter((li) => /[$£€]/.test(li.textContent || ''));
-    expect(priced.length, 'no card line quotes a figure, so the arm below is vacuous').toBeGreaterThanOrEqual(1);
-    for (const li of priced) {
-      expect(
-        li.querySelector('[data-launch-pill]'),
-        `a tier card's line prints "${li.textContent}" with no lock mark while purchases are closed`,
-      ).toBeTruthy();
-    }
+    expect(priced.map((li) => li.textContent), 'the one line that quoted a figure sold the single PDF, which is off sale').toEqual([]);
     const unpriced = lines.filter((li) => !/[$£€]/.test(li.textContent || ''));
     expect(unpriced.length, 'every card line quotes money: the control has no population').toBeGreaterThanOrEqual(6);
     for (const li of unpriced) {
@@ -235,16 +219,17 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
 describe('launch lock: PurchaseModal', () => {
   // RE-AIMED (POP-UPS 11): OLD every pack button of the part was disabled and wore the pill; NEW every pack button of
   // the pricing page, the packs' one home, is (each pack still resolved in PRODUCTS).
-  test('every credit pack button is disabled and wears the pill', () => {
+  // RE-AIMED 2026-12-26: they are pressed today (credits are open before the plan is).
+  test('every credit pack button is live and buys its own pack', () => {
     render(<PricingPage onNavigate={() => {}} />);
     const packs = Object.values(getActivePacks());
     expect(packs.length, 'no active packs: the scan broke').toBeGreaterThan(0);
     for (const pack of packs) {
       const p = PRODUCTS[pack.key];
       expect(p, `pack ${pack.key} is missing from PRODUCTS`).toBeTruthy();
-      const button = screen.getByRole('button', { name: `Buy ${t('pricing.creditPacks.pack', { credits: p.credits })} for ${p.price}, ${AVAILABLE_AT_LAUNCH}` });
-      expect(button.disabled, `pack ${pack.key} can still be bought before launch`).toBe(true);
-      expect(within(button).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
+      const button = screen.getByRole('button', { name: `Buy ${t('pricing.creditPacks.pack', { credits: p.credits })} for ${p.price}` });
+      expect(button.disabled, `pack ${pack.key} cannot be bought`).toBe(false);
+      expect(within(button).queryByText(AVAILABLE_AT_LAUNCH)).toBeNull();
     }
   });
 

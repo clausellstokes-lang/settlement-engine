@@ -61,7 +61,7 @@ import { EditKitContext } from './editKit/EditKitContext.jsx';
 import { HookNamesContext } from './dossier/HookNamesContext.jsx';
 import { hookNamesOf } from '../domain/dossier/hookNames.js'; import { handHookNames } from './changeLog/pagesReader.js';
 import { asOneChange, rememberChange, writeLine } from '../store/lastChange.js'; import { noteStood } from '../store/stoodBefore.js'; import { gatherAfter } from '../store/lineAfter.js';
-import { editsOverEnhanced } from '../domain/enhancement/enhancedRecord.js';
+import { editsOverEnhanced } from '../domain/enhancement/enhancedRecord.js'; import { removed as enhancementRemoved } from '../lib/enhanceEvents.js';
 import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
@@ -342,7 +342,7 @@ export default function SettlementDetail({
   }, [exportAccess.reason, cachedEntitlement, saveId, refreshDossierEntitlement]);
 
   // "Remove narration", its question asked in the bookmark's own line (organic/DossierRail.jsx, row 463)
-  const removeNarration = () => { if (saveId) void revertCurrentToRaw(saveId); };
+  const removeNarration = () => { if (!saveId) return; enhancementRemoved(liveSaveEntry?.aiData?.enhancement?.made_at); void revertCurrentToRaw(saveId); };
 
   // Settlement-name rename from the dossier header's inline edit (readOnly saved
   // view). renameSettlement is the single writer — it updates savedSettlements +

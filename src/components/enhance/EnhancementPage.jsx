@@ -6,8 +6,9 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { DeviceRule, FeintField, Verb } from '../organic/Devices.jsx';
 import { useStore } from '../../store/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { useCreditsOpen, useEnhanceDesk, askPrice, chooseCare, chooseFrom, closeSheet, costOf, openCredits, openExportsPage, openOrder, pressEnhance, readKept, rememberFrom, takeUpRun, tellLine } from '../../store/enhanceDesk.js';
+import { arrivedBy, useCreditsOpen, useEnhanceDesk, askPrice, chooseCare, chooseFrom, closeSheet, costOf, openCredits, openExportsPage, openOrder, pressEnhance, readKept, rememberFrom, takeUpRun, tellLine } from '../../store/enhanceDesk.js';
 import { ENHANCE, creditsWords } from '../../copy/enhance.js';
+import { balanceBand, choseScribe, sawPage } from '../../lib/enhanceEvents.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { enhanceChoiceOf } from '../../config/enhanceChoices.js';
 import { waitingOrder, dropOrder } from '../../lib/enhanceReturn.js';
@@ -64,6 +65,7 @@ export default function EnhancementPage({ note, max }) {
   const { open, pressing, risen, paid, fromGone, refusal } = useEnhanceDesk();
   const mayBuy = useCreditsOpen();
   const rows = kept?.rows ?? NO_ROWS;
+  const enhancement = useStore((s) => (saveId ? s.savedSettlements?.find((/** @type {any} */ r) => String(r.id) === saveId)?.aiData?.enhancement : null) ?? null);
   const earlier = useMemo(() => rowsAsDrawn(/** @type {any} */ (rows)), [rows]);
   const stands = signedIn && !!saveId && !!settlement;
 
@@ -73,6 +75,15 @@ export default function EnhancementPage({ note, max }) {
   const lost = !!from && kept?.status === 'ready' && !rows.some((r) => r.id === from);
   useEffect(() => { if (lost) chooseFrom(/** @type {string} */ (saveId), null); }, [lost, saveId]);
   useEffect(() => { if (stands && listed && !lost && !running) askPrice(/** @type {string} */ (saveId), settlement); }, [stands, listed, lost, running, saveId, settlement, from]);
+  // counted once for each opening of the page, before the way back from the checkout is taken up
+  const seen = useRef(false);
+  const enhanced = !!enhancement;
+  useEffect(() => {
+    if (seen.current) return;
+    seen.current = true;
+    const by = arrivedBy();
+    sawPage(waitingOrder(saveId) ? 'checkout' : by, !saveId ? 'unsaved' : mayBuy ? 'open' : 'closed', enhanced);
+  }, [saveId, mayBuy, enhanced]);
   // BACK FROM THE CHECKOUT: the same choice, and the order open again where it stood open; it never starts by itself
   useEffect(() => {
     const back = stands ? waitingOrder(saveId) : null;
@@ -99,7 +110,6 @@ export default function EnhancementPage({ note, max }) {
     return () => { window.removeEventListener('pagehide', leaveField); leaveField(); };
   }, [leaveField, saveId]);
 
-  const enhancement = useStore((s) => (saveId ? s.savedSettlements?.find((/** @type {any} */ r) => String(r.id) === saveId)?.aiData?.enhancement : null) ?? null);
   const plain = useMemo(() => plainAgain(settlement, enhancement), [settlement, enhancement]);
   const credits = costOf(price, choice);
   const working = !price || price.status === 'working';
@@ -114,7 +124,7 @@ export default function EnhancementPage({ note, max }) {
 
   const noun = thorpePrinted(tierNounFor(settlement?.tier)) || 'settlement';
   const place = useMemo(() => (settlement ? ENHANCE.place(settlement.name, noun, settlement.population ?? null) : ''), [settlement, noun]);
-  const packs = { saveId, name: settlement?.name ?? '', choice, credits, had: balance, beforeLeaving: leaveField, onClose: closeSheet };
+  const packs = { saveId, name: settlement?.name ?? '', choice, credits, had: balance, band: balanceBand(balance, unlimited), beforeLeaving: leaveField, onClose: closeSheet };
   const last = !loose && earlier[0];
   const again = () => askPrice(/** @type {string} */ (saveId), settlement, { anew: true });
 
@@ -126,7 +136,7 @@ export default function EnhancementPage({ note, max }) {
       {stands && finished && !loose ? <p role="status">{ENHANCE.done} <Verb onAction={openExportsPage}>{ENHANCE.exports}</Verb>.{finished.creditsBack ? ` ${ENHANCE.partBack(finished.creditsBack)}` : ''}</p>
         : stands && last && <p>{ENHANCE.last(last.when)}</p>}
       {stands && plain > 0 && <p>{ENHANCE.plainAgain(plain)}</p>}
-      {stands && loose && <p>{ENHANCE.notKept} <PdfLink id="enh-loose" words={ENHANCE.full} of={formatTs(loose.madeAt)} make={() => import('../../utils/enhancementPdf.js').then((pdf) => pdf.saveFullPdf(loose.copy, loose.madeAt))} /></p>}
+      {stands && loose && <p>{ENHANCE.notKept} <PdfLink id="enh-loose" words={ENHANCE.full} of={formatTs(loose.madeAt)} kind="full" madeAt={loose.madeAt} make={() => import('../../utils/enhancementPdf.js').then((pdf) => pdf.saveFullPdf(loose.copy, loose.madeAt))} /></p>}
       {stands && error && <p role="alert" className="enh-row__error">{error}</p>}
       {signedIn && !saveId && <p>{ENHANCE.saveFirst}</p>}
       {!signedIn && <p>{ENHANCE.signedOut} <Verb main onAction={() => useStore.getState().setAuthModalOpen?.(true)}>{ENHANCE.signIn}</Verb></p>}
@@ -146,7 +156,7 @@ export default function EnhancementPage({ note, max }) {
       {phone && <div className="enh-state">{state}</div>}
       {stands && !phone && (
         <>
-          <ScribeChoices chosen={choice} onChoose={chooseCare} costOf={(key) => costOf(price, key)} working={working} disabled={running} />
+          <ScribeChoices chosen={choice} onChoose={(key) => { if (key !== choice) choseScribe(key); chooseCare(key); }} costOf={(key) => costOf(price, key)} working={working} disabled={running} />
           {earlier.length > 0 && (
             <div className="enh-from">
               <span className="enh-ask" id={`${askId}-from`}>{ENHANCE.continueFrom}</span>

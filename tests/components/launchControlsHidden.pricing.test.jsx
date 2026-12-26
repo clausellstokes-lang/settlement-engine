@@ -98,16 +98,28 @@ describe('Pricing, with the switch off', () => {
     expect(screen.queryByLabelText('Redeem code')).toBeNull();
   });
 
-  test('row 12: the packs table keeps each pack, its price and its per-credit price, with no buy cell and no buy head', () => {
+  // RE-AIMED 2026-12-26 (the owner: "open the credits though"): the packs are sold while the plan is not, so each row has its press, and no launch skin.
+  test('row 12: the packs table keeps each pack, its price and its per-credit price, and a press that buys it', () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const table = container.querySelector('table.pr-packs');
     expect(table).toBeTruthy();
     const packs = Object.values(getActivePacks());
     expect(table.querySelectorAll('tbody tr').length).toBe(packs.length);
-    expect(table.querySelectorAll('td.pr-buy').length).toBe(0);
-    expect(table.querySelectorAll('thead th').length).toBe(3);
-    for (const row of table.querySelectorAll('tbody tr')) expect(row.children.length).toBe(3); // RE-AIMED (sheet 7, row 730): the price's own column
-    expect(screen.queryByRole('button', { name: /^Buy /i })).toBeNull();
+    expect(table.querySelectorAll('td.pr-buy').length).toBe(packs.length);
+    expect(table.querySelectorAll('thead th').length).toBe(4);
+    for (const row of table.querySelectorAll('tbody tr')) expect(row.children.length).toBe(4); // RE-AIMED (sheet 7, row 730): the price's own column
+    for (const press of screen.getAllByRole('button', { name: /^Buy /i })) {
+      expect(/** @type {HTMLButtonElement} */ (press).disabled).toBe(false);
+      expect(press.getAttribute('data-skin')).toBeNull();
+    }
+  });
+
+  test('row 12: with credits closed no word of the packs stands', () => {
+    vi.stubEnv('VITE_CREDITS_OPEN', 'false');
+    const { container } = render(<PricingPage onNavigate={() => {}} />);
+    expect(container.querySelector('table.pr-plans'), 'anchor: the plans stand').toBeTruthy();
+    expect(container.querySelector('table.pr-packs')).toBeNull();
+    vi.unstubAllEnvs();
   });
 
   test('row 14: the upgrade moment, whose only act is launch-locked, is not drawn', () => {

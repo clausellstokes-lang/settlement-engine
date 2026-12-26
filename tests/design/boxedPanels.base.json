@@ -39,10 +39,6 @@
   "count": 1,
   "reason": "dead: no page draws it"
  },
- "components/dossier/WelcomeCreditCard.jsx": {
-  "count": 1,
-  "reason": "dead (CARDS 4: the saved page mounts the dossier read-only, which skips the card, and the Create page hands the dossier no saveId prop, so the card's own gate stops it)"
- },
  "components/founders/ChairPlate.jsx": {
   "count": 1,
   "reason": "live, to build: CARDS step 3 (c) to (e)"

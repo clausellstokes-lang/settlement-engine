@@ -19,7 +19,6 @@ afterEach(cleanup);
 const setProductPref = vi.fn();
 const storeState = {
   productPrefs: {
-    aiPolishDefault: false,
     pdfStyle: 'classic',
     campaignMapAutosave: true,
   },
@@ -39,11 +38,11 @@ beforeEach(async () => {
 });
 
 describe('AccountPreferencesSection — persistence', () => {
-  it('enhance-by-default persists via setProductPref', () => {
+  // RE-AIMED 2026-12-26: an enhancement is ordered at its own page, one at a time, at a price shown first. No switch orders one by default.
+  it('no switch enhances new settlements by default; the other defaults stand', () => {
     render(<AccountPreferencesSection />);
-    // Label moved to the house voice ("Narrate ...", never "AI"); the pref key is unchanged.
-    flip('Enhance new settlements by default');
-    expect(setProductPref).toHaveBeenCalledWith('aiPolishDefault', true);
+    expect(screen.getByLabelText('Default PDF style')).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/enhance new settlements/i);
   });
 
   it('PDF style persists via setProductPref', () => {

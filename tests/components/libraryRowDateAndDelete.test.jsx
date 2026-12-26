@@ -58,7 +58,7 @@ describe('a Library row (section G)', () => {
   // THE OWNER'S ORDER OF 2026-12-14 (N-145 point 7): a frozen save can be deleted. The Library gives it the Delete
   // every other save has, with its one confirming question; nothing else of a frozen save changes. The hosted side
   // already lets its owner erase it (migration 179's delete policy and batch delete, read, not changed).
-  it('a frozen save has the same Delete, with its one confirming question, and keeps Reactivate and Export', () => {
+  it('a frozen save has the same Delete, with its one confirming question, and keeps Reactivate', () => {
     const frozen = { ...save, accessState: 'inactive_plan' };
     const setDeleteId = vi.fn();
     const deleteConfirmed = vi.fn();
@@ -75,7 +75,7 @@ describe('a Library row (section G)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Delete', exact: true }));
     expect(deleteConfirmed).toHaveBeenCalledWith('s-1');
     expect(screen.getByRole('button', { name: /Reactivate/ }), 'Reactivate stays').toBeTruthy();
-    expect(screen.getByRole('button', { name: /Export PDF/ }), 'Export stays').toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Export PDF/ }), 'no card exports (2026-12-26: a PDF is made on the page Exports)').toBeNull(); // anchored: Reactivate above
     expect(screen.queryByRole('button', { name: 'Visit Greenhollow' }), 'a frozen save still does not open').toBeNull();
   });
 });

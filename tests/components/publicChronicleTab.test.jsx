@@ -92,17 +92,17 @@ describe('collectChronicle: the maker\'s events of play', () => {
 describe('what is said before an enhancement is sent (sibling rename pin)', () => {
   // RE-AIMED (the owner's order of 2026-12-26): the question "Send campaign context?" is a row and a line of the order that every enhancement
   // is confirmed in (enhance/OrderSheet.jsx, its words in copy/enhance.js); the pin follows the copy.
-  test('the order names the maker\'s instructions, says that the facts stay and that GM notes are never sent, and never speaks of AI guidance', async () => {
+  test('the order names the maker\'s instructions, says that today’s text stays and that GM notes are never sent, and never speaks of AI guidance', async () => {
     const { readFileSync } = await import('node:fs');
     const { join } = await import('node:path');
     // import.meta.url is not a file: URL under jsdom; vitest runs from the repo root.
     const read = (/** @type {string[]} */ ...p) => readFileSync(join(process.cwd(), 'src', ...p), 'utf8');
     const words = read('copy', 'enhance.js');
     expect(words).toMatch(/instructions: 'Your instructions'/);
-    expect(words).toMatch(/The settlement’s facts stay as they are, and GM notes are never sent\./);
+    expect(words).toMatch(/Today’s text stays under Simulated, and GM notes are never sent\./);
     const order = read('components', 'enhance', 'OrderSheet.jsx');
     expect(order).toMatch(/\[w\.instructions, ENHANCE\.instructions\(words\)\]/);
-    expect(order).toMatch(/ENHANCE\.facts/);
+    expect(order).toMatch(/ENHANCE\.taken/);
     // And no stale words of the old question stand in either, or in the container it was asked in.
     for (const src of [words, order, read('components', 'OutputContainer.jsx')]) expect(src).not.toMatch(/Send (AI guidance|campaign context)\?/); // anchored: each file is read above
   });

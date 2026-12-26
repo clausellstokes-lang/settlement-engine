@@ -184,7 +184,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         <LegalP>
           An enhancement is paid in credits, and each is paid in full. The price depends on the length of the
           settlement and on the scribe you choose, and you see it before you order. The credits are taken when
-          you press “Enhance”, and given back if the enhancement fails. If a part of it could not be written, its
+          you press “Enhance”, and given back if the enhancement fails. If a part of it could not be finished, its
           share of the credits comes back.
         </LegalP>
         <LegalP>

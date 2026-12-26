@@ -261,7 +261,7 @@ describe('R-5b — Create-flow NPC authoring follows the viewerCanAuthor authori
     ['a viewer with no tier', {}],
     // A wholly absent `auth` is NOT pinned here on purpose. authSlice.js:103
     // always seeds `auth` as an object, and sibling dossier components rely on
-    // that (WelcomeCreditCard.jsx:54 reads `s.auth.tier` unguarded and throws on
+    // that (they read `s.auth.tier` unguarded and throw on
     // null), so the fixture would assert against an unreachable store shape and
     // fail inside an unrelated component. viewerCanAuthor's own null-state
     // fail-closed behaviour is pinned at the chokepoint instead.

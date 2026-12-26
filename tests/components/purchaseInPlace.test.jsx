@@ -49,12 +49,20 @@ describe('MONEY $1: the purchase part unfolds in the page\'s flow', () => {
 
   // RE-AIMED: OLD while purchases were closed every pack of the part was refused; NEW the packs' one home, the pricing
   // page, draws every pack and, while purchases are closed (this build), no pack can be bought: no buy control is drawn.
-  test('the gate holds: while purchases are closed every pack is refused', () => {
+  // RE-AIMED 2026-12-26 (the owner: "open the credits though"): credits have a switch of their own. Open, as shipped, each pack is sold; closed, none is drawn.
+  test('the gate holds: while credits are closed no pack is offered', () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const rows = container.querySelectorAll('table.pr-packs tbody tr');
     expect(rows.length).toBe(Object.values(getActivePacks()).length);
     expect(rows.length).toBeGreaterThan(0);
-    expect(screen.queryAllByRole('button', { name: /^Buy /i }).filter((b) => !b.disabled)).toEqual([]);
+    expect(screen.getAllByRole('button', { name: /^Buy /i }).filter((b) => !b.disabled)).toHaveLength(rows.length);
+    cleanup();
+    vi.stubEnv('VITE_CREDITS_OPEN', 'false');
+    const closed = render(<PricingPage onNavigate={() => {}} />);
+    expect(closed.container.querySelector('table.pr-plans'), 'anchor: the plans stand').toBeTruthy();
+    expect(closed.container.querySelectorAll('table.pr-packs tbody tr')).toHaveLength(0);
+    expect(screen.queryAllByRole('button', { name: /^Buy /i })).toEqual([]);
+    vi.unstubAllEnvs();
   });
 
   // RE-AIMED: OLD App drew the part once, among the site's notices inside <main>; NEW App draws it nowhere and imports

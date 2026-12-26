@@ -21,7 +21,6 @@ const ALLOWED = Object.freeze({
   'src/components/new/tabs/RumorsTab.jsx': { savedSettlements: 1, why: 'the eyes of the maker\'s live page, found by its save id; a past page hands none' },
   'src/components/dossier/NotesLeaveGuard.jsx': { savedSettlements: 1, why: 'the question before leaving unsaved notes; not mounted on a past page' },
   'src/components/dossier/CascadePreviewPanel.jsx': { savedSettlements: 1, why: 'the pending changes; not mounted on a past page' },
-  'src/components/dossier/WelcomeCreditCard.jsx': { savedSettlements: 1, why: 'a made draft\'s card; not mounted where the dossier is read only' },
   'src/components/dossier/WorkbenchFactionRename.jsx': { aiDailyLife: 1, why: 'the workbench; not mounted on a past page' },
   'src/components/organic/DossierRail.jsx': { aiDailyLife: 1, why: 'which of the owner\'s own lines stand; a past page is handed its lines and prints none of these' },
   'src/components/organic/DraftActions.jsx': { savedSettlements: 1, why: 'a made draft\'s controls; not mounted on a past page' },

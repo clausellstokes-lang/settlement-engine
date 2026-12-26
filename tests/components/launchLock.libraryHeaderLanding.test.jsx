@@ -41,7 +41,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 // holds the line with every press it can have; both branches are held in tests/ui/bookmarkLinesSwitch.test.jsx.
 const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
 vi.mock('../../src/config/bookmarkLines.js', () => ({
-  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; }, NEW_CAMPAIGN_SHOWN: false,
+  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; }, NEW_CAMPAIGN_SHOWN: false, EXPORT_LINE_SHOWN: false,
 }));
 import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';

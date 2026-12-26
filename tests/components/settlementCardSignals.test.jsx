@@ -126,10 +126,12 @@ describe('SettlementCard — AUDIT-2.2 frozen-card read-only export', () => {
     settlement: { economicState: { prosperity: 'Comfortable' }, config: {} },
   };
 
-  it('offers a read-only Export PDF alongside Reactivate on a frozen card', () => {
+  // RE-AIMED 2026-12-26 (the owner: no "Export" but on the page Exports): the frozen card keeps Reactivate alone; what stood behind the line is held, with
+  // the line open, by exportLaunchTeaser.test.jsx and frozenExportReadsItsRow.test.jsx.
+  it('offers Reactivate and no export on a frozen card', () => {
     render(<SettlementCard s={frozenSave} {...baseProps} currentCampaignId={null} canReactivate={false} />);
-    expect(screen.getByRole('button', { name: /export pdf/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /reactivate/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /export pdf/i })).toBeNull();
     // The frozen export is NOT the simulation-resuming Visit action (the word was Open until LAST LOOKS; neither stands here).
     expect(screen.queryByRole('button', { name: /(open|visit) ashfen/i })).toBeNull();
   });

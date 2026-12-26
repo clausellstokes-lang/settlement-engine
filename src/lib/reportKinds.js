@@ -32,6 +32,7 @@ export const REPORT_KINDS = Object.freeze({
   'dossier.edit.words': 'Saving the maker\u2019s own words',
   'dossier.edit.version': 'Previewing, taking or restoring a version',
   'dossier.edit.undo': 'Undo and Redo',
+  'dossier.edit.enhanced': 'Laying an enhancement on its settlement',
 
   'dossier.save.first': 'The first save',
   'dossier.save.again': 'A later save',

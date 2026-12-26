@@ -105,7 +105,7 @@ describe('"Your order"', () => {
     expect(/** @type {HTMLInputElement} */ (screen.getAllByRole('radio')[0]).checked).toBe(true);
     fireEvent.click(gold(new RegExp(`^Go to checkout: ${smallest.price.replace(/[$.]/g, '\\$&')}$`)));
     await waitFor(() => expect(startCheckout).toHaveBeenCalledTimes(1));
-    expect(startCheckout).toHaveBeenCalledWith(smallest.key, { returnTo: expect.stringMatching(/^\/.*s-1$/), openToMe: false, stillWanted: expect.any(Function) });
+    expect(startCheckout).toHaveBeenCalledWith(smallest.key, { boughtFrom: 'order', returnTo: expect.stringMatching(/^\/.*s-1$/), openToMe: false, stillWanted: expect.any(Function) });
     expect(waitingOrder('s-1', 'success')).toMatchObject({ choice: 'fine', order: true, had: 4, paid: true });
   });
   test('back from the checkout with the credits not here yet: it waits, and offers neither a pack nor a press', () => {

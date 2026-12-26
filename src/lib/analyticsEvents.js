@@ -77,8 +77,10 @@ export { EDIT_KINDS };
  *  rev 16: suggestions_seen and names_picked join, and generation_completed says which fields
  *  were chosen by hand (chosen, age, content, neighbour, resources). Codes alone.
  *  rev 17: place_changed joins (a saved change of a settlement's own place or of its resources). Codes alone.
- *  rev 18: settlement_measured joins (how a settlement stands when it is forged, and at each Save that changes it). Codes alone. */
-export const EVENTS_REV = 18;
+ *  rev 18: settlement_measured joins (how a settlement stands when it is forged, and at each Save that changes it). Codes alone.
+ *  rev 19: the enhancement page, its order, the credits and the two PDFs join (ten names and four of credits: lib/enhanceEvents.js); the run's
+ *  three events carry `choice`; the two names of the free enhancement leave the list. Codes, bands and credits alone. */
+export const EVENTS_REV = 19;
 
 export const EVENTS = Object.freeze({
   // ── Minimum 4-event funnel ─────────────────────────────────────────────
@@ -103,8 +105,6 @@ export const EVENTS = Object.freeze({
   PRICING_MOMENT_SHOWN:           'pricing_moment_shown',
   PRICING_MOMENT_CLICKED:         'pricing_moment_clicked',
   PRICING_MOMENT_DISMISSED:       'pricing_moment_dismissed',
-  WELCOME_CREDIT_GRANTED:         'welcome_credit_granted',
-  WELCOME_CREDIT_SPENT:           'welcome_credit_spent',
   DOSSIER_GROUP_TAB_CLICKED:      'dossier_group_tab_clicked',
   SIMULATION_DRAWER_OPENED:       'simulation_drawer_opened',
   EDIT_PENDING_QUEUED:            'edit_pending_queued',
@@ -336,6 +336,37 @@ export const EVENTS = Object.freeze({
   // settlement holds: dearer, cheaper, top_price, stopped, short, bought, prosperity, health, food, safety, defence, legitimacy, strongest,
   // lead, unity, conflicts }. Every value is a code of a closed list; shares, counts and points are bands.
   SETTLEMENT_MEASURED:            'settlement_measured',
+
+  // ── The enhancement and its credits (rev 19; sent by lib/enhanceEvents.js and lib/stripe.js) ──
+  // Never a word of the field, of a text or of a name. `choice` is a scribe's key, `pack` a pack's, `credits` a price in credits.
+  // { from: 'bookmark'|'page'|'head'|'checkout', state: 'open'|'closed'|'unsaved', enhanced }
+  ENHANCEMENT_PAGE_VIEWED:        'enhancement_page_viewed',
+  // { outcome: 'ok'|'failed', size_band, wait_band }
+  ENHANCEMENT_QUOTED:             'enhancement_quoted',
+  // { choice }
+  ENHANCEMENT_CHOICE_CHANGED:     'enhancement_choice_changed',
+  // { choice, credits, enough, field_band }
+  ENHANCEMENT_ORDER_SHOWN:        'enhancement_order_shown',
+  // { choice, enough }
+  ENHANCEMENT_ORDER_CLOSED:       'enhancement_order_closed',
+  // { choice, credits, again, field_band, own_words_band }
+  ENHANCEMENT_ORDERED:            'enhancement_ordered',
+  // { choice, credits }
+  ENHANCEMENT_PRICE_CHANGED:      'enhancement_price_changed',
+  // { kind: 'full'|'players', outcome: 'made'|'failed', age_band }
+  ENHANCEMENT_PDF:                'enhancement_pdf',
+  // { kind }: a text written by hand over an enhanced one, by the kind of its part
+  ENHANCEMENT_TEXT_EDITED:        'enhancement_text_edited',
+  // { age_band }
+  ENHANCEMENT_REMOVED:            'enhancement_removed',
+  // { from: 'page'|'order'|'pricing', balance_band }
+  CREDITS_WINDOW_SHOWN:           'credits_window_shown',
+  // { pack }
+  CREDITS_PACK_CHOSEN:            'credits_pack_chosen',
+  // { pack, from: 'page'|'order'|'pricing' }
+  CREDITS_CHECKOUT_STARTED:       'credits_checkout_started',
+  // { outcome: 'success'|'cancelled', pack }
+  CREDITS_CHECKOUT_RETURNED:      'credits_checkout_returned',
 });
 
 /**

@@ -35,7 +35,7 @@ Defined at `src/lib/analytics.js:48-106`. All keep their names and remain `essen
 `upgrade_after_neighbor_clicked`, `wow_reveal_shown`, `wow_reveal_completed`,
 `save_button_clicked`, `save_signup_intent_opened`, `save_signup_intent_fulfilled`,
 `pricing_moment_shown`, `pricing_moment_clicked`, `pricing_moment_dismissed`,
-`welcome_credit_granted`, `welcome_credit_spent`, `anon_cap_unlock_shown`,
+`anon_cap_unlock_shown`,
 `locked_destination_shown`, `dossier_group_tab_clicked`, `simulation_drawer_opened`,
 `edit_mode_toggled`, `edit_pending_queued`, `edit_cascade_previewed`, `edit_committed`,
 `edit_reverted`, `workshop_opened`, `workshop_locked_shown`, `map_routes_mode_entered`,
@@ -120,9 +120,9 @@ Costs and types from the `generate-narrative` edge function: `narrative` 3cr / `
 
 | Constant | Event | Class | Trigger | Props | Question |
 |---|---|---|---|---|---|
-| `AI_GENERATION_STARTED` | `ai_generation_started` | essential | `aiSlice.js` before each `generateNarrative(type,…)` call + chronicle path | `{ type:'narrative'\|'daily_life'\|'progression'\|'chronicle', fast_variant, credits_cost, credits_remaining_band, is_regeneration, edits_since_last_ai_count, minutes_since_generation_band, canon_phase, content_hash }` | **when users AI-polish relative to editing** (the timing dataset) |
-| `AI_GENERATION_COMPLETED` | `ai_generation_completed` | essential | aiSlice success path (richer than existing `ai_narrative_completed`, which stays for funnel continuity) | `{ type, duration_band, partial_failure, failed_field_count }` | AI reliability/latency |
-| `AI_GENERATION_FAILED` | `ai_generation_failed` | essential | aiSlice catch / `setAiError` | `{ type, error_kind:'credits'\|'network'\|'server'\|'aborted'\|'verifier_hard' }` | failure taxonomy |
+| `AI_GENERATION_STARTED` | `ai_generation_started` | essential | `aiSlice.js` before each `generateNarrative(type,…)` call + chronicle path | `{ choice (an enhancement's scribe), type:'narrative'\|'daily_life'\|'progression'\|'chronicle', fast_variant, credits_cost, credits_remaining_band, is_regeneration, edits_since_last_ai_count, minutes_since_generation_band, canon_phase, content_hash }` | **when users AI-polish relative to editing** (the timing dataset) |
+| `AI_GENERATION_COMPLETED` | `ai_generation_completed` | essential | aiSlice success path (richer than existing `ai_narrative_completed`, which stays for funnel continuity) | `{ choice (an enhancement's scribe), type, duration_band, partial_failure, failed_field_count }` | AI reliability/latency |
+| `AI_GENERATION_FAILED` | `ai_generation_failed` | essential | aiSlice catch / `setAiError` | `{ choice (an enhancement's scribe), type, error_kind:'credits'\|'network'\|'server'\|'aborted'\|'verifier_hard' }` | failure taxonomy |
 | `AI_VERIFIER_REPORT` | `ai_verifier_report` | essential | `setAiSettlement` → verifier site (`aiSlice.js` ~:188) | `{ type, ok, invented, removed, renamed, contradicted, canon_changed, history_dropped, hard_violation_count }` | is the AI overlay drifting from canon |
 | `NARRATIVE_VIEW_TOGGLED` | `narrative_view_toggled` | essential | `showNarrative` toggle in aiSlice | `{ to_mode:'raw'\|'ai', has_daily_life }` | do users read AI output after paying |
 | `AI_NARRATIVE_STALE_DETECTED` | `ai_narrative_stale_detected` | essential | stale banner render (fingerprint mismatch vs `aiSourceFingerprint`), session-deduped via `useFunnelEvent` | `{ edits_since_count, change_class }` | drift pressure on the regenerate loop |
@@ -226,6 +226,27 @@ statuses: `queued | applied | ignored | expired | resolved`.
 > (`PrivacySettings`, surface `account`). DNT is a hard override of all telemetry.
 > Server side: migration 051 sets `profiles.telemetry_consent` research default to
 > true for NEW ROWS ONLY (existing rows are never mass-updated).
+
+### The enhancement and its credits (rev 19)
+
+Sent by one helper each in `src/lib/enhanceEvents.js`; what the checkout says, by `src/lib/stripe.js`. All essential. No word of the field, of a text or of a name is ever sent.
+
+| Event | Sent when | Props | Question answered |
+|---|---|---|---|
+| `enhancement_page_viewed` | the page Enhancement opens | `{ from:'bookmark'\|'page'\|'head'\|'checkout', state:'open'\|'closed'\|'unsaved', enhanced }` | how the page is found |
+| `enhancement_quoted` | the server answered with the prices, or did not | `{ outcome:'ok'\|'failed', size_band (the settlement's size), wait_band:'under_1s'\|'under_3s'\|'under_10s'\|'over_10s' }` | how long a price takes |
+| `enhancement_choice_changed` | another scribe is chosen | `{ choice }` | which scribe is wanted |
+| `enhancement_order_shown` | "Your order" is open and its price and credits are known | `{ choice, credits, enough, field_band:'none'\|'short'\|'middle'\|'long' }` | how many have enough credits |
+| `enhancement_order_closed` | it is closed without a press | `{ choice, enough }` | where an order is left |
+| `enhancement_ordered` | the server has begun | `{ choice, credits, again, field_band, own_words_band:'none'\|'few'\|'some'\|'many' }` | what is ordered, and how often again |
+| `enhancement_price_changed` | the price rose since it was shown | `{ choice, credits }` | how often a price moves |
+| `enhancement_pdf` | one of an enhancement's two PDFs was made, or was not | `{ kind:'full'\|'players', outcome:'made'\|'failed', age_band:'day'\|'week'\|'month'\|'older'\|'unknown' }` | which PDF is wanted, and when |
+| `enhancement_text_edited` | a text is written by hand over an enhanced one | `{ kind (of its part) }` | which texts are not good enough |
+| `enhancement_removed` | "Remove enhancement" is confirmed | `{ age_band }` | who takes it away |
+| `credits_window_shown` | packs are on the screen | `{ from:'page'\|'order'\|'pricing', balance_band:'none'\|'to_10'\|'to_25'\|'to_60'\|'over_60'\|'unlimited'\|'unknown' }` | where credits are looked at |
+| `credits_pack_chosen` | a pack is chosen in a pop-up | `{ pack }` | which pack is wanted |
+| `credits_checkout_started` | the reader is taken to the payment page | `{ pack, from }` | where a purchase begins |
+| `credits_checkout_returned` | the server confirmed the payment, or the reader turned back | `{ outcome:'success'\|'cancelled', pack }` | how many purchases end |
 
 ---
 

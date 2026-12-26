@@ -103,7 +103,7 @@ export const USAGE_CODES = Object.freeze({
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
     notes: { name: 'GM’s Tab', acts: { saved: 'Saved', failed: 'Not saved' } },
-    versions: { name: 'Versions', acts: { chosen: 'Chose a version', preview: 'Previewed a version', preview_end: 'Left the preview', saved: 'Took a snapshot', restored: 'Restored a version', failed: 'Was not carried out' } },
+    versions: { name: 'Versions', acts: { chosen: 'Chose a version', preview: 'Previewed a version', preview_end: 'Left the preview', saved: 'Took a snapshot', restored: 'Restored a version', failed: 'Was not carried out' }, parts: { before: 'Before enhancing', enhanced: 'Enhanced' } },
     chronicle: {
       name: 'Chronicle',
       acts: {
@@ -169,7 +169,7 @@ export const USAGE_CODES = Object.freeze({
     dossier_services: 'Services', dossier_economics: 'Economics', dossier_resources: 'Resources', dossier_power: 'Power', dossier_defense: 'Defence', dossier_magic: 'Magic',
     dossier_viability: 'Outlook', dossier_npcs: 'NPCs', dossier_relationships: 'Relationships', dossier_daily_life: 'Daily life', dossier_traditions: 'Traditions', dossier_history: 'History',
     dossier_rumors: 'Rumours', dossier_war: 'War', dossier_faith: 'Faith', dossier_chronicle: 'Chronicle', dossier_dm_notes: 'GM notes', dossier_ai_notes: 'Enhancement',
-    dossier_versions: 'Versions', dossier_community_sharing: 'Sharing', dossier_community_comments: 'Comments', dossier_community_description: 'Description',
+    dossier_exports: 'Exports', dossier_versions: 'Versions', dossier_community_sharing: 'Sharing', dossier_community_comments: 'Comments', dossier_community_description: 'Description',
     dossier_community_maker: 'By this maker', dossier_other: 'Another page of a settlement',
   },
   speeds: { first_page: 'First page ready', dossier_page: 'A page of a settlement drawn', forge: 'Forging', save: 'Saving to the Library', save_changes: 'Saving changes' },

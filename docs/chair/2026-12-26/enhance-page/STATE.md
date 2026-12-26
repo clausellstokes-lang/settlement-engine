@@ -33,10 +33,22 @@
 - "Export dossier" is no line of any bookmark and "Export PDF" no press of a Library card (EXPORT_LINE_SHOWN in src/config/bookmarkLines.js).
   A settlement put aside for want of a plan had that one press as its only way to a PDF.
 
-## NOT BUILT YET
-- The events of telemetry. The Admin page and the dictionary's companions wait until after the opening.
-- The tests of the old shape: being turned to the new one, file by file. tests/components/dossierPhoneFloorAllViews.test.jsx holds Summary/Overview at 20,
-  as the joined copy measured it; this lane and its base alone measure 19.
+- (c) TESTS OF THE OLD SHAPE, first half: the files under tests/components from a to t that this lane made red, and those of design, docs and lib seen so far.
+- (d) TELEMETRY: src/lib/enhanceEvents.js, one helper for each event of the order; the checkout's own three words in src/lib/stripe.js; rev 19 of the list; the
+  dictionary generated anew and the taxonomy written. A restore says "before" or "enhanced". "Exports" is a counted page. The two events of the free
+  enhancement are gone. THE SERVER'S COPY of the list (supabase/functions/_shared/analyticsEventsBundle.js) is the engine's: `npm run build:edge-shared` at
+  the join, or the server refuses the new names.
+- An enhancement that cannot be laid on its settlement is told as a fault (kind dossier.edit.enhanced in src/lib/reportKinds.js).
+
+## OPEN
+- The rest of the tests of the old shape. Red and mine, not turned yet: tests/lint/accountButtons.walker, appVoice.walker, tests/docs/brandAndStyle,
+  tests/design/pricingGround, tests/components/phoneChromeFloor.census, tests/edgeFunctions/contracts (three cases on the old words of the campaign
+  context in NotesTab), tests/store/narrationBreaksOff, narrationNotices, freeFirstNarration, tests/copy/pins/legal-*. To compare with the base first:
+  pageCensus.walker (P18), beastsGradeOneReader, defenceFactReaders. Not run yet: tests/lint from e on, tests/security, tests/store, tests/ui, tests/utils.
+  Next command: list the test files after "tests/lint/e", run them through scripts/gate-mutex.sh in parts of about 100, compare each red one with 4c435c4b26.
+- tests/components/dossierPhoneFloorAllViews.test.jsx holds Summary/Overview at 20, as the joined copy measured it; this lane and its base alone measure 19.
+- The last gates (build, first-paint ceiling with the longer list of events, boot smoke), the photographs taken out, "ENHANCE PAGE END:".
+- The Admin page of the enhancement waits until after the opening.
 
 ## THE PHOTOGRAPHS (docs/chair/2026-12-26/enhance-page/look/)
 01 and 02 the page at 1180, day and night. 03 "Actions" open at 820. 04 the page at 820 by night. 05 and 06 a phone of 402. 07 Exports at 1180, 08 at

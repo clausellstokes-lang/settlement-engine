@@ -39,7 +39,7 @@ export default function VersionPreview({ shown, hookNames, onExit }) {
       } catch (error) { tellBroken('edit.version', error, past.settlement?._seed); /* the road did not load: nothing was written */ }
       if (done.told === 'done') {
         rememberChange(useStore.getState, set, saveId, { road: 'version', before: done.before, after: done.after, version: { at: version.at, name: version.name, kind: version.kind } });
-        usedTool('versions', 'restored');
+        usedTool('versions', 'restored', { part: version.kind === 'before' ? 'before' : version.kind === 'enhanced' ? 'enhanced' : undefined });
         return;
       }
       if (done.told === 'same') { usedTool('versions', 'preview_end'); onExit(); return; } // nothing was written: the preview is left, and that is all

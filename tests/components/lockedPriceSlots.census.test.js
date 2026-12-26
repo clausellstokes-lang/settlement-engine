@@ -39,7 +39,7 @@
 import { describe, expect, test } from 'vitest';
 
 import { ENTITLEMENT_LADDER } from '../../src/config/entitlementLadder.js';
-import { getVisibleTiers, SINGLE_DOSSIER } from '../../src/config/pricing.js';
+import { getVisibleTiers, SINGLE_DOSSIER_ON_SALE } from '../../src/config/pricing.js';
 import { en, tierPriceSlot, tOptional } from '../../src/copy/index.js';
 import { purchasesOpen } from '../../src/lib/launchGate.js';
 
@@ -210,7 +210,7 @@ describe('THE TIER-CARD SLOTS UNDER THE PURCHASE LOCK', () => {
       + 'admit it. The render marks any currency-bearing cell automatically, so this is not a bug report '
       + '- it is the list moving. Re-read whether the new figure should be on a public ladder at all, '
       + 'then record it here.\n',
-    ).toEqual([`export-bundle.free = ${SINGLE_DOSSIER.priceLabel} per settlement`]);
+    ).toEqual([]); // 2026-12-26: the single PDF is off sale (config/pricing.js :: SINGLE_DOSSIER_ON_SALE), and its row was the one cell with a figure
   });
 
   test('THE ADJACENT MONEY SURFACES are named, so nothing is hidden by scope', () => {
@@ -219,7 +219,7 @@ describe('THE TIER-CARD SLOTS UNDER THE PURCHASE LOCK', () => {
     // credit packs are priced offers, not plan standings. They are enumerated here so
     // "the census covered the tier cards" cannot be read as "nothing else quotes money",
     // and so a chair asking the wider question has the list already measured.
-    expect(en.pricing.singleDossier.priceLabel).toBe('$2.99');
+    expect(SINGLE_DOSSIER_ON_SALE, 'the single PDF is on sale again: it is a money surface, rule on it').toBe(false);
     expect(en.pricing.creditPacks.perEach).toBe('{price}');
     // Both wear the lock where the owner's 2026-09-16 order put it — on the control.
     // (The controls themselves are pinned in tests/components/launchLock.pricing.test.jsx;
@@ -228,6 +228,6 @@ describe('THE TIER-CARD SLOTS UNDER THE PURCHASE LOCK', () => {
       const block = en.pricing[key];
       return block && typeof block === 'object' && typeof block.priceLabel === 'string';
     });
-    expect(moneyRows, 'a NEW priced block appeared under pricing.* — rule on it').toEqual(['singleDossier']);
+    expect(moneyRows, 'a NEW priced block appeared under pricing.* — rule on it').toEqual([]); // the single PDF's block left the copy with its sale
   });
 });

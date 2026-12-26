@@ -12,7 +12,7 @@
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 const store = vi.hoisted(() => ({ state: /** @type {Record<string, any>} */ ({}) }));
 vi.mock('../../src/store/index.js', () => {
@@ -36,7 +36,7 @@ import AvailableAtLaunchPill from '../../src/components/primitives/AvailableAtLa
 import LaunchGatedExport from '../../src/components/primitives/LaunchGatedExport.jsx';
 import AvailableAtLaunchDialog from '../../src/components/primitives/AvailableAtLaunchDialog.jsx';
 import DossierNarrativeButtons from '../../src/components/dossier/DossierNarrativeButtons.jsx';
-import WelcomeCreditCard from '../../src/components/dossier/WelcomeCreditCard.jsx';
+import BrassPlate from '../../src/components/enhance/BrassPlate.jsx';
 import AccountMenu from '../../src/components/AccountMenu.jsx';
 import { layoutArrow } from '../../src/components/nav/arrowGeometry.js';
 import { launchControlsShown, purchasesOpen } from '../../src/lib/launchGate.js';
@@ -167,21 +167,20 @@ describe('(B) rows 21 and 22: the AI pass works, so it stays, in the AI kind whi
     expect(screen.getByRole('button', { name: 'Enhance again' }).getAttribute('data-skin')).toBe('launch');
   });
 
-  const WELCOME = () => {
-    store.state = { auth: { tier: 'free', user: { id: 'u1' } }, savedSettlements: [{}], requestNarrative: vi.fn(), settlement: { tier: 'town' } };
-  };
-  test('row 22, off: the welcome card stands whole and its "Enhance this town" has no skin', async () => {
-    WELCOME();
-    render(<WelcomeCreditCard saveId="s1" />);
-    const narrate = await screen.findByRole('button', { name: /^Enhance this / });
-    expect(screen.getByText('One free enhancement')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Maybe later' })).toBeTruthy();
-    expect(narrate.getAttribute('data-skin')).toBeNull();
+  // RE-AIMED 2026-12-26 (the owner: nothing is free): the welcome card and its free enhancement are gone. Credits are bought, and the press that
+  // buys them on the page "Enhancement" works today, so it is an ink blot with no launch skin, whatever the switch says.
+  const plate = (/** @type {boolean} */ phone) => render(<BrassPlate label="Your credits" figure="12" press="Purchase more credits" onPress={() => {}} phone={phone} />);
+  test('row 22, off: the press that buys credits has no skin, at a desk and on a phone', () => {
+    for (const phone of [false, true]) {
+      plate(phone);
+      expect(screen.getByRole('button', { name: 'Purchase more credits' }).getAttribute('data-skin'), `phone ${phone}`).toBeNull();
+      cleanup();
+    }
   });
-  test('row 22, on: its button wears the launch skin, as before', async () => {
+  test('row 22, on: it has none either, since it is no launch control', () => {
     switchOn();
-    WELCOME();
-    render(<WelcomeCreditCard saveId="s1" />);
-    await waitFor(() => expect(screen.getByRole('button', { name: /^Enhance this / }).getAttribute('data-skin')).toBe('launch'));
+    plate(false);
+    expect(screen.getByRole('button', { name: 'Purchase more credits' }).getAttribute('data-skin')).toBeNull();
+    expect(skinned()).toBe(0);
   });
 });

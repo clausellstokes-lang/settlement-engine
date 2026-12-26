@@ -187,7 +187,7 @@ export const pricingPage = {
       },
       {
         q: 'What if an enhancement fails?',
-        a: 'Its credits come back, and the settlement stays as it was. If a part of it could not be written, its share of the credits comes back. It goes on if you leave the page, and the text is kept when it is done. A finished one cannot be returned.',
+        a: 'Its credits come back, and the settlement stays as it was. If a part of it could not be finished, its share of the credits comes back. It goes on if you leave the page, and the text is kept when it is done. A finished one cannot be returned.',
       },
       {
         q: 'Do I need a card to try it?',

@@ -126,7 +126,7 @@ import { clearPendingDossier, readPendingDossierByToken, stashPendingDossier } f
 
 const OLD = 'o'.repeat(40);
 const MINE = 'm'.repeat(40);
-const LINE = 'Your dossier PDF is unlocked. Download it with “Export dossier”.'; // RE-AIMED: sheet 7, row 760
+const LINE = 'Your dossier PDF is unlocked. You find it under GM’s Tab, then Exports.'; // RE-AIMED: sheet 7, row 760
 const back = (mark) => window.history.replaceState(null, '', `/create?checkout=success&product=single_dossier&session_id=cs_test_1${mark ? `&dt=${mark}` : ''}`);
 const WAITS = 'Confirming your purchase…';
 const ON_ITS_WAY = 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.';

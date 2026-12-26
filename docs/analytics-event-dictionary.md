@@ -15,8 +15,8 @@ in `src/lib/analyticsEvents.js`, and carries a class in the parallel `EVENT_CLAS
 Props are coarse by construction — enums, bands, counts, booleans, hashes; never names,
 prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamps).
 
-- **EVENTS_REV:** 18
-- **Events:** 108 total — 105 essential, 3 research
+- **EVENTS_REV:** 19
+- **Events:** 120 total — 117 essential, 3 research
 - **Research class** requires explicit opt-in (built + mirrored only under `research` consent, re-clamped server-side).
 - **Enriched props** below are the actual top-level keys the bound extractor emits (code-derived); events built inline at the call site show `—` and are documented in the taxonomy.
 
@@ -51,8 +51,6 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `PRICING_MOMENT_SHOWN` | `pricing_moment_shown` | essential | — |
 | `PRICING_MOMENT_CLICKED` | `pricing_moment_clicked` | essential | — |
 | `PRICING_MOMENT_DISMISSED` | `pricing_moment_dismissed` | essential | — |
-| `WELCOME_CREDIT_GRANTED` | `welcome_credit_granted` | essential | — |
-| `WELCOME_CREDIT_SPENT` | `welcome_credit_spent` | essential | — |
 | `DOSSIER_GROUP_TAB_CLICKED` | `dossier_group_tab_clicked` | essential | — |
 | `SIMULATION_DRAWER_OPENED` | `simulation_drawer_opened` | essential | — |
 | `EDIT_PENDING_QUEUED` | `edit_pending_queued` | essential | — |
@@ -217,6 +215,25 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `NAMES_PICKED` | `names_picked` | essential | — |
 | `PLACE_CHANGED` | `place_changed` | essential | — |
 | `SETTLEMENT_MEASURED` | `settlement_measured` | essential | — |
+
+## The enhancement and its credits (rev 19; sent by lib/enhanceEvents.js and lib/stripe.js)
+
+| Constant | Event | Class | Enriched props (code-derived) |
+|---|---|---|---|
+| `ENHANCEMENT_PAGE_VIEWED` | `enhancement_page_viewed` | essential | — |
+| `ENHANCEMENT_QUOTED` | `enhancement_quoted` | essential | — |
+| `ENHANCEMENT_CHOICE_CHANGED` | `enhancement_choice_changed` | essential | — |
+| `ENHANCEMENT_ORDER_SHOWN` | `enhancement_order_shown` | essential | — |
+| `ENHANCEMENT_ORDER_CLOSED` | `enhancement_order_closed` | essential | — |
+| `ENHANCEMENT_ORDERED` | `enhancement_ordered` | essential | — |
+| `ENHANCEMENT_PRICE_CHANGED` | `enhancement_price_changed` | essential | — |
+| `ENHANCEMENT_PDF` | `enhancement_pdf` | essential | — |
+| `ENHANCEMENT_TEXT_EDITED` | `enhancement_text_edited` | essential | — |
+| `ENHANCEMENT_REMOVED` | `enhancement_removed` | essential | — |
+| `CREDITS_WINDOW_SHOWN` | `credits_window_shown` | essential | — |
+| `CREDITS_PACK_CHOSEN` | `credits_pack_chosen` | essential | — |
+| `CREDITS_CHECKOUT_STARTED` | `credits_checkout_started` | essential | — |
+| `CREDITS_CHECKOUT_RETURNED` | `credits_checkout_returned` | essential | — |
 
 ## Simulation class (simulation) — engine evidence, never user telemetry
 

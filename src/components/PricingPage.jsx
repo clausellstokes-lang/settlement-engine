@@ -20,7 +20,7 @@
  * is /?view=pricing — set by the footer + header CTA.
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from '../store/index.js';
 import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -37,6 +37,7 @@ import { useCopy } from '../hooks/useCopy.js';
 import { useFlag } from '../lib/flags.js';
 import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import { creditsOpen, purchasesOpen } from '../lib/launchGate.js';
+import { balanceBand, sawCredits } from '../lib/enhanceEvents.js';
 import { SCRIBES_IN_WORDS } from '../config/enhanceChoices.js';
 // The site grammar and the wash (SITE-PAGE PRICING): imported here, so they arrive with this
 // page's chunk and never with the landing's first paint.
@@ -109,6 +110,15 @@ export default function PricingPage({ onNavigate }) {
 
   const tiers = getVisibleTiers();
   const packs = Object.values(getActivePacks());
+  // The packs were seen here: counted once, when the account and its credits have been read.
+  const packsSeen = useRef(false);
+  const balance = useStore(s => s.creditBalance ?? null);
+  const balanceKnown = useStore(s => !s.auth.loading && (s.auth.tier === 'anon' || s.creditBalance != null || !!s.creditReadFailed));
+  useEffect(() => {
+    if (packsSeen.current || !balanceKnown || !creditsOpen()) return;
+    packsSeen.current = true;
+    sawCredits('pricing', balanceBand(balance, isElevated));
+  }, [balanceKnown, balance, isElevated]);
 
   // P8 (W-DOC): ONE dominant primary across band 2 + the charter band. The
   // emphasised Cartographer wins while purchasable; an already-premium reader's

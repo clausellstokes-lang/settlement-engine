@@ -126,7 +126,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(listed('wanderer')).toMatch(/forge any size/);
     expect(listed('wanderer')).toMatch(/saved settlements/);
     expect(listed('wanderer')).toMatch(/share settlements to the gallery/);
-    expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Import from the Gallery. The Realm:');
+    expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements. Import from the Gallery. The Realm:');
     expect(listed('cartographer')).toMatch(/unlimited saved settlements/);
     expect(listed('cartographer')).toMatch(/unlimited pdf export of every settlement/); // RE-AIMED (2026-12-25): the JSON file is gone, and its promise with it
     expect(listed('cartographer')).toMatch(/import settlements from the gallery/);
@@ -151,7 +151,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(landing.voice.body).toBeUndefined();
     // anchored: the same voice is asserted just below to hold the AI note, word for word
     expect(JSON.stringify(landing.voice)).not.toMatch(/never invents/);
-    expect(landing.voice.aiNote).toBe('AI writes the enhancement. You can remove it.');
+    expect(landing.voice.aiNote).toBe('Claude, an AI made by Anthropic, writes the enhancement. You can remove it.');
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);
     expect(has('tests/domain/aiGrounding.test.js'), 'grounding suite missing — the landing claim is no longer proven').toBe(true);
     expect(has('tests/edgeFunctions/aiGroundingContract.test.js'), 'edge grounding contract missing').toBe(true);

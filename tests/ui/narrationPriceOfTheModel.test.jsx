@@ -136,7 +136,7 @@ describe('the page\'s states', () => {
     expect(text()).not.toContain('plain again'); // anchored: the page stands, as the line above reads
   });
   test('a finished one says where its PDFs are, and what came back for a part that could not be written', async () => {
-    for (const [creditsBack, words] of /** @type {const} */ ([[0, 'Enhanced. The PDFs are under Exports.'], [3, 'Enhanced. The PDFs are under Exports. A part could not be written. 3 credits are back.'], [1, 'Enhanced. The PDFs are under Exports. A part could not be written. 1 credit is back.']])) {
+    for (const [creditsBack, words] of /** @type {const} */ ([[0, 'Enhanced. The PDFs are under Exports.'], [3, 'Enhanced. The PDFs are under Exports. A part could not be finished. 3 credits are back.'], [1, 'Enhanced. The PDFs are under Exports. A part could not be written. 1 credit is back.']])) {
       useEnhanceDesk.setState({ finished: { s1: { choice: 'fine', madeAt: '2026-12-26T10:00:00Z', creditsBack } } });
       await page();
       expect(screen.getByRole('status').textContent).toBe(words);

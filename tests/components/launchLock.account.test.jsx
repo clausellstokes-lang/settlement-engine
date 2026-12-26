@@ -131,14 +131,24 @@ describe('launch lock: AccountSubscriptionSection', () => {
   });
 
   // RE-AIMED (NEW WORDS 13, row 968): no pack, count or price stands in Account; the press that leads to them waits for launch.
-  test('no credit pack can be bought here, and the way to them is not drawn until purchases open', () => {
+  // RE-AIMED 2026-12-26 (the owner: "open the credits though"): credits are sold before the plan is, so the way to them stands, and leaves where they are closed.
+  test('no credit pack can be bought here, and the way to them stands while credits are open', () => {
+    render(
+      <AccountSubscriptionSection {...SUBSCRIPTION_PROPS} auth={{ tier: 'free', loading: false }} isElevated={false}
+        handleManageBilling={vi.fn()} onNavigatePricing={vi.fn()} />,
+    );
+    expect(screen.getByRole('button', { name: /See Cartographer/i })).toBeTruthy();
+    expect(/** @type {HTMLButtonElement} */ (screen.getByRole('button', { name: 'See credit packs' })).disabled).toBe(false);
+    for (const pack of Object.values(getActivePacks())) expect(document.body.textContent).not.toContain(pack.price); // anchored: the section's own presses above
+    cleanup();
+    vi.stubEnv('VITE_CREDITS_OPEN', 'false');
     render(
       <AccountSubscriptionSection {...SUBSCRIPTION_PROPS} auth={{ tier: 'free', loading: false }} isElevated={false}
         handleManageBilling={vi.fn()} onNavigatePricing={vi.fn()} />,
     );
     expect(screen.getByRole('button', { name: /See Cartographer/i })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'See credit packs' })).toBeNull(); // anchored: the section's own press above
-    for (const pack of Object.values(getActivePacks())) expect(document.body.textContent).not.toContain(pack.price); // anchored: as above
+    vi.unstubAllEnvs();
   });
 
   test('"Manage subscription" is NOT a purchase: it stays live with no pill in the closed build', () => {

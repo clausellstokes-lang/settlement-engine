@@ -59,7 +59,7 @@ describe('the notes of a settlement', () => {
     await settle();
     expect(stored('s1')?.aiGuidance).toBe('an orc camp to the north');
     expect(field().value).toBe('an orc camp to the north');
-    expect(screen.getByRole('button', { name: 'Save' })).toBeTruthy(); // RE-AIMED (2026-12-26): the page "Enhancement" has the quiet "Save"
+    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull(); // RE-AIMED (2026-12-26): the words of the page "Enhancement" save themselves
   });
 
   test('written, signed in, saved, there: the words ride the pending save', async () => {
@@ -119,7 +119,7 @@ describe('the notes of a settlement', () => {
     useStore.setState({ savedSettlements: [row('s6', ALDER)] });
     window.history.pushState(null, '', '/settlements');
     window.history.pushState(null, '', '/settlements/s6');
-    render(<><NotesLeaveGuard saveId="s6" open={() => {}} /><NotesTab saveId="s6" notes={null} section="ai" /></>);
+    render(<><NotesLeaveGuard saveId="s6" open={() => {}} /><NotesTab saveId="s6" notes={null} section="dm" /></>);
     type('not yet saved');
     await act(async () => { window.history.back(); });
     await act(async () => { await vi.waitFor(() => expect(screen.getByText('Leave these notes?')).toBeTruthy()); });

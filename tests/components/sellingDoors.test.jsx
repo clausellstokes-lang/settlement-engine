@@ -143,11 +143,11 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
   });
 
   // Sheet 7, rows 727 and 756: the price without a way to pay says when; it goes by itself the day purchases open.
-  test('"Available at launch" stands beside the plan\'s price and the PDF\'s, drawn as the other mark is, until purchases open', () => {
+  test('"Available at launch" stands beside the plan\'s price alone (credits are open, no PDF is sold on its own), drawn as the other mark is, until purchases open', () => {
     const plans = getPublicTiers().map((tier) => ({ tier, cta: { kind: 'navigate', label: 'x' } }));
     render(<ComparisonTable plans={plans} />);
     const said = [...document.querySelectorAll('[data-launch-pill]')];
-    expect(said.map((m) => m.parentElement.textContent)).toEqual([expect.stringMatching(/\$5\.99 a monthAvailable at launch$/), 'EnhancementAvailable at launch', '$2.99 per settlementAvailable at launch']);
+    expect(said.map((m) => m.parentElement.textContent)).toEqual([expect.stringMatching(/\$5\.99 a monthAvailable at launch$/)]);
     const other = marks()[0];
     for (const m of said) for (const k of ['fontStyle', 'fontSize', 'fontWeight', 'color']) expect(m.style[k]).toBe(other.style[k]);
     cleanup();
@@ -317,7 +317,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
     expect(line.style.color).toBe('rgb(217, 181, 102)');
-    expect(line.parentElement.textContent).toBe('Unlimited saved settlements and exports. Import from the Gallery. The Realm:Under development');
+    expect(line.parentElement.textContent).toBe('Unlimited saved settlements. Import from the Gallery. The Realm:Under development');
     expect(line.nextSibling).toBeNull();
     expect(marks().length).toBe(2);
   });
@@ -334,7 +334,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     expect(marks()).toEqual([]);
     // With every door open the closer's Cartographer line ends plainly (the strict pass, unit A).
-    expect(screen.getByText('Unlimited saved settlements and exports. Import from the Gallery. The Realm.')).toBeTruthy();
+    expect(screen.getByText('Unlimited saved settlements. Import from the Gallery. The Realm.')).toBeTruthy();
     const cta = screen.getByRole('button', { name: new RegExp(tl('realm.cta')) });
     expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
     fireEvent.click(cta);
@@ -345,7 +345,7 @@ describe("row 39 — the price page's search description (seo.js)", () => {
   test('door closed: the clause that sells the Realm is withheld', async () => {
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('Plans and prices: forge and save settlements free; Cartographer, a dossier’s PDF and credit packs are paid.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('Plans and prices: forge and save settlements free; credits pay for enhancements, and Cartographer is a monthly plan.');
   });
   test('door opened by the double: the description as it read', async () => {
     H.open = [DOOR.REALM];

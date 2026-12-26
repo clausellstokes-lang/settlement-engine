@@ -150,6 +150,7 @@ function routed(s, { publicDossier, playerView }) {
     faith: !!(s?.config?.primaryDeitySnapshot && typeof s.config.primaryDeitySnapshot === 'object') || !publicDossier,
     dm_notes: !playerView,
     ai_notes: !playerView,
+    exports: false, // stands for a saved settlement alone, as Versions does (2026-12-26)
     versions: false,
   };
   return Object.values(TAB_GROUPS).flatMap((g) => g.tabs).filter((id) => gate[id] ?? true);

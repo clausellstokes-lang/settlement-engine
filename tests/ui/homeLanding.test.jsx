@@ -788,7 +788,7 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
     }
     const mark = cards[1].children[1].firstElementChild;
     expect(mark.textContent).toBe('Under development');
-    expect(cards[1].children[1].textContent).toBe('Unlimited saved settlements and exports. Import from the Gallery. The Realm:Under development');
+    expect(cards[1].children[1].textContent).toBe('Unlimited saved settlements. Import from the Gallery. The Realm:Under development');
     expect(mark.style.color).toBe('rgb(217, 181, 102)');
   });
 });

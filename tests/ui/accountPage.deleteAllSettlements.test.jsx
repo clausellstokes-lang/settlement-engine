@@ -81,7 +81,7 @@ const storeState = {
   deleteCampaign: vi.fn(),
   productPrefs: {
     defaultDetailLevel: 'guided', galleryPublicDefault: false, shareDefault: 'unlisted',
-    playerViewDefault: false, pdfStyle: 'classic', aiPolishDefault: false, campaignMapAutosave: true,
+    playerViewDefault: false, pdfStyle: 'classic', campaignMapAutosave: true,
   },
   setProductPref: vi.fn(),
 };

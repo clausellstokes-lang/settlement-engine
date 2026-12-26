@@ -37,6 +37,7 @@ const SOURCE_LABELS = Object.freeze({
   daily_refresh:  'Daily refresh',
   promo:          'Promo code',
   refund:         'Refund',
+  part_refund:    'Refund for an unfinished part',
   admin_grant:    'Granted by admin',
   // Spends
   narrative:      'Enhancement',

@@ -106,7 +106,7 @@ export async function runEnhancement(get, set, saveId, { choice, quotedCredits, 
   /** @type {any} the server's word that this run's credits could not be given back */
   let owed = null;
   const begins = () => { begun = true; onBegun?.(); };
-  const failed = (/** @type {string} */ kind) => { track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: kind, choice }); endedAction('narration', 'failed', { reason: narrationReason(kind), ms: Date.now() - startedAt }); };
+  const failed = (/** @type {string} */ kind, whole = false) => { track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: kind, choice }); endedAction('narration', 'failed', { reason: whole ? 'incomplete' : narrationReason(kind), ms: Date.now() - startedAt }); };
   try {
     const answer = await generateNarrative('narrative', settlement, saveId, {
       aiGuidance, choice, quotedCredits, continuesFrom, sourceFingerprint: standOf(settlement), signal: controller.signal,
@@ -117,7 +117,7 @@ export async function runEnhancement(get, set, saveId, { choice, quotedCredits, 
     });
     if (answer.refunded) { // given back whole: nothing of it is laid
       release(NOT_FINISHED);
-      failed('server');
+      failed('server', true);
       rereadCreditBalance(get);
       return undefined;
     }

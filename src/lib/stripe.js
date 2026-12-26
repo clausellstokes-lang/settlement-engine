@@ -18,6 +18,9 @@ import { fetchCreditBalanceFromLedger, readBalanceOwner } from './creditLedger.j
 import { track, EVENTS, Funnel } from './analytics.js';
 import { PURCHASES_CLOSED_CODE, creditsOpen, purchasesClosedError, purchasesOpen } from './launchGate.js';
 
+/** Whether a product is a pack of credits. @param {string | null | undefined} product */
+const isPack = (product) => !!product && !!findPackByKey(product);
+
 // PRODUCTS preserves the historical shape (object keyed by product id)
 // so existing imports (PurchaseModal, AccountPage) keep working. The
 // premium row is added in here since pricing.js stores it in TIERS,
@@ -114,7 +117,7 @@ const PRODUCTS = new Proxy({}, {
  * Stripe follows regardless).
  *
  * @param {string} product — A key from the active PRODUCTS catalog or a legacy pack key.
- * @param {{ checkoutToken?: string, settlement?: object, redeemCode?: string, saveId?: string, captchaToken?: string, savePaymentMethod?: boolean, startedFrom?: 'account', returnTo?: string, openToMe?: boolean, stillWanted?: () => boolean }} options
+ * @param {{ checkoutToken?: string, settlement?: object, redeemCode?: string, saveId?: string, captchaToken?: string, savePaymentMethod?: boolean, startedFrom?: 'account', returnTo?: string, boughtFrom?: 'page' | 'order', openToMe?: boolean, stillWanted?: () => boolean }} options
  *   For single_dossier, `settlement` is persisted server-side before payment so
  *   the paid dossier survives a lost/overwritten local stash (F21/F23).
  *   `saveId` (single_dossier + signed-in only): binds the durable export right
@@ -122,6 +125,7 @@ const PRODUCTS = new Proxy({}, {
  *   an anonymous checkout ignores it.
  *   `openToMe` (a pack of credits): the server has said that this account may buy before everybody else. `stillWanted`: asked before the page is left;
  *   a buyer who closed the pop-up meanwhile is taken nowhere.
+ *   `boughtFrom` (a pack of credits): where its press stands, 'page' or 'order' (the two pop-ups of the page Enhancement); 'pricing' without it.
  *   `returnTo` (a signed-in credit pack only): the page of this site the checkout comes back to. The server takes its own pages alone.
  * @returns {Promise<{ redeemNotice: string|null }>}
  */
@@ -208,6 +212,7 @@ export async function startCheckout(product, options = {}) {
   if (!data?.url) { endedAction('checkout', 'failed', { reason: 'server' }); throw new Error('No checkout URL returned'); }
 
   if (options.stillWanted && !options.stillWanted()) return { redeemNotice: null };
+  if (isPack(product)) track(EVENTS.CREDITS_CHECKOUT_STARTED, { pack: product, from: options.boughtFrom ?? 'pricing' });
   // Redirect to Stripe
   window.location.href = data.url;
   return { redeemNotice: data.redeemNotice ?? null };
@@ -226,7 +231,8 @@ export async function startCheckout(product, options = {}) {
  * emits PREMIUM_PURCHASED; founder_lifetime is covered by its own tile surface.
  */
 export function trackCheckoutSuccess(product) {
-  endedAction('checkout', 'done'); if (product === 'premium') {
+  endedAction('checkout', 'done'); if (isPack(product)) track(EVENTS.CREDITS_CHECKOUT_RETURNED, { outcome: 'success', pack: product });
+  if (product === 'premium') {
     track(EVENTS.PREMIUM_PURCHASED);
   }
   Funnel.paidAction({
@@ -272,6 +278,7 @@ export function checkCheckoutResult() {
   const dossierToken = params.get('dt');
 
   if (!checkout) return null; if (checkout !== 'success') endedAction('checkout', 'stopped', { reason: 'turned_back' });
+  if (checkout === 'cancelled' && isPack(product)) track(EVENTS.CREDITS_CHECKOUT_RETURNED, { outcome: 'cancelled', pack: product });
 
   // Clean up URL params
   const url = new URL(window.location.href);

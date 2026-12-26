@@ -75,11 +75,9 @@ describe('the recovery after a credit error', () => {
     // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
     // OLD the press opened the purchase dialog; NEW it goes to the pricing page, its words kept.
     expect(window.location.pathname).toBe('/pricing');
-    const welcome = en.moments.welcome_credit;
-    const promisedFree = setActivePricingMoment.mock.calls
-      .map(([content]) => content)
-      .filter((content) => content?.reason === 'welcome_credit' || content?.body === welcome.body || content?.headline === welcome.headline);
-    expect(promisedFree).toEqual([]);
+    // RE-AIMED 2026-12-26 (the owner: nothing is free): the welcome moment itself is gone, so no road can open its card.
+    expect(Object.keys(en.moments).length).toBeGreaterThan(0);
+    expect(Object.keys(en.moments)).not.toContain('welcome_credit');
     expect(setActivePricingMoment).toHaveBeenCalledTimes(0);
   });
 });

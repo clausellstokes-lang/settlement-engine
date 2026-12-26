@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SheetDialog from './SheetDialog.jsx';
 import CreditPacks from './CreditPacks.jsx';
 import { useCreditsOpen } from '../../store/enhanceDesk.js';
 import { Price } from './ScribeChoices.jsx';
 import { SheetAlert, SheetButton } from '../auth/sheetControls.jsx';
 import { ENHANCE, creditsWords } from '../../copy/enhance.js';
+import { leftOrder, sawOrder } from '../../lib/enhanceEvents.js';
 
 /** How long a payment is waited for before the order says that it is not here yet: the site's own wait (lib/checkoutReconcile.js) and a little. */
 const PAID_WAIT_MS = 20_000;
@@ -14,7 +15,7 @@ const PAID_WAIT_MS = 20_000;
  * enhanced, by whom, with which instructions, what comes with it, the price, the credits before and after. Its gold button is the only press that
  * spends. Where the credits are too few, the packs stand under the rows; back from the checkout, it waits until the credits are here.
  *
- * @param {{ place: string, choice: { name: string, by: string }, words: string, continues: string | null, credits: number | null,
+ * @param {{ place: string, choice: { key: string, name: string, by: string }, words: string, continues: string | null, credits: number | null,
  *   balance: number | null, unlimited: boolean, risen: boolean, fromGone: boolean, refusal: string | null, pressing: boolean, paid: { had: number | null } | null,
  *   onPress: () => void, onClose: () => void, packs: import('react').ComponentProps<typeof CreditPacks> }} props
  *   `continues`: the day and the scribe of the enhancement it goes on from; `refusal`: why the last press sent nothing
@@ -27,6 +28,13 @@ export default function OrderSheet({ place, choice, words, continues, credits, b
   // PAID AND NOT HERE YET: while the count has not risen, no pack is offered a second time
   const waits = short > 0 && !!paid && balance === paid.had;
   const [late, setLate] = useState(false);
+  const seen = useRef(false);
+  useEffect(() => {
+    if (!known || seen.current) return;
+    seen.current = true;
+    sawOrder({ choice: choice.key, credits: price, enough: !short, words });
+  }, [known, choice.key, price, short, words]);
+  const close = () => { if (!pressing) leftOrder(choice.key, known && !short); onClose(); };
   useEffect(() => {
     if (!waits) return undefined;
     const id = setTimeout(() => setLate(true), PAID_WAIT_MS);
@@ -46,7 +54,7 @@ export default function OrderSheet({ place, choice, words, continues, credits, b
     ...(known && !unlimited && !short ? [/** @type {[string, string, boolean]} */ ([w.left, creditsWords(/** @type {number} */ (balance) - price), true])] : []),
   ];
   return (
-    <SheetDialog title={ENHANCE.orderTitle} onClose={onClose}>
+    <SheetDialog title={ENHANCE.orderTitle} onClose={close}>
       <dl className="enh-order">
         {rows.map(([label, value, figure]) => (
           <div key={label} className={figure ? 'enh-order__row enh-order__row--figure' : 'enh-order__row'}><dt>{label}</dt><dd>{value}</dd></div>

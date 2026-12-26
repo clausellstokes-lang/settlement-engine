@@ -9,10 +9,12 @@
 import { create } from 'zustand';
 import { heldStore, whenStoreHeld } from './heldStore.js';
 import { loadOnce } from '../lib/loadOnce.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 import { standOf } from '../lib/settlementStand.js';
 import { withoutAges } from '../domain/people/ageStaysHere.js';
 import { FIRST_CHOICE, enhanceChoiceOf } from '../config/enhanceChoices.js';
 import { creditsOpen } from '../lib/launchGate.js';
+import { ordered, priceMoved, quoted } from '../lib/enhanceEvents.js';
 import './enhancedFollows.js';
 
 /** What the server is asked with, loaded once for every question. */
@@ -90,12 +92,15 @@ export function askPrice(saveId, settlement, { anew = false } = {}) {
   const put = (/** @type {Partial<Price>} */ price) => lay((/** @type {any} */ s) => ({ prices: { ...s.prices, [saveId]: { of, choices: {}, ...price } } }));
   put({ status: 'working' });
   const stands = () => desk().prices[saveId]?.of === of && desk().prices[saveId]?.status === 'working';
+  const asked = Date.now();
+  const told = (/** @type {boolean} */ ok) => quoted(ok, settlement?.tier, Date.now() - asked);
   server().then((ask) => ask.quoteEnhancement(saveId, settlement, from))
-    .then((quote) => { if (!stands()) return; put({ status: 'ready', choices: quote.choices }); if (quote.open) lay({ openToMe: true }); })
+    .then((quote) => { told(true); if (!stands()) return; put({ status: 'ready', choices: quote.choices }); if (quote.open) lay({ openToMe: true }); })
     .catch((error) => {
       if (!stands()) return;
       if (from && error?.code === 'continues_unknown') { letFromGo(saveId, settlement); return; }
       console.warn('[enhancement] the price', error);
+      told(false);
       put({ status: 'failed' });
     });
 }
@@ -148,7 +153,7 @@ async function layMissed(saveId, row) {
     await run.layEnhancement(store.getState, /** @type {any} */ (store.setState), saveId, { result: narration.aiSettlement, enhancement: narration.enhancement, madeAt: row.madeAt });
     lay((/** @type {any} */ s) => ({ finished: { ...s.finished, [saveId]: { choice: row.choice, madeAt: row.madeAt, creditsBack: back[row.id] } } }));
   } catch (error) {
-    console.warn('[enhancement] the finished text was not laid', error);
+    console.warn('[enhancement] the finished text was not laid', error); tellBroken('edit.enhanced', error);
   } finally { laying.delete(row.id); }
 }
 
@@ -214,13 +219,19 @@ export const tellLine = (line) => lay({ line });
 
 /** @type {null | ((tab: 'ai_notes' | 'exports') => void)} */
 let toPage = null;
+/** @type {null | 'bookmark' | 'page'} which press led to the page */
+let cameBy = null;
 /** The dossier that is open says how its pages "Enhancement" and "Exports" are reached. @param {(tab: 'ai_notes' | 'exports') => void} open @returns {() => void} */
 export function holdEnhancementPage(open) {
   toPage = open;
   return () => { if (toPage === open) toPage = null; };
 }
 /** Every press that asks for an enhancement leads here, so that credits are spent in one place, where the price stands. */
-export const openEnhancementPage = () => toPage?.('ai_notes');
+export const openEnhancementPage = () => { cameBy = 'bookmark'; toPage?.('ai_notes'); };
+/** The same press where it stands on a page. */
+export const openEnhancementFromPage = () => { cameBy = 'page'; toPage?.('ai_notes'); };
+/** Asked once by the page as it opens: which press led to it; none did where its name was pressed at the head. */
+export const arrivedBy = () => { const by = cameBy ?? 'head'; cameBy = null; return by; };
 export const openExportsPage = () => toPage?.('exports');
 
 // ── THE PRESS ────────────────────────────────────────────────────────────────
@@ -244,13 +255,20 @@ export async function pressEnhance(saveId) {
   const sent = store.getState().settlement;
   /** @type {any} */
   let end = null;
+  let counted = false;
+  const count = () => {
+    if (counted) return;
+    counted = true;
+    ordered({ choice, credits, again: !!row?.aiData?.enhancement, words: row?.aiData?.dossierNotes?.aiGuidance, own: row?.dossier_edits?.length ?? 0 });
+  };
   try {
-    end = await store.getState().requestNarrative(row?.id ?? saveId, { choice, quotedCredits: credits, ...(from ? { continuesFrom: from } : {}), onBegun: () => { begun(); remembersRun(saveId, true); if (from && continuesFrom(saveId) === from) chooseFrom(saveId, null); } });
+    end = await store.getState().requestNarrative(row?.id ?? saveId, { choice, quotedCredits: credits, ...(from ? { continuesFrom: from } : {}), onBegun: () => { begun(); count(); remembersRun(saveId, true); if (from && continuesFrom(saveId) === from) chooseFrom(saveId, null); } });
   } finally {
     if (end?.priceNow == null && !end?.fromGone) begun();
   }
   if (end?.fromGone) { lay({ pressing: false }); letFromGo(saveId, sent); return; }
   if (end?.priceNow != null) {
+    priceMoved(choice, end.priceNow);
     lay((/** @type {any} */ s) => ({
       pressing: false, risen: true,
       prices: { ...s.prices, [saveId]: { ...s.prices[saveId], choices: { ...s.prices[saveId].choices, [choice]: end.priceNow } } },
