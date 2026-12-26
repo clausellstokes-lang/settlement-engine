@@ -349,7 +349,8 @@ describe('GUARD-LINE: the leaf only ever makes a page say less', () => {
       out = out.slice(0, from) + out.slice(end + PASSED[1].length);
       from = out.indexOf(PASSED[0], from);
     }
-    for (const c of [GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, footholdClause(true), footholdClause(false), criminalGovernanceLead(true), criminalGovernanceLead(false)]) out = out.split(c).join('');
+    // ROUND 3 (2026-12-26): a copy saved before the stamp takes a reader's form of the two gate clauses as well, and that form is their twin
+    for (const c of [GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, wayInForReaders(gatesPassedBy('guard'), 'reader'), wayInForReaders(GATES_SEEN_BY_THE_GUARD, 'reader'), footholdClause(true), footholdClause(false), criminalGovernanceLead(true), criminalGovernanceLead(false)]) out = out.split(c).join('');
     return out;
   };
   /** How many held clauses (the house-chosen forms) a text carries. */

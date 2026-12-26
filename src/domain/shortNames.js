@@ -4,12 +4,13 @@
  * that names a person in full and then short means the same person both times, so the short name goes with the long one.
  *
  * Pure: no draw, no clock, no write.
- * @enforced-by tests/domain/coherence/round3CopiesNames.test.js
+ * @enforced-by tests/domain/coherence/round3CopiesNames.test.jsx
  */
 import { powerNameHits } from './powerNameMatch.js';
 
-/** The names, without their article, that hold `name` inside them. @param {ReadonlyArray<unknown>} names @param {string} name @returns {string[]} */
-export const namesHolding = (names, name) => names.map((n) => String(n ?? '').replace(/^the\s+/i, '')).filter((n) => n.length > name.length && powerNameHits(n, name));
+const bare = (/** @type {unknown} */ name) => String(name ?? '').replace(/^the\s+/i, '');
+/** The names, without their article, that hold `name` inside them, whichever of the two bears an article. @param {ReadonlyArray<unknown>} names @param {string} name @returns {string[]} */
+export const namesHolding = (names, name) => names.map(bare).filter((n) => n.length > bare(name).length && powerNameHits(n, bare(name)));
 
 /** An article before a word makes it a thing's name: "the Weber road" is a road and stays. */
 const AFTER_AN_ARTICLE = /\b(?:the|a|an) $/i;

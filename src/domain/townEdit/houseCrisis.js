@@ -383,6 +383,7 @@ function applyCrisis(add, settlement, change, saved = settlement) {
   /** @param {Rec} s @returns {string} */
   const crisisCouncil = (s) => String(rec(rec(rec(rec(s.powerStructure).seat).crisis).government).name ?? '');
   if (rec(before.powerStructure).seat) settlement.powerStructure = seatHeldThrough(/** @type {any} */ (before.powerStructure), /** @type {any} */ (settlement.powerStructure), next.map((e) => String(e.type ?? '')));
+  if (add && type === 'occupied') tellWhoWasPushedOut(settlement, second); // ROUND 3, copies: the two new lines on who ruled until today
   /** @type {DeltaLine[]} */
   const councilLines = [];
   if (crisisCouncil(before) !== crisisCouncil(settlement)) {
@@ -546,3 +547,4 @@ const CRISIS_READS = Object.freeze([...CRISIS_PARTS, 'stress', 'institutions', '
 import { settleStanding } from '../../generators/people/settleStanding.js';
 import { asAtFirst, CRISIS_WAS, linesBetween, withoutMemory, withTheWayBack } from './firstPlace.js'; // an older settlement's way back; at the end, so no cited line moves
 import { quarrelsBack, quarrelsKept, quarrelsUnder } from './crisisQuarrels.js'; // the conflicts a crisis keeps and gives back; at the end, so no cited line moves
+import { tellWhoWasPushedOut } from './rulersPushedOut.js'; // who ruled before the Occupiers; at the end, so no cited line moves

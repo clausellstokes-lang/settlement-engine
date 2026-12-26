@@ -8,7 +8,24 @@ The owner's line of this morning holds: a fault is cured where somebody who forg
 - The sweep of the doors stands (tests/domain/coherence/round3CopiesDoors.test.js): green here, red on 9211ccf979 in every class. Its three wrong checks are mended.
 - 8 was red because the sweep looked for a heading that the export keeps as the page's name; mended. 21 is refuted: since round 2 the defence page lists no finding of a house's size at all, so the line cannot stand there. Its cure was dead code and is out.
 
-Next: the sweeps of names and changes, the two tests of 17, then 23 and 24, then the joined copy and the proof.
+- The sweep of names stands (round3CopiesNames.test.jsx: 1, 3, 4), red on 9211ccf979. It found one hole in the cure of 3, a power whose own name bears an article; closed in src/domain/shortNames.js.
+- 22 is refuted: on 9211ccf979 no single change of any kind leaves the notable connection behind its tie any more. It was read before the join. Its cure was dead code and is out (leadTieToday.js).
+- 23: cured at the change, src/domain/townEdit/rulersPushedOut.js, asked by houseCrisis.js: the line of the crisis and the recent conflict speak of who ruled until today. No draw, no new word. Sweep: round3CopiesChanges.test.js, red on 9211ccf979.
+- 24: cured on the joined copy already (src/domain/facts/groundsStanding.js): crossroads made a river's settlement print no crossroads as a ground or a trade on any page or in the export.
+- The two tests of 17 are set to the new words.
+
+Next: the proof on the merged copy, then the end line.
+
+### Left for after the opening
+
+- 11: a truth in the export that sends the reader to a card the export does not print.
+- 12: supply chains of the page that the export leaves out.
+- 18: a steward's government counts as a lord's rule. Leave it.
+- 20: given to lane/r2-force-2026-12-25.
+- 25: a new name for a power told in "What changes" as one power's rise and another's fall.
+- 26: a person who leaves with their house is told in "What changes" by the parts of their card.
+- The part "Finds not checked yet" of the list (copies.md), whole.
+- A name that a maker gives a government in the plural takes the verb of one ("still meets").
 
 ## STOPPED 07:25 UTC, 2026-12-26
 

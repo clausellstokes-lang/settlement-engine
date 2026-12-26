@@ -38,7 +38,7 @@ describe('an old record, one case for each kind of line', () => {
     expect(line('Set on Arms Without Defences', 'The town is set on arms, but it has no walls, garrison, or barracks.').description)
       .toBe('The town is set on arms, but it has no walls, garrison or barracks.');
     expect(line('Strong Magic: Informal Practice', 'Magic runs strong here, but a village is too small for formal arcane houses. Practice is local, itinerant, or domestic rather than institutional.').description)
-      .toBe('Magic runs strong here, but a village is too small for an arcane house.'); // round 1, magic: a village's healer lives by healing spells, so nothing is said of who lives by magic
+      .toBe('A village is too small for an arcane house.'); // round 1, magic: a village's healer lives by healing spells, so nothing is said of who lives by magic; round 3, copies: nor that magic is strong, for the note answers what was wished for
     expect(line('Banking Without Economic Focus', 'As stored.', { impact: 'Its banks find little business to do.' }))
       .toMatchObject({ title: 'Banks without trade', description: 'As stored.', impact: 'its banks find little to do.' });
     expect(line('A Title Nobody Listed', 'As stored.')).toMatchObject({ title: 'A title nobody listed', description: 'As stored.' });

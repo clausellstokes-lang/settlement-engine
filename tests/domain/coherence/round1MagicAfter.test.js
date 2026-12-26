@@ -99,7 +99,7 @@ describe('who lives by magic, and who sells it', () => {
   });
   test('the two notes on strong magic', () => {
     const small = outlookItemShown({ title: 'Strong Magic: Informal Practice', description: 'Magic runs strong here, but a village is too small for formal arcane houses. Practice is local.' });
-    expect(small.description).toBe('Magic runs strong here, but a village is too small for an arcane house.');
+    expect(small.description).toBe('A village is too small for an arcane house.'); // round 3, copies: the note answers what was wished for, and little magic may stand here
     expect(outlookItemShown({ title: 'Strong Magic Without Arcane Houses', description: 'As stored.', impact: 'As stored.' }).impact).toBe('no mage keeps a shop here.');
   });
 });
