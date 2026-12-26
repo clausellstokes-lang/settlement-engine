@@ -97,9 +97,10 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
   /** THE ORDER IS THE PAGE'S, A TO Z BY THE WORD PRINTED (LISTS 167); the view's own lists do not move: the cover names their first. @param {readonly unknown[]} list */
   const byWord = (list) => orderByName(list, (x) => String(label(x) || ''));
 
-  const eco = settlement?.economicState || {}; const terrainCriticals = terrainCriticalsOf(settlement);
+  const eco = settlement?.economicState || {};
   const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
   const listed = trade.exports.length > 0 || trade.imports.length > 0 || trade.local.length > 0 || neededNamesOf(trade.needed).length > 0;
+  const terrainCriticals = terrainCriticalsShown(settlement, trade);
   const { fb, food } = foodAccountOf(settlement, settlement?.economicState);
   const captured = shadowCaptureShown(settlement?.economicState?.safetyProfile);
   const said = { stateProse, tab: 'economics' };
@@ -173,8 +174,12 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       {listed ? (
         <ChapterPart title="Trade profile" ahead={250}>
           <View wrap={false} style={{ flexDirection: 'row' }}>
-            <View style={{ flex: 1, paddingRight: 18 }}><GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => renderedTradeLabel(e, 'exports', item)} mark={(item) => (isTransit(item) ? '†' : '')} keyLine={trade.exports.some(isTransit) ? [['†', 'Brought in and sold on']] : []} /></View>
-            <View style={{ flex: 1 }}>{trade.tradeStopped ? null : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => renderedTradeLabel(e, 'imports', item)} mark={(item) => (isTerrainCritical(item, terrainCriticals) ? '*' : isNecessity(item, eco) ? '‡' : '')} keyLine={[trade.imports.some((i) => isTerrainCritical(i, terrainCriticals)) && ['*', 'The land gives too little of it'], trade.imports.some((i) => isNecessity(i, eco) && !isTerrainCritical(i, terrainCriticals)) && ['‡', 'The settlement cannot do without it']].filter(Boolean)} />}</View>
+            <View style={{ flex: 1, paddingRight: 18 }}>
+              <GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => renderedTradeLabel(e, 'exports', item)} mark={(item) => (isTransit(item) ? '†' : '')} custom={(item) => isMakersGood(e, 'exports', item)} />
+            </View>
+            <View style={{ flex: 1 }}>
+              {trade.tradeStopped ? null : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => renderedTradeLabel(e, 'imports', item)} mark={(item) => (isTerrainCritical(item, terrainCriticals) ? '§' : isNecessity(item, eco) ? '‡' : '')} custom={(item) => isMakersGood(e, 'imports', item)} />}
+            </View>
           </View>
           <View style={{ marginTop: 5 }}><StateProse {...said} mounts={MOUNTS.exports} /></View>
           <View wrap={false} style={{ borderTop: `0.5pt solid ${palette.border}`, paddingTop: 6, marginTop: 2 }}>
@@ -300,18 +305,24 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
   );
 }
 
+/** What the marks beside a good say, in the words of the page; the star is the maker's own (ORDER.md, ruling 5). @type {Array<[string, string]>} */
+const GOODS_MARKS = [['†', 'Brought in and sold on'], ['‡', 'The settlement cannot do without it'], ['§', 'The land gives too little of it']];
+/** Whether a line of the trade lists carries the star: a good the maker wrote, alone or among others. */
+const isMakersGood = (economy, direction, item) => { const own = tradeLabelOwnership(economy, direction, item); return Boolean(own.customOnly || own.mixed); };
+
 /** One list of goods, A to Z by the word printed, under its name; an empty one says so in words. */
-function GoodsList({ title, items, empty, word, mark = () => '', keyLine = [], children = null }) {
+function GoodsList({ title, items, empty, word, mark = () => '', custom = () => false }) {
+  // only a mark that stands on a line of this list is explained under it
+  const marks = [...(items.some(custom) ? [CUSTOM_MARK] : []), ...GOODS_MARKS.filter(([sign]) => items.some((item) => mark(item) === sign))];
   return (
     <View>
       {/* `fixed` in its own column: where the list goes over, its name goes with it (row 1471). It carries no
           lineHeight, as every fixed text (PageChrome.jsx says why). */}
       <Text fixed style={{ ...type.label, marginBottom: 2 }}>{title}</Text>
-      {children}
       {items.length > 0
         ? orderByName(items, word).map((item, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{word(item)}{mark(item) ? <Text style={{ fontWeight: 700, color: palette.gold }}>{` ${mark(item)}`}</Text> : null}</Text>)
         : <SafeText style={{ ...type.caption, fontStyle: 'italic' }}>{empty}</SafeText>}
-      <KeyLine marks={keyLine} />
+      <KeyLine marks={marks} />
     </View>
   );
 }
@@ -408,4 +419,4 @@ function crisisYieldWords(mod) {
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { magicalGoodOfferedHere } from '../../domain/display/tradeListDisplay.js';
 
-import { isTransit, isNecessity, isTerrainCritical, terrainCriticalsOf } from '../../components/new/tabs/economicsView.js';
+import { isTransit, isNecessity, isTerrainCritical, terrainCriticalsShown } from '../../domain/display/goodsMarksShown.js';

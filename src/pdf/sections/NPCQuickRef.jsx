@@ -22,21 +22,20 @@ const ROW = { ...type.small, lineHeight: 1.25 };
 const WIDE = { name: { flex: 1, paddingRight: 8 }, house: { width: 118, paddingRight: 8 }, power: { width: 82, paddingRight: 6 }, folk: { width: 82, paddingRight: 4 }, page: { width: 26, textAlign: 'right' } };
 /** @type {Array<[string, any]>} */
 const HEADS = [['Name', WIDE.name], ['At', WIDE.house], ['Member of', WIDE.power], ['Race, sex', WIDE.folk], ['Page', WIDE.page]];
-/** One person's row: who, where, under which power, and the sheet their own entry stands on. A link leads to each. */
+/** One person's row: who, where, under which power, and the sheet their own entry stands on. The name leads to that entry. */
 function NPCRow({ npc, k, index, chapter = null }) {
-  const page = { ...ROW, fontSize: SIZE.register };
+  const page = { fontFamily: 'Lora', fontSize: SIZE.register, color: palette.second }; // told by `render`: no lineHeight, which the renderer would multiply at every relayout
   const anchor = anchorTarget(index, npc.id);
+  const name = <Text style={ROW}><Text style={{ fontWeight: 700, fontSize: SIZE.register, color: palette.ink }}>{npc.name || 'Unnamed'}</Text>{npc.title ? `, ${npc.title}` : ''}</Text>;
   return (
     <View wrap={false}>
       <Again stood={chapter?.stood} of="quick" k={k}><RegisterHead cells={HEADS} /></Again>
       <View style={{ flexDirection: 'row', paddingVertical: 1.35, borderTop: k ? `0.5pt solid ${palette.border}` : 'none' }}>
-        <Text style={{ ...ROW, ...WIDE.name }}><Text style={{ fontWeight: 700, fontSize: SIZE.register, color: palette.ink }}>{npc.name || 'Unnamed'}</Text>{npc.title ? `, ${npc.title}` : ''}</Text>
+        <View style={WIDE.name}>{anchor ? <Link src={`#${anchor}`} style={{ textDecoration: 'none' }}>{name}</Link> : name}</View>
         <Text style={{ ...ROW, ...WIDE.house, color: palette.muted }}>{npc.house || ''}</Text>
         <Text style={{ ...ROW, ...WIDE.power, color: palette.muted }}>{npc.factionLabel ? <EntityRef id={npc.factionLink} index={index} type="faction" fallback={npc.factionLabel} style={{ color: palette.muted, fontWeight: 400 }} /> : ''}</Text>
         <Text style={{ ...ROW, ...WIDE.folk, color: palette.muted }}>{[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender)].filter(Boolean).join(' · ')}</Text>
-        {anchor
-          ? <Link src={`#${anchor}`} style={{ ...WIDE.page, textDecoration: 'none' }}><Text style={{ ...page, textAlign: 'right' }} render={() => `${chapter?.personPage?.get(npc.id) || ''}`} /></Link>
-          : <Text style={{ ...page, ...WIDE.page }} render={() => `${chapter?.personPage?.get(npc.id) || ''}`} />}
+        <Text style={{ ...page, ...WIDE.page }} render={() => `${chapter?.personPage?.get(npc.id) || ''}`} />
       </View>
     </View>
   );

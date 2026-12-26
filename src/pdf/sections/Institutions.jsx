@@ -103,10 +103,10 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
 /** A house the maker wrote. @param {any} inst */
 const isCustom = (inst) => String(inst.source || '').toLowerCase() === 'custom';
 
-/** What the houses of a kind suffer from, counted: "1 hampered, 2 vulnerable"; '' where all are well. @param {any[]} list */
+/** What the houses of a kind suffer from, counted, a line each: "1 hampered". None where all are well. @param {any[]} list */
 function troublesOf(list) {
   const n = (/** @type {string} */ word) => list.filter((i) => (i.status || 'healthy').toLowerCase() === word).length;
-  return [['impaired', 'hampered'], ['degraded', 'degraded'], ['vulnerable', 'vulnerable']].map(([key, word]) => (n(key) ? `${n(key)} ${word}` : '')).filter(Boolean).join(', ');
+  return [['impaired', 'hampered'], ['degraded', 'degraded'], ['vulnerable', 'vulnerable']].map(([key, word]) => (n(key) ? `${n(key)} ${word}` : '')).filter(Boolean);
 }
 
 /** The units a house is known for, A to Z. @param {any} inst @returns {string} */
@@ -117,7 +117,7 @@ const SMALL = { ...type.small, marginTop: 1 };
 function Line({ name, children }) {
   return <Text style={SMALL}><Text style={type.label_plain}>{`${name}: `}</Text>{children}</Text>;
 }
-function InstitutionCard({ inst, idx, group = '', count = 0, troubles = '', at = 0, stood = null, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
+function InstitutionCard({ inst, idx, group = '', count = 0, troubles = [], at = 0, stood = null, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
   const status = (inst.status || 'healthy').toLowerCase();
   const anchor = anchorTarget(entityIndex, inst.id);
   const tone = STATUS_TONE[status] || 'muted';
@@ -132,13 +132,13 @@ function InstitutionCard({ inst, idx, group = '', count = 0, troubles = '', at =
   ].filter(Boolean);
   const [cName, ...cRest] = connection ? String(connection).split(': ') : [];
   return (
-    <KindRow id={anchor} stood={stood} of={`houses-${group}`} k={at} kind={group} sub={at === 0 ? troubles : ''} count={count} width={96}>
+    <KindRow id={anchor} stood={stood} of={`houses-${group}`} k={at} kind={group} sub={at === 0 ? troubles : []} count={count} width={96}>
       <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>
         {houseNameShownIn(raw || inst, town)}{isCustom(inst) ? <Text style={{ color: palette.gold }}>{' *'}</Text> : null}
         {status !== 'healthy' ? <Text style={{ ...type.pill, color: palette[tone] }}>{`   ${status === 'impaired' ? 'Hampered' : cap(status)}`}</Text> : null}
         {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.faint : palette.bad }}>{`   ${supply}`}</Text> : null}
       </Text>
-      {meta.map(([k, v]) => <Line key={k} name={k}>{v}</Line>)}
+      {meta.length > 0 && <Text style={SMALL}>{meta.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{v}</Text>)}</Text>}
       {inst.source === 'faction_boost' && <Text style={SMALL}>Founded by a power</Text>}
       {description && <Text style={{ ...type.body, lineHeight: 1.36 }}>{description}</Text>}
       {raw && <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />}

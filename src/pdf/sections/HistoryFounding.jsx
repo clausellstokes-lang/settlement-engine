@@ -4,7 +4,7 @@
  * historical events with severity + lasting effects, and live tensions with
  * parties + severity. Their hooks print in the Plot Hooks chapter (X-2, F12).
  */
-import { withStop } from '../../domain/display/townText.js'; import { statusCase } from '../../domain/display/labelCase.js';
+import { withStop } from '../../domain/display/townText.js'; import { statusCase, upperFirst } from '../../domain/display/labelCase.js';
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
 import { View, Svg, Line as SvgLine } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
@@ -62,7 +62,7 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
     .sort((a, b) => (a?.yearsAgo ?? 0) - (b?.yearsAgo ?? 0))
     .map(ev => ({ ...ev, open: eventHasOpenThread({ name: ev?.title, plotHooks: ev?.hooks }, threadHistory), description: tensions.some(t => t?.description && withStop(t.description) === tensionDescriptionShown(settlement, ev)) ? null : ev?.description })); // B4: a sentence a live tension carries prints there only (R6: read as the tension prints it)
   /** The founding as the page lists it, each line with its full stop; its summary first where the record holds one. */
-  const founding = FOUNDING_FIELDS.map((f) => ({ label: f.label, after: sentence(h.founding?.[f.key]) })).filter((row) => row.after);
+  const founding = FOUNDING_FIELDS.map((f) => ({ label: f.label, after: upperFirst(sentence(h.founding?.[f.key])) })).filter((row) => row.after);
   const has = (/** @type {string[]} */ mounts) => statePositions(stateProse, 'history', mounts).length > 0;
 
   return (
@@ -138,7 +138,7 @@ function EventRow({ ev, idx }) {
         )}
         {ev.description && <EditableProse name={`history.event.${idx}.description`} defaultValue={withStop(ev.description)} lines={2} style={type.small} />}
         {fact('Cause', sentence(ev.cause))}{fact('Outcome', sentence(ev.outcome))}
-        {ev.lastingEffects?.length > 0 && fact('Lasting effects', ev.lastingEffects.map((le) => (typeof le === 'string' ? le : (le?.text || le?.description || ''))).filter(Boolean).join(' · '))}
+        {ev.lastingEffects?.length > 0 && fact('Lasting effects', ev.lastingEffects.map(sentence).filter(Boolean).join(' '))}
       </View>
     </View>
   );

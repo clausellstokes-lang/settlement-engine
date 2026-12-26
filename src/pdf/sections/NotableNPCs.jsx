@@ -86,6 +86,9 @@ function peopleWithTheirPower(settlement, people) {
 const LONGEST_WHOLE = 2200;
 const lettersOf = (npc) => [npc.blurb, npc.personality, npc.motivation, npc.dealing, ...(npc.secrets || []).map(secretPrinted), ...(npc.relationships || []).map((r) => r?.words)].filter((v) => typeof v === 'string').join('').length;
 
+/** About the height of an entry, so that a power's name never stands alone at a sheet's foot; one that may run over asks for its first lines. */
+const roomOf = (npc, brief) => (lettersOf(npc) > LONGEST_WHOLE ? 96 : Math.ceil((brief ? 48 : 92) + (lettersOf(npc) / 80) * (SIZE.small * 1.42) + (npc.secrets || []).length * 8));
+
 /** One person, as the page's entry reads: the name and where they stand on one line, then their smaller lines. */
 function Person({ chapter = null, npc, group = '', at = 0, last = false, opens = '', count = 0, index, voices, lines, town, brief = false }) {
   const house = npc.born && !npc.powerLine ? npc.born : [npc.born ? BORN_OPENS_LINE : npc.house ? nameMarkPrinted(institutionHouseLabel(npc.house)) : '', npc.powerLine].filter(Boolean).join(' · ');
@@ -96,14 +99,14 @@ function Person({ chapter = null, npc, group = '', at = 0, last = false, opens =
   return (
     <>
       {opens ? (
-        <GroupHead ahead={96} style={{ marginTop: 12, marginBottom: 2, borderTop: `0.75pt solid ${palette.ink}`, borderBottom: `0.5pt solid ${palette.border}`, paddingVertical: 4 }}>
+        <GroupHead ahead={roomOf(npc, brief)} style={{ marginTop: 12, marginBottom: 2, borderTop: `0.75pt solid ${palette.ink}`, borderBottom: `0.5pt solid ${palette.border}`, paddingVertical: 4 }}>
           <Text style={type.label}>{grouped && npc.factionLink ? <EntityRef id={npc.factionLink} index={index} type="faction" fallback={opens} verbatim style={{ fontWeight: 700 }} /> : opens}<Text style={{ color: palette.faint, letterSpacing: 0 }}>{`  (${count})`}</Text></Text>
         </GroupHead>
       ) : null}
       <View id={anchorTarget(index, npc.id)} wrap={lettersOf(npc) > LONGEST_WHOLE} style={{ paddingTop: 4, paddingBottom: 4.6, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
         <View render={({ pageNumber }) => { chapter?.personPage?.set(npc.id, pageNumber); return null; }} />
         <Again stood={chapter?.stood} of={`people-${group}`} k={at}><View style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingBottom: 4, marginBottom: 5 }}><Text style={type.label}>{group}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text></View></Again>
-        <Text minPresenceAhead={40} style={{ ...type.body, fontSize: SIZE.body }}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}{power ? <Text style={{ color: palette.muted }}>{' · '}<EntityRef id={npc.factionLink} index={index} type="faction" fallback={power} style={{ color: palette.muted, fontWeight: 400 }} /></Text> : null}</Text>
+        <Text style={{ ...type.body, fontSize: SIZE.body }}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}{power ? <Text style={{ color: palette.muted }}>{' · '}<EntityRef id={npc.factionLink} index={index} type="faction" fallback={power} style={{ color: palette.muted, fontWeight: 400 }} /></Text> : null}</Text>
         {!brief && <CardRoots lines={lines} id={personCardId(npc)} />}
         {!brief && <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />}
         {!brief && npc.houseMark && <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(npc.houseMark)}</Text>}
