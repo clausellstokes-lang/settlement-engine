@@ -21,7 +21,8 @@
  * The desk reads (economyDeskRead, generalDeskLines, drawnAtMount) stay in the tab's component, where the mount walker
  * follows them to the folds that host them.
  * Row 1515 and 1514: derivations 2 and 6 (the food account and the needs' names) live in domain/display, where the
- * printed dossier reads them too (foodAccountShown.js, criticalImportsShown.js); this file hands them on.
+ * printed dossier reads them too (foodAccountShown.js, criticalImportsShown.js); this file hands them on. So do
+ * derivation 1 and the export pill's transit test since 2026-12-26 (goodsMarksShown.js).
  */
 import { foodStoresWords } from '../../../domain/summary/tonightSheet.js';
 import { foodwaysLineOf } from '../../../domain/foodways.js';
@@ -41,24 +42,9 @@ import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
 export { upperFirst };
-/** EconomicsTab :: the export pill's `transit` test. @param {string} e */
-export const isTransit = (e) => e.includes('(transit)');
 
-// ── 1 · the terrain's criticals (EconomicsTab :: terrainCriticals, shownCriticals; the Imports map's `t` and `n`) ──
-/** @param {any} s @returns {string[]} */
-export function terrainCriticalsOf(s) {
-  const res = s?.resourceAnalysis;
-  if (!res || Array.isArray(res.imports)) return [];
-  return res.imports?.critical || [];
-}
-/** @param {string[]} terrainCriticals @param {string[]} shownImports @returns {string[]} */
-export function shownCriticalsOf(terrainCriticals, shownImports) {
-  return terrainCriticals.filter(tc => shownImports.some(imp => imp.toLowerCase().includes(tc.toLowerCase()) || tc.toLowerCase().includes(imp.toLowerCase())));
-}
-/** @param {string} imp @param {string[]} terrainCriticals @returns {boolean} */
-export const isTerrainCritical = (imp, terrainCriticals) => terrainCriticals.some(tc => imp.toLowerCase().includes(tc.toLowerCase()) || tc.toLowerCase().includes(imp.toLowerCase()));
-/** @param {string} imp @param {any} eco @returns {boolean} */
-export const isNecessity = (imp, eco) => !!eco.necessityImports?.some(x => imp.toLowerCase().includes(x.toLowerCase()));
+// ── 1 · the marks on goods (the export pill's `transit` test, the terrain's criticals, the necessity: domain/display/goodsMarksShown.js, which the print reads too) ──
+export { isNecessity, isTerrainCritical, isTransit };
 
 // ── 2 · the food account (its rows, its unit and its sentence: domain/display/foodAccountShown.js, which the print reads too) ──
 export { FOOD_UNIT, foodSentenceOf } from '../../../domain/display/foodAccountShown.js';
@@ -187,7 +173,7 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   const { fb, food } = foodAccountOf(s, eco);
   const trade = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
   const { exports: shownExports, arriving: shownImports, needed: unmetNeeds, local: shownLocal } = trade;
-  const terrainCriticals = [...terrainCriticalsOf(s), ...rawGoodsWonHereToo(shownImports, shownLocal)]; // a good of the ground on both lists: the ground gives too little of it
+  const terrainCriticals = terrainCriticalsShown(s, trade); // a good of the ground on both lists too: the ground gives too little of it
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
@@ -207,4 +193,4 @@ export const neighbourLinksShown = (links, s, audience) => (links || []).filter(
 import { chainsOnPage } from '../../../domain/display/chainsOnPage.js';
 import { magicalGoodOfferedHere } from '../../../domain/display/tradeListDisplay.js';
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
-import { rawGoodsWonHereToo } from '../../../domain/supply/broughtIn.js';
+import { isNecessity, isTerrainCritical, isTransit, shownCriticalsOf, terrainCriticalsShown } from '../../../domain/display/goodsMarksShown.js';
