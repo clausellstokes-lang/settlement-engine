@@ -48,8 +48,6 @@ import { SheetHead, SectionHead, SectionFold, SituationRegister, Entry, ClerksWo
 import {NarrativeNote} from '../NarrativeNote';
 import SteadingsSection from './SteadingsSection.jsx';
 import { TONIGHT_COPY } from '../../../domain/summary/tonightSheet.js'; // the trigger opens the one Tonight sheet (TRIM-2 request 4)
-// The pointer's label, inline: the crisis page's composer (crisisPage.js :: CRISIS_PAGE_COPY.pointer) is the tab's chunk.
-const CRISIS_POINTER = 'Go to Crisis';
 
 /**
  * THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14; the owner's order "get rid of the old look now in favor for
@@ -154,9 +152,9 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }).overview, [r, publicDossier, playerView]);
   if (!r) return null;
-  // The Crisis tab is the DM's (OutputContainer registers it off a player or public view): the
-  // pointer opens it there, and only there.
-  const crisisDoor = !publicDossier && !playerView && typeof onNavigateTab === 'function';
+  // The Crisis tab is the DM's (OutputContainer registers it off a player or public view): where it stands, it tells each
+  // crisis, and this page names them alone. NO LINE HERE SENDS A READER TO ANOTHER TAB (the owner's order of 2026-12-26).
+  const crisisTabStands = !publicDossier && !playerView && typeof onNavigateTab === 'function';
 
   const eco = r.economicState || {};
   const dp = defenceAsManned(r) || {};
@@ -338,9 +336,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           <p className="lk-overview-crisis-line" data-testid="overview-crisis-pointer">
             <ClerksWord>{stresses.length > 1 ? 'Active crises' : 'Active crisis'}</ClerksWord>
             <span className="lk-overview-crisis-name"><OverviewMentions text={crisesInOneSentence(stresses.map(v=>v.label||v.type).filter(Boolean))} structural /></span>
-            {crisisDoor&&<Verb onAction={()=>onNavigateTab('crisis')}>{CRISIS_POINTER}</Verb>}
           </p>
-          {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
+          {!crisisTabStands&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
             <Entry key={i} name={null} todayStripe={v.colour} lines={hook?[{ label: 'Hook', value: hook }]:[]}>{crisisStoryOf(r,v)}</Entry>
           );})}
           {(conditionCardLine||pressureLine)&&<div className="lk-prose lk-detail">
@@ -401,13 +398,11 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         </SectionFold>
       )}
 
-      {/* ── NOTABLE CONNECTION: the phrasing is the one home (T1-9); the cross-tab jump (THE BASE RECONCILIATION MAP
-            SURFACE 1) falls back to nothing when no navigator is wired. ── */}
+      {/* ── NOTABLE CONNECTION: the phrasing is the one home (T1-9). ── */}
       {connection&&(
         <section className="lk-block">
           <SectionHead id="overview-connection"><>{headIn('Notable connection', DEVICE_CHOICES.headCase)}{saidTieAt && <PartMarks address={saidTieAt} label={`${saidTie.npc1Name} and ${saidTie.npc2Name}`} eye quill />}</></SectionHead>
           <p className="lk-overview-prose lk-i"><OverviewMentions text={writtenFor(r.prominentRelationship, 'phrasing') ?? phrasing} /></p>
-          {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Go to Relationships</Verb></p>}
         </section>
       )}
 
