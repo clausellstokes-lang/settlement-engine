@@ -122,3 +122,6 @@ tests/domain/coherence/round2TradeImportsSmall, round2TradeImportsTowns, round2T
 
 ## Lines changed in files that others hold
 factVocabulary.js: one word, copper, in the list of priced wares.
+
+## The proof of the second kind
+lane/join-7-2026-12-25 was merged in before the last run; its head already holds the first part of this lane. Every test file that names a touched file was run, with tests/domain/coherence, tests/domain/townEdit and the riders' fence, whose number stands. What is red is red on the join's head without this work too, by the same names and with the same messages: they are the files listed above under "What is red and why". Settlements forged on the join's head and here are the same letter for letter. The build, the boot smoke, the types, the strict types and the lint are green.
