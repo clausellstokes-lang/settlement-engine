@@ -28,8 +28,8 @@ Proved only in part on the merged tree; see "Red, or not proved".
 - `tests/architecture/layerBoundaries.test.js`, the positive anchor: cured (EconomicsTrade, goodsMarksShown.js), green at 46a3fefc.
 - `tests/lint/proseNumerics.test.js`: 3 red as on the start commit, from rows outside `src/pdf`. The rows of PowerStructure, SupplyChainFlow, Relationships
   and Tonight may have moved by a line since they were recorded at 57971175. Advice: record the rows of `src/pdf` again at the end.
-- One run of 21 files ended with exit 1 and no red test in its report. Seen in an earlier run of the kind: a page script outlives its test page
-  (`requestAnimationFrame is not defined`, `src/lib/blotReach.js`). Not looked into, not compared with the start commit.
+- `tests/lint/writerReach.walker.test.js` fails as a file: its row "proseVariant on relationships" is lit now and asks to be struck. FRAME lists the file as
+  red on the start commit; whether by the same row was not compared. Advice: compare, then strike the row.
 - The other old reds stand under "The tests" below.
 - One early commit of this lane, 566a0038, has no attribution lines; its hooks ran.
 
