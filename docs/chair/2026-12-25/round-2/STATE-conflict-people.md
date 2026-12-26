@@ -1,5 +1,65 @@
 # ROUND 2, CONFLICT PEOPLE: STATE (lane/conflict-people-2026-12-25, its fourth and fifth turns; lane/join-7-2026-12-25 merged before each proof)
 
+## STOPPED 2026-12-26 07:22 UTC
+
+All work on this lane stopped here by order; the release goes on under another account. For whoever takes it over, knowing nothing
+of the session that wrote it:
+
+WHAT IS FINISHED AND PROVED: all six turns of this lane. The last end is commit da6070c42d ("CONFLICT PEOPLE END A SIXTH TIME"); the
+commit that holds every cure and the last merge of lane/join-7-2026-12-25 (at 9211ccf979) is 25f2eb4081. Nothing was changed after
+da6070c42d but this section. What each turn did, and its proof, stands below, the newest turn first.
+
+WHAT IS HALF DONE: nothing. No file is left mid-change, no patch is laid aside, the tree was clean at the stop.
+
+WHAT IS RED AND WHY: see "RED AND WHY, THE SIXTH TURN" below. In short: no test is red on this lane alone, but
+tests/build/generationWorkerLazy.test.js is over its ceiling wherever a built site exists (the joined tree's, not this lane's: in
+the fifth turn the worker's bundle was the same file on both trees).
+
+WHAT WAS NOT PROVED ON THE LAST TREE: after the last merge only this turn's own tests, the walk, the three sweeps, the fence, the
+build and the boot smoke were run, and the push's gates (types, strict types, lint). The whole of tests/domain/townEdit and
+tests/domain/coherence, and the comparison of the walkers and build tests with the joined lane's head, were run on the tree of the
+merge before it (the joined lane at 9df3f057). ADVICE: run those two folders by name once on da6070c42d before the join takes it.
+
+THE READ THAT WAS UNDER WAY: a second chair was reading this lane at da6070c42d. Its board is
+docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26; at the stop the row said READING, with no verdict, and the points
+were to stand in conflict-people.md beside the board. ADVICE: take the lane as not yet cleared; if that file holds points, they are
+the next work here, to be cured as classes (a rule and one sweep), not case by case.
+
+OPEN QUESTIONS, EACH WITH THIS LANE'S ADVICE:
+1. Law c of the walk counts who holds the seat, and the size, as part of "the same powers". ADVICE: keep it; a conflict that went
+   with the seat stands with the seat's holder, so without the holder the law cannot hold.
+2. "The seat's conflict follows the seat" (peaceEnds.js :: seatFollowed) goes further than the chair's word on R82, which spoke of
+   the moment the holder leaves: a conflict that had passed to a holder ends, and is kept, when the seat moves on to a power it
+   cannot pass to. ADVICE: keep it; it is what makes the second visit of a ruler find the conflicts of the first. It wants the
+   chair's yes.
+3. A kept conflict waits where only a crisis's own conflict is in its way (it was forgotten before). ADVICE: keep it.
+4. The readers' case 2 (a conflict passed to a crisis's own power) is held by a hand-made record alone; no walk met it through the
+   door. ADVICE: leave it so unless a settlement is found where it happens.
+5. The walk's births are forged with crises off and fixed seeds, not with the forge button's own settings. ADVICE: walk a few chains
+   over births as the button sends them once that file can be read from this lane.
+6. Left by the chair's word, and still so: the place in the order after a crisis; a mark that comes back shut after its maker took
+   it off the passed conflict; a conflict that comes back worded with its two powers the other way round.
+7. Found in passing, not cured: after a change of size a conflict that had passed with the seat can stand beside one the new size's
+   working drew over the same issue.
+
+THE CHAIR'S WORDS THIS LANE HOLDS THAT STAND ON NO OTHER PAGE OF THE LANE:
+- The sixth turn's order: cure the class, not the cases; one walk beside the seat's test over chains of steps drawn by a fixed seed,
+  with five laws after every step (they stand under "THE SIXTH TURN" below as built); print the shortest chain that breaks a law,
+  cure, and walk again with other seeds until two runs of different seeds are clean; keep in the suite as many chains as take a few
+  seconds; what a maker typed or chose stands word for word; no draw of a birth moves; no new row, heading or feature; no test
+  weakened.
+- Of the marks: on the record, in commit messages and in test titles only "the marks go with the conflict" is written.
+- The one case that stays as it is: a maker's own conflict goes with a crisis's power.
+- At the join the wiring census counts this lane's file crisisQuarrels.js (the joined lane has taken the census again since).
+- A verdict of the second chair stands for one commit id only; while a row says READING the lane's builder does not push, for the
+  reader may lay small cures on the lane itself; CLEARED means the join takes the lane by itself.
+- The stop: start nothing new, save and push what stands, write this section, cancel every reminder, end.
+
+REMINDERS: the one this lane had (to look at the board) is cancelled; none is set.
+
+HOW TO GO ON: `git fetch origin lane/conflict-people-2026-12-25`; read this file and docs/chair/2026-12-25/conflict-people/STATE.md;
+the walk is tests/domain/townEdit/conflictWalk.js and conflictWalk.test.js (by hand: WALK_SEED, WALK_CHAINS, WALK_STEPS).
+
 The order: docs/chair/2026-12-25/round-2/ORDER.md and conflict-people.md on lane/r2-after-2026-12-25 (read there, not merged), and
 the chair's message of the fourth turn. The lane's own record of all four turns: docs/chair/2026-12-25/conflict-people/STATE.md.
 
