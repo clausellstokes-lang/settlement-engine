@@ -548,10 +548,14 @@ function wantsOfQuarrelsGone(settlement, type) {
   const own = (/** @type {Rec} */ p) => Object.keys(rec(p._userEdits)).some((key) => key.startsWith('goal'));
   const stale = list(settlement.npcs).filter((p) => p.id != null && !own(p) && goalOfQuarrelGone(rec(p.goal), settlement));
   if (!stale.length) return [];
-  const was = new Map(stale.map((p) => [String(p.id), JSON.stringify(p.goal)]));
+  const was = new Map(stale.map((p) => [String(p.id), { goal: JSON.stringify(p.goal), note: p.stressNote }]));
   goalsAnew(settlement, new Set(was.keys()), leavingStream(settlement, 'quarrel-gone', type));
-  return list(settlement.npcs).filter((p) => was.has(String(p.id)) && JSON.stringify(p.goal) !== was.get(String(p.id)))
-    .map((p) => ({ op: /** @type {const} */ ('change'), thing: { kind: 'person', id: String(p.id) }, field: 'goal', cause: 'quarrel_goal_follows' }));
+  // a want that a crisis gives brings its note, and one that takes its place takes the note away
+  return list(settlement.npcs).flatMap((p) => {
+    const old = was.get(String(p.id));
+    const moved = old ? [...(JSON.stringify(p.goal) !== old.goal ? ['goal'] : []), ...(p.stressNote !== old.note ? ['stressNote'] : [])] : [];
+    return moved.map((field) => ({ op: /** @type {const} */ ('change'), thing: { kind: 'person', id: String(p.id) }, field, cause: 'quarrel_goal_follows' }));
+  });
 }
 
 const atTheEnd = (/** @type {Rec} */ before, /** @type {Rec} */ after) => withTheWayBack(before, quarrelsUnder(after), CRISIS_WAS);
