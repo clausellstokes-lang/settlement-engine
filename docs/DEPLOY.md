@@ -90,6 +90,7 @@ VITE_SUPABASE_ANON_KEY=...
 VITE_STRIPE_PUBLISHABLE_KEY=...     # for Stripe.js
 VITE_GENERATE_NARRATIVE_URL=...      # the edge function URL
 VITE_PURCHASES_OPEN=true             # opens purchases on the page; set it and the functions' secret PURCHASES_OPEN on the same day
+VITE_CREDITS_OPEN=false              # only to close credits on the page, with the functions' secret CREDITS_OPEN; unset, they are open ("Credits" below)
 ```
 
 **The engine service's client switch (docs/DESIGN_ENGINE_SERVICE.md, ENGINE-2):**
@@ -284,7 +285,7 @@ remembered number.** Migration numbers grow every release, so this guide
 deliberately does NOT pin a "latest" number that would rot and cause an operator
 to under-apply.
 
-**Current migration head: `270_an_example_keeps_its_address.sql`** (this
+**Current migration head: `271_enhancements.sql`** (this
 filename is kept current by a freshness pin — `tests/docs/deployRunbookFreshness.test.js`
 derives the head from `supabase/migrations/` and fails the gate if this line drifts).
 <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
@@ -325,6 +326,13 @@ On 2026-12-02 the owner ran the statements of 213 that need no deploy by hand in
 written to be safe twice); 213 is written to run cleanly over a database that already holds
 them (rehearsed under PGlite on production's road at THE CLOSE). The parts that need the
 release's deploy (the `generate-narrative` function above) are not done by that step.
+
+`271_enhancements.sql` gives an enhancement its own charge (`spend_credits_at`) and keeps the finished
+ones (`settlement_enhancements`). ORDER: 271 first, then the `generate-narrative` and `create-checkout`
+edge functions, then the page. The function without 271 charges nothing and runs nothing ("unavailable
+for now"); a page from before it names no price and is answered with the price instead of a run. An
+enhancement is served by Claude alone, on the models its table names (`_shared/enhancePrice.ts`), and
+reads no model override.
 
 `204_bare_user_edit_ledgers_public.sql` (master's ledger-leak cure) is APPLIED in production
 (the owner's push of 2026-12-02; `supabase/applied-head.json`). The working line's own
@@ -587,21 +595,31 @@ STRIPE_SECRET_KEY            # webhook, checkout, portal, and dossier verificati
 PURCHASES_OPEN               # exactly `true` lets a purchase start; anything else keeps every
                              #   checkout closed on the server, whatever the page says. Set it
                              #   on the day purchases open, with the page's VITE_PURCHASES_OPEN.
+                             #   It opens the monthly plan, seats, transfers and automatic
+                             #   reloading. Credits are not asked of it.
+CREDITS_OPEN                 # leave it unset: packs of credits are sold and enhancements paid.
+                             #   `false` closes both at the next press, whatever the page shows.
+CREDITS_TESTERS              # account ids with commas between: while credits are closed, these
+                             #   accounts may still buy and spend them, to try what was mended.
+STRIPE_AUTOMATIC_TAX         # exactly `true` lets Stripe work out the tax and add it. First, on
+                             #   Stripe's side: Tax switched on with the head office's address and a
+                             #   preset tax code, and a registration for each place tax is owed in (without one it adds none).
 STRIPE_WEBHOOK_SECRET        # stripe-webhook signature verification
 STRIPE_PRICE_PREMIUM         # per the PRICE_MAP in create-checkout
-STRIPE_PRICE_SINGLE_DOSSIER
+STRIPE_PRICE_SINGLE_DOSSIER  # off sale; leave it as it is where it is set
 STRIPE_PRICE_SURVEYOR        # ⛔ UNSET => '' => create-checkout THROWS "Price ID not
                              #   configured for surveyor" at the FIRST Surveyor purchase,
                              #   and stripe-webhook cannot match the Surveyor line item.
 STRIPE_PRICE_SEAT_TRANSFER   # ⛔ founder-transfer's paid seat-transfer checkout; unset
                              #   means the transfer flow cannot price a session.
-STRIPE_PRICE_CREDITS_5       # the credit packs, all eight. A pack whose price id is
-STRIPE_PRICE_CREDITS_10      #   unset resolves to '' and is UNPURCHASABLE — deliberate
+STRIPE_PRICE_CREDITS_5       # the credit packs, all nine; 25, 60 and 130 are sold. A pack whose price id is
+STRIPE_PRICE_CREDITS_10      #   unset is refused ("The checkout did not open. Try again.") — deliberate
 STRIPE_PRICE_CREDITS_15      #   (LAW 1: unset env => '' => no silent wrong charge), but
 STRIPE_PRICE_CREDITS_25      #   silent. Set every pack you intend to sell.
 STRIPE_PRICE_CREDITS_40
 STRIPE_PRICE_CREDITS_50
 STRIPE_PRICE_CREDITS_60
+STRIPE_PRICE_CREDITS_130
 STRIPE_PRICE_CREDITS_150
 STRIPE_CONNECT_ENABLED       # truthy turns on founder-transfer's Connect payout arm;
                              #   absent (the default) keeps it off.
@@ -635,8 +653,8 @@ ANTHROPIC_API_KEY            # generate-narrative, generate-chronicle, ai-analys
 # entry `surveyor_byok_secret` is read first (migration 251), the DB setting
 # `app.settings.byok_secret` second; where keys were already saved under the setting, give the
 # entry that same word. BYOK is fail-closed/unavailable until one of them is configured.
-OPENAI_API_KEY               # ⛔ generate-narrative's OpenAI arm. Unset => '' => that
-                             #   provider path cannot authenticate.
+OPENAI_API_KEY               # ⛔ generate-narrative's OpenAI arm (never an enhancement).
+                             #   Unset => '' => that provider path cannot authenticate.
 ANTHROPIC_CLAUDE_OPUS_4_8_MODEL     # optional per-deploy model overrides
 ANTHROPIC_CLAUDE_SONNET_4_6_MODEL
 ANTHROPIC_CLAUDE_SONNET_4_5_MODEL
@@ -906,6 +924,22 @@ Deletion jobs in `retry` and refund obligations in `pending` or
 `requires_action` should advance on later worker runs. A refund in `failed` or
 `canceled` is terminal and requires operator review/manual reimbursement; never
 delete the row to make the dashboard look green.
+
+## Credits
+
+Packs of credits are on sale, and enhancements are paid, as soon as the functions and the site are out; everything else stays closed.
+No switch is set for it. What has to stand first is the payment side, in this order:
+
+1. Keys and prices: `bash scripts/deploy.sh`, answer 2, with the live payment key. It makes the prices, the payment
+   endpoint and the secrets. Until it has run, a pack is refused and nothing is charged. Take the older payment endpoint away by hand.
+2. Your own purchase: on the live site buy the smallest pack, and see the credits arrive.
+3. One enhancement looked at: with the same account, make one, read it, open its PDFs, and see what the credits' history says.
+4. The refund of an untouched pack, tried once in the payment service's test mode: buy a pack, spend nothing, refund it whole,
+   and see the credits go.
+
+To close them for a fault: the secret `CREDITS_OPEN` = `false`. That holds at the next press, whatever the page shows; for the page
+to say so too, `VITE_CREDITS_OPEN` = `false` and a new build. To try the cure before they open again, set `CREDITS_TESTERS` to the id
+of your own account. To open them again, take all three away.
 
 ## Pre-deploy sanity check
 

@@ -11,11 +11,14 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import {
   augmentSummaryWithGrounding, buildRefinementPrompt, buildThesisPrompt, preservationBlockFor, REFINEMENT_PASSES, summarizeSettlement,
 } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { planEnhancement } from '../../supabase/functions/generate-narrative/enhancePlan.ts';
+import { CHOICE_KEYS, enhanceCredits, MOST_CREDITS } from '../../supabase/functions/_shared/enhancePrice.ts';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const SRC = readFileSync(resolve(process.cwd(), 'supabase/functions/generate-narrative/index.ts'), 'utf8');
 const maxBody = SRC.match(/^export const MAX_BODY_BYTES = (\d+) \* (\d+);/m).slice(1).reduce((a, b) => a * Number(b), 1);
 const maxPrompt = Number(SRC.match(/^export const MAX_PROMPT_CHARS = ([\d_]+);/m)[1].replaceAll('_', ''));
+const maxEnhancementPrompt = Number(SRC.match(/^export const MAX_ENHANCEMENT_PROMPT_CHARS = ([\d_]+);/m)[1].replaceAll('_', ''));
 const guidance = 'g'.repeat(4000);
 const chronicleContext = { items: Array.from({ length: 12 }, () => ({ when: 'w'.repeat(40), what: 'x'.repeat(200), detail: 'd'.repeat(400), source: 'pulse', party: true })) };
 
@@ -35,6 +38,10 @@ describe.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('a %
         return buildRefinementPrompt(p.instruction, 't'.repeat(2400), summary, payload, payload, 'a change', preservationBlockFor(settlement), guidance);
       });
       expect(Math.max(buildThesisPrompt(summary, guidance, chronicleContext).length, ...prompts.map((p) => p.length))).toBeLessThan(maxPrompt);
+      // An enhancement is priced with a full field and a full chronicle, and its last reading holds every text: its longest prompt and its price fit too.
+      const plan = planEnhancement({ settlement, summary, dynamicPreservation: preservationBlockFor(settlement) });
+      expect(plan.longestPrompt).toBeLessThan(maxEnhancementPrompt);
+      for (const choice of CHOICE_KEYS) expect(enhanceCredits(choice, plan.calls)).toBeLessThanOrEqual(MOST_CREDITS);
     }), 'each seed\u0027s bodies and prompts stay under the caps');
   });
 });

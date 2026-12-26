@@ -34,6 +34,7 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_ANON_KEY: 'anon_dummy',
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   ANTHROPIC_API_KEY: 'sk-stub',
+  PURCHASES_OPEN: 'true',
 });
 
 const { handleGenerateChronicle } = await import('./index.ts');
@@ -154,6 +155,26 @@ async function withFetch(stub: typeof fetch, run: () => Promise<void>) {
     globalThis.fetch = original;
   }
 }
+
+scopedEnv.test('CLOSED until purchases open: no chapter is written, nothing is counted, reserved, spent or asked, and credits alone do not open it', async () => {
+  for (const [open, credits] of [[null, null], ['', 'true'], ['yes', 'true']] as const) {
+    if (open === null) Deno.env.delete('PURCHASES_OPEN'); else Deno.env.set('PURCHASES_OPEN', open);
+    if (credits) Deno.env.set('CREDITS_OPEN', credits);
+    try {
+      const user = makeUserClient({ id: 'payer1', email: 'p@x.com' }, { ok: true, spend_id: 'nope', balance: 10 });
+      const admin = makeAdminClient(true);
+      let asked = 0;
+      await withFetch(() => { asked += 1; return Promise.resolve(new Response('{}', { status: 200 })); }, async () => {
+        const res = await handleGenerateChronicle(req({ grounding: GROUNDING }, { Authorization: 'Bearer jwt' }), { userClient: user.userClient, adminClient: admin.adminClient });
+        assertEquals([res.status, await res.json()], [403, { error: 'This is not open yet. No credits were charged.', code: 'purchases_not_open' }]);
+      });
+      assertEquals([asked, user.rpc.some((c) => c.fn === 'spend_credits'), admin.rpc.some((c) => /reserve|refund|limit/.test(c.fn))], [0, false, false]);
+    } finally {
+      Deno.env.set('PURCHASES_OPEN', 'true');
+      if (credits) Deno.env.delete('CREDITS_OPEN');
+    }
+  }
+});
 
 scopedEnv.test('an INACTIVE account is rejected (fail-closed) and NEVER spends a credit', async () => {
   const user = makeUserClient({ id: 'banned1', email: 'b@x.com' }, { ok: true, spend_id: 'nope', balance: 10 });

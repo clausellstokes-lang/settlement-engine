@@ -18,8 +18,11 @@ const scopedEnv = installScopedTestEnv({
   STRIPE_PRICE_SINGLE_DOSSIER: 'price_single_dossier',
   STRIPE_PRICE_SURVEYOR: 'price_surveyor',
   TURNSTILE_SECRET_KEY: null,
+  CREDITS_OPEN: null,
 });
-const { handleCreateCheckout } = await import('./index.ts');
+const { handleCreateCheckout: door } = await import('./index.ts');
+/** The single PDF is off sale (whatIsOnSale.test.ts); the road it was sold by stands, and is held open here to be tested. */
+const handleCreateCheckout: typeof door = (r, deps = {}) => door(r, { singleDossierOnSale: true, ...deps });
 scopedEnv.release();
 
 type Row = Record<string, unknown>;
@@ -431,11 +434,12 @@ scopedEnv.test('led to another press\'s page, a buyer whose code rode the one th
   assertEquals('redeemNotice' in await (await withACode(0).d.press({ product: 'premium', redeemCode: 'SFC-MONTH0000000' })).json(), false);
 });
 
-scopedEnv.test('purchases are closed unless PURCHASES_OPEN is exactly true: nothing is asked, stored or opened', async () => {
+scopedEnv.test('purchases are closed unless PURCHASES_OPEN is exactly true, and a pack of credits where CREDITS_OPEN is false: nothing is asked, stored or opened', async () => {
   const opened = Deno.env.get('PURCHASES_OPEN');
   try {
     for (const value of [null, '', 'True', '1', 'yes', ' true']) {
       if (value === null) Deno.env.delete('PURCHASES_OPEN'); else Deno.env.set('PURCHASES_OPEN', value);
+      Deno.env.set('CREDITS_OPEN', 'false');
       const d = makeDoor();
       for (const buy of [{ product: 'credits_25' }, { product: 'premium' }, { product: 'single_dossier', checkoutToken: 't'.repeat(40), settlement: { name: 'Vale' } }]) {
         const res = await d.press(buy);
@@ -445,6 +449,7 @@ scopedEnv.test('purchases are closed unless PURCHASES_OPEN is exactly true: noth
     }
   } finally {
     Deno.env.set('PURCHASES_OPEN', opened ?? 'true');
+    Deno.env.delete('CREDITS_OPEN');
   }
   assertEquals((await makeDoor().press({ product: 'credits_25' })).status, 200);
 });

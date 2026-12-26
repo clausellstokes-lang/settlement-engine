@@ -201,6 +201,7 @@ const READS_A_ROLE = {
   'set_curated(uuid,boolean,integer)': 'current_user_is_privileged', 'set_featured(uuid,boolean,integer)': 'current_user_is_privileged', 'set_featured_map(uuid,boolean,integer)': 'current_user_is_privileged',
   'create_operator_direct_message(uuid,uuid,text,text,text,text)': 'account_is_active', 'queue_operator_broadcast(uuid,text,text,text,text,text,integer)': 'account_is_active',
   'get_ai_pricing()': 'current_user_is_privileged', 'spend_credits(text,text,text)': 'account_is_active', 'post_ticket_reply(uuid,uuid,text,text)': 'has_role and account_is_active', 'set_ticket_status(uuid,uuid,text,text)': 'has_role',
+  'spend_credits_at(text,integer,uuid)': 'account_is_active', // 271: as spend_credits
 };
 /** The rest, and why no staff right hangs on the role they read. */
 const NO_STAFF_RIGHT = {

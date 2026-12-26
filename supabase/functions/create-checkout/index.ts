@@ -2,11 +2,11 @@
  * Supabase Edge Function: create-checkout
  *
  * Creates a Stripe Checkout session for any of:
- *   - Credit packs (new schedule:  25 / 60 / 150)
- *   - Credit packs (legacy:         5 / 15 / 40)  — kept for refund/replay
+ *   - Credit packs (new schedule:  25 / 60 / 130)
+ *   - Credit packs (legacy:         5 / 15 / 40 / 150) — not sold; kept for refund/replay
  *   - Premium subscription ($5.99/mo)
  *   - Founder Lifetime ($99 one-time)
- *   - Single-dossier microtransaction ($2.99 one-time)
+ *   - Single-dossier microtransaction ($2.99 one-time) — off sale (_shared/purchases.ts, SINGLE_DOSSIER_ON_SALE)
  *
  * Catalog and pricing live in src/config/pricing.js on the client. This
  * function maps each product key → a Stripe Price ID set in env. The
@@ -26,12 +26,15 @@
  * Environment variables (set in Supabase dashboard):
  *   STRIPE_SECRET_KEY                 — Stripe secret key
  *   CLIENT_URL                        — Frontend origin (e.g. https://yourapp.com)
- *   PURCHASES_OPEN                    — exactly `true` opens this door; anything else keeps it closed
+ *   PURCHASES_OPEN                    — exactly `true` opens this door to everything but credits; anything else keeps it closed
+ *   CREDITS_OPEN                      — `false` closes the credit packs; otherwise they are open, whatever PURCHASES_OPEN says
+ *   CREDITS_TESTERS                   — account ids with commas between: these may buy a pack while the packs are closed
+ *   STRIPE_AUTOMATIC_TAX              — exactly `true` lets the payment service work out and add the tax (docs/DEPLOY.md)
  *
  *   New schedule (active):
  *     STRIPE_PRICE_CREDITS_25         — 25-credit pack  ($4.99)
  *     STRIPE_PRICE_CREDITS_60         — 60-credit pack  ($9.99)
- *     STRIPE_PRICE_CREDITS_150        — 150-credit pack ($19.99)
+ *     STRIPE_PRICE_CREDITS_130        — 130-credit pack ($19.99)
  *     STRIPE_PRICE_PREMIUM            — Cartographer subscription ($5.99/mo)
  *     STRIPE_PRICE_FOUNDER_LIFETIME   — Founder Lifetime ($99 one-time)
  *     STRIPE_PRICE_SINGLE_DOSSIER     — Single-dossier microtransaction ($2.99)
@@ -40,6 +43,7 @@
  *     STRIPE_PRICE_CREDITS_5          — 5-credit pack  ($4.99)
  *     STRIPE_PRICE_CREDITS_15         — 15-credit pack ($9.99)
  *     STRIPE_PRICE_CREDITS_40         — 40-credit pack ($19.99)
+ *     STRIPE_PRICE_CREDITS_150        — 150-credit pack ($19.99)
  *     STRIPE_PRICE_CREDITS_10         — 10-credit pack (early beta)
  *     STRIPE_PRICE_CREDITS_50         — 50-credit pack (early beta)
  */
@@ -53,7 +57,10 @@ import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
 // The account's own count of payment pages (ingest_check_rate, migration 036).
 import { checkUserIpRate, countedCaller } from '../_shared/rateLimit.ts';
-import { PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
+import {
+  creditsOpen, creditsOpenToSome, NOT_ON_SALE_CODE, PURCHASES_CLOSED_CODE, purchasesOpen, SINGLE_DOSSIER_ON_SALE,
+} from '../_shared/purchases.ts';
+import { returnPath } from './returnTo.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 // Wave-D human verification (INERT until TURNSTILE_SECRET_KEY is set): gates the
@@ -68,13 +75,14 @@ const PRICE_MAP: Record<string, string> = {
   // ── Active catalog ───────────────────────────────────────────────────────
   credits_25:       Deno.env.get('STRIPE_PRICE_CREDITS_25') || '',
   credits_60:       Deno.env.get('STRIPE_PRICE_CREDITS_60') || '',
-  credits_150:      Deno.env.get('STRIPE_PRICE_CREDITS_150') || '',
+  credits_130:      Deno.env.get('STRIPE_PRICE_CREDITS_130') || '',
   premium:          Deno.env.get('STRIPE_PRICE_PREMIUM') || '',
-  single_dossier:   Deno.env.get('STRIPE_PRICE_SINGLE_DOSSIER') || '',
   // Surveyor subscription (#16). Unset env ⇒ '' ⇒ unpurchasable (LAW 1). Signed-in
   // only (non-anonymous), subscription mode (below). Grants an ENTITLEMENT, not a tier.
   surveyor:         Deno.env.get('STRIPE_PRICE_SURVEYOR') || '',
   // ── Legacy SKUs (kept resolvable so refund + replay flows work) ──────────
+  single_dossier:   Deno.env.get('STRIPE_PRICE_SINGLE_DOSSIER') || '',
+  credits_150:      Deno.env.get('STRIPE_PRICE_CREDITS_150') || '',
   credits_5:        Deno.env.get('STRIPE_PRICE_CREDITS_5') || '',
   credits_15:       Deno.env.get('STRIPE_PRICE_CREDITS_15') || '',
   credits_40:       Deno.env.get('STRIPE_PRICE_CREDITS_40') || '',
@@ -86,8 +94,9 @@ const CREDIT_AMOUNTS: Record<string, number> = {
   // Active
   credits_25:  25,
   credits_60:  60,
-  credits_150: 150,
+  credits_130: 130,
   // Legacy
+  credits_150: 150,
   credits_5:  5,
   credits_15: 15,
   credits_40: 40,
@@ -115,6 +124,9 @@ const SUBSCRIPTION_PRODUCTS = new Set(['premium', 'surveyor']);
 // branch (grant, credit bonus, seat claim, clawback, money-spine mirror): those
 // are INBOUND, and refunds or replays of a historical session must still land.
 const ABOLISHED_PRODUCTS = new Set(['founder_lifetime']);
+
+/** The packs that were sold once and are no more. Their rows above stay for the history and for a replay; no payment page is made for them. */
+const PAST_PACKS = new Set(['credits_5', 'credits_10', 'credits_15', 'credits_40', 'credits_50', 'credits_150']);
 
 // Server-side delivery stash (dossier_purchases, migration 122): an anonymous
 // single_dossier buyer's settlement is persisted here at checkout, keyed on the
@@ -390,6 +402,8 @@ export async function handleCreateCheckout(
     userClient?: (authHeader: string) => ReturnType<typeof createClient>;
     adminClient?: () => ReturnType<typeof createClient>;
     rateLimit?: (req: Request) => Promise<boolean>;
+    /** The tests of the single PDF's own road hold it open here; nothing else does. */
+    singleDossierOnSale?: boolean;
   } = {},
 ): Promise<Response> {
   const stripeApi = deps.stripeClient ?? stripe;
@@ -410,12 +424,11 @@ export async function handleCreateCheckout(
 
   // PURCHASES CLOSED (_shared/purchases.ts): answered before the body is read, so nothing is stored or counted and the
   // payment company is not called.
-  if (!purchasesOpen()) {
-    return new Response(
-      JSON.stringify({ error: PURCHASES_CLOSED_CODE }),
-      { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-    );
-  }
+  const refused = (code: string) => new Response(
+    JSON.stringify({ error: code }),
+    { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+  );
+  if (!purchasesOpen() && !creditsOpenToSome()) return refused(PURCHASES_CLOSED_CODE);
 
   // Hoisted above the try so the catch can attribute a failure to the acting user
   // (when one was resolved) in the structured error log.
@@ -427,11 +440,27 @@ export async function handleCreateCheckout(
     // saved settlement at checkout, the durable-rights entitlement (108) binds
     // to it. It is verified for ownership below and stashed in the session
     // metadata; the webhook grants the right on the paid session.
-    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken, startedFrom } = await req.json();
+    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken, startedFrom, returnTo } = await req.json();
+    // ONLY CREDITS ARE OPEN: everything but a pack of credits is as closed as above. Where they are open to the named accounts alone,
+    // the pack's buyer is asked for further down, before anything is stored, counted or sent to the payment company.
+    const isCreditPack = typeof product === 'string' && Object.hasOwn(CREDIT_AMOUNTS, product);
+    if (!purchasesOpen() && !isCreditPack) return refused(PURCHASES_CLOSED_CODE);
+    if (PAST_PACKS.has(product) || (product === 'single_dossier' && !(deps.singleDossierOnSale ?? SINGLE_DOSSIER_ON_SALE))) {
+      return refused(NOT_ON_SALE_CODE);
+    }
     // The abolished set is consulted BEFORE the catalog, so the refusal is
     // explicit rather than incidental: it survives someone re-adding a price row.
     if (ABOLISHED_PRODUCTS.has(product)) {
       throw new Error(`Invalid product: ${product}. Valid: ${Object.keys(PRICE_MAP).join(', ')}`);
+    }
+    // A pack that cannot be sold here, for want of the payment key or of its price: said to its buyer in plain words, logged for the staff,
+    // and nothing is counted, stored or sent.
+    if (isCreditPack && !(PRICE_MAP[product] && Deno.env.get('STRIPE_SECRET_KEY'))) {
+      logError('create-checkout', null, `${PRICE_MAP[product] ? 'STRIPE_SECRET_KEY' : `STRIPE_PRICE_${product.toUpperCase()}`} is not set`, { stage: 'not_configured' });
+      return new Response(
+        JSON.stringify({ error: 'The checkout did not open. Try again.' }),
+        { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      );
     }
     if (!product || !PRICE_MAP[product]) {
       throw new Error(`Invalid product: ${product}. Valid: ${Object.keys(PRICE_MAP).join(', ')}`);
@@ -560,6 +589,8 @@ export async function handleCreateCheckout(
     // unreachable enforcement block is the dead-arm class, so it is removed
     // rather than left to look like a live guard. The Hall's cap survives where
     // it is still true: FOUNDER_SEAT_CAP in src/lib/founderSeats.js.)
+
+    if (isCreditPack && !creditsOpen(user?.id)) return refused(PURCHASES_CLOSED_CODE);
 
     // ── Durable-rights save binding (108): single_dossier + signed-in only ──
     // A signed-in single_dossier buyer MAY pick one saved settlement to bind the
@@ -832,6 +863,12 @@ export async function handleCreateCheckout(
         sessionParams.success_url = `${page}checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}`;
       }
       sessionParams.cancel_url = `${page}checkout=cancelled&product=${product}`;
+      // A pack opened from a page that names itself comes back to that page, paid or turned back (returnTo.ts: a path of this site alone).
+      const back = isCreditPack ? returnPath(returnTo, site) : null;
+      if (back) {
+        sessionParams.success_url = `${site}${back.page}checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}${back.fragment}`;
+        sessionParams.cancel_url = `${site}${back.page}checkout=cancelled&product=${product}${back.fragment}`;
+      }
     }
     if (stripeCustomerId) {
       sessionParams.customer = stripeCustomerId;
@@ -865,9 +902,19 @@ export async function handleCreateCheckout(
     // subscription mode), a signed-in user (never anonymous), and a credit-pack
     // product (present in CREDIT_AMOUNTS). Stripe stores the payment method for
     // off_session reuse; no raw card data ever touches our code.
-    const isCreditPack = Object.prototype.hasOwnProperty.call(CREDIT_AMOUNTS, product);
-    if (savePaymentMethod === true && mode === 'payment' && user && isCreditPack) {
+    // Automatic reloading opens with everything else, not with the packs: until then no card is kept for it.
+    if (savePaymentMethod === true && purchasesOpen() && mode === 'payment' && user && isCreditPack) {
       sessionParams.payment_intent_data = { setup_future_usage: 'off_session' };
+    }
+
+    // THE TAX, where the switch says so: the payment service works it out from the buyer's address and adds it. A customer that is
+    // known already may have no address yet, so the page asks for one and writes it on the customer.
+    if (Deno.env.get('STRIPE_AUTOMATIC_TAX') === 'true') {
+      sessionParams.automatic_tax = { enabled: true };
+      if (stripeCustomerId) {
+        sessionParams.billing_address_collection = 'required';
+        sessionParams.customer_update = { address: 'auto' };
+      }
     }
 
     let session: PaymentPage;

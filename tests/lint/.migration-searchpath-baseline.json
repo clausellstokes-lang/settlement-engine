@@ -21,7 +21,6 @@
   "public.gen_external_name": "075_account_identity_columns.sql",
   "public.get_gallery_vote_state": "020_gallery_public_privacy.sql",
   "public.grant_welcome_credit": "017_fix_credit_auth_integrity.sql",
-  "public.handle_new_user": "075_account_identity_columns.sql",
   "public.handle_premium_downgrade": "024_billing_retention_and_atomic_mutations.sql",
   "public.issue_warning": "053_admin_user_management.sql",
   "public.link_ticket_faq": "055_support_tickets.sql",

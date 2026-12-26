@@ -2,7 +2,7 @@
 
 > **BANKED 2026-07-26 (THE BANKING FOLD).** Everything this document describes as
 > "uncommitted integration" is now committed on claude/composite-r4 as 12 lane
-> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 270 at
+> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 271 at
 > HEAD. Governance home: the ledger branch (review-fixes-2026-07-08) — owner
 > decisions live in ONE surface, `docs/OWNER_DECISION_QUEUE.md` there; the
 > 2026-07-26 ledger rows carry the pivot ratification, the golden-regen
@@ -76,7 +76,7 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 270 is 66 migrations ahead
+1. **Migration train.** Working-tree migration head 271 is 67 migrations ahead
    of the live-verified production head 204 (`supabase/applied-head.json`; the
    owner applied 122–200 to production on 2026-09-16, 201–203 on 2026-09-20, and
    204 on 2026-12-02: 204 is master's ledger-leak cure,
@@ -122,10 +122,11 @@ evidence must be checked independently.
    a wave of its own (a new account starts with all three switches on; no existing row is rewritten);
    268, a wave of its own (a message to Support can carry four pictures: a private bucket, the table
    of which picture goes with which message, and the calls that write both as one); 269, a wave of its
-   own (the Gallery's search also finds by another word and by what belongs to it); and 270, a wave of
-   its own (the staff's one function that gives an example its address in the Gallery).
-   Both figures are derived by the freshness pin rather than kept by hand. The twenty-six pending
-   waves (205 to 270) need clone rehearsal, wave receipts, rollback practice, and then
+   own (the Gallery's search also finds by another word and by what belongs to it); 270, a wave of
+   its own (the staff's one function that gives an example its address in the Gallery); and 271, a wave of
+   its own (an enhancement is charged at its own price and kept with the settlement as it was sent).
+   Both figures are derived by the freshness pin rather than kept by hand. The twenty-seven pending
+   waves (205 to 271) need clone rehearsal, wave receipts, rollback practice, and then
    an authorized deployment.
    <!-- @enforced-by tests/docs/architectureFreshness.test.js (both migration figures derived from the filesystem) -->
 2. **Live-service proof.** Local code cannot prove production Stripe, Supabase,

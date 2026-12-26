@@ -35,6 +35,34 @@
       "text": "Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does not use it. Your key is stored encrypted, read only on the server, and not shown again.",
       "count": 1,
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
+    },
+    {
+      "rule": "app-we",
+      "file": "src/components/howto/AboutManifesto.jsx",
+      "text": "Who we are",
+      "count": 1,
+      "keeps": "the owner's own account, in their own voice, and approved by them"
+    },
+    {
+      "rule": "app-we",
+      "file": "src/components/howto/AboutManifesto.jsx",
+      "text": "All of this started when I was a player. We’d be in a city and I’d ask, does this city have this, does that town have that, which probably seemed unrelated to the game master but made sense in my mind. In many cases they said no, because their mind was elsewhere or they thought what I was asking was inconsequential, which is fair, it does distract from the story. And I don’t argue with a game master who’s trying to make a fair and fun game for everyone, that’s rule number one. But what would it have taken for them to say sure? I think they just couldn’t see how the whole place fits together, and nobody wants to halt the game for five or ten minutes to think it through.",
+      "count": 1,
+      "keeps": "the owner's own account, in their own voice, and approved by them"
+    },
+    {
+      "rule": "app-we",
+      "file": "src/components/howto/AboutManifesto.jsx",
+      "text": "When I say exploration I mostly mean freedom. Can I go to this shop, does this place have that, what if we buy up all the salt in town to make the bad guy nervous? You won’t have prepared for any of it, and it’s not easy to improvise, or more importantly to connect it all on the spot. If you do buy up the salt then the fish won’t keep, so now the fishmongers are involved.",
+      "count": 1,
+      "keeps": "the owner's own account, in their own voice, and approved by them"
+    },
+    {
+      "rule": "app-we",
+      "file": "src/components/howto/AboutManifesto.jsx",
+      "text": "So I set out to make a tool that would take some of that load off me and give me and my players a world we could fully exploit. I’ve been working on it since late 2025 and my group has been helping me with it. And yes, it fleshes out the whole city even if nobody ever looks at it, I can’t help it. It’s quick though, and it’s there whenever you want it, and it helps us discover the world, even the one that lives only in my head, which has a lot in it I didn’t know about. Then I thought, let’s bring it to the world.",
+      "count": 1,
+      "keeps": "the owner's own account, in their own voice, and approved by them"
     }
   ]
 }
