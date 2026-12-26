@@ -45,7 +45,7 @@ import { isMakersQuarrel, issuesOfCrisis } from './setQuarrel.js';
 
 /** @typedef {import('./setQuarrel.js').Rec} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
-/** @typedef {{ type: string, was: Rec[], under?: Rec[] }} Kept what one crisis keeps */
+/** @typedef {{ type: string, was: Rec[], under?: Rec[], aside?: Rec[], cards?: Array<[string, string]> }} Kept what one crisis keeps; `cards`: for a kept conflict renamed here by another size, the id its card has by now and the id it had when it was kept; `aside`: until its list is noted anew, the conflicts that came by another road and are none of its own */
 
 /** The memory's key in `townPlaces`. */
 export const CRISIS_QUARRELS = 'crisisQuarrels';
@@ -57,7 +57,7 @@ const pairOf = (c) => (Array.isArray(c.parties) && c.parties.length === 2 ? c.pa
 /** The conflicts of a record, from the home that holds them. @param {Rec | null | undefined} s @returns {Rec[]} */
 const quarrelsOf = (s) => list(Array.isArray(s?.conflicts) ? s?.conflicts : s?.powerStructure?.conflicts);
 /** What the record keeps, for the crises it holds. @param {Rec | null | undefined} s @returns {Kept[]} */
-export const keptQuarrelsOf = (s) => list(s?.townPlaces?.[CRISIS_QUARRELS]).map((m) => ({ type: String(m.type), was: list(m.was), ...(Array.isArray(m.under) ? { under: list(m.under) } : {}) }));
+export const keptQuarrelsOf = (s) => list(s?.townPlaces?.[CRISIS_QUARRELS]).map((m) => ({ type: String(m.type), was: list(m.was), ...(Array.isArray(m.under) ? { under: list(m.under) } : {}), ...(Array.isArray(m.aside) ? { aside: list(m.aside) } : {}), ...(Array.isArray(m.cards) ? { cards: m.cards } : {}) }));
 
 /** A conflict by its two powers and its issue (and its own id, where it has one), so that a power's new name is followed as in a conflict itself. @param {Rec} c @returns {Rec} */
 const markOf = (c) => ({ ...(c.id == null ? {} : { id: c.id }), parties: structuredClone(c.parties), issue: c.issue });
@@ -92,13 +92,13 @@ function todaysNames(settlement, quarrels) {
 /** The key in `townPlaces` of the conflicts that went with a power (peaceEnds.js). */
 export const GONE_QUARRELS = 'goneQuarrels';
 /**
- * @typedef {{ was: Rec, at: number, card: string, now?: Rec, wants?: Array<{ id: string, was: unknown, now?: unknown }> }} Gone one conflict
+ * @typedef {{ was: Rec, at: number, card: string, now?: Rec, wants?: Array<{ id: string, was: unknown, now?: unknown }>, who?: Array<string | null> }} Gone one conflict
  *   that went with a power: `was` as it stood, `at` its place in the list when its step began, `card` the id its card had then, `now` the
  *   conflict it passed into (two powers and issue), `wants` the wants that spoke of it, each as it was and, from the next step on, as
- *   its going dealt it
+ *   its going dealt it; `who`, where its lost power held the seat: the two people who stood for its sides then (it follows the seat)
  */
 /** A kept entry read from the record. @param {Rec} m @returns {Gone} */
-const goneOf = (m) => ({ was: m.was, at: Number(m.at) || 0, card: String(m.card ?? CARD_KINDS.conflict.idOf(m.was)), ...(m.now ? { now: m.now } : {}), ...(Array.isArray(m.wants) && m.wants.length ? { wants: m.wants } : {}) });
+const goneOf = (m) => ({ was: m.was, at: Number(m.at) || 0, card: String(m.card ?? CARD_KINDS.conflict.idOf(m.was)), ...(m.now ? { now: m.now } : {}), ...(Array.isArray(m.wants) && m.wants.length ? { wants: m.wants } : {}), ...(Array.isArray(m.who) ? { who: m.who } : {}) });
 /**
  * What the record keeps of the conflicts that went with a power, by the names its powers bear today (`todaysNames`).
  * @param {Rec | null | undefined} s @returns {Gone[]}
@@ -107,11 +107,21 @@ export function goneQuarrelsOf(s) {
   const kept = list(s?.townPlaces?.[GONE_QUARRELS]).filter((m) => m.was && typeof m.was === 'object').map(goneOf);
   const names = kept.length ? todaysNames(s, kept.flatMap((m) => [m.was, ...(m.now ? [m.now] : [])])) : new Map();
   if (!names.size) return kept;
-  return kept.map((m) => {
-    const stand = { conflicts: structuredClone([m.was, ...(m.now ? [m.now] : [])]) };
-    for (const [old, now] of names) applyFactionRenameToSettlement(stand, old, now);
-    return { ...m, was: stand.conflicts[0], ...(m.now ? { now: stand.conflicts[1] } : {}) };
-  });
+  return kept.map((m) => renamedEntry(m, (stand) => { for (const [old, now] of names) applyFactionRenameToSettlement(stand, old, now); }));
+}
+/**
+ * One kept entry with its powers renamed: the conflict, what it passed into, and the wants kept with it, which name the other side in
+ * their words and their aim (the site's own rename, as a person's want takes a power's new name). @param {Gone} m
+ * @param {(stand: Rec) => void} rename renames a record in place @returns {Gone}
+ */
+function renamedEntry(m, rename) {
+  const wants = m.wants ?? [];
+  const stand = { conflicts: structuredClone([m.was, ...(m.now ? [m.now] : [])]),
+    npcs: structuredClone(wants.flatMap((w) => [{ id: `${w.id}:was`, goal: w.was }, ...('now' in w ? [{ id: `${w.id}:now`, goal: w.now }] : [])])) };
+  rename(stand);
+  let at = 0;
+  const next = wants.map((w) => ({ ...w, was: stand.npcs[at++].goal, ...('now' in w ? { now: stand.npcs[at++].goal } : {}) }));
+  return { ...m, was: stand.conflicts[0], ...(m.now ? { now: stand.conflicts[1] } : {}), ...(wants.length ? { wants: next } : {}) };
 }
 /** That memory written, or taken out where it is empty. @param {Rec} s written in place @param {Gone[]} kept */
 export function goneQuarrelsKept(s, kept) {
@@ -147,12 +157,22 @@ export function quarrelsUnder(after) {
   const kept = keptQuarrelsOf(after);
   if (!kept.some((m) => !m.under)) return after;
   const next = { ...after };
-  write(next, kept.map((m) => (m.under ? m : { ...m, under: quarrelsOf(after).map(markOf) })));
+  const key = (/** @type {Rec} */ c) => `${pairOf(c)}\u0001${String(c.issue)}`;
+  // a list noted anew (a crisis left from under this one) leaves out what came by another road: that is none of this crisis's own
+  write(next, kept.map((m) => {
+    if (m.under) return m;
+    const aside = new Set(byTodaysNames(after, m.aside ?? []).map(key));
+    const { aside: _was, ...rest } = m;
+    return { ...rest, under: quarrelsOf(after).filter((c) => !aside.has(key(c))).map(markOf) };
+  }));
   return next;
 }
 
-/** The kept conflicts by the names their powers bear today (`todaysNames`). @param {Rec | null | undefined} settlement @param {Rec[]} was @returns {Rec[]} */
-function byTodaysNames(settlement, was) {
+/**
+ * Conflicts of another moment by the names their powers bear today (`todaysNames`): the kept ones, and for the save the ones that stood
+ * before a step (peaceEnds.js :: quarrelCardsMoved). @param {Rec | null | undefined} settlement @param {Rec[]} was @returns {Rec[]}
+ */
+export function byTodaysNames(settlement, was) {
   const stand = { conflicts: structuredClone(was) };
   for (const [old, now] of todaysNames(settlement, stand.conflicts)) applyFactionRenameToSettlement(stand, old, now);
   return stand.conflicts;
@@ -165,11 +185,18 @@ function byTodaysNames(settlement, was) {
 export function quarrelsRenamed(settlement, old, now) {
   const named = (/** @type {Rec[]} */ quarrels) => { const stand = { conflicts: structuredClone(quarrels) }; applyFactionRenameToSettlement(stand, old, now); return stand.conflicts; };
   const kept = keptQuarrelsOf(settlement);
-  const next = kept.map((m) => ({ ...m, was: named(m.was), ...(m.under ? { under: named(m.under) } : {}) }));
+  const idOf = (/** @type {Rec} */ c) => String(CARD_KINDS.conflict.idOf(c));
+  const next = kept.map((m) => {
+    const was = named(m.was);
+    // the id a kept conflict's card had when it was kept is remembered, for what its maker marked on it stands there
+    const cards = new Map((m.cards ?? []).map(([now_, first]) => [now_, first]));
+    m.was.forEach((c, i) => { const [then, here] = [idOf(c), idOf(was[i])]; if (then !== here) { cards.set(here, cards.get(then) ?? then); cards.delete(then); } });
+    return { ...m, was, ...(m.under ? { under: named(m.under) } : {}), ...(cards.size ? { cards: [...cards] } : {}) };
+  });
   if (JSON.stringify(next) !== JSON.stringify(kept)) write(settlement, next);
   // and the conflicts that went with a power: the same names; the id their card had stays as it was
   const gone = list(settlement.townPlaces?.[GONE_QUARRELS]).map(goneOf);
-  const again = gone.map((m) => ({ ...m, was: named([m.was])[0], ...(m.now ? { now: named([m.now])[0] } : {}) }));
+  const again = gone.map((m) => renamedEntry(m, (stand) => { applyFactionRenameToSettlement(stand, old, now); }));
   if (JSON.stringify(again) !== JSON.stringify(gone)) goneQuarrelsKept(settlement, again);
 }
 
@@ -180,8 +207,9 @@ export function quarrelsRenamed(settlement, old, now) {
  * @param {{ leaves?: ReadonlySet<string>, standing?: ReadonlyArray<string>, whoever?: boolean, gone?: Gone[] }} [opts] `leaves`: the powers
  *   that leave in this very step; `standing`: the crises that stand on; `whoever`: asked of a kept list while a later crisis stands still,
  *   which may hold a power away that comes back with its end, so no conflict is kept out for want of a power; `gone`: what went with a power
- * @returns {{ conflicts: Rec[], away: Array<{ was: Rec, at: number }>, brought: (c: Rec) => boolean }} the list; the conflicts of before the
- *   crisis that are kept out only because a power is away, each with its place; and whether the crisis brought a conflict
+ * @returns {{ conflicts: Rec[], away: Array<{ was: Rec, at: number }>, brought: (c: Rec) => boolean, goesWithIt: (c: Rec) => boolean }} the
+ *   list; the conflicts of before the crisis that are kept out only because a power is away, each with its place; whether the crisis
+ *   brought a conflict; and whether a conflict that stands leaves with the crisis (it brought it, or what it passed out of)
  */
 function without(settlement, now, memory, { leaves = new Set(), standing = [], whoever = false, gone = [] } = {}) {
   const powers = powersOf(settlement);
@@ -220,7 +248,7 @@ function without(settlement, now, memory, { leaves = new Set(), standing = [], w
     out.push(old);
   }
   for (const c of staying) if (!out.some((x) => matterOf(x) === matterOf(c))) out.push(c);
-  return { conflicts: out, away, brought };
+  return { conflicts: out, away, brought, goesWithIt: (c) => !makers(c) && !stoodBefore(c) && ofTheCrisis(c) };
 }
 
 /**
@@ -234,31 +262,59 @@ export function quarrelsBack(settlement, type, before, last = type) {
   const cause = 'crisis_removed';
   const all = keptQuarrelsOf(before);
   const at = all.findIndex((m) => m.type === type);
-  if (!all.length) return [];
-  // nothing kept of this one: what the later ones kept was kept of a settlement in this crisis
-  if (at < 0) { write(settlement, []); return [{ ...TOLD, cause }]; }
   const standing = crisesOf(settlement).filter((t) => t !== type);
-  if (at < all.length - 1 || last !== type) {
-    // IT LEAVES FROM UNDER LATER ONES, by the working as before. Each later one keeps its list with this crisis's part taken out of it; the
-    // last of them notes at the step's end which conflicts stand under it now, for the working has chosen them again
-    const part = (/** @type {Rec[]} */ quarrels) => without(settlement, quarrels, all[at], { standing, whoever: true }).conflicts;
-    // WHAT STOOD UNDER A LATER CRISIS AND ENDED SINCE is in no list: of a middle one, what the next crisis did not find standing; of the
-    // last one, what does not stand as this step begins. Else the next crisis to leave would take it for one that crisis took out.
-    const key = (/** @type {Rec} */ c) => `${pairOf(c)}\u0001${String(c.issue)}`;
-    const today = (/** @type {Rec[]} */ quarrels) => new Set(byTodaysNames(settlement, quarrels).map(key));
-    const rest = all.slice(at + 1);
-    const later = rest.map((m, i) => {
-      const stoodUnder = today(m.under ?? []);
-      const alive = i < rest.length - 1 ? today(rest[i + 1].was) : new Set(quarrelsOf(before).map(key));
-      const ended = new Set([...stoodUnder].filter((k) => !alive.has(k)));
-      const was = part(m.was).filter((c) => !ended.has(key(byTodaysNames(settlement, [c])[0])));
-      return { type: m.type, was: structuredClone(was), ...(i < rest.length - 1 && m.under ? { under: part(m.under).map(markOf) } : {}) };
-    });
-    write(settlement, [...all.slice(0, at), ...(later.length && later[later.length - 1].type === last ? later : [])]);
-    // what this crisis brought and went with a power meanwhile leaves the memory with it
-    const { brought } = without(settlement, [], all[at], { standing, whoever: true });
-    goneQuarrelsKept(settlement, goneQuarrelsOf(settlement).filter((m) => !brought(m.was)));
-    return [{ ...TOLD, cause }];
+  const key = (/** @type {Rec} */ c) => `${pairOf(c)}\u0001${String(c.issue)}`;
+  /** The two homes set to a list, with the lines for what moved. @param {Rec[]} out @param {DeltaLine[]} lines */
+  const lay = (out, lines) => {
+    const same = (/** @type {unknown} */ home) => JSON.stringify(home) === JSON.stringify(out);
+    if (Array.isArray(settlement.conflicts) && !same(settlement.conflicts)) settlement.conflicts = structuredClone(out);
+    if (Array.isArray(settlement.powerStructure?.conflicts) && !same(settlement.powerStructure.conflicts)) settlement.powerStructure = { ...settlement.powerStructure, conflicts: structuredClone(out) };
+    if (Array.isArray(settlement.conflicts) && JSON.stringify(settlement.conflicts) !== JSON.stringify(before.conflicts)) lines.push({ op: 'change', thing: { kind: 'part', name: 'conflicts' }, cause });
+    if (Array.isArray(settlement.powerStructure?.conflicts) && JSON.stringify(settlement.powerStructure.conflicts) !== JSON.stringify(before.powerStructure?.conflicts)) lines.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field: 'conflicts', cause });
+    return lines;
+  };
+  if (at < 0 || at < all.length - 1 || last !== type) {
+    // IT GOES BY THE WORKING, as before: the record remembers nothing of it (the settlement was born under it, or the save is older than
+    // this memory), or it leaves from under later ones.
+    /** @type {Kept} */
+    const memory = at < 0 ? { type, was: [], under: [] } : all[at];
+    if (at < 0 && all.length) write(settlement, []); // what the later ones kept was kept of a settlement in this crisis
+    if (at >= 0) {
+      // Each later one keeps its list with this crisis's part taken out of it; the last of them notes at the step's end which conflicts
+      // stand under it now, for the working has chosen them again
+      const part = (/** @type {Rec[]} */ quarrels) => without(settlement, quarrels, memory, { standing, whoever: true }).conflicts;
+      // WHAT STOOD UNDER A LATER CRISIS AND ENDED SINCE is in no list: of a middle one, what the next crisis did not find standing; of the
+      // last one, what does not stand as this step begins. Else the next crisis to leave would take it for one that crisis took out.
+      const today = (/** @type {Rec[]} */ quarrels) => new Set(byTodaysNames(settlement, quarrels).map(key));
+      const rest = all.slice(at + 1);
+      const later = rest.map((m, i) => {
+        const lastOne = i === rest.length - 1;
+        const stoodUnder = today(m.under ?? []);
+        const alive = lastOne ? new Set(quarrelsOf(before).map(key)) : today(rest[i + 1].was);
+        const ended = new Set([...stoodUnder].filter((k) => !alive.has(k)));
+        const was = part(m.was).filter((c) => !ended.has(key(byTodaysNames(settlement, [c])[0])));
+        // WHAT CAME BY ANOTHER ROAD while the last one stood (it stands as this step begins, and neither stood under that crisis when
+        // it came nor before it) is none of its own: it is left out when its list is noted anew, so it does not go with that crisis
+        const own = new Set([...stoodUnder, ...today(m.was)]);
+        // (and what is kept of a power that is away is no conflict of this crisis's when the working draws it again)
+        // (the ids the kept conflicts' cards had go on with the lists they are in: this one's and the leaving crisis's)
+        const cards = [...new Map([...(memory.cards ?? []), ...(m.cards ?? [])])];
+        const aside = lastOne ? [...quarrelsOf(before).filter((c) => !own.has(key(c))), ...goneQuarrelsOf(settlement).map((g) => g.was).filter((c) => !own.has(key(c)))].map(markOf) : [];
+        return { type: m.type, was: structuredClone(was), ...(!lastOne && m.under ? { under: part(m.under).map(markOf) } : {}), ...(aside.length ? { aside } : {}), ...(cards.length ? { cards } : {}) };
+      });
+      write(settlement, [...all.slice(0, at), ...(later.length && later[later.length - 1].type === last ? later : [])]);
+    }
+    // WHAT THIS CRISIS BROUGHT IS GONE WITH IT, here too: a conflict of its own that the working left standing (one that had passed
+    // with the seat is no conflict of the working's to move) leaves both homes, and what it brought and went with a power meanwhile
+    // leaves that memory. Of a crisis nothing is kept of, what it brought is known by its own matters alone.
+    const gone = goneQuarrelsOf(settlement);
+    const { brought, goesWithIt } = without(settlement, [], memory, { standing, whoever: true, gone });
+    goneQuarrelsKept(settlement, gone.filter((m) => !brought(m.was)));
+    const left = quarrelsOf(settlement);
+    const out = left.filter((c) => !goesWithIt(c));
+    // the working's own choice is told by the step that asked; only what is taken out here is told here
+    const lines = out.length < left.length ? lay(out, []) : [];
+    return at < 0 && !all.length && !lines.length && JSON.stringify(settlement.townPlaces ?? null) === JSON.stringify(before.townPlaces ?? null) ? [] : [{ ...TOLD, cause }, ...lines];
   }
   write(settlement, all.slice(0, at));
   const there = powersOf(settlement);
@@ -266,17 +322,16 @@ export function quarrelsBack(settlement, type, before, last = type) {
   const gone = goneQuarrelsOf(settlement);
   const { conflicts: out, away, brought } = without(settlement, quarrelsOf(before), all[at], { leaves, standing, gone });
   // WHAT WENT WITH A POWER: what this crisis brought is forgotten there; what stood before it and waits only for its power is handed on
-  // (as it stood before the crisis, word for word, where the working under the crisis had named its two powers the other way round)
-  const matter = (/** @type {Rec} */ c) => `${pairOf(c)}\u0001${String(c.issue)}`;
-  const first = new Map(byTodaysNames(settlement, all[at].was).map((c) => [matter(c), c]));
-  const keeps = gone.filter((m) => !brought(m.was)).map((m) => (first.has(matter(m.was)) ? { ...m, was: structuredClone(/** @type {Rec} */ (first.get(matter(m.was)))) } : m));
+  // (as it stood before the crisis, word for word, where the working under the crisis had named its two powers the other way round).
+  // ONE THAT HAD PASSED WITH THE SEAT INTO A CONFLICT THAT LEAVES NOW (its new holder was the crisis's own power) waits for its powers
+  // as one that ended: what it passed into is gone by the crisis's hand, not by its maker's
+  const stays = new Set(out.map(key));
+  const first = new Map(byTodaysNames(settlement, all[at].was).map((c) => [key(c), c]));
+  const keeps = gone.filter((m) => !brought(m.was)).map((m) => {
+    const was = first.has(key(m.was)) ? structuredClone(/** @type {Rec} */ (first.get(key(m.was)))) : m.was;
+    const { now, ...rest } = m;
+    return now && stays.has(key(now)) ? { ...m, was } : { ...rest, was };
+  });
   goneQuarrelsKept(settlement, [...keeps, ...away.map((m) => ({ was: structuredClone(m.was), at: m.at, card: String(CARD_KINDS.conflict.idOf(m.was)) }))]);
-  /** @type {DeltaLine[]} */
-  const lines = [{ ...TOLD, cause }];
-  const same = (/** @type {unknown} */ home) => JSON.stringify(home) === JSON.stringify(out);
-  if (Array.isArray(settlement.conflicts) && !same(settlement.conflicts)) settlement.conflicts = structuredClone(out);
-  if (Array.isArray(settlement.powerStructure?.conflicts) && !same(settlement.powerStructure.conflicts)) settlement.powerStructure = { ...settlement.powerStructure, conflicts: structuredClone(out) };
-  if (Array.isArray(settlement.conflicts) && JSON.stringify(settlement.conflicts) !== JSON.stringify(before.conflicts)) lines.push({ op: 'change', thing: { kind: 'part', name: 'conflicts' }, cause });
-  if (Array.isArray(settlement.powerStructure?.conflicts) && JSON.stringify(settlement.powerStructure.conflicts) !== JSON.stringify(before.powerStructure?.conflicts)) lines.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field: 'conflicts', cause });
-  return lines;
+  return lay(out, [{ ...TOLD, cause }]);
 }

@@ -481,6 +481,12 @@ async function writeTownEdit(get, set, also = {}) {
     set((draft) => { const held = mine(draft); if (held) held.inFlight = false; });
     if (!marks.ok) return { ok: false, code: 'save_failed' };
     marksLanded = marks.landed;
+    // THE WAIT WAS ON THE NETWORK: whether the saved town is still the one this working copy began from, and this working copy still
+    // the one that asked, is asked once more before the record is written
+    const rowNow = rowOf(get(), edit.saveId);
+    if (!mine(get())) return { ok: false, code: 'no_edit' };
+    if (!rowNow || !sameJson(rowNow.settlement, edit.base.settlement) || String(rowNow.timestamp ?? '') !== String(edit.base.timestamp ?? '')) return { ok: false, code: 'saved_town_moved' };
+    if (isCanonSave(rowNow)) return { ok: false, code: 'canon_locked' };
   }
   noteStood(get, edit.saveId);
   const result = await writeSavedRecord(get, set, row, settlement, {

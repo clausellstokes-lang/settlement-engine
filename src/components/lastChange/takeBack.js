@@ -8,7 +8,9 @@
  * is written and the change is forgotten ('moved'). A write that fails moves nothing: the halves already laid are laid back
  * ('failed'). A half the row already holds is not written again, so a press after an answer that was lost ends where it should.
  *
- * WHAT WAS HIDDEN STAYS HIDDEN. No showing is ever written here. A change that renamed powers gives their cards other addresses; the
+ * WHAT WAS HIDDEN STAYS HIDDEN. No showing is ever written here. A change that gave a conflict another card (it passed with the seat, came
+ * back, was given back at a crisis's end, or its power is called otherwise) carries what stands at the one card to the other, as the
+ * save of that change carried it (store/quarrelMarks.js). A change that renamed powers gives their cards other addresses; the
  * hides standing at the one side are closed at the other as the powers' page closes them (townPages/carryHides.js), and where that
  * cannot be done the record is laid back. A deleted card's eye that was closed is closed again as the card comes back, or the card does not
  * come back; deleted once more, its closed eye stays on the row, where no page draws it.
@@ -52,7 +54,14 @@ async function layRecord(get, set, row, half, to, overrides) {
   const due = carrySteps(record, to);
   // a writing the cards' new addresses cannot take whole: nothing is written
   if (due && renameSaveCheck(hidesAsCards(overrides), due.baseTown, due.steps).refuse !== null) return false;
+  // THE MARKS GO WITH THE CONFLICT, this way too (store/quarrelMarks.js): the steps walked from the one side to the other, as they were
+  // taken or last first, and the marks written before the record as the one save writes them; refused there, nothing is written
+  const walk = to === 'after' ? { base: record.before, steps: record.steps }
+    : { base: record.after, steps: [...record.steps.slice(0, -1).reverse().map((s) => ({ town: s.town })), { town: { settlement: record.before } }] };
+  const marks = overrides ? await (await import('../../store/quarrelMarks.js')).marksGoFirst(get, row.id, { settlement: walk.base, gallery_member_overrides: overrides }, walk.steps) : { ok: true, landed: () => {} };
+  if (!marks.ok) return false;
   if (!(await writeSavedRecord(get, set, row, record[to])).ok) return false;
+  marks.landed();
   const carried = !due || (await carryHides(get, row.id, due)) === true;
   if (carried && (to === 'after' || !record.hides?.length)) return true;
   if (carried) {

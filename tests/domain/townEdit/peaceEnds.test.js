@@ -240,8 +240,25 @@ describe('a conflict whose power is gone (the chair\'s word on R82)', () => {
     const under = powersIn([A, C], [], { crisisQuarrels: [{ type: 'famine', was: [x], under: [] }] });
     under.powerStructure.factions.push({ faction: 'Traders', formerNames: [M] });
     expect(quarrelCardsMoved(under, back)).toEqual([[quarrelIdOf(x), quarrelIdOf(named)]]);
+    // it stands on under another id: its two powers named the other way round, or one of them called otherwise since
+    const turned = { ...x, parties: [A, M] };
+    expect(quarrelCardsMoved(powersIn([M, A], [x]), powersIn([M, A], [turned]))).toEqual([[quarrelIdOf(x), quarrelIdOf(turned)]]);
+    const called = powersIn([A, C], [named]);
+    called.powerStructure.factions.push({ faction: 'Traders', formerNames: [M] });
+    expect(quarrelCardsMoved(then, called)).toEqual([[quarrelIdOf(x), quarrelIdOf(named)]]);
+    // the first one comes back through a chain (what it had passed into had itself gone with a power): from that one's card too
+    const chain = powersIn([C], [], { goneQuarrels: [entry, { was: passed, at: 0, card: quarrelIdOf(passed) }] });
+    expect(quarrelCardsMoved(chain, powersIn([C, M, A], [x]))).toEqual([[quarrelIdOf(passed), quarrelIdOf(x)]]);
     // a conflict that stands where it stood, and one that only ended, moved no card
     expect([quarrelCardsMoved(then, then), quarrelCardsMoved(then, powersIn([A, C], [], { goneQuarrels: [{ was: x, at: 0, card: quarrelIdOf(x) }] }))]).toEqual([[], []]);
+  });
+  test('a power renamed while it is away: the wants kept with its conflict name it as it is called now', () => {
+    const goal = { short: quarrelGoal(`the ${M}`, 'guild fees'), long: 'Rest.', intent: { short: { family: 'POWER', kind: 'conflict', target: { kind: 'power', id: M } } } };
+    const kept = { goneQuarrels: [{ was: quarrel(), at: 0, card: quarrelIdOf(quarrel()), wants: [{ id: 'a1', was: goal, now: { short: 'Find other work.', long: 'Rest.' } }] }] };
+    const s = powersIn([A, C], [], kept);
+    s.powerStructure.factions.push({ faction: 'Traders', formerNames: [M] });
+    const [entry] = goneQuarrelsOf(s);
+    expect([entry.was.parties, entry.wants?.[0].was.intent.short.target.id, String(entry.wants?.[0].was.short).includes('the Traders')]).toEqual([['Traders', A], 'Traders', true]);
   });
   test('a settlement with no seed deals no want, so nothing ends there', () => {
     const s = without(town(four(), []), A);

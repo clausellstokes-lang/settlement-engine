@@ -175,6 +175,40 @@ describe('the rules, on records made by hand', () => {
     const own = q('The Quiet Hands', 'Merchants', 'y');
     expect(leave(town([], kept([own], [])), 'famine', [], 'famine', ['Merchants', 'Officials']).s.conflicts).toEqual([]);
   });
+  test('a conflict that had passed to the crisis\'s own power: the passed one leaves with the crisis, and the first one waits for its powers as one that ended', () => {
+    // Z ruled and stood against A over x; the crisis's own power took the seat and x passed to it
+    const [x, passed] = [q('Z', 'A', 'x'), q('O', 'A', 'x')];
+    const places = { ...kept([x], [passed]), goneQuarrels: [{ was: x, at: 0, card: idOf(x), now: mark(passed) }] };
+    const out = leave(town([passed], places, ['O', 'A']), 'famine', [passed], 'famine', ['Z', 'A']);
+    expect([out.s.conflicts, out.s.townPlaces.goneQuarrels]).toEqual([[], [{ was: x, at: 0, card: idOf(x) }]]);
+    // where what it passed into stays (the new holder is no power of the crisis), the entry stays as it is
+    const stays = leave(town([passed], { ...kept([x], [x]), goneQuarrels: [{ was: x, at: 0, card: idOf(x), now: mark(passed) }] }, ['O', 'A']), 'famine', [passed], 'famine', ['O', 'A']);
+    expect([stays.s.conflicts, stays.s.townPlaces.goneQuarrels]).toEqual([[passed], [{ was: x, at: 0, card: idOf(x), now: mark(passed) }]]);
+  });
+  test('what a crisis brought is gone with it by every way out: one nothing is kept of, and one that leaves from under later ones', () => {
+    const [matter] = [...issuesOfCrisis('famine')];
+    const [y, passed, other] = [q('Z', 'A', matter), q('B', 'A', matter), q('C', 'D', 'n')];
+    // born under it: what it brought is known by its matter alone; it had gone with a power, or had passed with the seat and stands
+    const born = leave(town([passed, other], { goneQuarrels: [{ was: y, at: 0, card: idOf(y), now: mark(passed) }] }), 'famine', [passed, other]);
+    expect([born.s.conflicts, born.s.townPlaces]).toEqual([[other], undefined]);
+    const away = leave(town([other], { goneQuarrels: [{ was: y, at: 0, card: idOf(y) }] }), 'famine', [other]);
+    expect([away.s.conflicts, away.s.townPlaces]).toEqual([[other], undefined]);
+    // from under a later one: what it brought and the working left standing leaves both homes
+    const k = q('A', 'B', 'k');
+    const two = { [CRISIS_QUARRELS]: [{ type: 'famine', was: [other], under: [mark(other), mark(k)] }, { type: 'wartime', was: [other, k], under: [mark(other), mark(k)] }] };
+    const under = leave(town([other, k], two), 'famine', [other, k], 'wartime');
+    expect(under.s.conflicts).toEqual([other]);
+  });
+  test('a crisis leaves from under a later one: what came by another road while that one stood is none of its own, and stays when it leaves', () => {
+    const [x, road] = [q('A', 'B', 'x'), q('C', 'D', 'road')];
+    const two = { [CRISIS_QUARRELS]: [{ type: 'famine', was: [x], under: [mark(x)] }, { type: 'wartime', was: [x], under: [mark(x)] }] };
+    const first = leave(town([x, road], two), 'famine', [x, road], 'wartime');
+    expect(first.s.townPlaces[CRISIS_QUARRELS]).toEqual([{ type: 'wartime', was: [x], aside: [mark(road)] }]);
+    // its list noted anew at the step's end leaves that one out
+    const noted = quarrelsUnder(first.s);
+    expect(noted.townPlaces[CRISIS_QUARRELS]).toEqual([{ type: 'wartime', was: [x], under: [mark(x)] }]);
+    expect(leave(noted, 'wartime').s.conflicts).toEqual([x, road]);
+  });
   test('a crisis nothing is kept of leaves by the working, and what later ones kept under it is forgotten; nothing kept, nothing told', () => {
     const one = { [CRISIS_QUARRELS]: [{ type: 'plague_onset', was: [q('A', 'B', 'y')], under: [] }] };
     const unknown = leave(town([q('A', 'B', 'z')], one), 'wartime', [q('C', 'D', 'road')], 'plague_onset');

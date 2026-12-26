@@ -43,7 +43,7 @@ import { createPRNG } from '../../kernel/prng.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { pairsAtOdds, partiesOf, peaceMadeIn, pointPeopleOf } from '../people/pointPeople.js';
 import { goalOfQuarrel, goalOfQuarrelGone, isMakersQuarrel, quarrelBecomes, quarrelGone, quarrelPassed, quarrelStandsAgain } from './setQuarrel.js';
-import { GONE_QUARRELS, goneQuarrelsKept, goneQuarrelsOf, keptQuarrelsOf } from './crisisQuarrels.js';
+import { byTodaysNames, GONE_QUARRELS, goneQuarrelsKept, goneQuarrelsOf, keptQuarrelsOf } from './crisisQuarrels.js';
 import { nameOf } from '../rulingPower.js';
 import { isEdited } from '../userEdits.js';
 
@@ -187,6 +187,8 @@ function backWithTheirPowers(before, s, worded, seed, stream) {
     if (passed) chained.set(m, passed);
   }
   const forgotten = new Set(chained.values());
+  // what a crisis that stands brought: it stood under that crisis once its step had ended, and not before it
+  const ofACrisis = new Set(keptQuarrelsOf(s).flatMap((k) => { const was = new Set(byTodaysNames(s, k.was).map(matterOf)); return byTodaysNames(s, k.under ?? []).map(matterOf).filter((key) => !was.has(key)); }));
   /** @type {Gone[]} */
   const away = [];
   let back = 0;
@@ -198,9 +200,12 @@ function backWithTheirPowers(before, s, worded, seed, stream) {
     if (standing.some((c) => matterOf(c) === matterOf(m.was))) continue;
     const passed = m.now ? standing.find((c) => matterOf(c) === matterOf(/** @type {Rec} */ (m.now))) : null;
     const others = standing.filter((c) => c !== passed);
-    // not where what it passed into is gone by another hand, is the maker's by now, or the two powers or the issue are taken
-    if ((m.now && !passed && !chained.has(m)) || (passed && (makers(passed) || worded.has(quarrelIdOf(passed))))
-      || others.some((c) => pairOf(c) === pairOf(m.was) || c.issue === m.was.issue)) continue;
+    // not where what it passed into is gone by another hand or is the maker's by now
+    if ((m.now && !passed && !chained.has(m)) || (passed && (makers(passed) || worded.has(quarrelIdOf(passed))))) continue;
+    // nor where its two powers quarrel by another hand or its issue is taken: forgotten then, unless every conflict in its way is a
+    // crisis's own, which leaves with that crisis: it waits for that
+    const inTheWay = others.filter((c) => pairOf(c) === pairOf(m.was) || c.issue === m.was.issue);
+    if (inTheWay.length) { if (inTheWay.every((c) => ofACrisis.has(matterOf(c)))) away.push(m); continue; }
     const give = wantsBack(before, s, [...(chained.has(m) ? [/** @type {Gone} */ (chained.get(m))] : []), m]);
     if (passed) quarrelBecomes(s, passed, m.was, streamOf(seed, 'power-back', stream, m.was));
     else quarrelStandsAgain(s, m.was, m.at);
@@ -214,25 +219,72 @@ function backWithTheirPowers(before, s, worded, seed, stream) {
 
 /**
  * A conflict whose lost party held the seat, passed to the power that holds it now, where its matter and its people still fit.
- * @param {Rec} before the record at the step's start @param {Rec} s the step's record, its people copies; written where it passes
- * @param {Rec} quarrel @param {number} at its place when the step began @param {string} seed @param {string} stream
- * @returns {LeftLine[] | null} what the passing leaves; null where it does not pass
+ * @param {Rec} s the step's record, its people copies; written where it passes @param {Rec} quarrel as it stands in `s`
+ * @param {{ held: string, who: Array<string | null>, at: number, card: string, wants?: Gone['wants'] }} of the power that held the seat and
+ *   is gone, the two people who stood for its sides then, its place and its card's id, and the wants that spoke of it
+ * @param {string} seed @param {string} stream @returns {LeftLine[] | null} what the passing leaves; null where it does not pass
  */
-function passedWithTheSeat(before, s, quarrel, at, seed, stream) {
-  const parties = partiesOf(quarrel);
-  const powers = powersOf(s);
-  const lost = parties ? parties.filter((name) => !powers.has(name)) : [];
-  const [held, holder] = [seatOf(before), seatOf(s)];
-  if (!parties || lost.length !== 1 || lost[0] !== held || !holder || holder === held) return null;
-  const who = pointPeopleOf(before, quarrel).people;
+function passedWithTheSeat(s, quarrel, { held, who, at, card, wants }, seed, stream) {
+  const holder = seatOf(s);
+  if (!holder || holder === held || powersOf(s).has(held)) return null;
   /** @type {Rec} */
   const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
   const passed = quarrelPassed(trial, quarrel, held, holder, streamOf(seed, 'seat-passed', stream, quarrel));
   if (!passed || who.some((id) => id === null) || String(pointPeopleOf(trial, passed.next).people) !== String(who)) return null;
-  const dealt = wantsOfQuarrel(before, quarrel);
   lay(s, trial);
-  goneQuarrelsKept(s, [...goneQuarrelsOf(s), { was: structuredClone(quarrel), at, card: quarrelIdOf(quarrel), now: markOf(passed.next), ...(dealt?.length ? { wants: dealt } : {}) }]);
+  goneQuarrelsKept(s, [...goneQuarrelsOf(s), { was: structuredClone(quarrel), at, card, now: markOf(passed.next), who, ...(wants?.length ? { wants } : {}) }]);
   return passed.left;
+}
+
+/**
+ * THE SEAT'S CONFLICT FOLLOWS THE SEAT: a kept conflict whose lost power held the seat is asked again whenever another power holds the
+ * seat than the one it stands with (or it stands with nobody and the seat has moved in this step), from the conflict as it first stood:
+ * it passes to the holder of today where its matter and its people fit, else it ends and is kept. So who holds the seat tells what
+ * stands, by whatever road the seat came there.
+ * @param {Rec} before @param {Rec} s written @param {ReadonlySet<string>} worded @param {string} seed @param {string} stream
+ * @param {(town: Rec) => ReadonlySet<string>} settle @returns {{ moved: Rec[], places: Set<string>, left: LeftLine[] }}
+ */
+function seatFollowed(before, s, worded, seed, stream, settle) {
+  /** @type {{ moved: Rec[], places: Set<string>, left: LeftLine[] }} */
+  const out = { moved: [], places: new Set(), left: [] };
+  const makers = isMakersQuarrel(s);
+  for (const m of goneQuarrelsOf(s)) {
+    const { who } = m;
+    const powers = powersOf(s);
+    const lost = (partiesOf(m.was) ?? []).filter((name) => !powers.has(name));
+    if (!who || lost.length !== 1) continue;
+    const holder = seatOf(s);
+    const passed = m.now ? quarrelsOf(s).find((c) => matterOf(c) === matterOf(/** @type {Rec} */ (m.now))) : undefined;
+    // whom it stands with in its lost power's place: the side of what it passed into that is not its own other side
+    const other = (partiesOf(m.was) ?? []).find((name) => name !== lost[0]);
+    const with_ = passed ? (partiesOf(passed) ?? []).find((name) => name !== other) : undefined;
+    if ((m.now && !passed) || (passed && (with_ === holder || makers(passed) || worded.has(quarrelIdOf(passed))))) continue;
+    if (!passed && seatOf(before) === holder) continue;
+    const others = goneQuarrelsOf(s).filter((x) => !(x.card === m.card && x.at === m.at));
+    const wants = m.wants?.map(({ id, was }) => ({ id, was }));
+    /** The conflict as it first stood, laid on a copy for the asking. @returns {Rec} */
+    const first = () => {
+      /** @type {Rec} */
+      const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
+      goneQuarrelsKept(trial, others);
+      if (passed) quarrelBecomes(trial, passed, m.was, streamOf(seed, 'seat-moved', stream, m.was)); else quarrelStandsAgain(trial, m.was, m.at);
+      return trial;
+    };
+    let trial = first();
+    let lines = passedWithTheSeat(trial, m.was, { held: lost[0], who, at: m.at, card: m.card, wants }, seed, stream);
+    if (!lines && !passed) continue; // it stood with nobody and cannot stand with this holder: as it was
+    if (!lines) {
+      // it stood with a power that holds the seat no more, and cannot pass to the one that does: it ends, and is kept
+      trial = first();
+      lines = takeOut(trial, m.was, seed, stream);
+      goneQuarrelsKept(trial, [...goneQuarrelsOf(trial), { was: m.was, at: m.at, card: m.card, who, ...(wants?.length ? { wants } : {}) }]);
+    }
+    for (const id of settle(trial)) out.places.add(id);
+    lay(s, trial);
+    out.moved.push(m.was);
+    out.left.push(...lines);
+  }
+  return out;
 }
 
 /**
@@ -275,6 +327,13 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', peace =
     if (backWithTheirPowers(before, trial, worded, seed, stream)) { for (const id of settle(trial)) places.add(id); ended.push({}); }
     lay(s, trial);
   }
+  // the seat's conflict follows the seat
+  if (goneQuarrelsOf(s).some((m) => m.who)) {
+    const followed = seatFollowed(before, s, worded, seed, stream, settle);
+    for (const id of followed.places) places.add(id);
+    for (const line of followed.left) left.set(JSON.stringify([line.thing, line.cause]), line);
+    ended.push(...followed.moved);
+  }
   // a conflict whose power is gone passes with the seat where it can, else ends; then those at peace
   const gone = conflictsOfGonePowers(s, { worded });
   // each one's place is read from the list as it stood when the step began; one the step itself brought, from the list as it stands here
@@ -283,14 +342,15 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', peace =
   for (const quarrel of [...gone, ...(peace ? conflictsAtPeace(before, s, { worded }).filter((c) => !gone.includes(c)) : [])]) {
     /** @type {Rec} */
     const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
-    let lines = gone.includes(quarrel) ? passedWithTheSeat(before, trial, quarrel, placeOf(quarrel), seed, stream) : null;
+    // where its one lost power held the seat when the step began, it goes with the seat: the two people who stood for its sides are kept
+    const lost = gone.includes(quarrel) ? (partiesOf(quarrel) ?? []).filter((name) => !powersOf(trial).has(name)) : [];
+    const who = lost.length === 1 && lost[0] === seatOf(before) ? pointPeopleOf(before, quarrel).people : undefined;
+    const wants = gone.includes(quarrel) ? wantsOfQuarrel(before, quarrel) : undefined;
+    let lines = who ? passedWithTheSeat(trial, quarrel, { held: lost[0], who, at: placeOf(quarrel), card: quarrelIdOf(quarrel), wants }, seed, stream) : null;
     if (!lines) {
       lines = takeOut(trial, quarrel, seed, stream);
-      // one that ends for want of a power is kept for the day its powers stand again, with the wants its going dealt anew
-      if (gone.includes(quarrel)) {
-        const dealt = wantsOfQuarrel(before, quarrel);
-        goneQuarrelsKept(trial, [...goneQuarrelsOf(trial), { was: structuredClone(quarrel), at: placeOf(quarrel), card: quarrelIdOf(quarrel), ...(dealt?.length ? { wants: dealt } : {}) }]);
-      }
+      // one that ends for want of a power is kept for the day its powers stand again, with the wants that spoke of it
+      if (gone.includes(quarrel)) goneQuarrelsKept(trial, [...goneQuarrelsOf(trial), { was: structuredClone(quarrel), at: placeOf(quarrel), card: quarrelIdOf(quarrel), ...(who ? { who } : {}), ...(wants?.length ? { wants } : {}) }]);
     }
     for (const line of lines) left.set(JSON.stringify([line.thing, line.cause]), line);
     const moved = settle(trial);
@@ -317,10 +377,22 @@ export function quarrelCardsMoved(before, after) {
   /** @type {Map<string, [string, string]>} */
   const moves = new Map();
   const move = (/** @type {string | undefined} */ from, /** @type {string | undefined} */ to) => { if (from && to && from !== to && has.has(to) && !has.has(from)) moves.set(`${from}\u0000${to}`, [from, to]); };
+  // it stands on, under another id: a working named its two powers the other way round, or one of them is called otherwise since (its
+  // maker's name, another size's): the same two powers by the names of today, whichever is named first, and the same issue
+  const named = byTodaysNames(after, stood);
+  stood.forEach((c, i) => move(quarrelIdOf(c), cardAt.get(matterOf(named[i]))));
   const [keptThen, keptNow] = [goneQuarrelsOf(before), goneQuarrelsOf(after)];
   // it passed with the seat: what the record remembers since this step, with what it passed into
   const then = new Set(keptThen.map((m) => `${m.card}\u0001${m.at}`));
   for (const m of keptNow) if (m.now && !then.has(`${m.card}\u0001${m.at}`)) move(m.card, cardAt.get(matterOf(m.now)));
+  // it stands with another holder of the seat than before, or with one again: the record remembers it on, with another passing
+  const nowBy = new Map(keptNow.map((m) => [`${m.card}\u0001${m.at}`, m]));
+  for (const m of keptThen) {
+    const next = nowBy.get(`${m.card}\u0001${m.at}`);
+    if (!next?.now || (m.now && matterOf(m.now) === matterOf(next.now))) continue;
+    move(m.now ? quarrelIdOf(m.now) : m.card, cardAt.get(matterOf(next.now)));
+    move(m.card, cardAt.get(matterOf(next.now)));
+  }
   // it came back: what the record remembered and remembers no more, its conflict standing again (by the names its powers bear now)
   const still = new Set(keptNow.map((m) => `${m.card}\u0001${m.at}`));
   const byNow = goneQuarrelsOf({ ...after, townPlaces: before.townPlaces });
@@ -329,6 +401,8 @@ export function quarrelCardsMoved(before, after) {
     const to = cardAt.get(matterOf(byNow[i]?.was ?? m.was));
     if (!to || had.has(to)) return;
     move(m.card, to);
+    // and from the card of what it had passed into, whether that one stood until now or had itself gone with a power
+    if (m.now) move(quarrelIdOf(m.now), to);
     const passed = m.now ? stood.find((c) => matterOf(c) === matterOf(/** @type {Rec} */ (m.now))) : undefined;
     if (passed) move(quarrelIdOf(passed), to);
   });
@@ -337,7 +411,8 @@ export function quarrelCardsMoved(before, after) {
   for (const kept of keptQuarrelsOf(before).filter((m) => !crises.has(m.type))) {
     // by the names its powers bear now: the one reader of a kept conflict's names of today
     const named = goneQuarrelsOf({ ...after, townPlaces: { [GONE_QUARRELS]: kept.was.map((was) => ({ was, at: 0 })) } });
-    kept.was.forEach((was, i) => { const to = cardAt.get(matterOf(named[i]?.was ?? was)); if (to && !had.has(to)) move(quarrelIdOf(was), to); });
+    const firstIds = new Map(kept.cards ?? []);
+    kept.was.forEach((was, i) => { const to = cardAt.get(matterOf(named[i]?.was ?? was)); if (to && !had.has(to)) { move(quarrelIdOf(was), to); move(firstIds.get(quarrelIdOf(was)), to); } });
   }
   return [...moves.values()];
 }

@@ -11,7 +11,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-const server = vi.hoisted(() => ({ row: /** @type {any} */ (null), refuseMarks: 0, asked: /** @type {any[]} */ ([]) }));
+const server = vi.hoisted(() => ({ row: /** @type {any} */ (null), refuseMarks: 0, asked: /** @type {any[]} */ ([]), during: /** @type {null | (() => void)} */ (null) }));
 const copy = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 vi.mock('../../src/lib/saves.js', () => ({
   saves: {
@@ -29,8 +29,10 @@ vi.mock('../../src/lib/gallery.js', () => ({
     if (server.refuseMarks > 0) { server.refuseMarks -= 1; throw new Error('offline'); }
     server.row = { ...server.row, gallery_member_overrides: copy(metadata.memberOverrides) };
     server.asked.push('marks');
+    const during = server.during; server.during = null; during?.();
   }),
 }));
+vi.mock('../../src/lib/dossierEdits.js', () => ({ saveDossierPart: vi.fn(async () => []), setDossierEye: vi.fn(async () => copy(server.row.gallery_member_overrides ?? null)), writeSwitchToRow: vi.fn() }));
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -40,6 +42,8 @@ import { activateOutboxOwner, resetOutbox, setOutboxClock, setOutboxScheduler } 
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 import { CARD_KINDS, readShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { lastChangeOf } from '../../src/store/lastChange.js';
+import { pressLastChange } from '../../src/components/lastChange/pressLastChange.js';
 
 const idOf = (/** @type {any} */ c) => String(CARD_KINDS.conflict.idOf(c));
 /** The marks that hide, of a row's own writings, by address. @param {any} row */
@@ -91,7 +95,7 @@ beforeEach(() => {
   setOutboxScheduler(null);
   resetOutbox();
   activateOutboxOwner('test-owner');
-  Object.assign(server, { refuseMarks: 0, asked: [] });
+  Object.assign(server, { refuseMarks: 0, asked: [], during: null });
   vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
 
@@ -125,6 +129,43 @@ describe('the marks go with the conflict', () => {
     await vi.waitFor(() => { if (server.asked.filter((a) => a === 'marks').length < 2) throw new Error('not yet'); });
     expect(again).toMatchObject({ ok: true });
     expect(hidden(server.row)).toEqual(expect.arrayContaining(marksAt(passed)));
+  });
+
+  it('"Undo" and "Redo" carry them too: marked on the card it has after the change, the conflict keeps the marks on the card it has before it, and back', async () => {
+    const { get, set } = open(town, []);
+    expect(await saved(get, set, { kind: 'choose-ruler', power: other })).toMatchObject({ ok: true });
+    // the maker marks the conflict as it stands now
+    const marked = writeShareVeil(null, marksAt(passed).map((address) => ({ address, hidden: true })));
+    server.row = { ...server.row, gallery_member_overrides: copy(marked) };
+    get().updateSavedSettlement('save-1', { gallery_member_overrides: copy(marked) });
+    server.asked = [];
+    await pressLastChange(get, set);
+    await vi.waitFor(() => { if (server.asked.filter((a) => a === 'marks').length < 2) throw new Error('not yet'); });
+    expect(lastChangeOf(get())).toMatchObject({ undone: true, failed: false });
+    expect(server.row.settlement).toEqual(town);
+    for (const row of [server.row, get().savedSettlements[0]]) expect(hidden(row)).toEqual(expect.arrayContaining(marksAt(was)));
+    // the marks first, then the record
+    expect(server.asked.slice(0, 3)).toEqual(['read marks', 'marks', 'record']);
+    // and done again, with the row holding them on the first card alone
+    const first = writeShareVeil(null, marksAt(was).map((address) => ({ address, hidden: true })));
+    server.row = { ...server.row, gallery_member_overrides: copy(first) };
+    get().updateSavedSettlement('save-1', { gallery_member_overrides: copy(first) });
+    server.asked = [];
+    await pressLastChange(get, set);
+    await vi.waitFor(() => { if (server.asked.filter((a) => a === 'marks').length < 2) throw new Error('not yet'); });
+    expect(lastChangeOf(get())).toMatchObject({ undone: false });
+    expect(server.row.settlement.conflicts.map(idOf)).toContain(passed);
+    expect(hidden(server.row)).toEqual(expect.arrayContaining(marksAt(passed)));
+  });
+
+  it('the saved settlement moved while the marks were written: the save is refused then, and the record is not written', async () => {
+    const { get, set } = open(town, marksAt(was));
+    const elsewhere = { ...copy(town), name: `${town.name} of another device` };
+    server.during = () => { get().updateSavedSettlement('save-1', { settlement: elsewhere, timestamp: '2026-12-19T10:00:00.000Z' }); };
+    expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
+    expect(await applyTownEditChange(get, set, { kind: 'choose-ruler', power: other })).toMatchObject({ ok: true });
+    expect(await saveTownEdit(get, set)).toEqual({ ok: false, code: 'saved_town_moved' });
+    expect([server.asked.includes('record'), server.row.settlement]).toEqual([false, town]);
   });
 
   it('a save that moves no conflict\'s card, and a row with no marks, read and write nothing of the marks', async () => {
