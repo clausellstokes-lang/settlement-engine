@@ -449,6 +449,14 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_safety_line_faced(text,boolean,boolean,boolean,boolean)": 'NOBODY', // 272
   "_safety_lines_faced(jsonb)": 'NOBODY', // 272
   "_says_again(text,text)": 'NOBODY', // 272
+  "_gm_only_kept()": 'NOBODY', // 274
+  "_gm_only_shape(jsonb,jsonb)": 'NOBODY', // 274
+  "_gm_only_line(text)": 'NOBODY', // 274
+  "_gm_only_worded(jsonb)": 'NOBODY', // 274
+  "_gm_only_cut(jsonb,jsonb)": 'NOBODY', // 274
+  "_gm_only_road(settlements,text)": 'NOBODY', // 274
+  "_reader_faced_row_uncut(settlements,boolean)": 'NOBODY', // 274
+  "_own_words_placed_uncut(jsonb,settlements,text[],text)": 'NOBODY', // 274
   "_reader_lives_by(jsonb,text[])": 'NOBODY', // 260
   "_reader_move_kinds()": 'NOBODY', // 260
   "_reader_moves_unsaid(jsonb,jsonb,jsonb,text[],boolean)": 'NOBODY', // 260

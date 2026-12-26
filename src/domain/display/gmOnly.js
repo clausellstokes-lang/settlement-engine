@@ -181,7 +181,7 @@ export const KEPT = Object.freeze({
   id: true, name: true, tier: true, population: true, generatorVersion: true, schemaVersion: true, simulationVersion: true,
   arrivalScene: true, settlementReason: true, thesis: true, dailyLife: true,
   stress: CRISIS,
-  config: Object.freeze({ tier: true, settType: true, tradeRouteAccess: true, culture: true, cultureProfileKey: true, _densityLawVersion: true, _livingContentLawVersion: true, _seatLawVersion: true, _fortuneLawVersion: true, _troubleLawVersion: true, terrainType: true, terrainOverride: true, customName: true, primaryDeitySnapshot: true, cultDeitySnapshots: true, primaryDeityRef: true, faithProfile: true }),
+  config: Object.freeze({ tier: true, settType: true, tradeRouteAccess: true, culture: true, cultureProfileKey: true, magicLevel: true, nearbyResources: true, _densityLawVersion: true, _livingContentLawVersion: true, _seatLawVersion: true, _fortuneLawVersion: true, _troubleLawVersion: true, terrainType: true, terrainOverride: true, customName: true, primaryDeitySnapshot: true, cultDeitySnapshots: true, primaryDeityRef: true, faithProfile: true }),
   availableServices: Object.freeze({ '*': SERVICE }),
   institutions: HOUSE,
   npcs: Object.freeze({
@@ -236,7 +236,8 @@ export function withReadersWords(record) {
  * @param {any} record the record after every other rule, `withReadersWords` among the first @returns {any} */
 export function readersCopy(record) {
   if (!isRec(record)) return record;
-  const out = /** @type {any} */ (keptOf(record, KEPT));
+  const out = /** @type {any} */ (structuredClone(keptOf(record, KEPT)));
+  pruneUserEdits(out, { bare: true }); // a field that went takes its entry in the ledger of edits with it
   if (isReadersCopy(record)) return out; // laid already: the maker's own words may stand there now
   const { [POWERS_SITE]: powers, [SCENE_SITE]: scene, [LINES_SITE]: lines, ...blocks } = isRec(out.publicProse?.blocks) ? out.publicProse.blocks : {};
   out.publicProse = { ...(isRec(out.publicProse) ? out.publicProse : {}), for: 'reader', cut: true, blocks };
@@ -244,6 +245,11 @@ export function readersCopy(record) {
   const said = (/** @type {any} */ row, /** @type {string} */ key) => (isRec(row) && now.has(row[key]) ? { ...row, [key]: now.get(row[key]) } : row);
   if (now.size && isRec(out.availableServices)) for (const [kind, rows] of Object.entries(out.availableServices)) if (Array.isArray(rows)) out.availableServices[kind] = rows.map((row) => said(row, 'desc'));
   if (now.size && Array.isArray(out.history?.currentTensions)) out.history.currentTensions = out.history.currentTensions.map((/** @type {any} */ row) => said(row, 'description'));
+  const around = blocks['reader:grounds']?.around;
+  if (isRec(out.config)) delete out.config.nearbyResources;
+  if (isRec(out.config) && Array.isArray(around)) out.config.nearbyResources = around.filter((/** @type {unknown} */ key) => typeof key === 'string');
+  const seat = out.powerStructure?.seat;
+  for (const home of [seat, seat?.crisis?.government]) if (isRec(home) && typeof home.desc === 'string') home.desc = governmentLineForReader(home.desc);
   if (typeof out.arrivalScene === 'string' && typeof scene === 'string') out.arrivalScene = scene;
   if (Array.isArray(out.powerStructure?.factions)) {
     const told = new Map((Array.isArray(powers) ? powers : []).filter(isRec).map((row) => [row.faction, row.desc]));
@@ -258,3 +264,4 @@ export const SCENE_SITE = 'reader:scene';
 /** Where it lays the stored lines a page prints otherwise because of what a reader is not sent: `{ was, now }`, of a service's text and a tension's. */
 export const LINES_SITE = 'reader:lines';
 import { isReadersCopy } from './readersCopyMark.js';
+import { pruneUserEdits } from './publicSafe.js';

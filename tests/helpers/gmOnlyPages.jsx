@@ -16,15 +16,7 @@ import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import { savedAs } from './sampleSaved.js';
 import { held } from './gmOnlyMocks.js';
 
-/** The places every proof is made on: six sizes, one of each in a crisis. @type {ReadonlyArray<[string, string, string[]]>} */
-export const PLACES = Object.freeze([
-  ['thorp', 'pl-20', []], ['thorp', 'pl-23', ['monster_pressure']],
-  ['hamlet', 'pl-4', []], ['hamlet', 'pl-15', ['plague_onset']],
-  ['village', 'pl-2', []], ['village', 'pl-10', ['famine']],
-  ['town', 'pl-1', []], ['town', 'pl-9', ['under_siege', 'plague_onset']],
-  ['city', 'pl-6', []], ['city', 'pl-22', ['infiltrated']],
-  ['metropolis', 'pl-16', []], ['metropolis', 'pl-24', ['politically_fractured']],
-]);
+export { GM_PLACES as PLACES } from './gmOnlyPlaces.js';
 
 /** @param {any} record @param {{ pressed?: boolean, shareDm?: boolean, deltas?: Array<{ address: string, hidden: boolean }> }} [how] */
 export const rowOf = (record, { pressed = true, shareDm = false, deltas = [] } = {}) => ({
