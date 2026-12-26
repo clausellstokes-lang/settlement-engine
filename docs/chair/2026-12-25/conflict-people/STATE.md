@@ -192,6 +192,51 @@ Each case was run red with its cure taken out on the working tree and the file p
 12. (The chair's point 12.) docs/implementation/PACKET_MANIFEST.json quotes the first line of `generateConflicts` as it reads now;
     `npm run validate:packets` is green. Nothing else in that file moved.
 
+## THIRD TURN (on lane/join-7-2026-12-25, merged first)
+
+1. A CRISIS THAT COMES AND GOES GIVES BACK THE CONFLICTS THERE WERE (the fault the lane of the old reds measured: after an occupation,
+   an insurgency or a famine had come and gone the settlement kept another conflict than it had, and the ranks followed it; part of it
+   was older than this lane). Measured here before the cure over every kind of crisis on twelve settlements: other conflicts after an
+   occupation, an insurgency, a revolt of the unfree and a famine; after the cure, none after any kind, and the ranks as they were.
+   THE WAY TAKEN, of the two named: the conflicts are kept by the crisis as an institution that leaves keeps them (houseKept.js), in
+   the record's own memory: src/domain/townEdit/crisisQuarrels.js, `townPlaces.crisisQuarrels`, one entry a crisis: the conflicts
+   before it, word for word, and which stood under it once its step had ended. It is on no reader's face.
+   WHY NOT the whole record's way back (firstPlace.js, `_config.crisisWas`): that one is sealed on the whole record, so any change
+   made in between breaks it and then nothing comes back, and it is laid for a settlement of the older seat law alone. The kept
+   conflicts hold under any seat law, and each conflict is asked on its own when the crisis leaves: one that stood before the crisis
+   and stands still is as it was, word for word; one the crisis took out comes back in its place; one that stood before it and under
+   it and is gone since (its maker deleted it or gave it other powers or another cause, or peace was made) is not brought back; one
+   the crisis brought leaves with it; one its maker chose stays as they made it, and nothing comes back between its two powers or
+   over its issue; none stands whose power is gone; a power renamed meanwhile is read by its name of today. The ranks, the notes
+   between the powers and the cards follow at the step's end, as after every step.
+   MORE THAN ONE CRISIS: the one that came last gives back. One that leaves from under a later one goes by the working as before, and
+   the next one keeps what the settlement would have without both. A SAVE OLDER THAN THE MEMORY, or a settlement born under its
+   crisis: that crisis leaves by the working as before; held by a case: its conflicts are between powers that stand, and never none
+   where there were some.
+   Cases: tests/domain/townEdit/seatKept.test.js, "the Occupiers come and gone, on their own and after two changes of ruler", green
+   and untouched; tests/domain/townEdit/crisisQuarrels.test.js: the rules on records made by hand, and through the door every kind of
+   crisis on every size, a person taken away and a power renamed in between, a conflict set and one taken out under the crisis, two
+   crises in both orders, a settlement born under a crisis, and an older save. The sweep is red without the cure.
+   RED AND WHY, third turn: every test of tests/domain/townEdit and tests/domain/people, the Chronicle's four every-door files and the
+   tests that name what this turn changed (192 files), and the walkers of tests/lint with the tests of tests/build (344 files), were
+   run on this tree; each file that fails was run on the commit the turn began on, and names and failure texts compared. No test fails
+   on this lane alone. One row more in tests/lint/observedShapeReaders.walker.test.js, the read of `crisisQuarrels` in the record's
+   memory, of the same kind as its rows for every other reader of that memory; the estate's count of files is two more.
+   NOT CURED, FOUND IN PASSING, older than this lane: with an insurgency standing, an occupation that comes and goes takes the
+   speaker of the insurgency's own power away for good in a hamlet and a village (the power stays). And a crisis that comes and goes
+   deals the goals of some people again, as it always did: the order asks for the conflicts, the people, the sides and the ranks.
+2. A PLURAL EVENT NAME TAKES "ARE": src/generators/narrative/siegeCapability.js :: eventVerb chooses the verb by the name, over the
+   store's plural names ("The Plague Years", "The Heresy Trials"). They are the keys of the page's own table
+   (domain/display/historyShown.js :: EVENT_NAMES_SHOWN); the forge keeps its list beside the verb, since a generator that read the
+   page's file would carry the forge onto the first page (tests/build), and the test holds the two lists to each other.
+   Used in the sentence of living memory and in the two sentences of the settlement's character that set one great event before
+   "is" (src/generators/narrativeText.js). The other sentences that name an event were read: their verbs are in the past and do not
+   bend, and the two that say "is long past" and "is recent enough" name events of trade alone, none of which is plural.
+   A page prints those two names as one thing ("The Plague"), as it did; its copy now sets the verb to that name again, so a page
+   never reads "The Plague are". A save made before stored "is" and prints as it printed. The pool of living memory reads the name
+   back from either verb. Cases: tests/generators/eventVerb.test.js (every event name of the store, the stored and the printed
+   sentence, an older save, the town the fault was found in).
+
 ## WHAT IS NEXT
 
 Nothing of the two orders is open on this lane. For whoever goes on:
@@ -301,6 +346,7 @@ d) The pages in Chromium at 1440, 768 and 390, a village and a city: Overview an
 Run again:
 - The tests: GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js
   tests/domain/people/oustedPlace.test.js tests/domain/townEdit/setQuarrel.test.js tests/domain/bar4SafetyKinds.test.js
+  tests/domain/townEdit/crisisQuarrels.test.js tests/domain/townEdit/seatKept.test.js tests/generators/eventVerb.test.js
   tests/ui/conflictPointPeople.test.jsx tests/security/conflictPeopleServed.test.js tests/domain/townEdit/peaceEnds.test.js
   tests/joins/conflictsSeam.test.js tests/generators/conflictTouched.test.js tests/generators/conflictRulingIssue.test.js
   tests/domain/townEdit/placesAnew.test.js tests/domain/townEdit/setTie.test.js tests/store/pairSave.test.js
@@ -354,5 +400,12 @@ watch is the unpaid rota (the chair's words, letter for letter):
     "The guard has not been paid this month, and some of them have started taking payment in kind.")
 11. "The roll of who has walked the watch, and how often, does not add up." (in place of "A tally of what the guard costs has been
     drawn up, and the numbers on it do not add up.")
+
+Under History, the sentence of living memory, and the settlement's character, since the third turn (a verb, not a new sentence):
+
+12. "The {event} are still present in living memory." where the event's name is plural, in the record as stored; a page prints such
+    a name as one thing and says "The Plague is still present in living memory.", as before.
+13. "The {event} are the one event people here still date things by; the rest of its history is quieter" and "The {event} are the one
+    great event in its past, and what it faces now may be the second", likewise, for a plural name alone.
 
 A word that stood already and stands in a new place: "Low tension" on the Overview, for a conflict that is low.

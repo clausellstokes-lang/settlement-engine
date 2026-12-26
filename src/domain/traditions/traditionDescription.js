@@ -629,7 +629,7 @@ function compose(recIn, settlementIn, audience, taken, face) {
   const crisis = s3 || !town ? null : crisisOf(settlement);
   if (crisis && !crisis.has('under_siege')) {
     // the rank and the 'only' count: for a reader, over the view (no criminal income row; CTR11, the census above)
-    const incomes = listOf(recordOf(settlement.economicState).incomeSources).map(recordOf);
+    const incomes = incomeRowsToday(settlement).filter((row) => Number(row.percentage) !== 0).map(recordOf); // what brings nothing in today brings the place nothing
     const fits = [...(INCOMES_BY_KEY[element] || []), ...(INCOMES_BY_KEY[act] || [])];
     for (const fit of fits) {
       const rank = incomes.findIndex((i) => str(i.source) === fit.source);
@@ -650,6 +650,7 @@ function compose(recIn, settlementIn, audience, taken, face) {
   return { text: [s1, s2, s3].filter(Boolean).join(' '), named, parts };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves
+import { incomeRowsToday } from '../display/incomesToday.js';
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the presider's title in a town of the five
 import { oneLetter, plainLetters } from '../display/plainLetters.js'; import { NAME_PART_DECLARATIONS } from '../../data/people/nameForms.js'; /** NAME FORMS BUILD 2 (N-20 point 9 (b)): the particles of the table of forms ("von", "mac", "son of"), word by word; at the end, so no cited line moves */ const NAME_PARTICLE_WORDS = new Set(Object.values(NAME_PART_DECLARATIONS).flatMap((row) => [...(row.particles || []).flatMap((p) => p.words.toLowerCase().split(' ')), ...(row.kunya?.words || []).map((w) => plainLetters(w.toLowerCase()))])); /* NAME FORMS C 2: a name of honour's "Abu", "Umm" (N-141 point 4 (d)) */
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

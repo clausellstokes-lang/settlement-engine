@@ -10790,7 +10790,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "food: pressured",
             "stores: ≥ 1"
           ],
-          "text": "{settlement} makes do without a dependable road, river or port. It raises a little less than it eats, and its stores make up the rest.",
+          "text": "{settlement} makes do without a dependable road, river or port. It raises less than it eats, and its stores make up the rest.",
           "slots": [
             "settlement"
           ],
@@ -10802,7 +10802,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "food: pressured",
             "stores: ≥ 1"
           ],
-          "text": "Few traders reach {settlement} and nobody much misses them, though the town eats a little more than it raises and draws on its stores for the rest.",
+          "text": "Few traders reach {settlement} and nobody much misses them, though the town eats more than it raises and draws on its stores for the rest.",
           "slots": [
             "settlement"
           ],
@@ -10840,7 +10840,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "food: pressured",
             "stores: ≥ 2"
           ],
-          "text": "{settlement}'s own food falls a little short, but its stores can make up the rest, so it manages without a dependable road.",
+          "text": "{settlement}'s own food falls short, but its stores can make up the rest, so it manages without a dependable road.",
           "slots": [
             "settlement"
           ],
@@ -10852,7 +10852,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "food: pressured",
             "stores: < 1"
           ],
-          "text": "What {settlement} raises falls a little short of what it eats, and without a dependable road, river or port people make do.",
+          "text": "What {settlement} raises falls short of what it eats, and without a dependable road, river or port people make do.",
           "slots": [
             "settlement"
           ],

@@ -143,14 +143,16 @@ export function goesOnWithout(account, name, house, made, lacks = []) {
 
 /**
  * The use that moves the price of a service most the way its goods move it, and why its ware costs what it does.
+ * Food is no reason for a room, though the price counts what its keepers eat. @param {string} kind
  * @param {GoodsAccount} account @param {Record<string, number>} parts @param {number} dearer what all of them add
  */
-function whyOfGoods(account, parts, dearer) {
+function whyOfGoods(kind, account, parts, dearer) {
   const up = dearer > 0;
   const way = up ? 1 : -1;
   /** @type {string | null} */ let moves = null;
   let most = 0;
   for (const [use, part] of Object.entries(parts)) {
+    if (kind === 'rooms' && waresOfUse(use).some((w) => GOODS_TABLE[w].food)) continue;
     const by = way * part * (priceOfUse(account, use) - 1);
     if (by > most) { most = by; moves = use; }
   }
@@ -228,7 +230,7 @@ export function pricedService(account, name, house, lacks = []) {
   const moved = (/** @type {'want' | 'hands'} */ what) => crisisThatMoves(plan, name, house, what, act[what] > 1);
   const pushes = pushesOf([
     [equipped.why, 1 / equipped.part],
-    [whyOfGoods(account, parts, dearer), 1 + dearer],
+    [whyOfGoods(kind, account, parts, dearer), 1 + dearer],
     [[hands < 1 ? 'few' : 'many', kind].join(':'), 1 / hands],
     [[act.want > 1 ? 'want' : 'idle', moved('want')].join(':'), act.want],
     [[act.hands < 1 ? 'fewer' : 'more', moved('hands')].join(':'), 1 / act.hands],

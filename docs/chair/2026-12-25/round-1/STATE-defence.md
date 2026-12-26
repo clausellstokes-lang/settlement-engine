@@ -205,6 +205,9 @@ tests/generators/tailNarrativeRows.test.js, B5. tests/lint/stablePickIds.walker.
 
 tests/security/veilMarksPerProducer.test.js, C1, came with the join too and is red on its 38c6c9e79 without this lane: two call sites of other lanes are not on its list yet.
 
+Red on the join's 483b509c1 without this lane as well: tests/domain/tailCrisisBatch2.test.js, tests/components/groveCircleSixSurfaces.test.jsx, one town of tests/components/pageCensus.walker.test.jsx, tests/data/sampleRecords.test.js and
+tests/design/organicHousesTowns.test.jsx. The frozen samples of the last two move by this lane's words too and are not taken again here.
+
 Round 2 set to the new truth, each with its reason in the line: bar3Defecon2Lines, bar6SeamDesks, bar7OrderUnderTheLaw, tailDisplayCivic4BatchB, tensionCause, dailyLifeFoodResentments,
 dailyLifeOutsiderUnspokenRecent and dailyLifeNoRepeat. The last two now also ask which side the place is on, as the page does, for a birth of theirs draws such a line now.
 
@@ -227,7 +230,7 @@ Closed registers, not edited. What this round moves in them, for the chair:
 
 ## What is next
 
-Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 38c6c9e79: the sweeps, tests/domain/coherence, every test file that names a touched
+Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 483b509c1: the sweeps, tests/domain/coherence, every test file that names a touched
 file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again

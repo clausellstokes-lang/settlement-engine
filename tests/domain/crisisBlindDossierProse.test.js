@@ -175,6 +175,8 @@ const PRESENCE_SETTER = {
   'deep reserves': (f, _a, want) => ({ ...f, deepReserves: want }),
   // BAR8-DESKS-2 (2026-11-18, the chair's ruling BR34): `trade at work` (keyed; `tradeAtWork.js`), now declared by a crisis-scoped
   // pool (DS-ECO-8 POOR v3: `no trade at work: building`); the key's answer set, every other key as it was
+  'trade at a stand': (f, a, want) => { const prior = f.tradeAtAStand; return { ...f, tradeAtAStand: (k) => (k === a.key ? want : (typeof prior === 'function' ? prior(k) : undefined)) }; }, // ROUND 2, trade 15
+  'grows nearly all': (f, _a, want) => ({ ...f, growsNearlyAll: want }), // ROUND 2, trade 9
   'trade at work': (f, a, want) => { const prior = f.tradeAtWork; return { ...f, tradeAtWork: (k) => (k === a.key ? want : (typeof prior === 'function' ? prior(k) : undefined)) }; },
   imports: (f, _a, want) => ({ ...f, imports: want ? ['X'] : [] }),
   exports: (f, _a, want) => ({ ...f, exports: want ? ['X'] : [] }),

@@ -84,7 +84,7 @@ export function economicsSlice(active) {
     economicComplexity: complexityLabelShown(ec) || null,
     outputInWords:      outputInWords(s), // PAGE-1 OUTPUT (F3b): no grade out of 100; what the town's work yields, in words (the tab's one reader)
     tradeAccess:        ec.tradeAccess || s?.config?.tradeRouteAccess || null,
-    incomeSources:      normalizeIncomeSources(ec.incomeSources || []),
+    incomeSources:      normalizeIncomeSources(incomeRowsToday(s), (row) => incomeStateToday(s, row) === 'stopped'),
     primaryExports:     ec.primaryExports || [], primaryImports: ec.primaryImports || [],
     customTradeLabels:  ec.customTradeLabels || { exports: [], imports: [] },  // §14 — mark these custom
     tradeLabelSources:  { native: ec.nativeTradeLabels || {}, custom: ec.customTradeEndpoints || {} },
@@ -424,8 +424,10 @@ export function resourcesSlice(active) {
  *   - array of { source, value }        (raw economy units)
  * If percentages don't sum to ~100, treat as raw values and re-derive percent.
  * The bar fill and the label MUST agree, otherwise the page reads broken.
+ * A row whose trade has stopped stays, with its mark and nothing (`stands`; domain/display/incomesToday.js).
+ * @param {any[]} arr @param {(row: any) => boolean} [stands]
  */
-export function normalizeIncomeSources(arr) {
+export function normalizeIncomeSources(arr, stands = () => false) {
   if (!Array.isArray(arr) || arr.length === 0) return [];
   // Zero-amount sources are dropped HERE (PDF-side): a zero source has no bar to
   // draw and would only add noise / risk a degenerate total where the bar fill
@@ -435,7 +437,7 @@ export function normalizeIncomeSources(arr) {
   const items = arr.map(s => ({
     ...s,
     raw: s?.percentage ?? s?.value ?? s?.amount ?? 0,
-  })).filter(s => Number(s.raw) > 0);
+  })).filter(s => Number(s.raw) > 0 || stands(s));
   if (items.length === 0) return [];
   const total = items.reduce((n, s) => n + Number(s.raw), 0);
   // If the original "percentage" field already adds to ~100 (±5), trust it.
@@ -451,6 +453,7 @@ export function normalizeIncomeSources(arr) {
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b (RULING G48): the mean reads the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31; at the end of the file, so no cited line moves
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { incomeRowsToday, incomeStateToday } from '../../domain/display/incomesToday.js';
 import { RESOURCE_DISPLAY_LABELS } from '../../domain/display/resourceDisplayName.js';
 import { humanize as humanizeGround, label as groundLabel } from './format.js';
 

@@ -137,6 +137,21 @@ const TIER_DEMAND_BUDGET = {
   thorp: 0, hamlet: 0, village: 1, town: 2, city: 3, metropolis: 4,
 };
 
+/**
+ * THE COSTLY GOODS OF THE TABLE ABOVE (ROUND 2, trade 11): what only a great place buys, or a town with coin to spare. A smaller or a poorer place's power
+ * wants the next good of its own row; no draw is made for it. Every label is spelled as the table spells it.
+ */
+export const COSTLY_WANTS = Object.freeze([
+  'War elephants and fodder', 'Horses and warhorse stock', 'Cavalry horses and tack', 'Laminar armour components', 'Lorica segmentata fittings',
+  'Chariot fittings and iron', 'Horses and cavalry gear', 'Lead for pipe organs', 'Gold and silver leaf', 'Jade and turquoise for ritual',
+  'Rare metals and glass vessels', 'Quicksilver and lead',
+]);
+/** The sizes that buy them whatever their purse, and the words for prosperity at which a town does. */
+const GREAT_PLACES = Object.freeze(['city', 'metropolis']);
+const COIN_TO_SPARE = Object.freeze(['Prosperous', 'Wealthy']);
+/** @param {string} tier @param {unknown} prosperity @returns {boolean} */
+const buysTheCostly = (tier, prosperity) => GREAT_PLACES.includes(tier) || (tier === 'town' && COIN_TO_SPARE.includes(String(prosperity)));
+
 // Power threshold for a faction to qualify for demand contribution
 const DEMAND_POWER_THRESHOLD = 8;
 
@@ -150,6 +165,7 @@ const DEMAND_POWER_THRESHOLD = 8;
  * @param {string} tier          - settlement tier
  * @param {Array}  existingImports - already-derived imports (to avoid duplicates)
  * @param {Object} [contentConfig] generated-theme profile config
+ * @param {unknown} [prosperity]  the place's word for its prosperity: what a costly good asks (`COSTLY_WANTS`)
  * @returns {string[]} new import labels to append
  */
 export function computeDemandImports(
@@ -159,7 +175,9 @@ export function computeDemandImports(
   tier,
   existingImports = [],
   contentConfig = {},
+  prosperity = null,
 ) {
+  const spares = !buysTheCostly(tier, prosperity);
   const budget = TIER_DEMAND_BUDGET[tier] || 0;
   if (budget === 0 || !factions?.length) return [];
   const contentProfile = resolveGenerationContentProfile(contentConfig);
@@ -211,6 +229,7 @@ export function computeDemandImports(
       if (results.length >= budget) break;
       if (
         allowsGeneratedContent(contentProfile, good) &&
+        !(spares && COSTLY_WANTS.includes(good)) &&
         !isSuppressed(good)
       ) {
         results.push(good);
