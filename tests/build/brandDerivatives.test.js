@@ -108,7 +108,6 @@ const STRIP_SHA256 = '136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9
 const DERIVED = Object.freeze([
   'public/brand/seal.png',
   'public/brand/seal-night.png',
-  'public/brand/seal-hot-wax-night.png',
   'public/brand/plaque.png',
   'public/favicon-32.png',
   'public/favicon-192.png',
@@ -525,7 +524,7 @@ describe('the derivation is deterministic and the committed bytes are its output
   });
 
   it('the run really produced files (the comparison is not comparing nothing)', () => {
-    expect(DERIVED.length).toBe(11);
+    expect(DERIVED.length).toBe(10);
     for (const rel of DERIVED) {
       expect(readFileSync(join(outA, rel)).length, `${rel} is empty`).toBeGreaterThan(1000);
     }
@@ -913,11 +912,32 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
     expect([HOUSE_SEAL_SRC, HOUSE_SEAL_NIGHT_SRC]).toEqual(['/brand/seal.png', '/brand/seal-night.png']);
     for (const src of [HOUSE_SEAL_SRC, HOUSE_SEAL_NIGHT_SRC]) expect(existsSync(publicFile(src)), `the eager mark points at ${src}, which is not shipped`).toBe(true);
     // The box is reserved before the bytes land, or the footer jumps on load.
-    expect(drawn).toContain('width="20" height="20"');
+    expect(drawn).toContain('width="20" height="25"');
   });
 
-  it('the two seals in blue wax are the red ones pixel for pixel, in place and in light', async () => {
-    for (const [day, night] of [['seal.png', 'seal-night.png'], ['seal-hot-wax.png', 'seal-hot-wax-night.png']]) {
+  it('on the pages the seal has its two drips, by day and by night; the icons and the print have it round', async () => {
+    const wax = async (src, y0, y1) => {
+      const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      let n = 0;
+      for (let y = Math.round(y0 * info.height); y < Math.round(y1 * info.height); y += 1) for (let x = 0; x < info.width; x += 1) n += data[(y * info.width + x) * 4 + 3] > 200 ? 1 : 0;
+      return { n, w: info.width, h: info.height };
+    };
+    const master = await wax(readFileSync(join(ROOT, HOT_WAX)), 0.82, 1);
+    expect(master.n, 'the painting has lost its drips').toBeGreaterThan(400);
+    for (const src of [HOUSE_SEAL_SRC, HOUSE_SEAL_NIGHT_SRC]) {
+      const drips = await wax(readFileSync(publicFile(src)), 0.82, 1);
+      expect([drips.w, drips.h], src).toEqual([master.w, master.h]);
+      expect(Math.abs(drips.n - master.n), `${src}: the drips of the painting`).toBeLessThan(master.n * 0.03);
+    }
+    for (const round of [readFileSync(publicFile('/favicon-192.png')), Buffer.from(BRAND_SEAL_PNG.split(',')[1], 'base64')]) {
+      const { w, h, n } = await wax(round, 0.995, 1);
+      expect(w).toBe(h);
+      expect(n, 'wax runs out of the round seal').toBeLessThan(w * 0.2);
+    }
+  });
+
+  it('the seal in blue wax is the red one pixel for pixel, in place and in light', async () => {
+    for (const [day, night] of [['seal.png', 'seal-night.png'], ['seal-hot-wax.png', 'seal-night.png']]) {
       const [a, b] = await Promise.all([day, night].map((name) => sharp(readFileSync(publicFile(`/brand/${name}`))).ensureAlpha().raw().toBuffer({ resolveWithObject: true })));
       expect([b.info.width, b.info.height], night).toEqual([a.info.width, a.info.height]);
       let outline = 0, red = 0, blue = 0, whole = 0;
@@ -965,7 +985,7 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
 
 describe('the register names every file the derivation ships', () => {
   it('the two painted crops and the card are registered rows, and the compositions are declared', () => {
-    for (const rel of ['public/brand/seal.png', 'public/brand/seal-night.png', 'public/brand/seal-hot-wax-night.png', 'public/brand/plaque.png', 'public/og-craft.png']) {
+    for (const rel of ['public/brand/seal.png', 'public/brand/seal-night.png', 'public/brand/plaque.png', 'public/og-craft.png']) {
       expect(register.assets[rel], `${rel} is not a register row`).toBeTruthy();
       expect(register.assets[rel].markers).toBe('present');
     }
@@ -990,7 +1010,8 @@ describe('the register names every file the derivation ships', () => {
   it('the seal crop the script cuts is the disc the register describes', () => {
     // The two must not drift: the register's prose is what a reader (or counsel)
     // is told the file is.
-    const mapped = register.assets['public/brand/seal.png'].mapped_by;
+    const mapped = register._derived_marks.what;
+    expect(register.assets['public/brand/seal.png'].mapped_by.includes(HOT_WAX), 'the logo names a different master').toBe(true);
     expect(mapped.includes(HOT_WAX), 'the register names a different master').toBe(true);
     expect(mapped.includes(`radius ${WAX.r.toFixed(1)}`), 'the register names a different radius').toBe(true);
     expect(mapped.includes(`columns [${WAX.left}, ${WAX.left + WAX.width})`), 'the register names a different crop').toBe(true);

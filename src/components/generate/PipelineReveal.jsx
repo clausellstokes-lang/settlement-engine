@@ -62,7 +62,7 @@ if (typeof document !== 'undefined') import('../../styles/blot.css').catch(() =>
 
 const MIN_TOTAL_MS = 2000;
 const SEAL_SRC = '/brand/seal-hot-wax.png';
-const SEAL_NIGHT_SRC = '/brand/seal-hot-wax-night.png'; // the same painting in blue wax (scripts/lib/nightWax.mjs)
+const SEAL_NIGHT_SRC = '/brand/seal-night.png'; // the same painting in blue wax, the logo of the dark look (scripts/lib/nightWax.mjs)
 
 // Tier → [minSeconds, maxSeconds] display window. Larger settlements read as
 // "taking longer to forge": the overlay holds for a RANDOM time within the tier's

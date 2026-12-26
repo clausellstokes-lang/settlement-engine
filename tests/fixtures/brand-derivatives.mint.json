@@ -21,9 +21,9 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "a530380b45a952da5b10e1bbea5366157d63ea34f276519a14835f03b5d083eb",
+    "scripts/derive-brand-marks.mjs": "ca1ea5d5565761a8848ddb5bd3a139b77bb27e5c74f72fc504dabfe5ecdf5ffe",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "d48a6255968938755e4a9d62a4cbbeb730d19bbc2a183c42b7a0fd4e20d708d8",
+    "scripts/ai-media-provenance.json": "916017fed4fea426b2748ec2f5c2bb0ea123512f782bc6cd4df2140308b4d069",
     "public/brand/arrow/arrow-strip.webp": "136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9a84078",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
@@ -41,16 +41,12 @@
   },
   "outputs": {
     "public/brand/seal.png": {
-      "sha256": "e368250190f71f14bff439b5813ce2cc6fd50836ad27d4acfde25c0176bdf54a",
-      "bytes": 43591
+      "sha256": "da91daff0ddc5dd2c3d325579e056d03cc6244aaa08f16c5b310c1d3d613959c",
+      "bytes": 48279
     },
     "public/brand/seal-night.png": {
-      "sha256": "e85fb0a9d1e250ecaa929a5bd547fa8e98fa7a8685607ba46ffa980643463245",
-      "bytes": 44603
-    },
-    "public/brand/seal-hot-wax-night.png": {
-      "sha256": "0fb0a3983b6d7e61ef5ae074e63a37a50938e1cf5214317d1ccace1b2f1a227b",
-      "bytes": 49963
+      "sha256": "b92e2476f77b2dd1e9c18b4082e4d9001f63e40377ad2a7f35f35a1237ec18cf",
+      "bytes": 49975
     },
     "public/brand/plaque.png": {
       "sha256": "f4baf43709625202a816891efdd26f343ee9aa20851c94ddc0aa24246e330d7a",

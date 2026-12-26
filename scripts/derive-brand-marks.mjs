@@ -19,9 +19,8 @@
  * logo is this seal, so the printed cover and the head of About wear it too.
  *
  * WHAT IT WRITES
- *   public/brand/seal.png        the wax seal without its two drips, clear ground, 256px
- *   public/brand/seal-night.png          the same seal in blue wax, for the site's pages by night
- *   public/brand/seal-hot-wax-night.png  the painting whole in blue wax, for the end of a forging by night (lib/nightWax.mjs)
+ *   public/brand/seal.png        the logo: the painting whole, with its two drips, in 256 colours, clear ground
+ *   public/brand/seal-night.png  the same in blue wax, for the site's pages and the end of a forging by night (lib/nightWax.mjs)
  *   public/brand/plaque.png      the whole plaque, feathered into transparency, 2x
  *   public/favicon.ico           16 + 32 PNG-in-ICO, the seal on clear ground
  *   public/favicon-32.png        \
@@ -164,8 +163,6 @@ export const STRIP = 'public/brand/arrow/arrow-strip.webp';
 
 /** The seal that closes a forging: the master of every seal. Served as painted too. */
 export const HOT_WAX = 'public/brand/seal-hot-wax.png';
-/** The same painting in blue wax, for the end of a forging by night; `seal-night.png` is its cut without the drips. */
-export const HOT_WAX_NIGHT = 'public/brand/seal-hot-wax-night.png';
 
 /** The plain wood beside the strip, for the shaft of the card's bare arrow. */
 export const FILLER = 'public/brand/arrow/arrow-filler.webp';
@@ -197,8 +194,6 @@ export const PLAQUE_FEATHER = Object.freeze({ left: 7, right: 7, top: 3, bottom:
 /** The estate's parchment ground: the touch icon's. */
 export const PARCHMENT = '#FBF5E6';
 
-/** The shipped sizes. */
-export const SEAL_PX = 256;
 export const PLAQUE_SCALE = 2;
 export const ICON_SIZES = Object.freeze([32, 192, 512]);
 export const ICO_SIZES = Object.freeze([16, 32]);
@@ -580,7 +575,7 @@ async function main() {
     return out;
   };
 
-  /* ── 1. the wax seal, transparent outside the disc ─────────────────────────── */
+  /* ── 1. the wax seal, round, transparent outside the disc: the icons and the print ── */
   // The cut goes on as bare pixels: seal.png gets its own credit from emit(), and an icon
   // carries none (the register's "why no packet"), so the painting's packet must not ride along.
   const { data: waxCut, info: waxInfo } = await sharp(readFileSync(resolve(ROOT, HOT_WAX)))
@@ -594,8 +589,8 @@ async function main() {
    * The seal at n px, disc-masked over the painting's own edge. `tab` is the tab's two
    * sizes: lighter than the paint and crisper (see THE RIM STAYS).
    */
-  const sealAt = async (n, { tab = false, wax = waxCut } = {}) => {
-    let face = sharp(wax, { raw: waxInfo }).resize(n, n, { kernel: 'lanczos3' });
+  const sealAt = async (n, { tab = false } = {}) => {
+    let face = sharp(waxCut, { raw: waxInfo }).resize(n, n, { kernel: 'lanczos3' });
     if (tab) face = face.linear([1.12, 1, 1], [4, 2, 2]).sharpen({ sigma: 0.6, m1: 1, m2: 1.6 });
     else if (n < WAX.width) face = face.sharpen({ sigma: 0.5, m1: 0.4, m2: 0.8 });
     return sharp(await face.png().keepMetadata().toBuffer())
@@ -605,17 +600,16 @@ async function main() {
       .toBuffer();
   };
 
-  const seal = emit('public/brand/seal.png', await sealAt(SEAL_PX));
-
-  /* ── 1b. the two seals the site shows, by night: the same painting in blue wax (lib/nightWax.mjs) ── */
+  /* ── 1b. the logo as the pages draw it: the painting whole, with its drips, and by night in blue wax (lib/nightWax.mjs) ── */
+  const { data: hot, info: hotInfo } = await sharp(readFileSync(resolve(ROOT, HOT_WAX))).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
   const inBlue = (raw) => {
     const out = Buffer.from(raw);
     for (let i = 0; i < out.length; i += 4) nightWax([out[i], out[i + 1], out[i + 2]]).forEach((v, c) => { out[i + c] = Math.round(v); });
     return out;
   };
-  emit('public/brand/seal-night.png', await sealAt(SEAL_PX, { wax: inBlue(waxCut) }));
-  const { data: hot, info: hotInfo } = await sharp(readFileSync(resolve(ROOT, HOT_WAX))).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
-  emit(HOT_WAX_NIGHT, await sharp(inBlue(hot), { raw: hotInfo }).png(PALETTE).keepMetadata().toBuffer());
+  const whole = (raw) => sharp(raw, { raw: hotInfo }).png(PALETTE).keepMetadata().toBuffer();
+  const seal = emit('public/brand/seal.png', await whole(hot));
+  emit('public/brand/seal-night.png', await whole(inBlue(hot)));
 
   /* ── 2. the plaque, feathered into transparency ────────────────────────────── */
   const pw = PLAQUE_CROP.width * PLAQUE_SCALE;

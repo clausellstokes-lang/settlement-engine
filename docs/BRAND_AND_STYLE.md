@@ -80,9 +80,11 @@ sign-in form stands a small line that would be in capitals; since it holds the n
 
 ### The logo and the motto
 
-**The logo is the seal**: the red wax with its uneven rim, `public/brand/seal.png`. There is no second sign. A mark drawn in
+**The logo is the seal**: the red wax with its uneven rim and the two drips that ran from under the stamp,
+`public/brand/seal.png`. There is no second sign. A mark drawn in
 lines stood in its place until December 2026; it is kept in `src/design/organic/logo.js` as a record, and no page draws it.
-In the dark look the same seal is blue wax, on every page and at the end of a forging (`public/brand/seal-night.png`). The tab
+The seal stands round, without its drips, where it is the o of the name in the plaque, in the tab icon and in print. In the
+dark look the same seal is blue wax, on every page and at the end of a forging (`public/brand/seal-night.png`). The tab
 icon, the card of a link, the print and the mails keep the red one.
 
 **The motto is "Living settlements for game masters".** It stands in three places:
@@ -111,11 +113,10 @@ wax are the same everywhere.
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
 | `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine, the seal in blue wax. | The head of every page in the dark look. |
 | `public/brand/arrow/arrow-filler-night.webp` | 372 × 70 | The same piece of wood in ebony. | Between the bindings in the dark look. |
-| `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px), and the printed cover: beside the name and small at the foot. |
-| `public/brand/seal-night.png` | 256 × 256 | The same seal in blue wax. | The same places on the site in the dark look. |
+| `public/brand/seal.png` | 268 × 336 | The seal: red wax with an uneven rim and two drips, and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px wide), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px). The printed cover has it round: beside the name and small at the foot. |
+| `public/brand/seal-night.png` | 268 × 336 | The same seal in blue wax. | The same places on the site in the dark look, and the end of a forging there. |
 | `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. On the card of a link it is cut along its brass, with nothing of the wood. |
-| `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging. |
-| `public/brand/seal-hot-wax-night.png` | 268 × 336 | The fresh seal in blue wax. | The end of a forging in the dark look. |
+| `public/brand/seal-hot-wax.png` | 268 × 336 | The painting itself, the wax still fresh. The master of every seal. | The end of a forging. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
 | `public/brand/ribbon/ribbon-shadow.png` | 216 × 96 | The ribbon's shadow. | With the ribbon. |
 | `public/favicon.ico` | 16 × 16 and 32 × 32 | The seal. | The browser tab. |
@@ -137,13 +138,14 @@ wax are the same everywhere.
 ### How the smaller marks are made
 
 `scripts/derive-brand-marks.mjs` cuts the seal and every icon out of the hot wax seal and the plaque out of the arrow,
-and puts the card of a link together. Nobody redraws them by hand. The two drips fall away; the uneven rim stays at every size, down to the tab.
+and puts the card of a link together. Nobody redraws them by hand. On the pages the seal keeps its two drips; in the icons and in print it is
+cut round and they fall away. The uneven rim stays at every size, down to the tab.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Where the seal is cut | 264 px square of the hot wax seal, inside a circle of 131.5 px | `WAX = Object.freeze({ left: 2, top: 0, width: 264, height: 264, r: 131.5 })` | `scripts/derive-brand-marks.mjs` |
+| Where the round seal is cut | 264 px square of the hot wax seal, inside a circle of 131.5 px | `WAX = Object.freeze({ left: 2, top: 0, width: 264, height: 264, r: 131.5 })` | `scripts/derive-brand-marks.mjs` |
 | Where the plaque is cut | 391 px by 63 px of the strip | `PLAQUE_CROP = Object.freeze({ left: 121, top: 0, width: 391, height: 63 })` | `scripts/derive-brand-marks.mjs` |
-| Seal, drawn at | 256 px | `SEAL_PX = 256` | `scripts/derive-brand-marks.mjs` |
+| The seal on the pages | The painting whole, 268 by 336 px, its drips a quarter of its width under it | `const WAX = Object.freeze({ width: 268, height: 336 });` | `src/components/brand/HouseDevice.jsx` |
 | Plaque, enlarged | twice | `PLAQUE_SCALE = 2` | `scripts/derive-brand-marks.mjs` |
 | Apple icon | 180 px, the seal in the inner 0.8 | `APPLE_TOUCH_PX = 180` `APPLE_TOUCH_SAFE = 0.8` | `scripts/derive-brand-marks.mjs` |
 | Seal in the print | 192 px | `PDF_SEAL_PX = 192` | `scripts/derive-brand-marks.mjs` |

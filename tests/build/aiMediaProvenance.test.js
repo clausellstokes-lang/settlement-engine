@@ -156,10 +156,10 @@ const COHORT_A_COUNT = 23;
  * credited by the committed injector the same day + the arrow by night, its strip and its filler, worked out from the credited
  * arrow by day and credited the same way on 2026-12-26 (the owner's order of that day; scripts/derive-night-arrow.mjs)
  * + the card of a link, which shows the Realm's table since the same day (scripts/derive-brand-marks.mjs).
- * + the two seals in blue wax, for the pages and the end of a forging by night, worked out of the hot wax seal the same day (the same script)
+ * + the seal in blue wax, for the pages and the end of a forging by night, worked out of the hot wax seal the same day (the same script)
  * + the journey film with its road in blue, for the same night, worked out of the day's film frame by frame (scripts/derive-night-film.mjs).
  */
-const PRESENT_COUNT = 77;
+const PRESENT_COUNT = 76;
 
 /**
  * The six that never lost their marking. They are called out separately because

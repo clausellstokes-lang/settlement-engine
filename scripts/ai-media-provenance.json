@@ -22,13 +22,13 @@
   },
   "_indemnity_standing_risk": "NOBODY INDEMNIFIES THE ESTATE. Higgsfield offers IP indemnification on the Enterprise plan only and the account was a paid consumer subscription; BytePlus's indemnity runs one way, toward BytePlus, and its section 7.5(c) voids protection where output was 'modified, transformed, or combined with products or services not provided by BytePlus' - which describes every file listed here. Not curable by any change in this repository; recorded so it is not re-found as a bug.",
   "_counts": {
-    "present": 77,
+    "present": 76,
     "absent": 0,
     "n/a": 23,
-    "total": 100
+    "total": 99
   },
   "_derived_marks": {
-    "what": "The icons the estate ships at the root of public/ are COMPOSITIONS: the painted seal on clear ground, the touch icon's on an estate-authored parchment. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed the seal and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach. The card of a link (public/og-craft.png) shows most of a painting, so it is a row of its own.",
+    "what": "The icons the estate ships at the root of public/ are COMPOSITIONS: the painted seal round, without its two drips (of public/brand/seal-hot-wax.png the square at columns [2, 266) and rows [0, 264), masked to a disc of radius 131.5), on clear ground, the touch icon's on an estate-authored parchment. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed the seal and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach. The card of a link (public/og-craft.png) shows most of a painting, so it is a row of its own.",
     "cut_by": "scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp and public/brand/seal-hot-wax.png, deterministic and re-runnable (tests/build/brandDerivatives.test.js re-runs it and diffs).",
     "from public/brand/seal-hot-wax.png": [
       "public/favicon.ico",
@@ -961,27 +961,6 @@
       ],
       "restored": "2026-09-19"
     },
-    "public/brand/seal-hot-wax-night.png": {
-      "origin": "openai:chatgpt",
-      "markers": "present",
-      "master": "the owner's painting, supplied in chat on 2026-12-18; the day it was made is not recorded; by way of public/brand/seal-hot-wax.png",
-      "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
-      "agent": "OpenAI",
-      "credit": null,
-      "mapped_by": "worked out from public/brand/seal-hot-wax.png by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order (by night the seal is blue): every pixel keeps its light and its place, and its hue is turned from crimson to blue (scripts/lib/nightWax.mjs), with no picture model used",
-      "require": [
-        "<x:xmpmeta",
-        "trainedAlgorithmicMedia",
-        "NOT a C2PA manifest",
-        "openai:chatgpt",
-        "sfp:restoredOn=\"2026-12-26\""
-      ],
-      "forbid": [
-        "urn:c2pa",
-        "Made with Google AI"
-      ],
-      "restored": "2026-12-26"
-    },
     "public/brand/seal-hot-wax.png": {
       "origin": "openai:chatgpt",
       "markers": "present",
@@ -1010,7 +989,7 @@
       "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
       "agent": "OpenAI",
       "credit": null,
-      "mapped_by": "cut from public/brand/seal-hot-wax.png in blue wax (scripts/lib/nightWax.mjs) by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the same square, size and disc as public/brand/seal.png, no pixel synthesised",
+      "mapped_by": "the same picture as public/brand/seal.png in blue wax, worked out by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order (by night the seal is blue): every pixel keeps its light and its place, and its hue is turned from crimson to blue (scripts/lib/nightWax.mjs), with no picture model used",
       "require": [
         "<x:xmpmeta",
         "trainedAlgorithmicMedia",
@@ -1031,19 +1010,19 @@
       "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
       "agent": "OpenAI",
       "credit": null,
-      "mapped_by": "cut from public/brand/seal-hot-wax.png by scripts/derive-brand-marks.mjs on 2026-12-25 at the owner's order: the square at columns [2, 266) and rows [0, 264), scaled to 256 with lanczos3 and masked to a disc of radius 131.5, so that the two drips of wax fall away, no pixel synthesised",
+      "mapped_by": "the painting public/brand/seal-hot-wax.png whole, 268 by 336, with its two drips of wax, its colours brought to a palette of 256 so that a page loads it quickly, by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order (on the pages the seal has its drip, by day and by night), no pixel synthesised",
       "require": [
         "<x:xmpmeta",
         "trainedAlgorithmicMedia",
         "NOT a C2PA manifest",
         "openai:chatgpt",
-        "sfp:restoredOn=\"2026-12-25\""
+        "sfp:restoredOn=\"2026-12-26\""
       ],
       "forbid": [
         "urn:c2pa",
         "Made with Google AI"
       ],
-      "restored": "2026-12-25"
+      "restored": "2026-12-26"
     },
     "public/evolution/city.jpg": {
       "origin": "higgsfield:google-image@2026-07-18",
