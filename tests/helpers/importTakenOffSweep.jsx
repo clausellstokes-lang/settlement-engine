@@ -3,8 +3,7 @@
  * no substitute, and every page of the dossier is read as its maker sees it: where a house stands still for want of the good, no page says that its work
  * goes on. The files tests/ui/importTakenOffPages1 to 5 share it, a fifth of the settlements each.
  *
- * WHAT IS HELD is what the tree it stands in has cured. A pair whose cure another lane holds stands in WAITING, and joins when that lane is merged; the two
- * lines on Defence (r1-crisis) are named in docs/chair/2026-12-25/round-2/STATE-after.md.
+ * WHAT IS HELD is what the tree it stands in has cured: DEFENCE_WAITS.
  */
 import { beforeAll, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -17,16 +16,6 @@ import { linesOf, refusedLines } from './linesOfAfter.js';
 
 /** The goods taken off, each in turn. */
 const GOODS = Object.freeze([/\biron\b/i, /\bgrain\b/i, /\btimber\b/i, /\bwool\b/i, /\b(?:hides?|leather)\b/i, /\bsalt\b/i]);
-
-/**
- * The pairs that wait for the lane that holds their cure: asked below, and not held against the pages yet. Whoever merges the cure takes its line out.
- * @type {ReadonlyArray<'in work' | 'dear or late' | 'needed'>}
- */
-const WAITING = Object.freeze([
-  'in work', // "... keeps everyone at ... in work." on Economics: r1-wealth, class 2 of again-wealth.md
-  'dear or late', // "Iron costs at least double this season", "The timber rafts are a month late" on Plot hooks: slips-economy, class 2 of again-economy.md
-  'needed', // "Needed, and not brought in" without the good that is gone: r1-wealth, class 3 of again-wealth.md
-]);
 
 /** The first settlement from a seed on that brings in one of the goods and loses something without it. @param {number} i */
 function withoutItsImport(i) {
@@ -60,21 +49,23 @@ function goesOn(town, label, views) {
   // the cards of whoever keeps such a house (the walk keeps a line that two cards share once a page)
   const keepers = town.npcs.filter((/** @type {any} */ c) => (town.economicState.supplyMarks ?? []).some((/** @type {any} */ m) => m.state === 'stopped' && m.house === c.institution?.key));
   if (keepers.length && !page('NPCs').some((line) => /^Stopped for lack of /.test(line))) out.push(`NPCs: nothing on the card of ${keepers[0].name}`);
+  // whoever keeps order has their arms, or the page says that they lack them
+  const unarmed = (town.economicState.supplyMarks ?? []).some((/** @type {any} */ m) => ['short', 'stopped'].includes(m.state) && /watch|garrison|militia|guard|barracks/i.test(m.house) && m.wares.some((/** @type {string} */ w) => /arms|weapon|iron/.test(w)));
+  if (unarmed) for (const [view, lines] of Object.entries(views)) for (const line of lines) if (/well paid, well equipped|defences are in good order/.test(line)) out.push(`${view}: ${line}`);
   // an income whose trade stands still brings in nothing today
   for (const line of page('Economics')) if (/Stopped for lack of [^.]*\./.test(line) && /[1-9]\d*%?$/.test(line)) out.push(`Economics: ${line}`);
-  const asked = (/** @type {typeof WAITING[number]} */ pair) => !WAITING.includes(pair);
   const stopped = (town.economicState.supplyMarks ?? []).filter((/** @type {any} */ m) => m.state === 'stopped');
   const word = GOODS.find((g) => g.test(label));
   const lacked = stopped.some((/** @type {any} */ m) => word?.test(m.wares.join(' ').replace(/_/g, ' ')));
   // a trade that keeps everybody in work, beside a house that stands still
-  if (asked('in work') && stopped.length) for (const line of page('Economics')) if (/keeps everyone at .* in work/.test(line)) out.push(`Economics: ${line}`);
+  if (stopped.length) for (const line of page('Economics')) if (/keeps everyone at .* in work/.test(line)) out.push(`Economics: ${line}`);
   // the good itself is neither dear nor late while none of it comes, and Economics names it as wanted
   if (lacked) {
     const name = `(?:${String(word).slice(1, -2).replace(/\\b/g, '')})`;
     const dearOrLate = new RegExp(`\\b${name}\\b[^.]{0,40}\\bcosts? (?:more|at least|twice|double|three)|\\b${name} (?:carts|rafts|boats) [^.]*\\blate\\b|\\bprice of ${name}\\b`, 'i');
-    if (asked('dear or late')) for (const [view, lines] of Object.entries(views)) for (const line of lines) if (dearOrLate.test(line)) out.push(`${view}: ${line}`);
+    for (const [view, lines] of Object.entries(views)) for (const line of lines) if (dearOrLate.test(line)) out.push(`${view}: ${line}`);
     const needed = page('Economics').find((line) => line.startsWith('Needed, and not brought in'));
-    if (asked('needed') && (!needed || !word?.test(needed))) out.push(`Economics, needed: ${needed ?? 'no line'}`);
+    if (!needed || !word?.test(needed)) out.push(`Economics, needed: ${needed ?? 'no line'}`);
   }
   return out;
 }
