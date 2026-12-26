@@ -14,6 +14,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { recordBatteryJudgment } from '../../src/generators/recordBatteryFindings.js';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { poolMemberTexts } from '../helpers/drawnProse.js';
 import { criticalIssuesOf } from '../../src/domain/display/validationOnPage.js';
@@ -45,7 +46,14 @@ describe('the self-vouch line follows the receipt\'s battery judgment', () => {
   // (`battery.tier-noun`, "town" for a village). Its findings are re-measured EXACTLY, as before.
   // RE-KEYED 2026-12-25: soak1k-176 -> 67, the first seed with no critical issue whose battery still finds the same kind (the stored "town" of a hamlet's stake; the page prints "hamlet"): 176 passes now
   it('soak1k-67: the battery finds the contradiction and the page does not vouch', () => {
-    const { settlement } = birth(67);
+    // SET BY HAND 2026-12-25 (last-small: the check finds no claim any more where there is none): every birth read passes now, 67 too, so the contradiction is
+    // written into the born record, a hamlet that calls itself a town, and the forge's own check is asked again
+    const { settlement: born } = birth(67);
+    expect(born.tier).toBe('hamlet');
+    expect(battery(born).status).toBe('pass');
+    const wrong = { ...born, arrivalScene: `${born.arrivalScene} This town keeps its gate shut after dark.` };
+    const receipt = born.generationCoherenceReceipt;
+    const settlement = { ...wrong, generationCoherenceReceipt: { ...receipt, judgments: receipt.judgments.map((j) => (j.id === 'record_coherence_battery' ? recordBatteryJudgment(wrong) : j)) } };
     expect(settlement.economicViability.metrics.criticalIssueCount).toBe(0);
     const judgment = battery(settlement);
     expect(judgment.status).toBe('needs_review');
