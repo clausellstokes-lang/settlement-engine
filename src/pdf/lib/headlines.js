@@ -313,8 +313,12 @@ export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 
     .map((rows) => institutionDisplayNameShownIn(rows?.[0] || '', record)).find(Boolean);
   const force = forceRow ? `the ${plainName(forceRow)}` : null;
   const wall = wallName ? withArticle(wallName) : null;
+  // ROUND 2 (force, 4): under an occupation the works are named alone. The row beneath says that the occupiers hold them, so no force of the
+  // place holds them here, and nothing is said of who does or does not.
+  const occupied = crisisOf(record ?? { stress: def.stress }).has('occupied');
   let what;
-  if (wall && force) what = `${wall}, held by ${force}`;
+  if (occupied) what = wall ?? 'no walls';
+  else if (wall && force) what = `${wall}, held by ${force}`;
   else if (wall) {
     // RUN 23 (2026-12-23): "no one trained to hold it" claims the chapter prints no force, so it is WITHHELD where one prints
     // (its ARMED FORCES groups beside the fortifications: a hedge wizard under Arcane Defense, hl-1204-hamlet-slavic-11).
@@ -350,7 +354,7 @@ export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 
   // healing, its food), not its defence's. The clause prints only where the chapter's own Arcane Support row (the slice's
   // `supportingCapabilities`, defenseDisplay.js :: deriveSupportingCapabilities) says a practitioner stands with the defence.
   const arcane = (def.supportingCapabilities || []).find(isArcaneSupportRow); // the row's one reader (JOIN-1)
-  const magic = def.magicDependency && arcane?.status === 'Present' ? ' It leans on magic to hold.' : '';
+  const magic = !occupied && def.magicDependency && arcane?.status === 'Present' ? ' It leans on magic to hold.' : '';
   return `${head}: ${what}.${magic}`;
 }
 
@@ -560,3 +564,4 @@ export function relationshipsHeadline(rel) {
   return `${capFirst(listOf(bits))}.`;
 }
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // row 1533: a group by the word its heading prints
+import { crisisOf } from '../../domain/facts/crisisKind.js'; // ROUND 2 (force): the occupation, for the head on Defence

@@ -11,6 +11,7 @@ import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets
 import { crisisOf } from '../facts/crisisKind.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { tooFewHands } from '../facts/worksManned.js';
+import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
 
 // ── 3: IS CRIME HERE ORGANIZED ──
 /** Whether the page says that crime here is organized, in one ring or loosely; chance thieves and a lone fence are not. @param {any} r @returns {boolean} */
@@ -79,6 +80,10 @@ export function guardUnderOccupiers(text, r) {
     .replace(/\b(is|are) held for the defence, and few patrols can be spared from it\./, (_, /** @type {string} */ be) => `${be === 'are' ? 'walk' : 'walks'} only the rounds the occupiers allow.`)
     .replace(/ The gates are shut against the siege, and the [^.]+? holds? them\./, ' The gates are shut against the siege.')));
 }
+/** The siege's line on order where nobody of the place is armed (`safetyLineTruth.js :: SIEGE_NO_FORCE_ORDER`), beside occupiers who keep it: the writer's own words for those who do. @param {string} text @param {any} r @returns {string} */
+export const orderUnderOccupiers = (text, r) => (text.includes('No one is set to keep order here, and it frays as the food runs down') && crisisOf(r).has('occupied')
+  ? text.replace('No one is set to keep order here, and it frays as the food runs down', 'Those holding the place keep order, and more harshly as the food runs down') : text);
+
 /** The guard that is not there, in the clause on the gates, said last, after the page has answered it for the houses it shows. @param {string} text @param {any} r @returns {string} */
 export function gatesAsTheyStand(text, r) {
   if (!/\bgates, where the guard sees them\.|The guard keeps the gates, /.test(text) || forceKept(r) || standingDefenseForces(r).charter.present) return text;
@@ -93,12 +98,18 @@ function defendersOf(r) {
 }
 /** @param {string} s @returns {string} */
 const headed = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-/** The works as the page calls them; a citadel with no wall beside it, or one too great for the people here beside a palisade, is a citadel. @param {any} r @returns {{ stand: boolean, name: string, many: boolean }} */
+/** A work of masonry that runs round the place; a palisade, an earthwork, a gate and a citadel are none. @param {string} name @returns {boolean} */
+const wallOfStone = (name) => /wall/i.test(name) && !/^gates\b|palisade|earthwork/i.test(name);
+/** The citadel as this place prints its house: a castle, an acropolis, a stronghold or a hillfort among some peoples. @param {any} r @returns {string} */
+const citadelOf = (r) => String(institutionDisplayNameShownIn('Citadel', r) || 'citadel').toLowerCase();
+/** @param {string} name @returns {string} */
+const one = (name) => `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
+/** The works as the page calls them: walls of masonry before anything, then a citadel by its printed name, whatever palisade stands beside it. @param {any} r @returns {{ stand: boolean, name: string, many: boolean, citadel: boolean }} */
 function worksOf(r) {
   const walls = standingDefenseForces(r).walls;
-  const alone = walls.present && (tooFewHands(r).citadel || walls.names.every((name) => name === 'Citadel'));
-  const palisade = defenseFactsOf(r).wallKind === 'palisade';
-  return { stand: walls.present, name: alone ? 'citadel' : palisade ? 'palisade' : 'walls', many: !alone && !palisade };
+  const citadel = walls.names.includes('Citadel') && !walls.names.some(wallOfStone);
+  const palisade = !citadel && defenseFactsOf(r).wallKind === 'palisade';
+  return { stand: walls.present, name: citadel ? citadelOf(r) : palisade ? 'palisade' : 'walls', many: !citadel && !palisade, citadel };
 }
 
 /**
@@ -116,7 +127,7 @@ export function invasionNow(r) {
   if (!who) return w.stand ? `The ${w.name} ${w.many ? 'are' : 'is'} held against the siege by people nobody has trained.` : null;
   if (!w.stand) return `There are no walls, so ${who} has to hold off the siege in the open.`;
   const few = tooFewHands(r);
-  return `${headed(who)} is holding the ${w.name} against the siege${!few.walls ? '' : few.citadel ? ', with too few people to man it' : `, with too few people for ${w.many ? 'their' : 'its'} length`}.`;
+  return `${headed(who)} is holding the ${w.name} against the siege${!few.walls ? '' : w.citadel ? ', with too few people to man it' : `, with too few people for ${w.many ? 'their' : 'its'} length`}.`;
 }
 
 /**
@@ -149,16 +160,17 @@ export function invasionTooFew(r) {
   if (!few.any) return null;
   const w = worksOf(r);
   const garrisoned = few.soldiers && standingDefenseForces(r).garrison.present;
-  if (few.citadel) return `There is a citadel${garrisoned ? ' and a garrison' : ''}, but too few people live here to ${garrisoned ? 'man them' : 'hold it'}.`;
+  if (few.walls && w.citadel) return `There is ${one(w.name)}${garrisoned ? ' and a garrison' : ''}, but too few people live here to ${garrisoned ? 'man them' : 'hold it'}.`;
   if (few.walls && w.stand) return `There are walls${garrisoned ? ' and a garrison' : ''}, but too few people live here to man walls of this length.`;
   if (!garrisoned) return null;
-  return w.stand ? `There ${w.many ? 'are walls' : `is a ${w.name}`} and a garrison, but too few people live here to fill the garrison\u2019s posts.` : 'There is a garrison, but too few people live here to fill its posts.';
+  return w.stand ? `There ${w.many ? 'are walls' : `is ${one(w.name)}`} and a garrison, but too few people live here to fill the garrison\u2019s posts.` : 'There is a garrison, but too few people live here to fill its posts.';
 }
 /** Beasts and monsters, the same question. @param {any} r @returns {string | null} */
 export function beastsTooFew(r) {
   const few = tooFewHands(r);
   if (!few.any) return null;
-  if (few.citadel) return 'There is a citadel against the creatures, but too few people live here to hold it.';
-  return few.walls && worksOf(r).stand ? 'There are walls against the creatures, but too few people live here to watch their whole length.'
+  const w = worksOf(r);
+  if (few.walls && w.citadel) return `There is ${one(w.name)} against the creatures, but too few people live here to hold it.`;
+  return few.walls && w.stand ? 'There are walls against the creatures, but too few people live here to watch their whole length.'
     : few.soldiers && standingDefenseForces(r).garrison.present ? 'There is a garrison against the creatures, but too few people live here to fill its posts.' : null;
 }

@@ -534,7 +534,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -596,7 +598,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -730,10 +734,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 2,
         "gate": 1,
         "no crisis: monster_pressure": 1,
-        "no crisis: occupied": 1,
+        "no crisis: occupied": 4,
         "no crisis: under_siege": 2,
         "no crisis: wartime": 1
       },
@@ -805,7 +808,7 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 2,
+        "no crisis: occupied": 3,
         "watch": 1
       },
       "undeclared": 0,
@@ -875,7 +878,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 2
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -1014,7 +1019,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 3
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -1522,6 +1529,7 @@
       "declares": [],
       "lineDeclares": {
         "militia": 1,
+        "no crisis: occupied": 1,
         "no crisis: under_siege, occupied": 2
       },
       "undeclared": 0,
@@ -2092,7 +2100,7 @@
         "crisis: calm": 1,
         "force: paid": 1,
         "guardPresence": 3,
-        "no crisis: occupied": 1,
+        "no crisis: occupied": 3,
         "no crisis: under_siege": 1,
         "no crisis: wartime": 1,
         "no guardPresence": 2,
@@ -5148,7 +5156,7 @@
         "crisis: under_siege": 3,
         "gate": 7,
         "guardPresence": 2,
-        "no crisis: occupied": 3,
+        "no crisis: occupied": 7,
         "no crisis: under_siege": 10,
         "no gate": 5,
         "no port": 1
@@ -5292,10 +5300,10 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 4,
         "crisis: any": 1,
         "garrison": 1,
         "gate": 1,
+        "no crisis: occupied": 6,
         "no crisis: under_siege": 1,
         "no crisis: unrest": 1,
         "no danger coming": 1,
@@ -5384,6 +5392,7 @@
       "declares": [],
       "lineDeclares": {
         "militia": 3,
+        "no crisis: occupied": 4,
         "tier: ≥ village": 1
       },
       "undeclared": 0,
@@ -5475,7 +5484,7 @@
       "declares": [],
       "lineDeclares": {
         "gate": 1,
-        "no crisis: occupied": 1,
+        "no crisis: occupied": 3,
         "no crisis: plague_onset": 1,
         "no crisis: under_siege": 2,
         "no crisis: wartime": 1,
@@ -5629,7 +5638,8 @@
       },
       "declares": [],
       "lineDeclares": {
-        "mercenary": 1
+        "mercenary": 1,
+        "no crisis: occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -5704,7 +5714,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 2
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -5772,7 +5784,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -6203,7 +6217,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -6304,7 +6320,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -6411,7 +6429,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 2
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -6517,7 +6537,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -6627,7 +6649,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 2
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -6741,7 +6765,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 2
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -7742,6 +7768,7 @@
       "lineDeclares": {
         "coast": 1,
         "crisis: any": 3,
+        "no crisis: occupied": 2,
         "no crisis: threat": 1
       },
       "undeclared": 0,
@@ -7817,6 +7844,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: any": 3,
+        "no crisis: occupied": 1,
         "no crisis: threat, unrest": 1,
         "no threat": 1
       },
@@ -9591,7 +9619,8 @@
       },
       "declares": [],
       "lineDeclares": {
-        "no crisis: infiltrated": 1
+        "no crisis: infiltrated": 1,
+        "no crisis: occupied": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -9662,7 +9691,7 @@
         "crisis: infiltrated": 1,
         "guardPresence": 1,
         "no crisis: infiltrated": 3,
-        "no crisis: occupied": 2
+        "no crisis: occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -11655,6 +11684,7 @@
       },
       "declares": [],
       "lineDeclares": {
+        "no crisis: occupied": 3,
         "no crisis: under_siege": 1,
         "no route: isolated": 1
       },
@@ -11737,6 +11767,7 @@
       "lineDeclares": {
         "crisis: any": 7,
         "danger coming": 1,
+        "no crisis: occupied": 2,
         "no crisis: succession": 1,
         "no crisis: unrest": 1,
         "no danger coming": 4,
@@ -11905,6 +11936,7 @@
       "lineDeclares": {
         "crisis: any": 6,
         "monster frontier": 1,
+        "no crisis: occupied": 1,
         "no crisis: wartime": 2,
         "no danger coming": 2,
         "no monster frontier": 1,

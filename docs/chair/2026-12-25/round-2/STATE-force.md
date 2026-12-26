@@ -42,12 +42,23 @@ Nine more, each held by a row of the sweeps or of tests/components/round2ForceLi
 - 2: under every occupation outside settled country the row on creatures says what the country is, or that creatures press on it, and names no holder of the works (forceTruths.js :: beastsNow).
 - 3: a citadel too great for the people here is named as a citadel, whatever stands beside it (worksOf).
 - 4: ten more lines of the pools about a siege bear no crisis: occupied (DS-DEF-2 walls with citizen militia, DS-DEF-5 walls PRESENT and NO organized force at all, DS-DEF-8 override: ACTIVE SIEGE; two of the last
-  give up the mark "colour", which stands alone or not at all), and the guard's two sentences about a siege follow the occupiers (guardUnderOccupiers). Under both crises some of these places on the page stay silent.
+  give up the mark "colour", which stands alone or not at all), and the guard's two sentences about a siege follow the occupiers (guardUnderOccupiers). Under both crises some of these places on the page stay silent; the box on the crisis speaks of the occupation.
 - 5: the lines offered to a maker for the guard and for public order are offered as the page would print them (editKit/ready/safety.js).
 - 6: crisesNamed spells the list once: the site's names take a capital only at its head, a maker's name keeps its letters, and the page, the book and the journal print it letter for letter.
 - 7: seatState.js reads the word on order as it is printed.
 - 8: the Gallery's card says nothing of order where the stored word is "Ordered (strong military presence)" (listingWords.js :: orderOnCard). GalleryCard.jsx prints the stored word too, and is mounted nowhere.
 - 9: the two clauses above, on the narrator and on a maker's crisis alone.
+
+## The fourth pass (2026-12-26)
+
+- One class: under an occupation no line drawn on Defence, in the book or in the export says that the place's own people hold its works, meet the danger, keep the wall in repair or stand armed. Every pool of the
+  mounted Defence blocks (DS-DEF-1, 2, 5, 6, 8, 11) was read line by line, and fifty-nine lines bear no crisis: occupied now. A line that carried "colour" beside it gives that up. A pool with nothing left says nothing. Outside an
+  occupation not a line of these pages moves.
+- The head of the chapter on Defence, in the book and in the journal, names the works alone under an occupation (pdf/lib/headlines.js).
+- Under a siege and an occupation the box draws from the pool of the occupation, and public order says who holds the place (forceTruths.js :: orderUnderOccupiers).
+- What a maker is offered for the guard and for public order is read through the page's own two readers (editKit/ready/safety.js), so it is what the page would print.
+- A citadel with no wall of masonry beside it is named, by the name its house has among that people (Castle, Acropolis, Stronghold, Hillfort).
+- Daily life, on the page and in the book, prints the crises by the same list and in the same letters (crisesNamed).
 
 ## What is next
 
@@ -91,9 +102,9 @@ npx vite build, then node scripts/boot-smoke.mjs --dist dist
 
 No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and the card of military contracts that rested on a hireling hall.
 
-What was run where: after the second and again after the third reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
+What was run where: after each later reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
 number has not moved), every test of the first list that had been red, types, strict types, lint, the build and the smoke. The wider list of the first turn ran before the last merges.
-Births made with the cures of the second and the third reading and without them are the same to the letter.
+Births made with the cures of the later readings and without them are the same to the letter.
 
 ## Lines changed in files that another lane holds
 
@@ -191,3 +202,6 @@ The third reading:
 61. Frontier country, with creatures in the wild around it.
 62. The gates are shut against the siege. (The end of the older sentence is taken off.)
 63. {Force} walks only the rounds the occupiers allow. (The writer's own words, said under a siege too. With good pay: is well paid and well equipped, but walks only the rounds the occupiers allow.)
+The fourth pass:
+64. Those holding the place keep order, and more harshly as the food runs down. (The writer's own words, said where the occupiers hold a besieged place.)
+"the citadel", "a citadel" and their verb stand for the castle, the acropolis, the stronghold or the hillfort where the house has that name.

@@ -13,8 +13,7 @@ import { GUARD_LINES } from '../../../data/readyLines/guard.js';
 import { ORDER_CRISIS_LINES, ORDER_LINES } from '../../../data/readyLines/publicOrder.js';
 import { defenceOf } from '../../facts/defence.js';
 import { defenseFactsOf } from '../../defense/defenseFacts.js';
-import { gatesAsTheyStand } from '../../display/forceTruths.js';
-import { guardLineUnderTheLaw } from '../../display/guardLineUnderTheLaw.js';
+import { deriveGuardAssessment, deriveSafetyLine } from '../../display/defenseDisplay.js';
 import { itemAt } from './past.js';
 import { asWords, linesHere, saidOver, seedOf } from './handful.js';
 
@@ -85,8 +84,9 @@ export function ready({ settlement, houses, address, id, field }) {
     if (fresh.safetyLabel !== stands.safetyLabel) return null;
     if (id) return fresh.plotHooks.length === hooks.length ? fresh.plotHooks[place] : null;
     const { safetyProfile } = settleCrimeLinesToSignal(withGuardPaidFromDefence({ ...settlement, economicState: { ...settlement.economicState, safetyProfile: fresh } }), lists);
-    const here = { ...settlement, institutions: houses }; // ROUND 2 (force): a line that is chosen is the maker's own from then on, so it is offered as the page would print it
-    return address === 'part:defense.guard' ? guardLineUnderTheLaw(safetyProfile.guardEffectivenessDesc, here) : gatesAsTheyStand(safetyProfile.safetyDesc, here);
+    // ROUND 2 (force): a line that is chosen is the maker's own from then on, so what is offered is what the maker's page would print, by the page's own two readers
+    const here = { ...settlement, institutions: houses, economicState: { ...settlement.economicState, safetyProfile }, _userEdits: undefined };
+    return address === 'part:defense.guard' ? deriveGuardAssessment(here, { audience: 'owner' }) : deriveSafetyLine(here, { audience: 'owner' });
   });
   const own = id ? hookLines(settlement, hooks[place]) : address === 'part:defense.guard' ? guardLines(settlement, houses, stands) : orderLines(settlement, String(stands.safetyLabel ?? ''));
   return asWords(field, [...said, ...own]);

@@ -17,8 +17,10 @@ import { safetyShownOf } from '../../src/domain/display/safetyShown.js';
 import { townPrinted } from '../../src/domain/display/townPrinted.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { defenseSlice } from '../../src/pdf/lib/viewModelBodySlices.js';
+import { defenseHeadline } from '../../src/pdf/lib/headlines.js';
 import { stabilityPrinted, stabilityShown } from '../../src/domain/display/stabilityWords.js';
 import { governsLine } from '../../src/domain/summary/settlementQuickGuide.js';
+import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { crisesNamed } from '../../src/domain/display/crisesShown.js';
 import { powerDeskRead, powerDeskReadings } from '../../src/components/new/powerDeskRead.js';
 import { quarrelJudgeOf } from '../../src/domain/display/whoJudges.js';
@@ -89,13 +91,14 @@ export function pagesOf(s) {
   const heads = (s.npcs || []).filter((/** @type {any} */ n) => n.category === 'military').map((/** @type {any} */ n) => npcGoalShownOf(s, npcOnImportsOf(s, n)))
     .map((/** @type {any} */ n) => [n.structuralPosition, n.activeConstraint, n.goal?.short].join(' '));
   const kinds = crimeKindsShown(s, safety).map((k) => k.said);
+  const desks = ['a', 'b', 'c', 'd'].map((p) => /** @type {any} */ (defenseDeskRead({ ...s, id: `${s.id}-${p}` }, { tier: s.tier, crimStructure: crime?.key ?? null })));
   const services = Object.values(s.availableServices || {}).flat().map((/** @type {any} */ v) => v?.desc).filter(Boolean).join('\n');
   return {
     qualifier: safetyShownOf(s, 'owner').qualifier || '', law: foundationRowsShown(s).find((/** @type {any} */ r) => r.key === 'law_order')?.word ?? '',
     badge: foundationRowsShown(s).find((/** @type {any} */ r) => r.key === 'defense_readiness')?.word ?? '',
     guard: deriveGuardAssessment(s, { audience: 'owner' }) || '', safety, kinds: kinds.join('\n'), beasts: threat('Beasts & Monsters'), invasion: threat('Invasion & War'), internal: threat('Internal Security'),
     heads: heads.join('\n'), services: String(townPrinted(services)), leads: defenseSlice(s).militaryStress?.type ?? null,
-    drawn: ['a', 'b', 'c', 'd'].map((p) => sentencesOf(defenseDeskRead({ ...s, id: `${s.id}-${p}` }, { tier: s.tier, crimStructure: crime?.key ?? null })).join('\n')).join('\n'),
+    drawn: desks.map((d) => sentencesOf(d).join('\n')).join('\n'), box: desks.map((d) => sentencesOf(d.status.override).join('\n')).join('\n'), headline: defenseHeadline(defenseSlice(s), null, s) || '',
     stability: String(stabilityPrinted(stabilityShown(s)) ?? ''), governs: governsLine(s), crisisNames: crisesNamed(s.stress).names,
     judge: quarrelJudgeOf(s)?.who ?? null, power: ['a', 'b', 'c', 'd'].map((p) => { const at = { ...s, id: `${s.id}-${p}` }; return sentencesOf(powerDeskRead(at, { publicDossier: false, playerView: false, readings: powerDeskReadings(at, {}) })).join('\n'); }).join('\n'),
     crime: crime?.key ?? null, houses: liveInstitutions(s).map((i) => String(i?.name ?? '')), crises: [s.stress].flat().filter(Boolean).map((/** @type {any} */ x) => x.type),
@@ -111,6 +114,14 @@ const unpaid = (/** @type {Pages} */ p) => has(p, /militia|household levy|villag
 /** Somebody settles quarrels by the government's own line. @param {any} s */
 const judgedBySeat = (s) => { const seat = s.powerStructure?.seat; return !!seat && seat.vacant !== true && !seat.crisis?.government && /^(?:religion\.|nobility\.small\.crown|mages\.small\.office|(?:folk|crime)\.small\.(?:office|council|assembly)|(?:folk|crime)\.(?:town|large)\.assembly)/.test(String(seat.box)); };
 const ruleSplit = (/** @type {any} */ s, /** @type {Pages} */ p) => s.powerStructure?.seat?.vacant === true || p.crises.includes('politically_fractured') || p.crises.includes('succession_void');
+
+/** What a drawn line on Defence says of a place whose own people hold its works, meet the danger, keep the wall in repair or stand armed. */
+const HELD_BY_ITS_OWN = new RegExp(['people to hold it', 'walls and fighters', 'keeps its wall', 'duty list', 'nobody on them', 'watch keeps getting smaller', 'armed people', 'You see spears', 'before its fighters', 'under arms', "'s soldiers", 'some of its soldiers',
+  'by a soldier', 'standing force', 'soldiering is their whole work', 'defended by its own people', 'take up arms', 'take them up themselves', 'could keep soldiers', 'who defend [^.]* are hired', 'hired companies', 'Fresh repairs', 'checking for damage', 'the upkeep of its', 'in repair',
+  'is paying off now', 'it is as well that', 'house by house', "town's defenders", "'s defenders", 'among its defenders', 'among its defences', 'keeps a watch', 'out keeping watch', 'watchmen', 'nothing organized', 'no organized defence', 'when the town is threatened', 'threat is beyond its ordinary',
+  'hired for the job', 'trouble that ordinary arms', 'sends whoever it can', 'answer hostile spells', 'ward the land', 'help to defend it', 'own sea approaches', "own vessels", 'nothing to hold it with', 'a long defence', 'defence money', 'spends on defence', 'nobody stands at it to count',
+  'gate tally', 'walls against the siege', 'meeting the siege', 'every stretch of it is watched', 'spread along a wall', 'shut itself in against', 'defenders of its own', 'whoever leads the defence', 'owns a weapon', 'every guard and every store', 'a place in the defence', 'less to hold out with',
+  'nobody to put on its walls', 'manned by whoever', 'too few hands for its defences', "people on [^.]*'s defences"].join('|'));
 
 /** Each class of force.md, and what may not stand in one settlement. @type {ReadonlyArray<readonly [string, (p: Pages, s: any) => boolean]>} */
 export const CLASSES = Object.freeze([
@@ -130,13 +141,16 @@ export const CLASSES = Object.freeze([
   ['9: a walled place is not all but undefended', (p) => has(p, /walls|palisade|citadel/i) && /all but undefended/.test(p.drawn)],
   ['10: nobody is calm about a danger that is at hand', (p) => p.crises.some((c) => ['under_siege', 'wartime', 'occupied', 'monster_pressure'].includes(c)) && /does not have to raise anyone/.test(p.drawn)],
   ['11: several halls take one number through the whole line', (p) => has(p, /^Multiple adventurers' guilds$/) && /adventurers' charter hall|guilds [^.]*\. It /.test(`${p.guard}\n${p.safety}`)],
-  ['4: under an occupation no force of the place holds the works', (p) => p.crises.includes('occupied') && /\b(?:garrison|militia|watch|company) (?:is holding|has to|meets them)|people nobody has trained|to man (?:them|it)\b|charter hall sends/.test(`${p.invasion}\n${p.beasts}`)],
-  ['4: the row on creatures names no holder of occupied works', (p) => p.crises.includes('occupied') && /garrison|militia|the watch|a watch|company|walls|palisade|citadel|defences kept|organized/i.test(p.beasts.replace(/^\w+ \| /, ''))],
-  ['4: the works have one holder', (p) => p.crises.includes('occupied') && /holding [^.]* walls against the siege|(?:is|are) meeting the siege|every stretch of it is watched|spread along a wall|shut itself in against|kept no defenders of its own|whoever leads the defence|leans on whoever owns a weapon|every guard and every store|has a place in the defence|less to hold out with|has someone under arms now|held for the defence|(?:hold|holds) them\./.test(`${p.invasion}\n${p.drawn}\n${p.guard}`)],
+  ['4: under an occupation no row on the threats says who of the place holds, mans or meets anything', (p) => p.crises.includes('occupied') && /\b(?:garrison|militia|watch|company) (?:is holding|has to|meets them)|people nobody has trained|to man (?:them|it)\b|charter hall sends/.test(`${p.invasion}\n${p.beasts}`)
+    || p.crises.includes('occupied') && /garrison|militia|the watch|a watch|company|walls|palisade|citadel|defences kept|organized/i.test(p.beasts.replace(/^\w+ \| /, ''))],
+  ['4: under an occupation no drawn line has the place\'s own people hold its works, meet the danger, mend the wall or stand armed', (p) => p.crises.includes('occupied') && HELD_BY_ITS_OWN.test(p.drawn)],
+  ['4: under a siege and an occupation the guard and public order follow the occupiers', (p) => p.crises.includes('occupied') && /held for the defence|(?:hold|holds) them\.|No one is set to keep order here/.test(`${p.guard}\n${p.safety}`)],
+  ['4: the head of the chapter names no holder of occupied works', (p) => p.crises.includes('occupied') && /held by|no one trained|stands guard|no organized force|to hold\b/.test(p.headline)],
+  ['4: under an occupation the box on the crisis speaks of it, whatever leads', (p) => p.crises.includes('occupied') && !/occupiers|occupation/.test(p.box)],
   ['5: every crisis is named, a maker\'s own among them', (p, s) => p.crises.length > 0 && p.crisisNames.split(', ').length !== new Set([s.stress].flat().filter(Boolean).map((/** @type {any} */ x) => x.type)).size],
   ['6: nothing is said to threaten no one beside creatures marked as weakly met', (p, s) => s.config?.monsterThreat === 'frontier' && /^(?:WEAK|CRITICAL)/.test(p.beasts) && /nothing threatens it now/.test(p.drawn)],
-  ['6: a citadel is no long wall', (p) => has(p, /^Citadel$/) && !has(p, /walls|palisade/i) && /\blength\b|\bwalls\b/.test(`${p.invasion}\n${p.beasts}`)],
-  ['6: a citadel too great for the people here is named, whatever stands beside it', (p, s) => has(p, /^Citadel$/) && s.population < 150 && !has(p, /town walls|city walls|massive walls/i) && /\bwalls\b|\bpalisade\b/.test(p.invasion)],
+  ['6: a citadel with no wall of masonry beside it is named, by its printed name', (p, s) => has(p, /^Citadel$/) && !has(p, /town walls|city walls|massive walls/i) && (/\blength\b|\bwalls\b|\bpalisade\b/.test(p.invasion)
+    || /holding the|hold the place, and the|There (?:is|are)|is held against/.test(p.invasion) && !p.invasion.includes(String(institutionDisplayNameShownIn('Citadel', s)).toLowerCase()))],
   ['6: no strong armed force beside a badge that says the place lies open', (p) => /strong military presence/i.test(`${p.stability}\n${p.governs}`) && /Undefended|Lightly defended|Vulnerable/i.test(p.badge)],
   ['7: no guard is named where nobody keeps one', (p) => !isKept(p) && !has(p, /adventurers'/i) && /local guard|where the guard sees them|The guard keeps the gates/.test(`${p.guard}\n${p.safety}`)],
   ['2: the Power page sends no quarrel to the priests where another judges', (p) => !!p.judge && !/^the priests?$/.test(p.judge) && /takes its quarrels over land and law/.test(p.power)],

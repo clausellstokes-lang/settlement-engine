@@ -195,7 +195,7 @@ export function safetyLineAsPrinted(text, record) {
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
   }
-  return out;
+  return orderUnderOccupiers(out, record); // ROUND 2 (4): last, for the occupiers' order asks nothing of the place's own law
 }
 
 // ─── BAR7-ORDER (BRIEF-BAR7's BAR7-ORDER item 2, the audit's low.hook-party, and the chair's read of 4275a997d; vetoable by
@@ -420,7 +420,7 @@ export function gatesAndTheWater(text, record) {
 // ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/force.md, class 2) ── at the END, so no cited line above moves.
 import { quarrelJudgeOf } from './whoJudges.js';
 import { casesHeardHere } from './defenceTruths.js';
-import { crimeNamedAsItStands, gatesAsTheyStand, guardAsItStands, guardUnderOccupiers, hallAsItStands } from './forceTruths.js'; // classes 3 and 7
+import { crimeNamedAsItStands, gatesAsTheyStand, guardAsItStands, guardUnderOccupiers, hallAsItStands, orderUnderOccupiers } from './forceTruths.js'; // classes 3 and 7
 
 /**
  * THE NO-WATCH LINES NAME WHO SETTLES A QUARREL AS THE POWER PAGE DOES: "the heads of the oldest families" (or "of households") where the

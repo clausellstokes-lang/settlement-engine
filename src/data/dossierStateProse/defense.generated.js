@@ -432,6 +432,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The site gives {settlement} nothing defensively. Every advantage the town holds is one it has paid for and must keep paying for.",
           "slots": [
             "settlement"
@@ -450,6 +453,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "strategic value HIGH": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Any map of the region marks {settlement} as worth taking, so the town has to make itself cost more to seize than it is worth.",
           "slots": [
             "settlement"
@@ -711,7 +717,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "The country around {settlement} is thick with creatures. The town keeps a wall and people to hold it, and needs both all the time.",
           "slots": [
@@ -737,7 +743,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "{settlement}'s walls and fighters face the creatures season after season.",
           "slots": [
@@ -748,7 +754,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "visitor",
           "marks": [
-            "no crisis: under_siege"
+            "no crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} keeps its wall against the creatures, and nobody walks out past it unarmed.",
           "slots": [
@@ -761,7 +768,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "There are names enough on {settlement}'s duty list to man its wall for one night, and the creatures in this country come for longer than that.",
           "slots": [
@@ -772,7 +779,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "visitor",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "Walk {settlement}'s wall and you find long stretches in good repair with nobody on them, in country thick with creatures.",
           "slots": [
@@ -783,7 +790,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "watch"
+            "watch",
+            "no crisis: occupied"
           ],
           "text": "The works at {settlement} do less good each season, because the watch keeps getting smaller.",
           "slots": [
@@ -795,6 +803,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "Beasts & Monsters: plagued, NO perimeter and NO force": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement} stands in embattled country with nothing organized to meet it, and no specialists to call on.",
           "slots": [
             "settlement"
@@ -809,6 +820,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Visitors to {settlement} feel the danger before anyone mentions it. There is no wall and no organized defence against what comes out of the country.",
           "slots": [
             "settlement"
@@ -868,6 +882,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "Beasts & Monsters: frontier, force without a perimeter": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement} keeps armed people on an open frontier. Whatever comes chooses where the fighting happens, and the town gets there afterwards.",
           "slots": [
             "settlement"
@@ -876,6 +893,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "You see spears at {settlement} and no wall for them to stand on, so anything that came at the town from two sides at once would get in.",
           "slots": [
             "settlement"
@@ -884,6 +904,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Every season {settlement} loses something before its fighters can get there.",
           "slots": [
             "settlement"
@@ -1349,6 +1372,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The people you meet under arms at {settlement} are capable on their own ground and have never stood in a line with anyone.",
           "slots": [
             "settlement"
@@ -1875,7 +1901,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "ledger",
           "marks": [
             "guardPresence",
-            "prosperity: ≤ comfortable"
+            "prosperity: ≤ comfortable",
+            "no crisis: occupied"
           ],
           "text": "{settlement} has nothing laid by to pay for a long defence.",
           "slots": [
@@ -1888,7 +1915,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "guardPresence",
             "force: paid",
-            "prosperity: ≤ comfortable"
+            "prosperity: ≤ comfortable",
+            "no crisis: occupied"
           ],
           "text": "The people who would have to hold {settlement} through a long defence know there is nothing laid by to pay them for it.",
           "slots": [
@@ -5428,7 +5456,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "gate",
-            "no crisis: under_siege"
+            "no crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} keeps the line around it in repair. The gates close, and a stranger who comes by the road enters where the town intends.",
           "slots": [
@@ -5442,7 +5471,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "gate",
             "guardPresence",
             "no port",
-            "no crisis: under_siege"
+            "no crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} is walled, and every arrival by road goes through a gate and into the gate tally.",
           "slots": [
@@ -5476,7 +5506,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "street",
           "marks": [
             "no gate",
-            "no crisis: under_siege"
+            "no crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "The wall around {settlement} turns back a wandering beast and slows a raid. The way in is only a gap, and nobody stands at it to count.",
           "slots": [
@@ -5563,7 +5594,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "ledger",
           "marks": [
             "gate",
-            "no crisis: under_siege"
+            "no crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} has to go on paying for the upkeep of its wall.",
           "slots": [
@@ -5630,7 +5662,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "{settlement} keeps a standing force, people whose job is to defend the town and who answer for it.",
           "slots": [
@@ -5641,7 +5673,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "garrison"
+            "garrison",
+            "no crisis: occupied"
           ],
           "text": "{settlement}'s soldiers serve all year round. The town relies on them and grumbles about them.",
           "slots": [
@@ -5653,7 +5686,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "gate",
-            "no crisis: under_siege"
+            "no crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "Everyone who comes through {settlement}'s gate is counted there by a soldier whose job it is, and counted again on the way out.",
           "slots": [
@@ -5678,7 +5712,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "threshold",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "{settlement}'s standing force can deal with trouble of its own size. For anything bigger, the place needs whatever else it has.",
           "slots": [
@@ -5689,7 +5723,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "The standing force at {settlement} drills, stands its posts and is relieved in turn, day in and day out.",
           "slots": [
@@ -5700,7 +5734,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "visitor",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "A visitor at {settlement} can tell its standing force from its other folk at a glance: soldiering is their whole work.",
           "slots": [
@@ -5712,6 +5746,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "militia PRESENT (no garrison)": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement} is defended by its own people under arms. They know the ground, but calling them out stops everything else the town is doing.",
           "slots": [
             "settlement"
@@ -5721,7 +5758,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "militia"
+            "militia",
+            "no crisis: occupied"
           ],
           "text": "{settlement}'s people take up arms when they must and go back to work after; they are not soldiers by trade.",
           "slots": [
@@ -5733,7 +5771,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "counterforce",
           "marks": [
             "militia",
-            "tier: ≥ village"
+            "tier: ≥ village",
+            "no crisis: occupied"
           ],
           "text": "{settlement} could keep soldiers and does not; the town has decided that arming itself when needed costs less than paying anybody to be armed all year.",
           "slots": [
@@ -5744,7 +5783,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "counterforce",
           "marks": [
-            "militia"
+            "militia",
+            "no crisis: occupied"
           ],
           "text": "{settlement} has no money for paid defenders. When arms are needed, the households take them up themselves.",
           "slots": [
@@ -5757,7 +5797,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "no crisis: under_siege"
+            "no crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} keeps a watch. It deals with trouble inside the town, and it was never meant for war.",
           "slots": [
@@ -5770,7 +5811,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "gate",
             "no crisis: under_siege",
-            "no crisis: plague_onset"
+            "no crisis: plague_onset",
+            "no crisis: occupied"
           ],
           "text": "At night there are people out keeping watch at {settlement}, and that matters more to the town than anything at the gate.",
           "slots": [
@@ -5873,6 +5915,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "mercenary / contracted forces PRESENT": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Some of those who defend {settlement} are hired. They know their work and stay loyal until the contract ends.",
           "slots": [
             "settlement"
@@ -5882,7 +5927,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "mercenary"
+            "mercenary",
+            "no crisis: occupied"
           ],
           "text": "The town pays for some of its soldiers and knows which ones, and treats them accordingly.",
           "slots": [],
@@ -5890,6 +5936,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The hired companies at {settlement} are doing the job they were paid for, and their contracts will run out one day.",
           "slots": [
             "settlement"
@@ -5900,6 +5949,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "charter hall PRESENT (specialist monster response)": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "When ordinary arms are no use, {settlement} has people hired for the job under its charter for specialist work.",
           "slots": [
             "settlement"
@@ -5916,6 +5968,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement} keeps a chartered hall for trouble that ordinary arms cannot handle, and the hall is busy.",
           "slots": [
             "settlement"
@@ -5942,6 +5997,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement} sends whoever it can against things they are not trained for, and pays for it each time.",
           "slots": [
             "settlement"
@@ -6178,6 +6236,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "ARCANE: wizard's tower": [
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The wizard's tower at {settlement} is where the town turns when a threat is beyond its ordinary defences.",
           "slots": [
             "settlement"
@@ -6196,6 +6257,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "ARCANE: mages' guild": [
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The mages at {settlement} keep the town's wards and answer hostile spells.",
           "slots": [
             "settlement"
@@ -6214,6 +6278,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "ARCANE: alchemists": [
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Alchemy is practised at {settlement}, and some of what it makes goes to the town's defenders.",
           "slots": [
             "settlement"
@@ -6222,6 +6289,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement}'s defenders have alchemical preparations to use, made in the town.",
           "slots": [
             "settlement"
@@ -6272,6 +6342,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "ARCANE: divine": [
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The clergy at {settlement} heal and ward by prayer, and the town counts them among its defences.",
           "slots": [
             "settlement"
@@ -6290,6 +6363,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "ARCANE: druidic": [
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Druids at {settlement} ward the land around the town and know its ground better than anyone.",
           "slots": [
             "settlement"
@@ -6298,6 +6374,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement}'s druids keep watch over the country around it and help to defend it, but they take no orders from the town.",
           "slots": [
             "settlement"
@@ -6308,6 +6387,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "ARCANE: practitioners": [
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Practitioners of the arcane at {settlement} are called on when the town is threatened.",
           "slots": [
             "settlement"
@@ -6316,6 +6398,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement} counts a few practitioners of the arcane among its defenders, though none of them is bound to stay.",
           "slots": [
             "settlement"
@@ -7304,7 +7389,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: any"
+            "crisis: any",
+            "no crisis: occupied"
           ],
           "text": "{settlement} controls its own sea approaches; anything coming by water would need to beat the fleet before it reached the town.",
           "slots": [
@@ -7316,7 +7402,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "coast",
-            "crisis: any"
+            "crisis: any",
+            "no crisis: occupied"
           ],
           "text": "Arriving by sea at {settlement}, you are met by the town's own vessels well before the harbour.",
           "slots": [
@@ -7341,7 +7428,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: any"
+            "crisis: any",
+            "no crisis: occupied"
           ],
           "text": "{settlement} has a harbour and nothing to hold it with, so any vessel that wants the sea approaches can take them.",
           "slots": [
@@ -8991,6 +9079,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "override active, viability threatened": [
         {
           "angle": "unfolding",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The crisis could be the end of {settlement}, and all its defence money goes on staying alive.",
           "slots": [
             "settlement"
@@ -8999,6 +9090,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement} may not come through this crisis. Whatever it spends on defence now only buys time.",
           "slots": [
             "settlement"
@@ -9055,7 +9149,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "crisis: infiltrated"
+            "crisis: infiltrated",
+            "no crisis: occupied"
           ],
           "text": "{settlement} goes about its work as before, and nothing in its defence looks out of place.",
           "slots": [
@@ -11205,6 +11300,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "WALLED-THREATENED": [
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "{settlement}'s accounts pay for the upkeep of its {defwork} as surely as for grain, because the country around the town is dangerous.",
           "slots": [
             "settlement",
@@ -11214,6 +11312,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Nobody in {settlement} thinks of the {defwork} as ornament, and the town keeps checking for damage.",
           "slots": [
             "settlement",
@@ -11225,7 +11326,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "no crisis: under_siege",
-            "no route: isolated"
+            "no route: isolated",
+            "no crisis: occupied"
           ],
           "text": "Fresh repairs show on {settlement}'s {defwork}; the town keeps its defences in working order against a real threat.",
           "slots": [
@@ -11285,7 +11387,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "threat",
-            "crisis: any"
+            "crisis: any",
+            "no crisis: occupied"
           ],
           "text": "The care {settlement} took of its {defwork} in the quiet years is paying off now.",
           "slots": [
@@ -11298,7 +11401,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "ledger",
           "marks": [
             "threat",
-            "crisis: any"
+            "crisis: any",
+            "no crisis: occupied"
           ],
           "text": "With the threat now at hand, it is as well that {settlement} spent money on its {defwork} in the quiet years.",
           "slots": [
@@ -11521,7 +11625,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "unfolding",
           "marks": [
             "threat",
-            "crisis: any"
+            "crisis: any",
+            "no crisis: occupied"
           ],
           "text": "With no wall to fall back behind, {settlement} is meeting the threat in the open, house by house.",
           "slots": [

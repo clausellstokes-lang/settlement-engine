@@ -30,6 +30,8 @@ import { born, changed } from '../helpers/round2Force.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { DefenseSecurity } from '../../src/pdf/sections/DefenseSecurity.jsx';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
+import { IdentityDailyLife } from '../../src/pdf/sections/IdentityDailyLife.jsx';
+import { anchorFactsOf } from '../../src/components/new/tabs/dailyLifeView.js';
 import { listingTags } from '../../src/components/gallery/listingWords.js';
 import { seatStateOf } from '../../src/domain/seat/seatState.js';
 import { ready } from '../../src/domain/editKit/ready/safety.js';
@@ -78,6 +80,8 @@ describe('5: every crisis that stands is named, and the heaviest leads', () => {
     const vm = buildViewModel({ settlement: s, phase: 'canon' });
     expect(buildJournalPages(vm).map((/** @type {any} */ p) => p.markdown).join('\n')).toContain(said);
     expect(leavesOf(<DefenseSecurity settlement={s} vm={vm} stateProse={null} narrativeMode={false} />).join('')).toContain(said);
+    expect(anchorFactsOf({ stressTypes: [] }, 'Secure', s.stress)).toContainEqual({ label: 'Active crises', value: said }); // Daily life, on the page and in the book
+    expect(leavesOf(<IdentityDailyLife settlement={s} vm={vm} stateProse={null} narrativeMode={false} />).join('')).toContain(`Active crises: ${said}`);
   });
 });
 
@@ -101,6 +105,14 @@ describe('the third reading: what stands beside the printed page', () => {
     const dp = { scores: { military: 90, monster: 80 }, readiness: { score: 80, label: 'Fortress' } };
     const at = (/** @type {number} */ population) => place(['City walls and gates', 'Garrison'], {}, { population, defenseProfile: dp, powerStructure: { stability: 'Ordered (strong military presence)', factions: [] } });
     expect([seatStateOf(at(9000)).stable, seatStateOf(at(380)).stable]).toEqual([false, true]);
+  });
+  test('what is offered for the guard and for public order is what the page prints: by the water, the road and the boats', () => {
+    const port = born('b-city-3');
+    const by = { ...port, config: { ...port.config, tradeRouteAccess: 'port' } };
+    const offered = ['part:defense.guard', 'part:defense.order'].flatMap((address) => ready(/** @type {any} */ ({ settlement: by, houses: liveInstitutions(by), address, id: null, field: ['words'] })).map((x) => x.words));
+    expect(offered.length).toBeGreaterThan(5);
+    expect(offered.some((line) => /by water|by road/.test(line))).toBe(true);
+    expect(offered.filter((line) => /Everyone comes and goes by the gates|Everyone comes in by the gates/.test(line))).toEqual([]);
   });
   test('no line is offered of a guard that is not there', () => {
     const bare = changed(born('b-town-1'), 'nohall+nowatch+walls');

@@ -97,7 +97,7 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, narratedDay = null,
   // ROUND THREE item 2b (the cut's #843 #1102 #1297: "Strained" under an active famine, "Tightening" beside "Secure"):
   // the fact prints the food label's ONE home (tonightSheet.js :: foodBandOf), the word the Tonight sheet and the Crisis
   // page print; an old record with no band prints the word the Overview prints.
-  const facts = anchorFactsOf(ctx, foodLabelOf(foodWordShown(r)));
+  const facts = anchorFactsOf(ctx, foodLabelOf(foodWordShown(r)), r.stress);
 
   return (
     <Surface as="article" className="lk-page lk-dailylife-page">

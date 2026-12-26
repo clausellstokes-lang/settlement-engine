@@ -20,7 +20,7 @@ import { foodwaysLineOf } from '../../domain/foodways.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { architecturalDetailRefused, resolveCultureProfileKey } from '../../data/cultureProfiles.js';
 import { foodWordPrinted } from '../../domain/display/townText.js'; import { foodWordShown } from '../../domain/display/foodWordShown.js';
-import { cultureOnPage } from '../lib/cultureOnPage.js'; import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
+import { cultureOnPage } from '../lib/cultureOnPage.js'; import { crisesNamed } from '../../domain/display/crisesShown.js';
 import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js';
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../domain/dailyLife.js';
 
@@ -37,11 +37,12 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
   const scopeLine = cultureScopeLine(settlement); // the Overview's identity line (ruling (i)), never the profile's raw scope
   const dailyLines = dailyLifeLinesOf(settlement); // the Daily Life tab's own lines (DAILY-3 U4c, the chair's E59)
 
+  const crises = crisesNamed(settlement?.stress); // ROUND 2 (force, 5): the one list, in the letters every page prints
   // The page's line of facts (row 1568): the food word, the road, and the crisis where there is one.
   const facts = [
     foodWord ? `Food security: ${statusCase(foodWordPrinted(foodWord.label))}` : null,
     id.tradeAccess ? `Trade route: ${tokenCase(humanize(id.tradeAccess))}` : null,
-    a.activeStress?.length > 0 ? `${a.activeStress.length > 1 ? 'Active crises' : 'Active crisis'}: ${orderByName(a.activeStress.map((s) => { const said = crisisNamePrinted(String(s)); return said === String(s) ? tokenCase(humanize(said)) : said; }), (w) => w).join(', ')}` : null,
+    crises.names ? `${crises.word}: ${crises.names}` : null,
   ].filter(Boolean).join(' · ');
 
   return (
@@ -230,4 +231,3 @@ function CultureRows({ culture, rawRows, foodwaysLine, architectureLine }) {
 }
 
 export default IdentityDailyLife;
-import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

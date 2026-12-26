@@ -1384,7 +1384,7 @@ export function activeDefenceStress(stress) {
  * @param {unknown} stress @returns {string|null}
  */
 export function militaryOverridePoolKey(stress) {
-  const active = activeDefenceStress(stress);
+  const active = stressList(stress).find((entry) => text(entry?.type) === 'occupied') ?? activeDefenceStress(stress); // ROUND 2 (4): a siege leads, but whoever holds the place orders its defence
   if (!active) return null;
   if (text(active.type) === 'mass_migration') {
     if (migrationDirectionOfEntry(active) === 'departures') return 'override: MIGRATION, departures';
