@@ -22,6 +22,8 @@
  */
 
 import { flag } from '../../lib/flags.js';
+import { sharesSentence } from '../../domain/display/sharedSentence.js';
+import { publicProseOf } from '../../domain/display/publicProse.js';
 import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
 import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
 import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
@@ -113,6 +115,15 @@ function viabilitySummaryFor(settlement) {
   return settlement?.economicViability?.summary || null;
 }
 
+/** The verdict in words as the maker's save drew it for a reader's page (`viewModel:viability`), never drawn again: a served record has no seed. @param {any} s */
+const servedVerdictOf = (s) => { const served = publicProseOf(s, 'viewModel:viability'); return typeof served?.summary === 'string' ? served.summary : ''; };
+
+/** A crisis in the words of the surface that names it; a reader's page says it in the record's own words wherever it stands. */
+const crisisSaidAt = (surface, s, x, audience) => (audience === 'reader' ? x?.summary || null : crisisSummaryForSurface(x, s?.name, surface, undefined, pickKeyOf(s, s?.name), s));
+
+/** The pressure line as the reader's Overview prints it: not where the notable connection says the same (OverviewTab.jsx). @param {any} s */
+const readersPressureOf = (s) => (s?.pressureSentence && s.pressureSentence !== s?.prominentRelationship?.phrasing && !sharesSentence(s.pressureSentence, s?.prominentRelationship?.phrasing) ? s.pressureSentence : null);
+
 const PROSPERITY_TONE = {
   thriving: 'good', wealthy: 'good',
   stable: 'gold', modest: 'muted', moderate: 'muted',
@@ -155,7 +166,10 @@ export function buildViewModel({
   // (SettlementPDF, the DM's own dossier); the Foundry journal and every other caller leave it off,
   // and the view model then carries no `dm` key at all (byte-identical).
   dmView = false,
-} = /** @type {{ settlement?: any, aiSettlement?: any, aiDailyLife?: any, narrativeMode?: boolean, systemState?: any, eventLog?: any[], phase?: string, campaign?: any, dmView?: boolean }} */ ({})) {
+  // WHO READS THE DOCUMENT ('reader': the players' PDF, whose record is a reader's copy already). Every line this view works out for
+  // itself is then worked out by the functions the reader's page asks, for a reader. The maker's by default, as every caller before.
+  audience = 'owner',
+} = /** @type {{ settlement?: any, aiSettlement?: any, aiDailyLife?: any, narrativeMode?: boolean, systemState?: any, eventLog?: any[], phase?: string, campaign?: any, dmView?: boolean, audience?: 'owner' | 'reader' }} */ ({})) {
   const raw = settlement || {};
   const ai = aiSettlement || null;
   const useAi = !!(narrativeMode && ai);
@@ -182,24 +196,25 @@ export function buildViewModel({
     // token's id does not resolve, EntityRef degrades to plain <Text>.
     entityIndex:   buildDossierEntityIndex(raw),
 
-    summary:       summarySlice(active, ai, useAi, aiDailyLife),
+    summary:       summarySlice(active, ai, useAi, aiDailyLife, audience),
     // Identity prose may follow the selected raw/AI presentation, but generation
     // contracts are owner facts from the canonical save. Passing both prevents a
     // partial AI overlay from hiding or rewriting the culture/coherence receipt.
-    identity:      identitySlice(active, raw),
-    overview:      overviewSlice(active, ai, useAi),
+    identity:      identitySlice(active, raw, audience),
+    overview:      overviewSlice(active, ai, useAi, audience),
     daily:         dailySlice(active, aiDailyLife),
-    power:         powerSlice(active),
-    economics:     economicsSlice(active),
-    defense:       defenseSlice(active),
+    power:         powerSlice(active, audience),
+    economics:     economicsSlice(active, audience),
+    defense:       defenseSlice(active, audience),
     services:      servicesSlice(active),
     resources:     resourcesSlice(active),
-    viability:     viabilitySlice(active),
+    viability:     viabilitySlice(active, audience),
     history:       historySlice(active),
     npcs:          npcsSlice(active),
     hooks:         hooksSlice(active),
     relationships: relationshipsSlice(active),
     aiAppendix:    useAi ? appendixSlice(ai) : null,
+    ...(audience === 'reader' ? { reader: true } : {}), // what a section asks; the maker's own view has no such key
     // read from the canonical save (`raw`): the allegiance and the ranks are owner facts
     ...(dmView ? { dm: dmPowerViewOf(raw) } : {}),
     ...(dmView ? { safetyQualifier: safetyShownOf(active, 'owner').qualifier } : {}), // PAGE-1 SAFETY (F3a): the owner's line beside the Safety label, ONLY in the DM's own document (the Foundry journal and every other caller leave dmView off: no such key); one line, so the line-keyed rows below keep their address
@@ -227,7 +242,7 @@ function getGoverningFaction(active) {
  * Mirrors SummaryTab.jsx: identity strip + crisis banner + arrival scene +
  * pressure sentence + 3-tile situation row + key figures.
  */
-function summarySlice(active, ai, useAi, aiDailyLife) {
+function summarySlice(active, ai, useAi, aiDailyLife, audience) {
   const s = active || {};
   const governing = getGoverningFaction(active);
   const factions = s?.powerStructure?.factions || [];
@@ -250,7 +265,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       active: true,
       chips: stress.map(x => ({
         // #29 (STYLE-RULINGS §1(c)): the cover prints the traveller's vantage; the crisis page keeps the full text.
-        icon: x?.icon, label: x?.label, summary: crisisSummaryForSurface(x, s?.name, 'cover', undefined, pickKeyOf(s, s?.name), s), hook: crisisHookFor(s, x),
+        icon: x?.icon, label: x?.label, summary: crisisSaidAt('cover', s, x, audience), hook: crisisHookFor(s, x),
       })),
     } : { active: false, chips: [] },
     arrivalScene: useAi ? (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene || null) : null,
@@ -259,11 +274,11 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       power: {
         governanceType: s?.powerStructure?.governmentType || s?.governmentType || null,
         governingName: governing?.faction || governing?.name || null,
-        head: governmentHeadOf(s, { audience: 'owner' }), // the governments, ONE 9: null where the record holds no seat
+        head: governmentHeadOf(s, { audience }), // the governments, ONE 9: null where the record holds no seat
       },
       economy: {
         complexity: complexityLabelShown(ec) || null,
-        topExport: labelOfThing(exportsAsPrinted(s, { audience: 'owner' })[0]), // MS-1 ROUTES 2: the first export the page prints, not the record's
+        topExport: labelOfThing(exportsAsPrinted(s, { audience })[0]), // MS-1 ROUTES 2: the first export the page prints, not the record's
       },
       defense: {
         readiness: dp?.readiness?.label || null,
@@ -290,7 +305,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
   };
 }
 
-function identitySlice(s, canonical = s) {
+function identitySlice(s, canonical, audience) {
   const ec = s?.economicState || {};
   const dp = s?.defenseProfile || {};
   // A+ P1.8: source food via the shared deriveFoodBalance (clamped, screen-parity),
@@ -309,7 +324,7 @@ function identitySlice(s, canonical = s) {
     age:            s?.history?.age ?? null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,
     governmentType: s?.powerStructure?.governmentType || s?.governmentType || null,
-    government: governmentHeadOf(s, { audience: 'owner' })?.government || null,
+    government: governmentHeadOf(s, { audience })?.government || null,
     founding:       s?.history?.founding || null,
     ...ownerGenerationContracts(canonical, s),
     quarters:       (s?.spatialLayout?.quarters || []).map(q => ({
@@ -349,13 +364,13 @@ function identitySlice(s, canonical = s) {
   };
 }
 
-function overviewSlice(active, ai, useAi) {
+function overviewSlice(active, ai, useAi, audience) {
   const s = active || {};
   const stress = stressArray(s).map(x => ({
     icon:    x?.icon,
     label:   x?.label,
     // #29 (STYLE-RULINGS §1(c)): the Overview prints the local's vantage; the crisis page keeps the full text.
-    summary: crisisSummaryForSurface(x, s?.name, 'overview', undefined, pickKeyOf(s, s?.name), s),
+    summary: crisisSaidAt('overview', s, x, audience),
     hook:    crisisHookFor(s, x),
   }));
   const tensions = (s?.history?.currentTensions || []).map(t => ({
@@ -372,7 +387,7 @@ function overviewSlice(active, ai, useAi) {
     stakes: c?.stakes,
     intensity: normSeverity(c?.intensity),
     description: c?.description,
-    hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
+    hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c, { reader: audience === 'reader' })), // who stands for each power, read as it is printed; nothing of it is stored
   }));
   const ec = s?.economicState || {};
   const dp = s?.defenseProfile || {};
@@ -400,10 +415,11 @@ function overviewSlice(active, ai, useAi) {
   const safety = safetyShownOf(s).label;
   return {
     safetyBand:         safetyShownOf(s).band, // row 1476: the one word a tile holds; the crisis stands by name below it
-    thesis:             useAi ? (ai?.thesis || null) : null,
+    // a reader's copy carries the enhanced opening on the record itself, as its page prints it
+    thesis:             useAi ? (ai?.thesis || null) : audience === 'reader' && typeof s.thesis === 'string' ? s.thesis || null : null,
     // The scene the settlement's page opens on, in the page's own words (row 1488); a narrated copy opens on the narrated one.
     arrivalScene:       (useAi && (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene)) || (typeof s?.arrivalScene === 'string' && s.arrivalScene ? churchLineShown(s.arrivalScene, s) : null),
-    pressureSentence:   useAi ? (ai?.pressureSentence || ai?.aiNarrative?.pressureSentence || null) : null,
+    pressureSentence:   audience === 'reader' ? readersPressureOf(s) : useAi ? (ai?.pressureSentence || ai?.aiNarrative?.pressureSentence || null) : null,
     character:          s?.history?.historicalCharacter || null,
     prosperity,         prosperityInCrisis: deriveProsperityPosture(s).inCrisis, // ruling 1(a): the label's ordinary-years sentence, or null (one line: the line-keyed FPZ rows below stay put)
     prosperityTone:     PROSPERITY_TONE[(prosperity || '').toLowerCase()] || 'muted',
@@ -488,10 +504,10 @@ function dailySlice(active, aiDailyLife) {
   };
 }
 
-function powerSlice(active) {
+function powerSlice(active, audience) {
   const s = active || {};
   const factionList = s?.powerStructure?.factions || [];
-  const head = governmentHeadOf(s, { audience: 'owner' }); // the governments, ONE 9: Government, The seat, Ruler, and the line why
+  const head = governmentHeadOf(s, { audience }); // the governments, ONE 9: Government, The seat, Ruler, and the line why
   const strongest = factionList.slice().sort((a, b) => (b?.power || 0) - (a?.power || 0));
   const factions = (head ? blocsUnderTheirPowers(strongest, s?.powerStructure?.seat?.kind) : strongest).map(f => ({
     of:          blocLeansOn(f), // ONE 13: a bloc stands under the power it leans on
@@ -542,7 +558,7 @@ function powerSlice(active) {
     stakes: c?.stakes,
     intensity: normSeverity(c?.intensity),
     description: c?.description,
-    hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
+    hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c, { reader: audience === 'reader' })), // who stands for each power, read as it is printed; nothing of it is stored
   }));
 
   return {
@@ -608,7 +624,7 @@ function houseMarkOf(s, houseName) {
   return row ? rowMarkText(s, 'house', row) : null;
 }
 
-function viabilitySlice(active) {
+function viabilitySlice(active, audience) {
   const s = active || {};
   const v = s?.economicViability || {};
   const dp = s?.defenseProfile || {};
@@ -652,7 +668,7 @@ function viabilitySlice(active) {
     viable:                v.viable,
     verdict:               v?.verdict || (v?.viable === true ? 'viable' : v?.viable === false ? 'notViable' : null),
     verdictTone:           VIABILITY_TONE[(v?.verdict || '').toLowerCase()] || (v?.viable === true ? 'good' : v?.viable === false ? 'bad' : 'muted'),
-    summary:               viabilitySummaryFor(s),
+    summary:               audience === 'reader' ? servedVerdictOf(s) : viabilitySummaryFor(s),
     metrics:               v.metrics || {},
     // pdf-6: honour the web's curated routing — dependency/resource-chain/
     // opportunity/food items live in Economics & Resources, not Viability, and
@@ -668,7 +684,7 @@ function viabilitySlice(active) {
         impact: iss?.impact,
         institution: iss?.institution,
         priorityNote: iss?.priorityNote,  // a repeated note is dropped below (X-50)
-        suggestedFixes: iss?.suggestedFixes || [],
+        suggestedFixes: audience === 'reader' ? [] : iss?.suggestedFixes || [], // the page names no way out to a reader
       }, viabilityIssueText(iss, s)))
       .map((iss, i, all) => (iss.priorityNote && all.findIndex(o => o.priorityNote === iss.priorityNote) < i ? { ...iss, priorityNote: undefined } : iss)),
     // ONE COUNT, ONE HOME (READER-R1 ruling 2): the list the summary sentence counts.
@@ -683,7 +699,7 @@ function viabilitySlice(active) {
     stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: pricedText(x?.summary, s), hook: crisisHookFor(s, x) })),
     stressConsequences:    stressConsequences.map(c => outlookItemShown(c)),
     magicDependency:       !!dp?.magicDependency,
-    activeMagicChains:     v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
+    activeMagicChains:     audience === 'reader' ? [] : v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
     byDesignContradictions: (v?.byDesignContradictions?.length ? v.byDesignContradictions : byDesignContradictions).map(choiceShown),
     magicProfile,
   };
@@ -793,7 +809,7 @@ function npcsSlice(active) {
       id: n?.id || entityIdFor('npc', n),
       factionLink: factionRefName ? factionIdFromName(factionRefName) : null,
       name: rulerNameShown(s, n) || 'Unnamed',
-      title: personShownOf(s, n)?.title || n?.role || n?.presentation || null,
+      title: personShownOf(s, n)?.title || n?.role || (typeof n?.presentation === 'string' ? n.presentation : null) || null, // the manner of a person (`presentation: { behaviour, ... }`) is no title
       race: npcRace,
       gender: n?.gender || null,
       factionAffiliation: firstPower || n?.faction || n?.category || null,

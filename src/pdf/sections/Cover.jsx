@@ -64,7 +64,7 @@ function crisisRows(chips) {
   });
 }
 
-export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, now = null, size = 'A4', paper = 'vellum', art = null }) {
+export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, players = false, now = null, size = 'A4', paper = 'vellum', art = null }) {
   // The export date is the ONE non-reproducible byte on a cover, so it rides the
   // same injectable seam the World Book cover uses (generateWorldBook opts.now):
   // a caller/fixture may pass the already-formatted label, and omitting it keeps
@@ -136,7 +136,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
         {art && paper !== 'plain' && <Image src={art} style={{ position: 'absolute', top: geo.height + 1 - pictureH, left: (geo.width - pictureW) / 2, width: pictureW, height: pictureH }} />}
         <View style={{ position: 'absolute', top, left: geo.marginH, right: geo.marginH }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
-            <Text style={type.label}>Settlement dossier</Text>
+            <Text style={type.label}>{players ? 'For the players' : 'Settlement dossier'}</Text>
             <View style={{ flexDirection: 'row' }}>
               {marks.map((m) => <Text key={m} style={{ ...type.label_plain, color: palette.muted, marginLeft: 12 }}>{m}</Text>)}
             </View>

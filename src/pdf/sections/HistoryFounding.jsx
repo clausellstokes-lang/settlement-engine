@@ -75,9 +75,9 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      <ChapterHeadline tone="gold">
+      {!vm.reader && (<ChapterHeadline tone="gold">
         {historyHeadline(h)}
-      </ChapterHeadline>
+      </ChapterHeadline>)}
 
       {/* The one line on what the past made of the place, as the page prints it: a saying, under the first line (row 1567). */}
       {h.historicalCharacter ? (
@@ -111,7 +111,7 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
       {events.length > 0 && (
         <View>
           <Heading level={3}>{`Past events (${events.length})`}</Heading>
-          <Timeline size={chapter?.size} events={events} age={h.age} />
+          <Timeline size={chapter?.size} events={events} age={h.age} founded={vm.reader ? 'Founded' : ''} />
           {events.map((ev, i) => (
             <EventRow key={`ev-${i}`} ev={ev} idx={i} town={settlement} stood={chapter?.stood} />
           ))}
@@ -155,7 +155,7 @@ function TensionRow({ tension, town, first = false, voices = null, cardId = '' }
     <View wrap={false} style={{ paddingVertical: 3, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
       <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{tensionNameOf(tension.label) || 'Tension'}{word ? <Text style={type.label}>{`   ${word}`}</Text> : null}</Text>
       {tension.parties?.length > 0 && (
-        <Text style={type.small}><Text style={{ ...type.label, color: palette.muted }}>Sides: </Text>{orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).map(sideShown).join(' · ')}
+        <Text style={type.small}><Text style={{ ...type.label, color: palette.muted }}>Sides: </Text>{orderByName(tension.parties.map((p) => (typeof p === 'string' ? p : label(p) || humanize(String(p)))), (w) => w).map(sideShown).join(' · ')}
         </Text>
       )}
       {tension.description && <Text style={type.small}>{sentence(town, tension.description)}</Text>}
@@ -191,7 +191,7 @@ function apart(at, W) {
   for (let i = x.length - 1; i >= 0; i -= 1) x[i] = Math.min(x[i], i < x.length - 1 ? x[i + 1] - step : W - YEAR + 4);
   return x;
 }
-function Timeline({ events, age, size = 'A4' }) {
+function Timeline({ events, age, size = 'A4', founded = '' }) {
   if (!events?.length || !(Number(age) > 0)) return null;
   const W = bodyWidth(size); const mark = { ...type.label, color: palette.muted, fontSize: SIZE.label };
   const dated = events.filter((ev) => Number.isFinite(ev.yearsAgo)).sort((a, b) => b.yearsAgo - a.yearsAgo);
@@ -199,7 +199,7 @@ function Timeline({ events, age, size = 'A4' }) {
   const words = at.length ? apart(at, W) : [];
   return (
     <View style={{ marginBottom: 4 }} wrap={false}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={mark}>{`Founding (${age} ${Number(age) === 1 ? 'year' : 'years'} ago)`}</Text><Text style={mark}>Now</Text></View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={mark}>{founded || `Founding (${age} ${Number(age) === 1 ? 'year' : 'years'} ago)`}</Text><Text style={mark}>Now</Text></View>
       <Svg width={W} height={9} viewBox={`0 0 ${W} 9`}>
         <SvgLine x1={0} y1={1} x2={W} y2={1} strokeWidth={0.7} stroke={palette.ink} />
         {[0, W].map((x) => <SvgLine key={x} x1={x ? x - 0.4 : 0.4} y1={1} x2={x ? x - 0.4 : 0.4} y2={9} strokeWidth={0.7} stroke={palette.ink} />)}

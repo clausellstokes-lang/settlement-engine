@@ -46,7 +46,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
     name: one.neighbourName || one.name, type: one.relationshipType, description: one.description, hooks: one.plotHooks || [], lastEvent: one.lastEvent, flavour: one.flavour || one.flavor,
   }] : [];
 
-  const headline = relationshipsHeadline({ all: r.neighbours || [] });
+  const headline = vm.reader ? '' : relationshipsHeadline({ all: r.neighbours || [] });
   // the first part draws no rule of its own where nothing stands between it and the page's double rule
   const opens = headline || statePositions(stateProse, 'relationships').length > 0 ? '' : neighbours.length > 0 ? 'neighbours' : r.emergentConditions?.length > 0 ? 'conditions' : r.interSettlement?.length > 0 ? 'contacts' : r.crossConflicts?.length > 0 ? 'conflicts' : 'ties';
 

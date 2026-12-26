@@ -31,7 +31,7 @@ import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { Heading } from '../primitives/Heading.jsx';
 import { systemsHealthWords } from '../../domain/display/systemsHealthShown.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
-export function Overview({ settlement, chapter = null, narrativeMode, vm, stateProse, historyPrinted = true, historyNo = null }) {
+export function Overview({ settlement, chapter = null, narrativeMode, vm, stateProse, historyPrinted = true, historyNo = null, scope = null }) {
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): with History in the variant, the tension
   // descriptions and the historical character live there; without it (campaign_state), here in full.
   const o = vm.overview;
@@ -46,6 +46,10 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
   const warnings = (o.warnings || []).map((it) => noteText(it)).filter(Boolean);
   const leftOut = [...(o.coherenceNotes || []), ...(o.structuralSuggestions || [])].map((it) => noteText(it)).filter(Boolean);
 
+  // the connection as the reader's page prints it, by its own sentence alone; the maker's print names the pair and the kind of their tie
+  const connection = vm.reader ? prominentPhrase(o.prominentRelationship) : prominentPair(o.prominentRelationship) || 'Notable pair';
+  const tied = o.prominentRelationship && (!vm.reader || connection);
+
   const populationFmt = id.population ? formatCount(id.population) : null;
   const ageFmt = id.age ? `${id.age} ${id.age === 1 ? 'year' : 'years'}` : id.age === 0 ? 'Newly founded' : null;
 
@@ -57,9 +61,11 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      <ChapterHeadline tone={overviewTone(o)}>
-        {overviewHeadline(o, id)}
-      </ChapterHeadline>
+      {!vm.reader && (<ChapterHeadline tone={overviewTone(o)}>
+          {overviewHeadline(o, id)}
+        </ChapterHeadline>)}
+
+      {scope && <Text style={{ ...type.body, marginBottom: space.sm }}>{safe(scope)}</Text>}
 
       {/* ── The scene to read aloud, the first thing on the page (row 1488) ── */}
       {o.arrivalScene && (
@@ -182,7 +188,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
         </>
       )}
 
-      {(o.settlementReason || character || o.prominentRelationship) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
+      {(o.settlementReason || character || tied) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
       {(o.settlementReason || character) && (
         <View style={{ flex: 1, paddingRight: 18 }}>
           <Heading level={3} line={false} marginTop={6} marginBottom={3}>
@@ -196,13 +202,13 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
           </Text> : null}
         </View>
       )}
-      {o.prominentRelationship && (
+      {tied && (
         <View style={{ flex: 1 }}>
           <Heading level={3} line={false} marginTop={6} marginBottom={3}>
             Notable connection
           </Heading>
-          <Text style={type.body_em}>{prominentPair(o.prominentRelationship) || 'Notable pair'}</Text>
-          <Text style={{ ...type.label, marginTop: 1 }}>{prominentType(o.prominentRelationship) || 'linked'}</Text>
+          <Text style={vm.reader ? type.body : type.body_em}>{connection}</Text>
+          {!vm.reader && <Text style={{ ...type.label, marginTop: 1 }}>{prominentType(o.prominentRelationship) || 'linked'}</Text>}
           {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the tie's own line prints in Relationships (14). */}
         </View>
       )}
@@ -226,8 +232,11 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
 
 // ── helpers ─────────────────────────────────────────────────────────────────
 
+/** @param {any} pr @returns {string} */
+const prominentPhrase = (pr) => (typeof pr?.phrasing === 'string' ? pr.phrasing.trim() : '');
+
 /** A tension's sides on one line. @param {any} t */
-const sidesOf = (t) => (t.parties || []).map(label).filter(Boolean).map(sideShown).join(' / ');
+const sidesOf = (t) => (t.parties || []).map((p) => (typeof p === 'string' ? p : label(p))).filter(Boolean).map(sideShown).join(' / ');
 
 /** The paragraph that speaks of the crisis stands with the crises (row 1469). */
 const CRISIS_PROSE = ['overview.crisisBanners'];

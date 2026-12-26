@@ -46,10 +46,11 @@ import { safetyShownOf } from '../../domain/display/safetyShown.js'; // PAGE-1 S
 import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameShown.js'; // one house, one name
 import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
 import { crimeKindsShown } from '../../domain/display/crimeKindsShown.js';
-import { isVeiled, veilGroupingsOf } from '../../domain/display/galleryVeil.js';
+import { isVeiled, veilGroupingsOf } from '../../domain/display/galleryVeil.js'; import { publicProseOf } from '../../domain/display/publicProse.js';
 import { complexityLabelShown } from '../../domain/display/labelBands.js'; // SEAM-PDF item 3: the tab's label (the chapter and the journal read it)
 
-export function economicsSlice(active) {
+/** @param {any} active @param {'owner' | 'reader'} [audience] whose page the lists are read for */
+export function economicsSlice(active, audience = 'owner') {
   const s = active || {};
   const ec = s?.economicState || {};
   const v = s?.economicViability || {};
@@ -105,7 +106,7 @@ export function economicsSlice(active) {
       description: typeof iss?.description === 'string' ? outlookItemShown(iss).description : iss?.description,
       institution: iss?.institution,
       priorityNote: iss?.priorityNote,
-      suggestedFixes: fixesShown(iss?.suggestedFixes), // sheet 10, row 1148: the food fixes in the page's words
+      suggestedFixes: audience === 'reader' ? [] : fixesShown(iss?.suggestedFixes), // sheet 10, row 1148: the food fixes in the page's words
     })),
     viabilityHooks:     v?.plotHooks || [],
     // TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js :: foodBlockShown) for every reader of the
@@ -123,7 +124,7 @@ export function economicsSlice(active) {
     })(),
     // TAIL-EXPORTS-PDF batch 1 (ruling E1): the exports as the tab prints them, and whether a siege stops trade
     // (tradeListDisplay.js :: tradeListsAsPrinted), for the headline that names what the place sells.
-    exportsShown:       tradeListsAsPrinted(s, { audience: 'owner' }).exports,
+    exportsShown:       tradeListsAsPrinted(s, { audience }).exports,
     tradeStopped:       tradeListsAsPrinted(s).tradeStopped,
     criticalImports:    ra?.imports?.critical || [],
     chains,
@@ -160,7 +161,7 @@ export function economicsSlice(active) {
   };
 }
 
-export function defenseSlice(active) {
+export function defenseSlice(active, reads = 'owner') {
   const s = active || {};
   const dp = s?.defenseProfile || {};
   const sp = s?.economicState?.safetyProfile || {};
@@ -195,9 +196,12 @@ export function defenseSlice(active) {
   }));
   // THE MAKER'S HIDING HOLDS IN PRINT (row 1508), as on the page: a copy whose criminal architecture is hidden names no
   // structure, kind of crime or criminal power, and every line of a veiled copy is a reader's, answered on what it shows.
-  const audience = veilGroupingsOf(s).length > 0 ? 'reader' : 'owner';
+  const audience = reads === 'reader' || veilGroupingsOf(s).length > 0 ? 'reader' : 'owner';
   const crimeVeiled = isVeiled(s, 'block:defense.criminalStructure');
-  const criminalStructure = crimeVeiled ? null : deriveCriminalStructure(s);
+  const structure = crimeVeiled ? null : deriveCriminalStructure(s);
+  // a reader's note is the one the maker's save drew for the page, where it drew one (defenseDeskRead.js :: criminalRingNoteRead)
+  const served = structure && reads === 'reader' ? publicProseOf(s, 'defense:criminal')?.ringNote : null;
+  const criminalStructure = served && typeof served === 'string' ? { ...structure, note: served } : structure;
   const safetyLine = safetyLineSaidOnce(deriveSafetyLine(s, { audience }), s, { audience });
   const criminalFaction = (s?.powerStructure?.factions || []).find(f => (f?.category || '').toLowerCase() === 'criminal') || null;
   const orderHooks = sp?.plotHooks || [];

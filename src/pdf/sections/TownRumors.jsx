@@ -18,7 +18,8 @@ import { safe } from '../lib/format.js';
 import { OFF_THE_RECORD } from '../../copy/offTheRecord.js';
 
 /**
- * @typedef {{ telling: string, heard: string, kind: string, so: string, card: { tab: string, name: string } }} PrintedRumor
+ * @typedef {{ telling: string, heard: string, kind?: string, so?: string, card?: { tab: string, name: string } }} PrintedRumor what is so and the card
+ *   stand in the maker's own document alone: a rumour of the players' PDF is its telling and where it is heard, and no more is handed
  * @param {{ settlement: any, narrativeMode?: boolean, rumors: ReadonlyArray<PrintedRumor> | null, head: string }} props
  */
 export function TownRumors({ settlement, chapter = null, narrativeMode = false, rumors, head }) {
@@ -41,11 +42,11 @@ function Rumor({ rumor, last = false }) {
     <View wrap={false} style={{ paddingTop: 5, paddingBottom: 7, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
       <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{safe(rumor.telling)}</Text>
       <Text style={type.small}>{safe(rumor.heard)}</Text>
-      <Text style={{ ...type.label_plain, fontSize: SIZE.small, marginTop: 4 }}>{OFF_THE_RECORD}</Text>
-      <Text style={type.small}>
+      {rumor.so ? <Text style={{ ...type.label_plain, fontSize: SIZE.small, marginTop: 4 }}>{OFF_THE_RECORD}</Text> : null}
+      {rumor.so ? <Text style={type.small}>
         {rumor.kind ? <Text style={{ fontWeight: 700, color: palette.ink }}>{`${safe(rumor.kind)}.`}</Text> : null}
         {rumor.kind ? ` ${safe(onPaper(rumor.so))}` : safe(rumor.so)}
-      </Text>
+      </Text> : null}
       {rumor.card?.tab ? <Text style={{ ...type.small, color: palette.muted }}>{`${safe(rumor.card.tab)}: ${safe(rumor.card.name)}`}</Text> : null}
     </View>
   );

@@ -14,9 +14,10 @@
  * WHO READS EACH (POINT 128, the chair's ruling 128-S7 F6, 2026-12-01): every variant below is the OWNER's (the DM's
  * export: generateSettlementPDF prints the owner's record, printRecordOf audience 'owner'), so each declares
  * `audience: 'owner'`. Where a variant does not print the page Traditions, an UNLIT town (no traditions mirror) still prints the DM's own
- * authored rites, and only them, whatever the phase (`dmRitesChapterVisible`). A
- * players' variant (none today: the shared page prints no PDF, the world export's player file carries no traditions)
- * would declare `audience: 'players'` and print none.
+ * authored rites, and only them, whatever the phase (`dmRitesChapterVisible`). THE
+ * PLAYERS' VARIANT (`PLAYERS_VARIANT` below, 2026-12-26) declares `audience: 'players'` and prints none of them: its traditions are the ones a reader's page
+ * was served. It is reached by its own entry alone (generateSettlementPDF.js :: generatePlayersPDF), which takes a reader's copy and refuses
+ * any other record; it stands apart from the map the panel offers.
  *
  * Values per chapter:
  *   true            — always include
@@ -26,7 +27,7 @@
  *   'if-events'     — include only when eventLog has entries
  */
 
-/** @typedef {'draft_brief' | 'canon_dossier' | 'timeline_packet' | 'campaign_state'} PdfVariant */
+/** @typedef {'draft_brief' | 'canon_dossier' | 'timeline_packet' | 'campaign_state' | 'players'} PdfVariant */
 
 export const PDF_VARIANTS = {
   draft_brief: {
@@ -177,6 +178,49 @@ export const PDF_VARIANTS = {
 };
 
 /**
+ * FOR THE PLAYERS: the pages a reader of the private link sees (OutputContainer.jsx with `playerView`, PublicDossierView with the secrets hidden),
+ * and no other. What such a page has not, stands here with `false`: "Tonight" and the quick reference are the game master's, and no hook, no
+ * timeline, nothing of a campaign and no guidance is handed.
+ *
+ * IT IS NO ROW OF `PDF_VARIANTS`: the panel "Export dossier" offers every row of that map for the maker's own record. This one is reached by its own
+ * entry alone (generateSettlementPDF.js :: generatePlayersPDF), which takes a reader's copy and refuses any other record.
+ */
+export const PLAYERS_VARIANT = {
+  audience: 'players',
+  label: 'For the players',
+  description: 'What the players may know, and nothing else.',
+  chapters: {
+    cover: true,
+    toc: true,
+    overview: true,
+    systemState: true,
+    timeline: false,
+    faithWar: false,
+    traditions: true,
+    tonightAtTheTable: false,
+    npcQuickRef: false,
+    notableNpcs: true,
+    plotHooks: false,
+    powerStructure: true,
+    identityDailyLife: true,
+    services: true,
+    institutions: true,
+    economicsTrade: true,
+    resourcesProduction: true,
+    defenseSecurity: true,
+    historyFounding: true,
+    magic: true,
+    viabilityAssessment: true,
+    relationships: true,
+    rumors: true,
+    aiAppendix: false,
+  },
+};
+
+/** What a variant is, by its name; one that is not known is the Canon Dossier. @param {string | undefined} variant */
+export const variantSpecOf = (variant) => (variant === 'players' ? PLAYERS_VARIANT : PDF_VARIANTS[/** @type {keyof typeof PDF_VARIANTS} */ (variant)] || PDF_VARIANTS.canon_dossier);
+
+/**
  * Resolve a chapter inclusion rule against the current run context.
  * Returns true/false; never the conditional sentinel string.
  *
@@ -201,7 +245,7 @@ export function shouldInclude(rule, ctx) {
  * @returns {boolean}
  */
 export function dmRitesChapterVisible({ variant, lit, dmRites } = {}) {
-  const spec = PDF_VARIANTS[/** @type {keyof typeof PDF_VARIANTS} */ (variant)] || PDF_VARIANTS.canon_dossier;
+  const spec = variantSpecOf(variant);
   return !lit && (dmRites ?? 0) > 0 && spec.audience === 'owner';
 }
 
@@ -223,7 +267,7 @@ export function dmRitesChapterVisible({ variant, lit, dmRites } = {}) {
  * @returns {boolean}
  */
 export function faithChapterVisible({ variant, phase, hasLiveWorld, faithUnlocked, narrated, eventCount } = {}) {
-  const spec = PDF_VARIANTS[variant] || PDF_VARIANTS.canon_dossier;
+  const spec = variantSpecOf(variant);
   const included = shouldInclude(spec.chapters.faithWar, { phase, narrated, eventCount });
   return !!(included && hasLiveWorld && faithUnlocked);
 }

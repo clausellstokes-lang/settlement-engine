@@ -49,9 +49,9 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      <ChapterHeadline tone={viabilityTone(v)}>
+      {!vm.reader && (<ChapterHeadline tone={viabilityTone(v)}>
         {viabilityHeadline(v)}
-      </ChapterHeadline>
+      </ChapterHeadline>)}
 
       {/* The verdict is said once, on the bare paper (row 1576): the line above, then the summary. */}
       <EditableProse

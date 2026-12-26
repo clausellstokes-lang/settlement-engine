@@ -14,6 +14,9 @@
  * The function is async and resolves once the browser download has been
  * triggered.
  *
+ * THE PLAYERS' PDF is a second entry of this module, `generatePlayersPDF(opened, { now, creationDate, fileName })`: it takes the opened answer
+ * of the private link and refuses any other record; the entry above prints the maker's own and refuses the players' variant.
+ *
  * ── F41: rendering happens in a Web Worker ──────────────────────────────────
  * @react-pdf's toBlob() runs its reconcile + layout + serialization
  * synchronously — a multi-second MAIN-THREAD freeze on a large dossier. The
@@ -65,7 +68,7 @@ import { saysOf } from '../lib/powerSaysRead.js';
 import { useStore } from '../store/index.js';
 import { printSheetNow } from '../lib/printSheet.js';
 import { printArtFor } from '../lib/printArt.js';
-import { printedMagicOf, printedTraditionsOf } from '../lib/printedPages.js';
+import { playersPagesOf, printedMagicOf, printedTraditionsOf } from '../lib/printedPages.js';
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
@@ -284,6 +287,50 @@ function keptSheet() {
   return printSheetNow(prefs);
 }
 
+/** The document drawn: in a worker of its own, or here where none can be had. */
+async function renderedBlob(props) {
+  let blob;
+  try {
+    blob = await renderPdfBlobInWorker(props);
+  } catch (err) {
+    if (!err?.pdfWorkerUnavailable) throw err; // real render failure — surface it
+    blob = null;
+  }
+  return blob || renderPdfBlobOnMainThread(props);
+}
+
+/** The file into the browser's hands, under its name. */
+function handOver(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * THE PLAYERS' PDF: what a reader of the private link sees, on paper. `opened` is that link's answer, opened by the page's own door
+ * (`lib/gallery.js :: fetchPartyLinkDossier`) and handed on whole: no store, no maker's record, no campaign is asked for a word. Anything else is
+ * refused with a `NotAReadersCopyError` before a picture is fetched. The device's store gives the size of the sheet and the paper, and no more.
+ * @param {any} opened
+ * @param {{ now?: string | null, creationDate?: Date | null, fileName?: string | null }} [options] the day printed on the cover, the same day as a
+ *   date, the file's whole name
+ */
+export async function generatePlayersPDF(opened, { now = null, creationDate = null, fileName = null } = {}) {
+  const pages = playersPagesOf(opened);
+  const startedAt = Date.now();
+  const { sheetSize, paper } = keptSheet();
+  const art = await printArtFor({ paper, tier: pages.settlement.tier });
+  const blob = await renderedBlob({ ...pages, variant: 'players', sheetSize, paper, art, now, creationDate });
+  handOver(blob, fileName || 'Settlement, for the players.pdf');
+  try {
+    track(EVENTS.PDF_EXPORT_COMPLETED, { scope: 'settlement', narrative_mode: !!pages.settlement.thesis, canon_phase: 'draft', duration_band: durationBand(Date.now() - startedAt) });
+  } catch { /* analytics never breaks export */ }
+}
+
 export async function generateSettlementPDF(settlement, options = {}) {
   const {
     aiSettlement = null,
@@ -336,12 +383,15 @@ export async function generateSettlementPDF(settlement, options = {}) {
     customTraditions = null,
     // row 1223: the maker's own words (the row's `dossier_edits`), laid last over the record and the narrated one, in plain words
     dossierEdits = null,
+    // the whole name of the file, where the caller has one (the two PDFs of an enhancement, utils/enhancementPdf.js)
+    fileName = null,
     // THE SHEET: 'A4' or 'LETTER', 'vellum' or 'plain'. No caller hands either: without them the export takes what the panel
     // "Export dossier" keeps on this device, and where nothing was chosen the size of the region on vellum (lib/printSheet.js).
     sheetSize = null,
     paper = null,
   } = options;
 
+  if (variant === 'players') throw new Error('The players\' PDF is made by generatePlayersPDF, from a reader\'s copy.');
   const startedAt = Date.now();
 
   const kept = keptSheet();
@@ -460,18 +510,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
     }),
   };
 
-  let blob;
-  try {
-    blob = await renderPdfBlobInWorker(props);
-  } catch (err) {
-    if (!err?.pdfWorkerUnavailable) throw err; // real render failure — surface it
-    blob = null;
-  }
-  if (!blob) blob = await renderPdfBlobOnMainThread(props);
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
+  const blob = await renderedBlob(props);
 
   // ⚠ CAPPED, AND THROUGH THE ONE PRIMITIVE. This was a ninth hand-inlined copy of
   // the slug idiom (the class tests/lint/slugifyIdiomBaseline.test.js exists to
@@ -497,12 +536,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
     sep: '_', max: 40, empty: 'settlement', fallback: 'settlement',
   }).replace(/_+$/, '') || 'settlement';
   const suffix = narrativeMode ? '_narrated' : '_dossier';
-  a.download = `${safeName}${suffix}.pdf`;
-
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  handOver(blob, fileName || `${safeName}${suffix}.pdf`);
 
   // Export succeeded (download triggered) — emit the success event + structural
   // snapshot. Both are fire-and-forget; a fault here must never surface as an

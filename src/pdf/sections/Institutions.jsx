@@ -46,8 +46,8 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
   // rows the screen's Institutions tab prints under it. Joined HERE on the display name
   // (the slice carries the display label, and `institutionDisplayName` is the one spelling
   // both sides use), so the pinned view model does not move.
-  // BH: the owner's document carries each house's derived rows under its card.
-  const servicesByHouse = servicesByDisplayName(servicesShownOf(settlement, { audience: 'owner' }));
+  // BH: the maker's document carries each house's derived rows under its card, the players' those their page lists.
+  const servicesByHouse = servicesByDisplayName(servicesShownOf(settlement, { audience: vm.reader ? 'reader' : 'owner' }));
   // X-40/X-45 (the owner, 2026-11-02): the powers each house backs, keyed by the display name
   // like the service rows above, so the card's one raw read stays the one it has.
   const backsByHouse = new Map([...institutionBackers(settlement || {})].map(([raw, list]) => [institutionDisplayName(raw), list]));
@@ -74,9 +74,9 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      <ChapterHeadline tone="gold">
+      {!vm.reader && (<ChapterHeadline tone="gold">
         {servicesHeadline(s, settlement)}
-      </ChapterHeadline>
+      </ChapterHeadline>)}
       {ordinaryLine && (
         <Text style={{ ...type.italic, color: palette.second, fontSize: pt['8.5'], marginBottom: space.xs }}>{ordinaryLine}</Text>
       )}
@@ -92,7 +92,7 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
       {groups.map(({ members: list }) => {
         const cat = (list[0].category || 'other').toLowerCase();
         return list.map((inst, k) => (
-          <InstitutionCard key={`${cat}-${k}`} stood={chapter?.stood} group={groupPrinted(cat)} count={list.length} troubles={troublesOf(list)} at={k} inst={inst} idx={`${cat}-${k}`} entityIndex={index} services={servicesByHouse?.get(inst.name)} backs={backsByHouse?.get(institutionDisplayName(inst))} town={settlement} raw={rawById?.get(inst.id)} voices={voices} connection={connectionFor?.(rawById?.get(inst.id)?.name)} />
+          <InstitutionCard reader={!!vm.reader} key={`${cat}-${k}`} stood={chapter?.stood} group={groupPrinted(cat)} count={list.length} troubles={troublesOf(list)} at={k} inst={inst} idx={`${cat}-${k}`} entityIndex={index} services={servicesByHouse?.get(inst.name)} backs={backsByHouse?.get(institutionDisplayName(inst))} town={settlement} raw={rawById?.get(inst.id)} voices={voices} connection={connectionFor?.(rawById?.get(inst.id)?.name)} />
         ));
       })}
       {detailed.some(isCustom) && <KeyLine marks={[CUSTOM_MARK]} />}
@@ -117,7 +117,7 @@ const SMALL = { ...type.small, marginTop: 1 };
 function Line({ name, children }) {
   return <Text style={SMALL}><Text style={type.label_plain}>{`${name}: `}</Text>{children}</Text>;
 }
-function InstitutionCard({ inst, idx, group = '', count = 0, troubles = [], at = 0, stood = null, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
+function InstitutionCard({ inst, idx, group = '', count = 0, troubles = [], at = 0, stood = null, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null, reader = false }) {
   const status = (inst.status || 'healthy').toLowerCase();
   const anchor = anchorTarget(entityIndex, inst.id);
   const tone = STATUS_TONE[status] || 'muted';
@@ -139,7 +139,7 @@ function InstitutionCard({ inst, idx, group = '', count = 0, troubles = [], at =
         {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.faint : palette.bad }}>{`   ${supply}`}</Text> : null}
       </Text>
       {meta.length > 0 && <Text style={SMALL}>{meta.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{v}</Text>)}</Text>}
-      {inst.source === 'faction_boost' && <Text style={SMALL}>Founded by a power</Text>}
+      {inst.source === 'faction_boost' && !reader && <Text style={SMALL}>Founded by a power</Text>}
       {description && <Text style={{ ...type.body, lineHeight: 1.36 }}>{description}</Text>}
       {raw && <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />}
       {(connection || backs.length > 0) && (

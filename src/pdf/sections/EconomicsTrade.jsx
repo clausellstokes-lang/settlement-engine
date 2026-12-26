@@ -86,18 +86,19 @@ function renderedTradeLabel(economy, direction, item) {
 
 export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const e = vm.economics;
+  const audience = vm.reader ? 'reader' : 'owner';
   // PDF-CURE MS-1 ROUTES: the record's chains in the order the slice keeps them (a chain printed by its name), so a row's
   // outputs are its card's, never the raw record's. ROUTES 3 (the security reader's amend): by the CARD's own reader
   // (economicsCrisisMarks.js :: chainOutputsOnCard, ruling CY1: a refused yield names no service the page keeps on offer),
   // not the reading beneath it; and the row's yield word reads the same chain (printedChains[i], not the record's i-th)
   const printedChains = chainsOnPage(settlement).filter((c) => chainPrintName(c, settlement).label);
   /** @param {number} i */
-  const outsShown = (i) => (printedChains[i] ? chainOutputsOnCard(printedChains[i], settlement, { audience: 'owner' }) : []);
+  const outsShown = (i) => (printedChains[i] ? chainOutputsOnCard(printedChains[i], settlement, { audience }) : []);
   /** THE ORDER IS THE PAGE'S, A TO Z BY THE WORD PRINTED (LISTS 167); the view's own lists do not move: the cover names their first. @param {readonly unknown[]} list */
   const byWord = (list) => orderByName(list, (x) => String(label(x) || ''));
 
   const eco = settlement?.economicState || {};
-  const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
+  const trade = tradeListsAsPrinted(settlement, { audience }); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
   const listed = trade.exports.length > 0 || trade.imports.length > 0 || trade.local.length > 0 || neededNamesOf(trade.needed).length > 0;
   const terrainCriticals = terrainCriticalsShown(settlement, trade);
   const { fb, food } = foodAccountOf(settlement, settlement?.economicState);
@@ -115,9 +116,9 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      <ChapterHeadline tone={economicsTone(e)}>
-        {economicsHeadline(e)}
-      </ChapterHeadline>
+      {!vm.reader && (<ChapterHeadline tone={economicsTone(e)}>
+          {economicsHeadline(e)}
+        </ChapterHeadline>)}
 
       <StateProse {...said} mounts={MOUNTS.opening} />
 
@@ -196,7 +197,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       {e.tradeLinks?.length > 0 && (
         <ChapterPart title="Trade with neighbours">
           {orderByName(Object.entries(
-            e.tradeLinks.filter((l) => magicalGoodOfferedHere(l.good, settlement, { audience: 'owner' }) || l.direction === 'import').reduce((acc, l) => {
+            e.tradeLinks.filter((l) => magicalGoodOfferedHere(l.good, settlement, { audience }) || l.direction === 'import').reduce((acc, l) => {
               const b = acc[l.partner] = acc[l.partner] || { imports: [], exports: [] };
               (l.direction === 'import' ? b.imports : b.exports).push(l.good);
               return acc;
@@ -214,16 +215,16 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
 
       {/* ── Food security (row 1515: the page's account and its sentence) ── */}
       <ChapterPart title="Food security" {...said} mounts={MOUNTS.food} ahead={ACCOUNT_ROOM}>
-        {hasFoodData(e.foodBalance) && food && <FoodAccount fb={fb} food={food} view={e.foodBalance} />}
+        {hasFoodData(e.foodBalance) && food && <FoodAccount fb={fb} food={food} view={vm.reader ? null : e.foodBalance} />}
       </ChapterPart>
 
       {/* ── Supply chains ─────────────────────────────────────── */}
-      <ChapterPart title={e.chains?.length > 0 ? `Supply chains (${e.chains.length})` : 'Supply chains'} {...said} mounts={MOUNTS.chains} ahead={e.chains?.length > 0 ? CHAINS_ROOM : undefined}>
+      <ChapterPart title={e.chains?.length > 0 && !vm.reader ? `Supply chains (${e.chains.length})` : 'Supply chains'} {...said} mounts={MOUNTS.chains} ahead={e.chains?.length > 0 ? CHAINS_ROOM : undefined}>
         {e.chains?.length > 0 && (flag('pdfVisualChains') ? (
           <SupplyChainFlow
             chains={chainsOnPage(settlement)}
             instNames={(settlement?.institutions || []).map((inst) => inst.name || '')}
-            tier={settlement?.tier} town={settlement} stood={chapter?.stood}
+            tier={settlement?.tier} town={settlement} stood={chapter?.stood} audience={audience}
           />
         ) : orderByName(e.chains.map((c, i) => ({ c, i })), ({ c }) => c.name).map(({ c, i }) => (
           <EntryBlock key={`ch-${i}`} name={c.name} facts={[cap(c.status)]}>

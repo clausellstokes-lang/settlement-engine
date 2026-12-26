@@ -18,7 +18,7 @@ import { safe } from '../lib/format.js';
 
 export function SystemStateSnapshot({ settlement, chapter = null, narrativeMode, vm }) {
   const town = vm?.active || settlement;
-  const rows = foundationRowsShown(town);
+  const rows = foundationRowsShown(town, !!vm?.reader);
   const magicReliance = deriveMagicRelianceView(town);
   const conditionWords = activeConditionWords(town);
   return (
@@ -28,7 +28,7 @@ export function SystemStateSnapshot({ settlement, chapter = null, narrativeMode,
         title="Foundations"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
-      <ChapterHeadline>What is holding, what is strained</ChapterHeadline>
+      {!vm?.reader && <ChapterHeadline>What is holding, what is strained</ChapterHeadline>}
       {rows.length === 0 && (
         <Text style={type.body}>The settlement’s underlying conditions have not been assessed.</Text>
       )}
