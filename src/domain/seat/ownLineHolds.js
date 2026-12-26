@@ -57,7 +57,8 @@ const COMPANY = /\bguilds?\b/i;
 /** A market or a fair, by the fact's own reader. @param {string} name */
 const isAMarket = (name) => !COMPANY.test(name) && (isMarketInstitution({ name }) || FAIR.test(name));
 const TOWER = /\btowers?\b/i;
-const GREAT_MAGIC = /\bmages'|\bacademy of magic\b/i;
+/** A great house of magic (the mages' guild and their district, an academy), by what stands behind it: all of it magic, and the most a house can weigh. */
+const GREAT_HOUSE = 3;
 const LONG_TRADE = /\binternational trade|\bcaravan masters|\bshipping\b/i;
 const LEARNED = /\blibrar|\bschool|\bscrib|\bsage|\bacadem|\bcollege|\bmonaster/i;
 const WATCH = /\bwatch\b/i;
@@ -160,8 +161,8 @@ function groundOf(s, rows, row) {
     get thin() { return this.poor || !prosperityLabelOf(s.economicState?.prosperity); },
     get docks() { return once('docks', () => hasInstitution(s, 'docks')); },
     get towers() { return this.names.some((n) => TOWER.test(n)); },
-    /** a house of magic that is no tower: a guild, an academy, a district @returns {boolean} */
-    get casters() { return once('casters', () => liveInstitutions(s).some((i) => !TOWER.test(String(i?.name)) && GREAT_MAGIC.test(String(i?.name)))); },
+    /** a great house of magic that is no tower: a guild, an academy, a district @returns {boolean} */
+    get casters() { return once('casters', () => this.names.some((n) => { const row = backingRowFor(n); return !!row && row.shares?.arcane === 1 && row.weight >= GREAT_HOUSE; })); },
     get grid() { return once('grid', () => ruledByTheGrid(s)); },
     get magicHouses() { return once('magicHouses', () => magicPractitioners({ institutions: liveInstitutions(s) }).length > 0); },
     get crises() { return once('crises', () => [...activeCrisisTypes(s)]); },

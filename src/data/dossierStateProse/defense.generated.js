@@ -4886,6 +4886,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
+            "dm-only",
             "no guardPresence"
           ],
           "text": "The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.",

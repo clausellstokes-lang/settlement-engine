@@ -3421,7 +3421,7 @@ the leash is the state, not a fate.
 1. `[ledger · guardPresence]` The {seat} at {settlement} and the town's criminals are at open odds, and the hall's accounts show the cost: money spent on the fight is not spent on the town.
 2. `[street · guardPresence]` The hall at {settlement} moves against the operators and the operators move back, and the town is where the two of them meet.
 3. `[unfolding · guardPresence]` The hall and the operators at {settlement} are each spending on the other and neither is gaining, and the spending is coming out of things the town needed.
-4. `[street · no guardPresence]` The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.
+4. `[street · dm-only · no guardPresence]` The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.
 
 **capture `equilibrium`** {colour}
 1. `[ledger]` The {seat} at {settlement} and the criminal interest have found a line and both keep to it; nothing is bought here, and nothing is pressed either.

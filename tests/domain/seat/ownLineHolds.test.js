@@ -70,6 +70,7 @@ test('every sentence the forge writes with one of those openings is known whole,
   const said = [...new Set(lines.flatMap((l) => CLAIMS.map(([re]) => re.exec(l)?.[0]).filter(Boolean)))].flatMap((l) => [l, inSeatWords(l, false), inSeatWords(l, true)]);
   expect(said.length).toBeGreaterThan(60);
   expect(said.filter((l) => !isAnOpeningOfTheForge(l))).toEqual([]);
+  expect(['Part-time armed volunteers with limited organisation; authority is moral rather than institutional.', 'The hamlet priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.'].filter((l) => !isAnOpeningOfTheForge(l))).toEqual([]);
   for (const own of ['A few traders; my sister is one.', 'Dominant commercial class of rogues, and they know it.', 'Small for a place of this size, but nobody dares to laugh.', 'City watch; four men and a dog.']) {
     const kind = own.startsWith('Small') || own.startsWith('City') ? 'Military' : 'Merchants';
     expect(shown(place([row(kind, 30, own)], { houses: ['Garrison', 'International trade center'], npcs: [person(kind, 'Garrison')] }), kind)).toBe(own);

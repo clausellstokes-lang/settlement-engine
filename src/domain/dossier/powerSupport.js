@@ -51,7 +51,7 @@ import { institutionBackingFactionName } from '../display/institutionBackingFact
 import { factionArchetype, FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { walkUserEdits } from '../userEdits.js';
-import { isCriminalInstitution } from '../corruption.js';
+import { isCriminalInstitution } from '../corruption.js'; import { partitionDefenseInstitutions } from '../institutions/defenseInstitutionBuckets.js'; // which institutions defend the place
 import { editedValueOf } from '../servedEditRecords.js';
 import { BACKS_SEPARATOR, backsNamesOf, formatBacksValue, parseBacksPush, parseBacksValue } from '../userEditLines.js';
 import { orderByName } from '../display/nameOrder.js'; // the editing page's order of the powers, A to Z (TOWN SECOND 5)
@@ -873,7 +873,9 @@ export function houseBacksOnPageOf(settlement) {
   // what a crisis moved of a house puts it on another power's list only where no power has more of it; and an institution of the seat or of the faith is
   // never told as a crisis power's own, however much of it moved (a palisade is not the grain holders', nor the parish church the newcomers'). No share moves
   const OF_SEAT_OR_FAITH = /^(?:government|civic|religio(?:us|n))$/i;
-  const heldBy = new Set((/** @type {any[]} */ (settlement.institutions)).filter((inst) => OF_SEAT_OR_FAITH.test(String(inst?.category ?? inst?.priorityCategory ?? '')) || /\bwalls?\b|\bpalisade\b|\bgates?\b/i.test(String(inst?.name ?? ''))).map((inst) => String(inst?.name || '')));
+  const ofSeatOrFaith = (/** @type {any[]} */ (settlement.institutions)).filter((inst) => OF_SEAT_OR_FAITH.test(String(inst?.category ?? inst?.priorityCategory ?? '')));
+  const { walls } = partitionDefenseInstitutions(settlement.institutions);
+  const heldBy = new Set([...ofSeatOrFaith, ...walls].map((inst) => String(inst?.name || '')));
   const led = (/** @type {string} */ name, /** @type {HouseBack} */ back, /** @type {HouseBack[]} */ all) => back.basis !== 'crisis' || (all.every((b) => b.share <= back.share) && !(heldBy.has(name) && raisedByCrisis(back.faction)));
   for (const name of backs.keys()) {
     const standing = (calm.get(name) || []).filter((back, _i, all) => counts(back) && led(name, back, all));

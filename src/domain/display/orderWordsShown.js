@@ -51,6 +51,7 @@ export function guardWhereOneStands(line, settlement) {
   const s = /** @type {any} */ (settlement);
   if (activeCrisisTypes(s).includes('occupied')) return 'Nobody from here is paid to keep order; the occupiers see to that themselves.';
   if (defenceOf(s).court) return 'There is no watch, only a court. When a quarrel turns violent, the neighbours or whoever is strongest nearby step in.';
-  return ['thorp', 'hamlet', 'village'].includes(String(s?.tier)) ? 'There is no watch. When someone does wrong, the neighbours deal with it themselves, and the oldest families have the last word.'
+  const small = ['thorp', 'hamlet', 'village'].includes(String(s?.tier));
+  return small ? 'There is no watch. When someone does wrong, the neighbours deal with it themselves, and the oldest families have the last word.'
     : 'There is no watch and nobody in charge of order; people look after themselves and their own.';
 }

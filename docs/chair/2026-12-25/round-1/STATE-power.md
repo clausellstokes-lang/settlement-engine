@@ -55,7 +55,19 @@ NO DRAW MOVES: 330 births compared before and after have the same people, houses
 5. "has pushed them aside" of the clergy (`churchLinesElsewhere.js`).
 
 ## What is red and why
-(to be filled from the last run)
+The last run read the folders lint, architecture, build, seat, people, display, dossier and the sweeps, and every test that reads the prose or was
+red before, on this lane with join 7 at 483b509c11 in it. Every red test was then run on the join tip alone: no test is red here that is green there.
+What is this lane's own in them, to be set at the joining, where a file is made anew or a list is measured:
+- the goldens and the engine bundle, since the words of a birth move (the draws do not);
+- the counts of the prose (`composeStateProse`, `dossierStateProseProjection.contract`, `proseComposed`, `proseEntryContradiction`, `proseMoveGrammar`,
+  `proseWaveGate`, `proseWiringCensus`, `proseCorpusBytes`, `poolDominance`, `stateProseKernel`, `dossierProseManifest`): new lines of this lane;
+- the lists `presumedThings`, `presumptionClasses`, `factLayers`, `samenessHideable` (its houses, not its first rule) and `domainAnyCastBaseline`
+  hold rows for the lines and the readers that are new here (patrols, tieGround, orderWordsShown, ownLineHolds, linesOfASmallerHouse, powerOpenings);
+- `claimRungsCommanding`, `powerEconomyFreshness`, `tailTies3Batch1`: red on the join tip in the same words.
+Cured in the last run, set to the new truth with the reason beside each: `crimeLineDisqualifiers`, `powerStateProseDesk`, `corpusCureGuards`,
+`tailTies4Batch2`, `ruinFilterRoster`. Three late chunks stand over their limit, on both trees.
+Left, with the reason: `conflicts.js :: carryBornQuarrels` compares causes by their stored text and is not this lane's; a saved settlement keeps its
+stored words and prints the cured ones, so an export of the raw record still holds the old.
 
 ## Every new sentence
 Power, the ties, the crime and the ruler:

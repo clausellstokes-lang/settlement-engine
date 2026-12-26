@@ -25,7 +25,6 @@ const SENTENCES = Object.freeze([
   'Gentry families with land nearby; active in local politics, but not as rich as the merchants.',
   'Hereditary landowners; the land, the rents and the last word are all theirs.',
   'International merchant houses controlling port licences and import flows; their hold on politics does not come from money alone.',
-  'International merchant houses controlling port licences and import flows; their political leverage is structural, not merely financial.',
   'Kept small before the war, and the war has put more on it than it was built to carry.',
   'Landed families increasingly outpaced by merchant capital; they compete for council seats, marriage alliances, and royal appointments to maintain relevance.',
   'Magic is what everyone here needs and few can do; those few now decide the rest as well.',
@@ -38,8 +37,6 @@ const SENTENCES = Object.freeze([
   'Merchants with local reach; they trade here, but have little say in how the place is run.',
   'Minor landed families with limited political reach; present in civic life but rarely decisive.',
   'Old landed families being systematically displaced by merchant wealth; they retain hereditary title but little real leverage. A dangerous combination of pride and declining power.',
-  'Part-time armed volunteers with limited organisation; authority is moral rather than institutional.',
-  'Part-time armed volunteers with limited organization; authority is moral rather than institutional.',
   'Part-time armed volunteers with little organization; people listen to them out of respect.',
   'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.',
   'Religious law is the law here; the clergy run the place as well as its worship, and the faith decides what is allowed.',
@@ -76,9 +73,14 @@ const OF_THE_PRIEST = Object.freeze([
   ' is the most educated person for miles; in a place this small, people follow the priest in practical matters too.',
   ' is the most educated person for miles; moral authority and practical influence are inseparable at this scale.',
 ]);
+/** Two older sentences whose ends use words the site has struck: each known by all that stands before those words, and by its whole length. */
+const BY_LENGTH = Object.freeze(/** @type {Array<[string, number]>} */ ([
+  ['Part-time armed volunteers with limited organization; authority is moral ', 99],
+  ['International merchant houses controlling port licences and import flows; their political leverage is structural, ', 135],
+]));
 /** Spelled as today, for a line stored before the spelling was settled. @param {string} line */
 const spelled = (line) => line.replace(/\bdefense\b/g, 'defence').replace(/\blicenses\b/g, 'licences').replace(/\borganis(?=ed\b|ation\b)/g, 'organiz');
 const WHOLE = new Set(SENTENCES.map(spelled));
 
 /** Is this sentence, whole, one the forge writes? @param {string} sentence @returns {boolean} */
-export const isAnOpeningOfTheForge = (sentence) => WHOLE.has(spelled(sentence)) || OF_THE_PRIEST.some((rest) => sentence.endsWith(rest) && /^The (?:thorp|hamlet|village|town|city|metropolis) priest$/.test(sentence.slice(0, -rest.length)));
+export const isAnOpeningOfTheForge = (sentence) => WHOLE.has(spelled(sentence)) || BY_LENGTH.some(([opening, length]) => spelled(sentence).length === length && spelled(sentence).startsWith(opening)) || OF_THE_PRIEST.some((rest) => sentence.endsWith(rest) && /^The (?:thorp|hamlet|village|town|city|metropolis) priest$/.test(sentence.slice(0, -rest.length)));
