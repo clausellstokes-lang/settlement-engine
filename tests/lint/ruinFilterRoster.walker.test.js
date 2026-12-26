@@ -81,6 +81,8 @@ const COMPLIANT_RE = /institutionRoster|_worldPulseInactive/;
 // Readers that touch the raw roster for a NON-crediting purpose. Frozen 2026-07-19 from a
 // 3-batch consumer census (every read-site read in full). Each value is the reason category.
 const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
+  // THE MAKER'S SIGNATURE (2026-12-26), moved here from src/lib/suggestionTally.js, which this scan does not reach
+  'src/domain/editKit/wordsCompared.js': 'name-lookup: every name the settlement holds, a ruin\'s among them, made one sign before two texts are compared; no count, no provider read',
   // SURVEY S-A-2 (2026-11-28): a COPY of every house, ruins included, each carrying the description its page prints; aggregates nothing
   'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
   // THE ACCOUNT OF GOODS (2026-12-24)
@@ -770,7 +772,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // THE ORDERS OF 2026-12-24 AND 2026-12-25: 154 -> 161, seven readers: chainsOnPage, houseKept, houseLinesAnew, makersNames and crisisCastsAnew (EXEMPT
     // above), choiceWeighed and crisisWeighed (HANDS ON above). Read from this arm's own failure ("expected 161 to be 154").
     // ROUND 2, trade (2026-12-25): 161 -> 162, display/incomesToday.js, which reads its houses through the accessor and names the list as a part it is told from
-    expect(readers.length).toBe(162);
+    // THE MAKER'S SIGNATURE (2026-12-26): 162 -> 163, editKit/wordsCompared.js, which reads the houses' names
+    expect(readers.length).toBe(163);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

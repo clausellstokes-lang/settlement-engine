@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { PGLITE_BOOT_TIMEOUT_MS, T } from './makersOwnWordsBench.js';
+import { sqlFunctionBody } from '../helpers/sourceContract.js';
 import { splitStatements } from './migrationChainPglite.js';
 import { newBench, ROADS, ROWS, TOWN, says, words } from './newWordsBench.js';
 
@@ -73,7 +74,7 @@ describe('the word for who typed it', () => {
     expect(await w.save(ROWS.arrival.part, [of('arrival', { typed: true })])).toContain('unknown field');
     expect(await w.save(ROWS.arrival.part, [of('arrival')])).toHaveLength(3);
     // the two restated bodies are the ones that stood before, letter for letter
-    const bodyIn = (/** @type {string} */ file, /** @type {string} */ fn) => { const s = readFileSync(`supabase/migrations/${file}`, 'utf8'); const at = s.indexOf(`create or replace function public.${fn}(`); return s.slice(s.indexOf('$$', at) + 2, s.indexOf('$$;', at)); };
+    const bodyIn = (/** @type {string} */ file, /** @type {string} */ fn) => { const s = sqlFunctionBody(readFileSync(`supabase/migrations/${file}`, 'utf8'), `public.${fn}`); return s.slice(s.indexOf('$$') + 2).replace(/\$\$;?\s*$/, ''); };
     expect(await body('_dossier_edits_check')).toEqual([bodyIn('259_new_words_and_single_eyes.sql', '_dossier_edits_check')]);
     expect(await body('shared_page_status')).toEqual([bodyIn('225_edit_mode_shared_copy.sql', 'shared_page_status')]);
     expect(await status()).toMatchObject({ shared: true });

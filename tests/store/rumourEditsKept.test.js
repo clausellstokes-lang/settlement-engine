@@ -43,6 +43,7 @@ function from() {
 /** @type {any} */ let TOWN;
 /** @type {string} */ let madeId;
 /** @type {any} */ let CHOICES;
+/** THE MAKER'S SIGNATURE (2026-12-26): as the page hands them, and as the door keeps them, each saying which of its texts the maker typed. @type {any} */ let KEPT;
 beforeAll(async () => {
   const dens = await import('../../src/domain/density/densityCreateBoundary.js');
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
@@ -53,6 +54,8 @@ beforeAll(async () => {
   madeId = made[0].id;
   const place = String(made.find((r) => r.place?.name)?.place?.name);
   CHOICES = { edits: { [madeId]: { words: EDITED, truth: TRUTHS[0] } }, added: [{ id: OWN, words: ADDED, truth: TRUTHS[1], place }] };
+  const typed = ['words', 'truth'];
+  KEPT = { edits: { [madeId]: { ...CHOICES.edits[madeId], typed } }, added: [{ ...CHOICES.added[0], typed }] };
 }, 180_000);
 beforeEach(() => { localStorage.clear(); table.rows.clear(); table.offline = false; table.writes = 0; });
 
@@ -78,7 +81,7 @@ async function saveTheChoices({ useStore, saves, session }, id) {
 }
 /** The choices as a page reads them back: the whole store, and what the Rumours tab tells of it. @param {any} settlement */
 async function expectKept(settlement) {
-  expect(settlement?.dmNotes?.rumours).toEqual(CHOICES);
+  expect(settlement?.dmNotes?.rumours).toEqual(KEPT);
   const { townRumorWordsOf } = await import('../../src/domain/rumors/rumorWords.js');
   const told = new Map(townRumorWordsOf(settlement).map((/** @type {any} */ w) => [w.id, w]));
   expect([told.get(madeId)?.telling, told.get(OWN)?.telling]).toEqual([EDITED, ADDED]);
@@ -94,7 +97,7 @@ describe('the maker\'s choices on the rumours, kept by the maker\'s own save', (
     await page.shared.initOutbox(OWNER);
     expect(await saveTheChoices(page, 'row-1')).toMatchObject({ ok: true, written: true });
     expect(table.writes).toBe(1);
-    expect(table.rows.get('row-1').data.dmNotes.rumours).toEqual(CHOICES);
+    expect(table.rows.get('row-1').data.dmNotes.rumours).toEqual(KEPT);
     expect(page.outbox.peekOps()).toEqual([]);
 
     localStorage.clear(); // another device: nothing of the first one's browser

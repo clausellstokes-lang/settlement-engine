@@ -115,8 +115,9 @@ describe('the maker\'s choices on the rumours, on every road', () => {
     // THE MAKER'S OWN READ (a fresh read on another device reads the row as stored): the stored row holds the whole store; no
     // write of the chain took it out
     const mine = (await served.q('select data from public.settlements where public_slug = $1', [slug]))[0]?.data;
-    expect(mine?.dmNotes?.rumours?.edits?.[madeId]).toEqual({ words: EDITED, truth: TRUTHS[0] });
-    expect(mine?.dmNotes?.rumours?.added).toEqual([{ id: OWN, words: ADDED, truth: TRUTHS[1], place: house }]);
+    // THE MAKER'S SIGNATURE (2026-12-26): which texts the maker typed is kept beside them, for the maker alone
+    expect(mine?.dmNotes?.rumours?.edits?.[madeId]).toEqual({ words: EDITED, truth: TRUTHS[0], typed: ['words', 'truth'] });
+    expect(mine?.dmNotes?.rumours?.added).toEqual([{ id: OWN, words: ADDED, truth: TRUTHS[1], place: house, typed: ['words', 'truth'] }]);
   }, 300_000);
 
   it('opened: an edited rumour and an added one are served at the one site as their telling and where they are heard, never their truth', async () => {
