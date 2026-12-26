@@ -273,6 +273,15 @@ power any more.
 
 No new sentence for a reader in this turn.
 
+## SIXTH TURN (round 2: one walk, five laws; lane/join-7-2026-12-25 merged before the proof)
+
+The whole of it stands in docs/chair/2026-12-25/round-2/STATE-conflict-people.md, "THE SIXTH TURN". In short: one walk over chains of
+a maker's steps drawn by a fixed seed, with five laws asked after every step (tests/domain/townEdit/conflictWalk.js and its test); the
+class cured by what the walk found (what a crisis brought leaves by every way out; the seat's conflict follows the seat; the marks
+go with the conflict also under another id and at Undo and Redo); and the readers' eight cases, each with its case.
+
+No new sentence for a reader in this turn.
+
 ## WHAT IS NEXT
 
 What the fourth turn leaves open stands in docs/chair/2026-12-25/round-2/STATE-conflict-people.md, "what is still wrong". Of the

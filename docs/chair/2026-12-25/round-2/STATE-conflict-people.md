@@ -3,6 +3,88 @@
 The order: docs/chair/2026-12-25/round-2/ORDER.md and conflict-people.md on lane/r2-after-2026-12-25 (read there, not merged), and
 the chair's message of the fourth turn. The lane's own record of all four turns: docs/chair/2026-12-25/conflict-people/STATE.md.
 
+## THE SIXTH TURN: ONE WALK, FIVE LAWS, AND THE CLASS CURED BY WHAT IT FOUND
+
+THE WALK: tests/domain/townEdit/conflictWalk.js (the steps, the laws, the walk's own book) and conflictWalk.test.js (the suite's chains
+and the chains that broke a law before their cure). A forged settlement, and over it a chain of a maker's steps drawn by a fixed seed:
+a crisis added, one taken off (also from under another), another ruler, the first one again, a person, an institution or a tie taken
+out, an institution built again, a power renamed, another size, a conflict deleted, a conflict or one part of it marked by its maker,
+the mark taken off, a step undone, done again. After every step:
+  a. a conflict's two sides are two powers that stand, and no conflict stands twice (two powers, whichever is named first, one issue);
+     its two homes hold the same;
+  b. what a crisis brought is gone when that crisis is gone, however it was passed on: by the walk's book of what each crisis brought,
+     and by the issues only a crisis opens, which also holds for a settlement born in the crisis;
+  c. a conflict no crisis brought is never lost by a crisis or a ruler coming and going: with the same powers, the same holder of the
+     seat, the same size and the same crises as at an earlier moment, and nothing since but crises and rulers, the same conflicts stand;
+  d. the marks go with the conflict, under whatever id it stands now, until its maker takes them off;
+  e. a step undone gives the record before it, done again the record after it, and d holds across both.
+THE WALK KEEPS ITS OWN BOOK, apart from the code it asks: which conflict is which across a step is read off the two records. The record
+goes through the one door; the marks are carried as the one save carries them. A chain that breaks a law is printed at its shortest
+(steps are left out one at a time while the same law still breaks). By hand: `WALK_SEED=<a word> WALK_CHAINS=<how many a settlement>
+WALK_STEPS=<how long>` with the test file's name walks every size.
+TWO THINGS THE LAWS HAD TO SAY MORE EXACTLY, found while writing the walk: a conflict's whole card is never taken from the copy that
+is given out (that it stands is no secret): a mark on the whole card holds back its parts, so d asks the parts. And who holds the
+seat is part of "the same powers" in c: a conflict that went with the seat stands with the seat's holder, so two moments with the same
+list of powers and another holder are not the same moment.
+
+WHAT THE WALK FOUND, each cured and walked again; the chains stand in the test, each red on the head the fifth turn pushed:
+- b: a crisis in, a second in, the first taken off from under it: what the first brought stood on. CURED in crisisQuarrels.js ::
+  quarrelsBack: by every way out (the last crisis, one from under later ones, one nothing is kept of) what that crisis brought leaves
+  both homes and the memory of what went with a power; of a crisis nothing is kept of, by its own issues alone.
+- d: a marked conflict, then another size or a power of it renamed: the same conflict under another id. CURED in peaceEnds.js ::
+  quarrelCardsMoved (the readers' case 3): every conflict that stood before the step is looked for after it by its two powers,
+  whichever is named first, under the names of today, and its issue.
+- c: the seat goes round (another ruler, the first one, a third, the second again): the second visit of a ruler did not find the
+  conflicts of the first. CURED in peaceEnds.js :: seatFollowed: THE SEAT'S CONFLICT FOLLOWS THE SEAT. A kept conflict whose lost power
+  held the seat keeps the two people who stood for its sides, and is asked again whenever the seat has another holder than the power
+  it stands with: from the conflict as it first stood, it passes to the holder of today where its matter and its people fit, else
+  it ends and is kept. So who holds the seat tells what stands, by whatever road the seat came there.
+- c: a ruler, a crisis, the first ruler, a second crisis, the first crisis off, another ruler, the second crisis off, the first ruler:
+  the first conflict was lost. Two cures: a kept conflict that cannot stand again only because a crisis's own conflict is in its way
+  waits for that crisis (peaceEnds.js :: backWithTheirPowers; it was forgotten); and when a crisis leaves from under a later one, what
+  is kept of a power that is away is none of the later crisis's own when the working draws it again (crisisQuarrels.js, `aside`).
+- d: a conflict marked, a crisis that takes it out, another size, the crisis gone: it came back under the name its power bears at
+  that size and its marks stood at the card it had when it was kept. CURED: a crisis's kept conflict that another size renames keeps
+  the id its card had (crisisQuarrels.js :: quarrelsRenamed, `cards`), and the marks are carried from there. This closes what the
+  fifth turn's record named as not covered.
+TWO RUNS OF DIFFERENT SEEDS WERE CLEAN on the last source, over every size; before them each run of a new seed had found one chain more.
+
+THE READERS' EIGHT CASES, each reproduced red on the fifth turn's head (in a second worktree) and green now:
+1. (must) CURED. src/components/lastChange/takeBack.js :: layRecord asks store/quarrelMarks.js before it writes the record, with the
+   steps walked from the one side to the other (as taken, or last first). Case: tests/store/quarrelMarks.test.js, '"Undo" and "Redo"
+   carry them too ...'. The walk cannot find it: its own undo carries the marks as the cured save does.
+2. (must) CURED. A conflict that had passed to a crisis's own power: when that crisis leaves, the passed one leaves with it and the
+   first one waits for its powers as one that ended, so it stands again at that step's end (crisisQuarrels.js :: quarrelsBack).
+   Case by hand: crisisQuarrels.test.js, "a conflict that had passed to the crisis's own power ...". NOT FOUND THROUGH THE DOOR: in
+   the walks no conflict passed to such a power, for the crisis's own working takes the first holder's conflict out before the
+   step's end asks.
+3. (must) CURED: above, under d. Cases: the walk's chains, and peaceEnds.test.js, "the cards a step moved ...".
+4. (should) CURED. The chained return: the marks at the card of what it had passed into are carried too, whether that one stood until
+   then or had itself gone with a power. Case: the same test.
+5. (should) CURED. The wants kept with a conflict take a power's new name with the entry: read by today's names, and renamed in place
+   at another size (crisisQuarrels.js :: renamedEntry). Case: peaceEnds.test.js, "a power renamed while it is away ...".
+6. (should) CURED: above, under b. Case by hand: crisisQuarrels.test.js, "what a crisis brought is gone with it by every way out ...".
+7. (should) CURED. A crisis that leaves from under a later one: what came by another road while the later one stood is set aside
+   when that one's list is noted anew, so it does not go with it. Case: crisisQuarrels.test.js, "a crisis leaves from under a later
+   one: what came by another road ...".
+8. (small) CURED. src/store/townEditSession.js :: writeTownEdit asks once more, after the wait for the marks, whether the saved
+   settlement is still the one the working copy began from and the working copy still the one that asked. Case:
+   tests/store/quarrelMarks.test.js, "the saved settlement moved while the marks were written ...".
+
+LEFT, BY THE CHAIR'S WORD, AND NAMED:
+- the place in the order after a crisis: a conflict given back at a crisis's end may stand at another place in the list than before;
+- a mark that comes back shut after its maker took it off the passed conflict: the carry keeps the old card's marks, so the first
+  card is marked again when the conflict returns to it;
+- an issue taken by a crisis's own conflict: a kept conflict now waits for that crisis (above), so the four steps of that case give it
+  back; what is left is that it comes back as the working words it where the working drew it again first (its two powers may be
+  named the other way round), not always word for word.
+
+LINES CHANGED IN FILES ANOTHER LANE HOLDS, in this turn: src/components/lastChange/takeBack.js (the marks asked before the record
+is laid, ten lines, and three lines of its head); src/store/townEditSession.js (the second asking, seven lines).
+THE MEMORY, MORE: an entry of `townPlaces.goneQuarrels` may hold `who`, the two people who stood for the conflict's sides when its
+power left with the seat; an entry of `townPlaces.crisisQuarrels` may hold `aside` until its list is noted anew. Neither is printed
+or given out. An entry of the crises' memory may also hold `cards`, the ids a renamed kept conflict's card had.
+
 ## THE FIFTH TURN: THE SECOND READERS' NINE POINTS, EACH WITH ITS CASE
 
 Two readers went over the fourth turn's two commits; the chair's message of the fifth turn names nine points and one missing proof.
