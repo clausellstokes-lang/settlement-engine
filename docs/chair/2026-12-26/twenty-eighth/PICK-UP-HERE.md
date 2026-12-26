@@ -1,6 +1,6 @@
 # Pick up here: the twenty-eighth chair's page for whoever comes next
 
-Written 20:30 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
+Written 20:44 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
 before stands at `docs/chair/2026-12-25/twenty-seventh/PICK-UP-HERE.md`. Fetch the lanes first: a head newer than this table means that somebody works there.
 
 ## What the owner decided on 2026-12-26
@@ -16,7 +16,7 @@ Credits are on sale from the deploy on; the monthly plan stays closed. The owner
 | `read-print-2026-12-26` | the printed dossier read by a second pair of eyes, and what that found | 889ab8929e | yes | ended, read by the chair, IN THE JOIN |
 | `face-2026-12-26` | the reader's face, 272_readers_face.sql | be8e882126 | yes | ended, read by the chair, IN THE JOIN |
 | `front-2-2026-12-26` | two links off the Overview | 4c435c4b26 | yes | ended, IN THE JOIN |
-| `pdf-players-2026-12-26` | the print for the players, from what the server serves a reader | da80f2424d | no | done at da80f2424d but for the one list of gmOnly.js in place of patterns of its own and one more decision of the chair and a second word of the owner (private hand-over); two samples stand beside its STATE and leave the tree at the end; then name it to the join |
+| `pdf-players-2026-12-26` | the print for the players, from what the server serves a reader | da80f2424d | no | done at da80f2424d but for the one list of gmOnly.js in place of patterns of its own and one more decision of the chair and a second word of the owner (private hand-over), and the needless lines of AE-4, point 10; two samples stand beside its STATE and leave the tree at the end; then name it to the join |
 | `enhance-engine-2026-12-26` | the server of the Enhancement, 271_enhancements.sql | 8d50c61d41 | no | IN THE JOIN at 1a06eb9334; its last head to be named to the join (every choice passed the blind reading; the prices for six sizes); open: the continuation, which repeats sentences of the first telling, contradictions at the first choice since its last change, a metropolis against the clock; ends ENHANCE ENGINE END: |
 | `enhance-page-2026-12-26` | its pages, pop-ups, words, and the texts on money and law | e023a6808a | no | IN THE JOIN at 355224a13a; its last head (e023a6808a) to be named to the join after the engine's; telemetry's events are sent; open: the tests of the old shape in tests/components after t, tests/lint from e on, tests/security, tests/ui, tests/utils and the rest of tests/copy and tests/store, the example prices of the engine's table on every page that names one, the pictures again, the staff page for telemetry; ends PAGE END: |
 | `own-mark-2026-12-26` | the mark beside words a maker typed, 273_typed_by_the_maker.sql | f8d5442954 | no | FINISHED (MARK END 13:06): 08b166c7a4 with 273 is in the join; f8d5442954 on top (tests, one small change in rumourEdit.js, the pictures taken out) is to be named to the join; what is red and why stands in its STATE |

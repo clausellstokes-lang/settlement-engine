@@ -155,3 +155,8 @@
    `src/domain/display/writtenWords.js`; it must before the opening; (b) a written secret takes the place of the forge's whole line there, both halves of it, or its last sentence is printed twice; (c) where the day has been written, the
    forge's sentence on the guard at dawn leaves the players' print, since it can speak against the written text; (d) the join meets three small clashes with `lane/pdf-players-2026-12-26`; how they were settled once is in the private hand-over;
    (e) the draft of the Terms still names the last pack before the final one: for the last reading of every line on money.
+
+10. ADDED AT 20:44 UTC, THE OWNER'S WORD FOR THE NEXT CHAIR: in both PDFs no line stands above a section or subsection that opens a page, and none right under a chapter's title, which has its own. Not built. The cause: a head draws its line itself,
+   above its words (`src/pdf/primitives/Heading.jsx`, `src/pdf/sections/Register.jsx :: KindRow`, the powers' heads in `NotableNPCs.jsx` and `PlayersPDF.jsx`, `Overview.jsx`, `AIAppendix.jsx`), so the line goes to the next page with it. A way, read
+   in the code and not tried: the empty view that `GroupHead` puts before every head stays behind when the head moves on; let it note its page as `PageChrome.jsx :: movedOn` does, and let the head draw its line only when both stand on one page; the first
+   group under a title takes `line={false}`. The measure, as a test beside the print's others: no line across a page has another line above it with no words between the two. It goes into `lane/pdf-players-2026-12-26` or the join after it.
