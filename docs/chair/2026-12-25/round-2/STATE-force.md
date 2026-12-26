@@ -81,7 +81,7 @@ new words stand, with this lane's marks on them. Since that merge the Defence pa
   who asks for terms and on the people on the walls; the powers under arms that keep the order or take up arms (powerStrata.js); the weaknesses that name who would hold the works (guardLineUnderTheLaw.js ::
   fundingReasonAsPrinted); the one who leads the defence, on the crisis page, in its hook and on tonight's sheet (crisisHooks.js), and what that person wants; the first work of the day and a
   visitor's word on order (dawnWork.js, outsiderImpressions.js).
-- The book alone prints a row on the way a people defends itself (cultureOnPage.js): it is left out under an occupation, and the scope line drops who keeps the place in order or holds it (settlementQuickGuide.js). Watch
+- The book alone prints a row on the way a people defends itself (cultureOnPage.js): it is left out under an occupation, and the scope line drops who keeps the place in order (settlementQuickGuide.js). Watch
   towers and musters that an old alarm left were kept for some years (effectsOfToday.js). A commander keeps order under the occupiers' eye and sees to no walls (linesOfVolunteers.js :: lineUnderOccupiers, asked for the
   page alone, so that nothing of it is stored), and a traitor's stake names no defenders (npcInteriorityRead.js).
 
@@ -156,12 +156,16 @@ Births made with the cures of the later readings and without them are the same t
 oneHouseOrMany.js (slips-place), defenceTruths.js, guardLineUnderTheLaw.js, threatAssessment.js, crimeKindsShown.js, safetyProfile.js (slips-defence), cardPlaceShown.js,
 linesSaidAnew.js, npcStructure.js (slips-power), computeActiveChains.js (slips-economy: one word out of one row). At the merge with slips-power the crew's line took its position
 from that lane and its limit from the defence lane; "Finds it hard to argue for paying hired companies." stands in the defence lane's words.
+At the fifth pass, for the one class: institutionDescVariants.js (slips-place), institutionDescNeeds.js (road), crisisLinesHere.js, crisisSummaryVantage.js, crisisHooks.js, crisisPage.js (r1-crisis), defenseDisplay.js (slips-defence),
+effectsOfToday.js (r1-wealth), and the lines of dawnWork.js and outsiderImpressions.js.
 
 ## Beyond words, for the owner to strike
 
 - 6: a badge and two marks are printed lower than the record holds them, only where the people there are are fewer than half the least people of the size the works are built for.
 - 1: the mark "Law and order" is printed lower where nobody enforces the law, or nobody holds the rule.
 - 7: at a birth, a card of military contracts that rested on a hireling hall alone is not made, and a city whose only house of the kind is a hireling hall sells one service fewer abroad.
+- the fifth pass: the box on the crisis is told by the occupation wherever one is in force, though a siege leads it; the book leaves out its row on how a culture defends itself; and where every line of a pool names the
+  place's own people, the pool says nothing under an occupation. "would defend" stands for "defends" on the crisis page.
 - the word on stability is printed lower than the record holds it, only beside a badge that is (the second reading, 7).
 
 ## Every new sentence
