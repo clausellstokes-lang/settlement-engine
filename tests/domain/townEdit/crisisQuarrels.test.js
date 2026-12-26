@@ -209,6 +209,12 @@ describe('the rules, on records made by hand', () => {
     expect(noted.townPlaces[CRISIS_QUARRELS]).toEqual([{ type: 'wartime', was: [x], under: [mark(x)] }]);
     expect(leave(noted, 'wartime').s.conflicts).toEqual([x, road]);
   });
+  test('two conflicts stood over one issue before the crisis and it took one of them out: that one comes back beside the other', () => {
+    const [x, beside] = [q('A', 'B', 'x'), q('C', 'D', 'x')];
+    expect(leave(town([beside, q('A', 'B', 'f')], kept([x, beside], [beside, q('A', 'B', 'f')]))).s.conflicts).toEqual([x, beside]);
+    // an issue taken by a conflict that came since is still in its way
+    expect(leave(town([q('C', 'D', 'x')], kept([x], []))).s.conflicts).toEqual([q('C', 'D', 'x')]);
+  });
   test('a crisis nothing is kept of leaves by the working, and what later ones kept under it is forgotten; nothing kept, nothing told', () => {
     const one = { [CRISIS_QUARRELS]: [{ type: 'plague_onset', was: [q('A', 'B', 'y')], under: [] }] };
     const unknown = leave(town([q('A', 'B', 'z')], one), 'wartime', [q('C', 'D', 'road')], 'plague_onset');

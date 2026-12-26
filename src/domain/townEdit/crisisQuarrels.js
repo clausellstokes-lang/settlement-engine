@@ -235,7 +235,8 @@ function without(settlement, now, memory, { leaves = new Set(), standing = [], w
   const keptAway = new Set(gone.map((m) => matterOf(m.was)));
   // of today's: the maker's own, those that stood before the crisis, and those that came since by another road over a matter not the crisis's
   const staying = now.filter((c) => !goes(c) && (makers(c) || stoodBefore(c) || !ofTheCrisis(c)));
-  const [pairs, issues] = [new Set(staying.map(pairOf)), new Set(staying.map((c) => String(c.issue)))];
+  // an issue is taken by a conflict that came since; one that stood beside it before the crisis, over the same issue, is not in its way
+  const [pairs, issues] = [new Set(staying.map(pairOf)), new Set(staying.filter((c) => !before0.has(matterOf(c))).map((c) => String(c.issue)))];
   /** @type {Rec[]} */
   const out = [];
   /** @type {Array<{ was: Rec, at: number }>} */
