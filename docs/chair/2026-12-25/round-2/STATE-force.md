@@ -338,4 +338,4 @@ The powers, the weaknesses and the crisis's people:
 102. Commands those under arms. (The older sentence's beginning.)
 103. It is treason, and they would be killed on the spot if it were known.
 The end:
-The settlement is under siege. What is left in its stores is counted every day, and people talk of little else. (Power, the book and the shared copy; the older sentence's beginning.)
+104. The settlement is under siege. What is left in its stores is counted every day, and people talk of little else. (Power, the book and the shared copy; the older sentence's beginning.)
