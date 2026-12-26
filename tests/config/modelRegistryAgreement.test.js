@@ -258,9 +258,9 @@ const KNOWN_DIVERGENCES = Object.freeze({
    *  expression is a plain Array.includes, which is not family-aware. */
   familiesCarryingMoreThanOneLiteralId: Object.freeze(['claude-haiku-4-5 + claude-haiku-4-5-20251001']),
 
-  /** D3 - a provider reachable from the lists that declares no retention posture anywhere.
-   *  TODO-OWNER in the registry: the real posture is read at deploy, never from memory. */
-  providersWithNoDeclaredRetentionPosture: Object.freeze(['openai']),
+  /** D3 - a provider reachable from the lists that declares no retention posture anywhere. Empty since 2026-12-26, when the
+   *  second provider went out of generate-narrative: a first occurrence is loud. */
+  providersWithNoDeclaredRetentionPosture: Object.freeze([]),
 
   /** D4 - list C's two-valued costTier cannot express the top rung, so an id the routing
    *  list calls 'deep' still reads 'standard' there. costTier identifies the BOTTOM rung only. */
@@ -274,7 +274,7 @@ const KNOWN_DIVERGENCES = Object.freeze({
    *  and the red at that moment is the point: the pin shrinks with the wiring. */
   edgeSourcesImportingTheRegistry: Object.freeze([]),
 
-  /** D8 - a profile whose three phases name different ids. Empty today; all eight profiles
+  /** D8 - a profile whose three phases name different ids. Empty today; all three profiles
    *  set one id for all three phases. A first occurrence needs its own registry entry. */
   profilesWhosePhaseIdsDiverge: Object.freeze([]),
 
@@ -351,12 +351,12 @@ describe('model registry - the parse is real (guard the guard)', () => {
     expect(providersWithRetentionPosture).toContain('anthropic');
     expect(AI_ROUTING_CLASSES.length, 'AI_ROUTING_CLASSES').toBeGreaterThanOrEqual(3);
     expect(routingClassIds.every((id) => typeof id === 'string' && id.length > 0)).toBe(true);
-    expect(profileKeys.length, 'MODEL_PROFILES').toBeGreaterThanOrEqual(8);
-    expect(profileIds.length, 'distinct served model ids').toBeGreaterThanOrEqual(6);
-    expect(Object.keys(modelAliases).length, 'MODEL_ALIASES').toBeGreaterThanOrEqual(4);
+    expect(profileKeys.length, 'MODEL_PROFILES').toBe(3);
+    expect(profileIds.length, 'distinct served model ids').toBe(3);
+    expect(Object.keys(modelAliases).length, 'MODEL_ALIASES').toBeGreaterThanOrEqual(2);
     expect(defaultPreference.length).toBeGreaterThan(0);
-    expect(listIds.length, 'union of the three lists').toBeGreaterThanOrEqual(10);
-    expect(registryIds.length, 'MODEL_REGISTRY').toBeGreaterThanOrEqual(10);
+    expect(listIds.length, 'union of the three lists').toBeGreaterThanOrEqual(5);
+    expect(registryIds.length, 'MODEL_REGISTRY').toBeGreaterThanOrEqual(5);
   });
 
   it('every served phase id is environment-overridable, so the registry records literal defaults only (D6)', () => {

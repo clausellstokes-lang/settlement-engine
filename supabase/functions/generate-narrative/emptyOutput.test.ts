@@ -7,11 +7,10 @@
  * thrown "not configured" error). THIS file exercises the OTHER failure mode:
  * the provider call SUCCEEDS (HTTP 200) but yields no usable text —
  *   (a) an Anthropic 200 with an empty content block, and
- *   (b) an OpenAI Responses 200 with status:'incomplete' + empty output_text
- *       (reasoning-token budget starvation — finding #2).
+ *   (b) an Anthropic 200 whose answer was cut at its limit (finding #2).
  * Before the fix both wrote aiClone.thesis='' with done:true and charged the
- * full spend for blank output. Now an empty/whitespace thesis (and an incomplete
- * OpenAI response) throws into the SAME refund path as a thrown provider error:
+ * full spend for blank output. Now an empty/whitespace thesis (and an answer
+ * cut short) throws into the SAME refund path as a thrown provider error:
  * shouldRefundOnFailure('thesis') → full refund via the captured spend_id.
  *
  * Provider selection is server-authoritative (resolveModelPreference reads
@@ -23,8 +22,8 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 import { asPressed, claudeAnswer, promptOf, with271, writer } from './testkit.ts';
 
-// Set BOTH keys BEFORE importing the module — callAnthropic/callOpenAI read them
-// into module-scope constants at load, and these tests need the key check to
+// Set the key BEFORE importing the module — it is read
+// into a module-scope constant at load, and these tests need the key check to
 // PASS so the (mocked) fetch is reached rather than short-circuiting.
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
@@ -32,7 +31,6 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
-  OPENAI_API_KEY: 'sk-openai-stub',
 });
 
 const { handleGenerateNarrative } = await import('./index.ts');
@@ -174,74 +172,34 @@ scopedEnv.test('an EMPTY Anthropic thesis (200 with blank content) refunds and i
   );
 });
 
-scopedEnv.test('an OpenAI status:incomplete response (reasoning starved the budget) refunds', async () => {
+const PROGRESSION = { type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } };
+
+scopedEnv.test('an answer CUT AT ITS LIMIT (200 with text in it) refunds, and is NOT a success', async () => {
   const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
-  const admin = makeAdminClient('openai_gpt_5_2');
-  let sawReasoning = false;
-  let sawHeadroom = false;
+  const admin = makeAdminClient('anthropic_claude_opus_4_8');
+  const hosts: string[] = [];
   await withFetch(
-    (url, init) => {
-      if (url.includes('api.openai.com')) {
-        // Finding #2: the request must carry an explicit minimal reasoning effort
-        // and headroom above the 600-token thesis budget so reasoning can't starve
-        // the visible output silently.
-        const sent = JSON.parse(String(init.body ?? '{}'));
-        sawReasoning = sent?.reasoning?.effort === 'low';
-        sawHeadroom = typeof sent?.max_output_tokens === 'number' && sent.max_output_tokens > 600;
-        // Responses API: reasoning consumed the whole budget → incomplete + empty.
-        return new Response(
-          JSON.stringify({
-            status: 'incomplete',
-            incomplete_details: { reason: 'max_output_tokens' },
-            output_text: '',
-            output: [],
-            usage: { input_tokens: 500, output_tokens: 600 },
-          }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } },
-        );
-      }
-      return new Response('{}', { status: 200 });
+    (url) => {
+      hosts.push(new URL(url).host);
+      return providerText('A frontier village cling', { stop_reason: 'max_tokens' });
     },
     async () => {
-      const res = await handleGenerateNarrative(
-        req({ type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }),
-        { userClient: user.userClient, adminClient: admin.adminClient },
-      );
+      const res = await handleGenerateNarrative(req(PROGRESSION), { userClient: user.userClient, adminClient: admin.adminClient });
       assertEquals(res.status, 200);
       assertRefunded(await drain(res), admin);
-      assertEquals(sawReasoning, true);   // reasoning:{ effort:'low' } was sent
-      assertEquals(sawHeadroom, true);    // max_output_tokens > the pass budget
+      assertEquals(hosts, ['api.anthropic.com']); // asked once, and nobody else
     },
   );
 });
 
-scopedEnv.test('a NON-EMPTY OpenAI completed response streams a done:true success (control)', async () => {
+scopedEnv.test('a NON-EMPTY completed response streams a done:true success (control)', async () => {
   const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
-  const admin = makeAdminClient('openai_gpt_5_2');
+  const admin = makeAdminClient('anthropic_claude_opus_4_8');
   await withFetch(
-    (url) => {
-      if (url.includes('api.openai.com')) {
-        // A real completed thesis + then non-empty refinement/dailyLife passes.
-        // Refinement passes JSON.parse the body, so return a JSON object; the
-        // thesis/dailyLife just take the text. A single generic body that is
-        // valid JSON works for all: prose passes read output_text as-is, JSON
-        // passes parse it. Use a JSON object string so safeJsonParse succeeds.
-        return new Response(
-          JSON.stringify({
-            status: 'completed',
-            output_text: '{"thesis":"A frontier village clinging to the hills."}',
-            usage: { input_tokens: 500, output_tokens: 40 },
-          }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } },
-        );
-      }
-      return new Response('{}', { status: 200 });
-    },
+    // One body serves every call: the thesis takes it as text, the passes parse it as JSON.
+    () => providerText('{"thesis":"A frontier village clinging to the hills."}'),
     async () => {
-      const res = await handleGenerateNarrative(
-        req({ type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }),
-        { userClient: user.userClient, adminClient: admin.adminClient },
-      );
+      const res = await handleGenerateNarrative(req(PROGRESSION), { userClient: user.userClient, adminClient: admin.adminClient });
       assertEquals(res.status, 200);
       const lines = await drain(res);
       // A completed, non-empty thesis reaches done:true and NEVER refunds.
@@ -324,15 +282,10 @@ scopedEnv.test('a DAILY-LIFE run that streamed NOTHING refunds in full', async (
 // provider calls to place the cut. A paid run whose content already went out keeps its charge; a run
 // that delivered nothing and fails is refunded exactly once; a cut after the result line changes nothing.
 
-const providerText = (text: string) => new Response(
-  JSON.stringify({ content: [{ type: 'text', text }], usage: { input_tokens: 500, output_tokens: text.trim() ? 20 : 0 } }),
+const providerText = (text: string, more: Record<string, unknown> = {}) => new Response(
+  JSON.stringify({ content: [{ type: 'text', text }], usage: { input_tokens: 500, output_tokens: text.trim() ? 20 : 0 }, ...more }),
   { status: 200, headers: { 'Content-Type': 'application/json' } },
 );
-const openAiJson = () => new Response(
-  JSON.stringify({ status: 'completed', output_text: '{"thesis":"A frontier village clinging to the hills."}', usage: { input_tokens: 500, output_tokens: 40 } }),
-  { status: 200, headers: { 'Content-Type': 'application/json' } },
-);
-
 /** A gate the test opens: provider calls past `free` wait for it. */
 function gate() {
   let open!: () => void;
@@ -439,7 +392,7 @@ for (const [what, spent] of [['is written whole', true], ['comes to nothing', fa
       if (calls === 1) return claudeAnswer('A frontier village clinging to the hills.');
       return g.opened.then(() => claudeAnswer(spent ? write(promptOf(init)) : 'A frontier village clinging to the hills.')) as unknown as Response;
     }, () => withConsole(null, async (errors) => {
-      const run = await paidRun('openai_gpt_5_2', { type: 'narrative', settlement: SETTLEMENT });
+      const run = await paidRun('anthropic_claude_opus_4_8', { type: 'narrative', settlement: SETTLEMENT });
       const reader = run.res.body!.getReader();
       await readUntil(reader, (l) => l.field === 'thesis' && l.value !== undefined, 1);
       await reader.cancel();
@@ -556,7 +509,7 @@ const reqWithSignal = (body: unknown, signal: AbortSignal) =>
 /** Every provider call waits for the gate, or rejects at once when its own signal aborts. */
 function gatedProvider(g: { opened: Promise<void> }, reply: (url: string) => Response) {
   return (url: string, init: RequestInit) => {
-    if (!url.includes('api.anthropic.com') && !url.includes('api.openai.com')) return new Response('{}', { status: 200 });
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
     return new Promise<Response>((resolve, reject) => {
       const sig = init.signal as AbortSignal | undefined;
       if (sig?.aborted) return reject(new DOMException('aborted', 'AbortError'));
@@ -568,9 +521,9 @@ function gatedProvider(g: { opened: Promise<void> }, reply: (url: string) => Res
 
 const KINDS: Array<[string, string, Record<string, unknown>]> = [
   ['DAILY-LIFE', 'anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT }],
-  ['PROGRESSION', 'openai_gpt_5_2', { type: 'progression', settlement: SETTLEMENT, changeType: 'population', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }],
+  ['PROGRESSION', 'anthropic_claude_haiku_4_5', { type: 'progression', settlement: SETTLEMENT, changeType: 'population', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }],
 ];
-const providerReply = (url: string) => (url.includes('api.openai.com') ? openAiJson() : claudeAnswer('At dawn the bakers light the first ovens.'));
+const providerReply = (_url: string) => providerText('{"thesis":"A frontier village clinging to the hills."}');
 
 for (const [kind, provider, body] of KINDS) {
   scopedEnv.test(`a paid ${kind} run whose client goes before any content, the request's signal silent, completes and is refunded once`, async () => {
@@ -614,7 +567,7 @@ for (const [silent, whole] of [[true, true], [false, true], [true, false], [fals
       let finish!: () => void;
       const finished = new Promise<void>((r) => { finish = r; });
       const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
-      const admin = makeAdminClient('openai_gpt_5_2', (fn) => { if (fn === 'release_ai_spend_reservation') finish(); });
+      const admin = makeAdminClient('anthropic_claude_opus_4_8', (fn) => { if (fn === 'release_ai_spend_reservation') finish(); });
       const res = await handleGenerateNarrative(reqWithSignal({ type: 'narrative', settlement: SETTLEMENT }, ctl.signal), { userClient: user.userClient, adminClient: admin.adminClient });
       await res.body!.getReader().cancel();
       if (!silent) ctl.abort();

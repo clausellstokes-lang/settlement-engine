@@ -11,7 +11,7 @@ import { claudeAnswer, isReading, type KeptRow, type Of271, partAnswer, partsAsk
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co', SUPABASE_ANON_KEY: 'anon_dummy', SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
-  ANTHROPIC_API_KEY: 'sk-ant-stub', OPENAI_API_KEY: 'sk-openai-stub', PURCHASES_OPEN: null, CREDITS_OPEN: null, CREDITS_TESTERS: null,
+  ANTHROPIC_API_KEY: 'sk-ant-stub', PURCHASES_OPEN: null, CREDITS_OPEN: null, CREDITS_TESTERS: null,
 });
 const { handleGenerateNarrative } = await import('./index.ts');
 const { callsOf, notesTokens, planEnhancement, readingTokens, textsOf, textsTokens } = await import('./enhancePlan.ts');
@@ -306,7 +306,7 @@ scopedEnv.test('A FAILED RUN GIVES BACK EXACTLY WHAT WAS TAKEN, once, and is not
 scopedEnv.test("each call names its choice's model and effort and room to think, and nothing the models refuse", async () => {
   for (const [choice, model, effort] of [['quick', 'claude-sonnet-5-6', 'medium'], ['fine', 'claude-opus-5-6', 'medium'], ['finest', 'claude-opus-5-6', 'high'], ['gpt', 'claude-opus-5-6', 'medium']]) {
     const { w, press } = world();
-    await press({ choice, quotedCredits: 60, modelPreference: 'openai_gpt_5_2' });
+    await press({ choice, quotedCredits: 60, modelPreference: 'anthropic_claude_haiku_4_5' });
     assertEquals(w.requests.length, 4); // the opening account; the texts and the notes; the last reading
     for (const { url, headers, body } of w.requests) {
       assertEquals([url, headers['anthropic-version'], body.model, body.output_config], ['https://api.anthropic.com/v1/messages', '2026-10-21', model, { effort }]);
@@ -444,12 +444,38 @@ scopedEnv.test("the maker's own words: written anew from what they wrote, laid o
   const { w, press } = world({ row: { dossier_edits: edits } });
   const { result, enhancement } = (await press({ quotedCredits: 60 })).done!;
   const asked = w.prompts.flatMap(textsAsked);
-  assertEquals([asked.length, asked.find((t) => t.about === 'Ada Moor, miller')], [6, { n: 6, about: 'Ada Moor, miller', is: 'Wants now, on their card', text: 'Sell the Old Mill by spring.', dms: true }]);
+  assertEquals([asked.length, asked.find((t) => t.about === 'Ada Moor, miller')], [6, { n: 6, about: 'Ada Moor, miller', is: 'Wants now, on their card', text: 'Sell the Old Mill by spring.', dms: true, gm: true }]);
   assertEquals(enhancement.words.at(-1), { part: 'card:npc:n1', field: ['goal', 'short'], was: 'Keep the Old Mill.', text: 'Sell the Old Mill by spring. So it stands.' });
   assertEquals([enhancement.over, result.npcs[0].secret.what], [[edits[0]], 'She waters the flour.']); // the record's words, under the entry that took them out
 });
 
 // ── What is held back from readers ──
+
+scopedEnv.test('WHAT ONLY THE GM MAY READ is told to every writer, each text says whose it is, and the last reading looks for it', async () => {
+  const { w, press } = world();
+  await press({ quotedCredits: 60 });
+  const [account, texts, notes, reading] = w.prompts;
+  for (const p of [account, texts, notes, reading]) {
+    assertMatch(p, /THE PLAYERS READ THIS TOO \((?:the whole statement|every text below|the part identityMarkers|every line that is not marked "gm")/);
+    for (const rule of ['a person\'s flaw', 'who is stronger than whom', 'at odds with whom', 'where the defences are thin', 'runs short of', 'a verdict on the state of the place', 'what a past event left behind']) assertEquals(p.includes(rule), true, rule);
+  }
+  assertEquals(textsAsked(texts).filter((t) => t.gm).map((t) => t.text), ['Keep the Old Mill.', 'She waters the flour.']);
+  const marked = reading.split('\n').filter((l) => l.startsWith('{"address":') && l.includes('"gm":true')).map((l) => JSON.parse(l).address.replace(/\..*/, ''));
+  assertEquals([...new Set(marked)].sort(), ['connectionsMap', 'dmCompass', 'frictionPoints', 'narrativeNotes', 't6', 't7']);
+});
+
+scopedEnv.test('a line that told what players may not read is written again; where the new one may not stand either, the words before the run do', async () => {
+  const corrections = [
+    { address: 't5', text: 'The Millers sit in the hall.', told: true }, // written again
+    { address: 't2', text: 'Nobody says.', told: true }, // loses the power's name, so it may not stand
+    { address: 't4', text: 'It burned 77 winters ago.' }, // a mere contradiction, badly mended: the enhanced text stays
+    { address: 'identityMarkers.0', text: 'Guildmaster Ferrick is weak.', told: true },
+  ];
+  const { done } = await world({ write: writer({ reading: JSON.stringify({ corrections }) }) }).press({ quotedCredits: 60 });
+  const { result, enhancement } = done!;
+  assertEquals([result.powerStructure.factions[0].desc, result.pressureSentence, result.history.historicalEvents[0].description], ['The Millers sit in the hall.', TOWN.pressureSentence, 'The old hall burned. So it stands.']);
+  assertEquals([result.identityMarkers, enhancement.words.length, done!.corrected], [['Smoke hangs low in the lanes.'], 6, 1]);
+});
 
 scopedEnv.test('WHO IS HELD BACK IS NAMED BY NO TEXT BUT THEIR OWN: told to every writer, and a text or a sentence that names them is thrown away', async () => {
   const held = { cards: [{ card: 'npc:n1', name: 'Ada Moor' }], texts: [] };

@@ -17,7 +17,6 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
-  OPENAI_API_KEY: 'sk-openai-stub',
 });
 const { handleGenerateNarrative } = await import('./index.ts');
 scopedEnv.release();
@@ -42,10 +41,10 @@ const BODIES: Record<string, Record<string, unknown>> = {
   dailyLife: { type: 'dailyLife', settlement: SETTLEMENT },
   progression: { type: 'progression', settlement: SETTLEMENT, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } },
 };
-// An enhancement asks Claude alone. For the two others the first provider here is the OpenAI one, its peer the other.
-const FIRST = 'api.openai.com';
+/** The one provider there is. */
+const CLAUDE = 'api.anthropic.com';
 const written = (text: string) => new Response(
-  JSON.stringify({ status: 'completed', output_text: text, content: [{ type: 'text', text }], stop_reason: 'end_turn', usage: { input_tokens: 500, output_tokens: 40 } }),
+  JSON.stringify({ content: [{ type: 'text', text }], stop_reason: 'end_turn', usage: { input_tokens: 500, output_tokens: 40 } }),
   { status: 200, headers: { 'Content-Type': 'application/json' } },
 );
 
@@ -67,10 +66,12 @@ type Opts = {
   onLine?: (l: Line, how: { leave: () => Promise<void>; abort: () => void }) => void | Promise<void>;
   /** End the request itself while the database answers this. */
   abortAt?: string;
-  /** The provider asked first. */
+  /** The model the site's own switch names. */
   first?: string;
   /** The run's own deadline. */
   deadlineMs?: number;
+  /** The model the account itself chose, where the site's switch names none. */
+  held?: string;
   /** How long the usage rows take to be written. */
   writeMs?: number;
   /** The account's own day, kept from run to run: what it has cost so far, and its number. */
@@ -106,7 +107,7 @@ async function run(o: Opts) {
     from: (table: string) => ({
       select: () => ({
         eq: () => ({
-          maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: o.first ?? 'openai_gpt_5_2' } } : null, error: null }),
+          maybeSingle: () => Promise.resolve({ data: o.held ? (table === 'profiles' ? { model_preference: o.held } : null) : table === 'system_config' ? { value: { forced_override: o.first ?? 'anthropic_claude_opus_4_8' } } : null, error: null }),
         }),
       }),
       insert: (r: Line[]) => { if (table === 'ai_usage_events') { return new Promise((ok) => setTimeout(() => { rows.push(...r); if (o.day) for (const row of r) o.day.cost += Number(row.estimated_cost_usd); ok({ error: null }); }, o.writeMs ?? 0)); } return Promise.resolve({ error: null }); },
@@ -191,7 +192,7 @@ for (const kind of ['dailyLife', 'progression']) {
       });
       assertEquals(r.inTime, true);
       assertEquals(r.calls.length, r.callsWhenLeft);
-      assertEquals(r.calls.every((c) => c.url.includes(FIRST) && c.signal?.aborted === true), true);
+      assertEquals(r.calls.every((c) => c.url.includes(CLAUDE) && c.signal?.aborted === true), true);
       // What was asked is what is counted: one row for each call that went out.
       assertEquals(r.rows.length, r.calls.length);
     });
@@ -213,7 +214,7 @@ for (const kind of ['progression']) {
       assertEquals(r.inTime, true);
       assertEquals(r.callsWhenLeft > 1, true);
       assertEquals(r.calls.length, r.callsWhenLeft);
-      assertEquals(r.calls.slice(1).every((c) => c.url.includes(FIRST) && c.signal?.aborted === true), true);
+      assertEquals(r.calls.slice(1).every((c) => c.url.includes(CLAUDE) && c.signal?.aborted === true), true);
       assertEquals(r.rows.length, r.calls.length);
       assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 0);
     });
@@ -279,33 +280,26 @@ scopedEnv.test('a wait before a retry ends with the reader: no second call goes 
   assertEquals([r.calls.length, r.rows.length], [1, 1]);
 });
 
-scopedEnv.test('with its reader there, a provider that is down still gives way to its peer', async () => {
-  const r = await run({
-    body: BODIES.progression,
-    answer: (_n, c) => c.url.includes(FIRST) ? Promise.reject(new TypeError('connection reset')) : later(() => written('{}'), 1, c.signal),
+for (const kind of ['narrative', 'dailyLife', 'progression']) {
+  scopedEnv.test(`${kind}: there is no second provider: with Claude down nobody else is asked, the run fails and its credits go back`, async () => {
+    const r = await run({ body: BODIES[kind], answer: () => Promise.reject(new TypeError('connection reset')) });
+    assertEquals([r.inTime, r.calls.length, r.calls.every((c) => c.url.includes(CLAUDE))], [true, kind === 'dailyLife' ? 5 : 1, true]);
+    assertEquals([r.rows.length, r.rows.some((row) => row.fellback || row.provider !== 'anthropic')], [r.calls.length, false]);
+    assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
   });
-  assertEquals(r.inTime, true);
-  assertEquals(r.calls.some((c) => !c.url.includes(FIRST)), true);
-  assertEquals(r.rows.length, r.calls.length);
-});
-
-scopedEnv.test('an enhancement has no peer: with Claude down no other provider is asked, the run fails and its credits go back', async () => {
-  const r = await run({ body: BODIES.narrative, answer: () => Promise.reject(new TypeError('connection reset')) });
-  assertEquals([r.inTime, r.calls.length, r.calls.every((c) => c.url.includes('api.anthropic.com'))], [true, 1, true]);
-  assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
-});
+}
 
 // ── A call cut short is counted all the same ──
 
 /** What a call sent, and the most it may write back, read from the request itself. */
-const mostOf = (init: { input?: string; messages?: Array<{ content: string | Array<{ text: string }> }>; max_tokens?: number; max_output_tokens?: number }) => {
-  const c = init.input ?? init.messages![0].content;
+const mostOf = (init: { messages: Array<{ content: string | Array<{ text: string }> }>; max_tokens: number }) => {
+  const c = init.messages[0].content;
   const text = typeof c === 'string' ? c : c.map((b) => b.text).join('');
-  return { input: new TextEncoder().encode(text).length, output: Number(init.max_tokens ?? init.max_output_tokens) };
+  return { input: new TextEncoder().encode(text).length, output: init.max_tokens };
 };
 
-for (const first of ['openai_gpt_5_2', 'anthropic_claude_opus_4_8']) {
-  scopedEnv.test(`${first.split('_')[0]}: a call cut short is counted at no less than it can have cost, and its credits go back`, async () => {
+for (const first of ['anthropic_claude_haiku_4_5', 'anthropic_claude_opus_4_8']) {
+  scopedEnv.test(`${first.split('_')[2]}: a call cut short is counted at no less than it can have cost, and its credits go back`, async () => {
     const r = await run({
       body: { ...BODIES.dailyLife, settlement: { ...SETTLEMENT, arrivalScene: '\u5b9f'.repeat(800) } },
       first,
@@ -389,19 +383,16 @@ scopedEnv.test('a call that ran out of time is counted as one cut by its reader 
   r.rows.forEach((row, i) => atMost(row, r.calls[i]));
 });
 
-scopedEnv.test("the second provider's call, cut short, is counted too", async () => {
-  const r = await run({
-    body: BODIES.progression,
-    answer: (_n, c) => c.url.includes(FIRST) ? Promise.reject(new TypeError('connection reset')) : later(() => written('{}'), 5_000, c.signal),
-    onLine: async (l, how) => { if (started(l)) { await new Promise((ok) => setTimeout(ok, 10)); await how.leave(); } },
-  });
-  assertEquals([r.inTime, r.calls.length, r.rows.length, r.rows[1].fellback], [true, 2, 2, true]);
-  atMost(r.rows[1], r.calls[1]);
+scopedEnv.test("a preference that is no longer served is Claude's at the same tier: an account that chose the small model pays and is counted as the small one", async () => {
+  for (const [held, model] of [['anthropic_claude_haiku_4_5', 'haiku'], ['chatgpt_fast', 'haiku'], ['another_house_5_mini', 'haiku'], ['another_house_5_2', 'opus'], ['x', 'opus']]) {
+    const r = await run({ body: BODIES.dailyLife, held, answer: (_n, c) => later(() => written('At dawn.'), 1, c.signal) });
+    assertEquals([r.inTime, r.rows.length, r.rows.every((row) => String(row.model).includes(model))], [true, 5, true], held);
+  }
 });
 
 scopedEnv.test('an answer cut at its length is counted at what the provider reported of it', async () => {
   const cut = () => Promise.resolve(new Response(
-    JSON.stringify({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' }, output_text: 'A vill', usage: { input_tokens: 777, output_tokens: 2_600 } }),
+    JSON.stringify({ content: [{ type: 'text', text: 'A vill' }], stop_reason: 'max_tokens', usage: { input_tokens: 777, output_tokens: 2_600 } }),
     { status: 200, headers: { 'Content-Type': 'application/json' } },
   ));
   const r = await run({ body: BODIES.progression, answer: cut });

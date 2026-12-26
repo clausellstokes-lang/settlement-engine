@@ -40,7 +40,7 @@
  *
  *   C. MODEL_PROFILES (+ MODEL_ALIASES)
  *      supabase/functions/generate-narrative/index.ts
- *      8 profiles, 3 Anthropic and 5 OpenAI, each carrying provider + costTier and three
+ *      3 profiles, all Anthropic, each carrying provider + costTier and three
  *      per-phase model ids (thesis / refinement / dailyLife).
  *
  * ─────────────────────────────────────────────────────────────────────────────
@@ -60,13 +60,9 @@
  *       which would not. Both ids get their own entry here rather than being collapsed:
  *       collapsing would hide the exact seam L-2b has to close.
  *
- *   D3. OPENAI IS INVISIBLE TO THE RETENTION CONTRACT. `registerProviderAdapter` demands a
- *       retentionClass and THROWS without one, yet every registration in the tree passes
- *       ANTHROPIC_RETENTION_CLASS. No OpenAI adapter is registered anywhere. List C records
- *       provider and costTier for its five OpenAI profiles and records NO retention posture.
- *       The five OpenAI entries below therefore carry 'bounded' as the conservative floor,
- *       flagged TODO-OWNER: the real posture must be read off OpenAI's current terms at
- *       deploy, never from memory, exactly as list A's own comment instructs for Anthropic.
+ *   D3. A SECOND PROVIDER WITHOUT A RETENTION CLASS — RESOLVED 2026-12-26. List C named five
+ *       models of another provider that declared no retention posture anywhere. That provider
+ *       went out of generate-narrative whole: what a feature works on goes to Anthropic alone.
  *
  *   D4. TIER IS DECLARED IN ONE LIST ONLY, AND THE FALLBACK UNDER-DETERMINES IT. List B is
  *       the only tier statement in the tree, and it names exactly three ids. List C's
@@ -75,8 +71,8 @@
  *       can therefore identify the BOTTOM rung and never the top one.
  *
  *   D5. LIST C IS KEYED BY PREFERENCE KEY, NOT BY MODEL ID. Its keys are preference tokens
- *       (anthropic_claude_opus_4_8, openai_gpt_5_mini, and so on), with MODEL_ALIASES
- *       mapping claude_best / claude_fast / chatgpt_best / chatgpt_fast onto those keys. The
+ *       (anthropic_claude_opus_4_8 and so on), with MODEL_ALIASES
+ *       mapping claude_best / claude_fast onto those keys. The
  *       model id is a VALUE inside the profile. This registry is keyed by MODEL ID; the
  *       preference-key layer stays where it is until L-2b.
  *
@@ -91,7 +87,7 @@
  *       this file is generated into an edge bundle rather than merely written down.
  *
  *   D8. THREE PHASES, ONE ID. List C declares thesis / refinement / dailyLife separately,
- *       and all eight profiles currently set the same id for all three phases. If they ever
+ *       and all three profiles currently set the same id for all three phases. If they ever
  *       diverge, the divergent id needs its own entry here.
  *
  * ─────────────────────────────────────────────────────────────────────────────
@@ -102,11 +98,11 @@
  *           verbatim. Covers claude-opus-4-8 (deep), claude-sonnet-4-5 (balanced),
  *           claude-haiku-4-5 (fast).
  *   Rule 2 (INFERRED): otherwise, costTier 'fast' becomes tierClass 'fast'. Covers
- *           claude-haiku-4-5-20251001, gpt-5-mini, gpt-5-nano, gpt-4.1-mini.
+ *           claude-haiku-4-5-20251001.
  *   Rule 3 (INFERRED, CONSERVATIVE): otherwise, costTier 'standard' becomes 'balanced' and
  *           never 'deep', because of D4: costTier cannot see the top rung, and reading
  *           'deep' out of it would hand an unearned ceiling to a model nobody measured.
- *           Covers claude-sonnet-4-6, gpt-5.2, gpt-4.1.
+ *           Covers claude-sonnet-4-6.
  *
  *   Rule 3 is deliberately blunt, and the ladder design says why it is safe to be blunt: a
  *   tier is a CEILING, and the demonstrated-not-declared law (design §1.2) means the real
@@ -123,7 +119,7 @@
 /**
  * @typedef {'zero'|'bounded'|'training'} RetentionClass
  * @typedef {'fast'|'balanced'|'deep'} TierClass
- * @typedef {'anthropic'|'openai'} ProviderId
+ * @typedef {'anthropic'} ProviderId
  * @typedef {'ANTHROPIC_SUPPORTED_MODELS'|'ROUTING_CLASS_MODEL'|'MODEL_PROFILES'} RegistrySource
  * @typedef {{ id: string, provider: ProviderId, retentionClass: RetentionClass,
  *             tierClass: TierClass, sources: readonly RegistrySource[] }} ModelRegistryEntry
@@ -181,18 +177,6 @@ const ENTRIES = [
   ]),
   // D2: the dated literal list C actually defaults to. Same family as claude-haiku-4-5.
   entry('claude-haiku-4-5-20251001', 'anthropic', 'bounded', 'fast', ['MODEL_PROFILES']),
-
-  // ── OpenAI ─────────────────────────────────────────────────────────────────
-  // D3, TODO-OWNER on every entry below: no OpenAI provider adapter is registered anywhere
-  // in the tree, and MODEL_PROFILES records no retention posture. 'bounded' here is the
-  // conservative floor pending an owner reading of OpenAI's current terms. Until that
-  // reading lands, treat these as UNVERIFIED for any decision the retention class gates,
-  // including the intent atlas ride-along rule (DESIGN_AI_INTENT_ATLAS.md §4.4).
-  entry('gpt-5.2', 'openai', 'bounded', 'balanced', ['MODEL_PROFILES']),
-  entry('gpt-5-mini', 'openai', 'bounded', 'fast', ['MODEL_PROFILES']),
-  entry('gpt-5-nano', 'openai', 'bounded', 'fast', ['MODEL_PROFILES']),
-  entry('gpt-4.1', 'openai', 'bounded', 'balanced', ['MODEL_PROFILES']),
-  entry('gpt-4.1-mini', 'openai', 'bounded', 'fast', ['MODEL_PROFILES']),
 ];
 
 /** @type {Record<string, ModelRegistryEntry>} */

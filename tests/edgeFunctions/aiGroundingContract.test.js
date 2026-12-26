@@ -472,23 +472,21 @@ describe('Tier 6 — AI model strategy is explicit', () => {
     expect(EDGE).toMatch(/DEFAULT_MODEL_PREFERENCE\s*=\s*['"]anthropic_claude_opus_4_8['"]/);
   });
 
-  it('declares provider/model profiles for Anthropic and OpenAI', () => {
+  it('declares its model profiles, all of one provider', () => {
     expect(EDGE).toMatch(/anthropic_claude_opus_4_8[\s\S]{0,240}claude-opus-4-8/);
     expect(EDGE).toMatch(/anthropic_claude_haiku_4_5[\s\S]{0,260}claude-haiku-4-5-20251001/);
-    expect(EDGE).toMatch(/openai_gpt_5_2[\s\S]{0,220}gpt-5\.2/);
+    expect([...EDGE.matchAll(/provider: '(\w+)',/g)].map((m) => m[1])).toEqual(['anthropic', 'anthropic', 'anthropic', 'anthropic']); // the three profiles, and an enhancement's row of use
   });
 
   it('normalizes old preference keys to the explicit catalog', () => {
     expect(EDGE).toMatch(/MODEL_ALIASES/);
     expect(EDGE).toMatch(/claude_best:\s*['"]anthropic_claude_opus_4_8['"]/);
-    expect(EDGE).toMatch(/chatgpt_fast:\s*['"]openai_gpt_5_mini['"]/);
+    expect(EDGE).toMatch(/claude_fast:\s*['"]anthropic_claude_haiku_4_5['"]/);
   });
 
   it('chooses the model from the requested phase on the selected profile', () => {
-    // The provider dispatch resolves the profile from the preference and the
-    // model from the requested phase (moved into dispatch() by the provider-
-    // abstraction refactor; callModel now layers a peer fallback on top).
-    expect(EDGE).toMatch(/MODEL_PROFILES\[preference\]\s*\|\|\s*MODEL_PROFILES\[DEFAULT_MODEL_PREFERENCE\]/);
+    // The profile comes from the preference, one that is no longer served read as Claude's at the same tier.
+    expect(EDGE).toMatch(/const profileKey = normalizeModelPreference\(modelPreference\);\s*const profile = MODEL_PROFILES\[profileKey\];/);
     expect(EDGE).toMatch(/const model = profile\[phase\]/);
   });
 });

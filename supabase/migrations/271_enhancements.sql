@@ -1015,7 +1015,8 @@ end;
 $$;
 revoke all on function public._own_words_placed(jsonb, public.settlements, text[], text) from public, anon, authenticated;
 
--- An entry the enhanced text took the place of, letter for letter, is not laid over it; asked before the face moves an entry's address or words.
+-- An entry the enhanced text took the place of, letter for letter, is not laid over it; asked before the face moves an entry's address or words. And no
+-- reader is sent the notes at the heads of the pages.
 create or replace function public._reader_faced_row(s public.settlements, always boolean)
 returns public.settlements
 language plpgsql
@@ -1023,6 +1024,10 @@ stable
 set search_path = public, pg_temp
 as $$
 begin
+  -- the notes at the heads of the pages are the maker's alone, on every road and for a page shared whole
+  if s.gallery_share_narrated and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object' and (s.ai_data -> 'aiSettlement') ?| array['narrativeNotes', 'tabNotes'] then
+    s.ai_data := s.ai_data #- '{aiSettlement,narrativeNotes}' #- '{aiSettlement,tabNotes}';
+  end if;
   if (s.shared_copy -> '$laid') = 'true'::jsonb and public._enhanced_copy_served(s) and jsonb_typeof(s.dossier_edits) = 'array'
      and jsonb_typeof(s.ai_data #> '{enhancement,over}') = 'array' then
     s.dossier_edits := (select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb) from jsonb_array_elements(s.dossier_edits) with ordinality as e(v, n)

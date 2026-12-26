@@ -121,11 +121,27 @@ function preservationBlockFor(settlement: any): string {
   return `${PRESERVATION_RULES}\n\nSETTLEMENT-SPECIFIC CONSTRAINTS (do not violate any of these):\n- ${dyn.join('\n- ')}`;
 }
 
-const THESIS_INSTRUCTION = `Write a 2-3 sentence IDENTITY STATEMENT for this settlement. In the first sentence, name what it IS at its core — the single specific truth that defines it. In the second (and optional third) sentence, name the central tension or contradiction that animates daily life here. This is the authorial voice that every subsequent description will inherit.
+/**
+ * WHAT ONLY THE DM MAY READ (the owner's rule of 2026-12-26): the players get a copy of the dossier, and none of the texts in it tells any of this.
+ * `which` says which texts those are.
+ */
+const openRule = (which: string) => `THE PLAYERS READ THIS TOO (${which}). None of it tells, or lets a reader work out:
+- a person's flaw, wish or secret;
+- how strong a power is, or who is stronger than whom (who governs is known to all);
+- who is bound to whom, or at odds with whom;
+- where the defences are thin, or that a court, a gaol, healers or a garrison are missing;
+- what the place lives by and could not do without, or runs short of;
+- a verdict on the state of the place;
+- what a past event left behind among the people of today.
+Write instead what a stranger would find there: what is seen, heard, smelt, tasted, made, sold and said aloud.`;
 
-Ground ALL claims in specific data from the context — a specific stressor, a specific faction, a specific trade fact, a specific NPC. If you'd be comfortable writing the same sentence about a different settlement, rewrite it.
+const THESIS_INSTRUCTION = `Write a 2-3 sentence IDENTITY STATEMENT for this settlement. In the first sentence, name what it IS at its core — the single specific truth that defines it. In the second (and optional third) sentence, name what stirs daily life here, as anybody in its streets can see it or hears it said aloud. This is the authorial voice that every subsequent description will inherit.
+
+Ground ALL claims in specific data from the context — a specific place, ware, house, custom, event or crisis. If you'd be comfortable writing the same sentence about a different settlement, rewrite it.
 
 ${HOUSE_STYLE}
+
+${openRule('the whole statement')}
 
 Return ONLY the identity statement. No preamble, no markdown, no headings. Plain prose, one paragraph.`;
 
@@ -403,7 +419,7 @@ function buildThesisPrompt(
 
 ${THESIS_INSTRUCTION}
 ${guidanceBlock(aiGuidance)}${aiGuidance.trim() ? `
-${BRING_IN}tell of it in the statement, in one clause or one sentence more.` : ''}${heldBlock(held, false)}${earlierBlock(earlier, true)}
+${BRING_IN}tell of it in the statement, in one clause or one sentence more.` : ''}${heldBlock(held)}${earlierBlock(earlier, true)}
 ${chronicleBlock(chronicleContext)}
 
 Settlement context:
@@ -1331,14 +1347,12 @@ THE EARLIER NOTES AT THE HEADS OF THE PAGES:
 ${JSON.stringify(stripFencesDeep(earlier.notes), null, 1)}` : ''}`;
 }
 
-/** Who and what no reader may learn of, told to every writer by name. */
-function heldBlock(names: string[], secrets: boolean): string {
-  if (!names.length && !secrets) return '';
+/** Whom and what no reader may learn of, told to every writer by name. */
+function heldBlock(names: string[]): string {
+  if (!names.length) return '';
   return `
 
-KEPT FROM THE PLAYERS (the DM shares this dossier with them; these the DM alone may know):${names.length ? `
-- Name none of these in any text but the one that is about them: ${stripFencesDeep(names).join('; ')}.` : ''}
-- What stands under a secret or a hook, or is marked "held", is told in that text alone: no other text says it or hints at it.`;
+KEPT FROM THE PLAYERS: these the DM alone may know of. Name none of them in any text but the one that is about them: ${stripFencesDeep(names).join('; ')}.`;
 }
 
 /** What the DM's field may ask for that is new, and where it is to be seen. */
@@ -1369,7 +1383,9 @@ RULES FOR EVERY PART BELOW:
 - Where two things you were shown disagree, write neither.
 - ${BRING_IN}let one note at the head of a page and one hook tell of it.
 ${PRESERVATION_RULES}${styled ? `\n\n${HOUSE_STYLE}` : ''}
-${guidanceBlock(aiGuidance)}${heldBlock(held, true)}${earlierBlock(earlier, true)}
+${guidanceBlock(aiGuidance)}${heldBlock(held)}${earlierBlock(earlier, true)}
+
+${openRule('the part identityMarkers; the DM alone reads the other parts, and they may say all of this freely')}
 
 THE PARTS, each with its own task and its own items:
 
@@ -1397,7 +1413,7 @@ function partsOfAnswer(raw: string): Record<string, string> {
 type AskedText = {
   n: number; about: string; is: string; text: string;
   /** The DM wrote it. */ dms?: true;
-  /** No reader of the shared page sees it. */ held?: true;
+  /** The DM alone reads it. */ gm?: true;
   /** What the earlier telling said here, and the record's words of then where they were others. */ earlier?: string; then?: string;
 };
 
@@ -1449,8 +1465,11 @@ STRICT FACT PRESERVATION:
 - Do not invent water infrastructure (wharves, docks, harbours, boats, sailors) unless the context lists port or river access.
 
 ${HOUSE_STYLE}
-${guidanceBlock(aiGuidance)}${heldBlock(held, true)}${earlierBlock(earlier, false)}${earlier ? `
+${guidanceBlock(aiGuidance)}${heldBlock(held)}${earlierBlock(earlier, false)}${earlier ? `
 In a text below, "earlier" is what the earlier telling said in this very place, and "then" what the record said there at the time. Go on from it; do not say it again.` : ''}
+
+${openRule('every text below that is not marked "gm"; one marked "gm" the DM alone reads, and it may say all of this freely')}
+A text whose own words already say such a thing keeps what it says, and adds no more of it. What stands in a text marked "gm" is told in no text without that mark.
 
 THE TEXTS, one to a line:
 ${texts.map((t) => JSON.stringify(stripFencesDeep(t))).join('\n')}
@@ -1473,9 +1492,9 @@ function textsOfAnswer(raw: string): Map<number, string | null> {
   return out;
 }
 
-type ReadLine = { address: string; of?: string; text: string };
+type ReadLine = { address: string; of?: string; /** The DM alone reads it. */ gm?: true; text: string };
 
-/** THE LAST READING: every enhanced text with its address, the record, and one question: what cannot both be true? */
+/** THE LAST READING: every enhanced text with its address, the record, and two questions: what cannot both be true, and what may the players not read? */
 function buildLastReadingPrompt(
   facts: Record<string, unknown>,
   lines: ReadLine[],
@@ -1483,13 +1502,16 @@ function buildLastReadingPrompt(
   aiGuidance = '',
   held: string[] = [],
 ): string {
-  return `You are the last reader of a settlement's dossier for a tabletop RPG, before it goes to the DM. You look for one thing only: contradictions. Take the lines one by one, the first to the last, and hold each against THE RECORD and against every other line about the same person, power, house, ware, event, quarrel or place.
+  return `You are the last reader of a settlement's dossier for a tabletop RPG, before it goes to the DM. You look for two things only: contradictions, and what the players may not read. Take the lines one by one, the first to the last, and hold each against THE RECORD and against every other line about the same person, power, house, ware, event, quarrel or place.
 
 A contradiction is two lines that cannot both be true, or a line that cannot be true beside a fact of THE RECORD: another count, share, year, age, role, owner, side, cause or outcome; a power said to be weak, gone, level or gaining where its share in the record says otherwise; a ware said to be short that is sold away, or fresh where the record says it comes in salted, or the other way round; another word for what the place is (a village is no town); a past quarrel between other sides than its own; a debt owed the other way; a thing said to exist or to be missing against the record; a thing said to be over that still goes on; a sight two lines describe in opposite ways. Count as one also what a careful reader could make true only by a stretch. A difference of tone, a detail one line has and another does not mention, a rumour, a lie told by a person in the text, or a wish is no contradiction.
 
 How to settle one: the fact of the record decides, and among facts the plain ones (names, shares, counts, lists) before the prose; what a person wants or hides, and by what means, is a fact as the record has it. Where no fact decides, the line that most of the others agree with stands, and the one against it is corrected; where it is one against one, correct the line that claims more. Lines under LINES THAT STAND cannot be corrected.
 
-How to correct a line: change as few words as the cure needs. Keep every name and every number that the line rightly holds, its tone and its length. Bring in no name and no number that is not already in the record or the line.${held.length ? `
+How to correct a line: change as few words as the cure needs. Keep every name and every number that the line rightly holds, its tone and its length. Bring in no name and no number that is not already in the record or the line.
+
+${openRule('every line that is not marked "gm"')}
+Where such a line tells one of these, write the whole line again without it, as long as it was, and give the correction "told": true. A line about the guard, the streets, an income or what presses on the place may say of its own matter what it says; the opening account, the arrival, the markers, the powers, the founding and the events may not.${held.length ? `
 Kept from the players, and named in no line but their own: ${stripFencesDeep(held).join('; ')}.` : ''}
 
 THE RECORD:
@@ -1502,7 +1524,7 @@ ${standing.map((l) => JSON.stringify(stripFencesDeep(l))).join('\n') || '(none)'
 LINES TO READ, each with its address:
 ${lines.map((l) => JSON.stringify(stripFencesDeep(l))).join('\n')}
 
-Return ONLY valid JSON: { "corrections": [{ "address": "<the address, exactly>", "text": "<the whole corrected line>" }, ...] }. Where nothing contradicts anything, return { "corrections": [] }. No markdown, no commentary.`;
+Return ONLY valid JSON: { "corrections": [{ "address": "<the address, exactly>", "text": "<the whole corrected line>", "told": true only for a line that told what the players may not read }, ...] }. Where there is nothing to correct, return { "corrections": [] }. No markdown, no commentary.`;
 }
 
 // ── Progression ─────────────────────────────────────────────────────────────
@@ -1848,6 +1870,8 @@ ${JSON.stringify(stripFencesDeep(summary), null, 2)}`;
 ${CACHE_BREAKPOINT}
 ${instruction}
 ${guidanceBlock(aiGuidance)}
+
+${openRule('the whole paragraph')}
 
 Return ONLY the paragraph. No preamble, no markdown, no heading.`;
 }

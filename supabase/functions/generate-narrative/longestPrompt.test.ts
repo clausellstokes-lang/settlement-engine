@@ -13,7 +13,6 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
-  OPENAI_API_KEY: 'sk-openai-stub',
 });
 const { handleGenerateNarrative, MAX_BODY_BYTES, MAX_ENHANCEMENT_PROMPT_CHARS } = await import('./index.ts');
 const { planEnhancement } = await import('./enhancePlan.ts');
@@ -37,6 +36,7 @@ const TOWN: Row = {
 
 /** One run: the answer, what the database was asked, and the length of each prompt sent. */
 async function run(body: Row | string, write: (prompt: string) => string = () => '{}') {
+  const kind = (typeof body === 'string' ? JSON.parse(body) : body).type;
   let finish!: () => void;
   const finished = new Promise<void>((r) => { finish = r; });
   const rpc: string[] = [];
@@ -61,7 +61,7 @@ async function run(body: Row | string, write: (prompt: string) => string = () =>
   const admin: any = {
     rpc: ask,
     from: (table: string) => ({
-      select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: 'openai_gpt_5_2' } } : null, error: null }) }) }),
+      select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: 'anthropic_claude_opus_4_8' } } : null, error: null }) }) }),
       insert: () => Promise.resolve({ error: null }),
     }),
   };
@@ -70,9 +70,12 @@ async function run(body: Row | string, write: (prompt: string) => string = () =>
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
   // deno-lint-ignore no-explicit-any
   (globalThis as any).fetch = (url: unknown, init?: RequestInit) => {
-    if (String(url).includes('api.anthropic.com')) { prompts.push(promptOf(init).length); return Promise.resolve(claudeAnswer(write(promptOf(init)))); }
-    prompts.push(String(JSON.parse(String(init?.body)).input).length);
-    return Promise.resolve(new Response(JSON.stringify({ status: 'completed', output_text: '{}', usage: { input_tokens: 5, output_tokens: 5 } }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    assertEquals(new URL(String(url)).host, 'api.anthropic.com');
+    const prompt = promptOf(init);
+    prompts.push(prompt.length);
+    const text = write(prompt);
+    // the two older kinds read the first block, an enhancement the block of text behind the thinking
+    return Promise.resolve(kind !== 'narrative' ? claudeAnswer(text, { content: [{ type: 'text', text }] }) : claudeAnswer(text));
   };
   console.info = console.error = console.warn = () => {};
   try {

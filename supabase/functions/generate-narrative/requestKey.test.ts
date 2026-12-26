@@ -12,7 +12,6 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
   PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: null,
-  OPENAI_API_KEY: null,
 });
 const { handleGenerateNarrative } = await import('./index.ts');
 scopedEnv.release();

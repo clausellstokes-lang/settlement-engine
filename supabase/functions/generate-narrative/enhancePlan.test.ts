@@ -29,13 +29,18 @@ Deno.test('the texts of a run are those a maker can write by hand: no house, no 
   for (const w of ['The harbour is deep.', 'The road ends here.', 'was founded for its harbour', 'Two claims on one field.', 'It outlasts its neighbours.', 'Keep the Old Mill.', 'He owes Ada Moor.', 'They set prices.', 'Land', 'The church asks for a veto.', 'Purses are cut.']) assertEquals(words.includes(w), true, w);
   for (const w of ['It grinds grain.', 'The Siege holds the road.', 'The bread runs out.', 'It can last.', 'The mill is idle.', 'The granary is full.', 'A deed']) assertEquals(words.includes(w), false, w);
   assertEquals(PLAN.texts.map((t) => t.n), words.map((_, i) => i + 1));
-  assertEquals([by('Land').about, by('Land').is, by('He owes Ada Moor.').held, by('Keep the Old Mill.').held], ['Merchants and Gentry: A deed', 'what is at stake', true, false]);
+  assertEquals([by('Land').about, by('Land').is], ['Merchants and Gentry: A deed', 'what is at stake']);
   for (const settlement of [null, {}, { npcs: {}, stress: 7, history: [] }]) assertEquals(textsOf({ ...RUN, settlement }), []);
 });
 
-Deno.test('a pinned person is asked for nowhere; what is held back is marked for the writer', () => {
+Deno.test('a pinned person is asked for nowhere; what the maker alone reads is marked for the writer: persons, ties, quarrels, tensions, hooks, and every closed card', () => {
   assertEquals(textsOf({ ...RUN, pinnedNpcIds: ['n1'] }).some((t) => t.part === 'card:npc:n1'), false);
-  assertEquals(textsOf({ ...RUN, held: { cards: [{ card: 'npc:n1', name: 'Ada Moor' }], texts: [] } }).filter((t) => t.held).map((t) => t.words), ['Keep the Old Mill.', 'He owes Ada Moor.']);
+  const gm = ['Two claims on one field.', 'The church asks for a veto.', 'Land', 'Keep the Old Mill.', 'He owes Ada Moor.'];
+  assertEquals(PLAN.texts.filter((t) => t.gm).map((t) => t.words), gm);
+  const power = by('They set prices.').part.slice(5);
+  const closed = textsOf({ ...RUN, held: { cards: [{ card: power, name: 'Merchants' }], texts: ['block:history.founding'] } });
+  assertEquals(closed.filter((t) => t.gm && !gm.includes(t.words)).map((t) => t.words), ['They set prices.']);
+  assertEquals(textsOf({ ...RUN, held: { cards: [], texts: [by('It outlasts its neighbours.').part] } }).find((t) => t.words === 'It outlasts its neighbours.')!.gm, true);
 });
 
 Deno.test('an answer is read line by line: each text stands or falls alone, and a line that cannot be read falls alone', () => {

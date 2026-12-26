@@ -39,7 +39,6 @@ const scopedEnv = installScopedTestEnv({
   // `Deno.env.delete` calls, which leak in the opposite direction (stripping a value a later
   // suite relies on); `null` puts them under the same scoped apply/restore as a value.
   ANTHROPIC_API_KEY: null,
-  OPENAI_API_KEY: null,
 });
 // No model keys → the thesis call throws on the real path, exercising the refund.
 

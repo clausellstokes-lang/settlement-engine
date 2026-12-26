@@ -42,7 +42,7 @@ const THESIS_LETTERS = Math.ceil(THESIS_TEXT_TOKENS * LETTERS_PER_TOKEN * 1.5);
 
 type Field = Array<string | number>;
 /** One text of the run: `was` the record's words, `words` those that are printed there now, `card` the card it stands on, if on one. */
-export type Text = { n: number; part: string; field: Field; page: string; kind: string; was: string; words: string; own: boolean; card?: string; about: string; is: string; held: boolean };
+export type Text = { n: number; part: string; field: Field; page: string; kind: string; was: string; words: string; own: boolean; card?: string; about: string; is: string; gm: boolean };
 export type AskedPart = { key: string; payload: unknown };
 /** An earlier enhancement of the same settlement, as enhancement_to_continue (271) hands it out. */
 export type ToContinue = { data?: any; narration?: any; changes?: Array<{ at?: string; acts?: any[] | null; own?: any[] | null } | null> };
@@ -65,6 +65,13 @@ const said = (parts: unknown[]) => parts.filter((x) => typeof x === 'string' && 
 
 const FOUNDING: Record<string, string> = { reason: 'why it was founded', foundedBy: 'who founded it', initialChallenge: 'its first trial', overcoming: 'how it came through', stressNote: 'what the founding left behind' };
 const LEADS = new Map<string, string>(PERSON_LINES.map((l: { field: Field; lead: string }) => [l.field.join('.'), l.lead]));
+
+/**
+ * The kinds of text the maker alone reads (the owner's rule of 2026-12-26): a person's lines, who is tied to whom or at odds with whom, what threatens, what
+ * an event left behind, and every hook. Every other text is read by the players too, but on a card its maker has closed.
+ */
+const GM_KINDS = new Set(['person', 'tie', 'powerTie', 'quarrel', 'recentConflict', 'tension', 'defenseHook', 'outlookHook']);
+const GM_FIELDS = new Set(['plotHooks', 'lastingEffects', 'stressNote']);
 
 /** What a text is about, and what it is, as the writer is told it. */
 function toldOf(settlement: any, part: string, field: Field, kind: string): { about: string; is: string } {
@@ -97,7 +104,7 @@ export function textsOf(run: EnhancementInput): Text[] {
     // an item's row of the table is its list, without the mark
     const row = t.part.startsWith('item:') ? t.part.slice(0, -9) : t.part;
     return { ...t, n: i + 1, ...(card ? { card } : null), ...toldOf(run.settlement, t.part, t.field, t.kind),
-      held: (!!card && cards.has(card)) || alone.has(row) || (t.kind === 'person' && t.field[0] === 'secret') || t.field[0] === 'plotHooks' || t.kind === 'defenseHook' || t.kind === 'outlookHook' };
+      gm: GM_KINDS.has(t.kind) || GM_FIELDS.has(String(t.field[0])) || (!!card && cards.has(card)) || alone.has(row) };
   });
 }
 
@@ -178,7 +185,7 @@ export function thesisPrompt(run: EnhancementInput, plan: { before: Before | nul
 
 export function textsPrompt(texts: Text[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
   const asked = texts.map((t): AskedText => ({
-    n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.held ? { held: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
+    n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.gm ? { gm: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
   }));
   return buildTextsPrompt(asked, thesis, run.summary, run.dynamicPreservation, guidance, heldNames(run.held), before?.earlier ?? null);
 }
@@ -338,23 +345,30 @@ function standingOf(s: any): ReadLine[] {
   return out;
 }
 
-const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is, t.held ? 'held' : '']), text });
+const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is]), ...(t.gm ? { gm: true as const } : null), text });
 /** Tokens of corrections: a fixed room, and more where there is more to read. */
 export const readingTokens = (texts: Text[]) => Math.max(2_000, Math.min(6_000, texts.length * 8));
+
+/** Of the account and the notes, those the players read too. */
+const OPEN_NOTES = new Set(['thesis', 'identityMarkers']);
 
 /** The last reading's prompt over the whole dossier as it stands. */
 export function readingPrompt(run: EnhancementInput, plan: EnhancementPlan, written: Written, notes: Notes, guidance: string): { prompt: string; addresses: Set<string> } {
   const lines: ReadLine[] = [
-    ...noteLines(notes).map(({ part: _part, ...l }) => ({ ...l, text: String(stripTokens(l.text)) })),
+    ...noteLines(notes).map(({ part, text, ...l }) => ({ ...l, ...(OPEN_NOTES.has(part) ? null : { gm: true as const }), text: String(stripTokens(text)) })),
     ...plan.texts.map((t) => numbered(t, written.get(t.n) ?? t.words)),
   ];
   return { prompt: buildLastReadingPrompt(plan.facts, lines, standingOf(run.settlement), guidance, heldNames(run.held)), addresses: new Set(lines.map((l) => l.address)) };
 }
 
-/** Lays the corrections: only at an address that was read, and only through the gate. */
+/**
+ * Lays the corrections: only at an address that was read, and only through the gate. A line that told what the players may not read, and whose
+ * correction may not stand either, does not stand as it is: a text goes back to the words before the run, a marker goes.
+ */
 export function takeCorrections(answer: string, plan: EnhancementPlan, written: Written, notes: Notes, gate: Gate, addresses: Set<string>): { taken: number; refused: Refused } {
   const refused: Refused = [];
   let taken = 0;
+  const gone = new Set<string>();
   for (const c of rows(safeJsonParse(answer)?.corrections).slice(0, 200)) {
     if (typeof c?.address !== 'string' || typeof c.text !== 'string' || !addresses.has(c.address)) {
       refused.push({ address: String(c?.address).slice(0, 80), faults: ['no such line'] });
@@ -365,15 +379,20 @@ export function takeCorrections(answer: string, plan: EnhancementPlan, written: 
       const t = plan.texts[Number(n[1]) - 1];
       const text = cleaned(c.text);
       const faults = wrongWith(gate, t, text);
-      if (faults.length) refused.push({ address: placeOf(t.part, t.field), faults }); else { written.set(t.n, text!); taken += 1; }
+      if (!faults.length) { written.set(t.n, text!); taken += 1; continue; }
+      if (c.told === true && !t.gm) written.delete(t.n);
+      refused.push({ address: placeOf(t.part, t.field), faults });
       continue;
     }
     const text = scrubRegister(c.text);
     const faults = faultsOf(gate, text);
     const keys = c.address.split('.');
     const home = keys.length > 1 ? getByPath(notes, keys.slice(0, -1).join('.')) : notes;
-    if (!faults.length && home && typeof home[keys.at(-1)!] === 'string') { home[keys.at(-1)!] = text; taken += 1; } else refused.push({ address: c.address, faults });
+    if (!faults.length && home && typeof home[keys.at(-1)!] === 'string') { home[keys.at(-1)!] = text; taken += 1; continue; }
+    if (c.told === true && keys[0] === 'identityMarkers') gone.add(c.address);
+    refused.push({ address: c.address, faults });
   }
+  if (gone.size) notes.identityMarkers = rows(notes.identityMarkers).filter((_, i) => !gone.has(`identityMarkers.${i}`));
   return { taken, refused };
 }
 

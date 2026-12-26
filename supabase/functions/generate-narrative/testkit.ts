@@ -113,7 +113,7 @@ export function partsAsked(prompt: string): Array<{ key: string; items: any }> {
     .map((m) => ({ key: m[1], items: JSON.parse(m[2]) }));
 }
 /** The texts a call asks for, as they were shown to the writer. */
-export function textsAsked(prompt: string): Array<{ n: number; about: string; is: string; text: string; dms?: true; held?: true; earlier?: string; then?: string }> {
+export function textsAsked(prompt: string): Array<{ n: number; about: string; is: string; text: string; dms?: true; gm?: true; earlier?: string; then?: string }> {
   const at = prompt.indexOf('\nTHE TEXTS, one to a line:\n');
   if (at < 0) return [];
   return prompt.slice(at).split('\n').filter((l) => l.startsWith('{"n":') && !l.includes('<its number>')).map((l) => JSON.parse(l));

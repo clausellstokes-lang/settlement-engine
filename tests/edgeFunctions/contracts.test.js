@@ -699,12 +699,16 @@ describe('Tier 3.3 — generate-narrative AI invariants', () => {
     expect(src).toMatch(/DEFAULT_MODEL_PREFERENCE\s*=\s*['"]anthropic_claude_opus_4_8['"]/);
     expect(src).toMatch(/MODEL_PROFILES/);
     expect(src).toMatch(/anthropic_claude_opus_4_8/);
-    expect(src).toMatch(/openai_gpt_5_2/);
+  });
+
+  it('knows one provider: no other host, key or model stands anywhere in the function', () => {
+    expect(src).toMatch(/https:\/\/api\.anthropic\.com\//);
+    expect(src).not.toMatch(/openai|gpt-?\d|chatgpt/i); // anchored: the one provider's address is found in the same source above
   });
 
   it('keeps legacy preference aliases as forward-only migration shims', () => {
     expect(src).toMatch(/claude_best:\s*['"]anthropic_claude_opus_4_8['"]/);
-    expect(src).toMatch(/chatgpt_fast:\s*['"]openai_gpt_5_mini['"]/);
+    expect(src).toMatch(/claude_fast:\s*['"]anthropic_claude_haiku_4_5['"]/);
   });
 
   it('uses the selected preference model for thesis, refinement, and daily life calls', () => {

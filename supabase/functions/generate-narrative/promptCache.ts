@@ -1,6 +1,6 @@
 // generate-narrative/promptCache.ts — the prompt cache-breakpoint marker and the
 // provider-side helpers that split/strip it (Anthropic cache_control blocks /
-// OpenAI prefix strip). Extracted verbatim from index.ts; behaviour-identical.
+// marker-free prompt). Extracted verbatim from index.ts; behaviour-identical.
 // A pure leaf shared by prompts.ts (which inserts the marker) and index.ts's
 // provider calls (which consume it).
 
@@ -29,7 +29,7 @@ export function buildAnthropicUserContent(prompt: string): string | AnthropicTex
 }
 
 /** Remove the cache breakpoint for providers that cache prefixes automatically
- *  (OpenAI) or don't support cache_control — yields the original prompt text. */
+ *  — yields the original prompt text. */
 export function stripCacheBreakpoint(prompt: string): string {
   return prompt.split(CACHE_BREAKPOINT).join('');
 }
