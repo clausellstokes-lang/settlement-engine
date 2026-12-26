@@ -23,23 +23,35 @@
  * A `/gallery?slug=X` request merges to `?gallery=1&slug=X` -> unlisted (noindex), or, where X is a
  * settlement of the Gallery (the site's own button copies this form for it too), that settlement's Gallery card.
  * Bare `/gallery` -> the gallery index card.
+ *   { source: '/:path((?!.*\\.).*)', has: [{ type: 'query', key: 'card', value: 'dark' }],
+ *     destination: '/api/meta-shell?site=1&path=:path&card=dark' }
+ * A page of the site shared in the dark look (src/lib/cardMark.js) -> the page's shell with the site's card by night. What this
+ * relies on, as Vercel says and does (docs/project-configuration/vercel-json; its package routing-utils turns the file into routes):
+ *   - `has` reads one part of the query by its key; the documents leave open whether the plain value is met whole, so the resolver
+ *     below reads the mark again and serves the shell unchanged for anything else.
+ *   - a named part of the source goes into the destination (as /gallery/:slug does); the function sees the destination's address.
+ *     That the visitor's own query is added to it is not written in the documents: this destination says `card=dark` itself and does
+ *     not need it; the two gallery rewrites do need it, for the mark as for the ?slug= of a private link.
+ *   - A FILE COMES BEFORE EVERY REWRITE. A page with a prerendered file of its own (/forge, /pricing, /compendium, /about/...;
+ *     scripts/prerender-routes.mjs) is served as that file, mark or none, with the card by day. /home has no file of its own.
  * The PUBLIC /gallery/:slug path keeps its own gallery-meta rewrite (unchanged).
  */
 import {
   buildGalleryMeta,
-  galleryCardImage,
   isValidGallerySlug,
   ORIGIN,
+  siteCard,
   SITE_NAME,
 } from './_galleryMeta.js';
+import { hasCardMark } from '../src/lib/cardMark.js';
 /**
  * Classify a request into a meta-shell KIND from its path + query. The fold's
  * rewrites encode the pattern into query flags (gallery=1); the
  * original path is honored too so the same resolver works for direct tests.
  *
  * @param {{ pathname?: string, searchParams?: URLSearchParams | string }} req
- * @returns {{ kind: 'gallery-index'|'gallery-unlisted'|'none',
- *   slug?: string, noindex: boolean }}
+ * @returns {{ kind: 'gallery-index'|'gallery-unlisted'|'site-dark'|'none',
+ *   slug?: string, path?: string, noindex: boolean }}
  */
 export function resolveMetaRoute(req = {}) {
   const pathname = req.pathname || '';
@@ -58,6 +70,7 @@ export function resolveMetaRoute(req = {}) {
     return { kind: 'gallery-unlisted', slug, noindex: true };
   }
   if (onGallery) return { kind: 'gallery-index', noindex: false };
+  if (p.get('site') === '1' && hasCardMark(p)) return { kind: 'site-dark', path: p.get('path') || '', noindex: false };
 
   return { kind: 'none', noindex: false };
 }
@@ -77,15 +90,16 @@ export function publicRouteOf(route) {
  * to a generic but still per-item card, never leaking anything. Image + URL never
  * need the record.
  *
- * @param {{ kind: string, slug?: string, code?: string, noindex: boolean }} route
+ * @param {{ kind: string, slug?: string, path?: string, code?: string, noindex: boolean }} route
  * @param {object|null} data
- * @param {{ origin?: string, supabaseUrl?: string }} [opts]
- * @returns {{ title: string, description: string, image: string, url: string,
- *   type: string, noindex: boolean } | null}
+ * @param {{ origin?: string, supabaseUrl?: string, dark?: boolean }} [opts]  dark: the address carries the mark of the dark look
+ * @returns {{ title?: string, description?: string, image: string, url: string,
+ *   type?: string, noindex: boolean, dark?: boolean, keepCanonical?: boolean } | null}
  */
 export function buildMetaForKind(route, data, opts = {}) {
   const origin = opts.origin || ORIGIN;
   const supabaseUrl = opts.supabaseUrl || '';
+  const dark = opts.dark === true;
 
   switch (route.kind) {
     case 'gallery-index':
@@ -93,16 +107,24 @@ export function buildMetaForKind(route, data, opts = {}) {
         title: `Gallery · ${SITE_NAME}`,
         description:
           doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse living settlements and realms shared by the SettlementForge community.',
-        image: galleryCardImage('', supabaseUrl), // the site-default card
+        image: siteCard(dark),
         url: `${origin}/gallery`,
         type: 'website',
         noindex: false,
+        dark,
       };
+
+    case 'site-dark': {
+      // The shell this page is served by today, with the site's card by night and its own marked address; its words and its canonical stay.
+      const page = new URL(origin);
+      page.pathname = `/${String(route.path || '').replace(/^\/+/, '')}`;
+      return { image: siteCard(true), url: page.href, noindex: false, dark: true, keepCanonical: true };
+    }
 
     case 'gallery-unlisted': {
       // Reuse the public per-slug card builder (name + coarse facts + per-slug
       // og-image), then force the unlisted URL shape + noindex.
-      const m = buildGalleryMeta(route.slug, data, { origin, supabaseUrl });
+      const m = buildGalleryMeta(route.slug, data, { origin, supabaseUrl, dark });
       return {
         ...m,
         url: `${origin}/gallery?slug=${encodeURIComponent(route.slug)}`,
@@ -111,7 +133,7 @@ export function buildMetaForKind(route, data, opts = {}) {
     }
 
     case 'gallery-public':
-      return { ...buildGalleryMeta(route.slug, data, { origin, supabaseUrl }), noindex: false };
+      return { ...buildGalleryMeta(route.slug, data, { origin, supabaseUrl, dark }), noindex: false };
 
     default:
       return null;

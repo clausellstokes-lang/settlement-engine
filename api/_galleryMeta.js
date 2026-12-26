@@ -28,6 +28,7 @@ import { makersWords, sharedDossierLine, sharedDossierTitle } from '../src/lib/s
 import { settlementCardImage } from '../src/domain/display/tierStockImage.js';
 import { SAMPLE_LISTING } from '../src/data/samples/listing.js';
 import { SAMPLE_NAMES } from '../src/data/samples/names.js';
+import { withCardMark } from '../src/lib/cardMark.js';
 
 export const ORIGIN = 'https://settlementforge.com';
 export const SITE_NAME = 'SettlementForge';
@@ -35,6 +36,15 @@ export const SITE_NAME = 'SettlementForge';
 // matching index.html + src/lib/seo.js. Used as the fallback when a gallery slug
 // has no dynamic per-settlement card.
 const OG_IMAGE_DEFAULT = `${ORIGIN}/og-craft.png`;
+/** The site's own card by night: for an address that carries the mark of the dark look (src/lib/cardMark.js). */
+const OG_IMAGE_NIGHT = `${ORIGIN}/og-craft-night.png`;
+/** The site's own card in a look. @param {boolean} [dark] */
+export const siteCard = (dark = false) => (dark ? OG_IMAGE_NIGHT : OG_IMAGE_DEFAULT);
+
+/** The drawn card's address on the Supabase side (supabase/functions/og-image). */
+const DRAWN_CARD = '/functions/v1/og-image?slug=';
+/** Whether a picture is one of the two the site draws itself, both 1200 x 630. @param {string} image */
+const drawnBySite = (image) => image === OG_IMAGE_DEFAULT || image === OG_IMAGE_NIGHT || image.includes(DRAWN_CARD);
 
 // Slugs are opaque URL-safe ids (migration 008 `_make_public_slug`). This is the
 // SAME bound the og-image edge function applies before it will touch an RPC
@@ -50,24 +60,25 @@ export function isValidGallerySlug(slug) {
 }
 
 /**
- * The picture on the card of a shared settlement (the owner, 2026-12-23: "it should send a picture of whatever image the user put in
- * or the default we have set if they did not"): the picture its maker uploaded for the settlement, else the site's painting for its
- * size. Where the row is not known (the read failed, or the size is none of ours) the card drawn from the link alone stands in (the
- * Supabase `og-image` function), and without that the house card.
+ * The picture on the card of a shared settlement: the one its maker put in for it, whole and bare; else the card drawn over the painting
+ * for its size (the owner, 2026-12-26: "if they use the default gallery image we apply the filter and the paper (light and darkmode)"), by
+ * the Supabase `og-image` function, in the look the address was shared in; else, with no Supabase address, the bare painting; else the
+ * site's own card.
  * @param {string} slug
  * @param {string} [supabaseUrl]
  * @param {{ tier?: string, imageUrl?: string, image_url?: string, gallery_image_url?: string } | null} [dossier]
  * @param {string} [origin]  the site origin, for absolutising a painting's path
+ * @param {boolean} [dark]  the address carries the mark of the dark look
  * @returns {string}
  */
-export function galleryCardImage(slug, supabaseUrl, dossier, origin = ORIGIN) {
-  const own = dossier && (dossier.imageUrl || dossier.image_url || dossier.gallery_image_url);
-  const card = isValidGallerySlug(slug) ? settlementCardImage(own, dossier && dossier.tier) : null;
-  // A crawler stands on another host: a root-relative og:image is simply dropped.
-  if (card) return card.startsWith('/') ? `${origin}${card}` : card;
+export function galleryCardImage(slug, supabaseUrl, dossier, origin = ORIGIN, dark = false) {
+  if (!isValidGallerySlug(slug)) return siteCard(dark);
+  const own = settlementCardImage(dossier && (dossier.imageUrl || dossier.image_url || dossier.gallery_image_url), null);
   // encodeURIComponent is a no-op over the bounded charset: kept as defense in depth, so the bound is the only thing that has to hold.
-  if (supabaseUrl && isValidGallerySlug(slug)) return `${supabaseUrl}/functions/v1/og-image?slug=${encodeURIComponent(slug)}`;
-  return OG_IMAGE_DEFAULT;
+  if (!own && supabaseUrl) return `${supabaseUrl}${DRAWN_CARD}${encodeURIComponent(slug)}${dark ? '&look=night' : ''}`;
+  const card = own || settlementCardImage(null, dossier && dossier.tier);
+  // A crawler stands on another host: a root-relative og:image is simply dropped.
+  return card ? (card.startsWith('/') ? `${origin}${card}` : card) : siteCard(dark);
 }
 
 /**
@@ -102,14 +113,15 @@ export function sampleCardFacts(slug) {
  * @param {string} slug
  * @param {{ name?: string, tier?: string, publishedAt?: string, summary?: string, description?: string, imageUrl?: string, maker?: string | null,
  *           settlement?: { name?: string, population?: number } } | null} dossier
- * @param {{ origin?: string, supabaseUrl?: string }} [opts]
- * @returns {{ title: string, cardTitle?: string, description: string, image: string, imageAlt?: string, url: string, type: string }}
+ * @param {{ origin?: string, supabaseUrl?: string, dark?: boolean }} [opts]  dark: the address carries the mark of the dark look
+ * @returns {{ title: string, cardTitle?: string, description: string, image: string, imageAlt?: string, url: string, type: string, dark: boolean }}
  */
 export function buildGalleryMeta(slug, dossier, opts = {}) {
   const origin = opts.origin || ORIGIN;
   const supabaseUrl = opts.supabaseUrl || '';
   const url = isValidGallerySlug(slug) ? `${origin}/gallery/${encodeURIComponent(slug)}` : `${origin}/gallery`;
-  const image = galleryCardImage(slug, supabaseUrl, dossier, origin);
+  const dark = opts.dark === true;
+  const image = galleryCardImage(slug, supabaseUrl, dossier, origin, dark);
 
   const name = dossier?.name || dossier?.settlement?.name || '';
   if (!name) {
@@ -119,6 +131,7 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
       image,
       url,
       type: 'article',
+      dark,
     };
   }
 
@@ -133,6 +146,7 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
     imageAlt: `${name}: a settlement shared on ${SITE_NAME}`,
     url,
     type: 'article',
+    dark,
   };
 }
 
@@ -181,7 +195,8 @@ function upsertMeta(html, attr, key, value) {
  * The fetched shell is the prerendered index.html, which carries the HOMEPAGE
  * canonical — leaving it in place tells crawlers to fold every dynamically
  * served gallery/world card into `/`. A served page must claim ITSELF as
- * canonical, so this is kept in lockstep with og:url by injectGalleryMeta.
+ * canonical, so this is kept in lockstep with og:url by injectGalleryMeta (the
+ * mark of the dark look aside, which og:url alone carries).
  */
 function upsertCanonical(html, href) {
   const tag = `<link rel="canonical" href="${escapeAttr(href)}" />`;
@@ -193,8 +208,11 @@ function upsertCanonical(html, href) {
 /**
  * Inject per-slug OG/Twitter meta into a full index.html string. Rewrites the
  * document <title>, description, and the og:/twitter: title/description/image plus
- * og:url/og:type — and the rel=canonical link, which always equals og:url so a
- * crawler can never fold a served card into the homepage. Pure: same input →
+ * og:url/og:type — and the rel=canonical link, which equals og:url so a
+ * crawler can never fold a served card into the homepage. `meta.dark`: og:url
+ * alone carries the mark of the dark look as well, because some crawlers fetch
+ * that address again; the canonical never does. `meta.keepCanonical`: the shell's
+ * own canonical stands (a page of the site served by night). Pure: same input →
  * same output. Unknown/empty meta returns the html unchanged.
  *
  * `meta.noindex` (V-20 unlisted class): stamp `robots: noindex, nofollow` over the
@@ -202,11 +220,11 @@ function upsertCanonical(html, href) {
  * is still built) yet never enters a search index. Backward compatible — omitted
  * for the public gallery path, which stays indexable.
  *
- * The shell declares the house card's width and height; a page with a picture of its own takes both lines out, so no crawler
- * cuts a settlement's picture to another picture's size.
+ * The shell declares the house card's width and height, 1200 x 630, and a drawn card has the same; a maker's own picture and a bare
+ * painting take both lines out, so no crawler cuts a settlement's picture to another picture's size.
  *
  * @param {string} html — the built index.html
- * @param {{ title?: string, cardTitle?: string, description?: string, image?: string, imageAlt?: string, url?: string, type?: string, noindex?: boolean }} meta
+ * @param {{ title?: string, cardTitle?: string, description?: string, image?: string, imageAlt?: string, url?: string, type?: string, noindex?: boolean, dark?: boolean, keepCanonical?: boolean }} meta
  * @returns {string}
  */
 export function injectGalleryMeta(html, meta) {
@@ -227,13 +245,17 @@ export function injectGalleryMeta(html, meta) {
   if (meta.image) {
     out = upsertMeta(out, 'property', 'og:image', meta.image);
     out = upsertMeta(out, 'name', 'twitter:image', meta.image);
-    if (meta.image !== OG_IMAGE_DEFAULT) out = out.replace(/[ \t]*<meta\s+property=["']og:image:(?:width|height|type)["'][^>]*>\r?\n?/gi, '');
+    if (!drawnBySite(meta.image)) out = out.replace(/[ \t]*<meta\s+property=["']og:image:(?:width|height|type)["'][^>]*>\r?\n?/gi, '');
+    else if (meta.image.includes(DRAWN_CARD)) {
+      out = upsertMeta(out, 'property', 'og:image:width', '1200');
+      out = upsertMeta(out, 'property', 'og:image:height', '630');
+    }
     if (meta.imageAlt) out = upsertMeta(out, 'property', 'og:image:alt', meta.imageAlt);
   }
-  // canonical rides og:url in lockstep — a served page is its OWN canonical.
+  // canonical rides og:url in lockstep — a served page is its OWN canonical; og:url alone carries the look.
   if (meta.url) {
-    out = upsertMeta(out, 'property', 'og:url', meta.url);
-    out = upsertCanonical(out, meta.url);
+    out = upsertMeta(out, 'property', 'og:url', withCardMark(meta.url, meta.dark === true));
+    if (!meta.keepCanonical) out = upsertCanonical(out, meta.url);
   }
   if (meta.type) out = upsertMeta(out, 'property', 'og:type', meta.type);
   // Unlisted (V-20): keep it out of the index while still unfurling. Supersedes

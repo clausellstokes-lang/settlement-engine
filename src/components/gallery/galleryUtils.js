@@ -159,12 +159,8 @@ export function activeFilterCount(filters = {}) {
   }, 0);
 }
 
-/** Public URL for a gallery dossier slug (matches ShareToGallery's link form). */
-export function galleryUrlFor(slug) {
-  const path = `/gallery?slug=${encodeURIComponent(slug || '')}`;
-  if (typeof window === 'undefined') return path;
-  return `${window.location.origin}${path}`;
-}
+/** Public URL for a gallery dossier slug (matches ShareToGallery's link form), in the look that stands at the press. */
+export const galleryUrlFor = sharedAddress;
 
 /**
  * V-13 FEATURED — HIDDEN-UNTIL-OCCUPIED (the no-fake-names honesty): a Featured
@@ -226,3 +222,5 @@ export function galleryFilterWithheld(key) {
 // DOORS 28 (U3): at the END, so no cited line moves.
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
+// The one maker of the addresses the site hands out: with the mark of the dark look where that stands (lib/cardMark.js).
+import { sharedAddress } from '../../lib/publicAddress.js';

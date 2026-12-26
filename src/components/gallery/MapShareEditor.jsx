@@ -34,6 +34,7 @@ import Button from '../primitives/Button.jsx';
 import {
   BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, RED, INK, BODY, MUTED } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { sharedAddress } from '../../lib/publicAddress.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { t } from '../../copy/index.js';
@@ -50,12 +51,6 @@ function shareWords(e, line) {
 /** The tags field without the two tags that tell of the realm's wars. */
 function withoutWarTags(text) {
   return text.split(',').map(tag => tag.trim()).filter(tag => tag && !/^(at war|peaceful)$/i.test(tag)).join(', ');
-}
-
-function publicUrlFor(slug) {
-  const path = `/gallery?slug=${encodeURIComponent(slug)}`;
-  if (typeof window === 'undefined') return path;
-  return `${window.location.origin}${path}`;
 }
 
 function Field({ label, htmlFor, children }) {
@@ -426,7 +421,7 @@ export default function MapShareEditor({
 
   function handleCopy() {
     if (!slug || typeof navigator === 'undefined' || !navigator.clipboard) return;
-    navigator.clipboard.writeText(publicUrlFor(slug))
+    navigator.clipboard.writeText(sharedAddress(slug))
       .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
       .catch(() => { /* clipboard refused; nothing to do */ });
   }

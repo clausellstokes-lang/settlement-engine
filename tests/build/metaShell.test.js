@@ -59,12 +59,13 @@ describe('the unlisted class UNFURLS but never indexes (V-20)', () => {
 
   // RE-AIMED (the owner, 2026-12-23: the picture uploaded for the settlement, "or the default we have set if they did not"): the drawn
   // card stood on both lines; the site's painting for a town stands now. A private link's maker gives no picture.
-  it('builds a real per-item card (title + coarse facts + the painting for its size) yet flags noindex', () => {
+  it('builds a real per-item card (title + coarse facts + the card drawn for it) yet flags noindex', () => {
     const m = buildMetaForKind(route, dossier, { supabaseUrl: SUPA });
     // Unfurls as ITSELF: the party sees the settlement, not a generic card.
     expect(m.title).toContain('Duskhollow');
     expect(m.description).toContain('Duskhollow');
-    expect(m.image).toBe(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
+    // RE-AIMED (the owner, 2026-12-26): the card drawn over the painting, with the server at hand
+    expect(m.image).toBe(`${SUPA}/functions/v1/og-image?slug=cryptoSlug42`);
     // Reachable only by exact link: the URL keeps the ?slug= form, and noindex.
     expect(m.url).toBe(`${ORIGIN}/gallery?slug=cryptoSlug42`);
     expect(m.noindex).toBe(true);
@@ -91,11 +92,15 @@ describe('the unlisted class UNFURLS but never indexes (V-20)', () => {
     const m = buildMetaForKind(route, dossier, { supabaseUrl: SUPA });
     const out = injectGalleryMeta(shell, m);
     expect(out).toMatch(/<meta name="robots" content="noindex, nofollow"/);
-    // The card is still present (unfurl works): title + the painting injected, not at the house card's size.
+    // The card is still present (unfurl works): title + the drawn card, at its own size (RE-AIMED with the picture, the owner, 2026-12-26).
     expect(out).toContain('og:title" content="Duskhollow');
-    expect(out).toContain(`og:image" content="${ORIGIN}${TIER_STOCK_IMAGES.village}"`);
+    expect(out).toContain(`og:image" content="${SUPA}/functions/v1/og-image?slug=cryptoSlug42"`);
+    expect(out).toMatch(/og:image:width" content="1200"/);
+    // with no server at hand the bare painting stands, and no size is said of it
+    const bare = injectGalleryMeta(shell, buildMetaForKind(route, dossier, {}));
+    expect(bare).toContain(`og:image" content="${ORIGIN}${TIER_STOCK_IMAGES.village}"`);
     // anchored: the line above finds the card's own picture in the same page
-    expect(out).not.toMatch(/og:image:(?:width|height)/);
+    expect(bare).not.toMatch(/og:image:(?:width|height)/);
   });
 });
 
@@ -238,6 +243,75 @@ describe('the meta-shell + gallery-meta HANDLERS serve what the pure halves prom
     const r2 = await galleryMetaHandler(new Request('https://x.test/api/gallery-meta?slug=abc'));
     expect(r2.status).toBe(302);
     expect(r2.headers.get('location')).toBe('https://x.test/');
+  });
+});
+
+// THE LOOK A LINK IS SHARED IN (the owner, 2026-12-26): the mark is card=dark (src/lib/cardMark.js) and the light look has none.
+describe('an address shared in the dark look', () => {
+  const NIGHT = `${ORIGIN}/og-craft-night.png`;
+  const HTML = '<html><head><title>SF</title><link rel="canonical" href="https://settlementforge.com/" /><meta property="og:url" content="https://settlementforge.com/" />'
+    + '<meta property="og:image" content="https://settlementforge.com/og-craft.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />'
+    + '<meta name="robots" content="noai, noimageai" /></head><body></body></html>';
+  const head = (html) => ({
+    image: (html.match(/og:image" content="([^"]*)"/) || [])[1],
+    url: (html.match(/og:url" content="([^"]*)"/) || [])[1],
+    canonical: (html.match(/rel="canonical" href="([^"]*)"/) || [])[1],
+    width: (html.match(/og:image:width" content="([^"]*)"/) || [])[1],
+  });
+  const serve = async (address) => {
+    vi.stubGlobal('fetch', vi.fn(async (url) => (String(url).endsWith('/index.html') ? new Response(HTML) : new Response('', { status: 404 }))));
+    const res = await metaShellHandler(new Request(`https://x.test${address}`));
+    return { res, html: await res.text() };
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('a page of the site gets the card by night and its own marked og:url, and keeps the canonical it had', async () => {
+    const { res, html } = await serve('/api/meta-shell?site=1&path=home&card=dark');
+    expect(head(html)).toEqual({ image: NIGHT, url: 'https://x.test/home?card=dark', canonical: 'https://settlementforge.com/', width: '1200' });
+    expect(res.headers.get('x-robots-tag')).toBeNull();
+    // a mark the visitor's own query brings beside the destination's is one mark still
+    expect(head((await serve('/api/meta-shell?site=1&path=gallery/by/Sam&card=dark&card=dark')).html).url).toBe('https://x.test/gallery/by/Sam?card=dark');
+  });
+
+  it('any other value, and none, serves the shell to the letter', async () => {
+    for (const query of ['', '&card=light', '&card=darker', '&card=DARK', '&card=']) expect((await serve(`/api/meta-shell?site=1&path=home${query}`)).html, query).toBe(HTML);
+  });
+
+  it('a path can never lead the address off the site', async () => {
+    for (const path of ['//evil.test/x', 'https://evil.test', '/\\evil.test', '..//evil.test', '"><script>']) {
+      const { html } = await serve(`/api/meta-shell?site=1&card=dark&path=${encodeURIComponent(path)}`);
+      expect(new URL(head(html).url).origin, path).toBe('https://x.test');
+      expect(html, path).not.toContain('<script>');
+    }
+  });
+
+  it('the Gallery and a private link carry the mark in og:url alone, and the private one stays out of index and cache', async () => {
+    expect(head((await serve('/api/meta-shell?gallery=1&card=dark')).html)).toEqual({ image: NIGHT, url: 'https://x.test/gallery?card=dark', canonical: 'https://x.test/gallery', width: '1200' });
+    const { res, html } = await serve('/api/meta-shell?gallery=1&slug=s3cr3t&card=dark');
+    expect(head(html).url).toBe('https://x.test/gallery?slug=s3cr3t&amp;card=dark');
+    expect(head(html).canonical).toBe('https://x.test/gallery?slug=s3cr3t');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+    expect(res.headers.get('cache-control')).toBe('private, no-store');
+    expect(buildMetaForKind(resolveMetaRoute({ pathname: '/gallery', searchParams: 'slug=s3cr3t' }), null, { supabaseUrl: SUPA, dark: true }).image).toBe(`${SUPA}/functions/v1/og-image?slug=s3cr3t&look=night`);
+  });
+
+  it('the page of a settlement of the Gallery reads the mark too', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(HTML)));
+    const html = await (await galleryMetaHandler(new Request('https://x.test/api/gallery-meta?slug=oakmere&card=dark'))).text();
+    expect(head(html).url).toBe('https://x.test/gallery/oakmere?card=dark');
+    expect(head(html).canonical).toBe('https://x.test/gallery/oakmere');
+  });
+
+  it('one rewrite leads there: for the mark alone, after the Gallery\'s two and before the last', () => {
+    const { rewrites } = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+    expect(rewrites.map((r) => r.destination)).toEqual(['/api/gallery-meta?slug=:slug', '/api/meta-shell?gallery=1', '/api/meta-shell?site=1&path=:path&card=dark', '/index.html']);
+    expect(rewrites[2].has).toEqual([{ type: 'query', key: 'card', value: 'dark' }]);
+    // the same addresses as the last one: none with a dot in it
+    expect(rewrites[2].source).toBe(rewrites[3].source.replace('/(', '/:path('));
+  });
+
+  it('both functions have the form that Vercel calls with a web request', () => {
+    for (const handler of [metaShellHandler, galleryMetaHandler]) expect(handler.fetch).toBe(handler);
   });
 });
 

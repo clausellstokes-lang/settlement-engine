@@ -34,6 +34,11 @@
   "rewrites": [
     { "source": "/gallery/:slug", "destination": "/api/gallery-meta?slug=:slug" },
     { "source": "/gallery", "destination": "/api/meta-shell?gallery=1" },
+    {
+      "source": "/:path((?!.*\\.).*)",
+      "has": [{ "type": "query", "key": "card", "value": "dark" }],
+      "destination": "/api/meta-shell?site=1&path=:path&card=dark"
+    },
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
   ],
   "headers": [

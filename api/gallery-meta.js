@@ -24,6 +24,7 @@
  * @returns {Promise<Response>}
  */
 import { buildGalleryMeta, cardFactsOf, injectGalleryMeta, sampleCardFacts } from './_galleryMeta.js';
+import { hasCardMark } from '../src/lib/cardMark.js';
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
 const SUPABASE_ANON = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
@@ -71,7 +72,7 @@ async function fetchIndexHtml(origin) {
   }
 }
 
-export default async function handler(request) {
+async function handler(request) {
   const url = new URL(request.url);
   const slug = url.searchParams.get('slug') || '';
   const origin = url.origin;
@@ -86,7 +87,7 @@ export default async function handler(request) {
   }
 
   const dossier = await fetchDossier(slug);
-  const meta = buildGalleryMeta(slug, dossier, { origin, supabaseUrl: SUPABASE_URL });
+  const meta = buildGalleryMeta(slug, dossier, { origin, supabaseUrl: SUPABASE_URL, dark: hasCardMark(url.searchParams) }); // ?card=dark: shared in the dark look
   const out = injectGalleryMeta(html, meta);
 
   return new Response(out, {
@@ -100,3 +101,7 @@ export default async function handler(request) {
     },
   });
 }
+
+// THE FORM VERCEL CALLS WITH A `Request`: a default export that has `fetch` (its Node.js runtime's documents name this and the named
+// GET, POST... and no other). A plain function is called with Node's own request and response, and `new URL(request.url)` then throws.
+export default Object.assign(handler, { fetch: handler });

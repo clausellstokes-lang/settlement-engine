@@ -59,7 +59,8 @@ describe('buildGalleryMeta', () => {
     expect(meta.url).toBe(`${ORIGIN}/gallery/oakmere`);
     // RE-AIMED (the owner, 2026-12-23: "it should send a picture of whatever image the user put in or the default we have set if they
     // did not"): the drawn card stood here; the site's painting for a town stands now
-    expect(meta.image).toBe(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
+    // RE-AIMED (the owner, 2026-12-26: "if they use the default gallery image we apply the filter and the paper"): the card drawn over it
+    expect(meta.image).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere`);
     expect(meta.type).toBe('article');
   });
 
@@ -104,10 +105,11 @@ describe('buildGalleryMeta', () => {
 
   // THE CARD OF A SHARED LINK (the owner, 2026-12-23): the picture uploaded for the settlement, else the painting for its size; the
   // maker's own short description, else the line of size and people
-  test('with the server at hand too, the uploaded picture comes first, then the painting, and the drawn card only where the row is not known', () => {
+  // RE-AIMED (the owner, 2026-12-26): with the server at hand the card drawn over the painting stands where the bare painting stood
+  test('with the server at hand, the uploaded picture comes first, and the drawn card stands wherever there is none', () => {
     const own = 'https://proj.supabase.co/storage/v1/object/public/gallery-images/u/cover.jpg';
     expect(galleryCardImage('slug', SUPA, { tier: 'town', gallery_image_url: own }, ORIGIN)).toBe(own);
-    for (const tier of TIER_ORDER) expect(galleryCardImage('slug', SUPA, { tier, imageUrl: '' }, ORIGIN), tier).toBe(`${ORIGIN}${tierStockImage(tier)}`);
+    for (const tier of TIER_ORDER) expect(galleryCardImage('slug', SUPA, { tier, imageUrl: ' ' }, ORIGIN), tier).toBe(`${SUPA}/functions/v1/og-image?slug=slug`);
     expect(galleryCardImage('slug', SUPA, null, ORIGIN)).toBe(`${SUPA}/functions/v1/og-image?slug=slug`);
     expect(galleryCardImage('slug', SUPA, { tier: 'atlantis' }, ORIGIN)).toBe(`${SUPA}/functions/v1/og-image?slug=slug`);
   });
@@ -450,10 +452,11 @@ describe('the served head of a shared settlement', () => {
   };
   const ROW = { name: 'Oakmere', tier: 'town', population: 640, gallery_description: '', gallery_image_url: null, author_name: 'not_this_one', maker_name: null, data: { seed: 'never-said' } };
 
-  test('size, people and the painting from the public row; nothing of the record itself', async () => {
+  // RE-AIMED (the owner, 2026-12-26): the card drawn over the painting stands where the bare painting stood
+  test('size, people and the drawn card from the public row; nothing of the record itself', async () => {
     const { html, asked } = await served({ get_gallery_dossier: [ROW], get_gallery_summaries: [] });
     expect(html).toContain('content="Oakmere, a town of 640 people. Forged and shared on SettlementForge."');
-    expect(html).toContain(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
+    expect(html).toContain(`<meta property="og:image" content="${SUPA}/functions/v1/og-image?slug=oakmere" />`);
     // anchored: the lines above find the card's own words and picture in the same page
     expect(html).not.toMatch(/never-said|not_this_one/);
     expect(html).toContain('<meta property="og:title" content="Oakmere" />');
@@ -475,5 +478,40 @@ describe('the served head of a shared settlement', () => {
   test('a Summary that cannot be read leaves the rest of the card as it is; a row that cannot be read gives the drawn card', async () => {
     expect((await served({ get_gallery_dossier: [ROW] })).html).toContain('Oakmere, a town of 640 people.');
     expect((await served({})).html).toContain(`${SUPA}/functions/v1/og-image?slug=oakmere`);
+  });
+});
+
+// THE LOOK A LINK IS SHARED IN (the owner, 2026-12-26): the address carries the sharer's dark look as card=dark (src/lib/cardMark.js)
+describe('the card of an address shared in the dark look', () => {
+  const own = 'https://cdn.example/oakmere.jpg';
+  const NIGHT = `${ORIGIN}/og-craft-night.png`;
+  const SHELL = SAMPLE_HTML.replace('<meta name="twitter:card"', '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta name="twitter:card"');
+  const card = (html) => (html.match(/og:image" content="([^"]*)"/) || [])[1];
+  const sizes = (html) => (html.match(/og:image:(?:width|height)" content="(\d+)"/g) || []).map((m) => m.replace(/\D/g, ''));
+
+  test('the drawn card is asked for by night; a picture of the maker, and a bare painting, are the same in both looks', () => {
+    expect(galleryCardImage('oakmere', SUPA, { tier: 'town' }, ORIGIN, true)).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere&look=night`);
+    expect(galleryCardImage('oakmere', SUPA, null, ORIGIN, true)).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere&look=night`);
+    expect(galleryCardImage('oakmere', SUPA, { tier: 'town', imageUrl: own }, ORIGIN, true)).toBe(own);
+    expect(galleryCardImage('oakmere', '', { tier: 'town' }, ORIGIN, true)).toBe(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
+    expect(galleryCardImage('oakmere', '', null, ORIGIN, true)).toBe(NIGHT);
+    expect(galleryCardImage('a b/c', SUPA, null, ORIGIN, true)).toBe(NIGHT);
+  });
+
+  test('og:url carries the mark and the canonical address never does', () => {
+    const out = injectGalleryMeta(SHELL, buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town' }, { origin: ORIGIN, supabaseUrl: SUPA, dark: true }));
+    expect(out).toContain(`<meta property="og:url" content="${ORIGIN}/gallery/oakmere?card=dark" />`);
+    expect(out).toContain(`<link rel="canonical" href="${ORIGIN}/gallery/oakmere" />`);
+    expect(card(out)).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere&amp;look=night`);
+  });
+
+  test('a drawn card and both cards of the site are declared 1200 x 630, a picture of the maker is not', () => {
+    const served = (dossier, dark, html = SHELL) => injectGalleryMeta(html, buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', ...dossier }, { origin: ORIGIN, supabaseUrl: SUPA, dark }));
+    for (const dark of [false, true]) {
+      expect(sizes(served({}, dark)), `drawn, dark ${dark}`).toEqual(['1200', '630']);
+      expect(sizes(served({}, dark, SAMPLE_HTML)).sort(), `drawn over a shell with no size, dark ${dark}`).toEqual(['1200', '630']);
+      expect(sizes(served({ imageUrl: own }, dark)), `the maker's, dark ${dark}`).toEqual([]);
+    }
+    expect(sizes(injectGalleryMeta(SHELL, { image: NIGHT }))).toEqual(['1200', '630']);
   });
 });
