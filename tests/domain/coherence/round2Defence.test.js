@@ -79,7 +79,7 @@ const CLASSES = [
   ['1: visitors do not wait long where Power says that the hall is quick', (p) => p.quick && LONG_WAIT.test(p.life)],
   ['2: the order among the powers is not good where one of them takes no more orders', (p) => /no longer takes? the hall's orders|takes? no more orders from the hall/.test(p.account) && ['Adequate', 'Surplus', 'Strong'].includes(p.order)],
   ['a curfew: nobody walks at any hour where a quarrel names one', (p) => p.curfew && /at any hour(?! is)|walk about after dark/.test(p.defence.replace(/Whoever walks out of [^.]*\./g, ''))],
-  ['3: gangs that back the power at the head of the crime are not its rivals', (p) => p.gangLines.some((/** @type {string} */ l) => !/among themselves|with one another/.test(l)) || p.served && /rival gangs contest|Rival gangs dispute|Rival crews|fighting over who runs/.test(p.defence)],
+  ['3: gangs that back the power at the head of the crime are not its rivals', (p) => p.gangLines.some((/** @type {string} */ l) => !/among themselves|one another/.test(l)) || p.served && /rival gangs contest|Rival gangs dispute|Rival crews|fighting over who runs/.test(p.defence)],
 ];
 
 /** @type {Array<{ seed: string, page: ReturnType<typeof read> }>} */ const BORN = []; /** @type {typeof BORN} */ const CHANGED = [];
