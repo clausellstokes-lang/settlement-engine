@@ -29,6 +29,7 @@ import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAG
 import { cap, label, safe } from '../lib/format.js';
 import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { scoreWordPrinted } from '../../domain/display/townText.js'; import { scoreBand } from '../../domain/display/defenseScoreBands.js';
+import { crisesNamed } from '../../domain/display/crisesShown.js';
 import { crisisNameShown, foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
 import { capabilityNameShown, capabilityStatusShown, criminalHouseShown, criminalPowerNamed } from '../../domain/display/defenceWordsShown.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a force's house through the door
@@ -95,6 +96,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
   const capabilities = orderByName((d.supportingCapabilities || []).filter((sc) => sc.label !== 'Economic Backing'), (sc) => String(capabilityNameShown(sc.label))); // T2-23: Economic Backing restates the threat row Economic Survival; dropped as on screen
 
   // Criminal capture prints in Power Structure since the UX consolidation (T2-20 parity).
+  const crisesHere = crisesNamed(d.stress); // ROUND 2 (5): every crisis in force, as the page names them
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
@@ -110,10 +112,10 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
 
       {/* ── Military status override ──────────────────────────────── */}
       {(d.militaryStress || has('status')) && (
-        <Callout tone="bad" kicker="Active crisis">
+        <Callout tone="bad" kicker={crisesHere.word}>
           {d.militaryStress && (
             <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['11'] }}>
-              {safe(statusCase(crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label) || cap(d.militaryStress.icon || 'Active')))}
+              {safe(statusCase(crisesHere.names || crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label) || cap(d.militaryStress.icon || 'Active')))}
             </Text>
           )}
           {d.militaryStress?.summary && (

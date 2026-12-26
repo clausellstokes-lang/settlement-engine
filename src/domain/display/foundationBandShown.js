@@ -76,6 +76,7 @@ export function foundationCapOf(settlement, key) {
  */
 export function foundationBandShown(settlement, key, band) {
   if (key === 'trade_connectivity') return band === 'collapsed' && tradeArrivesOnPage(settlement) ? 'critical' : band;
+  if (key === 'faction_power') return powersOrderShown(settlement, band); // ROUND 2 (2)
   if (key === 'law_order') return lawBandOf(settlement) ?? band; // BAR5-SAFETY (ruling LB2): the law row's band has ONE home, `facts/lawBand.js`
   const cap = foundationCapOf(settlement, key);
   if (!cap || !Object.hasOwn(RANK, band)) return band;
@@ -97,3 +98,33 @@ export function tradeArrivesOnPage(settlement) {
   } catch { return false; }
 }
 import { crimeWaveStands, lawBandOf } from '../facts/lawBand.js'; // BAR5-SAFETY (ruling LB2): at the END, no line above moves; BAR6-CRIME: the crime wave's one reading
+
+// ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/again-defence.md, class 2) ── at the END, so no cited line above moves.
+import { causalBand, deriveSystemVariable } from '../causalState.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { estrangedPowersOf } from './governanceAccount.js';
+
+/**
+ * ORDER AMONG THE POWERS: a clear lead counts as good only where the strongest power holds the seat and is obeyed. The model asks only
+ * how large the largest share is, so "Adequate" stood beside "The Military no longer takes the hall's orders". The printed mark gives
+ * back what the model added for a lead that is not the seat's or is defied, and it is at most "strained" where another power takes no more
+ * orders from the hall (the Power page's own reading of the tie). The model's score does not move, and the word is never better than the model's.
+ * @param {unknown} settlement @param {string} band the model's band @returns {string}
+ */
+function powersOrderShown(settlement, band) {
+  if (!Object.hasOwn(RANK, band)) return band;
+  const r = /** @type {any} */ (settlement);
+  const powers = rows(r?.powerStructure?.factions).filter((f) => typeof f.power === 'number');
+  const seat = seatPowerOf(r);
+  const others = powers.filter((f) => f.faction !== seat).sort((a, b) => Number(b.power) - Number(a.power));
+  if (!seat || !others.length) return band;
+  const defied = estrangedPowersOf(r, seat).some((e) => e.tie === 'competitive' || e.tie === 'capture');
+  const leads = powers.some((f) => f.faction === seat && Number(f.power) >= Number(others[0].power));
+  if (leads && !defied) return band;
+  const model = deriveSystemVariable('faction_power', r);
+  if (!model) return band;
+  const added = (model.contributors || []).find((/** @type {{ effect?: unknown }} */ c) => c?.effect === 'concentrated');
+  const without = causalBand(model.score - Number(added?.delta ?? 0));
+  const shown = defied && RANK[/** @type {keyof typeof RANK} */ (without)] > RANK.strained ? 'strained' : without;
+  return RANK[/** @type {keyof typeof RANK} */ (shown)] < RANK[/** @type {keyof typeof RANK} */ (band)] ? shown : band;
+}

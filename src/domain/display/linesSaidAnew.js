@@ -31,9 +31,9 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Leads the faith in an ordinary year, with its weddings, feast days and burials.', 'Leads the faith, and sees to its weddings, feast days and burials.'],
   ['Leads the faith, with no crisis to call its people together.', 'Leads the faith, and knows who comes to pray and who has stopped coming.'],
   ['Heads the casters in a quiet season, with ordinary charms and wards to make.', 'Heads the casters, with ordinary charms and wards to make.'],
-  ['Heads the leading house in the trade in quiet times, with a secure hold and a real say.', 'Heads the leading house in the trade, with a secure hold on it and a real say.'],
+  ['Heads the leading house in the trade in quiet times, with a secure hold and a real say.', 'Heads the leading house in the trade, and has a real say here.'],
   ['Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.', 'Heads the leading house in the trade, though its word counts for little beyond the trade.'],
-  ['Heads the casters in quiet times, when their place is secure and their spells are wanted.', 'Heads the casters, whose place is secure and whose spells are wanted.'],
+  ['Heads the casters in quiet times, when their place is secure and their spells are wanted.', 'Heads the casters, whose spells are wanted here.'],
   ['Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.', 'Heads the casters, whose spells are in demand but whose word counts for little beyond them.'],
   ['Leads a squad on routine work in quiet times.', 'Leads a squad on routine work.'],
   // SLIPS defence (164, 186, 208): a commander's limits beside a danger on its way; a crew "never caught" beside real arrests
@@ -45,6 +45,27 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Has no paid hands to make its word stick, and must win people back one household at a time.', 'Has few paid hands to make its word stick, and must win people back one household at a time.'],
   ['Doing the work well earns thanks, but little say.', 'Doing the work well earns thanks, and seldom anything more.'],
   ['The seat decides how many may be kept under arms.', 'Cannot keep more under arms than the place can feed.'],
+  // a calm, a plenty, a steady trade or idle hands, beside the troubles of today, which every settlement has (the second round)
+  ['Holds the seat, with the council beside it and only ordinary business to settle.', 'Holds the seat, with the council beside it and something new to settle at every meeting.'],
+  ['Holds the seat in good years, when it can meet its costs.', 'Holds the seat in a place where there is money to be had, and is asked for some of it every day.'],
+  ['Holds the seat, and people accept it.', 'Holds the seat, and people bring their business to it.'],
+  ['Few will support mending what has not broken yet.', 'Few will pay to mend a thing before it breaks.'],
+  ['Holds an office that runs from day to day without trouble.', 'Holds an office with the same work to do every day.'],
+  ['Holds a post under the council, with a quiet daily round.', 'Holds a post under the council, with a daily round to keep.'],
+  ['Holds a post of the seat in good years, when there is steady work and coin.', 'Holds a post of the seat, with work enough and coin for it.'],
+  ['Commands those under arms, and has to keep idle hands sharp.', 'Commands those under arms, and has to keep them sharp.'],
+  ['Discipline slips when nothing happens, however much they drill.', 'Discipline slips whenever the drill does.'],
+  ['Runs a smaller house in the trade, and business is steady.', 'Runs a smaller house in the trade, and knows its customers by name.'],
+  ['Heads the leading house in the trade, and business is steady.', 'Heads the leading house in the trade, and has a hand in most of the business done.'],
+  ['Heads the leading house in the trade, with a secure hold on it and a real say.', 'Heads the leading house in the trade, and has a real say here.'],
+  ['Heads the casters, whose place is secure and whose spells are wanted.', 'Heads the casters, whose spells are wanted here.'],
+  ['Heads the casters in good years, when people can afford to pay for spellwork.', 'Heads the casters, in a place where people can afford to pay for spellwork.'],
+  ['There is custom enough for all in good years, but others have the pick of it.', 'There is custom enough here, but others have the pick of it.'],
+  ['The faithful are comfortable and hard to stir.', 'Those who come to pray do not always do as they are told.'],
+  ['and alms come slowly when nothing troubles people.', 'and alms come slowly.'],
+  ['Those who give most in good years also want a say.', 'Those who give the most also want a say.'],
+  ['Holds a place in a crew that must be careful, since order is well kept.', 'Holds a place in a crew that must be careful about who is watching.'],
+  ['and the charity keeps the poor quiet.', 'and the charity helps the poor through a bad week.'],
   // the hall's offices, where one person decides and no hall stands (12, 41)
   ["the hall's offices have taken most of", 'those who govern have taken most of'],
   // a hunted ring that speaks for the place in public (176)
@@ -58,6 +79,11 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   // an ailing ruler who names an heir, where the ruler is well and is chosen (81); a captain who sells, where the captain does not (104)
   ['The ailing ruler wants a final errand completed before naming a successor', 'Someone who hopes to lead next wants an errand done quietly before people choose'],
   ['A guard captain is on the payroll of the criminal network', 'One of the watch is on the payroll of the criminal network'],
+  // ROUND 2, force (2): "a quarrel goes to whoever can hit harder", beside those who settle quarrels
+  ['The law here is slow and easily outbid. A quarrel goes to whoever can hit harder or pay more for protection.', 'The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer.'],
+  // R1 CRISIS (9, 13): nobody over them, beside a first and a second of their own; no place in politics, beside a say that nobody can pass over
+  ['Small groups of people who already knew one another, with nobody over them all.', 'Small groups of people who already knew one another, each knowing little of the rest.'],
+  ['They have no place in politics yet, but they stick together', 'They hold no office yet, but they stick together'],
 ]));
 
 /** The old words that hold a name, and the new. @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -74,9 +100,11 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/ vote together (against |whenever trade is at stake)/, ' side together $1'],
   [/ decided who holds power here, and every household/, ' changed who has a say here, and every household'],
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
+  // ROUND 2, force (2): "the only authority here", beside a government and those who settle quarrels
+  [/\bSomeone is looking for a legitimate authority to settle a dispute\. The only "authority" here is ([^.]+)\./, 'Someone wants a dispute settled, and does not trust $1 to do it fairly.'],
 ]));
 
-const HINT = /nothing threatens|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|outvote them|vote together|only one named here/;
+const HINT = /nobody over them all|no place in politics yet|outvote them|vote together|only one named here|slow and easily outbid|legitimate authority to settle|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

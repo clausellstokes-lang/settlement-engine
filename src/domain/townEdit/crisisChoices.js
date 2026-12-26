@@ -10,6 +10,7 @@
  */
 import { foldNameMarks } from '../display/nameMarks.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
+import { crisisNoteFor } from '../crisis/crisisHooks.js';
 import { crisisFit, crisisTownFacts } from './crisisFit.js';
 
 /**
@@ -31,7 +32,7 @@ export function crisisChoices(town, options = {}) {
   for (const [type, data] of Object.entries(STRESS_TYPE_MAP)) {
     if (held.has(type)) continue;
     const label = String(data.label || '');
-    const note = String(data.viabilityNote || '');
+    const note = crisisNoteFor(town, { viabilityNote: data.viabilityNote }); // as this place will read it (R1 CRISIS, class 16)
     const hook = String(data.crisisHook || '');
     if (q && ![label, note, hook].some((text) => foldNameMarks(text.toLowerCase()).includes(q))) continue;
     rows.push({ type, label, note, hook, fit: crisisFit(town, type) });

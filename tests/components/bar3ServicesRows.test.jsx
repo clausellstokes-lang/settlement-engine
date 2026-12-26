@@ -53,6 +53,7 @@ import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
 import { descOfOrdinaryTimes } from '../../src/domain/display/institutionDescShown.js';
+import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js'; // round 1 of 2026-12-25: the salt's line is printed without the ways it is won
 import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
@@ -322,7 +323,7 @@ describe('BAR3-SERVICES-3 batch 3 (SV8, SV7b): the land worked under a siege is 
       if (row) {
         const svc = rowOf(seed, inst.name, row);
         if (!svc) { failures.push(`${seed}: no "${row}" row of ${inst.name}`); continue; }
-        if (!curtailedBefore(await servicesText(seed), String(svc.desc))) failures.push(`${seed}: the Services tab does not print "${CURTAILED} ${svc.desc}" (${row})`);
+        if (!curtailedBefore(await servicesText(seed), String(churchLineShown(svc.desc, town(seed))))) failures.push(`${seed}: the Services tab does not print "${CURTAILED} ${svc.desc}" (${row})`);
       }
     }
     expect(failures).toEqual([]);

@@ -280,22 +280,23 @@ const OF_A_CRISIS = Object.freeze({
     'Somebody is buying arrowheads, and both sides have sent to ask for whom.',
     'People bury the weapons they are afraid to be found with, and others go out at night and dig them up.',
   ]),
+  // R1 CRISIS, class 3: `ordered` marks a line that supposes the change of faith was ordered by whoever governs (`display/crisisLinesHere.js`)
   'underground worship': Object.freeze([
     'Some families keep a holy corner for visitors to see and another behind the cupboard, and only the second is dusted.',
     'The singing is done in a whisper, and someone is left outside to cough when anybody comes near.',
     'The old prayers are taught to children as a counting game, and the children play it in the wrong company.',
-    'The forbidden things are passed from house to house, so that no house is ever found with them twice.',
-    'Weddings are held twice, once in the open for the law and once at night for the family.',
+    { text: 'The forbidden things are passed from house to house, so that no house is ever found with them twice.', ordered: true },
+    { text: 'Weddings are held twice, once in the open for the law and once at night for the family.', ordered: true },
     'Those who lead the old prayers sleep in a different house each night, and the house that has them bars its door early.',
-    'The new rules forbid a certain fast, so people are judged by which hearths give no smoke on that day.',
+    { text: 'The new rules forbid a certain fast, so people are judged by which hearths give no smoke on that day.', ordered: true },
     'There is a grave with nobody in it, visited at odd hours, that marks where the holy things were put.',
   ]),
   // Another crime than 'Religious fraud' above: the generator writes this one small, for a forced conversion, and each kind is read letter for letter.
   ['religious fraud']: Object.freeze([
-    'One man has sworn the new vows under several names, and is paid a little each time by people who would rather not swear.',
+    { text: 'One man has sworn the new vows under several names, and is paid a little each time by people who would rather not swear.', ordered: true },
     "The new faith's tokens are sold to be pinned on the outside of the coat, with a pin that comes off easily.",
-    'Things given up by the old believers are listed as destroyed and then sold to other old believers.',
-    'A caller offers to strike a family off the list of the unwilling. Nobody is sure that there is such a list, but people pay.',
+    { text: 'Things given up by the old believers are listed as destroyed and then sold to other old believers.', ordered: true },
+    { text: 'A caller offers to strike a family off the list of the unwilling. Nobody is sure that there is such a list, but people pay.', ordered: true },
     "Gifts are gathered for the new faith by people it has never heard of, who will take the old faith's coin as well.",
     'Witnesses can be hired to swear that a family was at the right prayers, and to say what the weather was like that day.',
     'Those who paid for a false paper are asked for money again by the one who wrote it.',
@@ -313,7 +314,7 @@ const OF_A_CRISIS = Object.freeze({
   ]),
   'informant networks': Object.freeze([
     'A box with a slot has been set out for names, and people take care to be seen walking wide of it.',
-    'Whoever reports a neighbour is paid a share of the fine, and the fines have grown.',
+    { text: 'Whoever reports a neighbour is paid a share of the fine, and the fines have grown.', ordered: true },
     'Children are asked what is said at home before meals, and they answer truthfully.',
     "The same hand has written a good many of the reports, always about people whose land touches the writer's.",
     'Some give their own names first, for a small matter, so as not to be asked about a large one.',

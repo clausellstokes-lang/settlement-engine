@@ -106,7 +106,10 @@ describe('POWERS-12 · the guard towns (the census\'s 720 shape)', () => {
     ['r2s-famine-town-95', 'town', 'famine', 'Merchants', LOCAL, 2],
     ['r2s-under_siege-metropolis-0', 'metropolis', 'under_siege', 'Nobility', LESSER],
     ['r2s-indebted-town-31', 'town', 'indebted', 'Gentry', LESSER],
-    ['r2r-metropolis-3', 'metropolis', undefined, 'Military', WELL_FUNDED],
+    // SET ANEW 2026-12-25 (seat/ownLineHolds.js: a power led by a garrison's commander is not told as the watch): metropolis-3 reads a line of its kind, and
+    // the watch's rung is read where a watch commander leads
+    ['r2r-metropolis-3', 'metropolis', undefined, 'Military', 'They measure the place by how it could be defended.'],
+    ['r2r-city-14', 'city', undefined, 'Military', WELL_FUNDED],
   ];
   it('one town of each claim\'s cells reads its rung where the claim printed, and no power of the five prints a claim beside Minor or Suppressed', () => {
     expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, tier, stress, power, rung, law]) => {
@@ -115,6 +118,6 @@ describe('POWERS-12 · the guard towns (the census\'s 720 shape)', () => {
       const claimed = factions.filter((f) => (f.powerLabel === 'Minor' || f.powerLabel === 'Suppressed')
         && CLAIMS.some((claim) => String(f.desc).startsWith(claim))).map((f) => f.faction);
       expect(claimed, `${seed}: a claim beside Minor or Suppressed`).toEqual([]);
-    }), 'the five guard towns');
+    }), 'the guard towns');
   }, 240_000);
 });

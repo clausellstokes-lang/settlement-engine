@@ -2546,8 +2546,8 @@
    "src": "map:measured"
   },
   "DS-POW-4::riskLabel: Holding": {
-   "layer": 4,
-   "src": "map:measured"
+   "layer": 5,
+   "src": "placed: SLIPS POWER 2026-12-25 (was 4 by map:measured): its lines v5 and v6 declare `uprising` (a live popular-uprising tension of the history, uprising.js, layer 4), as the Stable pool's v3 does; the desk renders at print from the settled record"
   },
   "DS-POW-4::riskLabel: Stable (no challengers)": {
    "layer": 5,

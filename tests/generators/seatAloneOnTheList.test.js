@@ -25,9 +25,9 @@ describe('alone means alone', () => {
       const others = ps.factions.filter((f) => !f.isGoverning && !f.of).map((f) => `${f.faction} ${f.power}`);
       if (ps.seat.why.seat === 'alone') alone += 1;
       if (others.length) beside += 1;
-      // the reason is the contest's own rule asked of the list as it stands
+      // the reason is the contest's own rule asked of the list as it stands; a bloc that outweighs the ruler is asked too (slips-power, 2026-12-25: nobody is strongest beside it)
       const row = ps.factions.find((f) => f.isGoverning);
-      const asked = whyOnTheList(ps.seat.why.seat, { own: row.power * (1 - (ps.seat.crisis?.part || 0)), others: ps.factions.filter((f) => !f.isGoverning && !f.of).map((f) => f.power), trusted: ps.publicLegitimacy.govMultiplier > 1 });
+      const asked = whyOnTheList(ps.seat.why.seat, { own: row.power * (1 - (ps.seat.crisis?.part || 0)), others: ps.factions.filter((f) => !f.isGoverning && (!f.of || (f.hidden !== true && f.power > row.power))).map((f) => f.power), trusted: ps.publicLegitimacy.govMultiplier > 1 });
       if (asked !== ps.seat.why.seat) wrong.push(`${i}: ${ps.seat.why.seat}, the list says ${asked}`);
       if (others.length ? ps.seat.why.seat === 'alone' : !['alone', 'bad_name', 'occupied'].includes(ps.seat.why.seat)) wrong.push(`${i}: ${ps.seat.why.seat}, beside ${others.join(', ') || 'nobody'}`);
     }

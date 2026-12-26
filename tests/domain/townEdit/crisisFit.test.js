@@ -11,6 +11,7 @@ import {
 } from '../../../src/domain/townEdit/crisisFit.js';
 import { crisisChoices } from '../../../src/domain/townEdit/crisisChoices.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
+import { crisisNoteFor } from '../../../src/domain/crisis/crisisHooks.js';
 
 const AMEND_TOWNS = [
   ['thorp', 'plains', 'road'], ['hamlet', 'forest', 'isolated'], ['village', 'hills', 'river'],
@@ -108,7 +109,9 @@ describe('H3: the list leaves out nothing for not fitting', () => {
     for (const row of crisisChoices(record).rows) {
       const data = STRESS_TYPE_MAP[row.type];
       expect(row.label).toBe(data.label);
-      expect(row.note).toBe(data.viabilityNote);
+      // R1 CRISIS, class 16 (2026-12-25): the siege's note names only the ways in that this town has, as its page will
+      if (row.type !== 'under_siege') expect(row.note).toBe(data.viabilityNote);
+      else expect(row.note).toBe(crisisNoteFor(record, { viabilityNote: data.viabilityNote }));
       expect(row.hook).toBe(data.crisisHook);
       expect(row.fit).toEqual(crisisFit(record, row.type));
     }

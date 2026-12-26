@@ -90,7 +90,7 @@ export const DAWN_WORK = Object.freeze({
   /** `craft`: the craft power is 25 or more. */
   craft: frozen([
     { id: 'C0', text: 'The smiths light their fires before sunrise. Guild callers go from shop to shop, and apprentices haul water before the bell.', needs: ['institution: smith', 'guild'] },
-    { id: 'C1', text: 'The forges are lit before sunrise, and the first hammering is heard as it grows light.', needs: ['institution: smith'] },
+    { id: 'C1', text: 'The forge fires are lit before sunrise, and the first hammering is heard as it grows light.', needs: ['institution: smith'] },
     { id: 'C2', text: 'By first light the workshops have been open for some time.', needs: [] },
   ]),
 

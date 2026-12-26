@@ -32,10 +32,10 @@
  */
 
 import { hookTruthViolations, settlementHookFacts, speakHookTruthfully } from '../coherence/hookTruth.js';
-import { CAST_REASONS, STAND_IN_ROLE, STAND_IN_ROLE_FALLBACK, effectiveCastOf, requiredRolesOf } from './crisisCast.js';
+import { CAST_REASONS, effectiveCastOf, requiredRolesOf } from './crisisCast.js';
+import { powerOfReason } from './powerOfReason.js';
 import { resolveDeclared, resolveSibling, lineText } from '../facts/drawDeclared.js'; // S-E-3-a: resolveSibling, the print-only gate
 import { factsOf } from '../facts/factsOf.js';
-import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 // NAMES BUILD 2, unit 2 (CN-4): a house a hook names reads the door, handed the record the hooks are composed for.
 import { houseNamedPlainly } from '../display/houseNamedPlainly.js';
 import { pluralPowerName } from '../display/governanceAccount.js';
@@ -135,16 +135,15 @@ export function castReasonShown(reason) {
 
 /**
  * How a cast row is named in a hook: a person with their house, a house by its name, an
- * institution with its article. A person's "house" is its FIRST-RANK power (the people car,
- * PEOPLE-2 CAST-DERIVED, 2026-11-07: the card's best standing, read from its memberships; the
- * hook text is lane 3's — only the party read changed here).
- * @param {HookSettlement} s @param {CastRow} row
+ * institution with its article. A person's "house" is the power their reason speaks of
+ * (`crisisCast.js :: powerOfReason`), and their FIRST-RANK power where it speaks of none.
+ * @param {HookSettlement} s @param {CastRow} row @param {string} kind the crisis @param {CrisisCast} cast
  * @returns {string}
  */
-function holderWords(s, row) {
+function holderWords(s, row, kind, cast) {
   if (row.kind === 'npc') {
-    const npc = (Array.isArray(s.npcs) ? s.npcs : []).find((n) => !!n && (str(n.id) || str(n.name)) === row.id);
-    const house = str(firstRankMembershipOf(npc, powerOrderOf(s))?.power);
+    // R1 CRISIS, class 18: of a person's powers the one the reason speaks of, never the first of them beside another's loss
+    const house = powerOfReason(/** @type {never} */ (s), kind, cast, row, str(castReasonShown(row.reason)));
     // TAIL-CRISIS-2 batch 3: a power named in a sentence takes its prose form from its leaf ("Military/Guard" → "The Guard")
     // row 1450: every power takes its article ("of the Military", "of the Town Council"; "of Religion")
     return house ? `${row.name} of ${powerNameInSentence(house)}` : row.name;
@@ -199,15 +198,19 @@ export function lineRoleHolderOf(kind, cast) {
 
 /**
  * The cast's lever a hook is bound to — the first house the crisis turns on that has a holder,
- * else the first house — and the first faction that loses by the crisis.
- * @param {CrisisCast} cast
- * @returns {{ lever: import('./crisisCast.js').CastLever | null, loser: import('./crisisCast.js').CastStake | null }}
+ * else the first house — and the power that would lose by its giving way (R1 CRISIS, class 6): one
+ * that loses by the crisis AND that this house stands behind, by the page's own list
+ * (`powerSupport.js :: institutionBackers`). Null where the house stands behind none that loses.
+ * `alone`: no other power loses by the crisis, so that this one loses the most.
+ * @param {CrisisCast} cast @param {unknown} settlement the record, whose houses back its powers
+ * @returns {{ lever: import('./crisisCast.js').CastLever | null, loser: import('./crisisCast.js').CastStake | null, alone: boolean }}
  */
-export function leverAndLoserOf(cast) {
+export function leverAndLoserOf(cast, settlement) {
   const levers = (Array.isArray(cast?.levers) ? cast.levers : []).filter((l) => !!str(l.institution));
   const lever = levers.find((l) => !!str(l.holderName)) || levers[0] || null;
-  const loser = (Array.isArray(cast?.stakes) ? cast.stakes : []).find((k) => k.stake === 'loses' && !!str(k.factionId)) || null;
-  return { lever, loser };
+  const losers = (Array.isArray(cast?.stakes) ? cast.stakes : []).filter((k) => k.stake === 'loses' && !!str(k.factionId));
+  const backed = lever && losers.length && settlement && typeof settlement === 'object' ? institutionBackers(/** @type {never} */ (settlement)).get(lever.institution) || [] : [];
+  return { lever, loser: losers.find((k) => backed.includes(k.factionId)) || null, alone: losers.length === 1 };
 }
 
 /**
@@ -224,7 +227,7 @@ const castSentence = (noun, clause, reason) => (CLAUSE_SAYS.has(reason) ? `In th
  * never after a colon. The other reasons are a noun or a whole clause, which a colon can hold. No draw; no new words.
  * @type {ReadonlySet<string>}
  */
-const PREDICATE_REASONS = new Set(['leverRuns', 'instigatorRival', 'instigatorBacked', 'instigatorGains', 'targetSeat', 'targetSeatContested', 'scapegoatSeat',
+const PREDICATE_REASONS = new Set(['leverRuns', 'instigatorRival', 'instigatorBacked', 'instigatorGains', 'instigatorRaised', 'targetSeat', 'targetSeatContested', 'scapegoatSeat',
   'scapegoatLever', 'defenderMilitary', 'defenderOffice', 'treaterSeat', 'face'].map((k) => /** @type {Record<string, unknown>} */ (CAST_REASONS)[k]).filter((r) => typeof r === 'string'));
 
 /**
@@ -244,9 +247,9 @@ function castSentenceOf(noun, clauseOf, words, holder) {
 /**
  * The lever hook's sentence for a noun. PROPOSAL L1 (with a loser) and L2 (none loses).
  * @param {string} noun @param {string} house @param {string} holder @param {import('./crisisCast.js').CastStake | null} loser
- * @param {HookSettlement} s the record the hooks are composed for
+ * @param {HookSettlement} s the record the hooks are composed for @param {boolean} alone no other power loses by the crisis
  */
-function leverSentence(noun, house, holder, loser, s) {
+function leverSentence(noun, house, holder, loser, s, alone) {
   const run = holder ? `, run by ${holder}` : '';
   // SW-6 CRISIS-SURFACES (W4 rows 266, 267; B3): the verb agrees with a plural noun, and the house reads as prose.
   const [turns, goes] = PLURAL_NOUNS.has(noun) ? ['turn', 'go'] : ['turns', 'goes'];
@@ -254,22 +257,23 @@ function leverSentence(noun, house, holder, loser, s) {
   // W7 HOOKS (rows 263, 271): what the crisis turns on and who loses, in plain words; "the players can push
   // on" was machinery (the DM decides what the players push on).
   return loser
-    ? `The ${noun} ${turns} on the ${place}${run}: if it gives way, ${loserClause(loser)}.`
+    ? `The ${noun} ${turns} on the ${place}${run}: if it gives way, ${loserClause(loser, alone)}.`
     : `The ${noun} ${turns} on the ${place}${run}. Whoever wins it over decides how the ${noun} ${goes}.`;
 }
 
 /**
  * The losing power's clause (SW-6, SW-10's referral 2026-11-09: "Religious Authorities loses most … its"): a plural
  * power (`governanceAccount.js :: pluralPowerName`, the head word) takes a plural verb and "their".
- * @param {import('./crisisCast.js').CastStake} loser @returns {string}
+ * R1 CRISIS, class 6: "most" only of the one power that loses.
+ * @param {import('./crisisCast.js').CastStake} loser @param {boolean} alone @returns {string}
  */
-function loserClause(loser) {
+export function loserClause(loser, alone) {
   // TAIL-CRISIS-2 batch 3 (READ-ALL 20875: "Military/Guard loses most"): the power by its prose form (`powerSentenceName`)
   // row 1450: every power takes its article ("the Grain Holders lose most")
   const name = powerNameInSentence(loser.factionId);
   const plural = pluralPowerName(name);
   const reason = plural ? loser.reason.replace(/\bits\b/g, 'their') : loser.reason;
-  return `${name} ${plural ? 'lose' : 'loses'} most, because ${reason}`;
+  return `${name} ${plural ? 'lose' : 'loses'} ${alone ? 'most' : 'by it'}, because ${reason}`;
 }
 
 /**
@@ -314,13 +318,13 @@ export function crisisHooksOf(settlement, entry, facts = settlementHookFacts(set
     }).line)
     : null;
   if (holder && clauseOf && str(holder.reason) && !pluralHouseHolder(holder, s)) {
-    const text = speakTrue((n) => inHolderNumber(castSentenceOf(n, clauseOf, holderWords(s, holder), holder), holder), noun, facts);
+    const text = speakTrue((n) => inHolderNumber(castSentenceOf(n, clauseOf, holderWords(s, holder, kind, cast), holder), holder), noun, facts);
     if (text) out.push({ text, bound: 'cast', link: linkOf(holder) });
   }
 
-  const { lever, loser } = leverAndLoserOf(cast);
+  const { lever, loser, alone } = leverAndLoserOf(cast, s);
   if (lever) {
-    const text = speakTrue((n) => leverSentence(n, lever.institution, str(lever.holderName), loser, s), noun, facts);
+    const text = speakTrue((n) => leverSentence(n, lever.institution, str(lever.holderName), loser, s, alone), noun, facts);
     if (text) {
       out.push({ text, bound: 'lever', link: loser ? { kind: 'faction', id: loser.factionId, label: loser.factionId } : null });
     }
@@ -329,9 +333,6 @@ export function crisisHooksOf(settlement, entry, facts = settlementHookFacts(set
 }
 
 // ── The crisis hook's name slot (CRISIS-2's open note; docs/DESIGN_CRISIS_TAB.md) ──────────
-
-/** The roles of a person minted to stand in (`STAND_IN_ROLE`), exactly: the plague slot's second fill reads them. */
-const STAND_IN_ROLE_RE = new RegExp(`^(?:${[...Object.values(STAND_IN_ROLE), STAND_IN_ROLE_FALLBACK].join('|')})$`);
 
 /**
  * The `{holder}` slot of each catalog `crisisHook` that NAMES a role the cast holds. `phrase` is
@@ -350,8 +351,8 @@ const STAND_IN_ROLE_RE = new RegExp(`^(?:${[...Object.values(STAND_IN_ROLE), STA
  * "Maisa ibn Battuta, the healer who identified the outbreak first, has gone quiet." of the dean of
  * the parish churches). `holds` is the holder's OWN roster role the fill's words name: the slot fills
  * only a holder whose card's `role` it matches, and a holder of another role leaves the sentence's own
- * words. Of the five slots only the plague's fill keeps a role word ("the healer"); the others replace
- * their phrase with the name and print no role, so they carry no `holds`.
+ * words. The slots that stand replace their phrase with the name and print no role, so none carries `holds`
+ * (the plague's did; its slot is gone).
  * @type {Readonly<Record<string, ReadonlyArray<{ role: CrisisRole, phrase: string, fill: string, kinds: ReadonlyArray<'npc' | 'faction' | 'institution'>, holds?: RegExp, carries?: string }>>>}
  */
 export const CRISIS_HOOK_SLOTS = Object.freeze({
@@ -365,20 +366,8 @@ export const CRISIS_HOOK_SLOTS = Object.freeze({
   occupied: Object.freeze([
     Object.freeze({ role: /** @type {CrisisRole} */ ('collaborator'), phrase: 'known faces.', fill: `known faces. ${OCCUPIED_COLLABORATOR_SENTENCE}`, carries: OCCUPIED_COLLABORATOR_SENTENCE, kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
   ]),
-  plague_onset: Object.freeze([
-    // `holds`: the healers' roles the roster carries (the 720: the apothecary, the midwife, Healer, the hospitaller,
-    // the healer) and the physician; an office of a house (the dean, the priest, the hospital's master) is not one.
-    Object.freeze({ role: /** @type {CrisisRole} */ ('lever'), phrase: 'The healer who identified the outbreak first', fill: '{holder}, the healer who identified the outbreak first,', kinds: Object.freeze(/** @type {const} */ (['npc'])), holds: /\b(?:healers?|apothecar(?:y|ies)|midwi(?:fe|ves)|hospitallers?|physicians?)\b/i }),
-    // R2-CODE-B-12, the chair's ruling (c) (M6's minted half, r2s-plague_onset-thorp-0: "Jiahao Wu, the healer who
-    // identified the outbreak first" beside "No healer is kept here"): the person minted to stand in, whose role is
-    // what they do in lay words (`STAND_IN_ROLE`), is named without the word "healer"; the town keeps none.
-    Object.freeze({ role: /** @type {CrisisRole} */ ('lever'), phrase: 'The healer who identified the outbreak first', fill: '{holder}, who identified the outbreak first,', kinds: Object.freeze(/** @type {const} */ (['npc'])), holds: STAND_IN_ROLE_RE }),
-    // THE CHAIR'S RULING AT THE LANDING (2026-11-14, 13:38): both cures stand, each in its own case. Where no healer stands
-    // the stored hook is the data lane's slot-less twin (stressTypes.js, `needs: ['healer']`; 745c05a1f); a stand-in the
-    // cast minted is still named there, without "healer"; the twin keeps its own words only where the cast holds nobody.
-    Object.freeze({ role: /** @type {CrisisRole} */ ('lever'), phrase: 'The first person to name the outbreak', fill: '{holder}, the healer who first named the outbreak,', kinds: Object.freeze(/** @type {const} */ (['npc'])), holds: /\b(?:healers?|apothecar(?:y|ies)|midwi(?:fe|ves)|hospitallers?|physicians?)\b/i }),
-    Object.freeze({ role: /** @type {CrisisRole} */ ('lever'), phrase: 'The first person to name the outbreak', fill: '{holder}, the first to name the outbreak,', kinds: Object.freeze(/** @type {const} */ (['npc'])), holds: STAND_IN_ROLE_RE }),
-  ]),
+  // R1 CRISIS, class 17 (2026-12-25): the outbreak has no slot. Its sentence tells of somebody nobody can reach ("has gone quiet … the
+  // way to them lies through a quarantine"); filled, it named the healer who stands at their own counter two pages on.
 });
 
 /**
@@ -462,6 +451,15 @@ import { riteLineShown } from '../display/riteOfTheDead.js';
 export function crisisNoteFor(settlement, entry) {
   const note = str(entry?.viabilityNote);
   return note && settlement && typeof settlement === 'object'
-    ? String(resolveSibling(note, STRESS_TYPE_PRINT_SIBLINGS, { facts: () => factsOf(/** @type {never} */ (settlement)), poolId: 'stressTypes:STRESS_TYPE_PRINT_SIBLINGS', surface: 'crisis', drawKind: 'T' }) ?? note)
+    ? foodStillGrown(settlement, String(resolveSibling(note, STRESS_TYPE_PRINT_SIBLINGS, { facts: () => factsOf(/** @type {never} */ (settlement)), poolId: 'stressTypes:STRESS_TYPE_PRINT_SIBLINGS', surface: 'crisis', drawKind: 'T' }) ?? note))
     : note;
 }
+/**
+ * R1 CRISIS, class 16: a siege's note says that part of the usual food is still produced; where the food record grows none, it says so.
+ * @param {unknown} settlement @param {string} note @returns {string}
+ */
+function foodStillGrown(settlement, note) {
+  const grown = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { grownPct?: unknown } | null } | null } | null }} */ (settlement).economicState?.foodSecurity?.foodRecord?.grownPct;
+  return grown === 0 ? note.replace('only part of the usual food is still produced here', 'no food is produced here') : note;
+}
+import { institutionBackers } from '../dossier/powerSupport.js'; // R1 CRISIS, class 6: whom a house stands behind

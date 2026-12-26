@@ -147,8 +147,10 @@ describe('MF-T2N — the resource location deriver', () => {
     // moves to AT_HAND because the TYPE moved (an unconstrained pick over all three bands
     // reads NEAR for this token — measured — so the constraint is what the arm convicts);
     // the bearing moves because the token moved; the untouched sites do not move at all.
-    const swapped = { ...plains, config: { ...plains.config, nearbyResources: ['hunting_grounds', 'ancient_grove', 'crossroads_position', 'grain_fields'] } };
+    // 2026-12-25 (round 2, road, class 5): a crossroads counts where roads cross, so the swapped town lies at one; on its own road it has no site
+    const swapped = { ...plains, config: { ...plains.config, tradeRouteAccess: 'crossroads', nearbyResources: ['hunting_grounds', 'ancient_grove', 'crossroads_position', 'grain_fields'] } };
     const after = deriveResourceSites(swapped);
+    expect(deriveResourceSites({ ...swapped, config: { ...swapped.config, tradeRouteAccess: 'road' } })).toEqual(after.filter((site) => site.resource !== 'crossroads_position'));
     expect(after.find((site) => site.resource === 'crossroads_position'))
       .toEqual({ resource: 'crossroads_position', bearing: 'SW', band: 'AT_HAND', terrainAnchor: 'plains', sourceKind: 'DERIVED_V1' });
     expect(after.filter((site) => site.resource !== 'crossroads_position'))
@@ -159,14 +161,17 @@ describe('MF-T2N — the resource location deriver', () => {
     expect(before.every((site) => site.terrainAnchor === 'plains')).toBe(true);
     expect(hills.every((site) => site.terrainAnchor === 'hills')).toBe(true);
     expect(hills.map(({ terrainAnchor: _anchor, ...rest }) => rest)).toEqual(before.map(({ terrainAnchor: _anchor, ...rest }) => rest));
-    // …but a resource's OWN single tie outranks it: a fishery stays coastal on a hills
+    // …but a resource's OWN single tie outranks it: ship timber stays coastal on a hills
     // counterfactual while the two-tie salt flats and the tie-less ruins follow the settlement.
     const coastal = realSettlement('coastal', 'mf-t2n-coastal');
     expect(coastal.config.nearbyResources).toContain('fishing_grounds');
     expect(coastal.config.nearbyResources).toContain('salt_flats');
     expect(coastal.config.nearbyResources).toContain('ancient_ruins');
-    const inland = deriveResourceSites({ ...coastal, config: { ...coastal.config, terrainType: 'hills' } });
-    expect(inland.find((site) => site.resource === 'fishing_grounds')?.terrainAnchor).toBe('coastal');
+    // 2026-12-25 (round 2, road, class 5): the sea's fishing grounds have no site on hills, so the ship timber shows the tie
+    const inland = deriveResourceSites({ ...coastal, config: { ...coastal.config, terrainType: 'hills', nearbyResources: [...coastal.config.nearbyResources, 'shipbuilding_timber'] } });
+    expect(inland.find((site) => site.resource === 'shipbuilding_timber')?.terrainAnchor).toBe('coastal');
+    expect(deriveResourceSites(coastal).some((site) => site.resource === 'fishing_grounds')).toBe(true);
+    expect(inland.some((site) => site.resource === 'fishing_grounds')).toBe(false);
     expect(inland.find((site) => site.resource === 'salt_flats')?.terrainAnchor).toBe('hills');
     expect(inland.find((site) => site.resource === 'ancient_ruins')?.terrainAnchor).toBe('hills');
 

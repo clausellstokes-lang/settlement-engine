@@ -65,6 +65,9 @@ const RING = /** @type {Record<string, string[]>} */ ({
   fisher_s_landing: ['fishing_grounds', 'river_fish'], fishing_community: ['fishing_grounds', 'river_fish'],
   hunter_s_lodge: ['hunting_grounds'], wildfowler: ['marshlands', 'hunting_grounds'],
 });
+/** RE-KEYED 2026-12-25 (round 2, road, class 5): what a landing on a river proves is read as the river's fish, since the sea's fishing grounds
+ * ("deep water or a reef close to shore") lie on no river. @param {any} s @param {string} ground @returns {string} the key the page's land list holds */
+const pageGround = (s, ground) => (ground === 'fishing_grounds' && s.config?.terrainType !== 'coastal' && s.config?.tradeRouteAccess !== 'port' ? 'river_fish' : ground);
 /** @param {any} s @returns {Set<string>} the grounds the record stores, live or spent */
 const storedOf = (s) => new Set([...(s.config?.nearbyResources || []), ...(s.config?.nearbyResourcesNative || []), ...(s.config?.nearbyResourcesDepleted || [])].map(String));
 
@@ -113,11 +116,11 @@ describe('FAULTS-BIRTH (a) · the second ring proves its ground as the first doe
         if (!story) { bad.push(`${inst.name}: no story (it proves no ground)`); continue; }
         if (story.story === 'local') {
           local++;
-          if (!shown.there.includes(ground)) bad.push(`${inst.name}: at work, its ground ${ground} not on the land list`);
+          if (!shown.there.includes(pageGround(s, ground))) bad.push(`${inst.name}: at work, its ground ${ground} not on the land list`);
           if (short.has(inst.name)) bad.push(`${inst.name}: at work, marked short`);
         } else if (story.story === 'idle') {
           idle++;
-          if (story.ground !== ground || !shown.used.includes(ground)) bad.push(`${inst.name}: idle, its ground ${ground} not under Depleted`);
+          if (story.ground !== ground || !shown.used.includes(pageGround(s, ground))) bad.push(`${inst.name}: idle, its ground ${ground} not under Depleted`);
           if (!short.has(inst.name) || !/Short of /.test(rowMarkText(s, 'house', inst) || '')) bad.push(`${inst.name}: idle, not marked short`);
         } else bad.push(`${inst.name}: the story ${story.story}`);
         if (HI.ventureHouseOf(s)?.name === inst.name) bad.push(`${inst.name}: the second ring is no failed venture`);
@@ -133,7 +136,7 @@ describe('FAULTS-BIRTH (a) · the second ring proves its ground as the first doe
       const s = town(seed);
       const landing = liveInstitutions(s).find((i) => i.name === "Fisher's landing");
       if (!landing) throw new Error('no landing (the anchor)');
-      if (!HI.impliedGroundsOnPage(s).there.includes('fishing_grounds')) throw new Error('the fishing grounds not on the land list');
+      if (!HI.impliedGroundsOnPage(s).there.includes(pageGround(s, 'fishing_grounds'))) throw new Error('the water its landing fishes not on the land list');
       if (rowMarkText(s, 'house', landing)) throw new Error(`the landing marked: ${rowMarkText(s, 'house', landing)}`);
       if ((s.resourceAnalysis?.imports?.critical || []).includes('fish')) throw new Error('fish on the need list');
     }), 'the two towns of the brief');
@@ -194,7 +197,8 @@ describe('FAULTS-BIRTH (a) · the second ring proves its ground as the first doe
       const born = town(seed);
       const held = { ...born, institutions: [...born.institutions, { name: 'Salt works', catalogId: 'salt_works', category: 'Economy' }] };
       const s = { ...held, resourceAnalysis: generateResourceAnalysis(born.config.terrainType, born.config.nearbyResources, [], held.institutions, born.config, born.economicState, born._seed) };
-      if (!HI.impliedGroundsOnPage(s).there.includes('fishing_grounds')) throw new Error('no proven fishing grounds (the anchor)');
+      if (!HI.impliedGroundsOnPage(s).there.includes('river_fish')) throw new Error('no proven river fish (the anchor)');
+      if (HI.impliedGroundsOnPage(s).there.includes('fishing_grounds')) throw new Error('the sea\'s fishing grounds on a river');
       const works = liveInstitutions(s).find((i) => i.name === 'Salt works');
       if (!works) throw new Error('no salt works (the anchor)');
       const reach = HI.houseInputAtHand(s, 'desertSalt', works, { rawResource: 'desert_salt' });

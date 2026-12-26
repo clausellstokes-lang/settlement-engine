@@ -1,0 +1,110 @@
+/** @vitest-environment jsdom */
+/**
+ * round2ForceLines.test.jsx: THE RARER POINTS OF ROUND 2, force (docs/chair/2026-12-25/round-2/force.md): every crisis named on the Defence
+ * page and in its print (5), one hall or many in a whole sentence (11), the word at the head of a dossier (12), and what a settlement saved
+ * before prints (3, 7, 8). The two sweeps stand in tests/domain/coherence/round2Force*.test.js.
+ */
+import React from 'react';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+
+vi.mock('../../src/store/index.js', () => {
+  const data = { campaigns: [] };
+  function useStore(selector) { return selector(data); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => data;
+  return { useStore, default: useStore };
+});
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
+
+import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
+import { threatDisplay } from '../../src/components/map/settlementThreat.js';
+import { THREAT_WORD } from '../../src/components/generate/choiceWords.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { deriveGuardAssessment, deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
+import { npcGoalShownOf, npcOnImportsOf } from '../../src/domain/display/npcInteriorityRead.js';
+import { defenceAsManned, tooFewHands } from '../../src/domain/facts/worksManned.js';
+import { orderForceOf } from '../../src/domain/facts/orderForce.js';
+import { crisesNamed, leadingCrisisOf } from '../../src/domain/display/crisesShown.js';
+import { born, changed } from '../helpers/round2Force.js';
+
+afterEach(cleanup);
+/** @type {any} */ let hungry;
+beforeAll(async () => { await loadGenerationLawPayloads(); hungry = changed(born('x-famine-town-0'), 'siege'); }, 60_000);
+
+/** A place of a few houses, with the safety lines a save holds. @param {string[]} houses @param {Record<string, string>} lines @param {Record<string, unknown>} [more] @returns {any} */
+const place = (houses, lines, more = {}) => ({ tier: 'city', population: 9000, name: 'Here', institutions: houses.map((name) => ({ name, status: 'active' })), economicState: { safetyProfile: { safetyLabel: 'Moderate', ...lines } }, ...more });
+/** The page of the settlement's own maker. */
+const OWNER = Object.freeze({ audience: /** @type {const} */ ('owner') });
+const HALL = "The adventurers' charter hall sends people out against threats. It deals with monsters and serious trouble, but seldom with ordinary crime. Offenders the adventurers' charter hall catches go before the court; there is nowhere to hold them after.";
+
+describe('5: every crisis that stands is named, and the heaviest leads', () => {
+  test('the Defence page names the siege beside the famine that stood first', () => {
+    expect([hungry.stress].flat().map((x) => x.type)).toEqual(['famine', 'under_siege']);
+    const text = render(<DefenseTab settlement={hungry} />).container.textContent || '';
+    expect(text).toContain('Active crises');
+    expect(text).toMatch(/Famine, Under siege/);
+  });
+  test('by rank and not by the list, and one crisis is said as before', () => {
+    expect(leadingCrisisOf([{ type: 'famine' }, { type: 'under_siege' }]).type).toBe('under_siege');
+    expect(leadingCrisisOf({ type: 'famine' }).type).toBe('famine');
+    expect(leadingCrisisOf([])).toBeNull();
+    expect(crisesNamed([{ type: 'famine' }])).toEqual({ word: 'Active crisis', names: 'Famine' });
+    const own = { type: 'own_bells', label: 'The bells went silent', isCustom: true };
+    expect(crisesNamed([{ type: 'under_siege' }, own])).toEqual({ word: 'Active crises', names: 'The bells went silent, Under siege' });
+  });
+});
+
+describe('11: a hall or several, the sentence whole', () => {
+  test('several guilds are many from the first word to the last', () => {
+    expect(deriveGuardAssessment(place(["Multiple adventurers' guilds"], { guardEffectivenessDesc: HALL }), OWNER)).toMatch(
+      /^The adventurers' guilds send people out against threats\. They deal with monsters and serious trouble, but seldom with ordinary crime\. Offenders the adventurers' guilds catch go before the court;/);
+  });
+  test('one hall is one', () => {
+    expect(deriveGuardAssessment(place(["Adventurers' charter hall"], { guardEffectivenessDesc: HALL }), OWNER)).toBe(HALL);
+  });
+});
+
+test('12: the word at the head of a dossier says that it is the country round about, as Create says it', () => {
+  expect(threatDisplay('plagued').label).toBe('Embattled region');
+  expect(threatDisplay('plagued').label).toBe(THREAT_WORD.plagued);
+});
+
+describe('a settlement saved before prints the words as they stand now, and its record is not written', () => {
+  test('3 and 7: no ring and no fighting hall where neither stands', () => {
+    const s = place(['Hireling hall'], { guardEffectivenessDesc: HALL, safetyLabel: 'Dangerous',
+      safetyDesc: 'Violence and theft are routine. There is no law enforcement to speak of. Residents protect themselves through community networks or tribute paid to whoever controls their street.' });
+    const was = JSON.stringify(s);
+    expect(deriveGuardAssessment(s, OWNER)).toMatch(/^There is no watch/);
+    expect(deriveGuardAssessment(s, OWNER)).not.toMatch(/charter hall/); // anchored: the stored line names it twice
+    expect(deriveSafetyLine(s, OWNER)).toBe('Violence and theft are routine. There is no law enforcement to speak of. Residents protect themselves through community networks.');
+    expect(JSON.stringify(s)).toBe(was);
+  });
+  test('8: a commander is short of pay only where somebody is paid, whichever way the force has changed', () => {
+    const card = { id: 'a', name: 'A', category: 'military', structuralPosition: 'Leads a squad that is short of pay, gear and hands.', activeConstraint: 'Cannot ask much of people whose pay has been cut.', goal: { short: 'Hide how short of pay and gear their squad has become before someone tests it.' }, settlementCondition: 'economic_stress' };
+    const militia = place(['Citizen militia'], {}, { npcs: [card] });
+    const shown = npcOnImportsOf(militia, card);
+    expect([shown.structuralPosition, shown.activeConstraint, npcGoalShownOf(militia, card).goal.short]).toEqual(['Leads a squad that is short of gear and hands.', 'Cannot ask much of people who have their own work to do.',
+      'Hide how short of gear and hands their squad has become before someone tests it.']);
+    expect(orderForceOf(militia).payCut).toBe(false);
+    const garrison = place(['Garrison'], {}, { npcs: [card] });
+    expect(npcOnImportsOf(garrison, card)).toBe(card);
+    expect(npcOnImportsOf(garrison, shown).activeConstraint).toBe(card.activeConstraint);
+    expect(orderForceOf(garrison).payCut).toBe(true);
+    const own = { ...card, _userEdits: { structuralPosition: { value: card.structuralPosition }, activeConstraint: { value: card.activeConstraint } } };
+    expect(npcOnImportsOf(militia, own).structuralPosition).toBe(card.structuralPosition);
+    expect(npcOnImportsOf(militia, own).activeConstraint).toBe(card.activeConstraint);
+  });
+});
+
+describe('6: the hands are asked for, and no figure of the record moves', () => {
+  test('a place of its own size keeps its mark, and one too small for its walls does not', () => {
+    const dp = { scores: { military: 90, monster: 80, internal: 50 }, readiness: { score: 80, label: 'Fortress' } };
+    const at = (/** @type {number} */ population) => place(['City walls and gates', 'Garrison'], {}, { population, defenseProfile: dp });
+    expect(defenceAsManned(at(9000))).toBe(dp);
+    const small = defenceAsManned(at(380));
+    expect([small.scores.military, small.scores.monster, small.scores.internal, small.readiness.label]).toEqual([39, 39, 50, 'Lightly Defended']);
+    expect(dp.scores.military).toBe(90);
+    expect(tooFewHands(place(['Palisade or earthworks', 'Citizen militia'], {}, { population: 30 })).any).toBe(false);
+  });
+});

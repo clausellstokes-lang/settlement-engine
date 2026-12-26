@@ -3028,7 +3028,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "no crisis: plague_onset",
             "crisis: any"
           ],
-          "text": "Visitors walk {settlement} at any hour unbothered; the only interest anyone takes in them is what they might buy.",
+          "text": "Visitors walk {settlement} unbothered; the only interest anyone takes in them is what they might buy.",
           "slots": [
             "settlement"
           ],
@@ -11643,7 +11643,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
       "LETTERED": [
         {
           "angle": "visitor",
-          "text": "{settlement} supports trained practitioners of the Art, which few towns its size can afford.",
+          "text": "Spellwork is a trained trade at {settlement}, which few towns its size can afford.",
           "slots": [
             "settlement"
           ],
@@ -11777,7 +11777,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: monastery"
           ],
-          "text": "The monks keep their own hours, and the rest of {settlement} leaves them to it.",
+          "text": "Those in the monastery keep their own hours, and the rest of {settlement} leaves them to it.",
           "slots": [
             "settlement"
           ],
@@ -11790,7 +11790,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "no institution: tavern",
             "no crisis: under_siege"
           ],
-          "text": "Anyone new to {settlement} who needs a meal or a bed is sent to the monks.",
+          "text": "Anyone new to {settlement} who needs a meal or a bed is sent to the monastery.",
           "slots": [
             "settlement"
           ],
@@ -11801,7 +11801,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: monastery"
           ],
-          "text": "The monks answer to their own order before they answer to whoever governs {settlement}.",
+          "text": "The monastery answers to its own order before it answers to whoever governs {settlement}.",
           "slots": [
             "settlement"
           ],

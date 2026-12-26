@@ -143,7 +143,7 @@ const SPEAKS_ONCE = 'Speak for {power} in one dispute this season where {above} 
 const TRUCE = /alone because stamping it out would cost more than it saves\b(?!.*\bat odds over\b)/;
 /** The lines of two powers at odds that a truce bears. */
 const TRUCE_LINES = new Set([
-  'Keep the quarrel between {power} and {rival} from turning into open trouble.', 'Find out which members of {power} are still friendly with {rival}, and why.', 'Make peace between {power} and {rival} on terms {power} can live with.',
+  'Keep the quarrel between {power} and {rival} from turning into open trouble.', 'Find out how many members of {power} are still friendly with {rival}.', 'Make peace between {power} and {rival} on terms {power} can live with.',
   'Find something {power} and {rival} can agree on.', 'Give {rival} no fair cause for complaint against {power} this season.', 'Be the one person in {power} that {rival} will always agree to hear.', 'Keep {power} out of every quarrel with {rival} that is not {power|its|their} own.',
 ]);
 

@@ -92,8 +92,10 @@ describe('THE GATE\'S PARTY ARM (a party is a fact)', () => {
         stakes: [{ factionId: loser, stake: 'loses', reason: 'its tolls carry the grain' }],
       },
     });
-    const real = collectPlotHooks(base({ stress: stress('Merchant Guilds') })).filter((h) => h.crisis);
-    const planted = collectPlotHooks(base({ stress: stress('The Old Grouping') })).filter((h) => h.crisis);
+    // R1 CRISIS, class 6 (2026-12-25): a loser is named only where the house stands behind it, so the granary is the guilds'
+    const institutions = [{ name: 'Granary', factionSource: 'Merchant Guilds' }];
+    const real = collectPlotHooks(base({ institutions, stress: stress('Merchant Guilds') })).filter((h) => h.crisis);
+    const planted = collectPlotHooks(base({ institutions, stress: stress('The Old Grouping') })).filter((h) => h.crisis);
     // liveness: the real lever hook is there, between its holder and the power that loses
     // re-keyed by identity (STYLE-2-MERGE-3 at SW-6's point; the cause SW-6's 27c9aed19, a plural losing power agrees in the
     // lever hook): "Merchant Guilds" is plural, so its stake verb is "lose most", not "loses most".

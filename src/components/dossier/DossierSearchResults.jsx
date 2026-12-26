@@ -256,11 +256,11 @@ function RumourFound({ row, reader, onOpen }) {
 }
 
 /** A crisis as this reader's page draws it: the maker's, its section of the Crisis page; a reader's, the Overview's own lines. */
-function CrisisFound({ section = null, settlement = null, stress = null, said = '', hook = '', onOpen }) {
+function CrisisFound({ section = null, settlement = null, said = '', story = '', hook = '', onOpen }) {
   if (section) return <CrisisSection section={section} settlement={settlement} onOpen={onOpen} />;
   return (
     <Entry crisis name={<Verb onAction={onOpen}>{String(said)}</Verb>} lines={hook ? [{ label: 'Hook', value: hook }] : []}>
-      {stress.summary}
+      {story}
     </Entry>
   );
 }

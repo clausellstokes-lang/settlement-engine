@@ -1,3 +1,4 @@
+import { groundsStandingOf } from '../facts/groundsStanding.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { slugify as kernelSlugify } from '../../kernel/slugify.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
@@ -443,7 +444,7 @@ export function buildDossierEntityIndex(settlement = {}) {
   });
 
   const resources = [
-    ...(settlement.config?.nearbyResources || []),
+    ...groundsStandingOf(settlement.config),
     ...(settlement.resourceAnalysis?.availableResources || []),
   ].map((/** @type {any} */ resource) => {
     const entity = typeof resource === 'string'

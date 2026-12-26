@@ -10,7 +10,7 @@
  * same form. No roll.
  * @enforced-by tests/domain/seat/titleAsHeld.test.js
  */
-import { GOVERNMENT_BOXES } from '../../data/governmentGrid.js';
+import { boxOfSeat } from './boxOfSeat.js'; // a leaf of its own, which the pages read without the engine
 import { seatTitleOf } from '../../data/seatTitles.js';
 import { peopleKeyOf } from '../../generators/people/peopleKeyOf.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
@@ -19,12 +19,7 @@ import { seatPowerOf } from './governmentRecord.js';
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('../../data/governmentGrid.js').GovernmentBox} GovernmentBox */
 
-/** The box a government has: by its name; where a maker named it, by its line, or as the one box of its key. @param {Rec} government @param {ReadonlyArray<Readonly<GovernmentBox>>} [among] */
-export function boxOfSeat(government, among = GOVERNMENT_BOXES) {
-  const own = among.filter((b) => b.key === government.box);
-  return own.find((b) => b.name === government.name || b.femaleName === government.name)
-    ?? own.find((b) => String(government.desc ?? '').startsWith(b.line)) ?? (own.length === 1 ? own[0] : null);
-}
+export { boxOfSeat };
 
 /** The one who sits in the seat: the first of the power in it. @param {Rec} town @param {Rec[]} people @returns {Rec | undefined} */
 const holderOf = (town, people, power = seatPowerOf(town)) => people.find((p) => !p?.ousted && Array.isArray(p?.memberships)

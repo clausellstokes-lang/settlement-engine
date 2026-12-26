@@ -39,6 +39,7 @@ import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { institutionBackers } from '../../src/domain/dossier/powerSupport.js';
 import { houseNameShownIn } from '../../src/domain/display/churchLinesElsewhere.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
 
 // Recursively flatten an element tree to its text leaves. Function components are
 // executed (plain functions in src/pdf — no hooks); hosts walked via children.
@@ -244,7 +245,7 @@ describe('F14 / RS-19 — the PDF Institutions chapter prints a former proxy hou
     const hosted = rows.filter((r) => r && r.desc && FORMER_PROXY_HOSTS.has(String(r.institution || '').toLowerCase()));
     expect(hosted.length, 'fixture premise: the city has a row naming a former proxy house').toBeGreaterThan(0);
     const on = joined(Institutions({ settlement, vm }));
-    for (const r of hosted) expect(on, `${r.institution}: ${r.name}`).toContain(r.desc);
+    for (const r of hosted) expect(on, `${r.institution}: ${r.name}`).toContain(churchLineShown(r.desc, settlement)); // round 1 of 2026-12-25: the line as the place prints it
   });
 });
 
