@@ -321,7 +321,7 @@ function identitySlice(s, canonical = s) {
     // Anchor facts (mirror DailyLifeTab anchor panel)
     anchor: {
       governingName:  governing?.faction || governing?.name || null,
-      prosperity:     ec?.prosperity || null,
+      prosperity:     prosperityLabelOf(ec?.prosperity) || null,
       complexity:     complexityLabelShown(ec) || null,
       safety:         safetyShownOf(s).label,
       // ⚠ AN UNCOMPUTED ECONOMY IS NOT A BALANCED ONE. deriveFoodBalance returns
@@ -396,7 +396,7 @@ function overviewSlice(active, ai, useAi) {
     }))
     .sort((a, b) => b.count - a.count);
 
-  const prosperity = ec?.prosperity || null;
+  const prosperity = prosperityLabelOf(ec?.prosperity) || null;
   const safety = safetyShownOf(s).label;
   return {
     safetyBand:         safetyShownOf(s).band, // row 1476: the one word a tile holds; the crisis stands by name below it
@@ -793,7 +793,7 @@ function npcsSlice(active) {
       id: n?.id || entityIdFor('npc', n),
       factionLink: factionRefName ? factionIdFromName(factionRefName) : null,
       name: rulerNameShown(s, n) || 'Unnamed',
-      title: personShownOf(s, n)?.title || n?.role || n?.presentation || null,
+      title: personShownOf(s, n)?.title || n?.role || (typeof n?.presentation === 'string' ? n.presentation : null) || null, // today's `presentation` is a row, no word
       race: npcRace,
       gender: n?.gender || null,
       factionAffiliation: firstPower || n?.faction || n?.category || null,
@@ -1064,3 +1064,4 @@ import { pricedText } from '../../domain/display/priceLines.js'; // at the end, 
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { prosperityLabelOf } from '../../domain/prosperityRank.js'; // the oldest saves hold { tier }
