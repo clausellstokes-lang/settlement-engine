@@ -75,6 +75,7 @@ export async function chainDb({ through = Infinity, extraFiles = [] } = {}) {
       try { await db.exec(stmt); applied += 1; } catch { failed += 1; }
     }
   }
+  await layBeneath(db); // a proof of a rule beneath the last cut says so itself (tests/helpers/beneathGmOnly.js)
   return { db, applied, failed };
 }
 
@@ -122,3 +123,4 @@ export function netCurrentFunctionsSql(names = SANITIZER_HELPERS) {
 }
 /** 258 keeps 217's table of case pairs under a second name: the name to its first name and the file that wrote it. @type {Record<string, [string, string]>} */
 const KEPT_AS = { _gallery_case_pairs: ['_gallery_fold_case', '217_'] };
+import { layBeneath } from '../helpers/beneathGmOnly.js'; // at the end, so no cited line moves

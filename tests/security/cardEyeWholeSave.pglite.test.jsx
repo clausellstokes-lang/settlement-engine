@@ -127,3 +127,9 @@ describe('S8b-1: a closed card found by its stored key first; with none, by its 
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
 });
+
+// What is proven here stands beneath the last cut, and is read there (tests/helpers/beneathGmOnly.js says why).
+import { vi } from 'vitest';
+import { proveBeneath } from '../helpers/beneathGmOnly.js';
+proveBeneath();
+vi.mock('../../src/domain/display/gmOnly.js', async (original) => (await import('../helpers/beneathGmOnly.js')).beneath(original));

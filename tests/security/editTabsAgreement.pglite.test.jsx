@@ -472,3 +472,8 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
     }
   }, 900_000);
 });
+
+// What is proven here stands beneath the last cut, and is read there (tests/helpers/beneathGmOnly.js says why).
+import { proveBeneath } from '../helpers/beneathGmOnly.js';
+proveBeneath();
+vi.mock('../../src/domain/display/gmOnly.js', async (original) => (await import('../helpers/beneathGmOnly.js')).beneath(original));

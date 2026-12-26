@@ -12,6 +12,7 @@ import { GM_PLACES } from '../helpers/gmOnlyPlaces.js';
 import { bare, gmSentences, stringsIn } from '../helpers/gmOnlyWords.js';
 import { savedAs } from '../helpers/sampleSaved.js';
 import { KEPT, governmentLineForReader, readersCopy, withReadersWords } from '../../src/domain/display/gmOnly.js';
+import { buildGalleryMeta, cardFactsOf, injectGalleryMeta } from '../../api/_galleryMeta.js';
 import { CARD_KINDS, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -73,6 +74,11 @@ describe('no road sends it', () => {
   test('the Gallery, the private link and a shared map, each place', async () => {
     for (const { at, maker, saved } of towns) {
       const { gallery, member, link } = await s.roads(saved);
+      for (const row of [gallery, link]) { // the description for search engines, and the head of the ready-made page
+        const head = injectGalleryMeta('<!doctype html><html><head><title>x</title></head><body></body></html>', buildGalleryMeta('served', cardFactsOf(row)));
+        expect(head).toContain(maker.name); const all = ` ${bare(head)} `;
+        expect(Object.values(gmSentences(maker)).flat().concat(maker.npcs.map((/** @type {any} */ n) => n.personality?.flaw || '')).filter((l) => bare(l) && all.includes(` ${bare(l)} `)), `${at}: description`).toEqual([]);
+      }
       holdsNone(maker, gallery.data, `${at}: Gallery`); holdsNone(maker, link.dossier, `${at}: link`); holdsNone(maker, member.settlement, `${at}: map`);
     }
   }, 120_000);

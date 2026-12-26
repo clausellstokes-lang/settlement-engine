@@ -153,6 +153,7 @@ export async function bootHostedChain({ hostedDefaults = true, upTo = Infinity }
       }
     }
   }
+  await layBeneath(db); // a proof of a rule beneath the last cut says so itself (tests/helpers/beneathGmOnly.js)
   return { db, files, failures };
 }
 
@@ -284,3 +285,4 @@ select 'trigger ${TICKET_TRIGGER.table}: ${TICKET_TRIGGER.trigger} is not in its
       and position('raise exception' in f.prosrc) < position('nextval' in f.prosrc))
  order by 1;`;
 }
+import { layBeneath } from '../helpers/beneathGmOnly.js'; // at the end, so no cited line moves

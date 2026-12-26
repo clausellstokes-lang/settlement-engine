@@ -452,3 +452,9 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     }
   });
 });
+
+// What is proven here stands beneath the last cut, and is read there (tests/helpers/beneathGmOnly.js says why).
+import { vi } from 'vitest';
+import { proveBeneath } from '../helpers/beneathGmOnly.js';
+proveBeneath();
+vi.mock('../../src/domain/display/gmOnly.js', async (original) => (await import('../helpers/beneathGmOnly.js')).beneath(original));
