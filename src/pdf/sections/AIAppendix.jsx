@@ -23,10 +23,9 @@ export function AIAppendix({ settlement, chapter = null, narrativeMode, vm }) {
   // Defence-in-depth: only render when narrative content actually exists.
   if (!narrativeMode || !appendixHolds(vm)) return null;
   const a = vm.aiAppendix;
-  const compass = a.dmCompass || {};
-  const hasFlags = (compass.redFlags || []).length > 0;
-  const hasHooks = (compass.hooks || []).length > 0;
-  const twist = textOf(compass.twist);
+  const hasFlags = a.dmCompass?.redFlags?.length > 0;
+  const hasHooks = a.dmCompass?.hooks?.length > 0;
+  const twist = textOf(a.dmCompass?.twist);
   const hasDmCompass = hasFlags || hasHooks || !!twist;
   const hasIdentity = (a.identityMarkers || []).length > 0;
   const hasFriction = (a.frictionPoints || []).length > 0;
@@ -38,15 +37,15 @@ export function AIAppendix({ settlement, chapter = null, narrativeMode, vm }) {
       {/* the groups A to Z by the words printed, the lines in each as written (LISTS 212) */}
       {(hasFlags || hasHooks || twist) && (
         <>
-          {hasFlags && <Part first title="Red flags"><PlainLines lines={(compass.redFlags || []).map(textOf)} /></Part>}
-          {hasHooks && <Part first={!hasFlags} title="Adventure hooks"><PlainLines lines={(compass.hooks || []).map(textOf)} /></Part>}
+          {hasFlags && <Part first title="Red flags"><PlainLines lines={a.dmCompass.redFlags.map(textOf)} /></Part>}
+          {hasHooks && <Part first={!hasFlags} title="Adventure hooks"><PlainLines lines={a.dmCompass.hooks.map(textOf)} /></Part>}
           {twist && <Part first={!hasFlags && !hasHooks} title="If the session is dragging"><Text style={type.body}>{twist}</Text></Part>}
         </>
       )}
 
       {hasIdentity && (
         <Part first={!hasDmCompass} title="What sets it apart">
-          {a.identityMarkers.filter((m) => textOf(m)).map((m, i) => (m?.label
+          {a.identityMarkers.map((m, i) => (!textOf(m) ? null : m?.label
             ? <LabelBlock key={`im-${i}`} first={i === 0} label={oneCapital(cap(safe(m.label)))}><Text style={type.body}>{textOf(m)}</Text></LabelBlock>
             : <View key={`im-${i}`} wrap={false} style={{ paddingVertical: 4.6, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}><Text style={type.body}>{textOf(m)}</Text></View>))}
         </Part>

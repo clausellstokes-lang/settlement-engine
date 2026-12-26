@@ -9,7 +9,7 @@
  */
 import { Fragment } from 'react';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome, Again } from '../primitives/PageChrome.jsx';
+import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, RegisterHead } from '../primitives/Dense.jsx';
 import { hooksHeadline } from '../lib/headlines.js';
 import { Heading } from '../primitives/Heading.jsx';
@@ -93,7 +93,7 @@ function HookGrid({ items, source, printed, name = '', stood = null }) {
       <RegisterHead cells={HOOK_HEADS} />
       {cards.map((card, i) => (
         <View key={`h-${source}-${i}`} wrap={isLong(card)} style={{ borderBottom: i < cards.length - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
-          <Again stood={stood} of={`hooks-${source}`} k={i}><View style={{ marginBottom: 2 }}><Text style={{ ...type.label, marginBottom: 6 }}>{name}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text><RegisterHead cells={HOOK_HEADS} /></View></Again>
+          <Again stood={stood} of={`hooks-${source}`} k={i}><View style={{ marginBottom: 2 }}><View style={{ marginBottom: 6 }}><Continued>{name}</Continued></View><RegisterHead cells={HOOK_HEADS} /></View></Again>
           <View style={{ flexDirection: 'row', paddingVertical: 2.2 }}>
           <Text style={{ ...type.body_em, fontSize: SIZE.register, width: 128, paddingRight: 8 }}>{card.source ? printed(card.source) : ''}</Text>
           <View style={{ flex: 1 }}>{card.hooks.map((h, k) => <Text key={k} style={type.small}>{hookText(h.hook)}</Text>)}</View>

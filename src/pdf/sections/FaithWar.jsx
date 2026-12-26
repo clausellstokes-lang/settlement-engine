@@ -123,7 +123,7 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
   const pestilence = lw.pestilence || null;
   // ambition-fit-3: the realm's treaties (the war-room table).
   const treaties = Array.isArray(lw.treaties) ? lw.treaties : [];
-  const effects = Array.isArray(deity?.effects) ? deity.effects.filter(Boolean) : [];
+  const effects = Array.isArray(deity?.effects) ? deity.effects.filter(Boolean).map((line) => (/[.!?]$/.test(line) ? line : `${line}.`)) : [];
   /** How the settlement stands to its neighbours, a line each under its own label. */
   const stands = [
     { label: 'Posture', value: posture.label },
@@ -136,8 +136,8 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
     besiegedBy.length > 0 && ['Under siege.', besiegedBy.length >= 2 ? `A coalition of ${besiegedBy.join(', ')} surrounds the walls.` : `${besiegedBy[0]} lays siege.`],
     lw.occupied && ['Occupied.', `Held under ${lw.occupied.occupier} by right of conquest${lw.occupied.sinceTick != null ? ` (since ${tickCalendarLabel(lw.occupied.sinceTick)})` : ''}.`],
     mobilization && ['War readiness.', `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `. Roughly ${tickDurationLabel(mobilization.ticksToDeploy)} from marching.` : '.'}`],
-    army && ['Army in the field.', `Marching on ${army.targetName}. ${army.remainingPhrase}; ${army.conditionPhrase}.`],
-    occupationLive && ['Occupied.', `Held by ${occupationLive.occupierName}. ${occupationLive.statePhrase}; the population is ${occupationLive.resistancePhrase}.`],
+    army && ['Army in the field.', `Marching on ${army.targetName}. ${cap(army.remainingPhrase)}; ${army.conditionPhrase}.`],
+    occupationLive && ['Occupied.', `Held by ${occupationLive.occupierName}. ${cap(occupationLive.statePhrase)}; the population is ${occupationLive.resistancePhrase}.`],
     holdings && ['Occupier.', `Holds ${holdings.holds.join(', ')}${holdings.stretchedThin ? '. Stretched thin holding them.' : holdings.strengthened ? '. They now pay for themselves.' : '.'}`],
     ...tradePressure.map((tie) => ['Trade pressure.', tie.role === 'dependent'
       ? `Depends on ${tie.partnerName}. ${cap(tie.phrase)}; losing it would hurt badly.`

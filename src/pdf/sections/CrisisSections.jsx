@@ -9,7 +9,7 @@
 import { Fragment } from 'react';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { type, palette } from '../theme.js';
-import { Heading } from '../primitives/Heading.jsx';
+import { Heading } from '../primitives/Heading.jsx'; import { Again, Continued } from '../primitives/PageChrome.jsx';
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { safe } from '../lib/format.js';
 import { andList, composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../../domain/crisis/crisisPage.js';
@@ -23,19 +23,25 @@ import { institutionHouseLabelShownIn } from '../../domain/display/institutionDi
 
 const LINE = { ...type.small, lineHeight: 1.35 };
 
-/** One heading of the crisis page and its lines: the heading in the left column, the lines beside it. @param {{ label: string, lines: Array<string> }} props */
-function Part({ label, lines }) {
+/**
+ * One heading of the crisis page and its lines: the heading in the left column, the lines beside it. `again`: the crisis named again where the part opens a sheet.
+ * @param {{ label: string, lines: Array<string>, again?: any }} props
+ */
+function Part({ label, lines, again = null }) {
   if (!lines.length) return null;
   return (
-    <View wrap={false} style={{ flexDirection: 'row', paddingVertical: 2.6, borderTop: `0.5pt solid ${palette.border}` }}>
+    <View wrap={false}>
+    {again}
+    <View style={{ flexDirection: 'row', paddingVertical: 2.6, borderTop: `0.5pt solid ${palette.border}` }}>
       <Text style={{ ...type.label, letterSpacing: 0.6, width: 104, paddingRight: 10, paddingTop: 1.4 }}>{label}</Text>
       <View style={{ flex: 1 }}>{lines.map((line, i) => <Text key={i} style={LINE}>{line}</Text>)}</View>
+    </View>
     </View>
   );
 }
 
 /** `narrated`: the narrated record, on a narrated copy: each crisis prints the paragraph written for it, as the page does (row 1457). */
-export function CrisisSections({ settlement: record, narrated = null, printedFacts = [] }) {
+export function CrisisSections({ settlement: record, narrated = null, printedFacts = [], stood = null }) {
   const settlement = narrated || record;
   const sections = composeCrisisPage(settlement);
   if (!sections.length) return null;
@@ -47,15 +53,18 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
         const stakes = stakeLines(s.stakes);
         const seeFirst = unprintedFacts(s.seeFirst, printedFacts);
         const levers = orderByName(s.levers, (l) => house(l.institution)).map((l) => (l.holderName ? `${house(l.institution)}, held by ${l.holderName}.` : `${house(l.institution)}.`));
+        const parts = [
+          { label: CRISIS_PAGE_COPY.cast, lines: s.cast.length ? castByRole(s.cast, castName).map((r) => `${cap(r.roleLabel)}: ${castName(r)} · ${r.reason}`) : [CRISIS_PAGE_COPY.nobody] },
+          { label: CRISIS_PAGE_COPY.stakes, lines: s.stakes.length ? [...stakeRowsOf(stakes.rows).map((r) => `${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]} · ${r.reason}`), stakes.untouched].filter(Boolean) : [] },
+          { label: CRISIS_PAGE_COPY.levers, lines: levers.length ? levers : s.castHeld ? [CRISIS_PAGE_COPY.noLevers] : [] },
+          { label: CRISIS_PAGE_COPY.seeFirst, lines: seeFirst.map((f) => `${f.label}: ${f.text}`) },
+          { label: CRISIS_PAGE_COPY.ifNothing, lines: s.ifNothingIsDone ? [s.ifNothingIsDone] : [] },
+        ].filter((part) => part.lines.length);
         return (
           <Fragment key={s.id}>{/* the head stands among the page's own children, so it can move with what follows it */}
             <Heading level={3} ahead={96}>{s.line}</Heading>
             {s.summary ? <Text style={{ ...type.small, marginBottom: 4 }}>{safe(proseToPlainText(s.summary))}</Text> : null}
-            <Part label={CRISIS_PAGE_COPY.cast} lines={s.cast.length ? castByRole(s.cast, castName).map((r) => `${cap(r.roleLabel)}: ${castName(r)} · ${r.reason}`) : [CRISIS_PAGE_COPY.nobody]} />
-            <Part label={CRISIS_PAGE_COPY.stakes} lines={s.stakes.length ? [...stakeRowsOf(stakes.rows).map((r) => `${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]} · ${r.reason}`), stakes.untouched].filter(Boolean) : []} />
-            <Part label={CRISIS_PAGE_COPY.levers} lines={levers.length ? levers : s.castHeld ? [CRISIS_PAGE_COPY.noLevers] : []} />
-            <Part label={CRISIS_PAGE_COPY.seeFirst} lines={seeFirst.map((f) => `${f.label}: ${f.text}`)} />
-            <Part label={CRISIS_PAGE_COPY.ifNothing} lines={s.ifNothingIsDone ? [s.ifNothingIsDone] : []} />
+            {parts.map(({ label, lines }, k) => <Part key={label} label={label} lines={lines} again={<Again stood={stood} of={`crisis-${s.id}`} k={k}><View style={{ marginBottom: 4 }}><Continued>{s.line}</Continued></View></Again>} />)}
           </Fragment>
         );
       })}

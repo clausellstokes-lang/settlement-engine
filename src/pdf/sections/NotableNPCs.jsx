@@ -12,7 +12,7 @@ import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome, Again } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
+import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { npcsHeadline } from '../lib/headlines.js'; import { BORN_OPENS_LINE } from '../../domain/seat/rulerTitleShown.js';
 import { type, palette, SIZE } from '../theme.js';
@@ -86,8 +86,15 @@ function peopleWithTheirPower(settlement, people) {
 const LONGEST_WHOLE = 2200;
 const lettersOf = (npc) => [npc.blurb, npc.personality, npc.motivation, npc.dealing, ...(npc.secrets || []).map(secretPrinted), ...(npc.relationships || []).map((r) => r?.words)].filter((v) => typeof v === 'string').join('').length;
 
+/** How many lines a field's words take beside its label. */
+const linesOf = (words) => (typeof words === 'string' && words ? Math.ceil(words.length / 90) : 0);
 /** About the height of an entry, so that a power's name never stands alone at a sheet's foot; one that may run over asks for its first lines. */
-const roomOf = (npc, brief) => (lettersOf(npc) > LONGEST_WHOLE ? 96 : Math.ceil((brief ? 48 : 92) + (lettersOf(npc) / 80) * (SIZE.small * 1.42) + (npc.secrets || []).length * 8));
+function roomOf(npc, brief) {
+  if (lettersOf(npc) > LONGEST_WHOLE) return 96;
+  const facts = [npc.race, npc.gender, npc.temperament, npc.flaw, npc.standingLine].filter((v) => typeof v === 'string' && v).join('');
+  const fields = [npc.motivation, npc.dealing, ...(npc.secrets || []).map(secretPrinted), ...(brief ? [] : [npc.blurb, npc.temperament || npc.flaw ? '' : npc.personality, facts && `${facts}${' '.repeat(40)}`, (npc.relationships || []).map((r) => r?.words).join(' · ')])];
+  return Math.ceil(44 + fields.reduce((sum, words) => sum + linesOf(words), 0) * (SIZE.small * 1.46));
+}
 
 /** One person, as the page's entry reads: the name and where they stand on one line, then their smaller lines. */
 function Person({ chapter = null, npc, group = '', at = 0, last = false, opens = '', count = 0, index, voices, lines, town, brief = false }) {
@@ -105,7 +112,7 @@ function Person({ chapter = null, npc, group = '', at = 0, last = false, opens =
       ) : null}
       <View id={anchorTarget(index, npc.id)} wrap={lettersOf(npc) > LONGEST_WHOLE} style={{ paddingTop: 4, paddingBottom: 4.6, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
         <View render={({ pageNumber }) => { chapter?.personPage?.set(npc.id, pageNumber); return null; }} />
-        <Again stood={chapter?.stood} of={`people-${group}`} k={at}><View style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingBottom: 4, marginBottom: 5 }}><Text style={type.label}>{group}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text></View></Again>
+        <Again stood={chapter?.stood} of={`people-${group}`} k={at}><View style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingBottom: 4, marginBottom: 5 }}><Continued>{group}</Continued></View></Again>
         <Text style={{ ...type.body, fontSize: SIZE.body }}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}{power ? <Text style={{ color: palette.muted }}>{' · '}<EntityRef id={npc.factionLink} index={index} type="faction" fallback={power} style={{ color: palette.muted, fontWeight: 400 }} /></Text> : null}</Text>
         {!brief && <CardRoots lines={lines} id={personCardId(npc)} />}
         {!brief && <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />}

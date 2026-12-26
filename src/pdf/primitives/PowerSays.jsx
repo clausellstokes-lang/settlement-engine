@@ -19,6 +19,7 @@ export default function PowerSays({ rows }) {
   if (!rows.length) return null;
   return (
     <View style={{ marginTop: 5 }}>
+      <View />{/* the renderer moves a head with its first row only where something stands before it (GroupHead) */}
       <Text style={{ ...type.label, marginBottom: 2 }} minPresenceAhead={28}>What they say</Text>
       {rows.map(({ label, text }) => (
         <View key={label} style={{ flexDirection: 'row', paddingVertical: 1.2 }} wrap={false}>

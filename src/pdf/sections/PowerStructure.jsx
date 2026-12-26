@@ -16,7 +16,7 @@ import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { isMakersWords } from '../../domain/display/makersWords.js';
 import { powerCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome, Again } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
+import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, Ledger, RegisterHead,
 } from '../primitives/Dense.jsx';
@@ -179,7 +179,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, says = null, 
   const runsOn = rows.length > LONGEST_WHOLE; const of = `power-${index}`;
   return (
     <View id={anchor} wrap={runsOn} style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
-      {runsOn ? <View fixed render={({ pageNumber }) => (pageNumber > (stood?.get(of)?.[0] ?? pageNumber) ? <Text style={{ ...type.label, marginBottom: 3 }}>{f.listed}</Text> : null)} /> : null}
+      {runsOn ? <View fixed render={({ pageNumber }) => (pageNumber > (stood?.get(of)?.[0] ?? pageNumber) ? <View style={{ marginBottom: 3 }}><Continued>{f.listed}</Continued></View> : null)} /> : null}
       {runsOn ? <View /> : null}{/* the name moves on with what follows it only where something stands before it */}
       <View minPresenceAhead={runsOn ? 70 : undefined}>
         {runsOn ? <Again stood={stood} of={of} k={0} /> : null}

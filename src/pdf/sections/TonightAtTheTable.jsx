@@ -13,7 +13,7 @@
  *   - tonight.scratch
  */
 import { View, TextInput } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome, RuledRest } from '../primitives/PageChrome.jsx';
+import { PageChrome, RuledRest, Again, Continued } from '../primitives/PageChrome.jsx';
 import { ChapterBand } from '../primitives/Dense.jsx';
 import { type, palette, space, SIZE } from '../theme.js';
 import { composeTonightSheet, hookGroupsOf, moreLinesOf, personTagOf, printsAsWant, reasonLineOf, secretLeadOf, urgentOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
@@ -73,8 +73,9 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
           <Eyebrow>{TONIGHT_COPY.people}</Eyebrow>
           {pairsOf(sheet.people).map((pair, i2) => (
             // two people to a row, read across; a row is never cut, so no person is
-            <View key={`pair-${i2}`} style={{ flexDirection: 'row', marginBottom: 4, paddingBottom: 3, borderBottom: `0.5pt solid ${palette.border}` }} wrap={false}>
-              {pair.map((p, i) => (
+            <View key={`pair-${i2}`} style={{ marginBottom: 4, paddingBottom: 3, borderBottom: `0.5pt solid ${palette.border}` }} wrap={false}>
+              <Again stood={chapter?.stood} of="tonight-people" k={i2}><View style={{ marginBottom: 3 }}><Continued>{TONIGHT_COPY.people}</Continued></View></Again>
+              <View style={{ flexDirection: 'row' }}>{pair.map((p, i) => (
                 <View key={i} style={{ width: '50%', paddingRight: i === 0 ? 8 : 0, paddingLeft: i === 0 ? 0 : 8 }}>
                   <Text style={type.body_em}>{p.name}</Text>
                   {personTagOf(p) ? <Text style={{ ...small, fontStyle: 'italic', color: palette.muted }}>
@@ -88,7 +89,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
                   ) : null}
                   {moreLinesOf(p).map((l) => <Text key={l.label} style={small}>{`${l.label} ${l.text}`}</Text>)}
                 </View>
-              ))}
+              ))}</View>
             </View>
           ))}
         </View>
@@ -114,6 +115,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
             // a source and its hooks stay together, and the heading with the first of them
             <View key={g.texts[0]} wrap={false}>
               {i === 0 ? <Eyebrow>{TONIGHT_COPY.hooks}</Eyebrow> : null}
+              <Again stood={chapter?.stood} of="tonight-hooks" k={i}><View style={{ marginBottom: 3 }}><Continued>{TONIGHT_COPY.hooks}</Continued></View></Again>
               <View style={{ flexDirection: 'row', paddingTop: 2, borderTop: `0.5pt solid ${palette.border}` }}>
                 <Text style={{ ...small, fontWeight: 700, color: palette.ink, width: 100, paddingRight: 8 }}>{g.source}</Text>
                 <View style={{ flex: 1 }}>
@@ -127,7 +129,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
 
       {/* THE CRISIS PAGE IN PRINT (docs/DESIGN_CRISIS_TAB.md): the Crisis tab's sections, one per crisis. */}
       {/* The two facts print once, on this sheet: the crisis page drops its copy (B4). */}
-      <CrisisSections settlement={settlement} narrated={vm?.narrativeMode ? vm.active : null} printedFacts={sheet.facts} />
+      <CrisisSections settlement={settlement} narrated={vm?.narrativeMode ? vm.active : null} printedFacts={sheet.facts} stood={chapter?.stood} />
 
       {/* The room to write in, whole on one sheet: the page's own rule, its word Notes and its lines, and over them the field a reader
           can type in. It takes all the sheet leaves, so the frame draws no second one under it. */}

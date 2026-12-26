@@ -140,6 +140,11 @@ export function Again({ stood, of, k, children }) {
   return <View render={({ pageNumber }) => (movedOn(stood, of, k, pageNumber) ? children : null)} />;
 }
 
+/** What a list that runs on is called at the head of its next sheet, the same words on every page: the group's name, and that it goes on. @param {{ children: any }} props */
+export function Continued({ children }) {
+  return <Text style={type.label}>{children}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text>;
+}
+
 /** The frame of one page. `chapter` tells it the tab, the page's name, the size and the paper; without one it is a bare A4 sheet. */
 export function PageChrome({ settlement, chapter = null, narrativeMode = false, children, ...pageProps }) {
   const size = chapter?.size || 'A4';

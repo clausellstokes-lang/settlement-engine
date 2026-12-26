@@ -151,7 +151,7 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
       {/* ── Gaps & opportunities ──────────────────────────────── */}
       {(r.priorityNotes?.length > 0 || r.structuralGaps?.length > 0) && (
         <ChapterPart title="Gaps and opportunities">
-          {(r.priorityNotes || []).map((note, i) => <GapEntry key={`pn-${i}`} first={i === 0} words={typeof note === 'string' ? note : (note?.text || label(note))} />)}
+          {r.priorityNotes?.length > 0 && r.priorityNotes.map((note, i) => <GapEntry key={`pn-${i}`} first={i === 0} words={typeof note === 'string' ? note : (note?.text || label(note))} />)}
           {(r.structuralGaps || []).map((g, i) => (
             <GapEntry
               key={`gap-${i}`} first={i === 0 && !r.priorityNotes?.length} name={g && typeof g === 'object' && g.chain ? humanize(g.chain) : ''}

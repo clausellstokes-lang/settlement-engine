@@ -218,7 +218,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       </ChapterPart>
 
       {/* ── Supply chains ─────────────────────────────────────── */}
-      <ChapterPart title={e.chains?.length > 0 ? `Supply chains (${e.chains.length})` : 'Supply chains'} {...said} mounts={MOUNTS.chains}>
+      <ChapterPart title={e.chains?.length > 0 ? `Supply chains (${e.chains.length})` : 'Supply chains'} {...said} mounts={MOUNTS.chains} ahead={e.chains?.length > 0 ? CHAINS_ROOM : undefined}>
         {e.chains?.length > 0 && (flag('pdfVisualChains') ? (
           <SupplyChainFlow
             chains={chainsOnPage(settlement)}
@@ -330,6 +330,8 @@ function NeededLine({ needed }) {
 /** The page's food account: its unit once, its rows, its sentence; then the land and the crisis in words. */
 /** About the height of the account of food, which stands in one piece. */
 const ACCOUNT_ROOM = 130;
+/** The chains' own sentences, the first need's name and its first chain: less room, and the head goes to the next sheet with them. */
+const CHAINS_ROOM = 120;
 
 function FoodAccount({ fb, food, view }) {
   // Both figures missing means the engine did not compute them: say so rather than "Production 0 / Need 0" (§1c).

@@ -13,7 +13,7 @@ import { type, palette, SIZE } from '../theme.js';
 import { label, hookText, humanize } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
-import { StateProse } from '../primitives/StateProse.jsx';
+import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 
 // RUNG 3 — the relationship's STATUS VALUE, in the left margin as the kind its rows are sorted by. Title case descends to sentence case with the ladder.
 const REL_LABELS = {
@@ -46,6 +46,10 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
     name: one.neighbourName || one.name, type: one.relationshipType, description: one.description, hooks: one.plotHooks || [], lastEvent: one.lastEvent, flavour: one.flavour || one.flavor,
   }] : [];
 
+  const headline = relationshipsHeadline({ all: r.neighbours || [] });
+  // the first part draws no rule of its own where nothing stands between it and the page's double rule
+  const opens = headline || statePositions(stateProse, 'relationships').length > 0 ? '' : neighbours.length > 0 ? 'neighbours' : r.emergentConditions?.length > 0 ? 'conditions' : r.interSettlement?.length > 0 ? 'contacts' : r.crossConflicts?.length > 0 ? 'conflicts' : 'ties';
+
   return (
     <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
@@ -55,7 +59,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       />
 
       <ChapterHeadline tone="gold">
-        {relationshipsHeadline({ all: r.neighbours || [] })}
+        {headline}
       </ChapterHeadline>
 
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
@@ -64,7 +68,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Neighbour network, or the one live neighbour where the record holds no list ── */}
       {neighbours.length > 0 && (
         <>
-          <PartHead>{`Neighbours (${neighbours.length})`}</PartHead>
+          <PartHead line={opens !== 'neighbours'}>{`Neighbours (${neighbours.length})`}</PartHead>
           {inKinds(byKindThenName(neighbours, relWord, neighbourName), relWord).map(({ row: n, kind, k }, i) => (
             <KindRow stood={chapter?.stood} key={`n-${i}`} of={`neighbours-${kind}`} k={k} kind={kind} wrap={(n.hooks || []).length > 6}>
               <Text style={NAME}>{neighbourName(n)}</Text>
@@ -80,7 +84,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Emergent conditions ─────────────────────────────── */}
       {r.emergentConditions?.length > 0 && (
         <>
-          <PartHead>Emergent conditions</PartHead>
+          <PartHead line={opens !== 'conditions'}>Emergent conditions</PartHead>
           {orderByName(r.emergentConditions, conditionName).map((c, i) => (
             <Row key={`ec-${i}`} first={i === 0} name={conditionName(c)}>{wordsOf(c.description)}</Row>
           ))}
@@ -90,7 +94,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Inter-settlement (shared figures/stories) ───────── */}
       {r.interSettlement?.length > 0 && (
         <>
-          <PartHead>{`Cross-settlement contacts (${r.interSettlement.length})`}</PartHead>
+          <PartHead line={opens !== 'contacts'}>{`Cross-settlement contacts (${r.interSettlement.length})`}</PartHead>
           {inKinds(byKindThenName(r.interSettlement, contactKind, contactName), contactKind).map(({ row: rel, kind, k }, i) => (
             <KindRow stood={chapter?.stood} key={`is-${i}`} of={`contacts-${kind}`} k={k} kind={kind}>
               <Text style={NAME}>{contactName(rel) || `Relationship ${i + 1}`}</Text>
@@ -104,7 +108,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Cross-settlement conflicts ──────────────────────── */}
       {r.crossConflicts?.length > 0 && (
         <>
-          <PartHead>Cross-settlement conflicts</PartHead>
+          <PartHead line={opens !== 'conflicts'}>Cross-settlement conflicts</PartHead>
           {/* The parties print once: when the card's title IS "A against B", no "Sides:" line restates it (chair ruling 2026-10-30,
               the conflict card's one-fact law). */}
           {orderByName(r.crossConflicts, conflictName).map((c, i) => (
@@ -120,7 +124,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── NPC relationships ──────────────────────────── */}
       {r.internal?.length > 0 && (
         <>
-          <PartHead>{`NPC relationships (${r.internal.length})`}</PartHead>
+          <PartHead line={opens !== 'ties'}>{`NPC relationships (${r.internal.length})`}</PartHead>
           {/* VERIFIER F13 (X-2: a tie's tension is a FACT of the tie, not a hook) and N9: every tie
               prints, named by its pair and type rather than the "Link" fallback, with its tension
               line beside it, as the screen's tie card carries it. */}
@@ -139,7 +143,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
 // ── Sub-components ─────────────────────────────────────────────
 
 /** The heading of one part of the chapter. */
-const PartHead = ({ children }) => <Heading level={3}>{children}</Heading>;
+const PartHead = ({ children, line = true }) => <Heading level={3} line={line}>{children}</Heading>;
 
 const NAME = { ...type.body_em, fontSize: SIZE.lead };
 
@@ -191,7 +195,7 @@ const kindOf = (rel) => tieKindShown(rel.typeName || (rel.type ? humanize(rel.ty
 function TieHead({ rel, titleOf }) {
   const name = NAME;
   if (!(rel?.npc1Name && rel?.npc2Name)) return <Text style={name}>{tieName(rel)}</Text>;
-  const one = (n) => <>{n}{titleOf(n) ? <Text style={{ fontWeight: 400, fontSize: SIZE.register, color: palette.muted }}>{`, ${titleOf(n)}`}</Text> : null}</>;
+  const one = (n) => <>{titleOf(n) ? `${n},` : n}{titleOf(n) ? <Text style={{ fontWeight: 400, fontSize: SIZE.register, color: palette.muted }}>{` ${titleOf(n)}`}</Text> : null}</>;
   return <Text style={name}>{one(rel.npc1Name)}<Text style={{ fontWeight: 400, color: palette.muted }}>{'  ·  '}</Text>{one(rel.npc2Name)}</Text>;
 }
 

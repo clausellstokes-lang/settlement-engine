@@ -10,7 +10,7 @@
 import { printedName } from '../../domain/display/printedNames.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { type, palette, pt, space } from '../theme.js';
-import { Heading } from '../primitives/Heading.jsx'; import { Again } from '../primitives/PageChrome.jsx';
+import { Heading } from '../primitives/Heading.jsx'; import { Again, Continued } from '../primitives/PageChrome.jsx';
 import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
@@ -99,7 +99,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town, stood }) {
       </Text>
       {chains.map((c, i) => (
         <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} yieldsAs={yieldLabelOf(c)} instNames={instNames} town={town}
-          again={<Again stood={stood} of={`chains-${needKey}`} k={i}><Text style={{ ...type.label, marginBottom: 3 }}>{need}</Text></Again>} />
+          again={<Again stood={stood} of={`chains-${needKey}`} k={i}><View style={{ marginBottom: 3 }}><Continued>{need}</Continued></View></Again>} />
       ))}
     </>
   );

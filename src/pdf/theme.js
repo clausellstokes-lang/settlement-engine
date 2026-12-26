@@ -111,7 +111,9 @@ Font.register({
 
 // Disable hyphenation — looks bad in narrative prose and breaks names like
 // "Becanahau" mid-line.
-Font.registerHyphenationCallback(word => [word]);
+// Spaces come to this rule as a "word" too: each is told alone, for the renderer takes two spaces in a row for the middle of a
+// word, and would end the line there with a hyphen.
+Font.registerHyphenationCallback((word) => (word.trim() ? [word] : word.split('')));
 
 // ── Type scale ───────────────────────────────────────────────────────────────
 // THE SITE'S FIVE SIZES, on paper: a chapter's name, a section, the reading size, the smaller lines, the label.
