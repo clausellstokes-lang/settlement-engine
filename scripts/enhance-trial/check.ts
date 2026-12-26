@@ -22,7 +22,7 @@ const holds = (text: string, name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${n
 /** Every word group written as a name inside a sentence: capitals that no sentence begins with. */
 function properIn(text: string): string[] {
   const out: string[] = [];
-  for (const m of text.matchAll(/(?<=[\p{Ll},;:]['’]?\s(?:the |a |of |to )?)((?:\p{Lu}[\p{L}'’-]+)(?:\s(?:of the |of |the |mac |Ní |de |von )?\p{Lu}[\p{L}'’-]+)*)/gu)) out.push(m[1].replace(/['’]s$/, ''));
+  for (const m of text.matchAll(/(?<=[\p{Ll},;:]['’]?\s(?:the |a |of |to )?)((?:\p{Lu}[\p{L}'’-]+)(?:\s(?:of the |of |the |mac |Ní |de |von )?\p{Lu}[\p{L}'’-]+)*)/gu)) out.push(m[1].replace(/['’]s?$/, ''));
   return out;
 }
 const table: string[] = [];
@@ -56,7 +56,7 @@ for (const r of runs) {
     }
     const b = numbersIn(now);
     for (const n of [...b.figures, ...[...b.words].filter((x) => x > 12)]) if (!numbersTold.has(n)) { faults.push(`NEW NUMBER ${n} @${l.address}: ${now.slice(0, 160)}`); sum.figures += 1; }
-    for (const p of properIn(now)) if (!told.toLowerCase().includes(p.toLowerCase()) && !p.split(' ').every((w) => told.includes(w))) strangers.add(`${p} @${l.address}`);
+    for (const p of properIn(now)) if (!told.toLowerCase().includes(p.toLowerCase()) && !p.split(' ').every((w) => told.toLowerCase().includes(w.toLowerCase()))) strangers.add(`${p} @${l.address}`);
   }
   sum.strangers += strangers.size;
   const refused = r.log.filter((x: string) => /refused/.test(x));

@@ -326,6 +326,13 @@ written to be safe twice); 213 is written to run cleanly over a database that al
 them (rehearsed under PGlite on production's road at THE CLOSE). The parts that need the
 release's deploy (the `generate-narrative` function above) are not done by that step.
 
+`271_enhancements.sql` gives an enhancement its own charge (`spend_credits_at`) and keeps the finished
+ones (`settlement_enhancements`). ORDER: 271 first, then the `generate-narrative` and `create-checkout`
+edge functions, then the page. The function without 271 charges nothing and runs nothing ("unavailable
+for now"); a page from before it names no price and is answered with the price instead of a run. An
+enhancement is served by Claude alone, on the models its table names (`_shared/enhancePrice.ts`), and
+reads no model override.
+
 `204_bare_user_edit_ledgers_public.sql` (master's ledger-leak cure) is APPLIED in production
 (the owner's push of 2026-12-02; `supabase/applied-head.json`). The working line's own
 migrations, written as 204–212, were renumbered 205–213 at THE CLOSE so production's 204 keeps
@@ -635,8 +642,8 @@ ANTHROPIC_API_KEY            # generate-narrative, generate-chronicle, ai-analys
 # entry `surveyor_byok_secret` is read first (migration 251), the DB setting
 # `app.settings.byok_secret` second; where keys were already saved under the setting, give the
 # entry that same word. BYOK is fail-closed/unavailable until one of them is configured.
-OPENAI_API_KEY               # ⛔ generate-narrative's OpenAI arm. Unset => '' => that
-                             #   provider path cannot authenticate.
+OPENAI_API_KEY               # ⛔ generate-narrative's OpenAI arm (never an enhancement).
+                             #   Unset => '' => that provider path cannot authenticate.
 ANTHROPIC_CLAUDE_OPUS_4_8_MODEL     # optional per-deploy model overrides
 ANTHROPIC_CLAUDE_SONNET_4_6_MODEL
 ANTHROPIC_CLAUDE_SONNET_4_5_MODEL

@@ -33,9 +33,9 @@ export type ChoiceProfile = {
 
 /** The three choices, cheapest first. Mirrored for the page in src/config/pricing.js (a test holds the two together). */
 export const ENHANCE_CHOICES: Readonly<Record<EnhanceChoice, Readonly<ChoiceProfile>>> = Object.freeze({
-  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', room: Object.freeze({ thesis: 2_000, parts: 3_500, reading: 4_000 }) }),
-  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', room: Object.freeze({ thesis: 2_000, parts: 3_500, reading: 4_000 }) }),
-  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', room: Object.freeze({ thesis: 4_000, parts: 8_000, reading: 8_000 }) }),
+  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', room: Object.freeze({ thesis: 1_200, parts: 2_600, reading: 4_500 }) }),
+  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', room: Object.freeze({ thesis: 1_200, parts: 2_600, reading: 4_000 }) }),
+  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', room: Object.freeze({ thesis: 2_000, parts: 7_000, reading: 7_000 }) }),
 });
 export const CHOICE_KEYS = Object.freeze(['quick', 'fine', 'finest'] as const);
 export const DEFAULT_CHOICE: EnhanceChoice = 'fine';
@@ -48,7 +48,7 @@ export function enhanceChoiceOf(value: unknown): EnhanceChoice {
 }
 
 /** Letters to one token, as the trial measured them on the prompts of a run. */
-export const LETTERS_PER_TOKEN = 3;
+export const LETTERS_PER_TOKEN = 2.7;
 /** A tenth less than measured is counted on, so a prompt richer in tokens than the measured ones is still covered. */
 const COUNTED_LETTERS_PER_TOKEN = LETTERS_PER_TOKEN * 0.9;
 

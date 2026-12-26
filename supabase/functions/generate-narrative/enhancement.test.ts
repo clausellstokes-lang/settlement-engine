@@ -13,6 +13,8 @@ const scopedEnv = installScopedTestEnv({
   ANTHROPIC_API_KEY: 'sk-ant-stub', OPENAI_API_KEY: 'sk-openai-stub', PURCHASES_OPEN: null,
 });
 const { handleGenerateNarrative } = await import('./index.ts');
+const { REFINEMENT_PASSES } = await import('./prompts.ts');
+const { ENHANCE_CHOICES, enhanceChoiceOf } = await import('../_shared/enhancePrice.ts');
 scopedEnv.release();
 
 const SAVE = '11111111-2222-4333-8444-555555555555';
@@ -252,8 +254,13 @@ scopedEnv.test("each call names its choice's model and effort and room to think,
       assertEquals([url, headers['anthropic-version'], body.model, body.output_config], ['https://api.anthropic.com/v1/messages', '2026-10-21', model, { effort }]);
       assertEquals(Object.keys(body).sort(), ['max_tokens', 'messages', 'model', 'output_config']);
       assertEquals(body.messages.map((m: Row) => m.role), ['user']);
-      assertEquals(body.max_tokens > 2_000, true);
     }
+    // The limit of each call is its text's limit and the choice's room to think.
+    const { room } = ENHANCE_CHOICES[enhanceChoiceOf(choice)];
+    const limits = w.requests.map((r) => r.body.max_tokens);
+    assertEquals([limits[0], limits.at(-1)], [600 + room.thesis, 2_000 + room.reading]);
+    const texts = partsAsked(w.prompts.slice(1, -1).join('\n\n')).reduce((sum, { key }) => sum + REFINEMENT_PASSES[key].max_tokens, 0);
+    assertEquals(limits.slice(1, -1).reduce((x, y) => x + y, 0), texts + 5 * room.parts);
     assertEquals(new Set(w.usage.map((u) => `${u.provider} ${u.model} ${u.model_preference}`)), new Set([`anthropic ${model} enhance_${['quick', 'finest'].includes(choice) ? choice : 'fine'}`]));
   }
 });

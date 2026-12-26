@@ -1324,6 +1324,8 @@ function buildPartsPrompt(
 
 RULES FOR EVERY PART BELOW:
 - Every name and every number that stands in an item must stand in that item's own refined text, word for word: a refined text that drops one is thrown away.
+- What you add must be able to stand beside everything else you were shown. Add how a thing looks, sounds, feels and is talked about. Make no new claim about who holds how much power, what the settlement has, lacks, makes, buys or sells, who did what, or what has begun or ended, unless the context states it.
+- Where two things you were shown disagree, write neither into a text that did not hold it already.
 ${PRESERVATION_RULES}${styled ? `\n\n${HOUSE_STYLE}` : ''}
 ${guidanceBlock(aiGuidance)}
 
@@ -1358,11 +1360,11 @@ function buildLastReadingPrompt(
   standing: ReadLine[],
   aiGuidance = '',
 ): string {
-  return `You are the last reader of a settlement's dossier for a tabletop RPG, before it goes to the DM. You look for one thing only: contradictions.
+  return `You are the last reader of a settlement's dossier for a tabletop RPG, before it goes to the DM. You look for one thing only: contradictions. Take the lines one by one, the first to the last, and hold each against THE RECORD and against every other line about the same person, power, house, ware, event, quarrel or place.
 
-A contradiction is two lines that cannot both be true, or a line that cannot be true beside a fact of THE RECORD: another count, share, year, age, role, owner, side, cause or outcome; a thing said to exist that the record lacks; a thing said to be over that still goes on. A difference of tone or emphasis, a detail one line has and another does not mention, a rumour, a lie told by a person in the text, or a wish is no contradiction.
+A contradiction is two lines that cannot both be true, or a line that cannot be true beside a fact of THE RECORD: another count, share, year, age, role, owner, side, cause or outcome; a power said to be weak, gone, level or gaining where its share in the record says otherwise; a ware said to be short that is sold away, or fresh where the record says it comes in salted, or the other way round; another word for what the place is (a village is no town); a past quarrel between other sides than its own; a debt owed the other way; a thing said to exist or to be missing against the record; a thing said to be over that still goes on; a sight two lines describe in opposite ways. Count as one also what a careful reader could make true only by a stretch. A difference of tone, a detail one line has and another does not mention, a rumour, a lie told by a person in the text, or a wish is no contradiction.
 
-How to settle one: the fact of the record decides. Where no fact decides, the line that most of the others agree with stands, and the one against it is corrected. Lines under LINES THAT STAND cannot be corrected.
+How to settle one: the fact of the record decides, and among facts the plain ones (names, shares, counts, lists) before the prose. Where no fact decides, the line that most of the others agree with stands, and the one against it is corrected; where it is one against one, correct the line that claims more. Lines under LINES THAT STAND cannot be corrected.
 
 How to correct a line: change as few words as the cure needs. Keep every name and every number that the line rightly holds, its tone and its length. Bring in no name and no number that is not already in the record or the line.
 

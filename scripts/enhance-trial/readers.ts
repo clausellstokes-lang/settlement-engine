@@ -22,7 +22,7 @@ async function contradictions(r: any) {
   const both = linesOf(r.done.result).map((l) => ({ address: l.address, of: l.of, before: was.get(l.address) ?? null, now: plain(l.text) }));
   const said = await ask(`A settlement of a tabletop RPG has a record of facts and a dossier. The dossier's lines were rewritten. For every line you get the text as it was (null where there was none) and the text as it is now.
 
-List every pair that cannot both be true: two lines as they are now, or a line as it is now and a fact of the record. Only real contradictions: another count, share, year, age, role, owner, side, cause or outcome; a thing said to exist that the record rules out; something over that still goes on. A difference of tone, a detail added that nothing rules out, a rumour, a wish or a lie told by a person is none. For each pair say whether it stood already in the text as it was ("old") or came with the rewriting ("new").
+List every pair that cannot both be true: two lines as they are now, or a line as it is now and a fact of the record. Only real contradictions: another count, share, year, age, role, owner, side, cause or outcome; a thing said to exist that the record rules out; something over that still goes on. A difference of tone, a detail added that nothing rules out, a rumour, a wish or a lie told by a person is none. For each pair say whether it stood already in the text as it was ("old") or came with the rewriting ("new"). Then list, by the same measure, every contradiction that stood in the text as it was and stands no more ("cured").
 
 What the DM asked the writer to bring in is no contradiction: ${JSON.stringify(r.field)}
 
@@ -32,7 +32,7 @@ ${JSON.stringify(facts)}
 THE LINES:
 ${both.map((l) => JSON.stringify(l)).join('\n')}
 
-Return ONLY JSON: { "pairs": [{ "a": "<address, or the fact>", "b": "<address>", "why": "<one sentence>", "stood": "old"|"new", "sure": "certain"|"arguable" }] }`, 'claude-opus-5-6', 'high');
+Return ONLY JSON: { "pairs": [{ "a": "<address, or the fact>", "b": "<address>", "why": "<one sentence>", "stood": "old"|"new", "sure": "certain"|"arguable" }], "cured": [{ "a": "...", "b": "...", "why": "..." }] }`, 'claude-opus-5-6', 'high');
   const out = json(said.text);
   await Deno.writeTextFile(file, JSON.stringify(out));
   return out;
@@ -75,7 +75,7 @@ Which would you rather have on your table tonight, and why? Return ONLY JSON: { 
 await Promise.all(runs.flatMap((r) => [
   what.includes('contradictions') ? contradictions(r).then((c) => {
     const p = c.pairs;
-    console.log(`${r.name} ${r.choice}: contradictions new ${p.filter((x: any) => x.stood === 'new').length} (certain ${p.filter((x: any) => x.stood === 'new' && x.sure === 'certain').length}), old ${p.filter((x: any) => x.stood === 'old').length}\n${p.map((x: any) => `    ${x.stood} ${x.sure}: ${x.a} / ${x.b}: ${x.why}`).join('\n')}`);
+    console.log(`${r.name} ${r.choice}: contradictions new ${p.filter((x: any) => x.stood === 'new').length} (certain ${p.filter((x: any) => x.stood === 'new' && x.sure === 'certain').length}), old ${p.filter((x: any) => x.stood === 'old').length}, old ones cured ${(c.cured ?? []).length}\n${p.map((x: any) => `    ${x.stood} ${x.sure}: ${x.a} / ${x.b}: ${x.why}`).join('\n')}`);
   }).catch((e) => console.log(`${r.name} ${r.choice}: the reader failed: ${e.message}`)) : null,
   what.includes('blind') ? blind(r).then((v) => {
     const by = (m: string) => { const a = v.filter((x: any) => x.model.includes(m)); return `${m} ${a.filter((x: any) => x.enhanced).length}/${a.length}`; };
