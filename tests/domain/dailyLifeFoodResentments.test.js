@@ -22,7 +22,7 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
-import { deriveDailyLife, fareBandOfRecord } from '../../src/domain/dailyLife.js';
+import { deriveDailyLife, fareBandOfRecord, resentmentLinesHere, rightToRuleDoubted } from '../../src/domain/dailyLife.js';
 import { deriveAllThreatProfiles } from '../../src/domain/threatProfile.js';
 import { deriveCausalState } from '../../src/domain/causalState.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
@@ -112,7 +112,7 @@ function branchesOf(rec) {
   const wanting = deriveAllThreatProfiles(rec).some((t) => t.type === 'famine' || t.type === 'siege');
   const food = band === 'surplus' ? (wanting ? 'surplus.wanting' : 'surplus') : ['adequate', 'strained', 'critical'].includes(band) ? band : 'collapsed';
   const resent = [];
-  if (BAD.includes(deriveCausalState(rec).bands.public_legitimacy)) resent.push('legitimacy');
+  if (BAD.includes(deriveCausalState(rec).bands.public_legitimacy) && rightToRuleDoubted(rec)) resent.push('legitimacy'); // R1 CRISIS, class 4 (2026-12-25): told where the page's word for the ruler's standing is Contested or lower
   if (BAD.includes(band)) resent.push('food');
   if (factsOf(rec).uprising === true) resent.push('uprising');
   return { food, resent };
@@ -144,7 +144,9 @@ describe('food_culture and commoner_resentments: the route, from the slots\' own
       /** @param {string} slot @param {Readonly<Record<string, ReadonlyArray<{ text: string }>>>} pools @param {string} branch */
       const expected = (slot, pools, branch) => {
         // CLOSE-7 THE MIRROR: the deriver hands the pools the capacity profile (`food production`, C7 and K2), so the oracle does
-        const pick = pickRendezvous(filterDeclared(pools[branch], { facts, ctx: { capacities } }), `${pickKeyOf(x.rec, x.rec.name)}::dailyLife.${slot}::${branch}`, (/** @type {any} */ l) => l.id);
+        // R1 CRISIS, class 4: no line says that people do as they are told where they do not
+        const lines = slot === 'commoner_resentments' ? resentmentLinesHere(x.rec, /** @type {any} */ (branch)) : pools[branch];
+        const pick = pickRendezvous(filterDeclared(lines, { facts, ctx: { capacities } }), `${pickKeyOf(x.rec, x.rec.name)}::dailyLife.${slot}::${branch}`, (/** @type {any} */ l) => l.id);
         return pick ? say(pick.text) : '';
       };
       const { food, resent } = branchesOf(x.rec);

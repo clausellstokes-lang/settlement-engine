@@ -216,7 +216,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const pressureOwn = own(PRESSURE, ['pressureSentence']);
   const pressureLine = r?.pressureSentence && (pressureOwn || (!pressureShared
     && r.pressureSentence !== r?.prominentRelationship?.phrasing))
-    ? r.pressureSentence : null;
+    ? churchLineShown(r.pressureSentence, r) : null; // R1 CRISIS: a crisis's line by what stands here
   const pressureMarks = { address: PRESSURE, eyeAddress: 'block:overview.pressure', label: 'the pressure line', quill: true };
   /** The pressure line as either of its two places prints it. @param {Record<string, unknown>} props */
   const pressure = (props) => (stands(PRESSURE, ['pressureSentence'])

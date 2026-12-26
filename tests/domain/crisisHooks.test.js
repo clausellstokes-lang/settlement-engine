@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import {
-  CRISIS_HOOK_SLOTS, CRISIS_NOUN, crisisHookFor, crisisHooksOf, lineRoleHolderOf, slotCrisisHook,
+  CRISIS_HOOK_SLOTS, CRISIS_NOUN, crisisHookFor, crisisHooksOf, lineRoleHolderOf, loserClause, slotCrisisHook,
 } from '../../src/domain/crisis/crisisHooks.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -54,16 +54,17 @@ describe('crisisHooksOf: one hook bound to the cast, one bound to the lever', ()
     expect(crisisHooksOf(s, entry)[0].text).toBe('In the famine, Mara Vell takes the worst of it: the hunger falls first on its people.');
   });
 
-  it('the lever hook names the house the players can push, its holder, and the faction that loses with the reason', () => {
+  // R1 CRISIS, class 6 (2026-12-25): a loser is named only where the house stands behind it, so a record with no such house takes the sentence alone
+  it('the lever hook names the house the players can push and its holder, and no power that the house does not stand behind', () => {
     const entry = {
       type: 'famine',
       cast: cast([], [{ institution: 'Town granary', holderId: 'n1', holderName: 'Mara Vell' }],
         [{ factionId: 'Merchants', stake: 'gains', reason: STAKE_REASONS.gainsHolds }, { factionId: 'Town Council', stake: 'loses', reason: STAKE_REASONS.loses }]),
     };
     expect(crisisHooksOf(town(), entry)).toEqual([{
-      text: 'The famine turns on the town granary, run by Mara Vell: if it gives way, the Town Council loses most, because its own people feel the crisis first.',
+      text: 'The famine turns on the town granary, run by Mara Vell. Whoever wins it over decides how the famine goes.',
       bound: 'lever',
-      link: { kind: 'faction', id: 'Town Council', label: 'Town Council' },
+      link: null,
     }]);
   });
 
@@ -122,34 +123,13 @@ describe('slotCrisisHook: the catalog sentence gains a {holder} slot only where 
     }
   });
 
-  it('the plague\'s healer is named when the cast holds the lever in a person', () => {
+  // R1 CRISIS, class 17 (2026-12-25): the sentence tells of somebody nobody can reach, so nobody who is there fills it. The slot is gone.
+  it('the plague\'s healer who has gone quiet is nobody by name, whoever holds the lever', () => {
     const c = cast([npcRow('lever', 'h1', 'Hesk Marrow', CAST_REASONS.leverRuns)]);
-    expect(slotCrisisHook('plague_onset', STRESS_TYPE_MAP.plague_onset.crisisHook, c, [{ id: 'h1', name: 'Hesk Marrow', role: 'Healer' }])).toBe(
-      'Hesk Marrow, the healer who identified the outbreak first, has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.',
-    );
-  });
-
-  // R2-CODE-B-9 (CENSUS-2 at the lane's tip, r2r-town-37): "Maisa ibn Battuta, the healer who identified the outbreak
-  // first, has gone quiet." of the dean of the parish churches. A line that names a role reads the roster: the slot
-  // fills only a holder whose own role is a healer's; any other holder leaves the sentence's own words.
-  it('the plague\'s slot reads its holder\'s role: a dean or a priest holding the lever leaves the sentence as written', () => {
-    const plague = STRESS_TYPE_MAP.plague_onset.crisisHook;
-    const c = cast([npcRow('lever', 'p1', 'Maisa ibn Battuta', CAST_REASONS.leverRuns)]);
-    for (const role of ['the dean', 'the priest', "the hospital's master"]) {
-      expect(slotCrisisHook('plague_onset', plague, c, [{ id: 'p1', name: 'Maisa ibn Battuta', role }]), role).toBe(plague);
+    const said = [STRESS_TYPE_MAP.plague_onset.crisisHook, ...STRESS_TYPE_SIBLINGS[STRESS_TYPE_MAP.plague_onset.crisisHook].map((t) => t.text)];
+    for (const plague of said) for (const role of ['Healer', 'the apothecary', 'the dean', 'Tends the sick']) {
+      expect(slotCrisisHook('plague_onset', plague, c, [{ id: 'h1', name: 'Hesk Marrow', role }]), role).toBe(plague);
     }
-    expect(slotCrisisHook('plague_onset', plague, c), 'no roster card read: no healer is known').toBe(plague);
-    for (const role of ['the apothecary', 'the midwife', 'the hospitaller', 'the healer']) {
-      expect(slotCrisisHook('plague_onset', plague, c, [{ id: 'p1', name: 'Maisa ibn Battuta', role }]), role)
-        .toBe(plague.replace('The healer who identified the outbreak first', 'Maisa ibn Battuta, the healer who identified the outbreak first,'));
-    }
-  });
-
-  it('a slot that names a role passes over a holder of another role to the one whose role it names', () => {
-    const plague = STRESS_TYPE_MAP.plague_onset.crisisHook;
-    const c = cast([npcRow('lever', 'p1', 'Maisa ibn Battuta', CAST_REASONS.leverRuns), npcRow('lever', 'h1', 'Hesk Marrow', CAST_REASONS.leverRuns)]);
-    const roster = [{ id: 'p1', name: 'Maisa ibn Battuta', role: 'the dean' }, { id: 'h1', name: 'Hesk Marrow', role: 'the apothecary' }];
-    expect(slotCrisisHook('plague_onset', plague, c, roster)).toMatch(/^Hesk Marrow, the healer who identified the outbreak first, has gone quiet\./);
   });
 
   it('the siege names both the one who would treat and the defender, and one person never fills both slots', () => {
@@ -176,7 +156,7 @@ describe('slotCrisisHook: the catalog sentence gains a {holder} slot only where 
     expect(slotCrisisHook('insurgency', insurgency, seat)).toBe(insurgency);
     const governing = cast([{ role: 'target', kind: 'faction', id: 'Town Council', name: 'Town Council', reason: CAST_REASONS.targetGoverning, temporary: false }]);
     expect(slotCrisisHook('insurgency', insurgency, governing)).toBe(insurgency);
-    expect(Object.keys(CRISIS_HOOK_SLOTS).sort()).toEqual(['famine', 'occupied', 'plague_onset', 'under_siege']);
+    expect(Object.keys(CRISIS_HOOK_SLOTS).sort()).toEqual(['famine', 'occupied', 'under_siege']); // R1 CRISIS, class 17: the plague's is gone
   });
 
   it('a kind with no slot, and a sentence that does not carry the phrase, are returned unchanged', () => {
@@ -215,7 +195,7 @@ describe('crisisHooksOf: the lever hook in plain grammar', () => {
     const war = crisisHooksOf(town(), { type: 'wartime', cast: { ...cast([], [lever('Blacksmiths (3-10)', 'Oswin Hale')], [loser]), nature: 'external' } });
     // anchored: the subject is the exact text or constant asserted positively beside it (SW-6), so it cannot have drifted away
     expect(war.map((h) => h.text).join(' ')).not.toMatch(/\(|\)/);
-    expect(war[0].text).toMatch(/^The war turns on the blacksmiths, run by Oswin Hale: /);
+    expect(war[0].text).toMatch(/^The war turns on the blacksmiths, run by Oswin Hale\. /); // R1 CRISIS, class 6: the record has no house that stands behind the loser
     const inns = crisisHooksOf(town(), { type: 'mass_migration', cast: cast([], [lever('Inns and taverns (district)')]) });
     expect(inns[0].text).toBe('The migration turns on the inns and taverns. Whoever wins it over decides how the migration goes.');
   });
@@ -246,10 +226,11 @@ describe('CRISIS_NOUN: no retired word', () => {
 // SW-6 (SW-10's referral, the chair 12:59): "if it gives way, Religious Authorities loses most, because … its …".
 describe('crisisHooksOf: a plural power agrees', () => {
   it('a plural losing power takes "lose" and "their"; a singular one keeps "loses" and "its"', () => {
-    const lever = { institution: 'Temple', holderId: null, holderName: null };
-    const hookFor = (factionId) => crisisHooksOf(town(), { type: 'plague_onset', cast: cast([], [lever], [{ factionId, stake: 'loses', reason: STAKE_REASONS.loses }]) })[0].text;
-    expect(hookFor('Religious Authorities')).toMatch(/Religious Authorities lose most, because their own people feel the crisis first\.$/);
-    expect(hookFor('Town Council')).toMatch(/Town Council loses most, because its own people feel the crisis first\.$/);
+    const said = (factionId, alone = true) => loserClause({ factionId, stake: 'loses', reason: STAKE_REASONS.loses }, alone);
+    expect(said('Religious Authorities')).toMatch(/Religious Authorities lose most, because their own people feel the crisis first$/);
+    expect(said('Town Council')).toMatch(/Town Council loses most, because its own people feel the crisis first$/);
+    // R1 CRISIS, class 6: "most" only of the one power that loses
+    expect(said('Town Council', false)).toMatch(/Town Council loses by it, because/);
   });
 });
 
@@ -281,11 +262,10 @@ describe('the plague slot on born towns: the dean is not named the healer, the h
     expect(hook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.');
   });
 
-  it('r2s-plague_onset-thorp-0 and r2r-city-19: a lever who is a healer is still named', () => {
-    // R2-CODE-B-12, ruling (c): thorp-0's lever is the minted stand-in ("Tends the sick"; no healer is kept there), named
-    // without the word (tests/domain/crisisStandInWords.test.js); the apothecary is a healer and keeps it.
-    expect(plagueHookOf(born('r2s-plague_onset-thorp-0'))).toMatch(/^Lang Bingwen, the first to name the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same card (npc_temp_healer), was Jiahao Wu; the twin, the stand-in named (the landing)
-    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^Agata ingen Muiredach, the healer who first named the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_apothecary_district); was Una Murray
+  // R1 CRISIS, class 17 (2026-12-25): a stand-in and an apothecary who are at work were named as the one nobody can reach
+  it('r2s-plague_onset-thorp-0 and r2r-city-19: a lever who is there is not named as the one who has gone quiet', () => {
+    expect(plagueHookOf(born('r2s-plague_onset-thorp-0'))).toMatch(/^The first person to name the outbreak has gone quiet\./);
+    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^The healer who first named the outbreak has gone quiet\./);
   });
 });
 

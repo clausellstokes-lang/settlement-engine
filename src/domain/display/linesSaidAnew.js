@@ -58,6 +58,9 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   // an ailing ruler who names an heir, where the ruler is well and is chosen (81); a captain who sells, where the captain does not (104)
   ['The ailing ruler wants a final errand completed before naming a successor', 'Someone who hopes to lead next wants an errand done quietly before people choose'],
   ['A guard captain is on the payroll of the criminal network', 'One of the watch is on the payroll of the criminal network'],
+  // R1 CRISIS (9, 13): nobody over them, beside a first and a second of their own; no place in politics, beside a say that nobody can pass over
+  ['Small groups of people who already knew one another, with nobody over them all.', 'Small groups of people who already knew one another, each knowing little of the rest.'],
+  ['They have no place in politics yet, but they stick together', 'They hold no office yet, but they stick together'],
 ]));
 
 /** The old words that hold a name, and the new. @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -76,7 +79,7 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
 ]));
 
-const HINT = /outvote them|vote together|only one named here|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|nothing threatens|is never caught makes/;
+const HINT = /nobody over them all|no place in politics yet|outvote them|vote together|only one named here|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|nothing threatens|is never caught makes/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

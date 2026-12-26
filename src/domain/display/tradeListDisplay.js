@@ -980,7 +980,7 @@ export function chainOutputsShown(chain, settlement, options = {}) {
   // SEAM-ECON item 8 (L3.outputs), read since LEFT-CHAIN L5 (2026-11-17) as the file's two other readers read it
   // (`everyMakerShortHere`: the page's own mark): the fact's wider short set held houses the page prints bare (193 of the
   // 720), and an output left the card beside a maker printed unmarked
-  const court = courtHoldersOf(/** @type {Parameters<typeof courtHoldersOf>[0]} */ (settlement)).length > 0;
+  const court = casesHeardHere(settlement);
   return withMagicRule(outputs.filter((o) => {
     const good = fold(tradeMarkOf(o).label).replace(/_/g, ' ');
     if (!court && COURT_WORK.has(good)) return false; // SLIPS (101): Defence says that no court sits here, so no card offers a hearing
@@ -1409,7 +1409,7 @@ function withPassingWares(list, settlement) {
 
 /** A good the maker put on the exports (`facts/passingHere.js :: makersGoodsOf`): their own choice, printed as they made it. @param {unknown} settlement @param {string} good folded @returns {boolean} */
 const addedByMaker = (settlement, good) => makersGoodsOf(settlement).added.some((name) => fold(name).replace(/_/g, ' ') === good);
-import { courtHoldersOf } from '../facts/defence.js'; // SLIPS (101): the court the Legal row names
+import { casesHeardHere } from './defenceTruths.js'; // SLIPS (101): the court the Legal row names
 import { LUXURY_NEED, LUXURY_WARE } from '../facts/criticalImportBroughtIn.js'; // at the end of the file, so no cited line moves
 import { waresOfLabel } from '../supply/goodsTownInputs.js';
 import { sellsOwnGrain } from '../foodways.js';

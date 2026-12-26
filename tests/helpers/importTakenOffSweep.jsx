@@ -3,7 +3,7 @@
  * no substitute, and every page of the dossier is read as its maker sees it: where a house stands still for want of the good, no page says that its work
  * goes on. The files tests/ui/importTakenOffPages1 to 5 share it, a fifth of the settlements each.
  *
- * WHAT IS HELD is what the tree it stands in has cured: DEFENCE_WAITS.
+ * The cures belong to several lanes (the list names each); this sweep holds them together, so a page that slips back is red here whoever writes it.
  */
 import { beforeAll, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';

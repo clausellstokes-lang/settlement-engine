@@ -23,7 +23,7 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
-import { deriveDailyLife } from '../../src/domain/dailyLife.js';
+import { deriveDailyLife, ownTroubleAsAnothers } from '../../src/domain/dailyLife.js';
 import { deriveAllThreatProfiles } from '../../src/domain/threatProfile.js';
 import { deriveAllCapacities, CAPACITY_NAMES, VISIBLE_CAPACITY_LENSES } from '../../src/domain/capacityModel.js';
 import { deriveCausalState } from '../../src/domain/causalState.js';
@@ -173,9 +173,7 @@ function expected(rec, P) {
   // RE-AIMED 2026-12-25: old, every new condition with a pool; new, but those a crisis leaves at the birth whose lines speak of something else, by 7277e8227d (a debt is no lost tax, a split no
   // office nobody obeys, raids no war)
   const crises = [rec.stress].flat().map((/** @type {any} */ x) => String(x?.type ?? ''));
-  const ofAnother = (/** @type {any} */ c) => c.triggeredAt?.sourceEventType === 'GENERATION' && ((c.archetype === 'regional_tax_revenue_disruption' && crises.includes('indebted'))
-    || (c.archetype === 'regional_authority_instability' && crises.includes('politically_fractured'))
-    || (c.archetype === 'war_pressure' && crises.includes('monster_pressure') && !crises.includes('wartime') && !crises.includes('under_siege')));
+  const ofAnother = (/** @type {any} */ c) => ownTroubleAsAnothers(rec, c, new Set(crises)); // R1 CRISIS, class 15 (2026-12-25): the place's own trouble is never told as one from elsewhere, by the map the birth keeps
   for (const c of fresh.slice(0, 2)) { if (ofAnother(c)) continue; const b = `condition.${c.archetype}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }
   const acuteOf = (/** @type {any} */ t) => !isRating(t) && (t.currentStage === 'imminent' || t.currentStage === 'realized');
   const acute = threats.filter((t) => t.visibility === 'open' && acuteOf(t)).sort((a, b) => b.severity - a.severity);

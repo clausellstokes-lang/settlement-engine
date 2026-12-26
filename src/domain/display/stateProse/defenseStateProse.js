@@ -114,9 +114,9 @@ import { legibilityRung } from './legibilityRung.js';
 import { waterAccessKind } from '../../tradeRouteSemantics.js';
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { chainCrisisStateShown } from '../../facts/tradeAtWork.js';
-import { factsAnswered } from '../../facts/factsAnswered.js'; import { courtHoldersOf, defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
+import { factsAnswered } from '../../facts/factsAnswered.js'; import { casesHeardHere, rungOfLaw } from '../defenceTruths.js'; import { defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
-import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js'; import { eachSaidOfMany } from '../oneHouseOrMany.js';
+import { corpusAdmittingDefenceLines } from './defenceLineDisqualifiers.js'; import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js'; import { eachSaidOfMany } from '../oneHouseOrMany.js'; import { hireStoppedBy } from '../hiredAtWork.js';
 import { printedRuleNameOf } from '../../seat/seatRead.js'; import { withPossessiveTurnedLine } from '../powerSentenceName.js';
 
 /**
@@ -742,7 +742,7 @@ export function defenseThreatProse(settlement, options = {}) {
   const watch = forces.watch.present;
   const contracted = forces.mercenary.present;
   const force = garrison || militia || watch || contracted;
-  const watchOnly = watch && !garrison && !militia && !contracted;
+  const watchOnly = watch && !garrison && !militia && !contracted, corpus2 = corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-2', settlement); // ROUND 1 (3, D2)
 
   // ⭐ ROUTED THROUGH THE COMPOSER (SEAM car 3f), as is every entry point on this leaf. The
   // spine key is this desk's own key function and every bag is unchanged; the candidates
@@ -760,7 +760,7 @@ export function defenseThreatProse(settlement, options = {}) {
   // have. That is a wiring row for car 9, not a wrapper for this car.
   /** @param {string|null} poolKey */
   const line = (poolKey) => (poolKey
-    ? composeStateProse(CORPUS, 'DS-DEF-2', {
+    ? composeStateProse(corpus2, 'DS-DEF-2', {
       ...options,
       slots,
       spineKey: poolKey,
@@ -776,7 +776,7 @@ export function defenseThreatProse(settlement, options = {}) {
     const unit = poolKey ? line(poolKey) : null;
     if (!unit) return null;
     const said = saidKey
-      ? composeStateProse(CORPUS, 'DS-DEF-2', { ...options, slots, spineKey: saidKey })
+      ? composeStateProse(corpus2, 'DS-DEF-2', { ...options, slots, spineKey: saidKey })
       : null;
     return legibilityRung('', withSaid(unit, said), []);
   };
@@ -792,9 +792,9 @@ export function defenseThreatProse(settlement, options = {}) {
     // courthouse, or a live house that drew a court service), not `compound.hasCourtSystem`, a NAME test that takes every
     // town hall for a court. Read off the flag, ten towns of the thirty and the 720 drew the full legal chain's "A thing done
     // wrong … goes somewhere and takes time" beside "Prison only / Detention without process. Arbitrary enforcement."
-    internal: rung(internalRowPoolKey(
-      courtHoldersOf(settlement).length > 0, defenceOf(settlement).prison, // FAULTS-WATCH item 5: the row's own (live) prison, not `compound.hasPrison`
-    )),
+    internal: rungOfLaw(rung(internalRowPoolKey(
+      casesHeardHere(settlement), defenceOf(settlement).prison, // FAULTS-WATCH item 5: the row's own (live) prison, not `compound.hasPrison`
+    )), settlement),
     economic: rungWith(
       economicRowPoolKey(dp.scores?.economic),
       foodTradesPoolKey(settlement?.defenseProfile?.chainModifiers),
@@ -1022,10 +1022,10 @@ export function defensePostureProse(settlement, options = {}) {
   const terrain = settlement?.resourceAnalysis?.terrain;
   // THE DM'S FIELD ALL THREE LENSES SIT BESIDE. Read through the projection's own path
   // reader so this desk cannot spell the path differently from the registry that declares it.
-  const dmField = readProsePath(settlement, DM_FIELD_FRAMED_BY_BLOCK['DS-DEF-1']);
+  const dmField = readProsePath(settlement, DM_FIELD_FRAMED_BY_BLOCK['DS-DEF-1']), corpus1 = corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-1', settlement); // ROUND 1 (3, 4, D2)
 
   /** @param {string|null} poolKey @param {typeof CORPUS} [corpus] */
-  const projected = (poolKey, corpus = CORPUS) => {
+  const projected = (poolKey, corpus = corpus1) => {
     if (!poolKey) return null;
     const line = composeStateProse(corpus, 'DS-DEF-1', {
       ...options,
@@ -1042,7 +1042,7 @@ export function defensePostureProse(settlement, options = {}) {
   return Object.freeze({
     posture: projected(withinTheBar(noStrongBesideAWeakBar(silentUnderAnOccupation(posturePoolKey(settlement?.defenseProfile?.readiness?.score), settlement?.stress),
       settlement?.defenseProfile?.readiness?.score, settlement?.defenseProfile?.scores?.military), settlement?.defenseProfile?.scores?.military,
-    ), corpusAdmittingPostureLines(CORPUS, settlement)),
+    ), corpusAdmittingPostureLines(corpus1, settlement)),
     terrain: projected(terrainDefencePoolKey(terrain)),
     prize: projected(strategicPrizePoolKey(terrain)),
   });
@@ -1144,7 +1144,7 @@ export function defenseCriminalProse(settlement, structureKey, options = {}) {
 
   // W2-A-LEAVES-2 (REVIEW-W2A F3): the capture lens's lines that deny a bought official are struck where the cast
   // holds one (`crimeLineDisqualifiers.js`, enforced at the draw).
-  const corpus4 = corpusAdmittingCrimeLines(CORPUS, 'DS-DEF-4', { ...crimeLineFactsOf(settlement, options.audience), oneHead: crimeAnswersToOneHead(settlement) });
+  const corpus4 = corpusAdmittingCrimeLines(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-4', settlement), 'DS-DEF-4', { ...crimeLineFactsOf(settlement, options.audience), oneHead: crimeAnswersToOneHead(settlement) });
   /** @param {string|null} poolKey */
   const line = (poolKey) => (poolKey
     ? withPossessiveTurnedLine(composeStateProse(corpus4, 'DS-DEF-4', {
@@ -1312,7 +1312,7 @@ export function defenseWallRationaleProse(settlement, options = {}) {
 
   return Object.freeze({
     rationale: poolKey
-      ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-11', {
+      ? legibilityRung('', composeStateProse(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-11', settlement), 'DS-DEF-11', {
         ...options,
         slots,
         spineKey: poolKey,
@@ -1577,6 +1577,12 @@ export function arcaneDefensePoolKey(forces, magicWorks) {
   return forces.magicDef.present ? 'arcane defense PRESENT' : 'arcane defense ABSENT';
 }
 
+/** The desk's answers with the occupation left out of the record they are read from. @template {object} T @param {any} settlement @param {T} options */
+function hiresAnswered(settlement, options) {
+  const read = { ...settlement, ...Object.fromEntries(['stress', 'stressors', 'stresses'].filter((k) => settlement?.[k]).map((k) => [k, [settlement[k]].flat().filter((/** @type {any} */ e) => e?.type !== 'occupied')])) };
+  return factsAnswered(read, crisisAnswered(read, wallsAnswered(read, options)));
+}
+
 /**
  * THE ARMED-FORCES DESK — DS-DEF-5's five lenses, each its own rung at ONE position.
  *
@@ -1626,31 +1632,22 @@ export function arcaneDefensePoolKey(forces, magicWorks) {
  */
 export function defenseForcesProse(settlement, options = {}) {
   // F10 + F12: the walls and the five crisis dimensions answered once, from the defence and crisis readers (stateProseKernel law 5).
+  const given = options;
   options = factsAnswered(settlement, crisisAnswered(settlement, wallsAnswered(settlement, options)));
   const forces = standingDefenseForces(settlement);
   const slots = { settlement: properFill(text(settlement?.name)) };
-  const config = settlement?.config || {};
-
-  /** @param {string|null} poolKey */
-  const rung = (poolKey) => (poolKey
-    ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-5', {
-      ...options,
-      slots,
-      spineKey: poolKey,
-      candidates: defenseStateProseCandidates('DS-DEF-5', settlement),
-    }), [])
-    : null);
+  const config = settlement?.config || {}, corpus5 = corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-5', settlement); // ROUND 1 (3, 4)
 
   // THE FIXTURES (W2 DEF construction C9; R-W3 for the free company): each said beside its
   // own group's line, never alone, and only when the roster carries the fixture.
   /** @param {string|null} poolKey @param {string|null} fixtureKey */
-  const rungWith = (poolKey, fixtureKey) => {
+  const rungWith = (poolKey, fixtureKey, answered = options) => {
     if (!poolKey) return null;
-    const unit = composeStateProse(CORPUS, 'DS-DEF-5', {
-      ...options, slots, spineKey: poolKey, candidates: defenseStateProseCandidates('DS-DEF-5', settlement),
+    const unit = composeStateProse(corpus5, 'DS-DEF-5', {
+      ...answered, slots, spineKey: poolKey, candidates: defenseStateProseCandidates('DS-DEF-5', settlement),
     });
     const said = unit && fixtureKey
-      ? composeStateProse(CORPUS, 'DS-DEF-5', { ...options, slots, spineKey: fixtureKey })
+      ? composeStateProse(corpus5, 'DS-DEF-5', { ...answered, slots, spineKey: fixtureKey })
       : null;
     return legibilityRung('', withSaid(unit, said), []);
   };
@@ -1658,15 +1655,20 @@ export function defenseForcesProse(settlement, options = {}) {
   // The free company's hall is not in the mercenary bucket (`defenseInstitutionBuckets.js`), so
   // its clause rides beside the contracted line where one speaks and beside the force line
   // otherwise — never twice.
+  // R1 CRISIS, class 1: where a crisis stopped their work (`hiredAtWork.js`, the reading Services prints its mark by) no fixture says that they are
+  // hired; a free company alone then takes the contracted line's own words for it. Where Services stops nothing (a record without prices), the
+  // lines are read as if the occupation were not there, so the two pages agree.
+  const companyStopped = hireStoppedBy(settlement, 'company'), charterStopped = hireStoppedBy(settlement, 'charter');
+  const working = companyStopped ? options : hiresAnswered(settlement, given);
   const contractedKey = contractedForcePoolKey(forces);
   const freeCompanyKey = freeCompanyFixturePoolKey(settlement?.economicState?.compound?.inst);
 
   // one charter hall or a city's several guilds: said here, for the page, the print and the shared copy alike
   return eachSaidOfMany(Object.freeze({
     fortification: rungWith(fortificationPoolKey(forces.walls.present), gatesFixturePoolKey(settlement?.economicState?.compound?.inst, forces.walls.present)),
-    force: rungWith(forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey),
-    contracted: rungWith(contractedKey, freeCompanyKey),
-    charter: rungWith(charterPoolKey(forces, config.monsterThreat), charterFixturePoolKey(settlement?.economicState?.compound?.inst, forces.charter.present)),
+    force: rungWith(forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey && companyStopped ? 'mercenary / contracted forces PRESENT' : freeCompanyKey),
+    contracted: rungWith(contractedKey, companyStopped ? null : freeCompanyKey, working),
+    charter: rungWith(charterPoolKey(forces, config.monsterThreat), charterStopped ? null : charterFixturePoolKey(settlement?.economicState?.compound?.inst, forces.charter.present)),
     arcane: rungWith(
       arcaneDefensePoolKey(forces, magicWorksAt({ settlement })),
       arcaneFixturePoolKey(settlement?.economicState?.compound?.inst, settlement?.defenseProfile?.traditions, forces.magicDef.present),
@@ -1748,7 +1750,7 @@ export function defenseStateProse(settlement, options = {}) {
 
   /** @param {string|null} poolKey */
   const line = (poolKey) => (poolKey
-    ? composeStateProse(CORPUS, 'DS-DEF-3', {
+    ? composeStateProse(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-3', settlement), 'DS-DEF-3', {
       ...options,
       slots,
       spineKey: poolKey,
@@ -1967,7 +1969,7 @@ export function defenseSupportingProse(settlement, options = {}) {
 
   /** @param {string|null} poolKey */
   const rung = (poolKey) => (poolKey
-    ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-6', {
+    ? legibilityRung('', composeStateProse(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-6', settlement), 'DS-DEF-6', {
       ...options,
       slots,
       spineKey: poolKey,

@@ -9,8 +9,8 @@
  * THE CAST. Every issue declares the kinds of power it needs among its two parties. `cast` is a
  * list of SLOTS; each slot is the kinds that may fill it, and each slot is filled by a different
  * party. An empty cast is any two powers. A power's kinds are read off its own row
- * (`kindsOfPower`): its category, `governing` for the ruling power, and `council` for a power
- * whose name says it sits as one.
+ * (`kindsOfPower`): its category, `governing` for the ruling power, `council` for a power
+ * whose name says it sits as one, and `craft` for the power of the workshops.
  *
  * `touches` names the kinds of power an issue reaches that need not be a party (the craft guilds,
  * in a conscription quarrel). `needs` is the pool census's declaration (`drawDeclared`): a thing
@@ -19,14 +19,27 @@
  * DATA ONLY, apart from the two pure readers at the foot.
  */
 
-/** The kinds a cast may name: the power categories, and two read off the row. */
+import { CRAFT_NAMED } from '../../domain/facts/powerKind.js';
+import { bornNameOf } from '../../data/basePowerNames.js';
+
+/** The kinds a cast may name: the power categories, and three read off the row. */
 export const CAST_KINDS = Object.freeze([
   'government', 'economy', 'religious', 'military', 'noble', 'magic', 'criminal', 'other',
-  'governing', 'council',
+  'governing', 'council', 'craft',
 ]);
 
 /** Who rules, or who could: the ruling power, a government power, or a council. */
 const RULE = Object.freeze(['governing', 'government', 'council']);
+/**
+ * WHO CAN HAVE A CLAIM IN A MATTER (R1 CRISIS, 2026-12-25; the chair's round 2). Most matters asked a kind of one party and took anybody for the
+ * other, so the thieves quarrelled with the traders over who may take on apprentices. A matter that somebody holds asks both: the
+ * second slot is the kinds that could claim it. Whoever trades and buys, whoever rules, and the lord whose market or land it is.
+ */
+const MARKET = Object.freeze(['economy', ...RULE, 'noble']);
+/** Whoever commands armed people, or could: the soldiers, those who rule, the lord. */
+const ARMS = Object.freeze(['military', ...RULE, 'noble']);
+/** Whoever pays a levy, owes a service or bears a cost of the place: everyone with ground, a trade or a house of their own. */
+const PAYERS = Object.freeze(['economy', 'noble', 'religious', 'military', ...RULE]);
 
 /**
  * @typedef {object} ConflictIssue
@@ -57,11 +70,11 @@ const bySiege = (text, twin) => [Object.freeze({ text, excludes: NOT_UNDER_SIEGE
 /** @type {ReadonlyArray<ConflictIssue>} the issues every town may draw */
 export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'id'> & { id?: string }>} */ ([
   // ── the issues the town has always drawn ──────────────────────────────────────────────
-  { id: 'Control of the market licensing process', issue: 'The licensing of market stalls', stakes: 'The right to sell', flag: null, cast: [['economy', ...RULE]], needs: ['market'], hooks: [
+  { id: 'Control of the market licensing process', issue: 'The licensing of market stalls', stakes: 'The right to sell', flag: null, cast: [['economy', ...RULE], [...MARKET]], needs: ['market'], hooks: [
     'A stallholder who lost a licence last month wants to know who was paid to take it.',
     'Two people hold a licence for the same pitch and mean to set up there on market day.',
   ] },
-  { id: 'Jurisdiction over a disputed arrest', issue: 'Jurisdiction in a disputed arrest', stakes: 'The right to punish', flag: 'stateCrime', cast: [['military', ...RULE]], hooks: [
+  { id: 'Jurisdiction over a disputed arrest', issue: 'Jurisdiction in a disputed arrest', stakes: 'The right to punish', flag: 'stateCrime', cast: [['military', ...RULE], [...ARMS, 'religious']], hooks: [
     'Nobody has charged the prisoner, and his family is asking where he is held.',
     'There are two written orders for the same man, and they contradict each other.',
   ] },
@@ -73,13 +86,13 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A permit was refused, and the work went on anyway in somebody\'s cellar.',
     'Someone wants proof that the inspector who refuses the permits is being paid to refuse them.',
   ] },
-  { id: 'Control of the dock taxation authority', issue: 'The dock tax', stakes: 'Port revenue', flag: null, requires: 'water_trade', cast: [['economy', ...RULE]], needs: ['docks'], hooks: [
+  { id: 'Control of the dock taxation authority', issue: 'The dock tax', stakes: 'Port revenue', flag: null, requires: 'water_trade', cast: [['economy', ...RULE], [...MARKET]], needs: ['docks'], hooks: [
     // BAR2-PEOPLE (PP10): under a siege no boat comes to the quay; the twin keeps the quarrel over the duty
     ...bySiege('A boat has been held at the quay for three days because two collectors both demand the duty.',
       'A boat has lain at the quay since the water closed, and two collectors both demand the duty on its cargo.'),
     'The tax books for last season are missing.',
   ] },
-  { issue: 'Military conscription of guild apprentices', stakes: "The guild's labour", flag: null, cast: [['military', 'governing']], touches: ['economy'], touchesFirst: /\bcraft/i, needs: ['guild'], hooks: [
+  { issue: 'Military conscription of guild apprentices', stakes: "The guild's labour", flag: null, cast: [['military', 'governing'], ['craft', 'military', ...RULE]], touches: ['craft'], touchesFirst: /\bcraft/i, needs: ['guild'], hooks: [
     'A master is being questioned about an apprentice on the list who has gone into hiding.',
     'A master craftsman will pay well to have his best apprentice struck from the list.',
     'The list was drawn up overnight. Some of the boys on it are not apprentices at all.',
@@ -93,11 +106,11 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A will left by the last holder of the seat names an heir that neither side will accept.',
     'Someone has offered to swing the vote, and wants payment before the count.',
   ] },
-  { id: 'A mercenary contract being disputed by both parties', issue: 'The mercenary contract', stakes: "The mercenaries' service", flag: 'merchantArmy', cast: [['military', 'economy']], needs: ['mercenary'], hooks: [
+  { id: 'A mercenary contract being disputed by both parties', issue: 'The mercenary contract', stakes: "The mercenaries' service", flag: 'merchantArmy', cast: [['military', 'economy'], ['economy', ...ARMS]], needs: ['mercenary'], hooks: [
     'The captain of the unpaid company has given both sides a week.',
     'The two copies of the contract have different terms.',
   ] },
-  { id: 'Control of a key trade route checkpoint', issue: 'The toll post on the trade route', stakes: 'Control of the road', flag: null, cast: [['economy', 'military', 'noble', ...RULE]], hooks: [
+  { id: 'Control of a key trade route checkpoint', issue: 'The toll post on the trade route', stakes: 'Control of the road', flag: null, cast: [['economy', ...ARMS], ['economy', ...ARMS]], hooks: [
     // BAR2-PEOPLE (PP10, the chair's ruling of 2026-11-15): under a siege nothing moves by road; the twins keep the quarrel
     ...bySiege('Carters are waiting at the post because two sets of men each claim the right to collect the toll.',
       'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'),
@@ -142,15 +155,15 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
   ] },
 
   // ── the issues of trade ───────────────────────────────────────────────────────────────
-  { issue: 'Weights and measures used in trade', stakes: 'Honest dealing', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Weights and measures used in trade', stakes: 'Honest dealing', flag: null, cast: [['economy'], [...MARKET]], hooks: [
     'A set of short weights has been found.',
     'Someone wants the common measures tested by a person neither side has paid.',
   ] },
-  { issue: 'Prices set on everyday goods', stakes: 'Livelihoods', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Prices set on everyday goods', stakes: 'Livelihoods', flag: null, cast: [['economy'], [...MARKET]], hooks: [
     'Bread went up twice this month, and one of the sellers says they were told to raise it.',
     'The sellers have agreed on prices in writing, and a copy of that agreement would ruin them.',
   ] },
-  { issue: 'Who may take on apprentices', stakes: "The trades' future", flag: null, cast: [['economy']], hooks: [
+  { issue: 'Who may take on apprentices', stakes: "The trades' future", flag: null, cast: [['craft'], ['economy', ...RULE]], hooks: [
     'A boy has been taken on by two masters at once, and his father has signed for both.',
     'A master who took on too many apprentices is being watched by someone who wants to report him.',
   ] },
@@ -158,11 +171,11 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The only person who heard the lender agree to wait has been paid to forget it.',
     'Paying the loan now would close a workshop, and somebody wants it paid.',
   ] },
-  { issue: 'Rights to the best market stalls', stakes: 'Custom', flag: null, cast: [['economy']], needs: ['market'], hooks: [
+  { issue: 'Rights to the best market stalls', stakes: 'Custom', flag: null, cast: [['economy'], [...MARKET]], needs: ['market'], hooks: [
     'A good stall was taken over by night. Its holder wants it back before market day.',
     'Someone is moving stall markers after dark, though two men have been set to watch.',
   ] },
-  { issue: 'Who buys the raw materials first', stakes: 'Supply', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Who buys the raw materials first', stakes: 'Supply', flag: null, cast: [['economy'], ['economy']], hooks: [
     ...bySiege('A whole load of goods was bought on the road before it arrived, and nobody will say who paid for it.',
       'A whole load of goods was bought before the roads closed and never arrived, and nobody will say who paid for it.'),
     'A supplier has promised the same load to both sides and taken money from each.',
@@ -187,7 +200,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A trader who stopped paying has had his shutters broken twice.',
     'The man who collects the money will tell what he knows if somebody helps him get out.',
   ] },
-  { issue: 'Stolen goods sold openly', stakes: 'Reputation and profit', flag: null, cast: [['criminal']], hooks: [
+  { issue: 'Stolen goods sold openly', stakes: 'Reputation and profit', flag: null, cast: [['criminal'], ['economy', 'military', ...RULE]], needs: ['house: black_market'], hooks: [
     'A merchant has found his own stolen cloth for sale two streets away.',
     'Someone will pay for the name of anyone who has bought the stolen goods.',
   ] },
@@ -197,7 +210,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
   ] },
 
   // ── the issues of the other kinds of power ────────────────────────────────────────────
-  { issue: 'Who commands when danger comes', stakes: 'Command', flag: null, cast: [['military']], hooks: [
+  { issue: 'Who commands when danger comes', stakes: 'Command', flag: null, cast: [['military'], [...ARMS]], hooks: [
     'At the last alarm the men were given two sets of orders and did not know which to obey.',
     'The plan of the defences has been copied.',
   ] },
@@ -213,19 +226,19 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The preacher was told to stop, but says that he will speak again on the next holy day.',
     'Somebody who is not on the preacher\'s side is paying people to come and hear him.',
   ] },
-  { issue: 'Rites refused to members of the other power', stakes: 'Good standing', flag: null, cast: [['religious']], hooks: [
+  { issue: 'Rites refused to members of the other power', stakes: 'Good standing', flag: null, cast: [['religious'], ['religious', 'economy', 'military', 'noble', 'magic', 'other', ...RULE]], hooks: [
     'A dead man has lain unburied for two days because the rite was refused.',
     'A wedding has been called off because the priest will not perform it.',
   ] },
-  { issue: 'Who keeps the register of births and deaths', stakes: 'Records and fees', flag: null, cast: [['religious']], hooks: [
+  { issue: 'Who keeps the register of births and deaths', stakes: 'Records and fees', flag: null, cast: [['religious'], ['religious', 'noble', ...RULE]], hooks: [
     'The page cut out of the register held the birth of someone with a claim to property.',
     'Two registers now exist, and they do not agree on who is dead.',
   ] },
-  { issue: 'Rents and dues owed on land', stakes: 'Land income', flag: null, cast: [['noble']], hooks: [
+  { issue: 'Rents and dues owed on land', stakes: 'Land income', flag: null, cast: [['noble'], ['economy', 'religious', 'noble', ...RULE]], hooks: [
     'The tenants have stopped paying until the quarrel is settled. The steward has been told to make an example.',
     'Someone knows where the old boundary stones stood before they were moved.',
   ] },
-  { issue: 'A broken betrothal', stakes: 'Family honour', flag: null, cast: [['noble']], hooks: [
+  { issue: 'A broken betrothal', stakes: 'Family honour', flag: null, cast: [['noble'], ['noble', 'economy', ...RULE]], hooks: [
     'One family says the letter that ended the betrothal was forged.',
     'The jilted family wants back a dowry that the other has already spent.',
   ] },
@@ -241,7 +254,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A clerk has found a sum missing from the accounts and is afraid to say so out loud.',
     'Someone wants the accounts copied before they can be changed.',
   ] },
-  { issue: 'The right to raise a new levy', stakes: 'Revenue', flag: null, cast: [[...RULE]], hooks: [
+  { issue: 'The right to raise a new levy', stakes: 'Revenue', flag: null, cast: [[...RULE], [...PAYERS]], hooks: [
     'Notice of the new levy has been torn down every morning this week.',
     'A household that refused the levy has had its door marked.',
   ] },
@@ -292,39 +305,39 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The person paid by the week to repeat the rumour has started adding details of their own.',
   ] },
   // trade
-  { issue: 'Debased coin passed in trade', stakes: 'Sound money', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Debased coin passed in trade', stakes: 'Sound money', flag: null, cast: [['economy'], [...MARKET, 'criminal']], hooks: [
     'A purse of light coin has been traced back to a man who will not say who gave it to him.',
     'Someone has a set of honest scales and has been warned not to bring them out.',
   ] },
-  { issue: 'Wages held back from hired hands', stakes: 'Labour', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Wages held back from hired hands', stakes: 'Labour', flag: null, cast: [['economy'], [...MARKET]], hooks: [
     'The hands have stopped work and are sitting in the yard, and someone has been sent to learn who put them up to it.',
     "A paymaster's book shows wages paid that the hands say they never saw.",
   ] },
-  { issue: 'A craft secret carried from one shop to the other', stakes: 'Trade knowledge', flag: null, cast: [['economy']], hooks: [
+  { issue: 'A craft secret carried from one shop to the other', stakes: 'Trade knowledge', flag: null, cast: [['craft'], ['economy']], hooks: [
     "A month after a journeyman changed masters, the new shop was making the old shop's best piece.",
     'Both sides have been offered the missing pattern book.',
   ] },
-  { issue: 'Spoiled goods sold as sound', stakes: 'Trust in trade', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Spoiled goods sold as sound', stakes: 'Trust in trade', flag: null, cast: [['economy'], [...MARKET, 'military']], hooks: [
     'A family fell ill after buying, and the seller says the goods were sound when they left the shop.',
     'Somebody sold the spoiled stock that was to be burned.',
   ] },
-  { issue: 'Use of a shared yard and cart-way', stakes: 'Access', flag: null, cast: [['economy']], excludes: NOT_UNDER_SIEGE, hooks: [
+  { issue: 'Use of a shared yard and cart-way', stakes: 'Access', flag: null, cast: [['economy'], ['economy', 'noble', 'religious']], excludes: NOT_UNDER_SIEGE, hooks: [
     'A cart was left across the way overnight, and by morning its wheels were off.',
     'Each side has a paper giving it the right of way, under the same seal.',
   ] },
-  { issue: 'A contract awarded without open bidding', stakes: 'Fair dealing', flag: null, cast: [['economy', ...RULE]], hooks: [
+  { issue: 'A contract awarded without open bidding', stakes: 'Fair dealing', flag: null, cast: [['economy'], ['economy', ...RULE]], hooks: [
     'The losing bidder has learned the winning price, and it was higher than his own.',
     'The clerk who opened the bids has bought a new house.',
   ] },
-  { issue: 'Hoarding against a rise in price', stakes: 'Supply and price', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Hoarding against a rise in price', stakes: 'Supply and price', flag: null, cast: [['economy'], [...MARKET]], hooks: [
     'A locked store is said to be full while the shops are empty.',
     'A buyer is going from door to door paying over the price for everything that will keep.',
   ] },
-  { issue: 'Strangers trading without paying their dues', stakes: 'Local privilege', flag: null, cast: [['economy']], needs: ['market'], excludes: NOT_UNDER_SIEGE, hooks: [
+  { issue: 'Strangers trading without paying their dues', stakes: 'Local privilege', flag: null, cast: [['economy'], [...MARKET]], needs: ['market'], excludes: NOT_UNDER_SIEGE, hooks: [
     { text: 'A stall with no token has traded three market days running.', needs: ['market'] },
     "A pedlar whose goods were seized for unpaid dues turns out to have a friend on one side.",
   ] },
-  { issue: 'Mooring rights at the quay', stakes: 'Access to the water', flag: null, requires: 'water_trade', cast: [['economy', ...RULE]], needs: ['docks'], excludes: NOT_UNDER_SIEGE, hooks: [
+  { issue: 'Mooring rights at the quay', stakes: 'Access to the water', flag: null, requires: 'water_trade', cast: [['economy', ...RULE], [...MARKET]], needs: ['docks'], excludes: NOT_UNDER_SIEGE, hooks: [
     { text: 'A boat was cut loose from its mooring in the night and found adrift, unharmed.', needs: ['docks'] },
     { text: 'Two masters have each paid for the best berth.', needs: ['docks'] },
   ] },
@@ -370,12 +383,12 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     { text: 'A man who was beaten by the watch and let go without charge can name the one who did it.', needs: ['watch'] },
     { text: 'The watch says he fell. Two people saw otherwise, and one has already changed her story.', needs: ['watch'] },
   ] },
-  { id: 'Repairs to the walls, and who must pay for them', issue: 'The cost of repairs to the walls', stakes: 'Defence', flag: null, cast: [['military', ...RULE]], needs: ['walls'], hooks: [
+  { id: 'Repairs to the walls, and who must pay for them', issue: 'The cost of repairs to the walls', stakes: 'Defence', flag: null, cast: [['military', ...RULE], [...PAYERS]], needs: ['walls'], hooks: [
     { text: 'A stretch of wall has been cracked since spring, and the money set aside to mend it cannot be found.', needs: ['walls'] },
     { text: 'A workman who says the wall could be mended for half the sum has been told to keep quiet.', needs: ['walls'] },
   ] },
   // faith
-  { issue: 'A burial ground that is nearly full', stakes: 'The dead and their fees', flag: null, cast: [['religious']], hooks: [
+  { issue: 'A burial ground that is nearly full', stakes: 'The dead and their fees', flag: null, cast: [['religious'], ['religious', 'noble', ...RULE]], hooks: [
     'A grave opened for a new burial was already occupied. Somebody sold the plot twice.',
     'Ground has been offered for a new yard, at a price, by someone who stands to gain from the quarrel.',
   ] },
@@ -383,7 +396,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The thing has not been seen in its place since one side carried it in procession last year.',
     'A copy has been made, and nobody is now sure which is the copy.',
   ] },
-  { issue: 'The teaching of children', stakes: 'The next generation', flag: null, cast: [['religious', ...RULE]], hooks: [
+  { issue: 'The teaching of children', stakes: 'The next generation', flag: null, cast: [['religious', ...RULE], ['religious', 'magic', ...RULE]], hooks: [
     "A teacher was dismissed for what was said in a lesson.",
     'One side wants every copy of the other\'s primer gathered in.',
   ] },
@@ -400,11 +413,11 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A path people have walked for generations was fenced last month, and the fence was down by morning.',
     'An old charter grants the right "for ever", and the page that says to whom has been torn.',
   ] },
-  { issue: 'An inheritance with two claimants', stakes: 'Title and land', flag: null, cast: [['noble']], hooks: [
+  { issue: 'An inheritance with two claimants', stakes: 'Title and land', flag: null, cast: [['noble'], ['noble', 'economy']], hooks: [
     'A claimant has come forward with papers and a likeness to the dead man.',
     'Both sides have learned where to find the nurse who knew which child was the elder.',
   ] },
-  { id: 'Service owed by tenants, and how much', issue: 'The amount of service owed by tenants', stakes: 'Labour on the land', flag: null, cast: [['noble']], hooks: [
+  { id: 'Service owed by tenants, and how much', issue: 'The amount of service owed by tenants', stakes: 'Labour on the land', flag: null, cast: [['noble'], ['noble', 'religious', ...RULE]], hooks: [
     'The tenants\' spokesman has been offered a better holding.',
     "The tenants are being asked for five days' work a season, though the custom roll says three.",
   ] },
@@ -413,7 +426,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A man of one side was taken up after the bell while men of the other walked past.',
     'Signed passes for the night hours are for sale.',
   ] },
-  { issue: 'The upkeep of the roads', stakes: 'Common works', flag: null, cast: [[...RULE]], excludes: NOT_UNDER_SIEGE, hooks: [
+  { issue: 'The upkeep of the roads', stakes: 'Common works', flag: null, cast: [[...RULE], [...PAYERS]], excludes: NOT_UNDER_SIEGE, hooks: [
     'A cart went through a rotten plank last week, and the carter means to be paid by someone.',
     'The work has not begun, although the money for it was collected a year ago.',
   ] },
@@ -426,18 +439,18 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
 /** @type {Readonly<Record<string, ReadonlyArray<ConflictIssue>>>} the issues a stress type opens */
 export const STRESS_ISSUES = Object.freeze(Object.fromEntries(Object.entries(/** @type {Record<string, Array<Omit<ConflictIssue, 'id'> & { id?: string }>>} */ ({
   wartime: [
-    { id: 'Rights to a lucrative war supply contract', issue: 'The contract for war supplies', stakes: 'The profit', flag: null, cast: [['economy']] },
-    { id: 'Authority over military conscription lists', issue: 'The conscription list', stakes: 'The choice of who must go', flag: null, cast: [['military', ...RULE]] },
-    { id: 'Control of the requisition enforcement apparatus', issue: 'Enforcement of the requisitions', stakes: "The right to take people's goods", flag: null, cast: [['military', ...RULE]] },
+    { id: 'Rights to a lucrative war supply contract', issue: 'The contract for war supplies', stakes: 'The profit', flag: null, cast: [['economy'], ['economy', ...ARMS]] },
+    { id: 'Authority over military conscription lists', issue: 'The conscription list', stakes: 'The choice of who must go', flag: null, cast: [['military', ...RULE], [...PAYERS]] },
+    { id: 'Control of the requisition enforcement apparatus', issue: 'Enforcement of the requisitions', stakes: "The right to take people's goods", flag: null, cast: [['military', ...RULE], [...PAYERS]] },
   ],
   insurgency: [
     { id: 'Legitimacy of the current governing authority', issue: 'The legitimacy of those in charge', stakes: 'The right to govern', flag: null, cast: [], touches: ['governing'] },
     { id: 'Whether to open back-channel negotiations with the insurgency', issue: 'Opening secret talks with the insurgents', stakes: 'Peace', flag: null, cast: [] },
-    { id: 'Control of the intelligence on insurgent cells', issue: 'Information about the insurgents', stakes: 'The means to find the insurgents', flag: null, cast: [['military', 'criminal', ...RULE]] },
+    { id: 'Control of the intelligence on insurgent cells', issue: 'Information about the insurgents', stakes: 'The means to find the insurgents', flag: null, cast: [['military', 'criminal', ...RULE], ['military', 'criminal', ...RULE]] },
   ],
   mass_migration: [
     { id: 'Allocation of housing and resources between established residents and newcomers', issue: 'Housing and supplies for newcomers', stakes: 'Peace with the newcomers', flag: null, cast: [] },
-    { id: 'Control of the documentation and registration process for new arrivals', issue: 'The registration of new arrivals', stakes: 'Control of the new arrivals', flag: null, cast: [['religious', ...RULE]] },
+    { id: 'Control of the documentation and registration process for new arrivals', issue: 'The registration of new arrivals', stakes: 'Control of the new arrivals', flag: null, cast: [['religious', ...RULE], ['religious', 'military', ...RULE]] },
   ],
   religious_conversion: [
     { id: "Custody of the settlement's religious records and property", issue: "The settlement's religious records and property", stakes: 'The right to speak for the faith', flag: null, cast: [['religious']] },
@@ -446,7 +459,7 @@ export const STRESS_ISSUES = Object.freeze(Object.fromEntries(Object.entries(/**
   slave_revolt: [
     { id: 'Whether to suppress, contain, or negotiate with the revolt leadership', issue: 'Dealing with the leaders of the revolt', stakes: 'Public order', flag: null, cast: [] },
     { id: 'Accountability for the conditions that produced the revolt', issue: 'Blame for what led to the revolt', stakes: 'Power', flag: null, cast: [] },
-    { id: 'Control of the escape routes and networks supporting the revolt', issue: 'Control of the escape routes used in the revolt', stakes: 'The power to let people through', flag: null, cast: [['military', 'criminal', ...RULE]] },
+    { id: 'Control of the escape routes and networks supporting the revolt', issue: 'Control of the escape routes used in the revolt', stakes: 'The power to let people through', flag: null, cast: [['military', 'criminal', ...RULE], ['military', 'criminal', ...RULE]] },
   ],
   occupied: [
     { id: 'Degree of collaboration with the occupying authority', issue: 'Collaboration with the occupying authority', stakes: 'Survival and dignity', flag: null, cast: [] },
@@ -467,6 +480,7 @@ const COUNCIL_NAME = /\b(?:council|senate|assembly)\b/i;
 export function kindsOfPower(power) {
   const kinds = new Set();
   if (typeof power?.category === 'string' && power.category) kinds.add(power.category);
+  if (power?.category === 'economy' && typeof power?.name === 'string' && CRAFT_NAMED.test(bornNameOf(power.name))) kinds.add('craft'); // the workshops: the apprentices and the trade secrets are theirs, not the traders'
   if (power?.isGoverning === true) kinds.add('governing');
   if (power?.council === true || (typeof power?.name === 'string' && COUNCIL_NAME.test(power.name))) kinds.add('council'); // `council`: the grid's law, read off the way
   return kinds;

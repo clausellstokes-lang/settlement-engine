@@ -111,7 +111,7 @@ export const GUARD_LAW_FRAMES = Object.freeze([
  * @returns {string}
  */
 export function guardLineUnderTheLaw(text, record) {
-  return familiesUnheld(guardLineUnderTheBand(guardLineSaidNow(text), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
+  return familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(guardLineSaidNow(text), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
 }
 
 /**
@@ -179,7 +179,7 @@ export const MILITIA_TURNS_OUT = lineText({ text: 'The militia turns out when ca
  * @param {string} text the stored line @param {unknown} record the settlement @returns {string}
  */
 export function safetyLineAsPrinted(text, record) {
-  let out = String(text ?? '');
+  let out = strangersKnownByNobody(courtSaidByItsName(String(text ?? ''), record), record);
   const m = FOOTHOLD.exec(out);
   if (m) {
     const key = criminalStructureKeyOf(/** @type {never} */ (record)) ?? 'none';
@@ -190,11 +190,14 @@ export function safetyLineAsPrinted(text, record) {
   // the force's one reading (`orderForce.js`), not a word of the line, decides; a line without the claim is left as it is
   const f = orderForceOf(record);
   if (f.count.militia > 0 && f.count.garrison === 0 && f.count.watch === 0) out = out.replace(MILITIA_PRESENT, MILITIA_TURNS_OUT);
+  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps the peace.'); // ROUND 1 (6)
   // BAR7-ORDER (9a.order, C5430): the siege's order clause reads the band the page prints, as the guard line does
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
   }
-  return out;
+  // R1 CRISIS, class 1: a company whose work the crisis stopped protects nobody for pay; the table's next line stands in its place
+  if (out.includes(HIRED_FOR_PAY) && hireStoppedBy(record, 'company')) out = out.replace(HIRED_FOR_PAY, 'There is no guard worth the name.');
+  return crisisLineHere(out, record); // R1 CRISIS, class 3: no "new rules" where nobody made any
 }
 
 // ─── BAR7-ORDER (BRIEF-BAR7's BAR7-ORDER item 2, the audit's low.hook-party, and the chair's read of 4275a997d; vetoable by
@@ -308,19 +311,20 @@ export function guardLineUnderTheForce(text, record) {
       out = `The ${p[1]} ${many ? 'are' : 'is'} thinly kept${kit}${p[3] || ''}.${out.slice(p[0].length)}`;
     }
   }
+  out = hiredLineShown(out, record);
   if (orderForceOf(record).payCut) {
     for (const [re, to] of PAY_CUT_TWINS) {
       const g = /** @type {RegExp} */ (re).exec(out);
       if (g) { out = /** @type {(g: string[]) => string} */ (to)(g) + out.slice(g[0].length); break; }
     }
   }
-  return out;
+  return armsShortHere(record) ? withoutTheirArms(out) : out; // R1 CRISIS (the chair's round 2, class 1)
 }
 
 /** (d) 6d-paid: the funded reason (`structuralValidator.js :: FUNDED_EMBATTLED`) and its twins where nobody of the force is paid. */
 export const FUNDED_EMBATTLED_SHOWN = lineText({ text: 'Embattled region. Fortification and forces are present and paid, but the pressure on them never lets up.', needs: ['force: paid'] });
 export const FUNDED_EMBATTLED_VOLUNTEERS = lineText({ text: 'Embattled region. Fortification is kept and volunteers turn out, but the pressure on them never lets up.', needs: ['force: volunteers'] });
-export const FUNDED_EMBATTLED_NO_FORCE = lineText({ text: 'Embattled region. Fortification is kept in repair, but the pressure on it never lets up.', excludes: ['force: kept'] });
+export const FUNDED_EMBATTLED_NO_FORCE = lineText({ text: 'Embattled region. Fortification stands, but the pressure on it never lets up.', excludes: ['force: kept'] });
 
 /**
  * A defence vulnerability's reason as printed: "forces are present and paid" only where a paid force stands.
@@ -376,4 +380,81 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words are ne
 function peopleNamesOf(record) {
   const npcs = /** @type {{ npcs?: unknown } | null | undefined} */ (record)?.npcs;
   return (Array.isArray(npcs) ? npcs : []).map((n) => /** @type {{ name?: unknown } | null} */ (n)?.name).filter((n) => typeof n === 'string' && n !== '').map(String).sort((a, b) => b.length - a.length);
+}
+
+/**
+ * R1 CRISIS, class 1: THE HIRED SWORDS WHERE THE CRISIS STOPPED THEIR WORK. The safety writer names the hired company from the
+ * roster alone; Services says beside it that the company's hire is stopped (`hiredAtWork.js`, the one reading). There the line that
+ * has them back the garrison is not said, and the line that has them keep the peace says what the page's own Defence line says.
+ * Print only: the stored line stays as drawn.
+ */
+const HIRED_BACK = / Hired swords back the garrison(?: when the purse allows)?\./;
+const HIRED_KEEP = /^(?:There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for\.|A hired company is on the books and comes when it is called, but there is hardly the coin to keep it\.|A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community\.)(?: If the pay stops, the company goes\.)?/;
+/** @param {string} text @param {unknown} record @returns {string} */
+function hiredLineShown(text, record) {
+  if (!HIRED_BACK.test(text) && !HIRED_KEEP.test(text)) return text;
+  return hireStoppedBy(record, 'company') ? text.replace(HIRED_BACK, '').replace(HIRED_KEEP, HIRED_IDLE) : text;
+}
+/** The safety writer's line on a company that keeps the peace alone (`safetyProfile.js`, the Unsafe band). */
+const HIRED_FOR_PAY = 'The mercenary company protects those who pay it and nobody else.';
+/** VETOABLE wording. */
+export const HIRED_IDLE = 'There is no standing guard, and the occupiers allow the hired company no work.';
+import { hireStoppedBy } from './hiredAtWork.js'; import { crisisLineHere } from './crisisLinesHere.js';
+
+// ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
+import { armsShortHere, comesByWater, courtSaidByItsName, musterThins } from './defenceTruths.js';
+import { migrationOf } from '../facts/migration.js';
+
+/** (6) The Safe line's sentences that say the militia comes when it is called, beside a muster that thins each season. */
+const MILITIA_COMES = /The militia (?:is present and responsive|turns out when it is called|can be counted on to turn out|is called out now and then, and comes|turns out when called, but it keeps no regular patrol)\./;
+
+/** (8) "Known by name within a day", in a place that newcomers have filled. */
+const KNOWN_BY_NAME = 'There is no watch here. A thief is known by name within a day, and everyone shuns them until they make it right.';
+const FACES_NOT_KNOWN = 'There is no watch. The neighbours settled quarrels before, and they do not know half the faces now.';
+/** @param {string} text @param {unknown} record @returns {string} */
+const noWatchAmongNewcomers = (text, record) => (text.includes(KNOWN_BY_NAME) && newcomersFill(record) ? text.replace(KNOWN_BY_NAME, FACES_NOT_KNOWN) : text);
+/** Whether a crisis of arrivals fills the place. @param {unknown} record @returns {boolean} */
+const newcomersFill = (record) => migrationOf(/** @type {never} */ (record))?.direction === 'influx';
+
+/** (8) "Whoever keeps order cannot tell", where nobody keeps order. @param {string} text @param {unknown} record @returns {string} */
+const strangersKnownByNobody = (text, record) => (/Whoever keeps order cannot tell/.test(text) && !orderForceOf(record).kept
+  ? text.replace('Whoever keeps order cannot tell one stranger from the next.', 'Nobody can tell one stranger from the next.') : text);
+
+/**
+ * (3) A SENTENCE THAT KNOWS NO WAY IN BUT THE GATES, where people and goods come by water too. Asked after a player's page has answered
+ * the gate clause on the houses it shows. The stored line stays as drawn.
+ */
+const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/ Everyone comes and goes by the gates, so smugglers have to get past the [^.]+\./, ' Everyone who comes by road comes through the gates; what comes by water is another matter.'],
+  [/ The walls leave few ways in, so smugglers have to get past the [^.]+\./, ' The walls leave few ways in by road; what comes by water is another matter.'],
+  [/ Everyone comes in by the gates, where the guard sees them\./, ' Everyone who comes by road comes in by the gates, where the guard sees them.'],
+  [/ The gates are watched, and trouble from outside rarely gets in\./, ' The gates are watched, so little trouble comes in by road.'],
+  [/ The walls see to what comes from outside, but the trouble here starts at home\./, ' The walls see to what comes by road, but the trouble here starts at home.'],
+  [/ Whoever comes in has to pass the gates, so the trouble is mostly home-made\./, ' Whoever comes in by road has to pass the gates. Boats do not.'],
+  [/ (?:The walls keep most trouble outside|Little trouble from outside gets past the walls|The walls see to most of what comes from outside)\./, ' The walls keep out most of the trouble that comes by road.'],
+]));
+/** @param {string} text @param {unknown} record @returns {string} */
+export function gatesAndTheWater(text, record) {
+  if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text) || !comesByWater(record)) return text;
+  return BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text);
+}
+
+// ── R1 CRISIS (the chair's round 2, class 1; 2026-12-25) ── at the END, so no cited line above moves.
+/**
+ * THE GUARD'S LINE BESIDE ITS OWN WANT OF ARMS. The safety writer calls the force well equipped by its pay and the wealth of the place, and the same
+ * force's entry on Institutions says that it is short of arms (`supplyOfHouse`), with a crisis or without one: an import of iron taken
+ * off is enough. The claim gives way and the rest of the line stands; the pay-cut twins above are read here too. Print only.
+ */
+const ARMED_CLAIMS = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/^The (.+?) (is|are) well paid, well equipped and (patrols?) properly\./, 'The $1 $2 well paid and $3 properly, but short of arms.'],
+  [/^The (.+?) (is|are) well paid and well equipped, but /, 'The $1 $2 well paid but short of arms, and '],
+  [/^The (.+?) (is|are) disciplined, paid in full and properly equipped\. Effective in a fight; vulnerable/, 'The $1 $2 disciplined and paid in full, but short of arms. Vulnerable'],
+  [/^The (.+?) (is|are) well equipped and (patrols?) properly, though the pay for keeping order is being cut\./, 'The $1 $3 properly, though arms are short and the pay for keeping order is being cut.'],
+  [/^The (.+?) (is|are) well equipped, though short of pay, and /, 'The $1 $2 short of arms and of pay, and '],
+  [/^The (.+?) (is|are) disciplined and properly equipped, though the pay for keeping order is being cut\. Effective in a fight; vulnerable/, 'The $1 $2 disciplined, though arms are short and the pay for keeping order is being cut. Vulnerable'],
+]));
+/** @param {string} text @returns {string} */
+function withoutTheirArms(text) {
+  const claim = ARMED_CLAIMS.find(([was]) => was.test(text));
+  return claim ? text.replace(claim[0], claim[1]) : text;
 }

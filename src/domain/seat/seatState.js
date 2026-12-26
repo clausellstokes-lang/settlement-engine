@@ -64,3 +64,19 @@ export function seatStateOf(s) {
     stable: /^stable\b/i.test(String(ps?.stability ?? '').trim()),
   };
 }
+
+/** How the seat is filled in ordinary times (`crown`, `office`, `steward`, `council`, `assembly`), whatever a crisis put in its place; '' where the record keeps none. @param {any} s @returns {string} */
+export const seatWayOf = (s) => String(s?.powerStructure?.seat?.way ?? '');
+
+/** The crises in which orders go unheeded: their own pages say so. */
+const ORDERS_UNHEEDED = Object.freeze(['politically_fractured', 'insurgency', 'succession_void', 'slave_revolt']);
+/**
+ * Do people do as whoever governs says (R1 CRISIS, class 4)? Not where a power takes no orders from the seat, where a crisis of orders unheeded is
+ * in force, or where the ruler's right to rule is at its lowest. A line that says "obeyed" or "controls" asks this.
+ * @param {any} s @returns {boolean}
+ */
+export function obeyedHere(s) {
+  if (seatStateOf(s).defied) return false;
+  if ([s?.stress].flat().some((/** @type {any} */ e) => ORDERS_UNHEEDED.includes(String(e?.type)))) return false;
+  return s?.powerStructure?.publicLegitimacy?.label !== 'Legitimacy Crisis';
+}

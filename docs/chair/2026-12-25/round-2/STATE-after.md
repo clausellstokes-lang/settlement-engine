@@ -36,21 +36,22 @@ Lane `lane/r2-after-2026-12-25`, cut from the joined copy at 72c291af. The list 
   is large enough again. It does not take the mark of a hand (forcedByToggle), which would move the seat and the weights. Outlook and the book print the rows by
   `outlookShown.js`: choicesShown, and name four or more in one row for each sentence.
 
-- CLASS 10, the sweep is written: `tests/ui/importTakenOffPages1.test.jsx` to `importTakenOffPages5.test.jsx`, by `tests/helpers/importTakenOffSweep.jsx`. Sixty settlements,
-  one import that houses live on taken off each, with no substitute, and every page printed. Held: a stopped house says so first and marks its services, the card of
-  whoever keeps it says so, a stopped income brings in nothing, the good comes in on no list, nobody has a line that the settlement refuses, the past and the ties stand,
-  and with the good put back everybody says again what they said.
-  Waiting for the lanes that hold the cure (the first three are written in the sweep already, in its list WAITING: take the line out with the cure):
-  - Economics, "... keeps everyone at ... in work." beside a stopped trade: r1-wealth, class 2 of again-wealth.md.
-  - Plot hooks, "Iron costs at least double this season ...", "Iron costs more than usual since a new toll ..." and "The timber rafts are a month late ..." where none of
-    the good comes and its houses have stopped: slips-economy, class 2 of again-economy.md.
-  - Economics, "Needed, and not brought in" without the good that is gone: r1-wealth, class 3 of again-wealth.md.
-  - Defence, "well paid, well equipped" and "its defences are in good order" beside a watch short of arms: r1-crisis, class 1 of again-crisis.md. Not merged here.
+- CLASS 10, cured by the lanes that hold its members, and held together here: `tests/ui/importTakenOffPages1.test.jsx` to `importTakenOffPages5.test.jsx`, by
+  `tests/helpers/importTakenOffSweep.jsx`. Sixty settlements, one import that houses live on taken off each, with no substitute, and every page printed. Held: a stopped
+  house says so first and marks its services, the card of whoever keeps it says so, a stopped income brings in nothing, no trade "keeps everyone in work", the good
+  itself is neither dear nor late, Economics names it among what is needed and not brought in, a watch short of arms is not "well equipped" and the defences are not
+  "in good order", nobody has a line that the settlement refuses, and the past and the ties stand. With the good put back everybody says again what they said.
+  Before the lanes of round 2 were merged, this sweep was red on the pairs of r1-wealth, slips-economy and r1-crisis; it is green with them, and nothing waits.
 
 ## Merged in
-join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people comes with it) and conflict-people. Where they met this lane:
+join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties come with it), conflict-people and r1-crisis, each at its newest head. Where they met this lane:
 - `src/domain/people/linesThatFit.js`: a way of dealing is asked twice, of the settlement (waysStillBorne) and then of the person's own flaw (dealingsThatFit, r2-persons).
   Each looks for the next line with the other's question too. r2-trade's reader of the same name is gone: a trade at a stand is one more need, and stillBorne asks it.
+- `src/domain/people/wantsThatFit.js` (r1-ties) says the next line of a list where a want cannot stand beside a tie, a house or a truce. It is asked at the print and at a
+  birth's end, after this lane's own question; a want that a maker chose is left alone there too (`townPlaces.chosen`).
+- `src/domain/display/economicsCrisisMarks.js`: incomeDescShown asks the five readers of an income's line one after the other. The four lines on wool and on the catch stood
+  in two files; they have one home, `incomeOrdinaryLines.js`.
+- `src/domain/summary/settlementQuickGuide.js`: r2-trade's question (a siege stops the passing trade), so that the first page loads no more.
 - `src/data/people/linesSaidBefore.js`: newlyDeclared is no longer asked by the secrets: every secret is asked of its own row, those among them.
 - r2-persons asks `blocOfTheSplitStands` at every print, so the end of a change writes nothing for it. The tie grounds of r2-road are read by `factsOf`; nothing to add here.
 
@@ -86,8 +87,6 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people comes with 
 - Lists that name every reader with its reason have a row for the lane's new files: `economyReadModelCoverage.walker`, `houseDescReader.walker`, `ruinFilterRoster.walker`,
   `goodNamesPrinted`, and `domainGeneratorsBoundary`: src/domain/townEdit/linesToday.js asks four writers of the forge, so that list and its count have grown by them.
   This is for the chair to see: it is the way of every row in that folder, and it is a list that would sooner shrink.
-- Red with r2-trade merged, and red on that lane by the same names: `generalStateProseDesk` (three), `journalMarksCrisisRows` (three), `originChannelsRead` (two),
-  `proseWiringCensus.walker` (nine counts). Red on the joined copy by the same name: `generalStateProseDesk` (the thorp that is asked to review).
 - `entropyRootCensus.walker` counts two more roots of a stream, each named there: linesToday.js (a refused want dealt again at a step's end) and wantsStand.js (the same for
   a birth's few). Neither draws from a birth's own sequence.
 - tuningRegister.walker, red on the start commit too, counts one named number more in `src/domain/display/outlookShown.js` (from how many houses the row is one) and one in

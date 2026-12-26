@@ -8,6 +8,7 @@
  * Read by the card (generators/people/crisisWants.js lays the line as what the person wants now), by the Tonight sheet for a cast person
  * whose card carries no want, and by the check that reads the sheet against the record (coherence/crisisFactFindings.js).
  */
+import { curbOf } from '../seat/crisisCurb.js';
 import { CRISIS_NOUN } from './crisisNoun.js';
 import { pickRendezvous } from '../../kernel/proseHash.js';
 import { powerNameInProse } from '../display/governanceAccount.js';
@@ -227,19 +228,22 @@ function scarceOf(crisis, facts) {
 
 /**
  * The facts of the place a line is read against: whether the seat stands empty, whether a garrison, a watch, a militia or a free company
- * stands, and whether the people of a migration are leaving. @param {unknown} source
- * @returns {{ seatEmpty: boolean, forceStands: boolean, leaving: boolean }}
+ * stands, whether the people of a migration are leaving, and which power the ruler can already decide nothing without (R1 CRISIS, class 13).
+ * @param {unknown} source @returns {{ seatEmpty: boolean, forceStands: boolean, leaving: boolean, hasItsSay: string }}
  */
 export function castWantFactsOf(source) {
   const d = defenseFactsOf(/** @type {Parameters<typeof defenseFactsOf>[0]} */ (source));
   return {
     seatEmpty: isSeatVacant(/** @type {never} */ (source)), forceStands: d.hasGarrison || d.hasWatch || d.hasMilitia || d.hasMercenary,
     leaving: migrationDirectionOfStress(/** @type {{ stress?: unknown } | null} */ (source)?.stress) === 'departures',
+    hasItsSay: curbOf(source)?.name ?? '',
   };
 }
 
 /** The lines that say the seat is still held. */
 const SAYS_THE_SEAT_IS_HELD = new Set(['instigator.1', 'instigator.3', 'insurgency.leader.1', 'insurgency.leader.2', 'insurgency.leader.3', 'religious_conversion.voice.1', 'infiltrated.instigator.3']);
+/** The lines that wish for a say: never of a person whose power has it already ("nothing about homes or work is decided without the Newcomers"). */
+const WISHES_FOR_A_SAY = new Set(['mass_migration.voice.2', 'insurgency.leader.4']);
 /** The lines that speak of the seat as somebody else's: never of a person whose own power holds it. */
 const SAYS_ANOTHER_HOLDS_THE_SEAT = new Set([...SAYS_THE_SEAT_IS_HELD, 'instigator.2', 'brunt.2']);
 
@@ -247,13 +251,14 @@ const SAYS_ANOTHER_HOLDS_THE_SEAT = new Set([...SAYS_THE_SEAT_IS_HELD, 'instigat
  * Is the line true of the person and the place? One that names the person's own power needs one, one that names what is scarce a crisis
  * that makes something scarce, and one whose verb is singular a crisis with a singular noun ("the raids takes").
  * @param {CastWant} want @param {string} house @param {string} scarce @param {string} noun
- * @param {{ seatEmpty?: boolean, ofTheSeat?: boolean }} facts @returns {boolean}
+ * @param {{ seatEmpty?: boolean, ofTheSeat?: boolean, hasItsSay?: string }} facts @returns {boolean}
  */
 function castWantAdmits(want, house, scarce, noun, facts) {
   if (/\{house\}/.test(want.text) && !house) return false;
   if (/\{scarce\}/.test(want.text) && !scarce) return false;
   if (SAYS_THE_SEAT_IS_HELD.has(want.id) && facts.seatEmpty) return false;
   if (SAYS_ANOTHER_HOLDS_THE_SEAT.has(want.id) && facts.ofTheSeat) return false;
+  if (WISHES_FOR_A_SAY.has(want.id) && facts.hasItsSay && facts.hasItsSay === house) return false;
   if (/\{noun\} takes/.test(want.text) && /s$/.test(noun)) return false;
   return true;
 }
@@ -261,7 +266,7 @@ function castWantAdmits(want, house, scarce, noun, facts) {
 /** The lines of a role in a crisis: the crisis's own, else the role's. @param {string} role @param {string} crisis @param {{ leaving?: boolean }} [facts] */
 const castWantLinesOf = (role, crisis, facts = {}) => CRISIS_CAST_WANTS[`${crisis === 'mass_migration' && facts.leaving ? 'leaving' : crisis}.${role}`] ?? CAST_WANTS[role];
 
-/** @typedef {{ seatEmpty?: boolean, forceStands?: boolean, leaving?: boolean, ofTheSeat?: boolean, taken?: (text: string) => boolean }} CastWantFacts
+/** @typedef {{ seatEmpty?: boolean, forceStands?: boolean, leaving?: boolean, ofTheSeat?: boolean, hasItsSay?: string, taken?: (text: string) => boolean }} CastWantFacts
  * `castWantFactsOf`, whether the person's own power holds the seat, and whether somebody else wants the same already */
 
 /**
