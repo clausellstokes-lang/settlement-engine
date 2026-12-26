@@ -54,7 +54,7 @@ Round 2, after a change:
 `changeOfRuler.js`, `seatKept.js`, `defenseDisplay.js`, one plain line of the inn in `institutionDescNeeds.js`.
 
 ## Merges
-lane/join-7 five times, the last at 38c6c9e79d; and lane/r2-road at 2c17471a (it brings lane/r1-wealth), for the question of a house's description. Two conflicts with other lanes' words were settled by
+lane/join-7 six times, the last at 7f91d9aa15 (its last step moves tests alone); and lane/r2-road at 2c17471a (it brings lane/r1-wealth), for the question of a house's description. Two conflicts with other lanes' words were settled by
 keeping both: `npcData.js` (two imports at the end) and `linesThatFit.js` (the looks in turn of the people's lane, then the wants of r1-ties).
 
 ## Red, and why
