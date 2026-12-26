@@ -196,7 +196,7 @@ export function safetyLineAsPrinted(text, record) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
   }
   // R1 CRISIS, class 1: a company whose work the crisis stopped protects nobody for pay; the table's next line stands in its place
-  if (out.includes(HIRED_FOR_PAY) && hireStoppedBy(record, 'company')) out = out.replace(HIRED_FOR_PAY, 'There is no guard worth the name.');
+  if (HIRED_FOR_PAY.some(([was]) => out.includes(was)) && hireStoppedBy(record, 'company')) out = HIRED_FOR_PAY.reduce((line, [was, is]) => line.replace(was, is), out);
   return crisisLineHere(out, record); // R1 CRISIS, class 3: no "new rules" where nobody made any
 }
 
@@ -389,16 +389,38 @@ function peopleNamesOf(record) {
  * Print only: the stored line stays as drawn.
  */
 const HIRED_BACK = / Hired swords back the garrison(?: when the purse allows)?\./;
-const HIRED_KEEP = /^(?:There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for\.|A hired company is on the books and comes when it is called, but there is hardly the coin to keep it\.|A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community\.)(?: If the pay stops, the company goes\.)?/;
+const HIRED_KEEP = /^(?:There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for\.|A hired company is on the books and comes when it is called, but there is hardly the coin to keep it\.|A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community\.|The mercenary company (?:exists on paper|is thinly kept)[^.]*\.(?: [^.]+\.)? Susceptible to bribery; enforcers who can be bought by whoever has coin\.|The mercenary company is well organized, and it works for the rulers' purses and for whoever pays it\.|Some of the mercenary company take bribes from whoever has coin\.)(?: If the pay stops, the company goes\.)?/;
+/** The merchants' own companies, beside a guard or alone (`safetyProfile.js`, the merchants' branch): hired swords too. */
+const HIRED_BY_MERCHANTS = /((?:keep|maintain) their own mercenary companies(?: beside the [^.:]+)?): they protect only people with the right connections\./;
+/** The court's sentences that say who catches (`COURT_AND_PRISON`, `COURT_NO_PRISON`), where the company is the only force. */
+const HIRED_CATCH = / Offenders the mercenary company catches /;
+/** A charter hall alone, where a siege has stopped its bounties: the hall catches nobody either. */
+const CHARTER_KEEPS = /^The adventurers' charter hall (?:sends people out against threats|takes bounty work against threats, (?:as far as the purse runs|but the coin for bounties runs short))\.(?: It deals with monsters and serious trouble, but seldom with ordinary crime\.)?/;
+const CHARTER_CATCH = / Offenders the adventurers' charter hall catches /;
 /** @param {string} text @param {unknown} record @returns {string} */
 function hiredLineShown(text, record) {
-  if (!HIRED_BACK.test(text) && !HIRED_KEEP.test(text)) return text;
-  return hireStoppedBy(record, 'company') ? text.replace(HIRED_BACK, '').replace(HIRED_KEEP, HIRED_IDLE) : text;
+  if ([CHARTER_KEEPS, CHARTER_CATCH].some((re) => re.test(text)) && hireStoppedBy(record, 'charter')) return text.replace(CHARTER_KEEPS, CHARTER_IDLE).replace(CHARTER_CATCH, ' Offenders ');
+  if (![HIRED_BACK, HIRED_KEEP, HIRED_BY_MERCHANTS, HIRED_CATCH].some((re) => re.test(text)) || !hireStoppedBy(record, 'company')) return text;
+  return text.replace(HIRED_BACK, '').replace(HIRED_KEEP, HIRED_IDLE).replace(HIRED_BY_MERCHANTS, '$1, but the occupiers allow them no work.').replace(HIRED_CATCH, ' Offenders ');
 }
-/** The safety writer's line on a company that keeps the peace alone (`safetyProfile.js`, the Unsafe band). */
-const HIRED_FOR_PAY = 'The mercenary company protects those who pay it and nobody else.';
+/** The same company at the gates. Asked in the late step (`gatesAndTheWater`), after a player's page has answered the clause on the houses it shows. */
+const HIRED_AT_THE_GATES = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/ Everyone comes and goes by the gates, so smugglers have to get past the mercenary company\./, ' Everyone who comes by road comes through the gates.'],
+  [/ The mercenary company keeps the gates, but smugglers have ways in beneath the walls\./, ' Smugglers have ways in beneath the walls.'],
+  [/ The walls leave few ways in, so smugglers have to get past the mercenary company\./, ' The walls leave few ways in.'],
+]));
+/** @param {string} text @param {unknown} record @returns {string} */
+const gatesWithoutTheHired = (text, record) => (HIRED_AT_THE_GATES.some(([was]) => was.test(text)) && hireStoppedBy(record, 'company')
+  ? HIRED_AT_THE_GATES.reduce((out, [was, is]) => out.replace(was, is), text) : text);
+/** The safety writer's lines on a company that keeps the peace alone (`safetyProfile.js`, the Unsafe and the Dangerous band), each with the table's next line. */
+const HIRED_FOR_PAY = Object.freeze(/** @type {Array<[string, string]>} */ ([
+  ['The mercenary company protects those who pay it and nobody else.', 'There is no guard worth the name.'],
+  ['The mercenary company behaves like one more gang.', 'There is no law enforcement to speak of.'],
+]));
 /** VETOABLE wording. */
 export const HIRED_IDLE = 'There is no standing guard, and the occupiers allow the hired company no work.';
+/** VETOABLE wording. */
+export const CHARTER_IDLE = 'There is no standing guard, and the siege has stopped the bounty work of the charter hall.';
 import { hireStoppedBy } from './hiredAtWork.js'; import { crisisLineHere } from './crisisLinesHere.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
@@ -435,8 +457,8 @@ const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
 ]));
 /** @param {string} text @param {unknown} record @returns {string} */
 export function gatesAndTheWater(text, record) {
-  if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text) || !comesByWater(record)) return text;
-  return BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text);
+  if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text)) return text;
+  return gatesWithoutTheHired(comesByWater(record) ? BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text) : text, record);
 }
 
 // ── R1 CRISIS (the chair's round 2, class 1; 2026-12-25) ── at the END, so no cited line above moves.

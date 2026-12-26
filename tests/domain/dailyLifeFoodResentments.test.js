@@ -22,7 +22,8 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
-import { deriveDailyLife, fareBandOfRecord, resentmentLinesHere, rightToRuleDoubted } from '../../src/domain/dailyLife.js';
+import { deriveDailyLife, fareBandOfRecord } from '../../src/domain/dailyLife.js';
+import { grievancesTrueHere, rulerIsDoubted } from '../helpers/resentmentRules.js';
 import { deriveAllThreatProfiles } from '../../src/domain/threatProfile.js';
 import { deriveCausalState } from '../../src/domain/causalState.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
@@ -46,6 +47,10 @@ const BAD = ['strained', 'critical', 'collapsed'];
 
 /** @type {Array<{ seed: string, size: string, rec: any, food: string, resent: string }>} */
 const births = [];
+/** R1 CRISIS, class 4: places in a crisis of orders unheeded, where no line may say that people do as they are told, and every other line may stand. */
+const UNHEEDED = SIZES.flatMap((size) => ['politically_fractured', 'insurgency', 'slave_revolt'].map((crisis) => [size, crisis]));
+/** @type {typeof births} */
+const unheeded = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const size of SIZES) for (let i = 0; i < 5; i++) {
@@ -53,6 +58,11 @@ beforeAll(async () => {
     const rec = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size }), null, { seed, customContent: {} });
     const slots = deriveDailyLife(rec).slots;
     births.push({ seed, size, rec, food: slots.food_culture.text, resent: slots.commoner_resentments.text });
+  }
+  for (const [size, crisis] of UNHEEDED) {
+    const seed = `hxd-${crisis}-${size}-0`;
+    const rec = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, selectedStresses: [crisis], selectedStressesRandom: false }), null, { seed, customContent: {} });
+    unheeded.push({ seed, size, rec, food: '', resent: deriveDailyLife(rec).slots.commoner_resentments.text });
   }
 }, 300_000);
 
@@ -112,7 +122,7 @@ function branchesOf(rec) {
   const wanting = deriveAllThreatProfiles(rec).some((t) => t.type === 'famine' || t.type === 'siege');
   const food = band === 'surplus' ? (wanting ? 'surplus.wanting' : 'surplus') : ['adequate', 'strained', 'critical'].includes(band) ? band : 'collapsed';
   const resent = [];
-  if (BAD.includes(deriveCausalState(rec).bands.public_legitimacy) && rightToRuleDoubted(rec)) resent.push('legitimacy'); // R1 CRISIS, class 4 (2026-12-25): told where the page's word for the ruler's standing is Contested or lower
+  if (BAD.includes(deriveCausalState(rec).bands.public_legitimacy) && rulerIsDoubted(rec)) resent.push('legitimacy'); // R1 CRISIS, class 4 (2026-12-25): told where the page's word for the ruler's standing is Contested or lower
   if (BAD.includes(band)) resent.push('food');
   if (factsOf(rec).uprising === true) resent.push('uprising');
   return { food, resent };
@@ -130,25 +140,25 @@ describe('commoner_resentments: the calm rule (b)', () => {
   });
 });
 
+/** What a slot's branch says here: the keyed pick of its lines that are true, filled. @param {any} rec @param {string} slot @param {any} pools @param {string} branch @returns {string} */
+function expectedOf(rec, slot, pools, branch) {
+  // RE-AIMED 2026-12-22 (the government said as a sentence says it: "her" where it names the one who rules)
+  const { name: gov, person } = ruleSaidOf(rec, () => String(rec.powerStructure?.government ?? ''));
+  const say = (/** @type {string} */ t) => fillAgreement(t, { gov }, { gov: person }).replace(/\{gov\}/g, powerNameWithArticle(gov));
+  // CLOSE-7 THE MIRROR: the deriver hands the pools the capacity profile (`food production`, C7 and K2), so the oracle does
+  // R1 CRISIS, class 4: no line says that people do as they are told where they do not
+  const lines = slot === 'commoner_resentments' ? grievancesTrueHere(rec, branch, pools[branch]) : pools[branch];
+  const pick = pickRendezvous(filterDeclared(lines, { facts: factsOf(rec), ctx: { capacities: deriveAllCapacities(rec) } }), `${pickKeyOf(rec, rec.name)}::dailyLife.${slot}::${branch}`, (/** @type {any} */ l) => l.id);
+  return pick ? say(pick.text) : '';
+}
+
 describe('food_culture and commoner_resentments: the route, from the slots\' own pools (c, d)', () => {
   it('every sentence is the keyed pick of its branch\'s admitted lines; no "town" below a town; no bracket', async () => {
     const { FOOD_CULTURE } = await import('../../src/data/dailyLife/foodCulture.js');
     const { COMMONER_RESENTMENTS } = await import('../../src/data/dailyLife/commonerResentments.js');
     const failures = collectSeedFailures(seeds(), (seed) => {
       const x = at(seed);
-      const facts = factsOf(x.rec);
-      const capacities = deriveAllCapacities(x.rec);
-      // RE-AIMED 2026-12-22 (the government said as a sentence says it: "her" where it names the one who rules)
-      const { name: gov, person } = ruleSaidOf(x.rec, () => String(x.rec.powerStructure?.government ?? ''));
-      const say = (/** @type {string} */ t) => fillAgreement(t, { gov }, { gov: person }).replace(/\{gov\}/g, powerNameWithArticle(gov));
-      /** @param {string} slot @param {Readonly<Record<string, ReadonlyArray<{ text: string }>>>} pools @param {string} branch */
-      const expected = (slot, pools, branch) => {
-        // CLOSE-7 THE MIRROR: the deriver hands the pools the capacity profile (`food production`, C7 and K2), so the oracle does
-        // R1 CRISIS, class 4: no line says that people do as they are told where they do not
-        const lines = slot === 'commoner_resentments' ? resentmentLinesHere(x.rec, /** @type {any} */ (branch)) : pools[branch];
-        const pick = pickRendezvous(filterDeclared(lines, { facts, ctx: { capacities } }), `${pickKeyOf(x.rec, x.rec.name)}::dailyLife.${slot}::${branch}`, (/** @type {any} */ l) => l.id);
-        return pick ? say(pick.text) : '';
-      };
+      const expected = (/** @type {string} */ slot, /** @type {any} */ pools, /** @type {string} */ branch) => expectedOf(x.rec, slot, pools, branch);
       const { food, resent } = branchesOf(x.rec);
       expect(x.food, `${seed}: food_culture (${food})`).toBe(expected('food_culture', FOOD_CULTURE, food));
       expect(x.resent, `${seed}: commoner_resentments (${resent.join(', ') || 'calm'})`)
@@ -159,6 +169,15 @@ describe('food_culture and commoner_resentments: the route, from the slots\' own
       }
     });
     expectNoSeedFailures(failures, 'both slots say their own pools\' keyed picks on every born place');
+  });
+  it('where orders go unheeded, the grievance is the keyed pick of every line that is true there', async () => {
+    const { COMMONER_RESENTMENTS } = await import('../../src/data/dailyLife/commonerResentments.js');
+    const failures = unheeded.flatMap(({ seed, rec, resent }) => {
+      const right = branchesOf(rec).resent.map((b) => expectedOf(rec, 'commoner_resentments', COMMONER_RESENTMENTS, b)).filter(Boolean).join(' ');
+      return right === resent ? [] : [`${seed}: "${resent}" for "${right}"`];
+    });
+    expect(failures).toEqual([]);
+    expect(unheeded.filter((x) => branchesOf(x.rec).resent.includes('legitimacy')).length, 'places with a grievance against the ruler').toBeGreaterThan(3);
   });
 });
 

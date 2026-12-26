@@ -474,9 +474,9 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // 6k (LL-SIZE-1 as amended, 2026-11-30): 6d's criminal income leaf; its importers (a generator, the veil, the economy prose) are all lazy.
   '/src/domain/criminalIncome.js',
   '/src/domain/crisis/crisisCast.js',
-  // R1 CRISIS (2026-12-25): five small readings beside it. The generators reach them, no first-page module does, and each one kept here would bring the
+  // R1 CRISIS (2026-12-25): six small readings beside it. The generators reach them, no first-page module does, and each one kept here would bring the
   // modules it reads (crisisCast.js, factsOf.js) to the first page with it.
-  '/src/domain/crisis/castHash.js', '/src/domain/crisis/powerOfReason.js', '/src/domain/display/crisisLinesHere.js', '/src/domain/display/hiredAtWork.js', '/src/domain/seat/crisisCurb.js',
+  '/src/domain/crisis/castHash.js', '/src/domain/crisis/powerOfReason.js', '/src/domain/crisis/crisisStory.js', '/src/domain/display/crisisLinesHere.js', '/src/domain/display/hiredAtWork.js', '/src/domain/seat/crisisCurb.js',
   '/src/domain/crisis/crisisHooks.js',
   '/src/domain/defense/defenseFacts.js',
   '/src/domain/dossier/faithReading.js',

@@ -14,6 +14,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CAST_REASONS, STAKE_REASONS, deriveStakes } from '../../src/domain/crisis/crisisCast.js';
 import { crisisHooksOf, houseInProse } from '../../src/domain/crisis/crisisHooks.js';
 import { isSeatVacant } from '../../src/domain/people/seatKeeper.js';
+import { birthOf } from '../helpers/round1CrisisFaults.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -29,7 +30,9 @@ function cfgFor(seed) {
   m = /** @type {RegExpMatchArray} */ (seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`)));
   return birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
 }
-const EMPTY = ['rpf-town-succession_void-13', 'rpf-village-succession_void-13'];
+/** Each empty seat, and what its crisis says of the one who stirs it (R1 CRISIS, class 7: in both the crisis raised a claimant of its own). */
+const STIRRED_BY = { 'rpf-town-succession_void-13': 'speaks for a power that the crisis brought forward', 'rpf-village-succession_void-13': 'speaks for a power that the crisis brought forward' };
+const EMPTY = Object.keys(STIRRED_BY);
 const HELD = 'r2s-politically_fractured-thorp-0'; // GUARD: a held, contested seat keeps the rival's weight
 const ACCESS = ['r2r-thorp-17', 'r2r-thorp-38']; // the famine's only "lever" was "Access to external mill"
 // RE-AIMED 2026-12-22 (the grid's law): was rand-1, which raises no Grain Holders now
@@ -52,7 +55,7 @@ describe('ROUND THREE · the crisis cast reads the empty seat, the roster and th
       expect(isSeatVacant(s), seed).toBe(true);
       const e = entries(s).find((x) => x.type === 'succession_void');
       const instigator = e.cast.roles.find((r) => r.role === 'instigator');
-      expect([CAST_REASONS.instigatorGains, CAST_REASONS.instigatorRaised], seed).toContain(instigator?.reason); // R1 CRISIS, class 7: a claimant the crisis raised comes first
+      expect(instigator?.reason, seed).toBe(STIRRED_BY[/** @type {keyof typeof STIRRED_BY} */ (seed)]);
       const said = [...e.cast.roles.map((r) => r.reason), ...e.cast.stakes.map((k) => k.reason), ...crisisHooksOf(s, e).map((h) => h.text)];
       expect(said.filter((x) => /whoever holds the seat/.test(x)), seed).toEqual([]);
       expect(e.cast.stakes.some((k) => k.reason === STAKE_REASONS.gainsClaim), seed).toBe(true);
@@ -63,6 +66,15 @@ describe('ROUND THREE · the crisis cast reads the empty seat, the roster and th
     expect(isSeatVacant(s)).toBe(false);
     const e = entries(s)[0];
     expect(e.cast.stakes.some((k) => k.reason === STAKE_REASONS.gainsRival)).toBe(true); // R1 CRISIS, class 7: said of the power's stake; whoever the split itself raised is cast before the rival
+  });
+  it('GUARD: a rival heavier than a held seat is still cast as the one who stirs it', () => {
+    const s = birthOf('town', 'r1c-rival-recently_betrayed-town-230', 'recently_betrayed');
+    expect(isSeatVacant(s)).toBe(false);
+    const row = entries(s)[0].cast.roles.find((/** @type {any} */ r) => r.role === 'instigator');
+    expect(row.reason).toBe(CAST_REASONS.instigatorRival);
+    const powers = s.powerStructure.factions, seat = powers.find((/** @type {any} */ f) => f.isGoverning);
+    const theirs = row.kind === 'npc' ? (s.npcs.find((/** @type {any} */ n) => n.id === row.id)?.memberships || []).map((/** @type {any} */ m) => m.power) : [row.name];
+    expect(powers.some((/** @type {any} */ f) => theirs.includes(f.faction) && f.power > seat.power)).toBe(true);
   });
   it('an "Access to …" row is never a lever: the famine with no house of its own is held by the one who stepped in', () => {
     expectNoSeedFailures(collectSeedFailures(ACCESS, (seed) => {

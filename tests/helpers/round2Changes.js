@@ -4,6 +4,7 @@
  */
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { standingDefenseForces } from '../../src/domain/institutions/defenseInstitutionBuckets.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 import { governmentChoicesOf } from '../../src/domain/townEdit/governmentChoose.js';
@@ -18,6 +19,21 @@ export const ready = loadGenerationLawPayloads;
 export const birth = (settType, seed, crisis, more = {}) => generateSettlementPipeline(birthConfig({ ...BUTTON, settType, ...more,
   ...(crisis ? { selectedStresses: [crisis], selectedStressesRandom: false } : {}) }), null, { seed, customContent: {} });
 
+/**
+ * A settlement whose garrison, watch and militia are taken out one by one, as a maker takes them out: what is left is a hired company, or a charter hall, or nobody.
+ * @param {any} settlement @param {ReadonlyArray<'garrison' | 'watch' | 'militia' | 'mercenary'>} [sorts] @returns {any}
+ */
+export function withoutItsForce(settlement, sorts = ['garrison', 'watch', 'militia']) {
+  let row = { id: 'save-1', settlement };
+  for (let i = 0; i < 9; i += 1) {
+    const stands = standingDefenseForces(row.settlement), name = sorts.flatMap((k) => stands[k].names)[0];
+    const answer = name ? applyTownChange(row, { kind: 'remove-institution', name }) : null;
+    if (!answer?.ok) break;
+    row = answer.town;
+  }
+  return row.settlement;
+}
+
 const labelOf = (row) => (typeof row === 'string' ? row : row?.label || row?.name);
 const house = (re) => (s) => { const name = (s.institutions || []).map((i) => i.name).find((n) => re.test(n)); return name && { kind: 'remove-institution', name }; };
 const bought = (re) => (s) => { const label = (s.economicState?.primaryImports || []).map(labelOf).find((n) => re.test(n)); return label && { kind: 'remove-import', label }; };
@@ -28,6 +44,7 @@ export const CHANGES = Object.freeze({
   'an import of iron, arms or horses taken off': bought(/iron|arms|weapon|horse/i),
   'the watch taken out': house(/watch|garrison|barracks|militia/i),
   'a siege laid': crisis('under_siege'),
+  'an occupation laid': crisis('occupied'),
   'a famine laid': crisis('famine'),
   'another ruler': (s) => { const power = other(rulerChoicesOf(s)); return power && { kind: 'choose-ruler', power }; },
   'another government': (s) => { const name = other(governmentChoicesOf(s)); return name && { kind: 'choose-government', name }; },

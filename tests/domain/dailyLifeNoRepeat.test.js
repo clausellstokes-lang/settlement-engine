@@ -18,7 +18,8 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
-import { deriveDailyLife, deriveDailyLifeSlot, DAILY_LIFE_PAGE_SLOTS, resentmentLinesHere } from '../../src/domain/dailyLife.js';
+import { deriveDailyLife, deriveDailyLifeSlot, DAILY_LIFE_PAGE_SLOTS } from '../../src/domain/dailyLife.js';
+import { grievancesTrueHere } from '../helpers/resentmentRules.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { deriveAllCapacities } from '../../src/domain/capacityModel.js'; // CLOSE-7 THE MIRROR: the profile the pools' `food production` atom reads
 import { filterDeclared } from '../../src/domain/facts/drawDeclared.js';
@@ -128,7 +129,7 @@ function readSlot(rec, slot, text, house) {
   for (const [branch, pool] of Object.entries(POOLS[slot])) {
     const filled = FILLED(slot, branch);
     // CLOSE-7 THE MIRROR: the deriver hands the fare and Dawn Work the capacity profile (`food production`), so the instrument does
-    const eligible = filterDeclared(/** @type {any} */ (slot === 'commoner_resentments' ? resentmentLinesHere(rec, /** @type {any} */ (branch)) : pool), { // R1 CRISIS, class 4: the lines as the deriver hands them on
+    const eligible = filterDeclared(/** @type {any} */ (slot === 'commoner_resentments' ? grievancesTrueHere(rec, branch, /** @type {any} */ (pool)) : pool), { // R1 CRISIS, class 4: the lines true here, by the tests' own rule
       facts: /** @type {any} */ (facts), ctx: { capacities }, poolId: `dailyLife.${slot}.${branch}`, surface: 'dailyLife' })
       .filter((/** @type {any} */ l) => [...l.text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).filter((k) => !filled.includes(k)).every((k) => !!house(k)));
     const pick = /** @type {any} */ (pickRendezvous(eligible, pickKeyOf(rec, name) ? `${pickKeyOf(rec, name)}::dailyLife.${slot}::${branch}` : null, (/** @type {any} */ l) => l.id));

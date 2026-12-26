@@ -209,7 +209,7 @@ function SummaryTab({ settlement:r }) {
               <span style={{...serif,fontSize: FS['18'],fontWeight:700,color:v.colour}}>{v.label}</span>
               <span style={{fontSize:chromeFontSize(FS.micro, isMobile),fontWeight:800,color:swatch.white,background:v.colour,padding:'2px 7px',letterSpacing:'0.07em',textTransform:'uppercase'}}>Active crisis</span>
             </div>
-            <p style={{fontSize:FS.md,color:ink,lineHeight:1.55,marginBottom:8}}>{v.summary}</p>
+            <p style={{fontSize:FS.md,color:ink,lineHeight:1.55,marginBottom:8}}>{crisisStoryOf(r,v)}</p>
             <div style={{borderTop:`1px solid ${v.colour}35`,paddingTop:8}}>
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:v.colour,textTransform:'uppercase',letterSpacing:'0.05em',marginRight:6}}>Hook:</span>
               <span style={{fontSize:FS.sm,color:swatch['#3A2A10'],fontStyle:'italic',lineHeight:1.45}}>{crisisHookFor(r,v)}</span>
@@ -424,3 +424,4 @@ import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // 
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b-2 (G68 (P1)): the Defense tile's mean reads the scores as printed; at the end, so no line-keyed row moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { crisisStoryOf } from '../../domain/crisis/crisisStory.js'; // R1 CRISIS

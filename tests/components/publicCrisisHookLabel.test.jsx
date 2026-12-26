@@ -19,6 +19,8 @@ import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { crisisHookFor } from '../../src/domain/crisis/crisisHooks.js';
+import { composeCrisisPage } from '../../src/domain/crisis/crisisPage.js';
+import { birth as born } from '../helpers/round2Changes.js';
 
 afterEach(cleanup);
 
@@ -53,5 +55,20 @@ describe('the public crisis card: "Hook:" only over a hook', () => {
     expect(hook).not.toBe('');
     const { container } = render(<OverviewTab settlement={full} publicDossier />);
     expect(hookLines(container)).toContain(hook);
+  });
+});
+
+// R1 CRISIS, class 5: a seat that nobody inherits. The Crisis page says that it stands empty, and so do the pages a reader is handed.
+describe('the crisis\'s own account on a reader\'s Overview is the Crisis page\'s', () => {
+  it.each([['thorp', 'r2b-succession_void-thorp-0'], ['village', 'r2b-succession_void-village-16'], ['city', 'r2b-succession_void-city-20'], ['metropolis', 'r2b-succession_void-metropolis-106']])('%s', (size, seed) => {
+    const town = JSON.parse(JSON.stringify(born(size, seed, 'succession_void')));
+    const said = composeCrisisPage(town)[0].summary;
+    expect(town.stress.flat?.()[0].summary ?? town.stress.summary).toContain('last strong leader died');
+    for (const [name, view, props] of [['a shared copy', projectShareVeil(toPublicSafe(town), null), { publicDossier: true, playerView: true }], ['a full copy', toPublicSafe(town, { full: true }), { publicDossier: true }], ['the players\' view', town, { playerView: true }]]) {
+      const { container } = render(<OverviewTab settlement={view} {...props} />);
+      expect(container.textContent, name).toContain(said);
+      expect(container.textContent, name).not.toContain('last strong leader died');
+      cleanup();
+    }
   });
 });

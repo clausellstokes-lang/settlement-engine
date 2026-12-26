@@ -1130,7 +1130,7 @@ function composePressure(settlement) {
     : (Array.isArray(settlement.stress) ? settlement.stress : []);
   const stress = stressors.find(Boolean);
   const stressText = cleanText(
-    pricedText(stress?.summary, settlement)
+    crisisStoryOf(settlement, stress)
       || stress?.description
       || crisisHookFor(settlement, stress)
       || stress?.label
@@ -1308,7 +1308,7 @@ import { exportsAsPrinted, tradeListsAsPrinted } from '../display/tradeListDispl
 import { capitalGovernmentName } from '../../data/governmentNameAliases.js'; import { governmentNameOf } from '../seat/governmentRecord.js'; // ONE 4: at the end, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
-import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
+import { crisisStoryOf } from '../crisis/crisisStory.js'; // at the end, so no cited line moves
 
 /** The incomes that passing trade brings (`generators/economy/incomeShares.js`), without the market's own dues. */
 const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties', 'Entrep\u00f4t Trade', 'River Tolls', 'International Commerce']);

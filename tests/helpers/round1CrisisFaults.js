@@ -17,6 +17,8 @@ import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.j
 import { withHistoryShown } from '../../src/domain/display/historyShown.js';
 import { composeTonightSheet } from '../../src/domain/summary/tonightSheet.js';
 import { deriveDailyLife } from '../../src/domain/dailyLife.js';
+import { thingsOnPages } from '../../src/domain/dossier/dossierSearchPages.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
 import { institutionBackers } from '../../src/domain/dossier/powerSupport.js';
 import { governanceAccountRead } from '../../src/components/new/powerDeskRead.js';
@@ -48,6 +50,7 @@ export function pageOf(s) {
   return { s, crises, entries, history, powers, safety, seat: powers.find((f) => f.isGoverning), state: seatStateOf(s), label: s.powerStructure?.publicLegitimacy?.label,
     is: (atom) => atomHolds(atom, facts) === true, isNot: (atom) => atomHolds(atom, facts) === false,
     crisis: composeCrisisPage(s), hooks: entries.flatMap((e) => crisisHooksOf(s, e).map((h) => h.text)),
+    readers: [toPublicSafe(s), toPublicSafe(s, { full: true })].flatMap((copy) => [{ playerView: true }, { publicDossier: true }].flatMap((viewer) => thingsOnPages(copy, viewer).filter((t) => t.type === 'crisis').flatMap((t) => t.text))),
     crimes: crimeKindsShown(s, '').map((k) => k.said), order: safety, guard: String(deriveGuardAssessment(s, { audience: 'owner' }) || ''),
     pressure: composeTonightSheet(s, { audience: 'owner' }).pressure || '', arrival: String(churchLineShown(s.arrivalScene || '', s)), life: deriveDailyLife(s).slots };
 }
@@ -56,6 +59,8 @@ const powersOf = (p, id) => (p.s.npcs.find((n) => (n.id || n.name) === id)?.memb
 const ordered = (p) => p.entries.some((e) => /is requiring .+ to convert/.test(e.summary || ''));
 const RISEN = ['New Faith Community', 'Reform Congregation'];
 const small = (p) => ['thorp', 'hamlet'].includes(p.s.tier);
+/** Does the guard's own paragraph name a force of the place that walks its rounds? */
+const keepsRounds = (p) => /\b(?:garrison|watch|militia)\b/i.test(p.guard.replace(/^There is no watch\b/, ''));
 const has = (texts, re) => list(texts).find((t) => re.test(String(t)));
 
 /** @type {ReadonlyArray<readonly [name: string, crises: ReadonlyArray<string> | null, fault: (p: any) => unknown]>} */
@@ -63,10 +68,11 @@ export const FAULTS = Object.freeze([
   ['1: a company whose hire is stopped does the job it was paid for', ['occupied', 'under_siege'], (p) => {
     const rows = stringsOf(Object.values(p.s.availableServices || {}).flat().map((r) => ((r.name === 'Mercenary hire' ? /mercenary|free company/i.test(r.institution) : /^(?:Monster bounties|Quest coordination)$/.test(r.name)) && /^Stopped/.test(rowMarkText(p.s, 'service', r) || '') ? r.name : '')));
     const said = stringsOf(defenseForcesProse(p.s, {})), tonight = composeTonightSheet(p.s).facts.find((f) => f.id === 'defence')?.text || '';
-    if (rows.includes('Mercenary hire')) return has(said, /doing the job they were paid for|are hired\. They know|pays for some of its soldiers|hires out its swords|fighters answer to their captain/) || has(p.guard, /Hired swords back|company is paid to keep|company provides enforcement/) || has(tonight, /Mercenary/);
-    return has(rows, /Monster|Quest/) && has(said, /uses it more than it admits|the hall is busy|they are busy|come down again as they are taken|takes? (?:up only|their contracts)|visitor walking into/);
+    if (rows.includes('Mercenary hire')) return has(said, /doing the job they were paid for|are hired\. They know|pays for some of its soldiers|hires out its swords|fighters answer to their captain/) || has(p.guard, /Hired swords back|company is paid to keep|company provides enforcement|mercenary company (?:catches|keeps|exists|is thinly|is well organized)|get past the mercenary company|Some of the mercenary company|mercenary companies(?: beside the [^.:]+)?: they protect/)
+      || has(p.order, /The mercenary company (?:protects those|behaves like)/) || has(tonight, /Mercenary/);
+    return has(rows, /Monster|Quest/) && has(p.guard, /charter hall (?:sends people|takes bounty work|catches)/) || has(rows, /Monster|Quest/) && has(said, /uses it more than it admits|the hall is busy|they are busy|come down again as they are taken|takes? (?:up only|their contracts)|visitor walking into/);
   }],
-  ['2: the locals are not trusted to help, where the local force serves on', ['occupied'], (p) => p.is('guardPresence') && has(surfaces(p), /locals are not trusted to help/) || p.is('garrison') && has(stringsOf(defenseMilitaryStatusProse(p.s, {})), /arms in the town are theirs/)],
+  ['2: the locals are not trusted to help, where the local force serves on', ['occupied'], (p) => keepsRounds(p) && has(surfaces(p), /locals are not trusted to help/) || !keepsRounds(p) && has(surfaces(p), /the local force does it under their eye/) || p.is('garrison') && has(stringsOf(defenseMilitaryStatusProse(p.s, {})), /arms in the town are theirs/)],
   ['3: new rules of the faith that nobody ordered', ['religious_conversion'], (p) => !ordered(p) && has([...p.crimes, p.order, p.pressure], /new rules|Banned or disputed|False declarations|Those in charge pay for word|conversion order|backed the winning faith|theology of the conversion/)],
   ['3: papers and fines where nobody keeps a door or an office', ['mass_migration', 'plague_onset', 'slave_revolt', 'wartime'], (p) => p.isNot('guardPresence') && p.isNot('gate') && has(p.crimes, /forged papers/)
     || p.isNot('guardPresence') && p.isNot('court') && has(p.crimes, /anyone caught is fined/) || p.isNot('tier: \u2265 town') && p.isNot('court') && has(p.crimes, /Inspectors are/)],
@@ -76,7 +82,7 @@ export const FAULTS = Object.freeze([
     return unheeded && has(said, /^People do as |steward is obeyed/) || ['Tolerated', 'Approved', 'Endorsed'].includes(p.label) && has(said, /expect little of|speaks? for them|think well of|no longer listens|own first|got wrong lately|seldom listens|little trust here/)
       || unheeded && has(p.pressure, /controls? the rationing/) && p.pressure.includes(`the ${p.seat?.faction} control`) && p.pressure;
   }],
-  ['5: an heir to a seat that nobody inherits', ['succession_void'], (p) => !['', 'crown'].includes(String(p.s.powerStructure?.seat?.way ?? '')) && has([...p.crisis.map((c) => c.summary), ...surfaces(p), p.pressure, curbLineOf(p.s)], /\bheir\b|dead leader|old leader dead|last strong leader/)],
+  ['5: an heir to a seat that nobody inherits', ['succession_void'], (p) => !['', 'crown'].includes(String(p.s.powerStructure?.seat?.way ?? '')) && has([...p.crisis.map((c) => c.summary), ...p.readers, ...surfaces(p), p.pressure, curbLineOf(p.s)], /\bheir\b|dead leader|old leader dead|last strong leader/)],
   ['5: the claimants\' power is left out of the sides', ['succession_void'], (p) => {
     const claims = p.entries.flatMap((e) => e.cast?.roles || []).filter((r) => /^presses a (?:rival )?claim/.test(r.reason)).map((r) => powersOf(p, r.id)[0]).filter(Boolean);
     const t = (p.history.currentTensions || []).find((x) => x.type === 'succession_crisis');
@@ -116,5 +122,5 @@ export const FAULTS = Object.freeze([
     const named = powersOf(p, row.id).find((q) => new RegExp(` of (?:the )?${q} takes`).test(hook.text));
     return named && !loses.includes(named) ? [hook.text] : [];
   })[0]],
-  ['19: leave to build is dearer for a crisis that has less built', ['politically_fractured', 'succession_void', 'insurgency', 'famine', 'indebted'], (p) => { const said = p.s.tier === 'city' || p.s.tier === 'metropolis' ? pricesSaidOf(p.s)?.({ name: 'Building permits', institution: 'City hall', derived: true }) : null; return said && /raise demand|raises demand/.test(said.line) && said.line; }],
+  ['19: leave to build is dearer for a crisis that has less built', ['politically_fractured', 'succession_void', 'insurgency', 'famine', 'indebted'], (p) => { const said = p.s.tier === 'city' || p.s.tier === 'metropolis' ? pricesSaidOf(p.s)?.({ name: 'Building permits', institution: 'City hall', derived: true }) : null; return said && /raise demand|raises demand/.test(said.line) && !/The occupation raises demand/.test(said.line) && said.line; }], // an occupation has no less built, and laid on one of these it raises the demand itself
 ]);

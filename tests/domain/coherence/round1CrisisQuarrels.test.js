@@ -13,7 +13,7 @@ const EACH = {
   'Strangers trading without paying their dues': TRADE, 'Wages held back from hired hands': TRADE, 'Who may take on apprentices': TRADE, 'A craft secret carried from one shop to the other': ['economy'],
   'Who buys the raw materials first': ['economy'], 'Use of a shared yard and cart-way': ['economy', 'noble', 'religious'], 'Debased coin passed in trade': [...TRADE, 'criminal'], 'Spoiled goods sold as sound': [...TRADE, 'military'],
   'Military conscription of guild apprentices': ['military', 'craft', ...RULES], 'Who commands when danger comes': ['military', 'noble', ...RULES],
-  'The right to raise a new levy': ['economy', 'noble', 'religious', 'military', ...RULES], 'An inheritance with two claimants': ['noble', 'economy'], 'The teaching of children': ['religious', 'magic', ...RULES],
+  'The right to raise a new levy': ['economy', 'noble', 'religious', 'military', ...RULES], 'An inheritance with two claimants': ['noble', 'economy'], 'A broken betrothal': ['noble', 'economy'], 'The teaching of children': ['religious', 'magic', ...RULES],
   'Stolen goods sold openly': ['criminal', 'economy', 'military', ...RULES],
 };
 /** The matters that are the workshops' own: one of the two is their power. */

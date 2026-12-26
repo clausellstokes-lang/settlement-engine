@@ -238,7 +238,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The tenants have stopped paying until the quarrel is settled. The steward has been told to make an example.',
     'Someone knows where the old boundary stones stood before they were moved.',
   ] },
-  { issue: 'A broken betrothal', stakes: 'Family honour', flag: null, cast: [['noble'], ['noble', 'economy', ...RULE]], hooks: [
+  { issue: 'A broken betrothal', stakes: 'Family honour', flag: null, cast: [['noble'], ['noble', 'economy']], hooks: [
     'One family says the letter that ended the betrothal was forged.',
     'The jilted family wants back a dowry that the other has already spent.',
   ] },

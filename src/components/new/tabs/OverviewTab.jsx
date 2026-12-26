@@ -340,7 +340,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             {crisisDoor&&<Verb onAction={()=>onNavigateTab('crisis')}>{CRISIS_POINTER}</Verb>}
           </p>
           {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
-            <Entry key={i} name={null} todayStripe={v.colour} lines={hook?[{ label: 'Hook', value: hook }]:[]}>{v.summary}</Entry>
+            <Entry key={i} name={null} todayStripe={v.colour} lines={hook?[{ label: 'Hook', value: hook }]:[]}>{crisisStoryOf(r,v)}</Entry>
           );})}
           {(conditionCardLine||pressureLine)&&<div className="lk-prose lk-detail">
             {conditionCardLine&&<p className="lk-i">{thorpePrinted(conditionCardLine)}</p>}
@@ -472,3 +472,4 @@ function sceneWithItsSpace(scene) {
   const said = townPrinted(scene);
   return /^[A-Za-z] /.test(said) ? <>{said[0]}<span className="lk-overview-space">{'\u00a0'}</span>{said.slice(2)}</> : said;
 }
+import { crisisStoryOf } from '../../../domain/crisis/crisisStory.js'; // R1 CRISIS: the crisis's account as the Crisis page says it
