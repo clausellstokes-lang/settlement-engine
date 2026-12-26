@@ -2,32 +2,77 @@
 
 ## FOR THE FIRST CHAIR
 
-Two whole files to look at, forged for this alone, nobody's saved settlement, in `look/` beside this page:
-`town-a4-vellum.pdf` (A4, vellum) and `town-letter-plain.pdf` (US Letter, plain). They leave the tree again in the commit before the last.
+Two whole files to look at, forged for this alone, nobody's saved settlement: `look/town-a4-vellum.pdf` (A4, vellum) and `look/town-letter-plain.pdf`
+(US Letter, plain), in commit 619c5c397. The tree holds them no more since the commit before the last; `git show 619c5c397:<path>` gives them.
 
-## THE CLOSE, as it stands
+## THE CLOSE
 
-Done
+**Done**
 1. CHOICES (3e0f56bbf8) and SECTIONS (f7c86e10ca) are merged whole. The one clash, `tests/domain/tonightSheetCast.test.js`, keeps FRAME's form.
-2. Every state of the order was printed on the merged tree and its sheets looked at; what was seen is cured (below, "Cured in the close").
-3. Six readers who saw only pictures: two for the brand, two as game masters, two for faults. What was a fault is cured, and the sheets were looked at again.
-4. The words: every line the start commit prints was looked for in the new file, sentence by sentence, for eleven settlements. Nothing is gone. Said in other
-   words: the pointer to History at each tension, the note on a siege, "in their entry under NPCs" for "on their card". Heads that went: "Notes for tonight"
-   (now "Notes"), "Others with influence" and "Everyone else" (the people stand under their powers).
+2. Every state of the order printed on the merged tree and looked at as pictures (the long ones small, ten sheets to a picture; after the last three cures
+   only the sheets they touch were opened again, the rest was measured): six sizes of place; peace, a siege, a famine, two and three crises; war and
+   faith; narrated with and without the page Guidance; a maker's own house with its star and key line; a very long name; both sheets, both papers; Draft Brief,
+   Canon Dossier, Timeline Packet and Campaign State. No players' variant exists. What was seen is cured (below).
+3. Six readers who saw only pictures: two for the brand (both: one brand), two as game masters, two for faults alone. Faults are cured, then all was
+   printed and looked at once more.
+4. The words: every line the start commit prints was looked for in the new file, sentence by sentence, for eleven settlements. Nothing is gone. In other
+   words now: the pointer to History at each tension, the note on a siege, "in their entry under NPCs" for "on their card". Three heads went: "Notes for
+   tonight" (now "Notes"), "Others with influence" and "Everyone else" (the people stand under their powers).
+5. Every page number in Contents and in the quick reference was held against its sheet in thirteen files: none is wrong.
+6. Build, boot and real exports in a browser: "Measured" below.
 
-Cured in the close
+**Cured in the close**
 - A hyphen before a colon or a middle dot: the renderer ends a line between two pieces that touch, and between two spaces, and sets a hyphen there.
   `primitives/PrintText.jsx` gives the mark to the name before it, `theme.js` hands on each space alone. Test: `tests/pdf/nameAndItsMark.test.jsx`.
 - A head alone at a foot: "Supply chains", "What they say", "Supporting capabilities", a power's name over its first person.
-- What runs on says its name again, in one form (`Continued`): Tonight's people, hooks and crises, tensions, past events, the groups of every register.
-- Sheets that stayed half empty: the trade lists and the people ask for the room they take, no more.
-- The time bar's years stand under their strokes. The words of Systems health begin at one edge. A list's last hairline no longer lies on the next part's rule.
+- What runs on says its name again, in one form (`Continued` in `PageChrome.jsx`): Tonight's people, hooks and crises, tensions, past events, chains, powers, the
+  groups of every register. A power that moved whole, or whose last row fitted, is not said to run on.
+- Sheets that stayed half empty: the trade lists and the people ask for the room they take, no more. A long power already ran on (SECTIONS).
+- The years of the time bar stand under their strokes. The words of Systems health begin at one edge. A list's last hairline no longer lies on the next rule.
 - The star of a maker's own content is red wherever a list prints it. Sentences of war and faith, and of what a person wants, end with a stop.
+- `starred` (Dense), `typedByMaker` (Register) and `Continued` are the forms to use for the next page.
 
-Left as it is, told by a reader and not a fault of the print
+**Left, and why**
 - "The powers (7)" over eight names: a bloc stands under the power it leans on and is not counted beside it, as on the page.
-- Words of the pools (a comma between two sentences, a line two ties share, "Religion have"): the forge's, not the print's.
+- Words of the pools (a comma between two sentences, one line for two ties, "Religion have"): the forge's, not the print's.
+- Taste that two readers named and the settled look decides: the site's black ink blot is not in print, brown labels inside an entry, dotted lines on free room.
+- Services name no seller beside a service; Institutions does. New content, so not built.
 
+**Measured**, on the built site in Chromium, from the press on "Export PDF" to the file, first export then second, the start commit's build beside it
+
+| | Before | Now, vellum A4 | Now, plain US Letter |
+|---|---|---|---|
+| Village | 28 sheets, 0.20 MB, 1.8 s, 1.0 s | 34 sheets, 1.51 MB, 1.8 s, 1.7 s | 36 sheets, 0.26 MB, 1.8 s, 1.6 s |
+| Town | 33 sheets, 0.24 MB, 2.4 s, 1.5 s | 39 sheets, 1.54 MB, 2.3 s, 2.1 s | 40 sheets, 0.30 MB, 2.4 s, 2.3 s |
+| Metropolis | 56 sheets, 0.42 MB, 4.4 s, 3.4 s | 69 sheets, 1.77 MB, 4.4 s, 4.7 s | 70 sheets, 0.52 MB, 4.6 s, 4.4 s |
+
+No page error, no picture asked for before the press, none for plain paper, each picture held once, the second export letter for letter the first.
+
+**The guide**, `docs/BRAND_AND_STYLE.md`: this lane's paragraphs are the whole of "### The printed dossier" (section 9) and three single rows elsewhere: "The foot of the
+printed cover" (the table of places where the name stands), `public/brand/seal.png` (the marks), and the two lines on red in print in the section on colour. Nothing else of the guide is this lane's.
+
+**The tests**, on the end state
+- `tests/pdf` whole: green but for three old names, goldenViewModel (2) and recordBatteryReceiptOnly (1).
+- The named tests of the three lanes outside `tests/pdf`, 212 files. Red, and red on the start commit by the same names: proseNumerics (3, from rows outside
+  `src/pdf`; the rows of `src/pdf` match the record), tuningRegister (8), groveCircleSixSurfaces (1), storedTitleHonorific127 (1), titleKeyDoor127 (1),
+  cultureTrueGrid.owner (1), storedHookShown (3), finalRecordCensus (1), tailCrisisBatch2 (1). The last four are green on the joined copy, and green on a trial
+  merge of this lane into it: that lane cured them.
+- `presumedThings.walker`: 5 red as on the start commit; not one row of `src/pdf` is new or stale any more.
+- `writerReach.walker`: its lit row is struck, as it was lit by the same row on the start commit. The file ran no test before; now it runs, and ten names are red. The
+  same ten are red on the start commit with the same row struck. They are the recorded corpus: for the close.
+- `safetyReaderBytes`: both commits hashed and compared. Nothing outside the print moved: six surfaces of the screen, the view model and the journal, none of 300.
+  `pdf.cover`, `pdf.overview` and `pdf.defense` moved in all 300, on purpose. Left for the close:
+  `SAFETY_READER_BYTES_RECORD=1 npx vitest run tests/ui/safetyReaderBytes.test.jsx`.
+- espionageRiderDormancyFence: green, its number untouched. Types, strict types and lint: green in the push hook. Build and boot: green at c20a7e811.
+
+**Joining this lane with lane/join-7-2026-12-25** (tried, not pushed): six files clash. `docs/content/wiring-census.json`: either side, then the three commands.
+`SummaryTab.jsx` and `PowerStrata.jsx`: that side, with `seenThrough` from this one. The three of the print: this side, and into it
+- `DefenseSecurity.jsx`: `const crisesHere = crisesNamed(vm.defense.stress)`; the heading "Active crisis" becomes `{crisesHere.word}`, and `crisesHere.names ||` goes before
+  `crisisNamePrinted(` in the line under it.
+- `EconomicsTrade.jsx`: in the two `GoodsList` the `word` gets `exportTail(settlement, item)` behind an export, and `TOO_FEW_TAIL` behind an import that
+  `importsTooFew(settlement, trade.imports)` holds.
+- `Institutions.jsx`: nothing; its `CARD_ROW` is gone here, a kind keeps its first house by itself.
+With that the four files above, the frame's tests and the print's nearest are green, and a city with two crises prints as it should.
 ## STOPPED 2026-12-26 07:22 UTC (before the close; the part above goes on from here)
 
 All work was stopped by order, before the close. Nothing is half written in the code: the tree is clean and what is here passed types, strict
