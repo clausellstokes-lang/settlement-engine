@@ -12,7 +12,18 @@
 import Button from '../../primitives/Button.jsx';
 import { OpenEye, ClosedLid, Quill } from '../../editKit/editMarks.jsx';
 import { MARK_DRAWN, SignatureMark } from '../../editKit/PartMarks.jsx';
+import { useEditKit } from '../../editKit/EditKitContext.jsx';
+import { rumourTypedAddress } from '../../../domain/editKit/typedByMaker.js';
 import '../../../styles/editKit.css';
+
+/** Which rumours hold words the maker typed, on their own page with its marks shown. @returns {(id: string) => boolean} */
+export function useTypedRumours() {
+  const kit = useEditKit();
+  return (id) => !!kit.owner && !kit.marksHidden && !!kit.typedAt?.(rumourTypedAddress(id));
+}
+
+/** The signature at the end of a rumour's own line, where neither press stands. */
+export const RumourSign = () => <span className="ek-marks ek-marks--after"><SignatureMark /></span>;
 
 export default function RumourEye({ shown = false, onPress = null, onEdit = null, typed = false }) {
   if (!onPress && !onEdit) return null;

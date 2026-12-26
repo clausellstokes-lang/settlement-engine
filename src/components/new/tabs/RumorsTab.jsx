@@ -243,7 +243,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
  * @param {{ words: import('../../../domain/rumors/rumorWords.js').RumorWords, eye?: any, onEdit?: (() => void) | null, onOpen?: (() => void) | null, typed?: boolean }} props
  */
 export function TownRumorCard({ words, eye = null, onEdit = null, onOpen = null, typed = false }) {
-  const sign = typed && !eye && !onEdit ? <span className="ek-marks ek-marks--after"><SignatureMark /></span> : null;
+  const sign = typed && !eye && !onEdit ? <RumourSign /> : null;
   return (
     <Entry id={rumourAddressOf(words)} testId="town-rumor" className="lk-rumors-entry" name={onOpen ? <Verb onAction={onOpen}>{words.telling}</Verb> : sign ? <>{words.telling}{sign}</> : words.telling}>
       <p className="lk-rumors-detail">
@@ -266,8 +266,7 @@ function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   const lift = useLiftEyes(saveId);
   const edit = useRumourQuills();
-  const kit = useEditKit();
-  const typedOf = (/** @type {string} */ id) => !!kit.owner && !kit.marksHidden && !!kit.typedAt?.(rumourTypedAddress(id));
+  const typedOf = useTypedRumours();
   if (!words.length) return realmWords > 0 ? null : <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
@@ -330,9 +329,7 @@ import useLiftableRumorRows from '../../../hooks/useLiftableRumorRows.js';
 import useRumorLiftPress from '../../../hooks/useRumorLiftPress.js';
 import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../../domain/display/rumorLift.js';
 import { SHARING } from '../../../copy/sharing.js';
-import RumourEye from './RumourEye.jsx';
-import { SignatureMark } from '../../editKit/PartMarks.jsx';
-import { rumourTypedAddress } from '../../../domain/editKit/typedByMaker.js';
+import RumourEye, { RumourSign, useTypedRumours } from './RumourEye.jsx';
 import { useTownPagesOpen } from '../../townPages/townPagesOpen.js';
 import { useBacksQuillShown } from '../../townPages/BacksQuill.jsx';
 

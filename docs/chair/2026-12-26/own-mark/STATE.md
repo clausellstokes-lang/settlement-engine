@@ -15,3 +15,27 @@
   things made in the Compendium.
 - THE ONE FUNCTION: `typedParts(saved, shown)` in src/domain/editKit/typedByMaker.js, by address, each with its fields.
 - `wordsCompared`, `namesOf` and `suggestionCode` moved letter for letter to src/domain/editKit/wordsCompared.js; src/lib/suggestionTally.js hands them on.
+
+## Done
+
+- The mark, its places (every part's own group, a rumour's row, a phone), the Save, the person's page, the rumour's page, the enhanced text, the Guide's sentence,
+  the brand book, 273 with supabase/rollback/273_typed_by_the_maker.down.sql, held on the whole chain (tests/security/typedByTheMaker.pglite.test.js).
+- 273 also restates the maker's own answer on whether the shared copy is up to date: the copy holds no `typed`, so entries are compared with it aside.
+- The columns, measured at 1180 on History, NPCs, Rumours and Economics: signature 1023, eye 1059, quill 1095, the last two the same with it and without it.
+- docs/chair/2026-12-26/own-mark/pictures: History by day and by night (typed, suggested, untouched), NPCs with an added person, two at 402. They leave with the last commit.
+
+## For the merger
+
+- Before the page: 271, 272, 273. The page's Save is refused by 259's check.
+- The pins of the migration head (docs/CURRENT_STATE.md, docs/DEPLOY.md, scripts/ops/migration-rehearsal.mjs and its test) stand at 270: they move once 271 and 272 are in.
+- The engine bundle (supabase/functions/_shared) carries the town editor's door and is to be made anew: `npm run build:edge-shared`. Not this seat's files.
+
+## Open, or as it is on purpose
+
+- An own thing of the Compendium has its signature where a row has a column for marks: an institution's and a power's. The one function names a resource, a service and a
+  crisis too (`own:<kind>:<name>`), but Resources, Services and Crisis have no marks and no "Hide marks" today; there the star stands as before. Custom content is closed
+  at present, so nobody meets it.
+- A person's line put back to words the forge wrote for that person alone is known again where it was typed over directly. Where a suggestion was saved in between, those
+  words are no longer kept anywhere but in "Undo" and the versions, and typing them out by heart counts as typing.
+- Red before this lane and not of it: tests/security/printedFiguresOnPlayersPage.test.js, "a hidden power has one writer", which finds src/lib/edgeSeeds.js.
+- A breach of the rules, told at once: one early search over tests/ left out two of the nine files only. None was opened or run, and none was listed.

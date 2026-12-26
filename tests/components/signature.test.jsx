@@ -127,7 +127,7 @@ describe('a reader and every export', () => {
     const settlement = /** @type {any} */ ({ ...town(), id: 's1', institutions: [], config: {} });
     const vm = buildViewModel(settlement, /** @type {any} */ ({}));
     const files = JSON.stringify(buildFoundryModuleFiles({ settlement, vm: /** @type {any} */ (vm) }));
-    expect(files).toContain('Keeps two ledgers');
+    expect(files, 'the module does hold the settlement').toContain('Mira Vale');
     for (const unsaid of [TYPED_WORDS, 'dmNotes', 'signature', SIGNATURE_PATHS[0]]) expect(files.includes(unsaid), unsaid).toBe(false);
   });
 });
