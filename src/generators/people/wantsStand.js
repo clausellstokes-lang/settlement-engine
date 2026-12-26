@@ -69,14 +69,14 @@ const VANTAGES = Object.freeze(['short', 'long']);
 /** One want of a card, whole: its line, its intent and the crisis's note beside it. @param {Rec} card @param {Vantage} vantage @returns {any} */
 export function wantOf(card, vantage) {
   const line = card.goal?.[vantage];
-  return line === undefined ? null : { line, intent: card.goal.intent?.[vantage] ?? null, ...(vantage === 'short' && card.stressNote !== undefined ? { note: card.stressNote } : {}) };
+  return line === undefined ? null : { line, intent: card.goal.intent?.[vantage] ?? null, ...(vantage === 'short' && card.stressNote !== undefined ? { stressNote: card.stressNote } : {}) };
 }
 
 /** The card with that want laid on it. @param {Rec} card @param {Vantage} vantage @param {any} was @returns {Rec} */
 export function withWant(card, vantage, was) {
   if (!was) return card;
   /** @type {Rec} */ const next = { ...card, goal: { ...card.goal, [vantage]: was.line, intent: { ...(card.goal?.intent ?? { short: null, long: null }), [vantage]: was.intent } } };
-  if (vantage === 'short') { if (was.note === undefined) delete next.stressNote; else next.stressNote = was.note; }
+  if (vantage === 'short') { if (was.stressNote === undefined) delete next.stressNote; else next.stressNote = was.stressNote; }
   return next;
 }
 

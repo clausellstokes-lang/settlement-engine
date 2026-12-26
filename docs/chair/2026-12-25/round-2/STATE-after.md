@@ -70,11 +70,36 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people comes with 
 3. "Usually found in a city or larger; here they stand in a village." and "Usually found in a city; here they stand in a village.": the row that names four houses or
    more (`outlookShown.js`: choicesShown). The words are those of the row for one house, with "they stand" for "it stands".
 
+## What moved in a birth, and after a change
+- A birth, laid beside the start commit seed for seed: the words of a few wants, places, limits and conditions that the finished record refused, the river line where
+  nothing lands, and a hook, secret or way of dealing that its own row refuses. The same people, houses, goods, ties, powers, prices and figures; no draw moves.
+- After a change, figures move by the chair's word alone: a settlement whose number of people was changed is worked with that number (class 5), and a famine that ran
+  before the change keeps its months in store (class 6). One whose number was never changed comes out to the letter as before.
+- The recorded settlements were red on the start commit and are not recorded again: generatorGoldenMaster, generatorGoldenMasterLit, dmLayerGoldenIsolation,
+  dossierProseManifest, espionageDormancyFence (its driven golden), worldFactRederive (A7), rosterFinalUnderHeldRoster, heraldKnowledgeDeskGolden, safetyReaderBytes, goldenViewModel.
+  tests/property/espionageRiderDormancyFence.test.js is green and its number has not moved.
+
 ## Red, and why
-Tests set to the new truth, each with the reason in its line: `houseAdd.test.js` (U2: a place, a limit and a condition may move, named by the delta), `removePerson.test.js`
-(the door asks the lines again after the places), `personAttributePresentation.test.js` and `personAttributeSecret.test.js` (a chosen line is marked), `townPlacePage.test.jsx`,
-`economyReadModelCoverage.walker.test.js` (one new file named).
+- Set to the new truth, each with the reason in its line: `houseAdd`, `houseCrisis`, `houseGoods`, `removePerson`, `personAttribute`, `personAttributeConstraint`,
+  `personAttributeGoal`, `personAttributePresentation`, `personAttributeSecret`, `townPlacePage`, `tailTies3Batch1` (two settlements re-keyed), `bar3PlacesRows` (the river line),
+  `storedHookShown` (a birth stores no refused hook any more, so one is laid as an older settlement keeps it), `slipsEconomyWords` (one line, by r2-trade's class 12).
+- Lists that name every reader with its reason have a row for the lane's new files: `economyReadModelCoverage.walker`, `houseDescReader.walker`, `ruinFilterRoster.walker`,
+  `goodNamesPrinted`, and `domainGeneratorsBoundary`: src/domain/townEdit/linesToday.js asks four writers of the forge, so that list and its count have grown by them.
+  This is for the chair to see: it is the way of every row in that folder, and it is a list that would sooner shrink.
+- Red with r2-trade merged, and red on that lane by the same names: `generalStateProseDesk` (three), `journalMarksCrisisRows` (three), `originChannelsRead` (two),
+  `proseWiringCensus.walker` (nine counts). Red on the joined copy by the same name: `generalStateProseDesk` (the thorp that is asked to review).
+- `entropyRootCensus.walker` counts two more roots of a stream, each named there: linesToday.js (a refused want dealt again at a step's end) and wantsStand.js (the same for
+  a birth's few). Neither draws from a birth's own sequence.
+- tuningRegister.walker, red on the start commit too, counts one named number more in `src/domain/display/outlookShown.js` (from how many houses the row is one) and one in
+  `src/generators/people/wantsStand.js` (how often a want is dealt again): for the chair to close.
+- presumedThings.walker, red on the start commit too, gains two rows by this lane, for the chair to close: `src/generators/history/troubleHooksOf.js` (the pool of a trouble in
+  its settled order, asked row by row after it) and `src/components/townPages/saidOnPages.js` (the incomes off the two lists, read as Economics prints them).
+- New against the start commit, from the lanes merged in and not from this one: `institutionLabelSeam.census` (incomeLineOfPlace.js), `oneSpelling.walker` (historySaidOfToday.js,
+  economyStateProse.js), `seedNeverRendered.walker` (BrokenSettlements.jsx), two rows of `tuningRegister.walker` whose numbers r1-wealth and slips-economy moved elsewhere, and
+  `dossierStateProseProjection.contract` (r2-trade's count of the wiring).
+- Every other red in the files named by what this lane touched is red on the start commit too, by the same name.
 
 ## How to run the proof
 `npx vitest run --maxWorkers=2 tests/domain/coherence/round2After1.test.js tests/domain/coherence/round2After2.test.js tests/domain/coherence/round2After3.test.js`
-`npx vitest run --maxWorkers=2 tests/domain/coherence/round2AfterFigures.test.js tests/domain/coherence/round2AfterPlace.test.js tests/ui/stillNamedPages.test.jsx`
+`npx vitest run --maxWorkers=2 tests/domain/coherence/round2AfterFigures.test.js tests/domain/coherence/round2AfterPeople.test.js tests/domain/coherence/round2AfterPlace.test.js`
+`npx vitest run --maxWorkers=2 tests/ui/stillNamedPages.test.jsx tests/ui/importTakenOffPages1.test.jsx tests/ui/importTakenOffPages2.test.jsx tests/ui/importTakenOffPages3.test.jsx tests/ui/importTakenOffPages4.test.jsx tests/ui/importTakenOffPages5.test.jsx`
