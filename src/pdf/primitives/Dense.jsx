@@ -353,6 +353,9 @@ export function RegisterHead({ cells }) {
   );
 }
 
+/** A value of several words takes the room beside its label and wraps there; a word or two leaves the room to the label. */
+const isLong = (value) => String(value ?? '').length > 18;
+
 /** One-word facts in columns across the whole page, read down each, as the site sets them: the label at the left, its word at the right. */
 export function FactColumns({ rows, columns = 3 }) {
   const list = rows.filter((r) => r && r.value); const per = Math.ceil(list.length / columns);
@@ -362,8 +365,8 @@ export function FactColumns({ rows, columns = 3 }) {
         <View key={c} style={{ flex: 1, marginRight: c < columns - 1 ? 18 : 0 }}>
           {list.slice(c * per, (c + 1) * per).map((r) => (
             <View key={r.label} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: columns > 2 ? 4 : 2.6, borderBottom: `0.5pt solid ${palette.border}` }}>
-              <Text style={{ ...type.label, letterSpacing: 0.5, flex: 1, paddingTop: 1.97, paddingRight: 6 }}>{`${r.label}:`}</Text>
-              {columns > 2 ? <Text style={{ ...type.body, color: palette.ink }}>{val(r.value)}</Text> : <><Text style={{ ...type.body, color: palette.ink, fontWeight: 700, width: r.of != null ? 58 : undefined }}>{val(r.value)}</Text>{r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} width={52} /></View> : null}</>}
+              <Text style={{ ...type.label, letterSpacing: 0.5, ...(isLong(r.value) ? {} : { flex: 1 }), paddingTop: 1.97, paddingRight: 6 }}>{`${r.label}:`}</Text>
+              {columns > 2 ? <Text style={{ ...type.body, color: palette.ink, ...(isLong(r.value) ? { flex: 1, textAlign: 'right' } : {}) }}>{val(r.value)}</Text> : <><Text style={{ ...type.body, color: palette.ink, fontWeight: 700, width: r.of != null ? 58 : undefined }}>{val(r.value)}</Text>{r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} width={52} /></View> : null}</>}
             </View>
           ))}
         </View>

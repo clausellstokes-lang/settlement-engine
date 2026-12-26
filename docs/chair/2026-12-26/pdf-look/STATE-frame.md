@@ -35,6 +35,11 @@ SECTIONS can start: from commit 5d38def9 ("FRAME ONE:").
 
 ## For SECTIONS
 - The three things you asked are in: the empty sheet with nothing but notes, the room before a ruler, "Narrated" in the red of every label.
+- Cured in your `Register.jsx` (take it with the merge): a kind whose second row opened a sheet had no name in the margin; the first row did not tell
+  where it stood.
+- Seen on a metropolis: (1) a supply chain that opens a sheet does not say its group again. (2) Each power is one unbreakable block, so four sheets
+  in a row stay a quarter empty; above some length its lines may run on, its name said again. (3) On Tonight "Sides: " is glued to the sides, so a
+  phrase the site rewords (`linesResaid.js`) is not reworded there; in History it is, since the label is a Text of its own.
 
 ## The tests, by the lists of tests.md
 - Set to the new truth and green (the frame's own): printPaletteContract, coverFootApart, exportDateSeam, printNarratedAndScene, fullPdf.render,
@@ -43,6 +48,11 @@ SECTIONS can start: from commit 5d38def9 ("FRAME ONE:").
   seedLoopTotality (2), seedNeverRendered (1), sourceCitationIntegrity (1), styleLaw (1), contractTestAntiVacuity (1), writerReach (the file).
 - The rest of list 2 and the 1c rows on Economics, Overview and the people belong to SECTIONS' files.
 - To record at the end: safetyReaderBytes (cover, overview, defence), proseNumerics' rows that left, chartProportionCensus.
+
+## What was compared
+Eight settlements (a thorpe to a metropolis, a siege, two crises, a famine), the start commit's own export against this one, word by word: no word of
+today's print is gone but the chapter numbers. What is printed less often: the settlement's name and "Settlement dossier" in the heads, "and" between two
+people, a tie's kind (once for its group), the three heads over the people.
 
 ## Next
 Every state printed and looked at on the three lanes together; the time of an export in a browser; the gates.
