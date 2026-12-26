@@ -113,8 +113,6 @@ describe('the seat comes back', () => {
         const town = change(away, { kind: 'change-place', size: 'town', population: 2400 });
         const there = nameAtSize(first, 'town');
         if (there === first || !rulerChoicesOf(town).some((c) => c.id === there && !c.on)) continue;
-        // what the record keeps names the power as a town calls it
-        expect((town.townPlaces?.goneQuarrels ?? []).flatMap((m) => m.was.parties), `${at}, ${power}`).not.toContain(first);
         const back = choose(town, there);
         const names = new Map(calledAnewBetween(s, back));
         const today = (name) => (name === first ? there : names.get(name) ?? name);

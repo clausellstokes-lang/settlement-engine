@@ -15,7 +15,7 @@ import { goalOfQuarrelGone, issuesOfCrisis, quarrelChoices } from '../../../src/
 import { calledAnewBetween } from '../../../src/domain/seat/majorPowers.js';
 import { oneStepOfEach } from './oneStepOfEach.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
-import { CRISIS_QUARRELS, keptQuarrelsOf, quarrelsAtSize, quarrelsBack, quarrelsKept, quarrelsUnder } from '../../../src/domain/townEdit/crisisQuarrels.js';
+import { CRISIS_QUARRELS, keptQuarrelsOf, quarrelsBack, quarrelsKept, quarrelsUnder } from '../../../src/domain/townEdit/crisisQuarrels.js';
 
 const wire = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 const idOf = (/** @type {any} */ c) => String(CARD_KINDS.conflict.idOf(c));
@@ -163,17 +163,17 @@ describe('the rules, on records made by hand', () => {
     const out = leave(town([passed, q('C', 'D', 'k')], on));
     expect([out.s.conflicts, out.s.townPlaces]).toEqual([[q('C', 'D', 'k')], undefined]);
   });
-  test('another size calls a power otherwise: what is kept of a power that is away follows, and of a power that stands nothing is renamed here', () => {
-    const places = { ...kept([q('Elders', 'Manor', 'x')], [q('Elders', 'Manor', 'x')]), goneQuarrels: [{ was: q('Elders', 'Merchants', 'y'), at: 0, card: idOf(q('Elders', 'Merchants', 'y')), now: mark(q('Religion', 'Merchants', 'y')) }] };
-    const s = town([], places, ['Religion', 'Merchants', 'Gentry']);
-    quarrelsAtSize(s, 'town');
-    expect(s.townPlaces[CRISIS_QUARRELS]).toEqual([{ type: 'famine', was: [q('Officials', 'Gentry', 'x')], under: [mark(q('Officials', 'Gentry', 'x'))] }]);
-    // the id its card had stays the one it had
-    expect(s.townPlaces.goneQuarrels).toEqual([{ was: q('Officials', 'Merchants', 'y'), at: 0, card: idOf(q('Elders', 'Merchants', 'y')), now: mark(q('Religion', 'Merchants', 'y')) }]);
-    // a power its maker named goes by that name at every size
-    const own = town([], { goneQuarrels: [{ was: q('The Quiet Hands', 'Merchants', 'y'), at: 0, card: 'c' }] }, ['Merchants']);
-    quarrelsAtSize(own, 'town');
-    expect(own.townPlaces.goneQuarrels[0].was.parties).toEqual(['The Quiet Hands', 'Merchants']);
+  test('another size calls a power otherwise: a kept conflict is read by the name its power bears when it stands again', () => {
+    // kept of a village: the Elders and the Manor; the place is a town now, where the same two powers are the Officials and the Gentry
+    const x = q('Elders', 'Manor', 'x');
+    expect(leave(town([], kept([x], [])), 'famine', [], 'famine', ['Officials', 'Gentry']).s.conflicts).toEqual([q('Officials', 'Gentry', 'x')]);
+    // the power stands again under the name it was kept by (the seat's own record gave it back so): that name
+    expect(leave(town([], kept([x], [])), 'famine', [], 'famine', ['Elders', 'Gentry']).s.conflicts).toEqual([q('Elders', 'Gentry', 'x')]);
+    // away under every name: it waits under the name it was kept by; a power its maker named has no other name at any size
+    const waits = leave(town([], kept([x], [])), 'famine', [], 'famine', ['Gentry']);
+    expect([waits.s.conflicts, waits.s.townPlaces.goneQuarrels.map((/** @type {any} */ m) => m.was.parties)]).toEqual([[], [['Elders', 'Gentry']]]);
+    const own = q('The Quiet Hands', 'Merchants', 'y');
+    expect(leave(town([], kept([own], [])), 'famine', [], 'famine', ['Merchants', 'Officials']).s.conflicts).toEqual([]);
   });
   test('a crisis nothing is kept of leaves by the working, and what later ones kept under it is forgotten; nothing kept, nothing told', () => {
     const one = { [CRISIS_QUARRELS]: [{ type: 'plague_onset', was: [q('A', 'B', 'y')], under: [] }] };

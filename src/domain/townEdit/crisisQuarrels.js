@@ -39,7 +39,7 @@
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { nameOf } from '../rulingPower.js';
-import { nameAtSize } from '../seat/majorPowers.js';
+import { GRID_POWER_OF_ROW } from '../seat/majorPowers.js';
 import { newNamesOf } from './houseKept.js';
 import { isMakersQuarrel, issuesOfCrisis } from './setQuarrel.js';
 
@@ -66,6 +66,29 @@ const powersOf = (s) => new Set(list(s?.powerStructure?.factions).map((f) => Str
 /** The crises a record holds, by type. @param {Rec | null | undefined} s @returns {string[]} */
 const crisesOf = (s) => list(Array.isArray(s?.stress) ? s?.stress : [s?.stress]).map((e) => String(e.type ?? '')).filter(Boolean);
 
+/**
+ * THE NAME A KEPT POWER BEARS TODAY, for each power some kept conflicts name that is no power of the place under that name: the name its
+ * maker gave it since (houseKept.js :: newNamesOf); else the name of the row that is the same power at another size, where one stands
+ * (the Elders of a village are the Officials of a town; the Manor, the Gentry, the Nobility: seat/majorPowers.js). A change of size
+ * renames only the powers that stand (placeChange.js, which lays those names on the memory itself: `quarrelsRenamed`); a power that is
+ * away has no row to be renamed by, and comes back under whichever of its names the place gives it. One that is away under every name
+ * keeps the name it was kept by. @param {Rec | null | undefined} settlement @param {Rec[]} quarrels @returns {Map<string, string>}
+ */
+function todaysNames(settlement, quarrels) {
+  const [renamed, stands] = [newNamesOf(settlement ?? {}), powersOf(settlement)];
+  /** @type {Map<string, string>} */
+  const sameAt = new Map();
+  for (const name of stands) if (Object.hasOwn(GRID_POWER_OF_ROW, name) && !sameAt.has(GRID_POWER_OF_ROW[name])) sameAt.set(GRID_POWER_OF_ROW[name], name);
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  for (const name of new Set(quarrels.flatMap((c) => (Array.isArray(c?.parties) ? c.parties.map(String) : [])))) {
+    if (stands.has(name)) continue;
+    const now = renamed.get(name) ?? (Object.hasOwn(GRID_POWER_OF_ROW, name) ? sameAt.get(GRID_POWER_OF_ROW[name]) : undefined);
+    if (now !== undefined && now !== name) out.set(name, now);
+  }
+  return out;
+}
+
 /** The key in `townPlaces` of the conflicts that went with a power (peaceEnds.js). */
 export const GONE_QUARRELS = 'goneQuarrels';
 /**
@@ -77,12 +100,12 @@ export const GONE_QUARRELS = 'goneQuarrels';
 /** A kept entry read from the record. @param {Rec} m @returns {Gone} */
 const goneOf = (m) => ({ was: m.was, at: Number(m.at) || 0, card: String(m.card ?? CARD_KINDS.conflict.idOf(m.was)), ...(m.now ? { now: m.now } : {}), ...(Array.isArray(m.wants) && m.wants.length ? { wants: m.wants } : {}) });
 /**
- * What the record keeps of the conflicts that went with a power, by the names its powers bear today (a maker's name: houseKept.js ::
- * newNamesOf; another size's name is laid on the memory itself, `quarrelsRenamed`). @param {Rec | null | undefined} s @returns {Gone[]}
+ * What the record keeps of the conflicts that went with a power, by the names its powers bear today (`todaysNames`).
+ * @param {Rec | null | undefined} s @returns {Gone[]}
  */
 export function goneQuarrelsOf(s) {
   const kept = list(s?.townPlaces?.[GONE_QUARRELS]).filter((m) => m.was && typeof m.was === 'object').map(goneOf);
-  const names = kept.length ? newNamesOf(s ?? {}) : new Map();
+  const names = kept.length ? todaysNames(s, kept.flatMap((m) => [m.was, ...(m.now ? [m.now] : [])])) : new Map();
   if (!names.size) return kept;
   return kept.map((m) => {
     const stand = { conflicts: structuredClone([m.was, ...(m.now ? [m.now] : [])]) };
@@ -128,14 +151,10 @@ export function quarrelsUnder(after) {
   return next;
 }
 
-/** The kept conflicts by the names their powers bear today. @param {Rec} settlement @param {Rec[]} was @returns {Rec[]} */
+/** The kept conflicts by the names their powers bear today (`todaysNames`). @param {Rec | null | undefined} settlement @param {Rec[]} was @returns {Rec[]} */
 function byTodaysNames(settlement, was) {
-  const names = newNamesOf(settlement);
   const stand = { conflicts: structuredClone(was) };
-  for (const old of new Set(stand.conflicts.flatMap((c) => (Array.isArray(c.parties) ? c.parties.map(String) : [])))) {
-    const now = names.get(old);
-    if (now !== undefined) applyFactionRenameToSettlement(stand, old, now);
-  }
+  for (const [old, now] of todaysNames(settlement, stand.conflicts)) applyFactionRenameToSettlement(stand, old, now);
   return stand.conflicts;
 }
 
@@ -154,21 +173,6 @@ export function quarrelsRenamed(settlement, old, now) {
   if (JSON.stringify(again) !== JSON.stringify(gone)) goneQuarrelsKept(settlement, again);
 }
 
-/**
- * THE KEPT CONFLICTS AT ANOTHER SIZE: a power that is away has no row to be renamed by, so the change of size renames only the powers that
- * stand (placeChange.js). Here every power the two memories name is called as that size calls it (the Elders of a village are the
- * Officials of a town; the Manor, the Gentry, the Nobility), so that a conflict comes back with its power under the name it bears there.
- * @param {Rec} settlement written in place @param {unknown} tier the size it has now
- */
-export function quarrelsAtSize(settlement, tier) {
-  const named = new Set([...keptQuarrelsOf(settlement).flatMap((m) => [...m.was, ...(m.under ?? [])]), ...list(settlement.townPlaces?.[GONE_QUARRELS]).flatMap((m) => [m.was, m.now])]
-    .flatMap((c) => (Array.isArray(c?.parties) ? c.parties.map(String) : [])));
-  const stands = powersOf(settlement);
-  for (const name of named) {
-    const there = nameAtSize(name, tier);
-    if (there !== name && !stands.has(name)) quarrelsRenamed(settlement, name, there);
-  }
-}
 
 /**
  * THE CONFLICTS WITHOUT ONE CRISIS: of a list that stands, and what that crisis kept, each conflict asked on its own (this file's head).

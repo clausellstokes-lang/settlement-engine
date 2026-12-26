@@ -29,7 +29,8 @@
  * THE WANTS COME BACK WITH IT: the wants that spoke of the conflict when its step began are kept with it, each as it was; what each was
  * dealt is read when the next step begins; and each is given back with the conflict where its person still had that dealt want when the
  * step of the return began and no words of the maker's stand on it.
- * ANOTHER SIZE calls some powers otherwise: what is kept of a power that is away follows (crisisQuarrels.js :: quarrelsAtSize).
+ * ANOTHER SIZE calls some powers otherwise: a kept conflict is read by the name its power bears when it stands again, whichever of its
+ * names the place gives it (crisisQuarrels.js :: todaysNames).
  * A CRISIS THAT LEAVES takes out of this memory what that crisis brought, and hands on what waits only for a power (crisisQuarrels.js).
  * THE MARKS GO WITH THE CONFLICT: `quarrelCardsMoved` answers which conflict's card a step moved, for the save (store/quarrelMarks.js).
  *
@@ -42,7 +43,7 @@ import { createPRNG } from '../../kernel/prng.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { pairsAtOdds, partiesOf, peaceMadeIn, pointPeopleOf } from '../people/pointPeople.js';
 import { goalOfQuarrel, goalOfQuarrelGone, isMakersQuarrel, quarrelBecomes, quarrelGone, quarrelPassed, quarrelStandsAgain } from './setQuarrel.js';
-import { GONE_QUARRELS, goneQuarrelsKept, goneQuarrelsOf, keptQuarrelsOf, quarrelsAtSize } from './crisisQuarrels.js';
+import { GONE_QUARRELS, goneQuarrelsKept, goneQuarrelsOf, keptQuarrelsOf } from './crisisQuarrels.js';
 import { nameOf } from '../rulingPower.js';
 import { isEdited } from '../userEdits.js';
 
@@ -265,8 +266,6 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', peace =
   const places = new Set();
   /** @type {Map<string, LeftLine>} */
   const left = new Map();
-  // another size calls some powers otherwise: the kept conflicts of a power that is away follow (crisisQuarrels.js :: quarrelsAtSize)
-  if (before?.tier !== s?.tier && s?.townPlaces) quarrelsAtSize(s, s.tier);
   if (seed === '') return { ended, places, left: [] };
   // what went with a power that stands again comes back with it
   if (goneQuarrelsOf(s).length) {
