@@ -2,22 +2,15 @@
  * ResourcesProduction: the Resources chapter. What the land offers, who works it, the nearby grounds and goods, the
  * gaps, what could be sold abroad and what the land does, in the words and the form of the settlement's page
  * (src/components/new/tabs/ResourcesTab.jsx): entries on the bare page, a hairline between two.
- *
- * Editable fields:
- *   - resources.strategicValue
- *   - resources.export.<i>.reason
- *   - resources.terrainEffect.<i>.effect
- *   - resources.priorityNote.<i>
- *   - resources.gap.<i>.impact
  */
 import { printedName, terrainPrinted } from '../../domain/display/printedNames.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, LabelBlock, WordColumns, Tag } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, LabelBlock, WordColumns } from '../primitives/Dense.jsx';
 import { resourcesHeadline } from '../lib/headlines.js';
-import { Pill } from '../primitives/Pill.jsx';
-import { EditableText, EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { EditableProse } from '../primitives/Editable.jsx';
+import { type, palette, space } from '../theme.js';
+import { CUSTOM_MARK, KeyLine } from './Register.jsx';
 import { resourceDisplayName, RESOURCE_DISPLAY_LABELS } from '../../domain/display/resourceDisplayName.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { cap, label, humanize } from '../lib/format.js';
@@ -41,23 +34,16 @@ function strategicValueLine(value) {
 /** A ground's or a good's printed name, its first letter a capital (row 1521). */
 const groundName = (it) => cap(Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? resourceDisplayName(it) : humanize(goodNamePrinted(label(it))));
 
-/** The terrain's two lists, side by side: its label, then the names. */
-function TerrainList({ title, tone, items }) {
+/**
+ * One of the terrain's two lists: its label, then the names in columns. THE RESOURCE LABEL SEAM (ODQ §934.22 item 2): these lists hold
+ * a MIX of authored phrases, bare commodity words and raw RESOURCE_DATA keys; the catalogue's label is what prints.
+ */
+function TerrainList({ title, items, first = false }) {
+  const names = orderByName(items || [], (t) => goodNamePrinted(resourceDisplayName(t))).map((t) => goodNamePrinted(resourceDisplayName(t)));
   return (
-    <View style={{ flex: 1 }} wrap={false}>
-      <Text style={{ ...type.label, color: palette.muted, marginBottom: 2 }}>{title}</Text>
-      {items?.length > 0 ? (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-          {orderByName(items, (t) => goodNamePrinted(resourceDisplayName(t))).map((t, i) => (
-            // THE RESOURCE LABEL SEAM (ODQ §934.22 item 2): these lists hold a MIX of authored phrases, bare
-            // commodity words and raw RESOURCE_DATA keys; the catalogue's label is what prints.
-            <Tag key={`${tone}-${i}`} tone={tone}>{goodNamePrinted(resourceDisplayName(t))}</Tag>
-          ))}
-        </View>
-      ) : (
-        <Text style={{ ...type.caption, color: palette.muted, fontStyle: 'italic' }}>None noted</Text>
-      )}
-    </View>
+    <LabelBlock label={title} first={first}>
+      {names.length > 0 ? <WordColumns items={names} /> : <Text style={{ ...type.small, fontStyle: 'italic' }}>None noted</Text>}
+    </LabelBlock>
   );
 }
 
@@ -96,20 +82,16 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
 
       {/* ── Terrain advantages / criticals ─────────────────────── */}
       {(r.terrainAdvantages?.length > 0 || r.terrainCriticals?.length > 0) && (
-        <View style={{ flexDirection: 'row', gap: space.md, marginBottom: space.sm }}>
-          <TerrainList title="Terrain advantages" tone="good" items={r.terrainAdvantages} />
-          <TerrainList title="Terrain criticals" tone="bad" items={r.terrainCriticals} />
+        <View style={{ marginBottom: space.sm, borderTop: `0.75pt solid ${palette.ink}` }}>
+          <TerrainList first title="Terrain advantages" items={r.terrainAdvantages} />
+          <TerrainList title="Terrain criticals" items={r.terrainCriticals} />
         </View>
       )}
 
       {/* ── Economic strengths ─────────────────────────────────── */}
       {r.economicStrengths.length > 0 && (
         <ChapterPart title="What the land offers">
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-            {orderByName(r.economicStrengths, (s) => String(label(s) || '')).map((s, i) => (
-              <Pill key={`es-${i}`} tone="good">{label(s)}</Pill>
-            ))}
-          </View>
+          <WordColumns items={orderByName(r.economicStrengths, (s) => String(label(s) || '')).map((s) => label(s))} />
         </ChapterPart>
       )}
 
@@ -128,12 +110,13 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
       {(r.nearbyAbundant?.length > 0 || r.nearbyAvailable?.length > 0 || r.nearbyDepleted?.length > 0 || r.availableCommodities?.length > 0) && (
         <ChapterPart title="Nearby resources">
           {/* the Resources page's own three states, in its order (resourcesSaid.js) */}
-          {r.nearbyAbundant?.length > 0 && <ResourceRow kicker="Abundant" tone="good" items={r.nearbyAbundant} customNames={r.nearbyCustom} />}
-          {r.nearbyAvailable?.length > 0 && <ResourceRow kicker="Available" tone="muted" items={r.nearbyAvailable} customNames={r.nearbyCustom} />}
-          {r.nearbyDepleted?.length > 0 && <ResourceRow kicker="Depleted" tone="bad" items={r.nearbyDepleted} customNames={r.nearbyCustom} />}
+          {r.nearbyAbundant?.length > 0 && <ResourceRow kicker="Abundant" items={r.nearbyAbundant} customNames={r.nearbyCustom} />}
+          {r.nearbyAvailable?.length > 0 && <ResourceRow kicker="Available" items={r.nearbyAvailable} customNames={r.nearbyCustom} />}
+          {r.nearbyDepleted?.length > 0 && <ResourceRow kicker="Depleted" items={r.nearbyDepleted} customNames={r.nearbyCustom} />}
           {r.availableCommodities?.length > 0 && (
-            <ResourceRow kicker="Raw commodities" tone="muted" items={orderByName(r.availableCommodities, groundName)} />
+            <ResourceRow kicker="Raw commodities" items={orderByName(r.availableCommodities, groundName)} />
           )}
+          {[r.nearbyAbundant, r.nearbyAvailable, r.nearbyDepleted].some((list) => (list || []).some((it) => (r.nearbyCustom || []).includes(it))) && <KeyLine marks={[CUSTOM_MARK]} />}
         </ChapterPart>
       )}
 
@@ -143,13 +126,7 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
           {orderByName(sold, (e) => humanize(e.product))
             .map((e, i) => (
               <EntryBlock key={`exp-${i}`} name={cap(humanize(e.product)) || '–'}>
-                {e.why && (
-                  <EditableText
-                    name={`resources.export.${i}.reason`}
-                    defaultValue={e.why}
-                    style={{ ...type.body, fontSize: pt['9'] }}
-                  />
-                )}
+                {e.why && <Text style={type.body}>{e.why}</Text>}
               </EntryBlock>
             ))}
         </ChapterPart>
@@ -162,19 +139,9 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
             const feature = typeof te === 'object' ? (te?.feature || te?.terrain || te?.name) : null;
             const effect  = typeof te === 'object' ? (te?.effect || te?.description) : String(te);
             return (
-              <View key={`te-${i}`} wrap={false} style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 2 }}>
-                {feature && (
-                  <Text style={{ ...type.body_em, fontSize: pt['9'], width: 90 }}>
-                    {humanize(feature)}
-                  </Text>
-                )}
-                <View style={{ flex: 1 }}>
-                  <EditableText
-                    name={`resources.terrainEffect.${i}.effect`}
-                    defaultValue={effect || ''}
-                    style={{ ...type.body, fontSize: pt['9'] }}
-                  />
-                </View>
+              <View key={`te-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 2.4, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+                {feature && <Text style={{ ...type.body_em, width: 146, paddingRight: 8 }}>{humanize(feature)}</Text>}
+                <Text style={{ ...type.body, flex: 1 }}>{effect || ''}</Text>
               </View>
             );
           })}
@@ -184,44 +151,29 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
       {/* ── Gaps & opportunities ──────────────────────────────── */}
       {(r.priorityNotes?.length > 0 || r.structuralGaps?.length > 0) && (
         <ChapterPart title="Gaps and opportunities">
-          {r.priorityNotes?.length > 0 && r.priorityNotes.map((note, i) => (
-            <View key={`pn-${i}`} wrap={false} style={ENTRY}>
-              <EditableText
-                name={`resources.priorityNote.${i}`}
-                defaultValue={typeof note === 'string' ? note : (note?.text || label(note))}
-                style={{ ...type.body, fontSize: pt['9'] }}
-              />
-            </View>
+          {(r.priorityNotes || []).map((note, i) => <GapEntry key={`pn-${i}`} first={i === 0} words={typeof note === 'string' ? note : (note?.text || label(note))} />)}
+          {(r.structuralGaps || []).map((g, i) => (
+            <GapEntry
+              key={`gap-${i}`} first={i === 0 && !r.priorityNotes?.length} name={g && typeof g === 'object' && g.chain ? humanize(g.chain) : ''}
+              words={g && typeof g === 'object' ? (g.impact || (g.missing || []).map(humanize).join(', ')) : String(g)}
+            />
           ))}
-          {(r.structuralGaps || []).map((g, i) => {
-            const isObj  = typeof g === 'object';
-            const chain  = isObj ? g?.chain : null;
-            const impact = isObj
-              ? (g?.impact || (g?.missing || []).map(humanize).join(', '))
-              : String(g);
-            return (
-              <View key={`gap-${i}`} wrap={false} style={ENTRY}>
-                {chain && (
-                  <Text style={{ ...type.body_em, fontSize: pt['9'] }}>
-                    {humanize(chain)}
-                  </Text>
-                )}
-                <EditableText
-                  name={`resources.gap.${i}.impact`}
-                  defaultValue={impact || ''}
-                  style={{ ...type.body, fontSize: pt['9'] }}
-                />
-              </View>
-            );
-          })}
         </ChapterPart>
       )}
     </PageChrome>
   );
 }
 
-/** An entry with no name of its own: its text on the bare page, a hairline under it. */
-const ENTRY = { paddingVertical: 3, borderBottom: `0.3pt solid ${palette.border}` };
+/** One gap: the chain it breaks, where it names one, and its words; a hairline between two. */
+function GapEntry({ name = '', words, first = false }) {
+  if (!name && !words) return null;
+  return (
+    <View wrap={false} style={{ paddingVertical: 2.6, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
+      {name ? <Text style={type.body_em}>{name}</Text> : null}
+      {words ? <Text style={type.body}>{words}</Text> : null}
+    </View>
+  );
+}
 
 function ResourceRow({ kicker, items, customNames = [] }) {
   const customSet = new Set(customNames);

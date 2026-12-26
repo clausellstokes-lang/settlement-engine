@@ -14,10 +14,9 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, StatStrip, SafeText, WordColumns, RegisterHead } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, StatStrip, RegisterHead, SafeText, WordColumns } from '../primitives/Dense.jsx';
 import { economicsHeadline, economicsTone } from '../lib/headlines.js';
 import { StatusCard } from '../primitives/Visuals.jsx';
-import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { cap, num, smart, label, safe, humanize } from '../lib/format.js';
 import { flag } from '../../lib/flags.js';
@@ -28,6 +27,7 @@ import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js'; // §934.22 item 1(b): the PROC row
 import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-B item 1b (ruling R1): the PROC row's houses
 import { ChapterPart, EntryBlock, SupplyChainFlow } from './SupplyChainFlow.jsx';
+import { CUSTOM_MARK, Fixes, KeyLine } from './Register.jsx';
 import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
 import { printedName } from '../../domain/display/printedNames.js';
@@ -45,7 +45,6 @@ import { incomeDisplayName } from '../../domain/display/incomeDisplayName.js'; /
 import { chainPrintName } from '../../domain/display/chainPrintName.js'; // PDF-CURE MS-1 ROUTES: the slice's own chain filter
 import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page
-import { isTransit, isNecessity, isTerrainCritical, terrainCriticalsOf } from '../../components/new/tabs/economicsView.js';
 
 /** The positions each part of the chapter carries; any other prints at the chapter's end under its own heading. */
 const MOUNTS = Object.freeze({
@@ -199,11 +198,12 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
               return acc;
             }, {}),
           ), ([partner]) => partner).map(([partner, g], i) => (
-            <Text key={`tl-${i}`} style={{ ...type.caption, color: palette.second, marginBottom: 1 }}>
-              {g.imports.length > 0 ? <>From <Text style={{ ...type.body_em, color: palette.ink }}>{safe(partner)}</Text>: {byWord(g.imports).map(label).join(', ')}.</> : null}
-              {g.imports.length > 0 && g.exports.length > 0 ? ' ' : null}
-              {g.exports.length > 0 ? <>To <Text style={{ ...type.body_em, color: palette.ink }}>{safe(partner)}</Text>: {byWord(g.exports).map(label).join(', ')}.</> : null}
-            </Text>
+            <View key={`tl-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 2.4, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+              <Text style={{ ...type.body_em, width: 146, paddingRight: 8 }}>{safe(partner)}</Text>
+              <Text style={{ ...type.body, flex: 1 }}>
+                {[g.imports.length > 0 && `Buys from it: ${byWord(g.imports).map(label).join(', ')}.`, g.exports.length > 0 && `Sells to it: ${byWord(g.exports).map(label).join(', ')}.`].filter(Boolean).join(' ')}
+              </Text>
+            </View>
           ))}
         </ChapterPart>
       )}
@@ -257,11 +257,12 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
             const why = c.activationReasons?.length > 0 ? c.activationReasons.join(' ') : c.activationSummary;
             return (
               <EntryBlock key={`cc-${i}`} name={`${c.name} *`} facts={[state]}>
-                {steps ? <SafeText style={{ ...type.body, fontSize: pt['9'] }}>{steps}</SafeText> : null}
-                {why ? <SafeText style={{ ...type.body, fontSize: pt['9'] }}>{why}</SafeText> : null}
+                {steps ? <SafeText style={type.body}>{steps}</SafeText> : null}
+                {why ? <SafeText style={type.small}>{why}</SafeText> : null}
               </EntryBlock>
             );
           })}
+          <KeyLine marks={[CUSTOM_MARK]} />
         </ChapterPart>
       )}
 
@@ -272,9 +273,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
           tab's floor (shadowCaptureShown), with the tab's figure. The kinds of crime stand in Defence (row 1525). */}
       <ChapterPart title="Shadow economy" {...said} mounts={MOUNTS.shadow}>
         {captured != null && (
-          <Text style={{ ...type.body, fontSize: pt['9'], marginBottom: 3 }}>
-            <Text style={{ fontWeight: 700 }}>{smart(captured)}%</Text> of trade unrecorded
-          </Text>
+          <Text style={type.body}><Text style={{ fontWeight: 700, color: palette.ink }}>{smart(captured)}%</Text> of trade unrecorded</Text>
         )}
       </ChapterPart>
 
@@ -283,32 +282,9 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
         <ChapterPart title="Economic issues">
           {orderByName(e.viabilityIssues, (iss) => iss.title).map((iss, i) => (
             <EntryBlock key={`iss-${i}`} name={iss.title || ''} facts={[iss.severity ? cap(label(iss.severity)) : null, iss.institution]}>
-              {iss.description && (
-                <EditableProse
-                  name={`economics.issue.${i}.description`}
-                  defaultValue={iss.description}
-                  lines={1}
-                  style={{ ...type.body, fontSize: pt['9'] }}
-                />
-              )}
-              {iss.priorityNote && (
-                <SafeText style={{ ...type.caption, fontStyle: 'italic' }}>{iss.priorityNote}</SafeText>
-              )}
-              {iss.suggestedFixes?.length > 0 && (
-                <View style={{ marginTop: 1, marginLeft: 6 }}>
-                  <Text style={{ ...type.label, fontSize: pt['8'] }}>Suggested fixes</Text>
-                  {iss.suggestedFixes.map((fix, fi) => (
-                    <View key={`fix-${i}-${fi}`} style={{ flexDirection: 'row' }}>
-                      <Text style={{ color: palette.second, marginRight: 3, fontSize: pt['8.5'] }}>•</Text>
-                      <EditableText
-                        name={`economics.issue.${i}.fix.${fi}`}
-                        defaultValue={typeof fix === 'string' ? fix : (fix?.text || fix?.description || '')}
-                        style={{ ...type.body, fontSize: pt['8.5'], flex: 1 }}
-                      />
-                    </View>
-                  ))}
-                </View>
-              )}
+              {iss.description && <SafeText style={type.body}>{iss.description}</SafeText>}
+              {iss.priorityNote && <SafeText style={{ ...type.small, fontStyle: 'italic' }}>{iss.priorityNote}</SafeText>}
+              {iss.suggestedFixes?.length > 0 && <Fixes fixes={iss.suggestedFixes.map((fix) => (typeof fix === 'string' ? fix : (fix?.text || fix?.description || ''))).filter(Boolean)} />}
             </EntryBlock>
           ))}
         </ChapterPart>
@@ -335,7 +311,7 @@ function GoodsList({ title, items, empty, word, mark = () => '', keyLine = [], c
       {items.length > 0
         ? orderByName(items, word).map((item, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{word(item)}{mark(item) ? <Text style={{ fontWeight: 700, color: palette.gold }}>{` ${mark(item)}`}</Text> : null}</Text>)
         : <SafeText style={{ ...type.caption, fontStyle: 'italic' }}>{empty}</SafeText>}
-      {keyLine.length > 0 && <Text style={{ ...type.small, fontStyle: 'italic', marginTop: 3 }}>{keyLine.map(([m, w], i) => <Text key={m}>{i ? '     ' : ''}<Text style={{ fontWeight: 700, fontStyle: 'normal', color: palette.gold }}>{`${m} `}</Text>{w}</Text>)}</Text>}
+      <KeyLine marks={keyLine} />
     </View>
   );
 }
@@ -359,25 +335,18 @@ function FoodAccount({ fb, food, view }) {
   const land = [farmlandWords(view?.agricultureModifier), crisisYieldWords(view?.stressModifier)].filter(Boolean).join(' ');
   return (
     <View wrap={false}>
-      <View style={{ width: 200 }}>
-        <Text style={{ ...type.caption, textAlign: 'right' }}>{FOOD_UNIT}</Text>
-        {food.rows.map((r) => (
-          <View key={r.name} style={{ flexDirection: 'row', justifyContent: 'space-between', ...(r.need ? { borderTop: `0.4pt solid ${palette.border}` } : {}) }}>
-            <Text style={type.body}>{safe(r.name)}</Text>
-            <Text style={type.body}>{r.figure}</Text>
+      <View style={{ width: 236 }}>
+        <Text style={{ ...type.label, color: palette.muted, textAlign: 'right', paddingBottom: 2, borderBottom: `0.75pt solid ${palette.muted}` }}>{FOOD_UNIT}</Text>
+        {food.rows.map((r, i) => (
+          <View key={r.name} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 1.6, borderTop: r.need ? `0.75pt solid ${palette.ink}` : i ? `0.5pt solid ${palette.border}` : 'none' }}>
+            <Text style={{ ...type.body, ...(r.need ? { fontWeight: 700, color: palette.ink } : {}) }}>{safe(r.name)}</Text>
+            <Text style={{ ...type.body, ...(r.need ? { fontWeight: 700, color: palette.ink } : {}) }}>{r.figure}</Text>
           </View>
         ))}
       </View>
-      <SafeText style={{ ...type.body, marginTop: 3 }}>{food.sentence}</SafeText>
-      {land ? <SafeText style={{ ...type.body, fontSize: pt['9'], marginTop: 2 }}>{land}</SafeText> : null}
-      {view?.summary && (
-        <EditableProse
-          name="economics.foodBalance.summary"
-          defaultValue={view.summary}
-          lines={1}
-          style={{ ...type.italic, fontSize: pt['9'], marginTop: 3 }}
-        />
-      )}
+      <SafeText style={{ ...type.body, marginTop: 5 }}>{food.sentence}</SafeText>
+      {land ? <SafeText style={{ ...type.body, marginTop: 2 }}>{land}</SafeText> : null}
+      {view?.summary && <SafeText style={{ ...type.italic, marginTop: 2 }}>{view.summary}</SafeText>}
     </View>
   );
 }
@@ -439,3 +408,4 @@ function crisisYieldWords(mod) {
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { magicalGoodOfferedHere } from '../../domain/display/tradeListDisplay.js';
 
+import { isTransit, isNecessity, isTerrainCritical, terrainCriticalsOf } from '../../components/new/tabs/economicsView.js';

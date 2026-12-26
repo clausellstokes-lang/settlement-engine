@@ -6,8 +6,10 @@
  * composeCrisisPage): the event, the cast with each reason, the stakes, the levers, what the
  * players see first, if nothing is done. Nothing prints for a calm town.
  */
+import { Fragment } from 'react';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { type, palette } from '../theme.js';
+import { Heading } from '../primitives/Heading.jsx';
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { safe } from '../lib/format.js';
 import { andList, composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../../domain/crisis/crisisPage.js';
@@ -19,58 +21,45 @@ import { castByRole, stakeLines, unprintedFacts } from '../lib/crisisPrint.js';
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
 
-/** @param {{ children: string }} props */
-function Label({ children }) {
-  return <Text minPresenceAhead={24} style={{ ...type.label, color: palette.bad, fontSize: pt['8.5'], marginTop: 3 }}>{children}</Text>;
-}
+const LINE = { ...type.small, lineHeight: 1.35 };
 
-/** `tight`: three columns stand side by side. @param {{ children: import('react').ReactNode, tight?: boolean }} props */
-function Line({ children, tight = false }) {
-  return <Text style={{ ...type.body, color: palette.second, fontSize: tight ? pt['8.5'] : pt['9'], lineHeight: tight ? 1.2 : 1.3 }}>{children}</Text>;
+/** One heading of the crisis page and its lines: the heading in the left column, the lines beside it. @param {{ label: string, lines: Array<string> }} props */
+function Part({ label, lines }) {
+  if (!lines.length) return null;
+  return (
+    <View wrap={false} style={{ flexDirection: 'row', paddingVertical: 2.6, borderTop: `0.5pt solid ${palette.border}` }}>
+      <Text style={{ ...type.label, letterSpacing: 0.6, width: 104, paddingRight: 10, paddingTop: 1.4 }}>{label}</Text>
+      <View style={{ flex: 1 }}>{lines.map((line, i) => <Text key={i} style={LINE}>{line}</Text>)}</View>
+    </View>
+  );
 }
-
-/** A column's place on the page, by how many stand side by side. */
-const COLUMN_OF = Object.freeze({ 1: {}, 2: { width: '50%' }, 3: { width: '33.33%' } });
 
 /** `narrated`: the narrated record, on a narrated copy: each crisis prints the paragraph written for it, as the page does (row 1457). */
 export function CrisisSections({ settlement: record, narrated = null, printedFacts = [] }) {
   const settlement = narrated || record;
   const sections = composeCrisisPage(settlement);
   if (!sections.length) return null;
-  // Two crises stand in two columns and three or more in three, so the chapter keeps to two pages (TONIGHT T6, 2026-12-25); every line is the same.
-  const rows = sections.map((s) => ({ s, stakes: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) }));
-  /** How much a crisis prints, roughly: its words. */
-  const lengthOf = (row) => JSON.stringify([row.s.line, row.s.summary, row.s.cast.map((c) => [c.name, c.reason]), row.stakes, row.s.levers, row.s.ifNothingIsDone]).length;
-  const columns = rows.reduce((/** @type {Array<{ of: typeof rows, length: number }>} */ out, row) => {
-    const at = out.length < 3 ? null : out.reduce((a, b) => (b.length < a.length ? b : a)); // a fourth stands under the shortest
-    if (at) { at.of.push(row); at.length += lengthOf(row); } else out.push({ of: [row], length: lengthOf(row) });
-    return out;
-  }, []).map((column) => column.of);
-  const tight = columns.length > 2;
+  const house = (/** @type {any} */ h) => institutionHouseLabelShownIn(h, settlement);
+  const castName = (/** @type {any} */ r) => (r.kind === 'institution' ? house(r.name) : r.name);
   return (
-    <View style={{ paddingBottom: space.sm, ...(columns.length > 1 ? { flexDirection: 'row' } : {}) }}>
-      {columns.map((column, i) => (
-        <View key={column[0].s.id} style={{ ...COLUMN_OF[columns.length], paddingLeft: i === 0 ? 0 : 8, paddingRight: i === columns.length - 1 ? 0 : 8 }}>
-          {column.map(({ s, stakes, seeFirst }) => (
-            <View key={s.id} style={{ paddingBottom: space.sm }}>
-              <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10.5'] }}>{s.line}</Text>
-              {s.summary ? <Line tight={tight}>{safe(proseToPlainText(s.summary))}</Line> : null}
-              <Label>{CRISIS_PAGE_COPY.cast}</Label>
-              {s.cast.length ? castByRole(s.cast, (r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map((r) => <Line tight={tight} key={`${r.role}-${r.id}`}>{`${cap(r.roleLabel)}: ${r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name} · ${r.reason}`}</Line>) : <Line tight={tight}>{CRISIS_PAGE_COPY.nobody}</Line>}
-              {s.stakes.length ? <Label>{CRISIS_PAGE_COPY.stakes}</Label> : null}
-              {stakeRowsOf(stakes.rows).map((r) => <Line tight={tight} key={r.names[0]}>{`${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]} · ${r.reason}`}</Line>)}
-              {stakes.untouched ? <Line tight={tight}>{stakes.untouched}</Line> : null}
-              {s.castHeld || s.levers.length ? <Label>{CRISIS_PAGE_COPY.levers}</Label> : null}
-              {s.levers.length ? orderByName(s.levers, (l) => institutionHouseLabelShownIn(l.institution, settlement)).map((l) => <Line tight={tight} key={l.institution}>{l.holderName ? `${institutionHouseLabelShownIn(l.institution, settlement)}, held by ${l.holderName}.` : `${institutionHouseLabelShownIn(l.institution, settlement)}.`}</Line>) : s.castHeld ? <Line tight={tight}>{CRISIS_PAGE_COPY.noLevers}</Line> : null}
-              {seeFirst.length ? <Label>{CRISIS_PAGE_COPY.seeFirst}</Label> : null}
-              {seeFirst.map((f) => <Line tight={tight} key={f.id}>{`${f.label}: ${f.text}`}</Line>)}
-              {s.ifNothingIsDone ? <Label>{CRISIS_PAGE_COPY.ifNothing}</Label> : null}
-              {s.ifNothingIsDone ? <Line tight={tight}>{s.ifNothingIsDone}</Line> : null}
-            </View>
-          ))}
-        </View>
-      ))}
-    </View>
+    <>
+      {sections.map((s) => {
+        const stakes = stakeLines(s.stakes);
+        const seeFirst = unprintedFacts(s.seeFirst, printedFacts);
+        const levers = orderByName(s.levers, (l) => house(l.institution)).map((l) => (l.holderName ? `${house(l.institution)}, held by ${l.holderName}.` : `${house(l.institution)}.`));
+        return (
+          <Fragment key={s.id}>{/* the head stands among the page's own children, so it can move with what follows it */}
+            <Heading level={3} ahead={96}>{s.line}</Heading>
+            {s.summary ? <Text style={{ ...type.small, marginBottom: 4 }}>{safe(proseToPlainText(s.summary))}</Text> : null}
+            <Part label={CRISIS_PAGE_COPY.cast} lines={s.cast.length ? castByRole(s.cast, castName).map((r) => `${cap(r.roleLabel)}: ${castName(r)} · ${r.reason}`) : [CRISIS_PAGE_COPY.nobody]} />
+            <Part label={CRISIS_PAGE_COPY.stakes} lines={s.stakes.length ? [...stakeRowsOf(stakes.rows).map((r) => `${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]} · ${r.reason}`), stakes.untouched].filter(Boolean) : []} />
+            <Part label={CRISIS_PAGE_COPY.levers} lines={levers.length ? levers : s.castHeld ? [CRISIS_PAGE_COPY.noLevers] : []} />
+            <Part label={CRISIS_PAGE_COPY.seeFirst} lines={seeFirst.map((f) => `${f.label}: ${f.text}`)} />
+            <Part label={CRISIS_PAGE_COPY.ifNothing} lines={s.ifNothingIsDone ? [s.ifNothingIsDone] : []} />
+          </Fragment>
+        );
+      })}
+    </>
   );
 }
 

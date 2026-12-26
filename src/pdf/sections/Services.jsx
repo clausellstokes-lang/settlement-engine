@@ -14,11 +14,10 @@
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import {
-  ChapterBand, LabelBlock, Tag,
-} from '../primitives/Dense.jsx';
+import { ChapterBand, LabelBlock, WordColumns } from '../primitives/Dense.jsx';
 import { Heading } from '../primitives/Heading.jsx';
 import { type, palette, space, pt, SIZE } from '../theme.js';
+import { CUSTOM_MARK, KeyLine } from './Register.jsx';
 import { humanize, label, stripZwnj } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -89,36 +88,33 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
 
       {/* ── 2-col grid of service categories ──────────────────── */}
       <CategoryGrid cats={cats} town={settlement} priceOf={priceOf} />
+      {cats.some((c) => c.items.some(isCustom)) && <KeyLine marks={[CUSTOM_MARK]} />}
 
       {/* ── Notable absences ──────────────────────────────────── */}
       {absences.length > 0 && (
         <View wrap={false}>
-          <Heading level={3} marginTop={space.sm} marginBottom={3}>{`Usual in a ${thorpePrinted(settlement?.tier || 'settlement')}, missing here`}</Heading>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-            {absences.map((a, i) => (
-              <Tag key={`abs-${i}`} tone="warn">
-                {/* RS-18: the list names a category exactly as its own heading does, the
-                    one label (servicesDisplay.js) through the same ladder. */}
-                {a && typeof a === 'object' && a.key
-                  ? tokenCase(stripZwnj(serviceLabel(a.key)))
-                  : (label(a) || humanize(String(a)))}
-              </Tag>
-            ))}
-          </View>
+          <Heading level={3}>{`Usual in a ${thorpePrinted(settlement?.tier || 'settlement')}, missing here`}</Heading>
+          {/* RS-18: the list names a category exactly as its own heading does, the
+              one label (servicesDisplay.js) through the same ladder. */}
+          <WordColumns items={absences.map((a) => (a && typeof a === 'object' && a.key ? tokenCase(stripZwnj(serviceLabel(a.key))) : (label(a) || humanize(String(a)))))} />
         </View>
       )}
     </PageChrome>
   );
 }
 
+/** A service the maker wrote. @param {any} svc */
+const isCustom = (svc) => Boolean(svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom'));
+
 function CategoryGrid({ cats, town, priceOf }) {
+  if (!cats.length) return null;
   return <View style={{ borderTop: `0.75pt solid ${palette.ink}`, marginTop: 8 }}>{cats.map((cat, i) => <CategoryCard key={cat.key} first={i === 0} cat={cat} town={town} priceOf={priceOf} />)}</View>;
 }
 
 function CategoryCard({ cat, town, priceOf, first = false }) {
   const buyable = cat.items.filter((svc) => buyableOnPage(town, svc)).length;
   const said = cat.items.map((svc) => {
-    const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
+    const custom = isCustom(svc);
     const priceSaid = priceOf?.(svc);
     const marks = custom ? [] : [svc && typeof svc === 'object' && !priceSaid?.saysLack ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
     const price = priceSaid?.words ?? null;
@@ -131,8 +127,8 @@ function CategoryCard({ cat, town, priceOf, first = false }) {
       <View style={{ flexDirection: 'row' }}>
         {[said.slice(0, per), said.slice(per)].map((half, c) => (
           <View key={c} style={{ flex: 1, paddingRight: c ? 0 : 14 }}>
-            {half.map((s) => (
-              <Text key={s.name} style={{ ...type.body, fontSize: SIZE.register, lineHeight: 1.29 }}>{s.name}{s.word ? <Text style={{ ...type.small, color: palette.muted }}>{`  ${s.word}`}</Text> : null}</Text>
+            {half.map((s, i) => (
+              <Text key={i} style={{ ...type.body, fontSize: SIZE.register, lineHeight: 1.29 }}>{s.name}{s.word ? <Text style={{ ...type.small, color: palette.muted }}>{`  ${s.word}`}</Text> : null}</Text>
             ))}
           </View>
         ))}
