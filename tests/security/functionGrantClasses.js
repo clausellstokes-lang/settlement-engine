@@ -442,7 +442,6 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
   "_priced_houses_here(jsonb)": 'NOBODY', // 264
   "_economy_prose_faced(jsonb,text[],boolean)": 'NOBODY', // 272
-  "_gallery_carry_canonical_words_as_laid(jsonb,jsonb)": 'NOBODY', // 272
   "_pressing_line_faced(jsonb)": 'NOBODY', // 272
   "_safety_line_faced(text,boolean,boolean,boolean,boolean)": 'NOBODY', // 272
   "_safety_lines_faced(jsonb)": 'NOBODY', // 272

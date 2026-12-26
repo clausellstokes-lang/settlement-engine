@@ -42,8 +42,6 @@ import { projectShareVeil, writeShareVeil } from '../../domain/display/galleryVe
 import { sharedTraditionRowsOf } from '../../domain/traditions/shownTraditions.js';
 
 
-/** The reader's face: the line of the economy desk that is the maker's page's alone. */
-const ECONOMY_MAKERS_RUNGS = Object.freeze(['shadowEconomy']);
 /** @typedef {readonly [string, (settlement: any, publicDossier: boolean, ctx: {veiledRecord: any, servedRecord?: any, memberOverrides?: any}) => any]} PublicProseSite */
 
 /**
@@ -60,13 +58,13 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // (`ctx.servedRecord`, the record the players' page is built from), so the posture the stamp ships and the column the
   // page prints are one list; the owner's page draws on its own record, as before. D-13b: and the income mix (DS-ECO-12)
   // counts the income rows of that same served record (the resting veil drops a hidden house's row).
-  ['economy:economics', (s, publicDossier, ctx) => withoutRungs(economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s), exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord }), ECONOMY_MAKERS_RUNGS)],
-  ['economy:services', (s, publicDossier, ctx) => withoutRungs(economyDeskRead(s, {
+  ['economy:economics', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s), exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
+  ['economy:services', (s, publicDossier, ctx) => economyDeskRead(s, {
     publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord,
     impairedInstitution: impairedInstitutionOf(s),
-  }), ECONOMY_MAKERS_RUNGS)],
-  ['economy:resources', (s, publicDossier, ctx) => withoutRungs(economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord }), ECONOMY_MAKERS_RUNGS)],
-  ['economy:daily_life', (s, publicDossier, ctx) => withoutRungs(economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord }), ECONOMY_MAKERS_RUNGS)],
+  })],
+  ['economy:resources', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
+  ['economy:daily_life', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   // THE GENERAL DESK, one site per host group (generalDeskRead.js is its one caller). The
   // Overview states no tier, exactly as OverviewTab's call does.
   // The market's line asks whether wares pass through: of the SERVED record, so a trade only hidden institutions carry is not told.

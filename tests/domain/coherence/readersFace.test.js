@@ -16,7 +16,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   TOWNS = ['village', 'town', 'city', 'metropolis'].map((size) => {
     const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...button(size, null), priorityCriminal: 85, _randomizePriorities: false }), null, { seed: `readers-face-${size}`, customContent: {} }));
-    const drawn = /** @type {any} */ (economyDeskRead(s, { publicDossier: false, playerView: true, tier: s.tier, ...economicsDeskArgs(s) }));
+    const drawn = /** @type {any} */ (economyDeskRead(s, { publicDossier: false, playerView: false, tier: s.tier, ...economicsDeskArgs(s) }));
     return { s, line: drawn.shadowEconomy?.sentence ?? '' };
   }).filter((t) => t.line);
 }, 120_000);

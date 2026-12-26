@@ -7,13 +7,13 @@
 --
 -- -- WHAT THIS DOES
 --   Each line is served as the page's own code has it:
---   1. one line of the economy desk's stamped prose (publicProseCompose.js, ECONOMY_MAKERS_RUNGS; galleryVeil.js, VEILED_PUBLIC_PROSE);
+--   1. one line of the economy desk's stamped prose (economyDeskRead.js; galleryVeil.js, VEILED_PUBLIC_PROSE);
 --   2. the pressing line of the Overview (publicSafe.js :: pressesATie);
 --   3. the two texts on the guard and on public order, and each stamped copy of them (hiddenHouseClauses.js); the page then says them in its own
 --      last words. A text that is the maker's own is served as written.
 --
---   public._gallery_carry_canonical_words stands under a second name, its body as it is, and 2 is laid round it. public._closed_cards_cut
---   (jsonb, text[], boolean), the cut every road runs, is 264's body with two steps more. A copy that holds none of the three is served as before.
+--   public._gallery_carry_canonical_words(jsonb, jsonb) is 204's body with one step more; public._closed_cards_cut(jsonb, text[], boolean), the
+--   cut every road runs, is 264's body with two steps more. A copy that holds none of the three is served as before.
 --
 -- -- WHAT THIS DOES NOT DO
 --   No table, column or stored row is touched, and no reader's grant.
@@ -21,9 +21,8 @@
 -- -- THE BLIND ORDER: before or after the page. The page as it stands reads what is served here: where the first line is missing it says its own
 --   plain note, and a copy may lack a pressing line today.
 --
--- @rollback: run 264's create or replace of public._closed_cards_cut(jsonb, text[], boolean) again; drop function
---   public._gallery_carry_canonical_words(jsonb, jsonb); alter function public._gallery_carry_canonical_words_as_laid(jsonb, jsonb) rename to
---   _gallery_carry_canonical_words; then drop function public._pressing_line_faced(jsonb), public._says_again(text, text),
+-- @rollback: run 264's create or replace of public._closed_cards_cut(jsonb, text[], boolean) and 204's of
+--   public._gallery_carry_canonical_words(jsonb, jsonb) again; then drop function public._pressing_line_faced(jsonb), public._says_again(text, text),
 --   public._safety_lines_faced(jsonb), public._safety_line_faced(text, boolean, boolean, boolean, boolean), public._economy_prose_faced(jsonb, text[], boolean).
 -- -----------------------------------------------------------------------------
 
@@ -87,24 +86,89 @@ as $$
 $$;
 revoke all on function public._pressing_line_faced(jsonb) from public, anon, authenticated;
 
-do $do$
-begin
-  if to_regprocedure('public._gallery_carry_canonical_words_as_laid(jsonb, jsonb)') is null then
-    alter function public._gallery_carry_canonical_words(jsonb, jsonb) rename to _gallery_carry_canonical_words_as_laid;
-  end if;
-end;
-$do$;
-revoke all on function public._gallery_carry_canonical_words_as_laid(jsonb, jsonb) from public, anon, authenticated;
-
--- called once for a record, at its root, with the record as stored beside it
+-- 204's body, and at its end the pressing line; called once for a record, at its root, with the record as stored beside it
 create or replace function public._gallery_carry_canonical_words(served jsonb, raw jsonb)
 returns jsonb
-language sql
+language plpgsql
 immutable
 set search_path = public, pg_temp
 as $$
-  select case when (raw ? 'pressureSentence') and not (public._pressing_line_faced(raw) ? 'pressureSentence') then x.j - 'pressureSentence' else x.j end
-    from (select public._gallery_carry_canonical_words_as_laid(served, raw) as j) as x;
+declare
+  out jsonb := served;
+  people jsonb := served -> 'npcs';
+  bucket text;
+  rows jsonb;
+  rec jsonb;
+  tension jsonb;
+  now_value jsonb;
+  ledger_path text;
+begin
+  if jsonb_typeof(out) <> 'object' then
+    return out;
+  end if;
+  -- LL-5: a house filed again under the defence profile carries its house's desc (by name).
+  if jsonb_typeof(out #> '{defenseProfile,institutions}') = 'object' then
+    for bucket, rows in select * from jsonb_each(out #> '{defenseProfile,institutions}') loop
+      if jsonb_typeof(rows) = 'array' then
+        out := jsonb_set(out, array['defenseProfile', 'institutions', bucket], (
+          select coalesce(jsonb_agg(case when jsonb_typeof(c) = 'object'
+            then public._gallery_carry_key(c, public._gallery_only_match(out -> 'institutions', 'name', c -> 'name'), 'desc')
+            else c end order by o), '[]'::jsonb)
+          from jsonb_array_elements(rows) with ordinality as t(c, o)));
+      end if;
+    end loop;
+  end if;
+  -- LL-10: a roster copy carries its person's role and personality (by id, always).
+  if jsonb_typeof(out -> 'factions') = 'array' then
+    out := jsonb_set(out, '{factions}', public._gallery_carry_roster(out -> 'factions', people));
+  end if;
+  -- LL-10: a tie's party roles come from the party (by id); a party absent: withheld.
+  if jsonb_typeof(out -> 'relationships') = 'array' then
+    out := jsonb_set(out, '{relationships}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(r) = 'object'
+        then public._gallery_carry_tie_role(public._gallery_carry_tie_role(r, people, '1'), people, '2')
+        else r end order by o), '[]'::jsonb)
+      from jsonb_array_elements(out -> 'relationships') with ordinality as t(r, o)));
+  end if;
+  -- The crisis under `stressors` carries its stress entry's castRoles (by type).
+  if out ? 'stressors' then
+    if jsonb_typeof(out -> 'stressors') = 'array' then
+      out := jsonb_set(out, '{stressors}', (
+        select coalesce(jsonb_agg(case when jsonb_typeof(c) = 'object' then
+          public._gallery_carry_key(c, public._gallery_only_match(
+            case when jsonb_typeof(out -> 'stress') = 'object' then jsonb_build_array(out -> 'stress') else out -> 'stress' end,
+            'type', c -> 'type'), 'castRoles')
+          else c end order by o), '[]'::jsonb)
+        from jsonb_array_elements(out -> 'stressors') with ordinality as t(c, o)));
+    elsif jsonb_typeof(out -> 'stressors') = 'object' then
+      out := jsonb_set(out, '{stressors}', public._gallery_carry_key(out -> 'stressors', public._gallery_only_match(
+        case when jsonb_typeof(out -> 'stress') = 'object' then jsonb_build_array(out -> 'stress') else out -> 'stress' end,
+        'type', out #> '{stressors,type}'), 'castRoles'));
+    end if;
+  end if;
+  -- LL-9 (b): the prominent tie's tension, a copy by value of the phrasing (or the pressure
+  -- sentence), takes the current words where it holds the generated ones the DM replaced.
+  tension := out #> '{prominentRelationship,tension}';
+  if jsonb_typeof(raw -> '_userEdits') = 'object' and jsonb_typeof(tension) = 'string' then
+    foreach ledger_path in array array['prominentRelationship.phrasing', 'pressureSentence'] loop
+      rec := raw -> '_userEdits' -> ledger_path;
+      if jsonb_typeof(rec) = 'object' and rec -> 'originalValue' = tension then
+        now_value := out #> string_to_array(ledger_path, '.');
+        if jsonb_typeof(now_value) = 'string' then
+          out := jsonb_set(out, '{prominentRelationship,tension}', now_value);
+        else
+          out := jsonb_set(out, '{prominentRelationship}', (out -> 'prominentRelationship') - 'tension');
+        end if;
+        exit;
+      end if;
+    end loop;
+  end if;
+  -- 272: the pressing line
+  if (raw ? 'pressureSentence') and not (public._pressing_line_faced(raw) ? 'pressureSentence') then
+    out := out - 'pressureSentence';
+  end if;
+  return out;
+end;
 $$;
 revoke all on function public._gallery_carry_canonical_words(jsonb, jsonb) from public, anon, authenticated;
 
