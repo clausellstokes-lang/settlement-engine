@@ -41,11 +41,10 @@
 - An enhancement that cannot be laid on its settlement is told as a fault (kind dossier.edit.enhanced in src/lib/reportKinds.js).
 
 ## OPEN
-- The rest of the tests of the old shape. Red and mine, not turned yet: tests/lint/accountButtons.walker, appVoice.walker, tests/docs/brandAndStyle,
-  tests/design/pricingGround, tests/components/phoneChromeFloor.census, tests/edgeFunctions/contracts (three cases on the old words of the campaign
-  context in NotesTab), tests/store/narrationBreaksOff, narrationNotices, freeFirstNarration, tests/copy/pins/legal-*. To compare with the base first:
-  pageCensus.walker (P18), beastsGradeOneReader, defenceFactReaders. Not run yet: tests/lint from e on, tests/security, tests/store, tests/ui, tests/utils.
-  Next command: list the test files after "tests/lint/e", run them through scripts/gate-mutex.sh in parts of about 100, compare each red one with 4c435c4b26.
+- The rest of the tests of the old shape. Mine, not turned yet: tests/store/freeFirstNarration, aiSlice.orchestration and the others of tests/store,
+  tests/copy/pins/legal-*. Red and not mine: appVoice.walker (four lines of howto/AboutManifesto.jsx, as on the base). To compare with the base first:
+  pageCensus.walker (P18), beastsGradeOneReader, defenceFactReaders. Not run yet: tests/components after "t", tests/lint from e on, tests/security, most of
+  tests/store, tests/ui, tests/utils. Next command: run these through scripts/gate-mutex.sh in parts of about 60, and compare each red one with 4c435c4b26.
 - tests/components/dossierPhoneFloorAllViews.test.jsx holds Summary/Overview at 20, as the joined copy measured it; this lane and its base alone measure 19.
 - The last gates (build, first-paint ceiling with the longer list of events, boot smoke), the photographs taken out, "ENHANCE PAGE END:".
 - The Admin page of the enhancement waits until after the opening.

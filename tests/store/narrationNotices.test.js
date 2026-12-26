@@ -26,7 +26,7 @@ const NOT_NARRATED = 'The settlement was not enhanced. Try again.';
 function storeOf(over = {}) {
   return create(immer((...a) => ({
     settlement: TOWN, activeSaveId: 'a', creditBalance: 9, auth: {}, isElevated: () => true, getCampaignForSettlement: () => null,
-    savedSettlements: [{ id: 'a', aiData: {} }], updateSavedSettlement: () => {}, ...createAiSlice(...a), _appendChronicleEntry: async () => {}, ...over,
+    savedSettlements: [{ id: 'a', settlement: TOWN, aiData: {} }], updateSavedSettlement: () => {}, setCreditBalance: () => {}, ...createAiSlice(...a), _appendChronicleEntry: async () => {}, ...over,
   })));
 }
 const answer = (status, body) => { global.fetch = vi.fn(async () => ({ ok: false, status, text: async () => body })); };
@@ -71,24 +71,31 @@ describe('a narration that does not start (row 1183)', () => {
   });
 });
 
-it('text that comes back broken, with nothing of it arrived (row 1193)', async () => {
+// RE-AIMED 2026-12-26 (the owner's order: a paid run goes on without its reader): once the server has begun, a line that ends is no failure. Nothing is
+// said of one, and the desk asks the server how the run stands (store/enhanceDesk.js :: takeUpRun).
+it('text that comes back broken once the server has begun (row 1193): no failure is said, the run is looked after', async () => {
   stream({ status: 'started', totalFields: 3 });
-  expect(await told()).toBe('The enhancement did not arrive whole. Try again.');
-  expect(H.kinds).toEqual(['server']);
+  const store = storeOf();
+  expect(await store.getState().requestNarrative('a')).toEqual({ away: true });
+  expect(store.getState().aiError ?? '').toBe('');
+  expect(store.getState().aiSettlement ?? null).toBeNull();
+  expect(H.kinds).toEqual([]);
 });
 
-it('written, but the account has not got it yet (row 1188); and after an ending with most parts missing, both are said', async () => {
+it('written, but the account has not got it yet (row 1188); and a run given back whole lays nothing and says so', async () => {
   const kept = 'The enhancement is written, but it is not in your account yet. This browser keeps it and tries again.';
   H.save = false;
   const done = { done: true, result: { ...TOWN, thesis: 'T' }, creditsRemaining: 4 };
   stream({ field: 'thesis', value: 'T' }, done);
   expect(await told()).toBe(kept);
   stream({ field: 'thesis', value: 'T' }, { ...done, refunded: true, mostMissing: true });
-  expect(await told()).toBe(`Most of this enhancement could not be written. What was written is kept, and its credits are back. ${kept}`);
+  const store = storeOf();
+  expect(await told(store)).toBe('The enhancement was not finished. Your credits are back.');
+  expect(store.getState().aiSettlement ?? null).toBeNull();
 });
 
 it('a settlement that is not saved (row 1190)', async () => {
-  expect(await told(storeOf(), null)).toBe('Save this settlement, then enhance it.');
+  expect(await told(storeOf(), null)).toBe('Save this settlement to enhance it.');
 });
 
 it('removed here, but not from the account yet (row 1198)', async () => {
@@ -107,12 +114,11 @@ it('nobody is signed in (row 1189): the page asks for the one act, and nothing i
   expect(global.fetch).not.toHaveBeenCalled();
 });
 
-it('the credits do not reach (row 1191): one sentence, the page\'s own and the service\'s', async () => {
-  const short = storeOf({ isElevated: () => false, creditBalance: 1, auth: { modelPreference: 'anthropic_claude_opus_4_8' } });
-  expect(await told(short)).toMatch(/^You need \d+ credits for this\. You have 1\.$/);
+// RE-AIMED 2026-12-26: the order counts the credits before it can be pressed (enhance/OrderSheet.jsx), and the price is the server's; the run works out none.
+it('the credits do not reach (row 1191): the service\'s own sentence', async () => {
   answer(400, JSON.stringify({ error: 'You need 5 credits for this. You have 0.' }));
   expect(await told()).toBe('You need 5 credits for this. You have 0.');
-  expect(H.kinds).toEqual(['credits', 'credits']);
+  expect(H.kinds).toEqual(['credits']);
 });
 
 it('a narration that cannot begin (row 1199): each of the service\'s three sentences reaches the reader whole', async () => {

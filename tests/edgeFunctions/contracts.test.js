@@ -925,34 +925,33 @@ describe('generate-narrative DM campaign context contract', () => {
   });
 });
 
-describe('Campaign Context surface copy (NotesTab)', () => {
-  // The client surface that feeds aiData.dossierNotes.aiGuidance must
-  // present the field as campaign lore (not generic "AI notes") and
-  // disclose how the server uses it: woven in as flavor, facts win,
-  // may appear in generated prose, otherwise DM-private.
-  let src;
+describe('the words that steer an enhancement (the page "Enhancement")', () => {
+  // The client surface that feeds aiData.dossierNotes.aiGuidance must ask for what the enhancement should know or change, and its order must
+  // say what is sent and what is not. RE-AIMED 2026-12-26 (the owner's orders on the page): "Campaign context" and its lines were the notes' own page.
+  let words;
+  let order;
+  let page;
   beforeAll(() => {
-    src = readFileSync(join(ROOT, 'src', 'components', 'new', 'tabs', 'NotesTab.jsx'), 'utf8');
+    words = readFileSync(join(ROOT, 'src', 'copy', 'enhance.js'), 'utf8');
+    order = readFileSync(join(ROOT, 'src', 'components', 'enhance', 'OrderSheet.jsx'), 'utf8');
+    page = readFileSync(join(ROOT, 'src', 'components', 'enhance', 'EnhancementPage.jsx'), 'utf8');
   });
 
-  it('the surface is named Campaign Context, not AI Notes', () => {
-    expect(src).toMatch(/>Campaign context</); // RE-AIMED (WORDS 2, group A row 101)
-    expect(src).not.toMatch(/AI Notes/); // anchored: the same source is found to hold the surface's name on the line above
+  it('the field asks what the enhancement should know or change, and is not called AI Notes', () => {
+    expect(words).toMatch(/ask: 'What should it know or change\?'/);
+    expect(page).toMatch(/\{ENHANCE\.ask\}/);
+    expect(words + page).not.toMatch(/AI Notes/); // anchored: the same two sources are found to hold the question above
   });
 
   it('the placeholder invites campaign lore', () => {
-    expect(src).toMatch(/How does this settlement fit your campaign\?/);
-    expect(src).toMatch(/For example: an orc warband camps to the north/);
+    expect(words).toMatch(/An orc warband camps to the north/);
+    expect(page).toMatch(/placeholder=\{ENHANCE\.example\}/);
   });
 
-  it('the disclosure states flavor weaving, fact priority, prose exposure, and DM privacy', () => {
-    // The chair's signing of 2026-12-14 (11:20 UTC, the first screens' row 21): the same four promises, plainer.
-    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    // RE-AIMED (row 698): the page promised a question before each run and none is asked; it says now that the text is sent each time.
-    expect(src).toMatch(/Narration uses this as campaign flavour/);
-    expect(src).toMatch(/the settlement’s facts win where they conflict/);
-    expect(src).toMatch(/It is sent with every narration while it stands here, and may show in the narration you share/);
-    expect(src).toMatch(/DM notes are never sent/);
+  it('the order names the instructions that are sent, says that today’s text stays, and that GM notes are never sent', () => {
+    expect(order).toMatch(/\[w\.instructions, ENHANCE\.instructions\(words\)\]/);
+    expect(words).toMatch(/Today’s text stays under Simulated, and GM notes are never sent\./);
+    expect(order).toMatch(/\{ENHANCE\.taken\}/);
   });
 });
 

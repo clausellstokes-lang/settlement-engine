@@ -31,6 +31,8 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import PricingPage from '../../src/components/PricingPage.jsx';
+import { LADDER_ROWS_NOT_PRINTED } from '../../src/components/pricing/PricingBands.jsx';
+import { pricingPage } from '../../src/copy/pricingPage.js';
 import { ENTITLEMENT_LADDER } from '../../src/config/entitlementLadder.js';
 
 /** The ids of STATE table (c) that stay (the "MOST POPULAR" badge's id goes with the badge, by ruling). */
@@ -79,13 +81,16 @@ describe('pricing stands on the site grammar (SITE-PAGE PRICING)', () => {
 
   // Ruling (B) (the chair, 2026-12-08): the export bundle's cell is a tick spoken "Included" in the column where the
   // ladder grants it (`true`), and carries no tick and no "Included" where it does not.
-  it('the export bundle row speaks "Included" where the ladder grants it, and nowhere else', () => {
-    const row = ENTITLEMENT_LADDER.flatMap((g) => g.rows).find((r) => r.id === 'export-bundle');
-    expect(row, 'no export-bundle row in the ladder').toBeTruthy();
+  // RE-AIMED 2026-12-26 (the owner: the single PDF is off sale): its row is printed no more (PricingBands.jsx :: LADDER_ROWS_NOT_PRINTED). The same rule
+  // is held on the ladder's row for imports from the Gallery, which the plan has and the free account has not.
+  it('a row speaks "Included" where the ladder grants it, and nowhere else', () => {
+    expect(LADDER_ROWS_NOT_PRINTED).toContain('export-bundle');
+    const row = ENTITLEMENT_LADDER.flatMap((g) => g.rows).find((r) => r.cartographer === true && r.free === false && !LADDER_ROWS_NOT_PRINTED.includes(r.id));
+    expect(row, 'no row that the plan alone has').toBeTruthy();
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const tr = [...container.querySelectorAll('table.pr-plans tbody tr')]
-      .find((el) => el.querySelector('th[scope="row"]')?.textContent.includes('Dossier PDF'));
-    expect(tr, 'no export bundle row printed').toBeTruthy();
+      .find((el) => el.querySelector('th[scope="row"]')?.textContent.includes(/** @type {any} */ (pricingPage.band4.rows)[row.id]));
+    expect(tr, `no row printed for ${row.id}`).toBeTruthy();
     const cells = [...tr.querySelectorAll('td')];
     expect(cells.length).toBe(2);
     ['free', 'cartographer'].forEach((key, i) => {

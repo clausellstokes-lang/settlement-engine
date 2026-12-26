@@ -119,7 +119,7 @@ export default function AccountPurchaseHistoryPanel({ auth, onSupport }) {
                   )}
                   {onSupport && mayBeReturned(r) && (
                     <span style={{ display: 'block' }}>
-                      <Button variant="ghost" size="sm" onClick={() => { keepTicketStart(returnTicket(r)); onSupport(); }} style={{ padding: 0, textDecoration: 'underline' }}
+                      <Button variant="secondary" size="sm" onClick={() => { keepTicketStart(returnTicket(r)); onSupport(); }}
                         aria-label={`Return this pack, ${r.amountLabel}, ${r.dateLabel}`}>Return this pack</Button>
                     </span>
                   )}

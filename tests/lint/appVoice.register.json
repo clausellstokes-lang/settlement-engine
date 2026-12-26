@@ -9,27 +9,6 @@
       "keeps": "a line only staff read is not built (START-PLAIN-REST-1 ruling (f))"
     },
     {
-      "rule": "app-we",
-      "file": "src/copy/en.js",
-      "text": "One-time payment. We’ll generate, export, and email you a full PDF. No account needed.",
-      "count": 1,
-      "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e)); the purchase card's promise"
-    },
-    {
-      "rule": "app-we",
-      "file": "src/copy/en.js",
-      "text": "Try an enhancement once, on us.",
-      "count": 1,
-      "keeps": "the welcome card's own line (START-PLAIN-LAST-1 unit 6 (e), a STANDS row named by the chair)"
-    },
-    {
-      "rule": "app-we",
-      "file": "src/copy/en.js",
-      "text": "Your first enhancement is on us. It turns this town’s data into prose your players can hear.",
-      "count": 1,
-      "keeps": "the welcome card's own line (START-PLAIN-LAST-1 unit 6 (e), a STANDS row named by the chair)"
-    },
-    {
       "rule": "machinery",
       "file": "src/components/account/AccountAiKeysSection.jsx",
       "text": "Add your own provider key, and what you ask the Surveyor runs on your provider account. An enhancement does not use it. Your key is stored encrypted, read only on the server, and not shown again.",

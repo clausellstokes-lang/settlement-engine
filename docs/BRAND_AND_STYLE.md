@@ -2084,7 +2084,7 @@ A page where you do something has six kinds of words. What is none of the six co
 | An act | Says what a press does | "Take a snapshot" | `src/copy/versions.js` |
 | How it stands | Says what is so at this moment | "Your shared page is up to date." | `src/copy/sharing.js` |
 | What went wrong | Says what did not happen, then what to do | "Your reply was not sent. Try again." | `src/copy/en.js` |
-| What you can count on | One fact about what is kept, hidden or charged | "Credits bought in a pack do not expire." | `src/copy/pricingPage.js` |
+| What you can count on | One fact about what is kept, hidden or charged | "Credits you buy never expire and add up." | `src/copy/pricingPage.js` |
 | A reason | One sentence beside something that is asked of you | "Answer your recovery question to confirm this account is yours." | `src/copy/en.js` |
 
 Beside the six:

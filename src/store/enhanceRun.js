@@ -40,6 +40,8 @@ export async function layEnhancement(get, set, saveId, { result, enhancement, ma
   const row = rowOf(get(), saveId);
   if (!row?.settlement) return null;
   const kept = keptEnhancement(enhancement);
+  const held = row.aiData?.enhancement;
+  if (kept && held && held.id !== kept.id && String(held.made_at) > String(kept.made_at)) return null; // a newer one stands already: another page of this account laid it
   const { publicProse: _stamp, ...text } = result;
   const aiSettlement = kept ? enhancedRecord(row.settlement, kept, text) : text;
   const checker = await loadOverlayVerifier();
