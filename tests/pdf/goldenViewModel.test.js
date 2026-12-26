@@ -35,6 +35,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { deriveDossierViewModel } from '../../src/domain/display/dossierViewModel.js';
 import { SHARED_FIELDS, getByPath } from '../../src/domain/display/parityContract.js';
 import { Overview } from '../../src/pdf/sections/Overview.jsx';
+import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
 
 // Recursively flatten an element tree to its text leaves. Function components are
 // executed (plain functions in src/pdf — no hooks); hosts walked via children.
@@ -90,10 +91,13 @@ describe('pdf.6 — render-leaf: pinned values reach the rendered PDF section', 
     expect(joined, 'Overview must print the pressure sentence').toContain('PRESSURE_SENTINEL');
   });
 
-  it('the headcount totals reach the Overview chapter', () => {
-    const texts = collectText(Overview({ settlement, vm }));
-    // Institutions count is non-zero for a town; assert its formatted integer
-    // appears (it renders as "<n> total" in the institutions header).
-    expect(texts.some(t => t.includes(String(canon.headcounts.institutions)))).toBe(true);
+  // SET TO THE NEW TRUTH 2026-12-26: the Overview counts no institutions any more, they stand in their own chapter (rows 1499 and 1500); it passed while the digits
+  // stood in some other figure. That chapter's head says the total, and its groups add up to it.
+  it('the headcount of the institutions reaches the Institutions chapter, and its groups add up to it', () => {
+    const texts = collectText(Institutions({ settlement, vm }));
+    expect(texts.some((t) => t.startsWith(`${canon.headcounts.institutions} institutions`))).toBe(true);
+    const groups = texts.map((t) => /^[A-Z][A-Za-z ]+ \((\d+)\)$/.exec(t)).filter(Boolean).map((m) => Number(m[1]));
+    expect(groups.length, 'the groups are printed with their counts').toBeGreaterThan(2);
+    expect(groups.reduce((n, x) => n + x, 0)).toBe(canon.headcounts.institutions);
   });
 });
