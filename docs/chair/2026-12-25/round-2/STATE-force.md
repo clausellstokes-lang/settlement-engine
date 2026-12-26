@@ -1,5 +1,24 @@
 # Round 2, force: STATE
 
+## STOPPED 2026-12-26 08:48 UTC
+
+By the first chair's order the work on contradictions pauses until the site is open. Nothing of this lane goes into the release; it is taken up again from here. The code stands at 1b382bc11d; the commit that holds this page adds to it one row of the
+sweep's helper and this page alone. The tree is whole: no merge is open, no patch is needed. This is NOT the lane's end: no commit begins "FORCE END:", and no reader has cleared it.
+
+DONE: the four open points of the order, the last sweep and what it found, the reader's three points (reads/force.md on lane/reads-2-2026-12-26), and the merges of slips-defence at 0b291034ef (CLEARED by its reader) and of the join at a3f2e27b.
+"The end" below says what each cure is and where it stands.
+
+PROVED ON 1b382bc11d: types, strict types and lint, with the push. The spies' fence, its number unmoved. This lane's two sweeps and tests/components/round2ForceLines.test.jsx. Twenty-odd test files by name on the hooks and the page of a crisis,
+rumours, Defence, the heads of the book, tonight's sheet, the Power page, and the sweeps of slips-defence.
+
+NOT RUN, and first when the work goes on:
+- the rest of tests/domain/coherence; tests/domain/townEdit as a whole; the wider list of tests that name a touched file; npm run build; node scripts/boot-smoke.mjs --dist dist. Compare every red by name with the joined copy.
+- whether a draw of a birth moved was not asked again. No cure of this end draws anything. One of them changes a text written at the forge: the name of a government in the sentence of its protest (governanceNarrative.js :: rewriteFactionPhrasing).
+  The join has frozen its births, so ask the first chair before that line comes in.
+Then the commit "FORCE END:", and the reader.
+
+HALF DONE: nothing. OPEN: only what stands under "Left for after the opening".
+
 ## The end (2026-12-26)
 
 The line of the chair for this end: a fault is cured where a maker who forges a place, reads its pages and makes one change or two meets it, and it is plainly false or denies another line on a matter that counts. The rest stands under "Left for after the opening".
@@ -18,9 +37,11 @@ CURED SINCE THE FIFTH PASS
 - Set to the truth in the sweep's own words: "nowhere to hold them", said of offenders, is not a clause on the gates (tests/helpers/round2Force.js).
 Each has its row in the sweeps or in tests/components/round2ForceLines.test.jsx.
 
-WHAT WAS RUN: the last sweep over the six sizes is read; its walk of the pages and the book is finishing. The tests of the join's head merged are running. Read the last commit of the lane for what closed them.
+THE LAST SWEEP, on fresh seeds: the texts through their functions, over all six sizes; every tab and the book of the metropolises, cities, towns, villages, hamlets and thorps. Each birth was read as born and with about one mix in thirteen of force, work and crisis,
+so that no size was read in every mix. Every new flagged sentence was read once. The pages were walked before the cures of the kinds of crime, of the reader's points and of the protest; those are held by their own rows, and were not walked again.
 
-LEFT FOR AFTER THE OPENING
+## Left for after the opening
+
 - Some pools say nothing under an occupation, for each of their lines named the place's own people; the box on the crisis speaks.
 - factLayers.walker, POOLS: three pools ask a fact of a later layer (below); for the close.
 - "Whatever the site was chosen for matters little to the people now deciding whether its walls can hold", under a siege and an occupation together; it does not say whose people.
