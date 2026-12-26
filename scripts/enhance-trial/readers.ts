@@ -11,6 +11,10 @@ const choices = (flag('choices') || 'quick,fine,finest').split(',');
 const tail = flag('tag') ? `.${flag('tag')}` : '';
 const plain = (t: string) => t.replace(/⟦(?:entity|pronoun):[^|]+\|([^⟧]+)⟧/g, '$1');
 const json = (t: string) => JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+/** One answer that cannot be read is asked for once more; an answer that can be read is never asked for again. */
+const askJson = async (prompt: string, model: string, effort: string) => {
+  try { return json((await ask(prompt, model, effort)).text); } catch { return json((await ask(prompt, model, effort)).text); }
+};
 const runs = [...Deno.readDirSync(dir)].map((e) => e.name.match(/^([\w-]+)\.(quick|fine|finest)(\.\w+)?\.json$/)).filter((m) => m && (m[3] ?? '') === tail)
   .filter((m) => choices.includes(m![2]) && (!names.length || names.includes(m![1]))).map((m) => JSON.parse(Deno.readTextFileSync(`${dir}/${m![0]}`)));
 
@@ -20,7 +24,7 @@ async function contradictions(r: any) {
   const facts = factsOf(r.settlement, augmentSummaryWithGrounding(r.settlement, summarizeSettlement(r.settlement)));
   const was = new Map(linesOf(r.settlement).map((l) => [l.address, plain(l.text)]));
   const both = linesOf(r.done.result).map((l) => ({ address: l.address, of: l.of, before: was.get(l.address) ?? null, now: plain(l.text) }));
-  const said = await ask(`A settlement of a tabletop RPG has a record of facts and a dossier. The dossier's lines were rewritten. For every line you get the text as it was (null where there was none) and the text as it is now.
+  const out = await askJson(`A settlement of a tabletop RPG has a record of facts and a dossier. The dossier's lines were rewritten. For every line you get the text as it was (null where there was none) and the text as it is now.
 
 List every pair that cannot both be true: two lines as they are now, or a line as it is now and a fact of the record. Only real contradictions: another count, share, year, age, role, owner, side, cause or outcome; a thing said to exist that the record rules out; something over that still goes on. A difference of tone, a detail added that nothing rules out, a rumour, a wish or a lie told by a person is none. For each pair say whether it stood already in the text as it was ("old") or came with the rewriting ("new"). Then list, by the same measure, every contradiction that stood in the text as it was and stands no more ("cured").
 
@@ -33,7 +37,6 @@ THE LINES:
 ${both.map((l) => JSON.stringify(l)).join('\n')}
 
 Return ONLY JSON: { "pairs": [{ "a": "<address, or the fact>", "b": "<address>", "why": "<one sentence>", "stood": "old"|"new", "sure": "certain"|"arguable" }], "cured": [{ "a": "...", "b": "...", "why": "..." }] }`, 'claude-opus-5-6', 'high');
-  const out = json(said.text);
   await Deno.writeTextFile(file, JSON.stringify(out));
   return out;
 }
@@ -55,7 +58,7 @@ async function blind(r: any) {
     const flip = crypto.getRandomValues(new Uint8Array(1))[0] % 2 === 1;
     const [one, two] = flip ? [page(now), page(was)] : [page(was), page(now)];
     if (one === two) return null;
-    const said = await ask(`You run a tabletop RPG tonight, and this is a page of the settlement your players will reach: ${title}. Two versions of it.
+    const v = await askJson(`You run a tabletop RPG tonight, and this is a page of the settlement your players will reach: ${title}. Two versions of it.
 
 VERSION ONE:
 ${one}
@@ -64,7 +67,6 @@ VERSION TWO:
 ${two}
 
 Which would you rather have on your table tonight, and why? Return ONLY JSON: { "version": 1|2, "why": "<one or two sentences>" }`, model, 'medium');
-    const v = json(said.text);
     return { title, model, enhanced: (v.version === 1) === flip, why: v.why };
   })));
   const out = votes.filter(Boolean);
