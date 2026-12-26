@@ -5,51 +5,52 @@
   /dev/null). It therefore read the nine files that no tool may open or search. Nothing of them was printed, seen or used, and none was
   run. Every other search went through a wrapper that leaves the nine out, and every later one does.
 
-## DONE
-- The names of the bookmark and of its two pages (GM's Tab, Enhancement, GM notes); ids, addresses and stored keys as they were.
-- The page: src/components/enhance/ (EnhancementPage, CareChoices, YourDossiers), its words in src/copy/enhance.js, its store in
-  src/store/enhanceDesk.js, what it asks the server in src/lib/enhanceServer.js, its two PDFs in src/utils/enhancementPdf.js.
-- The two pop-ups from the sign-in form's own parts: SheetDialog, CreditsSheet, OrderSheet, CreditPacks.
-- The order kept while credits are bought: src/lib/enhanceReturn.js. It opens again on the load that comes back from the checkout, and waits
-  until the credits are here before it offers a pack or a press again.
-- One place that spends: the order's gold button. The bookmark, the old buttons of the head and of edit mode and the welcome card lead to the page.
-- The press sends "choice" and "quotedCredits". The free one is sent as quotedCredits 0, so it can never be charged for unseen.
+## BUILT (the visible part, as amended up to 10:48 UTC)
+- The page Enhancement from the top down: the credits on the brass plate with "Purchase more credits"; the three scribes with model and price; "Continue
+  from" where an enhancement is finished; the sum; what stands of the price or the run; the field, which saves itself. No verb on the page: "Enhance"
+  stands in the bookmark with the chosen price and opens "Your order".
+- On a phone the page is to read: the plate, the line of the last enhancement or of the run, the three rows, the words as written.
+- "Your order" and "Purchase credits" with the thin close and a press beside them. The packs come from src/config/pricing.js (it says 132 today; the
+  engine's builder changes it to 130, and nothing on my side names a number).
+- The page Exports: the two PDFs of each enhancement. The players' one is made from the server's own reader's copy or not at all.
+- Versions: "Before enhancing" and "Enhanced" with the scribe's name; on a phone these two may be restored. The Chronicle tells an enhancement in one line.
+- Credits are open unless VITE_CREDITS_OPEN is "false" (src/lib/launchGate.js). THE OWNER SHOULD KNOW: with the merge of this lane the site offers the
+  packs at once; the server refuses them until its own switch is set. Closed, neither page stands, no "Enhance", no pop-up; Exports stays where a
+  settlement has an enhancement; the maker's own GM's Tab asks once whether credits are open to that account.
+- "Export dossier" is no line of any bookmark and "Export PDF" no press of a Library card (EXPORT_LINE_SHOWN in src/config/bookmarkLines.js).
+  A settlement put aside for want of a plan had that one press as its only way to a PDF.
+
+## NOT BUILT YET
+- Size and paper on the page Exports: the choice stands on lane/front-2-2026-12-26 (src/lib/printSheet.js), which this lane does not hold yet.
+- Nothing free anywhere, the single PDF off sale, the money and legal words of the other pages, "Return this pack".
+- The texts on the living settlement (words, over), and a run that goes on without its reader.
+- The events of telemetry. The Admin page and the dictionary's companions wait until after the opening.
+- The tests of the old shape are still red; they follow the new one next.
 
 ## THE PHOTOGRAPHS (docs/chair/2026-12-26/enhance-page/look/)
-01 and 02 the page on a desk, day and night. 03 and 04 on a phone of 402. 05 the order, enough credits. 06 the order, too few. 07 the order and
-08 the purchase while purchases are closed. 09 the purchase by night. 10 price being worked out, price not loaded, first one free, running.
-11 finished, copies not kept, price risen. 12 signed out, not saved yet, back from the checkout. The prices are the stub's.
-"Narrated" in the dark bar is still the old word in them: it changes with the commit of the words.
+01 and 02 the page at 1180, day and night. 03 "Actions" open at 820. 04 the page at 820 by night. 05 and 06 a phone of 402. 07 Exports at 1180, 08 at
+820, 09 on a phone by night, 10 with none. 11 the order. 12 too few credits. 13 and 14 the purchase. 15 and 16 Versions. The prices are the stub's.
+No picture can show the list of "Continue from" open: it is the browser's own list. Its choice stands in 01 and in 11.
+
+## SENTENCES STRUCK (the owner's measure: no line that explains the screen)
+- "This replaces the enhancement of ..." and "Its two PDFs stay in your dossiers." (order)
+- "If you leave this page, the enhancement stops and its credits are spent." (page and bookmark)
+- "Available at launch" (page, order, purchase)
+- "Two PDFs dated ..." (order), the count of letters (order), "The players' PDF leaves out everything secret or hidden." (Exports, now in one sentence)
+- "A pack with none of its credits spent can be returned within 14 days ..." (purchase). It is to stand in the Terms and on Pricing. FOR THE FIRST
+  CHAIR: a buyer reads it before paying only if it stands in the pop-up as well. Whether the law asks for it there is not mine to say.
+- The welcome card and every word of a free enhancement on these pages.
 
 ## FOR THE FIRST CHAIR
-1. THE PRICE WHILE CLOSED: the page asks for the quote whether purchases are open or not. Nothing on my side stops it, and generate-narrative has
-   no purchase gate today. The engine's builder must keep the quote answering while PURCHASES_OPEN is not set.
-2. THE PDF'S OWN WORDS: src/pdf/** belongs to neither lane. Its cover, page heads and overview print "Narrated" on the enhanced PDF
-   (SettlementPDF.jsx 218, primitives/Dense.jsx 90, primitives/PageChrome.jsx 51, sections/Cover.jsx 201, sections/Overview.jsx 70). Whose hand?
-3. "THE PAPER LAST CHOSEN": the site has no choice of paper. Every PDF is A4 (src/pdf/primitives/PageChrome.jsx).
-4. THREE CHOICES IN A ROW ON A DESK: tried and laid aside. Three rows are calmer: the prices stand under one another and it is the phone's page.
-5. PURCHASE FOR A SETTLEMENT NOT SAVED: the row shows the credits without the button. Leaving to Stripe would lose the settlement.
-6. ONE SENTENCE I ADDED, a failure the order did not name: "Your dossiers did not load. Try again", where the list cannot be read (never where the
-   table does not stand yet). "Confirming your purchase..." and "Your purchase is not confirmed yet. Reload the page later." in the order are the
-   site's own words.
-7. "This replaces the enhancement of ..." is followed by "Its two PDFs stay in your dossiers." only where that enhancement has a kept row.
-   An older narration has none.
-8. THE FREE ONE: the order leaves out "Taken when you press, and given back if it fails.", since nothing is taken. Its button: "Enhance for free".
-10. SENTENCES OF MINE, where the old one held a price that no longer stands. Pricing page: "The price of an enhancement depends on the settlement's
-   length, and you see it before you order." and "Cartographer comes with 30 credits a month." Home page, beside the sample: "Paid in credits"
-   where "5 credits" stood.
-11. A SWITCH THAT DOES NOTHING: Account, Preferences, "Narrate new settlements by default (uses credits)". It is stored and nothing reads it. It
-   reads "Enhance new settlements by default" now. I would take it out: credits are spent in one place only.
-12. THE LOW CREDITS MAIL still says "Narrating a settlement costs ...", in my file and in the engine's alike. Who changes both?
-13. THE SERVER'S OWN SENTENCES reach the page as they are sent, and they still say the old word (supabase/functions/generate-narrative/index.ts:
-   "The settlement was not narrated. Try again.", "This settlement is too long to narrate. ...", "You have reached today's limit for narration. ...").
-   The engine's builder changes them; mine for the same failure is "The settlement was not enhanced. Try again."
-14. THE LEGAL PINS: tests/design/legalLinkInk.test.jsx holds a hash of each legal page. Both were red on this lane's base (the founder's sentence and
-   others were changed there without a new hash), so I did not write new ones over somebody else's change. The first chair renews both when the
-   legal words are ruled. tests/copy/pins/legal-*.txt carry my changed sentences.
-15. THE ENGINE TEST SERVER (e2e/support/engineServer.mjs) does not start on this branch: supabase/functions/_shared/engineBundle.js is older than
+1. THE PDF'S OWN WORDS (src/pdf/**) belong to the print seat: its cover, page heads and overview print "Narrated".
+2. PURCHASE FOR A SETTLEMENT NOT SAVED: the plate shows the credits without the press. Leaving to Stripe would lose the settlement.
+3. A SWITCH THAT DOES NOTHING: Account, Preferences, "Enhance new settlements by default (uses credits)". It is stored and nothing reads it. I would
+   take it out: credits are spent in one place only.
+4. THE LOW CREDITS MAIL still says "Narrating a settlement costs ...", in src/lib/emailTemplates.js and in the engine's send-email alike.
+5. THE LEGAL PINS: tests/design/legalLinkInk.test.jsx holds a hash of each legal page, both red on this lane's base. The first chair renews both.
+6. THE ENGINE TEST SERVER (e2e/support/engineServer.mjs) does not start on this branch: supabase/functions/_shared/engineBundle.js is older than
    engine-generate/index.ts. The browser specs I changed were run with the engine in the page instead.
-9. THE ACCOUNT'S "AI model" governs this rewriting alone: profiles.model_preference is read by generate-narrative and by no other function. It goes.
+7. The server's own sentences that still say "narrated" (generate-narrative/index.ts) reach the page as they are sent.
 
 ## LEGAL (every changed sentence, old and new; the first chair reads each)
 The version of the legal pages is untouched (3, of 2026-12-25). src/lib/policyVersion.js asks for a new one when the substance changes, and P4 is

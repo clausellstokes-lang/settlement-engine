@@ -1,6 +1,10 @@
 /* enhancePage.css: THE PAGES "ENHANCEMENT" AND "EXPORTS" (the owner's orders of 2026-12-26; components/enhance/), in the kit's own devices: hairline
    rows, its drawn rules between the parts, the ruled field. No box, no colour of their own; the brass plate has a sheet of its own (brassPlate.css). */
 
+/* the drawn rules between the parts, nearer than between the chapters of a dossier */
+.enh-page .lk-rule { margin: 0; }
+.enh-page .lk-rule > .oc-rule { margin-block: 0.35rem; }
+
 /* the page's questions, in the voice of a field's name */
 .lk-page .enh-ask { font-family: var(--_sans); font-size: max(var(--lk-t4), 0.875rem); font-weight: 700; line-height: 1.4; color: var(--_ink-strong); margin: 0; }
 

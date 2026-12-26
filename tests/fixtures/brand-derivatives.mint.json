@@ -21,21 +21,22 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "6b1304546e52a60a1c14f0199a32c19e7bd98e6ff32fb6afce81c632413cf90c",
+    "scripts/derive-brand-marks.mjs": "658624c6f51e69a44229c452b1f73891af24fbe22683cad90d8bf8cc8041e57a",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "41ccdabf10ab0c197795fd2ed76edc9ff0f12eb15acd21c41f82b45245699421",
+    "scripts/ai-media-provenance.json": "7819f1d17b4488db41e3832ab4c2fff4e11ef3aa47be67b7d8bd11f459bbdb90",
     "public/brand/arrow/arrow-strip.webp": "136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9a84078",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
     "public/fonts/Lora-Italic.ttf": "e51e2370c9e378fa337f4ac9f6f0fca8d5f4d147da191f33063a90011f3a58c8",
     "scripts/lib/skinNoise.mjs": "b066daee5be38d4c1c0579163e096779d111436defa583fb1e5127a76a0b325e",
     "scripts/lib/arrowPlates.mjs": "3efa81729e84dab6cdd93dc87f44a75af55dccb91c98ee16b9fe2c9db2c4e5ad",
-    "scripts/lib/namePlate.mjs": "0a1ff5e948b9175ae43266c12fe1e5e3769cedee9c38cb13235a58659a128873",
+    "scripts/lib/namePlate.mjs": "4a898555fa17f7a1d2264792462c13956709d45d69725beaeaa29fbf8e39696e",
+    "scripts/lib/brassPlate.mjs": "de93cb3dba20b83be9a28de8eb98e73a006def2f64c34a8c31308e676814be79",
     "scripts/lib/bareArrow.mjs": "bf31282e3edf386f7715052f68e5f27cb693d4f8ac98557329195e8d017a473a",
     "scripts/lib/nightWax.mjs": "91d02149c3af837832491fbbcc035610efbba41aa2f04bce46c06578aab4e5d4",
     "scripts/lib/cardPaint.mjs": "bf56eacf0c9f3cfa61fa83ee22913672730c4718e6b7f49349026a23d8a1a810",
     "scripts/lib/settlementCards.mjs": "425b37d45f0e67499341ed17aa34b5f75acc5c70b3420b3d832d217c95b37edc",
-    "supabase/functions/og-image/card.js": "b59a9d71da4df849cbb418ec22485de15ae0b5be1ae35353be8c02dbc9cc75c0",
+    "supabase/functions/og-image/card.js": "7886038f5f9bbe8f7dbf018adb511115efbf0091e1a57382c7884934afb09b17",
     "public/backgrounds/realm-table.jpg": "530e68d2f12bd4caf12aafdfbbbf16d28fdb15dbca8e87ba109abca71a4d0c01",
     "public/brand/arrow/arrow-filler.webp": "1c61eadaf26fc5538d494e90fe64d28e4e555e06b613b96ab15af36c0387687a",
     "public/brand/seal.png": "da91daff0ddc5dd2c3d325579e056d03cc6244aaa08f16c5b310c1d3d613959c",
@@ -64,6 +65,22 @@
     "public/brand/plaque.png": {
       "sha256": "f4baf43709625202a816891efdd26f343ee9aa20851c94ddc0aa24246e330d7a",
       "bytes": 50527
+    },
+    "public/brand/brass-plate.png": {
+      "sha256": "e21957605197e744e92b2fea7391bf619d4e38e05d440c87e80569eb5eb07edf",
+      "bytes": 11946
+    },
+    "public/brand/brass-crest.png": {
+      "sha256": "2d2c9ca60ad81756c3892b107f7632a5afa8d91006915bf455131d4eac7b844e",
+      "bytes": 11065
+    },
+    "public/brand/brass-plate-night.png": {
+      "sha256": "36cec0b747ad4e35b4c75970871f3b6a6b974c094a8ae05f730e1dc9816c2882",
+      "bytes": 10889
+    },
+    "public/brand/brass-crest-night.png": {
+      "sha256": "18fb64d10f3e6bbbb45018f36bfdf5ad977a1e93f0b23aaf60538a7c51a6caf5",
+      "bytes": 8796
     },
     "public/favicon-32.png": {
       "sha256": "6f94f1499fe75a04e5edf78621d20b059d8d2018fbc9b2cb0dafa39583745fd5",

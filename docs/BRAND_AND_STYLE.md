@@ -152,6 +152,7 @@ cut round and they fall away. The uneven rim stays at every size, down to the ta
 | Where the plaque is cut | 391 px by 63 px of the strip | `PLAQUE_CROP = Object.freeze({ left: 121, top: 0, width: 391, height: 63 })` | `scripts/derive-brand-marks.mjs` |
 | The seal on the pages | The painting whole, 268 by 336 px, its drips a quarter of its width under it | `const WAX = Object.freeze({ width: 268, height: 336 });` | `src/components/brand/HouseDevice.jsx` |
 | Plaque, enlarged | twice | `PLAQUE_SCALE = 2` | `scripts/derive-brand-marks.mjs` |
+| The brass plate's three parts | Two ends of 91 and 94 px, and a middle that stretches | `border-image: var(--brass-plate) 0 94 0 91 fill` | `src/styles/brassPlate.css` |
 | Apple icon | 180 px, the seal in the inner 0.8 | `APPLE_TOUCH_PX = 180` `APPLE_TOUCH_SAFE = 0.8` | `scripts/derive-brand-marks.mjs` |
 | Seal in the print | 192 px | `PDF_SEAL_PX = 192` | `scripts/derive-brand-marks.mjs` |
 | Blue wax | The hue turned from 25 to 258 degrees, 0.6 as full, 1.07 times as light | `NIGHT_WAX = Object.freeze({ from: 25, to: 258, play: 0.4, full: 0.6, lift: 1.07 })` | `scripts/lib/nightWax.mjs` |
@@ -172,6 +173,7 @@ fails when a mark and the record disagree.
 - No mark stands in a round or square badge, except where Apple cuts its own corners.
 - Pressing a mark does one thing only: it leads home. The feathered end and the plaque of the arrow do, and so does the seal
   at the foot. Each is called "SettlementForge home" for a screen reader. No other button wears a mark.
+  The brass plate of the page Enhancement is cut from the arrow without its name or its seal (section 6).
 - One mark is enough in one view, beside the arrow.
 
 ## 2 The idea
@@ -971,12 +973,14 @@ Library or the Gallery, an empty page.
 | `ai`, `aiSolid` | Slate blot, paper words. | An action on a passage written by AI. |
 | `success`, `warning`, `info` | Green, brown, blue. | Rare. Ask first whether sepia would do. |
 | `launch` | Violet. | Kept for something under development. |
+| The brass plate | The plate of the arrow, stretched between its two ends; its words are letters, dark by day and gold by night. | The maker’s credits and “Purchase more credits” on the page Enhancement, and nowhere else. |
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | Small | 32 px high | `sm: { fontSize: PRESSED_FLOOR, padding:` `icon: 12, minHeight: 32 }` | `src/components/primitives/Button.jsx` |
 | Middle | 40 px high | `md: { fontSize: PRESSED_FLOOR, padding:` `icon: 14, minHeight: 40 }` | `src/components/primitives/Button.jsx` |
 | Large | 44 px high | `lg: { fontSize: PRESSED_FLOOR, padding:` `icon: 16, minHeight: 44 }` | `src/components/primitives/Button.jsx` |
+| The brass plate | 56 px high | `.sf-brass` `min-height: 56px` | `src/styles/brassPlate.css` |
 | Every size on a phone | 44 px high | `isMobile ? Math.max(s.minHeight, 44) : s.minHeight` | `src/components/primitives/Button.jsx` |
 | Weight of the words | 800 | `fontWeight: 800` | `src/components/primitives/Button.jsx` |
 | On a sheet | 44 px high, sides 16 px | `.sg .sg-btn` `min-height: 44px; padding: var(--space-3) var(--space-4)` | `src/styles/siteGrammar.css` |

@@ -10,7 +10,7 @@
 }
 .sf-brass::before, .sf-brass::after { content: ''; position: absolute; inset: 0; z-index: -1; filter: brightness(var(--brass-light)); pointer-events: none; }
 .sf-brass::before { border-style: solid; border-color: transparent; border-width: 0 60px 0 58px; border-image: var(--brass-plate) 0 94 0 91 fill / 0 60px 0 58px stretch; }
-.sf-brass::after { background: var(--brass-crest) center / auto 100% no-repeat; }
+.sf-brass::after { background: var(--brass-crest) center / auto 100% no-repeat; mask-image: linear-gradient(#000 0 16%, transparent 24% 76%, #000 84%); } /* the openwork at its two edges alone: the ground between is the plate's */
 .lk-page .sf-brass__label { margin: 0 0.75rem 0 0; font-family: var(--_sans); font-size: max(var(--lk-t4), 0.875rem); font-weight: 700; color: var(--brass-ink); }
 .sf-brass__figure { font-family: var(--_sans); font-size: var(--lk-t2); line-height: 1; color: var(--brass-ink); font-variant-numeric: tabular-nums lining-nums; }
 .sf-brass__press { margin-inline-start: auto; }
@@ -18,12 +18,13 @@
 .sf-brass__press > span { box-shadow: inset 0 -1px 0 var(--brass-ink); padding-bottom: 2px; }
 .sf-brass__press:hover:not(:disabled) > span { box-shadow: inset 0 -2px 0 var(--brass-ink); }
 .sf-brass__press:active:not(:disabled) { transform: translateY(1px); }
+/* on a phone the plate is higher, its words one under the other between its ends */
 @media (max-width: 600px) {
-  .sf-brass { padding: 6px 26px 6px 34px; }
-  .sf-brass::before { border-width: 0 47px 0 45.5px; border-image-width: 0 47px 0 45.5px; }
-  .sf-brass::after { display: none; }
+  .sf-brass { flex-wrap: wrap; justify-content: center; padding: 11px 80px 4px; }
+  .sf-brass::before { border-width: 0 81px 0 79px; border-image-width: 0 81px 0 79px; }
   .lk-page .sf-brass__label { margin-right: 0.5rem; }
   .sf-brass__figure { font-size: var(--lk-t3); }
+  .sf-brass__press { flex: 1 0 auto; margin: 0 -20px; }
 }
 @media (forced-colors: active) {
   .sf-brass::before, .sf-brass::after { display: none; }
