@@ -16,7 +16,7 @@ const SEEDS = [
   'hamlet-calm-4', 'hamlet-calm-5', 'village-calm-0', 'village-calm-2', 'village-calm-3', 'village-calm-4', 'village-calm-5',
 ];
 /** The classes that no birth of this file is about: the other file holds them. */
-const ELSEWHERE = ['3 services sold away in a siege', '10 a patron nobody has named', '15 a house at a stand, speaking of its work'];
+const ELSEWHERE = ['1 a note that tells the incomes of before (births)', '3 services sold away in a siege', '10 a patron nobody has named', '15 a house at a stand, speaking of its work'];
 /** @type {Array<{ seed: string, pages: ReturnType<typeof pagesOf> }>} */
 let TOWNS = [];
 

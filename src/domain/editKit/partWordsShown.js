@@ -6,7 +6,7 @@
  * and the editing page must open with those same words, so that a maker who changes one word and saves does not put the unmended
  * ones on the page. Print-time only, as the tabs' own mends are: no record moves.
  */
-import { churchLineShown } from '../display/churchLinesElsewhere.js';
+import { churchLineShown } from '../display/churchLinesElsewhere.js'; import { arrivalSceneShown } from '../display/arrivalSceneShown.js';
 import { tensionDescriptionShown } from '../display/tensionDescriptionShown.js';
 import { townPrinted } from '../display/townPrinted.js';
 import { withStop } from '../display/townText.js';
@@ -31,6 +31,7 @@ function mended(record, address, field, words) {
   const [key] = field;
   if (key === 'plotHooks' || (found.kind === 'event' && key === 'description')) return withStop(words);
   if (found.kind === 'tension' && key === 'description') return String(tensionDescriptionShown(record, found.part));
-  if (found.kind === 'tie' || (found.kind === 'arrival' && key === 'arrivalScene')) return churchLineShown(words, record);
+  if (found.kind === 'arrival' && key === 'arrivalScene') return arrivalSceneShown(words, record);
+  if (found.kind === 'tie') return churchLineShown(words, record);
   return words;
 }

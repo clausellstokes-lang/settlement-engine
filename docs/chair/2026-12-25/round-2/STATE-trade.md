@@ -84,3 +84,57 @@ npx vitest run tests/property/espionageRiderDormancyFence.test.js
 node scripts/wiring-census.mjs --check, then node scripts/generate-dossier-state-prose.mjs --check
 sh scripts/gate-tail.sh npm run typecheck:ratchet, the same with typecheck:domain:strict and lint
 npm run build, then node scripts/boot-smoke.mjs --dist dist
+
+# After the second reader: six points
+
+1. The note on a siege no longer speaks of the incomes of before, since the page prints today's shares. One reading, coherenceNotePrinted.js, says every note of its kinds on the Overview, in the PDF and in the journal (pdf/lib/format.js :: noteText). What somebody wrote for a note stands as written.
+2. "one of the largest sources of public money" is said only of an income among the first three as printed today, and of none that brings nothing in. economicsCrisisMarks.js :: bySize is handed the printed rows by the tab, the PDF and the edit page (printedWords.js).
+3. A ware with a ground of its own and a stuff it is made of is gone only where both are: meat comes of the herds and of the hunt. "Game meat" names the hunt, and goes with the hunting ground alone. Cured in sourceGone.js; the sweep walks the whole table for such wares.
+4. A ground that a famine failed loses only the food that failed and what is made of it: a floodplain whose grain failed keeps its herds, and a grain field its flax. A ground that is worked out loses all it gave, as before.
+5. A saved reason that loses its patron names the two sources left without a comma (linesResaid.js).
+6. Left: a settlement saved before keeps the costly imports it was forged with. Class 11 is cured at the forging alone, and the imports of a record are the maker's to take off.
+
+New sentence 13: "The settlement is under siege. Little or no trade gets through now." (coherenceNotePrinted.js)
+
+Rows of the sweep: two under class 1 in tests/helpers/round2Trade.js, the rest in round2TradeGoods.test.js and round2TradeIncomes.test.js, all red on the join's head and green here. The sweep's own reading of a ground that a famine failed follows point 4.
+
+# The second kind: an import taken off that nobody felt
+
+An import that its maker takes off, with nobody else bringing it, now runs down the line as in a siege: the ware stands at three times its price, every institution that works with it is short or stopped, and its goods and services follow. Nothing moves at a birth: a settlement is read this way only once a line was taken off its lists. No row, no heading, no kind of mark and no draw is new.
+
+## Why nobody felt it, as kinds
+1. What households make for themselves counted as made here though they had nothing to make it of: looms without wool or flax, candles without tallow, sawn timber without a wood. Cured in goodsAccount.js :: sidesOf (`unmade`): a household makes only of a stuff that is here or still comes, and gathers only what a ground here gives. A fire is gathered anywhere, as before.
+2. An institution whose product the settlement never asks of the account was never asked what it lacks: a tailor or a dyer in a village, a brewery whose grain is gone. Cured in supplyMarks.js :: lacksOf.
+3. A ware that nobody of that size uses had no price at all, so it could not be missed. Taken off, it now has one. Cured in goodsAccount.js :: workGoods (`nowhere`).
+4. Words that name no ware. Read only once the line is taken off, in goodsTownInputs.js :: STRUCK_WARES: "Luxury materials" as gemstones, "Preserved provisions" as salted fish, "Spices and rare aromatics" as incense, and copper, tin and the metals for bronze as one ware.
+5. A price that stood on the same word before and after, because the cart had cost as much as the want. Where less than three quarters of a ware is left and some of it came before, it is now dearer by a word at least, and nothing is ever cheaper for a line taken off. Cured in goodsAccount.js :: dearerCut.
+6. A butcher was excused by the meat of his own woods though the settlement was short of meat too. Now only where there is enough of it.
+
+## What passes through
+A good that only passes through marks no institution. Where that very good was taken off the imports, its line of the exports bears the word a siege gives it, "(stopped)" (tradeToday.js :: exportToday). A finished ware that passed before and is not itself taken off goes on passing, as the older order has it. The market that deals in it bears no mark: no market is ever marked for goods, in a siege either, and a mark there would be a new kind.
+
+## What is more than words
+- Tin and copper are a new ware of the account, `copper`, printed "copper and tin". It holds no amount: nobody is counted as using it, so it has no price and no mark until a line that names it is taken off. The institution that misses it is the specialized metalworkers (serviceInputs.js :: HOUSE_NEEDS_STRUCK), with the services "Alloy production" and "Precision metalwork". Its price can then be read by the facts, as every other.
+- In a siege nothing came in before, so taking an import off adds nothing there. The page says what it said.
+
+## New word
+12. "copper and tin" (wareNames.js), in the sentences that stood before: "Short of copper and tin."
+
+## Lines nobody can feel
+They stand by name with their reasons in tests/helpers/round2TradeImports.js :: UNFELT: services and money, words for every good at once, thieves' own trade, wants of one power that no institution works with, and luxury goods where no fine shop stands. Three more reasons the sweep works out itself: another line still brings the ware, the settlement makes most of what it uses itself, or the ware was as dear before as anything gets.
+
+## Left for the chair
+- Some settlements buy what they make enough of themselves: flour where every household mills its own, pottery, furs, dressed stone and tools beside their own makers. Taking such a line off is rightly silent. That the line stands on the list at all is a figure of the birth, so it is left.
+- "Copper" and "Lead and tin" are one ware here, so where both stand, the other still brings it.
+
+## Tests that said the opposite
+Two in importCures.test.js and one in importTakenOff.test.js held that luxury materials, preserved provisions and a ware nobody uses move nothing. They now hold what follows for each, and that the same words still name no ware before a line is taken off.
+
+## Sweep of the second kind
+tests/domain/coherence/round2TradeImportsSmall, round2TradeImportsTowns, round2TradeImportsCities and round2TradeImportsMetropolises.test.js. Red on the commit before this work, green here.
+
+## Lines changed in files that others hold
+factVocabulary.js: one word, copper, in the list of priced wares.
+
+## The proof of the second kind
+lane/join-7-2026-12-25 was merged in before the last run; its head already holds the first part of this lane. Every test file that names a touched file was run, with tests/domain/coherence, tests/domain/townEdit and the riders' fence, whose number stands. What is red is red on the join's head without this work too, by the same names and with the same messages: they are the files listed above under "What is red and why". Settlements forged on the join's head and here are the same letter for letter. The build, the boot smoke, the types, the strict types and the lint are green.

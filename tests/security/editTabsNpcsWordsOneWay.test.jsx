@@ -72,8 +72,9 @@ describe('G-T7: the census of the places that print a person\'s constraint', () 
     expect(found.sort()).toEqual(Object.keys(PLACES).sort());
     for (const file of found.filter((f) => PLACES[f] === 'kit')) {
       const lines = readFileSync(join(ROOT, file), 'utf8').split('\n');
+      // (SLIPS POWER, 2026-12-25: `onImports` is the person as the page shows them, the constraint read beside the rest of the record)
       // a printing line hands the words to the page, since 2026-12-25 through the town's own word for its house of worship: `text={npc.activeConstraint}` or `{npc.activeConstraint}` as a child
-      const printing = lines.filter((l) => /text=\{(?:constraintShown\()?npc\.activeConstraint\b|>\{npc\.activeConstraint\}</.test(l));
+      const printing = lines.filter((l) => /text=\{(?:(?:churchLineShown|constraintShown)\()?(?:npc|onImports)\.activeConstraint\b|>\{npc\.activeConstraint\}</.test(l));
       expect(printing.length).toBeGreaterThan(0);
       for (const l of printing) expect(l).toMatch(/<(FieldWords|ConstraintWords)\b/);
     }

@@ -29,7 +29,7 @@ import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { outputInWords } from '../../../domain/display/outputInWords.js';
 import { complexityLabelShown } from '../../../domain/display/labelBands.js';
-import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, servicesStanding, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
@@ -199,7 +199,7 @@ function LedgerTrade({ v, s, eco, posture }) {
 /** Economic Flows (EconomicsTab :: EconomicFlowsSection): the filter words, each card an entry, the service economy. */
 function LedgerFlows({ eco, town, offerAudience, exports }) {
   const [flowFilter, setFlowFilter] = useCarriedState('economics.flow', 'all');
-  const services = eco.institutionalServices || [];
+  const services = servicesStanding(eco.institutionalServices || [], town);
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
   const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const sharesOf = incomeSharesOnPage(town ? { ...town, economicState: { ...eco, activeChains: eco.recordChains } } : town, f.safeIncome, incomeShareOfChain); const fg = flowGroupsOf(f.filtered, f.services, (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
   return (
@@ -320,7 +320,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
         <SectionFold head={offerAudience === 'player' ? PRINTED_FIGURE_WORDS.incomeTitle : LEDGER_HEADS['economics-income']} id="economics-income">
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
-              const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
+              const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf, eco.incomeSources);
               const at = itemPartAddress('income', src); const printed = String(churchLineShown(incomeDisplayName(src), s)); const kept = own(at, ['desc']) ? stands(at, ['desc']) : !!shownDesc;
               return { name: <>{printed}{src.desc && at && <PartMarks address={at} label={printed} quill />}</>, note: kept ? <FieldWords part={at} field={['desc']}>{shownDesc}</FieldWords> : null, figure: String(src.percentage) };
             })}

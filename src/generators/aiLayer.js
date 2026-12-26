@@ -79,7 +79,7 @@ export function extractFullContext(s) {
   const cfg  = s.config    || {};
   const eco  = s.economicState || {};
   const via  = s.economicViability || {};
-  const dp   = s.defenseProfile || {};
+  const dp   = defenceAsManned(s) || {};
   const ps   = s.powerStructure || {};
   const hist = s.history   || {};
   const sp   = eco.safetyProfile || {};
@@ -166,7 +166,7 @@ export function extractFullContext(s) {
     // Power
     governing:    governing ? `${governing.faction} (${governing.power}%)` : 'none',
     govCat:       governing?.category || null,
-    stability:    ps.stability ?? null,
+    stability:    stabilityShown(s) ?? null,
     factionCount: factions.length,
     factions:     powersStrongestFirst(factions).slice(0, 5).map(f => `${f.faction} (${f.power}%)`), // D4 (BIRTH-2): the five strongest, strongest first
     // Conflict entries are { parties, issue, stakes, desc, … } (powerGenerator's
@@ -432,3 +432,5 @@ import { chainPrintName } from '../domain/display/chainPrintName.js'; // COHEREN
 import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'; // D4 (BIRTH-2): the five powers the template narrative names, strongest first
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { stabilityShown } from '../domain/display/stabilityWords.js'; // ROUND 2 (force): the defence and the word on order as the pages print them
+import { defenceAsManned } from '../domain/facts/worksManned.js';

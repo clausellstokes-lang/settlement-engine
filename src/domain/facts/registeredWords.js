@@ -26,6 +26,7 @@
  * @enforced-by tests/lint/presumedThings.walker.test.js
  * @enforced-by tests/domain/coherence/vocabularyPageFindings.test.js
  */
+import { groundsStandingOf } from './groundsStanding.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { RESOURCE_DATA } from '../../data/resourceData.js';
@@ -551,7 +552,7 @@ const RESOURCE_FAMILIES = Object.fromEntries(Object.entries(RESOURCE_DATA).map((
     words: re, atoms: [], pageWithdrawn: PAGE_WITHDRAWN.resource,
     absent: (_f, _n, record) => {
       const cfg = /** @type {{ config?: { nearbyResources?: unknown, nearbyResourcesDepleted?: unknown } } | null | undefined} */ (record)?.config;
-      const near = Array.isArray(cfg?.nearbyResources) ? cfg.nearbyResources : [];
+      const near = groundsStandingOf(cfg);
       const gone = Array.isArray(cfg?.nearbyResourcesDepleted) ? cfg.nearbyResourcesDepleted : [];
       return !!record && (!near.includes(key) || gone.includes(key));
     },

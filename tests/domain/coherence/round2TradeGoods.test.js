@@ -7,13 +7,16 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { exportsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { exportTail, exportToday, importsTooFew } from '../../../src/domain/display/tradeToday.js';
 import { goodsOfNeedBroughtIn } from '../../../src/domain/facts/needNotBroughtIn.js';
+import { GOODS_TABLE } from '../../../src/data/goodsTable.js';
+import { SUPPLY_GROUNDS } from '../../../src/data/supplyRecipes.js';
+import { WARE_OF_GOOD } from '../../../src/domain/supply/goodsTownInputs.js';
 import { sourceGoneOf } from '../../../src/domain/supply/sourceGone.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { button } from '../../helpers/round2Trade.js';
 
 /** A place with these grounds, some of them worked out. @param {string[]} grounds @param {string[]} [spent] @param {any} [more] */
 const place = (grounds, spent = [], more = {}) => ({ config: { nearbyResources: grounds, nearbyResourcesDepleted: spent }, institutions: [], economicState: { activeChains: [], primaryExports: [], primaryImports: [], localProduction: [] }, ...more });
-const gone = (/** @type {any} */ town, /** @type {string} */ label, /** @type {{ failed?: string[], arriving?: string[], sold?: boolean }} */ { failed = [], arriving = [], sold = true } = {}) => sourceGoneOf(town, label, { failed, arriving, sold });
+const gone = (/** @type {any} */ town, /** @type {string} */ label, /** @type {{ failed?: string[], failedFood?: string[], arriving?: string[], sold?: boolean }} */ { failed = [], failedFood = [], arriving = [], sold = true } = {}) => sourceGoneOf(town, label, { failed, failedFood, arriving, sold });
 
 describe('a source that gives nothing', () => {
   test('what the land gave, and what falls away beside it, leaves with the ground', () => {
@@ -26,8 +29,27 @@ describe('a source that gives nothing', () => {
     expect(gone(place(['grazing_land'], ['grazing_land']), 'Salt')).toBe(false);
   });
   test('food kept for later is not sold where a famine failed what it is kept from', () => {
-    expect(gone(place(['fishing_grounds']), 'Preserved foods', { failed: ['fishing_grounds'] })).toBe(true);
+    expect(gone(place(['fishing_grounds']), 'Preserved foods', { failed: ['fishing_grounds'], failedFood: ['fish'] })).toBe(true);
     expect(gone(place(['fishing_grounds']), 'Preserved foods')).toBe(false);
+  });
+  test('game goes with the hunting ground, and not with the herds', () => {
+    const both = ['grazing_land', 'hunting_grounds'], herds = { failed: ['grazing_land'], failedFood: ['livestock', 'dairy'] };
+    expect([gone(place(both), 'Game meat', herds), gone(place(both), 'Livestock', herds), gone(place(both, ['grazing_land']), 'Game meat')]).toEqual([false, true, false]);
+    expect([gone(place(both, ['hunting_grounds']), 'Game meat'), gone(place(both, ['hunting_grounds']), 'Livestock'), gone(place(both, both), 'Game meat')]).toEqual([true, false, true]);
+  });
+  test('a ware with a ground of its own and a stuff it is made of is not gone while either gives it', () => {
+    const grounds = Object.keys(SUPPLY_GROUNDS), gives = (/** @type {string} */ ware) => grounds.filter((key) => SUPPLY_GROUNDS[key].gives.some((good) => WARE_OF_GOOD.get(good) === ware));
+    const two = Object.keys(GOODS_TABLE).filter((ware) => (GOODS_TABLE[ware].of ?? []).length && gives(ware).length);
+    expect(two.length).toBeGreaterThan(0);
+    for (const ware of two) {
+      const own = gives(ware), stuff = (GOODS_TABLE[ware].of ?? []).flatMap(({ any }) => any.flatMap(gives)), both = [...new Set([...own, ...stuff])], name = ware.replace(/_/g, ' ');
+      expect([ware, gone(place(both, stuff.filter((key) => !own.includes(key))), name), gone(place(both, own.filter((key) => !stuff.includes(key))), name), gone(place(both, both), name)]).toEqual([ware, false, false, true]);
+    }
+  });
+  test('a floodplain whose grain a famine failed keeps its herds, and what is made of them', () => {
+    const famine = { failed: ['fertile_floodplain'], failedFood: ['grain', 'flour'] }, plain = place(['fertile_floodplain']);
+    expect(['Livestock', 'Meat', 'Tallow', 'Preserved foods', 'Grain'].map((label) => gone(plain, label, famine))).toEqual([false, false, false, false, true]);
+    expect(['Livestock', 'Meat', 'Grain'].map((label) => gone(place(['fertile_floodplain'], ['fertile_floodplain']), label))).toEqual([true, true, true]);
   });
   test('what is made of a good goes on where that good is brought in', () => {
     const spent = place(['grazing_land'], ['grazing_land']);

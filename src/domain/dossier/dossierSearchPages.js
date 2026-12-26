@@ -30,7 +30,7 @@ import { deriveArmedForces } from '../display/defenseDisplay.js';
 import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 import { institutionDescShown } from '../display/institutionDescShown.js';
 import { composeCrisisPage } from '../crisis/crisisPage.js';
-import { crisisHookFor } from '../crisis/crisisHooks.js';
+import { crisisHookFor } from '../crisis/crisisHooks.js'; import { crisisStoryOf } from '../crisis/crisisStory.js';
 import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 
 /**
@@ -132,8 +132,8 @@ function crisesOf(view, reader) {
   const stresses = (Array.isArray(view?.stress) ? view.stress : [view?.stress]).filter(Boolean);
   return stresses.map((/** @type {any} */ v, /** @type {number} */ i) => {
     const hook = crisisHookFor(view, v);
-    const said = crisisNamePrinted(v.label || v.type);
-    return { type: 'crisis', key: `crisis:${i}`, tab: 'overview', id: null, names: [said, v.label || v.type], text: [v.summary, hook], prominence: 0, raw: { stress: v, said, hook }, meta: { at: READERS_CRISIS_PLACE } };
+    const said = crisisNamePrinted(v.label || v.type), story = crisisStoryOf(view, v);
+    return { type: 'crisis', key: `crisis:${i}`, tab: 'overview', id: null, names: [said, v.label || v.type], text: [story, hook], prominence: 0, raw: { said, story, hook }, meta: { at: READERS_CRISIS_PLACE } };
   });
 }
 

@@ -44,6 +44,7 @@ import { admitsSecretRow, withoutMarketWords } from '../../generators/npc/factio
 import { classOfRole } from '../roles/roleClass.js';
 import { getStressHistory } from '../../generators/npcGenerator.js';
 import { constraintLinesOf } from '../../generators/npcStructure.js';
+import { lineSaidAnew } from '../display/linesSaidAnew.js';
 import { hasMarketInstitution } from '../facts/market.js';
 import { filterDeclared } from '../facts/drawDeclared.js';
 import { birthFactsOf } from '../facts/factsOf.js';
@@ -546,7 +547,7 @@ function renameByTheSitesWriter(settlement, card, newName) {
  * THE CONSTRAINT'S OPTIONS: the lines the birth chooses the post's limit among, in the town as it stands, the person's own left out; none
  * for a person who has no post. @param {Rec} settlement @param {Rec} card @returns {string[]}
  */
-const constraintOptions = (settlement, card) => (text(card.structuralPosition) ? constraintLinesOf(card, settlement).filter((line) => line !== text(card.activeConstraint)) : []);
+const constraintOptions = (settlement, card) => (text(card.structuralPosition) ? constraintLinesOf(card, settlement).filter((line) => line !== lineSaidAnew(text(card.activeConstraint))) : []);
 
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
 const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, name: () => [], constraint: constraintOptions };

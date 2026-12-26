@@ -187,11 +187,12 @@ describe('the ware and its line', () => {
       }
     }
   });
-  it('a ware nobody here needs moves no price and no mark', () => {
+  it('a ware nobody here needs moves no price but its own, and no mark: whoever comes to ask for it finds none', () => {
     const quiet = drawnTowns(60).find((t) => goodsAccountOf(t).goods.ships.unknown);
     const before = goodsAccountOf(quiet);
     const after = goodsAccountOf({ ...quiet, struck: [off('imports', 'ships')] });
-    for (const w of WARES) expect([w, after.goods[w].step]).toEqual([w, before.goods[w].step]);
+    for (const w of WARES) expect([w, after.goods[w].step]).toEqual([w, w === 'ships' ? 'triple' : before.goods[w].step]);
+    expect([before.goods.ships.unknown, after.goods.ships.unknown]).toEqual([true, false]);
   });
   it('a place is never richer for it: what is counted in calm times for its prosperity', () => {
     for (const drawn of drawnTowns(60, { road: 'open' })) {

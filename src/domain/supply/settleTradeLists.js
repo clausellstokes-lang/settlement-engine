@@ -14,6 +14,7 @@
  * Settled lists settle to themselves. Pure: it draws nothing and writes nothing.
  * @enforced-by tests/domain/supply/settleTradeLists.test.js
  */
+import { groundsStandingOf } from '../facts/groundsStanding.js';
 import { DUG_GROUNDS, GOODS_NUMBERS as NUM } from '../../data/goodsTable.js';
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { SUPPLY_GROUNDS } from '../../data/supplyRecipes.js';
@@ -48,7 +49,7 @@ const DEAR = priceRankOf('half_more');
 export function idleWares(record, { plan }) {
   /** @type {Set<string>} */ const idle = new Set();
   /** @type {Set<string>} */ const worked = new Set();
-  for (const ground of record.config?.nearbyResources || []) {
+  for (const ground of groundsStandingOf(record.config)) {
     const side = ground in DUG_GROUNDS && chainModelsResource(record, ground) && !chainWorksResource(record, ground) ? idle : worked;
     const { gives = [] } = /** @type {Record<string, { gives?: ReadonlyArray<string> }>} */ (SUPPLY_GROUNDS)[ground] || {};
     for (const ware of gives.flatMap((good) => WARE_OF_GOOD.get(good) ?? [])) side.add(ware);

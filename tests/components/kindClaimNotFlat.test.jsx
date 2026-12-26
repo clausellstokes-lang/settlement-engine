@@ -31,6 +31,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { FactionRow } from '../../src/components/new/tabs/power/PowerStrata.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { churchWordsHeld } from '../../src/domain/display/churchWordCultures.js';
+import { ownLineShown } from '../../src/domain/seat/ownLineHolds.js';
 
 afterEach(cleanup);
 
@@ -113,9 +114,10 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
     expect(pdfDesc(town.novoichi)).toBe(gov(town.novoichi).desc);
   });
 
-  it('the record keeps its line; every other power\'s description is as written', () => {
+  // SET TO THE NEW TRUTH 2026-12-25 (SLIPS POWER, the second round): D-1 withholds nothing of another power; its own line is asked of its people, its institutions and its share
+  it('the record keeps its line; every other power\'s description is as written, where it holds of the power', () => {
     for (const t of Object.values(town)) {
-      for (const f of t.powerStructure.factions.filter((/** @type {any} */ x) => !x.isGoverning)) expect(powerDescShownOf(t, f, f.desc)).toBe(asWrittenIn(t, f.desc));
+      for (const f of t.powerStructure.factions.filter((/** @type {any} */ x) => !x.isGoverning)) expect(powerDescShownOf(t, f, f.desc)).toBe(asWrittenIn(t, ownLineShown(t, f, f.desc)));
     }
     expect(gov(town.tarkhankol).desc.startsWith(MERCHANTS)).toBe(true);
   });

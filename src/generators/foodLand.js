@@ -9,6 +9,7 @@
  * import this leaf, which imports neither. The bytes of the function and its four constants are moved unchanged;
  * foodGenerator.js re-exports `foodLandOf`, so every caller keeps its import.
  */
+import { groundsStandingOf } from '../domain/facts/groundsStanding.js';
 import { TERRAIN_DATA } from '../data/geographyData.js';
 import { customDeps } from '../lib/dependencyEngine.js';
 import { nativeSemanticNames } from '../domain/content/customContentSemanticAuthority.js';
@@ -99,7 +100,7 @@ export function foodLandOf(tier, institutions, config, landRoute) {
       .filter(([, v]) => v === 'depleted')
       .map(([k]) => k),
   ]);
-  const resources = (config.nearbyResources || []).filter(
+  const resources = groundsStandingOf(config).filter(
     resource => !flatDepletedResources.has(resource),
   );
   const customResourceNames = new Set(

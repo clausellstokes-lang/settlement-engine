@@ -177,7 +177,8 @@ describe('what goes with who stands here, or with the word, comes back with it',
       'Mages and arcane practitioners hold real influence through monopoly on magical services and the latent fear their capabilities inspire.'];
     const TRUE_OF_NOBODY = [0, 2, 5].map((i) => POWER_DESCRIPTION_LINES.Arcane[i]);
     for (const desc of [...lines, ...POWER_DESCRIPTION_LINES.Arcane, HOLDER_LINES.mages]) expect(TRUE_OF_NOBODY, desc).toContain(at({ faction: 'Arcane', powerLabel: 'Significant', desc }));
-    for (const desc of lines) expect(at({ faction: 'Arcane', powerLabel: 'Significant', desc }, { houses: ["Wizard's tower"] })).toBe(desc);
+    // set to the new truth, 2026-12-25 (SLIPS POWER): "towers and mage guilds" need a tower and a guild
+    for (const desc of lines) expect(at({ faction: 'Arcane', powerLabel: 'Significant', desc }, { houses: ["Wizard's tower", "Mages' guild"] })).toBe(desc);
     // a mage without a house has no tower and no guild
     expect(at({ faction: 'Arcane', powerLabel: 'Significant', desc: lines[2] }, { people: ['Court wizard'] })).toBe(lines[2]);
     expect(at({ faction: 'Arcane', powerLabel: 'Significant', desc: lines[1] }, { people: ['Court wizard'] })).not.toBe(lines[1]);
@@ -358,7 +359,9 @@ describe('an own line that is not so gives way to a ready line of the power\'s k
     }
     for (const word of ['Minor', 'Suppressed']) {
       expect(POWER_DESCRIPTION_LINES.Military, word).toContain(at(word, 'Garrison').slice(0, -' Behind Religion.'.length));
-      expect(at(word, 'Garrison', 'City watch'), word).toMatch(/^City watch; /);
+      // set to the new truth, 2026-12-25 (SLIPS POWER): the line of the lowest word makes the watch the defence against outsiders, which a garrison is
+      if (word === 'Minor') expect(at(word, 'Garrison', 'City watch'), word).toMatch(/^City watch; /);
+      else expect(POWER_DESCRIPTION_LINES.Military, word).toContain(at(word, 'Garrison', 'City watch').slice(0, -' Behind Religion.'.length));
     }
     for (const s of everyBirth()) for (const f of s.powerStructure.factions) if (f.desc.startsWith('Standing army')) { expect(defenceOf(s).garrison, s.name).toBe(true); expect(['Minor', 'Suppressed'], s.name).not.toContain(f.powerLabel); }
   });

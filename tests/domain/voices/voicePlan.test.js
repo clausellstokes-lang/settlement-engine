@@ -1207,7 +1207,8 @@ describe('the chair\'s ruling V-4 C-2 (18:16 UTC): the instigators themselves st
     priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
     nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
     customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
-  for (const [seed, settType, v] of /** @type {const} */ ([['dp-village-68', 'village', false], ['dp-village-83', 'village', false], ['dp-metropolis-39', 'metropolis', true], ['dp-village-55', 'village', true]])) {
+  // RE-KEYED 2026-12-25 (R1 CRISIS, class 7: whoever stirs a crisis gains by it): two villages have no person among the instigators any more; the lowest others that have
+  for (const [seed, settType, v] of /** @type {const} */ ([['dp-village-68', 'village', false], ['dp-village-16', 'village', false], ['dp-metropolis-39', 'metropolis', true], ['dp-village-72', 'village', true]])) {
     it(`${seed} (${v ? 'V' : 'C'}): no crisis card is voiced by one of its own cast's instigators`, async () => {
       const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
       const dens = await import('../../../src/domain/density/densityCreateBoundary.js');

@@ -6,6 +6,13 @@
 import { GOODS_TABLE } from '../../src/data/goodsTable.js';
 import { SUPPLY_GROUNDS } from '../../src/data/supplyRecipes.js';
 import { rowMarkText, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
+import { printedFields } from '../../src/components/editKit/printedWords.js';
+import { coherenceNotePrinted } from '../../src/domain/display/coherenceNotePrinted.js';
+import { incomeRowsToday } from '../../src/domain/display/incomesToday.js';
+import { itemPartAddress } from '../../src/domain/editKit/partFields.js';
+import { ordinaryIncomeLineOf } from '../../src/generators/economy/incomeLineSiblings.js';
+import { noteText } from '../../src/pdf/lib/format.js';
+import { failedFoodGoodsOf } from '../../src/domain/display/commoditiesShown.js';
 import { failedGroundsOf } from '../../src/domain/display/chainStateShown.js';
 import { incomeDescShown, incomeMarkShown } from '../../src/domain/display/economicsCrisisMarks.js';
 import { npcGoalShownOf } from '../../src/domain/display/npcInteriorityRead.js';
@@ -48,11 +55,11 @@ export function pagesOf(s) {
 }
 /** @typedef {ReturnType<typeof pagesOf>} Pages */
 
-/** The grounds here that give a good, and whether every one of them is worked out or failed. @param {any} s @param {string} ware */
+/** Whether every ground here that gives a ware is worked out, or gives it no more because a famine failed that very food. @param {any} s @param {string} ware */
 function groundsOf(s, ware) {
-  const spent = list(s.config.nearbyResourcesDepleted).filter((key) => !groundHeldByMagic(s.economicState.activeChains, key)), dead = new Set([...spent, ...failedGroundsOf(s)]);
-  const from = [...new Set([...list(s.config.nearbyResources), ...spent])].filter((key) => list(/** @type {any} */ (SUPPLY_GROUNDS)[key]?.gives).some((good) => WARE_OF_GOOD.get(good) === ware));
-  return from.length > 0 && from.every((key) => dead.has(key));
+  const spent = list(s.config.nearbyResourcesDepleted).filter((key) => !groundHeldByMagic(s.economicState.activeChains, key)), failed = failedGroundsOf(s), food = failedFoodGoodsOf(s);
+  const from = [...new Set([...list(s.config.nearbyResources), ...spent])].flatMap((key) => list(/** @type {any} */ (SUPPLY_GROUNDS)[key]?.gives).filter((good) => WARE_OF_GOOD.get(good) === ware).map((good) => ({ key, good })));
+  return from.length > 0 && from.every(({ key, good }) => spent.includes(key) || (failed.includes(key) && food.includes(good.replace(/_/g, ' '))));
 }
 const FREE = /^(?:Alms|Hospitality|Pilgrim shelter|Poor relief)$/;
 const COSTLY = /War elephants|warhorse|Cavalry horses|Laminar armour|Lorica segmentata|Chariot fittings|cavalry gear|Lead for pipe organs|Gold and silver leaf|Jade and turquoise for ritual|Rare metals and glass vessels|Quicksilver and lead/i;
@@ -70,6 +77,21 @@ export const CHECKS = Object.freeze({
     if (!stopped.length) return null;
     const share = new Map(incomes.map((row) => [row.source, row.percentage])), whole = incomes.reduce((n, row) => n + row.percentage, 0);
     return [...stopped.filter((row) => share.get(row.source) !== 0).map((row) => `${row.source}: ${incomeMarkShown(s, row)} ${share.get(row.source)}`), ...(Math.abs(whole - 100) > 1 ? [`the shares make ${whole}`] : [])];
+  },
+  '1 a note that tells the incomes of before (births)': ({ s, journal }) => {
+    const notes = list(s.coherenceNotes).filter((note) => /under active siege/.test(String(note?.note)));
+    if (!notes.length) return null;
+    const read = notes.flatMap((note) => [['the page', coherenceNotePrinted(note.note)], ['the PDF', noteText(note)]]);
+    return [...read, ['the journal', journal]].filter(([, text]) => /Trade income above|income on the Economics page dates from before|pre-siege/.test(text)).map(([where]) => where);
+  },
+  '1 one of the largest, printed fourth or lower': ({ s, incomes }) => {
+    const claim = /one of the largest sources of public money/, today = incomeRowsToday(s);
+    if (!list(s.economicState.incomeSources).some((row) => claim.test(row.desc))) return null;
+    const small = (/** @type {any[]} */ rows, /** @type {any} */ row) => rows.indexOf(row) > 2;
+    const edited = (/** @type {any} */ row) => { const at = itemPartAddress('income', row); return at ? String(printedFields(s, at).find((f) => f.field[0] === 'desc')?.words ?? '') : ''; };
+    return [...today.filter((row) => small(today, row) && claim.test(incomeDescShown(s, row, ordinaryIncomeLineOf, today))).map((row) => `the page: ${row.source}`),
+      ...incomes.filter((row) => small(incomes, row) && claim.test(incomeDescShown(s, row, ordinaryIncomeLineOf, incomes))).map((row) => `the PDF: ${row.source}`),
+      ...today.filter((row) => small(today, row) && claim.test(edited(row))).map((row) => `the edit page: ${row.source}`)];
   },
   '2 a good of a ground that gives nothing': ({ s }) => {
     if (!list(s.config.nearbyResourcesDepleted).length && !failedGroundsOf(s).length) return null;

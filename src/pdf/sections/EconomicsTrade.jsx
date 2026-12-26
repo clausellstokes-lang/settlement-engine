@@ -159,7 +159,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
                 trade's ordinary line for a stored short twin under no mark (LEFT-PDF L1, PDF-2b item 4). */}
             {((desc) => (desc ? (
               <SafeText style={{ ...type.caption, marginTop: -2, marginLeft: 6 }}>{desc}</SafeText>
-            ) : null))(incomeDescShown(settlement, s, ordinaryIncomeLineOf))}
+            ) : null))(incomeDescShown(settlement, s, ordinaryIncomeLineOf, e.incomeSources))}
           </View>
         ))}
       </ChapterPart>

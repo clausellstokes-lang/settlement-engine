@@ -602,6 +602,11 @@ function withGovernment(lines, s) {
   return lines.map((l) => ({ ...l, text: fillAgreement(l.text, { gov }, { gov: person }).replace(/\{gov\}/g, powerNameWithArticle(gov)) }));
 }
 
+/** R1 CRISIS, class 4: the lines of the grievance against the ruler that say people do as they are told. */
+const SAYS_OBEYED = new Set(['L5', 'L12']);
+/** A grievance's lines, less those that say people do as they are told where they do not. @param {DailyLifeSettlement} s @param {keyof typeof COMMONER_RESENTMENTS} branch */
+export const resentmentLinesHere = (s, branch) => (branch === 'legitimacy' && !obeyedHere(s) ? COMMONER_RESENTMENTS[branch].filter((l) => !SAYS_OBEYED.has(l.id)) : COMMONER_RESENTMENTS[branch]);
+
 /**
  * @param {DailyLifeSettlement} s
  * @param {DailyLifeContext} ctx
@@ -613,7 +618,7 @@ function deriveCommonerResentments(s, ctx) {
   const facts = factsFor(s);
   /** @type {Array<keyof typeof COMMONER_RESENTMENTS>} */
   const branches = [];
-  if (GRIEVANCE_BANDS.includes(ctx.causal.bands.public_legitimacy)) branches.push('legitimacy');
+  if (rulersDisliked(s, ctx)) branches.push('legitimacy'); // ROUND 2 (1): the word that Power prints
   // R24-A2 (the chair's R24h, reversing R24a's price-only keep): the food grievance fires only where THE FARE BAND says
   // people go short. A page that prints its place as fed has NO food grievance: a metropolis fed by trade is the common
   // case, and a third of them would have printed one sentence about a price no record holds.
@@ -623,7 +628,7 @@ function deriveCommonerResentments(s, ctx) {
   const house = houseFinder(s);
   const parts = [];
   for (const branch of branches) {
-    const eligible = withGovernment(filterDeclared(COMMONER_RESENTMENTS[branch], { facts, poolId: `dailyLife.commoner_resentments.${branch}`, surface: 'dailyLife' }), s);
+    const eligible = withGovernment(filterDeclared(resentmentLinesHere(s, branch), { facts, poolId: `dailyLife.commoner_resentments.${branch}`, surface: 'dailyLife' }), s);
     const said = sayDeclared(pickNameable(s, eligible, 'commoner_resentments', branch, house, ctx.stated), house, refs, s);
     if (!said) continue;
     const cited = GRIEVANCE_REFS[branch];
@@ -807,7 +812,8 @@ function outsiderParts(s, ctx, stated) {
 
   // R24-A2: the food lens is strained as the fare band says (the band the page prints, where it prints the place fed)
   // the healing lens as the Foundations print "Healing capacity": where the page calls it adequate, no traveller finds the sick ill cared for
-  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => STRAINED_BANDS.includes(n === 'food_production' ? fareBandOf(s, ctx) : ctx.capacities.bands[n])
+  // the hall's lens is silent where the Power page says that the hall is quick (ROUND 2 (1))
+  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => (n !== 'administrative' || !hallIsQuick(s)) && STRAINED_BANDS.includes(n === 'food_production' ? fareBandOf(s, ctx) : ctx.capacities.bands[n])
     && (n !== 'healing' || STRAINED_BANDS.includes(foundationBandShown(s, 'healing_capacity', ctx.causal.bands.healing_capacity))));
   const strained = CAPACITY_NAMES.filter((n) => STRAINED_BANDS.includes(ctx.capacities.bands[n])).length;
   /** @type {Array<{ branch: keyof typeof OUTSIDER_IMPRESSIONS, lens: string|null, lines: ReadonlyArray<{ id: string, text: string }> }>} */
@@ -913,15 +919,20 @@ function beatSayable(s, name) {
 const recentBranch = (branch) => (Object.hasOwn(RECENT_CHANGES, branch) ? /** @type {keyof typeof RECENT_CHANGES} */ (branch) : null);
 
 /**
- * What a crisis leaves behind at the birth whose lines here speak of something else: a debt as taxes lost, a split between the powers
- * as an office nobody obeys, raids as a war. The crisis tells itself on its own pages, so these are not said.
- * @type {Readonly<Record<string, (crises: Set<string>) => boolean>>}
+ * R1 CRISIS, class 15: A TROUBLE OF THE PLACE'S OWN IS NEVER TOLD AS ONE FROM ELSEWHERE. A crisis is also kept as a condition, and which
+ * one has one home, `conditionPromotion.js :: archetypeForStressor`. The `regional_` conditions' lines here all speak of another place ("Religious
+ * trouble elsewhere is unsettling the faithful here."), so a condition that one of the settlement's own crises is kept as is not said: the
+ * crisis tells itself on its own pages. One is true of both: people who arrive were driven from their homes elsewhere. Raids are kept as
+ * a war, and are none.
+ * @param {DailyLifeSettlement} s @param {{ archetype?: unknown, triggeredAt?: { sourceEventType?: unknown } | null }} c @param {Set<string>} crises
+ * @returns {boolean}
  */
-const SPEAKS_OF_ANOTHER = Object.freeze({
-  regional_tax_revenue_disruption: (crises) => crises.has('indebted'),
-  regional_authority_instability: (crises) => crises.has('politically_fractured'),
-  war_pressure: (crises) => crises.has('monster_pressure') && !crises.has('wartime') && !crises.has('under_siege'),
-});
+export function ownTroubleAsAnothers(s, c, crises) {
+  const kept = String(c.archetype ?? '');
+  if (kept === 'war_pressure') return c.triggeredAt?.sourceEventType === 'GENERATION' && crises.has('monster_pressure') && !crises.has('wartime') && !crises.has('under_siege');
+  if (!kept.startsWith('regional_')) return false;
+  return canonStressors(s).some((entry) => archetypeForStressor(entry) === kept && !(entry?.type === 'mass_migration' && migrationDirectionOf(entry) === 'influx'));
+}
 
 /**
  * @param {DailyLifeSettlement} s
@@ -959,7 +970,7 @@ function deriveRecentChanges(s, ctx) {
   const fresh = ctx.conditions.filter((c) => (c.duration?.elapsedTicks ?? 0) < 2);
   const { crises } = printedOf(s);
   for (const c of fresh.slice(0, 2)) {
-    if (c.triggeredAt?.sourceEventType === 'GENERATION' && SPEAKS_OF_ANOTHER[c.archetype]?.(crises)) continue;
+    if (ownTroubleAsAnothers(s, c, crises)) continue;
     const branch = recentBranch(`condition.${c.archetype}`);
     if (!branch || taken.includes(branch)) continue;
     const text = say(branch);
@@ -1204,6 +1215,8 @@ function withCrimeWaveOnTheFloor(facts, s) {
   return /** @type {FactsLike} */ (out);
 }
 import { crimeWaveOnTheFloor } from './display/verySafeLineShown.js'; // SURVEY JOIN ruling E: at the END, so no cited line moves
+import { archetypeForStressor } from './conditionPromotion.js'; import { canonStressors } from './canonicalAccessors.js'; import { migrationDirectionOf } from './crisis/migrationDirection.js'; // R1 CRISIS, class 15
+import { obeyedHere } from './seat/seatState.js'; // R1 CRISIS, class 4
 
 /**
  * WHETHER THE PLACE QUARRELS OVER WHAT RUNS SHORT (ROUND 1, wealth): its scarcity stands among the tensions of today ("hoarders", "price regulators"), or
@@ -1215,3 +1228,21 @@ function goodsRunShort(s) {
   return (Array.isArray(tensions) && tensions.some((t) => t?.type === 'resource_scarcity')) || activeCrisisTypes(s).some((type) => crisisKindOf(type) === 'mass_migration');
 }
 import { activeCrisisTypes, crisisKindOf } from './facts/crisisKind.js'; // at the END, so no cited line moves
+
+// ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/again-defence.md, class 1) ── at the END, so no cited line above moves.
+import { seatLensOf } from './spatial/cohesionWeave.js';
+/** The words of public legitimacy, as Power prints them, under which people hold a grievance against those who rule. */
+const DISLIKED_WORDS = Object.freeze(['Contested', 'Legitimacy Crisis']);
+/**
+ * Whether the page says that those who rule are not well liked: by the printed word, and by the model's band only where a record holds no word.
+ * @param {DailyLifeSettlement} s @param {DailyLifeContext} ctx @returns {boolean}
+ */
+function rulersDisliked(s, ctx) {
+  const label = /** @type {{ powerStructure?: { publicLegitimacy?: { label?: unknown } | null } | null }} */ (s)?.powerStructure?.publicLegitimacy?.label;
+  return typeof label === 'string' && label.trim() ? DISLIKED_WORDS.includes(label.trim()) : GRIEVANCE_BANDS.includes(ctx.causal.bands.public_legitimacy);
+}
+/**
+ * Whether Power says that the hall answers quickly: every line it can print of a seat that answers to one person says so (DS-POW-5, autocrat).
+ * @param {DailyLifeSettlement} s @returns {boolean}
+ */
+const hallIsQuick = (s) => seatLensOf(/** @type {Parameters<typeof seatLensOf>[0]} */ (/** @type {unknown} */ (s)))?.rulingPower === 'autocrat';

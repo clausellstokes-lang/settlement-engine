@@ -238,6 +238,7 @@ export function latentResourcePool(config, settlement) {
   // the conservative legacy fallback.
   const nativeResources = nativeSemanticResourceKeys(
     /** @type {Record<string, unknown>} */ (config || {}),
+    config?.nearbyResources ?? [], // what the record holds is not found again
   );
   const held = new Set(nativeResources.map(normKey));
   // Previously-removed keys — a worked-out vein does not return (JUDGMENT, vetoable).
@@ -759,6 +760,7 @@ export function applyResourceMembershipOutcomeToSettlement(settlement, outcome) 
   const oldCustom = Array.isArray(config.nearbyResourcesCustom) ? config.nearbyResourcesCustom : [];
   const oldNative = nativeSemanticResourceKeys(
     /** @type {Record<string, unknown>} */ (config),
+    oldResources, // the record's own list, which is written back
   );
   const oldNativeDepleted = nativeSemanticDepletedResourceKeys(
     /** @type {Record<string, unknown>} */ (config),

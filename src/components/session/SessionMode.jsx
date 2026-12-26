@@ -357,7 +357,8 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
                   const p = n?.personality;
                   // X-48: the temperament, never the nervous habit (`tell`), which prints nowhere.
                   const temperament = typeof p === 'object' && p ? p.dominant : (typeof p === 'string' ? p : null);
-                  const goal = typeof n?.goal === 'object' && n.goal ? (n.goal.short || n.goal.long) : n?.goal;
+                  const want = npcGoalShownOf(settlement, n)?.goal; // as every page prints it
+                  const goal = typeof want === 'object' && want ? (want.short || want.long) : want;
                   const secret = n?.secret && typeof n.secret === 'object' ? n.secret.what : n?.secret;
                   return (
                     <Entry key={i} name={n?.name || 'Unnamed'} particulars={<>PWR {n?.power || 0}</>}>

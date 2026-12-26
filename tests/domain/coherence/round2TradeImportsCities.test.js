@@ -1,0 +1,21 @@
+/**
+ * tests/domain/coherence/round2TradeImportsCities.test.js: AN IMPORT THE MAKER TAKES OFF IS FELT, in cities. Every line of the imports is taken off
+ * alone (tests/helpers/round2TradeImports.js): somebody goes short or something is dearer, or the reason that nobody can feel it is known. Nothing gets cheaper for
+ * it, no line joins, no house without its stuff goes unmarked, no household makes a thing of nothing, and put back it is the place it was.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+import { importsTakenOff } from '../../helpers/round2TradeImports.js';
+
+/** The births of each size. @type {ReadonlyArray<readonly [string, ReadonlyArray<number>]>} */
+const BIRTHS = [['city', [0, 1, 2, 3, 4, 5, 6, 7]]];
+
+describe.each(BIRTHS)('%s: each import taken off alone', (size, births) => {
+  /** @type {Awaited<ReturnType<typeof importsTakenOff>>} */ let found;
+  beforeAll(async () => { found = await importsTakenOff(size, births); }, 180000);
+  test('somebody feels it', () => { expect(found.asked).toBeGreaterThan(births.length); expect(found.silent).toEqual([]); });
+  test('nothing of it is cheaper, and no line joins', () => { expect(found.cheaper).toEqual([]); expect(found.joined).toEqual([]); });
+  test('whoever works with it and has too little is marked', () => { expect(found.unmarked).toEqual([]); });
+  test('no household makes it of nothing', () => { expect(found.homespun).toEqual([]); });
+  test('what only passes through is stopped with it', () => { expect(found.passing).toEqual([]); });
+  test('put back, the place is as it was', () => { expect(found.back).toEqual([]); });
+});

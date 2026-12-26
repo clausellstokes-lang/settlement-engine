@@ -778,7 +778,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       narrative = `${say(merc)} now ${verb(merc, 'has', 'have')} more say here than ${say(rel)} ${verb(rel, 'has', 'have')}. Merchants pay for churches, ${!defenseFacts || defenseFacts.hasHospital ? 'hospitals' : 'charities'} and indulgences, and they set the terms.`; // F1: a hospital only where one stands
     } else {
       type = 'dependent';
-      narrative = `The money of ${say(merc)} pays for the charity of ${say(rel)}, and the charity keeps the poor quiet. Neither side likes the arrangement.`;
+      narrative = `The money of ${say(merc)} pays for the charity of ${say(rel)}, and the charity helps the poor through a bad week. Neither side likes the arrangement.`;
     }
 
     addRel({ pair: [merc.faction, rel.faction], type, direction: 'stable', narrative });

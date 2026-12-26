@@ -6,13 +6,14 @@
  * one they prove there is available), and a siege in force, under which no resource outside the walls is called abundant.
  * Pure. The caller orders each list by the names it prints.
  */
+import { settingsStanding } from '../facts/groundsStanding.js';
 import { impliedGroundsOnPage } from '../facts/houseInputAtHand.js';
 import { resourceStateOf } from '../supply/resourceState.js';
 import { tradeStoppedHere } from './chainStateShown.js';
 
 /** @param {any} settlement @returns {{ abundant: string[], available: string[], depleted: string[] }} */
 export function resourcesByState(settlement) {
-  const config = settlement?.config ?? {};
+  const config = settingsStanding(settlement?.config ?? {}); // the grounds that today's road and land allow
   const near = Array.isArray(config.nearbyResources) ? config.nearbyResources : [];
   const implied = impliedGroundsOnPage(settlement);
   const depleted = new Set([...(config.nearbyResourcesDepleted || []), ...implied.used, ...near.filter((/** @type {string} */ key) => resourceStateOf(config, key) === 'depleted')]);
@@ -25,3 +26,6 @@ export function resourcesByState(settlement) {
     depleted: [...depleted],
   };
 }
+
+/** Every resource that the Resources page prints, in any state: what a change is said to add or to remove is read here. @param {any} settlement @returns {string[]} */
+export const resourcesPrinted = (settlement) => { const said = resourcesByState(settlement); return [...new Set([...said.abundant, ...said.available, ...said.depleted])]; };

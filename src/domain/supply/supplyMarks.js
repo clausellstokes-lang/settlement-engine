@@ -18,7 +18,7 @@
  * @enforced-by tests/domain/supply/supplyMarks.test.js
  */
 import { GOODS_NUMBERS as NUM, GOODS_TABLE, MANY_CRAFTS } from '../../data/goodsTable.js';
-import { SERVICE_INPUTS } from '../../data/serviceInputs.js';
+import { HOUSE_NEEDS_STRUCK, SERVICE_INPUTS } from '../../data/serviceInputs.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
 import { supplyGoodsOfName } from '../../data/supplyGoods.js';
 import { CHAIN_DEPS } from '../../data/supplyLineTables.js';
@@ -87,10 +87,15 @@ function livesByRoad(lines) {
   return lines.reduce((sum, line) => sum + weight(line) * line.from, 0) >= NUM.fromOutside * lines.reduce((sum, line) => sum + weight(line), 0);
 }
 
-/** A line of wares nobody asked for in the account (food, or a house that is stopped): how the best supplied of them stands here. @param {GoodsAccount} account @param {string[]} any */
-function lackOfAny({ goods }, any) {
-  const ware = any.reduce((best, w) => (goods[w].there > goods[best].there ? w : best));
-  const { there, from } = goods[ware];
+/**
+ * A line of wares nobody asked for in the account (food, or a house that is stopped): how the best supplied of them stands here.
+ * @param {GoodsAccount} account @param {string[]} any @param {string} [into] what they go into: brewers get of the grain what the mills leave
+ */
+function lackOfAny({ goods, plan }, any, into) {
+  const thereOf = (/** @type {string} */ w) => (w === 'grain' && into ? Math.min(goods.grain.there, plan.grainFor(into)) : goods[w].there);
+  const ware = any.reduce((best, w) => (thereOf(w) > thereOf(best) ? w : best));
+  const { from } = goods[ware];
+  const there = thereOf(ware);
   return lackOf([{ ware, asked: 1, there, brought: there * from }]);
 }
 
@@ -117,8 +122,11 @@ function lacksOf(account, grounds, id) {
   // Where an import was taken off, a ware it makes that the place has without it serves in its stead, if its recipe says so: a butcher has the game of his own woods.
   const { barred, absent } = account.plan;
   const served = (/** @type {Lack | null} */ lack) => !!lack && barred?.has(lack.ware) === true
-    && recipe.needs.map(waresOf).some((line) => line.includes(lack.ware) && line.some((w) => w !== lack.ware && made.includes(w) && !absent?.has(w)));
-  const makings = inputs.map((lines) => lines.map(({ parts }) => lackOf(parts)).map((lack) => (served(lack) ? null : lack))).filter((lines) => lines.length);
+    && recipe.needs.map(waresOf).some((line) => line.includes(lack.ware) && line.some((w) => w !== lack.ware && made.includes(w) && !absent?.has(w) && account.goods[w].there >= NUM.scant));
+  // Of what the settlement never asks of the account the house still makes for whoever comes: a village's tailor without cloth sews nothing.
+  const cut = (/** @type {ReadonlyArray<string>} */ any) => !!barred?.size && any.some((w) => account.goods[w].cut);
+  const unasked = made.map((w, at) => (inputs[at].length || wins.length ? [] : (GOODS_TABLE[w].of || []).filter(({ any }) => cut(any)).map(({ any }) => lackOfAny(account, [...serving(account.plan, any)], w))));
+  const makings = inputs.map((lines, at) => [...lines.map(({ parts }) => lackOf(parts)), ...unasked[at]].map((lack) => (served(lack) ? null : lack))).filter((lines) => lines.length);
   const stops = makings.every((lines) => lines.some((lack) => lack?.state === 'stopped'));
   for (const lack of makings.flat()) keep(lack, stops);
 
@@ -127,7 +135,8 @@ function lacksOf(account, grounds, id) {
   const asked = account.asks.filter(({ house }) => house === id);
   /** What it needs beside: how much it asks for, and the part of it that comes from outside. @type {Weighed[]} */
   const beside = [];
-  for (const line of SERVICE_INPUTS[id]?.needs || recipe.needs) {
+  const struck = barred?.size && Object.hasOwn(HOUSE_NEEDS_STRUCK, id) ? HOUSE_NEEDS_STRUCK[id].filter((line) => line.some((w) => barred.has(w))) : [];
+  for (const line of [...(SERVICE_INPUTS[id]?.needs || recipe.needs), ...struck]) {
     const any = waresOf(line);
     if (!any.length || any.some((w) => intoMade.has(w) || made.includes(w) || won.includes(w))) continue;
     const own = asked.find((ask) => ask.any.some((w) => any.includes(w)) && ask.parts.some((part) => part.asked > NUM.nothing));

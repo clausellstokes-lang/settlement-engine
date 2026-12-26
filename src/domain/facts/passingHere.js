@@ -7,6 +7,7 @@
  *
  * @enforced-by tests/data/passingTrade.test.js, tests/build/supplyTablesLazy.test.js
  */
+import { groundsStandingOf } from './groundsStanding.js';
 import { chainCarrierOf } from './chainCarrier.js';
 import { PASSING_TRADE, PASSING_ROUTES } from '../../data/passingTrade.js';
 import { supplyGoodsOfName } from '../../data/supplyGoods.js';
@@ -126,7 +127,7 @@ export function passingTradeOf(chain, record) {
   const c = /** @type {{ chainId?: unknown, entrepot?: unknown, resourceKey?: unknown, } | null} */ (chain && typeof chain === 'object' ? chain : null);
   if (!c || c.entrepot !== true || !['transit', 'none'].includes(chainCarrierOf(c, record).kind)) return null;
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null, economicState?: { tradeAccess?: unknown } | null }} */ (record && typeof record === 'object' ? record : {});
-  if (typeof c.resourceKey === 'string' && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(c.resourceKey)) return null;
+  if (typeof c.resourceKey === 'string' && groundsStandingOf(s.config).map(String).includes(c.resourceKey)) return null;
   const id = String(c.chainId ?? '');
   const houses = passingHousesOf(id, liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)), s.config?.tradeRouteAccess ?? s.economicState?.tradeAccess);
   if (houses.length === 0) return null;

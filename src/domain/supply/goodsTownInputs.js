@@ -62,9 +62,9 @@ import { goodsOfListName } from './listNameGoods.js';
  * @typedef {{ size: number, crises: string[], direction: string | null, open: number, carriage: number, people: Points, home: Points, homeWhole: Points, usual: Points,
  *   asks: Ask[], makes: Points, toOrder: Points, makers: Record<string, Array<{ house: string, points: number }>>, land: Points, thin: Points,
  *   grain: GrainShare, surplus: boolean, mostWork: (ware: string, need: number) => number, grainFor: (ware: string) => number, arrives: (ware: string) => number,
- *   smuggled: number, store: number, kinds: Points, offRoad?: boolean, barred?: ReadonlySet<string>, stays?: ReadonlySet<string>, absent?: ReadonlySet<string> }} GoodsPlan
+ *   smuggled: number, store: number, kinds: Points, offRoad?: boolean, barred?: ReadonlySet<string>, stays?: ReadonlySet<string>, absent?: ReadonlySet<string>, unmade?: ReadonlySet<string> }} GoodsPlan
  * `offRoad`: no great road leads here; `barred`: what nothing brings any more; `stays`: what nobody carries away any more; `absent`: what no
- * line names and nothing here gives, asked only as a stand-in for what is barred (goodsAccount.js :: sidesOf; `serving`)
+ * line names and nothing here gives, asked only as a stand-in for what is barred (goodsAccount.js :: sidesOf; `serving`); `unmade`: what no household makes any more, for want of the stuff
  */
 
 /** The wares, from raw to finished. */
@@ -112,6 +112,20 @@ export function waresBroughtBy(label) {
   const own = waresOfLabel(label);
   return own.length ? own : [...new Set([...neededAs(label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()), ...waresOf(wantedAs(label))])];
 }
+/**
+ * The labels that name no ware of the table though goods stand behind them, and what is missing once their maker takes them off. Read there alone: at a birth, and
+ * on every page, such a line brings nothing anybody counts. @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ */
+const STRUCK_WARES = Object.freeze({
+  'luxury materials': Object.freeze(['gems']), 'preserved provisions': Object.freeze(['salted_fish']), 'spices and rare aromatics': Object.freeze(['incense']),
+  copper: Object.freeze(['copper']), 'lead and tin': Object.freeze(['copper']), 'tin and lead': Object.freeze(['copper']), 'tin and copper ingots': Object.freeze(['copper']),
+  'tin from western mines': Object.freeze(['copper']), 'bronze casting materials': Object.freeze(['copper']),
+});
+/** What a line of the imports brings, asked where one is taken off. @param {string} label @returns {ReadonlyArray<string>} */
+const broughtWhereStruck = (label) => {
+  const bare = label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase();
+  return Object.hasOwn(STRUCK_WARES, bare) ? STRUCK_WARES[bare] : waresBroughtBy(label);
+};
 /** What is made of a ware in one step and serves whoever asks for it. Tools do not serve a smith who asks for iron. @type {Readonly<Record<string, string>>} */
 const SERVES_AS = Object.freeze({ grain: 'flour', stone: 'cut_stone', timber: 'sawn_timber' });
 /** The one cloth whose name says what it is of: it brings the wool that weavers ask for. */
@@ -301,12 +315,12 @@ export function struckByLabel(config, imports) {
   const named = (/** @type {unknown} */ labels) => arr(labels).filter((label) => typeof label === 'string');
   const holds = (/** @type {unknown} */ labels, /** @type {string} */ label) => named(labels).some((l) => l.toLowerCase() === label.toLowerCase());
   const asked = new Set(named(added).filter((label) => label !== LUXURIES).flatMap(waresOfLabel));
-  const stays = new Set(importsThatStand(config, imports).flatMap((label) => (FROM_AFAR.has(label) ? ['foreign_luxuries'] : waresBroughtBy(label))));
+  const stays = new Set(importsThatStand(config, imports).flatMap((label) => (FROM_AFAR.has(label) ? ['foreign_luxuries'] : broughtWhereStruck(label))));
   return named(removed).map((label) => {
     const side = holds(removedImports, label) ? 'imports' : holds(removedExports, label) ? 'exports' : null;
     const afar = FROM_AFAR.has(label);
     const own = afar ? (side === 'imports' ? ['foreign_luxuries'] : []) : waresOfLabel(label);
-    const brings = afar || own.length || side === 'exports' ? own : waresBroughtBy(label).slice(0, 1);
+    const brings = afar || own.length || side === 'exports' ? own : waresBroughtBy(label).length ? waresBroughtBy(label).slice(0, 1) : [...broughtWhereStruck(label)];
     const wares = (side === 'imports' && brings.includes('grain') && !asked.has('grain') && !stays.has('grain') && !brings.includes('animal_feed') ? [...brings, 'animal_feed'] : brings).filter((w) => !asked.has(w) && (side === 'exports' || !stays.has(w))).sort(byCode);
     return { label, wares, side: /** @type {StruckLine['side']} */ (side) };
   });
@@ -319,7 +333,7 @@ export function struckByLabel(config, imports) {
 export function namesTakenOff(words, config, imports) {
   if (!config?.customTradeGoods) return false;
   const off = new Set(struckLines(config, imports).flatMap(({ side, wares }) => (side === 'exports' ? [] : wares)));
-  return off.size > 0 && String(words).replace(/\([^)]*\)/g, '').split(/\s*[+/,]\s*|\s+(?:and|or)\s+/).filter(Boolean).some((good) => waresBroughtBy(good.trim()).some((w) => off.has(w)));
+  return off.size > 0 && String(words).replace(/\([^)]*\)/g, '').split(/\s*[+/,]\s*|\s+(?:and|or)\s+/).filter(Boolean).some((good) => broughtWhereStruck(good.trim()).some((w) => off.has(w)));
 }
 
 /**
@@ -360,7 +374,7 @@ export function goodsTownOf(record, quietFood) {
     food: townFood(record?.economicState?.foodSecurity), quietFood: townFood(quietFood),
     crises: [...new Set([...arr(config.stressTypes), ...arr(config.intendedStressTypes)].filter((c) => typeof c === 'string'))].sort(byCode),
     direction: migrationDirectionOfConfig(config), struck,
-    ...(struck.length ? { named: [...new Set([...arr(tradeEditsOf(config).imports), ...importsThatStand(config, record?.economicState?.primaryImports)].filter((l) => typeof l === 'string').flatMap(waresBroughtBy))] } : {}),
+    ...(struck.length ? { named: [...new Set([...arr(tradeEditsOf(config).imports), ...importsThatStand(config, record?.economicState?.primaryImports)].filter((l) => typeof l === 'string').flatMap(broughtWhereStruck))] } : {}),
   };
 }
 

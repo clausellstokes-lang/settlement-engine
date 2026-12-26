@@ -8,6 +8,8 @@ import { plotHookText } from '../../lib/proseSeams.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
 import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
+import { coherenceNotePrinted } from '../../domain/display/coherenceNotePrinted.js';
+import { writtenFor } from '../../domain/display/writtenWords.js';
 import { curlyMarks } from '../../domain/display/curlyMarks.js';
 
 export function cap(s) {
@@ -82,7 +84,7 @@ export function label(item) {
 export function noteText(item) {
   if (!item) return '';
   if (typeof item === 'string') return humanize(item);
-  if (item.note) return String(item.note);
+  if (item.note) return String(writtenFor(item, 'note') ?? coherenceNotePrinted(String(item.note))); // the page's own words (ROUND 2, trade 1); what somebody wrote stands as written
   if (item.reason) {
     const who = item.institution || item.group;
     const suggested = Array.isArray(item.suggested) && item.suggested.length

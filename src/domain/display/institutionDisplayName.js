@@ -325,6 +325,7 @@ export const SERVICE_SPELLINGS = Object.freeze({
   'Emergency defense':          'Emergency defence',
   'Perimeter defense':          'Perimeter defence',
   'Lumber milling':             'Timber milling',
+  'Grain milling (a day away)': 'Grain milling (elsewhere)', // round 1 of 2026-12-25, place.md class 13: the mill is a neighbour's, and no page knows how far
   'Organised games':            'Organized games',
   'Price stabilisation':        'Price stabilization',
   'Seasonal specialties':       'Seasonal specialities',

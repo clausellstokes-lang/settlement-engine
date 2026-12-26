@@ -249,7 +249,9 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
         // `tests/generators/bar8Scenes.test.js`
         // A twin that NEEDS a failed source is that state's own, not the trade's (the half empty pens where the herds failed)
         // One that EXCLUDES the market its original needs is the twin of a place with no market: no such place draws both (the herbs by a doorway)
-        : atoms.some((/** @type {string} */ a) => a.startsWith('trade at work')) && !['enchanting', 'market'].some((a) => (t.excludes || []).includes(a)) && !(t.needs || []).some((/** @type {string} */ a) => /^(trade at work|failed)\b/.test(a)) && trade ? 'short' : null;
+        // Round 1, magic: one that EXCLUDES `caster` is the twin of a place where nobody works magic, short or not; its reach is held by
+        // `tests/domain/coherence/round1MagicAfter.test.js`, where each of them prints in a scene
+        : atoms.some((/** @type {string} */ a) => a.startsWith('trade at work')) && !['enchanting', 'market', 'caster'].some((a) => (t.excludes || []).includes(a)) && !(t.needs || []).some((/** @type {string} */ a) => /^(trade at work|failed)\b/.test(a)) && trade ? 'short' : null;
       return state && (state !== 'siege' || sense.key === 'horses') ? { key: sense.key, trade: trade || sense.key, sense, field, pool: sense[field], original, twin: t, state } : null;
     }))).filter(Boolean);
     expect(twins.length, 'the twins of the trades at work').toBeGreaterThan(20);

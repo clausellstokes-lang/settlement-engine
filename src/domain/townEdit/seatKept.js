@@ -28,6 +28,7 @@ import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord
  * @property {boolean} own        they stood for the power itself, and for no house
  * @property {{ role: string, title: string } | null} words   what they were called, where the seat was their only work
  * @property {boolean} wore       their role was the office's word
+ * @property {Rec} [house]        the institution they kept for the lord, where the step made them the lord (`changeOfRuler.js :: crownedByHand`)
  * @property {{ box: string, name: string, folk: { box: string, name: string } | null }} by   the government, by its key and its name in the grid, and the folk's beside it
  * @property {Rec[]} way          the reasons for its way
  * @property {true} [born]       this power held the seat at the birth
@@ -77,6 +78,7 @@ export function rememberSeat(before, s) {
     own: !!after && holder.institution?.kind === 'power' && holder.institution.key === power,
     words: after && after.title !== holder.title ? { role: String(holder.role ?? ''), title: String(holder.title ?? '') } : null,
     wore: !!after && !!seat.title && holder.role === seat.title && holder.title !== holder.role,
+    ...(holder?.institution?.kind === 'house' && after?.institution?.kind === 'power' && after.institution.key === power ? { house: structuredClone(holder.institution) } : {}),
     by: { ...boxNamed(seat), folk: seat.folk ? boxNamed(seat.folk) : null },
     way: structuredClone(list(before.townPlaces?.reasons ?? seat.why?.way)),
     weighs: at < 0 || now.some((row) => nameOf(row) === power) ? null
@@ -126,6 +128,8 @@ export function wordsBack(s, kept, holder) {
   const person = holder && list(s.npcs).find((p) => p.id === holder.id);
   if (!kept || !person) return;
   const title = s.powerStructure?.seat?.title;
+  const { house } = kept; // the house they kept is theirs again, where it still stands and they have found no other work since
+  if (house && person.institution?.kind === 'power' && person.institution.key === kept.power && list(s.institutions).some((i) => i.name === house.key)) person.institution = structuredClone(house);
   if (kept.words && person.title === ownWordIn(kept.power)) Object.assign(person, kept.words);
   else if (kept.wore && title && person.role === person.title) person.role = title;
 }

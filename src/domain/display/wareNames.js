@@ -11,7 +11,7 @@ export const WARE_NAMES = Object.freeze({
   grain: 'grain', livestock: 'livestock', wool: 'wool', flax: 'flax', hops: 'hops', animal_feed: 'animal feed', raw_hides: 'raw hides',
   tallow: 'tallow', beeswax: 'beeswax', honey: 'honey', furs: 'furs', feathers: 'feathers', fish: 'fish', herbs: 'herbs', grapes: 'grapes', foreign_luxuries: 'luxury goods', dates: 'dates',
   camels: 'camels', pack_animals: 'pack animals', timber: 'timber', firewood: 'firewood', peat: 'peat', coal: 'coal', charcoal: 'charcoal',
-  clay: 'clay', stone: 'stone', glass_sand: 'glass sand', iron_ore: 'iron ore', precious_ore: 'precious ore', gems: 'gemstones', salt: 'salt',
+  clay: 'clay', stone: 'stone', glass_sand: 'glass sand', iron_ore: 'iron ore', precious_ore: 'precious ore', copper: 'copper and tin', gems: 'gemstones', salt: 'salt',
   yew_wood: 'yew wood', reeds: 'reeds', sacred_wood: 'sacred wood', ritual_components: 'ritual components',
   recovered_artefacts: 'recovered artefacts', rare_texts: 'rare texts', healing_waters: 'healing waters', mineral_salts: 'mineral salts',
   alum: 'alum', sulfur: 'sulphur', hunting_trophies: 'hunting trophies', dyes: 'dyes', paper: 'paper', incense: 'incense',

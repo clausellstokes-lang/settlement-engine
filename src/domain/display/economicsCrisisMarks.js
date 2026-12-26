@@ -123,9 +123,10 @@ const SIEGE_CURTAILED = 'under_siege:curtailed';
  * An income share's description as the tab prints it: the leaf's mark, then the description of ordinary times.
  * @param {object | null | undefined} town @param {{ source?: unknown, desc?: unknown }} src `economicState.incomeSources[]`
  * @param {((desc: unknown, town: { institutions?: unknown } | null | undefined, reading?: { forgeIdle: boolean }) => string | null) | null} [ordinaryOf] the trade's ordinary line in place of a stored short twin, or null
+ * @param {ReadonlyArray<unknown> | null} [printed] the rows as the page prints them today (`incomesToday.js :: incomeRowsToday`); the stored list where none are handed in
  * @returns {string}
  */
-export function incomeDescShown(town, src, ordinaryOf = null) {
+export function incomeDescShown(town, src, ordinaryOf = null, printed = null) {
   if (isMakersWords(town, src?.desc)) return /** @type {string} */ (src.desc); // QUILLS 1: the maker's own words as written
   const mark = incomeMarkShown(town, /** @type {Record<string, unknown>} */ (src));
   // BAR7-ECON after the second reader (the chair's point (1)): a stored short twin prints only under a mark; an unmarked share
@@ -133,17 +134,17 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, incomeLineHad(soldAwayLineIn(ordinary ?? src?.desc, town), town)), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, incomeLineHad(soldAwayLineIn(ordinary ?? src?.desc, town), town)), town, /** @type {{ source?: unknown, percentage?: unknown }} */ (src), printed))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */
 const LARGEST_CLAIM = ', one of the largest sources of public money', LARGEST_AMONG = 3;
-/** An income is called one of the largest by its share, not by its name: below the first three the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ percentage?: unknown } | null | undefined} src @returns {unknown} */
-function bySize(desc, town, src) {
+/** An income is called one of the largest by its share, not by its name: below the first three printed, or where it brings nothing in today, the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ source?: unknown, percentage?: unknown } | null | undefined} src @param {ReadonlyArray<unknown> | null} printed @returns {unknown} */
+function bySize(desc, town, src, printed) {
   if (typeof desc !== 'string' || !desc.includes(LARGEST_CLAIM)) return desc;
-  const all = /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources;
-  const larger = (Array.isArray(all) ? all : []).filter((row) => Number(row?.percentage) > Number(src?.percentage)).length;
-  return larger < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
+  const all = /** @type {ReadonlyArray<typeof src>} */ (printed ?? /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources ?? []);
+  const own = all.find((row) => row?.source === src?.source) ?? src, share = Number(own?.percentage);
+  return share > 0 && all.indexOf(own) < LARGEST_AMONG && all.filter((row) => Number(row?.percentage) > share).length < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
 }
 
 /** The metal share's title (`crisisDependence.js :: INCOME_TRADE_HOUSES`). */
@@ -363,8 +364,8 @@ export function serviceOutputsOnCard(svc, town, options = {}) {
 }
 /** Who keeps the law and holds the walls: neither is for hire. */
 const NOT_FOR_HIRE = /watch|garrison/i;
-/** Who hires out swords (`computeActiveChains.js`, the row of the same label: the card stands only beside one of them). */
-const FOR_HIRE = /mercenary quarter|free company hall|hireling hall|hired blades/i;
+/** Who hires out swords (`computeActiveChains.js`, the row of the same label: the card stands only beside one of them). A hireling hall hires out torchbearers and porters (ROUND 2, force, 7). */
+const FOR_HIRE = /mercenary quarter|free company hall|hired blades/i;
 /**
  * The institutions a service card names under `Via`: swords are hired from those who hire them out, though the record may file only the watch or the
  * garrison. @param {{ label?: unknown, institutions?: unknown } | null | undefined} svc @param {unknown} town @returns {string[]}
@@ -380,6 +381,16 @@ export function serviceHousesOnCard(svc, town) {
 import { magicalGoodOfferedHere } from './tradeListDisplay.js';
 import { servicesShownOf } from './townOffers.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+
+/**
+ * ROUND 2, force (7): the cards of the service economy as the place bears them. "Military Contracts" stands only beside a house that hires out
+ * swords; a settlement saved before may hold the card for a hireling hall beside the watch. The record keeps its row.
+ * @template T @param {ReadonlyArray<T>} services @param {unknown} town @returns {T[]}
+ */
+export function servicesStanding(services, town) {
+  const forHire = () => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).some((h) => FOR_HIRE.test(String(h?.name ?? '')));
+  return services.filter((svc) => /** @type {{ label?: unknown } | null | undefined} */ (svc)?.label !== 'Military Contracts' || !town || forHire());
+}
 
 /** The harvest row's second sentence (`economy/incomeLineSiblings.js :: OWN_HARVEST_LINE`). */
 const LIVED_BY = ' Most people here live by it.';

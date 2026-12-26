@@ -21,7 +21,7 @@ import { RULES } from '../helpers/pageLaws/law2.mjs';
 import { bandForVariable } from '../../src/domain/causalState.js';
 import { crimeWaveStands, foundationBandShown } from '../../src/domain/display/foundationBandShown.js';
 import { deriveGuardAssessment } from '../../src/domain/display/defenseDisplay.js';
-import { lawBandOf, ownCrimeUnsafe, quietPlaceKeepsLaw } from '../../src/domain/facts/lawBand.js';
+import { lawBandOf, nobodyEnforcesTheLaw, nobodyHoldsTheRule, ownCrimeUnsafe, quietPlaceKeepsLaw } from '../../src/domain/facts/lawBand.js';
 import { readFileSync } from 'node:fs';
 import { GUARD_LAW_FRAMES, GUARD_LAW_SIBLINGS, SIEGE_ORDER_FRAME, guardLineUnderTheLaw, safetyLineSaidOnce } from '../../src/domain/display/guardLineUnderTheLaw.js';
 import { deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
@@ -119,7 +119,11 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
       // WORDS-2, the tenth chair's RULING G9 (1): where the place's own crime makes it Unsafe, the row is capped at `strained`
       const capped = ownCrimeUnsafe(t) && RANK[/** @type {keyof typeof RANK} */ (before)] > RANK.strained;
       if (capped) lowered.push(seed);
-      expect(now, `${seed}: the row's band as before, the quiet place's floor, or the own-crime cap`).toBe(floored || capped ? 'strained' : before);
+      // SET ANEW 2026-12-25 (round 2, force, class 1): "critical" at most where nobody enforces the law, "strained" at most where nobody holds the rule
+      const at = (/** @type {string} */ band, /** @type {string} */ cap) => (RANK[/** @type {keyof typeof RANK} */ (band)] > RANK[/** @type {keyof typeof RANK} */ (cap)] ? cap : band);
+      const enforced = nobodyEnforcesTheLaw(t) ? at(before, 'critical') : before;
+      const ruled = nobodyHoldsTheRule(t) ? at(enforced, 'strained') : enforced;
+      expect(now, `${seed}: the row's band as before, the quiet place's floor, or one of the caps`).toBe(floored ? 'strained' : capped ? at(ruled, 'strained') : ruled);
     });
     expectNoSeedFailures(failures);
     // WORDS-2 G9 (1): the own-crime cap lowers 7 of the 720 (measured at 0ec96f13d8 with the cap)

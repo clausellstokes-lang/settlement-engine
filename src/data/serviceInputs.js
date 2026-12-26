@@ -291,7 +291,11 @@ export const SERVICE_NEEDS_STRUCK = frozen({
   ...lines([['bar_iron'], ['rope']], ['Repair and refit', 'Dry dock']),
   ...lines([['raw_hides']], ['Hide processing']),
   ...lines([['foreign_luxuries']], ['High-end retail', 'Exotic imports', 'Exotic goods']),
+  ...lines([['copper']], ['Alloy production', 'Precision metalwork']),
 });
+
+/** The same for an institution: what it works with that its recipe does not name, missed only once the maker took it off the imports. @type {Readonly<Record<string, ReadonlyArray<ReadonlyArray<string>>>>} */
+export const HOUSE_NEEDS_STRUCK = frozen({ specialized_metalworkers: [['copper']] });
 
 /** The part of a good that no row names, and of the one thing served where a meal is drink or bread alone. */
 export const GOOD_SHARE_ELSE = .1;

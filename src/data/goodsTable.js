@@ -73,6 +73,7 @@ export const GOODS_TABLE = frozen({
   glass_sand: { wait: true, use: 0.05, also: ['sand'], bought: [1, 1, 1, 1, 1, 1] },
   iron_ore: { wait: true, use: 0.1, bought: [1, 1, 1, 1, 1, 1] },
   precious_ore: { wait: true, use: 0.05, bought: [1, 1, 1, 1, 1, 1] },
+  copper: { wait: true, use: 0 },
   gems: { wait: true, use: 0.1, asked: 0.05, bought: [1, 1, 1, 1, 1, 1] },
   salt: { wait: false, use: 1, bought: [1, 1, 1, 1, 1, 1] },
   yew_wood: { wait: true, use: 0.05, also: ['ash_wood'], bought: [1, 1, 1, 1, 1, 1] },

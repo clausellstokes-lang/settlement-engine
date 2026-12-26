@@ -55,7 +55,8 @@ const magicRealm = (/** @type {number} */ arcanePower) => ({
   // Re-keyed settlement.factions -> powerStructure.factions (PEOPLE-LAND cure, 2026-11-07): lane 5A (053283dfd)
   // deleted the NPC grouping's fallback from factionProfile.js :: deriveAllFactionProfiles; the powers decide the band.
   powerStructure: { factions: [{ name: "Mages' Guild", power: arcanePower }] },
-  economicState: { activeChains: [{ chainId: 'spellcasting', label: 'Spellcasting Services' }, { chainId: 'magical_goods', label: 'Magical Items & Enchanting' }] },
+  // round 1, magic: integral is a weight, so magic makes a fifth of this realm's income
+  economicState: { incomeSources: [{ source: 'Arcane Industry', percentage: 20 }], activeChains: [{ chainId: 'spellcasting', label: 'Spellcasting Services' }, { chainId: 'magical_goods', label: 'Magical Items & Enchanting' }] },
 });
 
 const sumOf = (/** @type {Record<string, number>} */ c) => Object.values(c).reduce((a, b) => a + b, 0);
