@@ -103,6 +103,8 @@ function collectionDifferences(spec, a, b, out) {
     if (!mb.has(k)) { out.push({ op: 'remove', thing: thing(k), at: `${name}[${k}]` }); continue; }
     const next = mb.get(k);
     for (const f of keysOf(item, next)) {
+      // the ledger's mark on a line of a person's card that its maker chose (src/domain/people/chosenLines.js) comes with the line, which the delta lists
+      if (spec.kind === 'person' && (f === '_userEdits' || f === '_authored') && keysOf(item, next).some((g) => !g.startsWith('_') && !sameJson(item[g], next[g]))) continue;
       if (!sameJson(item[f], next[f])) out.push({ op: 'change', thing: thing(k), field: f, at: `${name}[${k}].${f}` });
     }
   }
@@ -143,13 +145,9 @@ export function differences(before, after) {
 
 const sameThing = (x, y) => x.kind === y.kind && x[THING_KINDS[x.kind]] === y[THING_KINDS[y.kind]];
 
-/** The lines of a card a maker chooses or types, by the field each is stored in. */
-const LINES_BY_HAND = new Set(['plotHooks', 'secret', 'presentation', 'goal', 'activeConstraint']);
 function covers(line, diff) {
   if (!line || !line.thing || !sameThing(line.thing, diff.thing) || line.op !== diff.op) return false;
   if (diff.op !== 'change') return true;
-  // whose words a line holds (`handLines`) is told with the line itself, never by a line of its own (the second readers' 1, 2026-12-25)
-  if (diff.field === 'handLines') return LINES_BY_HAND.has(line.field);
   return line.field === undefined || line.field === diff.field;
 }
 

@@ -272,7 +272,7 @@ async function publicProseForRow(entry) {
     const memberOverrides = privateLink ? null : (handed ? entry.memberOverrides : row.overrides);
     return {
       data: isRecord(settlement) ? composePublicProse(settlement, { memberOverrides }) : null,
-      ai: isRecord(aiSettlement) ? composePublicProse(aiSettlement, { memberOverrides }) : null,
+      ai: isRecord(aiSettlement) ? composePublicProse(aiSettlement, { memberOverrides, stored: isRecord(settlement) ? settlement : null }) : null,
     };
   } catch {
     return { data: null, ai: null };

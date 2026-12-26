@@ -498,6 +498,10 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/people/linesThatFit.js',
   '/src/domain/voices/roots.js', // where a person comes from and whom they are married to: read by the lines of the people, by the lazy cards and the rumours
   '/src/domain/voices/bonds.js',
+  // The same ring (round 1 of 2026-12-25): the hooks of a crisis, which a generator reads, name a house and say a line of the dead by these two, and
+  // both read the houses' names, which ride here. @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/display/houseNamedPlainly.js',
+  '/src/domain/display/riteOfTheDead.js',
   '/src/domain/dossier/powerStrata.js',
   '/src/domain/dossier/seatHolder.js',
   '/src/domain/entities/factionRoleCatalog.js',

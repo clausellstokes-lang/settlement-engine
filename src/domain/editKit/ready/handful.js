@@ -1,6 +1,7 @@
 /**
  * domain/editKit/ready/handful.js: WHAT EVERY READY TEXT PASSES, WHATEVER ITS KIND (QUILLS 2), and the turn's five out of what passes.
  *   - its size's own word (`speakTierNoun`) and its culture's own (`churchLineShown`): a pick stands as words, and no page reads it again;
+ *   - where the dead are burned, nothing that speaks of a grave still;
  *   - no token left unfilled, no more letters than a field may hold;
  *   - never a text the settlement prints already, by its record or by its maker's own words elsewhere, nor another of the list;
  *   - the house's spelling, once it is chosen (`speltSo`);
@@ -16,6 +17,7 @@ import { factsOf } from '../../facts/factsOf.js';
 import { speakTierNoun } from '../../display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../display/stateProse/weaveBlock.js';
 import { churchLineShown } from '../../display/churchLinesElsewhere.js';
+import { burnsItsDead, speaksOfGraves } from '../../display/riteOfTheDead.js';
 import { curly } from '../../display/townText.js';
 import { liveInstitutions } from '../../institutions/institutionRoster.js';
 import { recordBatteryFindings } from '../../../generators/recordBatteryFindings.js';
@@ -116,11 +118,14 @@ export function handfulOf({ settlement, address, said, own }, rows, turn) {
   const books = [printedIn(settlement), ...(said ? [printedIn(said, (own || []).map(bare))] : [])];
   const printed = { has: (/** @type {string} */ text) => books.some((b) => b.has(text)) };
   const key = `${seedOf(settlement)}::ready::${address}`;
+  const burns = burnsItsDead(settlement);
   /** @type {Set<string>} */
   const held = new Set();
   const fit = rows
     .map((r) => ({ lay: r.lay.map((l) => ({ ...l, words: speak(l.words) })), words: speak(r.words), lead: r.lead && speak(r.lead), kin: r.kin, choice: r.choice }))
     .filter((r) => {
+      // where the dead are burned, a line that still speaks of a grave after the door is no line of this place
+      if (burns && [r.words, ...r.lay.map((l) => l.words)].some(speaksOfGraves)) return false;
       const id = bare(r.words);
       const first = r.lay.find((l) => l.words)?.words;
       if (!id || !first || held.has(id) || r.lay.some((l) => l.words.length > FIELD_LETTERS || /[{}]|undefined|\[object/.test(l.words))) return false;

@@ -26,11 +26,11 @@ export function ConflictEntry({ conflict: c, settlement = null, reader = false }
   const [one, other] = [c.parties?.[0], c.parties?.[1]];
   return (
     <Entry className="lk-power-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<RegisterMentions text={one} structural /> against <RegisterMentions text={other} structural />{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{writtenFor(c, 'issue') ?? c.issue}</FieldWords></> : ''}
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<RegisterMentions text={one} structural /> against <RegisterMentions text={other} structural />{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{writtenFor(c, 'issue') ?? riteLineShown(c.issue, settlement)}</FieldWords></> : ''}
         {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${one} against ${other}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
-      {!c.issue && (c.desc || c.description) && <p><RegisterMentions text={c.desc || c.description} /></p>}
+      {!c.issue && (c.desc || c.description) && <p><RegisterMentions text={riteLineShown(c.desc || c.description, settlement)} /></p>}
       <PointPeopleLine settlement={settlement} conflict={c} reader={reader} />
-      {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><RegisterMentions text={writtenFor(c, 'stakes') ?? c.stakes} /></FieldWords></p>}
+      {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><RegisterMentions text={writtenFor(c, 'stakes') ?? riteLineShown(c.stakes, settlement)} /></FieldWords></p>}
     </Entry>
   );
 }
@@ -50,3 +50,4 @@ export default function PowerConflicts({ settlement, reader }) {
     </div>
   );
 }
+import { riteLineShown } from '../../../../domain/display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves

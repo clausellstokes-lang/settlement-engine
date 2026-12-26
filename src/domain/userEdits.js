@@ -54,7 +54,7 @@
 import { wallClockNow } from './clock.js';
 
 /**
- * @typedef {{ value?: unknown, originalValue?: unknown, editedAt?: string }} EditRecord
+ * @typedef {{ value?: unknown, originalValue?: unknown, editedAt?: string, picked?: boolean }} EditRecord
  * @typedef {{ _userEdits?: Record<string, EditRecord>, _authored?: boolean, name?: string, faction?: string, [key: string]: unknown }} EditableEntity
  */
 
@@ -219,11 +219,34 @@ export function applyUserEdit(entity, path, newValue, options = {}) {
     // Subsequent edit: update value + timestamp, KEEP originalValue.
     entity._userEdits[path].value = newValue;
     entity._userEdits[path].editedAt = editedAt;
+    delete entity._userEdits[path].picked;
   }
 
   setAtPath(entity, path, newValue);
   entity._authored = true;
   return entity;
+}
+
+/**
+ * MARK a line that a change has already written as the maker's: the same record an edit writes, whose original is the line that stood before it
+ * (the first mark's, where the line is marked already). The page of one person writes a card so (`people/chosenLines.js`).
+ * @param {EditableEntity} entity @param {string} path @param {unknown} originalValue @param {string} editedAt
+ * @param {boolean} [picked] whether the line is one of a list, and not the maker's own words
+ */
+export function markUserEdit(entity, path, originalValue, editedAt, picked = false) {
+  const ledger = ledgerOf(entity) || {};
+  const first = isEdited(entity, path) ? ledger[path].originalValue : originalValue;
+  entity._userEdits = { ...ledger, [path]: { value: getAtPath(entity, path), ...(first === undefined ? {} : { originalValue: first }), editedAt, ...(picked ? { picked } : {}) } };
+  entity._authored = true;
+}
+
+/** The mark of one line taken off, the line itself left as it stands: it is the engine's again. @param {EditableEntity} entity @param {string} path */
+export function forgetUserEdit(entity, path) {
+  if (!isEdited(entity, path)) return;
+  const { [path]: _gone, ...rest } = /** @type {Record<string, EditRecord>} */ (ledgerOf(entity));
+  if (Object.keys(rest).length) { entity._userEdits = rest; return; }
+  delete entity._userEdits;
+  delete entity._authored;
 }
 
 /**
@@ -299,6 +322,8 @@ export function revertUserEdit(entity, path) {
   const bare = !!record && typeof record === 'object' && !('value' in record) && !('originalValue' in record);
   if (!bare) setAtPath(entity, path, record?.originalValue);
   delete entity._userEdits[path];
+  // a secret and what hangs on it were written together, and go back together
+  if (path === 'secret.what' && entity._userEdits['secret.stakes']) return revertUserEdit(entity, 'secret.stakes');
 
   if (Object.keys(entity._userEdits).length === 0) {
     delete entity._userEdits;

@@ -24,6 +24,7 @@ import { eventIdFor } from '../dossier/entityLinks.js';
 import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
 import { effectOfToday } from './effectsOfToday.js'; import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
+import { madeFrom } from './storedRecord.js';
 
 /** @typedef {Record<string, unknown>} Row */
 
@@ -239,7 +240,7 @@ export function withHistoryShown(settlement) {
       key === 'description' ? eventLineBeside(spelled(toldToday(row)), {}, h) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
   };
   const moved = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
-  const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, history })) : settlement;
+  const out = moved ? madeFrom(/** @type {T} */ (/** @type {unknown} */ ({ ...s, history })), s) : settlement;
   MEMO.set(s, out);
   if (moved) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), out);
   return out;

@@ -19,6 +19,7 @@ import { buildViewModel } from '../pdf/lib/viewModel.js';
 import { buildFoundryModuleFiles } from './moduleBuilder.js';
 import { buildZip } from './zip.js';
 import { withOwnWords } from '../domain/editKit/ownWords.js';
+import { madeFrom } from '../domain/display/storedRecord.js';
 import { track, EVENTS } from '../lib/analytics.js';
 
 export async function generateFoundryModule(settlement, options = {}) {
@@ -44,7 +45,7 @@ export async function generateFoundryModule(settlement, options = {}) {
   // Canonical-shape adapter at the export boundary — same doctrine as the PDF
   // (saves from before the version stamps normalize here once).
   const opened = openSettlement(settlement);
-  const normalized = withOwnWords(opened, dossierEdits);
+  const normalized = madeFrom(withOwnWords(opened, dossierEdits), settlement); // the rumours are the stored settlement's
 
   const vm = buildViewModel({
     settlement: normalized, aiSettlement: withOwnWords(foldSeat(aiSettlement, { twin: opened }), dossierEdits), aiDailyLife, narrativeMode,

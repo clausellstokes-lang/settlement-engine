@@ -223,7 +223,7 @@ describe('what the second readers found (2026-12-25)', () => {
     const young = { physical: { age: 'early twenties', feature: 'bitten fingernails' }, secret: { what, stakes: 'x' } };
     expect(one(young).secret.what).not.toBe(what); // anchored: the same card with the mark of the editor keeps it on the next lines
     for (const path of ['secret.what', 'secret.stakes']) expect(one({ ...young, _userEdits: { [path]: { value: what, originalValue: 'y' } } }).secret.what).toBe(what);
-    expect(one({ ...young, handLines: ['secret'] }).secret.what).toBe(what);
+    expect(one({ ...young, _userEdits: { 'secret.what': { picked: true } } }).secret.what).toBe(what);
   });
   test('no two rows of a kind say the same where the two do not share a work', () => {
     for (const [key, kind] of Object.entries(STRESS_ECONOMIC_EFFECTS)) {

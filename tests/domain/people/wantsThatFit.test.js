@@ -36,7 +36,7 @@ describe('a stored want', () => {
     for (const card of [
       person('Informal elder consensus', 'Get the informal elder consensus a new roof.', solvency('Informal elder consensus')),
       person('Informal elder consensus', 'Get the informal elder consensus through the season without borrowing.', solvency('Informal elder consensus'), { _userEdits: { goal: { value: 'x' } } }),
-      person('Informal elder consensus', 'Get the informal elder consensus through the season without borrowing.', solvency('Informal elder consensus'), { handLines: ['goal-short'] }), // chosen on the person's page
+      person('Informal elder consensus', 'Get the informal elder consensus through the season without borrowing.', solvency('Informal elder consensus'), { _userEdits: { 'goal.short': { picked: true } } }), // chosen on the person's page
     ]) expect(settled(card)).toBe(card);
   });
   test('of a debt told from the wrong end is told from the right one, of the same person', () => {

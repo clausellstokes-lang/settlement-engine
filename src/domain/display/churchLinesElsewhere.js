@@ -31,6 +31,7 @@ import { HOUSE_LABEL_WORDS, earlierPrintedNames, institutionEarlierLabel, instit
 import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
 import { HOUSE_NAME_LINES_BY_CULTURE } from '../../data/houseNameLinesByCulture.js';
 import { HOUSE_ROLE_WORDS_BY_CULTURE } from '../../data/houseRoleWordsByCulture.js';
+import { RITE_LINES } from '../../data/riteLines.js';
 
 export { HOUSE_NAMES_BY_CULTURE };
 
@@ -214,7 +215,32 @@ export function churchLineShown(line, record) {
   const named = houseLines ? phrasesShownIn(houseLines, placed, record, HOUSE_LINES_POOL) : placed;
   const rows = !churchWordsHeld(record) ? CHURCH_PHRASES_ELSEWHERE : !churchNameHeld(record) ? CHURCH_HOUSE_PHRASES
     : resolveSettlementCulture(record) == null ? [] : CATHEDRAL_PHRASES;
-  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(rows, named, record)));
+  return /** @type {T} */ (/** @type {unknown} */ (riteLineShown(phrasesShownIn(rows, named, record), record)));
+}
+
+const BURNS = /\b(?:cremation|burning ground)/i;
+const BURIES = /\b(?:burial|graves?|graveyard|cemetery|charnel)\b/i;
+/** @type {WeakMap<object, boolean>} */
+const RITE_MEMO = new WeakMap();
+/**
+ * WHAT THIS PLACE DOES WITH ITS DEAD, by the names its own houses print: a house of cremation burns them, a burial ground buries them. True where
+ * the houses for the dead that stand here are named for burning, and none for burial; a place with both, or with neither, says neither.
+ * @param {unknown} settlement @returns {boolean}
+ */
+export function burnsItsDead(settlement) {
+  if (!settlement || typeof settlement !== 'object') return false;
+  const held = RITE_MEMO.get(settlement);
+  if (held !== undefined) return held;
+  const names = (/** @type {unknown[]} */ (liveInstitutions(/** @type {never} */ (settlement)) || [])).map((house) => houseNameShownIn(house, /** @type {never} */ (settlement)));
+  const burns = names.some((name) => BURNS.test(name)) && !names.some((name) => BURIES.test(name));
+  RITE_MEMO.set(settlement, burns);
+  return burns;
+}
+
+/** A line that speaks of graves, as it is said where the dead are burned (`data/riteLines.js`); any other place says it as it stands. @template T @param {T} line @param {unknown} record @returns {T} */
+export function riteLineShown(line, record) {
+  if (typeof line !== 'string' || !/\b(?:bur(?:y|ied|ies|ying|ials?)|graves?|gravedigger|coffin|body|lie|ground|earth)\b/i.test(line) || !burnsItsDead(record)) return line;
+  return isMakersWords(record, line) ? line : /** @type {T} */ (/** @type {unknown} */ (RITE_LINES.reduce((said, [was, now]) => said.replace(was, now), String(line))));
 }
 
 /** A line read through a table of phrases, in this town. @param {ReadonlyArray<PhraseTwin>} table
@@ -249,7 +275,7 @@ const storedNameOf = (instOrName) => (typeof instOrName === 'string' ? instOrNam
  * @returns {string}
  */
 export function houseNameShownIn(instOrName, record) {
-  const name = houseNameInCulture(instOrName, record);
+  const name = withoutItsGrade(houseNameInCulture(instOrName, record), instOrName, record);
   return namedByItsMaker(instOrName, record) ? name : ofItsSize(name, record);
 }
 
@@ -260,11 +286,34 @@ const VILLAGE_OFFICES = Object.freeze(['Citizen militia', 'Village headman']);
  * catalogue's name: its row says so, and a bare name is asked of the roster. @param {unknown} instOrName @param {unknown} record @returns {boolean}
  */
 function namedByItsMaker(instOrName, record) {
-  const stored = storedNameOf(instOrName);
-  if (!VILLAGE_OFFICES.includes(stored)) return true;
-  const row = instOrName && typeof instOrName === 'object' ? instOrName : liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).find((one) => /** @type {{ name?: unknown } | null} */ (one)?.name === stored);
+  return !VILLAGE_OFFICES.includes(storedNameOf(instOrName)) || madeByItsMaker(instOrName, record);
+}
+/** Whether the house's row says that its maker made it. @param {unknown} instOrName @param {unknown} record @returns {boolean} */
+function madeByItsMaker(instOrName, record) {
+  const row = instOrName && typeof instOrName === 'object' ? instOrName : rosterOf(record).find((one) => storedNameOf(one) === storedNameOf(instOrName));
   const h = /** @type {{ source?: unknown, isCustom?: unknown, custom?: unknown } | null | undefined} */ (row);
   return h?.source === 'custom' || h?.isCustom === true || h?.custom === true;
+}
+/** @param {unknown} record @returns {unknown[]} the houses that stand here */
+const rosterOf = (record) => /** @type {unknown[]} */ (liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)) || []);
+
+/** The catalogue's houses whose bracket only tells two of one name apart. A bracket that tells the reader something ("(part-time)", "(open cast)", "(district)") is none of these. */
+const GRADED = Object.freeze(['Apothecary (established)', 'Bowyers & fletchers (guild)', 'Mint (official)', 'Priest (resident)', 'Tanner (established)']);
+/** @param {string} name @returns {string} */
+const bare = (name) => name.replace(/\s*\((?:established|guild|official|resident)\)$/, '');
+/**
+ * THE BRACKET THAT TELLS TWO HOUSES APART IS PRINTED WHERE TWO STAND (round 2, 2026-12-25): "Apothecary (established)" is the Apothecary of a place
+ * that has one, and keeps its bracket beside another of that name, in the singular or the plural, and in a list of what may be added. The stored
+ * name is the key and stays.
+ * @param {string} name as the town prints it @param {unknown} instOrName @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string}
+ */
+function withoutItsGrade(name, instOrName, record) {
+  const stored = storedNameOf(instOrName);
+  if (!GRADED.includes(stored) || bare(name) === name || madeByItsMaker(instOrName, record)) return name;
+  const houses = rosterOf(record);
+  const asOne = (/** @type {string} */ label) => bare(label).toLowerCase().replace(/s$/, '');
+  // a house that does not stand here is one of the catalogue's, offered or missing, and is told apart as there
+  return !houses.some((one) => storedNameOf(one) === stored) || houses.some((one) => storedNameOf(one) !== stored && asOne(houseNameInCulture(one, record)) === asOne(name)) ? name : bare(name);
 }
 
 /**
@@ -311,7 +360,7 @@ export function houseNameFormsOf(instOrName) {
   const stored = storedNameOf(instOrName);
   const earlier = [institutionEarlierLabel(instOrName), ...(Object.hasOwn(HOUSE_LABEL_WORDS, stored) ? [stored] : []), ...(EARLIER_CELL_FORMS[stored] || []), ...earlierPrintedNames(stored)];
   const forms = [label, ...earlier, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))];
-  return [...new Set([...forms, ...forms.map(withoutVillage)])]; // and as a hamlet and a town print a village's office
+  return [...new Set([...forms, ...forms.map(withoutVillage), ...(GRADED.includes(stored) ? forms.map(bare) : [])])]; // and as a hamlet and a town print a village's office, and a house that stands alone its name
 }
 
 /**

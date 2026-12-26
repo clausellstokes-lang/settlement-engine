@@ -18,6 +18,9 @@ const change = (id, more) => ({ kind: 'set-person-attribute', id, attribute: 'co
 const cardOf = (s, id) => s.npcs.find((p) => p.id === id);
 const without = (s, id) => JSON.stringify({ ...s, npcs: s.npcs.map((p) => (p.id === id ? { ...p, activeConstraint: 0 } : p)) });
 
+/** A card without the ledger's mark on the line its maker set (src/domain/people/chosenLines.js), which comes with the line. */
+const unmarked = ({ _userEdits, _authored, ...card }) => card;
+
 describe('a person\'s constraint', () => {
   test('the lines offered are the birth\'s own; a person with no post is offered none', () => {
     let held = 0; let several = 0;
@@ -53,9 +56,7 @@ describe('a person\'s constraint', () => {
         if (words === null) expect(options).toContain(now); else expect(now).toBe(words);
         expect(done.delta.map((l) => [l.op, l.thing.kind, l.field])).toEqual([['change', 'person', 'activeConstraint']]);
         expect(unlistedDifferences(s, done.town.settlement, done.delta)).toEqual([]);
-        // beside the line, the card says that it is the maker's, so that no page says it otherwise (the second readers' 1, 2026-12-25)
-        expect(cardOf(done.town.settlement, p.id).handLines).toEqual(words === undefined ? undefined : ['constraint']);
-        expect(without({ ...done.town.settlement, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...q, handLines: undefined } : q)) }, p.id)).toBe(without(s, p.id));
+        expect(without({ ...done.town.settlement, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...unmarked(q) } : q)) }, p.id)).toBe(without(s, p.id));
       }
       expect(applyTownChange(save, change(p.id, { value: 'Not a line of the post.' }))).toMatchObject({ ok: false, code: 'not_an_option' });
       expect(applyTownChange(save, change(p.id, { typed: 'a\nb' }))).toMatchObject({ ok: false, code: 'bad_words' });

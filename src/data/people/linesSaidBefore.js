@@ -94,6 +94,7 @@ export const LINES_SAID_BEFORE = Object.freeze({
     "Collect the tribute the dragon demands before it comes to collect it itself.": "Pay the tribute they promised a distant dragon, before it sends for them.",
     "Collect the tribute a distant dragon demands before it comes for it itself.": "Pay the tribute they promised a distant dragon, before it sends for them.",
     "Keep this place safe from what the omen warns of.": "Keep those they love safe from what the omen warns of.",
+    "Collect the tribute a distant dragon demands before the dragon comes to fetch it.": "Pay the tribute they promised a distant dragon, before it sends for them.",
     "Find the thing the dragon sent them to find, and tell no one why.": "Find the thing a dragon once sent them to look for, and tell no one why.",
     "Learn where the dragon's old enemy is hiding, as they were told to.": "Learn where a dragon's old enemy is hiding, as the dragon told them to.",
     "Keep the dragon's mark on them hidden from everyone here.": "Keep the mark a dragon once put on them hidden from everyone here.",

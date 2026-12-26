@@ -538,7 +538,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   const gate = typeof options.gate === 'function' ? options.gate : null;
   const onFinal = (/** @type {unknown} */ text, /** @type {{ kind: 'npc' } | { kind: 'event', type: unknown }} */ where) => (gate && typeof text === 'string' ? gate(text, where) : text);
   (settlement.npcs || []).forEach((npc, index) => {
-    (npc.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'npc', index, line }, plotHookText(hook), (words) => churchLineShown(onFinal(words, { kind: 'npc' }), /** @type {never} */ (settlement)), { // SOUTH ASIAN BUILD 1, U1: the culture's words
+    (npc.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'npc', index, line }, plotHookText(hook), (words) => (isChosen(npc, `plotHooks.${line}`) ? words : churchLineShown(onFinal(words, { kind: 'npc' }), /** @type {never} */ (settlement))), { // SOUTH ASIAN BUILD 1, U1: the culture's words
       source: npc.name || 'NPC',
       role: officeAsHeld(personShownOf(settlement, npc)) || npc.title || '', // 127-33: the office as printed (the one print door)
       sub: [
@@ -568,9 +568,9 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     const draw = fixed.length ? [...drawConflictHook(conflict)] : []; // asked all the same, so no other quarrel's line moves
     const drawn = fixed.some((h) => h.own) ? [] : draw.map((text) => ({ ...fixed[0], text: String(text) }));
     const texts = [...drawn, ...stored.filter((h) => h.own || !fixed.includes(h))];
-    texts.forEach((hook) => pushAt({ kind: 'quarrel', index, line: hook.line }, hook.words, () => hook.text, {
+    texts.forEach((hook) => pushAt({ kind: 'quarrel', index, line: hook.line }, hook.words, () => riteLineShown(hook.text, settlement), {
       source: (conflict.parties || []).join(' against ') || 'Conflict',
-      role: conflict.issue || '',
+      role: riteLineShown(conflict.issue || '', settlement),
       sub: `${intensity} tension`,
       category: 'faction',
       priority: intensity === 'high' ? 9 : intensity === 'low' ? 5 : 7,
@@ -584,7 +584,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   (settlement.history?.currentTensions || []).forEach((tension, index) => {
     // SW-6 CRISIS-SURFACES (B3): a type the table lacks is said in words, never its raw key ("corruption_scandal").
     const label = tensionNameOf(tension.type) || 'Tension';
-    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(String(placeLineShown(String(words ?? ''), /** @type {never} */ (settlement)))), {
+    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(riteLineShown(String(placeLineShown(String(words ?? ''), /** @type {never} */ (settlement))), settlement)), {
       source: label,
       // Full description — tension prose runs ~95 chars and the role renders
       // small/muted; a hard slice left mid-word fragments ('…resist investi').
@@ -603,7 +603,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   (settlement.economicViability?.plotHooks || []).forEach((hook, index) => {
     const h = /** @type {{ hook?: unknown, text?: unknown, category?: unknown, severity?: unknown }} */ (typeof hook === 'object' && hook ? hook : { hook });
     // a gap of food that is rounding has no hook (`facts/foodGap.js`)
-    pushAt({ kind: 'outlook', index, line: 0 }, plotHookText(h), (words) => (speaksOfAFoodGap(words) && foodGapStands(settlement) === false ? '' : words), {
+    pushAt({ kind: 'outlook', index, line: 0 }, plotHookText(h), (words) => (speaksOfAFoodGap(words) && foodGapStands(settlement) === false ? '' : riteLineShown(words, settlement)), {
       source: placeHookName(h.category),
       role: '',
       sub: ['high', 'critical'].includes(/** @type {string} */ (h.severity)) ? `${h.severity} severity` : null,
@@ -704,7 +704,8 @@ export function countPlotHookCategories(hooks = []) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
-import { isMakersWords } from '../display/makersWords.js'; // QUILLS 1: a maker's own hook, as written
+import { isChosen } from '../people/chosenLines.js'; import { isMakersWords } from '../display/makersWords.js'; // QUILLS 1: a maker's own hook, as written
+import { riteLineShown } from '../display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
 import { pricedText } from '../display/priceLines.js'; // a hook of a settlement saved before is said on the prices it holds, as a new one is
 import { speaksOfAFoodGap } from '../display/wantingLines.js';
 import { foodGapStands } from '../facts/foodGap.js';

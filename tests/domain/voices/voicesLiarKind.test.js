@@ -18,7 +18,7 @@ import { LIAR_LINES } from '../../../src/data/voices/liarLines.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** THE ORACLE: `voicePlan.js :: liarOf`'s name regexes before the ruling (at 86bbe25c8), verbatim. @param {string} h */
-const oracle = (h) => (/smuggl/i.test(h) ? 'smuggling' : /black market|bazaar/i.test(h) ? 'blackmarket' : /thie|rookery|fence/i.test(h) ? 'theft'
+const oracle = (h) => (/rookery/i.test(h) ? 'secrets' /* 2026-12-25: a loft of unsigned messages, as its own page describes it, was theft */ : /smuggl/i.test(h) ? 'smuggling' : /black market|bazaar/i.test(h) ? 'blackmarket' : /thie|fence/i.test(h) ? 'theft'
   : /whisper/i.test(h) ? 'secrets' : /assassin|killer/i.test(h) ? 'killing' : /gang|criminal factions/i.test(h) ? 'extortion'
     : /underground/i.test(h) ? 'tunnels' : null);
 

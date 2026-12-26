@@ -25,8 +25,8 @@ import { traitWords } from '../../data/people/traitWords.js';
 import { isMakersWords } from '../display/makersWords.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
-import { isEdited } from '../userEdits.js';
 import { criminalHousesOf } from './allegiance.js';
+import { isChosen } from './chosenLines.js';
 import { pointPeopleOf } from './pointPeople.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -196,12 +196,12 @@ export function wantsThatFit(s, cards, facts) {
 
   return cards.map((card) => {
     const goal = rec(card.goal);
-    if (!goal.intent || isEdited(/** @type {never} */ (card), 'goal')) return card;
+    if (!goal.intent) return card;
     /** @type {Rec | null} */ let next = null;
     for (const v of /** @type {const} */ (['short', 'long'])) {
       const was = heldCardLine(text(goal[v]));
       const intent = rec(rec(goal.intent)[v]);
-      if (!was || !intent.family || isMakersWords(s, goal[v]) || isEdited(/** @type {never} */ (card), `goal.${v}`) || (Array.isArray(card.handLines) && card.handLines.includes(`goal-${v}`))) continue;
+      if (!was || !intent.family || isMakersWords(s, goal[v]) || isChosen(card, `goal.${v}`)) continue;
       const [family, kind] = [text(intent.family), text(intent.kind)];
       const target = intent.target ? rec(intent.target) : null;
       const rows = cellOf(family, kind, v);

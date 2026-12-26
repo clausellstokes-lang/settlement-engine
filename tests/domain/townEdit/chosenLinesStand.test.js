@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { personAttributeOptions } from '../../../src/domain/townEdit/personAttribute.js';
+import { isChosen, isPicked } from '../../../src/domain/people/chosenLines.js';
 import { withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { rootsLineOf } from '../../../src/domain/voices/roots.js';
@@ -72,8 +73,8 @@ describe('a line the maker chose', () => {
     const line = 'Two buyers are coming on the same morning to collect the same order.';
     const typed = set(s, { attribute: 'hook', typed: line });
     expect(cardOf(withPeopleShown(typed), id).plotHooks[0]).toBe(line);
-    expect(cardOf(typed, id).handLines).toEqual(['hook']);
+    expect([isChosen(cardOf(typed, id), 'plotHooks.0'), isPicked(cardOf(typed, id), 'plotHooks.0')]).toEqual([true, false]);
     const emptied = set(typed, { attribute: 'hook', typed: '' });
-    expect(cardOf(emptied, id).handLines).toBeUndefined();
+    expect(isChosen(cardOf(emptied, id), 'plotHooks.0')).toBe(false);
   });
 });

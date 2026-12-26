@@ -37,7 +37,7 @@ import { resolveDeclared, resolveSibling, lineText } from '../facts/drawDeclared
 import { factsOf } from '../facts/factsOf.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 // NAMES BUILD 2, unit 2 (CN-4): a house a hook names reads the door, handed the record the hooks are composed for.
-import { institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
+import { houseNamedPlainly } from '../display/houseNamedPlainly.js';
 import { pluralPowerName } from '../display/governanceAccount.js';
 import { powerNameInSentence, withPowerVerb } from '../display/powerSentenceName.js';
 
@@ -72,8 +72,8 @@ const PLURAL_NOUNS = Object.freeze(new Set(['raids']));
 export function houseInProse(name, record) {
   // ROUND THREE, ruling (a): the house's label first (the one display leaf: no count range, household
   // range or floor, gate or condition; "(50-100+)" was missed by this function's own pattern), then the
-  // district tag a sentence does not speak.
-  const label = institutionHouseLabelShownIn(name, /** @type {never} */ (record)).replace(/\s*\(district\)\s*$/i, '').trim();
+  // tags a sentence does not speak ("(district)", "(established)", "(official)").
+  const label = houseNamedPlainly(name, /** @type {never} */ (record)).replace(/\s*\(district\)\s*$/i, '').trim();
   return /^[A-Z][^A-Z]*$/.test(label) ? label[0].toLowerCase() + label.slice(1) : label;
 }
 
@@ -442,12 +442,16 @@ export function crisisHookFor(settlement, entry) {
   const hook = typeof entry.crisisHook === 'string'
     ? resolveSibling(entry.crisisHook, STRESS_TYPE_PRINT_SIBLINGS, { facts: () => factsOf(/** @type {never} */ (s)), poolId: 'stressTypes:STRESS_TYPE_PRINT_SIBLINGS', surface: 'crisis', drawKind: 'T' })
     : entry.crisisHook;
-  return crisisLinePrinted(slotCrisisHook(str(entry.type), hook, cast, s.npcs)); // second pass, rows 1277, 1281, 1282
+  const said = crisisLinePrinted(slotCrisisHook(str(entry.type), hook, cast, s.npcs));
+  return isMakersWords(s, hook) || isEdited(/** @type {never} */ (entry), 'crisisHook') ? said : riteLineShown(said, s); // second pass, rows 1277, 1281, 1282
 }
 import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves
 
 import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17 (3))
 import { crisisLinePrinted } from '../display/crisisLinePrinted.js';
+import { isMakersWords } from '../display/makersWords.js';
+import { isEdited } from '../userEdits.js';
+import { riteLineShown } from '../display/riteOfTheDead.js';
 
 /**
  * A stress entry's own note ("if nothing is done") as it prints: the stored text read again on the final record against its
