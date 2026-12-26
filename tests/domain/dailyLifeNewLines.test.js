@@ -40,7 +40,7 @@ const NEW_LINES = [
   { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF7', text: 'If you ask the way, people tell you where not to go as well. They are used to living close to the wild.', needs: [], excludes: ['crisis: under_siege'] },
   { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF8', text: 'Living this near the wild has made people watchful.', needs: [] },
   { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF9', text: 'Visitors who mean to go far into the wild country are warned off it by people who know it well.', needs: [], excludes: ['crisis: under_siege'] },
-  { slot: 'outsider_impressions', branch: 'services.defense', id: 'D15', text: 'Not much here would stop trouble once it started.', needs: [], excludes: ['patrol'] },
+  { slot: 'outsider_impressions', branch: 'services.defense', id: 'D15', text: 'Not much here would stop trouble once it started.', needs: [], excludes: ['patrol', 'crisis: occupied'] }, // ROUND 2 (force, 4): occupiers keep the order of an occupied place
   // DRAFT-1 · dawn_work
   { slot: 'dawn_work', branch: 'defence', id: 'W15', text: 'Someone looks out over the country around to see that nothing is stirring.', needs: [] },
   { slot: 'dawn_work', branch: 'default', id: 'B27', text: 'Carts are already coming in at the gates as it grows light, bringing the day\'s goods.', needs: ['gate'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },

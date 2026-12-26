@@ -2,6 +2,7 @@ import { cardPowerParts } from '../../domain/people/cardPowers.js';
 import { powerOrderOf } from '../../domain/people/membership.js';
 import { listedPowersOf } from '../../domain/dossier/powerSupport.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../domain/crisis/crisisPage.js';
+import { CRISIS_ROLE_LABEL } from '../../domain/crisis/crisisCast.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { dealingShown } from '../../domain/display/dealingShown.js';
@@ -245,11 +246,13 @@ function crisesTold(before, after, nameOf, alike) {
   const was = new Map(composeCrisisPage(before).map((c) => [c.type, c]));
   /** A person a crisis names, by the one name they have on both sides. @param {any} town @param {unknown} stored */
   const calledNow = (town, stored) => nameOf(list(town?.npcs).find((p) => p.name === stored)?.id, stored);
+  /** A part by the one label it has on both sides: an occupation words the defender's otherwise (ROUND 2, force, 4), and nobody has changed place by that. @param {any} r */
+  const partOf = (r) => /** @type {Record<string, string>} */ (CRISIS_ROLE_LABEL)[r.role] ?? r.roleLabel;
   /** @param {any} section @param {any} town */
   const rolesOf = (section, town) => {
     /** @type {Map<string, Array<{ id: string, name: string }>>} */
     const by = new Map();
-    for (const r of section.cast) by.set(r.roleLabel, [...(by.get(r.roleLabel) ?? []), { id: `${r.kind}:${r.id}`, name: r.kind === 'institution' ? instName(r.name, town) : r.kind === 'npc' ? calledNow(town, r.name) : String(r.name) }]);
+    for (const r of section.cast) by.set(partOf(r), [...(by.get(partOf(r)) ?? []), { id: `${r.kind}:${r.id}`, name: r.kind === 'institution' ? instName(r.name, town) : r.kind === 'npc' ? calledNow(town, r.name) : String(r.name) }]);
     return new Map([...by].map(([role, who]) => [role, orderByName(who, (n) => n.name)]));
   };
   /** @param {any} section @param {any} town */
@@ -268,7 +271,7 @@ function crisesTold(before, after, nameOf, alike) {
     if (!old) return [];
     const own = [!alike(String(old.hook ?? ''), String(now.hook ?? '')) ? W.hook : '', JSON.stringify(now.stakes) !== JSON.stringify(old.stakes) ? CRISIS_PAGE_COPY.stakes : ''].filter(Boolean);
     if (own.length) changed.push(personPartLine(now.label, own.join(', ')));
-    const lines = [...moved(rolesOf(old, before), rolesOf(now, after), (part, a, b) => partInCrisisLine(String(upperFirst(part)), a, b)), ...moved(heldOf(old, before), heldOf(now, after), heldInCrisisLine)];
+    const lines = [...moved(rolesOf(old, before), rolesOf(now, after), (part, a, b) => partInCrisisLine(String(upperFirst([...now.cast, ...now.absent].find((r) => partOf(r) === part)?.roleLabel ?? part)), a, b)), ...moved(heldOf(old, before), heldOf(now, after), heldInCrisisLine)];
     return lines.length ? [{ id: `crisis:${now.type}`, label: now.label, lines }] : [];
   });
   return { parts, changed, emptied };
