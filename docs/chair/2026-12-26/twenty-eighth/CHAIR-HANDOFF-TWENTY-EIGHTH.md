@@ -46,3 +46,27 @@
 9. WAITS ON THE OWNER: their own computer for the deploy; the purchase after it; whether and where sales tax is owed on credits, which an accountant should say (the switch for it is built and off).
 
 10. NEXT: PICK-UP-HERE.md, "In this order".
+
+## AE-2 (10:55 UTC, 2026-12-26). The print, the reader's face and two links are named to the join; what the owner added to the Enhancement
+
+1. NAMED TO THE JOIN, each read whole by the chair: `lane/read-print-2026-12-26` at 889ab8929e (the print read by a second pair of eyes; its report is `docs/chair/2026-12-26/pdf-look/READ-print.md`),
+   `lane/face-2026-12-26` at be8e882126 (the reader's face, 272; its two restated functions compared line by line with the newest bodies, 204's and 264's: only its own steps are added),
+   `lane/front-2-2026-12-26` at 4c435c4b26 (the owner: "remove the go to crisis here and similar go to instructions on the dossier": the two stood on the Overview).
+
+2. THE OWNER ON THE ENHANCEMENT, 10:35 to 10:46 UTC, all of it with the two builders:
+   - the packs are 25, 60 and 130 credits. They stand on a research of how such packs are read and bought; no "best value", no crossed-out price, no clock;
+   - "open the credits though": credits are on sale from the deploy on. `CREDITS_OPEN` and `VITE_CREDITS_OPEN` close them, and only where they say `false`. This changes AE-1, points 5 and 9: the owner's own purchase
+     comes right after the deploy, before anybody is told. The monthly plan stays closed;
+   - "Available at launch" stands nowhere on the Enhancement, on Exports or in the two pop-ups;
+   - "Export dossier" leaves the bookmark's Actions for good; the PDFs have one home, Exports, and the choice of A4 or US Letter and of vellum or plain moves there;
+   - both pages and both pop-ups get one more pass over their words, short and plain, in British spelling, and are held against the owner's guide.
+   A paid run goes on to its end and is kept although its reader leaves the page: ordered to the server, and the line that said leaving costs the credits goes with it.
+
+3. A NEW MARK, ordered by the owner: beside the eye and the quill a small signature stands where a maker typed words of their own, by hand and not from the site's lists. `lane/own-mark-2026-12-26`, `273_typed_by_the_maker.sql`.
+   It is drawn on the maker's page alone. It serves a later rule of the owner's (nothing of it is built now): one day only a settlement made wholly of the site's own lists can be taken into the simulator.
+
+4. THE EXAMPLES: records, pages and what contradicts itself in them stand for all four; the prose of three is written and is held line by line against the record by another reader before it goes onto its lane.
+
+5. THE OWNER'S TEXTS for the opening (a post and a campaign page) are finished and with the owner. Nothing has been posted; the owner does that.
+
+6. NEXT: PICK-UP-HERE.md, "In this order". At the end of this account's week every builder stops, pushes and says STOPPED, and the table there says where each lane stands.
