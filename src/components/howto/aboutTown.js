@@ -25,7 +25,7 @@ export const aboutTown = Object.freeze({
       entries: [{
         name: 'Taverns and social life', word: 'Trade dependent',
         text: 'Meals, ale and lodging here depend on grain brought in, which a siege, a closed road or a blockade would cut off.',
-        facts: [['Via', 'Taverns'], ['Outputs', 'Lodging, Meals and drink']],
+        facts: [['Via', 'Inns, Taverns'], ['Outputs', 'Lodging, Meals and drink']],
       }],
     },
     {
@@ -33,7 +33,7 @@ export const aboutTown = Object.freeze({
       entries: [{
         name: 'Grain and bread', word: 'Running',
         text: 'Flour milling, grain processing and flour purchase here depend on grain brought in.',
-        facts: [['From', 'Grain fields (depleted)'], ['Via', 'Mills'], ['Outputs', 'Baked goods']],
+        facts: [['Via', 'Mills'], ['Outputs', 'Baked goods']], // a ground that is spent is no longer named here; the imports name it
       }, { name: 'Horse and animal trade', word: 'Running', text: '', facts: [['From', 'Grazing land']] }], // the drawing fades out over this one
     },
   ]),

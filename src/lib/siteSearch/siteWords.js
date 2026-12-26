@@ -65,7 +65,7 @@ export const SITE_WORDS = Object.freeze([
   row(['add npc', 'add character', 'new npc', 'add person', 'add rumour'], [`${GUIDE}#add-an-npc`]),
   row(['add building', 'add shop', 'remove building', 'add institution', 'add tavern', 'add temple', 'change resources'], [`${GUIDE}#change-institutions-and-goods`, `${GUIDE}#force-or-exclude`]),
   row(['bigger town', 'change population', 'population', 'change size', 'change terrain', 'grow town'], [`${GUIDE}#change-the-size-or-land`]),
-  row(['designer', 'builder', 'builder mode', 'advanced', 'customize', 'customise', 'custom town', 'choose size'], [`${GUIDE}#power-user`]),
+  row(['designer', 'designer mode', 'builder', 'builder mode', 'advanced', 'customize', 'customise', 'custom town', 'choose size'], [`${GUIDE}#power-user`]),
   row(['delete town', 'delete settlement', 'remove settlement', 'throw away'], [`${GUIDE}#delete-a-settlement`, '/settlements']),
   row(['backup', 'back up', 'json', 'download data', 'export data', 'import data', 'keep copy'], ['/privacy#privacy-export']),
   row(['homebrew', 'custom content', 'own gods', 'own items', 'modding'], ['/compendium/custom', '/roadmap#own-content']),

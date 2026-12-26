@@ -135,7 +135,7 @@ export default function AboutManifesto() {
         <p>Power is built the same way. Each power draws its strength from the institutions behind it, and the one that rules needs its standing as well. Poverty, crime, hunger and weak defences wear that standing down.</p>
         <h3>In the dossier</h3>
         <p>Start at the tavern. On “Economics” the dossier says: “Meals, ale and lodging here depend on grain brought in, which a siege, a closed road or a blockade would cut off.”</p>
-        <p>Follow the bread back, on the same page, and you come to “Grain fields (depleted)”, which is what you set.</p>
+        <p>Follow the bread back, on the same page, and among the imports you come to “Bulk grain (local grain fields depleted)”, which is what you set.</p>
         <AboutDossierPage />
         <p>“Power” does the same for the council: “Poverty and insecurity have cost the Town Council its standing.”</p>
         <p>Where magic stands in for a field or a road, the dossier marks it. Druids may coax a harvest from spent ground, and strong magic can supply a city that no road reaches. You can see what would fall if the magic failed.</p>
