@@ -1,9 +1,129 @@
-# ROUND 2, CONFLICT PEOPLE: STATE (lane/conflict-people-2026-12-25, its fourth turn; lane/join-7-2026-12-25 merged three times, each before a proof)
+# ROUND 2, CONFLICT PEOPLE: STATE (lane/conflict-people-2026-12-25, its fourth and fifth turns; lane/join-7-2026-12-25 merged before each proof)
 
 The order: docs/chair/2026-12-25/round-2/ORDER.md and conflict-people.md on lane/r2-after-2026-12-25 (read there, not merged), and
 the chair's message of the fourth turn. The lane's own record of all four turns: docs/chair/2026-12-25/conflict-people/STATE.md.
 
-## WHAT STANDS
+## THE FIFTH TURN: THE SECOND READERS' NINE POINTS, EACH WITH ITS CASE
+
+Two readers went over the fourth turn's two commits; the chair's message of the fifth turn names nine points and one missing proof.
+Each is cured with a case that is red on the head the fourth turn pushed and green now (each was run there, in a second worktree).
+
+1. (must) CURED. A CRISIS THAT LEAVES FROM UNDER LATER ONES (crisisQuarrels.js :: quarrelsBack): each later crisis keeps its list
+   without what stood under it and ended since: of a middle one, what the next crisis did not find standing; of the last one, what
+   does not stand as the step begins. So a conflict its maker took out under two crises stays gone when both have left. One that a
+   later crisis itself took out is no such conflict and is still given back. Cases: tests/domain/townEdit/crisisQuarrels.test.js,
+   by hand ("two crises, a conflict its maker took out under both ...") and through the door ("two crises in, a conflict of before
+   them taken out by its maker ...").
+2. (must) CURED. A CRISIS THAT LEAVES AND WHAT WENT WITH A POWER MEANWHILE (crisisQuarrels.js, with peaceEnds.js): what that crisis
+   brought leaves the memory of the conflicts that went with a power, by the test the crisis's own list is asked by (it stood under
+   the crisis and not before it, or it is over a matter of the crisis), and so does the conflict it had passed into; a conflict of
+   before the crisis that is kept out only because its power is away is handed on to that memory, to come back with its power. One
+   that stood before the crisis and went with its power under it is kept as it stood before the crisis, word for word (the working
+   under a crisis may name its two powers the other way round). Cases: the same file, by hand ("what went with a power meanwhile
+   ...") and the four steps through the door ("a crisis gives the ruler another conflict for its own; another ruler; the crisis
+   out; the first ruler again: the conflicts there were").
+3. (must) CURED. THE MARKS GO WITH THE CONFLICT. src/domain/townEdit/peaceEnds.js :: quarrelCardsMoved answers, from a step's two
+   records and what the first remembers, which conflict's card the step moved: one that passed with the seat, one that came back
+   (also under a name its power took meanwhile), one given back at a crisis's end. The one save every town page writes by
+   (src/store/townEditSession.js :: writeTownEdit) asks src/store/quarrelMarks.js before the record: over every step of the working
+   copy the marks at a card a conflict left are carried to the card it has, the old kept, by the carry a power's new name uses
+   (domain/display/veilRename.js :: carryWritingsTo), and written first, on the row as read then
+   (store/shareVeilFirst.js :: closeShareFirst); refused there, the save is refused and nothing is written; once the record has
+   landed the carried marks are written (writeCarried). EVERY DOOR: every town page saves through that one function (the adding and
+   removing page, the powers' page, the place's page, the deleting page, the pair's page, the backs' and the rumours' pages), so no
+   page has a road of its own. A row with no marks, and a save that moved no conflict's card, read and write nothing more.
+   Cases: tests/store/quarrelMarks.test.js (another ruler chosen; the first ruler again; the write refused; nothing moved) and
+   tests/domain/townEdit/peaceEnds.test.js ("the cards a step moved ...").
+   NOT COVERED, AND SAID: a conflict kept by a crisis whose power was called otherwise by a change of size under that crisis comes
+   back under the new name, and the marks it had under the old name are not found, for the crisis's list is renamed in place and
+   keeps no first id. A power its maker renamed under the crisis is covered.
+4. (should) CURED. peaceEnds.js :: backWithTheirPowers and endAtPeace: an entry is kept as long as either of its two powers is away,
+   and a conflict that loses both in one step is kept too; it stands again once both stand. Where what it passed into is itself
+   kept (the new holder's conflict went with the other power), the first one comes back and the passed one is forgotten; while the
+   first holder is still away, the passed one comes back. Cases by hand in peaceEnds.test.js ("an entry is kept as long as ...",
+   "both its powers leave in one step ...", "where what it passed into is itself kept ...").
+5. (should) CURED. src/domain/townEdit/placesAnew.js :: placesAnew: where the step's last weighing leaves another list of powers
+   than it found, the conflicts of the powers that are gone or back are asked once more (peace is not asked again). Case:
+   tests/domain/townEdit/lastWeighingPowers.test.js. THE WEIGHING IS STOOD IN FOR THERE: in the searches made over forged settlements
+   under every kind of crisis, no step's last weighing moved the list by itself, so the case sets what the weighing leaves and goes
+   through the one door.
+6. (small) CURED, and it stayed small. The wants that spoke of a conflict when its step began are kept with it. What each was dealt
+   is read when the next step begins, for the step's own end may deal a want before the conflict goes (it named the power that left)
+   and word it once more after. Each is given back with the conflict where its person still had that dealt want when the step of
+   the return began, and no words of the maker's stand on it. Cases: peaceEnds.test.js by hand ("the wants its going dealt anew
+   ...") and tests/domain/townEdit/seatKept.test.js through the door ("a want that spoke of a conflict which went with the seat
+   ..."). In the forged settlements searched nobody's own want spoke of such a conflict at birth, so the door case sets one,
+   written as the writers' own table writes it.
+7. (small) CURED. A conflict's place is read from the list as it stood when the step began, and those that come back in one step
+   are laid in the order of their places. Case: peaceEnds.test.js ("two that end in one step come back in the order they stood in").
+8. (small) CURED. src/domain/townEdit/removeEntry.js :: removeQuarrel takes the maker's mark out with the conflict
+   (setQuarrel.js :: makersMarkGone), and the step's list names the record's memory. Case: tests/domain/townEdit/removeEntry.test.js
+   ("a conflict its maker chose and then deletes ...").
+9. (small) CURED. A kept conflict is read by the name its power bears when it stands again: the name its maker gave it since, else
+   the name of the row that is the same power at another size, where one stands (crisisQuarrels.js :: todaysNames: the Elders and
+   the Officials; the Manor, the Gentry and the Nobility). The memory is not renamed ahead of time for a power that is away, for the
+   place may give that power back under either name: the seat's own record gives the Elders back as the Elders also in a town (the
+   fourth turn's case "a crisis in, the village made a town, the crisis out" holds that). Cases: crisisQuarrels.test.js by hand
+   ("another size calls a power otherwise ...") and seatKept.test.js through the door ("a small place whose first ruler has gone
+   is made a town ...").
+
+THE PROOF THAT WAS MISSING: tests/domain/townEdit/seatKept.test.js, "another ruler, and the first one again: the conflicts whole, in
+both their homes", over every other ruler of every forged settlement of that file. It is green on the fourth turn's head too: a
+guard, not a cure.
+
+THE ONE CASE LEFT AS IT IS, by the chair's word: a maker's own conflict goes with a crisis's power.
+
+THE MEMORY, AS IT IS NOW (`townPlaces.goneQuarrels`; its reader and writer stand in crisisQuarrels.js, for both files keep it): one
+entry a conflict: the conflict as it stood, its place, the id its card had, what it passed into, and the wants that spoke of it. It
+names no single power any more: the powers that are away are read off the conflict. It is printed on no page and is on no reader's
+face.
+
+LINES CHANGED IN FILES ANOTHER LANE HOLDS, in this turn: src/domain/townEdit/placesAnew.js (r2-after), by the chair's point 5: the
+call of endAtPeace takes its `settle` from a name, and seven lines after weighedInCrisis ask once more; one helper line reads the
+names of the powers. src/store/townEditSession.js :: writeTownEdit (the save's own file; no lane of round 2 is named for it): the
+marks asked before the record and told once it has landed.
+
+A CORRECTION OF THE FOURTH TURN'S RECORD: it said that the door's own proof finds unlisted differences when another ruler or
+government is chosen "on a settlement of the smallest size". It is so at every size, and no test of the estate holds a choice's
+list to that proof: a choice lists what it lists. So it is no fault found, only a thing this lane's sweeps do not ask.
+
+FOUND IN PASSING, NOT CURED: after a change of size, a conflict that had passed with the seat can stand beside one the working of
+the new size drew over the same issue (two conflicts, one issue). The working sets a conflict it did not draw aside by its two
+powers, not by its issue; it does the same with a conflict its maker gave other powers.
+
+RED AND WHY, THE FIFTH TURN. The joined lane was merged a fourth time before these runs, with no knot.
+- tests/domain/townEdit and tests/domain/coherence, every file by name, with the named tests of the store and the pages that the turn
+  touches and tests/property/espionageRiderDormancyFence.test.js (138 files): green. The fence's number did not move.
+- The walkers of tests/lint and the tests of tests/build by name, without the nine closed files: every file that fails here was run on
+  the joined lane's head too, and the failing names and the whole failure texts were compared. The same on both sides, but for:
+  1. tests/lint/proseWiringCensus.walker.test.js, two tests, RED ON THIS LANE ALONE: the stamp's count of files, one more here
+     (crisisQuarrels.js). See "for the close".
+  2. tests/lint/observedShapeReaders.walker.test.js, one test, red on both sides: one row more here, the third turn's; by the two
+     counts the fourth and the fifth turn add none.
+  3. tests/lint/sovereigntyLightingContract.walker.test.js, one test, red on both sides: the estate's count of files, seven more here.
+  4. tests/build/generationWorkerLazy.test.js, "the generation worker bundle stays under its measured ceiling": red here and not
+     run there, for it reads a built site and the second worktree had none. Both trees were then built: the worker's bundle is the
+     same file on both, to the byte and by its name, so this lane moves nothing in it. The ceiling is the joined tree's to settle.
+- Types: no regression. Strict types: no regression. Lint: clean. The build: done. `node scripts/boot-smoke.mjs --dist dist`: PASS.
+- RECORDED GOLDENS AND VIEW MODELS MOVED BY THIS TURN: none. No draw of a birth moved; the cures act at a maker's step and at the save.
+- TESTS SET TO THE NEW TRUTH IN THIS TURN: tests/domain/townEdit/peaceEnds.test.js, two lines of the fourth turn's own cases that read
+  the memory's old shape (the power's name), each with its reason at the line. No test was deleted, skipped or weakened.
+- RED BEFORE THE CURE: each new case was run on the head the fourth turn pushed, in a second worktree, and seen red there: the
+  hand-made cases of points 1, 2, 4 and 7, the door cases of points 1, 2, 6, 8 and 9, the stood-in weighing of point 5, and three of
+  the four cases of the marks (the fourth holds that nothing is read where nothing moved, and is green on both). NOT RUN THERE: the
+  hand-made cases of the wants, of the moved cards and of another size's names, which were written after or read what that head
+  does not have.
+
+## FOR THE CLOSE
+
+- docs/content/wiring-census.json counts the files of src/domain and src/generators, and this lane adds one:
+  src/domain/townEdit/crisisQuarrels.js. Take it again at the join by its own writer: `node scripts/wiring-census.mjs`. Its dry read
+  on this lane moves the stamp alone, no row and no stamped hash.
+- New files of the fifth turn: src/store/quarrelMarks.js, tests/store/quarrelMarks.test.js,
+  tests/domain/townEdit/lastWeighingPowers.test.js. The registers that count files or readers move by them and are renewed at the
+  close, as the others.
+
+## WHAT STANDS (the fourth turn)
 
 CLASS 1 (must), "a conflict keeps a power that has left the list": CURED, by the chair's word on R82.
 
@@ -21,8 +141,8 @@ CLASS 1 (must), "a conflict keeps a power that has left the list": CURED, by the
   powers may have; their pair is free) and the same two people stand for its two sides before and after (people/pointPeople.js). The
   new holder takes the old one's place; the issue, the stakes and the gravity stay; its sentence is written anew by the conflict's own
   writer. Else it ends.
-- WHAT WENT WITH A POWER COMES BACK WITH IT: the record remembers such a conflict (`townPlaces.goneQuarrels`: the power, the conflict
-  as it stood, its place, and what it passed into). It is printed on no page and is on no reader's face. When the power is a power of
+- WHAT WENT WITH A POWER COMES BACK WITH IT: the record remembers such a conflict (`townPlaces.goneQuarrels`; its shape since the
+  fifth turn stands above). It is printed on no page and is on no reader's face. When the power is a power of
   the place again, the conflict stands again as it stood and where it stood, or the one it passed into is the old one again: unless
   that one is the maker's by now or gone, the two powers quarrel by another hand, the issue is taken, or the other power is gone. So
   another ruler and the first one again leaves the conflicts as they were (tests/domain/townEdit/seatKept.test.js, untouched, green).
@@ -95,10 +215,8 @@ None else. door.js, placesAnew.js, namesStanding.js, src/copy/townPages.js, held
 
 - Point 6 above, left with its reason.
 - Point 1's case through the door only guards (above).
-- OLDER, NOT THIS LANE'S FILES, seen on the start commit alike: the door's own proof (tests/helpers/townEditProof.js) finds differences
-  that the step's list does not hold when another ruler or another government is chosen on a settlement of the smallest size born
-  with the forge's own settings: a person's role, and the names of who governs, of the government and of the seat. The sweeps here
-  ask the proof of this class's ground alone for that reason. For door.js and the two choices: r2-after's.
+- (Corrected in the fifth turn's part above: the door's own proof and a choice's list. The sweeps ask the proof of this class's ground
+  alone.)
 - OLDER, from the third turn, still open: with an insurgency standing, an occupation that comes and goes takes the speaker of the
   insurgency's own power away for good in the two smaller sizes it was seen in (the power stays).
 - A conflict that ended for a power which never comes back stays in the record's memory. It is small, printed nowhere and on no

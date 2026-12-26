@@ -261,6 +261,18 @@ why, and how to run the proof. In short:
 
 No new sentence for a reader in this turn.
 
+## FIFTH TURN (round 2, the second readers' nine points; lane/join-7-2026-12-25 merged before the proof)
+
+The whole of it stands in docs/chair/2026-12-25/round-2/STATE-conflict-people.md, "THE FIFTH TURN". In short: a conflict its maker
+took out under two crises stays gone; a crisis that leaves reckons with what went with a power meanwhile; the marks go with the
+conflict, at the one save of every town page (src/store/quarrelMarks.js); what went with a power is kept while either of its two
+powers is away, comes back in its place and with the wants that spoke of it, and takes the name its power bears at another size;
+the conflicts are asked once more where a step's last weighing moved the list of powers; a conflict its maker deletes takes the
+maker's mark with it. THIS CHANGES ONE SENTENCE OF THE FOURTH TURN'S PART ABOVE: the memory `townPlaces.goneQuarrels` names no single
+power any more.
+
+No new sentence for a reader in this turn.
+
 ## WHAT IS NEXT
 
 What the fourth turn leaves open stands in docs/chair/2026-12-25/round-2/STATE-conflict-people.md, "what is still wrong". Of the
