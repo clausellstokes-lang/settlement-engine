@@ -1,6 +1,34 @@
 # STATE of FRAME (lane/pdf-frame-2026-12-26)
 
-## STOPPED 2026-12-26 07:22 UTC
+## FOR THE FIRST CHAIR
+
+Two whole files to look at, forged for this alone, nobody's saved settlement, in `look/` beside this page:
+`town-a4-vellum.pdf` (A4, vellum) and `town-letter-plain.pdf` (US Letter, plain). They leave the tree again in the commit before the last.
+
+## THE CLOSE, as it stands
+
+Done
+1. CHOICES (3e0f56bbf8) and SECTIONS (f7c86e10ca) are merged whole. The one clash, `tests/domain/tonightSheetCast.test.js`, keeps FRAME's form.
+2. Every state of the order was printed on the merged tree and its sheets looked at; what was seen is cured (below, "Cured in the close").
+3. Six readers who saw only pictures: two for the brand, two as game masters, two for faults. What was a fault is cured, and the sheets were looked at again.
+4. The words: every line the start commit prints was looked for in the new file, sentence by sentence, for eleven settlements. Nothing is gone. Said in other
+   words: the pointer to History at each tension, the note on a siege, "in their entry under NPCs" for "on their card". Heads that went: "Notes for tonight"
+   (now "Notes"), "Others with influence" and "Everyone else" (the people stand under their powers).
+
+Cured in the close
+- A hyphen before a colon or a middle dot: the renderer ends a line between two pieces that touch, and between two spaces, and sets a hyphen there.
+  `primitives/PrintText.jsx` gives the mark to the name before it, `theme.js` hands on each space alone. Test: `tests/pdf/nameAndItsMark.test.jsx`.
+- A head alone at a foot: "Supply chains", "What they say", "Supporting capabilities", a power's name over its first person.
+- What runs on says its name again, in one form (`Continued`): Tonight's people, hooks and crises, tensions, past events, the groups of every register.
+- Sheets that stayed half empty: the trade lists and the people ask for the room they take, no more.
+- The time bar's years stand under their strokes. The words of Systems health begin at one edge. A list's last hairline no longer lies on the next part's rule.
+- The star of a maker's own content is red wherever a list prints it. Sentences of war and faith, and of what a person wants, end with a stop.
+
+Left as it is, told by a reader and not a fault of the print
+- "The powers (7)" over eight names: a bloc stands under the power it leans on and is not counted beside it, as on the page.
+- Words of the pools (a comma between two sentences, a line two ties share, "Religion have"): the forge's, not the print's.
+
+## STOPPED 2026-12-26 07:22 UTC (before the close; the part above goes on from here)
 
 All work was stopped by order, before the close. Nothing is half written in the code: the tree is clean and what is here passed types, strict
 types and lint in the push hook. The task is ORDER.md beside this file; its last chapter, "The end", is what is left.
