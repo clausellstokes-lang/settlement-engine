@@ -1,15 +1,16 @@
 /**
  * Supabase Edge Function: generate-narrative
  *
- * AI NARRATIVE LAYER — REFINEMENT-IN-PLACE ARCHITECTURE
+ * THE ENHANCEMENT (type 'narrative'). The DM picks one of three choices (_shared/enhancePrice.ts), all of them Claude:
+ *   1. the thesis, 2-3 sentences of identity, the voice of all that follows;
+ *   2. the refinement parts, rewriting specific prose fields in place, put together in a few calls that go out side by side
+ *      (enhancePlan.ts). Each line passes a gate (lineGate.ts); one that fails keeps its simulated text;
+ *   3. the last reading, which corrects what contradicts another line or the record.
+ *   The server starts from a deep clone of the source settlement and lays the text on top. Its price is worked out from the
+ *   settlement's own prompts, told by `type: 'quote'` before the press, and never above what the press says was shown. A run
+ *   that succeeded is kept with the settlement as it was sent (settlement_enhancements, migration 271).
  *
- * Phase 1 (selected preference model): write a 2-3 sentence identity statement for the settlement.
- *   Acts as authorial voice for phase 2.
- *
- * Phase 2 (selected preference model, parallel): 8 refinement passes that rewrite specific
- *   prose fields in place. The server starts from a deep clone of the
- *   source settlement, applies refinements on top, and returns the merged
- *   object. Fields the AI never touched fall back to raw data.
+ * THE OTHER TWO TYPES ('dailyLife', 'progression') run on the account's stored model preference, as before.
  *
  * Field targets are chosen to match what the UI ACTUALLY RENDERS, not a
  * hypothetical schema. Sources:
@@ -22,11 +23,9 @@
  *   { field: 'thesis', value: string }
  *   { field: '<pass-path>', value: <snapshot> }   per pass
  *   { field: '<pass-key>', error: string }        on pass failure
- *   { done: true, result, creditsRemaining, type, partialFailure?, failedFields? }
+ *   { done: true, result, creditsRemaining, type, enhancement?, kept?, partialFailure?, failedFields? }
  *
- * Partial-failure policy: if the thesis succeeds and some passes fail, we
- * keep what succeeded and do NOT refund — the user got the Opus thesis
- * plus whatever polish completed. If the thesis itself fails, full refund.
+ * Who gets the credits back when a run stops short: refundPolicy.ts.
  */
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
@@ -49,7 +48,7 @@ import {
 import { botGuard } from '../_shared/requestMeta.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
-import { aiIpRateGuard, countedCaller } from '../_shared/rateLimit.ts';
+import { aiIpRateGuard, checkUserIpRate, countedCaller } from '../_shared/rateLimit.ts';
 // Structured error logging for the money/AI path (review B16 observability).
 import { logError } from '../_shared/logError.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
@@ -57,10 +56,21 @@ import { scheduleAutoReload } from '../_shared/autoReload.ts';
 import { runDetached } from '../_shared/edgeLifetime.ts';
 
 import { safeJsonParse, deepClone, getByPath, applyMutated, isEmptyPayload } from './jsonUtils.ts';
+import {
+  CHOICE_KEYS, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, FREE_FIRST_CHOICE, maxTokensOf, MOST_CREDITS,
+  mostARunCostsMicros, usdOfUse,
+} from '../_shared/enhancePrice.ts';
+import type { CallKind, EnhanceChoice } from '../_shared/enhancePrice.ts';
+import {
+  gateOf, groupPrompt, groupTextTokens, planEnhancement, READING_TEXT_TOKENS, readingPrompt, takeCorrections, takePart,
+  takeThesis, THESIS_TEXT_TOKENS,
+} from './enhancePlan.ts';
+import { copyOf, enhancementsStand, keepEnhancement, ownRow } from './keepEnhancement.ts';
+import { scrubRegister } from './register.ts';
 import { CACHE_BREAKPOINT, buildAnthropicUserContent, stripCacheBreakpoint } from './promptCache.ts';
 import {
   stripGuidanceFences, buildThesisPrompt, buildRefinementPrompt, buildProgressionThesisPrompt,
-  buildDailyLifePrompt, summarizeSettlement, augmentSummaryWithGrounding, overlayPriorRefinedProse, sanitizeWarMoraleContext,
+  partsOfAnswer, buildDailyLifePrompt, summarizeSettlement, augmentSummaryWithGrounding, overlayPriorRefinedProse, sanitizeWarMoraleContext,
   sanitizeChronicleContext, preservationBlockFor,
   DAILY_LIFE_FIELDS, PRESERVATION_RULES, PROGRESSION_AFFECTED_FIELDS, REFINEMENT_PASSES,
 } from './prompts.ts';
@@ -81,6 +91,8 @@ const MODEL_ALIASES: Record<string, string> = {
 
 type ModelPreference = string;
 type ModelPhase = 'thesis' | 'refinement' | 'dailyLife';
+/** What a row of the ledger of use calls a call: the phases above, and the enhancement's last reading. */
+type UsePhase = ModelPhase | 'reading';
 type Provider = 'anthropic' | 'openai';
 
 type ModelProfile = {
@@ -93,7 +105,7 @@ type ModelProfile = {
 
 type AiUsageRecord = {
   featureType: string;
-  phase: ModelPhase;
+  phase: UsePhase;
   provider: Provider;
   model: string;
   modelPreference: ModelPreference;
@@ -171,6 +183,9 @@ const MODEL_PROFILES: Record<string, ModelProfile> = {
   },
 };
 
+// An enhancement ('narrative') has no fixed cost: _shared/enhancePrice.ts works it out. Its two rows below stand for
+// spend_credits' own schedule, which is unchanged.
+//
 // CONTRACT_AI_COSTS — mirrored on the client in src/config/pricing.js
 // (NEW_AI_COSTS). When you change a number here, change it there too —
 // tests/config/pricing.test.js fails loudly on drift.
@@ -243,11 +258,7 @@ function estimateUsd(
 // makes the cap admit FEWER concurrent runs (fail toward protection); the real
 // committed spend is always the source of truth for the actual ceiling.
 const RESERVATION_TOKEN_BUDGET: Record<string, { input: number; output: number }> = {
-  // A 'narrative' run fires the thesis + refinement passes AND folds in the 5
-  // daily-life beats (each re-sending the grounding) — so its reservation must
-  // cover the daily-life work too, else the up-front cap admission structurally
-  // under-reserves the real ~15-call run. = the old narrative budget + dailyLife.
-  narrative:   { input: 72_000, output: 28_000 },
+  // An enhancement ('narrative') is not here: it reserves its own worked-out sum.
   dailyLife:   { input: 32_000, output: 12_000 },
   progression: { input: 60_000, output: 16_000 },
 };
@@ -257,15 +268,15 @@ const RESERVATION_TOKEN_BUDGET: Record<string, { input: number; output: number }
  * RESERVE against the global spend cap before any model call. Prices the
  * type's conservative token budget at the resolved profile's rate — the
  * calibrated ai_price_book rate when `pricing` is supplied, else the historical
- * substring bucket. Never throws — an unknown type falls back to the narrative budget.
+ * substring bucket. Never throws — an unknown type falls back to the progression's budget.
  * @param preference The authoritative resolved model preference.
- * @param type The generation type ('narrative' | 'dailyLife' | 'progression').
+ * @param type The generation type ('dailyLife' | 'progression').
  * @param pricing Optional loaded pricing config (price book preferred when present).
  */
 function estimateRunCostUsd(preference: ModelPreference, type: string, pricing?: PricingConfig): number {
   const profileKey = normalizeModelPreference(preference);
   const profile = MODEL_PROFILES[profileKey] || MODEL_PROFILES[DEFAULT_MODEL_PREFERENCE];
-  const budget = RESERVATION_TOKEN_BUDGET[type] || RESERVATION_TOKEN_BUDGET.narrative;
+  const budget = RESERVATION_TOKEN_BUDGET[type] || RESERVATION_TOKEN_BUDGET.progression;
   const priceOverride = pricing
     ? resolvedPricePerMtok(pricing, profileKey, profile.provider, profile.thesis)
     : undefined;
@@ -537,6 +548,13 @@ const RUN_DEADLINE_MS = 130_000;
 const NOT_NARRATED = 'The settlement was not narrated. Try again.';
 /** The credits do not reach (the page says the same of its own, src/store/aiRequestLifecycle.js :: creditsShortWords). */
 const creditsShortWords = (cost: number, balance: unknown) => `You need ${cost} ${cost === 1 ? 'credit' : 'credits'} for this. You have ${balance}.`;
+/** An enhancement's three stages share the run's time: the parts must end this long before the run does, for the last reading. */
+const LAST_READING_MS = 40_000;
+/** What is left of the run's time when the last reading must have ended: for its corrections, the row that is kept, and the closing line. */
+const CLOSING_MS = 5_000;
+const UNAVAILABLE = 'The enhancement is unavailable for now. No credits were charged. Try again later.';
+/** The quote's own light limit: asked when the page opens and when the settlement has changed, never per letter typed. */
+const QUOTES_AN_HOUR = 120;
 // A small line while the run works, so that a long model call is not taken for a dead one.
 const STILL_WORKING_MS = 10_000;
 
@@ -573,7 +591,7 @@ const TOO_LONG_TO_NARRATE = 'This settlement is too long to narrate. No credits 
 
 /**
  * The length of the longest prompt this run would send, by building each of them as the run
- * itself does. The one thing not known yet is the thesis, which the model writes within its
+ * itself does (an enhancement's are measured by its plan). The one thing not known yet is the thesis, which the model writes within its
  * own small limit. A part that cannot be read asks for nothing here, as in the run it fails alone.
  */
 function longestPromptChars(run: {
@@ -593,25 +611,20 @@ function longestPromptChars(run: {
     return Math.max(...Object.values(DAILY_LIFE_FIELDS).map((cfg) =>
       buildDailyLifePrompt(cfg.instruction, run.summary, run.aiGuidance, run.relationshipMemory, run.chronicle).length));
   }
-  const evolves = run.type === 'progression';
-  const first = evolves
-    ? buildProgressionThesisPrompt(
-      typeof run.priorNarrative?.thesis === 'string' ? run.priorNarrative.thesis : '',
-      run.changeLabel, run.summary, run.aiGuidance)
-    : buildThesisPrompt(run.summary, run.aiGuidance, run.chronicle);
-  const passes = evolves
-    ? progressionAffectedKeys(run.changeType).map((key) => REFINEMENT_PASSES[key]).filter(Boolean)
-    : Object.values(REFINEMENT_PASSES);
+  const first = buildProgressionThesisPrompt(
+    typeof run.priorNarrative?.thesis === 'string' ? run.priorNarrative.thesis : '',
+    run.changeLabel, run.summary, run.aiGuidance);
+  const passes = progressionAffectedKeys(run.changeType).map((key) => REFINEMENT_PASSES[key]).filter(Boolean);
   const passCtx: PassContext = { pinnedNpcIds: run.pinnedNpcIds };
   return Math.max(first.length, ...passes.map((spec) => {
     try {
       const payload = spec.extract(run.settlement, passCtx);
       if (isEmptyPayload(payload)) return 0;
-      const prior = evolves ? spec.extract(run.priorNarrative, passCtx) : undefined;
+      const prior = spec.extract(run.priorNarrative, passCtx);
       return buildRefinementPrompt(
         spec.instruction, '', run.summary, payload,
         isEmptyPayload(prior) ? undefined : prior,
-        evolves ? run.changeLabel : undefined,
+        run.changeLabel,
         run.dynamicPreservation, run.aiGuidance,
       ).length;
     } catch { return 0; }
@@ -651,8 +664,11 @@ function waitUnlessStopped(ms: number, signal?: AbortSignal | null): Promise<voi
   });
 }
 
-async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, reqSignal?: AbortSignal | null): Promise<Response> {
-  const deadline = Date.now() + TOTAL_BUDGET_MS;
+/** `until`: an enhancement's call thinks before it writes, so it has the time up to its own stage's end, in one attempt or in several. */
+async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, reqSignal?: AbortSignal | null, until?: number): Promise<Response> {
+  let deadline = Date.now() + TOTAL_BUDGET_MS;
+  if (until !== undefined) deadline = until;
+  const perAttempt = until === undefined ? PER_ATTEMPT_TIMEOUT_MS : Infinity;
   // Each attempt gets its OWN controller+timer (a retry must not inherit a spent
   // budget), capped by whatever remains of the overall deadline. The timer is
   // always cleared so a completed fetch never leaks a pending abort. The per-attempt
@@ -661,7 +677,7 @@ async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, 
   const fetchOnce = async (): Promise<Response> => {
     const remaining = deadline - Date.now();
     if (remaining <= 0) throw new DOMException('generation budget exceeded', 'TimeoutError');
-    const t = withTimeout(Math.min(PER_ATTEMPT_TIMEOUT_MS, remaining));
+    const t = withTimeout(Math.min(perAttempt, remaining));
     try {
       return await fetch(url, { ...init, signal: combineSignals(t.signal, reqSignal) });
     } finally {
@@ -686,21 +702,6 @@ async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, 
     res = await fetchOnce();
   }
   return res;
-}
-
-// Run async workers over items with bounded concurrency, so we don't fire
-// every refinement pass at the provider simultaneously and trip its limit.
-async function runWithConcurrency<T>(items: T[], limit: number, worker: (item: T) => Promise<void>): Promise<void> {
-  const queue = items.slice();
-  const size = Math.max(1, Math.min(limit, queue.length));
-  const runners = Array.from({ length: size }, async () => {
-    for (;;) {
-      const next = queue.shift();
-      if (next === undefined) return;
-      await worker(next);
-    }
-  });
-  await Promise.all(runners);
 }
 
 // ── Provider abstraction ──────────────────────────────────────────────────
@@ -768,6 +769,89 @@ async function callAnthropic(prompt: string, maxTokens: number, model: string, r
   const json = await res.json();
   const text = (json.content?.[0]?.text || '').trim();
   return { text, usage: normalizeProviderUsage(json?.usage, prompt, text) };
+}
+
+// ── The enhancement's own call ──────────────────────────────────────────────
+//
+// Read on the provider's pages on 2026-12-26 (messages, effort, thinking, stop reasons, pricing): on both models thinking is
+// always on and counts in max_tokens; the effort is set with every call; temperature, a thinking budget, a forced tool and a
+// begun answer are refused; the text stands in the blocks of type `text`, behind the thinking.
+
+/** The answers that end as they should. Any other end (refusal, max_tokens, a full window) leaves the part unwritten. */
+const WHOLE_ANSWER = 'end_turn';
+
+/**
+ * One call of an enhancement, under its choice, with one row for the ledger of use whatever comes of it. There is no peer: a
+ * call that fails has failed. What was written before a refusal or a cut is paid for, and is counted at the provider's word.
+ */
+async function callClaude(
+  call: { prompt: string; kind: CallKind; textTokens: number; until: number },
+  choice: EnhanceChoice,
+  usageTelemetry: AiUsageRecord[],
+  runSignal: AbortSignal,
+): Promise<string> {
+  const { model, effort } = ENHANCE_CHOICES[choice];
+  const maxTokens = maxTokensOf(choice, call.kind, call.textTokens);
+  runSignal.throwIfAborted(); // a run that has stopped asks nobody, and counts no call that did not go out
+  const started = Date.now();
+  let text = '';
+  let ok = false;
+  let use: { input: number; cacheWrite: number; cacheRead: number; output: number } | null = null;
+  let failure: unknown = null;
+  try {
+    if (!ANTHROPIC_API_KEY) throw new Error('Anthropic API key is not configured');
+    const res = await fetchAiWithRetry('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2026-10-21' },
+      body: JSON.stringify({
+        model,
+        max_tokens: maxTokens,
+        output_config: { effort },
+        messages: [{ role: 'user', content: call.prompt }],
+      }),
+    }, 4, runSignal, call.until);
+    if (!res.ok) throw new Error(`AI API error: ${res.status} ${(await res.text()).slice(0, 200)}`);
+    const json = await res.json();
+    const count = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+    if (typeof json?.usage?.input_tokens === 'number' && typeof json.usage.output_tokens === 'number') {
+      use = {
+        input: json.usage.input_tokens, cacheWrite: count(json.usage.cache_creation_input_tokens),
+        cacheRead: count(json.usage.cache_read_input_tokens), output: json.usage.output_tokens,
+      };
+    }
+    text = (Array.isArray(json?.content) ? json.content : [])
+      .filter((b: any) => b?.type === 'text' && typeof b.text === 'string').map((b: any) => b.text).join('').trim();
+    if (json?.stop_reason !== WHOLE_ANSWER) throw new Error(`the answer ended early (${json?.stop_reason ?? 'no reason given'})`);
+    if (!text) throw new Error('the answer holds no text');
+    ok = true;
+    return text;
+  } catch (e) {
+    failure = e;
+    throw e;
+  } finally {
+    const told = use;
+    if (!use) {
+      const u = ok ? normalizeProviderUsage(undefined, call.prompt, text) : usageWithoutAnswer(failure, 'anthropic', call.prompt, maxTokens);
+      use = { input: u.inputTokens, cacheWrite: 0, cacheRead: 0, output: u.outputTokens };
+    }
+    usageTelemetry.push({
+      featureType: 'narrative',
+      phase: call.kind === 'parts' ? 'refinement' : call.kind,
+      provider: 'anthropic',
+      model,
+      modelPreference: `enhance_${choice}`,
+      maxTokens,
+      inputChars: call.prompt.length,
+      outputChars: text.length,
+      inputTokens: use.input + use.cacheWrite + use.cacheRead,
+      outputTokens: use.output,
+      tokensEstimated: told === null,
+      estimatedCostUsd: usdOfUse(model, use),
+      durationMs: Date.now() - started,
+      ok,
+      fellBack: false,
+    });
+  }
 }
 
 /**
@@ -1035,6 +1119,33 @@ function defaultAdminClient() {
   );
 }
 
+/** The calls of an enhancement on this settlement. Throws the reader's sentence where they are too long, or dearer than a spend may be. */
+function planOf(settlement: unknown, pinnedNpcIds: string[]) {
+  const town = settlement as Record<string, unknown>;
+  const plan = planEnhancement({
+    settlement: town, summary: augmentSummaryWithGrounding(town, summarizeSettlement(town)), dynamicPreservation: preservationBlockFor(town), pinnedNpcIds,
+  });
+  if (plan.longestPrompt > MAX_PROMPT_CHARS || CHOICE_KEYS.some((key) => enhanceCredits(key, plan.calls) > MOST_CREDITS)) {
+    throw new Error(TOO_LONG_TO_NARRATE);
+  }
+  return plan;
+}
+
+/** The price is above the one that was shown: nothing is charged, and the answer names the new one. */
+class PriceChanged extends Error {
+  constructor(readonly credits: number) { super(`The price is now ${credits} ${credits === 1 ? 'credit' : 'credits'}.`); }
+}
+
+/** Whether this account's first enhancement is still free. The staff pay nothing anyway, so they are told no; any doubt is a no. */
+async function freeFirstStands(userClient: any, admin: any, userId: string): Promise<boolean> {
+  try {
+    const { data: staff, error: staffErr } = await userClient.rpc('current_user_is_privileged');
+    if (staffErr || staff === true) return false;
+    const { data, error } = await admin.rpc('free_narrative_available', { target_user: userId });
+    return !error && data === true;
+  } catch { return false; }
+}
+
 // Exported (not just inlined into serve) so the money/AI trust boundary can be
 // EXECUTION-tested: index.test.ts feeds requests with injected supabase stubs and
 // asserts an inactive account is REJECTED (fail-closed, never spends), and that a
@@ -1051,6 +1162,8 @@ export async function handleGenerateNarrative(
     /** The run's own two times, for the execution tests; production passes neither. */
     runDeadlineMs?: number;
     stillWorkingMs?: number;
+    /** The wait between two tries at keeping a finished enhancement. */
+    keepWaitMs?: number;
   } = {},
 ): Promise<Response> {
   const runStartedAt = Date.now();
@@ -1160,8 +1273,11 @@ export async function handleGenerateNarrative(
       changeLabel,
       priorNarrative,
       priorDailyLife,
+      // Enhancement-only: the choice, and the price the page showed.
+      choice: askedChoice,
+      quotedCredits,
     } = parsedBody ?? {};
-    if (!type || !['narrative', 'dailyLife', 'progression'].includes(type)) {
+    if (!type || !['narrative', 'dailyLife', 'progression', 'quote'].includes(type)) {
       throw new Error('Invalid type. Must be "narrative", "dailyLife", or "progression"');
     }
     if (!settlement) throw new Error('Missing settlement data');
@@ -1208,6 +1324,35 @@ export async function handleGenerateNarrative(
       : null;
 
     const supabaseAdmin = makeAdminClient();
+    const answer = (body: unknown, status = 200) =>
+      new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+
+    // ── THE QUOTE ── what each choice costs on this settlement. No charge, no model, no claim, nothing counted but itself;
+    // it asks nothing of the purchases, so it answers while they are closed.
+    if (type === 'quote') {
+      const under = await checkUserIpRate(supabaseAdmin, {
+        prefix: 'enq', userId: user.id, ip: countedCaller(req), userMax: QUOTES_AN_HOUR, userWindowSeconds: 3600, ipMax: QUOTES_AN_HOUR * 5,
+      });
+      if (!under) return answer({ error: 'Too many price requests. Try again later.' }, 429);
+      const { calls } = planOf(settlement, []);
+      return answer({
+        ok: true,
+        choices: CHOICE_KEYS.map((key) => ({ key, credits: enhanceCredits(key, calls) })),
+        free: await freeFirstStands(supabaseUser, supabaseAdmin, user.id) ? FREE_FIRST_CHOICE : null,
+      });
+    }
+
+    // ── THE PRICE AT THE PRESS ── worked out again, on the settlement as it was sent, before anything is reserved, counted,
+    // claimed or charged. Above what the page showed, nothing happens but this answer; the page asks again with the new price.
+    // 0 is a page that showed the first one as free: it holds only while that is true. A press that names no price was shown
+    // none, so it is answered the same way.
+    const enhancement = type === 'narrative' ? { choice: enhanceChoiceOf(askedChoice), plan: planOf(settlement, normalizedPinnedNpcIds) } : null;
+    const enhancePrice = enhancement ? enhanceCredits(enhancement.choice, enhancement.plan.calls) : 0;
+    const shownFree = quotedCredits === 0;
+    if (enhancement) {
+      const freeHolds = shownFree && enhancement.choice === FREE_FIRST_CHOICE && await freeFirstStands(supabaseUser, supabaseAdmin, user.id);
+      if (!freeHolds && !(Number.isInteger(quotedCredits) && quotedCredits >= enhancePrice)) throw new PriceChanged(enhancePrice);
+    }
 
     // Wave-D per-IP AI burst gate (item 2): FAIL-CLOSED on the cross-instance token
     // bucket (migration 156) — 429 over-limit, 503 on a limiter-infra error, never a
@@ -1240,8 +1385,8 @@ export async function handleGenerateNarrative(
     // into refinement-pass prompt building below.
     const dynamicPreservation = preservationBlockFor(settlement);
 
-    // THE LONGEST PROMPT OF THE RUN, measured once, on the prompts themselves.
-    const longest = longestPromptChars({
+    // THE LONGEST PROMPT OF THE RUN, measured once, on the prompts themselves (an enhancement's by its plan, above).
+    const longest = enhancement ? 0 : longestPromptChars({
       type,
       settlement,
       priorNarrative,
@@ -1280,6 +1425,7 @@ export async function handleGenerateNarrative(
     // ── Server-authoritative model selection ──
     // Resolve the preference from forced-override → profiles.model_preference →
     // global default → built-in default. The client body is never trusted here.
+    // An enhancement asks none of it: its choice names its model, and its price is worked out above.
     const selectedModelPreference = await resolveModelPreference(supabaseAdmin, user.id);
     const resolvedPreferenceKey = normalizeModelPreference(selectedModelPreference);
     const spendFeature = spendFeatureFor(type, selectedModelPreference);
@@ -1291,7 +1437,7 @@ export async function handleGenerateNarrative(
     // real charge is resolved atomically inside spend_credits. Keep it in lockstep
     // with the RPC's resolution: config int 1..12 for the profile+base feature,
     // else the historical CREDIT_COSTS map (which keeps the *_fast split).
-    const cost = resolvedCreditCost(pricingConfig, resolvedPreferenceKey, spendFeature, type);
+    const cost = enhancement ? enhancePrice : resolvedCreditCost(pricingConfig, resolvedPreferenceKey, spendFeature, type);
 
     // ── Trust-boundary gate: reject a banned / disabled / soft-deleted account ──
     // Defense-in-depth (review B16 finding #1): spend_credits (migration 057) ALSO
@@ -1306,6 +1452,11 @@ export async function handleGenerateNarrative(
       logError('generate-narrative', user.id, `account_is_active errored: ${activeErr.message}`);
     }
     if (isActive !== true) throw new Error('Account is not active');
+
+    // An enhancement is charged by 271's spend and kept in 271's table. Where they do not stand there is no charge and no run,
+    // never a run at another price.
+    if (enhancement && !(await enhancementsStand(supabaseAdmin))) throw new Error(UNAVAILABLE);
+    const keptRow = enhancement ? await ownRow(supabaseAdmin, user.id, settlementId) : null;
 
     // ── SAFETY 1: hard spend cap — FAIL CLOSED (kill-switch), RACE-SAFE ──
     // Checked BEFORE spend_credits so a capped-out window never debits the user
@@ -1323,7 +1474,9 @@ export async function handleGenerateNarrative(
     // reservation is RELEASED in the stream's `finally` once the real COGS row
     // lands. We BLOCK on the RPC erroring or returning a non-true `allowed` —
     // the opposite default from the per-user limiter, which fails OPEN.
-    const spendEstimate = estimateRunCostUsd(selectedModelPreference, type, pricingConfig);
+    const spendEstimate = enhancement
+      ? mostARunCostsMicros(enhancement.choice, enhancement.plan.calls) / 1_000_000
+      : estimateRunCostUsd(selectedModelPreference, type, pricingConfig);
     const { data: capResult, error: capErr } =
       await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: spendEstimate });
     if (capErr) {
@@ -1345,12 +1498,11 @@ export async function handleGenerateNarrative(
     reservationId =
       (capResult as { reservation_id?: string | null } | null)?.reservation_id ?? null;
 
-    // The free first narrative (migration 118) applies ONLY to the base narrative
-    // feature — never narrative_fast (a distinct paid tier), never dailyLife/
-    // progression, never an elevated/privileged operator (they already bypass the
-    // spend). Known upfront from the feature; the privilege half is resolved by the
+    // The free first enhancement (migration 118) is free at ONE choice, the quick one: the other two are
+    // charged from the first. Never dailyLife/progression, never an elevated/privileged operator (they
+    // already bypass the spend). Known upfront from the choice; the privilege half is resolved by the
     // precheck below and confirmed by the atomic claim after the rate limit.
-    const freeNarrativeEligible = type === 'narrative' && spendFeature === 'narrative';
+    const freeNarrativeEligible = enhancement?.choice === FREE_FIRST_CHOICE;
 
     // ── SUFFICIENCY PRECHECK: don't burn a rate-limit unit on a doomed spend ──
     // The per-user/day rate limit below INCREMENTS a counter (consume, not peek;
@@ -1431,8 +1583,18 @@ export async function handleGenerateNarrative(
     let postSpendBalance = 0;          // canonical post-spend balance for streaming responses
     let spendId: string | null = null;
 
+    // Nothing was charged and nothing will be made of a press, so its key is free for the
+    // next one. Best-effort: a key that stays is refused until its time runs out.
+    const releaseClaimedKey = async () => {
+      if (!confirmedIdempotencyKey) return;
+      try {
+        const { error: freeErr } = await supabaseAdmin.from('ai_request_claims').delete()
+          .eq('user_id', user.id).eq('request_key', confirmedIdempotencyKey).is('spend_id', null);
+        if (freeErr) logError('generate-narrative', user.id, freeErr.message, { stage: 'idempotency' });
+      } catch (e) { logError('generate-narrative', user.id, e, { stage: 'idempotency' }); }
+    };
     if (confirmedIdempotencyKey) {
-      const fingerprint = await requestFingerprint(type, settlement, confirmedAiGuidance);
+      const fingerprint = await requestFingerprint(enhancement ? `${type}:${enhancement.choice}` : type, settlement, confirmedAiGuidance);
       const { data: claimData, error: claimErr } =
         await supabaseAdmin.rpc('claim_ai_request', { p_user: user.id, p_key: confirmedIdempotencyKey, p_fingerprint: fingerprint });
       if (claimErr) {
@@ -1471,6 +1633,7 @@ export async function handleGenerateNarrative(
     // current balance. On a LOST claim (already used) we fall through to the normal
     // spend path, byte-identical to before. Privileged operators skip this and keep
     // their existing spend bypass.
+    let charged = enhancement ? Math.min(enhancePrice, quotedCredits) : cost; // never above what was shown
     if (freeNarrativeEligible && !precheckPrivilegedTrue) {
       const { data: claimed, error: claimErr } =
         await supabaseAdmin.rpc('claim_free_narrative', { p_user: user.id });
@@ -1481,6 +1644,7 @@ export async function handleGenerateNarrative(
       } else if (claimed === true) {
         usedFreeNarrative = true;
         freeNarrativeUserId = user.id;
+        charged = 0;
         // A free claim was made THIS attempt — arm the refund/release gating so a
         // mid-stream failure releases it (migration 119 money-safety crux).
         chargedThisAttempt = true;
@@ -1502,16 +1666,25 @@ export async function handleGenerateNarrative(
     // falling back to its verbatim 057 CASE block on any miss. The refund path
     // targets spend_id, so it always restores whatever was actually charged.
     if (!usedFreeNarrative) {
-      const { data: spendResult, error: spendErr } = await supabaseUser.rpc('spend_credits', {
-        feature: spendFeature,
-        p_profile: resolvedPreferenceKey,
-      });
+      // Shown as free, and somebody else's press took the free one in between: nothing was charged, and nothing is.
+      if (enhancement && charged < enhancePrice) {
+        await releaseClaimedKey();
+        throw new PriceChanged(enhancePrice);
+      }
+      const { data: spendResult, error: spendErr } = enhancement
+        ? await supabaseUser.rpc('spend_credits_at', { p_feature: 'narrative', p_cost: charged })
+        : await supabaseUser.rpc('spend_credits', {
+          feature: spendFeature,
+          p_profile: resolvedPreferenceKey,
+        });
 
       if (spendErr) {
         // Log the raw RPC message server-side, but throw a GENERIC user-facing
         // error (the outer catch surfaces it to the client) — the raw spend_credits
         // message can carry Postgres function/constraint names (L8 info-disclosure).
         logError('generate-narrative', user.id, `spend_credits RPC errored: ${spendErr.message}`, { stage: 'spend' });
+        // PGRST202: the database knows no such function, so 271 has not run.
+        if (enhancement && (spendErr as { code?: string }).code === 'PGRST202') throw new Error(UNAVAILABLE);
         throw new Error('Your credits could not be used, and none were charged. Try again.');
       }
       if (!spendResult) {
@@ -1524,18 +1697,11 @@ export async function handleGenerateNarrative(
       if (!result.ok) {
         // Most common reason: insufficient_funds. Surface the balance so
         // the client UI can show "need N more credits" cleanly.
-        // Nothing was charged and nothing will be made of it, so its key is free for the
-        // next press. Best-effort: a key that stays is refused until its time runs out.
-        if (confirmedIdempotencyKey) {
-          try {
-            const { error: freeErr } = await supabaseAdmin.from('ai_request_claims').delete()
-              .eq('user_id', user.id).eq('request_key', confirmedIdempotencyKey).is('spend_id', null);
-            if (freeErr) logError('generate-narrative', user.id, freeErr.message, { stage: 'idempotency' });
-          } catch (e) { logError('generate-narrative', user.id, e, { stage: 'idempotency' }); }
-        }
+        await releaseClaimedKey();
         throw new Error(creditsShortWords(cost, result.balance));
       }
       isElevated = Boolean(result.elevated);
+      if (isElevated) charged = 0;
       spendId = result.spend_id || null;
       // A spend committed THIS attempt (paid or elevated) — arm the refund gating.
       // Elevated runs set this too; refund() still short-circuits for isElevated,
@@ -1912,41 +2078,35 @@ export async function handleGenerateNarrative(
           }
 
           // ── NARRATIVE: thesis + refinement passes ─────────────────────────
-          const passEntries = Object.entries(REFINEMENT_PASSES);
-          const passCtx: PassContext = { pinnedNpcIds: normalizedPinnedNpcIds };
-          // The parts THIS settlement asks for: the thesis, and every pass with something to refine. A pass
+          // The enhancement: the thesis, the parts in a few calls side by side, the last reading, and the row that is kept.
+          const { choice, plan } = enhancement!;
+          const runMs = deps.runDeadlineMs ?? RUN_DEADLINE_MS;
+          const runEnds = runStartedAt + runMs;
+          const readingEnds = runEnds - Math.min(CLOSING_MS, runMs * 0.05);
+          const partsEnd = runEnds - Math.min(LAST_READING_MS, runMs * 0.3);
+          const gate = gateOf({ settlement, summary, dynamicPreservation }, plan, confirmedAiGuidance);
+          const ask = (kind: CallKind, prompt: string, textTokens: number, until: number) =>
+            callClaude({ prompt, kind, textTokens, until }, choice, usageTelemetry, runSignal);
+          // The parts THIS settlement asks for: the thesis, and every part with something to refine. A part
           // with nothing is skipped and never arrives, so the page's count must not wait for it.
-          const asksFor = (spec: typeof REFINEMENT_PASSES[string]) => {
-            try { return !isEmptyPayload(spec.extract(settlement, passCtx)); } catch { return true; /* it fails, and arrives as failed */ }
-          };
-          const totalFields = 1 + passEntries.filter(([, spec]) => asksFor(spec)).length;
+          const askedKeys = plan.groups.flatMap((g) => g.map((p) => p.key));
+          const skippedFields = Object.keys(REFINEMENT_PASSES).filter((key) => !askedKeys.includes(key));
 
-          send({ status: 'started', type, totalFields, phase: 'thesis' });
+          send({ status: 'started', type, choice, totalFields: 1 + askedKeys.length, phase: 'thesis' });
 
-          // Phase 1: Opus thesis
+          // 1. The thesis. Without it there is no run: refundPolicy.ts gives the credits back.
           let thesis: string;
           try {
-            thesis = await callModel(
-              buildThesisPrompt(summary, confirmedAiGuidance, confirmedChronicleContext),
-              600,
-              'thesis',
-              selectedModelPreference,
-              type,
-              usageTelemetry,
-              pricingConfig,
-              runSignal,
-            );
-            // An empty/whitespace thesis is a THESIS-STAGE FAILURE, not a success:
-            // the provider call was billed but yielded no usable identity. Throwing
-            // here routes it into the SAME refund path as a thrown provider error
-            // (nothing delivered → full refund) instead of persisting
-            // aiClone.thesis='' with done:true and charging the full spend for blank
-            // output. Mirrors generate-chronicle's `if (!prose) throw 'Empty chronicle'`.
-            if (!thesis.trim()) throw new Error('Empty thesis');
+            thesis = scrubRegister(await ask(
+              'thesis', buildThesisPrompt(summary, confirmedAiGuidance, confirmedChronicleContext), THESIS_TEXT_TOKENS, partsEnd));
+            const faults = takeThesis(thesis, gate);
+            // The thesis has no simulated text to fall back on, so its faults are told to the log and to the last reading's eye.
+            if (faults.length) console.warn('[generate-narrative] thesis faults', JSON.stringify(faults.slice(0, 8)));
           } catch (e) {
             const refunded = await settle({ ended: false, made: 0, failed: 0 });
             const aiUsage = aggregateAiUsage(usageTelemetry);
             console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
+            logError('generate-narrative', user.id, `thesis failed: ${(e as Error).message}`, { stage: 'stream' });
             send({ error: NOT_NARRATED, refunded, aiUsage });
             close();
             return;
@@ -1957,65 +2117,51 @@ export async function handleGenerateNarrative(
           textSoFar = aiClone;
           send({ field: 'thesis', value: thesis });
 
-          // Phase 2: run all refinement passes in parallel
-          send({ status: 'phase', phase: 'refinements', total: passEntries.length });
+          // 2. The parts. A call that is refused, cut at its limit or fails leaves all its parts with their simulated text;
+          // inside an answer each part stands or falls alone, and each line passes the gate alone.
+          send({ status: 'phase', phase: 'refinements', total: askedKeys.length });
           const failedFields: string[] = [];
           const succeededFields: string[] = [];
-          const skippedFields: string[] = [];
-
-          // Bounded concurrency so the refinement burst doesn't trip the
-          // provider's rate limit and fail every section (leaving only the
-          // thesis). Each call also retries transient 429/overload via
-          // fetchAiWithRetry.
-          await runWithConcurrency(passEntries, 3, async ([key, spec]) => {
+          const partFailed = (key: string, e: unknown) => {
+            failedFields.push(key);
+            console.error(`[generate-narrative] part '${key}' failed:`, (e as Error).message);
+            send({ field: key, error: 'This section could not be generated.' });
+          };
+          await Promise.all(plan.groups.map(async (group) => {
+            let answers: Record<string, string>;
             try {
-              const payload = spec.extract(settlement, passCtx);
-              if (isEmptyPayload(payload)) {
-                skippedFields.push(key);
-                return;
-              }
-              runSignal.throwIfAborted(); // the deadline or the reader's going: a part left is not begun
-
-              const prompt = buildRefinementPrompt(spec.instruction, thesis, summary, payload, undefined, undefined, dynamicPreservation, confirmedAiGuidance);
-              const raw = await callModel(prompt, spec.max_tokens, 'refinement', selectedModelPreference, type, usageTelemetry, pricingConfig, runSignal);
-              const parsed = safeJsonParse(raw);
-
-              // Silent-shape-mismatch detection: snapshot the field before apply,
-              // then check whether apply actually wrote anything. Synthetic paths
-              // ('__opening' etc.) write to multiple keys and we don't track them
-              // here — log only for concrete snapshotPath passes.
-              const beforeSnapshot = spec.snapshotPath.startsWith('__')
-                ? null
-                : JSON.stringify(getByPath(aiClone, spec.snapshotPath));
-
-              spec.apply(aiClone, parsed);
-              succeededFields.push(key);
-
-              if (beforeSnapshot !== null) {
-                const after = getByPath(aiClone, spec.snapshotPath);
-                if (!applyMutated(beforeSnapshot, after)) {
-                  console.warn(
-                    `[generate-narrative] pass '${key}' produced no mutation despite valid response. ` +
-                    `Likely JSON shape mismatch. Raw response (truncated): ${raw.slice(0, 500)}`,
-                  );
-                }
-              }
-
-              // Stream the snapshot. For synthetic paths (starting with '__')
-              // we use the pass key as the field name; the client only uses
-              // this to drive progress, not to overwrite data (done event is
-              // authoritative).
-              const path = spec.snapshotPath.startsWith('__') ? key : spec.snapshotPath;
-              const snapshot = spec.snapshotPath.startsWith('__')
-                ? { ok: true }
-                : getByPath(aiClone, spec.snapshotPath);
-              send({ field: path, value: snapshot });
+              const prompt = groupPrompt(group, thesis, { settlement, summary, dynamicPreservation }, confirmedAiGuidance);
+              answers = partsOfAnswer(await ask('parts', prompt, groupTextTokens(group), partsEnd));
             } catch (e) {
-              failedFields.push(key);
-              console.error(`[generate-narrative] pass '${key}' failed:`, (e as Error).message);
-              send({ field: key, error: 'This section could not be generated.' });
+              for (const { key } of group) partFailed(key, e);
+              return;
             }
-          });
+            for (const { key } of group) {
+              try {
+                const { refused } = takePart(key, answers[key], settlement, aiClone, gate);
+                if (refused.length) console.warn(`[generate-narrative] part '${key}' lines refused`, JSON.stringify(refused.slice(0, 8)));
+                succeededFields.push(key);
+                // A part that writes several places sends its mark alone, by its key: the closing line is the whole text.
+                const path = REFINEMENT_PASSES[key].snapshotPath;
+                if (path.startsWith('__')) send({ field: key, value: { ok: true } });
+                else send({ field: path, value: getByPath(aiClone, path) });
+              } catch (e) { partFailed(key, e); }
+            }
+          }));
+
+          // 3. The last reading. It can only mend: where it fails, the texts stand as they are.
+          let corrected = 0;
+          if (succeededFields.length > 0 && !runSignal.aborted) {
+            send({ status: 'phase', phase: 'reading' });
+            try {
+              const { prompt, addresses } = readingPrompt(settlement, aiClone, plan.facts, confirmedAiGuidance, plan.textTokens);
+              const taken = takeCorrections(await ask('reading', prompt, READING_TEXT_TOKENS, readingEnds), settlement, aiClone, gate, addresses);
+              corrected = taken.taken;
+              if (taken.refused.length) console.warn('[generate-narrative] corrections refused', JSON.stringify(taken.refused.slice(0, 8)));
+            } catch (e) {
+              console.error('[generate-narrative] the last reading failed:', (e as Error).message);
+            }
+          }
 
           // Deterministic entity-link layer: wrap known entity names in the
           // refined free-form prose (thesis, tab notes, NPC bios) with id-bearing
@@ -2023,25 +2169,37 @@ export async function handleGenerateNarrative(
           // mentions and non-prose fields are untouched, and a re-generation
           // overwrites rather than accumulates.
           wrapEntityRefsInProse(aiClone);
+          const result = scrubRegister(aiClone);
 
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.info('[generate-narrative] ai_usage', JSON.stringify(aiUsage));
           // The thesis is a part too, and it was made.
+          const mostMissing = mostPartsMissing(1 + succeededFields.length, failedFields.length);
           const refunded = await settle({ ended: true, made: 1 + succeededFields.length, failed: failedFields.length });
+          // Kept before the closing line goes out, so that whoever hears of it can open it. A run that ended with most of its
+          // parts missing is no enhancement, and is not kept.
+          const kept = keptRow && !mostMissing
+            ? await keepEnhancement(supabaseAdmin, {
+              settlement_id: keptRow.id, user_id: user.id, choice, credits: charged, spend_id: spendId, copy: copyOf(keptRow, settlement, result),
+            }, deps.keepWaitMs)
+            : null;
           scheduleAutoReload(supabaseAdmin, user.id);
           send({
             done: true,
-            result: aiClone,
+            result,
             creditsRemaining: postSpendBalance,
             // Most of the parts could not be written; and whether the credits went back for it.
-            mostMissing: mostPartsMissing(1 + succeededFields.length, failedFields.length),
+            mostMissing,
             refunded,
             // Additive (migration 118): true when THIS run was the account's free
-            // narrative (nothing spent). The client may surface "your free narrative"
-            // messaging; absent/false for every paid run, so the wire shape is
-            // back-compatible.
+            // first one (nothing spent); false for every paid run.
             free: usedFreeNarrative,
             type,
+            choice,
+            // The row of settlement_enhancements this run left; false where none could be written.
+            kept: kept !== null,
+            ...(kept ? { enhancement: { id: kept.id, made_at: kept.made_at, choice, credits: charged } } : null),
+            corrected,
             partialFailure: failedFields.length > 0,
             failedFields,
             succeededFields,
@@ -2118,7 +2276,7 @@ export async function handleGenerateNarrative(
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown error';
     const stack = err instanceof Error ? err.stack : undefined;
-    logError('generate-narrative', null, message, { stage: 'pre-stream', stack });
+    if (!(err instanceof PriceChanged)) logError('generate-narrative', null, message, { stage: 'pre-stream', stack });
     // Release a reservation taken before this throw (086). Reaching this catch
     // means the streaming Response was never returned, so the in-stream `finally`
     // release will never fire and the headroom would leak for the full TTL.
@@ -2150,9 +2308,10 @@ export async function handleGenerateNarrative(
     // credits. Need N…'). The ONE path that embedded a raw RPC message
     // (spend_credits failure) is genericized at its THROW site below and logged
     // server-side, so raw Postgres internals never reach the client.
+    const changed = err instanceof PriceChanged ? { code: 'price_changed', credits: err.credits } : null;
     return new Response(
-      JSON.stringify({ error: message }),
-      { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      JSON.stringify({ error: message, ...changed }),
+      { status: changed ? 409 : 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     );
   }
 }

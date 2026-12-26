@@ -73,6 +73,22 @@ const FAST_AI_COSTS = Object.freeze({
   progression: 4,
 });
 
+// ── The three choices of an enhancement ────────────────────────────────────
+// An enhancement (the server's type 'narrative') has no fixed cost: the server works its price out from the settlement itself
+// and tells it before the press (generate-narrative, `type: 'quote'`). What stands here is which choices there are and which
+// model serves each, mirrored from supabase/functions/_shared/enhancePrice.ts; tests/config/enhancementChoices.test.js holds the
+// two together. The schedules above go on naming a cost for 'narrative' because spend_credits (245) still does; no enhancement
+// is charged by them.
+export const ENHANCEMENT_CHOICES = Object.freeze([
+  Object.freeze({ key: 'quick', model: 'claude-sonnet-5-6', modelLabel: 'Claude Sonnet 5.6', effort: 'medium' }),
+  Object.freeze({ key: 'fine', model: 'claude-opus-5-6', modelLabel: 'Claude Opus 5.6', effort: 'medium' }),
+  Object.freeze({ key: 'finest', model: 'claude-opus-5-6', modelLabel: 'Claude Opus 5.6', effort: 'high' }),
+]);
+/** What a press that names no choice is served as. */
+export const DEFAULT_ENHANCEMENT_CHOICE = 'fine';
+/** The choice at which an account's first enhancement is free; the other two are charged from the first. */
+export const FREE_FIRST_ENHANCEMENT_CHOICE = 'quick';
+
 // Runtime quote cache. The server remains the charging authority; this holds the
 // last validated get_ai_pricing payload fetched by the lazy live-pricing leaf so
 // every synchronous client preflight and label can quote the same schedule.
@@ -235,7 +251,8 @@ export function normalizeModelPreference(value) {
  */
 export function modelNameOf(code) {
   const undated = (value) => String(value || '').replace(/-\d{8}$/, '');
-  return AI_MODEL_OPTIONS.find((option) => undated(option.model) === undated(code))?.label || String(code || '');
+  return AI_MODEL_OPTIONS.find((option) => undated(option.model) === undated(code))?.label
+    || ENHANCEMENT_CHOICES.find((choice) => choice.model === undated(code))?.modelLabel || String(code || '');
 }
 
 export function isFastModelPreference(value) {

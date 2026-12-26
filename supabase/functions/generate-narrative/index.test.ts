@@ -28,6 +28,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
+import { asPressed, claudeAnswer, withEnhancements } from './testkit.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
@@ -65,7 +66,7 @@ function makeUserClient(
     },
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
-      if (fn === 'spend_credits') return Promise.resolve({ data: spendResult, error: null });
+      if (fn === 'spend_credits' || fn === 'spend_credits_at') return Promise.resolve({ data: spendResult, error: null });
       return Promise.resolve({ data: null, error: null });
     },
   };
@@ -99,6 +100,7 @@ function makeAdminClient(
   const rpc: Array<{ fn: string; args: unknown }> = [];
   // deno-lint-ignore no-explicit-any
   const client: any = {
+    from: withEnhancements(),
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
       if (fn === 'account_is_active') {
@@ -196,7 +198,7 @@ const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://edge/generate-narrative', {
     method: 'POST',
     headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
-    body: JSON.stringify(body),
+    body: JSON.stringify(asPressed(body)),
   });
 
 /** Drain an NDJSON stream body to completion (the refund runs inside the stream). */
@@ -222,7 +224,7 @@ scopedEnv.test('an INACTIVE account is rejected (fail-closed) and NEVER spends a
   );
   assertEquals(res.status, 400);
   assertEquals((await res.json()).error, 'Account is not active');
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);   // gate ran before spend
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);   // gate ran before spend
 });
 
 scopedEnv.test('a null account_is_active result FAILS CLOSED — never spends', async () => {
@@ -233,7 +235,7 @@ scopedEnv.test('a null account_is_active result FAILS CLOSED — never spends', 
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 400);
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);
 });
 
 scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT double-spend', async () => {
@@ -257,7 +259,7 @@ scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT 
   assertEquals(errLine.refunded, true);
 
   // Spend ran EXACTLY ONCE (no double-spend on the failure path).
-  const spends = user.rpc.filter((c) => c.fn === 'spend_credits');
+  const spends = user.rpc.filter((c) => c.fn === 'spend_credits_at');
   assertEquals(spends.length, 1);
 
   // Refund ran via the SERVICE-ROLE client, targeting the EXACT captured spend_id.
@@ -306,7 +308,9 @@ scopedEnv.test('a PRE-STREAM throw (insufficient credits) RELEASES the 086 reser
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 400);                                  // pre-stream throw → outer catch
-  assertEquals((await res.json()).error, 'You need 5 credits for this. You have 0.');
+  // The price it names is the price it asked the ledger for.
+  const asked = (user.rpc.find((c) => c.fn === 'spend_credits_at')!.args as { p_cost: number }).p_cost;
+  assertEquals((await res.json()).error, `You need ${asked} credits for this. You have 0.`);
 
   // The reservation was taken exactly once and RELEASED on the throw path.
   assertEquals(admin.rpc.filter((c) => c.fn === 'reserve_ai_spend').length, 1);
@@ -350,7 +354,7 @@ scopedEnv.test('a FIRST narrative claims the free run: claim_free_narrative call
   );
   const admin = makeAdminClient(true, { claim: true, balance: 1 });
   const res = await handleGenerateNarrative(
-    req({ type: 'narrative', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
+    req({ type: 'narrative', choice: 'quick', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 200);          // streaming response opens; failure is in-band
@@ -362,7 +366,7 @@ scopedEnv.test('a FIRST narrative claims the free run: claim_free_narrative call
   // The free claim was made exactly once, in place of the spend.
   assertEquals(admin.rpc.filter((c) => c.fn === 'claim_free_narrative').length, 1);
   // spend_credits was NEVER called (the free claim replaced it).
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);
   // On the failure the claim was RELEASED (rolled back) exactly once...
   assertEquals(admin.rpc.filter((c) => c.fn === 'release_free_narrative').length, 1);
   assertEquals(
@@ -383,7 +387,7 @@ scopedEnv.test('a SECOND narrative (free claim already used) FALLS THROUGH to th
   );
   const admin = makeAdminClient(true, { claim: false, balance: 5 });
   const res = await handleGenerateNarrative(
-    req({ type: 'narrative', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
+    req({ type: 'narrative', choice: 'quick', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 200);
@@ -396,7 +400,7 @@ scopedEnv.test('a SECOND narrative (free claim already used) FALLS THROUGH to th
   // The claim was attempted (and lost) exactly once...
   assertEquals(admin.rpc.filter((c) => c.fn === 'claim_free_narrative').length, 1);
   // ...so the NORMAL spend ran exactly once (no double-spend)...
-  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
   // ...and the refund targeted the EXACT captured spend_id...
   const refunds = admin.rpc.filter((c) => c.fn === 'refund_credits');
   assertEquals(refunds.length, 1);
@@ -437,7 +441,7 @@ scopedEnv.test('a FIRST request WITH an idempotency key claims it (duplicate:fal
   assertEquals(claims.length, 1);
   assertEquals((claims[0].args as { p_key: string }).p_key, KEY);
   // The normal spend ran exactly once (a first attempt is a real charge).
-  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
   // The spend_id was attached to the claim so a later duplicate can target it.
   const attaches = admin.rpc.filter((c) => c.fn === 'attach_ai_spend_to_claim');
   assertEquals(attaches.length, 1);
@@ -458,7 +462,7 @@ function assertRepeatChargedNothing(
   admin: ReturnType<typeof makeAdminClient>,
 ) {
   assertEquals(admin.rpc.filter((c) => c.fn === 'claim_ai_request').length, 1);
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);
   assertEquals(admin.rpc.some((c) => c.fn === 'claim_free_narrative'), false);
   assertEquals(admin.rpc.some((c) => c.fn === 'attach_ai_spend_to_claim'), false);
   assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
@@ -499,7 +503,7 @@ scopedEnv.test('a REPEAT of a claimed key for a DIFFERENT request is refused bef
   assertRepeatChargedNothing(user, admin);
 });
 
-scopedEnv.test("the claim carries the request's fingerprint: the same body gives the same one; another type, settlement or guidance gives another", async () => {
+scopedEnv.test("the claim carries the request's fingerprint: the same body gives the same one; another type, choice, settlement or guidance gives another", async () => {
   const fingerprintOf = async (body: Record<string, unknown>) => {
     const user = makeUserClient({ id: 'payerFp', email: 'f@x.com' }, { ok: true, spend_id: 'ledger_row_fp', balance: 8, elevated: false });
     const admin = makeAdminClient(true, undefined, { duplicate: false });
@@ -519,9 +523,10 @@ scopedEnv.test("the claim carries the request's fingerprint: the same body gives
     await fingerprintOf({ type: 'dailyLife', settlement: SETTLEMENT, aiGuidance: 'Keep it grim.' }),
     await fingerprintOf({ type: 'narrative', settlement: { ...SETTLEMENT, population: 401 }, aiGuidance: 'Keep it grim.' }),
     await fingerprintOf({ type: 'narrative', settlement: SETTLEMENT, aiGuidance: 'Keep it bright.' }),
+    await fingerprintOf({ type: 'narrative', choice: 'finest', settlement: SETTLEMENT, aiGuidance: 'Keep it grim.' }),
   ];
   assertEquals(others.every((f) => f !== base), true);
-  assertEquals(new Set(others).size, 3);
+  assertEquals(new Set(others).size, 4);
 });
 
 scopedEnv.test('NO idempotency key behaves exactly as pre-119: claim_ai_request is not called and the spend runs once (fail-open)', async () => {
@@ -547,7 +552,7 @@ scopedEnv.test('NO idempotency key behaves exactly as pre-119: claim_ai_request 
   assertEquals(admin.rpc.some((c) => c.fn === 'claim_ai_request'), false);
   assertEquals(admin.rpc.some((c) => c.fn === 'attach_ai_spend_to_claim'), false);
   // ...the spend ran exactly once (pre-119 behaviour)...
-  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
   // ...and the refund targeted that real charge.
   const refunds = admin.rpc.filter((c) => c.fn === 'refund_credits');
   assertEquals(refunds.length, 1);
@@ -562,7 +567,7 @@ scopedEnv.test('a request with NO authorization header is rejected (400) before 
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 400);
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);
 });
 
 // Finding (1): an oversized body is rejected with 413 BEFORE parse + spend.
@@ -578,7 +583,7 @@ scopedEnv.test('an OVER-CAP body (> MAX_BODY_BYTES) is rejected (413) before any
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 413);
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);   // never reached the spend
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);   // never reached the spend
 });
 
 // Finding (1, byte cap): a multi-byte payload whose UTF-16 code-unit count is
@@ -604,7 +609,7 @@ scopedEnv.test('a multi-byte body OVER the BYTE cap (but under code-unit count) 
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 413);
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);   // never reached the spend
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);   // never reached the spend
 });
 
 // A body just under the cap still parses + flows normally (cap is a ceiling,
@@ -657,7 +662,7 @@ scopedEnv.test('a THROTTLED narrate limiter (consume_ai_generate_rate_limit allo
   // The limiter WAS consulted…
   assertEquals(admin.rpc.some((c) => c.fn === 'consume_ai_generate_rate_limit'), true);
   // …and the throttle cost the user NOTHING: neither spend (user) nor refund (admin) ran.
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);
   assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
 });
 
@@ -676,7 +681,7 @@ scopedEnv.test('a limiter ERROR fails OPEN — consume_ai_generate_rate_limit er
   await drain(res);
   // The limiter was consulted (and errored) but the spend still ran — fail-open.
   assertEquals(admin.rpc.some((c) => c.fn === 'consume_ai_generate_rate_limit'), true);
-  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
 });
 
 scopedEnv.test('a refund RPC FAILURE surfaces a {refund:"failed", spend_id, supportNote} frame on the stream', async () => {
@@ -718,7 +723,7 @@ scopedEnv.test('a CLAIM ERROR fails open, as designed: the run proceeds and is c
     await drain(res);
     assertEquals(admin.rpc.filter((c) => c.fn === 'claim_ai_request').length, 1);
     // Charged: the spend ran once (the stub refuses the free claim, as for an account whose free run is used).
-    assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+    assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
   }
 });
 

@@ -5,6 +5,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
+import { asPressed, claudeAnswer, promptOf, withEnhancements } from './testkit.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
@@ -14,6 +15,8 @@ const scopedEnv = installScopedTestEnv({
   OPENAI_API_KEY: 'sk-openai-stub',
 });
 const { handleGenerateNarrative, MAX_BODY_BYTES } = await import('./index.ts');
+const { planEnhancement } = await import('./enhancePlan.ts');
+const { augmentSummaryWithGrounding, preservationBlockFor, summarizeSettlement } = await import('./prompts.ts');
 scopedEnv.release();
 
 // The app's own generator, as the server carries it.
@@ -42,6 +45,7 @@ async function run(body: Row | string) {
     reserve_ai_spend: { allowed: true, reservation_id: 'res_stub' },
     get_credit_balance: 100,
     consume_ai_generate_rate_limit: { allowed: true },
+    spend_credits_at: { ok: true, spend_id: 'ledger_row_long', balance: 9, elevated: false },
     spend_credits: { ok: true, spend_id: 'ledger_row_long', balance: 9, elevated: false },
     current_user_is_privileged: false,
   };
@@ -55,21 +59,22 @@ async function run(body: Row | string) {
   // deno-lint-ignore no-explicit-any
   const admin: any = {
     rpc: ask,
-    from: (table: string) => ({
+    from: withEnhancements((table: string) => ({
       select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: 'openai_gpt_5_2' } } : null, error: null }) }) }),
       insert: () => Promise.resolve({ error: null }),
-    }),
+    })),
   };
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
   // deno-lint-ignore no-explicit-any
-  (globalThis as any).fetch = (_url: unknown, init?: RequestInit) => {
+  (globalThis as any).fetch = (url: unknown, init?: RequestInit) => {
+    if (String(url).includes('api.anthropic.com')) { prompts.push(promptOf(init).length); return Promise.resolve(claudeAnswer('{}')); }
     prompts.push(String(JSON.parse(String(init?.body)).input).length);
     return Promise.resolve(new Response(JSON.stringify({ status: 'completed', output_text: '{}', usage: { input_tokens: 5, output_tokens: 5 } }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
   };
   console.info = console.error = console.warn = () => {};
   try {
     const res = await handleGenerateNarrative(
-      new Request('https://edge/generate-narrative', { method: 'POST', headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: typeof body === 'string' ? body : JSON.stringify(body) }),
+      new Request('https://edge/generate-narrative', { method: 'POST', headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: typeof body === 'string' ? body : JSON.stringify(asPressed(body)) }),
       { userClient: () => user, adminClient: () => admin },
     );
     const text = await res.text();
@@ -104,9 +109,9 @@ for (const [what, body] of TOO_LONG) {
 }
 
 scopedEnv.test('the limit is the prompt itself: one just under it is narrated, one just over it is not', async () => {
-  // The longest prompt grows letter for letter with the arrival, the longest part here. The room of
+  // A progression's longest prompt grows letter for letter with the arrival, the longest part here. The room of
   // 50 is for the thesis, which is not written yet when the prompt is measured.
-  const at = (n: number) => run({ type: 'narrative', settlement: { ...TOWN, arrivalScene: 'x'.repeat(n) } });
+  const at = (n: number) => run({ type: 'progression', settlement: { ...TOWN, arrivalScene: 'x'.repeat(n) }, changeType: 'addInstitution', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } });
   const probe = await at(50_000);
   assertEquals(probe.status, 200);
   const rest = LIMIT - Math.max(...probe.prompts);
@@ -116,6 +121,19 @@ scopedEnv.test('the limit is the prompt itself: one just under it is narrated, o
   assertEquals((await at(50_000 + rest + 50)).status, 400);
 });
 
+scopedEnv.test("an enhancement's limit is its plan's longest prompt, with a full field and a full chronicle: at it a town is narrated, a letter over it not", async () => {
+  const town = (n: number) => ({ ...TOWN, arrivalScene: 'x'.repeat(n) });
+  const planned = (n: number) => {
+    const settlement = town(n);
+    return planEnhancement({ settlement, summary: augmentSummaryWithGrounding(settlement, summarizeSettlement(settlement)), dynamicPreservation: preservationBlockFor(settlement) }).longestPrompt;
+  };
+  const most = 50_000 + LIMIT - planned(50_000);
+  assertEquals(planned(most), LIMIT);
+  const at = await run({ type: 'narrative', settlement: town(most), aiGuidance: 'g'.repeat(4_000) });
+  assertEquals([at.status, Math.max(...at.prompts) <= LIMIT, Math.max(...at.prompts) > LIMIT - 4_000], [200, true, true]);
+  assertEquals((await run({ type: 'narrative', settlement: town(most + 1) })).status, 400);
+});
+
 await loadGenerationLawPayloads();
 for (const size of ['city', 'metropolis']) {
   scopedEnv.test(`a forged ${size} passes the door and reaches the writer, narrated and changed after its narration`, async () => {
@@ -123,7 +141,7 @@ for (const size of ['city', 'metropolis']) {
       const settlement = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} }) as Row;
       assertEquals(settlement.tier, size);
       const told = await run({ type: 'narrative', settlement });
-      assertEquals([told.status, told.prompts.length > 9], [200, true]);
+      assertEquals([told.status, told.prompts.length], [200, 6]); // the thesis and five calls; nothing was written, so nothing is read over
       const changed = await run({ type: 'progression', settlement, changeType: 'addStressor', changeLabel: 'A siege.', priorNarrative: { ...settlement, thesis: 'Before.' } });
       assertEquals([changed.status, changed.prompts.length > 1], [200, true]);
       assertEquals(Math.max(...told.prompts, ...changed.prompts) < LIMIT, true);
@@ -142,7 +160,7 @@ scopedEnv.test('a metropolis lived in for long, with long notes and a long narra
 
 scopedEnv.test('the door is measured in bytes: at its limit a request is taken, one byte over it is refused in a sentence that asks for no second try, with nothing reserved', async () => {
   const sized = (bytes: number) => {
-    const whole = JSON.stringify({ type: 'narrative', settlement: TOWN, idempotencyKey: 'k', padding: '' });
+    const whole = JSON.stringify(asPressed({ type: 'narrative', settlement: TOWN, idempotencyKey: 'k', padding: '' }));
     return whole.replace('"padding":""', `"padding":"${'x'.repeat(bytes - whole.length)}"`);
   };
   assertEquals((await run(sized(MAX_BODY_BYTES))).status, 200);

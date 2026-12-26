@@ -11,6 +11,8 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import {
   augmentSummaryWithGrounding, buildRefinementPrompt, buildThesisPrompt, preservationBlockFor, REFINEMENT_PASSES, summarizeSettlement,
 } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { planEnhancement } from '../../supabase/functions/generate-narrative/enhancePlan.ts';
+import { CHOICE_KEYS, enhanceCredits, MOST_CREDITS } from '../../supabase/functions/_shared/enhancePrice.ts';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const SRC = readFileSync(resolve(process.cwd(), 'supabase/functions/generate-narrative/index.ts'), 'utf8');
@@ -35,6 +37,10 @@ describe.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('a %
         return buildRefinementPrompt(p.instruction, 't'.repeat(2400), summary, payload, payload, 'a change', preservationBlockFor(settlement), guidance);
       });
       expect(Math.max(buildThesisPrompt(summary, guidance, chronicleContext).length, ...prompts.map((p) => p.length))).toBeLessThan(maxPrompt);
+      // An enhancement puts the parts together, with a full field and a full chronicle: its longest prompt and its price fit too.
+      const plan = planEnhancement({ settlement, summary, dynamicPreservation: preservationBlockFor(settlement) });
+      expect(plan.longestPrompt).toBeLessThan(maxPrompt);
+      for (const choice of CHOICE_KEYS) expect(enhanceCredits(choice, plan.calls)).toBeLessThanOrEqual(MOST_CREDITS);
     }), 'each seed\u0027s bodies and prompts stay under the caps');
   });
 });

@@ -902,19 +902,22 @@ describe('generate-narrative DM campaign context contract', () => {
     expect(src).toMatch(/Do NOT invent new relationships, battles, NPCs, or events beyond this memory/);
   });
 
-  it('all five pass-through sites still feed the confirmed guidance', () => {
+  it('all six pass-through sites still feed the confirmed guidance', () => {
     expect(src).toMatch(/buildDailyLifePrompt\(cfg\.instruction, summary, confirmedAiGuidance/);
     expect(src).toMatch(/buildThesisPrompt\(summary, confirmedAiGuidance/);
     expect(src).toMatch(/buildProgressionThesisPrompt\(\s*priorThesis,[\s\S]{0,120}confirmedAiGuidance,/);
-    // Both refinement call sites (progression + narrative) pass it last.
-    const refinementSites = [...src.matchAll(/dynamicPreservation,\s*confirmedAiGuidance,?\s*\)/g)];
+    // Both refinement call sites pass it last: a progression's parts one by one, an enhancement's put together.
+    const refinementSites = [...src.matchAll(/dynamicPreservation(?: \})?,\s*confirmedAiGuidance,?\s*\)/g)];
     expect(refinementSites.length).toBe(2);
+    expect(src).toMatch(/groupPrompt\(group, thesis, \{ settlement, summary, dynamicPreservation \}, confirmedAiGuidance\)/);
+    // The last reading is told what the DM asked for too.
+    expect(src).toMatch(/readingPrompt\(settlement, aiClone, plan\.facts, confirmedAiGuidance,/);
   });
 
   it('every prompt builder interpolates guidanceBlock', () => {
-    // thesis, refinement, progression-thesis, daily-life — 4 builders.
+    // thesis, refinement, progression-thesis, daily-life, the parts of an enhancement, its last reading — 6 builders.
     const interpolations = [...src.matchAll(/\$\{guidanceBlock\(aiGuidance\)\}/g)];
-    expect(interpolations.length).toBe(4);
+    expect(interpolations.length).toBe(6);
   });
 });
 

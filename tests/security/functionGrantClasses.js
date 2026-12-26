@@ -184,6 +184,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "set_my_mail_from(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_my_mail_state(text,uuid[],text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
+  "spend_credits_at(text,integer)": "a spend of one's own credits at a named price: signed in alone; 271 revokes it from anon and public",
   "take_settlement_snapshot(uuid)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "unblock_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
@@ -862,6 +863,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "share_settlement_unlisted(uuid)": 'ANYONE',
   "shared_page_status(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "spend_credits(text,text,text)": 'USER',
+  "spend_credits_at(text,integer)": 'USER', // 271
   "stop_sharing_settlement(uuid)": 'USER',
   "support_pictures_without_message(integer)": 'SERVER', // 268
   "support_ticket_assign_number()": 'TRIGGER',

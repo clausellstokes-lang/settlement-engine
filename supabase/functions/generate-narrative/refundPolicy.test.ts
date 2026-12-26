@@ -7,6 +7,7 @@
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { installScopedTestEnv } from "../_shared/scopedTestEnv.ts";
+import { asPressed, claudeAnswer, promptOf, withEnhancements, writer } from './testkit.ts';
 import { type RunEnding, shouldRefundOnFailure } from "./refundPolicy.ts";
 
 const ran = (r: Partial<RunEnding>): RunEnding => ({ delivered: 1, readerGone: false, ended: true, made: 1, failed: 0, ...r });
@@ -79,7 +80,7 @@ function makeUserClient(spendResult: Record<string, unknown>) {
     },
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
-      if (fn === 'spend_credits') return Promise.resolve({ data: spendResult, error: null });
+      if (fn === 'spend_credits' || fn === 'spend_credits_at') return Promise.resolve({ data: spendResult, error: null });
       if (fn === 'current_user_is_privileged') return Promise.resolve({ data: false, error: null });
       return Promise.resolve({ data: null, error: null });
     },
@@ -108,7 +109,7 @@ function makeAdminClient(forcedOverride: string, onRpc?: (fn: string) => void) {
   });
   // deno-lint-ignore no-explicit-any
   const client: any = {
-    from,
+    from: withEnhancements(from),
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
       onRpc?.(fn);
@@ -130,7 +131,7 @@ const req = (body: unknown) =>
   new Request('https://edge/generate-narrative', {
     method: 'POST',
     headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
-    body: JSON.stringify(body),
+    body: JSON.stringify(asPressed(body)),
   });
 
 const SPEND_ID = "ledger_row_policy";
@@ -157,7 +158,7 @@ const reply = (text: string) =>
 const THESIS = "A frontier village clinging to the hills.";
 
 type Opts = {
-  /** How many calls after the thesis are written; the rest come back blank. */
+  /** How many parts after the thesis are written; the rest come back blank. */
   written?: number;
   /** The thesis itself comes back blank. */
   blank?: boolean;
@@ -195,10 +196,13 @@ async function run(o: Opts = {}) {
     });
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
   let calls = 0;
+  let parts = 0;
+  const write = writer({ writes: () => (parts += 1) <= (o.written ?? Infinity) });
   // deno-lint-ignore no-explicit-any
-  (globalThis as any).fetch = async (_url: unknown, init?: RequestInit) => {
+  (globalThis as any).fetch = async (url: unknown, init?: RequestInit) => {
     calls += 1;
-    if (calls === 1) return reply(o.blank ? "" : THESIS);
+    const claude = String(url).includes("api.anthropic.com");
+    if (calls === 1) return claude ? claudeAnswer(o.blank ? "" : THESIS) : reply(o.blank ? "" : THESIS);
     const n = calls - 1;
     if (o.gate) {
       const stop = init?.signal as AbortSignal | undefined;
@@ -208,7 +212,8 @@ async function run(o: Opts = {}) {
         o.gate!.then(ok);
       });
     }
-    return reply(n <= (o.written ?? Infinity) ? "{}" : "");
+    // An enhancement's call writes several parts: `written` counts the parts, as it counts the calls of the other kinds.
+    return claude ? claudeAnswer(write(promptOf(init))) : reply(n <= (o.written ?? Infinity) ? "{}" : "");
   };
   let thrown = false;
   console.error = () => {};
@@ -367,17 +372,17 @@ scopedEnv.test("never for an elevated account: no refund, and no line says there
 
 scopedEnv.test("a FREE first narration that breaks off is released by the same rule, once, and one half written is not", async () => {
   const releases = (r: Awaited<ReturnType<typeof run>>) => r.admin.rpc.filter((c) => c.fn === "release_free_narrative").length;
-  const broke = await run({ breaks: true, answers: { claim_free_narrative: true } });
+  const broke = await run({ breaks: true, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
   assertEquals([releases(broke), broke.refunds.length, broke.error!.refunded], [1, 0, true]);
-  const half = await run({ written: 4, answers: { claim_free_narrative: true } });
+  const half = await run({ written: 4, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
   assertEquals([releases(half), half.refunds.length, half.done!.refunded], [0, 0, false]);
 });
 
 scopedEnv.test("a FREE claim that could not be released is never said to be back", async () => {
-  const r = await run({ breaks: true, releaseFails: true, answers: { claim_free_narrative: true } });
+  const r = await run({ breaks: true, releaseFails: true, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
   assertEquals(r.admin.rpc.filter((c) => c.fn === "release_free_narrative").length, 1);
   assertEquals(r.error!.refunded, false);
-  const few = await run({ written: 0, releaseFails: true, answers: { claim_free_narrative: true } });
+  const few = await run({ written: 0, releaseFails: true, answers: { claim_free_narrative: true }, body: { choice: "quick" } });
   assertEquals([few.done!.mostMissing, few.done!.refunded], [true, false]);
 });
 
@@ -394,7 +399,7 @@ scopedEnv.test("a request already claimed charges nothing and gives nothing back
   );
   await res.text();
   assertEquals(admin.rpc.filter((c) => c.fn === "claim_ai_request").length, 1);
-  assertEquals(user.rpc.filter((c) => c.fn === "spend_credits").length, 0);
+  assertEquals(user.rpc.filter((c) => c.fn.startsWith("spend_credits")).length, 0);
   assertEquals(admin.rpc.filter((c) => c.fn === "refund_credits").length, 0);
 });
 

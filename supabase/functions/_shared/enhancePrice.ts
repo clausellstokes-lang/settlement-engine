@@ -1,0 +1,109 @@
+/**
+ * _shared/enhancePrice.ts: WHAT AN ENHANCEMENT COSTS, IN CREDITS.
+ *
+ * Pure: no clock, no network, no database. The caller hands over the calls a run would make (their letters and
+ * their limits, generate-narrative/enhancePlan.ts); this module works out the most those calls can cost under one of
+ * the three choices, and the credits for it. The quote, the press and the reservation of the spending cap all ask here,
+ * so they can never name three different sums.
+ *
+ * The rates are the provider's own, in dollars for a million tokens, which is the same number as millionths of a dollar
+ * for one token: the sums below are made in millionths.
+ */
+
+/** The day the rates were read on the provider's page (platform.claude.com/docs/en/about-claude/pricing). */
+export const RATES_READ_ON = '2026-12-26';
+
+export type ClaudeModel = 'claude-sonnet-5-6' | 'claude-opus-5-6';
+export type ClaudeRates = { input: number; cacheWrite: number; cacheRead: number; output: number };
+
+/** Dollars for a million tokens. The cache write is the five-minute one, the only one used here. */
+export const CLAUDE_RATES: Readonly<Record<ClaudeModel, Readonly<ClaudeRates>>> = Object.freeze({
+  'claude-sonnet-5-6': Object.freeze({ input: 2, cacheWrite: 2.5, cacheRead: 0.1, output: 10 }),
+  'claude-opus-5-6': Object.freeze({ input: 4, cacheWrite: 5, cacheRead: 0.2, output: 20 }),
+});
+
+export type EnhanceChoice = 'quick' | 'fine' | 'finest';
+export type CallKind = 'thesis' | 'parts' | 'reading';
+export type ChoiceProfile = {
+  model: ClaudeModel;
+  effort: 'medium' | 'high';
+  /** Tokens to think in, beside the text: a call's `max_tokens` counts both. Set from the trial (scripts/enhance-trial). */
+  room: Readonly<Record<CallKind, number>>;
+};
+
+/** The three choices, cheapest first. Mirrored for the page in src/config/pricing.js (a test holds the two together). */
+export const ENHANCE_CHOICES: Readonly<Record<EnhanceChoice, Readonly<ChoiceProfile>>> = Object.freeze({
+  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', room: Object.freeze({ thesis: 2_000, parts: 3_500, reading: 4_000 }) }),
+  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', room: Object.freeze({ thesis: 2_000, parts: 3_500, reading: 4_000 }) }),
+  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', room: Object.freeze({ thesis: 4_000, parts: 8_000, reading: 8_000 }) }),
+});
+export const CHOICE_KEYS = Object.freeze(['quick', 'fine', 'finest'] as const);
+export const DEFAULT_CHOICE: EnhanceChoice = 'fine';
+/** The choice at which an account's first enhancement is free (migration 118). */
+export const FREE_FIRST_CHOICE: EnhanceChoice = 'quick';
+
+/** The choice a request names; anything else, or nothing, is the default. */
+export function enhanceChoiceOf(value: unknown): EnhanceChoice {
+  return (CHOICE_KEYS as readonly unknown[]).includes(value) ? value as EnhanceChoice : DEFAULT_CHOICE;
+}
+
+/** Letters to one token, as the trial measured them on the prompts of a run. */
+export const LETTERS_PER_TOKEN = 3;
+/** A tenth less than measured is counted on, so a prompt richer in tokens than the measured ones is still covered. */
+const COUNTED_LETTERS_PER_TOKEN = LETTERS_PER_TOKEN * 0.9;
+
+/** What one credit may cost in the model's bill. */
+export const CREDIT_CARRIES_USD = 0.10;
+/** The dearest price spend_credits_at (migration 271) takes. */
+export const MOST_CREDITS = 60;
+
+export type PlannedCall = {
+  kind: CallKind;
+  /** The letters of the prompt as it is sent. */
+  letters: number;
+  /** Of these, the letters before a cache mark: written to the cache, at the dearer rate. */
+  cachedLetters?: number;
+  /** Tokens of the prompt known as tokens: what earlier calls of the same run may write at most. */
+  promptTokens?: number;
+  /** The limit of the text this call may write, in tokens; the room to think comes on top. */
+  textTokens: number;
+};
+
+/** What the provider is told as `max_tokens`: the text and the room to think. */
+export function maxTokensOf(choice: EnhanceChoice, kind: CallKind, textTokens: number): number {
+  return textTokens + ENHANCE_CHOICES[choice].room[kind];
+}
+
+const tokensOf = (letters: number) => Math.ceil(letters / COUNTED_LETTERS_PER_TOKEN);
+
+/** The most these calls can cost under the choice, in millionths of a dollar (a whole number, rounded up). */
+export function mostARunCostsMicros(choice: EnhanceChoice, calls: readonly PlannedCall[]): number {
+  const rates = CLAUDE_RATES[ENHANCE_CHOICES[choice].model];
+  let micros = 0;
+  for (const call of calls) {
+    const cached = call.cachedLetters ?? 0;
+    micros += tokensOf(cached) * rates.cacheWrite
+      + (tokensOf(call.letters - cached) + (call.promptTokens ?? 0)) * rates.input
+      + maxTokensOf(choice, call.kind, call.textTokens) * rates.output;
+  }
+  return Math.ceil(micros);
+}
+
+/** The credits for a sum in millionths of a dollar: rounded up, at least one. */
+export function creditsForMicros(micros: number): number {
+  return Math.max(1, Math.ceil(micros / Math.round(CREDIT_CARRIES_USD * 1_000_000)));
+}
+
+/** The price of a run of these calls under the choice, in credits. */
+export function enhanceCredits(choice: EnhanceChoice, calls: readonly PlannedCall[]): number {
+  return creditsForMicros(mostARunCostsMicros(choice, calls));
+}
+
+/** What the provider's own report of one answer comes to, in dollars, six decimals as the ledger of use keeps it. */
+export function usdOfUse(
+  model: ClaudeModel,
+  use: { input: number; cacheWrite: number; cacheRead: number; output: number },
+): number {
+  const r = CLAUDE_RATES[model];
+  return Number(((use.input * r.input + use.cacheWrite * r.cacheWrite + use.cacheRead * r.cacheRead + use.output * r.output) / 1_000_000).toFixed(6));
+}

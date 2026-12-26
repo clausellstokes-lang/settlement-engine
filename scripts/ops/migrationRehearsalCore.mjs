@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 270;
+export const MIGRATION_TRAIN_REPO_HEAD = 271;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1367,6 +1367,25 @@ export const MIGRATION_WAVES = Object.freeze([
     }),
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'function', name: 'set_example_address' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'enhancements',
+    from: 271,
+    to: 271,
+    purpose: '271: an enhancement is charged at its own price (spend_credits_at, the twin of 245\'s spend_credits for a price from 1 to 60) and is '
+      + 'kept, dated, with the settlement as it was sent (settlement_enhancements, read by its maker alone). Before generate-narrative and the page. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: the function and the table go, and 266\'s purge is run again; every enhancement kept there goes with them.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.settlement_enhancements' }),
+      Object.freeze({ kind: 'function', name: 'spend_credits_at' }),
     ]),
   }),
 ]);
