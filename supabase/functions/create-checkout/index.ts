@@ -54,6 +54,7 @@ import { logError } from '../_shared/logError.ts';
 // The account's own count of payment pages (ingest_check_rate, migration 036).
 import { checkUserIpRate, countedCaller } from '../_shared/rateLimit.ts';
 import { PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
+import { returnPath } from './returnTo.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 // Wave-D human verification (INERT until TURNSTILE_SECRET_KEY is set): gates the
@@ -427,7 +428,7 @@ export async function handleCreateCheckout(
     // saved settlement at checkout, the durable-rights entitlement (108) binds
     // to it. It is verified for ownership below and stashed in the session
     // metadata; the webhook grants the right on the paid session.
-    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken, startedFrom } = await req.json();
+    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken, startedFrom, returnTo } = await req.json();
     // The abolished set is consulted BEFORE the catalog, so the refusal is
     // explicit rather than incidental: it survives someone re-adding a price row.
     if (ABOLISHED_PRODUCTS.has(product)) {
@@ -832,6 +833,12 @@ export async function handleCreateCheckout(
         sessionParams.success_url = `${page}checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}`;
       }
       sessionParams.cancel_url = `${page}checkout=cancelled&product=${product}`;
+      // A pack opened from a page that names itself comes back to that page, paid or turned back (returnTo.ts: a path of this site alone).
+      const back = Object.hasOwn(CREDIT_AMOUNTS, product) ? returnPath(returnTo, site) : null;
+      if (back) {
+        sessionParams.success_url = `${site}${back.page}checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}${back.fragment}`;
+        sessionParams.cancel_url = `${site}${back.page}checkout=cancelled&product=${product}${back.fragment}`;
+      }
     }
     if (stripeCustomerId) {
       sessionParams.customer = stripeCustomerId;
