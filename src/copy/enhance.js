@@ -33,6 +33,7 @@ export const ENHANCE = Object.freeze({
   signedOut: 'Sign in to enhance this settlement.',
   signIn: 'Sign in',
   starts: 'Reading the settlement…',
+  leave: 'You can leave this page. The text is kept when it is done.',
   /** @param {string} when "12 Dec 2026, 09:03, Scribe" */
   last: (when) => `Last enhanced: ${when}`,
   done: 'Enhanced. The PDFs are under',

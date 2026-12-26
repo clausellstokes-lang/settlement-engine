@@ -114,7 +114,7 @@ export default function EnhancementPage({ note, max }) {
   const again = () => askPrice(/** @type {string} */ (saveId), settlement, { anew: true });
 
   const state = stands && running ? (
-    <p role="status">{progress || ENHANCE.starts}</p>
+    <><p role="status">{progress || ENHANCE.starts}</p><p className="enh-sum__with">{ENHANCE.leave}</p></>
   ) : (
     <>
       {stands && !phone && price?.status === 'failed' && <p role="alert" className="enh-row__error">{ENHANCE.priceFailed} <Verb onAction={again}>{ENHANCE.again}</Verb></p>}

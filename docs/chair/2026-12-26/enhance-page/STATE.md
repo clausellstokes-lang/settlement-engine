@@ -6,12 +6,13 @@
   run. Every other search went through a wrapper that leaves the nine out, and every later one does.
 
 ## BUILT (the visible part, as amended up to 10:48 UTC)
-- The page Enhancement from the top down: the credits on the brass plate with "Purchase more credits"; the three scribes with model and price; "Continue
+- The page Enhancement from the top down: the credits on the brass plate with the ink blot "Purchase more credits"; the three scribes with model and price; "Continue
   from" where an enhancement is finished; the sum; what stands of the price or the run; the field, which saves itself. No verb on the page: "Enhance"
   stands in the bookmark with the chosen price and opens "Your order".
-- On a phone the page is to read: the plate, the line of the last enhancement or of the run, the three rows, the words as written.
-- "Your order" and "Purchase credits" with the thin close and a press beside them. The packs come from src/config/pricing.js (it says 132 today; the
-  engine's builder changes it to 130, and nothing on my side names a number).
+- On a phone the page is to read: the plate with its blot under it, the line of the last enhancement or of the run, the words as written.
+- Every enhancement is named by its day, its time and its scribe ("12 Dec 2026, 09:03, Scribe"); a PDF's file name carries the time.
+- The plate at three device pixels to a point: its ends are drawn at the painting's own size (61 rows in the strip); there is nothing larger to cut.
+- "Your order" and "Purchase credits" with the thin close and a press beside them. The packs come from src/config/pricing.js.
 - The page Exports: the two PDFs of each enhancement. The players' one is made from the server's own reader's copy or not at all.
 - Versions: "Before enhancing" and "Enhanced" with the scribe's name; on a phone these two may be restored. The Chronicle tells an enhancement in one line.
 - Credits are open unless VITE_CREDITS_OPEN is "false" (src/lib/launchGate.js). THE OWNER SHOULD KNOW: with the merge of this lane the site offers the
@@ -33,20 +34,17 @@
 No picture can show the list of "Continue from" open: it is the browser's own list. Its choice stands in 01 and in 11.
 
 ## SENTENCES STRUCK (the owner's measure: no line that explains the screen)
+- "Not now" (both pop-ups): the close is the x or a press outside.
 - "This replaces the enhancement of ..." and "Its two PDFs stay in your dossiers." (order)
 - "If you leave this page, the enhancement stops and its credits are spent." (page and bookmark)
 - "Available at launch" (page, order, purchase)
 - "Two PDFs dated ..." (order), the count of letters (order), "The players' PDF leaves out everything secret or hidden." (Exports, now in one sentence)
-- "A pack with none of its credits spent can be returned within 14 days ..." (purchase). It is to stand in the Terms and on Pricing. FOR THE FIRST
-  CHAIR: a buyer reads it before paying only if it stands in the pop-up as well. Whether the law asks for it there is not mine to say.
 - The welcome card and every word of a free enhancement on these pages.
 
 ## FOR THE FIRST CHAIR
 1. THE PDF'S OWN WORDS (src/pdf/**) belong to the print seat: its cover, page heads and overview print "Narrated".
 2. PURCHASE FOR A SETTLEMENT NOT SAVED: the plate shows the credits without the press. Leaving to Stripe would lose the settlement.
-3. A SWITCH THAT DOES NOTHING: Account, Preferences, "Enhance new settlements by default (uses credits)". It is stored and nothing reads it. I would
-   take it out: credits are spent in one place only.
-4. THE LOW CREDITS MAIL still says "Narrating a settlement costs ...", in src/lib/emailTemplates.js and in the engine's send-email alike.
+3. GONE, as ordered: the account's "Enhance new settlements by default", and the prices in the mail about low credits (both files alike).
 5. THE LEGAL PINS: tests/design/legalLinkInk.test.jsx holds a hash of each legal page, both red on this lane's base. The first chair renews both.
 6. THE ENGINE TEST SERVER (e2e/support/engineServer.mjs) does not start on this branch: supabase/functions/_shared/engineBundle.js is older than
    engine-generate/index.ts. The browser specs I changed were run with the engine in the page instead.
