@@ -1,6 +1,35 @@
 # Rounds 1 and 2, the economy lists: the state of the lane
 
-## NOW (2026-12-26, the one lane on money, food and trade)
+## STOPPED 2026-12-26 09:10 UTC
+The first chair's word: the owner paused all work on contradictions until after the opening. No helper and no run is left at work, no merge is open, and nothing is unwritten. The lane has NOT ended: there is no "TRADE END:" commit, and no
+reader has read what was done on this day.
+
+FINISHED AND PROVED
+- The three merges (named below) and the list of wants worked out once: tests/generators/needListOnce.test.js is green as it was written. A goal whose good is wanting, and the older spearheads: commit d008a1a01b. Types, strict types and
+  lint were green in the push hook on it; round2TradeWants and slipsEconomyWords were green.
+- The twenty-eight red or open files of this page and of r1-wealth's, run here and on the joined copy at b2d019e56c, name by name, on the merges and not on the last cures: one name is red here alone, tests/lint/factLayers.walker.test.js,
+  "every leaf declares exactly the strata it touches". crisisStoppedRows (S5) is red on both. supplyTablesLazy, engineCoreLazyEdge, servedStaleAddresses, bar3CorpusGuards, finalRecordCensus and pdfCureIncomeMixServed are green.
+  The riders' fence is green and its number did not move.
+
+HALF DONE: the cures of the last reading (THE LAST READING, below) stand in the commit that carries this part. The sweeps round2TradePages, round2TradeWants and round1EconomyMusts were green on them, save one case of round2TradePages, which
+was cured after its run and was green when it ran again. Of the thirty test files that name a file of these cures, twenty-eight are green. The other two:
+- tests/components/displayEconCrisisMarks.test.jsx, two cases, red here and not compared. They hold "Local ore feeds the smithy" for one besieged town; the line now asks that no bar iron is bought in. Look whether that town buys
+  bar iron: if it does, its pin is set to the plainer line, and if it does not, the cure in incomeLinesHad.js is at fault.
+- tests/components/crisisStoppedRows.test.jsx, S5, red on the joined copy too.
+
+NOT RUN: the build, the start of the built site, tests/domain/coherence as a whole, tests/domain/townEdit, and the riders' fence after the last cures. Of the tests that name a file changed here since 9211ccf979, about an eighth was run.
+
+RED AND NOT COMPARED with the joined copy, from that eighth: tests/joins/labelJoins, tests/lint/samenessHideable.walker, tests/lint/proseCorpusBytes, tests/lint/proseEntryContradiction.walker, tests/lint/proseWiringCensus.walker (among its
+cases the one that asks the committed census to equal a fresh build: make it anew first).
+
+NEXT, IN ORDER
+1. displayEconCrisisMarks and the one name of factLayers, as said above.
+2. The five red files above against the joined copy, then the rest of the named tests. Put them in one run of two workers: most of the time goes into loading the modules, once for each file.
+3. The proof named under "What is next", then the commit "TRADE END:", and the reader's board.
+
+OPEN QUESTIONS: none new. What was seen and left stands under "Left for after the opening".
+
+## THE DAY'S WORK (2026-12-26, the one lane on money, food and trade)
 This lane holds lane/r1-wealth-2026-12-25 and lane/r2-trade-2026-12-25 as well; nobody else works on them. Their pages, STATE-wealth.md beside this file and docs/chair/2026-12-25/round-2/STATE-trade.md,
 say what each of them cured; what is open or red is said here alone.
 
@@ -16,8 +45,14 @@ DONE SINCE
 - A person's goal after a change of trade. It is not dealt anew. Where the page now lists its good as wanting, the page says the same goal as a want, in the words the goals' own table has for that (new leaf display/wantNamed.js,
   asked by townPrinted.js at the last step). Nothing is stored, so with the import back the page reads as before; what a maker typed stands. Sweep: tests/domain/coherence/round2TradeWants.test.js.
 - An older save says its spearheads in today's words (linesResaid.js).
+- THE LAST READING, by two fresh readers over what the three lanes changed. Each point was shown in a run. Sweeps: tests/domain/coherence/round2TradePages.test.js, round2TradeWants.test.js, round1EconomyMusts.test.js.
+  - Smiths. A siege's word beside an institution hid that it lacks charcoal, so a siege made a quiet smithy loud: the lack that the account holds comes first now. A line on smithies all over the place, and the two lines on the
+    forge fires of a war, ask for a smith at full work; where a crisis alone holds the work down, the line names no lack (sceneTradesShown.js, `loud` and `slow`).
+  - Goals under a siege that is laid afterwards: nobody plans on a second supplier, on carts, or on the market any more; the goals' own words for a siege stand there (wantNamed.js). "Metal ore" counts as wanting where iron or its ore does.
+  - Cards of Economics. A card that says Outputs offers no service that has stopped, beside one that goes on, and one that says Normally yields names none that is still offered (economicsCrisisMarks.js). The card of a service that
+    names two is stopped only where both are (kindOfOutputs). The church's card finds "Parish churches" as well (chainUnderCrisis.js, namesOnCard), so it is not stopped while they go on.
+  - Incomes. Local ore feeds the smithy only where no bar iron is bought in; a quarry whose stone is among the exports is said to sell it, whatever line was stored (incomeLinesHad.js).
 
-NEXT: see "What is next" below.
 
 Lane: lane/slips-economy-2026-12-25. The lists: economy.md beside this file (fourteen classes) and docs/chair/2026-12-25/round-2/again-economy.md on
 lane/r2-after-2026-12-25 (nine classes). What came before stands in docs/chair/2026-12-25/slips/STATE-economy.md. No pull request, by the order.
@@ -129,8 +164,13 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 84. The best of the trade is already spoken for. (saleNamed.js)
 85. Lives on trade, and would be the first to feel it if trade fell. (saleNamed.js)
 86. Find something to use in place of {resource}. (wantNamed.js, where the older line names no institution)
+87. The smithies of {name} are quieter than they ought to be. (sceneTradesShown.js)
+88. Only a little forge smoke rises here, and the anvils ring now and then. (sceneTradesShown.js)
+89. The racks outside the workshops are mostly empty. (sceneTradesShown.js)
 
 ## Tests set to the new truth
+- tests/domain/coherence/round1EconomyMusts.test.js: a lack that the account holds comes before the word of a crisis; loud lines ask for a smith at full work; the two lines of a war stand in their own table; the outputs that a card
+  leaves out because they have stopped count for its mark (the last reading).
 - tests/domain/facts/textOf.test.js: as on the joined copy again, for the twins are no beats of the draw.
 - tests/domain/coherence/round2TradeGoods.test.js (of lane/r2-trade): the smiths of the example stand in the settlement, since a mark speaks for an institution that stands.
 - tests/ui/oneWordEverywhere.test.jsx: the brewery's line with one tavern and no ale sold, by both lanes' rules.
@@ -172,6 +212,9 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 - An import of which the settlement makes three quarters or more itself is taken off without a word.
 - Some settlements import what they make enough of: a matter of the choice of imports at the forging.
 - Tin and copper are one ware, so either label stands in for the other.
+- Where one of two fuels is taken off the imports, a potter can be stopped for want of the one that still comes, by name. Met once.
+- Under a siege a fish market that stands still puts fish on the list of what is needed, beside the fish that is landed here.
+- "Keep the boatyard going until trade picks up" stands on a boatyard that has stopped for want of rope.
 
 ## What is red, and why
 The wide run by name, over the joined copy as it is merged in here: no test is red here that is green there. What is red here is red there too; the last runs went over every file that was red, and over tests/domain/coherence,

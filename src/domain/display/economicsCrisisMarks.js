@@ -19,8 +19,8 @@ import { CHAIN_INCOMES } from '../../data/chainIncomes.js';
 import { incomeLineHad, soldAwayHere } from './incomeLinesHad.js'; // ROUND 2, wealth: the second asks the printed exports
 import { isMakersWords } from './makersWords.js'; import { incomeLineOfPlace } from './incomeLineOfPlace.js';
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
-import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
-import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow, yieldLabelOf } from './supplyShown.js';
+import { chainCardUnderCrisis, folded, kindOfOutputs, kindsOfNamed, mildestKind, namesOnCard } from './chainUnderCrisis.js';
+import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, rowWordOf, supplyOfHouse, supplyOfRow, yieldLabelOf } from './supplyShown.js';
 import { isCriminalLine, criminalLineWords } from './incomeDisplayName.js'; // CRIME 7: the criminal line carries no house's mark or words
 import { liveHouseOf } from '../facts/presence.js'; // BAR3-LABELS-2 L3: the roster house a chain's catalogue house answers to
 import { serviceRowsOf } from '../dossier/entityLinks.js'; // BAR5-CHAINS CC1: the service rows as the Services and Institutions tabs read them
@@ -40,7 +40,7 @@ export function serviceCardShown(town, svc) {
   /** @param {string} kind */
   const marked = (kind) => ({ state: STOPPED_WORD[kind] ?? 'active', word: '', mark: crisisMarkText(town, kind), exportStopped });
   const output = typeof svc?.output === 'string' ? [svc.output] : [];
-  const named = mildestKind(crises.flatMap((crisis) => kindsOfNamed(town, crisis, output)));
+  const named = kindOfOutputs(town, mildestKind(crises.flatMap((crisis) => kindsOfNamed(town, crisis, output))), output); // "stopped" only where nothing the output names goes on
   if (named) return marked(named);
   const names = new Set(serviceHousesOnCard(svc, town).map((n) => n.toLowerCase()));
   const houses = /** @type {Array<Record<string, unknown>>} */ (liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)))
@@ -273,7 +273,7 @@ export function chainOutputsOnCard(chain, town, options = {}) {
   const card = made(cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options)));
   if (!town) return card;
   // a service is named as the Services page names it in this place ("Armed combat" where nobody fights as a gladiator)
-  if (card.length > 0) return card.map((o) => churchLineShown(o, /** @type {never} */ (town)));
+  if (card.length > 0) return stillOffered(chain, town, card).map((o) => churchLineShown(o, /** @type {never} */ (town)));
   // E3: a card that named only services the settlement does not sell names what its own institutions do sell, or nothing
   const before = made(chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false }));
   if (before.length === 0) return [];
@@ -285,13 +285,25 @@ export function chainOutputsOnCard(chain, town, options = {}) {
 }
 
 /**
- * The card's line from the outputs it is handed: on a refused yield, less an output naming a service on offer.
+ * On a card at work, an output that names services of the page and only stopped ones is no output of today; where every output is so, the card's own mark tells it.
+ * @param {Parameters<typeof chainOutputsShown>[0]} chain @param {object} town @param {string[]} outs @returns {string[]}
+ */
+function stillOffered(chain, town, outs) {
+  if (yieldLabelOf(chainLineShown(town, chain)) !== 'Outputs') return outs;
+  const rows = serviceRowsOf(/** @type {{ availableServices?: unknown }} */ (town).availableServices).map(({ svc }) => ({ svc, stopped: rowWordOf(town, 'service', svc) === 'stopped' }));
+  if (!rows.some(({ stopped }) => stopped)) return outs;
+  const going = outs.filter((o) => { const named = rows.filter(({ svc }) => outputNamesService(o, svc)); return named.length === 0 || named.some(({ stopped }) => !stopped); });
+  return going.length > 0 ? going : outs;
+}
+
+/**
+ * The card's line from the outputs it is handed: on a refused yield, and on a card that a crisis stopped, less an output naming a service on offer.
  * @param {Parameters<typeof chainOutputsShown>[0] & { status?: unknown }} chain @param {object | null | undefined} town
  * @param {string[]} outs
  * @returns {string[]}
  */
 function cardLineOf(chain, town, outs) {
-  if (!town || !chainYieldRefused(chain)) return outs;
+  if (!town || (!chainYieldRefused(chain) && yieldLabelOf(chainLineShown(town, chain)) === 'Outputs')) return outs;
   const onOffer = serviceRowsOf(/** @type {{ availableServices?: unknown } | null | undefined} */ (town)?.availableServices).map(({ svc }) => svc)
     .filter((row) => rowMarkText(town, 'service', row) === null);
   if (onOffer.length === 0) return outs;
@@ -342,9 +354,7 @@ export function exportsEmptyLineShown(town) {
  * @returns {string[]}
  */
 export function soldByInstitutions(patterns, town, options, stands = false) {
-  const names = new Set(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town))
-    .filter((inst) => !/^access to/i.test(String(inst?.name ?? '')) && (Array.isArray(patterns) ? patterns : []).some((p) => institutionMatchesProcessor(inst, p) || String(inst?.name ?? '').toLowerCase() === String(p).toLowerCase()))
-    .map((inst) => String(inst?.name ?? '')));
+  const names = new Set(namesOnCard(patterns, town));
   const rows = serviceRowsOf(/** @type {Parameters<typeof serviceRowsOf>[0]} */ (servicesShownOf(town, { audience: options.audience === 'owner' ? 'owner' : 'player' }))).map(({ svc }) => svc)
     .filter((row) => names.has(String(row.institution ?? '')) && (rowMarkText(town, 'service', row) !== null) === stands);
   return [...new Set(rows.map((row) => String(row.name ?? '')).filter(Boolean))];
@@ -379,7 +389,6 @@ export function serviceHousesOnCard(svc, town) {
 }
 import { magicalGoodOfferedHere } from './tradeListDisplay.js';
 import { servicesShownOf } from './townOffers.js';
-import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
 
 /**
  * ROUND 2, force (7): the cards of the service economy as the place bears them. "Military Contracts" stands only beside a house that hires out

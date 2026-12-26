@@ -64,9 +64,12 @@ const quarrySaid = (town) => {
   return groundGives(town, 'stone') && !lackedHere(town, ['stone', 'cut_stone']) ? QUARRY_LINE : QUARRY_OWN_LINE;
 };
 
+/** Stone stands among the exports the page prints. @param {Town} town */
+const stoneSold = (town) => Array.isArray(town?.economicState?.primaryExports) && soldAwayHere(QUARRY_LINE, town) === QUARRY_LINE;
+
 /** Each line: the one that stands today, in its own words or in the plainer ones. @type {Readonly<Record<string, (town: Town) => string>>} */
 const HELD = Object.freeze({
-  [LOCAL_ORE_LINE]: (town) => (hadHere(town, IRON) && hadHere(town, FUEL) ? LOCAL_ORE_LINE : METAL_WORKED_LINE),
+  [LOCAL_ORE_LINE]: (town) => (hadHere(town, IRON) && wareBroughtIn(town, 'bar_iron') === null && hadHere(town, FUEL) ? LOCAL_ORE_LINE : METAL_WORKED_LINE),
   [LOCAL_COAL_LINE]: (town) => (coalDug(town) && !lackedHere(town, FUEL) && wareBroughtIn(town, 'bar_iron') !== null ? LOCAL_COAL_LINE : METAL_WORKED_LINE),
   [WOOL_LOCAL_LINE]: (town) => (!hadHere(town, ['wool']) ? CLOTH_WORKED_LINE : lackedHere(town, ['dyes']) ? WOOL_LOCAL_WORKED_LINE : WOOL_LOCAL_LINE),
   [WOOL_LOCAL_WORKED_LINE]: (town) => (hadHere(town, ['wool']) ? WOOL_LOCAL_WORKED_LINE : CLOTH_WORKED_LINE),
@@ -77,7 +80,7 @@ const HELD = Object.freeze({
   [TIMBER_PLAIN_LINE]: (town) => timberSaid(town, TIMBER_PLAIN_LINE),
   [TIMBER_SOLD_HERE_LINE]: (town) => timberSaid(town, TIMBER_SOLD_HERE_LINE),
   [QUARRY_LINE]: quarrySaid,
-  [QUARRY_OWN_LINE]: (town) => (atWork(town, QUARRIES) ? QUARRY_OWN_LINE : ''),
+  [QUARRY_OWN_LINE]: (town) => (stoneSold(town) ? quarrySaid(town) : atWork(town, QUARRIES) ? QUARRY_OWN_LINE : ''),
   [FISH_EXPORT_LINE]: (town) => (lackedHere(town, ['salt']) ? FISH_LANDED_LINE : FISH_EXPORT_LINE),
 });
 

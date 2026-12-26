@@ -5,6 +5,7 @@
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { ARRIVAL_SENSES } from '../../../src/data/arrivalProse.js';
 import { CHAIN_INCOMES } from '../../../src/data/chainIncomes.js';
+import { STRESS_DESCS } from '../../../src/data/narrativeData.js';
 import * as CHILD_WARNINGS from '../../../src/data/dailyLife/childWarnings.js';
 import { GATHERING_NAMED } from '../../../src/data/dailyLife/gatheringPlaces.js';
 import { SUPPLY_GROUNDS } from '../../../src/data/supplyRecipes.js';
@@ -23,6 +24,7 @@ import { chainLineShown, rowWordOf } from '../../../src/domain/display/supplySho
 import { dailyFoodOf, stapleSaid } from '../../../src/domain/display/stapleSaid.js';
 import { keepAsTyped, townPrinted } from '../../../src/domain/display/townPrinted.js';
 import { resourcesByState } from '../../../src/domain/display/resourcesSaid.js';
+import { chainOutputsShown } from '../../../src/domain/display/tradeListDisplay.js';
 import { collectPlotHooks } from '../../../src/domain/dossier/plotHooks.js';
 import { serviceRowsOf } from '../../../src/domain/dossier/entityLinks.js';
 import { accountMarksOf, goodsMarked } from '../../../src/domain/facts/accountMarks.js';
@@ -78,9 +80,14 @@ describe('births and changed settlements', () => {
       return said.includes(LOCAL_COAL_LINE) && (lacks(s, /^(charcoal|coal)$/, ['stopped', 'short']) || !s.institutions.some((/** @type {any} */ i) => /\bmines?\b/i.test(i.name))) ? ['coal'] : [];
     }))).toEqual([]);
   });
-  /** How each trade stands, by the word beside each institution of it: all stopped, all marked, or somebody at work. @param {any} s @param {RegExp} trade */
+  /** The words beside the institutions of a trade; a crisis's word gives way to a lack that the account holds (the third reading: a siege made a quiet line loud). @param {any} s @param {RegExp} trade */
+  const wordsOf = (s, trade) => {
+    const lacking = new Set((accountMarksOf(s) ?? []).filter(({ state }) => state !== 'bought').map(({ house }) => house));
+    return s.institutions.filter((/** @type {any} */ i) => trade.test(i.name) && !/^access to/i.test(i.name)).map((/** @type {any} */ i) => { const word = rowWordOf(s, 'house', i); return word !== 'stopped' && lacking.has(i.name) ? 'short' : word; });
+  };
+  /** How each trade stands: all stopped, all short or stopped, or somebody at work. @param {any} s @param {RegExp} trade */
   const stateOf = (s, trade) => {
-    const words = s.institutions.filter((/** @type {any} */ i) => trade.test(i.name) && !/^access to/i.test(i.name)).map((/** @type {any} */ i) => rowWordOf(s, 'house', i));
+    const words = wordsOf(s, trade);
     return words.length === 0 || words.some((/** @type {string} */ w) => w !== 'stopped' && w !== 'short') ? 'works' : words.every((/** @type {string} */ w) => w === 'stopped') ? 'stopped' : 'short';
   };
   const TRADES = { smiths: /smith|foundry|armou?rer|metalworker/i, mills: /\bmill/i, ovens: /\bbak(?:er|ehouse)/i };
@@ -91,9 +98,11 @@ describe('births and changed settlements', () => {
       const states = Object.fromEntries(Object.entries(TRADES).map(([trade, names]) => [trade, stateOf(s, names)]));
       keepAsTyped(s);
       const daily = dailyFoodOf(s), inPlace = (/** @type {string} */ line) => stapleSaid(line.replace('{name}', s.name), daily);
-      return SCENE_TRADES.flatMap(({ trade, said, soft, rest, full, also = [] }) => [said, ...also].flatMap((stored) => {
+      return SCENE_TRADES.flatMap(({ trade, said, soft, rest, full, loud, also = [] }) => [said, ...also].flatMap((stored) => {
         const now = inPlace(said), page = townPrinted(`${stored.replace('{name}', s.name)} Dogs bark.`).replace(/[\u2018\u2019]/g, '\'');
         const state = states[trade];
+        // a line on the whole trade, or on smithies all over the place, asks for more than one that has a part of its work left
+        if (loud && state === 'works' && !wordsOf(s, TRADES[trade]).some((/** @type {string | null} */ w) => !['stopped', 'short', 'curtailed'].includes(String(w)))) return wordsOf(s, TRADES[trade]).length > 0 && page.includes(now) ? [`curtailed: ${stored}`] : [];
         if (state === 'works' && !full) return page.includes(now) ? [] : [`works: ${stored}`];
         if (state === 'stopped') return page.includes(now) || (soft && soft !== rest && page.includes(inPlace(soft))) ? [`stopped: ${stored}`] : [];
         return state === 'short' && ((soft && page.includes(now)) || NOBODY[trade].test(page)) ? [`short: ${stored}`] : [];
@@ -127,7 +136,8 @@ describe('births and changed settlements', () => {
       return chainsOnPage(s).flatMap((c) => {
         const line = chainLineShown(s, c);
         if (!line.mark) return [];
-        const outputs = chainOutputsOnCard(/** @type {any} */ (line.chain), s, { audience: 'owner' }).map(folded);
+        // the outputs that the card leaves out because their services have stopped count too: for them it bears the mark
+        const outputs = [...chainOutputsOnCard(/** @type {any} */ (line.chain), s, { audience: 'owner' }), ...chainOutputsShown(/** @type {any} */ (line.chain), s, { audience: 'owner' })].map(folded);
         const named = rows.filter((r) => folded(r.name).length >= 6 && outputs.some((/** @type {string} */ o) => ` ${o} `.includes(` ${folded(r.name)} `))), free = named.filter((r) => !rowStoppedBy(s, 'service', r, crises));
         asked += named.length > 0 ? 1 : 0;
         return free.length > 0 && (line.state === 'stopped' || free.length === named.length) ? [`${c.chainId}: ${line.mark} beside ${free[0].name}`] : [];
@@ -152,15 +162,16 @@ describe('the tables behind them', () => {
   const townOf = (/** @type {any} */ eco, houses = ['Blacksmith']) => ({ ...EMPTY, institutions: houses.map((name) => ({ name })), economicState: { ...EMPTY.economicState, ...eco } });
   test('every line of the way in that shows a smith, a mill or an oven at work has its row, and what stands for years has none', () => {
     const template = (/** @type {any} */ l) => { const t = textOf(l); return typeof t === 'function' ? t('{name}') : t; };
-    const dealt = ARRIVAL_SENSES.flatMap((sense) => [...sense.lines, ...(sense.dominant || [])]).map(template), shown = dealt.filter((line) => /hammer|anvil|forge|smith|ironwork|spearhead|oven|bread|\bbak(?:e|ing)|flour|\bmills?\b/i.test(line));
+    const dealt = ARRIVAL_SENSES.flatMap((sense) => [...sense.lines, ...(sense.dominant || [])]).map(template), war = STRESS_DESCS.wartime.map(template), shown = dealt.filter((line) => /hammer|anvil|forge|smith|ironwork|spearhead|oven|bread|\bbak(?:e|ing)|flour|\bmills?\b/i.test(line));
     const rows = new Set([GRAIN_AND_BREAD.said, GRAIN_AND_BREAD.both, ...SCENE_TRADES.flatMap(({ said, soft = '', rest, also = [] }) => [said, soft, rest, ...also])]);
     expect(shown.filter((line) => !rows.has(line) && !/soot|cinders|broken tools|by the roadside for the next cart/i.test(line))).toEqual([]);
-    for (const { said, also = [] } of SCENE_TRADES) for (const line of [said, ...also]) expect(dealt, line).toContain(line);
+    for (const { said, also = [] } of SCENE_TRADES) for (const line of [said, ...also]) expect([...dealt, ...war], line).toContain(line);
   });
   test('the ore line asks for iron and for fuel', () => {
     const line = (/** @type {any} */ eco) => incomeDescShown(townOf(eco), { source: 'Iron & Metalwork', desc: LOCAL_ORE_LINE }, ordinaryIncomeLineOf);
     expect(line({})).toContain(LOCAL_ORE_LINE);
     expect(line({ primaryImports: ['Iron ore'] })).toContain(METAL_WORKED_LINE);
+    expect(line({ primaryImports: ['Refined iron and metalwork'] })).toContain(METAL_WORKED_LINE);
     expect(line({ supplyMarks: [{ house: 'Blacksmith', state: 'bought', wares: ['charcoal'] }] })).toContain(METAL_WORKED_LINE);
   });
   test('iron that has stopped coming is gone, and not dear', () => {
@@ -186,6 +197,8 @@ describe('the tables behind them', () => {
     expect(line(QUARRY_LINE, {}, ['Stone quarry'])).toContain(QUARRY_OWN_LINE);
     expect(line(QUARRY_LINE, stone, ['Stone quarry'], { nearbyResourcesDepleted: ['stone_quarry'] })).toContain(QUARRY_OWN_LINE);
     expect(line(QUARRY_LINE, stone, ['Blacksmith'])).toBe('');
+    expect(line(QUARRY_OWN_LINE, stone, ['Stone quarry'])).toContain(QUARRY_LINE);
+    expect(line(QUARRY_OWN_LINE, {}, ['Stone quarry'])).toContain(QUARRY_OWN_LINE);
   });
   test('a chain names the income that the reckoner lays for it', () => {
     for (const [income, { chains }] of Object.entries(GOODS_LINE_CHAINS)) for (const id of chains) if (CHAIN_INCOMES[id] && !/Produce$/.test(income)) expect(CHAIN_INCOMES[id], `${id}: ${income}`).toContain(income);

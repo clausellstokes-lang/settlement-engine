@@ -8,6 +8,8 @@
 import { chainCarrierOf } from '../facts/chainCarrier.js';
 import { liveHouseOf } from '../facts/presence.js';
 import { serviceRowsOf } from '../dossier/entityLinks.js';
+import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { chainCrisisStateShown, failedGroundsOf } from './chainStateShown.js';
 import { chainOutputsShown } from './tradeListDisplay.js';
 import { crisisOfMarkKind, rowStoppedBy, STOPPED_WORD, stoppingCrisesOf } from './crisisStoppedRow.js';
@@ -52,13 +54,24 @@ function wordOnService(town, crises, row) {
  * @param {object | null | undefined} town @param {string | null} kind @param {{ processingInstitutions?: unknown, outputs?: unknown } | null | undefined} card @returns {string | null}
  */
 export function kindAsNamed(town, kind, card) {
-  if (kind === null || !card) return kind;
-  const crises = stoppingCrisesOf(town), words = servicesOnCard(town, card).map((row) => wordOnService(town, crises, row));
+  return kind === null || !card ? kind : kindAsRows(town, kind, servicesOnCard(town, card));
+}
+
+/** The same, of the rows that these outputs name. @param {object | null | undefined} town @param {string | null} kind @param {ReadonlyArray<unknown>} named @returns {string | null} */
+export const kindOfOutputs = (town, kind, named) => (kind === null ? null : kindAsRows(town, kind, rowsNamed(town, named)));
+
+/** @param {object | null | undefined} town @param {string} kind @param {Record<string, unknown>[]} rows @returns {string | null} */
+function kindAsRows(town, kind, rows) {
+  const crises = stoppingCrisesOf(town), words = rows.map((row) => wordOnService(town, crises, row));
   if (words.length === 0) return kind;
   if (words.every((word) => word === null)) return null;
   const milder = `${crisisOfMarkKind(kind)}:curtailed`;
   return STOPPED_WORD[kind] === 'stopped' && words.some((word) => word !== 'stopped') && Object.hasOwn(STOPPED_WORD, milder) ? milder : kind;
 }
+
+/** The institutions that stand here for the names of a chain's row, as the card finds them ("Parish church" is "Parish churches" too). @param {unknown} patterns @param {unknown} town @returns {string[]} */
+export const namesOnCard = (patterns, town) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).map((inst) => ({ inst, name: String(inst?.name ?? '') }))
+  .filter(({ inst, name }) => !/^access to/i.test(name) && (Array.isArray(patterns) ? patterns : []).some((p) => institutionMatchesProcessor(inst, p) || name.toLowerCase() === String(p).toLowerCase())).map(({ name }) => name);
 
 /**
  * The rows of the Services page that a chain's card names: by its outputs; or, where the magic of the place takes every one of those off the card, what its institutions sell
@@ -68,8 +81,8 @@ function servicesOnCard(town, card) {
   const shown = (/** @type {boolean} */ magicRule) => chainOutputsShown(card, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { magicRule, audience: 'owner' });
   const named = shown(true);
   if (named.length > 0 || shown(false).length === 0) return rowsNamed(town, named);
-  const names = housesOf(town, /** @type {Record<string, unknown>} */ (card)).map((house) => /** @type {{ name?: unknown }} */ (house).name);
-  const sold = rowsOf(town).filter((row) => names.includes(row.institution)), crises = stoppingCrisesOf(town);
+  const names = new Set(namesOnCard(card.processingInstitutions, town));
+  const sold = rowsOf(town).filter((row) => names.has(String(row.institution ?? ''))), crises = stoppingCrisesOf(town);
   const on = sold.filter((row) => wordOnService(town, crises, row) === null); // a card at work names what is still sold, and nothing else
   return on.length > 0 ? on : sold;
 }
