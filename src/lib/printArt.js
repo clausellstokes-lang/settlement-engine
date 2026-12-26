@@ -21,10 +21,8 @@ const LEAVES = { hair1: 'leaf-hair-1', hair2: 'leaf-hair-2', flesh1: 'leaf-flesh
 /** The title sheets, one for each part of the dossier; "Notes" is a part of a settlement in canon or of a narrated copy alone. */
 const TITLES = { Summary: 'title-summary', Systems: 'title-systems', World: 'title-world' };
 const NOTES_TITLE = 'title-notes';
-/** The cover's painting, by the settlement's own size. */
-const COVERS = /** @type {Record<string, string>} */ ({
-  thorp: 'cover-thorpe', hamlet: 'cover-hamlet', village: 'cover-village', town: 'cover-town', city: 'cover-city', metropolis: 'cover-metropolis',
-});
+/** The settlement's sizes, each with a cover painted for it, named by the record's own word for the size. */
+const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 
 /** The pictures that came, by address. @type {Map<string, string>} */
 const kept = new Map();
@@ -73,7 +71,7 @@ async function picturesOf(names) {
 export async function printArtFor({ paper, tier, notes = false }) {
   if (paper === 'plain') return null;
   const [leaves, cover, titles, Notes] = await Promise.all([
-    picturesOf(LEAVES), pictureOf(Object.hasOwn(COVERS, String(tier)) ? COVERS[String(tier)] : undefined), picturesOf(TITLES), pictureOf(notes ? NOTES_TITLE : undefined),
+    picturesOf(LEAVES), pictureOf(SIZES.includes(String(tier)) ? `cover-${tier}` : undefined), picturesOf(TITLES), pictureOf(notes ? NOTES_TITLE : undefined),
   ]);
   return { leaves, cover, titles: { ...titles, Notes } };
 }
