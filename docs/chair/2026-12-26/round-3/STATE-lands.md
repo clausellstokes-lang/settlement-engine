@@ -1,14 +1,42 @@
 # Round 3, lands: STATE
 
-## WHERE IT STANDS
-Ended. The line followed is the owner's word of 2026-12-26: a fault is cured where somebody who forges a settlement, reads it and changes one thing or two
-meets it, and it is plainly false or two lines deny each other on a matter that counts. The rest stands under "Left for after the opening".
+## STOPPED 08:47 UTC, 2026-12-26
+The work was paused on the owner's order until the site is open. Nothing of this lane goes into the release; it is kept whole and is taken up from here.
+This is not the end of the lane: there is no commit "R3 LANDS END:", and no reader has read it. The code stands at 1be73cd3; only this page came after it.
+The finds are in lands.md beside this file; how to work is docs/chair/2026-12-25/round-2/ORDER.md. No pull request was opened and no reminder is set.
 
-To run the sweeps again: `npx vitest run tests/domain/coherence/round3Lands.test.js tests/domain/coherence/round3LandsChanged.test.js
-tests/domain/coherence/round3LandsNoMagic.test.js`. The first two are red on 9211ccf979; the third is red on 4190ad41, the commit before its cure (9211ccf979
-does not have the module it reads the pages by).
+**Done.** Every class but 7, the food line of 11, and 21 to 29 (see "The classes"). In this last stretch: a person's lines by the land, the road and the size
+(`src/domain/people/linesThatFit.js :: withTheWordsOfThePlace`), the great fair where no road goes, the bribes in a thorp, and class 15 on the site and in the
+VTT journal. lane/join-7-2026-12-25 is merged at 30e4285e.
 
-PROOFTEXT
+**Proved.**
+- Types, strict types and lint, by the push hook at 1be73cd3.
+- The three sweeps, green: `npx vitest run tests/domain/coherence/round3Lands.test.js tests/domain/coherence/round3LandsChanged.test.js
+  tests/domain/coherence/round3LandsNoMagic.test.js`. The first two are red on 9211ccf979. The third is red on 4190ad41, the commit before its cure, because
+  its table and its new words are missing there; 9211ccf979 lacks the module it reads the pages by.
+- The spies' fence, green, its number unmoved.
+- The tests that import the changed files, but for those named under "Not run": green, except three.
+
+**Red.**
+1. tests/ui/oneWordEverywhere.test.jsx: "Brews ale and beer on a commercial scale to be drunk here here." A word said twice, by the row on "for the taverns" in
+   `src/data/placeLines.js`. This one is a fault on a page, and small to cure.
+2. tests/domain/compendium/compendiumEngineRows.test.js: the names under "Costs more" of the plague have another order and another member.
+3. tests/ui/economicsLedgerProves.test.jsx, "THE ARITHMETIC": it cannot read a line.
+The first two were red on this lane at 8f8e8670, before this stretch, and are green on lane/join-7-2026-12-25 at b2d019e5: they are this lane's, or came with
+a lane merged into it; which one was not traced. The third is red on the joined copy too.
+
+**Half done.** Class 15 in the book (next section).
+
+**Not run.** The whole of tests/domain/coherence and tests/domain/townEdit (a run was broken off, with no result); the tests that import
+`EconomicsTab.jsx`, `ResourcesTab.jsx`, `TownAddingPage.jsx` or `journalPages.js` and none of the other changed files; the build; the boot smoke. Which goldens moved is not known; none was recorded again.
+
+**Next, in order.** Cure red 1 and trace red 2. Run what was not run. Merge the joined copy. Then the end line and the board.
+
+**Open, for the owner.** Class 7: marsh, woodland and grain fields in a desert. Ending it stops a draw, which is more than words.
+
+## For the print's lane (src/pdf is theirs, and was not touched for class 15)
+The book still names a magical good in a world without magic. The cure is one word at each place: hand `settlement` to `goodNamePrinted` as its second
+argument in `EconomicsTrade.jsx` (three places), `SupplyChainFlow.jsx`, `ResourcesProduction.jsx`, `Cover.jsx` and `lib/viewModelBodySlices.js`.
 
 ## Left for after the opening
 - Class 7: marshland, woodland and grain fields among the resources of a desert. Ending it stops a draw: the owner's.
@@ -20,12 +48,8 @@ PROOFTEXT
 - A maker's own good named, letter for letter, "Potions" or "Ritual components" in a world without magic: made in the place itself, it would print as the remedy. Nobody is likely to choose it.
 - A partner settlement, caravans and a caravanserai where no road goes: tracks in a good season bear them.
 
-## For the print's lane (src/pdf is theirs, and was not touched for class 15)
-The book still names a magical good in a world without magic. The cure is one word at each place: hand `settlement` to `goodNamePrinted` as its second
-argument in `EconomicsTrade.jsx` (three places), `SupplyChainFlow.jsx`, `ResourcesProduction.jsx`, `Cover.jsx` and `lib/viewModelBodySlices.js`.
-
 ## Merged in
-lane/join-7-2026-12-25 at JOINID, and lane/slips-people-2026-12-25 at cbde799d4d, which holds nearly every other lane at work (this lane's first cure stands
+lane/join-7-2026-12-25 at 30e4285e, and lane/slips-people-2026-12-25 at cbde799d4d, which holds nearly every other lane at work (this lane's first cure stands
 on its lines in `src/domain/voices/roots.js`).
 
 ## For the lanes that wait
