@@ -19,6 +19,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { deriveDailyLife, deriveDailyLifeSlot, DAILY_LIFE_PAGE_SLOTS } from '../../src/domain/dailyLife.js';
+import { grievancesTrueHere } from '../helpers/resentmentRules.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { deriveAllCapacities } from '../../src/domain/capacityModel.js'; // CLOSE-7 THE MIRROR: the profile the pools' `food production` atom reads
 import { filterDeclared } from '../../src/domain/facts/drawDeclared.js';
@@ -41,6 +42,7 @@ import * as Recent from '../../src/data/dailyLife/recentChanges.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { linesOnItsSide } from '../../src/domain/display/moodOfPlace.js';
 
 const DM = 'commoner_resentments_dm';
 const OUT = 'outsider_impressions';
@@ -116,10 +118,10 @@ function templateRe(text) {
 /** @typedef {{ slot: string, branch: string, id: string, said: string, at: number, states: string|null }} Part */
 /**
  * THE INSTRUMENT (the measure's `readSlot`): every branch's pick by THE ROUTE; the ones found in the printed text are the parts.
- * @param {any} rec @param {string} slot @param {string} text @param {(k: string) => any} house
+ * @param {any} rec @param {string} slot @param {string} text @param {(k: string) => any} house @param {string} [heard] what the other slots say
  * @returns {{ parts: Part[], uncovered: string }}
  */
-function readSlot(rec, slot, text, house) {
+function readSlot(rec, slot, text, house, heard = '') {
   const facts = factsOf(rec);
   const capacities = deriveAllCapacities(rec);
   const name = typeof rec.name === 'string' && rec.name ? rec.name : null;
@@ -128,9 +130,11 @@ function readSlot(rec, slot, text, house) {
   for (const [branch, pool] of Object.entries(POOLS[slot])) {
     const filled = FILLED(slot, branch);
     // CLOSE-7 THE MIRROR: the deriver hands the fare and Dawn Work the capacity profile (`food production`), so the instrument does
-    const eligible = filterDeclared(/** @type {any} */ (pool), { facts: /** @type {any} */ (facts), ctx: { capacities }, poolId: `dailyLife.${slot}.${branch}`, surface: 'dailyLife' })
+    const eligible = filterDeclared(/** @type {any} */ (slot === 'commoner_resentments' ? grievancesTrueHere(rec, branch, /** @type {any} */ (pool)) : pool), { // R1 CRISIS, class 4: the lines true here, by the tests' own rule
+      facts: /** @type {any} */ (facts), ctx: { capacities }, poolId: `dailyLife.${slot}.${branch}`, surface: 'dailyLife' })
       .filter((/** @type {any} */ l) => [...l.text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).filter((k) => !filled.includes(k)).every((k) => !!house(k)));
-    const pick = /** @type {any} */ (pickRendezvous(eligible, pickKeyOf(rec, name) ? `${pickKeyOf(rec, name)}::dailyLife.${slot}::${branch}` : null, (/** @type {any} */ l) => l.id));
+    // the deriver keeps the outsider's lines that are on the side of the place (ROUND 2, 2026-12-25: a birth here draws an ordinary one now)
+    const pick = /** @type {any} */ (pickRendezvous(slot === 'outsider_impressions' ? linesOnItsSide(/** @type {any} */ (eligible), branch, rec, heard) : eligible, pickKeyOf(rec, name) ? `${pickKeyOf(rec, name)}::dailyLife.${slot}::${branch}` : null, (/** @type {any} */ l) => l.id));
     if (!pick) continue;
     const m = templateRe(pick.text).exec(text);
     if (m) parts.push({ slot, branch, id: pick.id, said: m[0], at: m.index, states: statesOf(slot, branch) });
@@ -162,7 +166,7 @@ beforeAll(async () => {
     for (const k of [...DAILY_LIFE_PAGE_SLOTS, DM]) {
       const text = String((k === DM ? own : pub)[k]?.text ?? '').trim();
       if (!text) continue;
-      const read = readSlot(rec, k, text, house);
+      const read = readSlot(rec, k, text, house, DAILY_LIFE_PAGE_SLOTS.filter((x) => x !== 'outsider_impressions').map((x) => String(pub[x]?.text ?? '')).join(' '));
       parts.push(...read.parts);
       if (read.uncovered) uncovered.push(`${k}: "${read.uncovered.slice(0, 60)}"`);
     }

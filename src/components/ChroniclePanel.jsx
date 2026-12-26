@@ -27,6 +27,7 @@ import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 import { nameOf } from '../domain/rulingPower.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+import { crisisStoryOf } from '../domain/crisis/crisisStory.js';
 
 // ── Visual tokens, aligned with SettlementDetail / Primitives ────────────────
 const BORDER = swatch['#E0D0B0'];
@@ -259,7 +260,7 @@ function FullEntryModal({ entry, onClose }) {
           {/* C2 (bar 18): the last-resort tail is composed prose from the record's own
               parties/stakes, never a JSON dump in the serif register. */}
           {renderList('Conflicts', s.powerStructure?.conflicts, (c) => (typeof c === 'string' ? c : c?.desc || c?.issue || c?.description || conflictLine(c)))}
-          {renderList('Stressors', asList(s.stress), (st) => labelled(st?.label || 'Stressor', st?.summary || st?.description || st?.text || ''))}
+          {renderList('Stressors', asList(s.stress), (st) => labelled(st?.label || 'Stressor', crisisStoryOf(s, st) || st?.description || st?.text || ''))}
 
           {renderList('Identity Markers', s.identityMarkers, (m) => m)}
           {renderList('Friction Points', s.frictionPoints, (fp) => `${fp?.who || ''} - ${fp?.what || ''}`)}

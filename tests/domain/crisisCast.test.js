@@ -80,8 +80,11 @@ describe('the eleven rules, each over a hand-built town', () => {
 
   it('rule 3: a social instigator is the outranking rival\'s leading member; an engineered one needs a faction that gains, else an outside hand', () => {
     const s = town();
-    const social = instigatorCandidates(s, 'insurgency', deriveStakes(s, 'insurgency'));
+    const social = instigatorCandidates(s, 'slave_revolt', deriveStakes(s, 'slave_revolt'));
     expect(social.candidates[0]).toMatchObject({ name: 'Ilse Brand', reason: CAST_REASONS.instigatorRival });
+    // R1 CRISIS, class 7 (2026-12-25): the same rival loses its own people to an insurgency too, so it does not stir one
+    const torn = deriveStakes(s, 'insurgency'); expect(torn.find((k) => k.factionId === 'Religious Authorities')).toMatchObject({ stake: 'split' });
+    expect(instigatorCandidates(s, 'insurgency', torn).candidates.map((r) => r.name)).not.toContain('Ilse Brand'); // anchored: the revolt above names them
     const calm = town({ legitimacy: 'endorsed' });
     calm.powerStructure.factions = calm.powerStructure.factions.filter((f) => f.isGoverning || f.faction === 'Craft Guilds');
     const eng = instigatorCandidates(calm, 'infiltrated', deriveStakes(calm, 'infiltrated'));

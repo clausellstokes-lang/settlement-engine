@@ -58,13 +58,18 @@ describe('W2-FIX-DATA-3: the round\'s high lines in this lane\'s files', () => {
   test('a place of one forge does not "live by its forges"; a town of many still may (rw3-hamlet-plague_onset-1)', async () => {
     const { ARRIVAL_SENSES } = await import('../../src/data/arrivalProse.js');
     const smiths = ARRIVAL_SENSES.find((s) => s.key === 'smiths');
-    // three lines have a twin for a place of one forge since: it names the one smithy, and a town or larger refuses it
-    const small = (smiths?.dominant || []).filter((/** @type {any} */ l) => (l.excludes || []).includes('tier: ≥ town'));
+    // three lines have a twin for a place of one forge since: it names the one smithy, and a place of several refuses it. 2026-12-25 (round 2,
+    // road, class 4): the smithies that stand are asked, no longer the size, so a town of one smithy is told of one
+    const refusedWith = (/** @type {unknown} */ row, /** @type {boolean} */ severalSmithies) => {
+      const d = declarationOf(row);
+      return d.needs.some((a) => atomHolds(a, { severalSmithies }) === false) || d.excludes.some((a) => atomHolds(a, { severalSmithies }) === true);
+    };
+    const small = (smiths?.dominant || []).filter((/** @type {any} */ l) => (l.excludes || []).includes('several smithies'));
     expect(small).toHaveLength(3);
     for (const line of smiths?.dominant || []) {
       const ofOne = small.includes(line);
-      for (const tier of ['thorp', 'hamlet', 'village']) expect(refusedAt(line, tier), tier).toBe(!ofOne);
-      for (const tier of ['town', 'city', 'metropolis']) expect(refusedAt(line, tier), tier).toBe(ofOne);
+      expect(refusedWith(line, false), 'one smithy').toBe(!ofOne);
+      expect(refusedWith(line, true), 'several smithies').toBe(ofOne);
     }
     for (const line of small) {
       const said = String(typeof line.text === 'function' ? line.text('Here') : line.text);

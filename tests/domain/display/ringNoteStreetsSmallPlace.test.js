@@ -14,7 +14,7 @@ import { deriveCriminalStructure } from '../../../src/domain/display/defenseDisp
 const ring = { faction: "Thieves' Guild", category: 'criminal' };
 /** A place whose rank heads with the streets vantage (`guard-thorp-4`: RING-2 > RING-3 > RING-4 > RING-1). @param {string} tier */
 const place = (tier) => ({
-  _seed: 'guard-thorp-4', tier, powerStructure: { factions: [ring] }, institutions: [],
+  _seed: 'guard-thorp-4', tier, powerStructure: { factions: [ring] }, institutions: [{ name: 'Town watch' }], // ROUND 1 (2026-12-25): the vantages speak of a law to fear, so a watch stands
   economicState: { safetyProfile: { safetyLabel: 'Safe', safetyDesc: 'Quiet.', crimeTypes: [], criminalInstitutions: [] } },
 });
 

@@ -25,7 +25,7 @@
  * Pure: no store, no React, no I/O, no rng.
  */
 
-import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js'; import { waverersApartFrom } from './castApart.js';
+import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js'; import { castHeldApart, waverersApartFrom } from './castApart.js';
 import { GEN_TO_PULSE_TYPE } from '../stressorPicker.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { governingFactionOf } from '../rulingPower.js';
@@ -67,6 +67,7 @@ export const CRISIS_CAST_TUNING = Object.freeze({
     temporary: 1,
   }),
 });
+import { castHash } from './castHash.js';
 import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i)): a matcher reads the face key
 
 // ── The vocabulary ────────────────────────────────────────────────────────────────────────
@@ -185,6 +186,9 @@ export const CAST_REASONS = Object.freeze({
   // reaches it. No draw.
   instigatorBacked: 'speaks for the power that gains from the crisis, from a house that power backs',
   instigatorGains: 'stands to gain from the crisis',
+  // R1 CRISIS, class 7: the power that the crisis itself raised stands behind it, before any rival of the seat
+  instigatorRaised: 'speaks for a power that the crisis brought forward',
+  instigatorRaisedPower: 'a power that the crisis brought forward',
   instigatorLinked: 'drawn from the house that bore the famine',
   targetSeat: 'holds the seat',
   targetSeatContested: 'holds the seat, and the right to it is already in dispute', // SW-6 second seat (B3): the rule's word "legitimacy" out
@@ -353,6 +357,8 @@ export const RAISED_BY_CRISIS = /** @type {ReadonlyArray<readonly [kind: string,
  * where one stands (facts/guild.js), so a place without one has no newcomers outside the guilds.
  */
 const TOUCHED_BY_KIND = /** @type {Readonly<Record<string, { powers: string, reason: keyof typeof STAKE_REASONS }>>} */ (Object.freeze({ mass_migration: { powers: 'merchants artisans merchant craft', reason: 'guildsThreatened' }, wartime: { powers: 'religion religious', reason: 'warNeedsIt' } }));
+/** The stakes of the powers a crisis raises against the seat, the faith or the owners: these are the ones who stir it (R1 CRISIS, class 7). @type {ReadonlySet<string>} */
+export const STIRRED_BY = new Set([STAKE_REASONS.leadsRevolt, STAKE_REASONS.leadsChallenge, STAKE_REASONS.drawsTheFaithful, STAKE_REASONS.claimsToGovern, STAKE_REASONS.claimsSuccession]);
 /** The kind of a power: the grid's, by any name it had; in a place born before the governments a second group is of the kind it leans on. @param {CastFaction} f @param {CastSettlement} s */
 const kindTouched = (f, s) => powerOfRow({ ...f, faction: basePowerNameAtBirth(factionName(f)) }) ?? (namesBlocsAnew(s) ? null : blocLeansOn(f));
 
@@ -360,7 +366,7 @@ const kindTouched = (f, s) => powerOfRow({ ...f, faction: basePowerNameAtBirth(f
  * The stake reason the crisis's own record gives a power it raised, wrote into or touches by its kind, or null. A migration of people who
  * leave (`entry.direction`) brings no newcomers. @param {string} kind @param {CastFaction} f @param {boolean} isGov @param {CastEntry | undefined} entry @param {CastSettlement} s @returns {string | null}
  */
-function raisedReasonOf(kind, f, isGov, entry, s) {
+export function raisedReasonOf(kind, f, isGov, entry, s) {
   const touched = isGov || (kind === 'mass_migration' && (migrationDirectionOf(entry) === 'exodus' || !guildHouseStands(s))) ? null : TOUCHED_BY_KIND[kind];
   if (touched?.powers.split(' ').includes(String(kindTouched(f, s)))) return STAKE_REASONS[touched.reason];
   const desc = typeof (/** @type {{ desc?: unknown }} */ (f)).desc === 'string' ? asThePoolsSpell(String((/** @type {{ desc?: unknown }} */ (f)).desc)) : '';
@@ -441,7 +447,7 @@ export const STAND_IN_ROLE_FALLBACK = 'Stepped in for the crisis';
 const A = FACTION_ARCHETYPES;
 
 /** Which faction archetypes each affected system hits, and which roles touch that base. */
-const SYSTEM_BASE = Object.freeze(/** @type {Record<string, { archetypes: string[], governing?: boolean, role: RegExp }>} */ ({
+export const SYSTEM_BASE = Object.freeze(/** @type {Record<string, { archetypes: string[], governing?: boolean, role: RegExp }>} */ ({
   food_security: { archetypes: [A.LABOR, A.CIVIC, A.CRAFT], role: /farm|baker|miller|grain|butcher|fisher|herd|cook|labou?r/i },
   labor_capacity: { archetypes: [A.CRAFT, A.LABOR], role: /smith|mason|carpent|weaver|tanner|labou?r|craft|apprentice|miner/i },
   trade_connectivity: { archetypes: [A.MERCHANT], role: /merchant|trader|factor|carter|carrier|broker|innkeep/i },
@@ -539,20 +545,7 @@ const numOf = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 /** @param {CastFaction} f @returns {string} */
 const factionName = (f) => str(f.faction) || str(f.name);
 
-/**
- * A deterministic fraction in [0, 1) over the seed, the crisis id and the role (FNV-1a).
- * @param {string} seed @param {string} crisisId @param {string} role
- * @returns {number}
- */
-export function castHash(seed, crisisId, role) {
-  const text = `${seed}|${crisisId}|${role}`;
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619) >>> 0;
-  }
-  return h / 4294967296;
-}
+export { castHash };
 
 /** @param {CastNpc} n @returns {string[]} */
 function traitsOf(n) {
@@ -565,7 +558,7 @@ function traitsOf(n) {
  * Captain" names an office, not a person; the ruling chain refuses one for the same reason).
  * @param {CastSettlement} s @returns {CastNpc[]}
  */
-function rosterOf(s) {
+export function rosterOf(s) {
   return (Array.isArray(s.npcs) ? s.npcs : [])
     .filter((n) => !!n && typeof n === 'object' && !n.temporary && !n.ousted && !!str(n.name) && !isOfficeStandIn(/** @type {never} */ (n)));
 }
@@ -593,7 +586,7 @@ function holdsTheSeat(s, f) {
 }
 
 /** @param {CastSettlement} s @returns {CastFaction[]} */
-function factionsOf(s) {
+export function factionsOf(s) {
   const fs = s.powerStructure?.factions;
   return (Array.isArray(fs) ? fs : []).filter((f) => !!f && typeof f === 'object' && !!factionName(f));
 }
@@ -605,7 +598,7 @@ function factionsOf(s) {
  * powers now"; the shim's `factionAffiliation` is no longer read here).
  * @param {CastSettlement} s @param {string} fname
  */
-function membersOf(s, fname) {
+export function membersOf(s, fname) {
   return membersByRank(rosterOf(s), fname);
 }
 
@@ -697,7 +690,10 @@ export function deriveStakes(s, kind, entry) {
     const losesSeat = !loses && isGov && !occupierHere && (nature === 'social' || nature === 'engineered');
     /** @type {CastStake} */
     let stake;
-    if (gains && (loses || losesSeat)) stake = { factionId: name, stake: 'split', reason: STAKE_REASONS.split };
+    // R1 CRISIS, class 7: the power that the crisis raised to stir it does not gain and lose at once; its stake says what it is there for
+    const stirs = gains && loses ? raisedReasonOf(kind, f, isGov, entry, s) : null;
+    if (stirs && STIRRED_BY.has(stirs)) stake = { factionId: name, stake: 'split', reason: stirs };
+    else if (gains && (loses || losesSeat)) stake = { factionId: name, stake: 'split', reason: STAKE_REASONS.split };
     else if (gains) stake = { factionId: name, stake: 'gains', reason: gains };
     else if (loses) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.loses };
     else if (losesSeat) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.losesSeat };
@@ -862,9 +858,14 @@ export function instigatorCandidates(s, kind, stakes) {
     if (r) picks.push({ f: r, reason: rivalReason });
     for (const f of g) if (f !== r) picks.push({ f, reason: CAST_REASONS.instigatorGains });
   } else {
-    const r = rival && (!seatEmpty || rivalGains) ? factions.find((f) => factionName(f) === rival) : null;
-    if (r) picks.push({ f: r, reason: rivalReason });
-    for (const f of /** @type {CastFaction[]} */ (gainers)) if (f !== r) picks.push({ f, reason: CAST_REASONS.instigatorGains });
+    // R1 CRISIS, class 7: whoever stirs a crisis gains by it. The power the crisis itself raised to challenge the seat, the faith or
+    // the owners comes first (`STIRRED_BY`), then the rival, and the rival only where its own stake is a gain: the head of the faith
+    // that loses its people to a new one does not stir the quarrel. The choice is made from the record; no draw.
+    const raised = factions.filter((f) => STIRRED_BY.has(raisedReasonOf(kind, f, false, undefined, s) ?? '') && !stakes.some((k) => k.factionId === factionName(f) && k.stake === 'loses'))
+      .sort((a, b) => numOf(b.power) - numOf(a.power));
+    picks.push(...raised.map((f) => ({ f, reason: CAST_REASONS.instigatorRaised }))); const r = rival && rivalGains ? factions.find((f) => factionName(f) === rival) : null;
+    if (r && !raised.includes(r)) picks.push({ f: r, reason: rivalReason });
+    for (const f of /** @type {CastFaction[]} */ (gainers)) if (f !== r && !raised.includes(f)) picks.push({ f, reason: CAST_REASONS.instigatorGains });
   }
   /** @type {CastRow[]} */
   const out = [];
@@ -876,8 +877,8 @@ export function instigatorCandidates(s, kind, stakes) {
   const seatHouses = new Set(factionsOf(s).filter((f) => holdsTheSeat(s, f)).map(factionName));
   const actsForTheSeat = (/** @type {CastNpc} */ n) => seatHouses.has(str(firstRankMembershipOf(n, order)?.power));
   for (const { f, reason } of picks) {
-    for (const n of membersOf(s, factionName(f))) if (!actsForTheSeat(n)) out.push(npcRow(n, 'instigator', smallNameBacked(n, f, gainers.includes(f)) ? CAST_REASONS.instigatorBacked : reason));
-    out.push(factionRow(f, 'instigator', reason));
+    for (const n of membersOf(s, factionName(f))) if (!actsForTheSeat(n)) out.push(npcRow(n, 'instigator', reason !== CAST_REASONS.instigatorRaised && smallNameBacked(n, f, gainers.includes(f)) ? CAST_REASONS.instigatorBacked : reason));
+    out.push(factionRow(f, 'instigator', reason === CAST_REASONS.instigatorRaised ? CAST_REASONS.instigatorRaisedPower : reason));
   }
   return { candidates: out, absent: nature === 'engineered' ? CAST_ABSENCES.outsideHand : nobodyCast(stakes) };
 }
@@ -1337,7 +1338,7 @@ export function parseCastRoles(value) {
 export function effectiveCastOf(settlement, entry) {
   const engine = entry?.cast || null;
   const record = entry?._userEdits?.[CAST_EDIT_PATH];
-  if (!record) return { cast: engine, edited: false };
+  if (!record) return { cast: castHeldApart(engine, settlement?.npcs), edited: false };
   const npcs = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
   const factions = factionsOf(settlement || {});
   const houses = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
@@ -1403,7 +1404,7 @@ export const CAST_CRISIS_SIBLINGS = Object.freeze({
 });
 
 /** The brunt draw's sibling sets: the defence sets and the crisis ones. */
-const BRUNT_SIBLINGS = Object.freeze({ ...CAST_REASON_SIBLINGS, ...CAST_CRISIS_SIBLINGS });
+export const BRUNT_SIBLINGS = Object.freeze({ ...CAST_REASON_SIBLINGS, ...CAST_CRISIS_SIBLINGS });
 
 /**
  * The resolution options for a cast reason: the record's facts (the defence home), the ledger's

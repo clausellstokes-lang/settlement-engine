@@ -85,8 +85,8 @@ const ALLOWED = Object.freeze({
       '/(tower|sanctum|college|conclave|circle|guild.*mage|enclave|atheneum|library.*arcane)/i',
     ]),
   }),
-  // 2026-12-25 (25762fa16a, the Magic page tells what this place has)
-  'src/domain/magicProfile.js': Object.freeze({
+  // 2026-12-25 (25762fa16a, the Magic page tells what this place has); moved, letter for letter, with the word of availability (round 1, magic)
+  'src/domain/magicAtHand.js': Object.freeze({
     why: 'GREAT_HOUSE_OF_MAGIC sorts by SIZE inside a list the canonical census has already made: every name it reads comes out of practisingInstitutions(), so the word academy is never asked whether a house is arcane, only whether one arcane house alone makes magic easy to come by.',
     covers: Object.freeze([
       "/academy of magic|mages' district|teleportation circle/i",

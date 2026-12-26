@@ -2,6 +2,7 @@
  * economy/economicState.js — assembles the complete economic state for a settlement: income sources, trade goods, chains, dependencies, and prosperity.
  */
 
+import { passedHere, tollTakenHere } from '../../domain/facts/tollTaken.js';
 import { random as _rng } from '../../kernel/rngContext.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { getInstFlags, getPriorities, getStressFlags, getTradeRouteFeatures, hasTeleportationInfra, priorityToMultiplier } from '../helpers.js';
@@ -137,8 +138,9 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // 'Docks/port facilities', "Harbour master's office", 'Shipyard'.
   // 'docks/port' (not bare 'dock') so 'Airship docking' never reads as a
   // harbour; 'shipyard' must not match 'River boatyard'.
+  const passed = passedHere(tradeRoute); // nobody lands, loads or pays a toll where no road and no ship comes: the two chains' own test (round 2 of 2026-12-25)
   if (
-    generationWorldLaw.supportsMaritime()
+    passed && generationWorldLaw.supportsMaritime()
     && hasInst('docks/port', 'harbour master', 'shipyard')
   ) {
     incomeBuild.push({
@@ -147,7 +149,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
       desc: 'Ships pay to anchor, and everything landed or loaded is inspected and taxed.',
     });
   } else if (
-    generationWorldLaw.supportsRiverTrade()
+    passed && generationWorldLaw.supportsRiverTrade()
     && hasInst('docks/port', 'port facilit', 'harbour master')
   ) {
     incomeBuild.push({
@@ -192,8 +194,10 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   }
 
   // ── Toll revenue / gate tolls ──
-  const takesTolls = defenceHome.hasTollGate || hasInst('toll', 'customs', 'bridge'); // a toll needs somebody to take it
-  if (!trulyIsolated && tradeRoute === 'crossroads' && takesTolls) {
+  const takesTolls = tollTakenHere({ institutions }); // a toll needs somebody to take it, as the toll chain asks (round 2 of 2026-12-25)
+  const tollRow = incomeBuild.some((row) => row.source === 'Port Duties' || row.source === 'River Tolls');
+  const passHere = tradeRoute === 'mountain_pass' || nativeAvailableResources.includes('defended_pass');
+  if (tradeRoute === 'crossroads' && takesTolls) {
     incomeBuild.push({
       source: 'Toll Revenue',
       percentage: 20,
@@ -204,6 +208,17 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
       source: 'Gate Tolls',
       percentage: 10,
       desc: speakTierNoun('Entry and exit tolls collected at the town gates from merchants and travellers.', tierNounFor(tier)),
+    });
+  } else if (takesTolls && !tollRow && (tradeRoute === 'port' || tradeRoute === 'river')) {
+    // by the water with no docks of its own: the row opens by the toll chain's own test, under the name of the route
+    incomeBuild.push(tradeRoute === 'port'
+      ? { source: 'Port Duties', percentage: 20, desc: 'Duties on the goods that are landed and loaded here.' }
+      : { source: 'River Tolls', percentage: 20, desc: 'Tolls on the boats and the goods that pass on the river.' });
+  } else if (passed && passHere && !tollRow && (takesTolls || defenceHome.hasGarrison)) {
+    incomeBuild.push({
+      source: 'Toll Revenue',
+      percentage: 20,
+      desc: 'Tolls taken on the road over the pass.',
     });
   }
 

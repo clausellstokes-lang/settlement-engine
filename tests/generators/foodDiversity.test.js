@@ -40,6 +40,8 @@ function pairingsOf(s) {
 }
 
 const BARE = { _population: 200, tradeRouteAccess: 'road', terrainType: 'plains', magicExists: false };
+/** 2026-12-26 (round 2, road, class 5): a place whose food is of the sea's fishing grounds lies by the sea, since they count there alone. */
+const BY_THE_SEA = { ...BARE, terrainType: 'coastal' };
 
 describe('FOOD-3 — food diversity', () => {
   it('every listed source traces to a firing pairing, and every firing pairing is listed, over 120 seeds', () => {
@@ -54,7 +56,7 @@ describe('FOOD-3 — food diversity', () => {
   }, 120_000); // its own budget, carrying the measured figure (the ratchet's instruction; 2026-11-18): 19.4 s here under load; 21.2 s on CI's ratchet runner (run 44282875950)
 
   it('a famine fails the largest source, as deep as its share: one source loses 65%, three lose a third', () => {
-    const three = { ...BARE, nearbyResources: ['grain_fields', 'grazing_land', 'fishing_grounds'] };
+    const three = { ...BY_THE_SEA, nearbyResources: ['grain_fields', 'grazing_land', 'fishing_grounds'] };
     const inst3 = [{ name: 'Subsistence farming' }, { name: 'Common grazing' }, { name: 'Fishing huts' }];
     const ratio = (insts, cfg) => generateFoodSecurity('hamlet', insts, { ...cfg, stressTypes: ['famine'] }).dailyProduction
       / generateFoodSecurity('hamlet', insts, cfg).dailyProduction;
@@ -85,7 +87,7 @@ describe('FOOD-3 — food diversity', () => {
   });
 
   it('preserved fish, meat and game lengthen the stores by a quarter month each, three quarters at most', () => {
-    const months = (insts, resources) => generateFoodSecurity('hamlet', insts, { ...BARE, nearbyResources: resources }).storageMonths;
+    const months = (insts, resources) => generateFoodSecurity('hamlet', insts, { ...BY_THE_SEA, nearbyResources: resources }).storageMonths;
     const base = months([{ name: 'Subsistence farming' }], ['grain_fields']);
     expect(months([{ name: 'Subsistence farming' }, { name: 'Common grazing' }, { name: 'Fishing huts' }], ['grain_fields', 'grazing_land', 'fishing_grounds'])).toBeCloseTo(base + 0.5, 5);
   });

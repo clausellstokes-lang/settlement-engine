@@ -50,7 +50,9 @@ export function serviceLinePrinted(line, settlement = null) {
   if (unpriced) return unpriced;
   const is = asThePoolsSpell(line); // a line stored in the older spelling is the same line
   if (typeof line !== 'string' || !knownLines().has(is)) return line;
-  return withStop(PLAIN[is] || descPrintedBritish(is));
+  const said = withStop(PLAIN[is] || descPrintedBritish(is));
+  // a line of the catalogue calls the place by the size it has, whatever size the house is made for (round 2 of 2026-12-25, road.md class 3)
+  return settlement ? saidAtItsSize(said, tierNounFor(/** @type {never} */ (/** @type {{ tier?: unknown }} */ (settlement).tier)) ?? '') : said;
 }
 
 /** Whether the place raises grain of its own; a record that names no sources is unread. @param {unknown} settlement @returns {boolean} */
@@ -60,3 +62,5 @@ function raisesGrain(settlement) {
 }
 import { foodSourcesByYield, givesBread } from '../facts/foodByYield.js';
 import { sellsOwnGrain } from '../foodways.js';
+import { saidAtItsSize } from './toldAtSize.js';
+import { tierNounFor } from './stateProse/weaveBlock.js';

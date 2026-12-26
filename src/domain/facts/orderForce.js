@@ -18,7 +18,8 @@
  *                 is not held by its unpaid rota alone;
  *   pay         — `guardPay.js :: guardPayOf` ('full' | 'short' | 'unpaid' | null), the pay's one home;
  *   payCut      — a person under arms on the cast carries the hard-times condition whose own line says the pay of those
- *                 keeping order is cut ("the pay for stopping it shrinks": `npcStructure.js`, military × economic_stress);
+ *                 keeping order is cut ("the pay for stopping it shrinks": `npcStructure.js`, military × economic_stress), and
+ *                 the force is paid: volunteers have no pay to cut (ROUND 2, force, 8);
  *   houses      — the force's rows on the live roster (garrison, watch, militia), for a reader that reads their marks.
  *
  * No display import, on purpose: `factsOf` reads this leaf (the cycle `lawBand.js`'s header names). Pure: no draw, no clock,
@@ -57,7 +58,7 @@ export function orderForceOf(record) {
     volunteers: kept && !paid,
     paid,
     pay: guardPayOf(/** @type {never} */ (record)),
-    payCut: npcs.some((n) => n.category === 'military' && n.settlementCondition === 'economic_stress'),
+    payCut: paid && npcs.some((n) => n.category === 'military' && n.settlementCondition === 'economic_stress'),
     houses: Object.freeze([...garrison, ...watch, ...militia]),
     count: Object.freeze({ garrison: garrison.length, watch: watch.length, militia: militia.length, mercenary: mercenary.length }),
   });

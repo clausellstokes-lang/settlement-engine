@@ -1511,17 +1511,18 @@ export const SAID_LINES = deepFreeze({
         dismissive: { text: 'They\'re all the same.' },
       } },
   ],
+  // round 2 of 2026-12-25, again-place.md class 6: what foretells the danger is not said once it is here
   'tension.threat': [
     { id: 'SAID.tension.threat.1', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'I\'ve been round to the old ones, just in case.' },
         transactional: { text: 'Everyone\'s buying food to store, and prices are climbing.', needs: ['dear food'] },
         cautious: { text: 'The news from outside keeps getting worse, if it\'s true.' },
-        dismissive: { text: 'Trouble\'s coming, they say.' },
+        dismissive: { text: 'Trouble\'s coming, they say.', excludes: ['crisis: monster_pressure', 'crisis: wartime', 'crisis: under_siege'] },
       } },
     { id: 'SAID.tension.threat.2', speaker: ['anyone'],
       versions: {
-        welcoming: { text: 'We\'ve agreed where we\'ll meet if it comes.' },
+        welcoming: { text: 'We\'ve agreed where we\'ll meet if it comes.', excludes: ['crisis: monster_pressure', 'crisis: wartime', 'crisis: under_siege'] },
         transactional: { text: 'I\'m only buying what I can carry, in case we leave.' },
         cautious: { text: 'I\'ve started sleeping in my boots.' },
         dismissive: { text: 'I\'ve packed already.' },
@@ -1538,7 +1539,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'The young ones have offered to keep lookout at night.' },
         transactional: { text: 'I\'m not starting anything big till it\'s over.' },
         cautious: { text: 'The lookouts might not see it in time.' },
-        dismissive: { text: 'Still waiting.' },
+        dismissive: { text: 'Still waiting.', excludes: ['crisis: monster_pressure', 'crisis: wartime', 'crisis: under_siege'] },
       } },
     { id: 'SAID.tension.threat.5', speaker: ['anyone'],
       versions: {

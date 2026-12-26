@@ -42,9 +42,11 @@ function paragraphs(element) {
 describe('the organized-ring note: the shared Defense tab prints the owner\'s seeded variant', () => {
   // RE-KEYED BY IDENTITY (point 124, 2026-11-28: the vantage keys on the town's id): soak1k-41 now draws RING-1, as soak1k-10 does;
   // soak1k-35 is the lowest town of the sweep (0..199, probed) that draws a third vantage (RING-4) and prints it, owner and shared
-  it('soak1k-10, soak1k-11 and soak1k-35: each prints its seeded variant on the shared tab, three variants in all', () => {
+  // ROUND 1 (2026-12-25): a ring in a place with a crime wave or common violence prints the note that claims no quiet streets, so the three
+  // vantages are held by the lowest towns of the sweep that print them now
+  it('soak1k-47, soak1k-58 and soak1k-59: each prints its seeded variant on the shared tab, three variants in all', () => {
     const variants = new Set();
-    for (const i of [10, 11, 35]) {
+    for (const i of [47, 58, 59]) {
       const owner = birth(i).settlement;
       const note = criminalStructureOf(owner)?.note;
       expect(typeof note === 'string' && note.length > 0, `soak1k-${i}: anchored, the town has an organized ring`).toBe(true);
