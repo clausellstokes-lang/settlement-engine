@@ -2,6 +2,72 @@
 
 Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 9211ccf9. The list is people.md beside this file.
 
+## STOPPED 07:23 UTC, 2026-12-26
+
+The owner had all work stopped. This section is for somebody who knows nothing of the session that held this lane. The lane is whole: no merge
+is open, no patch is beside it, and the code of its head (989f9381, then this record) passed the three gates of the push. It has NOT ended: the line "R1 PEOPLE
+END A SECOND TIME:" was never pushed, so nobody has read the second piece of work.
+
+THE LANE'S ORDER. It is the one lane on people's lines: the join takes it in place of four (this lane, r1-voices, r1-ties, r2-after).
+
+MERGED IN, each lane/<name>-2026-12-25:
+
+- join-7 at 9211ccf9; r1-voices at 5442a76a; r1-ties at cf9afd11, its end line "R1 TIES END A FOURTH TIME:"; r2-after at f73f8ef1.
+
+STILL TO COME, when a reader has cleared them (docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26), at the commit the board names:
+
+- r2-after, newer than f73f8ef1 (its head was e7def957 at the stop, and it merges with no conflict by git merge-tree).
+- r1-voices, newer than 5442a76a (its head was a77e9f98 at the stop). There these files conflict: R1-rumor-lines.tsv, wiring-census.json,
+  scripts/gen-rumor-lines.mjs, src/data/people/goalFamilies.js, src/data/people/linesSaidBefore.js, src/data/rumors/rumorLines.js,
+  src/domain/display/churchLinesElsewhere.js, src/domain/people/linesThatFit.js, src/domain/rumors/rumorWords.js. Advice: rumour lines are written
+  from the TSV by scripts/gen-rumor-lines.mjs and the census by scripts/wiring-census.mjs, so settle the TSV and run both; in linesThatFit.js keep
+  the questions named under "What the join must keep". The chair's word: where the two read the verdict on bad blood otherwise, r1-voices wins over r1-ties.
+- r1-ties: nothing newer than cf9afd11 stood at the stop.
+- NOT by this lane: r1-crisis (0c94015961) and slips-place (db851423fe). The join brings them.
+
+DONE AND PROVED:
+
+- the one mark, its walker, its walk and the seven points read in this lane: 54021ccb, 18fa45b0;
+- `townPlaces.chosen` gone and the ten points of r2-after: 6492fb64, with tests/domain/townEdit/oneMarkAfter.test.js, the three sweeps
+  round2After1 to 3 and the walk green on it;
+- the newest join: c2339815. On it the built site booted (scripts/boot-smoke.mjs), types, strict types and lint stood, and the fence
+  tests/property/espionageRiderDormancyFence.test.js was green at 6492fb64, its number unmoved;
+- what the comparison with the join found: cbde799d, 989f9381.
+
+HALF DONE: the comparison with the join at 9211ccf9, test name by test name. Of 239 files nearest the change 180 are read. Five reds were cured
+(cbde799d, 989f9381), one was a time-out that passes alone (tests/generators/bar3PlacesRows.test.js), the rest are red on the join with the same names. NOT read since
+r2-after came in: the walkers of tests/lint from magicShelfGateCensus onward by the alphabet, tests/pdf, and in tests/ui the files
+frameFloatingPanel, generalDeskTabFlow, importTakenOffPages1 to 5, oneWordEverywhere, stillNamedPages, townPlacePage; nor the wider list of about 1,600 files beyond three batches.
+Some closed lists are likely to be red there: r2-after names its own (domainGeneratorsBoundary, entropyRootCensus, ruinFilterRoster, tuningRegister, presumedThings,
+economyReadModelCoverage, houseDescReader, the goodNamesPrinted rows). They are the chair's at the close and are not edited here.
+
+NEXT, IN THIS ORDER:
+
+1. Read the rest of the comparison: run the files named above here and on the join, and lay the failing names side by side. Not beside another
+   large run: on a machine of 16 GB that gives false time-outs.
+2. If no red is this lane's own: npm run build, node scripts/boot-smoke.mjs --dist dist, then a last commit that begins "R1 PEOPLE END A SECOND TIME:".
+3. Merge r2-after, r1-voices and r1-ties as the board clears them; after each types, strict types, lint, the coherence tests and the fence; then end again.
+4. SENT BACK by the reader: cure the points as classes and end again. While the board says READING, push nothing, and fetch before going on.
+
+RED, and why: what is listed under "What is red and why" below. tests/domain/bar5SafetyLawBand.test.js is red on the join with the same name.
+
+OPEN QUESTIONS, each with advice:
+
+- A house's memory and the memory of a line can both give a want back (houseKept.js, linesToday.js). They agree in every case tried. Advice: leave both.
+- An emptied hook has no mark, for the next hook of the list moves up into its place. Nothing deals a hook to a card that has none. Advice: leave it.
+- Renaming a government is not told to linesToday.js, since no want names a government that is no power. Advice: leave it, and hand it the pair if one ever does.
+
+THE CHAIR'S WORDS that hold for this lane:
+
+- a typed line always stands word for word, and the maker is told under "What is left" where it names what is gone; a chosen line stands but where its
+  own words name a person, an institution or a power that is gone; one that the settlement no longer gives stands;
+- merge, never rebase; push only to this lane, never forced, never without the hooks; no pull request;
+- no test is deleted, skipped or weakened; one whose ground was changed on purpose is set to the new truth, the reason in a line;
+- goldens are not recorded anew and closed lists are not edited here: they are named for the close; the fence's number never moves;
+- no draw moves and no figure moves; a cure is of words. Words are short and plain, British with -ize, curly marks, no long dash;
+- births are not counted on any page of the record, nor the settlements named that a slip was seen in;
+- whoever takes this up asks the chair of that day which test files are not to be opened, before searching all of tests.
+
 ## What stands
 
 One place lays each line beside the people it speaks of: src/domain/people/linesThatFit.js. It reads what a person does
