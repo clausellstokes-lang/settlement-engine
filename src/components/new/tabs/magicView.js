@@ -38,6 +38,12 @@ export const FACET_LABEL = {
   religiousAcceptance: 'Religion',
 };
 
+/** The six facets A to Z by the label printed (LISTS 2, Part 12): the tab's order and the print's. */
+export const FACET_ORDER = orderByName(['availability', 'legality', 'institutionalControl', 'cost', 'risk', 'religiousAcceptance'], (key) => FACET_LABEL[key]);
+
+/** What a place that leans on its casters says where the desk has no line of its own: the tab's words and the print's. */
+export const LEANS_ON_CASTERS = 'This place leans on its spellcasters: some of what it eats or makes, or some of the trouble it keeps at bay, depends on their work. If they were gone, it would show at once.';
+
 /**
  * THE FACETS A PAGE LISTS. Where a settlement states what its services cost, the price of magic stands beside each service on
  * Services and nowhere else, so the row "Price" is left out here; an older settlement, which states none, keeps it.
