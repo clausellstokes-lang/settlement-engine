@@ -16,7 +16,7 @@
 import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
 import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
-import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
+import { criminalOpNote, crimeNoteForReaders, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
   deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
@@ -197,7 +197,8 @@ export function defenseSlice(active) {
   // structure, kind of crime or criminal power, and every line of a veiled copy is a reader's, answered on what it shows.
   const audience = veilGroupingsOf(s).length > 0 ? 'reader' : 'owner';
   const crimeVeiled = isVeiled(s, 'block:defense.criminalStructure');
-  const criminalStructure = crimeVeiled ? null : deriveCriminalStructure(s);
+  const structure = crimeVeiled ? null : deriveCriminalStructure(s);
+  const criminalStructure = structure && audience === 'reader' ? { ...structure, note: crimeNoteForReaders(structure.note) } : structure; // a reader's copy names no trade
   const safetyLine = safetyLineSaidOnce(deriveSafetyLine(s, { audience }), s, { audience });
   const criminalFaction = (s?.powerStructure?.factions || []).find(f => (f?.category || '').toLowerCase() === 'criminal') || null;
   const orderHooks = sp?.plotHooks || [];

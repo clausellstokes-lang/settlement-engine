@@ -173,7 +173,8 @@ R1 DEFENCE END A SECOND TIME: the cures of the chair's two readings are in, and 
 | A curfew | Read from the quarrels, the ties, the services and three crises. verySafeLineShown.js |
 | Beasts, the open country | The line names no hour |
 | Stored food | The famine's line in the crisis box, the garrison's line in a famine, and the small places' line on food sold in secret no longer speak of the food there is, at the forge and at the print. The siege's note ends before its last sentence on the Defence page (crisisNoteOnDefence); the crisis page and the Compendium keep it whole |
-| Tolls | The three lines of smuggling and the black market name no toll at all, so each is true with a toll house and without one. No twin was added: a crime pool takes no new line (samenessHideable.walker.test.js, RULE 1). Its bank holds the same three rows under the new words |
+| Tolls | The three lines of smuggling and the black market that name a toll stand only where a toll is taken. No twin was added, and no word of them moved: a crime pool takes no new line (samenessHideable.walker.test.js, RULE 1), and a shared page knows these lines by their words, on the server too (veilHeldHouseLines.js). Without a toll the black market keeps its other line, and smuggling has none |
+| The note on loose crime, on a shared page | It names no trade: every page that is not its maker's own prints sentence 132 where the maker reads 64 or 131. crimeNoteForReaders, on the shared copy, a copy shared before, the players' view and a reader's print |
 | Poverty as a reason | ", but there is little here worth taking" prints at no birth now, for every land has something that others want. No true line is lost, and nothing is to be done |
 
 New sentences:
@@ -184,9 +185,6 @@ New sentences:
 134. "Quarrels over food in {name} turn ugly fast, and everyone keeps watch on everyone else." Defence, the crisis box.
 135. "The garrison spends its days on thefts of food." Defence, safety in a famine.
 136. "Food is sold to whoever can pay the most." Defence, kinds of crime.
-137. "Nobody declares what is sold at {settlement}'s black market, so the town gets nothing from the trade in contraband and stolen goods." Defence, criminal structure.
-138. "Goods that are smuggled through {settlement} are never declared, and the town gets nothing from them." The same.
-139. "A smuggling network runs through {settlement}, and some of what is sold in the town came in that way." The same.
 
 R1 DEFENCE END A THIRD TIME: the seven points above are closed.
 

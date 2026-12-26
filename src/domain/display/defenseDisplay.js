@@ -1110,6 +1110,11 @@ export const SMALL_DEALING_NOTES = Object.freeze({
   other: 'No gang holds ground here, and nobody rules the crime.',
 });
 /**
+ * The structure's note for every page that is not its maker's own: where a note says what trade the crime here lives by, the one that names
+ * none stands in its place. @template T @param {T} note @returns {T | string}
+ */
+export const crimeNoteForReaders = (note) => (/** @type {unknown[]} */ ([SMALL_DEALING_NOTES.goods, SMALL_DEALING_NOTES.gambling]).includes(note) ? SMALL_DEALING_NOTES.other : note);
+/**
  * The structure's note as the law and the size of the trade let it stand: every vantage of the one ring says that it keeps violence down
  * for fear of the law, and the loose structure's own note speaks of gangs, routes and streets.
  * @param {{ key: string, label: string, color: string, bg: string, note: string }} row @param {DefenseDisplaySettlement} settlement

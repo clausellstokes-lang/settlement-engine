@@ -25,7 +25,7 @@ import {
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { publicProseOf } from '../../domain/display/publicProse.js';
 import { publicVeiledRecordOf } from '../../domain/display/publicSafe.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
-import { deriveCriminalStructure } from '../../domain/display/defenseDisplay.js'; // AR-1: the player view's ring note
+import { crimeNoteForReaders, deriveCriminalStructure } from '../../domain/display/defenseDisplay.js'; // AR-1: the player view's ring note
 
 export { orderLineStandsBeside } from '../../domain/display/stateProse/orderLineBeside.js';
 
@@ -114,5 +114,6 @@ export function criminalRingNoteRead(settlement, csd, options = {}) {
   const read = csd && options.playerView && !options.publicDossier ? deriveCriminalStructure(publicVeiledRecordOf(settlement)) : csd;
   const local = typeof read?.note === 'string' ? read.note : null;
   const shipped = options.publicDossier ? /** @type {any} */ (publicProseOf(settlement, 'defense:criminal'))?.ringNote : null;
-  return typeof shipped === 'string' && shipped ? shipped : local;
+  const note = typeof shipped === 'string' && shipped ? shipped : local;
+  return /** @type {string|null} */ (options.playerView || options.publicDossier ? crimeNoteForReaders(note) : note); // a page that is not the maker's own names no trade
 }

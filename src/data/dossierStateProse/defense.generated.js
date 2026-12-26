@@ -5014,7 +5014,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "FIXTURE: black market": [
         {
           "angle": "ledger",
-          "text": "Nobody declares what is sold at {settlement}'s black market, so the town gets nothing from the trade in contraband and stolen goods.",
+          "text": "Nothing sold at {settlement}'s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.",
           "slots": [
             "settlement"
           ],
@@ -5053,7 +5053,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "FIXTURE: smuggling": [
         {
           "angle": "ledger",
-          "text": "Goods that are smuggled through {settlement} are never declared, and the town gets nothing from them.",
+          "text": "Goods moved by smuggling never pass through {settlement}'s toll book, and every load that slips past is a due the town does not collect.",
           "slots": [
             "settlement"
           ],
@@ -5061,7 +5061,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "A smuggling network runs through {settlement}, and some of what is sold in the town came in that way.",
+          "text": "A smuggling network runs through {settlement}, and some of what is sold in the town never paid a toll.",
           "slots": [
             "settlement"
           ],

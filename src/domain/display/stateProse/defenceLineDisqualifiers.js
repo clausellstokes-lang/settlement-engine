@@ -71,6 +71,14 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
     2: line('Everyone at {settlement} knows someone takes a cut', 'small dealing'),
     7: line('No one boss runs the crime at {settlement}', 'small dealing'),
   }),
+  // 4: a toll that goes unpaid, where none is taken. The words stay letter for letter: a shared page knows these lines by them
+  'DS-DEF-4::FIXTURE: black market': Object.freeze({
+    1: line("Nothing sold at {settlement}'s black market reaches the toll book", 'no toll taken'),
+  }),
+  'DS-DEF-4::FIXTURE: smuggling': Object.freeze({
+    1: line("Goods moved by smuggling never pass through {settlement}'s toll book", 'no toll taken'),
+    2: line('A smuggling network runs through {settlement}, and some of what is sold', 'no toll taken'),
+  }),
   'DS-DEF-5::walls PRESENT': Object.freeze({
     3: line('The town has a wall, and its day starts when the gates open', 'a way in by water'),
     5: line('The wall around {settlement} turns back a wandering beast', 'somebody met on the way in'),
