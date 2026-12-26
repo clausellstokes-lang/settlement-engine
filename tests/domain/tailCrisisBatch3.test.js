@@ -57,13 +57,15 @@ const FALSE = [
   // with no dispute clause ("..., who holds the seat."); the lowest r2s-recently_betrayed-thorp whose hook takes the clause
   // is thorp-0 (0 7 8 9 10 12 of 200), the row's own line restored
   ['r2s-recently_betrayed-thorp-1', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11549
-  ['r2s-slave_revolt-thorp-4', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11671
-  ['r2s-religious_conversion-thorp-0', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11569
-  ['r2s-slave_revolt-thorp-2', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11668
+  // SET TO THE NEW TRUTH 2026-12-25 (R1 CRISIS, class 7: the power the crisis raised stirs it): both revolts are stirred by one of the Rebels, whom the hook names before the seat
+  ['r2s-slave_revolt-thorp-4', 'Elders: holds the seat', 'of the Rebels, who speaks for a power that the crisis brought forward, is stirring it.'], // 11671
+  // RE-KEYED 2026-12-25 (R1 CRISIS, class 7): thorp-0 -> thorp-7, the lowest of its family that takes the clause
+  ['r2s-religious_conversion-thorp-7', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11569
+  ['r2s-slave_revolt-thorp-2', 'Elders: holds the seat', 'of the Rebels, who speaks for a power that the crisis brought forward, is stirring it.'], // 11668
   // RE-KEYED 2026-12-25: city-30 -> city-2, why: the treater of 30 is of the Arcane since ad7bff3717 (the people of a conflict, the ranks); the lowest of its family whose holder is of the Officials
   ['r2s-indebted-city-2', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
   ['r2r-thorp-25', 'Elders: holds the seat', 'it is aimed at Tlacoton of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
-  ['r2r-hamlet-4', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, whose power already carries more weight than whoever holds the seat, and gains as the seat weakens, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's
+  ['r2r-hamlet-4', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, who speaks for a power that the crisis brought forward, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's; R1 CRISIS, class 7: the split itself raised the bloc
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall
   // ("whoever wins it over decides how the insurgency goes"); the lowest r2s-insurgency-town whose hook names the Guard as the loser is
   // town-33 (33 75 102 103 104 124 of 200), the row's own line restored

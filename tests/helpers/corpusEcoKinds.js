@@ -26,6 +26,7 @@ import { DOSSIER_STATE_PROSE_ECONOMY } from '../../src/data/dossierStateProse/ec
 import { DOSSIER_STATE_PROSE_POWER } from '../../src/data/dossierStateProse/power.generated.js';
 import { activeCrisisTypes, familyActiveIn } from '../../src/domain/facts/crisisKind.js';
 import { liveInstitutionNames } from '../../src/domain/facts/liveInstitutionNames.js';
+import { incomeRowsToday } from '../../src/domain/display/incomesToday.js';
 
 const LEAVES = { ...DOSSIER_STATE_PROSE_ECONOMY, ...DOSSIER_STATE_PROSE_POWER };
 const TIER_NOUN = '(?:thorp|hamlet|village|town|city|metropolis)';
@@ -163,7 +164,8 @@ export function calmFalse(record) {
   if (hunger.length) return `hunger: ${hunger.join(',')}`;
   const food = record?.economicState?.foodSecurity;
   const types = activeCrisisTypes(record);
-  if (types.length && Number(food?.deficitPct) > 0) return `${types.join(',')} over a ${food.deficitPct}% shortfall`;
+  if (types.length && Number(food?.deficitPct) > 5) // SLIPS ECONOMY E2, 2026-12-25: under it the gap is rounding (facts/foodGap.js)
+    return `${types.join(',')} over a ${food.deficitPct}% shortfall`;
   return null;
 }
 
@@ -178,11 +180,16 @@ export function detectE2(record, lines) {
 
 // ── E3 ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 const SIZE_ORDER = Object.freeze(['none', 'minor', 'significant', 'large']);
-/** The settled size of the unrecorded trade: the economy desk's tiers over the capture. @param {any} record */
+/**
+ * The settled size of the unrecorded trade: the economy desk's tiers over the capture; and, since ROUND 2 (trade 8), no small one where its row stands among
+ * the first three incomes the page prints and above another. @param {any} record
+ */
 export function shadowTradeSize(record) {
   const c = Number(record?.economicState?.safetyProfile?.blackMarketCapture);
   if (!Number.isFinite(c)) return 'none';
-  return c >= 30 ? 'large' : c >= 15 ? 'significant' : c >= 3 ? 'minor' : 'none';
+  const rows = record.economicState.incomeSources ? incomeRowsToday(record) : [], own = Math.max(0, ...rows.filter((r) => r.isCriminal).map((r) => r.percentage));
+  const others = rows.filter((r) => !r.isCriminal).map((r) => r.percentage), high = own > 0 && others.filter((p) => p > own).length < 3 && others.some((p) => p > 0 && p < own);
+  return c >= 30 ? 'large' : c >= 15 || (c >= 3 && high) ? 'significant' : c >= 3 ? 'minor' : 'none';
 }
 /** The lines that size the unrecorded trade, each with the sizes it says (`at`: the sizes where it is true). */
 export const SIZING = Object.freeze([

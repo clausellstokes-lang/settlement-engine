@@ -56,10 +56,11 @@ const turned = (text, re, say) => { const m = re.exec(text); return m ? say(m) :
 /** @param {string} verbSingular @param {string} verbPlural @param {string} n */
 const these = (verbSingular, verbPlural, n) => (n === '1' ? `This institution ${verbSingular}` : `These ${n} institutions ${verbPlural}`);
 
-/** @type {Readonly<Record<string, string>>} */
+/** What an isolated place lives on, by the path as its receipt names it. "patronage" has no words (ROUND 2, trade 10): its evidence is a great house of the
+ * place's own, and the record names nobody who gives from outside. @type {Readonly<Record<string, string>>} */
 const LIVES_ON = Object.freeze({
   'local foodshed': 'what it grows', hinterland: 'the country around it', reserves: 'its stores',
-  'seasonal access': 'the tracks in a good season', patronage: 'the favour of a patron', 'magical transit': 'carriage by magic',
+  'seasonal access': 'the tracks in a good season', 'magical transit': 'carriage by magic',
 });
 
 /**
@@ -108,14 +109,14 @@ const OUTLOOK = Object.freeze({
       const named = m[2].split(', ').map((p) => LIVES_ON[p]).filter(Boolean);
       return `The ${m[1].toLowerCase()} lives on ${named.length ? spoken(named) : 'what it has'}.`;
     }) },
-  'Set on Arms Without Defences': { name: 'Set on arms without defences', impact: 'money spent on arms alone buys little safety.',
+  'Set on Arms Without Defences': { name: 'Set on arms without defences', impact: 'without them, being set on arms buys little safety.',
     line: (t) => turned(t, /^The (\w+) is set on arms, but it has no walls, garrison, or barracks\.$/,
       (m) => `The ${m[1]} is set on arms, but it has no walls, garrison or barracks.`) },
   'Strong Faith Without Clergy': { name: 'Strong faith without clergy', impact: 'a strong faith with nowhere to gather can turn to unrest.' },
   'Strong Magic: Informal Practice': { name: 'Strong magic without arcane houses', impact: 'it is hard to buy here.',
     line: (t) => turned(t, /^Magic runs strong here, but a (\w+) is too small for formal arcane houses\./,
-      (m) => `Magic runs strong here, but a ${m[1]} is too small for an arcane house. Magic is practised at home, or by people who travel.`) },
-  'Strong Magic Without Arcane Houses': { name: 'Strong magic without arcane houses', impact: 'nobody here sells magic.' },
+      (m) => `Magic runs strong here, but a ${m[1]} is too small for an arcane house.`) },
+  'Strong Magic Without Arcane Houses': { name: 'Strong magic without arcane houses', impact: 'no mage keeps a shop here.' },
   'Banking Without Economic Focus': { name: 'Banks without trade', impact: 'its banks find little to do.' },
 });
 

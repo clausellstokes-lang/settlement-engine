@@ -153,7 +153,8 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
     expect(pageCensusFindings({ tier: 'town', institutions: [{ name: 'Small hospital' }] }, PLANTS.NOHEAL.views).map((f) => f.row)).toEqual(['NOHEAL']);
     // R24-A2: a shortage line beside a printed "Pressured" is coherent (R24a (a)); a price-only grievance beside "Secure" is true
     const fed = (/** @type {string} */ band, /** @type {number} */ gapPct) => ({ tier: 'town', economicState: { foodSecurity: { foodRecord: { band, gapPct, normalImportPct: 20 } } } });
-    expect(pageCensusFindings(fed('secure', 1), PLANTS.FOODSEC.views)).toEqual([]);
+    // since the one threshold of a gap (facts/foodGap.js) "secure" stands up to five parts in a hundred, so the control's gap is over it
+    expect(pageCensusFindings(fed('secure', 6), PLANTS.FOODSEC.views)).toEqual([]);
     expect(pageCensusFindings(fed('pressured', 8), PLANTS.FOODSEC.views)).toEqual([]);
     const price = COMMONER_RESENTMENTS.food.find((l) => l.id === 'F6').text;
     expect(pageCensusFindings(fed('secure', 0), { 'World/Daily Life': [price] })).toEqual([]);
@@ -161,9 +162,11 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
     // THE MIRROR (R24d): a line of plenty beside a printed Pressured is inside its bound; beside a printed Deficit it reds
     expect(pageCensusFindings(fed('pressured', 8), PLANTS.FEDFARE.views)).toEqual([]);
     expect(pageCensusFindings(fed('deficit', 45), PLANTS.FEDFARE.views).map((f) => f.row)).toEqual(['FEDFARE']);
-    // B1(i): the same fish market beside fishing grounds, or on a river route, or in the hills, reads nothing
+    // B1(i): the same fish market on a river route, or in the hills, reads nothing. The sea's fishing grounds count at the sea alone
+    // (round 2 of 2026-12-25, road, class 5): written down in a desert they give the market no fish, and it is read
     const land = (/** @type {Record<string, unknown>} */ config) => ({ tier: 'town', ...DESERT_FISH_MARKET, config: { ...DESERT_FISH_MARKET.config, ...config } });
-    expect(pageCensusFindings(land({ nearbyResources: ['oasis_water', 'fishing_grounds'] }), PLANTS.B1land.views)).toEqual([]);
+    expect(pageCensusFindings(land({ nearbyResources: ['oasis_water', 'fishing_grounds'] }), PLANTS.B1land.views).map((f) => f.row)).toEqual(['B1land']);
+    expect(pageCensusFindings(land({ terrainType: 'coastal', nearbyResources: ['fishing_grounds'] }), PLANTS.B1land.views)).toEqual([]);
     expect(pageCensusFindings(land({ tradeRouteAccess: 'river' }), PLANTS.B1land.views)).toEqual([]);
     expect(pageCensusFindings(land({ terrainType: 'hills' }), PLANTS.B1land.views)).toEqual([]);
     // B1(ii) (G64): the same glyph beside farmland, beside grain among the sources, with no source named, or on a record an

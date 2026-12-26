@@ -52,6 +52,8 @@ import { bringsWareOf, namesTakenOff } from '../supply/goodsTownInputs.js';
  * @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string}
  */
 export function chainServiceShown(service, record) {
+  // the walls of a place made smaller defend no city (round 2 of 2026-12-25, road.md class 3)
+  if (service.toLowerCase() === 'city defence' && !['city', 'metropolis'].includes(String(/** @type {{ tier?: unknown } | null | undefined} */ (record)?.tier))) return 'defence';
   return resolveSettlementCulture(record) == null || service.toLowerCase() !== 'cathedral repairs' ? service : `${greatHouseWord(record)} repairs`;
 }
 

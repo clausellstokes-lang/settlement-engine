@@ -80,9 +80,16 @@ export function guardUnderOccupiers(text, r) {
     .replace(/\b(is|are) held for the defence, and few patrols can be spared from it\./, (_, /** @type {string} */ be) => `${be === 'are' ? 'walk' : 'walks'} only the rounds the occupiers allow.`)
     .replace(/ The gates are shut against the siege, and the [^.]+? holds? them\./, ' The gates are shut against the siege.')));
 }
-/** The siege's line on order where nobody of the place is armed (`safetyLineTruth.js :: SIEGE_NO_FORCE_ORDER`), beside occupiers who keep it: the writer's own words for those who do. @param {string} text @param {any} r @returns {string} */
-export const orderUnderOccupiers = (text, r) => (text.includes('No one is set to keep order here, and it frays as the food runs down') && crisisOf(r).has('occupied')
-  ? text.replace('No one is set to keep order here, and it frays as the food runs down', 'Those holding the place keep order, and more harshly as the food runs down') : text);
+/** What public order says of whoever keeps it in a siege or a famine, by the words the writer names them with (`safetyProfile.js`), as the page prints them once the stores are left out. */
+const ORDER_KEPT_BY = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/\bNo one is set to keep order here, and it frays\b/, 'Those holding the place keep order, and harshly'],
+  [/\bThe garrison keeps order, and harshly\b/, 'Those holding the place keep order, and harshly'],
+  [/\bThe military command has taken charge of the streets, and its rule grows harsher\b/, 'Those holding the place have taken charge of the streets, and their rule grows harsher'],
+  [/\bThe (?:garrison|military command) holds out, but\b/, 'Those holding the place hold out, but'],
+  [/\bThe garrison spends its days guarding the food\./, 'Whoever controls the food now has the say.'],
+]));
+/** Public order beside occupiers, who keep it: the writer's own words for those who do, whoever of the place is under arms. @param {string} text @param {any} r @returns {string} */
+export const orderUnderOccupiers = (text, r) => (crisisOf(r).has('occupied') ? ORDER_KEPT_BY.reduce((out, [was, is]) => out.replace(was, is), text) : text);
 
 /** The guard that is not there, in the clause on the gates, said last, after the page has answered it for the houses it shows. @param {string} text @param {any} r @returns {string} */
 export function gatesAsTheyStand(text, r) {

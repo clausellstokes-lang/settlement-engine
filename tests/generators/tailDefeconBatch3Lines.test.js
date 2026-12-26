@@ -76,7 +76,8 @@ const KEEP = [
   ['18655', 'r2r-village-4', 'Stone Quarrying :: Local quarry provides dressed stone to builders nearby'],
   ['07231', 'r2r-town-13', 'Entrepôt Trade :: Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on.'],
   ['11808', 'r2r-metropolis-10', 'International Commerce :: Fees for licences, changing money, and finding buyers, all from trade with other lands.'],
-  ['20893', 'r2r-town-15', 'The iron carts are three weeks late'],
+  // RE-KEYED 2026-12-25: r2r-town-15 -> -85, why: iron costs no more than usual at -15 and nobody is short of it, so its carts are not late (wantingLines.js); the lowest town where they are
+  ['20893', 'r2r-town-85', 'The iron carts are three weeks late'],
   // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares, and the second
   // settler asks the label again on the final rows): r2r-city-18's Market Taxes 19% -> 22%, no broad spread, so it reads "Diversified
   // - broad institutional economic base" now; r2r-city-49 is the first city of its case (a broad spread, its leader at 19%)
@@ -89,7 +90,7 @@ const PREMISE = {
   'r2s-famine-city-30': ['a famine, and a row of fish', (s) => [s.stress].flat().some((e) => e?.type === 'famine') && s.economicState.incomeSources.some((/** @type {any} */ e) => e.source === 'Fish & Preserved Produce')],
   'r2s-politically_fractured-city-53': ['the roster holds its smiths', (s) => stands(s, /smith/i)],
   'r2r-metropolis-12': ['a harbour master, an airship dock and no water', (s) => stands(s, /harbour master/i) && stands(s, /airship dock/i) && !['river', 'port'].includes(s.config.tradeRouteAccess)],
-  'r2r-town-15': ['iron on the import list', (s) => s.economicState.primaryImports.some((/** @type {string} */ x) => /^iron\b/i.test(x))],
+  'r2r-town-85': ['iron on the import list', (s) => s.economicState.primaryImports.some((/** @type {string} */ x) => /^iron\b/i.test(x))],
   'r2r-city-13': ['a broad spread, no leader', (s) => incomeMixPoolKey(s.economicState.incomeSources) === 'INCOME MIX: a broad spread, no leader'],
 };
 /** @type {Record<string, any>} */

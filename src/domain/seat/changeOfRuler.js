@@ -266,6 +266,9 @@ function standingPartOf(was) {
 /** What the head of a power is called by it. @param {string} power @returns {string} */
 export const ownWordIn = (power) => crownFaceWordOf(power) ?? `the head of ${powerNameWithArticle(power)}`;
 
+/** The houses whose keeper acts for a lord who is not the one that rules. */
+const HOUSES_OF_A_LORDS_AGENT = Object.freeze(["Lord's steward", "Lord's reeve"]);
+
 /**
  * MADE, NOT BORN (R90): one a maker crowns in the Royal seat goes by what they are in their own power under the title, not by that house's
  * word for one born to it. The same list for every other ruler, whose own house or office says it already.
@@ -273,7 +276,13 @@ export const ownWordIn = (power) => crownFaceWordOf(power) ?? `the head of ${pow
  */
 export function crownedByHand(npcs, power) {
   const first = firstOf(npcs, power);
-  if (/** @type {{ family?: string | null } | null | undefined} */ (first?.institution)?.family !== 'Royal seat') return npcs;
+  const family = String(/** @type {{ family?: string | null } | null | undefined} */ (first?.institution)?.family ?? '');
+  // one who ran the land for its lord is that lord now, as a birth has it: the head of their own power, and the lord's house stands without a named keeper (round 2 of 2026-12-25, again-place.md class 4)
+  if (HOUSES_OF_A_LORDS_AGENT.includes(family)) {
+    const word = ownWordIn(power);
+    return /** @type {Card[]} */ (npcs).map((n) => (n === first ? { ...n, role: word, title: word, institution: { ...Object(first?.institution), kind: 'power', key: power, family: null, title: word } } : n));
+  }
+  if (family !== 'Royal seat') return npcs;
   return /** @type {Card[]} */ (npcs).map((n) => (n === first ? { ...n, role: ownWordIn(power), title: ownWordIn(power) } : n));
 }
 

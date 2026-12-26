@@ -258,7 +258,7 @@ AUDIENCE: public
 SLOTS: {settlement} {counterpart} {good}
 AUDIENCE: public
 1. {counterpart} sold {settlement} the {good} it needed, in the season it was needed.
-2. The bread at {settlement} came from {counterpart}'s wagons this winter, and the bakers said so.
+2. The food at {settlement} came from {counterpart}'s wagons this winter, and the cooks said so.
 3. The granary book at {settlement} names {counterpart} in every entry of the lean months.
 4. {settlement} owes {counterpart} a full granary, and debts of that kind are remembered longest.
 5. {counterpart} made no speech about it; the wagons arrived.
@@ -271,7 +271,7 @@ AUDIENCE: public
 SLOTS: {settlement} {counterpart} {house} {good}
 AUDIENCE: public
 1. {settlement} says {house} sold dear to it while the granaries of {counterpart} stood full.
-2. In the bread queues of {settlement} they name {house}, and they do not say the name kindly.
+2. In the food queues of {settlement} they name {house}, and they do not say the name kindly.
 3. The relief book at {settlement} records what {counterpart} asked for {good} in the hungry season, and the clerks underlined it.
 4. What {counterpart} took from {settlement} in the famine will be argued at every table for a generation.
 5. {counterpart} calls it the market; {settlement} lived through that winter and calls it something else.
@@ -285,13 +285,13 @@ AUDIENCE: public
 4. What {counterpart} gave in the lean season will be spoken of when the next bargain is struck.
 5. {counterpart} sent the {good} quietly; {settlement} has been loud about it ever since.
 6. Carters on the road say they passed {counterpart}'s wagons going the other way, loaded, and were waved through the toll.
-7. A baker at {settlement} kept one of {counterpart}'s empty sacks nailed above the oven, and would tell you why.
+7. A cook at {settlement} kept one of {counterpart}'s empty sacks nailed above the hearth, and would tell you why.
 
 ### cc.dependency_fear (TR-1) — Herald, commerce desk — significance: notable
 SLOTS: {settlement} {counterpart} {good} {route}
 AUDIENCE: public
 1. {settlement} buys its {good} from {counterpart} and from nowhere else, and the court has begun to say so aloud.
-2. In the guildhall at {settlement} they ask what happens to the bread if the {route} closes.
+2. In the guildhall at {settlement} they ask what happens to the food if the {route} closes.
 3. The books at {settlement} show one supplier of {good} and no second name: a column that reads as a leash.
 4. So long as {counterpart} holds the only road for {good}, every quarrel between them will be argued on {counterpart}'s terms.
 5. {counterpart} calls it a partnership; {settlement} has begun to call it a rope, though not yet in public.

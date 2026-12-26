@@ -1,4 +1,4 @@
-import React, { useState } from 'react'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import React, { useState } from 'react'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; import { arrivalSceneShown } from '../../domain/display/arrivalSceneShown.js'; // SOUTH ASIAN BUILD 1, U1
 import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { FS, swatch, MUTED, EMPTY_VALUE, ANCHOR_OFFSET } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
@@ -152,7 +152,7 @@ function SummaryTab({ settlement:r }) {
       `# ${name}`,
       `*${tierLabel} · Population ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
       stresses.length?'\n**Active Crisis:** '+stresses.map(v=>`${v.label} - ${crisisHookFor(r,v)}`).join(' | '):'',
-      r.arrivalScene?'\n> '+churchLineShown(r.arrivalScene, r):'',
+      r.arrivalScene?'\n> '+arrivalSceneShown(r.arrivalScene, r):'',
       `\n**${characterSentence(r)}**`,
       `\n**Power:** ${allFactions.slice(0,3).map(f=>`${f.faction} (${f.power}%)`).join(', ')}. ${ps?.stability||''}`,
       `**Economy:** ${eco.prosperity||'?'} - ${complexityLabelShown(eco)||''}.${prosperityInCrisis?` ${prosperityInCrisis}`:''} Exports: ${exportsAsPrinted(r).join(', ')||'none'}.${foodCanon.deficit>0?` Food deficit ${foodCanon.deficitPct}%.`:''}`,
@@ -210,7 +210,7 @@ function SummaryTab({ settlement:r }) {
               <span style={{...serif,fontSize: FS['18'],fontWeight:700,color:v.colour}}>{v.label}</span>
               <span style={{fontSize:chromeFontSize(FS.micro, isMobile),fontWeight:800,color:swatch.white,background:v.colour,padding:'2px 7px',letterSpacing:'0.07em',textTransform:'uppercase'}}>Active crisis</span>
             </div>
-            <p style={{fontSize:FS.md,color:ink,lineHeight:1.55,marginBottom:8}}>{v.summary}</p>
+            <p style={{fontSize:FS.md,color:ink,lineHeight:1.55,marginBottom:8}}>{crisisStoryOf(r,v)}</p>
             <div style={{borderTop:`1px solid ${v.colour}35`,paddingTop:8}}>
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:v.colour,textTransform:'uppercase',letterSpacing:'0.05em',marginRight:6}}>Hook:</span>
               <span style={{fontSize:FS.sm,color:swatch['#3A2A10'],fontStyle:'italic',lineHeight:1.45}}>{crisisHookFor(r,v)}</span>
@@ -222,13 +222,13 @@ function SummaryTab({ settlement:r }) {
       {/* ── ARRIVAL SCENE ────────────────────────────────────────────────── */}
       {r.arrivalScene&&<div style={{background:swatch.inkMag,padding:'14px 18px',marginBottom:14,border:'1px solid #3a2a10'}}>
         <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:gold,textTransform:'uppercase',letterSpacing:'0.08em',marginBottom:8}}>Arrival</div>
-        <p style={{...serif,fontSize: FS['14'],color:swatch['#F0E8D8'],lineHeight:1.8,margin:0,fontStyle:'italic'}}>{churchLineShown(r.arrivalScene, r)}</p>
+        <p style={{...serif,fontSize: FS['14'],color:swatch['#F0E8D8'],lineHeight:1.8,margin:0,fontStyle:'italic'}}>{arrivalSceneShown(r.arrivalScene, r)}</p>
       </div>}
 
       {/* Pressure sentence if no arrivalScene */}
       {r.pressureSentence&&!r.arrivalScene&&<div style={{background:stresses.length?'#faf6ef':'#1b1408',...edged(stresses.length?'1px solid #e0d0b0':'1px solid #3a2a10',stresses.length?'3px solid #a0762a':undefined),padding:'10px 14px',marginBottom:14}}>
         <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:gold,textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:5}}>Current Situation</div>
-        <p style={{fontSize:FS.md,color:stresses.length?'#3a2a10':'#f0e8d8',lineHeight:1.55,margin:0,fontStyle:'italic'}}>{r.pressureSentence}</p>
+        <p style={{fontSize:FS.md,color:stresses.length?'#3a2a10':'#f0e8d8',lineHeight:1.55,margin:0,fontStyle:'italic'}}>{churchLineShown(r.pressureSentence, r)}</p>
       </div>}
 
       {/* ── SITUATION ROW (3 scannable tiles) ───────────────────────────── */}
@@ -375,7 +375,7 @@ function SummaryTab({ settlement:r }) {
             {reason.map((line,i)=><p key={i} style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.5,paddingLeft:10,borderLeft:'2px solid #e0d0b0',margin:'0 0 4px'}}>{line}</p>)}
           </div>}
           {r.pressureSentence&&stresses.length>0&&<div style={{marginTop:10,background:swatch['#F7F0E4'],borderLeft:'3px solid #a0762a',padding:'7px 10px'}}>
-            <p style={{fontSize:FS.sm,color:swatch['#3A2A10'],fontStyle:'italic',margin:0}}>{r.pressureSentence}</p>
+            <p style={{fontSize:FS.sm,color:swatch['#3A2A10'],fontStyle:'italic',margin:0}}>{churchLineShown(r.pressureSentence, r)}</p>
           </div>}
         </div>}
       </div>}
@@ -425,3 +425,4 @@ import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // 
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b-2 (G68 (P1)): the Defense tile's mean reads the scores as printed; at the end, so no line-keyed row moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { crisisStoryOf } from '../../domain/crisis/crisisStory.js'; // R1 CRISIS

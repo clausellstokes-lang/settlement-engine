@@ -83,10 +83,10 @@ import { generalStateProseCandidates } from './generalStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js'; import { craftReasonCorpus } from './craftWorkshopLine.js'; // PDF-CURE AR-14e
 import { powerNameInSentence, powerSentenceName, withBornPowerLine, withPossessiveTurnedLine } from '../powerSentenceName.js'; // d2's pools: a simpler base name's words
 import { wallsAnswered } from '../../defense/defenseFacts.js';
-import { defenceOf } from '../../facts/defence.js';
+import { defenceOf } from '../../facts/defence.js'; import { learnedHouseStands } from '../../magicAtHand.js';
 import { bankByName, marketOf } from '../../facts/market.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf, ruleSaidOf } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
-import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
+import { foodGapCounts } from '../../facts/foodGap.js'; import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
 
 /** @typedef {import('./legibilityRung.js').LegibilityRung} LegibilityRung */
 
@@ -456,7 +456,7 @@ export function yearBand(years) {
   // and the page printed "a decade old" beside "23y ago". In years, past fifteen a span is a generation.
   // BAR7-LINES (the LOW "a generation old" of 40 to 60 years, 100 towns of the 720): from forty years the generation band
   // says two generations; it keeps its id, so a reader that asks which band it is reads what it read before
-  const generation = band.id === 'a_decade' && years > 15 ? (TIME_BANDS.find((b) => b.id === 'a_generation') ?? band) : band;
+  const generation = band.id === 'a_decade' && years > 15 ? (TIME_BANDS.find((b) => b.id === 'a_generation') ?? band) : band; if (generation.id === 'a_generation' && years <= 22) return /** @type {typeof band} */ (/** @type {unknown} */ (Object.freeze({ ...generation, attributive: "some twenty years'", span: 'some twenty years', since: 'some twenty years on', predicate: 'some twenty years old' }))); // ROUND 1 (place.md 17, the chair's word): a generation from 23 years; the band keeps its id
   return generation.id === 'a_generation' && years >= 40 ? /** @type {typeof band} */ (/** @type {unknown} */ (Object.freeze({ ...generation, attributive: "two generations'", span: 'two generations', since: 'two generations on', predicate: 'two generations old' }))) : generation;
 }
 
@@ -780,13 +780,15 @@ export function viabilityVerdictPoolKey(viable) {
  * contradiction): never by the raw count, which counts those too, and never by the
  * battery's "needs review" alone, whose findings print only on the staff panel (lane SELF-VOUCH
  * keyed it so; R7 overturns that arm). Else the pool is silent.
- * @param {unknown} count @param {unknown} [recordClean] @param {unknown} [listed] @returns {string|null}
+ *
+ * ⛔ AND THE CONTRADICTION POOL HAS LEFT THE PAGE (ROUND 2, trade 4, the chair's word of 2026-12-25): a settlement never says of itself that its record is
+ * broken. The issues the Outlook names are troubles (hunger, no market, too few crafts), each told there by its own name; nothing takes the pool's place.
+ * @param {unknown} count @param {unknown} [recordClean] @param {unknown} [listed] the critical issues the Outlook names: with one of them the zero pool is silent too
+ * @returns {string|null}
  */
 export function criticalIssuePoolKey(count, recordClean, listed) {
   if (typeof count !== 'number' || !Number.isFinite(count)) return null;
-  const key = typeof listed === 'number' && listed > 0 ? 'criticalIssueCount: critical contradictions on the record'
-    : count <= 0 && recordClean === true ? 'criticalIssueCount zero'
-      : null;
+  const key = !(typeof listed === 'number' && listed > 0) && count <= 0 && recordClean === true ? 'criticalIssueCount zero' : null;
   return key && CORPUS['DS-GEN-11'].pools[key] ? key : null;
 }
 
@@ -987,29 +989,12 @@ const TIER_OVERLAY_OF = Object.freeze({
 });
 
 /**
- * The share of daily need at or above which a food gap counts as a deficit.
- *
- * ⚠ NOT AUTHORED HERE, AND THAT IS THE WHOLE POINT. This is the producer's own cut,
- * `gap / need >= 0.05` at src/generators/narrativeGenerator.js, given a name on this side so
- * the re-derivation below reads as a mirror rather than as a second opinion. The desk test
- * pins the producer's literal through `mustExtract` and drives both sides of the boundary
- * (4/100 ⇒ no deficit, 5/100 ⇒ deficit), so the day the producer's threshold moves, this
- * file reds instead of quietly disagreeing with the sentence the page above it already
- * printed. Naming it changes no value: 0.05 is what shipped before this constant existed.
- */
-const DEFICIT_FRACTION_FROM = 0.05;
-
-/**
  * THE DEMOTED `deficit` DIMENSION, derived exactly as `generateSettlementReason` derives it:
  * the gap is the LARGER of the pre-import `rawDeficit` and the post-import residual
- * `deficit`, and it counts when it is positive and at or above `DEFICIT_FRACTION_FROM` of
- * daily need — five percent, the producer's own figure, named above rather than inlined.
+ * `deficit`, and it counts where the site's one threshold says a gap is a gap (`facts/foodGap.js`), which the producer asks too.
  *
  * ⚠ THIS IS A RE-DERIVATION AND IT IS DECLARED AS ONE. The producer computes
- * `hasFoodDeficit` inline and persists nothing, so there is no canonical field to read; the
- * desk test extracts the five-percent literal from the producer's own source through
- * `mustExtract` and drives both sides of the cut, so the day the threshold moves this file
- * reds instead of quietly disagreeing with the sentence the page above it already printed.
+ * `hasFoodDeficit` inline and persists nothing, so there is no canonical field to read; both ask one leaf for the cut.
  *
  * NO foodBalance ⇒ `no deficit` is NOT the answer — `null` is. A settlement with no food
  * arithmetic on the record has not been measured as feeding itself; the kernel's law 5 then
@@ -1027,7 +1012,7 @@ const DEFICIT_FRACTION_FROM = 0.05;
  * ("the engine emits dailyProduction/dailyNeed; the old .production/.need reads"), and both
  * are frozen rows in the reader-with-no-writer inventory. Copying a dead arm to keep a
  * mirror byte-exact is how a default gets to wear a reading's clothes, so the mirror keeps
- * the producer's CUT (five percent, pinned through `mustExtract`) and drops its fallback.
+ * the producer's CUT (the one leaf's) and drops its fallback.
  * The two cannot disagree on any record this engine can build.
  * @param {{dailyNeed?: unknown, deficit?: unknown, rawDeficit?: unknown}|null|undefined} foodBalance
  * @returns {string|null} a value of STATE_MARK_DIMENSIONS.deficit, or null
@@ -1038,7 +1023,7 @@ export function foodDeficitDimension(foodBalance) {
   const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
   const gap = Math.max(num(foodBalance.rawDeficit), num(foodBalance.deficit));
   const need = num(foodBalance.dailyNeed);
-  return (gap > 0 && (need <= 0 || gap / need >= DEFICIT_FRACTION_FROM)) ? 'deficit' : 'no deficit';
+  return foodGapCounts(gap, need) ? 'deficit' : 'no deficit';
 }
 
 /**
@@ -1313,7 +1298,7 @@ export function institutionsPoolKey(inst, record = undefined) {
     : inst.hasMilitaryInst === true || inst.hasNavy === true || inst.hasWatch === true;
   const key = (inst.hasCourtSystem === true && inst.hasPrison === true) ? 'ADMINISTERED'
     : paidHands ? 'GARRISONED'
-      : inst.hasMagicInst === true ? 'LETTERED'
+      : inst.hasMagicInst === true && (!defence || learnedHouseStands(record)) ? 'LETTERED'
         : (inst.hasGranary === true || hasHospital) ? 'PROVISIONED'
           : 'BARE';
   return CORPUS['DS-GEN-17'].pools[key] ? key : null;

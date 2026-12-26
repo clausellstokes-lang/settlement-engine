@@ -27,6 +27,8 @@ export const LAST_CENTURY = 30;
 const BEYOND_MEMORY = 60;
 /** From here on the event is over: what its hook tells as going on is told as past. */
 const A_FEW = 3;
+/** From here an errand or a quarrel of the event's own day has long been settled one way or the other. */
+const A_DECADE = 10;
 /** From here the page says "two generations" (generalStateProse.js :: yearBand). */
 const TWO_GENERATIONS = 40;
 
@@ -80,7 +82,7 @@ export function effectBeside(line, event, holds = () => false) {
 }
 
 /** Fewer years than this are no generation. */
-const GENERATION_YEARS = 25;
+const GENERATION_YEARS = 23;
 
 /**
  * A past event's sentence, told at the event: its name and its years say when it was, so the sentence says what happened then.
@@ -166,7 +168,7 @@ export const HOOKS_TOLD_LATER = Object.freeze([
   [A_FEW, /\bsomeone is poisoning the ruler slowly, and someone in the household knows\b/i, 'the ruler was being poisoned slowly, and someone in the household knew'],
   [A_FEW, /\ba forged [d]ocument is about to be introduced as evidence; someone knows it.s fake\b/i, 'a forged document was used as evidence, and someone knew it was forged'],
   [A_FEW, /\ban innocent person has been identified as a spy and is about to be executed\b/i, 'an innocent person was taken for a spy and executed'],
-  [15, /\ba recent magical accident was covered up and the victims silenced\b/i, 'a magical accident was covered up and the victims silenced'],
+  [A_FEW, /\ba recent magical accident was covered up and the victims silenced\b/i, 'a magical accident was covered up and the victims silenced'],
   [15, /\bthe old property boundaries washed away, and the new map favours whoever drew it\b/i, 'the old property boundaries washed away, and the map made afterwards favours whoever drew it'],
   [BEYOND_MEMORY, /\bthe quarantine was used to settle old scores, and the survivors remember exactly who\b/i, 'the quarantine was used to settle old scores, and some families still know whose'],
   [BEYOND_MEMORY, /\ba confession was extracted from a scapegoat; the real arsonist still lives in town\b/i, 'a confession was extracted from a scapegoat; the real arsonist was never named'],
@@ -204,14 +206,53 @@ export const HOOKS_TOLD_LATER = Object.freeze([
   [A_FEW, /\bthe dispute is being kept alive by someone who profits from the uncertainty on both sides\b/i, 'the dispute was kept alive by someone who profited from the uncertainty on both sides'],
   [A_FEW, /\ba contract clause that could end the dispute has been deliberately misfiled\b/i, 'a contract clause that could have ended the dispute was deliberately misfiled'],
   [A_FEW, /\bthe partner settlement is applying pressure through a debt no one here wants to acknowledge\b/i, 'the partner settlement applied pressure through a debt no one here wants to acknowledge'],
+  // and the rest of them (round 1 of 2026-12-25, place.md class 3): what a hook tells as going on is told as past once the event is old
+  [A_DECADE, /\ba hidden ledger documenting wage theft is circulating in the workers. quarter\b/i, 'a ledger that set down the wage theft once went round the labourers, and it has never been found'],
+  [A_FEW, /\ba guild master.s records have gone missing ahead of an audit\b/i, "a guild master's records went missing ahead of an audit, and were never found"],
+  [A_DECADE, /\ba journeyman denied mastership has proof the exam was rigged\b/i, 'a journeyman was denied mastership, and had proof that the exam was rigged'],
+  [A_FEW, /\bsomeone has been testing how quickly the place answers an alarm, and nobody ordered a drill\b/i, 'someone tested how quickly the place answered an alarm, and nobody had ordered a drill'],
+  [A_DECADE, /\bone of the watch is on the payroll of the criminal network\b/i, 'one of the watch was in the pay of the criminals, and was never named'],
+  [A_DECADE, /\ban anti-magic agitator is secretly using magic themselves\b/i, 'the loudest enemy of magic here was secretly using it'],
+  [A_DECADE, /\ba young reformer has found records that weaken the old guard.s claim to power\b/i, "a young reformer found records that weakened the old guard's claim to power, and they were hidden again"],
+  [A_FEW, /\bthe .new idea. being promoted was actually tried once before, and failed badly\b/i, "the 'new idea' of those years had been tried once before, and had failed badly"],
+  [A_DECADE, /\ba key witness can be found, but won.t speak without protection\b/i, 'a key witness was never heard, for fear of what would follow'],
+  [TWO_GENERATIONS, /\ba former occupier officer has returned under a false identity\b/i, 'the grandchild of an occupier officer lives here, and has told nobody'],
+  [A_DECADE, /\bthe agents. handler is someone the \w+ trusts\b/i, "the agents' handler was someone people trusted, and was never named"],
+  [TWO_GENERATIONS, /\bthe original charter is held in a private archive whose owner has gone missing\b/i, 'the original charter was held in a private archive, whose owner disappeared'],
+  [TWO_GENERATIONS, /\ba private archive holds proof of which charter is older, and its owner has gone missing\b/i, 'a private archive held proof of which charter was older, and its owner disappeared'],
+  [A_DECADE, /\bthe departed leader left a sealed [d]ocument designating a successor, and someone wants it destroyed before it.s read\b/i, 'the departed leader left a sealed paper naming a successor, and it was never read'],
+  [TWO_GENERATIONS, /\ba ruined family blames a rival for engineering the panic, and wants proof\b/i, 'a family ruined in the panic blamed a rival for it, and its descendants still want proof'],
+  [BEYOND_MEMORY, /\bthe fire took exactly the houses that one power wanted cleared, and few people believe it was chance\b/i, 'the fire took exactly the houses that one power wanted cleared, and few people believed that it was chance'],
+  [A_DECADE, /\ba healer who profited enormously during the plague is being asked how they stayed untouched\b/i, 'a healer who profited enormously during the plague was asked how they stayed untouched, and never answered'],
+  [TWO_GENERATIONS, /\bthe evidence that convicted the heretic was fabricated, and a witness is finally willing to say so\b/i, 'the evidence that convicted the heretic was fabricated, and a witness left a letter that says so'],
+  [A_DECADE, /\bthere is an ordinary explanation for the miracle, and the person who could give it is being kept quiet\b/i, 'there was an ordinary explanation for the miracle, and the person who could have given it was kept quiet'],
+  [TWO_GENERATIONS, /\bsomebody outside paid for the uprising, and has come back to collect\b/i, 'somebody outside paid for the uprising, and their heirs have come to collect'],
+  [TWO_GENERATIONS, /\bsomething won in the revolt is being taken back bit by bit, and people are angry again\b/i, 'something won in the revolt was taken back bit by bit, and people here have not forgotten it'],
+  [A_DECADE, /\ba [d]ocument that would settle the question of legitimacy exists, and both sides would rather it stayed lost\b/i, 'there was a paper that would have settled the question of legitimacy, and both sides preferred it lost'],
+  [A_FEW, /\bwhat the newcomers fled from has followed them here\b/i, 'what the newcomers fled from followed them here'],
 ]);
+
+/** The hooks of a past event that are true of any day: a thing that was hidden and is found, a debt, a grudge, a custom. A new hook of an event stands here or has a later form. */
+export const HOOKS_OF_ANY_DAY = Object.freeze([
+  /^A relic claimed by both sides has resurfaced/, /^Something was sealed away using magic years ago/, /^An old custom here covers up/, /^The loan papers hold a clause/,
+  /^A collaborator family made its fortune/, /^A ledger names who was warned/, /^An old trade route could be reopened/, /^An old contract still obliges/, /^The plague pit holds a body/,
+  /^The flood uncovered an old foundation/, /^The condemned doctrine is still practised/, /^A rival shrine says/, /^A fortune the regime confiscated/, /^Someone is trying to have the tyrant well spoken of/,
+  /^A bloodline touched by the surge/, /^The strangeness is spreading slowly/, /^The tyrant's private records survived/, /^The old property boundaries washed away/, /^Resistance fighters kept records/,
+]);
+
+/** An officer of the last occupiers comes back in disguise only where no occupier rules (round 2, again-place.md class 2). */
+const OFFICER_RETURNED = /\ba former occupier officer has returned under a false identity\b/i;
+/** Occupiers of the past are other ones while an occupier rules, and once none does they are the only ones (round 2, again-place.md class 2). @param {string} line @param {boolean} occupied @returns {string} */
+export const occupiersBeside = (line, occupied) => line.replace(/^(?:Other occupiers|Occupiers) held the settlement for a time\b/, `${occupied ? 'Other occupiers' : 'Occupiers'} held the settlement for a time`);
+/** @param {string} words a hook of an event or of a trouble of today @param {boolean} occupied whether an occupier rules now @returns {string} */
+export const officerBeside = (words, occupied) => (occupied ? words.replace(OFFICER_RETURNED, (was) => (/^\p{Lu}/u.test(was) ? 'P' : 'p') + 'apers left by the earlier occupiers name the people who helped them') : words);
 
 /**
  * A past event's hook, beside its years and beside its lasting effects.
- * @param {string} words @param {EventRow} event @returns {string}
+ * @param {string} words @param {EventRow} event @param {{ occupied?: boolean }} [today] @returns {string}
  */
-export function eventHookBeside(words, event) {
-  let out = hookWithPapers(words, [event]);
+export function eventHookBeside(words, event, today = {}) {
+  let out = officerBeside(hookWithPapers(words, [event]), today.occupied === true);
   for (const [from, re, said] of HOOKS_TOLD_LATER) {
     if (years(event?.yearsAgo) >= from) out = out.replace(re, (was) => (/^\p{Lu}/u.test(was) ? said[0].toUpperCase() + said.slice(1) : said));
   }

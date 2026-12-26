@@ -150,7 +150,8 @@ describe('BAR7-LINES: seven single writers, each in its own words', () => {
     expect(yearBand(40).id).toBe('a_generation');
     expect(yearBand(59).span).toBe('two generations');
     expect(yearBand(30).predicate, 'under forty years it is one generation').toBe('a generation old');
-    expect(yearBand(20).predicate).toBe('a generation old');
+    expect(yearBand(23).predicate).toBe('a generation old');
+    expect(yearBand(22).predicate, 'ROUND 1 of 2026-12-25, the chair\'s word: from sixteen to twenty-two years').toBe('some twenty years old');
   });
 
   it('history: the iron dispute names no lord; the corruption hook names no reformers', () => {

@@ -363,7 +363,7 @@ function markWordOnPage(settlement, kind, src) {
 
 function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settlement handed in (tonightPage's idiom), not read off vm.raw
   const e = vm.economics;
-  const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists (a siege that stops trade: no Imports row)
+  const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }), tooFew = importsTooFew(settlement, trade.imports); // W2-C-LEAVES-7 item 8: the tab's lists (a siege that stops trade: no Imports row)
   // E12 (TAIL-EXPORTS-JOURNAL-2 batch 3): an income share or a supply chain that lives on what the crisis stops is
   // marked by the crisis leaf (an income share by the record's source, a chain by the record's chain id): a share,
   // which prints no description, takes the leaf's word after its name (the Institutions tab's form for a row with no
@@ -391,8 +391,8 @@ function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settleme
     // The resource label seam: a trade list may carry a raw RESOURCE_DATA key beside an
     // authored phrase, and the VTT journal printed both exactly as the record spells them.
     // F11 / CENSUS-3b unit 3: the journal reads the SCREEN's lists (one display reader).
-    kv('Exports', orderByName(trade.exports.map(x => goodNamePrinted(tradePillWord(x, 'exports'))).filter(Boolean), w => w).join(', ')),
-    kv('Imports', orderByName(trade.imports.map(x => goodNamePrinted(tradePillWord(x, 'imports'))).filter(Boolean), w => w).join(', ')),
+    kv('Exports', orderByName(trade.exports.map(x => `${goodNamePrinted(tradePillWord(x, 'exports'))}${exportTail(settlement, x)}`).filter(Boolean), w => w).join(', ')),
+    kv('Imports', orderByName(trade.imports.map(x => `${goodNamePrinted(tradePillWord(x, 'imports'))}${tooFew.includes(x) ? TOO_FEW_TAIL : ''}`).filter(Boolean), w => w).join(', ')),
     kv('Food security', statusCase(foodWordPrinted(foodWordShown(settlement)?.label))), // SURFACES-3 item 1: the food word's one home, or no row (its own Surplus/Balanced/Deficit went)
     (e.incomeSources || []).length ? md('', '## Income sources', e.incomeSources.map((s, i) =>
       `- ${esc(label(incomeDisplayName(s)) || incomeDisplayName(s))}${incomeWord[i] ? ` (${esc(incomeWord[i])})` : ''}: ${esc(Math.round(s.percentage))}%`)) : null,
@@ -702,6 +702,7 @@ import { churchLineShown, titleShownIn } from '../domain/display/churchLinesElse
 import { powerNameWithArticle, withPowerSentenceNames } from '../domain/display/powerSentenceName.js';
 import { exploitationGroupsShown } from '../domain/display/validationOnPage.js';
 import { fullCardWordUnderSiege } from '../domain/display/economicsCrisisMarks.js';
+import { exportTail, importsTooFew, TOO_FEW_TAIL } from '../domain/display/tradeToday.js';
 import { deriveSafetyLine, foodEnduranceLine } from '../domain/display/defenseDisplay.js';
 import { safetyLineSaidOnce } from '../domain/display/guardLineUnderTheLaw.js';
 import { threatPrinted } from '../domain/display/threatAssessment.js';

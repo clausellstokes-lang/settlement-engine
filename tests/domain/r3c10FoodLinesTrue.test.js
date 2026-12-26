@@ -298,7 +298,7 @@ describe('(e) "game from the woods" only where the record holds woodland', () =>
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'thorp', _randomizePriorities: true }), null, { seed: 'dp-thorp-80', customContent: {} });
     expect([s.config.terrainType, s.config.nearbyResources]).toEqual(['plains', ['hunting_grounds', 'crossroads_position', 'stone_quarry']]);
     expect(s.economicState.foodSecurity.foodRecord.foodwaysLine).toContain('game from the woods');
-    // the place sells grain of its own, so its fields come first (the slips list, 26)
-    expect(foodwaysLineOf(s)).toBe('Its own fields give it grain, and beyond that its food is the hunters\' game. Small garden plots are carefully watered, and much of what they give is fermented.');
+    // the place sells grain of its own, so its fields come first (the slips list, 26); round 1 of 2026-12-25: the frame no longer says that there is no other food
+    expect(foodwaysLineOf(s)).toBe('Its own fields give it grain, and there is the hunters\' game besides. Small garden plots are carefully watered, and much of what they give is fermented.');
   }, 120000);
 });

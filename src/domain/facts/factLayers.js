@@ -101,6 +101,10 @@ export const LEAVES = Object.freeze({
   tier: home('tier', 1, ['tier']),
   populationBand: home('populationBand', 1, ['population']),
   hasInstitution: home('hasInstitution', 1, ['institutions'], { call: 'factsCall' }),
+  goodsByWater: home('goodsByWater', 1, ['config', 'institutions']),
+  severalSmithies: home('severalSmithies', 1, ['institutions']),
+  severalMills: home('severalMills', 1, ['institutions']),
+  severalTaverns: home('severalTaverns', 1, ['institutions']),
   sacredHouse: home('sacredHouse', 1, ['institutions']),
   market: home('market', 1, ['institutions']),
   legalHouse: home('legalHouse', 2, ['availableServices', 'institutions']), // BAR5-THINGS (LAW 4): a house of written law (`legalHouse.js`); layer 2: it reads the services (CLOSE-SWEEP S2)
@@ -114,6 +118,8 @@ export const LEAVES = Object.freeze({
     note: 'it reads the live roster\'s drawn services and the defence home\'s `hospital` and `healer` (which bundle the economy as every defence atom does), and, since FAITH-CURE AR-15, `sickCare.js :: clergyCareOf` over the faith reading and the ruler\'s kind: the cast, so layer 4',
   }),
   magicPractitioner: home('magicPractitioner', 4, ['institutions', 'npcs']), // FAITH-CURE AR-15b: the Arcane Support row's census (`magicReliance.js :: magicPractitioners`)
+  caster: home('caster', 4, ['config', 'institutions', 'npcs']), // somebody who is no healer works magic here (`magicAtHand.js :: casterHere`)
+  magicAtHand: home('magicAtHand', 4, ['availableServices', 'config', 'defenseProfile', 'economicState', 'institutions', 'npcs']), // how much magic is at hand (`magicAtHand.js :: magicAtHandOf`)
   heresy: home('heresy', 4, ['economicState.safetyProfile']), // FAITH-CURE AR-10: the faith's stance on magic as the heresy flag gives it (`heresyStance.js`); the safety profile is a layer-3 stratum (its crime lines settle at assembly), so 4
   foodProduction: home('foodProduction', 5, [], { // CLOSE-7 THE MIRROR (R24d): the food capacity's band, read off the capacity profile a caller hands (`foodProduction.js`)
     note: 'the getter is the reading function itself and touches no stratum: the capacity model (which reads the finished record, up to the cast and the conditions) is handed as the atom\'s context, because a fact home cannot import it without a cycle; placed at 5, above the record\'s highest stratum, so no pool may declare it below that',
@@ -145,6 +151,7 @@ export const LEAVES = Object.freeze({
   storesMonths: home('storesMonths', 2, ['economicState']),
   foodBroughtIn: home('foodBroughtIn', 2, ['economicState']), // the food record's pounds from outside
   loweredByCrisis: home('loweredByCrisis', 2, ['economicState', 'stress', 'stressors']), // the two words for prosperity, and the crises in force
+  growsNearlyAll: home('growsNearlyAll', 2, ['economicState']), // the food record's part of what it eats that it grows
   growsMoreThanEats: home('growsMoreThanEats', 2, ['economicState']), // BAR6-DEFDESK (9c.nothing-over): the food record's flag
   imports: home('imports', 2, ['economicState']),
   exports: home('exports', 2, ['economicState']),
@@ -167,6 +174,8 @@ export const LEAVES = Object.freeze({
   enchanting: home('enchanting', 2, ['availableServices']),
   // BAR4-SCENES-2 (HW1): a trade the scene shows is at work (`tradeAtWork.js`, on `houseInputAtHand.js :: housesShortOf`)
   tradeAtWork: home('tradeAtWork', 4, ['institutions', 'resourceAnalysis', 'economicViability', 'config', '_config', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }), // `_config`: the law's marker, asked with the used-up ground of a mine. layer 4: it reads the resource analysis's gaps (layer 3); and the viability (layer 3, CLOSE-SWEEP S2)
+  // ROUND 2, trade 15: every house of a trade stands still, by the account's marks or a siege
+  tradeAtAStand: home('tradeAtAStand', 4, ['institutions', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }),
   // BAR6-SCENES (6b): the goods of a scene of goods leaving are on the export list (`goodExported.js`)
   goodExported: home('goodExported', 2, ['economicState'], { call: 'factsCall' }),
   // TAIL-CLOSE-SRC-2 (the chair's SR2): what the place can keep up (`keep.js :: keepOf`, d7d7f7787), read off the prosperity label
@@ -184,6 +193,7 @@ export const LEAVES = Object.freeze({
   legitimacyCrisis: home('legitimacyCrisis', 3, ['powerStructure']),
   // TAIL-TIES (the chair's ruling (T5)): ruled by a body of more than one, read off the government's label
   rulingBody: home('rulingBody', 3, ['powerStructure']),
+  stewardRules: home('stewardRules', 3, ['powerStructure']),
   guild: home('guild', 3, ['powerStructure', 'institutions']),
   // TAIL-CRISIS-2 (the chair's ruling K6): a power not the governing one, by its own standing
   rivalPower: home('rivalPower', 3, ['powerStructure']),

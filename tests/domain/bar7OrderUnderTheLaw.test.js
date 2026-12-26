@@ -119,7 +119,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     expect(lawBandOf(t)).toBe('collapsed');
     expect(stored, 'C5430: the draw is not moved').toContain(`${SUBJECTS[0]}${TAIL}`);
     const twin = SIEGE_ORDER_FRAME.twin(/** @type {RegExpExecArray} */ (SIEGE_ORDER_FRAME.frame.exec(stored))[1]);
-    expect(twin, 'the garrison\'s own twin').toBe(`${SUBJECTS[0].split(' keeps ')[0]} holds out, but order among the people has gone, and things get worse as the food runs down`);
+    expect(twin, 'the garrison\'s own twin').toBe(`${SUBJECTS[0].split(' keeps ')[0]} holds out, but order among the people has gone, and things get worse`); // ROUND 2 (2026-12-25): the food is the Food endurance line's
     expect(deriveSafetyLine(t, { audience: 'owner' }), 'the twin prints instead').toContain(twin);
     expect(orderKept(String(deriveSafetyLine(t, { audience: 'owner' })))).toEqual([]);
     const edited = structuredClone(t);
@@ -134,7 +134,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     for (const k of SUBJECTS) {
       const line = `${k}${TAIL}. People quarrel over rations.`;
       expect(SIEGE_ORDER_FRAME.frame.test(line), k).toBe(true);
-      expect(safetyLineAsPrinted(line, neutral), k).toBe(line);
+      expect(safetyLineAsPrinted(line, neutral), k).toBe(line.replace('more harshly as the food runs down', 'harshly').replace(' as the food runs down', '')); // ROUND 2 (2026-12-25): the clause ends before the food
     }
   });
 
@@ -163,7 +163,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
       t.economicState.safetyProfile.safetyDesc = drawn;
       const verb = heads[i] === 'Those holding the place' ? 'hold' : 'holds';
       const printed = String(deriveSafetyLine(t, { audience: 'owner' }));
-      expect(printed, k).toBe(`${heads[i]} ${verb} out, but order among the people has gone, and things get worse as the food runs down. People quarrel over rations.`);
+      expect(printed, k).toBe(`${heads[i]} ${verb} out, but order among the people has gone, and things get worse. People quarrel over rations.`);
       expectPresentThenAbsent(drawn, printed, `${k}${TAIL}`, `${heads[i]}: the drawn clause, then its twin`);
     }
   }, 600_000);

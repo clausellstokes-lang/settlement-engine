@@ -39,7 +39,7 @@ import { PROSPERITY_TIERS } from '../../data/constants.js';
 import { glossaryByCategory } from '../display/glossary.js';
 import { PRIORITY_BANDS } from '../priorityBands.js';
 import { powerLabelOf } from '../factions/powerBands.js';
-import { magicAvailabilityBands, magicRiskBands, magicRoleBands } from '../magicProfile.js';
+import { magicAvailabilityBands, magicRiskBands, magicRoleBands } from '../magicProfile.js'; import { MAGIC_WEIGHS_FROM } from '../magicReliance.js';
 
 /**
  * Authored one-line readings for the prosperity rungs. PROSPERITY_TIERS carries
@@ -144,7 +144,7 @@ const MAGIC_LEGALITY_LEVELS = Object.freeze([
   { name: 'Forbidden',  reading: 'Practising magic is a crime.' },
   { name: 'Restricted', reading: 'Only a few kinds of magic are allowed, and only under licence.' },
   { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practise and how.' },
-  { name: 'Tolerated',  reading: 'Magic is accepted as an ordinary part of life.' },
+  { name: 'Tolerated',  reading: 'Magic is allowed, and no law stands in its way.' },
   { name: 'Celebrated', reading: 'People honour magic openly.' },
 ]);
 
@@ -277,7 +277,7 @@ const MAGIC_RELIANCE_LEVELS = Object.freeze([
   { name: 'None',        reading: 'No mage works here, and nothing depends on magic.' },
   { name: 'Present',     reading: 'Somebody works magic, but nothing depends on it.' },
   { name: 'Relied upon', reading: 'Something depends on magic, such as the magical services or part of the food.' },
-  { name: 'Integral',    reading: 'Somebody works magic, and more depends on it than their own services. Where the magic level is High, any one thing is enough.' },
+  { name: 'Integral',    reading: `Somebody works magic, and it makes ${Math.round(MAGIC_WEIGHS_FROM * 100)}% or more of the food or of the income.` },
 ]);
 
 /** The least share, in whole points, that carries a word: read from the one ladder of the engine (factions/powerBands.js). @param {string} word */
@@ -349,7 +349,7 @@ const LADDER_META = Object.freeze([
   { id: 'magic-rows', concept: 'Magic in a settlement', tab: 'arcane', anchor: 'magic', levels: MAGIC_ROW_LEVELS,
     blurb: 'Five parts of a settlement’s Magic page.' },
   { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
-    blurb: 'How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.' },
+    blurb: 'How the law treats magic. Strong magic and strong mages loosen the law, and a strong temple tightens it. In a thorp or hamlet where nobody works magic, it reads Tolerated unless a faith rules on it.' },
   { id: 'magic-reliance', concept: 'Reliance on magic', tab: 'arcane', anchor: 'magic', levels: MAGIC_RELIANCE_LEVELS,
     blurb: 'How much in a settlement would fail without magic.' },
 ]);

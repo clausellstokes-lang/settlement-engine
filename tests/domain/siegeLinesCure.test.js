@@ -147,9 +147,12 @@ describe('a line of the tables is told in quiet times and not in the crisis that
 describe('a sentence built in code reads the crisis', () => {
   test('the siege\'s note: a port still has its sea', () => {
     const note = STRESS_TYPE_MAP.under_siege.viabilityNote;
-    const at = (/** @type {string} */ route) => crisisHooks.crisisNoteFor?.({ config: { tradeRouteAccess: route }, stress: [{ type: 'under_siege' }] }, { viabilityNote: note });
-    expect(at('road')).toBe(note);
-    expect(at('port')).toMatch(/^Trade by road and gate has stopped, little comes in by sea/);
+    // R1 CRISIS, class 16 (2026-12-25): the ways in that a line lists are the ways the place has, so gates are named only where a wall stands
+    const at = (/** @type {string} */ route, /** @type {string[]} */ ...houses) => crisisHooks.crisisNoteFor?.({ config: { tradeRouteAccess: route }, institutions: houses.map((name) => ({ name })), stress: [{ type: 'under_siege' }] }, { viabilityNote: note });
+    expect(at('river', 'City walls and gates')).toBe(note);
+    expect(at('road')).toMatch(/^Nothing comes in or goes out, and only part/);
+    expect(at('port', 'City walls and gates')).toMatch(/^Trade by road and gate has stopped, little comes in by sea/);
+    expect(at('port')).toMatch(/^Trade by road has stopped, little comes in by sea/);
   });
   test('the reason for being here: no traffic told as flowing under a siege or in an outbreak', () => {
     const pool = ORIGIN_POOLS.crossroads;

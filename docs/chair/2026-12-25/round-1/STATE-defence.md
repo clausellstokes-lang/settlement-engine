@@ -24,7 +24,7 @@ No draw of the forge moves, and no mark, share or price.
 | 3 | cured: the gate lines, the wall lines, the strong posture and the garrison's walls ask for water. Left: lines 1 and 10 of the walls and line 3 of the garrison, which speak of the road and of the gate alone, and the palisade's two lines, which say where trouble starts |
 | 4 | cured: a toll, a ferry or a customs house on the way in strikes the lines where nobody is met, and the gap in the stakes has nobody to count at it. Left: walls lines 4, 7, 8 and 9, which speak of gaps already; the word in the spatial record, which no page prints |
 | 5 | cured in the words, the mark stays. With nobody under arms and a mark that magic, faith or quiet ground has lifted, the page says neither that raiders are turned away nor that a raid gets through |
-| 6 | cured: a muster that thins is a militia's; paid people are fewer each season; and beside it the militia only keeps the peace |
+| 6 | cured: a muster that thins is a militia's; paid people are fewer each season; and beside it the militia keeps no regular patrol |
 | 7 | cured: thrift and choice are said from Moderate up, and a poor place says that it has not the money. Left: "spends nothing on judgement" and "little use for one", which state what is there |
 | 8 | cured: nobody is known by name in a place that newcomers fill, and nobody keeps order where no force stands |
 | 9 | cured in the words: beside a good mark the line says that sickness is the weak point, beside a poor one that a bad harvest would be harder to meet. Stored food is not named |
@@ -82,19 +82,91 @@ Numbered on from ../slips/STATE-defence.md.
 84. "The walls keep out most of the trouble that comes by road." The same.
 85. "There is a working court, and thieves know it." and "Anyone caught stealing goes before the court." The same.
 86. "Little trouble from outside gets past the walls." and "The walls see to most of what comes from outside." The same.
-87. "The militia keeps the peace." The same.
+87. Taken back: sentence 128 stands in its place.
 88. "There is no watch. The neighbours settled quarrels before, and they do not know half the faces now." Defence, the guard.
 89. "Nobody can tell one stranger from the next." Defence, public order.
 90. "It is hard to tell them from residents." Defence, kinds of crime.
 91. "They get past the port officials with bribes, or when the shift changes." The same.
 92. "There are no gates, and they know how to slip past the toll." The same.
 
+## Round 2, and the word on stored food
+
+The classes are ../round-2/again-defence.md on lane/r2-after-2026-12-25. Each is held at a birth and after a change by tests/domain/coherence/round2Defence.test.js.
+
+| Class | How it is closed |
+|---|---|
+| Stored food | No sentence of the Defence page says that food is laid by, is lacking in store, or how long it lasts, but the Food endurance line, which the owner asked for by name the same day (X-52). Gone: the clause of the walls and garrison line, "a long siege would be another matter", the store halves of the two pools of the food trades, four lines of DS-DEF-8, and "as the food runs down" in the siege's order clause (at the print step, guardLineUnderTheLaw.js; the stored line stays). The marks that asked for months in store went with them |
+| Stored food, left | Lines about hunger, theft and rations (they say what people do), money laid by, and the pools of DS-DEF-2 (Disasters and Famine), DS-DEF-6 (Logistics), DS-DEF-7 and DS-DEF-10 that no page draws |
+| 1 | The grievance against those who rule opens on the printed word of public legitimacy (Contested, Legitimacy Crisis), and on the inner band only where a record has no word. The visitors' long wait is silent where one person rules, for every line Power can print of such a seat says that it answers quickly. dailyLife.js |
+| 2 | The printed mark alone, foundationBandShown.js powersOrderShown: the model's gain for a clear lead is given back where the strongest power does not hold the seat or is not obeyed, and the mark is at most Strained where another power takes no more orders. Read by Foundations, the print and the outlook. The Compendium says what the mark asks |
+| 3 | New leaf gangsOfTheHead.js: gangs whose house backs the one criminal power, or whose keeper is its member, are no rivals of it. Read by the structure's note, the desks' atom "rival rings" and the cause of a rise in crime. Asked at the page alone, so no draw moves. The house's own line says at the print that the gangs quarrel among themselves (institutionDescPlain.js, one line for every page, so no page tells who backs whom). Left: its printed name, and "They fight now and then, mostly over who holds what.", which is true of gangs under one head too |
+| A curfew | Where a quarrel or a crisis names a curfew the owner's Very Safe sentence says "by day"; two drawn lines no longer say "at any hour". A reader's sentence names no hour. verySafeLineShown.js |
+
+New and shortened sentences, numbered on:
+
+93. "Walls and a professional garrison make raiders and most armies think twice." (or "A palisade and ..."; or "... about coming by land.") Defence, Invasion and war.
+94. "{settlement} keeps paid soldiers behind its walls, so raiders keep their distance and an army would pay dearly." The same.
+95. "{settlement}'s food trades are working." Defence, Economic survival.
+96. "The trades that feed {settlement} are working." The same.
+97. "{settlement} is cut off now." The same.
+98. "{settlement} is cut off and already hungry." The same.
+99. "The siege has brought hunger to {settlement}." The same.
+100. "What {settlement}'s food trades still bring in is eaten at once." The same.
+101. "{settlement}'s food trades are failing." The same.
+102. "The trades that feed {settlement} are failing." The same.
+103. "The food trades at {settlement} are struggling to keep up." The same.
+104. "The food trades at {settlement} are failing." The same.
+105. "{settlement} is cut off now, and its food trades were failing before the siege began." The same.
+106. "The food trades at {settlement} were failing before the siege began." The same.
+107. "People at {settlement} eat well enough today. Their food trades are failing, though." The same.
+108. "There is food enough on the tables at {settlement}, though its food trades are failing." The same.
+109. "{settlement}'s tables are full for now. Its food trades are failing." The same.
+110. "The tables at {settlement} are full, but its food trades are failing." The same.
+111. "{settlement} eats well, though its food trades are failing." The same.
+112. "{settlement} has enough on the tables, even with its food trades failing." The same.
+113. "With an army outside, every guard at {settlement} is counted against how long the siege can last." Defence, the crisis.
+114. "Each week the siege lasts is harder on {settlement} than the one before." The same.
+115. "The hunger keeps those who guard {settlement} busy all day, so they cannot watch the roads." The same.
+116. "The longer the hunger lasts at {settlement}, the less its defenders can do." The same.
+117. "{settlement} has nobody paid to defend it, only households, and the households are hungry." The same.
+118. "What {settlement} makes and who is free to work are decided by the war." The same.
+119. "The garrison keeps order, and harshly." (or "Those holding the place keep order, and harshly.") Defence, safety under a siege.
+120. "The military command has taken charge of the streets, and its rule grows harsher." The same.
+121. "No one is set to keep order here, and it frays." The same.
+122. "... but order among the people has gone, and things get worse." The same.
+123. "{power} answers to one head and holds routes and territories." (or "... and is held down, keeping what routes it can.") Defence, criminal structure.
+124. "Visitors can walk anywhere by day, ..." Defence and the Overview, safety.
+125. "The people of {settlement} walk about without a second thought, and so can you." Defence, safety.
+126. "Visitors walk {settlement} unbothered; the only interest anyone takes in them is what they might buy." Overview.
+127. "Whether the power that rules clearly leads and is obeyed. The mark is low where none leads, or where a strong power no longer takes its orders." Compendium.
+
+## A second time: a sentence that speaks of two things
+
+A sentence that names two things is said only where both stand. Each is held by round1Defence.test.js or, where a birth seldom shows it, by a case in round1DefenceLines.test.js.
+
+| Sentence | What it asks now |
+|---|---|
+| "... but there is little here worth taking." | A poor place whose ground no page calls wanted. The Resources page and this one ask the same reader, strategicValuePrinted.js strategicValueNamed. The four lines of the low prize and "not be interesting to one" ask it too |
+| "... nobody is set to man them." (DS-DEF-2, beasts, 7) | Not in a siege |
+| "Nobody guards the way into {settlement}; only the toll is asked for." | A toll bridge, road, house or gate, or a customs house, and nobody on guard. A ferry's fare and a harbour master's dues still strike the lines that meet nobody |
+| "... nobody stands at it to count." (DS-DEF-5, walls, 5) | Nobody on guard |
+| "... they know how to slip past the toll." | The same toll, not a fare |
+| "A few people here deal in stolen or forbidden goods. ..." | Every crime house here deals in goods. Elsewhere the note that stood before |
+| "The country around is quiet, but an army could not be kept out." | No crisis of the threat family. Under a siege, an occupation or a war the row says "No walls, and no force that could keep an army out.", armed or not |
+| "The militia keeps no regular patrol." for "The militia keeps the peace." | A muster that thins, asked before the sentence of a militia alone, so neither overwrites the other |
+| "{settlement} has no money for paid defenders." and "{settlement} could keep soldiers and does not; ..." | Nobody is paid: no paid watch and no hired company |
+
+New sentences:
+
+128. "The militia keeps no regular patrol." Defence, safety. "The militia keeps the peace." is taken back.
+129. "Gangs that quarrel among themselves over their turf." Institutions.
+130. "Several gangs at odds with one another over ground." The same.
+
+R1 DEFENCE END A SECOND TIME: the cures of the chair's two readings are in, and nothing of them is open. The Food endurance line stays, and so does the word for criminal opportunity, by the chair's word.
+
 ## What is left, and why
 
 - Criminal opportunity can read Elevated beside "there is little crime". A gang's house or a ring gives the chance; the line speaks of what is done.
-- OPEN, for the chair: a quarrel between two powers over "Exemption from the curfew" can stand beside "Visitors can walk anywhere at any hour" and "walk about at any hour without a second
-  thought, and so can you". It stood before both lists. The quarrel comes from src/generators/power/conflicts.js, which this lane leaves alone. A cure on this side would strike the two
-  sentences where a live quarrel names a curfew.
 - The marks, the stored food and the key of the loose structure stay as they are, by the order.
 - The loose structure's note of sentence 64 prints only where a criminal house stands and no power among criminals; elsewhere the power's own note prints. A test of its own holds it, for the sweep has no such place.
 
@@ -104,6 +176,13 @@ Every test file that names a touched file was run on the lane and on the start c
 that is not red there. Some old reds count other figures now, because lines were added.
 
 One name came in with the join and is red on the join's d86fb4d2 without this lane: tests/domain/generalStateProseDesk.test.js, R7 C (a place whose consistency check now passes).
+Two more came with the join at be706a27 and are red on this lane before round 2 too: tests/domain/townEdit/seatKept.test.js, the Occupiers come and gone, and
+tests/generators/tailNarrativeRows.test.js, B5. tests/lint/stablePickIds.walker.test.js and the roster arms of tests/lint/tuningRegister.walker.test.js came the same way.
+
+tests/security/veilMarksPerProducer.test.js, C1, came with the join too and is red on its 38c6c9e79 without this lane: two call sites of other lanes are not on its list yet.
+
+Round 2 set to the new truth, each with its reason in the line: bar3Defecon2Lines, bar6SeamDesks, bar7OrderUnderTheLaw, tailDisplayCivic4BatchB, tensionCause, dailyLifeFoodResentments,
+dailyLifeOutsiderUnspokenRecent and dailyLifeNoRepeat. The last two now also ask which side the place is on, as the page does, for a birth of theirs draws such a line now.
 
 Recorded surfaces that move by the cured words, red before this round and not recorded again: tests/property/espionageDormancyFence.test.js (the driven corpus),
 tests/ui/safetyReaderBytes.test.jsx, tests/data/dossierStateProseProjection.contract.test.js, and the counts of composeStateProse, stateProseKernel, proseComposed,
@@ -114,18 +193,19 @@ tests/lint/samenessHideable.houseReadings.json. The two rows of QUARANTINE ACTIV
 
 Closed registers, not edited. What this round moves in them, for the chair:
 
-- tests/lint/presumptionClasses.register.json. New: defenceTruths.js, the court of law; guardLineUnderTheLaw.js, "The militia keeps the peace."; defenceLineDisqualifiers.js, three
+- tests/lint/presumptionClasses.register.json. New: defenceTruths.js, the court of law; guardLineUnderTheLaw.js, "The militia keeps no regular patrol."; defenceLineDisqualifiers.js, three
   openings of lines it strikes; threatAssessment.js, the line of who hears cases. Each is said only where the fact was read.
 - presumedThings, the register and its widened twin. New: defenceTruths.js, four; guardLineUnderTheLaw.js, five; defenceLineDisqualifiers.js, five; threatAssessment.js, three; safetyProfile.js,
   the walls. The openings in defenceLineDisqualifiers.js name a line to strike and are never printed.
 - The pool table of tests/lint/poolDominance.walker.test.js and the hand list of samenessHideable: the pools SAFE_COURT and SAFE_WALLS have no row, as SAFE_RISK and SAFE_FORCE have none.
-- The tuning register: the dependents of LINES_WITHIN and MOST_ANSWERS. No value moved.
+- The tuning register: the dependents of LINES_WITHIN, MOST_ANSWERS and QUADRANT_TUNING. No value moved.
+- Round 2 moves in presumedThings: defense.generated.js, five lines that name the siege, the hunger or the war of their own crisis pool, under their new words.
 
 ## What is next
 
-Nothing of the nine classes, D1 to D3 or the two pools is open; the curfew above is. The last run was made on the joined tree at the join's d86fb4d2: the sweeps, tests/domain/coherence, every test file that names a touched
+Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 38c6c9e79: the sweeps, tests/domain/coherence, every test file that names a touched
 file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again
 
-npx vitest run tests/domain/coherence/round1Defence.test.js tests/domain/coherence/round1DefenceLines.test.js
+npx vitest run tests/domain/coherence/round2Defence.test.js tests/domain/coherence/round1Defence.test.js tests/domain/coherence/round1DefenceLines.test.js

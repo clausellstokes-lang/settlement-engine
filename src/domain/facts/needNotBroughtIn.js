@@ -31,12 +31,13 @@
  * no randomness, no clock, no write.
  * @enforced-by tests/generators/faultsNeed.test.js
  */
+import { groundsStandingOf, landOf } from './groundsStanding.js'; // and no other leaf for the land: that one rides with factsOf.js, and the built site would not start
 import { goodsMarked } from './accountMarks.js';
 import { FAMILY_WORDS, familiesOf, meets, wordsOf } from './criticalImportBroughtIn.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { idOfHouse, impliedGroundsOf, ventureOnPage } from './supplyStory.js'; // NEED-ATOM: two more of its names (no new module)
 import { chainPrintName } from '../display/chainPrintName.js';
-import { LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js'; // their home (imports nothing; FR13 (a))
+import { CAMELS_WANTED, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js'; // their home (imports nothing; FR13 (a))
 import { RESOURCE_DISPLAY_LABELS } from '../display/resourceDisplayName.js'; // RULING-R (R8 luxury): the Resources tab's own labels
 import { filterDeclared, lineText } from './drawDeclared.js'; // the kernel's door the luxury pool is read through (FR15)
 
@@ -81,9 +82,9 @@ function keptOnImports(list, record, exports) {
     const label = fold(labelOf(raw));
     return !NOT_A_GOOD_SET.has(label) && !exported.has(label);
   });
-  const declared = kept.map((raw) => { const row = luxuryRowOf(fold(labelOf(raw))); return row ? { text: raw, needs: row.needs } : raw; });
+  const declared = kept.map((raw) => { const label = fold(labelOf(raw)); if (label === CAMELS_WANTED.text) return { ...CAMELS_WANTED, text: raw }; const row = luxuryRowOf(label); return row ? { text: raw, needs: row.needs } : raw; });
   const tier = typeof record.tier === 'string' ? record.tier : undefined;
-  return filterDeclared(declared, { facts: () => ({ tier }), poolId: 'trade-list:imports', surface: 'economics', drawKind: 'A' })
+  return filterDeclared(declared, { facts: () => ({ tier, terrain: landOf(/** @type {{ config?: Record<string, unknown> | null }} */ (record).config) }), poolId: 'trade-list:imports', surface: 'economics', drawKind: 'A' })
     .map((line) => String(lineText(line)));
 }
 
@@ -169,7 +170,7 @@ function stockHad(record, eco, good) {
   };
   const spent = new Set(nativeOf(Array.isArray(c.nearbyResourcesNativeDepleted) ? c.nearbyResourcesNativeDepleted : c.nearbyResourcesDepleted));
   // (a legacy save's `nearbyResourcesState`, which no generator writes, is not read: the observed-shape law)
-  const live = nativeOf(c.nearbyResources).filter((k) => !spent.has(k));
+  const live = nativeOf(groundsStandingOf(c)).filter((k) => !spent.has(k));
   const implied = [...impliedGroundsOf(/** @type {Parameters<typeof impliedGroundsOf>[0]} */ (record)).states].filter(([, st]) => st === 'there').map(([g]) => g);
   if ([...live, ...implied].some((g) => had.grounds.includes(g))) return true;
   if (strings(eco.localProduction).some((e) => had.made.some((n) => wholeTokens(e, n)))) return true;
@@ -331,6 +332,25 @@ export function needNotBroughtInOf(record) {
  */
 export function goodNeededNotBroughtIn(record, good, list) {
   return goodsNeededNotBroughtIn(record, good, list).length > 0;
+}
+
+/**
+ * THE GOODS OF A DEPENDENCY THAT ARE BROUGHT IN (ROUND 2, trade 16). A house's dependency is stored as one label for several goods ("Stone + iron + grain");
+ * a want that speaks of their supplier names only those the imports bring, each asked as a need is (`meets`). A label of one good answers with that good,
+ * but where the place raises or makes it itself and none is brought in. [] where none is left.
+ * @param {unknown} record @param {unknown} label the dependency's own @returns {string[]}
+ */
+export function goodsOfNeedBroughtIn(record, label) {
+  const goods = String(label ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').split(/\s*[+/]\s*/).map((good) => good.trim()).filter(Boolean);
+  const eco = /** @type {{ economicState?: { primaryImports?: unknown, localProduction?: unknown } | null } | null | undefined} */ (record)?.economicState;
+  const lines = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').map((x) => x.replace(/_/g, ' ')) : []);
+  // a line that lists several goods brings each of them: "Game and hides", "Wool, dairy, and livestock (local alpine pasture depleted)"
+  const each = (/** @type {string} */ line) => line.replace(/\([^)]*\)/g, '').split(/,|\band\b/).map((part) => fold(part.trim())).filter(Boolean);
+  const same = (/** @type {string} */ part, /** @type {string} */ good) => part === good || part === `${good.replace(/s$/, '')}stones`;
+  const named = (/** @type {string} */ good, /** @type {string[]} */ list) => list.some((line) => fold(line) === fold(good) || meets(good, line) || each(line).some((part) => same(part, fold(good))));
+  const imports = lines(eco?.primaryImports);
+  const brought = goods.filter((good) => named(good, imports));
+  return brought.length > 0 || goods.length !== 1 || named(goods[0], lines(eco?.localProduction)) ? brought : goods;
 }
 
 /**

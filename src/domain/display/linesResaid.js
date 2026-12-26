@@ -31,17 +31,25 @@ export const LINES_RESAID = Object.freeze([
   ['Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere', 'Has kept ore back from the tally, and sold it to a smelter elsewhere'],
   ['There is no coin for the repairs and relief that people are asking for.', 'Cannot pay for all the repairs and relief that people are asking for.'], // ROUND 1, wealth
   ["Sells the hospital's medicines to an apothecary and treats the poor with cheaper ones", "Sells off the hospital's medicines and treats the poor with cheaper ones"],
+  // two sides of a shortage, in a settlement where nothing costs more: their stored names are keys, and stay
+  ['Those hoarding what they can', 'Those putting by what they can'],
+  ['Those who cannot pay the prices', 'Those who fear they will go without'],
 ].map(([was, is]) => Object.freeze(/** @type {const} */ ([was, is]))));
 
 /** Lines that name a place or a trade: the words round the name. @type {ReadonlyArray<readonly [RegExp, string]>} */
 const NAMED = Object.freeze([
+  // ROUND 2, trade 10: no patron is spoken of, and no carts come where no road goes; "a, b, or a patron" is "a or b"
+  [/\bcarts from the country around it\b/g, 'the people of the country around it'],
+  [/, ([^,.]+), ([^,.]+), or the favour of a patron\b/g, ', $1, or $2'],
+  [/, ([^,.]+), or the favour of a patron\b/g, ' or $1'],
+  [/ or the favour of a patron\b/g, ''],
   [/\bA good share of what ([^.]+?) takes in comes from /g, 'Part of what $1 takes in comes from '],
   [/ takes in a good part of its living from /g, ' makes part of its living from '],
   [/ is one of the mainstays of ([^.]+)\./g, ' brings $1 money too.'],
   [/ are one of the mainstays of ([^.]+)\./g, ' bring $1 money too.'],
 ]);
 /** A word every line above holds, so that a text without one is left at once. */
-const ANY = /coin to spare|no coin for the repairs|just enough land|for the table\.|dried fish|barrels of salt fish|sends its ore here|crude ore from|settlement lives on|afraid for their|flocks provide|be reopened, but|bales of wool|this small|public purse|workings still|an apothecary and|good share of|its living from|the mainstays of/;
+const ANY = /coin to spare|no coin for the repairs|just enough land|for the table\.|dried fish|barrels of salt fish|sends its ore here|crude ore from|settlement lives on|afraid for their|flocks provide|be reopened, but|bales of wool|this small|public purse|workings still|an apothecary and|good share of|its living from|the mainstays of|favour of a patron|carts from the country around it|^Those (?:hoarding|who cannot pay)/;
 
 /** @param {string} text @returns {string} */
 export function lineResaid(text) {

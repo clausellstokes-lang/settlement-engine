@@ -442,7 +442,7 @@ function crisisPartiesOf(hook, cast, settlement) {
     if (power) out.push({ kind: 'power', name: power });
   };
   if (hook.bound === 'lever') {
-    const { lever, loser } = leverAndLoserOf(/** @type {never} */ (cast));
+    const { lever, loser } = leverAndLoserOf(/** @type {never} */ (cast), settlement);
     if (lever?.holderId) out.push({ kind: 'person', id: String(lever.holderId) });
     if (loser?.factionId) out.push({ kind: 'power', name: String(loser.factionId) });
     return out;
@@ -489,7 +489,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   /** @type {PlotHook[]} */
   const hooks = [];
   const facts = settlementHookFacts(settlement);
-  const drawConflictHook = createConflictHookDraw(() => factsOf(settlement));
+  const drawConflictHook = createConflictHookDraw(() => factsOf(settlement), foodHolderOf(settlement));
   const powerNames = hookPartyRosterOf(settlement).rosterPowerNames || new Set();
   const ownOf = typeof options.own === 'function' ? options.own : null;
   /** The maker's word on a line: the caller's, else the laid record's own (display/makersWords.js). @param {HookPlace} at @param {unknown} words */
@@ -498,7 +498,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   const pushAt = (at, words, said, rest) => {
     const own = mine(at, words);
     if (own?.gone) return;
-    push(hooks, { ...rest, text: own ? own.words : said(words), ...(own ? { own } : {}), ...(ownOf ? { at } : {}) });
+    push(hooks, { ...rest, text: own ? own.words : pricedText(said(words), settlement), ...(own ? { own } : {}), ...(ownOf ? { at } : {}) });
   };
 
   // ── THE CRISIS HOOKS, FIRST (the HOOKS-UNDER-STRESS lane, SOAK-1000 §3) ─────────────────
@@ -602,7 +602,8 @@ export function collectPlotHooks(settlement = {}, options = {}) {
 
   (settlement.economicViability?.plotHooks || []).forEach((hook, index) => {
     const h = /** @type {{ hook?: unknown, text?: unknown, category?: unknown, severity?: unknown }} */ (typeof hook === 'object' && hook ? hook : { hook });
-    pushAt({ kind: 'outlook', index, line: 0 }, plotHookText(h), (words) => words, {
+    // a gap of food that is rounding has no hook (`facts/foodGap.js`)
+    pushAt({ kind: 'outlook', index, line: 0 }, plotHookText(h), (words) => (speaksOfAFoodGap(words) && foodGapStands(settlement) === false ? '' : words), {
       source: placeHookName(h.category),
       role: '',
       sub: ['high', 'critical'].includes(/** @type {string} */ (h.severity)) ? `${h.severity} severity` : null,
@@ -623,9 +624,10 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     priority: 8,
   }));
 
+  const occupied = [settlement.stress].flat().some((x) => /** @type {{ type?: unknown } | null | undefined} */ (x)?.type === 'occupied');
   (settlement.history?.historicalEvents || []).forEach((event, index) => {
     const label = (typeof event.name === 'string' && event.name.trim()) || EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
-    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => { const final = onFinal(words, { kind: 'event', type: event.type }); return withStop(/** @type {string} */ (typeof final === 'string' ? placeLineShown(eventHookBeside(final, event), /** @type {never} */ (settlement)) : final)); }, {
+    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => { const final = onFinal(words, { kind: 'event', type: event.type }); return withStop(/** @type {string} */ (typeof final === 'string' ? placeLineShown(eventHookBeside(final, event, { occupied }), /** @type {never} */ (settlement)) : final)); }, {
       source: label,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',
       sub: event.anchored ? 'Still affecting this settlement' : null,
@@ -704,3 +706,14 @@ export function countPlotHookCategories(hooks = []) {
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { isMakersWords } from '../display/makersWords.js'; // QUILLS 1: a maker's own hook, as written
+
+/** The power a famine raised that holds what is left of the food, by the name it was born with; '' where none stands openly. @param {PlotHookSettlement} settlement @returns {string} */
+function foodHolderOf(settlement) {
+  const powers = /** @type {{ powerStructure?: { factions?: unknown } | null }} */ (settlement).powerStructure?.factions;
+  const row = (Array.isArray(powers) ? powers : []).find((f) => f && f.hidden !== true && RAISED_VOICES.famine.powers.includes(String(bornNameOf(String(f.faction ?? f.name ?? '')))));
+  return row ? String(row.faction ?? row.name) : '';
+}
+import { RAISED_VOICES } from '../crisis/crisisCast.js'; import { bornNameOf } from '../../data/basePowerNames.js'; // R1 CRISIS, class 12
+import { pricedText } from '../display/priceLines.js'; // a hook of a settlement saved before is said on the prices it holds, as a new one is
+import { speaksOfAFoodGap } from '../display/wantingLines.js';
+import { foodGapStands } from '../facts/foodGap.js';

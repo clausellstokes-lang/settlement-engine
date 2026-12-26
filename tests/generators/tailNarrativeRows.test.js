@@ -373,7 +373,7 @@ describe('B5 the founding notes, the arrival lines and the secrets name only wha
     ['r2s-under_siege-thorp-1', 'note', /^These walls were built in case they were ever needed\. They are needed now\.$/], // re-keyed by identity (TAIL-NARRATIVE-5, N18 (2)): the walls kept, the founders not claimed
     ['r2r-village-9', 'note', /^The founding generation is gone, and nobody agrees who should lead now\.$/],
     ['r2r-thorp-26', 'note', /^A place this size still trusts faces it knows/],
-    ['r2s-insurgency-town-0', 'secrets', /Is the insurgency's contact inside the council/],
+    ['r2s-insurgency-town-1', 'secrets', /Is the insurgency's contact inside the council/], // RE-KEYED 2026-12-26: town-0's people hold other secrets with the lanes joined; the lowest of its family that prints it
     ['r2s-famine-city-0', 'secrets', /Is receiving grain shipments through a covert route/],
   ]);
   it('the true siblings still print (every row)', () => {

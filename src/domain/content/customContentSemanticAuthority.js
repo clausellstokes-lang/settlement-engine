@@ -15,6 +15,8 @@
  * name fallback.
  */
 
+import { groundsStandingOf } from '../facts/groundsStanding.js';
+
 /**
  * @param {unknown} value
  * @returns {value is Record<string, unknown>}
@@ -72,13 +74,16 @@ export function nativeSemanticNames(values) {
  * interpretation remains subtraction: a stamped custom label cannot acquire
  * built-in physics merely through spelling or casing.
  *
+ * Asked with no list of its own, it answers for the grounds that today's road and land allow (`facts/groundsStanding.js`); a writer that
+ * gives the record's own list back hands `config.nearbyResources` in.
+ *
  * @param {Record<string, unknown> | null | undefined} config
  * @param {unknown} [values]
  * @returns {string[]}
  */
 export function nativeSemanticResourceKeys(
   config,
-  values = config?.nearbyResources,
+  values = Array.isArray(config?.nearbyResources) ? groundsStandingOf(config) : undefined,
 ) {
   const normalized = (/** @type {unknown} */ value) => (
     String(value).trim().toLowerCase()

@@ -16,6 +16,8 @@
  * Layer 2 (the economy over the base). Pure: no randomness, no clock, no write.
  */
 
+import { groundsStandingOf } from './groundsStanding.js';
+
 /** @typedef {'own'|'substitute'|'transit'|'bought'|'none'} CarrierKind */
 
 /**
@@ -26,7 +28,7 @@
 export function chainCarrierOf(chain, record) {
   const c = chain && typeof chain === 'object' ? /** @type {{ resource?: unknown, resourceKey?: unknown, resourceActive?: unknown, substituteActive?: unknown, entrepot?: unknown }} */ (chain) : {};
   const config = record && typeof record === 'object' ? /** @type {{ config?: { nearbyResources?: unknown } }} */ (record).config : null;
-  const near = new Set((Array.isArray(config?.nearbyResources) ? config.nearbyResources : []).map(String));
+  const near = new Set(groundsStandingOf(config).map(String));
   const key = typeof c.resourceKey === 'string' && c.resourceKey ? c.resourceKey : null;
   if (!key) return { kind: 'none', resource: null };
   if (near.has(key) && c.resourceActive !== false) return { kind: 'own', resource: typeof c.resource === 'string' ? c.resource : null };

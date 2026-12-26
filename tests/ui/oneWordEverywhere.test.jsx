@@ -57,7 +57,7 @@ test('the quarrel over a named good speaks of that good\'s price alone', () => {
   const town = { name: 'Mirefield', tier: 'town', resourceAnalysis: { imports: { critical: ['iron ore'], reasons: { 'iron ore': 'Required by Blacksmith but not available locally' } } } };
   const said = (wares) => tensionDescriptionShown(pricedTown(town, { wares }), { type: 'resource_scarcity', description: SCARCITY_STORED_LIVE });
   expect(said({ iron_ore: 'double' })).toMatch(/^A critical resource, iron ore, .*price/);
-  expect(said({ bread: 'double' })).toMatch(/^A critical resource, iron ore, /);
+  expect(said({ bread: 'double' })).toMatch(/^There is talk that iron ore will run short, /); // 2026-12-25: iron ore costs no more than usual there and nobody is short of it (wantingLines.js)
   expect(said({ bread: 'double' })).toBe(said({}));
 });
 
@@ -89,7 +89,7 @@ describe('a house the siege has stopped: the mark, then the line of ordinary tim
     for (const audience of ['owner', 'reader']) {
       const [brewery, cathedral] = printRecordOf(city, { audience }).institutions;
       expect(brewery.desc).toContain('while the siege holds the roads');
-      expect(brewery.descOrdinary).toBe('Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.');
+      expect(brewery.descOrdinary).toBe('Brews ale and beer on a commercial scale to be drunk here and for sale across the region. It uses a great deal of grain and employs many people.'); // 2026-12-26: one tavern stands here, and "the taverns" asks for several (slips-place)
       expect(cathedral.descOrdinary ?? cathedral.desc).not.toMatch(/siege|cathedral/i); // anchored: the next line reads the owner's words
       if (audience === 'owner') expect(cathedral.descOrdinary).toBe('The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.');
     }

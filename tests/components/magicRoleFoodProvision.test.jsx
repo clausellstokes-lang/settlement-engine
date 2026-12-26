@@ -60,16 +60,17 @@ afterEach(cleanup);
 /** [seed, what must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([
   ['r2r-thorp-54', 'Economy:Occasional', 'Economy:Common'], // a quarter of the food by magic (26%)
-  ['r2r-thorp-34', 'Economy:Occasional', 'Economy:Common'], // a trace, but daily (2%)
-  ['r2r-town-9', 'Economy:Occasional', 'Economy:Common'], // the provision beside a chain that needs magic
 ]);
 /** [seed, what must still print] */
 const KEEP = /** @type {const} */ ([
+  // SLIPS ECONOMY E1, 2026-12-25: a role is read by its size, so a trace of the food (under a twentieth) is occasional; the two stood among the NOT rows
+  ['r2r-thorp-34', 'Economy:Occasional'], // a trace (2%)
+  ['r2r-town-9', 'Economy:Occasional'], // a trace, beside a chain that needs magic
   // RE-KEYED 2026-12-25: r2r-thorp-0 (magic has no part in its economy now) -> r2r-village-7; no thorp of the first 150 and no hamlet of the first 100 shows it, and this is the lowest village
   ['r2r-village-7', 'Economy:Occasional'], // no provision by magic on the food record
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): town-45's profile is no longer common; town-5 is the lowest r2r-town whose is (was r2r-town-45)
   ['r2r-town-5', 'Economy:Common'], // the profile's own band, already common
-  ['r2r-town-1', 'Economy:Integral'], // integral stays integral
+  ['r2s-famine-town-7', 'Economy:Integral'], // integral stays integral; round 1, magic: was r2r-town-1, whose magic weighs too little for the word
 ]);
 
 describe('TAIL-DISPLAY-ECON-5 (X32): the economic role reads the food record\'s provision', () => {

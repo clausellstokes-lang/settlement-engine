@@ -18,4 +18,4 @@ export const NO_FORCE_REST = 'Armed citizens are the only defence.';
  * Whether the line is said of this place. Under an occupation it is not: the arms in the place are the occupiers' (ROUND 2, force, 4).
  * @param {unknown} record the settlement as the page is handed it @returns {boolean}
  */
-export const noForceLineSaid = (record) => !crisisOf(record).has('occupied');
+export const noForceLineSaid = (record) => !crisisOf(/** @type {Parameters<typeof crisisOf>[0]} */ (record)).has('occupied');

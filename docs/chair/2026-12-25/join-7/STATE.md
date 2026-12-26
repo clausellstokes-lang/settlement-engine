@@ -2,13 +2,17 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are last-small 55dbfc9a58, slips-place 6051b62eac and r1-wealth 1bb1b79ff2.
-Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (832 chunks, 14884 edges), the fence with its number unmoved, gen:site-search --check,
-validate:packets, the migrations (270, contiguous); the whole of tests/domain/coherence with the three round1Wealth sweeps, historyOfToday, placeSecondRound, historyBesideItself, every test the
-three changed and the 71 that name what two of them touch. Read by eye: Economics and History at 1440x900, Daily life at 390x844, nothing cut. Measured alone, the three at the other
-sizes of 390x844, 820x1180, 1440x900 and 2560x1440: no sideways scroll. Since the build only one test and this record changed.
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it. THE ROUND the chair cleared is in, all seven, each a true merge of its own, in this order:
+r2-trade 0371a951ca, r2-force 71033e00c9, r2-road f258db1ae3, slips-defence dae723defe, r1-crisis 0c94015961, slips-place 7cf8c9676f, r2-road again at 41754ee835, r1-magic b4c925180c, and slips-place again at db851423fe.
+Next, each at the chair's word: slips-people (one lane in place of r1-voices, r2-after, r1-ties and itself), conflict-people, slips-power, r2-persons, slips-economy if it has a newer end.
+Green over all seven: typecheck 167, domain-strict 1113 and lint after every merge, npm run build, boot-smoke, no ring (835 chunks, 15154 edges), the fence after every merge with its number unmoved,
+validate:packets, the census, the state prose, the Compendium's copy and the search's text made anew; the whole of tests/domain/coherence with every lane's sweeps, and every test the seven changed, but
+for the reds that stood before. Read by eye: Defence and Overview at 1440x900, Economics at 390x844, nothing cut. Measured alone, those and History, Daily life and NPCs at 390x844, 820x1180, 1440x900 and
+2560x1440: no sideways scroll. The pages were seen before slips-place's second end, whose own sweeps, build and gates are
+green. STILL RUNNING: the wider list, 2500 files by name in parts (what names a file the round changed, and the other half of
+the files the join had never run). What it finds is written here when it is read.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth), be706a27f1 (r1-ties, slips-economy), 38c6c9e79d and 7f91d9aa15 (the wider list read, tests set to the page), 483b509c11 (r2-trade), 9df3f0578b (the round of seven), 23da231a7c (slips-place's second end).
 
 ## The lanes that are in
 
@@ -59,7 +63,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | old-reds-facts | c4e6575e4f | nothing | |
 | old-reds-domain | d2c309a584 | nothing | |
 | slips-place | 6051b62eac | historyTab, templeTithesWhereRowStands127, churchLinesElsewhere, tailCrisisBatch2 (tests) | the old-reds lanes' towns with the slips' sentences; "Prayer hall offerings and rents", the slips' word with last-looks' "and" |
-| slips-economy | 4663e8aa4a | generate-dossier-state-prose.mjs, EconomicsTab.jsx, wiring-census.json | both lists of reworded lines; both cures of the export card; the census made anew from both |
+| slips-economy | 7b458bf4e2 | generate-dossier-state-prose.mjs, EconomicsTab.jsx, wiring-census.json | both lists of reworded lines; both cures of the export card; the census made anew from both |
 | slips-power | 3ee045d0f9 | generate-dossier-state-prose.mjs, npcStructureVariants.js, churchLinesElsewhere.js, townPrinted.js, powerProseNameInSentences.test.js, wiring-census.json | both lists; an old line is said anew by both tables of reworded lines, one after the other, where it is printed; both towns re-aimed; the census made anew |
 | old-reds-forge-2 | cd47ef2a36 | tailNarrativeRows.test.js | its towns, with slips-power's sentence "changed who has a say here" |
 | slips-defence | 95f4d61c8e | nothing | |
@@ -67,6 +71,14 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | reports | 4a5c6055c5 | nothing | it had taken the join in itself |
 | last-small | 55dbfc9a58 | nothing | |
 | r1-wealth | 1bb1b79ff2 | historyShown.js, wiring-census.json | an old event's lasting effect is asked by the place first and by the wealth after it (see "Where one cure gave way"); the census made anew |
+| r1-ties | 70c2f3097c | generateSettlementPipeline.js, wiring-census.json | both steps: the incomes are settled first, the lines of the people last; the census made anew |
+| r2-trade | 0371a951ca | nothing | |
+| r2-force | 71033e00c9 | linesSaidAnew.js, npcInteriorityRead.js, generate-dossier-state-prose.mjs, wiring-census.json | both tables of lines, and one hint with the opening words of both; a want is read from the card's whole row and then said on the prices of the day; both lists of reworded lines; the census made anew |
+| r2-road | f258db1ae3, then 41754ee835 | npcData.js, linesThatFit.js, crisisStoppedRows and journalMarksCrisisRows (tests), wiring-census.json | the looks in turn and the dealing that fits, both; the cases of both sides, one share measured anew (15% to 17%); the second end clashed with nothing |
+| slips-defence | dae723defe | threatAssessment.js, institutionDescPlain (test), wiring-census.json | the same line on both sides, with the words of a siege and of creatures first; the rows counted anew (152) |
+| r1-crisis | 0c94015961 | thirteen files: the annex and its projection, dailyLife.js, defenceTruths.js, guardLineUnderTheLaw.js, linesSaidAnew.js, priceReasons.js, defenceLineDisqualifiers.js, threatAssessment.js, tradeListDisplay.js, settlementQuickGuide.js, dailyLifeFoodResentments (test), the census | both, step after step; see "Where one cure gave way to another" for three lines |
+| slips-place | 7cf8c9676f, then db851423fe | institutionDescNeeds.js, npcData.js, historyShown.js, npcInteriorityRead.js, linesThatFit.js, institutionDescPlain (test), wiring-census.json | the rows of both; a tension's sides are asked by its kind and then by the place; an old event by its thing, its wealth, its crisis and who rules; the plain descriptions counted anew (213); the second end met the crisis in historyShown.js: the maker's words are asked first in all three places |
+| r1-magic | b4c925180c | printedWords.js, SummaryTab.jsx, DefenseTab.jsx, OverviewTab.jsx, crimeKindsShown.js, generate-dossier-state-prose.mjs, wiring-census.json | a crime's line has one reader for the page, the print and the editor (crimeLineShown), with every step of slips-defence and r2-force in it before the one of magic; the arrival scene one reader (arrivalSceneShown), which asks the place's and the crisis's steps first |
 
 ## Cures that are the join's own
 
@@ -192,11 +204,50 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 
 ## What is next
 
-Each at the chair's word, in this order as they end: r2-trade, r2-persons, r2-force, r2-road, r2-after, slips-defence, slips-power, slips-economy, slips-people (it strikes the row
-"proseVariant on relationships" of scripts/lib/writer-dark-register.mjs), r1-ties, r1-voices, r1-crisis, r1-magic, conflict-people (seatKept waits for it), edges, dark.
+At the chair's word: slips-people at its end "R1 PEOPLE END A SECOND TIME:" (r1-voices, r2-after and r1-ties are in it and are not taken one by one), conflict-people (seatKept waits for it), slips-power,
+r2-persons, the newer ends of the lanes that are in; last lane/front-2026-12-25 (the dark, the edges and the seal are in it and never merged on their own), and one lane for the PDF after it.
 What "cure j" is: the tenth of the ten cures a to j in the order this join was seated with. e2e/fixtures/createSearchHeldRest.json holds the boxes and the keyboard order of Create's
 institutions as they stand at rest, pixel for pixel; once the Forge page has its last form it is to be recorded again by e2e/create-search-held.spec.js itself
 (CREATE_SEARCH_HELD_RECORD=<path>). Until then that spec's first case may be red.
+
+## What the wider list found
+
+- On the pages, two cured. RUMOURS: r1-ties turns a debt by who truly owes, so a rumour that tells a debt the wrong way round could name a person who does owe, but somebody else; beside the
+  rumour of that second debt the page said one sentence twice ("Evfimia Ivanova owes Yaropolk Valentinov a favour."). Told the wrong way round it now names only one who owes nobody
+  (src/domain/rumors/townRumors.js). No new words; a settlement with such a pair of debts deals another rumour in its place.
+  THE DEVELOPER PAGE'S WORDS BEHIND THE CODES: slips-economy's line for a good that is only talked of as short had no entry (src/lib/suggestionWords.js); it stands under its own name now.
+- src/components/organic/DossierRail.jsx names the two parts of its usage count in words, so the register's test can read them; what is counted is the same.
+- Set to the new truth, the reason on each line: changeLogMakerAlone (the Chronicle's lead ends "Off the record."), wizardBackOrigin (three counts the mocks did not know), searchResultsAsPage (its
+  readers are handed the record as the page hands it: the test had "the head nun" where the site prints "the head priestess"), sampleBothRoads (the late lines are fetched first), storedHookShown and
+  finalRecordCensus (an old event's hook is told as past), defenceTwinLines (a caravans' stop has walls of its own), pdfCureIncomeMixServed (another town, rc-d13-649).
+- institutionsInverted: "Trade dependent" stands only where the imports name the ware (slips-economy), so its settlement brings grain in.
+- tests/generators/selfVouchReceipt.test.js: no settlement read is asked to review any more, so the test writes a contradiction into a born one, a hamlet that calls itself a town, and asks the
+  forge's own check of it.
+- Beside the wider list, the reds that the reports lane listed as older than itself were run by name. Those that are not old (green over the start commit, or red there for another cause) are
+  cured, each a test behind the page: generateWizardFocus, settlementsPanelLibraryLoad (a sample is a link to its page in the Gallery), savesColumnParity (the examples' file reads an id of the
+  table and writes nothing), veilMarksPerProducer (two call sites named: the server's own read, the copy the page shows), voicesSharedWhole (two titles claimed "every"), phoneChromeFloor.census
+  (seven floored lines left: they stand at 14 px at every width), the grid of cultures (two allowances no page needs left the list, 6 to 4).
+  servedStaleAddresses and servedVeilAddresses compared a page still opening, and React's own numbers differ between two draws; they compare the opened page now, and it is the same.
+- Then the test files that no list of the join had ever run were counted (3312) and run by name in parts; about 2000 are read: components, ui, lib and lint whole, half of the rest. Seven reds were
+  the join's: admintrends.smoke (its answer lacked the errors of the last hour), samenessCensus (the recorded examples are records, no pools), styleShorthandLonghand (77 to 75, two boxes left),
+  presumedThings (goalSecretRefusals 18 to 17, slips-economy reworded a line), aiSurfaceSourceScan (the sink of the crash reports named among the calls that carry no model output), and in the
+  source: "grave" left the search's table, for it is a rung of the severity ladder; "graves" finds the same, typed either way (src/domain/search/searchListWords.js); two rows of
+  src/generators/services/serviceCategoryTables.js share a line, for the file had reached its ceiling of 800. The other half runs with the round.
+- THE CHAIR'S: tests/components/pageCensus.walker.test.jsx. Its grid lost P16three for r2s-succession_void-city-0 (lowered here); r2r-metropolis-0 gained P18 and is red, over the start commit too.
+  old-reds STATE-pages.md read it already: the instrument reads a stored count the page does not print, and a row that rises goes in with the chair's word.
+
+## What the wider list of the round found (2500 files by name, in 42 parts; 16 are read)
+
+- IN THE SOURCE, FOUR. A circle of imports among the edit files (crisisQuarrels.js, houseCrisis.js, houseKept.js; it came with conflict-people's commit inside r2-trade): newNamesOf stands in a leaf of its
+  own, src/domain/townEdit/newNames.js. WHEN conflict-people COMES, its crisisQuarrels.js must import from there again.
+  THE PRINT: the head of a kind of institutions stood alone at a page's foot (six of 36 settlements read); it keeps 190 points for its first row now, not 130, and none is left (src/pdf/sections/Institutions.jsx).
+  The arrival scene's pattern and the order's stored word held a mark that no string of the source may hold (arrivalSceneShown.js, stabilityWords.js); both are spelt by number, the lines print as before.
+- A LINE THAT NO PAGE PRINTS ANY MORE: "The arms and gear of the watch here depend on iron brought in" (Economics). slips-economy's cards name who does the work of a trade, and the watch does not work the
+  garrison's; in 78 cities read no force's need prints there. The watch's own entry on Institutions still says that it is short or trade dependent. Is that meant? The sentence stands in chainNeedShown.js.
+- Set to the new truth, the reason on each line: bar3LabelWords2 ("water transport", slips-place), oneWordEverywhere (one tavern is not "the taverns"), seatAloneOnTheList (a bloc that outweighs the ruler counts,
+  slips-power), economicsImpactOnce (a floor, 92 measured), economicsNeedSentence (above), foodSurplusResidue (a gap of three in a hundred reads Secure, slips-economy), tailNarrativeRows (one town keyed anew),
+  round1DefenceLines, round2Road and tailCrisisBatch2 (see the merges), frameFloatingPanel (its first load has 15 s, as at every such boundary).
+- tests/lint/tuningRegister.walker.test.js, three cases: the register is a list for the close.
 
 ## What is red and why
 
@@ -230,6 +281,9 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
 
 ## Where one cure gave way to another
 
+- Places where two lanes met and nothing gave way: src/domain/display/defenseDisplay.js (slips-defence says a shortfall as the page says it of the money; slips-economy asks that it be more than
+  rounding); src/domain/display/economicsCrisisMarks.js (r1-wealth leaves out the harvest's second sentence, slips-economy the claim of a large income, one after the other);
+  src/domain/display/linesResaid.js (one pattern with the hints of both).
 - src/domain/display/historyShown.js, a lasting effect of an old event (slips-place and r1-wealth, the same eight stored lines). The place asks first whether the thing stands today (a granary, a
   guard, an archive, a market with a court) and says a habit of the people where it does not; only a line that passes is asked by the wealth, which says "for some years" where the page
   denies that it is still kept up. Both conditions hold. Four of the wealth's sentences print no longer, for the place never lets their line through:
@@ -239,7 +293,20 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
   "The families who signed it had first call on the grain sales for some years"; now "The families who signed it still expect to be asked first when there is grain to sell".
   The other four (the reserve by ordinance, the watch towers, the levy roster, the price ceilings) print where the place holds and the wealth denies.
 
+- THE ROUND OF 2026-12-26. Lines that print no longer, or not there:
+  Under an occupation, Invasion & War says "The occupiers already hold the place." (r2-force); slips-defence had "No walls, and no force that could keep an army out." for an occupied place too, which
+  stands now for a siege and a war alone. r1-crisis's "The defenders are short of arms." is said after either, but not under an occupation, where the arms are the occupiers'.
+  The pool of works whose upkeep is short (DS-DEF-11, WALLED-STRAINED): r1-crisis's words ("standing as far as the money goes") with r2-force's marks. "Keeps its {defwork} in repair" prints there no more.
+  Daily life, the grievance against the ruler: both lanes ask the word that Power prints. r1-crisis asked the reckoned band as well; r2-force's reading stands, the printed word alone, so the
+  grievance can stand wherever Power says Contested or lower. src/domain/dailyLife.js lost the second reader of the same word.
+  The duties of a market in a small place: r2-trade says "Duties on goods sold at the market" where a market stands; r2-road's "in each market square" is left to a small place whose roster names none.
+- Nothing gave way in the rest: a hired company that the crisis stops is out of the gates' sentence after r2-force has asked who stands there; a safety line loses its word on stores and its word on new
+  rules; a tension's sides are asked twice, by the kind of the trouble and by the place.
+
 ## For the chair
+
+- Seen on Overview and Economics, of a village in the desert (Zoquiucan): "A dispute over rights on the marsh and access to water has run for two seasons", and among its exports "Reeds and thatch". A desert
+  with a marsh may be meant (water stands there); if not, neither line asks the land. No word was changed.
 
 - "Incense" stands on the record beside "Incense and votive candles", and the page leaves the shorter one out while the longer stands (slips-economy). Take the longer off the imports, and
   "Incense" appears: it was always brought in. Left as it is; tests/domain/townEdit/importPairs.test.js says so in a line.
@@ -303,3 +370,5 @@ It happened again on the same day: some searches for a sentence or a module's na
 the reading. Again nothing of them was printed, run or changed. Every search of the join goes through one command now that leaves the nine out by name.
 A third time, after the audit lane: a lint run by hand over the folder tests/lint read negativeAssertionAnchor.walker.test.js with the rest. It printed nothing of it, ran none of its cases and
 changed nothing. The lint by hand names src and single files since; the push hook's own lint is as it always was.
+A fourth, of another kind, on 2026-12-26: a script emptied its own list of tests, and the runner, handed no name, started the whole suite twice in a side tree (25 minutes, then a few) before it was seen.
+The nine closed files were in its reach and may have been run. It was stopped without a result, its log was empty, and nothing of it was read. The runner refuses an empty list and the nine now.

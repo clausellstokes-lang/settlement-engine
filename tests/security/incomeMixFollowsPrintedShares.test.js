@@ -17,6 +17,7 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { applyVeil, defaultVeilFor, resolveVeil } from '../../src/domain/display/galleryVeil.js';
 import { incomeMixPoolKey } from '../../src/domain/display/stateProse/economyStateProse.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../src/data/dossierStateProse/economy.generated.js';
+import { incomeRowsToday } from '../../src/domain/display/incomesToday.js';
 
 /** The composer says the town's own size where a variant says "town". */
 const TIER_WORD = '(?:thorp|hamlet|village|town|city|metropolis)';
@@ -44,14 +45,14 @@ describe('a stamped players\' page states its income mix from the shares it prin
         const data = withPublicProse(structuredClone(s), composePublicProse(s));
         const page = atRestDossier({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data, gallery_share_dm: false }).settlement;
         const rung = /** @type {any} */ (publicProseOf(page, 'economy:economics'))?.incomeMix;
-        const printed = incomeMixPoolKey(page.economicState?.incomeSources);
+        const printed = incomeMixPoolKey(incomeRowsToday(page)); // the shares of today, which the page prints (ROUND 2, trade 1)
         if (!rung) { if (printed) bad.push(`${seed}: no rung where the page prints income`); continue; }
         stamped += 1;
         const pools = poolsOf(rung.sentence);
         if (pools.length !== 1 || pools[0] !== printed) bad.push(`${seed}: rung of ${JSON.stringify(pools)} against printed "${printed}"`);
         // the shares before the re-take: the same veil, without the players' figures
         const pub = toPublicSafe(s);
-        const before = incomeMixPoolKey(applyVeil(pub, resolveVeil(defaultVeilFor(pub), [])).economicState?.incomeSources);
+        const before = incomeMixPoolKey(incomeRowsToday(applyVeil(pub, resolveVeil(defaultVeilFor(pub), []))));
         if (before !== printed) followed += 1;
       }
     }

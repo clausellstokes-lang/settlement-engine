@@ -209,6 +209,21 @@ export const STRESS_TYPE_MAP = {
   },
 };
 
+/** The siege's note at a port with gates in its wall. */
+export const SIEGE_AT_A_PORT = 'Trade by road and gate has stopped, little comes in by sea, and only part of the usual food is still produced here. The settlement can hold out as long as food and water last.';
+/**
+ * The siege's other notes, each naming only the ways in that its place has. No two are admitted of one place: the door takes the twin where a
+ * port has gates, else the one row that its place admits (`drawDeclared.js`, which reads one twin of a line). @param {string} of the line they stand in for
+ */
+const siegeNotesFor = (of) => [
+  Object.freeze({ text: SIEGE_AT_A_PORT, twinOf: of, needs: ['route: port', 'gate'] }),
+  Object.freeze({ text: 'Trade by road has stopped, little comes in by sea, and only part of the usual food is still produced here. The settlement can hold out as long as food and water last.', needs: ['route: port'], excludes: ['gate'] }),
+  Object.freeze({ text: SIEGE_WITH_NO_WAY_NAMED, excludes: ['gate', 'route: port'] }),
+  Object.freeze({ text: SIEGE_WITH_NO_WAY_NAMED, needs: ['gate'], excludes: ['navigable', 'route: port'] }),
+];
+/** The siege's note where no gate stands, or no water to trade by. */
+const SIEGE_WITH_NO_WAY_NAMED = 'Nothing comes in or goes out, and only part of the usual food is still produced here. The settlement can hold out as long as food and water last.';
+
 /**
  * THE DECLARED CELLS OF STRESS_TYPE_MAP (CENSUS-2d unit 3; Phase A's ledger
  * `docs/census/declarations/STRESS_TYPE_MAP.json`; the dissolved-twin shape CENSUS-1c keyed by
@@ -222,10 +237,11 @@ export const STRESS_TYPE_MAP = {
  * @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, needs?: string[], excludes?: string[], twinOf?: string }>>>>}
  */
 export const STRESS_TYPE_SIBLINGS = Object.freeze({
-  // a siege from the land leaves a port its sea: a little still comes in by water
+  // a siege from the land leaves a port its sea: a little still comes in by water. R1 CRISIS, class 16: a line that lists the ways in names
+  // only those the place has; with no gate, or no water to trade by, the line lists none (a port with no gate keeps its sea)
   [STRESS_TYPE_MAP.under_siege.viabilityNote]: Object.freeze([
-    Object.freeze({ text: STRESS_TYPE_MAP.under_siege.viabilityNote, excludes: ['route: port'] }),
-    Object.freeze({ text: 'Trade by road and gate has stopped, little comes in by sea, and only part of the usual food is still produced here. The settlement can hold out as long as food and water last.', twinOf: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['route: port'] }),
+    Object.freeze({ text: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['gate', 'navigable'], excludes: ['route: port'] }),
+    ...siegeNotesFor(STRESS_TYPE_MAP.under_siege.viabilityNote),
   ]),
   // W2-FIX-DATA-7 (2026-11-13; CENSUS-2 kind a, the famine's grain merchant in 25 census towns, every one a thorp or a
   // hamlet): the hook's "A grain merchant" is the slot `crisisHooks.js :: CRISIS_HOOK_SLOTS` fills with the lever's holder,
@@ -264,6 +280,11 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
  */
 export const STRESS_TYPE_PRINT_SIBLINGS = Object.freeze({
   ...STRESS_TYPE_SIBLINGS,
+  // the port's own line as it was stored before: a port with no gate reads the line that names none
+  [SIEGE_AT_A_PORT]: Object.freeze([
+    Object.freeze({ text: SIEGE_AT_A_PORT, needs: ['route: port', 'gate'] }),
+    ...siegeNotesFor(SIEGE_AT_A_PORT).filter((row) => row.text !== SIEGE_AT_A_PORT),
+  ]),
   [STRESS_TYPE_MAP.religious_conversion.crisisHook]: Object.freeze([
     ...STRESS_TYPE_SIBLINGS[STRESS_TYPE_MAP.religious_conversion.crisisHook],
     Object.freeze({ text: 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is about to exploit that.', twinOf: STRESS_TYPE_MAP.religious_conversion.crisisHook, excludes: ['institution: temple'] }),

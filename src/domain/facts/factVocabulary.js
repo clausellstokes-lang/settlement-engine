@@ -158,6 +158,9 @@ export const MAGIC_LEVEL_WORDS = Object.freeze(['none', 'low', 'medium', 'high']
 /** BAR5-MAGIC (LAW 1 rule 1a): the reliance readings, weakest first (`magicReliance.js :: MAGIC_RELIANCE_READINGS`). */
 export const MAGIC_RELIANCE_WORDS = Object.freeze(['none', 'present', 'relied-upon', 'integral']);
 
+/** How much magic is at hand, least first (`magicAtHand.js :: MAGIC_AT_HAND_WORDS`). */
+export const MAGIC_AT_HAND_WORDS = Object.freeze(['none', 'little', 'some', 'plenty']);
+
 /** The food record's bands (`data/bandLadders.js :: FOOD_SECURITY_BANDS` keys), scarce → plenty. */
 export const FOOD_BAND_WORDS = Object.freeze(['famine', 'deficit', 'importDependent', 'pressured', 'secure', 'surplus']);
 
@@ -256,6 +259,8 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {ReturnType<typeof import('./magic.js').magicOf>} [magic]
  * @property {string|null} [rulerKind] @property {ReturnType<typeof import('./migration.js').migrationOf>} [migration]
  * @property {string} [warState]
+ * @property {boolean} [goodsByWater] `water.js :: goodsByWaterOf`
+ * @property {boolean} [severalSmithies] `institutions.js :: severalStand` @property {boolean} [severalMills] the same @property {boolean} [severalTaverns] `institutions.js :: severalTavernsStand` @property {boolean} [stewardRules] the seat's way
  * @property {(kind: string) => boolean|undefined} [hasInstitution] @property {string|null} [populationBand]
  * @property {string} [terrain] @property {string} [route] @property {string} [tier]
  * @property {(npc: unknown) => boolean|undefined} [hasOtherNpc]
@@ -268,13 +273,14 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {boolean} [soldiers] @property {boolean} [commander]
  * @property {Readonly<import('../dossier/faithReading.js').FaithReading>} [faith] @property {boolean} [guardPresence]
  * @property {boolean} [guild] @property {boolean} [sacredHouse] @property {boolean} [rivalPower] @property {(key: string) => boolean|undefined} [crisisBody] @property {boolean} [seatOutranked] @property {boolean} [forceWalksByDay] @property {boolean} [sovereign] @property {boolean} [seatMembers] @property {boolean} [ironAtHand] @property {boolean} [timberAtHand]
- * @property {boolean} [timberReachesSawmill] @property {boolean} [enchanting] @property {(key: string) => boolean|undefined} [tradeAtWork] @property {(key: string) => boolean|undefined} [goodExported] @property {boolean} [legitimacyCrisis] @property {boolean} [legalHouse] @property {boolean} [appointedPost]
+ * @property {boolean} [timberReachesSawmill] @property {boolean} [enchanting] @property {(key: string) => boolean|undefined} [tradeAtWork] @property {(key: string) => boolean|undefined} [tradeAtAStand] @property {(key: string) => boolean|undefined} [goodExported] @property {boolean} [legitimacyCrisis] @property {boolean} [legalHouse] @property {boolean} [appointedPost]
  * @property {boolean} [dangerComing] @property {boolean} [uprising] @property {boolean} [legacyRuin] @property {boolean} [courtSits] @property {boolean} [courtOrGaol] @property {boolean} [sickCare] @property {boolean} [placeDebt] @property {boolean} [nothingLaidBy] @property {boolean} [deepReserves] @property {(capacities: unknown) => string|undefined} [foodProduction] @property {boolean} [magicSupply] @property {string} [magicRelianceShown] @property {boolean} [criminalIncome]
  * @property {ReadonlyArray<string>} [foodSources] @property {string|null} [failedSource] @property {boolean} [leadingSourceSpent] @property {boolean} [ownPlots] @property {ReadonlyArray<unknown>} [imports]
  * @property {ReadonlyArray<unknown>} [exports] @property {string|null} [culture] @property {string} [crime]
  * @property {string} [lawBand] BAR5-SAFETY: `lawBand.js :: lawBandOf`
  * @property {boolean} [growsMoreThanEats] BAR6-DEFDESK: `growsMoreThanEats.js`
  * @property {boolean} [foodBroughtIn] `foodBroughtIn.js :: foodBroughtInOf`
+ * @property {boolean} [growsNearlyAll] `growsMoreThanEats.js :: growsNearlyAllOf`
  * @property {boolean} [loweredByCrisis] `display/prosperityInCrisis.js :: loweredByCrisisOf`
  * @property {boolean} [monsterFrontier] BAR6-DEFDESK: `monsterFrontier.js`
  * @property {boolean} [crimeWave] BAR6-CRIME: `lawBand.js :: crimeWaveStands`
@@ -287,6 +293,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {Readonly<Record<string, boolean>>} [office] DAILY-3 B3 L8: `officeForms.js :: officesOf`, office key -> holds
  * @property {'hunted'|'preached'|null} [heresy] FAITH-CURE AR-10: `heresyStance.js :: heresyStanceOf`
  * @property {ReturnType<typeof import('./prices.js').pricesOf>} [prices] what costs more or less than usual (`prices.js`)
+ * @property {boolean} [caster] `magicAtHand.js :: casterHere` @property {string} [magicAtHand] `magicAtHand.js :: magicAtHandOf`
  * @property {boolean} [magicPractitioner] FAITH-CURE AR-15b: `magicReliance.js :: magicPractitioners`
  */
 /**
@@ -348,6 +355,10 @@ export const FACT_DIMENSIONS = Object.freeze({
   // Defense tab's Arcane Support row's own census (`magicReliance.js :: magicPractitioners`: "No arcane practitioners on the
   // rolls" where it holds none). A line that speaks of people who work magic HERE needs it.
   'magic practitioner': dim({ shape: 'presence', home: 'magicPractitioner', reader: (f) => bool(f.magicPractitioner) }),
+  // new vocabulary, vetoable by the owner. `caster`: somebody who is no healer works magic here (a wizard, a guild, a scribe of spells).
+  // Magic that is possible in the world (`magic`) puts no spell on a weapon and compels no truth in a place where nobody casts one.
+  // A house's line is drawn before its settlement is whole: there nobody can say yet, the line stands, and the last re-read answers it.
+  caster: dim({ shape: 'presence', home: 'caster', oldLineStands: true, reader: (/** @type {FactsLike} */ f) => bool(f.caster) }),
   // COHERENCE-AGREE-4 (2026-11-12, the chair's ruling on STOP 3): a court sits, and somewhere holds the guilty —
   // two facts, each the defence home's own atom (`defence.js :: court`, `prison`), so a line naming one
   // and not the other declares both.
@@ -401,6 +412,17 @@ export const FACT_DIMENSIONS = Object.freeze({
   sacredHouse: dim({ shape: 'presence', home: 'sacredHouse', reader: (f) => bool(f.sacredHouse) }),
   institution: dim({ shape: 'presence', home: 'hasInstitution', keys: INSTITUTION_WORDS,
     reader: (f, key) => (typeof f.hasInstitution === 'function' && key ? f.hasInstitution(key) : undefined) }),
+  // ROUND 2, road (new vocabulary, vetoable by the owner): goods come and go by water: the trade route is a river or a port, or the
+  // docks stand at water a boat can use (`water.js :: goodsByWaterOf`). Docks kept where the water is gone bring nothing
+  'goods by water': dim({ shape: 'presence', home: 'goodsByWater', reader: (f) => bool(f.goodsByWater) }),
+  // ROUND 2, road (new vocabulary, vetoable by the owner): how many smiths' houses, or mills, stand, read from the houses and never from the
+  // size: "the forges" presumes several, "has one smithy" that there are not
+  'several smithies': dim({ shape: 'presence', home: 'severalSmithies', reader: (f) => bool(f.severalSmithies) }),
+  'several mills': dim({ shape: 'presence', home: 'severalMills', reader: (f) => bool(f.severalMills) }),
+  // ROUND 2, place (new vocabulary, vetoable by the owner): the way the seat is held is a steward's, for an owner who is elsewhere
+  'a steward rules': dim({ shape: 'presence', home: 'stewardRules', reader: (f) => bool(f.stewardRules) }),
+  // ROUND 1, place (new vocabulary, vetoable by the owner): more than one tavern or alehouse stands. An inn answers `institution: tavern`, and no line may call it a tavern
+  'several taverns': dim({ shape: 'presence', home: 'severalTaverns', reader: (f) => bool(f.severalTaverns) }),
   // ── presence: the rest of §1 / §3.2, homed or not ──
   // CENSUS-4b (the chair's answer 4): ONE composite — a live guild-type institution ∨ a guild power
   // (`facts/guild.js :: guildOf`); a criminal guild is `organised crime`'s, never this.
@@ -473,6 +495,10 @@ export const FACT_DIMENSIONS = Object.freeze({
   // `livestock`: a house that keeps, drives or slaughters animals has them, or their goods are sold: full pens presume it
   'trade at work': dim({ shape: 'presence', home: 'tradeAtWork', keys: ['fish', 'kilns', 'clay kilns', 'charcoal kilns', 'stone', 'arcane', 'dairy', 'cloth', 'ironwork', 'herbs', 'spice', 'cut stone', 'woodwork', 'leather', 'dyed cloth', 'ironwork in full', 'fish taken here', 'building', 'livestock'],
     reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (typeof f.tradeAtWork === 'function' && key ? f.tradeAtWork(key) : undefined) }),
+  // ROUND 2, trade 15 (vetoable by the owner, new vocabulary): `trade at a stand: <trade>`: every house of the trade here is stopped, by the account of goods or by a
+  // siege (`tradeAtWork.js :: tradeAtAStandOf`). A line that tells of work under way presumes its absence; a trade that is only short goes on.
+  'trade at a stand': dim({ shape: 'presence', home: 'tradeAtAStand', keys: ['ironwork', 'cloth', 'woodwork', 'herbs'],
+    reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (typeof f.tradeAtAStand === 'function' && key ? f.tradeAtAStand(key) : undefined) }),
   // FAULTS-ROWS (the sixth chair's rulings FR4 and FR12 (3), 2026-11-18; vetoable by the owner, on the veto list as new
   // vocabulary), beneath `trade at work`'s fish key: `fish bought in` = the town's fish ground is used up AND the imports hold
   // its shortage word ("Salted fish (local … exhausted)"): the condition of BAR8-FISH-ROWS's swap, read by the swap itself
@@ -668,6 +694,8 @@ export const FACT_DIMENSIONS = Object.freeze({
   tier: dim({ shape: 'band', home: 'tier', order: TIER_WORDS, reader: (f) => f.tier }),
   population: dim({ shape: 'band', home: 'populationBand', order: POPULATION_WORDS, reader: (f) => f.populationBand }),
   'magic level': dim({ shape: 'band', home: 'magic', order: MAGIC_LEVEL_WORDS, reader: (f) => f.magic?.level }),
+  // new vocabulary, vetoable by the owner: how much magic is at hand HERE, as the Magic page's Availability says it (`magicAtHand.js`)
+  'magic at hand': dim({ shape: 'band', home: 'magicAtHand', order: MAGIC_AT_HAND_WORDS, reader: (/** @type {FactsLike} */ f) => f.magicAtHand }),
   // BAR5-MAGIC (LAW 1 rule 1a; BRIEF-BAR4 amendment 5b; vetoable by the owner, on the veto list as new vocabulary): how far the
   // town relies on magic, AS THE PAGE PRINTS IT ("Reliance on magic: …", `magicProvisionShown.js :: relianceShownOf`). Beside
   // `magic` and `magic level`: magic that works is not magic relied upon ("relies on arcane workings" under None).
@@ -681,6 +709,9 @@ export const FACT_DIMENSIONS = Object.freeze({
   'food surplus': dim({ shape: 'presence', home: 'growsMoreThanEats', reader: (/** @type {FactsLike} */ f) => bool(f.growsMoreThanEats) }),
   // food comes from outside (`foodBroughtIn.js`, the food record's own pounds): a line that says food is bought or carted in needs it
   'food brought in': dim({ shape: 'presence', home: 'foodBroughtIn', oldLineStands: true, reader: (/** @type {FactsLike} */ f) => bool(f.foodBroughtIn) }),
+  // ROUND 2, trade 9 (new vocabulary, vetoable by the owner): the place grows nearly all it eats (`growsMoreThanEats.js :: growsNearlyAllOf`). A line that
+  // calls what is lacking "a little" needs it, and one that says "a good deal" needs its absence.
+  'grows nearly all': dim({ shape: 'presence', home: 'growsNearlyAll', reader: (/** @type {FactsLike} */ f) => bool(f.growsNearlyAll) }),
   // CLOSE-7 THE MIRROR (the chair's RULING-R24 R24d of 2026-11-24; vetoable by the owner, on the veto list as new vocabulary),
   // beside `food`: the place's OWN production band, the food capacity as the capacity model writes it (production against need,
   // imports not counted; `foodProduction.js`), read off the capacity profile handed as the context (`ctx.capacities`: the

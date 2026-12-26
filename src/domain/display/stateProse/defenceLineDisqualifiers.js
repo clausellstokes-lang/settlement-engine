@@ -18,31 +18,44 @@ export const DEFENCE_LINE_FACTS = Object.freeze({
   'a way in by water': (/** @type {Truths} */ f) => f.byWater,
   'an open harbour': (/** @type {Truths} */ f) => f.openHarbour,
   'no open harbour': (/** @type {Truths} */ f) => !f.openHarbour,
-  'a toll taken': (/** @type {Truths} */ f) => f.toll,
+  'somebody met on the way in': (/** @type {Truths} */ f) => f.met,
   'no toll taken': (/** @type {Truths} */ f) => !f.toll,
   'a prize': (/** @type {Truths} */ f) => f.prize,
   'a poor place': (/** @type {Truths} */ f) => f.poor,
   'a place that is not poor': (/** @type {Truths} */ f) => !f.poor,
   'nobody paid to defend': (/** @type {Truths} */ f) => !f.paidForce,
+  'somebody paid to defend': (/** @type {Truths} */ f) => f.paidForce,
+  // R1 CRISIS (the chair's round 2, class 1)
+  'short of arms': (/** @type {Truths} */ f) => f.armsShort,
+  'the works want repair': (/** @type {Truths} */ f) => f.worksWant,
 });
 
-/** @param {string} opens @param {keyof typeof DEFENCE_LINE_FACTS} falseWhere */
-const line = (opens, falseWhere) => Object.freeze({ opens, falseWhere });
+/** @typedef {keyof typeof DEFENCE_LINE_FACTS} LineFact */
+/** @param {string} opens @param {...(LineFact | ReadonlyArray<LineFact>)} falseWhere one fact, or several of which any one strikes the line */
+const line = (opens, ...falseWhere) => Object.freeze({ opens, falseWhere: Object.freeze(falseWhere.flat()) });
 
-/** @type {Readonly<Record<string, Readonly<Record<number, Readonly<{ opens: string, falseWhere: keyof typeof DEFENCE_LINE_FACTS }>>>>>} */
+/** @type {Readonly<Record<string, Readonly<Record<number, Readonly<{ opens: string, falseWhere: ReadonlyArray<LineFact> }>>>>>} */
 export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
-  // 3: strong by land, beside "any ship can sail in"
+  // 3: strong by land, beside "any ship can sail in"; R1 CRISIS: every strong line praises the force, and three the works (`postureLineDisqualifiers.js` has the precedent)
   'DS-DEF-1::readiness STRONG': Object.freeze({
-    2: line('What {settlement} can field and what {settlement} has built', 'an open harbour'),
-    3: line('The town does not spend much time thinking about being attacked', 'an open harbour'),
-    4: line('Nothing presses {settlement} at present', 'an open harbour'),
-    9: line('{settlement} is well defended on the land side', 'no open harbour'),
+    1: line('{settlement} looks defended', 'short of arms', 'the works want repair'),
+    2: line('What {settlement} can field and what {settlement} has built', 'an open harbour', 'short of arms', 'the works want repair'),
+    3: line('The town does not spend much time thinking about being attacked', 'an open harbour', 'short of arms', 'the works want repair'),
+    4: line('Nothing presses {settlement} at present', 'an open harbour', 'short of arms'),
+    5: line('Danger has come to {settlement}, and the town meets it strongly defended', 'short of arms'),
+    6: line('People at {settlement} take the danger seriously', 'short of arms'),
+    7: line('The war has made {settlement} think about being attacked', 'short of arms'),
+    8: line("With the war on, {settlement}'s people under arms and its works", 'short of arms', 'the works want repair'),
+    9: line('{settlement} is well defended on the land side', 'no open harbour', 'short of arms'),
+  }),
+  'DS-DEF-1::readiness ADEQUATE': Object.freeze({
+    2: line('To anyone arriving, {settlement} looks well enough defended', 'short of arms'),
   }),
   // 4: nobody met on the way in, beside a toll
   'DS-DEF-1::readiness CRITICAL': Object.freeze({
-    3: line('You can walk into the centre of {settlement} without being stopped', 'a toll taken'),
+    3: line('You can walk into the centre of {settlement} without being stopped', 'somebody met on the way in'),
   }),
-  // D2: not worth an army's season, beside a prosperous place
+  // D2: not worth an army's season, beside a prosperous place or a ground that the Resources page says others want
   'DS-DEF-1::strategic value LOW': Object.freeze({
     1: line("Nothing at {settlement} is worth an army's season", 'a prize'),
     2: line('{settlement} is not a prize', 'a prize'),
@@ -50,10 +63,10 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
     4: line("Nothing at {settlement} was worth an army's season", 'a prize'),
   }),
   'DS-DEF-2::Invasion & War: walls AND professional garrison': Object.freeze({
-    1: line('{settlement} keeps paid soldiers behind its walls', 'an open harbour'),
-    2: line('Approaching {settlement}, you see the walls', 'an open harbour'),
-    3: line('People at {settlement} believe the town could be held', 'an open harbour'),
-    5: line('An army that came by land would pay dearly', 'no open harbour'),
+    1: line('{settlement} keeps paid soldiers behind its walls', 'an open harbour', 'short of arms'),
+    2: line('Approaching {settlement}, you see the walls', 'an open harbour', 'short of arms'),
+    3: line('People at {settlement} believe the town could be held', 'an open harbour', 'short of arms'),
+    5: line('An army that came by land would pay dearly', 'no open harbour', 'short of arms'),
   }),
   'DS-DEF-2::Invasion & War: neither walls nor force': Object.freeze({
     3: line("The town's plan for an army is to not be interesting to one", 'a prize'),
@@ -69,19 +82,34 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
     2: line('Everyone at {settlement} knows someone takes a cut', 'small dealing'),
     7: line('No one boss runs the crime at {settlement}', 'small dealing'),
   }),
+  // R1 CRISIS (the chair's round 2, class 1): the watch praised beside its own want of arms
+  'DS-DEF-3::Very Safe': Object.freeze({
+    1: line('Nothing much happens to people at {settlement}', 'short of arms'),
+    4: line('There is money at {settlement} and chances to take it', 'short of arms'),
+  }),
+  'DS-DEF-6::Economic Backing: Well-funded': Object.freeze({
+    1: line('{settlement} pays its defence in full and on time', 'short of arms', 'the works want repair'),
+  }),
+  'DS-DEF-11::WALLED-THREATENED': Object.freeze({
+    3: line('Fresh repairs show on', 'the works want repair'),
+  }),
+  'DS-DEF-11::WALLED-QUIET': Object.freeze({
+    1: line('{settlement} keeps its {defwork} in repair', 'the works want repair'),
+  }),
   'DS-DEF-5::walls PRESENT': Object.freeze({
+    1: line('{settlement} keeps the line around it in repair', 'the works want repair'),
     3: line('The town has a wall, and its day starts when the gates open', 'a way in by water'),
-    5: line('The wall around {settlement} turns back a wandering beast', 'a toll taken'),
+    5: line('The wall around {settlement} turns back a wandering beast', 'somebody met on the way in'),
   }),
   'DS-DEF-5::walls ABSENT': Object.freeze({
-    1: line('{settlement} is unfortified. It has no perimeter', 'a toll taken'),
-    2: line('You can walk into {settlement} from any direction', 'a toll taken'),
+    1: line('{settlement} is unfortified. It has no perimeter', 'somebody met on the way in'),
+    2: line('You can walk into {settlement} from any direction', 'somebody met on the way in'),
     4: line('Nobody guards the way into {settlement}', 'no toll taken'),
   }),
-  // 7: a lack told as a choice, in a place that has not the money
+  // 7: a lack told as a choice, in a place that has not the money; and neither beside a watch or a company that is paid
   'DS-DEF-5::militia PRESENT (no garrison)': Object.freeze({
-    3: line('{settlement} could keep soldiers and does not', 'a poor place'),
-    4: line('{settlement} has no money for paid defenders', 'a place that is not poor'),
+    3: line('{settlement} could keep soldiers and does not', ['a poor place', 'somebody paid to defend']),
+    4: line('{settlement} has no money for paid defenders', ['a place that is not poor', 'somebody paid to defend']),
   }),
   'DS-DEF-11::UNWALLED-LARGE': Object.freeze({
     1: line('Places as big as {settlement} usually raise a wall of stone', 'a poor place'),

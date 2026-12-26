@@ -169,8 +169,9 @@ describe('BAR8-SCENES item 7 (9g.food-soft): "nobody looks hungry" wants the foo
   const row = () => rowOf(/** @type {any[]} */ (ARRIVAL_TENSIONS.prosperous), /nobody looks hungry/);
   /** @param {any} s */
   const band = (s) => { const f = /** @type {any} */ (factsOf(s)); return f.famine?.shownBand ?? f.famine?.band; };
-  test('bar0-metropolis-calm-rand-29: a prosperous metropolis whose food band is pressured', () => {
-    const s = town('bar0-metropolis-calm-rand-21');
+  // RE-KEYED 2026-12-25: -21 -> -374, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest prosperous metropolis of its family that is pressured
+  test('bar0-metropolis-calm-rand-374: a prosperous metropolis whose food band is pressured', () => {
+    const s = town('bar0-metropolis-calm-rand-374');
     expect(String(s.economicState.prosperity).toLowerCase()).toMatch(/^(prosperous|wealthy)$/);
     expect(band(s)).toBe('pressured');
     expect(admits(row(), s)).toBe(false);
@@ -278,8 +279,10 @@ describe('BR23 (3): enchanting offered, the arcane trade not at work', () => {
   const slow = () => rowOf(pool(), /^Magic is still a trade in .*: the signs still offer it by the hour, but the work is slow and dear/);
   /** @param {any} s */
   const states = (s) => [admits(trade(), s), admits(noSign(), s), admits(slow(), s)];
-  test('the trade line has exactly the two twins (the new one last in the pool)', () => {
-    expect(twinsOf(pool(), trade())).toEqual([noSign(), slow()]);
+  test('the trade line has the two twins, then the two of round 1 (magic at hand, and nobody who works it, with and without a house that sells enchanting)', () => {
+    const [first, second, little, nobody, makers, ...more] = twinsOf(pool(), trade());
+    expect([first, second, more]).toEqual([noSign(), slow(), []]);
+    expect([declarationOf(little).excludes, declarationOf(nobody).excludes, declarationOf(makers).excludes]).toEqual([['magic at hand: ≥ plenty'], ['enchanting', 'caster'], ['caster']]);
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35): "last in the pool" recorded the append of 2026-11-17, not a
     // law; L2 APPENDED three lines after it. The law is the twins' order above (the LAST admitted twin answers, `arrivalScene.js ::
     // drawAdmitted`), kept, and the twin keeps the index it was born at (6), so no row's id moved

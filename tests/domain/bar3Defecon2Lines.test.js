@@ -81,11 +81,13 @@ const TIMBER_NOT = [
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-metropolis-14, no timber hook now; the lowest metropolis on a road or crossroads that buys no timber and prints the twin (-33 stands on a river)
   // RE-AIMED 2026-12-23 (d4c98b156a: the cultures): was r2r-metropolis-2, no timber hook now; the next metropolis of the same case after -40
   // RE-AIMED 2026-12-23 (3f08e515fe: the past): the third was r2s-insurgency-city-3, which buys its shipbuilding timber now, so the rafts are true there; no insurgency city of 400 on water prints the twin, and r2r-metropolis-33, on a river, is the lowest metropolis that does
-  { seed: 'r2r-metropolis-40', not: CARTS }, { seed: 'r2r-metropolis-115', not: CARTS }, { seed: 'r2r-metropolis-45', not: TIMBER_RAFT_HOOK },
+  // RE-KEYED 2026-12-25: metropolis-40, -115 and -45 -> -199, -232 and city-421, why: timber costs no more than usual at the three, so they have enough for now (wantingLines.js); the lowest two on a crossroads and the lowest on a river that feel the want
+  { seed: 'r2r-metropolis-199', not: CARTS }, { seed: 'r2r-metropolis-232', not: CARTS }, { seed: 'r2r-city-421', not: TIMBER_RAFT_HOOK },
   // RE-KEYED 2026-12-25: metropolis-33 -> -45, why: 33 has timber enough and prints no timber hook now (ea2fd379b6 (what a place sells and buys)); the lowest metropolis on a river that prints the twin
 ];
 // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-city-4, no timber hook now; the lowest city that imports timber and prints the carts line
-const TIMBER_KEEP = 'r2r-city-18'; // imports Timber
+// RE-KEYED 2026-12-25: city-18 -> -4, why: timber costs no more than usual at -18, so its carts are not late (wantingLines.js); the lowest city that imports it and feels the want
+const TIMBER_KEEP = 'r2r-city-4'; // imports Timber
 // RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-0 and r2s-wartime-city-2, both loosely organized now
 // RE-AIMED 2026-12-23 (51275a65a2: the crime road reads the share after its last move): was r2s-wartime-city-74; the lowest wartime city of several gangs is -104
 const RIVALS = ['r2r-metropolis-7', 'r2s-wartime-city-104'];
@@ -112,9 +114,13 @@ describe('BAR3-DEFECON-2: the crime lines read the crime wave and the rival gang
 
   test('NOT C30870 (T28b): beside several gangs the organized structure prints the rival-gangs note, not one ring', () => {
     const failures = collectSeedFailures(RIVALS, (seed) => {
-      const row = /** @type {{ key: string, note: string }} */ (deriveCriminalStructure(town(seed)));
+      const t = town(seed);
+      const row = /** @type {{ key: string, note: string }} */ (deriveCriminalStructure(t));
       expect(row.key, `${seed}: the key stays as T28 ruled it`).toBe('organized');
-      expect(row.note, `${seed}: the rival-gangs note`).toBe(RING_AMONG_RIVAL_GANGS_NOTE);
+      // ROUND 2 (2026-12-25): the gangs that back the one power at the head of the crime are no rivals of it; beside a second power they are
+      expect(row.note, `${seed}: the gangs serve the head`).not.toBe(RING_AMONG_RIVAL_GANGS_NOTE);
+      const second = { ...t, powerStructure: { ...t.powerStructure, factions: [...t.powerStructure.factions, { faction: 'The Night Hands', category: 'criminal', power: 4 }] } };
+      expect(deriveCriminalStructure(second)?.note, `${seed}: the rival-gangs note`).toBe(RING_AMONG_RIVAL_GANGS_NOTE);
     });
     expectNoSeedFailures(failures);
   }, 600_000);

@@ -194,7 +194,7 @@ function drawsOnOf(deps) {
 function FlowLine({ steps }) {
   const shown = steps.filter((step) => step.length > 0);
   if (shown.length < 2) return null; // the resource alone is the entry's own name: it prints once
-  return <p className="lk-ledger-line">{shown.map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{step.map(printedName).join(', ')}</span></React.Fragment>)}</p>;
+  return <p className="lk-ledger-line">{shown.map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{townPrinted(step.map(printedName).join(', '))}</span></React.Fragment>)}</p>;
 }
 
 /** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */
@@ -255,7 +255,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
   const deskProse = economyDeskRead(r, { publicDossier, playerView, publicSite: 'economy:resources', tier: r?.tier });
   const gapLines = resourceGapLines(r);
   const groups = ledgerEntriesOf(r);
-  const strengths = strengthsOf(res);
+  const strengths = strengthsOf(r);
   const g = groundsOf(r);
   const exportsShown = exportsOf(res, r);
   const any = groups.unexploited.length > 0 || groups.partial.length > 0 || groups.full.length > 0 || groups.failed.length > 0;

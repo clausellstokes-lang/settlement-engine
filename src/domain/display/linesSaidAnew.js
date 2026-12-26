@@ -72,11 +72,18 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Who speaks for the place to outsiders', 'What outsiders are told about the place'], ['over who speaks for the place to outsiders', 'over what outsiders are told about the place'],
   // a steady council, beside a rule that nobody trusts (119)
   ['They are steady, though an elected council would answer to more people.', 'An elected council would answer to more people.'], ['settle its common business by consensus. They are steady at it.', 'settle its common business by consensus.'],
+  // merchants who outvote the craftsmen, where neither sits in a council (R1 TIES); the stored words are the server's too (migration 260)
+  ['The merchants consistently outvote them on pricing and labour standards', 'The merchants usually get their way over them on prices and wages'],
+  // the only one named of a power, beside other powers that lose as well (R1 TIES)
+  ['the only one named here of a power that loses by the crisis', 'the only one named here of their own power, which loses by the crisis'],
   // an ailing ruler who names an heir, where the ruler is well and is chosen (81); a captain who sells, where the captain does not (104)
   ['The ailing ruler wants a final errand completed before naming a successor', 'Someone who hopes to lead next wants an errand done quietly before people choose'],
   ['A guard captain is on the payroll of the criminal network', 'One of the watch is on the payroll of the criminal network'],
   // ROUND 2, force (2): "a quarrel goes to whoever can hit harder", beside those who settle quarrels
   ['The law here is slow and easily outbid. A quarrel goes to whoever can hit harder or pay more for protection.', 'The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer.'],
+  // R1 CRISIS (9, 13): nobody over them, beside a first and a second of their own; no place in politics, beside a say that nobody can pass over
+  ['Small groups of people who already knew one another, with nobody over them all.', 'Small groups of people who already knew one another, each knowing little of the rest.'],
+  ['They have no place in politics yet, but they stick together', 'They hold no office yet, but they stick together'],
 ]));
 
 /** The old words that hold a name, and the new. @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -89,13 +96,15 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   // two on one side in every quarrel, where their powers quarrel (260)
   [/\bIn every quarrel this place has, /, 'In most quarrels here, '],
   // an event that decided who rules, where the rule rests on another ground (146); no single master, where one rules (79)
+  // two powers that vote together, where they have no vote (R1 TIES)
+  [/ vote together (against |whenever trade is at stake)/, ' side together $1'],
   [/ decided who holds power here, and every household/, ' changed who has a say here, and every household'],
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
   // ROUND 2, force (2): "the only authority here", beside a government and those who settle quarrels
   [/\bSomeone is looking for a legitimate authority to settle a dispute\. The only "authority" here is ([^.]+)\./, 'Someone wants a dispute settled, and does not trust $1 to do it fairly.'],
 ]));
 
-const HINT = /slow and easily outbid|legitimate authority to settle|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
+const HINT = /nobody over them all|no place in politics yet|outvote them|vote together|only one named here|slow and easily outbid|legitimate authority to settle|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

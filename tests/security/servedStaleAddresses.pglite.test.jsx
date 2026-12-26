@@ -15,12 +15,14 @@
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, waitFor } from '@testing-library/react';
 import { chainDb } from './migrationChainPglite.js';
 import { servedRoads, opensAny } from './servedRecordPglite.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { unseenVeilAddresses, veilCardsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
+import { loadPowerSays } from '../../src/lib/powerSays.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -135,6 +137,8 @@ let db;
 let HIDES;
 let PLAIN;
 beforeAll(async () => {
+  await loadVoices(); // the people's lines and the powers' are fetched by the first page drawn: here, so that the pages compared both have them
+  await loadPowerSays();
   ({ db } = await chainDb());
   served = await servedRoads(db);
   H.rpc = async (fn, args) => {
@@ -164,7 +168,16 @@ async function serve(rec, overrides) {
   return { slug, gallery, link };
 }
 const pages = async (slug) => [await fetchPublicDossier(slug), await fetchPartyLinkDossier(`${slug}-link`)];
-const html = (d) => { const { container, unmount } = render(<PublicDossierView dossier={d} showHeader={false} />); const out = container.innerHTML; unmount(); return out; };
+// read once the page has opened, and without the numbers React gives its parts in the order they are drawn (`_r_5_`): they differ between two draws of one page
+const html = async (d) => {
+  const { container, unmount } = render(<PublicDossierView dossier={d} showHeader={false} />);
+  await waitFor(() => { if (container.querySelector('[aria-busy=true]') || !container.querySelector('[role="tabpanel"]')?.textContent) throw new Error('the page is opening'); }, { timeout: 20_000 });
+  const out = container.innerHTML.replace(/_r_[0-9a-z]+_/g, '_r_');
+  unmount();
+  expect(out.length, 'the page, not its opening').toBeGreaterThan(8000);
+  return out;
+};
+const htmls = async (ds) => { const out = []; for (const d of ds) out.push(await html(d)); return out; };
 
 describe('(o) every address a maker\'s hide holds names a card the served page draws, whenever the hide was written', () => {
   it('on both roads, from the DM\'s view and the players\', after each change of the town; the controls carry none', async () => {
@@ -200,7 +213,7 @@ describe('(p) an entry left out addresses nothing on the served page', () => {
       const withIt = await pages(s.slug);
       H.extra = null;
       expect(withIt.map((d) => d.settlement), `${c.label}: the page's record`).toEqual(without.map((d) => d.settlement));
-      expect(withIt.map(html), `${c.label}: the rendered page`).toEqual(without.map(html));
+      expect(await htmls(withIt), `${c.label}: the rendered page`).toEqual(await htmls(without));
     }
     expect(tried).toBeGreaterThan(0);
   }, 1_800_000);

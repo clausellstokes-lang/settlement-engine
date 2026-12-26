@@ -301,8 +301,8 @@ export function buildThreatAssessment(r) {
   /** @type {Array<[string, ReadonlyArray<string>]>} */
   let milLines = [];
   if (hasWalls && hasGarrison) {
-    // SLIPS (17, 179): the siege clause reads the months the Food endurance line prints; where they carry a long siege it is not said
-    milLines = [[`${palisade ? 'A palisade' : 'Walls'} and a professional garrison make raiders and most armies think twice${openHarbour(r) ? ' about coming by land' : ''}${longSiegeFed(r) ? '' : ', but the food would not last a long siege'}.`, ['STRONG', 'ADEQUATE']]];
+    // no word of the food here: the page's one reading of the stores is the Food endurance line (the owner's word of 2026-11-03)
+    milLines = [[`${palisade ? 'A palisade' : 'Walls'} and a professional garrison make raiders and most armies think twice${openHarbour(r) ? ' about coming by land' : ''}.`, ['STRONG', 'ADEQUATE']]];
   } else if (hasWalls && hasMilitia) {
     milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed citizens can turn raiders away, but they are not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
       [palisade ? 'A palisade and armed citizens who know how to hold it.' : 'Walls and armed citizens who know how to hold them.', ['STRONG']]];
@@ -326,7 +326,8 @@ export function buildThreatAssessment(r) {
     milLines = [[armyHere ? 'No walls, and no force that could keep an army out.' : `No walls and no garrison. An army could not be kept out${whyPassedBy(r)}.`, ['WEAK', 'CRITICAL']],
       [armyHere ? 'No walls, and no force that could keep an army out.' : someoneArmed(r) ? 'No walls or garrison. There is enough here to turn away raiders, but not an army.' : unarmedLine(r), ['ADEQUATE']]]; // ROUND 2 (4)
   }
-  const mil = invasionNow(r) ?? (crisis.has('under_siege') ? null : invasionTooFew(r)) ?? trueUnder(milLines, milBand); // ROUND 2 (4, 6)
+  const milSaid = invasionNow(r) ?? (crisis.has('under_siege') ? null : invasionTooFew(r)) ?? trueUnder(milLines, milBand); // ROUND 2 (4, 6)
+  const mil = crisis.has('occupied') ? milSaid : saidOfTheirArms(milSaid, r); // under an occupation the arms and the works are the occupiers'
   result.push({
     label: 'Invasion & War',
     color: milColor,
@@ -450,14 +451,6 @@ import { INSTITUTION_KIND_PATTERNS } from '../facts/institutions.js'; import { l
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
 
 /**
- * WHETHER THE FOOD IN STORE CARRIES A LONG SIEGE (17, 179, 207, 238, 284): half a year or more at full rations, by the months the
- * Food endurance line prints two lines below (`storesMonths.js`, the atom `stores`). The Invasion row's desk line ("a long siege
- * would be another matter") declares the same atom, so the three speak of one store.
- * @param {unknown} r @returns {boolean}
- */
-export const longSiegeFed = (r) => atomHolds('stores: \u2265 6', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) === true;
-
-/**
  * CAN THE PLACE SEE OFF A RAID (17, 32, 121)? The answer the Invasion & War row gives in every branch above: yes where its band is
  * Adequate or better, and at Weak where a garrison, a militia or a hired company stands ("could turn raiders away", "would do well
  * against raiders"). The posture's lines that say the place could not hold off a raid read it (`postureLineDisqualifiers.js`).
@@ -494,7 +487,7 @@ export const moneyShortShown = (r) => nothingLaidByShown(r)
   && atomHolds('prosperity: \u2265 moderate', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { courtOfLaw, judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } from './defenceTruths.js';
+import { armsShortHere, courtOfLaw, judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } from './defenceTruths.js';
 
 /**
  * WHETHER A RAID GETS THROUGH (5): only where the Invasion & War row says so, Weak or Critical with nobody to see it off. Where the band
@@ -510,7 +503,9 @@ export function raidGetsThrough(r) {
 /** An unwalled place with nobody under arms whose band is Adequate (5): what stands there, and no force. @param {unknown} r @returns {string} */
 function unarmedLine(r) {
   const magic = defenceHoldsArcane(/** @type {never} */ (r));
-  const quiet = String(/** @type {{ config?: { monsterThreat?: unknown } | null } | null} */ (r)?.config?.monsterThreat ?? '') === 'heartland';
+  // the country is quiet by its ground, and while no crisis of the threat family stands
+  const quiet = String(/** @type {{ config?: { monsterThreat?: unknown } | null } | null} */ (r)?.config?.monsterThreat ?? '') === 'heartland'
+    && atomHolds('crisis: threat', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;
   const stands = magic ? 'Raiders would have to reckon with the magic here, but an' : quiet ? 'The country around is quiet, but an' : 'An';
   return `No walls, and nobody under arms. ${stands} army could not be kept out.`;
 }
@@ -532,3 +527,9 @@ function careBesideTheMark(care, r) {
 }
 import { defenceAsManned } from '../facts/worksManned.js';
 import { beastsNow, beastsTooFew, invasionNow, invasionTooFew, organizedCrimeStands } from './forceTruths.js'; // ROUND 2 (force.md beside docs/chair/2026-12-25/round-2/ORDER.md)
+
+/** R1 CRISIS (the chair's round 2, class 1): what the row says of the force, where the force goes short of arms. @param {string} said @param {Parameters<typeof armsShortHere>[0]} r @returns {string} */
+function saidOfTheirArms(said, r) {
+  if (!said || !armsShortHere(r)) return said;
+  return `${said.replace('There is enough here to turn away raiders, but not an army.', 'Those who would stand here might turn away raiders, but not an army.')} The defenders are short of arms.`;
+}

@@ -18,6 +18,7 @@
 import { factsOf } from './factsOf.js';
 import { owesDebtShown } from '../display/solvencyShown.js';
 import { judgesByNameOf, templeByName } from '../display/defenceTruths.js';
+import { gangsServeTheHead } from '../display/gangsOfTheHead.js';
 
 /**
  * @param {unknown} settlement
@@ -32,6 +33,7 @@ export function deskFactsOf(settlement) {
     ...Object.getOwnPropertyDescriptors(read),
     placeDebt: { enumerable: true, get: () => owesDebtShown(settlement) },
     sacredHouse: { enumerable: true, get: () => read.sacredHouse || templeByName(settlement) },
+    rivalRings: { enumerable: true, get: () => (read.rivalRings === true && gangsServeTheHead(settlement) ? false : read.rivalRings) }, // ROUND 2 (3)
     courtSits: { enumerable: true, get: () => read.courtSits || byName() },
     courtOrGaol: { enumerable: true, get: () => read.courtOrGaol || byName() },
     defence: { enumerable: true, get: () => (read.defence?.court === false && byName() ? Object.freeze({ ...read.defence, court: true }) : read.defence) },

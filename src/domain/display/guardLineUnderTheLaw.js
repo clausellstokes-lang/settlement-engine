@@ -90,7 +90,7 @@ export const SIEGE_ORDER_FRAME = Object.freeze({
   needs: Object.freeze([LAW_ANSWERS_ATOM]),
   /** @param {string} subject the writer's own subject @returns {string} */
   // the chair's read of 4275a997d (2026-11-17): the clause prints for a charter hall alone, so the twin presumes only the siege
-  twin: (subject) => `${subject} ${subject === 'Those holding the place' ? 'hold' : 'holds'} out, but order among the people has gone, and things get worse as the food runs down`,
+  twin: (subject) => `${subject} ${subject === 'Those holding the place' ? 'hold' : 'holds'} out, but order among the people has gone, and things get worse`,
 });
 
 /**
@@ -189,13 +189,16 @@ export function safetyLineAsPrinted(text, record) {
   }
   // the force's one reading (`orderForce.js`), not a word of the line, decides; a line without the claim is left as it is
   const f = orderForceOf(record);
+  // ROUND 1 (6): a muster that thins is asked first, on the line as stored, so it never overwrites the sentence of the militia alone
+  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps no regular patrol.');
   if (f.count.militia > 0 && f.count.garrison === 0 && f.count.watch === 0) out = out.replace(MILITIA_PRESENT, MILITIA_TURNS_OUT);
-  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps the peace.'); // ROUND 1 (6)
   // BAR7-ORDER (9a.order, C5430): the siege's order clause reads the band the page prints, as the guard line does
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
   }
-  return orderUnderOccupiers(out, record); // ROUND 2 (4): last, for the occupiers' order asks nothing of the place's own law
+  // R1 CRISIS, class 1: a company whose work the crisis stopped protects nobody for pay; the table's next line stands in its place
+  if (HIRED_FOR_PAY.some(([was]) => out.includes(was)) && hireStoppedBy(record, 'company')) out = HIRED_FOR_PAY.reduce((line, [was, is]) => line.replace(was, is), out);
+  return orderUnderOccupiers(crisisLineHere(storesLeftToTheirHome(out), record), record); // R1 CRISIS, class 3: no "new rules" where nobody made any; ROUND 2 (4): the occupiers last
 }
 
 // ─── BAR7-ORDER (BRIEF-BAR7's BAR7-ORDER item 2, the audit's low.hook-party, and the chair's read of 4275a997d; vetoable by
@@ -309,19 +312,20 @@ export function guardLineUnderTheForce(text, record) {
       out = `The ${p[1]} ${many ? 'are' : 'is'} thinly kept${kit}${p[3] || ''}.${out.slice(p[0].length)}`;
     }
   }
+  out = hiredLineShown(out, record);
   if (orderForceOf(record).payCut) {
     for (const [re, to] of PAY_CUT_TWINS) {
       const g = /** @type {RegExp} */ (re).exec(out);
       if (g) { out = /** @type {(g: string[]) => string} */ (to)(g) + out.slice(g[0].length); break; }
     }
   }
-  return out;
+  return armsShortHere(record) ? withoutTheirArms(out) : out; // R1 CRISIS (the chair's round 2, class 1)
 }
 
 /** (d) 6d-paid: the funded reason (`structuralValidator.js :: FUNDED_EMBATTLED`) and its twins where nobody of the force is paid. */
 export const FUNDED_EMBATTLED_SHOWN = lineText({ text: 'Embattled region. Fortification and forces are present and paid, but the pressure on them never lets up.', needs: ['force: paid'] });
 export const FUNDED_EMBATTLED_VOLUNTEERS = lineText({ text: 'Embattled region. Fortification is kept and volunteers turn out, but the pressure on them never lets up.', needs: ['force: volunteers'] });
-export const FUNDED_EMBATTLED_NO_FORCE = lineText({ text: 'Embattled region. Fortification is kept in repair, but the pressure on it never lets up.', excludes: ['force: kept'] });
+export const FUNDED_EMBATTLED_NO_FORCE = lineText({ text: 'Embattled region. Fortification stands, but the pressure on it never lets up.', excludes: ['force: kept'] });
 
 /**
  * A defence vulnerability's reason as printed: "forces are present and paid" only where a paid force stands.
@@ -379,8 +383,49 @@ function peopleNamesOf(record) {
   return (Array.isArray(npcs) ? npcs : []).map((n) => /** @type {{ name?: unknown } | null} */ (n)?.name).filter((n) => typeof n === 'string' && n !== '').map(String).sort((a, b) => b.length - a.length);
 }
 
+/**
+ * R1 CRISIS, class 1: THE HIRED SWORDS WHERE THE CRISIS STOPPED THEIR WORK. The safety writer names the hired company from the
+ * roster alone; Services says beside it that the company's hire is stopped (`hiredAtWork.js`, the one reading). There the line that
+ * has them back the garrison is not said, and the line that has them keep the peace says what the page's own Defence line says.
+ * Print only: the stored line stays as drawn.
+ */
+const HIRED_BACK = / Hired swords back the garrison(?: when the purse allows)?\./;
+const HIRED_KEEP = /^(?:There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for\.|A hired company is on the books and comes when it is called, but there is hardly the coin to keep it\.|A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community\.|The mercenary company (?:exists on paper|is thinly kept)[^.]*\.(?: [^.]+\.)? Susceptible to bribery; enforcers who can be bought by whoever has coin\.|The mercenary company is well organized, and it works for the rulers' purses and for whoever pays it\.|Some of the mercenary company take bribes from whoever has coin\.)(?: If the pay stops, the company goes\.)?/;
+/** The merchants' own companies, beside a guard or alone (`safetyProfile.js`, the merchants' branch): hired swords too. */
+const HIRED_BY_MERCHANTS = /((?:keep|maintain) their own mercenary companies(?: beside the [^.:]+)?): they protect only people with the right connections\./;
+/** The court's sentences that say who catches (`COURT_AND_PRISON`, `COURT_NO_PRISON`), where the company is the only force. */
+const HIRED_CATCH = / Offenders the mercenary company catches /;
+/** A charter hall alone, where a siege has stopped its bounties: the hall catches nobody either. */
+const CHARTER_KEEPS = /^The adventurers' charter hall (?:sends people out against threats|takes bounty work against threats, (?:as far as the purse runs|but the coin for bounties runs short))\.(?: It deals with monsters and serious trouble, but seldom with ordinary crime\.)?/;
+const CHARTER_CATCH = / Offenders the adventurers' charter hall catches /;
+/** @param {string} text @param {unknown} record @returns {string} */
+function hiredLineShown(text, record) {
+  if ([CHARTER_KEEPS, CHARTER_CATCH].some((re) => re.test(text)) && hireStoppedBy(record, 'charter')) return text.replace(CHARTER_KEEPS, CHARTER_IDLE).replace(CHARTER_CATCH, ' Offenders ');
+  if (![HIRED_BACK, HIRED_KEEP, HIRED_BY_MERCHANTS, HIRED_CATCH].some((re) => re.test(text)) || !hireStoppedBy(record, 'company')) return text;
+  return text.replace(HIRED_BACK, '').replace(HIRED_KEEP, HIRED_IDLE).replace(HIRED_BY_MERCHANTS, '$1, but the occupiers allow them no work.').replace(HIRED_CATCH, ' Offenders ');
+}
+/** The same company at the gates. Asked in the late step (`gatesAndTheWater`), after a player's page has answered the clause on the houses it shows. */
+const HIRED_AT_THE_GATES = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/ Everyone comes and goes by the gates, so smugglers have to get past the mercenary company\./, ' Everyone who comes by road comes through the gates.'],
+  [/ The mercenary company keeps the gates, but smugglers have ways in beneath the walls\./, ' Smugglers have ways in beneath the walls.'],
+  [/ The walls leave few ways in, so smugglers have to get past the mercenary company\./, ' The walls leave few ways in.'],
+]));
+/** @param {string} text @param {unknown} record @returns {string} */
+const gatesWithoutTheHired = (text, record) => (HIRED_AT_THE_GATES.some(([was]) => was.test(text)) && hireStoppedBy(record, 'company')
+  ? HIRED_AT_THE_GATES.reduce((out, [was, is]) => out.replace(was, is), text) : text);
+/** The safety writer's lines on a company that keeps the peace alone (`safetyProfile.js`, the Unsafe and the Dangerous band), each with the table's next line. */
+const HIRED_FOR_PAY = Object.freeze(/** @type {Array<[string, string]>} */ ([
+  ['The mercenary company protects those who pay it and nobody else.', 'There is no guard worth the name.'],
+  ['The mercenary company behaves like one more gang.', 'There is no law enforcement to speak of.'],
+]));
+/** VETOABLE wording. */
+export const HIRED_IDLE = 'There is no standing guard, and the occupiers allow the hired company no work.';
+/** VETOABLE wording. */
+export const CHARTER_IDLE = 'There is no standing guard, and the siege has stopped the bounty work of the charter hall.';
+import { hireStoppedBy } from './hiredAtWork.js'; import { crisisLineHere } from './crisisLinesHere.js';
+
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { comesByWater, courtSaidByItsName, musterThins } from './defenceTruths.js';
+import { armsShortHere, comesByWater, courtSaidByItsName, musterThins } from './defenceTruths.js';
 import { migrationOf } from '../facts/migration.js';
 
 /** (6) The Safe line's sentences that say the militia comes when it is called, beside a muster that thins each season. */
@@ -414,7 +459,27 @@ const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
 /** @param {string} text @param {unknown} record @returns {string} */
 export function gatesAndTheWater(text, record) {
   if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text)) return text;
-  return gatesAsTheyStand(comesByWater(record) ? BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text) : text, record);
+  return gatesWithoutTheHired(gatesAsTheyStand(comesByWater(record) ? BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text) : text, record), record);
+}
+
+// ── R1 CRISIS (the chair's round 2, class 1; 2026-12-25) ── at the END, so no cited line above moves.
+/**
+ * THE GUARD'S LINE BESIDE ITS OWN WANT OF ARMS. The safety writer calls the force well equipped by its pay and the wealth of the place, and the same
+ * force's entry on Institutions says that it is short of arms (`supplyOfHouse`), with a crisis or without one: an import of iron taken
+ * off is enough. The claim gives way and the rest of the line stands; the pay-cut twins above are read here too. Print only.
+ */
+const ARMED_CLAIMS = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/^The (.+?) (is|are) well paid, well equipped and (patrols?) properly\./, 'The $1 $2 well paid and $3 properly, but short of arms.'],
+  [/^The (.+?) (is|are) well paid and well equipped, but /, 'The $1 $2 well paid but short of arms, and '],
+  [/^The (.+?) (is|are) disciplined, paid in full and properly equipped\. Effective in a fight; vulnerable/, 'The $1 $2 disciplined and paid in full, but short of arms. Vulnerable'],
+  [/^The (.+?) (is|are) well equipped and (patrols?) properly, though the pay for keeping order is being cut\./, 'The $1 $3 properly, though arms are short and the pay for keeping order is being cut.'],
+  [/^The (.+?) (is|are) well equipped, though short of pay, and /, 'The $1 $2 short of arms and of pay, and '],
+  [/^The (.+?) (is|are) disciplined and properly equipped, though the pay for keeping order is being cut\. Effective in a fight; vulnerable/, 'The $1 $2 disciplined, though arms are short and the pay for keeping order is being cut. Vulnerable'],
+]));
+/** @param {string} text @returns {string} */
+function withoutTheirArms(text) {
+  const claim = ARMED_CLAIMS.find(([was]) => was.test(text));
+  return claim ? text.replace(claim[0], claim[1]) : text;
 }
 
 // ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/force.md, class 2) ── at the END, so no cited line above moves.
@@ -449,3 +514,11 @@ function wagesOfNobody(text, record) {
   const row = NO_WAGE.find(([re]) => re.test(text));
   return row && orderForceOf(record).volunteers ? text.replace(row[0], row[1]) : text;
 }
+
+/**
+ * STORED FOOD HAS ONE READING ON THE DEFENCE PAGE, the Food endurance line (the owner's word of 2026-11-03): the siege's order clause ends
+ * before it says how the food is going. Asked last, after the band's twin. The stored line stays as drawn. @param {string} text @returns {string}
+ */
+const storesLeftToTheirHome = (text) => text
+  .replace(/\bmore harshly as the food runs down/, 'harshly')
+  .replace(/ as the food runs down/g, '');

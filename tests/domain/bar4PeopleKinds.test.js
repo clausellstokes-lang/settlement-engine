@@ -105,7 +105,8 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // lowest of its family whose pair has a warm mentorship first and a respect's tie second
   // RE-KEYED BY IDENTITY 2026-12-23 (d4c98b156a: the cultures): the same seed is still the lowest of its family with that pair, under new names (was Jayadatta and
   // Vasantalekhādevī of Panchcheri), a lifelong mentorship first and a respect's tie second
-  ['C18833', 'bar0-hamlet-calm-rand-11', 'Dogo lost a fortune and has not spoken to Hafsatu daughter of Danladi since.', "Hafsatu daughter of Danladi would sooner have Dogo's word than a written contract."],
+  // RE-AIMED 2026-12-25 (R1 TIES: nobody swears by the word of one whose card says it does not hold): the same tie, the next line of its list
+  ['C18833', 'bar0-hamlet-calm-rand-11', 'Dogo lost a fortune and has not spoken to Hafsatu daughter of Danladi since.', "Hafsatu daughter of Danladi and Dogo argue but trust each other's judgement."],
   // a successor drawn only where the place can pass (TI1): the index resolves to another of the pool's own lines
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's PD1): the pair keeps its drawn index 7 (as before the round) and prints the successor line's TWIN
   // (`mentor_legacy.desc#7`, where the two share no place); at f19c3b28b the gate had re-drawn it to desc#4's twin ("…spent seven years…")
@@ -130,7 +131,8 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-calm-rand-25, Anangamanjaridevi on Nagabhata's credit
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-town-calm-rand-21, Ernst Sauter on Jutta Schnitzerin's credit; the lowest of its family that draws the line
   // RE-KEYED BY IDENTITY 2026-12-25: the same town, line and lender; its debtor in office is Chimalxochitl now (was Tlohui; red before the wording pass)
-  ['C37293', 'bar0-town-calm-rand-3', "Chimalxochitl governs on Poton's credit.", "Chimalxochitl holds office on Poton's credit."],
+  // RE-AIMED 2026-12-25 (R1 TIES: the place's own debt is told of one who rules it): was bar0-town-calm-rand-3; the lowest r2r-town that prints the line
+  ['C37293', 'r2r-town-25', "Uday son of Tilakarāja governs on Rahila son of Gayāpāla's credit.", "Uday son of Tilakarāja holds office on Rahila son of Gayāpāla's credit."],
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-metropolis-calm-rand-21; the lowest of its family that draws the line
   ['C23720', 'bar0-metropolis-calm-rand-8', 'a good ear on the waterfront.', 'a good ear at the berths.'],
 ]);
