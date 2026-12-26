@@ -10,6 +10,7 @@
  *   5. the gap's colour by severity (`gc`): gapStripeOf;
  *   6. the exports' sort by value then good (`vOrder`) and the value's colour (`valColor`): exportsOf, valColor.
  */
+import { strengthsShown } from '../../../domain/display/strengthsShown.js';
 import { exportPotentialShown } from '../../../domain/display/exportPotentialShown.js';
 import { swatch } from '../../../design/tokens.js';
 import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
@@ -52,8 +53,8 @@ export function cardStripeOf(stage, besieged = false) {
 }
 
 // ── 3 · the strengths (the terrain head's sort) ──
-/** @param {any} res @returns {string[]} */
-export const strengthsOf = (res) => (res.economicStrengths?.length > 0 ? orderByName(res.economicStrengths, (x) => String(x || '')) : []); // A to Z (the owner's word of 2026-12-12)
+/** @param {any} r the settlement @returns {string[]} */
+export const strengthsOf = (r) => orderByName(strengthsShown(r), (x) => String(x || '')); // A to Z (the owner's word of 2026-12-12)
 
 // ── 4 · the grounds (the Nearby Resources IIFE, unchanged) ──
 /** @param {any} r */

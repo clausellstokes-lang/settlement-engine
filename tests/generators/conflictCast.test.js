@@ -21,7 +21,7 @@ const ALL_ISSUES = [...BASE_ISSUES, ...Object.values(STRESS_ISSUES).flat()];
  * that uses the words must hold one of the kinds in its cast or in what it touches.
  */
 const POWER_WORDS = [
-  { words: /\bguild/i, kinds: ['economy'] },
+  { words: /\bguild/i, kinds: ['economy', 'craft'] }, // R1 CRISIS (2026-12-25): the workshops are a kind of their own
   { words: /\b(?:merchant|trader|craft)/i, kinds: ['economy'] },
   { words: /\b(?:church|temple|clergy|priest|religious|tithe)/i, kinds: ['religious'] },
   { words: /\b(?:military|conscription|garrison|soldier|guard)\b/i, kinds: ['military', 'governing', 'government', 'council'] },

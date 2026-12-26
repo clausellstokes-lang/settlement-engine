@@ -7,7 +7,7 @@
  *
  * @enforced-by tests/foundry/journalHeldPassages.test.js
  */
-import { churchLineShown } from '../domain/display/churchLinesElsewhere.js';
+import { arrivalSceneShown } from '../domain/display/arrivalSceneShown.js';
 
 /** A passage as a quotation, each paragraph its own. @param {string} heading @param {unknown} text @param {(v: unknown) => string} esc @returns {string | null} */
 function passage(heading, text, esc) {
@@ -29,5 +29,5 @@ export function narratedPassage(vm, tab, esc) {
  * @param {any} vm @param {(v: unknown) => string} esc @returns {string | null}
  */
 export function arrivalPassage(vm, esc) {
-  return passage('Arrival scene', vm?.overview?.arrivalScene || churchLineShown(vm?.active?.arrivalScene, vm?.active), esc);
+  return passage('Arrival scene', vm?.overview?.arrivalScene || arrivalSceneShown(vm?.active?.arrivalScene, vm?.active), esc);
 }

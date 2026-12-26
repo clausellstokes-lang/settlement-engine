@@ -11,6 +11,7 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()), persistSaveUpdate: async () => true }));
 
 import { useStore } from '../../src/store/index.js';
+import { groundStands } from '../../src/domain/facts/groundsStanding.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { resourcesOfLand, resourceStateOf } from '../../src/domain/townEdit/placeFit.js';
@@ -58,7 +59,8 @@ describe('"Change resources"', () => {
 
   test('added, set, set back, taken out, and saved in one press', async () => {
     const { container, page } = await open();
-    const [more] = absent; const [first, second] = OWN;
+    // 2026-12-25 (round 2, road, class 5): the first that this land can hold, since the sea's fishing grounds count at the sea alone
+    const more = absent.find((k) => groundStands(TOWN.config, k)); const [first, second] = OWN;
     fireEvent.click(named(page, more));
     await saveReady(container);
     fireEvent.focus(named(page, more));

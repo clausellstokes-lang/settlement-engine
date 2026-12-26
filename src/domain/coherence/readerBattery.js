@@ -23,6 +23,7 @@
  * Pure.
  */
 
+import { groundsStandingOf } from '../facts/groundsStanding.js';
 import { ROLE_CLASS, classOfRole, holdsOffice, shareTradeOrOffice, exemptedVerdict, seatFactions, PRESUMING_KINDS, factionRoleFits } from '../roles/roleClass.js';
 import { factsOf } from '../facts/factsOf.js'; // CENSUS-1c unit 6c: the market, watch and guard answers
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
@@ -96,7 +97,7 @@ const GAP_FILLER = new Set(['from', 'with', 'water', 'that', 'this', 'their', 'o
 function recordHoldsGood(s, good) {
   const es = s?.economicState || {};
   const depleted = new Set(Array.isArray(s?.config?.nearbyResourcesDepleted) ? s.config.nearbyResourcesDepleted : []);
-  const nearby = (Array.isArray(s?.config?.nearbyResources) ? s.config.nearbyResources : []).filter((/** @type {unknown} */ k) => !depleted.has(k));
+  const nearby = groundsStandingOf(s?.config).filter((/** @type {unknown} */ k) => !depleted.has(k));
   const food = es.foodSecurity?.foodRecord || {};
   const held = [...(es.localProduction || []), ...(es.primaryImports || []), ...(es.primaryExports || []), ...nearby, ...(food.foodSources || [])]
     // "precious stones" are gems, not a quarry's stone (soak1k-316 at 1,000).

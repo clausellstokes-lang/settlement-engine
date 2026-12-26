@@ -146,7 +146,8 @@ const UNWALLED = ['r2r-town-52', 'rr3-town-religious_conversion-rand-1', 'rr3-to
 // TAIL-CORPUS-DEF-4 (U2, 2026-11-15): re-keyed by identity: rand-4 now draws DS-DEF-1 readiness STRONG v6, the threat line
 // 7a2774754 / 47f8bdd8e (W2-WRITE-3) added; rand-8 is a walled monster-pressure town with its watch that keeps the line
 // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rand-8 draws another pool now; the lowest walled one with its watch that keeps the line is rand-16
-const WALLED_KEEPS = 'rr3-town-monster_pressure-rand-16';
+// RE-KEYED 2026-12-25 (R1 CRISIS: the line asks the upkeep too): rand-16 pays less than its walls need; the lowest whose upkeep is paid in full is rand-2
+const WALLED_KEEPS = 'rr3-town-monster_pressure-rand-2';
 const NAMES_WORKS = /the works are kept up|the approaches are watched/;
 /** The watch half alone: the walled town's own record with its watch and garrison taken off the roster. */
 const UNWATCHED_FROM = 'rr3-town-slave_revolt-rand-5';
@@ -160,7 +161,7 @@ const offTheRoster = (s) => ({ ...s, institutions: (s.institutions || []).filter
  * record with ONLY its walls taken off the roster, so that 'no walls' alone keeps the line off: its watch stands, no
  * siege, no occupation, the guard not on paper, its supply not short. The plant ('no walls' off) reds it.
  */
-const UNWALLED_MADE = 'rr3-town-monster_pressure-rand-16 with its walls taken off the roster';
+const UNWALLED_MADE = 'rr3-town-monster_pressure-rand-2 with its walls taken off the roster';
 const wallsOffTheRoster = (s) => ({ ...s, institutions: (s.institutions || []).filter((inst) => !standingDefenseForces({ ...s, institutions: [inst] }).walls.present) });
 const recordSeed = (seed) => (seed === UNWATCHED ? UNWATCHED_FROM : seed === UNWALLED_MADE ? WALLED_KEEPS : seed);
 describe('a posture line that names works or a watch reads the roster (F3)', () => {

@@ -102,7 +102,7 @@ export const SEARCH_LIST_GROUPS = Object.freeze([
   row(['cathedral', 'temples', 'high priest', 'big church'], ['Grand temple', 'Great temple', 'Houses of worship', 'Religion']),
   row(['monk', 'monks', 'abbey', 'priory', 'convent', 'nun', 'nuns', 'abbot', 'cloister', 'monastery', 'friar'], ['Monastic house', 'Monasteries', 'Major monasteries', 'Holy sanctuary']),
   row(['pilgrim', 'pilgrims', 'pilgrimage', 'shrine', 'shrines', 'holy site', 'holy place'], ['Wayside shrine', 'Great temple', 'Grand temple', 'Monastic house', 'Holy sanctuary', 'Pilgrim hospitality']),
-  row(['cemetery', 'tomb', 'tombs', 'crypt', 'crypts', 'grave', 'graves', 'gravedigger', 'catacombs', 'funeral', 'undertaker', 'mausoleum', 'necropolis', 'bury dead', 'morgue'], ['Graveyard', 'Burial grounds', 'Burial grounds and charnel house', 'Burial ground', 'Outer cemeteries']),
+  row(['cemetery', 'tomb', 'tombs', 'crypt', 'crypts', 'graves', 'gravedigger', 'catacombs', 'funeral', 'undertaker', 'mausoleum', 'necropolis', 'bury dead', 'morgue'], ['Graveyard', 'Burial grounds', 'Burial grounds and charnel house', 'Burial ground', 'Outer cemeteries']),
   row(['tavern', 'tavern keeper'], ['Taverns', 'Alehouse', 'Ale house', 'Inns and taverns (district)', 'Wayside inn']),
   row(['pub', 'bar', 'drink', 'drinks', 'saloon', 'barkeep', 'bartender', 'drunk'], ['Alehouse', 'Taverns', 'Ale house', 'Inns and taverns (district)', 'Wayside inn']),
   row(['blacksmith', 'smith', 'smithy', 'armorer', 'anvil', 'horseshoe', 'horseshoes'], ['Blacksmith', 'Blacksmiths', 'Specialized metalworkers', 'Resident smith (part-time)', 'Weapons and armour', 'Basic metalwork', 'Quality tools and weapons']),

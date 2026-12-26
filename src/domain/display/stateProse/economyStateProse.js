@@ -72,6 +72,7 @@
  *
  * @enforced-by tests/domain/economyStateProseDesk.test.js
  */
+import { strengthsShown } from '../strengthsShown.js';
 import { prosperityRank } from '../../../data/constants.js';
 import { compareCodepoint } from '../../deterministicSort.js'; import { LEANING_SHARE } from '../../magicReliance.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../../data/dossierStateProse/economy.generated.js';
@@ -522,14 +523,18 @@ export function tradeProfilePoolKey(eco) {
  * false, so a bare ladder would have fallen through to null by luck rather than by
  * decision — this says it out loud so a later `|| 0` cannot quietly turn "unmeasured" into
  * "clean".
+ *
+ * A SMALL FIGURE THAT IS A LARGE PLACE (ROUND 2, trade 8): where the row of crime stands among the first three of the incomes the page prints, and above
+ * another that earns, the trade is not "small" beside them: it is told by the pool of a good part. The place is asked, not the figure.
  * @param {{blackMarketCapture?: unknown}|null|undefined} safetyProfile
+ * @param {boolean} [amongFirst] `shadowAmongTheFirst` of the incomes as printed
  * @returns {string|null}
  */
-export function shadowEconomyPoolKey(safetyProfile) {
+export function shadowEconomyPoolKey(safetyProfile, amongFirst = false) {
   const capture = Number(safetyProfile?.blackMarketCapture);
   if (!Number.isFinite(capture)) return null;
   if (capture >= 30) return 'TIER: a large share off the books (≥30)';
-  if (capture >= 15) return 'TIER: significant off-book activity (≥15)';
+  if (capture >= 15 || (capture >= 3 && amongFirst)) return 'TIER: significant off-book activity (≥15)';
   if (capture >= 3) return 'TIER: minor shadow activity (≥3)';
   return null;
 }
@@ -700,6 +705,12 @@ export function criticalImportPoolKey(row) {
 
 /** The influence score (0..100) at which faith or magic is said to weigh on the town's money. */
 const INFLUENCE_WEIGHS_FROM = 60;
+
+/**
+ * The score of magic rests on what the world allows; it weighs on a place's dealings only where much of it is at hand.
+ * @param {string|null} key @param {unknown} settlement @returns {string|null}
+ */
+const weighsHere = (key, settlement) => (key?.endsWith('the practice of magic') && magicAtHandOf(settlement) !== 'plenty' ? null : key);
 
 /**
  * DS-ECO-12's income-weight lens (construction C10): the compound's religion and magic
@@ -881,7 +892,7 @@ export function economicStrengthsPoolKey(strengths) {
  * @returns {string|null}
  */
 export function strategicValuePoolKey(strategicValue) {
-  return text(strategicValue) ? "STRATEGIC VALUE: the generator's assessment, framed" : null;
+  return strategicValueNamed(strategicValue) ? "STRATEGIC VALUE: the generator's assessment, framed" : null;
 }
 
 /**
@@ -955,6 +966,10 @@ export function leadingExploitation(analysis) {
  * first, because the corpus itself says a town with nowhere to buy a meal is "unusual at any
  * size", then HEALING, whose pool says "at a size where one is assumed" and is therefore the
  * tier-conditional one of the two.
+ *
+ * TWO POOLS ARE CLOSED (ROUND 2, trade 5): a catalogue counts the empty KINDS of service, and says nothing of the houses the other pages miss (a market, a
+ * wall, a granary, a court). So "one thing is missing" was printed over a dozen, and "the town can do what a town this size ought to do" over the same.
+ * One empty kind has no line.
  * @param {ReadonlyArray<{key?: string}>|null|undefined} absences
  * @param {unknown} tier
  * @returns {string|null}
@@ -964,14 +979,7 @@ export function serviceCatalogPoolKey(absences, tier) {
   const keys = absences.map((row) => text(row?.key));
   if (keys.includes('food')) return 'THE FOOD GAP';
   if (keys.includes('healing')) return 'THE HEALING GAP';
-  if (keys.length === 0) {
-    return text(tier) === 'metropolis'
-      ? 'A METROPOLIS-TIER CATALOG, COMPLETE'
-      : 'COMPLETE FOR ITS TIER';
-  }
-  return keys.length === 1
-    ? 'ONE EXPECTED CATEGORY MISSING'
-    : 'SEVERAL EXPECTED CATEGORIES MISSING';
+  return keys.length > 1 ? 'SEVERAL EXPECTED CATEGORIES MISSING' : null;
 }
 
 /**
@@ -1141,7 +1149,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   // size ladder's bottom rung, and "subsistence living" is no source of that money. There the slot is left unfilled, so the
   // variants naming it are not drawn (anchored liveness) and the pool keeps the lines that never needed it. Law 1 fills it.
   // ROUND 1, wealth: nor is it filled where the grade and the income shares below it tell of another economy (`gradeFitsShares`).
-  const incomeRows = (readings.incomeFrom ? readings.incomeFrom.economicState : eco)?.incomeSources; // PDF-CURE D-13b: the rows the served page shows, on the public road
+  const incomeRows = incomeRowsToday(readings.incomeFrom ?? settlement); // each with its share of today's money, as the page prints it; PDF-CURE D-13b: the rows the served page shows, on the public road
   const headerSlots = (complexityDisplay === COMPLEXITY_LABEL.SUBSISTENCE && (headerKey === MIDDLE_HEADER || (isSizeRelativeFortune(settlement) && HIGH_HEADERS.includes(String(headerKey)))))
     || !gradeFitsShares(complexityDisplay, incomeRows) ? { complexity: undefined } : null;
   const foodKey = foodTilePoolKey(foodBalance);
@@ -1150,9 +1158,9 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   // word, "Pressured" where the stored label says "Secure" over a daily gap), never the stored label it lowers.
   const securityKey = foodSecurityPoolKey(foodWordShown(settlement)?.label ?? eco.foodSecurity?.label, eco.foodSecurity?.stockpile);
   const mixKey = incomeMixPoolKey(incomeRows);
-  const crimeKey = criminalIncomePoolKey(eco.incomeSources);
+  const crimeKey = criminalIncomePoolKey(incomeRowsToday(settlement));
   const tradeKey = tradeProfilePoolKey(eco);
-  const shadowKey = shadowEconomyPoolKey(eco.safetyProfile);
+  const shadowKey = shadowEconomyPoolKey(eco.safetyProfile, shadowAmongTheFirst(incomeRowsToday(settlement)));
   const flowKey = tradeFlowPoolKey(readings.flowDrift);
   const exportKey = entrepotUnderNoImport(exportPosturePoolKey(readings.exportPosture), readings.exportsFrom ?? settlement, readings.exportPosture); // BAR7-DESKS (9h.entrepot); on the players' page of what that page serves: a trade its hidden institutions carry is not told by this line
 
@@ -1164,7 +1172,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const analysis = settlement?.resourceAnalysis || null;
   const terrainNamed = !analysis?.error && !!text(analysis?.terrain);
   const terrainKey = terrainNamed ? terrainPoolKey(settlement?.config?.terrainType) : null;
-  const strengthsKey = terrainNamed ? economicStrengthsPoolKey(analysis?.economicStrengths) : null;
+  const strengthsKey = terrainNamed ? economicStrengthsPoolKey(Array.isArray(analysis?.economicStrengths) ? strengthsShown(settlement) : null) : null;
   const strategicKey = strategicValuePoolKey(analysis?.strategicValue);
   const leading = leadingExploitation(/** @type {ResourceAnalysisView} */ (exploitationForDesk(/** @type {Parameters<typeof exploitationForDesk>[0]} */ (settlement)))); // W2-C-LEAVES-3 P1-c (SHARED FILE, this one read): the grade the cards print
   const exploitKey = leading ? partialUnderNoExport(exploitationPoolKey(leading.row, leading.bucket), settlement) : null; // BAR6-ECON (9d.no-exports): the export list the page prints
@@ -1213,7 +1221,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const conditionKey = resourceConditionPoolKey(depletedRow);
   const criticalRow = criticalImportRow(analysis?.imports, shortestGoodOf(settlement));
   const criticalKey = criticalImportPoolKey(criticalRow);
-  const weightKey = incomeWeightPoolKey(eco.safetyProfile?.compound);
+  const weightKey = weighsHere(incomeWeightPoolKey(eco.safetyProfile?.compound), settlement);
   const upstreamNoun = weakUpstreamNoun(eco.activeChains);
   const upstreamKey = upstreamWeakPoolKey(upstreamNoun);
   // Each lens's own slot bag (the R-DST-ROLE rule the exploitation lens set): the slot means
@@ -1308,6 +1316,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
 // W2-C-LEAVES-3 P1-c: the grade the Resources tab's cards print (at the end of the file, so no line-keyed row above moves).
 import { exploitationForDesk } from '../validationOnPage.js';
 import { foodWordShown } from '../foodWordShown.js'; // BAR5-FOOD (c): the page's food word
+import { incomeRowsToday, shadowAmongTheFirst } from '../incomesToday.js';
 
 /**
  * "THE RAW MATERIAL MOVES" READS THE EXPORT LIST THE PAGE PRINTS (BAR6-ECON, LAW 9's rule 9d.no-exports of BRIEF-BAR6;
@@ -1328,7 +1337,7 @@ export function partialUnderNoExport(key, settlement) {
 /** The twin pool's key in DS-ECO-11 (the annex). */
 export const PARTIAL_NO_EXPORT_KEY = 'EXPLOITATION: partiallyExploited, nothing exported';
 import { tradeListsAsPrinted, exportsAsPrinted } from '../tradeListDisplay.js';
-import { waresPassHere } from '../chainsOnPage.js';
+import { waresPassHere } from '../chainsOnPage.js'; import { magicAtHandOf } from '../../magicAtHand.js';
 /**
  * DS-ECO-10's {good} IS AN EXPORT THE PAGE PRINTS (PDF-CURE D-8, the fifteenth chair's ruling, 2026-12-05; CLOSE 2's
  * finding at AR-2b). The posture's pool is chosen by the count of exports the page prints (`economyDeskRead.js ::
@@ -1483,3 +1492,4 @@ function factsWith(options, known) {
   }));
 }
 import { shortestGoodOf } from '../shortestGood.js';
+import { strategicValueNamed } from '../strategicValuePrinted.js'; // the one reader, shared with the Defence page; at the end, so no cited line moves

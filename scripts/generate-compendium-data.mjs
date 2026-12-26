@@ -143,7 +143,7 @@ const CAUSAL_VARIABLE_DESC = {
   labor_capacity:           'Whether there are hands enough for the work. War, sickness or flight can take them away.',
   public_legitimacy:        'How far the people accept whoever rules as rightful. When it is low, they defy the rulers, and rival powers challenge them.',
   ruling_authority:         'How well the governing power can enforce its decisions, welcome or not.',
-  faction_power:            'Whether one power clearly leads. The mark is low where they are so evenly matched that none of them does.',
+  faction_power:            'Whether the power that rules clearly leads and is obeyed. The mark is low where none leads, or where a strong power no longer takes its orders.',
   trade_connectivity:       'How well the settlement is tied to trade routes, and how freely goods come and go.',
   healing_capacity:         'How well its healers and temples can treat wounds and sickness.',
   defense_readiness:        'How well the settlement could withstand an attack, with the walls, garrison and militia it has.',

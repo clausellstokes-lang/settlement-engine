@@ -15,13 +15,13 @@
  */
 import { dangerComingOf } from './dangerComing.js'; // BAR4-CORPUS-DEF (D1)
 import { monsterFrontierOf } from './monsterFrontier.js'; // BAR6-DEFDESK (7a)
-import { growsMoreThanEatsOf } from './growsMoreThanEats.js'; // BAR6-DEFDESK (9c.nothing-over)
+import { growsMoreThanEatsOf, growsNearlyAllOf } from './growsMoreThanEats.js'; // BAR6-DEFDESK (9c.nothing-over)
 import { legacyRuinOf } from './legacyRuin.js'; // BAR6-CULTURE (10g-legacy)
 import { crisisOf } from './crisisKind.js';
 import { siegeMotionOf } from './siegeMotion.js'; // BAR4-SAFETY (F2)
 import { storesMonthsOf } from './storesMonths.js';
 import { courtHoldersOf, defenceOf } from './defence.js';
-import { waterOf, waterOfKind } from './water.js';
+import { goodsByWaterOf, waterOf, waterOfKind } from './water.js';
 import { marketOf } from './market.js';
 import { famineOf } from './famine.js';
 import { magicOf } from './magic.js';
@@ -35,7 +35,7 @@ import { rulingBodyOf } from './rulingBody.js';
 import { sovereignOf } from './sovereign.js'; // BAR6-HOUSES (SV1)
 import { migrationOf } from './migration.js';
 import { warStateOf } from './warState.js';
-import { hasInstitution, liveInstitutionNames } from './institutions.js';
+import { hasInstitution, liveInstitutionNames, severalStand, severalTavernsStand } from './institutions.js';
 import { populationBandOf } from './populationBand.js';
 import { rivalPowerOf } from './rivalPower.js';
 import { crisisBodyOf } from './crisisBody.js'; // BIRTH-1 D7 (G18)
@@ -44,7 +44,7 @@ import { seatMembersOf } from './seatMembers.js';
 import { ironAtHandOf } from './ironAtHand.js'; // BAR2-PLACES (VW2)
 import { timberAtHandOf, timberReachesSawmillOf } from './timberAtHand.js'; // BAR4-HOUSES (H1 (ii)); BAR4-SCENES-2: one home
 import { failedFoodSourceOf, enchantingOfferedOf } from './sceneSupply.js'; // BAR4-SCENES (kind A1)
-import { tradeAtWorkOf } from './tradeAtWork.js'; // BAR4-SCENES-2 (HW1)
+import { tradeAtAStandOf, tradeAtWorkOf } from './tradeAtWork.js'; // BAR4-SCENES-2 (HW1)
 import { goodExportedOf } from './goodExported.js'; // BAR6-SCENES (6b)
 import { legalHouseOf } from './legalHouse.js'; // BAR5-THINGS (LAW 4, the notary)
 import { appointedPostOf } from './appointedPost.js'; // BAR5-THINGS (LAW 4, the patron)
@@ -111,6 +111,8 @@ export function factsOf(record, options = {}) {
     get storesMonths() { return storesMonthsOf(record); },
     /** BAR6-DEFDESK (9c.nothing-over): the town grows more than it eats (`growsMoreThanEats.js`) */
     get growsMoreThanEats() { return growsMoreThanEatsOf(record); },
+    /** it grows nearly all it eats (`growsMoreThanEats.js`) */
+    get growsNearlyAll() { return growsNearlyAllOf(record); },
     /** some food comes from outside (`foodBroughtIn.js`) */
     get foodBroughtIn() { return foodBroughtInOf(record); },
     /** a crisis in force has lowered the word for prosperity (`display/prosperityInCrisis.js`) */
@@ -145,6 +147,10 @@ export function factsOf(record, options = {}) {
     get heresy() { return heresyStanceOf(record); },
     /** FAITH-CURE AR-15b: someone here works magic, by the Arcane Support row's census (`magicReliance.js :: magicPractitioners`) */
     get magicPractitioner() { return magicPractitioners(/** @type {import('../magicReliance.js').MagicRelianceSource} */ (record)).length > 0; },
+    /** somebody who is no healer works magic here: a house of mages or a person (`magicAtHand.js :: casterHere`) */
+    get caster() { return casterHere(record); },
+    /** how much magic is at hand here: none, little, some or plenty (`magicAtHand.js :: magicAtHandOf`) */
+    get magicAtHand() { return magicAtHandOf(record); },
     /** BAR4-CORPUS-DEF (D2): goods the town lives on arrive by magic, an isolated route's needs met (`magicSupply.js`) */
     get magicSupply() { return magicSupplyOf(record); },
     /** BAR5-MAGIC (rule 1a): the reliance reading the page prints, one of none · present · relied-upon · integral */
@@ -163,6 +169,13 @@ export function factsOf(record, options = {}) {
     get warState() { return warStateOf(record, options); },
     /** fact 11: a live institution of a kind */
     hasInstitution: (/** @type {string} */ kind) => hasInstitution(record, kind),
+    /** goods come and go by water (`water.js :: goodsByWaterOf`) */
+    get goodsByWater() { return goodsByWaterOf(this.route, this.water.navigable, hasInstitution(record, 'docks')); },
+    /** several smiths' houses, or several mills, stand here (`institutions.js :: severalStand`) */
+    get severalSmithies() { return severalStand(record, 'smith'); },
+    get severalMills() { return severalStand(record, 'mill'); },
+    get severalTaverns() { return severalTavernsStand(record); },
+    get stewardRules() { return /** @type {{ powerStructure?: { seat?: { way?: unknown } | null } | null } | null | undefined} */ (record)?.powerStructure?.seat?.way === 'steward'; },
     /** R-AE (CENSUS-1f): THE ONE composite sacred house — a temple-kind house (church, cathedral, shrine, chapel, abbey) ∨ a monastery-kind house (monastery, friary), as the roster names them; `temple` stays narrow */
     get sacredHouse() { return hasInstitution(record, 'temple') || hasInstitution(record, 'monastery'); },
     /** CENSUS-4b (the chair's answer 4): a live non-criminal guild on the roster ∨ a guild power (`guild.js`) */
@@ -185,6 +198,8 @@ export function factsOf(record, options = {}) {
     get enchanting() { return enchantingOfferedOf(record); },
     /** BAR4-SCENES-2 (HW1): a trade the scene shows is at work, some house of it not short (`tradeAtWork.js`) */
     get tradeAtWork() { return (/** @type {string} */ key) => tradeAtWorkOf(record, key); },
+    /** every house of a trade stands still (`tradeAtWork.js`) */
+    get tradeAtAStand() { return (/** @type {string} */ key) => tradeAtAStandOf(record, key); },
     /** FAULTS-ROWS (FR12 (3)): the town's fish is bought in, the swap's own fact (`fishBoughtIn.js`) */
     get fishBoughtIn() { return fishBoughtIn(record); },
     /** BAR6-SCENES (6b): a good a scene sends out is on the export list (`goodExported.js`) */
@@ -323,4 +338,5 @@ import { foodProductionOf } from './foodProduction.js'; // CLOSE-7 THE MIRROR (R
 import { nothingLaidByShown, deepReservesShown } from './nothingLaidBy.js';
 export { withSurvivalBand } from './nothingLaidBy.js'; // S-D: re-exported for the guard assessment's purse lines (safetyProfile.js) // SURVEY S-B (S-B-1): at the END, no line above moves
 import { foodBroughtInOf } from './foodBroughtIn.js'; // at the END, no line above moves
+import { casterHere, magicAtHandOf } from '../magicAtHand.js'; // who works magic here and how much is at hand: at the END, no line above moves
 import { loweredByCrisisOf } from '../display/prosperityInCrisis.js'; // at the END, no line above moves

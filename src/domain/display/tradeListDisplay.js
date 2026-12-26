@@ -19,9 +19,11 @@
  *
  * @enforced-by tests/domain/display/tradeListDisplay.test.js
  */
+import { groundsStandingOf } from '../facts/groundsStanding.js';
+import { PASS_CHAIN, TOLL_CHAIN, passedHere, tollTakenHere } from '../facts/tollTaken.js';
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
-import { LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
+import { CAMELS_WANTED, LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
 import { goodBucketOf } from '../../data/goodBuckets.js';
 import { goodsOfListName } from '../supply/supplyLaws.js';
 import { REVENUE_HOMES } from '../../data/revenueHomes.js';
@@ -60,9 +62,10 @@ const LUXURY_BY_LABEL = new Map(LUXURY_CLASS.map((row) => [fold(row.text), row])
  * luxury by the goods' buckets (`data/goodBuckets.js`); an entry that names no good, a stored town's old label, keeps
  * today's label match (`LUXURY_CLASS`), so both forms are read.
  * @param {string} label the item's label, its trade mark struck
- * @returns {{ needs?: ReadonlyArray<string> } | null}
+ * @returns {{ needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> } | null}
  */
 function luxuryRowOf(label) {
+  if (fold(label) === CAMELS_WANTED.text) return CAMELS_WANTED;
   const goods = goodsOfListName(label);
   if (goods) return goods.some((g) => goodBucketOf(g) === 'luxury') ? { needs: LUXURY_BAND } : null;
   return LUXURY_BY_LABEL.get(fold(label)) ?? null;
@@ -99,7 +102,7 @@ export function displayTradeList(list, settlement, options = {}) {
   const declared = kept.map((raw) => {
     const row = luxuryRowOf(tradeMarkOf(raw).label);
     if (exported && ARCANE_SUPPLIES.test(raw)) return { text: raw, needs: ['magic practitioner'] }; // nobody buys in what nobody here can use
-    return row ? { text: raw, needs: row.needs } : raw;
+    return row ? { text: raw, needs: row.needs, excludes: row.excludes } : raw;
   });
   return filterDeclared(declared, {
     facts: () => factsOf(settlement),
@@ -377,6 +380,7 @@ export function localProductionAsPrinted(settlement, options = {}) {
     if (halfWayDeniedHere(settlement, item)) return false; // SEAM-ECON item 4: the card's half-way reading
     if (everyMakerShortHere(settlement, item)) return false; // BAR7-ECON item 5 (8j.local): every maker marked short
     if (!pillBorneOut(raw, 'local', settlement)) return false; // W2-C-LEAVES-4 item 2: the one pill reader (below)
+    if (sourceGoneHere(settlement, raw, 'local')) return false; // ROUND 2, trade 2: a ground worked out or failed gives nothing to make it of
     if (outputs.has(raw.toLowerCase())) return made.has(raw.toLowerCase());
     const keys = yieldingHere(item, storedGrounds); // RULING 123-C2-1: the catalogue's grounds and the record's own
     const makers = HOUSE_MAKES[item];
@@ -387,7 +391,20 @@ export function localProductionAsPrinted(settlement, options = {}) {
   });
   const printed = withMagicRule(displayTradeList(kept, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }), settlement, options); // MS-1 (the chair's word "LOCAL")
   // Row 620: one thing is named once ("Honey" beside "Honey and beeswax").
-  return printed.some((x) => x.toLowerCase() === 'honey and beeswax') ? printed.filter((x) => x.toLowerCase() !== 'honey') : printed;
+  return namedOnce(printed.some((x) => x.toLowerCase() === 'honey and beeswax') ? printed.filter((x) => x.toLowerCase() !== 'honey') : printed);
+}
+/**
+ * One good stands once in the list of what is made here, whichever table names it (ROUND 2, trade 13): the ground's bare word ("flour", "honey", "iron") leaves
+ * where another entry names the same ware by a longer name that holds the word ("Flour and meal", "Wild honey"). "Milled flour" is flour.
+ * @param {string[]} list @returns {string[]}
+ */
+function namedOnce(list) {
+  const bareOf = (/** @type {string} */ label) => fold(label).replace(/_/g, ' ').replace(/^milled (?=flour$)/, '');
+  const wareOf = (/** @type {string} */ label) => { const wares = waresOfLabel(label); return wares.length === 1 ? wares[0] : null; };
+  return list.filter((label) => {
+    const ware = wareOf(label), word = bareOf(label);
+    return ware === null || word.includes(' ') || !list.some((other) => other !== label && bareOf(other) !== word && wareOf(other) === ware && fold(other).split(/[^a-z]+/).includes(word));
+  });
 }
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { chainPrintName } from './chainPrintName.js';
@@ -583,8 +600,8 @@ function rawCardStoppedByCrisis(good, chains, settlement) {
 function landFailed(settlement, grounds) {
   const failed = failedGroundsOf(settlement);
   if (failed.length === 0) return false;
-  const near = /** @type {{ config?: { nearbyResources?: unknown } }} */ (settlement || {}).config?.nearbyResources;
-  const mine = grounds.filter((g) => (Array.isArray(near) ? near.map(String) : []).includes(g));
+  const near = groundsStandingOf(/** @type {{ config?: Record<string, unknown> }} */ (settlement || {}).config).map(String);
+  const mine = grounds.filter((g) => near.includes(g));
   return mine.length > 0 && mine.every((g) => failed.includes(g));
 }
 
@@ -823,6 +840,7 @@ export function exportsAsPrinted(settlement, options = {}) {
     .filter((raw) => !(scarce && HARVEST_CROP_GOOD.test(fold(tradeMarkOf(raw).label))))
     .filter((raw) => !halfWayDeniedHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // SEAM-ECON item 4
     .filter((raw) => !everyMakerShortHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // BAR7-ECON item 5 (8j.exports)
+    .filter((raw) => !sourceGoneHere(settlement, raw, 'exports')) // ROUND 2, trade 2
     .map((raw) => pillAsPrinted(raw, 'exports', settlement))
     .filter((x) => x !== null && !seen.has(fold(tradeMarkOf(x).label)) && !!seen.add(fold(tradeMarkOf(x).label)))
     .map(String), settlement, { ...options, makersToo: true }), settlement);
@@ -963,7 +981,7 @@ export function chainOutputsShown(chain, settlement, options = {}) {
   // SEAM-ECON item 8 (L3.outputs), read since LEFT-CHAIN L5 (2026-11-17) as the file's two other readers read it
   // (`everyMakerShortHere`: the page's own mark): the fact's wider short set held houses the page prints bare (193 of the
   // 720), and an output left the card beside a maker printed unmarked
-  const court = courtHoldersOf(/** @type {Parameters<typeof courtHoldersOf>[0]} */ (settlement)).length > 0;
+  const court = casesHeardHere(settlement);
   return withMagicRule(outputs.filter((o) => {
     const good = fold(tradeMarkOf(o).label).replace(/_/g, ' ');
     if (!court && COURT_WORK.has(good)) return false; // SLIPS (101): Defence says that no court sits here, so no card offers a hearing
@@ -1300,7 +1318,9 @@ export function chainStandingOf(chain, settlement) {
   const row = Object.prototype.hasOwnProperty.call(PASSING_TRADE, id) ? PASSING_TRADE[id] : null;
   if (!key && !row) return 'house';
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null }} */ (settlement && typeof settlement === 'object' ? settlement : {});
-  if (key && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(key)) return 'own';
+  if (id === TOLL_CHAIN && !tollTakenHere(/** @type {Parameters<typeof tollTakenHere>[0]} */ (settlement))) return 'off'; // nobody here takes a toll
+  if (id === PASS_CHAIN && !passedHere(s.config?.tradeRouteAccess)) return 'off'; // nobody comes over the pass
+  if (key && groundsStandingOf(s.config).map(String).includes(key)) return 'own';
   if (c.substituteActive === true) return 'own';
   const route = String(s.config?.tradeRouteAccess ?? '');
   const ground = /** @type {Record<string, { requires?: unknown, commodities?: unknown }>} */ (/** @type {unknown} */ (RESOURCE_DATA))[key];
@@ -1371,7 +1391,7 @@ function withPassingWares(list, settlement) {
 
 /** A good the maker put on the exports (`facts/passingHere.js :: makersGoodsOf`): their own choice, printed as they made it. @param {unknown} settlement @param {string} good folded @returns {boolean} */
 const addedByMaker = (settlement, good) => makersGoodsOf(settlement).added.some((name) => fold(name).replace(/_/g, ' ') === good);
-import { courtHoldersOf } from '../facts/defence.js'; // SLIPS (101): the court the Legal row names
+import { casesHeardHere } from './defenceTruths.js'; // SLIPS (101): the court the Legal row names
 import { LUXURY_NEED, LUXURY_WARE } from '../facts/criticalImportBroughtIn.js'; // at the end of the file, so no cited line moves
 import { waresOfLabel } from '../supply/goodsTownInputs.js';
 import { sellsOwnGrain } from '../foodways.js';
@@ -1422,3 +1442,15 @@ function importsBesideTheRest(arriving, settlement) {
   const least = free.filter(({ label }) => !waresOfLabel(label).some((w) => outside.has(w))).pop() ?? free.pop();
   return least ? [...list.filter((_, at) => at !== least.at), staple] : list;
 }
+
+/**
+ * Whether the good a list names comes of a ground here that gives nothing now (`supply/sourceGone.js`). What the maker put on the exports stays, and what passes through is no
+ * ground's of this place. @param {unknown} settlement @param {string} raw @param {'local' | 'exports'} side @returns {boolean}
+ */
+function sourceGoneHere(settlement, raw, side) {
+  const { label, kinds } = tradeMarkOf(raw);
+  if (kinds.includes('transit') || (side === 'exports' && addedByMaker(settlement, fold(label).replace(/_/g, ' ')))) return false;
+  const arriving = tradeStoppedHere(settlement) ? [] : boughtByRecord(/** @type {Parameters<typeof importsAsPrinted>[0]} */ (settlement)).map((x) => tradeMarkOf(x).label);
+  return sourceGoneOf(settlement, label.replace(/_/g, ' '), { failed: failedGroundsOf(settlement), arriving, sold: side === 'exports' });
+}
+import { sourceGoneOf } from '../supply/sourceGone.js';

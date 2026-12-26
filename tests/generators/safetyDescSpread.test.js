@@ -216,6 +216,7 @@ const ATOM_HOUSES = Object.freeze({
   guardPresence: (h) => ['watch', 'garrison', 'militia', 'mercenary'].some((b) => named(b)(h)) || /\bfree company\b/i.test(h.name),
   'force walks by day': (h) => ['watch', 'garrison', 'militia'].some((b) => named(b)(h)),
   market: (h) => isMarketInstitution(h),
+  court: (h) => /courthouse|court buildings|democratic assembly|city hall|town hall/i.test(h.name), // ROUND 1: the court note's pool, by the atom's own names
 });
 const NO_HOUSE = new Set(['tier', 'route', 'crisis']);
 /** A fact about crime or a clandestine thing, by its dimension's name. */

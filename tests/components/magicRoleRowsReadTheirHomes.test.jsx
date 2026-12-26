@@ -48,11 +48,12 @@ describe('the Magic tab\'s role rows read the homes that speak of each role (#10
   // profile says absent (was rand-1)
   test('the reader\'s town: rr2s-city-occupied-rand-21 sells alchemy and prints no "Economy:Absent"; a hamlet that sells none keeps it', () => {
     const s = birthApp('rr2s-city-occupied-rand-21');
-    expect(deriveMagicPosture(s).roles.economic, 'anchored: the profile says absent').toBe('absent');
+    // round 1, magic: the profile asks the one reader of the trade too, so it says what the export bears, and the row stands
+    expect(deriveMagicPosture(s).roles.economic, 'anchored: the profile reads the export').toBe('occasional');
     expect(s.economicState.primaryExports, 'anchored: the export').toContain('Alchemical trade (potions, reagents)');
     const shown = rows(s);
-    expect(shown.length, 'the other rows stand').toBe(3);
-    expect(shown.some((l) => /^Economy:/.test(String(l)))).toBe(false);
+    expect(shown.length, 'every row stands').toBe(4);
+    expect(shown).toContain('Economy:Occasional');
     expect(rows(birthApp('rr2s-hamlet-calm-rand-1'))).toContain('Economy:Absent');
   }, 60000);
 });

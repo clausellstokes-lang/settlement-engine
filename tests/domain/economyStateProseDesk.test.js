@@ -1296,9 +1296,10 @@ describe('DESK-ECON2 — DS-SUP-3, the catalog and its absences', () => {
   const gap = (key) => ({ key, label: key });
 
   it('routes every catalog state to a pool the corpus carries', () => {
-    expect(serviceCatalogPoolKey([], 'town')).toBe('COMPLETE FOR ITS TIER');
-    expect(serviceCatalogPoolKey([], 'metropolis')).toBe('A METROPOLIS-TIER CATALOG, COMPLETE');
-    expect(serviceCatalogPoolKey([gap('lodging')], 'town')).toBe('ONE EXPECTED CATEGORY MISSING');
+    // ROUND 2, trade 5: "one thing is missing" and "complete" count kinds of service and say nothing of the houses the other pages miss; they are closed
+    expect(serviceCatalogPoolKey([], 'town')).toBeNull();
+    expect(serviceCatalogPoolKey([], 'metropolis')).toBeNull();
+    expect(serviceCatalogPoolKey([gap('lodging')], 'town')).toBeNull();
     expect(serviceCatalogPoolKey([gap('lodging'), gap('equipment')], 'town'))
       .toBe('SEVERAL EXPECTED CATEGORIES MISSING');
     // A NAMED GAP OUTRANKS THE COUNT, and food outranks healing.
@@ -1317,7 +1318,8 @@ describe('DESK-ECON2 — DS-SUP-3, the catalog and its absences', () => {
     expect(impairedServicePoolKey('Bakers (5-15)')).toBeNull();
   });
 
-  it('reaches every pool of the block over the real tier x absence space', () => {
+  it('reaches every pool of the block that is not closed over the real tier x absence space', () => {
+    const CLOSED = ['A METROPOLIS-TIER CATALOG, COMPLETE', 'COMPLETE FOR ITS TIER', 'ONE EXPECTED CATEGORY MISSING']; // ROUND 2, trade 5
     const reached = new Set();
     for (const tier of Object.keys(EXPECTED_SERVICES_BY_TIER)) {
       const expected = EXPECTED_SERVICES_BY_TIER[tier];
@@ -1340,7 +1342,8 @@ describe('DESK-ECON2 — DS-SUP-3, the catalog and its absences', () => {
     reached.add(houseStoppedWhole(impairedServicePoolKey('Caravan masters\' exchange'), besieged, 'Caravan masters\' exchange'));
     const authored = Object.keys(DOSSIER_STATE_PROSE_ECONOMY['DS-SUP-3'].pools).sort();
     expect([...reached].filter(Boolean).sort(), 'a DS-SUP-3 pool is unreachable')
-      .toEqual(authored);
+      .toEqual(authored.filter((pool) => !CLOSED.includes(pool)));
+    expect(CLOSED.every((pool) => authored.includes(pool))).toBe(true);
   });
 
   it('agrees with the canonical absences reader rather than deriving a second one', () => {
@@ -1350,8 +1353,8 @@ describe('DESK-ECON2 — DS-SUP-3, the catalog and its absences', () => {
     const absences = deriveNotableAbsences('village', services);
     expect(absences.map((a) => a.key)).toEqual(['healing']);
     expect(serviceCatalogPoolKey(absences, 'village')).toBe('THE HEALING GAP');
-    expect(serviceCatalogPoolKey(deriveNotableAbsences('thorp', services), 'thorp'))
-      .toBe('COMPLETE FOR ITS TIER');
+    expect(deriveNotableAbsences('thorp', services)).toEqual([]);
+    expect(serviceCatalogPoolKey(deriveNotableAbsences('thorp', services), 'thorp')).toBeNull();
   });
 });
 
@@ -1395,7 +1398,7 @@ describe('W1 ECO — the construction lenses', () => {
     ['criticalImport', 'DS-ECO-12', 'CRITICAL IMPORT: a house needs what the land lacks', base({}, { resourceAnalysis: { imports: { critical: ['metals', 'timber'], reasons: { metals: 'Plains terrain cannot produce this locally', timber: 'Required by Sawmill but not available in Plains terrain' } } } })],
     ['criticalImport', 'DS-ECO-12', 'CRITICAL IMPORT: the land cannot give it', base({}, { resourceAnalysis: { imports: { critical: ['stone (for major construction)', 'metals'], reasons: { 'stone (for major construction)': 'Plains terrain cannot produce this locally', metals: 'Plains terrain cannot produce this locally' } } } })],
     ['incomeWeight', 'DS-ECO-12', FAITH_WEIGHS, base({ safetyProfile: { compound: { religionInfluence: 72, magicInfluence: 80 } } })],
-    ['incomeWeight', 'DS-ECO-12', 'INCOME WEIGHT: the practice of magic', base({ safetyProfile: { compound: { religionInfluence: 20, magicInfluence: 64 } } })],
+    ['incomeWeight', 'DS-ECO-12', 'INCOME WEIGHT: the practice of magic', base({ safetyProfile: { compound: { religionInfluence: 20, magicInfluence: 64 } } }, { config: { magicLevel: 'high' }, institutions: [{ name: "Mages' guild", category: 'Magic', tags: ['arcane'] }] })], // round 1, magic: it weighs where much of it is at hand
     ['upstreamWeak', 'DS-SUP-2', "UPSTREAM WEAK: a chain the town's work draws on is failing", base({ activeChains: [{ label: 'Weapons & Armor', upstreamWeak: ['smelting'] }] })],
   ];
 

@@ -121,9 +121,9 @@ describe('#29 and the §8 floor — the crisis summary by surface, four vantages
       const page = composeCrisisPage(s).find((x) => x.type === kind)?.summary;
       expect(page, `${kind}: the crisis page keeps the stored summary`).toBe(entry.summary);
       const key = pickKeyOf(s, s.name); // the column's key, as every surface hands it (point 124)
-      expect(cover).toBe(crisisSummaryForSurface(entry, s.name, 'cover', undefined, key));
-      expect(overview).toBe(crisisSummaryForSurface(entry, s.name, 'overview', undefined, key));
-      expect(tonight).toContain(crisisSummaryForSurface(entry, s.name, 'tonight', undefined, key));
+      expect(cover).toBe(crisisSummaryForSurface(entry, s.name, 'cover', undefined, key, s));
+      expect(overview).toBe(crisisSummaryForSurface(entry, s.name, 'overview', undefined, key, s));
+      expect(tonight).toContain(crisisSummaryForSurface(entry, s.name, 'tonight', undefined, key, s));
       expect(new Set([cover, overview, entry.summary]).size, `${kind}: no surface repeats another`).toBe(3);
     });
     expectNoSeedFailures(failures, 'every surface prints its own line of the crisis');

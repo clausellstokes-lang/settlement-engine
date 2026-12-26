@@ -23,6 +23,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
+import { quarrelJudgeOf } from '../../src/domain/display/whoJudges.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
 import { lawBandOf } from '../../src/domain/facts/lawBand.js';
 import { GUARD_LAW_SIBLINGS, SIEGE_ORDER_FRAME, guardLineUnderTheLaw, safetyLineAsPrinted } from '../../src/domain/display/guardLineUnderTheLaw.js';
@@ -118,7 +119,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     expect(lawBandOf(t)).toBe('collapsed');
     expect(stored, 'C5430: the draw is not moved').toContain(`${SUBJECTS[0]}${TAIL}`);
     const twin = SIEGE_ORDER_FRAME.twin(/** @type {RegExpExecArray} */ (SIEGE_ORDER_FRAME.frame.exec(stored))[1]);
-    expect(twin, 'the garrison\'s own twin').toBe(`${SUBJECTS[0].split(' keeps ')[0]} holds out, but order among the people has gone, and things get worse as the food runs down`);
+    expect(twin, 'the garrison\'s own twin').toBe(`${SUBJECTS[0].split(' keeps ')[0]} holds out, but order among the people has gone, and things get worse`); // ROUND 2 (2026-12-25): the food is the Food endurance line's
     expect(deriveSafetyLine(t, { audience: 'owner' }), 'the twin prints instead').toContain(twin);
     expect(orderKept(String(deriveSafetyLine(t, { audience: 'owner' })))).toEqual([]);
     const edited = structuredClone(t);
@@ -133,7 +134,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     for (const k of SUBJECTS) {
       const line = `${k}${TAIL}. People quarrel over rations.`;
       expect(SIEGE_ORDER_FRAME.frame.test(line), k).toBe(true);
-      expect(safetyLineAsPrinted(line, neutral), k).toBe(line);
+      expect(safetyLineAsPrinted(line, neutral), k).toBe(line.replace('more harshly as the food runs down', 'harshly').replace(' as the food runs down', '')); // ROUND 2 (2026-12-25): the clause ends before the food
     }
   });
 
@@ -162,7 +163,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
       t.economicState.safetyProfile.safetyDesc = drawn;
       const verb = heads[i] === 'Those holding the place' ? 'hold' : 'holds';
       const printed = String(deriveSafetyLine(t, { audience: 'owner' }));
-      expect(printed, k).toBe(`${heads[i]} ${verb} out, but order among the people has gone, and things get worse as the food runs down. People quarrel over rations.`);
+      expect(printed, k).toBe(`${heads[i]} ${verb} out, but order among the people has gone, and things get worse. People quarrel over rations.`);
       expectPresentThenAbsent(drawn, printed, `${k}${TAIL}`, `${heads[i]}: the drawn clause, then its twin`);
     }
   }, 600_000);
@@ -220,7 +221,10 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
       const printed = String(deriveGuardAssessment(t, { audience: 'owner' }) ?? '');
       expect(printed, `${seed}: prints as the place with no such hook prints`).toBe(String(deriveGuardAssessment(bare, { audience: 'owner' }) ?? ''));
       expectPresentThenAbsent(stored, printed, /** @type {RegExpExecArray} */ (PARTY_WORDS.exec(stored))[0], `${seed}: stored, then printed`);
-      expect(printed, `${seed}: every place's words`).toMatch(/\bThe neighbours\b|\bthe heads of households\b/);
+      // SET TO THE NEW TRUTH 2026-12-25 (round 2, force, 2): where the page says who settles a quarrel, the line names them; every place's words stand where nobody does
+      const judge = quarrelJudgeOf(t);
+      if (judge) expect(printed, `${seed}: the one who judges here`).toContain(judge.who);
+      else expect(printed, `${seed}: every place's words`).toMatch(/\bThe neighbours\b|\bthe heads of households\b/);
     });
     expectNoSeedFailures(failures);
     // the other direction: the true holder's sides name the old families, so the families' line stands, with its hooks or without

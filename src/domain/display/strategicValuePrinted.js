@@ -15,3 +15,11 @@ export function strategicValuePrinted(line) {
   const rest = said.slice(at + 3).trim();
   return `${said.slice(0, at)}. ${rest.charAt(0).toUpperCase()}${rest.slice(1)}${/[.!?]$/.test(rest) ? '' : '.'}`;
 }
+
+/**
+ * Whether the record names a strategic value for the ground. The one reader: the Resources page prints its line ("Others want ... for what it
+ * controls.") where this holds (`stateProse/economyStateProse.js :: strategicValuePoolKey`), and no Defence sentence calls such a place not
+ * worth taking (`defenceTruths.js :: groundWanted`).
+ * @param {unknown} line @returns {boolean}
+ */
+export const strategicValueNamed = (line) => typeof line === 'string' && line.trim() !== '';

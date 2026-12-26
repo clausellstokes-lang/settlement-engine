@@ -210,7 +210,8 @@ describe('a card speaks of what stands here', () => {
   const cards = (s) => Object.fromEntries(s.powerStructure.factions.map((f) => [f.faction, f.desc]));
   test('the watch, the church or the garrison taken out: no card names it; put back: every card is as it was', () => {
     let gone = 0;
-    for (const [size, seed] of SIZE_CARDS.slice(1)) {
+    // three places more, 2026-12-25 (SLIPS POWER): a card is called the watch's no longer where a garrison's people come first, so fewer of the five speak of it
+    for (const [size, seed] of [...SIZE_CARDS.slice(1), ['city', 'ch-city-5'], ['town', 'ch-town-3'], ['village', 'ch-village-3']]) {
       const s = forge(size, seed);
       for (const [power, kind, line] of [['Military', /watch/i, /^(?:Town|City) watch;/], ['Religion', /church|cathedral|monaster|priest/i, /church|\bpriest is\b|^Clergy|local clergy/i], ['Military', /garrison/i, /garrison/i]]) {
         const names = named(s, kind);

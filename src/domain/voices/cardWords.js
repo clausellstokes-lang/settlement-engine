@@ -197,13 +197,15 @@ export function powerWordHolds(word, archetype, body = true, governments = [], b
 
 /**
  * Whether a version fits a card: every house word it names holds for the card's catalogue id, every negated house word
- * holds, and every power word holds for the card's kind.
- * @param {{ card?: ReadonlyArray<string>, cardNot?: ReadonlyArray<string>, power?: ReadonlyArray<string> }} version
- * @param {{ catalogId?: string | null, archetype?: string | null, body?: boolean, governments?: ReadonlyArray<string>, band?: string | null }} card
+ * holds, and every power word holds for the card's kind; and a version that tells of a house at a stand, or of one that works with less, only where the
+ * card's house is so (`supply`, the state its mark says).
+ * @param {{ card?: ReadonlyArray<string>, cardNot?: ReadonlyArray<string>, power?: ReadonlyArray<string>, supply?: string }} version
+ * @param {{ supply?: string | null, catalogId?: string | null, archetype?: string | null, body?: boolean, governments?: ReadonlyArray<string>, band?: string | null }} card
  * @returns {boolean}
  */
 export function cardAdmits(version, card) {
   return (version.card || []).every((w) => cardWordHolds(w, card.catalogId))
     && (version.cardNot || []).every((w) => cardNotHolds(w, card.catalogId))
+    && (!version.supply || version.supply === card.supply)
     && (version.power || []).every((w) => powerWordHolds(w, card.archetype, card.body !== false, card.governments || [], card.band ?? null));
 }

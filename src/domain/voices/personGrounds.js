@@ -60,6 +60,20 @@ export const WANT_FAMILY = Object.freeze(/** @type {Record<string, string>} */ (
 export const TIE_GROUP = Object.freeze(/** @type {Record<string, string>} */ ({
   ally: 'ally', respect: 'ally', patron_client: 'ally', rival: 'rival', enemy: 'rival', political: 'rival', mentor_student: 'mentor',
 }));
+/** What a tie of the cold group says of itself, by its kind (`data/npcData.js`): only two of the kinds are of enemies. @type {Readonly<Record<string, string>>} */
+const BETWEEN_THEM = Object.freeze({
+  bitter_history: 'enemies', mil_crim_suppression: 'enemies', peer_rivalry: 'rivals', precedence_rivals: 'rivals', gov_mil_friction: 'orders', mutual_leverage: 'hold', secret_between: 'secret',
+});
+/**
+ * WHAT LIES BETWEEN THE TWO of a cold tie: enemies, rivals, a quarrel over who gives the orders, a hold each has on the other, or a
+ * secret. Rivals can like each other, two with a hold on each other work together, and a kept secret is no quarrel. A record from
+ * before the kinds were stored is read by the tie's type. @param {Record<string, unknown>} t @returns {string}
+ */
+export const betweenThemOf = (t) => BETWEEN_THEM[str(t?.archetypeKey)] ?? (str(t?.type) === 'rival' ? 'rivals' : 'enemies');
+/** The rivalries that say there is no ill will in them, by the number of their line. @type {Readonly<Record<string, ReadonlyArray<number>>>} */
+const NO_ILL_WILL = Object.freeze({ peer_rivalry: Object.freeze([0, 1, 8, 9]), precedence_rivals: Object.freeze([7]) });
+/** Whether a person would speak ill of the other end of a tie: never of one whose secret they keep or who keeps theirs. @param {Record<string, any>} t @returns {boolean} */
+const speaksIllOf = (t) => !['hold', 'secret'].includes(betweenThemOf(t)) && !(NO_ILL_WILL[str(t.archetypeKey)] ?? []).includes((Number(t.proseVariant) || 0) % 65536);
 /** The stress kinds, in five families; a betrayal or an infiltration nobody knows of is no subject. */
 export const STRESS_FAMILY = Object.freeze(/** @type {Record<string, string>} */ ({
   plague_onset: 'sickness', famine: 'hunger', indebted: 'money', wartime: 'fighting', under_siege: 'fighting',
@@ -146,6 +160,7 @@ export function personGroundsOf(s, npc, page, work) {
   for (const t of own) {
     const group = Object.hasOwn(TIE_GROUP, str(t.type)) ? TIE_GROUP[str(t.type)] : null;
     const other = byId.get(str(t.from === id ? t.to : t.from));
+    if (group === 'rival' && !speaksIllOf(t)) continue; // the pool speaks ill of them, and their tie does not
     if (group && spokenNameOf(other)) { add('tie', `person.tie-${group}`, { other: spokenNameOf(other) }, str(t.id)); break; }
   }
   // (5) THEMSELVES, by temperament and by want

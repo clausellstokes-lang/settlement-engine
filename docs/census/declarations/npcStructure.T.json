@@ -271,7 +271,7 @@
     },
     {
       "id": "government__stable__dominant.position",
-      "text": "Holds the seat, and people accept it.",
+      "text": "Holds the seat, and people bring their business to it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -289,7 +289,7 @@
     },
     {
       "id": "government__stable__dominant.constraint",
-      "text": "Few will support mending what has not broken yet.",
+      "text": "Few will pay to mend a thing before it breaks.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -299,7 +299,7 @@
     },
     {
       "id": "government__stable__subordinate.position",
-      "text": "Holds an office that runs from day to day without trouble.",
+      "text": "Holds an office with the same work to do every day.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -863,7 +863,7 @@
     },
     {
       "id": "economy__stable__dominant.position",
-      "text": "Heads the leading house in the trade, with a secure hold on it and a real say.",
+      "text": "Heads the leading house in the trade, and has a real say here.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -1155,7 +1155,7 @@
     },
     {
       "id": "crafts__stable__dominant.position",
-      "text": "Heads the leading house in the trade, with a secure hold on it and a real say.",
+      "text": "Heads the leading house in the trade, and has a real say here.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -1465,7 +1465,7 @@
     },
     {
       "id": "religious__stable__dominant.constraint",
-      "text": "The faithful are comfortable and hard to stir.",
+      "text": "Those who come to pray do not always do as they are told.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -1767,7 +1767,7 @@
     },
     {
       "id": "criminal__stable__subordinate.position",
-      "text": "Holds a place in a crew that must be careful, since order is well kept.",
+      "text": "Holds a place in a crew that must be careful about who is watching.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -2033,7 +2033,7 @@
     },
     {
       "id": "magic__stable__dominant.position",
-      "text": "Heads the casters, whose place is secure and whose spells are wanted.",
+      "text": "Heads the casters, whose spells are wanted here.",
       "needs": [],
       "excludes": [
         "crisis"

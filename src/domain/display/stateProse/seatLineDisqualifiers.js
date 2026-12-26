@@ -18,11 +18,15 @@ import { seatStateOf } from '../../seat/seatState.js';
 export const SEAT_LINE_FACTS = Object.freeze({
   'the succession is argued over': (s) => s.successionOpen,
   'nobody argues over the succession': (s) => !s.successionOpen,
+  'the rule is questioned': (s) => s.questioned,
+  'nobody questions the rule': (s) => !s.questioned,
+  'crime or bribery is a trouble of today': (s) => s.crooked,
   'a rival stands above': (s) => s.standing === 'behind',
   'somebody weighs more': (s) => s.outweighed,
   'no rival stands above': (s) => s.standing !== 'behind',
   'a rival stands level': (s) => s.standing === 'level',
   'the rule is stable': (s) => s.stable,
+  'the rule is not stable': (s) => !s.stable,
   'a power is at odds with the seat': (s) => s.bargains,
   'the seat settles all by itself': (s) => !s.bargains && s.standing !== 'behind',
   'the majority decides': (s) => s.way === 'assembly',
@@ -35,6 +39,21 @@ const line = (opens, ...falseWhere) => Object.freeze({ opens, falseWhere });
 
 /** `<block>::<pool>` to `vid` to what the line opens on and the fact that makes it false. */
 export const SEAT_LINE_DISQUALIFIERS = Object.freeze({
+  'DS-POW-1::Endorsed': Object.freeze({
+    1: line('What the {seat} says at {settlement} gets done', 'the rule is questioned'),
+    3: line('Ask anyone at {settlement} who rules', 'the rule is questioned'),
+    4: line('Crime has little hold at {settlement}', 'crime or bribery is a trouble of today'),
+  }),
+  'DS-POW-1::Approved': Object.freeze({
+    3: line('There is grumbling at {settlement}', 'the rule is questioned'),
+  }),
+  'DS-POW-2::stable matched': Object.freeze({
+    1: line('The hall at {settlement} is settled', 'the rule is questioned'),
+    2: line('Nothing at {settlement} is presently pulling against the {seat}', 'the rule is questioned', 'a power is at odds with the seat'),
+    3: line("Anyone doing business at {settlement} needs one name", 'the rule is questioned'),
+    4: line('Everyone at {settlement} knows who decides', 'the rule is questioned'),
+    6: line('{faction} holds the hall at {settlement} and its orders are carried out', 'nobody questions the rule'),
+  }),
   'DS-POW-4::riskLabel: Stable (no challengers)': Object.freeze({
     1: line("Nobody at {settlement} is ready to take the {seat}'s place", 'the succession is argued over'),
     2: line('If the {seat} at {settlement} had to be replaced, people could not say by whom', 'the succession is argued over'),
@@ -54,6 +73,8 @@ export const SEAT_LINE_DISQUALIFIERS = Object.freeze({
   'DS-POW-4::riskLabel: Critical. The seat could fall': Object.freeze({
     1: line('The title alone will not save the {seat} at {settlement}', 'the rule is stable'),
     2: line('The hall at {settlement} could change hands within the season', 'the rule is stable'),
+    3: line('Everyone at {settlement} can see {faction} could lose the hall', 'the rule is stable'),
+    4: line('{counterpart} has the strength to take the hall at {settlement}', 'the rule is not stable'), // beside Stable, an occupation or not, this one is left
   }),
   'DS-POW-5::autocrat': Object.freeze({
     1: line('Decisions come quickly from the {seat} at {settlement}', 'a power is at odds with the seat'),

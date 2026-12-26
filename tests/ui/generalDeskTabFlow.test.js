@@ -819,8 +819,10 @@ const { VERDICT, CONTRADICTIONS, FIRST_SURVEY } = drawnMembers({
   leaf: 'general', blockId: 'DS-GEN-11', seed: pickKeyOf(UNVIABLE, UNVIABLE._seed), slots: { settlement: 'Steinmark' },
 });
 
-describe('THE VIABILITY VERDICT DRAWS — and is silent for a free viewer', () => {
-  test('the ONE surviving DS-GEN-11 lens (the contradictions) reaches the DOM privately and never a public dossier; the cut two do not draw', () => {
+// ROUND 2, trade 4 (2026-12-25): the contradiction pool, the last of the three lenses, has left the page: hunger and a cut road are troubles the page lists by
+// name, and a settlement never says of itself that its record is broken. The position draws nothing, for the owner and for the public alike.
+describe('THE VIABILITY VERDICT DRAWS NO LINE, and the page keeps its own words', () => {
+  test('none of the DS-GEN-11 lenses reaches the DOM beside two critical issues; the issues do', () => {
     const priv = render(e(ViabilityTab, {
       settlement: UNVIABLE, narrativeNote: null, publicDossier: false,
     })).container.textContent;
@@ -828,15 +830,13 @@ describe('THE VIABILITY VERDICT DRAWS — and is silent for a free viewer', () =
     const pub = render(e(ViabilityTab, {
       settlement: UNVIABLE, narrativeNote: null, publicDossier: true,
     })).container.textContent;
-    // ⭐ UX CONSOLIDATION 2026-10-30 (RULINGS-T2 T2-13): ONE lens of three draws. The verdict
-    // lens restated the headline and the first-survey lens restated the page's vintage label;
-    // the contradiction reading is the one that carries something the panel does not.
-    const verdict = generalDeskLines(UNVIABLE, { publicDossier: false }).viability.verdictLines;
-    expect(verdict, 'the position draws exactly the contradiction lens').toEqual([onPage(CONTRADICTIONS, verdict, UNVIABLE)]);
-    expectPresentThenAbsent(priv, pub, onPage(CONTRADICTIONS, verdict, UNVIABLE), 'DS-GEN-11 the contradiction count (viability.verdict)');
-    expect(priv, 'the cut verdict lens drew').not.toContain(VERDICT); // anchored: expectPresentThenAbsent above proves priv carries the position
-    expect(priv, 'the cut first-survey lens drew').not.toContain(FIRST_SURVEY); // anchored: same render as above
-    expect(priv.slice(1), 'the cut verdict lens drew, stood down').not.toContain(VERDICT.slice(VERDICT.indexOf(' '))); // anchored: same render as above
+    expect(generalDeskLines(UNVIABLE, { publicDossier: false }).viability.verdictLines).toEqual([]);
+    expect(priv).toContain('Not viable');
+    expect(priv).toContain('Critical issues (2)');
+    for (const line of [CONTRADICTIONS, VERDICT, FIRST_SURVEY]) {
+      expect(priv, 'a cut lens drew').not.toContain(line); // anchored: the two expects above prove that the page rendered its verdict and its issues
+      expect(pub, 'a cut lens drew').not.toContain(line); // anchored: the two expects below prove the same of the public page
+    }
     // The DATUM survives the gate: the headline and the pill keep their own words.
     // The word moved with the lift: both surfaces now read domain/display/viabilityVerdict.js,
     // which speaks the verdict at rung 3 ('Not viable') instead of the tab's old private shout.

@@ -328,7 +328,7 @@
     },
     {
       "id": "religious__stable__dominant.constraint.1",
-      "text": "Keeping {house} in repair takes alms, and alms come slowly when nothing troubles people.",
+      "text": "Keeping {house} in repair takes alms, and alms come slowly.",
       "needs": [
         "own house"
       ],

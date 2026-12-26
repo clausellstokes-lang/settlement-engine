@@ -177,7 +177,8 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     const calm42 = { ...w42, history: { ...w42.history, currentTensions: w42.history.currentTensions.filter((x) => x?.type !== 'crime_wave') } };
     expect(deriveCriminalStructure(calm42)?.note, 'the rank heads with the streets vantage').toMatch(/keeps the streets quiet/);
     expect([crimeWaveStands(w42), criminalStructureKeyOf(w42)]).toEqual([true, 'organized']);
-    expect(deriveCriminalStructure(w42)?.note).toMatch(/^All the crime here comes back to one ring\. It sets the rules/);
+    // ROUND 1 (2026-12-25): every vantage claims quiet for fear of the law, so beside a crime wave the note that claims none prints
+    expect(deriveCriminalStructure(w42)?.note).toMatch(/^One criminal ring decides what crime is allowed here\. Its rules are predictable and it can be bargained with; it lives on protection money\.$/);
   }, 600_000);
 
   test('(d) KEEP: where the fact does not refuse the line, the drawn line prints as drawn', () => {

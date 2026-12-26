@@ -15,7 +15,7 @@
  * The Economics tab calls this leaf, and the Resources tab its `fullCardWordUnderSiege` (BAR3-LABELS-3 L3b). Pure: no
  * randomness, no clock, no write.
  */
-import { isMakersWords } from './makersWords.js';
+import { isMakersWords } from './makersWords.js'; import { incomeLineOfPlace } from './incomeLineOfPlace.js';
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
 import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
 import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow, yieldLabelOf } from './supplyShown.js';
@@ -70,6 +70,7 @@ export function incomeKindShown(town, src, crises = stoppingCrisesOf(town)) {
   if (isCriminalLine(src)) return null; // CRIME 7: the "Underground Economy" is no one house's, so no house's mark
   const kind = rowStoppedBy(town, 'income', src, crises);
   if (kind !== null || !src || !tradeStoppedHere(town)) return kind;
+  if (supplyOfRow(town, 'income', src, crises)?.state === 'stopped') return null; // every institution of the trade stands still for want of a good: its own mark says so (ROUND 2, trade 1)
   const title = folded(src.source);
   if (!title) return null;
   const chains = /** @type {{ economicState?: { activeChains?: unknown } } | null | undefined} */ (town)?.economicState?.activeChains;
@@ -131,7 +132,7 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ percentage?: unknown }} */ (src))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */
@@ -361,8 +362,8 @@ export function serviceOutputsOnCard(svc, town, options = {}) {
 }
 /** Who keeps the law and holds the walls: neither is for hire. */
 const NOT_FOR_HIRE = /watch|garrison/i;
-/** Who hires out swords (`computeActiveChains.js`, the row of the same label: the card stands only beside one of them). */
-const FOR_HIRE = /mercenary quarter|free company hall|hireling hall|hired blades/i;
+/** Who hires out swords (`computeActiveChains.js`, the row of the same label: the card stands only beside one of them). A hireling hall hires out torchbearers and porters (ROUND 2, force, 7). */
+const FOR_HIRE = /mercenary quarter|free company hall|hired blades/i;
 /**
  * The institutions a service card names under `Via`: swords are hired from those who hire them out, though the record may file only the watch or the
  * garrison. @param {{ label?: unknown, institutions?: unknown } | null | undefined} svc @param {unknown} town @returns {string[]}
@@ -378,6 +379,16 @@ export function serviceHousesOnCard(svc, town) {
 import { magicalGoodOfferedHere } from './tradeListDisplay.js';
 import { servicesShownOf } from './townOffers.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+
+/**
+ * ROUND 2, force (7): the cards of the service economy as the place bears them. "Military Contracts" stands only beside a house that hires out
+ * swords; a settlement saved before may hold the card for a hireling hall beside the watch. The record keeps its row.
+ * @template T @param {ReadonlyArray<T>} services @param {unknown} town @returns {T[]}
+ */
+export function servicesStanding(services, town) {
+  const forHire = () => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).some((h) => FOR_HIRE.test(String(h?.name ?? '')));
+  return services.filter((svc) => /** @type {{ label?: unknown } | null | undefined} */ (svc)?.label !== 'Military Contracts' || !town || forHire());
+}
 
 /** The harvest row's second sentence (`economy/incomeLineSiblings.js :: OWN_HARVEST_LINE`). */
 const LIVED_BY = ' Most people here live by it.';

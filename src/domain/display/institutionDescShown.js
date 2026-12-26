@@ -17,6 +17,8 @@
  * READER's page re-answers EVERY sibling set, on the FLOOR (`traditions/traditionFloor.js :: traditionFloorOf`: the record
  * less every house a DM can hide whole, X-21e), so the docks a page lists are read and no hidden house is: the floor never
  * moves with the DM's hides, so no re-answer is a tell. The owner's page re-answers on the record itself.
+ * THE PLACE AS IT STANDS (round 2 of 2026-12-25): what the sibling sets have answered is then asked against every need the tables declare
+ * (`descForThePlace.js`; the rows, and how one is laid: `data/institutionDescNeeds.js`): a line refused gives way to another of its pool, or to a plain one.
  * Read by the Institutions tab, and once for the whole-document surfaces by `printRecord.js` (S-A-2): one leaf.
  *
  * Pure: no randomness, no clock, no write.
@@ -24,7 +26,7 @@
  * @enforced-by tests/domain/display/institutionDescShown.test.js
  */
 import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { factsOf } from '../facts/factsOf.js'; import { asThePoolsSpell } from './poolSpelling.js';
+import { factsOf } from '../facts/factsOf.js'; 
 import { crisisOf } from '../facts/crisisKind.js'; import { lineOnFinal } from '../facts/lineOnFinal.js';
 import { lineText, resolveDeclared, resolveSibling } from '../facts/drawDeclared.js';
 import { walkUserEdits } from '../userEdits.js';
@@ -79,18 +81,23 @@ export function institutionDescShown(inst, settlement, options = {}) {
   const written = own && writtenFor(inst, 'desc'); if (written) return written; // SAMPLE WORDS: a text written for this house is printed as written
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
-  const line0 = asThePoolsSpell(own), set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(line0); // THE POOLS' SPELLING: a line stored in the older spelling is the same line
+  const facts = () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement));
+  const placed = (/** @type {string} */ line) => (ofItsMaker(inst) ? line : descForThePlace(line, { facts, noun, house: nameOf(inst) ?? '' })); // ROUND 2 (2026-12-25): every need a table declares, asked of the place as it stands
+  const line0 = asTheTablesHoldIt(own, noun), set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(line0); // THE POOLS' SPELLING: a line stored in the older spelling is the same line
   if (!set) { // SPELLING 3 (B): the one spelling printed for a line the tables know; a custom house's words print as stored
-    if (ofItsMaker(inst) && !isKnownDescLine(own, noun)) return own;
-    const line = churchLineShown(cultureWordsOf(isKnownDescLine(own, noun) ? line0 : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
-    return isKnownDescLine(own, noun) ? asOffered(descPrintedBritish(line, noun), /** @type {{ name?: unknown } | null} */ (inst)) : line;
+    const known = isKnownDescLine(line0, noun);
+    if (ofItsMaker(inst) && !known) return own;
+    const line = churchLineShown(cultureWordsOf(known ? placed(line0) : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
+    return known ? asOffered(printedAt(line, noun), /** @type {{ name?: unknown } | null} */ (inst)) : line;
   }
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
-  const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
-    () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
-  return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
+  const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) }, facts);
+  return printedAt(churchLineShown(cultureWordsOf(placed(typeof shown === 'string' ? shown.trim() : line0), settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
 }
+
+/** A line of the tables as it is printed: in plain words and the one spelling, and then in the word of the size the settlement has. @param {string} line @param {string} noun @returns {string} */
+const printedAt = (line, noun) => saidAtItsSize(descPrintedBritish(line, noun), noun);
 
 /** Is this a house of the maker's own making? @param {unknown} inst @returns {boolean} */
 const ofItsMaker = (inst) => { const h = /** @type {{ source?: unknown, isCustom?: unknown, custom?: unknown } | null} */ (inst); return h?.source === 'custom' || h?.isCustom === true || h?.custom === true; };
@@ -117,7 +124,7 @@ const SIEGE_LINES = Object.freeze([DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS].fl
 /** A table's line as this settlement prints it. @param {unknown} l @param {any} settlement @param {'owner' | 'reader'} audience @param {Readonly<Record<string, ReadonlyArray<any>>>} [sets] */
 const linePrinted = (l, settlement, audience, sets) => {
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
-  return descPrintedBritish(churchLineShown(cultureWordsOf(speakTierNoun(/** @type {string} */ (lineText(l)), noun).trim(), settlement, audience, sets), /** @type {never} */ (settlement)), noun);
+  return printedAt(churchLineShown(cultureWordsOf(speakTierNoun(/** @type {string} */ (lineText(l)), noun).trim(), settlement, audience, sets), /** @type {never} */ (settlement)), noun);
 };
 
 /** @type {WeakMap<object, Partial<Record<'owner' | 'reader', Map<string, ReadonlyArray<any>>>>>} the record → each siege line as it prints it → its set */
@@ -145,7 +152,10 @@ export function descOfOrdinaryTimes(shown, settlement, { audience = 'owner' } = 
   const set = siegeLinesPrinted(settlement, audience).get(shown);
   if (!set) return shown;
   const { line } = resolveDeclared(withoutSiege(set), { facts: factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)), poolId: 'institutionDescShown:ordinary', drawKind: 'T' });
-  return line == null ? shown : linePrinted(line, settlement, audience, CHURCH_SETS_WITHOUT_SIEGE);
+  if (line == null) return shown;
+  const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
+  const fitting = descForThePlace(speakTierNoun(/** @type {string} */ (lineText(line)), noun).trim(), { facts: () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)), noun, house: '' });
+  return linePrinted(fitting, settlement, audience, CHURCH_SETS_WITHOUT_SIEGE);
 }
 
 /** The culture's sets as they stand without the siege. @type {Readonly<Record<string, ReadonlyArray<any>>>} */
@@ -247,5 +257,5 @@ function indexOf(table, noun) {
   }
   return index;
 }
-import { descPrintedBritish, isKnownDescLine } from './institutionDescBritish.js'; // SPELLING 3 (B): the one spelling, printed
+import { asTheTablesHoldIt, descForThePlace } from './descForThePlace.js'; import { saidAtItsSize } from './toldAtSize.js'; import { descPrintedBritish, isKnownDescLine } from './institutionDescBritish.js'; // SPELLING 3 (B): the one spelling, printed
 import { writtenFor } from './writtenWords.js';
