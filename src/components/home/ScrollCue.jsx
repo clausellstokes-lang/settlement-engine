@@ -16,7 +16,7 @@ function goTo(e, to) {
   stop.scrollIntoView({ behavior: calmScroll() });
 }
 
-/** @param {{ to: 'forge'|'voice'|'realm'|'commons'|'closer', light?: boolean }} props `to`: the next stop's id; `light`: on the dark picture */
+/** @param {{ to: 'samples'|'forge'|'voice'|'realm'|'commons'|'closer', light?: boolean }} props `to`: the next stop's id; `light`: on the dark picture */
 export default function ScrollCue({ to, light = false }) {
   return (
     <a className={`sf-landing-cue${light ? ' sf-landing-cue--light' : ''}`} href={`#${to}`} onClick={(e) => goTo(e, to)}>

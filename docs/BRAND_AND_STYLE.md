@@ -1128,7 +1128,10 @@ On a phone everything a finger presses has 44 px in height, except a link inside
 The home page is the one page that is not a sheet. Its head stands on a dark painting: the title in the paper's colour with
 a soft dark shadow, one line in italics, one gold blot, and, for a visitor, "Free. No account needed." All of it is centred.
 Below, the film of a growing valley (section 8) follows the scrolling, and each part of the page is a cream sheet through
-which it shows. Fog closes the first scene. On a phone the opening picture is the whole page.
+which it shows. Fog closes the first scene. **On a phone the page is the opening picture and one paper with the three sample
+settlements**, each with its "Visit" (`src/components/home/HomePhoneSamples.jsx`, `src/styles/homePhone.css`): the paper runs
+from edge to edge as every page's does there, its torn head over the picture's foot. The film and the other papers are not
+loaded.
 
 Each of its papers begins with a small label in capitals that names it: Forge, Narrate, The Realm, The Gallery. **Every
 paper but the last ends with a line that names the next one**, such as "Scroll down to see the Gallery", with an arrow under

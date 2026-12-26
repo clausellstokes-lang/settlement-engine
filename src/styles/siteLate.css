@@ -70,6 +70,10 @@
 .sf-landing-hero:has(> .sf-landing-cue--light)::before, .sf-landing-hero:has(> .sf-landing-cue--light)::after { content: ''; flex: 1 1 0px; }
 .sf-landing-hero:has(> .sf-landing-cue--light)::after { min-height: 20px; }
 .sf-landing-cue--light:hover, .sf-landing-cue--light:focus-visible { color: #FBF5E6; }
+/* on a phone the line stands clear of the bar at the window's foot (the picture's own room below it, HomeLanding.jsx, grows by the same) */
+@media (max-width: 639.98px) {
+  .sf-landing-cue--light, .sf-landing-cue--light:visited { bottom: calc(var(--sf-bottom-nav-h, 0px) + 24px); max-width: calc(100% - 32px); text-wrap: balance; }
+}
 
 /* 03 · The voice previously used `.sf-landing-voice` (#F7F0E4 opaque parchment).
    Walk W1 item 10 retired that in favour of the shared translucent
