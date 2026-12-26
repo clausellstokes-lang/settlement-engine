@@ -1670,7 +1670,7 @@
       "agent": "Higgsfield",
       "generated": "2026-07-18",
       "credit": "Made with Google AI",
-      "mapped_by": "put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the piece of public/backgrounds/realm-table.jpg at columns [329, 1647) and rows [9, 701), scaled to 1200x630 with lanczos3, under a veil of the paper's tone and with the grain of the site's own vellum; on it a sheet of that vellum and the motto in Lora; across the head the arrow of public/brand/arrow/arrow-strip.webp with the plain wood of public/brand/arrow/arrow-filler.webp (both openai:gpt-image) in the place of its words and plates, and three words in Lora; under it the arrow's name plate, cut along its rim at 640 px; across the foot the footer's dark ribbon; one encode at quality 80",
+      "mapped_by": "put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the piece of public/backgrounds/realm-table.jpg at columns [329, 1647) and rows [9, 701), scaled to 1200x630 with lanczos3, under a veil of the paper's tone and with the grain of the site's own vellum; on it a sheet of that vellum and the motto in Lora; across the head the arrow of public/brand/arrow/arrow-strip.webp with the plain wood of public/brand/arrow/arrow-filler.webp (both openai:gpt-image) in the place of its words and plates, and three words in Lora; under it the arrow's name plate, cut along its rim at 640 px; across the foot the footer's dark ribbon with a line in Lora; in the plate's name the hot wax seal with its drips takes the painted one's place on the plate's own brass; one encode at quality 80",
       "require": [
         "<x:xmpmeta",
         "trainedAlgorithmicMedia",

@@ -92,8 +92,9 @@ lines stood in its place until December 2026; it is kept in `src/design/organic/
 | The head of the About page | In type under the seal | `src/components/organic/HouseColophon.jsx` |
 | The foot of the printed cover | In small type, in the middle | `src/pdf/sections/Cover.jsx` |
 
-The title under that card, which a chat prints below the picture, is a line of its own: "Our Worlds Hold Together. Yours Can
-Too." (`index.html`). It stands nowhere else.
+Two more lines belong to that card and stand nowhere else. "Our Worlds Hold Together. Yours Can Too." runs in gold along its
+foot (`scripts/derive-brand-marks.mjs`). "Forge your next world today!" is the title a chat prints below the picture
+(`index.html`).
 
 No other line does the motto's work. A heading says what its own page is about, and the foot of a page holds the copyright alone.
 
@@ -119,7 +120,7 @@ wax are the same everywhere.
 | `public/favicon-192.png` | 192 × 192 | The seal. | A shortcut on a phone. |
 | `public/favicon-512.png` | 512 × 512 | The seal. | A shortcut on a large screen. |
 | `public/apple-touch-icon.png` | 180 × 180 | The seal on the page's paper. | An Apple home screen. |
-| `public/og-craft.png` | 1200 × 630 | A page of the site made small: the arrow with three words of its own above, the plaque and the motto on a sheet of vellum over a painting under a veil, the dark ribbon below. | The card of a link to the site. |
+| `public/og-craft.png` | 1200 × 630 | A page of the site made small: the arrow with three words of its own above, the plaque and the motto on a sheet of vellum over a painting under a veil, the dark ribbon with a line in gold below. | The card of a link to the site. |
 
 ### Room, ground and smallest size
 
@@ -1666,10 +1667,11 @@ ever reaches a card (`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
 Every other page shows the house card. It is a page of the site made small. Across its head lies the arrow without its
 menu and its plates. Four of its twines stay: one behind the feather, one at the head, and two between them that part the
 shaft into three equal lengths. Each length carries one word: "Freedom", "Consequence", "Exploration". They stand on the
-card alone. Across its foot lies the dark ribbon with its torn head, without a word. Between them, on one skin of vellum,
-lies the Realm's table under a slight veil of the paper's tone, and on it a sheet whose edge fades out softly. On the sheet
-stand the plaque and the motto, in ink and with capitals. Under the card a chat prints the title "Our Worlds Hold Together.
-Yours Can Too.".
+card alone. Across its foot lies the dark ribbon with its torn head, and on it, in gold, "Our Worlds Hold Together. Yours
+Can Too." Between them, on one skin of vellum, lies the Realm's table under a slight veil of the paper's tone, and on it a
+sheet whose edge fades out softly. On the sheet stand the plaque and the motto, in ink and with capitals. The seal in the
+plaque's name shows its two drips, which end on the brass. Under the card a
+chat prints the title "Forge your next world today!".
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1681,8 +1683,10 @@ Yours Can Too.".
 | The grain, under the painting too | 3 times a page's own, since a card is shown small | `CARD_GRAIN = 3` | `scripts/derive-brand-marks.mjs` |
 | The words on the arrow | Lora bold, 35 px, `#1E0801`, the ink of the painted words | `size: 35, colour: '#1E0801', baseline: 45` | `scripts/derive-brand-marks.mjs` |
 | The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 186 })` | `scripts/derive-brand-marks.mjs` |
+| The seal in the plaque | 18.2 px of the arrow's painting, its long drip ending above the rim | `CARD_SEAL = Object.freeze({ cx: 387, cy: 24.1, r: 18.2, shade: 0.55, close: 4 })` | `scripts/derive-brand-marks.mjs` |
 | The motto | Lora bold, 70 px, two lines, `#1B1408` | `size: 70, colour: '#1B1408', top: 304, step: 79` | `scripts/derive-brand-marks.mjs` |
-| The ribbon | From 566 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 566, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
+| The line on the ribbon | Lora bold, 44 px, `#D9B566` | `size: 44, colour: '#D9B566', top: 565` | `scripts/derive-brand-marks.mjs` |
+| The ribbon | From 546 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 546, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
 
 The drawn card (`supabase/functions/og-image/index.ts`) has a dark band 132 px high with the name of the site and "A shared
 settlement" in capitals, a gold rule under it, the name of the settlement large in brown gold Lora, and up to three facts in

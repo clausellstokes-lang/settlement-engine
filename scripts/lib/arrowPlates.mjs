@@ -47,3 +47,50 @@ export const cover = (outline, x, y) => {
   for (let k = 0; k < 16; k += 1) if (inside(outline, x + ((k % 4) + 0.5) / 4, y + ((k >> 2) + 0.5) / 4)) n += 1;
   return n / 16;
 };
+
+/**
+ * The name's plate without its painted seal, for the card of a link, where a smaller one with its drips takes the place. Row by
+ * row the brass on both sides of the disc and its shadow is carried across; a letter beside it counts as no brass and is not
+ * touched. Then the letters after the seal, `rge`, move up to the smaller one.
+ * @param {{ data: Uint8Array, width: number, height: number }} strip  RGBA, one byte a channel; changed in place
+ * @param {{ cx: number, cy: number, r: number }} seal  the painted disc, in the strip's pixels
+ * @param {number} close  how many of the strip's pixels the last three letters move to the left
+ */
+export function brassUnderSeal(strip, { cx, cy, r }, close) {
+  const rows = [];
+  for (let y = 7; y < 58; y += 1) {
+    const half = Math.sqrt(Math.max(0, (r + 4) ** 2 - (y + 0.5 - cy - 1) ** 2));
+    const [arm, foot] = [y > 15 && y < 23 ? 367 : 364, y > 22 && y < 43 ? 410 : strip.width];
+    if (half) rows.push({ y, a: Math.max(arm, Math.floor(cx + 0.8 - half)), b: Math.min(foot, Math.ceil(cx + 0.8 + half)) });
+  }
+  const tone = (y, from, to) => {
+    const sum = [0, 0, 0, 0];
+    for (let x = from; x < to; x += 1) {
+      const p = (y * strip.width + x) * 4;
+      if (y < 52 && strip.data[p] < 148) continue;
+      for (let c = 0; c < 3; c += 1) sum[c] += strip.data[p + c];
+      sum[3] += 1;
+    }
+    return sum[3] > 1 ? sum.slice(0, 3).map((v) => v / sum[3]) : null;
+  };
+  const sides = rows.map(({ y, a, b }) => [tone(y, a - 5, a), tone(y, b, b + 5)]);
+  for (const k of [0, 1]) {
+    const known = sides.map((s, i) => (s[k] ? i : -1)).filter((i) => i >= 0);
+    sides.forEach((s, i) => {
+      if (s[k]) return;
+      const up = known.filter((n) => n < i).pop() ?? known[0], down = known.find((n) => n > i) ?? up;
+      const t = down === up ? 0 : (i - up) / (down - up);
+      s[k] = sides[up][k].map((v, c) => v * (1 - t) + sides[down][k][c] * t);
+    });
+  }
+  rows.forEach(({ y, a, b }, i) => {
+    for (let x = a; x < b; x += 1) {
+      const t = (x - a + 1) / (b - a + 1), p = (y * strip.width + x) * 4;
+      for (let c = 0; c < 3; c += 1) strip.data[p + c] = Math.round(sides[i][0][c] * (1 - t) + sides[i][1][c] * t);
+    }
+  });
+  for (let y = 9; y < 53; y += 1) for (let x = 410 - close; x < 460 - close; x += 1) {
+    const [to, from] = [(y * strip.width + x) * 4, (y * strip.width + x + close) * 4];
+    for (let c = 0; c < 3; c += 1) strip.data[to + c] = strip.data[from + c];
+  }
+}

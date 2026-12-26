@@ -80,11 +80,12 @@ import sharp from 'sharp';
 import HouseDevice, { HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
 import {
-  CARD, CARD_ARROW, CARD_MOTTO, CARD_PLAQUE, CARD_RIBBON, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
+  CARD, CARD_ARROW, CARD_LINE, CARD_MOTTO, CARD_PLAQUE, CARD_RIBBON, CARD_SEAL, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
   MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE, cardRibbon, cardSheet,
   SEAL, SIGNATURE_FIELDS, STRIP, WAX, WORDMARK,
   foreignStackLine, mintComparisonMode, runningSignature,
 } from '../../scripts/derive-brand-marks.mjs';
+import { brassUnderSeal } from '../../scripts/lib/arrowPlates.mjs';
 import { TWINES, bareArrow } from '../../scripts/lib/bareArrow.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -793,7 +794,24 @@ describe('the card of a link is a page of the site made small, at the size the m
     for (const [x, y] of [[2000, 40], [2080, 30], [1960, 95]]) expect(at(arrow, x + CARD.w - strip.width, y)).toEqual(at(strip, x, y));
   });
 
-  it('the shipped card shows the arrow with its three words, the plaque with its seal, the motto in ink, the bare ribbon, and the grain of the skin', async () => {
+  it('the plaque gives up its painted seal and keeps its letters, so that the smaller one with the drips stands on brass', async () => {
+    const { data, info } = await sharp(readFileSync(join(ROOT, STRIP))).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const strip = { data: new Uint8Array(data), width: info.width, height: info.height };
+    const tally = (is, x0, x1) => {
+      let n = 0;
+      for (let y = 8; y < 53; y += 1) for (let x = x0; x < x1; x += 1) if (is(strip.data.subarray((y * strip.width + x) * 4, (y * strip.width + x) * 4 + 3))) n += 1;
+      return n;
+    };
+    const red = ([r, g, b]) => r > 60 && r > 2.4 * g && r > 2.4 * b, dark = ([r, g, b]) => r < 60 && g < 50 && b < 40;
+    const [seal, before, after] = [tally(red, 362, 412), tally(dark, 190, 362), tally(dark, 412, 456)];
+    expect(seal).toBeGreaterThan(700);
+    brassUnderSeal(strip, SEAL, CARD_SEAL.close);
+    expect(tally(red, 362, 412), 'red is left on the brass').toBeLessThan(6);
+    expect(tally(dark, 190, 362), 'a letter before the seal has changed').toBe(before);
+    expect(Math.abs(tally(dark, 412 - CARD_SEAL.close, 456 - CARD_SEAL.close) - after), 'a letter after the seal is cut').toBeLessThan(6);
+  });
+
+  it('the shipped card shows the arrow with its three words, the plaque with its seal, the motto in ink, the ribbon with its line in gold, and the grain of the skin', async () => {
     const { data, info } = await sharp(readFileSync(join(ROOT, 'public', 'og-craft.png'))).raw().toBuffer({ resolveWithObject: true });
     const at = (x, y) => [0, 1, 2].map((c) => data[(y * info.width + x) * info.channels + c]);
     const count = (x0, x1, y0, y1, is) => {
@@ -822,10 +840,18 @@ describe('the card of a link is a page of the site made small, at the size the m
     const mid = CARD.w / 2;
     expect(count(mid - CARD_PLAQUE.width / 2, mid + CARD_PLAQUE.width / 2, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, brass), 'the plaque is not on the card').toBeGreaterThan(24000);
     expect(count(380, 690, CARD_PLAQUE.top + 18, CARD_PLAQUE.top + 80, ink), 'the plaque has lost its letters').toBeGreaterThan(2500);
-    expect(count(680, 760, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, wax), 'the plaque has lost its seal').toBeGreaterThan(2500);
+    expect(count(680, 760, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, wax), 'the plaque has lost its seal').toBeGreaterThan(1900);
+    // the owner: "the drip should not run over the edge of the plaque": the long drip hangs below the disc and ends on the brass
+    const foot = CARD_PLAQUE.top + 90;
+    expect(count(680, 760, foot - 16, foot, wax), 'the seal has lost its drip').toBeGreaterThan(30);
+    expect(count(680, 760, foot, foot + 40, wax), 'the drip runs over the plaque\'s rim').toBe(0);
     expect(count(270, 930, CARD_MOTTO.top, CARD_MOTTO.top + CARD_MOTTO.step * 2, ink), 'the motto is not in ink').toBeGreaterThan(17000);
-    // the ribbon: dark from rim to rim, and nothing written on it
-    expect(count(0, CARD.w, CARD.h - 40, CARD.h, ink)).toBe(CARD.w * 40);
+    // the ribbon: dark from rim to rim, and on it the one line in gold, clear of the torn head and of the card's foot
+    const gold = ([r, g, b]) => r > 150 && g > 110 && r - b > 70;
+    expect(CARD_LINE.text).toBe('Our Worlds Hold Together. Yours Can Too.');
+    expect(count(150, 1050, CARD_LINE.top, CARD_LINE.top + 58, gold), 'the line in gold is not on the ribbon').toBeGreaterThan(8000);
+    for (const [from, to] of [[0, 140], [1060, CARD.w]]) expect(count(from, to, CARD.h - 50, CARD.h, ink), 'the ribbon is not dark beside its line').toBe((to - from) * 50);
+    expect(count(0, CARD.w, CARD.h - 6, CARD.h, gold), 'the line touches the foot of the card').toBe(0);
     // and the painting, under a veil: darker than the sheet at the right where the table's wood is, never black
     const wood = mean(1090, 1190, 262, 280);
     expect(wood[0]).toBeLessThan(skin[0] - 50);
