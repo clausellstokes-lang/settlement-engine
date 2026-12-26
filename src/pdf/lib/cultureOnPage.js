@@ -22,6 +22,7 @@
  */
 import { CULTURE_PROFILES, culturalNotesFor, resolveCultureProfileKey } from '../../data/cultureProfiles.js';
 import { declarationAdmits, declarationOf } from '../../domain/facts/factVocabulary.js';
+import { crisisOf } from '../../domain/facts/crisisKind.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { textOf } from '../../domain/facts/textOf.js';
 
@@ -72,6 +73,7 @@ const rowAdmitted = (settlement, profileKey, field, text, facts) => {
 function rawRowShown(settlement, culture, field, facts) {
   const text = clean(culture?.[field]);
   if (!text) return null;
+  if (field === 'defensePattern' && crisisOf(settlement).has('occupied')) return null; // ROUND 2 (force, 4): the way its people defend themselves is not said while occupiers hold the place
   const key = resolveCultureProfileKey(culture?.key || settlement?.config?.culture || 'germanic');
   if (key === 'mixed') {
     const [a, b] = Array.isArray(culture?.sourceKeys) ? culture.sourceKeys.map((/** @type {unknown} */ k) => resolveCultureProfileKey(k)) : [];

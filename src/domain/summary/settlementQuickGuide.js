@@ -501,6 +501,8 @@ function powersNamed(source, re, key) {
  */
 function scopeAgainstRule(phrase, source, facts) {
   let out = phrase;
+  // ROUND 2 (force, 4): under an occupation neither its officials, its old families nor its clans keep the place in order or hold it
+  if (crisisOf(/** @type {never} */ (source)).has('occupied')) out = out.replace(/, (?:kept in order by (?:officials and )?old families|held by clan and caravan)/, '');
   if (facts.terrain === 'desert') out = out.replace('built in timber compounds', 'built in compounds');
   if (facts.hasInstitution('docks') === false) {
     out = out.replace('the agora and the harbour', 'the agora').replace(/\bbuilt around the harbour, /, 'built ');
