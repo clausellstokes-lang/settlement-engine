@@ -389,7 +389,7 @@ export const ARRIVAL_SENSES = Object.freeze([
     lines: [
       // BAR4-SCENES-2 (HW1; kind A1's `house at work`): each line shows magic worked: some arcane house not short of its materials
       { text: () => 'An upper window glows faintly, even at midday.', needs: ['trade at work: arcane', 'caster'] },
-      { text: () => 'Shutters are drawn on an upper window where, they say, magic used to be worked.', twinOf: 'An upper window glows faintly, even at midday.', excludes: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1): its twin; a twin keeps the slot and spends no redraw, so no other beat of the scene moves
+      { text: () => 'Shutters are drawn on an upper window where, they say, magic used to be worked.', twinOf: 'An upper window glows faintly, even at midday.', needs: ['caster'], excludes: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1): its twin; a twin keeps the slot and spends no redraw, so no other beat of the scene moves
       { text: () => "Near an alchemist's door it smells of sulphur and something sweeter.", needs: ['trade at work: arcane'] },
       { text: () => 'The doors where magic is worked are shut. There is nothing to work it with.', twinOf: "Near an alchemist's door it smells of sulphur and something sweeter.", needs: ['caster'], excludes: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1): its twin where every arcane house is short; a twin keeps the slot
       { text: () => 'A vendor is selling charms from a tray, and people buy them in earnest.', needs: ['trade at work: arcane'] },
@@ -397,7 +397,7 @@ export const ARRIVAL_SENSES = Object.freeze([
       { text: () => 'A lamp that burns without oil lights a doorway off the lane.', needs: ['trade at work: arcane', 'caster'] },
       { text: () => 'A doorway off the lane is lit by an ordinary oil lamp.', twinOf: 'A lamp that burns without oil lights a doorway off the lane.', excludes: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1): its twin; a twin keeps the slot and spends no redraw, so no other beat of the scene moves
       // round 1, magic: the arcane trade can be an alchemist's alone. Where nobody works magic these stand, and name none; last in the pool, as below
-      { text: () => 'The upper windows here look like any others.', twinOf: 'An upper window glows faintly, even at midday.', needs: ['trade at work: arcane'], excludes: ['caster'] },
+      { text: () => 'The upper windows here look like any others.', twinOf: 'An upper window glows faintly, even at midday.', excludes: ['caster'] },
       { text: () => 'The lamps off the lane burn oil, as lamps do.', twinOf: 'A lamp that burns without oil lights a doorway off the lane.', needs: ['trade at work: arcane'], excludes: ['caster'] },
       { text: () => 'One door off the lane is shut, and nobody answers a knock.', twinOf: "Near an alchemist's door it smells of sulphur and something sweeter.", excludes: ['trade at work: arcane', 'caster'] },
     ],
@@ -416,10 +416,11 @@ export const ARRIVAL_SENSES = Object.freeze([
       { text: (n) => `People in the lanes of ${n} talk about spells as plainly as about the weather.`, needs: ['trade at work: arcane', 'magic at hand: ≥ plenty', 'caster'] },
       // round 1, magic: the twins of the lines above that say much magic, last in the pool so that no line's place in it moves
       { text: () => 'A single sign offers enchanting by the hour.', twinOf: 'Magic is a trade in {name} like any other: signs offer enchanting and identification by the hour.', needs: ['enchanting', 'trade at work: arcane', 'caster'], excludes: ['magic at hand: ≥ plenty'] }, // round 1, magic: where magic is worked and there is not much of it, its twin keeps the slot, so no later beat moves
-      { text: (n) => `No sign in ${n} offers enchanting by the hour.`, twinOf: 'Magic is a trade in {name} like any other: signs offer enchanting and identification by the hour.', excludes: ['caster'] }, // round 1, magic: where nobody works it, no word of magic worked inside
+      { text: (n) => `No sign in ${n} offers enchanting by the hour.`, twinOf: 'Magic is a trade in {name} like any other: signs offer enchanting and identification by the hour.', excludes: ['enchanting', 'caster'] }, // round 1, magic: where nobody works it, no word of magic worked inside
       { text: () => 'Now and then a window lights up in a colour no lamp gives.', twinOf: 'So much spellwork is done here that the air prickles.', needs: ['trade at work: arcane', 'caster'], excludes: ['magic at hand: ≥ plenty'] }, // round 1, magic: the same
       { text: () => 'Somebody has scrubbed a chalked circle off the ground, but the outline still shows.', twinOf: 'People in {name} walk round a chalked circle on the ground as if it were a puddle.', needs: ['trade at work: arcane', 'caster'], excludes: ['magic at hand: ≥ some'] }, // round 1, magic: the same
       { text: () => 'Talk stops for a moment when somebody mentions a spell.', twinOf: 'People in the lanes of {name} talk about spells as plainly as about the weather.', needs: ['trade at work: arcane', 'caster'], excludes: ['magic at hand: ≥ plenty'] }, // round 1, magic: the same
+      { text: () => 'The signs over the doors say what is sold inside, and no more.', twinOf: 'Magic is a trade in {name} like any other: signs offer enchanting and identification by the hour.', needs: ['enchanting'], excludes: ['caster'] }, // round 1, magic: a house of the maker's own sells enchanting, and nobody works magic: neither is denied
       { text: () => 'There is no spellwork to be seen from the lane.', twinOf: 'So much spellwork is done here that the air prickles.', excludes: ['caster'] }, // round 1, magic: where nobody works it, as in the plain lines above
       { text: () => 'The door frames here have nothing scratched into them.', twinOf: 'Sigils are scratched into door frames here and there. Some of them work.', needs: ['trade at work: arcane'], excludes: ['caster'] },
       { text: () => 'The ground here has nothing drawn on it.', twinOf: 'People in {name} walk round a chalked circle on the ground as if it were a puddle.', needs: ['trade at work: arcane'], excludes: ['caster'] },

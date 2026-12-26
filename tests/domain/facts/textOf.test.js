@@ -82,6 +82,7 @@ describe('textOf', () => {
     // 311 -> 316 (round 1, magic, 2026-12-25): the five twins of the arcane lines that say much magic, or name who works it
     // 316 -> 322 (round 1, magic, the second reading): the six twins that name no magic, for a place whose arcane trade is an alchemist alone
     // 322 -> 323 (the same, a third time): the twin of the shut doors where magic was worked
-    expect(rows.filter((r) => typeof r === 'object').length).toBe(323);
+    // 323 -> 324 (the same, a fourth time): the signs where only a house of the maker's own sells enchanting
+    expect(rows.filter((r) => typeof r === 'object').length).toBe(324);
   });
 });

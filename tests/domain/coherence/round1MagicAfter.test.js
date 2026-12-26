@@ -67,7 +67,7 @@ const failing = (wrong, of = () => true) => [...BORN, ...AFTER].filter(([, s]) =
 const clone = (/** @type {any} */ s) => structuredClone(s);
 
 /** Every line of an arrival scene that shows somebody's magic. */
-const WORKED = /glows faintly, even at midday|burns without oil|spellwork is done here that the air|in a colour no lamp gives|Some of them work|chalked circle|talk about spells|mentions a spell|worked inside its own houses|Magic is (?:still )?a trade in|A single sign offers|Little spellwork|doors where magic is worked/;
+const WORKED = /glows faintly, even at midday|burns without oil|spellwork is done here that the air|in a colour no lamp gives|Some of them work|chalked circle|talk about spells|mentions a spell|worked inside its own houses|Magic is (?:still )?a trade in|A single sign offers|Little spellwork|doors where magic is worked|used to be worked/;
 
 test('the change is a real one: many settlements are left with nobody who works magic', () => {
   expect(AFTER.length).toBeGreaterThanOrEqual(60);
@@ -141,7 +141,7 @@ describe('an arrival line that shows magic at work asks for somebody who works i
   test('every such line of the table, stored in every emptied settlement', () => {
     const sense = ARRIVAL_SENSES.find((x) => x.key === 'arcane');
     const lines = [...(sense?.lines ?? []), ...(sense?.dominant ?? [])].map((l) => String(/** @type {any} */ (textOf(l))('Oakford'))).filter((l) => WORKED.test(l));
-    expect(lines.length).toBe(15);
+    expect(lines.length).toBe(16);
     const nobody = AFTER.filter(([, s]) => casterHere(s) === false).map(([, s]) => s);
     for (const line of lines) expect(nobody.filter((s) => WORKED.test(String(arrivalSceneShown(line, { ...s, arrivalScene: line })))).length, line).toBe(0);
   });
@@ -155,10 +155,36 @@ describe('an arrival line that shows magic at work asks for somebody who works i
     const sceneOf = (/** @type {any} */ town, /** @type {number} */ k) => { setActiveRng(createPRNG(`alone-${k}`).fork('arrival-scene')); try { return String(composeArrivalScene(town)); } finally { clearActiveRng(); } };
     const short = (/** @type {number} */ k) => { const town = alchemist(k); return { ...town, economicState: { ...town.economicState, supplyMarks: [{ house: 'Alchemist shop', state: 'short', wares: ['reagents'] }] } }; };
     expect([tradeAtWorkOf(alchemist(0), 'arcane'), tradeAtWorkOf(short(0), 'arcane')]).toEqual([true, false]);
-    const scenes = Array.from({ length: 300 }, (_, k) => [sceneOf(alchemist(k), k), sceneOf(short(k), k)]).flat();
+    /** a house of the maker's own beside it, which sells enchanting */
+    const makers = (/** @type {number} */ k) => ({ ...alchemist(k), availableServices: { magic: [{ name: 'Enchanting', institution: 'The Blue Door', custom: true }] } });
+    expect([casterHere(makers(0)), enchantingOfferedOf(makers(0))]).toEqual([false, true]);
+    const scenes = Array.from({ length: 300 }, (_, k) => [sceneOf(alchemist(k), k), sceneOf(short(k), k), sceneOf(makers(k), k)]).flat();
+    expect(Array.from({ length: 300 }, (_, k) => sceneOf(makers(k), k)).filter((scene) => /No sign in/.test(scene))).toEqual([]);
     expect(scenes.filter((scene) => WORKED.test(scene))).toEqual([]);
     const said = plain.map((line) => line.replace(/\bX\b/, 'Oakford'));
     expect(said.filter((line) => !scenes.some((scene) => scene.includes(line)))).toEqual([]); // each of them is reached
+  });
+  test('a name with a full stop, beside a sentence that starts the same way', () => {
+    const sense = ARRIVAL_SENSES.find((x) => x.key === 'arcane');
+    const name = 'St. Albans-under-Hill';
+    const lines = [...(sense?.lines ?? []), ...(sense?.dominant ?? [])].map((l) => String(/** @type {any} */ (textOf(l))(name))).filter((l) => WORKED.test(l) && l.includes(name));
+    expect(lines.length).toBeGreaterThanOrEqual(6);
+    const town = { name, tier: 'town', institutions: [{ name: 'Mill' }], npcs: [], config: { magicExists: true }, availableServices: {} };
+    const before = `People in ${name} nod to each other.`;
+    for (const line of lines) {
+      const scene = `${before} ${line} Rain is coming.`;
+      const shown = String(arrivalSceneShown(scene, { ...town, arrivalScene: scene }));
+      expect(shown, line).not.toMatch(WORKED);
+      expect(shown.startsWith(`${before} `) && shown.endsWith(' Rain is coming.'), shown).toBe(true);
+    }
+    const plenty = `${before} People in the lanes of ${name} talk about spells as plainly as about the weather.`;
+    expect(arrivalSceneShown(plenty, { ...town, institutions: [{ name: 'Hedge wizard' }], arrivalScene: plenty })).toBe(`${before} Sigils are scratched into door frames here and there. Some of them work.`);
+  });
+  test('a house of the maker’s own that sells enchanting is not denied', () => {
+    const town = { name: 'Oakford', tier: 'town', institutions: [{ name: 'The Blue Door', custom: true }], npcs: [], config: { magicExists: true }, availableServices: { magic: [{ name: 'Enchanting', institution: 'The Blue Door', custom: true }] } };
+    for (const line of ['A single sign offers enchanting by the hour.', 'No sign in Oakford offers enchanting by the hour.', 'No sign in Oakford offers enchanting by the hour. What magic is worked here is worked inside its own houses.']) {
+      expect(arrivalSceneShown(line, { ...town, arrivalScene: line })).toBe('The signs over the doors say what is sold inside, and no more.');
+    }
   });
   test('in every state one line keeps each slot, and where nobody works magic it shows none', () => {
     const table = ARRIVAL_SENSES.find((x) => x.key === 'arcane');
