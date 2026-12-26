@@ -56,9 +56,11 @@ export function SafeText({ children, ...props }) {
 // (row 1458). `eyebrow` stands for a caller with a number of its own.
 /** @param {{ chapter?: any, title: any, sub?: any, [handed: string]: any }} props `accent` and `eyebrow` are still handed by some pages and draw nothing */
 export function ChapterBand({ chapter = null, title, sub = null }) {
+  // the page's own line in the file's bookmarks, under its tab's (PageChrome.jsx :: PartTitle)
+  const bookmark = chapter?.key && chapter?.tab ? { title: stripZwnj(String(chapter.title || title)), ref: `page-${chapter.key}`, parent: `tab-${chapter.tab}`, expanded: false } : undefined;
   const band = (
     <GroupHead ahead={150} style={{ marginBottom: 9 }}>
-      <View id={chapter?.key ? `chapter-${chapter.key}` : undefined} style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <View id={chapter?.key ? `chapter-${chapter.key}` : undefined} bookmark={bookmark} style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         {chapter?.onPage && <View render={({ pageNumber }) => { chapter.onPage(pageNumber); return null; }} />}
         <Text style={{ ...type.page_head, flex: 1 }}>{val(title)}</Text>
         {sub && <Text style={{ ...type.italic, color: palette.muted, paddingBottom: 3 }}>{val(sub)}</Text>}
@@ -80,7 +82,8 @@ export function ChapterBand({ chapter = null, title, sub = null }) {
 }
 
 /**
- * Rows of a fact and its value, a hairline between them, as the site lists them. A row: { label, value, after, of, note, field }: `of` sets a
+ * Rows of a fact and its value, a hairline between them, as the site lists them. A row: { label, value, after, of, note, field }: `after`
+ * is words or a list of words, each a piece of its own in the line; `of` sets a
  * small ruler beside the value, `note` a line of its own under it, `field` a field to type in instead of words.
  */
 export function Ledger({ rows, labelWidth = 118 }) {

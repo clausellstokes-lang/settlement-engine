@@ -53,7 +53,7 @@ describe('settlement Cover — the export date is injectable', () => {
   test('omitting it keeps the wall-clock read (the default is unchanged)', () => {
     const text = collectText(Cover({ settlement, vm })).join(' ');
     const wallClock = new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-    expect(text).toContain(`Printed ${wallClock}`); // row 1460: day, month, year
+    expect(text).toContain(`Printed: ${wallClock}`); // row 1460: day, month, year; since 2026-12-26 a ruled field of the cover, its label a leaf of its own
   });
 });
 

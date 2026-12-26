@@ -6,7 +6,7 @@
  * src/pdf, and no map lives in a module: the worker draws one document after another, and what one document knows must not reach the next.
  */
 import { Page, View, Image, Link, Canvas } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
-import { palette, type, pageOf, groundOf, sheetStyle, SIZE } from '../theme.js';
+import { palette, type, pageOf, bodyWidth, groundOf, sheetStyle, SIZE } from '../theme.js';
 import { HouseCountersealSeal } from './HouseCountersealSeal.jsx';
 import { BRAND_SEAL_PNG } from '../assets/brandSeal.js';
 import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
@@ -44,16 +44,31 @@ export function Leaf({ leaves = null }) {
   );
 }
 
+/** The head's line, cut to the room beside the tabs: a page whose title holds the name says the name once, and a very long name ends in an ellipsis. */
+export function headLine(name, title, room) {
+  const fits = (words) => words.length * SIZE.small * 0.56 <= room; // Lora Bold's mean letter, on the generous side
+  const tail = title ? `${title}, continued` : '';
+  const whole = tail ? `${name} · ${tail}` : name;
+  if (fits(whole)) return whole;
+  if (tail && title.includes(name)) return tail;
+  const left = Math.max(8, Math.floor(room / (SIZE.small * 0.56)) - (tail ? tail.length + 4 : 1));
+  const cut = name.length > left ? `${name.slice(0, left).trimEnd()}…` : name;
+  return tail ? `${cut} · ${tail}` : cut;
+}
+/** What the tabs take of the head's width: each its word in spaced capitals and its two margins. */
+const tabsWide = (tabs) => tabs.reduce((sum, t) => sum + 18 + t.length * 6.9, 0);
+
 /**
  * The head every page carries: whose dossier it is, the page's name from its second sheet on, and the tabs with the one it stands under.
  * @param {{ name: string, title?: string, tab?: string, tabs?: string[], size?: string, narrated?: boolean }} props
  */
 export function RunningHead({ name, title = '', tab = '', tabs = [], size = 'A4', narrated = false }) {
   const line = `0.7pt solid ${palette.ink}`; const { marginH } = pageOf(size);
+  const room = bodyWidth(size) - tabsWide(tabs) - (narrated ? 52 : 6);
   return (
     <View fixed style={{ position: 'absolute', top: 21, left: marginH, right: marginH, height: 21, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'stretch' }}>
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'flex-end', borderBottom: line, paddingBottom: 5 }}>
-        <Text style={{ ...HEAD, fontWeight: 700, color: palette.ink }} render={({ subPageNumber }) => (subPageNumber > 1 && title ? `${name} · ${title}, continued` : name)} />
+        <Text style={{ ...HEAD, fontWeight: 700, color: palette.ink }} render={({ subPageNumber }) => headLine(name, subPageNumber > 1 ? title : '', room)} />
         {narrated && <Text style={{ ...HEAD, fontStyle: 'italic', marginLeft: 9 }}>Narrated</Text>}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'stretch' }}>
@@ -71,12 +86,12 @@ export function PartTitle({ part, name, pageNoOf, size = 'A4', paper = 'vellum',
   const { width, height } = pageOf(size);
   const rows = part.chapters.length; const block = 118 + rows * 23;
   return (
-    <Page size={size} style={{ backgroundColor: groundOf(paper), padding: 0 }} id={`part-${part.title}`}>
+    <Page size={size} style={{ backgroundColor: groundOf(paper), padding: 0 }} id={`part-${part.title}`} bookmark={{ title: part.title, ref: `tab-${part.title}`, expanded: true }}>
       <View style={{ height: height - 1 }}>
       {art && paper !== 'plain' && <Image src={art} style={{ position: 'absolute', top: 0, left: 0, width: width + 1, height: height + 1 }} />}
       <View style={{ position: 'absolute', top: (height - block) / 2, left: 0, right: 0, alignItems: 'center' }}>
         <HouseCountersealSeal seed={name} size={20} ink={palette.muted} />
-        <Text style={{ ...type.label, marginTop: 9 }}>{name}</Text>
+        <Text style={{ ...type.label, marginTop: 9, marginHorizontal: 60, textAlign: 'center' }}>{name}</Text>
         <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: SIZE.cover, color: palette.ink, marginTop: 2 }}>{part.title}</Text>
         <View style={{ width: 268, marginTop: 10 }}>
           <View style={{ height: 1.1, backgroundColor: palette.second }} /><View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4 }} />

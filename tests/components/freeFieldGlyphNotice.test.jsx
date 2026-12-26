@@ -414,8 +414,9 @@ describe('EM-D2b: the door passes the coverage and the field names what the doss
 
     // ...and the two lists the reader's header names are the file's, role for role, so the
     // comment that tells the next author what was measured is itself measured.
-    const bodyRoles = ['body_em', 'prose', 'italic', 'cover_title', 'page_head', 'section'];
-    const labelRoles = ['label_em', 'label_plain', 'caption', 'pill', 'sub', 'cover_meta'];
+    // 2026-12-26, the new look: words are Lora, so the smaller heads (`sub`) and the smaller lines (`caption`, `small`) moved to it.
+    const bodyRoles = ['body_em', 'prose', 'italic', 'cover_title', 'page_head', 'section', 'sub', 'caption', 'small'];
+    const labelRoles = ['label_em', 'label_plain', 'pill', 'sub_alt', 'cover_meta'];
     expect(bodyRoles.map(familyOf)).toEqual(bodyRoles.map(() => familyOf('body')));
     expect(labelRoles.map(familyOf)).toEqual(labelRoles.map(() => familyOf('label')));
   });

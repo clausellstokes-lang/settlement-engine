@@ -114,26 +114,24 @@ Font.register({
 Font.registerHyphenationCallback(word => [word]);
 
 // ── Type scale ───────────────────────────────────────────────────────────────
-// Print-tuned. Body 10pt, labels 8.5pt, page heads 28pt, cover title 56pt.
 // THE SITE'S FIVE SIZES, on paper: a chapter's name, a section, the reading size, the smaller lines, the label.
 // Beside them the few an entry needs (entry, lead, register), the line under the cover's name, the tall first letter and the largest name.
 // Nothing is printed smaller than `label`.
 export const SIZE = { cover: 46, initial: 34, name: 22, section: 14.5, line: 13, entry: 11, lead: 10.5, body: 10, register: 9.4, small: 8.8, label: 8 };
-const LABEL = { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 };
 export const type = {
   cover_title: { fontFamily: 'Lora', fontSize: SIZE.cover, fontWeight: 700, lineHeight: 1.05, color: palette.ink },
   cover_meta:  { fontFamily: 'Nunito', fontSize: SIZE.small, color: palette.muted },
   page_head:   { fontFamily: 'Lora', fontSize: SIZE.name, fontWeight: 700, color: palette.ink, lineHeight: 1.15 },
   section:     { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
   sub:         { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
-  sub_alt:     LABEL,
+  sub_alt:     { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 },
   body:        { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, lineHeight: 1.5 },
   body_em:     { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.ink, fontWeight: 700, lineHeight: 1.5 },
   prose:       { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, lineHeight: 1.5 },
   italic:      { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, fontStyle: 'italic', lineHeight: 1.5 },
   small:       { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.second, lineHeight: 1.42 },
-  label:       LABEL,
-  label_em:    LABEL,
+  label:       { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 },
+  label_em:    { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 },
   label_plain: { fontFamily: 'Nunito', fontSize: SIZE.label, color: palette.faint, fontWeight: 700, textTransform: 'none', letterSpacing: 0 },
   caption:     { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.muted, lineHeight: 1.42 },
   pill:        { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, letterSpacing: 0.2 },

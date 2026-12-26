@@ -44,7 +44,7 @@ function nameSize(name, width) {
 /** How high the words of this cover stand, in points: counted, since the picture has to be set before the renderer has laid them out. */
 function heightOf({ name, line, rows, width }) {
   const size = nameSize(name, width); const beside = width - LABELS;
-  const row = (r) => 5.3 + 15 * Math.max(1, linesOf(`${r.value || ''}${r.after || ''}`, SIZE.body, beside)) + 12.5 * linesOf(r.note, SIZE.small, beside);
+  const row = (r) => 5.3 + 15 * Math.max(1, linesOf(`${r.value || ''}${[].concat(r.after || '').join('')}`, SIZE.body, beside)) + 12.5 * linesOf(r.note, SIZE.small, beside);
   return 17 + linesOf(name, size, width, 0.58) * size * 1.05 + 7 + linesOf(line, SIZE.line, width) * 17 + 20 + rows.reduce((sum, r) => sum + row(r), 0);
 }
 
@@ -110,11 +110,11 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   const id = vm?.identity || {}; const access = id.tradeAccess && id.tradeAccess !== 'random' ? cap(humanize(id.tradeAccess)) : null;
   const line = [tier, race && cap(race), popValue && `population ${popValue}`, access, id.age ? `${id.age} years old` : null, region && cap(region)].filter(Boolean).join(' · ');
   const rows = [
-    (govName || govLabel) && { label: 'Governed by', value: govName || govLabel, after: govName && govLabel ? ` · ${govLabel}` : '' },
+    (govName || govLabel) && { label: 'Governed by', value: govName || govLabel, after: govName && govLabel ? [' · ', govLabel] : '' },
     // Where a crisis in force lowered the word, the vm's one sentence says what the place is in ordinary years (ruling 1(a), REVIEW-UPKEEP-2).
-    prosperity && { label: 'Prosperity', value: cap(prosperity), after: topExport ? ` · Top export: ${goodNamePrinted(topExport)}` : '', note: overview.prosperityInCrisis ? prosperityInCrisisLed(overview.prosperityInCrisis) : null },
+    prosperity && { label: 'Prosperity', value: cap(prosperity), after: topExport ? [' · ', `Top export: ${goodNamePrinted(topExport)}`] : '', note: overview.prosperityInCrisis ? prosperityInCrisisLed(overview.prosperityInCrisis) : null },
     // Where the law stands two or more steps away, or the record holds what the word could not see, the owner's line (PAGE-1 SAFETY): in the DM's own document alone.
-    safety && { label: 'Safety', value: String(statusCase(safety)), after: defenseLabel ? ` · Defence: ${statusCase(defenseLabel)}` : '', note: vm?.safetyQualifier ? safetyQualifierLed(vm.safetyQualifier) : null },
+    safety && { label: 'Safety', value: String(statusCase(safety)), after: defenseLabel ? [' · ', `Defence: ${statusCase(defenseLabel)}`] : '', note: vm?.safetyQualifier ? safetyQualifierLed(vm.safetyQualifier) : null },
     ...crisisRows(crisis),
     { label: 'Printed', after: date },
     { label: 'Campaign', field: <EditableText name="cover.campaign" defaultValue="" showField hideIfEmpty={false} style={{ ...type.body, color: palette.ink }} /> },
