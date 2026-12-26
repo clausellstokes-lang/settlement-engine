@@ -46,7 +46,8 @@ const COUNCIL_NOT = [
 ];
 /** a body rules: the line still prints */
 const COUNCIL_KEEP = [
-  ['r2r-town-14', 'before the next council session'], ['r2r-town-10', 'before the next council session'], // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): was r2r-town-3; the lowest r2r-town that prints it
+  ['r2r-town-26', 'before the next council session'], ['r2r-town-50', 'before the next council session'], // RE-KEYED 2026-12-26: were r2r-town-14 and r2r-town-10, whose ties are drawn otherwise since the joined copy; the two lowest r2r-town that print it under a body
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): was r2r-town-3; the lowest r2r-town that prints it
   ['r2r-city-0', 'to audit each other\'s accounts'], ['r2r-city-6', 'to audit each other\'s accounts'],
   // RE-KEYED BY IDENTITY (TAIL-TIES-7, 2026-11-15): r2r-village-50 was a NOT pair under "Headman's Authority". The declared
   // move d6880513 (TAIL-POWERS-2 DA, P7 + P8: "Headman's Authority" is said only where the roster holds a headman's house),
@@ -54,7 +55,8 @@ const COUNCIL_KEEP = [
   ['r2r-village-4', 'to audit each other\'s accounts'], // RE-KEYED 2026-12-25: was r2r-village-45; the lowest r2r-village that prints it
 ];
 // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): r2r-city-7 -> r2r-city-1 and r2r-village-0 -> r2r-village-24, the lowest of each family with such a debt
-const DEBT_SEEDS = ['r2r-city-1', 'r2r-city-9', 'r2r-village-24'];
+// RE-KEYED 2026-12-26: r2r-city-9 -> r2r-city-3, the next r2r-city with such a debt since the joined copy
+const DEBT_SEEDS = ['r2r-city-1', 'r2r-city-3', 'r2r-village-24'];
 
 describe('TAIL-TIES batch 1: the council lines need a ruling body (T1/T5); one state for the debt (T2)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

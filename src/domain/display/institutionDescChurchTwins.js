@@ -23,6 +23,8 @@
 import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../data/institutionDescVariants.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js'; import { DESC_NEEDS } from '../../data/institutionDescNeeds.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
+/** The village priest's entry, whose plain twin has the same name. */
+const VILLAGE_PRIEST = "catalog:village/Religious/Priest (resident)";
 /** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, twinOf?: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string> }>>>>} */
 export const DESC_CHURCH_TWIN_SETS = Object.freeze({
   "catalog:village/Crafts/Woodcarver": Object.freeze([
@@ -66,10 +68,10 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Each congregation buries its own, and the keeper of the grounds keeps the roll that inheritance disputes are settled from. Guilds buy plots together so their members lie among their trade.", needs: Object.freeze(["guild", "court"]) }),
     Object.freeze({ text: "Each congregation buries its own, and the keeper of the grounds keeps the roll of who lies where.", twinOf: "Each congregation buries its own, and the keeper of the grounds keeps the roll that inheritance disputes are settled from. Guilds buy plots together so their members lie among their trade." }),
   ]),
-  "catalog:village/Religious/Priest (resident)": Object.freeze([
+  [VILLAGE_PRIEST]: Object.freeze([
     Object.freeze({ text: "Performs the rites and collects the offerings. One of the few here who can read." }),
   ]),
-  "plain:catalog:village/Religious/Priest (resident)": Object.freeze([
+  [`plain:${VILLAGE_PRIEST}`]: Object.freeze([
     Object.freeze({ text: "Performs the rites and receives the offerings." }),
   ]),
   "variant:village|Religious|Priest (resident)#0": Object.freeze([

@@ -56,7 +56,7 @@ describe('the Power tab\'s patron lines (dmPowerLines.js)', () => {
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of ['r2s-indebted-town-5', 'r2s-politically_fractured-town-1', 'r2s-politically_fractured-city-1']) {
+  for (const seed of ['r2s-indebted-town-0', 'r2s-indebted-town-5', 'r2s-politically_fractured-town-1', 'r2s-politically_fractured-city-1']) {
     const row = censusPlan('r2', 2).find((r) => r.seed === seed);
     if (!row) throw new Error(`the census row ${seed} is gone`);
     born[seed] = generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -76,11 +76,17 @@ describe('the fractured town\'s pressure sentence (narrativeText.js, drawn in na
 
 describe('a secret, as born (stressInstitutionEffects.js, filled in npcGenerator.js)', () => {
   it('"commercial information that the Merchant Guilds consider confidential" (the town the census measured)', () => {
-    const secrets = (born['r2s-indebted-town-5'].npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what ?? '')).filter((t) => /commercial information that .+ confidential/.test(t));
+    // RE-AIMED 2026-12-26: the person of r2s-indebted-town-5 sells what their own power holds now (`linesThatFit.js`, SLIPS PEOPLE, 2880779d28), "the Merchant oligarchy",
+    // which is one: its verb is read in that town, and the plural in r2s-indebted-town-0, the lowest of the same family that says it
+    const secretsOf = (/** @type {string} */ seed) => (born[seed].npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what ?? '')).filter((/** @type {string} */ t) => /commercial information that .+ confidential/.test(t));
+    const one = secretsOf('r2s-indebted-town-5');
+    expect(one.some((/** @type {string} */ t) => /commercial information that the Merchant oligarchy considers confidential/.test(t))).toBe(true);
+    expect(one.filter((/** @type {string} */ t) => /oligarchy consider /.test(t))).toEqual([]);
+    const secrets = secretsOf('r2s-indebted-town-0');
     expect(secrets.length, 'the measured secret is still drawn in this town').toBeGreaterThan(0);
     // re-aimed (2026-12-21): a town born now names the plural powers by their simpler names, so the negative reads the
     // plural names it can print, old and new: never "the Merchants considers"
-    expect(secrets.filter((t) => /\b(?:Guilds|Merchants|Artisans|Mages) considers\b/.test(t))).toEqual([]);
-    expect(secrets.some((t) => /commercial information that the Merchants consider confidential/.test(t))).toBe(true);
+    expect([...one, ...secrets].filter((t) => /\b(?:Guilds|Merchants|Artisans|Mages) considers\b/.test(t))).toEqual([]);
+    expect(secrets.some((/** @type {string} */ t) => /commercial information that the Merchants consider confidential/.test(t))).toBe(true);
   });
 });

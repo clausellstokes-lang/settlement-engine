@@ -2484,14 +2484,6 @@
     "town-voice"
    ]
   ],
-  "src/domain/display/stateProse/economyStateProse.js": [
-   [
-    "catalog",
-    "f556325a29b5d51e",
-    1,
-    "town-voice"
-   ]
-  ],
   "src/domain/display/stateProse/powerStateProse.js": [
    [
     "defense",

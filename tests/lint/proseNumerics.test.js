@@ -193,7 +193,7 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 //     banked row is debt and never an idiom to copy: FaithSection taught FaithTab the shape,
 //     and FaithTab taught the deepening model this one.
 //   · THE SEVEN ARE ADDRESS ROT. F7c act 3 replaces the retired `temperamentAxis` tag with the
-//     derived `temper` and puts a three-line rationale above it at FaithWar.jsx:289 — entirely
+//     derived `temper` and puts a three-line rationale above it at FaithWar.jsx:204 — entirely
 //     ABOVE every row that file owns — so all seven re-address +3: 332 -> 335 (x2),
 //     340 -> 343 (x2), 410 -> 413 (x3). Same shape as CR-FP-2's eighty-eight, HK-1's six,
 //     TE-CH-4's one, TE-CAP's two, T7's seven, T11's eight and T12's one: path, category and

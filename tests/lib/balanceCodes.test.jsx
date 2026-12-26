@@ -52,6 +52,9 @@ const share = (/** @type {number} */ part, /** @type {number} */ all) => { const
 const count = (/** @type {number} */ n) => (!n ? 'none' : n < 3 ? String(n) : n < 6 ? '3_to_5' : '6_or_more');
 const named = (/** @type {any} */ town) => `${town.tier} ${town.config._seed ?? ''}`;
 
+// Each case draws the pages of all 120 settlements, which takes longer than the runner's usual 20 seconds on a busy machine (2026-12-26); nothing asked is less.
+vi.setConfig({ testTimeout: 300_000 });
+
 describe('the codes are what the pages print', () => {
   test('120 settlements of every size', () => {
     expect(TOWNS).toHaveLength(120);

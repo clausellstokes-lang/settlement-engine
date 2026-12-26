@@ -35,6 +35,7 @@ import DossierSearchResults from '../../src/components/dossier/DossierSearchResu
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 import { descOfOrdinaryTimes, institutionDescShown } from '../../src/domain/display/institutionDescShown.js';
+import { thorpePrinted } from '../../src/domain/display/thorpePrinted.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { mentionScopeFor } from '../../src/domain/dossier/linkMentions.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -222,7 +223,8 @@ describe('the Descriptions eye, closed, on the players\' page', () => {
       const own = (restPage.institutions || []).map((i) => {
         const shown = institutionDescShown(i, restPage, { audience: 'reader' });
         return marks.get(entityAnchor('institution', i)) ? descOfOrdinaryTimes(shown, restPage, { audience: 'reader' }) : shown;
-      }).filter(Boolean);
+        // RE-AIMED 2026-12-26: a page says "thorpe" where the record says "thorp" (row 1463, `thorpePrinted.js`, which the tab's line goes through)
+      }).filter(Boolean).map((line) => thorpePrinted(line));
       expect(rest.filter((p) => p.line !== null && !own.some((d) => p.line.endsWith(d))).map((p) => `${p.house}: ${p.line}`), `${seed} at rest`).toEqual([]);
       lines += rest.filter((p) => p.line !== null).length;
       expect(reachedOf(playersPage(record, [{ address: EYE, hidden: false }])), `${seed} with the eye open`).toEqual(rest);

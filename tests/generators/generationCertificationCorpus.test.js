@@ -100,8 +100,10 @@ const ADVISORY_STATUS = new Map();
  * 23 -> 17 of 65. SEVEN STOPPED FAILING: frontier-hamlet-ember, magical-desert-village-dun and -ember, religious-river-village-alder and -bracken,
  * population-349 and -350. ONE STARTED: magical-desert-village-bracken, of the class this list knows (`battery.defense-words`, "The Veteran Soldier":
  * soldiers spoken of where no garrison and no hired company stands). The direction is the ladder's. */
+/* RE-KEYED 2026-12-26: 17 -> 16 of 65, MEASURED. ONE SPECIMEN STOPPED FAILING, nothing started: criminal-crossroads-town-bracken, at 42af2fc9ea
+ * (a culture's lines are held to the finished settlement). Bisected: its first parent fails it, 42af2fc9ea does not. Its ONLY finding was
+ * `battery.defense-words` "hospital without a hospital" on the line "Sometimes runs a hospital or school."; the line is read against the houses now. */
 const ADVISORY_FAILING = Object.freeze([
-  'certification-v1-criminal-crossroads-town-bracken',
   'certification-v1-frontier-hamlet-alder',
   'certification-v1-frontier-hamlet-bracken',
   'certification-v1-frontier-hamlet-cinder',

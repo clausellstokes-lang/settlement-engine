@@ -116,8 +116,9 @@ describe('127-31 F3: EVERY READ OF A PERSON\'S `gender` OUTSIDE THE MINT IS ONE 
       [join('src', 'domain', 'prose', 'entryGround.js')]: 1,
       [join('src', 'domain', 'prose', 'entryWalker.js')]: 13,
       [join('src', 'pdf', 'lib', 'viewModel.js')]: 2,
-      [join('src', 'pdf', 'sections', 'NPCQuickRef.jsx')]: 4, // 3 -> 4, 2 -> 3: the title in the culture's words (`titleShownIn`)
-      [join('src', 'pdf', 'sections', 'NotableNPCs.jsx')]: 3,
+      [join('src', 'pdf', 'sections', 'NPCQuickRef.jsx')]: 3, // 3 -> 4, 2 -> 3, and 4 -> 3 on 2026-12-26 (one read left with the new print): the title in the culture's words (`titleShownIn`)
+      [join('src', 'pdf', 'sections', 'NotableNPCs.jsx')]: 4, // RE-AIMED 2026-12-26: 3 -> 4, the new print asks whether a person has any fact to set (race, sex, temperament); it forms no title
+      [join('src', 'pdf', 'sections', 'Relationships.jsx')]: 1, // RE-AIMED 2026-12-26: the title in the culture's words, handed to `titleShownIn` (the new print, 2026-12-26)
       // 2026-12-22, the program's builds since: each new reader with what it reads it for
       [join('src', 'components', 'new', 'npcComponents.jsx')]: 2, // the title in the culture's words, handed to `titleShownIn`
       [join('src', 'components', 'new', 'tabs', 'relationshipsView.js')]: 1, // the title in the culture's words, handed to `titleShownIn`

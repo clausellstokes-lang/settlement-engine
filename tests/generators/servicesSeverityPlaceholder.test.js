@@ -11,6 +11,8 @@
  *
  * Pins: no generated service description ever contains the raw 'SEVERITY' token,
  * and the lawless recourse prose reads the corrected sentence.
+ * RE-AIMED 2026-12-26: the corrected sentence is "Whoever pays for protection gets a quicker answer." now: "A quarrel goes to whoever can hit harder"
+ * stood beside those who settle quarrels (round 2, force (2); `linesSaidAnew.js`). The word where the placeholder stood is "protection" as before.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -63,9 +65,9 @@ describe('services — SEVERITY placeholder is retired', () => {
       if (!law) return;
       fired++;
       // The anchor IS the corrected prose: a description that no longer says
-      // "pay more for protection." reds on the anchor rather than letting the
+      // "pays for protection" reds on the anchor rather than letting the
       // SEVERITY exclusion pass against a re-worded (or empty) sentence.
-      expectAbsentWithAnchor(law, 'SEVERITY', 'pay more for protection.', `seed ${_seed}`);
+      expectAbsentWithAnchor(law, 'SEVERITY', 'The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer.', `seed ${_seed}`);
     });
     expect(fired, 'the lawless recourse service should be produced by at least one config').toBeGreaterThan(0);
     expectNoSeedFailures(failures, 'every lawless recourse description reads the corrected prose');

@@ -6,8 +6,8 @@
       "reason": "Counted, and reads the home: `const hasHospital = record ? defenceOf(record).hospital : inst.hasHospital` sets the flag over two lines, the home's answer first (CENSUS-1b unit A (b)); the line-shaped count cannot see the next line, so the row is held as counted (present at 99bcc6944)"
     },
     "src/domain/display/threatAssessment.js": {
-      "count": 1,
-      "reason": "Another sense, held as counted: it words the home's own healerName ('The monastic infirmary' or 'A healer'), it does not decide whether a healer stands (present at 99bcc6944)"
+      "count": 2,
+      "reason": "Another sense, held as counted: it words the home's own healerName ('The monastic infirmary' or 'A healer'), it does not decide whether a healer stands (present at 99bcc6944). 2026-12-26, 1 -> 2: the second line reads the PRINTED names of the houses that the home's own pattern calls a hospital, to say the word that Institutions prints (\"the healing temple\"); it asks no fact"
     },
     "src/domain/historyBeats.js": {
       "count": 1,

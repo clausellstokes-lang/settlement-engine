@@ -14,6 +14,7 @@
  */
 import { sameJson as same } from '../../kernel/sameJson.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { nameOf } from '../rulingPower.js';
 import { ownWordIn } from '../seat/changeOfRuler.js';
@@ -129,7 +130,7 @@ export function wordsBack(s, kept, holder) {
   if (!kept || !person) return;
   const title = s.powerStructure?.seat?.title;
   const { house } = kept; // the house they kept is theirs again, where it still stands and they have found no other work since
-  if (house && person.institution?.kind === 'power' && person.institution.key === kept.power && list(s.institutions).some((i) => i.name === house.key)) person.institution = structuredClone(house);
+  if (house && person.institution?.kind === 'power' && person.institution.key === kept.power && liveInstitutions(/** @type {any} */ (s)).some((i) => i?.name === house.key)) person.institution = structuredClone(house);
   if (kept.words && person.title === ownWordIn(kept.power)) Object.assign(person, kept.words);
   else if (kept.wore && title && person.role === person.title) person.role = title;
 }

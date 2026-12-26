@@ -10,7 +10,7 @@ import { generateSafetyProfile } from '../safetyProfile.js';
 import { TRADE_DEPENDENCY_NEEDS } from '../../data/goods/chains.js';
 import { computeActiveChains, tradePassesAtForge, deriveExportsFromChains, deriveImportsFromChains, deriveLocalProductionFromChains, deriveInstitutionalServices, deriveServiceExports, strikeExcludedGood } from '../computeActiveChains.js';
 import { generateTradeIncomeStreams } from './tradeGoods.js';
-import { COMPLEXITY_MARKET_WORDS, computeBaseProsperity, deriveEconomicComplexity, deriveProsperityLabels, standingBaseProsperity, deriveEconomicSituationDesc } from './prosperity.js';
+import { COMPLEXITY_MARKET_WORDS, deriveEconomicComplexity, deriveEconomicSituationDesc } from './prosperity.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
 import { resolveNativeEconomicInputs } from './nativeEconomicInputs.js';
 import { applyFinishedGoodsDemandWithOwnership, applySubsistenceTradeBoundary,
@@ -26,7 +26,7 @@ import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // BAR6-REC
 /** BAR6-RECORD (c): the isolated need where a poor road still reaches (`minorRoutesReach`); read by `viability.js`'s Outlook line. */
 export const POOR_ROAD_SUPPLY_LINE = 'Poor road: supplies come in irregularly by minor routes.'; // under the Services row's 70-character clip
 import { hasLocalAgriculturalSupply } from './localSupplyEvidence.js';
-import { generateFoodSecurity } from '../foodGenerator.js'; import { defenseFactsOf } from '../../domain/defense/defenseFacts.js'; import { arcaneGuildHouseStands } from '../../domain/facts/magic.js'; import { criminalIncomeDesc, criminalIncomeFlags, criminalIncomeLabel } from '../../domain/criminalIncome.js'; // F1: one line, the file sits at its line cap (THE CLOSE: the cure's label rule rides this line in namesSmugglingHouse's place)
+import { generateFoodSecurity } from '../foodGenerator.js'; import { defenseFactsOf } from '../../domain/defense/defenseFacts.js'; import { criminalIncomeDesc, criminalIncomeFlags, criminalIncomeLabel } from '../../domain/criminalIncome.js'; // F1: one line, the file sits at its line cap (THE CLOSE: the cure's label rule rides this line in namesSmugglingHouse's place)
 import { goodsHeldByFoodRecord } from './foodBalance.js'; import { housesNotWithheld, storedStapleOf } from '../stapleOf.js'; import { worksStapleOf } from '../../data/institutionalCatalog.js'; // STAPLE BUILD 8, K7
 import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitution } from '../../domain/facts/market.js'; import { struckFrom } from '../../domain/facts/passingHere.js';
 import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE, FORGE_HOUSE_WORDS, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, GRAIN_BOUGHT_LINE, WOOL_LOCAL_LINE, WOOL_BOUGHT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, FISH_EXPORT_LINE, QUARRY_LINE, MASONS_LINE, TIMBER_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc, houseOfWorkLine, keepRowsThePageBearsOut, shareIncomeRows, OWN_HARVEST_LINE, PILGRIM_HOUSE_WORDS } from './incomeLineSiblings.js'; import { offersFoodSurplus } from '../../domain/foodSurplus.js';
@@ -839,16 +839,8 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   keepRowsThePageBearsOut(incomeNormalized, { roster: instNamesLower, ground: nativeAvailableResources, exports: primaryExports }); // UPKEEP-16 (o re-ruled, D): an income row is borne out by the page
   incomeNormalized.sort((a, b) => b.percentage - a.percentage || compareCodepoint(a.source, b.source));
   for (const entry of incomeNormalized) entry.desc = trueIncomeDesc(entry.desc, { roster: instNamesLower, besieged: stressArr.includes('under_siege'), imports: primaryImports, exports: primaryExports, chains: activeChainsList, top: entry === incomeNormalized[0], source: entry.source, managedForest: hasResource(['managed_forest']) || (hasResource(['shipbuilding_timber']) && hasInst('woodcutter')), grainFailed: _foodRecord?.failedSource === 'grain', fishFailed: _foodRecord?.failedSource === 'fish', fisheryExhausted: depletedResources.some((r) => /fish/.test(r)) && !hasResource(['fish']) }); // UPKEEP-8: each income line says only what the finished record holds
-  const { label: baseProsperity } = computeBaseProsperity(
-    tier,
-    tradeRoute,
-    drawnRoster, // STAPLE BUILD 6: the roster as drawn
-    config,
-    drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, // STAPLE BUILD 6: its names
-    incomeNormalized,
-    _foodSec, goodsTerm,
-  );
-  const { prosperity, prosperityStanding } = deriveProsperityLabels(baseProsperity, standingBaseProsperity(tier, tradeRoute, drawnRoster, config, drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, incomeNormalized, goodsTerm), config, drawnRoster); dropLuxuryWhereNoCoin(primaryImports, prosperity, tier); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
+  const { prosperity, prosperityStanding } = standingAsDrawn({ tier, tradeRoute, institutions, instNames, drawnRoster, config, incomes: incomeNormalized, foodSec: _foodSec, goodsTerm }); // STAPLE BUILD 6: off the roster as drawn
+  dropLuxuryWhereNoCoin(primaryImports, prosperity, tier); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
   // TAIL-DEFECON-4 (03703, X9 03932): a trade that 'thrives' and 'draws customers from surrounding settlements' is not
   // said of a place whose own label is Subsistence, Struggling or Poor; it keeps the alchemist's existing plain line.
   // The label is derived AFTER trueIncomeDesc (above), and nothing between reads a desc. No draw.
@@ -901,15 +893,5 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js'; import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js'; // at the END on purpose: this file's writes are cited by LINE; the Gate Tolls line speaks the tier noun (lane TIER-NOUN-POOLS, tests/generators/tierNounPoolDraws.test.js)
 import { buildPrimaryTradeLists, dropLuxuryWhereNoCoin, keepServicesKnownAbroad, sayHowLittleGrain } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
 import { excludedHere, seatForcedExports } from './forcedExports.js'; // at the END for the same reason
-import { keepOf, boughtShare } from '../../domain/facts/keep.js'; import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js'; import { goodsAtSeam } from './goodsAtSeam.js';
+import { keepOf, boughtShare } from '../../domain/facts/keep.js'; import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js'; import { goodsAtSeam } from './goodsAtSeam.js'; import { standingAsDrawn } from './standingAsDrawn.js'; import { arcaneIndustryLineOf } from './arcaneIndustryLine.js'; // extracted for the cohesion ceiling (2026-12-26)
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at the END for the same reason: COHERENCE-AGREE-6 (F2), the export bonus asks the one predicate
-
-// UPKEEP-12 (#115, the chair's step 3): an income line that names a house reads the roster. The Arcane Industry gate
-// admits a wizard's tower alone; the line's second sentence (the guild's) prints only where a mages' guild or an academy
-// stands, and a tower alone prints the first sentence of the same line. At the END of the file so no cited line moves.
-const ARCANE_INDUSTRY_LINE = "Enchanting contracts, paid magical research, and licences for practitioners. Part of it goes into the public purse.";
-/** @param {(...names: string[]) => boolean} hasInst the roster's own name test @returns {string} */
-function arcaneIndustryLineOf(hasInst) {
-  return arcaneGuildHouseStands(hasInst) // TAIL-CLOSE-SRC-3: the magic home's arcane houses (`facts/magic.js`)
-    ? ARCANE_INDUSTRY_LINE : ARCANE_INDUSTRY_LINE.slice(0, ARCANE_INDUSTRY_LINE.indexOf('.') + 1);
-}

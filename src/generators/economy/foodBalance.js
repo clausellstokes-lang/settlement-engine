@@ -886,22 +886,5 @@ function moderateGapGrade(facts) {
   return { category: FOOD_SECURITY_BANDS[/** @type {keyof typeof FOOD_SECURITY_BANDS} */ (band)].label, severity };
 }
 /** R2-CODE-A-8 item 7 (the chair's ruling: a line names an import or a source only where the record holds it): does the record's import list (`factsOf(…).imports`, the economic state's `primaryImports`) hold a good this pattern names? No facts (a direct caller): held, as resolveSibling keeps a line it cannot read. @param {object | (() => object) | null} facts @param {RegExp} pattern @returns {boolean} */ function importHeld(facts, pattern) { const f = /** @type {any} */ (typeof facts === 'function' ? facts() : facts); if (!f) return true; const list = Array.isArray(f.imports) ? f.imports : []; return list.some((/** @type {unknown} */ x) => typeof x === 'string' && pattern.test(x)); } const GRAIN_IMPORT = /grain/i; /** R2-CODE-A-8 item 7b: does the roster's resource list (`availableNativeResourceKeys`: present and not depleted) hold a stand of timber, the forest the timber line names? A config with no resource list (a direct caller): held. @param {any} config @returns {boolean} */ function timberStandHeld(config) { return !Array.isArray(config?.nearbyResources) || availableNativeResourceKeys(config).some((k) => TIMBER_STAND.test(k)); } const TIMBER_STAND = /^(managed_forest|shipbuilding_timber|mountain_timber)$/; import { MODERATE_GAP_TWIN, OUTLOOK_HOOK_SIBLINGS, TIMBER_IMPORT, TIMBER_SHORT_HOOK } from './outlookHookSiblings.js'; import { liveMaterialFor } from './localMaterials.js'; import { ironHookStands, warIronState } from '../../domain/facts/warIronHook.js'; export { OUTLOOK_HOOK_SIBLINGS }; // LANDING-R2 (ODQ §934.105): the outlook hooks' declared siblings moved verbatim to economy/outlookHookSiblings.js, re-exported; below every cited line, so none moves
-
-// ─── BAR3-DEFECON (2026-11-15; REVIEW-WIDE C10009 C19458): THE SIEGE'S STORES LINE READS WHAT IS STILL GROWN OR MADE ───
-/** The siege's food note as drawn. Its last sentence, "What is already in store is all there will be", was false in every
- * one of its 31 towns on the census's 720 at 8b45191a5: each still grows food inside (the siege keeps a share of the
- * harvest, `SIEGE_PRODUCTION_KEPT`), 14 with food made by magic as well. */
-const SIEGE_STORES_NOTE = 'The siege has cut every road in, and the outlying farms are abandoned or burned. What is already in store is all there will be until it lifts.';
-const SIEGE_CUT = 'The siege has cut every road in, and the outlying farms are abandoned or burned.';
-/**
- * The note as the food record holds it: what is still grown here, what magic makes, and the store are all there will be.
- * @param {boolean} grown the record's own production is above nothing @param {boolean} magic the record's magic provision is
- * @returns {string}
- */
-export function siegeStoresNote(grown, magic) {
-  if (grown && magic) return `${SIEGE_CUT} What is still grown here, what magic makes, and what is already in store are all there will be until it lifts.`;
-  if (grown) return `${SIEGE_CUT} What is still grown here and what is already in store are all there will be until it lifts.`;
-  if (magic) return `${SIEGE_CUT} What magic makes and what is already in store are all there will be until it lifts.`;
-  return SIEGE_STORES_NOTE;
-}
+import { SIEGE_STORES_NOTE, siegeStoresNote } from './siegeStoresNote.js'; // extracted for the cohesion ceiling (2026-12-26)
 import { tradeRouteTier } from '../../domain/tradeRouteSemantics.js'; // BAR3-DEFECON (C20434): the sea route, read as its tier and its water

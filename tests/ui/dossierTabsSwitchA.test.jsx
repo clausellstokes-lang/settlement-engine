@@ -32,7 +32,8 @@ beforeAll(async () => {
 async function mount(el) {
   let view;
   await act(async () => { view = render(el); });
-  await waitFor(() => expect(view.container.querySelector('[role="tabpanel"]')).not.toBeNull());
+  // the page's own chunk is fetched on the first mount, so the first face of the file may take more than waitFor's one second (2026-12-26)
+  await waitFor(() => expect(view.container.querySelector('[role="tabpanel"]')).not.toBeNull(), { timeout: 20000 });
   return view.container;
 }
 /** The three faces, each mounted as its host mounts it (the frame's switch test's own mounts). */

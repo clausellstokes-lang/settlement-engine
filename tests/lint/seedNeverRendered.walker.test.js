@@ -129,6 +129,12 @@ export function renderedSeeds(src) {
 const FILES = SCAN_ROOTS.flatMap((r) => walk(join(ROOT, r)));
 const RESULTS = FILES.map((abs) => ({ rel: relative(ROOT, abs).replace(/\\/g, '/'), hits: renderedSeeds(readFileSync(abs, 'utf8')) }));
 
+/**
+ * THE STAFF'S OWN PAGE (2026-12-26, the chair): the list of broken settlements in REPORTS has "Copy seed and settings", which is how a reported
+ * settlement is forged again and cured. Only staff open it, and nobody's settlement is read there. Held at its exact count; no other folder may be named.
+ */
+const STAFFS_OWN = Object.freeze({ 'src/components/admin/usage/BrokenSettlements.jsx': 2 });
+
 describe('no component or PDF section renders a seed (point 129)', () => {
   it('the scan reached the trees it names, and every file parsed', () => {
     for (const r of SCAN_ROOTS) {
@@ -138,8 +144,15 @@ describe('no component or PDF section renders a seed (point 129)', () => {
   });
 
   it('no file renders a seed: by value, by attribute, in a printed template, or as a labelled hole', () => {
-    const found = RESULTS.flatMap(({ rel, hits }) => (hits || []).map((h) => `${rel}:${h.line} ${h.arm} ${h.what}`));
+    const found = RESULTS.filter(({ rel }) => !STAFFS_OWN[rel]).flatMap(({ rel, hits }) => (hits || []).map((h) => `${rel}:${h.line} ${h.arm} ${h.what}`));
     expect(found).toEqual([]);
+  });
+
+  it("the staff's own page copies a seed at exactly the places named, and is no page of a settlement", () => {
+    for (const [rel, n] of Object.entries(STAFFS_OWN)) {
+      expect(RESULTS.find((r) => r.rel === rel)?.hits?.length, rel).toBe(n);
+      expect(rel.startsWith('src/components/admin/'), rel).toBe(true);
+    }
   });
 
   describe('GUARD-THE-GUARD: each arm convicts a planted render and passes its clean twin', () => {

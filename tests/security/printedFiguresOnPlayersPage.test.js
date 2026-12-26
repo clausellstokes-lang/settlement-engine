@@ -564,6 +564,8 @@ describe('the guards', () => {
       'src/domain/display/rumorLift.js': ['keep.push({ address, hidden: true });'],
       // the fold of an older roster: the hide a taken-out row holds goes to the row that takes its place, so the fold opens nothing
       'src/domain/seat/foldSeat.js': ['if (council.hidden === true) target.hidden = true;'],
+      // 2026-12-26: an empty <i> laid on the page for a moment to read its colours, and taken away again: no power and no record
+      'src/lib/edgeSeeds.js': ["const at = wash ? document.body.appendChild(Object.assign(document.createElement('i'), { className: 'page-wash', hidden: true })) : el;"],
       'src/components/townPages/carryHides.js': ["const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));"],
     });
     const WRITE = /\bhidden\s*[:=]\s*(?:true|!0)\b/;

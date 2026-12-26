@@ -183,6 +183,8 @@ describe('B3 the origin line says where the place stands and what the record hol
   const origin = (seed) => String(born(seed).settlementReason?.[0]);
   /** [id, seed, must not print, what prints instead] */
   // SLIPS POWER 2026-12-25: the line says that an event changed who has a say, for the Power page rests the rule on another ground
+  // RE-AIMED 2026-12-26 (`settlementOriginProse.js :: CHANNEL_OF_PATH`, round 2, trade 10): 22014 says the people of the country around it for the carts, where no road goes;
+  // 18781 names no patron, whom no record names. Each row's own flagged line is refused as before, and so are those words
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     ['B20939', 'r2s-plague_onset-thorp-0', /most of what it owns arrived/, /its news has always come on somebody else's cart\.$/], // BAR2-PLACES (PL2, 2026-11-15): re-keyed by its text (no generations claimed),
     ['09370', 'r2s-famine-city-3', /^Founded at a junction/, /^Built at a meeting of roads, and whoever holds it/],
@@ -196,8 +198,8 @@ describe('B3 the origin line says where the place stands and what the record hol
     ['14593', 'r2r-thorp-38', /gets by on|does not quite feed it/, /does not fully feed it\. No food reaches it from outside, and it must make do with/],
     ['11943', 'r2s-under_siege-town-2', /gets by on/, /It must make do with what it has in store and what it produces itself\.$/],
     ['17926', 'r2s-under_siege-town-2', /does not quite feed it/, /^Set apart from the trade roads, on ground that does not fully feed it, and now cut off by a siege\./],
-    ['22014', 'r2s-famine-village-3', /The shortfall is met through/, /For what it lacks it looks to carts from the country around it or the tracks in a good season\. Every season the terms/],
-    ['18781', 'r2r-town-54', /caravans that still come/, /It depends on carriage by magic, the tracks in a good season, or the favour of a patron/],
+    ['22014', 'r2s-famine-village-3', /The shortfall is met through|carts from the country/, /For what it lacks it looks to the people of the country around it or the tracks in a good season\. Every season the terms/],
+    ['18781', 'r2r-town-54', /caravans that still come|favour of a patron/, /It depends on carriage by magic or the tracks in a good season\. None of that is certain\.$/],
     ['deficit[1]', 'r2s-mass_migration-town-2', /The gap is closed through/, /For the rest it turns to the tracks in a good season\. The settlement pays dearly for it\./],
     ['22398', 'r2s-famine-hamlet-3', /on the reasoning that/, /^Sited on a route that was already worn deep before anyone built here\.$/], // BAR2-PLACES (PL2, 2026-11-15): re-keyed by its text (no age in years),
     ['22397', 'r2s-under_siege-hamlet-2', /because the river was the only road/, /^Sited at the water's edge, where the river was the only road worth having/],
@@ -222,7 +224,8 @@ describe('B3 the origin line says where the place stands and what the record hol
     ['the magic path the receipt holds', 'r2r-city-20', /through carriage by magic or the tracks in a good season\. It is expensive, and sometimes it does not come\.$/],
     // the row's TITLE names the path by its key in settlementOriginProse.js (TAIL-CLOSE-TESTS-C): the old title quoted the
     // generator's phrase, which the drawn-anchor walker aligned against DS-GEN-3 by coincidence; the assertion is unchanged
-    ['the hinterland path (carts)', 'r2r-village-23', /through carts from the country around it or the tracks in a good season\. It is expensive, and sometimes it does not come\.$/],
+    // RE-AIMED 2026-12-26: the people of the country around, for the carts, where no road goes (round 2, trade 10)
+    ['the hinterland path (its people)', 'r2r-village-23', /through the people of the country around it or the tracks in a good season\. It is expensive, and sometimes it does not come\.$/],
   ]);
   it('the true sibling still prints where the record bears it out (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP, ([id, seed, kept]) => {

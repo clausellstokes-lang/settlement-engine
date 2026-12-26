@@ -69,7 +69,7 @@ const SKIP_DIR = new Set(['node_modules', 'dist', '.git', 'coverage']);
 const BINARY = /\.(png|jpg|jpeg|gif|webp|avif|mp4|webm|woff2?|ttf|otf|ico|pdf|glb|zip)$/i;
 
 /**
- * ⛔ THE ALLOWLIST — fifteen SURFACES, each naming the ruling that retains it and the paths
+ * ⛔ THE ALLOWLIST — sixteen SURFACES, each naming the ruling that retains it and the paths
  * it covers. A path is a directory prefix or an exact file. Order is irrelevant; overlap is fine.
  * ⚠ It was FOURTEEN at its founding, and not the fifteen that census drafted, because the
  * ROWS-ARE-EARNED arm below convicted this list on its first run: four drafted paths — the
@@ -88,6 +88,7 @@ const BINARY = /\.(png|jpg|jpeg|gif|webp|avif|mp4|webm|woff2?|ttf|otf|ico|pdf|gl
  * because ROWS ARE EARNED convicted it. Its only hit was the generated compendium artifact's
  * source-of-truth header naming `townMapStyles`, and that registry is no longer a Compendium
  * input now the Map Lenses block is gone. No surface was added and none was widened.
+ * SIXTEENTH ADDED 2026-12-26: the three stored sample settlements, each by its file.
  */
 const ALLOWLIST = Object.freeze([
   {
@@ -159,6 +160,12 @@ const ALLOWLIST = Object.freeze([
     surface: 'derived, generated and observational readers',
     at: ['src/domain/certification/', 'src/domain/content/', 'src/domain/display/', 'src/domain/highWater.js', 'src/generators/steps/assembleInstitutions.js', 'src/lib/analyticsEvents.js', 'src/lib/mapLayerAnalytics.js', 'src/lib/surveyorWrite.js', 'src/config/entitlementLadder.js'],
     why: 'Read-models, generated artifacts, and the paid ladder. Most of the vocabulary here is TOMBSTONE — a record of what the strip removed, which §769.4 requires be phrased as an act rather than a token. Two rows in this group carry open questions and are named in the lane receipt rather than hidden here: the map-layer analytics module is now import-orphaned (its capture surface died), and one save-blob path predicate is a reader whose writer cannot be shown to exist.',
+  },
+  {
+    // RE-AIMED 2026-12-26: a stored sample is a whole saved settlement, so it holds the container that every saved settlement holds
+    surface: 'the stored sample settlements (THREE FILES, not the directory)',
+    at: ['src/data/samples/black-crag.record.json', 'src/data/samples/cnocby.record.json', 'src/data/samples/mossgate.record.json'],
+    why: 'J-STRIP-1 / R-STRIP4 §A keeps the persisted map-edits container, and scripts/sample-records.mjs writes a sample as a save is written: the one hit in each file is that container, empty but for its version number. No map, no plate and no renderer comes with it.',
   },
   {
     surface: 'the closure ASSERTIONS that name what they must never import',

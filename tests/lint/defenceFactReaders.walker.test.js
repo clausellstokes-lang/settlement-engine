@@ -38,9 +38,30 @@ const ATOMS_FIRST_TOTAL = 16;
  * THE THIRD MEMBER'S NAMED, EXACT EXEMPTION (STYLE-2-MERGE point 48, the chair's ruling on STOP 48b, 2026-11-13): a file
  * that is not a reader of the defence facts, left out of the atoms register and its total, held at its OWN EXACT count
  * (a second read in it reds; it can never hide a real reader). One entry; never a directory.
+ * (2026-12-26: two entries; the second for the reason of TEXT_NOT_FACT below.)
  */
 const ATOMS_EXEMPT = Object.freeze({
+  'src/domain/display/oneHouseOrMany.js': [1, 'a SENTENCE is read, not the settlement (see TEXT_NOT_FACT below): does the line speak of a hall or a hospital at all, before the houses are counted'],
   'src/domain/coherence/pageCensusFindings.js': [1, 'the page census instrument (W2-A-LEAVES b84d3ab76): it renders nothing; its one counted read tests a founder LINE\'s text for a word (a healer who founded the town, not one the town has). COMPOSED at point 48: green at the lane\'s tip and on the line, red only together'],
+});
+
+/**
+ * TEXT_NOT_FACT (2026-12-26, on ATOMS_EXEMPT's precedent): files of `src/domain/display` whose counted line asks what a printed SENTENCE or a printed NAME
+ * says, never what the settlement has; the home cannot answer that. Where one of them goes on to ask for the fact, it asks the home (`casesHeardHere`,
+ * `standingDefenseForces`, `defenseFactsOf`). Each is held at its OWN EXACT count, so one more read in it reds; never a directory. The registers and their totals stand.
+ */
+const TEXT_NOT_FACT = Object.freeze({
+  reads: Object.freeze({
+    'src/domain/display/chainNeedShown.js': [1, 'the one house of a row, by its own name: is its line of supply told of a watch or of a militia; whether either stands is not asked'],
+    'src/domain/display/guardLineUnderTheLaw.js': [1, 'does the sentence speak of gates or walls'],
+  }),
+  courtGate: Object.freeze({
+    'src/domain/display/crimeKindsShown.js': [1, 'one whole sentence, "There are no gates, ...", said over where a toll is taken'],
+    'src/domain/display/defenceTruths.js': [3, 'does the sentence speak of a court or a quarrel (two), and does a house PRINT under a name that ends in "court" (the Khan\'s court); who hears cases is the home\'s answer'],
+    'src/domain/display/forceTruths.js': [1, 'does the sentence speak of the guard at the gates; the forces are the home\'s answer on the same line'],
+    'src/domain/display/guardLineUnderTheLaw.js': [1, 'does the sentence speak of gates or walls'],
+    'src/domain/display/historyBesideItself.js': [1, 'one whole stored sentence of the past, "Rival charters over the land are both still lodged with the court"'],
+  }),
 });
 
 /** @param {string} dir @param {string[]} out @returns {string[]} */
@@ -79,7 +100,7 @@ describe('the defence facts have one reader (shrink-only)', () => {
   });
 
   test('every file reads exactly its banked count, and no file reads outside the register', () => {
-    const now = counted();
+    const now = counted(reads, TEXT_NOT_FACT.reads);
     const banked = Object.fromEntries(Object.entries(REGISTER.rows).map(([file, row]) => [file, row.count]));
     expect(now).toEqual(banked);
   });
@@ -113,7 +134,16 @@ describe('the court, the gate and a hired company by its other names have one re
   });
   test('every file reads exactly its banked count, and no file reads outside the register', () => {
     const banked = Object.fromEntries(Object.entries(COURT_GATE_REGISTER.rows).map(([file, row]) => [file, row.count]));
-    expect(counted(readsCourtGate)).toEqual(banked);
+    expect(counted(readsCourtGate, TEXT_NOT_FACT.courtGate)).toEqual(banked);
+  });
+  test('the files that read a sentence: each reads EXACTLY its named count, with its reason', () => {
+    for (const [member, lineTest] of /** @type {const} */ ([['reads', reads], ['courtGate', readsCourtGate]])) {
+      for (const [file, [n, reason]] of Object.entries(TEXT_NOT_FACT[member])) {
+        expect(linesReading(readFileSync(join(ROOT, file), 'utf8'), lineTest), file).toBe(n);
+        expect(String(reason).length, file).toBeGreaterThan(20);
+        expect(file.startsWith('src/domain/display/'), file).toBe(true);
+      }
+    }
   });
   test('every row carries its reason, and the total never rises', () => {
     for (const row of Object.values(COURT_GATE_REGISTER.rows)) expect(String(row.reason || '').length).toBeGreaterThan(20);

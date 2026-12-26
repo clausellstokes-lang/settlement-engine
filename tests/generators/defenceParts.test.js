@@ -31,10 +31,12 @@ const GROUPS = new Set(['BUILT', 'STANDS', 'SUSTAINS', 'GROUND', 'AGAINST', 'LIM
 // metropolis-0 Wealthy, metropolis-2 Comfortable, wartime-town-0 Comfortable)
 // RECORDED AGAIN 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement):
 // five of the sixteen moved (was hamlet-0 Comfortable, village-0 Comfortable, town-0 Poor, metropolis-0 Prosperous, wartime-town-0 Moderate)
+// RECORDED AGAIN 2026-12-26: three of the sixteen moved (was hamlet-0 Prosperous, town-2 Poor, metropolis-2 Moderate), by the account of goods of 2026-12-24:
+// town-2 and metropolis-2 by 16d4381ac3 (prosperity follows what a place sells and lacks), hamlet-0 by c2b45fb3c5 (what a house lacks is said by one fact)
 const PRINTED_AT_BASE = Object.freeze({
-  'v3build-thorp-0': 'Struggling', 'v3build-thorp-1': 'Poor', 'v3build-hamlet-0': 'Prosperous', 'v3build-hamlet-1': 'Struggling',
-  'v3build-village-0': 'Moderate', 'v3build-town-0': 'Moderate', 'v3build-town-2': 'Poor', 'v3build-city-0': 'Struggling',
-  'v3build-city-1': 'Moderate', 'v3build-metropolis-0': 'Wealthy', 'v3build-metropolis-2': 'Moderate',
+  'v3build-thorp-0': 'Struggling', 'v3build-thorp-1': 'Poor', 'v3build-hamlet-0': 'Moderate', 'v3build-hamlet-1': 'Struggling',
+  'v3build-village-0': 'Moderate', 'v3build-town-0': 'Moderate', 'v3build-town-2': 'Moderate', 'v3build-city-0': 'Struggling',
+  'v3build-city-1': 'Moderate', 'v3build-metropolis-0': 'Wealthy', 'v3build-metropolis-2': 'Poor',
   'v3build-famine-town-0': 'Struggling', 'v3build-under_siege-city-0': 'Struggling', 'v3build-wartime-town-0': 'Poor',
   'v3build-occupied-village-0': 'Poor', 'v3build-occupied-city-0': 'Poor',
 });

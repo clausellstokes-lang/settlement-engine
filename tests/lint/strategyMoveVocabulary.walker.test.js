@@ -140,6 +140,11 @@ const MOVE_TOKEN_BRANCHERS = Object.freeze({
     kind: 'foreign-vocabulary',
     reason: 'it spells a faction competition axis, a closed set of its own; the strategy lever of the same name scores a settlement act rather than naming an axis',
   }),
+  // 2026-12-26
+  'src/domain/dailyLife.js': Object.freeze({
+    kind: 'foreign-vocabulary',
+    reason: 'it spells a band of the food table that the pages print (FARE_BOUNDS: secure, surplus and the rest), a closed set of its own; no settlement act is read there',
+  }),
 });
 
 /**

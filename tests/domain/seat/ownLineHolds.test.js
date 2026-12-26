@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines.js';
 import { powerDescShownOf } from '../../../src/domain/dossier/powerStrata.js';
 import { CLAIMS, LEADERLESS, deniedLineOf, ownLineShown, weighsInPlace } from '../../../src/domain/seat/ownLineHolds.js';
+import { lineSaidAnew } from '../../../src/domain/display/linesSaidAnew.js';
 import { HOLDER_LINES, HOLDER_LINES_BEFORE, holderLineIn } from '../../../src/generators/power/seatedRoster.js';
 import { withTrueOwnLines } from '../../../src/generators/power/ownLines.js';
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT } from '../../../src/domain/factions/clergyLines.js';
@@ -58,7 +59,10 @@ describe('a power somebody stands first of', () => {
   test.each(LEADERLESS)('%s', (was, is) => {
     const rows = [row("The People's Cause", 20, `Organized. ${was} More.`, { of: 'government' })];
     expect(shown(place(rows, { npcs: [person("The People's Cause", 'Town crier')] }), "The People's Cause")).toBe(`Organized. ${is} More.`);
-    expect(shown(place(rows), "The People's Cause")).toContain(was);
+    // RE-AIMED 2026-12-26: with nobody first of the power its line stands, in the words the page says it in now (`linesSaidAnew.js`, R1 CRISIS 9 and 13:
+    // "with nobody over them all" stood beside a first and a second); never in the words for a power that somebody stands first of
+    expect(shown(place(rows), "The People's Cause")).toBe(`Organized. ${lineSaidAnew(was)} More.`);
+    expect(lineSaidAnew(was)).not.toBe(is);
     expect(is).not.toMatch(/no single leader|nobody over them/);
   });
 });

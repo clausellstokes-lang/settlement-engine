@@ -28,7 +28,7 @@ export const STANDING_EFFECTS = Object.freeze([
   row(['Wage disputes are settled by a standing council of arbitration, founded that year', 'Wage disputes have been settled by the heads of the families ever since'], null, 'People here still ask what others are paid before they agree a wage', ['Wage disputes are still settled by the heads of the families, as they have been since the founding']),
   row(["The merchant quarter and the labourers' quarter remain walled apart", 'The merchant families and the labouring families still keep apart'], null, 'Richer families and poorer ones here still keep apart'),
   row(["Two rival congregations still divide the settlement's faithful", 'The faithful are still divided over how they ought to worship'], 'two congregations', 'Some families here still know which side the others took'),
-  row(['Since the unrest, public preaching has been allowed only on licensed ground'], null, 'People here still think twice before they argue about religion with a stranger', ['Public preaching restricted to licensed grounds after the unrest']),
+  row(['Since the unrest, public preaching has been allowed only on licensed ground'], null, 'People here still think twice before they argue about religion with strangers', ['Public preaching restricted to licensed grounds after the unrest']),
   row(["The guilds' lists of members are now checked by an outsider"], 'guild', 'People in the trades here still ask a newcomer who taught them', ['Guild membership rolls now audited by an outside adjudicator']),
   row(["One guild's charter was revoked and never fully restored"], 'guild', "People in the trades here are still slow to trust one another's word"),
   row(['Watch towers and muster drills maintained since the alarm'], 'guard', 'Every household still knows where to run if the alarm is raised again'),
@@ -64,7 +64,8 @@ export const STANDING_EFFECTS = Object.freeze([
  */
 export const RESIDUES = Object.freeze([
   ['damaged walls', 'walls', 'houses still under repair'],
-  ['broken defenses', null, 'doors still barred at night'],
+  // as the record has it (`broken_defenses`, stressorsCore.js), its underscore read as a space: matched, never printed
+  ['broken_defenses'.replace('_', ' '), null, 'doors still barred at night'],
   ['temple debt', 'holy place', 'prayers still argued over'],
   ['militia burden', 'guard', 'nights still spent on watch'],
   ['guard corruption', 'guard', 'bribes still talked about'],

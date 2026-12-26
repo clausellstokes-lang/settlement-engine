@@ -56,6 +56,7 @@ const ALLOWED_LINES = Object.freeze({
   'what is made from it grows dearer or is no longer sold': 'the rule itself, told in the Compendium of every settlement',
   'Buy almost anything. Price is low.': 'what a fence pays, one house\'s own price',
   'fetch a high price': 'what the best furs are worth in any season',
+  'fetches a high price': 'what good fur is worth in any season: the plain line of the same house (2026-12-26)',
   'its upkeep dear': 'what the house costs to keep, not a good',
   'at triple the official price after dark': 'the black market\'s own price; the owner\'s table keeps it',
   'and the price has been rising': 'the price of being smuggled out, not a good',

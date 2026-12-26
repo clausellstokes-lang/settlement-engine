@@ -76,7 +76,7 @@ describe('TAIL-TIES-3 batch 1', () => {
   });
 
   it('KEEP (a): a lesser trade house behind a leading one still reads its row', () => {
-    const s = town('r2r-town-4'); // RE-KEYED 2026-12-25: r2r-town-2 -> 4, the lowest whose craft-guild master heads a lesser house
+    const s = town('r2r-town-62'); // RE-KEYED 2026-12-26: r2r-town-4 -> 62 (2 -> 4 on 2026-12-25), the lowest whose craft-guild master heads a lesser house
     const guild = (s.npcs || []).find((/** @type {any} */ n) => n.title === 'the senior craft-guild master');
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the smaller house's calm row is pooled
     expect(memberOf('economy__stable__subordinate', guild.structuralPosition), String(guild.structuralPosition)).toBe(true);
