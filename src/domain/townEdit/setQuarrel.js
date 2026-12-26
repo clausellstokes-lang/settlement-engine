@@ -210,6 +210,7 @@ export function goalsFollow(settlement, old, next, stream) {
   /** @type {DeltaLine[]} */ const delta = [];
   /** @type {LeftLine[]} */ const left = [];
   const said = small(old.issue);
+  const partyGone = old.parties.filter((/** @type {string} */ name) => !next.parties.includes(name)).map((/** @type {string} */ name) => name.toLowerCase());
   for (const card of list(settlement.npcs)) {
     let dealt = false;
     let moved = false;
@@ -223,7 +224,7 @@ export function goalsFollow(settlement, old, next, stream) {
       const typed = typedWant(card, part); // the maker's own words stay, and are told
       const ofIt = names && ofQuarrel && rival !== null && old.parties.includes(rival);
       const clash = part === 'long' && dealt && intent.family != null && intent.family === rec(rec(goal.intent).short).family;
-      if (typed) { if (names && small(next.issue) !== said) left.push({ thing, cause: 'words_name_gone' }); continue; }
+      if (typed) { if (names && (small(next.issue) !== said || partyGone.some((/** @type {string} */ name) => words.toLowerCase().includes(name)))) left.push({ thing, cause: 'words_name_gone' }); continue; }
       if (!ofIt && !clash) continue;
       const mine = old.parties.find((/** @type {string} */ name) => name !== rival);
       const facing = next.parties.includes(mine) ? next.parties.find((/** @type {string} */ name) => name !== mine) : null;

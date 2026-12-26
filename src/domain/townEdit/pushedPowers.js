@@ -7,7 +7,8 @@
  * leaves again with the last slider that named it (`settlePushed`, after the feed took its share back). It is told by its share, which is
  * its carried shift whole; nothing more is stored. It brings no person: a slider moves influence and makes no member.
  *
- * A power that the forge raised stays when the sliders take its last support, at one point: it has people and quarrels of its own.
+ * A power that the forge raised stays when the sliders take its last support, at one point: it has people and quarrels of its own. The forge's
+ * row tells itself by its `rawPower`, which no slider writes. ONE BORN WITH A SHARE OF NOUGHT stays too, at nought: no step gives it a point.
  * Pure: the record handed in is never changed.
  */
 import { houseBackPointsOf, housePushesOf, listedPowersOf } from '../dossier/powerSupport.js';
@@ -82,21 +83,23 @@ export function raisePushed(settlement, before) {
 }
 
 /**
- * After the feed: a power that stood by sliders alone (its share was its shift whole, in `before`, or it joined just now) leaves where none
- * names it any more; every other listed power of a record that names its seat holds one point at least, given by the strongest.
+ * After the feed: a power that stood by sliders alone (its share was its shift whole, in `before`, and the forge gave it none) leaves where none
+ * names it any more; every other listed power of a record that names its seat, whose own share is above nought, holds one point at least, given by the strongest.
  * @template {Rec} T
  * @param {Rec} before the record before the step @param {T} settlement the record the feed returned @returns {T}
  */
 export function settlePushed(before, settlement) {
   const was = new Map(rowsOf(before).map((f) => [nameOf(/** @type {never} */ (f)), f]));
-  const byShift = (/** @type {FeedRow | undefined} */ f) => Number(f?.backsShift) > 0 && Number(f?.power) === Number(f?.backsShift);
+  const forged = (/** @type {FeedRow | undefined} */ f) => !!f && 'rawPower' in f;
+  const byShift = (/** @type {FeedRow | undefined} */ f) => !forged(f) && Number(f?.backsShift) > 0 && Number(f?.power) === Number(f?.backsShift);
+  const bornSo = (/** @type {FeedRow | undefined} */ f) => forged(f) && !(Number(f?.power || 0) - (Number(f?.backsShift) || 0) > 0);
   const nought = (/** @type {FeedRow} */ f) => f && f.hidden !== true && f.isGoverning !== true && !(Number(f.power) > 0);
   if (!rowsOf(settlement).some(nought)) return settlement;
   const named = namesPushed(settlement);
   const kept = rowsOf(settlement).filter((f) => !(nought(f) && byShift(was.get(nameOf(/** @type {never} */ (f)))) && !named.has(fold(nameOf(/** @type {never} */ (f))))));
   if (!(/** @type {{ seat?: unknown }} */ (settlement.powerStructure)?.seat)) return kept.length === rowsOf(settlement).length ? settlement : withRows(settlement, kept);
   const next = kept.map((f) => ({ ...f }));
-  for (const f of next.filter(nought)) {
+  for (const f of next.filter((row) => nought(row) && !bornSo(was.get(nameOf(/** @type {never} */ (row)))))) {
     const first = next.reduce((top, g) => (g.hidden !== true && Number(g.power) > Number(top.power) ? g : top), f);
     if (Number(first.power) < 2) continue;
     for (const [row, by] of /** @type {Array<[FeedRow, number]>} */ ([[f, 1], [first, -1]])) {

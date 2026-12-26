@@ -14,6 +14,7 @@
  *   a truce            where the seat leaves the ring alone, and the ring keeps its head down, nobody waits for the next blow
  *   a dispute          the one who speaks for a power in an open conflict does not want to speak for it once
  *   a hearing          one who is first in another power does not want to be heard in this one
+ *   the line itself    one that says what it needs or bears not (`goalFamilies.js`: no siege, a market) is asked it at every print, as the deal asked it
  *
  * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker picked or typed
  * (`chosenLines.js`), one of a crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
@@ -229,7 +230,7 @@ export function wantsThatFit(s, cards, facts) {
       const target = intent.target ? rec(intent.target) : null;
       const rows = cellOf(family, kind, v);
       const here = rows.findIndex((row) => patternOf(lineOf(row)).re.test(was));
-      if (here < 0 || stands(card, family, kind, lineOf(rows[here]), target)) continue;
+      if (here < 0 || (stands(card, family, kind, lineOf(rows[here]), target) && admitted(rows[here]))) continue;
       const { re, slots } = patternOf(lineOf(rows[here]));
       const words = /** @type {string[]} */ ((re.exec(was) ?? []).slice(1));
       /** @type {Rec} */ const fill = {};

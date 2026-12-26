@@ -221,8 +221,8 @@ export function partPage(part) {
   return PART_PAGE[/** @type {keyof typeof PART_PAGE} */ (part)] || null;
 }
 
-/** The pages whose words can still say a removed name, beyond those above (REMOVING 1): the people's, their ties', the Overview's. */
-const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', traditions: 'Traditions', culturalNotes: 'Overview', rumours: 'Rumours', rumors: 'Rumours' });
+/** The pages whose words can still say a removed name, beyond those above (REMOVING 1): the people's, their ties', the traditions'. The notes on a people's way of building (`culturalNotes`) stand in the book and the journal alone. */
+const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', traditions: 'Traditions', rumours: 'Rumours', rumors: 'Rumours' });
 /** @param {string} part @returns {string | null} the page whose words these are */
 export const namedPage = (part) => WORDS_PAGE[/** @type {keyof typeof WORDS_PAGE} */ (part)] || partPage(part);
 /**
@@ -254,6 +254,7 @@ const FIELD_PAGES = Object.freeze({
   'economicState.safetyProfile.plotHooks': HOOKS,
   'economicViability.plotHooks': HOOKS,
   // what a page composes and no part stores (townPages/saidOnPages.js)
+  'said.overview': Object.freeze(['Overview']),
   'said.institutions': Object.freeze(['Institutions']),
   'said.people': Object.freeze(['NPCs']),
   'said.powers': Object.freeze(['Power']),

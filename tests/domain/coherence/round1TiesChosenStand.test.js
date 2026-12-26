@@ -268,6 +268,29 @@ describe('a dispute is one of the things that can be gone', () => {
     expect(read).toBeGreaterThan(0);
   });
 
+  test('given to another power: a typed want that names the dispute and the old rival stands and is told, and one that names the dispute alone is not', () => {
+    let read = 0;
+    for (const { s, id, quarrel } of inDispute()) {
+      const may = /** @type {any} */ (quarrelChoices(s, quarrelIdOf(quarrel)));
+      const mine = quarrel.parties.find((/** @type {string} */ p) => cardOf(s, id).memberships.some((/** @type {any} */ m) => m.power === p));
+      const rival = quarrel.parties.find((/** @type {string} */ p) => p !== mine);
+      for (const other of s.powerStructure.factions.map((/** @type {any} */ f) => f.faction).filter((/** @type {string} */ p) => !quarrel.parties.includes(p))) {
+        const asked = { kind: 'set-quarrel', id: quarrelIdOf(quarrel), from: may?.from === rival ? other : may?.from, to: may?.to === rival ? other : may?.to, about: may?.about };
+        const [named, alone] = [`Beat ${rival} over ${quarrel.issue}`, `Hear no more of ${quarrel.issue}`].map((typed) => {
+          const r = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: setGoal(s, id, 'short', { typed }) }, asked));
+          return r.ok && r.town.settlement.conflicts.some((/** @type {any} */ c) => c.issue === quarrel.issue && c.parties.includes(other)) ? { typed, r } : null;
+        });
+        if (!named || !alone) continue;
+        read += 1;
+        for (const { typed, r } of [named, alone]) expect(cardOf(r.town.settlement, id).goal.short).toBe(typed);
+        const told = (/** @type {any} */ x) => x.r.left.some((/** @type {any} */ l) => l.cause === 'words_name_gone' && l.thing.id === id);
+        expect([told(named), told(alone)]).toEqual([true, false]);
+        break;
+      }
+    }
+    expect(read).toBeGreaterThan(0);
+  });
+
   test('taken out by its maker: a picked want is dealt again, a typed one stands and is told', () => {
     let read = 0;
     for (const { s, mine, id, picked, quarrel } of inDispute()) {
@@ -329,6 +352,45 @@ describe('a successor whom the world\'s own working made', () => {
       expect(typedWant(cardOf(setGoal(made, heir.id, 'long', { typed: 'Plant an orchard' }), heir.id), 'long')).toBe(true);
     }
     expect(read).toBeGreaterThan(0);
+  });
+});
+
+describe('what passes to a successor', () => {
+  /** The successor of this person, in the settlement they come into. @param {any} s @param {any} n */
+  const heirOf = (s, n) => { const made = replaceOustedNpcs(s, [n.name], createPRNG('succession').fork(n.id)); return { made, heir: made.npcs.find((/** @type {any} */ x) => x.replacedNpc === n.name) }; };
+
+  test('a want in life that a maker typed passes with its mark, stands when the one it names leaves, and is told; one typed before the mark was kept too', () => {
+    let read = 0;
+    for (const { s, n } of people()) {
+      const named = s.npcs.find((/** @type {any} */ x) => x.id !== n.id);
+      if (read > 3 || !named) continue;
+      read += 1;
+      const words = `Repay ${named.name} for the winter they shared`;
+      const typed = setGoal(s, n.id, 'long', { typed: words });
+      const { _userEdits: _marks, _authored: _by, ...bare } = cardOf(typed, n.id);
+      const older = { ...typed, npcs: typed.npcs.map((/** @type {any} */ x) => (x.id === n.id ? bare : x)) };
+      for (const town of [typed, older]) {
+        const { made, heir } = heirOf(town, cardOf(town, n.id));
+        expect([heir.goal.long, isChosen(heir, 'goal.long'), typedWant(heir, 'long')]).toEqual([words, true, true]);
+        expect(typedWant(heir, 'short')).toBe(false);
+        const r = change(made, { kind: 'remove-person', id: named.id });
+        expect(cardOf(r.s, heir.id).goal.long).toBe(words);
+        expect(r.left.some((/** @type {any} */ l) => l.thing.id === heir.id)).toBe(true);
+        // and it passes once more with its mark
+        expect(typedWant(heirOf(made, heir).heir, 'long')).toBe(true);
+      }
+    }
+    expect(read).toBeGreaterThan(2);
+  });
+
+  test('a want that only one of the ring has goes with the one who is ousted; one its maker picked passes', () => {
+    const s = towns[0]; const n = s.npcs[1];
+    const line = GOAL_FAMILY_LINES.ALLEGIANCE.serve_fear.long.map((/** @type {any} */ r) => (typeof r === 'string' ? r : r.line)).find((/** @type {string} */ x) => x.includes('{guild}')).replaceAll('{guild}', 'Organized Crime');
+    const goal = { ...n.goal, long: line, intent: { ...n.goal.intent, long: { family: 'ALLEGIANCE', kind: 'serve_fear', key: 'survive_crisis', target: { kind: 'power', id: 'Organized Crime' } } } };
+    const ofRing = heirOf({ ...s, npcs: s.npcs.map((/** @type {any} */ x) => (x.id === n.id ? { ...n, goal } : x)) }, n).heir;
+    expect([ofRing.goal.long, ofRing.goal.intent.long]).toEqual(['', undefined]);
+    const picked = heirOf({ ...s, npcs: s.npcs.map((/** @type {any} */ x) => (x.id === n.id ? { ...n, goal, _authored: true, _userEdits: { 'goal.long': { value: line, picked: true } } } : x)) }, n).heir;
+    expect([picked.goal.long, isChosen(picked, 'goal.long')]).toEqual([line, true]);
   });
 });
 

@@ -14,11 +14,18 @@ import { declarationAdmits, declarationOf } from '../../src/domain/facts/factVoc
 import { troubleHookPool } from '../../src/generators/history/troubleHooksOf.js';
 import { NPC_CRIMINAL_SECRETS_BY_HOLDER, NPC_FACTION_LOYALTY, NPC_PLOT_HOOKS } from '../../src/data/npcData.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../src/data/stressInstitutionEffects.js';
+import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES } from '../../src/data/people/goalFamilies.js';
 import { TITLE_LINE_DECLARATIONS } from '../../src/data/people/titleSecretsPresentations.js';
 import { heldCardLine } from '../../src/data/people/personMention.js';
 import { rulerTitleOn } from '../../src/domain/seat/rulerTitleShown.js';
 
 const list = (/** @type {any} */ v) => (Array.isArray(v) ? v : []);
+/** The lines of the wants that say what they need or bear not, by the cell they stand in; a slot stands for whatever fills it. @type {Map<string, Array<{ re: RegExp, row: any }>>} */
+const WANTS = new Map();
+for (const [family, kinds] of [GOAL_FAMILY_LINES, GOAL_RESERVE_LINES].flatMap((table) => Object.entries(table))) for (const [kind, cell] of Object.entries(/** @type {any} */ (kinds))) for (const v of ['short', 'long']) {
+  const rows = list(cell?.[v]).filter((/** @type {any} */ r) => r?.needs?.length || r?.excludes?.length).map((/** @type {any} */ row) => ({ row, re: new RegExp(`^${row.line.split(/\{[^}]+\}/).map((/** @type {string} */ x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.+')}$`) }));
+  if (rows.length) WANTS.set(`${family} ${kind} ${v}`, [...(WANTS.get(`${family} ${kind} ${v}`) ?? []), ...rows]);
+}
 const HOOKS = new Map(Object.values(NPC_FACTION_LOYALTY).flat().map((/** @type {any} */ r) => [String(lineText(r)), r]));
 const SECRETS = new Map([...Object.entries(TITLE_LINE_DECLARATIONS.secret), ...[...Object.values(STRESS_INSTITUTION_EFFECTS), ...Object.values(NPC_CRIMINAL_SECRETS_BY_HOLDER).flatMap((h) => Object.values(h))].flat().filter((r) => r?.secret).map((r) => [r.secret, r])]);
 const WAYS = new Map([...Object.values(NPC_PLOT_HOOKS).flat().map((r) => [r.impression, r]), ...Object.entries(TITLE_LINE_DECLARATIONS.presentation)]);
@@ -50,6 +57,8 @@ export function refusedLines(s) {
   }
   const shown = withPeopleShown(withHistoryShown(s));
   for (const card of list(shown.npcs)) {
+    // a want as the page says it, by what its own line needs or bears not: no good times in a siege, no buying where no market stands
+    for (const v of ['short', 'long']) { const it = card.goal?.intent?.[v]; const line = heldCardLine(card.goal?.[v] ?? ''); if (!bears(WANTS.get(`${it?.family} ${it?.kind} ${v}`)?.find((x) => x.re.test(line))?.row, card)) out.push(`want, by its own line: ${line}`); }
     for (const hook of list(card.plotHooks)) if (!bears(HOOKS.get(hook), card)) out.push(`hook: ${hook}`);
     const [secret, look] = [heldCardLine(card.secret?.what ?? ''), heldCardLine(card.presentation?.impression ?? '')];
     if (!bears(SECRETS.get(secret), card)) out.push(`secret: ${secret}`);

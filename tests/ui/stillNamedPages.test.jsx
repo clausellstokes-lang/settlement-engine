@@ -96,6 +96,17 @@ describe('the pages under "Still named" are the pages where the words stand', ()
       expect(stillNamedApart(told, town, pages)).toEqual([]);
     }, 120000);
   }
+  // the notes on how a people build are printed in the book and the journal alone: a good that they name is on no page for that
+  for (const [i, size, label] of /** @type {const} */ ([[2, 'city', 'Timber'], [40, 'village', 'Timber'], [42, 'city', 'Stone'], [60, 'village', 'Timber']])) test(`a good that the notes of the book name too, settlement ${i}`, async () => {
+    const born = generateSettlementPipeline(birthConfig({ ...FORGE, settType: size }), null, { seed: `still-named-notes-${i}`, customContent: {} });
+    const done = applyTownChange({ id: 'save-1', settlement: born }, { kind: 'remove-import', label });
+    expect(done.ok, JSON.stringify(done).slice(0, 80)).toBe(true);
+    const town = /** @type {any} */ (done).town.settlement;
+    expect(String(town.culturalNotes).toLowerCase(), 'NOT VACUOUS').toContain(label.toLowerCase());
+    mocks.store = storeFor(town, vi.fn);
+    const { container } = render(<OutputContainer settlement={town} />);
+    expect(stillNamedApart(namesOnPages(born, town), town, await everyPage(container))).toEqual([]);
+  }, 120000);
   test('the sweep read names on enough pages to say something', () => {
     expect(read.towns).toBe(60);
     expect(read.names).toBeGreaterThan(20);

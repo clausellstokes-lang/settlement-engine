@@ -20,6 +20,7 @@ import { houseMarkShown } from '../new/npcComponents.jsx';
 import { defenseDeskRead } from '../new/defenseDeskRead.js';
 import { economyDeskRead } from '../new/economyDeskRead.js';
 import { criminalStructureOf } from '../new/deskHostArgs.js';
+import { overviewIdentityOf } from '../new/overviewIdentity.js';
 import { deriveArmedForces, deriveDefenseReadiness, deriveDefenseVulnerabilities, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities, foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
 import { buildThreatAssessment } from '../../domain/display/threatAssessment.js';
 import { crimeDescShown } from '../../domain/display/crimeKindsShown.js';
@@ -45,7 +46,7 @@ import { tensionDescriptionShown } from '../../domain/display/tensionDescription
  * record through one door (printRecord.js), and so is this. A page that stores its words prints them; one that composes them says more than the record
  * holds (what an institution lacks, what a price leans on, a line of the desk) and leaves out much that is stored (a price, a want, a check of the forge).
  * Economics, Outlook, Resources, Institutions, Services and Defence are such pages, and are read here by the functions each of them reads, for its
- * maker; so are the mark on a person's card and the sayings on every card. What stands in `said` has its page in copy/townPages.js.
+ * maker; so are the Overview's line on its people and its seat, the mark on a person's card and the sayings on every card. What stands in `said` has its page in copy/townPages.js.
  * @enforced-by tests/ui/stillNamedPages.test.jsx
  */
 
@@ -155,6 +156,7 @@ export function asPagesSay(settlement, { publicDossier = false } = {}) {
     ...(s.culturalIdentity ? { culturalIdentity: { label: s.culturalIdentity.label } } : {}), // of what a people are like, the pages print the name alone
     availableServices: saidOr(() => servicesSaid(s), s.availableServices), defenseProfile: saidOr(() => defenceSaid(s, publicDossier), [s.defenseProfile, eco?.safetyProfile]),
     said: {
+      overview: saidOr(() => Object.values(overviewIdentityOf(s, { publicDossier })), []),
       institutions: [saidOr(() => institutionsSaid(s), s.institutions), sayings('institutions')],
       people: [saidOr(() => list(s.npcs).map((n) => houseMarkShown(n, s)), []), sayings('npcs')],
       powers: [sayings('power'), saidOr(() => [...powerSaysReady()?.(s).values() ?? []].flat().map((row) => row.text), [])], crises: [saidOr(() => composeCrisisPage(s), s.stress), sayings('crisis')], traditions: sayings('traditions'), history: sayings('history'), days: saidOr(() => daysSaid(s), []),

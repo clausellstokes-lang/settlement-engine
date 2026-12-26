@@ -22,6 +22,23 @@ const SUCCESSOR_GOAL = 'Newly installed after a corruption scandal. Determined t
 /** What that want is, as the forge says of each it deals (`generators/people/goals.js`): of nobody, and in no list, so nothing says it otherwise. */
 const SUCCESSOR_INTENT = Object.freeze({ family: 'SUCCESSION', kind: 'after_scandal', key: 'win_public_legitimacy', target: null });
 
+/** The wants that only one of the ring has, or one who minds a house for it (`data/people/goalFamilies.js`, ALLEGIANCE); the law's, a warrant or a suspicion, are not among them. */
+const OF_THE_RING = /^(?:serve|escape|keep|front)_/;
+/**
+ * The want in life that passes to whoever takes the seat. A line its maker picked or typed passes word for word, and its mark with it (`people/chosenLines.js`),
+ * so the steps after it read it as theirs; words of an older save, with neither a mark nor a want of the forge's beside them, are typed ones and are marked
+ * here (the successor's own `replacedNpc` would hide that). One of the forge's that only a crook has goes with the crook.
+ * @param {Record<string, unknown>} ousted @returns {{ words: string, intent: object | null, mark: ReturnType<typeof getEditRecord> }}
+ */
+function wantInLifeOf(ousted) {
+  const goal = /** @type {{ long?: string, intent?: { long?: { family?: string, kind?: string } | null } | null } | undefined} */ (ousted.goal);
+  const intent = goal?.intent?.long ?? null;
+  const typedBefore = !!goal?.long && !intent?.family && !ousted.replacedNpc;
+  const mark = isChosen(ousted, 'goal.long') || typedBefore ? getEditRecord(ousted, 'goal.long') ?? { value: goal?.long, originalValue: goal?.long, editedAt: '', picked: false } : null;
+  if (!mark && intent?.family === 'ALLEGIANCE' && OF_THE_RING.test(String(intent.kind))) return { words: '', intent: null, mark: null };
+  return { words: mark ? goal?.long || '' : heldCardLine(goal?.long || ''), intent, mark };
+}
+
 /**
  * Build a fresh successor for an ousted NPC, inheriting their seat.
  * @param {import('../settlement.schema.js').SimNpc} ousted
@@ -30,9 +47,9 @@ const SUCCESSOR_INTENT = Object.freeze({ family: 'SUCCESSION', kind: 'after_scan
 export function successorNpc(ousted = {}, rng) {
   /** @param {readonly any[]} arr */
   const pick = (arr) => (rng && rng.pick ? rng.pick(arr) : arr[0]);
-  const longIntent = /** @type {{ intent?: { long?: object } | null } | undefined} */ (ousted.goal)?.intent?.long;
+  const inLife = wantInLifeOf(/** @type {Record<string, unknown>} */ (ousted));
   const num = rng && rng.randInt ? rng.randInt(100000, 999999) : 100000;
-  return {
+  const child = {
     id: `npc.successor_${num}`,
     name: pick(FIRST_NAMES),
     role: ousted.role || ousted.category || '',
@@ -53,13 +70,15 @@ export function successorNpc(ousted = {}, rng) {
       speech: ousted.personality?.speech,
     },
     // the want in life is the ousted's own, and what it speaks of comes with it, so a step that takes that out of the settlement finds it
-    goal: { short: SUCCESSOR_GOAL, long: heldCardLine(ousted.goal?.long || ''), intent: { short: { ...SUCCESSOR_INTENT }, ...(longIntent ? { long: structuredClone(longIntent) } : {}) } }, // E8b (G30): the held form
+    goal: { short: SUCCESSOR_GOAL, long: inLife.words, intent: { short: { ...SUCCESSOR_INTENT }, ...(inLife.intent ? { long: structuredClone(inLife.intent) } : {}) } }, // E8b (G30): the held form
     corrupt: false,
     timesExposed: 0,
     replacedNpc: ousted.name || null,
     power: ousted.power,
     influence: ousted.influence,
   };
+  if (inLife.mark) markAgain(/** @type {Record<string, unknown>} */ (child), 'goal.long', inLife.mark);
+  return child;
 }
 
 /**
@@ -105,3 +124,4 @@ export function replaceOustedNpcs(settlement, oustedNames, rng) {
 }
 import { heldCardLine } from '../../data/people/personMention.js'; // E8b (G30): the successor copies a bound line in its held form (here, below the cited lines)
 import { roleTitlesFollowed } from '../people/roleTitlesFollowed.js'; // D-10c: the page's rule at the copy (here, below the cited lines)
+import { isChosen, markAgain } from '../people/chosenLines.js'; import { getEditRecord } from '../userEdits.js'; // a maker's line keeps its mark (here, below the cited lines)

@@ -40,4 +40,30 @@ describe('the sliders of whom a house backs', () => {
     }
     expect(raised).toBeGreaterThan(4);
   }, 60_000);
+
+  it('leave a power born with a share of nought where it stood: after changes that have nothing to do with it, and after a slider that raised it is let go', () => {
+    const s = forge('town', 0);
+    const low = s.powerStructure.factions.findLast((/** @type {any} */ f) => f.isGoverning !== true);
+    const born = { ...s, powerStructure: { ...s.powerStructure, factions: s.powerStructure.factions.map((/** @type {any} */ f, /** @type {number} */ i) => (f === low ? { ...f, power: 0, powerLabel: 'Suppressed' } : i === 0 ? { ...f, power: f.power + low.power } : f)) } };
+    expect('rawPower' in low).toBe(true);
+    let now = born;
+    for (const typed of ['Plant an orchard', 'Plant a vine', 'Dig a well']) {
+      const step = applyTownChange({ settlement: now }, { kind: 'set-person-attribute', id: s.npcs[0].id, attribute: 'goal', part: 'short', typed });
+      expect(step.ok).toBe(true);
+      now = step.town.settlement;
+      expect(powers(now)).toEqual(powers(born));
+    }
+    let read = 0;
+    for (const { name: house } of s.institutions) {
+      const offered = offeredPointsOf(born, house);
+      if (!offered?.listed.includes(low.faction)) continue;
+      const split = offered.listed.map((name, i) => /** @type {[string, number]} */ ([name, name === low.faction ? 0 : Math.round(offered.split[i] * 0.3)]));
+      split[offered.listed.indexOf(low.faction)][1] = 100 - split.reduce((a, [, v]) => a + v, 0);
+      const pushed = applyTownChange({ settlement: born }, { kind: 'set-backs', house, split });
+      if (!pushed.ok || !(powers(pushed.town.settlement).find((/** @type {any} */ [name]) => name === low.faction)?.[1] > 0)) continue;
+      read += 1;
+      expect(powers(applyTownChange({ settlement: pushed.town.settlement }, { kind: 'set-backs', house, recorded: true }).town.settlement)).toEqual(powers(born));
+    }
+    expect(read).toBeGreaterThan(0);
+  }, 60_000);
 });
