@@ -1,7 +1,7 @@
 # Round 2, trade: the state of the lane
 
 Lane: lane/r2-trade-2026-12-25. The list is trade.md beside this file. No pull request, by the order.
-Merged in, each at its end: lane/r1-wealth-2026-12-25, lane/slips-economy-2026-12-25, lane/join-7-2026-12-25. Where they met: both sides' words are kept, the wiring census and the state prose were made anew by their own scripts.
+Merged in: lane/r1-wealth-2026-12-25 (R1 WEALTH END), lane/slips-economy-2026-12-25 (its end a second time) and lane/join-7-2026-12-25 (with r1-ties in it). Where they met: both sides' words are kept, the wiring census and the state prose were made anew by their own scripts.
 
 ## What stands
 All seventeen classes are cured. Each has a sweep that is red on the start commit and green here, over births of every size, births in a crisis and changed settlements: tests/domain/coherence/round2TradeBirths.test.js, round2TradeCrises.test.js, round2TradeChanged.test.js. What each class asks stands in tests/helpers/round2Trade.js; it names no module of the cure, so it reads an older commit as well. The rules of the shares, of the income lines and of a source that is gone stand in round2TradeIncomes.test.js and round2TradeGoods.test.js.
@@ -64,11 +64,18 @@ Not recorded again, by the order. Settlements forged on the start commit and her
 - Red before and still red, with other values: tests/property/generatorGoldenMaster.test.js, tests/property/espionageDormancyFence.test.js (the driven corpus), tests/generators/rosterFinalUnderHeldRoster.test.js, tests/domain/worldFactRederive.test.js.
 - tests/property/espionageRiderDormancyFence.test.js: its number stands.
 - Undeclared lines: incomeLineOfPlace.js, "Duties on goods sold at the market", "tolls on river traffic", "Offerings from pilgrims, and what they spend here on relics and other goods." Each is printed only after the roster was asked.
-- Named figures: incomesToday.js, one (the first three incomes); growsMoreThanEats.js, one (85, the chair's word); STATE_FACTORS of weightWorking.js has one more reader. The ceiling of named constants would go from 599 to 601.
+- Named figures: incomesToday.js, one (the first three incomes); growsMoreThanEats.js, one (85, the chair's word); STATE_FACTORS of weightWorking.js has one more reader. The ceiling of named constants goes up by two.
+- Layers of the facts: incomesToday.js, one line, which asks for the title Market Taxes.
 - Measured anew in their own tests, each with its reason: proseWiringCensus.walker, ruinFilterRoster.walker, institutionLabelSeam.census, dossierStateProseProjection.contract.
 
 ## What is red and why
-Nothing is red by this lane. A test that is red here is red without it too, on the start commit with the same three lanes merged in, by the same name.
+Nothing is red by this lane. Each file below was run on its own, here and on the start commit with the same three lanes merged in and without this lane's commits; it is red in both, by the same names.
+- The recorded values and the bytes of a page, which the chair closes at the end: generatorGoldenMaster, espionageDormancyFence, rosterFinalUnderHeldRoster, worldFactRederive, generationForkCensus, dossierWordsHold, safetyReaderBytes, dossierPhoneFloorAllViews, aboutTown, pageClashCensus.
+- The registers and counts: presumedThings, presumptionClasses, tuningRegister, factLayers, defenceFactReaders, samenessCensus, samenessHideable, proseDrawnAnchors, proseWaveGate, proseWiringCensus (three counts), dossierStateProseProjection (the shift register), stateProseKernel, powerKindNameReads, titleKeyDoor127, cultureTrueGrid.
+- Tests of a fixed settlement that other lanes moved: economicsFoodSentenceTrue, economicsImpactOnce, economicsNeedSentence, economicsLedgerProves, pdfCureIncomeMixServed, storedHookShown, finalRecordCensus, wantsThatFit, powerSuccessionUnrest, tailCrisisBatch2, safetyDescSpread, troubleHooksPools, bar5SafetyLawBand, searchResultsAsPage.
+
+## The proof as it was run
+On the merged tree: the five files of this lane's sweeps, tests/domain/coherence and tests/domain/townEdit, the riders' fence, every older test that names a touched file and was ever red here, and the tests the merges brought, each on its own. The other older tests that name a touched file were run once before the last merges. The build and the boot check pass. The types, the strict types and the lint run in the hook of the push.
 
 ## How to run the proof
 npx vitest run tests/domain/coherence tests/domain/townEdit
