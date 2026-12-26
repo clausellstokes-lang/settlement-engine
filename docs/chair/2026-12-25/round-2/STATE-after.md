@@ -2,6 +2,41 @@
 
 Lane `lane/r2-after-2026-12-25`, cut from the joined copy at 72c291af. The list is `after.md` beside this file (11 classes), the way of working `ORDER.md`.
 
+## STOPPED 2026-12-26 07:22 UTC
+All work was stopped by the owner's word. This section is for somebody who knows nothing of the lane; the rest of the file holds the detail.
+
+**Finished and proved**
+- The eleven classes of `after.md`, at f73f8ef11d. Then the pages under "Still named", asked page by page in both directions, at 2c19b460ff.
+- The seat taken back (the entry of that name under "What stands"), at e7def957aa: `peaceEnds.js`: raisedUnderAnother and endAtPeace, `seatKept.js`: rememberSeat, `seatKept.test.js`: one new case.
+  Run on that code and green: the townEdit and coherence tests that touch a ruler, a conflict or `townPlaces`, the round2After sweeps, the riders' fence (its number has not moved),
+  types, strict types, lint, build, boot smoke. Not run on it: the page sweeps of the last block under "How to run the proof" (green at 2c19b460ff) and the whole suite.
+- This commit changes this file only.
+
+**Half done**
+- Nothing. No patch, no merge under way, no file outside a commit.
+
+**What would have come next, in order**
+1. The second chair was reading 2c19b460ff; the board's row said READING when work stopped. e7def957aa is one commit further and has not been read: it needs a reading of its own.
+2. If the reading sends points back: cure them as classes, on this lane, after a fetch.
+3. Once cleared, slips-people takes this lane in. The newer heads of r1-wealth and r2-trade are still to be joined ("Merged in" says where they meet this lane, and to keep both).
+
+**Red, and why**
+- The full list is under "Red, and why". Of the runs made, only one red was found after 2c19b460ff's report: `layerBoundaries`, the cycle of imports, red on the start commit too.
+  It is not on the board's list for the close (`FOR-THE-CLOSE.md` on lane/reads-2026-12-26) and belongs there.
+
+**Open questions, each with advice**
+- The cycle of imports (`houseKept.js`, `houseCrisis.js`, `crisisQuarrels.js`, `peaceEnds.js`). Advice: put newNamesOf of `houseKept.js` in a file of its own that imports none of the four, and let
+  the three readers import it from there. Do not add a row to the list of the test. Lines of `houseKept.js` are cited by number in places, so look at those citations after the move.
+- The closed lists that this lane has made longer (`domainGeneratorsBoundary`, `entropyRootCensus`, `presumedThings`, `tuningRegister`). Advice: close them once, after the last join, and not lane by lane.
+- A conflict that ends because the first ruler is back is told by the door under the cause `peace_made`. No page prints the cause. Advice: leave it, and give it a cause of its own only if a page ever prints one.
+- A seat lost in a settlement saved before this rule has no memory of its conflicts, so nothing ends there. Advice: leave it; guessing could end a conflict that was there all along.
+- `houseChosenClausesOnPlayersPage`, one case, came with r1-crisis. Advice: the holder of that lane reads it before the join is called good.
+- What is more than words is under "More than words", for the owner to strike.
+
+**Words of the chair that are not on the lane**
+- None is left undone. The ruling on the seat is in. Still in force when work stopped: this lane was not to touch `linesToday.js`, `linesThatFit.js`, `wantsThatFit.js`, `wantsStand.js`, `goneWords.js`,
+  `wordsAnew.js`, `placesAnew.js`, `crisisCastsAnew.js`, `crisisWants.js` or `round2AfterSweep.js` any more, and f73f8ef11d is built on and never rewritten.
+
 The eleven classes are closed.
 
 ## What stands
