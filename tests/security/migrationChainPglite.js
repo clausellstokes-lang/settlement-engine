@@ -96,7 +96,7 @@ export const SANITIZER_HELPERS = Object.freeze([
   ...LEDGER_CURE_HELPERS, '_gallery_case_pairs', '_one_letter', '_odd_letters', '_plain_letters', '_gallery_fold_case', '_gallery_mask_text', '_gallery_js_number_text', '_gallery_power_name', '_gallery_hidden_power_names',
   '_gallery_entity_slug', '_gallery_entity_text', '_gallery_kept_entity_ids', '_gallery_unwrap_unkept_refs',
   '_gallery_stable_part', '_gallery_unseen_capture_id', '_gallery_unseen_minted_id', '_gallery_minted_key', '_gallery_unseen_capture_ids',
-  '_gallery_door_spelt_names',
+  '_gallery_door_spelt_names', '_says_again', '_pressing_line_faced',
 ]);
 
 /**

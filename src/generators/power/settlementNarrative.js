@@ -296,7 +296,7 @@ export const genRelNarrative = (input, notable = true) => {
   // tie and the rumour below is drawn whatever is picked, so no draw is added, removed or moved; where no tie qualifies
   // there is no prominent tie.
   const covertPairs = new Set(relationships.filter((rel) => rel?.covert === true).map(tiePairKey));
-  const topRel = (topScored = scored.find((s) => s.r?.covert !== true && !covertPairs.has(tiePairKey(s.r)) && tieHasProse(s.r))) == null ? void 0 : topScored.r; // CL-5c: a tie served without its sentences (an imported public town) is no candidate; no draw moves
+  const topRel = (topScored = scored.find((s) => s.r?.covert !== true && !covertPairs.has(tiePairKey(s.r)) && tieHasProse(s.r) && (notable || openEnds(s.r, cards)))) == null ? void 0 : topScored.r; // CL-5c: a tie served without its sentences (an imported public town) is no candidate; no draw moves
   const rumour = pickRandom2(STRESS_RUMORS);
   if (!topRel) return null;
   const phrasing = rumour(topRel, cards);
@@ -315,4 +315,13 @@ export const genRelNarrative = (input, notable = true) => {
 function tieHasProse(rel) {
   const r = /** @type {{ description?: unknown, tension?: unknown } | null} */ (rel && typeof rel === 'object' ? rel : null);
   return !!r && typeof r.description === 'string' && r.description !== '' && typeof r.tension === 'string' && r.tension !== '';
+}
+
+/**
+ * The reader's face, for the pressing line of the Overview. No draw moves.
+ * @param {{ from?: unknown, to?: unknown }} rel @param {ReadonlyMap<unknown, { institution?: { veiled?: unknown } | null } | null | undefined>} cards the people by their id
+ * @returns {boolean}
+ */
+function openEnds(rel, cards) {
+  return [rel.from, rel.to].every((id) => cards.get(id)?.institution?.veiled !== true);
 }

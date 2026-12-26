@@ -747,6 +747,8 @@ export const VEILED_PUBLIC_PROSE = Object.freeze({
   'block:defense.criminalStructure': Object.freeze({ 'defense:criminal': null }),
   'block:power.criminalUnderside': Object.freeze({
     'power:desk': Object.freeze(['legitimacyReading', 'captureReading', 'operationReading', 'gmAdvisory']),
+    // the reader's face: the four hosts of the economy desk
+    ...Object.fromEntries(['economy:economics', 'economy:services', 'economy:resources', 'economy:daily_life'].map((site) => [site, Object.freeze(['shadowEconomy'])])),
   }),
 });
 

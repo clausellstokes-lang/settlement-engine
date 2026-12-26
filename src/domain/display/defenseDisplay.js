@@ -1027,7 +1027,7 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the l
  * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @param {boolean} [shipped] a reader's copy: the save's finished sentence, where it carries one @returns {string}
  */
 function guardLineAsPrinted(text, settlement, audience, shipped = false) {
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : saidOfMany(organizedShown(gatesAndTheWater(/** @type {string} */ (guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience)), settlement)), settlement)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : saidOfMany(organizedShown(/** @type {string} */ (wayInForReaders(gatesAndTheWater(/** @type {string} */ (guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience)), settlement), audience))), settlement)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.
@@ -1041,7 +1041,7 @@ function guardLineAsPrinted(text, settlement, audience, shipped = false) {
 export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : saidOfMany(organizedShown(gatesAndTheWater(/** @type {string} */ (safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)), settlement)), settlement)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : saidOfMany(organizedShown(/** @type {string} */ (wayInForReaders(gatesAndTheWater(/** @type {string} */ (safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)), settlement), options.audience))), settlement)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety
@@ -1073,7 +1073,7 @@ function diffuseUnderCoordinatedWave(row, settlement) {
 }
 import { beastsReadinessOf } from '../facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
 import { verySafeLineShown } from './verySafeLineShown.js'; // S-D-Y1: the Very Safe sentence on the finished record; at the end of the file, so no cited line moves
-import { footholdAsShown, guardClausesAsShown, guardLineKeptAsWritten, safetyClausesAsShown, safetyLineKeptAsWritten } from './hiddenHouseClauses.js'; // GUARD-LINE: a players' page answers a house-chosen clause on what it shows; at the end, so no cited line moves
+import { footholdAsShown, guardClausesAsShown, guardLineKeptAsWritten, safetyClausesAsShown, safetyLineKeptAsWritten, wayInForReaders } from './hiddenHouseClauses.js'; // GUARD-LINE: a players' page answers a house-chosen clause on what it shows; at the end, so no cited line moves
 
 // ── RUN 23 (the twenty-sixth chair's ruling, 2026-12-23) ── THE GUARD LINE SHIPS FINISHED; at the END, so no cited line moves.
 import { publicProseOf } from './publicProse.js'; import { ownWordsStampOf } from './ownWords.js';

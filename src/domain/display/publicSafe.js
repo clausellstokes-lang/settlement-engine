@@ -434,14 +434,14 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
 
 /**
  * The root pass over a projected settlement (207 twin).
- * @param {Record<string, unknown>} pub @param {string[]} hiddenNames @param {string[]} veiledIds
+ * @param {Record<string, unknown>} pub @param {string[]} hiddenNames @param {string[]} veiledIds @param {unknown} [ties] the ties as stored
  * @returns {Record<string, unknown>}
  */
-function publicVeilPass(pub, hiddenNames, veiledIds) {
+function publicVeilPass(pub, hiddenNames, veiledIds, ties = pub.relationships) {
   const veiled = new Set(veiledIds);
   if (veiled.size && Array.isArray(pub.relationships)) {
     // 217 (20; ROW T): a tie with a withheld end is withheld whole (CL-5 cut its sentences here); every other tie as before
-    pub.relationships = pub.relationships.filter((tie) => !(tie && typeof tie === 'object' && !Array.isArray(tie) && (veiled.has(String(/** @type {Record<string, unknown>} */ (tie).from)) || veiled.has(String(/** @type {Record<string, unknown>} */ (tie).to)))));
+    if (pressesATie(pub.pressureSentence, veiled, ties)) delete pub.pressureSentence; pub.relationships = pub.relationships.filter((tie) => !(tie && typeof tie === 'object' && !Array.isArray(tie) && (veiled.has(String(/** @type {Record<string, unknown>} */ (tie).from)) || veiled.has(String(/** @type {Record<string, unknown>} */ (tie).to)))));
   }
   /** @param {unknown} v @returns {v is Record<string, unknown>} */
   const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v); const lead = pub.prominentRelationship; if (veiled.size && isRow(lead)) { const withheld = new Set(arrayOf(pub.npcs).filter((c) => isRow(c) && veiled.has(String(c.id)) && typeof c.name === 'string').map((c) => /** @type {Record<string, unknown>} */ (c).name)); if (withheld.has(lead.npc1) || withheld.has(lead.npc2)) delete pub.prominentRelationship; } // CL-5b, 217 (20; ROW T): the relationship the page leads with, where it has a withheld end, is withheld whole (217's twin)
@@ -710,7 +710,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
   // with the record's own unmasked words), and the root pass below runs over its RESULT, so what a carry wrote
   // is masked, withheld or dropped as any other leaf is. 214's sanitizer twin places it alike.
   followRoleEditTitles(/** @type {PlainRecord} */ (clean), settlement); carryCanonicalWords(/** @type {PlainRecord} */ (clean), settlement); // D-10a: the card's two title homes follow a role rewrite, before the carries and the root pass (214's twin)
-  result = publicVeilPass(clean, hiddenPowerNamesOf(src), veiledCardIdsOf(src));
+  result = publicVeilPass(clean, hiddenPowerNamesOf(src), veiledCardIdsOf(src), src.relationships);
   }
 
   // Per-member overrides: a member with no override follows the settlement `full`
@@ -1135,3 +1135,13 @@ import { faceOf, facedBeside, leftOfNames, readerFaceOf, readerFaceOverridesOf, 
 export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
 import { looksWithoutAge, withoutAges } from '../people/ageStaysHere.js'; import { galleryMemberKey } from './galleryMemberKey.js'; import { HIDDEN_POWER_MASK, doorSpeltNames, hiddenPowerNamesOf, longestFirst, maskText, powerRefName } from './hiddenPowerNames.js'; // the leaves the reader's face reads too (at the end, likewise)
 import { withOfferStepsAsServed } from './offerStepsServed.js'; // at the end, so no cited line moves
+import { saysAgain } from '../editKit/saysAgain.js'; // at the end, so no cited line moves
+
+/**
+ * The reader's face, for the pressing line of the Overview (272's `_pressing_line_faced` on the server).
+ * @param {unknown} line @param {ReadonlySet<string>} veiled @param {unknown} ties the ties as stored @returns {boolean}
+ */
+function pressesATie(line, veiled, ties) {
+  return /** @type {Array<Record<string, unknown>>} */ (arrayOf(ties).filter(isPlainRow))
+    .some((tie) => (veiled.has(String(tie.from)) || veiled.has(String(tie.to))) && (saysAgain(line, tie.tension) || saysAgain(line, tie.description)));
+}
