@@ -132,8 +132,8 @@ export function conflictsOfGonePowers(s, { worded = new Set() } = {}) {
 
 /**
  * THE CONFLICTS THE STEP HAS TAKEN THE GROUND FROM: those that stood before it, that the place bore then and bears no more (a siege has stopped
- * the trade they were over, the walls are gone). The working ends such a conflict where it drew it; one that passed with the seat or came
- * back is none of the working's, so it is asked here. @param {Rec} before @param {Rec} s @param {{ worded?: ReadonlySet<string> }} [opts] @returns {Rec[]}
+ * the trade they were over, the walls are gone). The working ends such a conflict where it would draw it; one that it would not draw
+ * over the powers of today (another ruler since, a conflict that passed or came back) it leaves be, so it is asked here. @param {Rec} before @param {Rec} s @param {{ worded?: ReadonlySet<string> }} [opts] @returns {Rec[]}
  */
 export function borneNoMore(before, s, { worded = new Set() } = {}) {
   const [makers, stood] = [isMakersQuarrel(s), new Set(byTodaysNames(s, quarrelsOf(before)).map(matterOf))];

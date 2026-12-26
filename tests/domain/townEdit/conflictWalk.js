@@ -3,7 +3,7 @@
  * steps in an order drawn by a fixed seed: a crisis added, one taken off (also from under another), another ruler chosen, the first one
  * again, a person, an institution or a tie taken out, an institution built again, a power renamed, another size, a conflict deleted, a
  * conflict or one of its fields hidden, opened again, words written on a conflict, a conflict given other powers or another issue, another
- * government, a new name for the power in the seat, a step undone, done again. After every step six laws are asked:
+ * government, a new name for the power in the seat, a step undone, done again. After every step seven laws are asked:
  *
  *   a. a conflict's two sides are two powers that stand, and no conflict stands twice (two powers, whichever is named first, one issue);
  *   b. what a crisis brought is gone when that crisis is gone, however it was passed on, also for a settlement born in the crisis;
@@ -12,7 +12,8 @@
  *   d. what the maker hid is hidden in the copy a reader gets, under whatever id the conflict stands now, until the maker opens it;
  *   e. a step undone gives back the record before it, done again the record after it, and law d holds across both;
  *   f. a conflict its maker wrote words on or chose stands, once, and the words' address names it, until its maker deletes it or gives it
- *      other powers, or a crisis ends that takes one of its powers along; laws a, b and c leave such a conflict be.
+ *      other powers, or a crisis ends that takes one of its powers along; laws a, b and c leave such a conflict be;
+ *   g. every other conflict is one the place bears as it stands: its walls, its water, its magic, the crisis it is in.
  *
  * A STEP THE DOOR REFUSES IS COUNTED (`asked`): a walk whose steps are refused proves nothing.
  *
@@ -23,13 +24,16 @@
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
-import { quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
+import { quarrelChoices, quarrelGround } from '../../../src/domain/townEdit/setQuarrel.js';
+import { issuesOpenTo } from '../../../src/generators/power/conflicts.js';
+import { drawDeclared } from '../../../src/domain/facts/drawDeclared.js';
 import { removalStepOf } from '../../../src/domain/townEdit/removalStep.js';
 import { issuesOfCrisis } from '../../../src/domain/townEdit/setQuarrel.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { CARD_KINDS, galleryPayloadFor, projectShareVeil, readShareVeil, writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { servedCardIdSetsOf } from '../../../src/domain/display/unseenCaptureIds.js';
 import { calledAnewBetween, GRID_POWER_OF_ROW } from '../../../src/domain/seat/majorPowers.js';
+import { carryVeilAcrossRename } from '../../../src/domain/display/veilRename.js';
 import { quarrelMarksCarried, wordsMovedWith } from '../../../src/store/quarrelMarks.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 
@@ -168,6 +172,13 @@ function recordLaws(w) {
   const held = crisesOf(s);
   for (const c of list) { const of = CRISIS_ISSUES.get(String(c.issue)); if (of && !isTheirs(w, c) && !of.some((t) => held.includes(t))) broken.push(`b: an issue of ${of.join(' or ')}, none of which stands: ${said(c)}`); }
   for (const b of w.brought) if (!held.includes(b.type) && !isTheirs(w, b.c) && list.some((/** @type {Rec} */ c) => matterOf(c) === matterOf(b.c))) broken.push(`b: brought by ${b.type}, which is gone: ${said(b.c)}`);
+  // g: the forge's own table over the record as it stands, each issue asked of the place and not of the kinds of its two powers
+  const ground = list.length ? quarrelGround(s) : null;
+  for (const c of ground ? list.filter((/** @type {Rec} */ x) => !isTheirs(w, x)) : []) {
+    const [a, b] = c.parties.map((/** @type {string} */ name) => ground.powers.find((p) => p.name === name) ?? { name });
+    const row = issuesOpenTo(a, b, ground).applicableTemplates.find((r) => r.issue === c.issue);
+    if (!row || drawDeclared([row], { facts: ground.facts, key: 'walk', poolId: 'conflicts:ISSUES', surface: 'power', draw: () => row, drawKind: 'H' }).line !== row) broken.push(`g: the place does not bear it: ${said(c)}`);
+  }
   // f: what is its maker's stands, once (law a), and the words' address names it
   for (const t of w.theirs) {
     const here = list.find((/** @type {Rec} */ c) => matterOf(c) === matterOf(t.c));
@@ -201,6 +212,9 @@ const baseOf = (w) => (w.s.conflicts ?? []).filter((/** @type {Rec} */ c) => !CR
 const plain = (m) => m.split('\u0000').join(' | ').split('\u0001').join(' | ');
 const sigOf = (/** @type {Rec} */ s) => JSON.stringify([[...powersOf(s)].sort(), crisesOf(s).sort(), s.powerStructure.governingName, s.tier]);
 
+/** Whether two records hold the same powers but for a maker's new name. @param {Rec} a @param {Rec} b */
+const calledAlike = (a, b) => a.tier === b.tier && a.powerStructure.factions.length === b.powerStructure.factions.length
+  && [a, b].some((s) => s.powerStructure.factions.some((/** @type {Rec} */ f, /** @type {number} */ i) => (f.formerNames ?? []).includes([a, b].find((x) => x !== s)?.powerStructure.factions[i].faction)));
 /** @param {Walk} w @returns {Stood} */
 const stoodOf = (w) => ({ s: w.s, edits: w.edits, theirs: w.theirs });
 
@@ -243,6 +257,9 @@ export function take(w, step) {
     if (!next) return { ok: false, broken: [] };
     to.push(stoodOf(w));
     Object.assign(w, next); // the record, and with it the words and what was its maker's then, as "Undo" lays them
+    // a power's new name taken back, or given again: its hides go along by a road of their own, over every card it renamed (lastChange/takeBack.js)
+    const renamed = calledAlike(before, next.s);
+    if (renamed) w.marks = carryVeilAcrossRename(w.marks, before, next.s);
     carried(before, next.s);
     w.marks0 = [];
     return { ok: true, broken: [...recordLaws(w), ...readerLaws(w)].map((line) => line.replace(/^([a-d]):/, 'e ($1):')) };

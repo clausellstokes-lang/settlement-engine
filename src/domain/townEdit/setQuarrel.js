@@ -98,7 +98,9 @@ function markIsOf(s, mark, quarrel) {
   if (String(mark.issue) !== String(quarrel?.issue)) return false;
   if (!Array.isArray(mark.parties)) return true;
   const names = todaysNames(s, [mark, quarrel ?? {}]);
-  const two = (/** @type {unknown} */ parties) => (Array.isArray(parties) ? parties.map((name) => names.get(String(name)) ?? String(name)).sort().join('\u0000') : '');
+  // a power that is away is one power under each size's name for it, too
+  const known = (/** @type {string} */ name) => (Object.hasOwn(GRID_POWER_OF_ROW, name) ? `\u0002${GRID_POWER_OF_ROW[name]}` : name);
+  const two = (/** @type {unknown} */ parties) => (Array.isArray(parties) ? parties.map((name) => known(names.get(String(name)) ?? String(name))).sort().join('\u0000') : '');
   return two(mark.parties) === two(quarrel?.parties);
 }
 /** The marks as the record keeps them (the memory's own readers spell it so: seatKept.js, houseKept.js). @param {Rec | null | undefined} s @returns {Rec[]} */

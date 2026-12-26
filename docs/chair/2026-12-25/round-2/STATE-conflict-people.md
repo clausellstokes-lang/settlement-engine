@@ -11,8 +11,8 @@ The points: docs/chair/2026-12-26/reads/conflict-people.md on lane/reads-2026-12
    conflict is known by every id its card had (peaceEnds.js :: wordedQuarrelsOf).
 2. CURED. What comes back is asked of the place as it stands (setQuarrel.js :: quarrelBorne: the forge's own filter without the
    kinds of power, which a change of ruler moves): what it does not bear is kept on. A hook that is so no more gives way to the one
-   the forge would give (hooksAsBorne). The same class met in the measuring: a conflict that had passed with the seat stood on
-   under a siege that stops it, for no working moves it; it ends where a step takes its ground, and is kept (peaceEnds.js ::
+   the forge would give (hooksAsBorne). The same class met in the measuring: after another ruler was chosen a conflict stood on
+   under a siege that stops it, for no working would draw it over those powers and so none moved it; it ends where a step takes its ground, and is kept (peaceEnds.js ::
    borneNoMore).
 3. CURED. The maker's mark holds the two powers and the issue, read by the names of today (setQuarrel.js :: isMakersQuarrel); a
    mark of an older save holds the issue alone and is read by it. Two tests of the mark are set to the new truth.

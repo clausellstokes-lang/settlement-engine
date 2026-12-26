@@ -42,6 +42,9 @@ import { pressLastChange } from '../../src/components/lastChange/pressLastChange
 import { wordsFollowThePart, wordsFollowTheTown } from '../../src/components/editKit/namesFollow.js';
 import { saveDossierPart } from '../../src/lib/dossierEdits.js';
 import { factionIdFromName } from '../../src/lib/entities.js';
+import { CARD_KINDS } from '../../src/domain/display/cardKinds.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 const ENTRY = (field, html) => ({ field: [field], html, font: 'lora', size: 'body', ink: 'ink' });
 const FOUNDING = 'part:history.founding';
@@ -126,6 +129,33 @@ describe('a new name and the maker\'s own words, one change', () => {
     await wordsFollowTheTown(get, set, 'save-1', named, 'Ashford', 'Brook');
     expect(words(server.row, FOUNDING)).toEqual(['<b>Mara Vell</b> and the Merchants came to Brook before the Long Drought.']);
   });
+
+  it('a village made a town: the words on a conflict and on a power that the new size calls otherwise stand on their cards, once, and "Undo" lays them back', async () => {
+    await loadGenerationLawPayloads();
+    const manor = (/** @type {any} */ s) => s.conflicts.find((/** @type {any} */ c) => c.parties.includes('Elders') || c.parties.includes('Manor'));
+    let born;
+    for (let i = 0; !(born && manor(born)); i += 1) born = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'village', selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: `words-${i}`, customContent: {} }));
+    const quarrel = manor(born);
+    const [old, now] = quarrel.parties.includes('Elders') ? ['Elders', 'Officials'] : ['Manor', 'Gentry'];
+    const at = (/** @type {any} */ c) => `card:conflict:${CARD_KINDS.conflict.idOf(c)}`;
+    const row = { ...ROW(), settlement: born, dossier_edits: [{ part: at(quarrel), ...ENTRY('desc', 'Mine on the conflict.') }, { part: card(old), ...ENTRY('desc', 'Mine on the power.') }] };
+    server.row = copy(row);
+    const { get, set } = open();
+    set((draft) => { draft.savedSettlements = [copy(row)]; draft.settlement = copy(born); });
+    await save(get, set, { kind: 'change-place', size: 'town', population: 900 });
+    const town = get().savedSettlements[0].settlement;
+    const today = town.conflicts.filter((/** @type {any} */ c) => c.issue === quarrel.issue);
+    expect(today.map((/** @type {any} */ c) => c.parties.includes(now) && !c.parties.includes(old))).toEqual([true]);
+    const places = [at(quarrel), at(today[0]), card(old), card(now)];
+    const stood = [[['Mine on the conflict.'], [], ['Mine on the power.'], []], [[], ['Mine on the conflict.'], [], ['Mine on the power.']]];
+    const all = () => [get().savedSettlements[0], server.row].map((held) => places.map((part) => words(held, part)));
+    expect(all()).toEqual([stood[1], stood[1]]);
+    for (const side of [0, 1]) {
+      await pressLastChange(get, set);
+      expect(lastChangeOf(get())).toMatchObject({ failed: false });
+      expect(all()).toEqual([stood[side], stood[side]]);
+    }
+  }, 120_000);
 
   it('words that cannot be written keep the old name, the change stands, and "Undo" still takes back what landed', async () => {
     const { get, set } = open();

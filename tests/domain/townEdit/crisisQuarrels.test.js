@@ -8,10 +8,12 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { forged } from '../../helpers/forgedTown.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
+import { issueTemplatesOf } from '../../../src/generators/power/conflicts.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 import { CARD_KINDS } from '../../../src/domain/display/cardKinds.js';
 import { pointPeopleOf, pairsAtOdds } from '../../../src/domain/people/pointPeople.js';
-import { goalOfQuarrelGone, issuesOfCrisis, quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
+import { goalOfQuarrelGone, isMakersQuarrel, issuesOfCrisis, quarrelChoices, quarrelGround } from '../../../src/domain/townEdit/setQuarrel.js';
 import { calledAnewBetween } from '../../../src/domain/seat/majorPowers.js';
 import { oneStepOfEach } from './oneStepOfEach.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
@@ -226,6 +228,65 @@ describe('the rules, on records made by hand', () => {
     expect([none.s.conflicts, none.lines]).toEqual([[q('C', 'D', 'road')], []]);
     expect(keptQuarrelsOf(null)).toEqual([]);
   });
+});
+
+test('the maker\'s mark is of two powers and an issue: another\'s conflict over the same issue is the crisis\'s, and goes with it', () => {
+  const powers = [{ faction: 'A' }, { faction: 'B2', formerNames: ['B'] }, { faction: 'C' }, { faction: 'Gentry' }, { faction: 'Merchants' }];
+  const s = { powerStructure: { factions: powers }, townPlaces: { madeQuarrels: [{ parties: ['A', 'B'], issue: 'x' }, { parties: ['Manor', 'Merchants'], issue: 'y' }] } };
+  const mine = (/** @type {string[]} */ parties, /** @type {string} */ issue) => isMakersQuarrel(s)({ parties, issue });
+  // either named first, by a maker's new name and by another size's
+  expect([mine(['A', 'B2'], 'x'), mine(['B2', 'A'], 'x'), mine(['Merchants', 'Gentry'], 'y')]).toEqual([true, true, true]);
+  expect([mine(['A', 'C'], 'x'), mine(['A', 'B2'], 'y'), mine(['A', 'Gentry'], 'y')]).toEqual([false, false, false]);
+  const q = (/** @type {string} */ a, /** @type {string} */ b, /** @type {string} */ issue) => ({ parties: [a, b], issue, plotHooks: [] });
+  const before = { _seed: 'x', npcs: [], conflicts: [q('C', 'A', 'x')], powerStructure: { factions: powers, conflicts: [q('C', 'A', 'x')] },
+    townPlaces: { ...s.townPlaces, [CRISIS_QUARRELS]: [{ type: 'famine', was: [], under: [q('C', 'A', 'x')] }] } };
+  const after = wire(before);
+  quarrelsBack(after, 'famine', before);
+  expect([after.conflicts, after.powerStructure.conflicts]).toEqual([[], []]);
+});
+
+describe('what comes back is asked of the place as it stands', () => {
+  const step = (/** @type {any} */ s, /** @type {any} */ change) => { const done = /** @type {any} */ (applyTownChange({ id: 'x', settlement: s }, change)); if (!done.ok) throw new Error(`${change.kind}: ${done.code}`); return wire(done.town.settlement); };
+  const WALLS = 'The cost of repairs to the walls';
+  const famine = (/** @type {string} */ kind) => ({ kind, type: 'famine' });
+  const held = (/** @type {any} */ s, /** @type {string} */ issue) => [s.conflicts, s.powerStructure.conflicts].map((home) => home.filter((/** @type {any} */ c) => c.issue === issue).length);
+  const walled = (/** @type {any} */ s) => declarationAdmits(declarationOf({ text: 'walls', needs: ['walls'] }), quarrelGround(s).facts).admitted;
+  /** A settlement in a famine that remembers one conflict more of before it. @param {any} s @param {any} quarrel */
+  const under = (s, quarrel) => { const now = step(s, famine('add-crisis')); now.townPlaces.crisisQuarrels.at(-1).was.push(quarrel); return now; };
+  /** @type {any} */ let town_; /** @type {[string, string]} */ let two;
+  beforeAll(async () => {
+    for (let i = 0; !two; i += 1) {
+      town_ = await forged('town', `walls-${i}`);
+      const names = town_.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+      const free = ['Military', 'Merchants', 'Artisans', 'Religion'].filter((n) => names.includes(n) && !town_.conflicts.some((/** @type {any} */ c) => c.parties.includes(n)));
+      if (free.length > 1 && walled(town_) && held(town_, WALLS)[0] === 0) two = [free[0], free[1]];
+    }
+  }, 120_000);
+  const over = (/** @type {string} */ issue, plotHooks = /** @type {string[]} */ ([])) => ({ parties: two, issue, stakes: 'Defence', intensity: 'moderate', desc: 'They quarrel.', plotHooks });
+
+  test('a conflict over the walls comes back at the famine\'s end where they stand, waits where they are gone, and stands again with them', () => {
+    const start = under(town_, over(WALLS));
+    expect(held(step(start, famine('remove-crisis')), WALLS)).toEqual([1, 1]);
+    /** @type {string[]} */
+    const out = [];
+    let bare = start;
+    for (const { name } of start.institutions) if (walled(bare) && /wall|palisade|gate|rampart|citadel|castle|keep/i.test(name)) { bare = step(bare, { kind: 'remove-institution', name }); out.push(name); }
+    expect(walled(bare), 'NOT VACUOUS').toBe(false);
+    let after = step(bare, famine('remove-crisis'));
+    expect(held(after, WALLS)).toEqual([0, 0]);
+    for (const name of out.reverse()) if (!walled(after)) after = step(after, { kind: 'add-institution', name });
+    expect([walled(after), held(after, WALLS)]).toEqual([true, [1, 1]]);
+  }, 120_000);
+
+  test('a hook of a siege that is over gives way to one that is so; every other stays', () => {
+    const row = issueTemplatesOf([]).find((r) => !r.requires && !r.needs && (r.hooks ?? []).some((/** @type {any} */ h) => h.twinOf && h.crisis?.includes('under_siege')) && !town_.conflicts.some((/** @type {any} */ c) => c.issue === r.issue));
+    const [open, shut] = [row.hooks.find((/** @type {any} */ h) => h.excludes), row.hooks.find((/** @type {any} */ h) => h.twinOf)];
+    const hookOf = (/** @type {string} */ hook) => step(under(town_, over(row.issue, [hook])), famine('remove-crisis')).conflicts.find((/** @type {any} */ c) => c.issue === row.issue)?.plotHooks;
+    expect(hookOf(String(open.text))).toEqual([String(open.text)]);
+    const now = hookOf(String(shut.text));
+    expect(now).toHaveLength(1);
+    expect(now).not.toEqual([String(shut.text)]);
+  }, 120_000);
 });
 
 describe('through the door, on forged settlements', () => {

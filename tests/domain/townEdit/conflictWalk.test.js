@@ -1,5 +1,5 @@
 /**
- * conflictWalk.test.js: ONE WALK OVER THE CONFLICTS (conflictWalk.js, beside this file: the steps, the six laws and the walk's own book).
+ * conflictWalk.test.js: ONE WALK OVER THE CONFLICTS (conflictWalk.js, beside this file: the steps, the seven laws and the walk's own book).
  * The suite walks a few chains of a fixed seed over forged settlements, as many as take a few seconds, and takes again the chains that
  * broke a law before their cure. More chains and other seeds are walked by hand: `WALK_SEED=<any word> WALK_CHAINS=<how many a settlement>
  * WALK_STEPS=<how long>` with this file's name; a chain that breaks a law is printed at its shortest.
@@ -8,6 +8,8 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { forged } from '../../helpers/forgedTown.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
+import { quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
+import { CARD_KINDS } from '../../../src/domain/display/cardKinds.js';
 import { replayed, shortest, told, walked } from './conflictWalk.js';
 
 const SEED = process.env.WALK_SEED || 'kept';
@@ -20,7 +22,7 @@ const TOWNS = [];
 beforeAll(async () => { for (const size of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) if (SIZES.includes(size) || size === 'city') TOWNS.push([size, await forged(size, `seat-kept-${size.length % 2}`)]); }, 120_000);
 
 describe('a chain of a maker\'s steps, in an order drawn by a fixed seed', () => {
-  test('after every step the six laws hold, and the door takes the steps', () => {
+  test('after every step the seven laws hold, and the door takes the steps', () => {
     /** @type {string[]} */
     const broke = [];
     let steps = 0, asked = 0;
@@ -97,6 +99,38 @@ describe('the chains that broke a law before their cure', () => {
     }
     expect(seen).toBeGreaterThan(2);
   }, 300_000);
+
+  test('words on a conflict, or a conflict its maker chose; another size that calls one of its powers otherwise; then a crisis, or another ruler', () => {
+    let seen = 0;
+    for (const [size, born] of TOWNS) {
+      const c = born.conflicts.find((/** @type {any} */ x) => x.parties.some((/** @type {string} */ n) => ['Elders', 'Officials', 'Manor', 'Gentry', 'Nobility'].includes(n)));
+      if (!c) continue;
+      const other = ['thorp', 'hamlet', 'village'].includes(size) ? { size: 'town', population: 900 } : { size: 'village', population: 300 };
+      const id = String(CARD_KINDS.conflict.idOf(c));
+      const may = quarrelChoices(born, id);
+      const about = may?.kinds.find((k) => k.key !== may.about)?.key;
+      const [words, chosen] = [{ kind: 'words', issue: c.issue, parties: c.parties }, { kind: 'set-quarrel', change: { kind: 'set-quarrel', id, from: may?.from, to: may?.to, about } }];
+      for (const own of [words, chosen]) for (const more of [crisis('famine'), { kind: 'choose-ruler', change: { kind: 'choose-ruler', power: 'Merchants' } }]) {
+        const steps = [own, { kind: 'change-place', change: { kind: 'change-place', ...other } }];
+        expect(asked(born, steps), `${size}, ${own.kind}`).toEqual([]);
+        const broken = replayed(born, [...steps, more]);
+        if (broken !== null) { expect(broken, `${size}, ${own.kind}, ${more.kind}`).toEqual([]); seen += 1; }
+      }
+    }
+    expect(seen).toBeGreaterThan(3);
+  }, 120_000);
+
+  test('another ruler, then a siege that stops what a conflict is over: it goes, though no working would draw it under that ruler', async () => {
+    const town = await forged('town', 'pr-1');
+    let stopped = 0;
+    for (const { id: power } of rulerChoicesOf(town).filter((/** @type {any} */ r) => !r.on)) {
+      const chosen = { kind: 'choose-ruler', change: { kind: 'choose-ruler', power } };
+      if (/** @type {any} */ (walkedTo(town, [chosen]))?.conflicts.some((/** @type {any} */ c) => c.issue === 'Use of a shared yard and cart-way')) stopped += 1;
+      expect(asked(town, [chosen, crisis('under_siege')]), power).toEqual([]);
+      expect(asked(town, [chosen, crisis('under_siege'), crisis('under_siege', false)]), power).toEqual([]);
+    }
+    expect(stopped, 'NOT VACUOUS').toBeGreaterThan(0);
+  }, 120_000);
 
   test('another ruler, the conflict held back as it stands then, the step undone, done again', () => {
     let seen = 0;
