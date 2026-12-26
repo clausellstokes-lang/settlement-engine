@@ -183,3 +183,7 @@
    Never: a word a maker typed, a name, the wish written for the run, the enhanced text, or a part's address, which can hold a name. A place whose words are the maker's says only that they are.
    It runs under the switch "Forge research" (`src/lib/consent.js`), with the server's own clamp as in `ingest-events`, because a run goes on when the page is closed. Privacy gets one sentence under that switch, read with the legal text; the page of the enhancement says nothing of it.
    A clash is a hint and no proof: a line is changed when the same one came back in several settlements and has been looked at. From the opening on if it holds nothing up; it then gives the order of the work on contradictions after the deploy.
+
+15. ADDED AT 22:38 UTC, AN IDEA OF THE OWNER'S FOR AFTER THE OPENING, not to be built before it: what people write about in their own words, counted by theme, so that the pools grow where they are thin. Themes and kinds of things, never phrases: what people make is theirs, and the owner decided the same on 2026-07-16 (`docs/DESIGN_CONTENT_PLANE.md`).
+   The page sorts by itself, with the table of themes the search has (`src/domain/search/searchThemes.js`), and sends a theme's code and the kind of place under the switch "Forge research"; no word and no name leaves for it. Only what many different people wrote about is shown, beside the number of lines the pools hold for it.
+   The Privacy page says today that such an event tells only that own words were used: that sentence changes first, read with the legal text.
