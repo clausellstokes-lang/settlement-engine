@@ -1,7 +1,7 @@
 # STATE: ties, wants, votes and debts
 
-Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1, at d86fb4d2 and at be706a27. The lane
-r1-voices-2026-12-25 is merged in at c7cb07c2, for its mark of what a maker chose. The lists are ties.md beside this file and
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1, at d86fb4d2, at be706a27 and at 7f91d9aa. The lane
+r1-voices-2026-12-25 is merged in at c7cb07c2 and again at its newest head, ed3dd0b0, for its mark of what a maker chose. The lists are ties.md beside this file and
 again-ties.md of round 2 (on lane/r2-after-2026-12-25).
 
 ## What stands
@@ -72,7 +72,8 @@ of the one who holds it now (wantOnPrices.js), at a birth and after a change.
 
 ## The third order: what a maker picked or typed stands word for word
 
-The mark is r1-voices' own, src/domain/people/chosenLines.js; this lane makes no second one. The merge clashed in seven files, and every clash was settled by keeping both sides.
+The mark is r1-voices' own, src/domain/people/chosenLines.js; this lane makes no second one. The merges clashed in imports, in one table of ties and in the rumours of a debt, and every clash was settled by
+  keeping both sides.
 
 - A want that was picked is passed over by wantsThatFit.js, and one that was picked or typed by npcInteriorityRead.js, so it reads the same on the person's page, on the People
   page and in the print. Words with no want of the forge's beside them (typed before the mark was kept) are passed over by the prices too.
@@ -85,8 +86,8 @@ The mark is r1-voices' own, src/domain/people/chosenLines.js; this lane makes no
 - Below a maker's own change of the same person (their temperament, their secret, their tie), a picked want is dealt again where it no longer fits, as r1-voices has it. A typed one stands there too.
 - The mark of a typed want is told from a picked one by its words: a line of the want stored beside it was picked (typedWant in personAttribute.js, isLineOfIntent in wantsThatFit.js).
 - FOUND BY THE MERGE, and closed: a rumour of a debt that its maker wrote on, in a settlement saved before this lane, was dealt by the ends the tie is stored with. Since who owes is read from the
-  sentence, its number was found no more, and the maker's words were lost with it. The deal that r1-voices keeps for such rumours now reads the stored ends (townRumors.js, `beside`).
-  One witness of tests/domain/coherence/round1VoicesRumours.test.js named a debt that is born another kind of tie (class 5): another of the same place stands for it, and three of a debt stand beside it.
+  sentence, its number was found no more, and the maker's words were lost with it. r1-voices closed the same at ed3dd0b0 in the same way, and its words stand (townRumors.js); two witnesses of a debt
+  are added to tests/domain/coherence/round1VoicesRumours.test.js.
 - The sweep of round 2 asks that somebody in it holds a house whose own road or water is gone.
 - No new sentence is said, and no draw of a birth moves.
 
@@ -125,7 +126,7 @@ src/domain/crisis/crisisCast.js:
   but for the nine closed files. Read again with 666032f1 in, after the class of round 2: the four sweeps, tests/domain/townEdit, tests/domain/coherence and tests/domain/people, the
   named tests of the files that class touched, the spies' fence, both type gates, lint, the build and the boot smoke. With d86fb4d2 in: the four sweeps, tests/domain/people, the
   tests of rumours, voices and wants, the witnesses named below, the spies' fence, both type gates, lint, the build and the boot smoke.
-  With be706a27 and c7cb07c2 in: the same again, and every test that names a file this order touched.
+  With 7f91d9aa and ed3dd0b0 in: the same again, and every test that names a file this order touched.
 
 ## What is next
 
