@@ -7,13 +7,15 @@
  *   lackedMostOf(record)   the nouns of the goods most of them lack, two at the most, in the order of how many lack them
  *
  * A line that says the work goes well, or that nobody is missed, asks the first; a line that says everybody is in work asks the second, which the
- * smallest exception makes true. What is short stands on the record (`accountMarks.js`); a house a siege stops is read as its page reads it
+ * smallest exception makes true. What is short stands on the record (`accountMarks.js`), and a mine or a quarry
+ * whose ground is worked out is told by its ground, as its page tells it (`houseInputAtHand.js :: diggingLackOf`); a house a siege stops is read as its page reads it
  * (`tradeAtWork.js :: houseStoppedBySiege`). A record with no account of goods is read by the siege and the grounds alone.
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/coherence/round2Wealth.test.js
  */
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { accountMarksOf } from './accountMarks.js';
+import { diggingLackOf } from './houseInputAtHand.js';
 import { houseStoppedBySiege } from './tradeAtWork.js';
 
 /** From this part of the houses on, the work of the place is held up. */
@@ -24,8 +26,9 @@ function read(record) {
   const marks = accountMarksOf(record) ?? [];
   const houses = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).filter((h) => !/^access to/i.test(String(h?.name ?? '')));
   const bySiege = houses.filter((h) => houseStoppedBySiege(/** @type {never} */ (record), /** @type {never} */ (h))).map((h) => String(h.name));
-  const held = new Set([...marks.filter(({ state }) => state !== 'bought').map(({ house }) => house), ...bySiege]);
-  return { held, stopped: new Set([...marks.filter(({ state }) => state === 'stopped').map(({ house }) => house), ...bySiege]), all: houses.length };
+  const dug = houses.flatMap((h) => { const lack = diggingLackOf(record, h); return lack ? [{ state: lack.state, house: String(h.name) }] : []; }); // a mine or a quarry with nothing left to dig, or little
+  const held = new Set([...marks.filter(({ state }) => state !== 'bought').map(({ house }) => house), ...bySiege, ...dug.map(({ house }) => house)]);
+  return { held, stopped: new Set([...marks.filter(({ state }) => state === 'stopped').map(({ house }) => house), ...bySiege, ...dug.filter(({ state }) => state === 'stopped').map(({ house }) => house)]), all: houses.length };
 }
 
 /** @param {unknown} record @returns {boolean | undefined} undefined where there is no record */

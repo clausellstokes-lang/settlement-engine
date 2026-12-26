@@ -81,7 +81,7 @@ describe('the lists as they stand today', () => {
     expect(exportsAsPrinted(calm).map((raw) => exportTail(calm, raw))).toEqual(exportsAsPrinted(calm).map(() => ''));
   });
   test('an import that a house is short of is told, and no other', () => {
-    const at = (/** @type {any[]} */ supplyMarks) => place([], [], { economicState: { supplyMarks } });
+    const at = (/** @type {any[]} */ supplyMarks) => place([], [], { institutions: [{ name: 'Smiths' }], economicState: { supplyMarks } }); // 2026-12-26: a mark speaks for an institution that stands
     expect(importsTooFew(at([{ house: 'Smiths', state: 'short', wares: ['bar_iron'] }]), ['Iron', 'Salt'])).toEqual(['Iron']);
     expect(importsTooFew(at([{ house: 'Smiths', state: 'bought', wares: ['bar_iron'] }]), ['Iron', 'Salt'])).toEqual([]);
     expect(importsTooFew(at([]), ['Iron'])).toEqual([]);
