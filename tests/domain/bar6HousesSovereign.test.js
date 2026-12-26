@@ -248,7 +248,7 @@ describe('2026-12-25, by the chair\'s word: the brewery\'s two varied lines take
       expect(key).toMatch(/region/);
       expect([read(key, []), read(key, ['wartime'])]).toEqual([key, key]);
       const besieged = String(read(key, ['under_siege']));
-      expect(besieged).toMatch(/for the taverns here\./); // ROUND 2, wealth: one sentence for a siege and for a place that exports no ale
+      expect(besieged).toMatch(/for the taverns\./); // ROUND 2, wealth: one sentence for a siege and for a place that exports no ale
       expect(read(key, [], ['Grain surplus'])).toBe(besieged);
     }
   });

@@ -5,6 +5,7 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { applyUserEdit } from '../../../src/domain/userEdits.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { CHECKS as ROUND_1, button, pagesOf as pagesOfRound1 } from '../../helpers/round1Wealth.js';
 import { CHANGES, CHECKS, pagesOf } from '../../helpers/round2Wealth.js';
@@ -25,7 +26,16 @@ const SEEDS = [
   'siege-laid-thorp-240', 'siege-laid-village-280', 'siege-lifted-hamlet-262', 'siege-lifted-metropolis-342', 'siege-lifted-town-182',
   'smaller-city-334', 'smaller-metropolis-354', 'smaller-town-74', 'spent-city-216', 'spent-hamlet-396', 'spent-town-196', 'weavers-gone-city-86',
   'weavers-gone-metropolis-106', 'weavers-gone-town-66', 'famine-laid-city-441',
+  'fuller-in-hamlet-0', 'fuller-in-city-63', 'fuller-in-town-62', 'brewery-in-hamlet-0', 'brewery-in-hamlet-60', 'brewery-in-village-1', 'brewery-in-thorp-5',
+  'fuller-out-town-68', 'fuller-out-city-81', 'fuller-out-city-3', 'taverns-out-town-68', 'taverns-out-metropolis-4', 'taverns-out-city-63',
 ];
+/** The settlement after one change, or after several in their order. @param {any} born @param {any} change */
+const changed = (born, change) => [change].flat().reduce((settlement, one) => {
+  const result = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement }, one));
+  if (!result.ok) throw new Error(`${one.kind}: ${result.code}`);
+  return result.town.settlement;
+}, born);
+const bornOf = (/** @type {string} */ seed, /** @type {string} */ size, crisis = null) => generateSettlementPipeline(birthConfig(button(size, crisis)), null, { seed, customContent: {} });
 /** @type {Array<{ seed: string, kind: string, pages: ReturnType<typeof pagesOf>, first: ReturnType<typeof pagesOfRound1> }>} */
 let TOWNS = [];
 
@@ -33,10 +43,8 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   TOWNS = SEEDS.map((tail) => {
     const [, kind, size] = /** @type {RegExpExecArray} */ (/^(.+)-([a-z]+)-\d+$/.exec(tail)), seed = `r2w-${tail}`;
-    const born = generateSettlementPipeline(birthConfig(button(size, CHANGES[kind].born ?? null)), null, { seed, customContent: {} });
-    const result = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: born }, CHANGES[kind].change(born)));
-    if (!result.ok) throw new Error(`${seed}: ${result.code}`);
-    const s = JSON.parse(JSON.stringify(result.town.settlement));
+    const born = bornOf(seed, size, CHANGES[kind].born ?? null);
+    const s = JSON.parse(JSON.stringify(changed(born, CHANGES[kind].change(born))));
     return { seed, kind, pages: pagesOf(s), first: pagesOfRound1(s) };
   });
 }, 120000);
@@ -56,5 +64,19 @@ describe('no page says what another denies, after a change', () => {
     const read = TOWNS.map(({ seed, first }) => ({ seed, wrong: ROUND_1[name](first) })).filter(({ wrong }) => wrong !== null);
     expect(read.length, 'some settlement is about it').toBeGreaterThan(0);
     expect(read.flatMap(({ seed, wrong }) => (wrong?.length ? [`${seed}: ${wrong.join('; ')}`] : []))).toEqual([]);
+  });
+});
+
+describe('the arrival scene goes with a change to the institutions', () => {
+  const taken = () => { const born = bornOf('r2w-fuller-in-village-7', 'village'); return { born, after: changed(born, { kind: 'add-institution', name: 'Fuller' }) }; };
+  test('it is taken over, and taking the change back gives the first one back', () => {
+    const { born, after } = taken();
+    expect(after.arrivalScene).not.toBe(born.arrivalScene);
+    expect(changed(after, { kind: 'remove-institution', name: 'Fuller' }).arrivalScene).toBe(born.arrivalScene);
+  });
+  test('a scene its maker wrote stays, word for word', () => {
+    const born = bornOf('r2w-fuller-in-village-7', 'village'), text = 'Three crows on a gate, and nobody about.';
+    const written = applyUserEdit(born, 'arrivalScene', text);
+    expect(changed(written, { kind: 'add-institution', name: 'Fuller' }).arrivalScene).toBe(text);
   });
 });

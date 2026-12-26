@@ -2488,38 +2488,50 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Speaking Stones, paired and linked into a network, each station priced like a merchant's house and held only by the crown or the great guilds.", needs: Object.freeze(['sovereign']) }),
     Object.freeze({ text: "Speaking Stones, paired and linked into a network, each station priced like a merchant's house and held only by the richest powers.", twinOf: "Speaking Stones, paired and linked into a network, each station priced like a merchant's house and held only by the crown or the great guilds.", excludes: Object.freeze(['sovereign']) }),
   ]),
-  // ROUND 2, wealth (2026-12-25; vetoable by the owner): ale goes out only where the exports name it, and no birth's do. So the four lines ask
-  // `exported: ale`, and one twin, for a siege and for any other day, says the ale is for the taverns here. The sentence of a siege
+  // ROUND 2, wealth (2026-12-25; vetoable by the owner): ale goes out only where the exports name it. So the four lines
+  // ask `exported: ale`; the first twin, for a siege and for any other day, says the ale is for the taverns, and the last, where no tavern stands,
+  // tells the brewing alone. The sentence of a siege
   // stands behind it, so that an older settlement that stores it still finds the line of ordinary times.
   // BAR6-HOUSES (LAW 5 WIDENED, 2026-11-16; the wide read's C16139, bar0-city-under_siege+famine-rand-33; vetoable by the owner): the
   // brewery's catalogue lines send its ale out to "regional distribution", which nothing reaches while a siege holds the roads (an
   // occupation and a monster frontier close no road, so the siege alone is declared). Read late, as the crisis twins above: a siege
   // drawn at random is settled after the description draw. The brewery's grain mark is the mark leaf's (BAR6-MARKS).
   // SEAM-DESKS (2026-11-17, SEAM-LIST's HOUSES item; vetoable by the owner): each line that names the taverns declares a
-  // tavern (`institution: tavern`, the maltster's form above). No third twin: the late re-read tries a refused original's
-  // first twin only, so a brewery of these lines with no tavern (none: 15 of the 150 and 90 of the 720 print them, every one
-  // beside a tavern) keeps its original, noted for the birth check.
+  // tavern (`institution: tavern`, the maltster's form above). The late re-read takes a refused original's first twin that is true.
   "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.": Object.freeze([
     Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.", needs: Object.freeze(['institution: tavern', 'exported: ale']), excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns here. It uses a great deal of grain and employs many people.", twinOf: "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.", needs: Object.freeze(['institution: tavern']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns. It uses a great deal of grain and employs many people.", twinOf: "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.", needs: Object.freeze(['institution: tavern']) }),
     Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.", twinOf: "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale. It uses a great deal of grain and employs many people.", twinOf: "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people." }),
   ]),
   "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.": Object.freeze([
     Object.freeze({ text: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern', 'exported: ale']), excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns here. It uses a great deal of grain and employs many people.", twinOf: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns. It uses a great deal of grain and employs many people.", twinOf: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']) }),
     Object.freeze({ text: "Brews ale and beer on a commercial scale. It supplies the town's taverns, and while the siege holds the roads none of it goes further. It uses a great deal of grain and gives work to many.", twinOf: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale. It uses a great deal of grain and employs many people.", twinOf: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer." }),
   ]),
   // 2026-12-25, by the chair's word: the brewery's two varied lines sell across the region too, so they take the two above's condition and the
   // first one's own sentence for a siege (no new sentence).
   "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.": Object.freeze([
     Object.freeze({ text: "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.", needs: Object.freeze(['institution: tavern', 'exported: ale']), excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Brews ale and beer at commercial scale for the taverns here. It employs a lot of people and buys a lot of grain.", twinOf: "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.", needs: Object.freeze(['institution: tavern']) }),
+    Object.freeze({ text: "Brews ale and beer at commercial scale for the taverns. It employs a lot of people and buys a lot of grain.", twinOf: "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.", needs: Object.freeze(['institution: tavern']) }),
     Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.", twinOf: "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+    Object.freeze({ text: "Brews ale and beer at commercial scale. It employs a lot of people and buys a lot of grain.", twinOf: "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain." }),
   ]),
   "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.": Object.freeze([
     Object.freeze({ text: "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.", needs: Object.freeze(['institution: tavern', 'exported: ale']), excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Ale and beer, brewed in bulk for the taverns here. Many people work here, and it takes grain by the cartload.", twinOf: "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.", needs: Object.freeze(['institution: tavern']) }),
+    Object.freeze({ text: "Ale and beer, brewed in bulk for the taverns. Many people work here, and it takes grain by the cartload.", twinOf: "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.", needs: Object.freeze(['institution: tavern']) }),
     Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.", twinOf: "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+    Object.freeze({ text: "Ale and beer, brewed in bulk. Many people work here, and it takes grain by the cartload.", twinOf: "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload." }),
+  ]),
+  // ROUND 2, wealth: and the two that name the taverns alone, for a brewery whose last tavern has gone
+  "Ale and beer brewed at commercial scale, supplying the town's taverns. It eats grain and hires hands in quantity.": Object.freeze([
+    Object.freeze({ text: "Ale and beer brewed at commercial scale, supplying the town's taverns. It eats grain and hires hands in quantity.", needs: Object.freeze(['institution: tavern']) }),
+    Object.freeze({ text: "Ale and beer brewed at commercial scale. It eats grain and hires hands in quantity.", twinOf: "Ale and beer brewed at commercial scale, supplying the town's taverns. It eats grain and hires hands in quantity." }),
+  ]),
+  "A brewery working at commercial scale. It keeps the taverns stocked, and few in the town buy more grain or employ more hands.": Object.freeze([
+    Object.freeze({ text: "A brewery working at commercial scale. It keeps the taverns stocked, and few in the town buy more grain or employ more hands.", needs: Object.freeze(['institution: tavern']) }),
+    Object.freeze({ text: "A brewery working at commercial scale. Few in the town buy more grain or employ more hands.", twinOf: "A brewery working at commercial scale. It keeps the taverns stocked, and few in the town buy more grain or employ more hands." }),
   ]),
   // FAULTS-ROWS (the sixth chair's BRIEF-FAULTS ruling FR3, 2026-11-18; vetoable by the owner): THE FAIR'S LUXURIES. The Annual
   // fair's two lines offer luxuries the town's own need list says are not brought in ("Needed, and not brought in: luxury goods.",

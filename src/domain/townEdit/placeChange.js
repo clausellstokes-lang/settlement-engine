@@ -41,7 +41,7 @@ import { SETTINGS_HOMES, writePlace, writeResource } from './placeSettings.js';
 /** @typedef {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[], asItWas?: boolean, renamed?: Array<[string, string]> } | { ok: false, code: string }} Answer */
 
 /** The parts a place's working may move. */
-const PLACE_PARTS = Object.freeze([...WORKED_PARTS, 'arrivalScene', 'pressureSentence', 'prominentRelationship', 'activeConditions', 'culturalIdentity', 'isolationSupport']);
+const PLACE_PARTS = Object.freeze([...WORKED_PARTS, 'pressureSentence', 'prominentRelationship', 'activeConditions', 'culturalIdentity', 'isolationSupport']);
 /** What the change reads of a working beyond them. */
 const PLACE_READS = Object.freeze([...PLACE_PARTS, 'institutions', 'history']);
 

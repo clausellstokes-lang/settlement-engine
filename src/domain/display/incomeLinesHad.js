@@ -19,7 +19,8 @@ import {
   ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, METAL_WORKED_LINE, QUARRY_LINE,
   QUARRY_OWN_LINE, TIMBER_BOUGHT_LINE, TIMBER_LINE, TIMBER_MANAGED_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE,
 } from './incomeOrdinaryLines.js';
-import { TIMBER_SOLD_HERE_LINE, soldAwayLineIn } from './incomeSoldAway.js';
+import { TIMBER_SOLD_HERE_LINE, soldAwayLine } from './incomeSoldAway.js';
+import { exportsAsPrinted } from './tradeListDisplay.js';
 
 /** @typedef {{ config?: Record<string, unknown> | null, economicState?: { primaryExports?: unknown } | null, institutions?: unknown } | null | undefined} Town */
 
@@ -54,7 +55,7 @@ const groundGives = (town, good) => {
 const timberSaid = (town, line, sawn = false) => {
   if (sawn && lackedHere(town, ['timber'])) return TIMBER_SHORT_LINE;
   if (!groundGives(town, 'timber')) return wareBroughtIn(town, 'timber') !== null ? TIMBER_BOUGHT_LINE : line;
-  return !sawn || atWork(town, SAWMILLS) ? line : line === TIMBER_LINE ? TIMBER_MANAGED_LINE : String(soldAwayLineIn(TIMBER_PLAIN_LINE, town));
+  return !sawn || atWork(town, SAWMILLS) ? line : line === TIMBER_LINE ? TIMBER_MANAGED_LINE : String(soldAwayHere(TIMBER_PLAIN_LINE, town));
 };
 
 /** A line on the stone that is sold: no line where no quarry works, and no steady income where the stone is worked out or lacked. @param {Town} town */
@@ -82,3 +83,9 @@ const HELD = Object.freeze({
 
 /** @template T @param {T} line an income's line @param {unknown} town the settlement as it stands @returns {T | string} */
 export const incomeLineHad = (line, town) => (typeof line === 'string' && Object.hasOwn(HELD, line) ? HELD[line](/** @type {Town} */ (town)) : line);
+
+/** A line that says a good is sold away, asked of the exports the page prints; a record that holds no list is asked nothing. @param {unknown} desc @param {unknown} town @returns {unknown} */
+export function soldAwayHere(desc, town) {
+  const s = /** @type {Parameters<typeof exportsAsPrinted>[0]} */ (town);
+  return Array.isArray(s?.economicState?.primaryExports) ? soldAwayLine(desc, () => exportsAsPrinted(s, { audience: 'owner' })) : desc;
+}

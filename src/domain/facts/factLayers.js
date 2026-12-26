@@ -151,8 +151,8 @@ export const LEAVES = Object.freeze({
   storesMonths: home('storesMonths', 2, ['economicState']),
   foodBroughtIn: home('foodBroughtIn', 2, ['economicState']), // the food record's pounds from outside
   loweredByCrisis: home('loweredByCrisis', 2, ['economicState', 'stress', 'stressors']), // the two words for prosperity, and the crises in force
-  workHeldUp: home('workHeldUp', 2, ['activeConditions', 'economicState', 'institutions', 'stress', 'stressors']), // the marks of the account of goods, and what a siege stops
-  handsIdle: home('handsIdle', 4, ['activeConditions', 'economicState', 'institutions', 'resourceAnalysis', 'stress', 'stressors']), // the same, and the grounds given up
+  workHeldUp: home('workHeldUp', 4, ['activeConditions', 'config', '_config', 'economicState', 'institutions', 'resourceAnalysis', 'stress', 'stressors']), // the marks of the account of goods, what a siege stops, and a digging with nothing left
+  handsIdle: home('handsIdle', 4, ['activeConditions', 'config', '_config', 'economicState', 'institutions', 'resourceAnalysis', 'stress', 'stressors']), // the same, and the grounds given up
   theftForWant: home('theftForWant', 4, ['economicState.safetyProfile']), // the kinds of crime the record holds
   minorSourceFailed: home('minorSourceFailed', 2, ['economicState']), // the source a famine failed, beside the one that gives most
   growsNearlyAll: home('growsNearlyAll', 2, ['economicState']), // the food record's part of what it eats that it grows

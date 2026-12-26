@@ -358,8 +358,8 @@
    "src": "map:measured"
   },
   "DS-DEF-12::CAPACITY: ample": {
-   "layer": 3,
-   "src": "map:inferred"
+   "layer": 5,
+   "src": "placed: ROUND 2, wealth 2026-12-26 (was 3 by map:inferred): its lines declare `work held up` (workHeldUp.js, layer 4: a digging with nothing left is asked of the grounds and the resource analysis); the desk renders at print from the settled record"
   },
   "DS-DEF-12::CAPACITY: enough": {
    "layer": 3,

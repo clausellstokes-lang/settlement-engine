@@ -14,6 +14,8 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { bornAs, button } from '../../helpers/round1Wealth.js';
 import { CHECKS, SIZES, pagesOf } from '../../helpers/round2Wealth.js';
 
+/** Births in a famine whose herds failed: the crisis effects name the source as well. */
+const HERDS = ['r3w-herds-city-63', 'r3w-herds-metropolis-82', 'r3w-herds-hamlet-24', 'r3w-herds-village-31'];
 /** Births that showed the most of the list, then births of every size, half of them in a crisis. */
 const SEEDS = [...new Set([
   'plague_onset-metropolis-149', 'plague_onset-metropolis-269', 'plague_onset-town-267', 'wartime-city-100', 'wartime-city-160', 'wartime-city-280',
@@ -24,14 +26,14 @@ const SEEDS = [...new Set([
   'famine-metropolis-125', 'famine-metropolis-185', 'famine-metropolis-245', 'famine-metropolis-305', 'famine-metropolis-5',
   ...SIZES.flatMap((size, n) => [0, 1, 2].map((i) => `x-${size}-${2000 + 6 * i + n}`)),
   ...SIZES.flatMap((size, n) => ['famine', 'under_siege'].map((crisis, i) => `${crisis}-${size}-${2100 + 6 * i + n}`)),
-])].map((tail) => `r1w-${tail}`);
+])].map((tail) => `r1w-${tail}`).concat(HERDS);
 /** @type {Array<{ seed: string, pages: ReturnType<typeof pagesOf> }>} */
 let TOWNS = [];
 
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   TOWNS = SEEDS.map((seed) => {
-    const { size, crisis } = bornAs(seed);
+    const { size, crisis } = bornAs(HERDS.includes(seed) ? seed.replace('r3w-herds', 'r1w-famine') : seed);
     return { seed, pages: pagesOf(JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig(button(size, crisis)), null, { seed, customContent: {} })))) };
   });
 }, 120000);
@@ -66,7 +68,7 @@ describe('one list of wants', () => {
 describe('an income line that says a good is sold away', () => {
   const place = (/** @type {string[]} */ exports, /** @type {string[]} */ roster = ['weaver', 'fuller', 'alchemist quarter']) => ({ roster, exports, besieged: false, imports: [], chains: [], top: false });
   test('asks the exports, when the forge writes it and when a page prints it', () => {
-    for (const say of [(/** @type {any} */ f) => trueIncomeDesc(WOOL_LOCAL_LINE, f), (/** @type {any} */ f) => soldAwayLine(WOOL_LOCAL_LINE, f)]) {
+    for (const say of [(/** @type {any} */ f) => trueIncomeDesc(WOOL_LOCAL_LINE, f), (/** @type {any} */ f) => soldAwayLine(WOOL_LOCAL_LINE, () => f.exports)]) {
       expect(say(place(['Finished cloth']))).toBe(WOOL_LOCAL_LINE);
       expect(say(place(['Raw wool', 'Finished cloth (transit)']))).toBe(WOOL_LOCAL_WORKED_LINE);
     }
@@ -78,8 +80,8 @@ describe('an income line that says a good is sold away', () => {
   });
   test('the row of a good asked for by name, and a line that says nothing of the kind', () => {
     const own = 'Money from the sale of local honey to merchants and nearby settlements.';
-    expect(soldAwayLine(own, place(['Honey and beeswax']))).toBe(own);
-    expect(soldAwayLine(own, place(['Timber']))).toBe('Money from the sale of local honey here.');
-    expect(soldAwayLine('Cloth is woven or finished here.', place([]))).toBe('Cloth is woven or finished here.');
+    expect(soldAwayLine(own, () => ['Honey and beeswax'])).toBe(own);
+    expect(soldAwayLine(own, () => ['Timber'])).toBe('Money from the sale of local honey here.');
+    expect(soldAwayLine('Cloth is woven or finished here.', () => [])).toBe('Cloth is woven or finished here.');
   });
 });

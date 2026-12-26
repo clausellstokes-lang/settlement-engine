@@ -1759,7 +1759,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis",
             "food: ≥ secure",
-            "no place debt"
+            "no place debt",
+            "no theft for want"
           ],
           "text": "Nobody in {settlement} lies awake over a lean year: there is enough in hand to see the town through one.",
           "slots": [

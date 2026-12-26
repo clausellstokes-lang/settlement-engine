@@ -276,7 +276,16 @@ function ownCommodities(record, eco) {
  * @returns {string[]} the raw items, in the record's order
  */
 export function needListOf(record) {
-  if (!record || typeof record !== 'object') return [];
+  const { land, arriving } = landNeedsRead(record);
+  return withHouseWants(houseWantsOf(record, arriving), land);
+}
+
+/** The land's own part of the list: what a place like this lacks, whoever works here. The people's goals are drawn on it (`generators/people/goals.js`). @param {unknown} record @returns {string[]} */
+export const landNeedsOf = (record) => landNeedsRead(record).land;
+
+/** @param {unknown} record @returns {{ land: string[], arriving: string[] }} */
+function landNeedsRead(record) {
+  if (!record || typeof record !== 'object') return { land: [], arriving: [] };
   const r = /** @type {NeedRecord} */ (record);
   const res = /** @type {{ imports?: unknown, gaps?: unknown } | null | undefined} */ (r.resourceAnalysis);
   const imports = /** @type {{ critical?: unknown } | unknown[] | null | undefined} */ (res?.imports);
@@ -294,7 +303,7 @@ export function needListOf(record) {
   const land = keptOnImports(terrain, r, eco.primaryExports).filter((x) => !fromTrade.has(x)
     && !arriving.some((imp) => meets(x, imp)) && !made.some((m) => meets(x, m))
     && !gapGoods.some((g) => meets(x, g)) && !dealt.some((g) => meets(x, g)) && !own.some((c) => meets(x, c)));
-  return withHouseWants(houseWantsOf(r, arriving), land);
+  return { land, arriving };
 }
 
 /**
@@ -304,6 +313,7 @@ export function needListOf(record) {
  * @param {unknown} record @param {ReadonlyArray<string>} arriving the record's imports as both readers keep them @returns {string[]}
  */
 export function houseWantsOf(record, arriving) {
+  if (!record || typeof record !== 'object') return [];
   const r = /** @type {NeedRecord} */ (record);
   /** @type {Map<string, number>} */ const by = new Map();
   for (const { state, nouns } of accountMarksOf(record) ?? []) if (state !== 'bought') for (const noun of nouns) by.set(noun, (by.get(noun) ?? 0) + 1);

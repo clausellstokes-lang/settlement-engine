@@ -10,6 +10,8 @@
  */
 import { churchLineShown } from './churchLinesElsewhere.js';
 import { isMakersWords } from './makersWords.js';
+import { streetBesideExports } from './streetBesideExports.js';
+import { isEdited } from '../userEdits.js';
 import { casterHere, magicAtHandOf } from '../magicAtHand.js';
 import { enchantingOfferedOf } from '../facts/sceneSupply.js';
 
@@ -61,8 +63,9 @@ function withoutWorkers(scene, settlement) {
 
 /** @template T @param {T} scene the stored scene @param {unknown} settlement @returns {T} */
 export function arrivalSceneShown(scene, settlement) {
-  const shown = churchLineShown(scene, /** @type {never} */ (settlement)); // first: that door knows the stored scene by its own words
-  if (typeof shown !== 'string' || isMakersWords(/** @type {never} */ (settlement), scene)) return shown;
+  const said = churchLineShown(scene, /** @type {never} */ (settlement)); // first: that door knows the stored scene by its own words
+  if (typeof said !== 'string' || isMakersWords(/** @type {never} */ (settlement), scene) || isEdited(/** @type {never} */ (settlement), 'arrivalScene')) return said;
+  const shown = /** @type {T & string} */ (streetBesideExports(said, settlement)); // ROUND 2, wealth: what goes out is asked of the exports the page prints
   if (casterHere(settlement) === false) return /** @type {T} */ (withoutWorkers(shown, settlement));
   const plainer = shown.replace(EVERYWHERE, PLAINER);
   return plainer === shown || magicAtHandOf(settlement) === 'plenty' ? shown : /** @type {T} */ (plainer);

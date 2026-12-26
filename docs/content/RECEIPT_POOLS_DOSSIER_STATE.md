@@ -3081,7 +3081,7 @@ supplies the ancestry.
 5. `[ledger · crisis: debt]` The debt takes much of what {settlement} earns, but what is left still keeps the town's own business running.
 6. `[street · crisis: debt]` People in {settlement} complain of what the creditor takes, but the town still meets its payments.
 7. `[unfolding · crisis: debt]` {settlement} cannot pay off what it owes, but it can carry the debt, and for now it does.
-8. `[street · no crisis · food: ≥ secure · no place debt]` Nobody in {settlement} lies awake over a lean year: there is enough in hand to see the town through one.
+8. `[street · no crisis · food: ≥ secure · no place debt · no theft for want]` Nobody in {settlement} lies awake over a lean year: there is enough in hand to see the town through one.
 9. `[ledger · crisis · no crisis: debt · no crisis: famine · no crisis: occupied · prosperity: ≥ poor · no place debt]` Whatever the present trouble costs {settlement}, the town is paying it from money it had put by.
 10. `[street · crisis: famine · no place debt]` Hunger has come to the town, but its money has not run out: what food can be bought, it buys.
 11. `[visitor · crisis: famine · no place debt · dear any · prices steady]` Food is dear and hard to find here, but the town has the money for whatever does arrive.

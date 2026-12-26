@@ -125,11 +125,15 @@ describe('TAIL-HOUSES-5 batch 8: the late re-read reaches a house description (H
     // FAULTS-ROWS (2026-11-18, the chair's FR12 (3)): 35 → 36, the fish market's card on `fish bought in`
     // FAULTS-ROWS (2026-11-18, the chair's FR20 (2)): 36 → 38, the fish card's two siblings (the catalogue line and #0)
     // 2026-12-25, by the chair's word: 38 → 40, the brewery's two varied lines that sell across the region
-    expect(Object.keys(DESC_LATE_SIBLINGS)).toHaveLength(40);
+    // ROUND 2, wealth: 40 → 42, the brewery's two varied lines that name the taverns alone
+    expect(Object.keys(DESC_LATE_SIBLINGS)).toHaveLength(42);
     for (const [key, set] of Object.entries(DESC_LATE_SIBLINGS)) {
       // ROUND 2, wealth: the brewery's twin serves a siege and any other day; the sentence it had for a siege stands behind it, never drawn again,
       // so that an older settlement that stores it is still read back to its original when the siege is taken away
-      expect(set).toHaveLength(set.some((l) => /while the siege holds the roads none of it goes further/.test(l.text)) ? 3 : 2);
+      // and the last line of a brewery asks for neither a tavern nor a trade in ale: one that stands in a place with neither has a line too
+      const brews = /\bale and beer\b|\bbrewery\b/i.test(key) && set.some((l) => (l.needs ?? []).includes('institution: tavern'));
+      expect(set).toHaveLength(set.some((l) => /while the siege holds the roads none of it goes further/.test(l.text)) ? 4 : 2);
+      if (brews) { expect(set[set.length - 1].needs ?? [], key).toEqual([]); expect(set[set.length - 1].text, key).not.toMatch(/tavern|region|sale/); }
       expect(set[0].text).toBe(key);
       expect(set.slice(1).every((l) => l.twinOf === key), key).toBe(true);
       expect(Object.prototype.hasOwnProperty.call(DESC_VARIANT_COLOUR_DECLARATIONS, key), key).toBe(false);

@@ -14,11 +14,11 @@
  * @enforced-by tests/domain/bar6ScenesGoods.test.js
  */
 import { canonExports } from '../canonicalAccessors.js';
-import { siegeInForceOf } from './needNotBroughtIn.js';
+import { siegeInForceOf, WORKING_CHAIN_STATUSES_COPY } from './needNotBroughtIn.js';
 
 /** The goods a scene of goods leaving shows, and the words an export names each by. */
 export const EXPORTED_GOODS = Object.freeze({
-  cloth: /\b(cloth|textiles?|linen|silk|wool)\b/i,
+  cloth: /\b(cloth|textiles?|linen)\b/i, // ROUND 2, wealth: the goods the income's line of cloth asks for; raw wool is no bolt of cloth
   flour: /\b(flour|grain|bread|baked)\b/i,
   hides: /\b(hides?|leather|pelts?|furs?)\b/i,
   ale: /\b(ale|beer|mead|malt|cider)\b/i,
@@ -40,5 +40,11 @@ export function goodExportedOf(record, key) {
   if (!words) return undefined;
   if (siegeInForceOf(record)) return false; // ROUND 2, wealth: no cart leaves under a siege, so nothing goes out however long the list
   const list = canonExports(/** @type {Parameters<typeof canonExports>[0]} */ (record));
-  return (Array.isArray(list) ? list : []).some((x) => words.test(itemText(x)));
+  // ROUND 2, wealth: what only passes through is no good of the place's own, unless a chain at work here makes it (the page then prints it without the mark)
+  const chains = /** @type {{ economicState?: { activeChains?: unknown } | null }} */ (record).economicState?.activeChains;
+  const bare = (/** @type {string} */ x) => x.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+  const made = () => (Array.isArray(chains) ? chains : []).some((c) => WORKING_CHAIN_STATUSES_COPY.includes(String(c?.status)) && !c.entrepot
+    && (Array.isArray(c.outputs) ? c.outputs : []).some((/** @type {unknown} */ o) => passing.has(bare(String(o)))));
+  const named = (Array.isArray(list) ? list : []).map(itemText).filter((x) => words.test(x)), passing = new Set(named.map(bare));
+  return named.some((x) => !/\(transit\)/i.test(x)) || (named.length > 0 && made());
 }

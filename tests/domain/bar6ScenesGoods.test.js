@@ -183,7 +183,9 @@ describe('the facts the cure made', () => {
     expect(tradeAtWorkOf({ institutions: [{ name: 'Stone quarry' }] }, 'cut stone')).toBe(true);
     expect(tradeAtWorkOf({ institutions: [], economicState: { primaryImports: ['Spices'] } }, 'spice')).toBe(true);
     expect(tradeAtWorkOf({ institutions: [], economicState: { primaryImports: ['Spices'] }, stress: [{ type: 'under_siege' }] }, 'spice')).toBe(false);
-    expect(goodExportedOf({ economicState: { primaryExports: ['Raw wool'] } }, 'cloth')).toBe(true);
+    // ROUND 2, wealth: cloth is cloth, as the income line reads it; wool that leaves raw is no bolt on a cart
+    expect(goodExportedOf({ economicState: { primaryExports: ['Finished cloth'] } }, 'cloth')).toBe(true);
+    expect(goodExportedOf({ economicState: { primaryExports: ['Raw wool'] } }, 'cloth')).toBe(false);
     expect(goodExportedOf({ economicState: { primaryExports: ['Sacred wood'] } }, 'cloth')).toBe(false);
     expect(legitimacyCrisisOf({ powerStructure: { publicLegitimacy: { isLegitimacyCrisis: true } } })).toBe(true);
     expect(legitimacyCrisisOf({ powerStructure: { publicLegitimacy: { isLegitimacyCrisis: false } } })).toBe(false);

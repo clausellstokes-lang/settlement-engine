@@ -89,7 +89,7 @@ export const REMOVE_CRISIS = 'remove-crisis';
 export const CRISIS_EDITS = 'stressorEdits';
 const SETTINGS_HOMES = Object.freeze(['config', '_config']);
 /** The parts a crisis working may move. */
-export const CRISIS_PARTS = Object.freeze([...WORKED_PARTS, 'arrivalScene', 'pressureSentence', 'prominentRelationship', 'activeConditions']);
+export const CRISIS_PARTS = Object.freeze([...WORKED_PARTS, 'pressureSentence', 'prominentRelationship', 'activeConditions']);
 
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
