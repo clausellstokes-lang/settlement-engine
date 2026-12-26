@@ -99,7 +99,7 @@ The classes are ../round-2/again-defence.md on lane/r2-after-2026-12-25. Each is
 | Stored food, left | Lines about hunger, theft and rations (they say what people do), money laid by, and the pools of DS-DEF-2 (Disasters and Famine), DS-DEF-6 (Logistics), DS-DEF-7 and DS-DEF-10 that no page draws |
 | 1 | The grievance against those who rule opens on the printed word of public legitimacy (Contested, Legitimacy Crisis), and on the inner band only where a record has no word. The visitors' long wait is silent where one person rules, for every line Power can print of such a seat says that it answers quickly. dailyLife.js |
 | 2 | The printed mark alone, foundationBandShown.js powersOrderShown: the model's gain for a clear lead is given back where the strongest power does not hold the seat or is not obeyed, and the mark is at most Strained where another power takes no more orders. Read by Foundations, the print and the outlook. The Compendium says what the mark asks |
-| 3 | New leaf gangsOfTheHead.js: gangs whose house backs the one criminal power, or whose keeper is its member, are no rivals of it. Read by the structure's note, the desks' atom "rival rings" and the cause of a rise in crime. Asked at the page alone, so no draw moves. The house keeps its name and its line: its gangs may still quarrel among themselves |
+| 3 | New leaf gangsOfTheHead.js: gangs whose house backs the one criminal power, or whose keeper is its member, are no rivals of it. Read by the structure's note, the desks' atom "rival rings" and the cause of a rise in crime. Asked at the page alone, so no draw moves. The house's own line says at the print that the gangs quarrel among themselves (institutionDescPlain.js, one line for every page, so no page tells who backs whom). Left: its printed name, and "They fight now and then, mostly over who holds what.", which is true of gangs under one head too |
 | A curfew | Where a quarrel or a crisis names a curfew the owner's Very Safe sentence says "by day"; two drawn lines no longer say "at any hour". A reader's sentence names no hour. verySafeLineShown.js |
 
 New and shortened sentences, numbered on:
@@ -156,7 +156,13 @@ A sentence that names two things is said only where both stand. Each is held by 
 | "The militia keeps no regular patrol." for "The militia keeps the peace." | A muster that thins, asked before the sentence of a militia alone, so neither overwrites the other |
 | "{settlement} has no money for paid defenders." and "{settlement} could keep soldiers and does not; ..." | Nobody is paid: no paid watch and no hired company |
 
-One new sentence: 128. "The militia keeps no regular patrol." Defence, safety. "The militia keeps the peace." is taken back.
+New sentences:
+
+128. "The militia keeps no regular patrol." Defence, safety. "The militia keeps the peace." is taken back.
+129. "Gangs that quarrel among themselves over their turf." Institutions.
+130. "Several gangs at odds with one another over ground." The same.
+
+R1 DEFENCE END A SECOND TIME: the cures of the chair's two readings are in, and nothing of them is open. The Food endurance line stays, and so does the word for criminal opportunity, by the chair's word.
 
 ## What is left, and why
 

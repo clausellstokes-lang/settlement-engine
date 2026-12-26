@@ -16,6 +16,7 @@ import { crimeKindsShown } from '../../../src/domain/display/crimeKindsShown.js'
 import { foundationRowsShown } from '../../../src/domain/display/foundationRowsShown.js';
 import { governanceAccountOf } from '../../../src/domain/display/governanceAccount.js';
 import { safetyLineAsPrinted } from '../../../src/domain/display/guardLineUnderTheLaw.js';
+import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
 import { houseBacksOnPageOf } from '../../../src/domain/dossier/powerSupport.js';
 import { seatLensOf } from '../../../src/domain/spatial/cohesionWeave.js';
 import { deriveDailyLife } from '../../../src/domain/dailyLife.js';
@@ -64,7 +65,8 @@ function read(s) {
   const life = JSON.stringify(deriveDailyLife(s));
   const criminal = (s.powerStructure?.factions || []).filter((/** @type {any} */ f) => f.category === 'criminal');
   const gang = s.institutions.map((/** @type {any} */ i) => i.name).filter((/** @type {string} */ n) => /multiple criminal/i.test(n));
-  return { curfew: (s.conflicts || []).some((/** @type {any} */ q) => /curfew/i.test(q?.issue ?? '')), defence: defenceOf(s), life, account: governanceAccountOf(s)?.text || '', order: foundationRowsShown(s).find((r) => r.key === 'faction_power')?.word ?? '', standing: s.powerStructure?.publicLegitimacy?.label,
+  const gangLines = s.institutions.filter((/** @type {any} */ i) => gang.includes(i.name)).flatMap((/** @type {any} */ i) => ['owner', 'reader'].map((audience) => institutionDescShown(i, s, { audience: /** @type {'owner' | 'reader'} */ (audience) })));
+  return { gangLines, curfew: (s.conflicts || []).some((/** @type {any} */ q) => /curfew/i.test(q?.issue ?? '')), defence: defenceOf(s), life, account: governanceAccountOf(s)?.text || '', order: foundationRowsShown(s).find((r) => r.key === 'faction_power')?.word ?? '', standing: s.powerStructure?.publicLegitimacy?.label,
     quick: seatLensOf(s)?.rulingPower === 'autocrat', served: criminal.length === 1 && gang.length > 0 && gang.every((/** @type {string} */ n) => (houseBacksOnPageOf(s).get(n) || []).some((b) => b.faction === criminal[0].faction)) };
 }
 
@@ -77,7 +79,7 @@ const CLASSES = [
   ['1: visitors do not wait long where Power says that the hall is quick', (p) => p.quick && LONG_WAIT.test(p.life)],
   ['2: the order among the powers is not good where one of them takes no more orders', (p) => /no longer takes? the hall's orders|takes? no more orders from the hall/.test(p.account) && ['Adequate', 'Surplus', 'Strong'].includes(p.order)],
   ['a curfew: nobody walks at any hour where a quarrel names one', (p) => p.curfew && /at any hour(?! is)|walk about after dark/.test(p.defence.replace(/Whoever walks out of [^.]*\./g, ''))],
-  ['3: gangs that back the power at the head of the crime are not its rivals', (p) => p.served && /rival gangs contest|Rival gangs dispute|Rival crews|fighting over who runs/.test(p.defence)],
+  ['3: gangs that back the power at the head of the crime are not its rivals', (p) => p.gangLines.some((/** @type {string} */ l) => !/among themselves|with one another/.test(l)) || p.served && /rival gangs contest|Rival gangs dispute|Rival crews|fighting over who runs/.test(p.defence)],
 ];
 
 /** @type {Array<{ seed: string, page: ReturnType<typeof read> }>} */ const BORN = []; /** @type {typeof BORN} */ const CHANGED = [];
