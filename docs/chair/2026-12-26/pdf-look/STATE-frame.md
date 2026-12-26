@@ -8,21 +8,23 @@ types and lint in the push hook. The task is ORDER.md beside this file; its last
 **The three lanes**
 - CHOICES is closed ("CHOICES END:", 005847b6d4) and merged here whole.
 - SECTIONS has NOT ended. Merged here up to 1f7c83a746. Its branch stood at af156b1c9d, two commits of work further (23529417a4, 57971175b0).
-  The merge was tried without writing it: ONE conflict, . Both lanes cured the same thing (the walk has to
+  The merge was tried without writing it: ONE conflict, `tests/domain/tonightSheetCast.test.js`. Both lanes cured the same thing (the walk has to
   go into components); take the SECTIONS side.
 
 **Finished and proved**
 - The draft as code, one `chapter` for every page: 5d38def96b. Covers, title sheets, leaves, their makers, credits, register, notices, the guide,
   bookmarks, language, the frame's tests: 38b479de2e. One page Traditions, no sheet with nothing but notes: 51ac372cac. A long value beside its
   label, a kind named again on the next sheet: 645a21fedd.
-- Printed and looked at, every sheet or the sheets that differ: thorpe, village, town, city, metropolis, one crisis, two crises, famine, nobody, war and
-  faith, narrated with and without an appendix, Campaign State, Timeline Packet, founder, free, a very long name, A4, US Letter, vellum, plain.
-  That was on this lane at a8f104c999. The words were compared with the start commit's export: section "What was compared" below.
+- Looked at by eye, every sheet: a town under siege (A4, vellum), a metropolis (A4, vellum), a village (US Letter, plain). Some sheets only: two crises and
+  a famine on US Letter, war and faith, narrated with the page Guidance, nobody, Timeline Packet, a maker's own house, founder, free, a very long name.
+  Printed and read by the measuring script alone, not by eye: thorpe, village, town, city, two crises and famine on A4, narrated without an appendix, Campaign State.
+  Most of this was on the tree before a8f104c999; nothing was printed after the last two merges. The words were compared with the start commit's
+  export: section "What was compared" below.
 - Timed in a browser on a built site: section "What was measured" below.
 
 **Not done, in this order**
-1. Wait for or finish SECTIONS (its STATE-sections.md says what it still owes), then merge it as said above.
-2. Print again and look: all states named above, and these, never printed: every variant in both phases side by side; a very long name together with
+1. Finish SECTIONS (its STATE-sections.md says what it still owes), then merge it as said above.
+2. Print again and look at every sheet of all states named above, and of these, never printed: every variant in both phases side by side; a very long name together with
    two crises over a whole document on US Letter and plain; a maker's own house with its star and key line (one was printed, its mark was not found on
    the sheet that was looked at).
 3. The gates on the merged tree: types, strict types, lint, the build, `node scripts/boot-smoke.mjs --dist dist` (NEVER RUN HERE), the named tests of the
