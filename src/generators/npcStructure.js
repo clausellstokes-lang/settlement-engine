@@ -21,7 +21,7 @@
  * activeGoal replaces the existing goal.short field on enriched NPCs so
  * the DM sees one coherent goal derived from the current situation.
  */
-import { cardRowShown, limitsThatHold } from '../domain/people/cardPlaceShown.js'; import { lineOfTheForce } from '../domain/people/linesOfVolunteers.js';
+import { cardRowShown, LIMITS_OF_THE_FIRST, limitsThatHold, OTHER_PLACE_LINES } from '../domain/people/cardPlaceShown.js'; import { lineOfTheForce, PAID_AND_VOLUNTEERS } from '../domain/people/linesOfVolunteers.js'; import { LINES_SAID_ANEW } from '../domain/display/linesSaidAnew.js';
 import { resolveDeclared, lineText, filterDeclared } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js';
@@ -39,6 +39,7 @@ import { isSeatVacant } from '../domain/people/seatKeeper.js';
 import { cardOfficeOf } from '../domain/people/cardPowers.js';
 import { CLAIMANT_FACE } from '../data/stressPowerFaces.js';
 import { raisedByCrisis } from '../data/blocNames.js';
+import { LINES_SAID_BEFORE } from '../data/people/linesSaidBefore.js';
 import { cultureTrueFaceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 import { ownWeightOf } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
@@ -869,4 +870,101 @@ export function settleCardPlacesToRecord(settlement) {
     return { ...c, structuralPosition: place, ...(limit === c.activeConstraint ? {} : { activeConstraint: limit }), ...(goal === c.goal ? {} : { goal }) };
   });
   if (placed.some((c, i) => c !== cards[i])) settlement.npcs = placed;
+}
+
+/**
+ * THE POST OF A CARD TODAY, AND ITS LINES (round 2, class 1): what the enrichment above reads for one card alone, on the record as it stands. A card
+ * is asked for its lines again after a change by the door (townEdit/linesToday.js), and at a birth's end (`settleCardLinesToRecord`). No draw.
+ * @param {Record<string, any>} npc a card of the roster @param {Record<string, any>} settlement @param {ReturnType<typeof factsOf>} facts
+ */
+function postToday(npc, settlement, facts) {
+  const isHolder = npc === seatHolderAmong(settlement.npcs || [], settlement);
+  const condition = getPrimaryCondition(settlement);
+  const post = postRowOf(npc, structuralStandingOf(npc, powerOrderOf(settlement)), isHolder, condition, settlement, () => facts);
+  // the line as the card prints it: the holder's house after it, and the twin of one whose word counts for little
+  const said = (/** @type {string} */ line) => (isHolder && holderHouseLineOf(npc) ? `${line} ${holderHouseLineOf(npc)}` : String(positionForStanding(npc, line)));
+  const own = post?.tmpl ? String(lineText(post.tmpl.position) ?? '') : '';
+  const none = !post || (!post.tmpl && !isHolder) || (!isHolder && HOLDS_A_SEAT.test(own));
+  return { isHolder, condition, post: none ? null : post, said, own };
+}
+
+/** Every line a list has, or had, for a card's place and for its limit, each as a pattern of the sentence it makes. @type {{ position: RegExp[], constraint: RegExp[] } | null} */
+let ALL_CARD_LINES = null;
+/**
+ * WHETHER A LINE IS ONE OF THE LISTS', today's or an older one (round 2, class 1): a place or a limit that stands in none is its maker's own words, on a
+ * settlement saved before the card kept a mark of them. @param {'position' | 'constraint'} field @param {string} line @returns {boolean}
+ */
+export function isListedCardLine(field, line) {
+  if (!ALL_CARD_LINES) {
+    const pattern = (/** @type {string} */ text) => new RegExp(`^${text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.+')}(?: Still .+ as well\\.)?$`);
+    const both = [...LINES_SAID_ANEW.flat(), ...PAID_AND_VOLUNTEERS.flat(), ...Object.entries(LINES_SAID_BEFORE.withoutAGuild).flat(), 'Must keep {force} fed and paid on what the seat allows.', 'Must keep {force} fed and armed on what the seat allows.'];
+    const rows = (/** @type {'position' | 'constraint'} */ key) => Object.values(T).map((row) => String(lineText(/** @type {any} */ (row)[key]) ?? '')).filter(Boolean);
+    const pooled = (/** @type {Readonly<Record<string, ReadonlyArray<{ text: string }>>>} */ pools) => Object.values(pools).flat().map((row) => row.text);
+    ALL_CARD_LINES = {
+      position: [...rows('position'), ...pooled(POSITION_VARIANTS), ...Object.entries(LOW_STANDING_TWIN).flat(), HOLDS_THE_SEAT, ...OTHER_PLACE_LINES, ...both].map(pattern),
+      constraint: [...rows('constraint'), ...pooled(CONSTRAINT_VARIANTS), ...LIMITS_OF_THE_FIRST, ...both].map(pattern),
+    };
+  }
+  return ALL_CARD_LINES[field].some((re) => re.test(line));
+}
+
+/** Whether this card is the one who holds the seat. @param {Record<string, any>} npc @param {Record<string, any>} settlement */
+export const holdsTheSeatNow = (npc, settlement) => npc === seatHolderAmong(settlement.npcs || [], settlement);
+
+/**
+ * Every wording the record of today gives a card for its place in the order and for its limit; null where its post has no row.
+ * @param {Record<string, any>} npc a card of the roster @param {Record<string, any>} settlement @param {ReturnType<typeof factsOf>} [facts]
+ * @returns {{ positions: string[], constraints: string[] } | null}
+ */
+export function cardLinesOf(npc, settlement, facts = factsOf(settlement)) {
+  const { post, said, own } = postToday(npc, settlement, facts);
+  if (!post) return null;
+  if (!post.tmpl) return { positions: [said(HOLDS_THE_SEAT)], constraints: [] };
+  const { candidates, slotsOf } = pooledRowsOf(POSITION_VARIANTS, post.looked, post.tmpl.position, npc, settlement, facts);
+  const positions = candidates.map(({ row, at }) => said(at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? '')));
+  return { positions: withoutAGuildToo(positions), constraints: withoutAGuildToo(constraintLinesOf(npc, settlement)) };
+}
+
+/** The lines, and beside a line that names a guild the one a place without a guild says instead (people/linesThatFit.js). @param {string[]} lines */
+const withoutAGuildToo = (lines) => [...new Set(lines.flatMap((line) => [line, LINES_SAID_BEFORE.withoutAGuild[line]].filter(Boolean)))];
+
+/**
+ * The lines dealt to one card anew, as the enrichment would deal them to it today; an empty record where its post has no row.
+ * @param {Record<string, any>} npc a card of the roster @param {Record<string, any>} settlement @param {ReturnType<typeof factsOf>} facts
+ * @param {{ position: Set<string>, constraint: Set<string> }} said the lines the other cards have @returns {Record<string, any>}
+ */
+export function cardLinesDealt(npc, settlement, facts, said) {
+  const { post, condition, said: asSaid } = postToday(npc, settlement, facts);
+  if (!post) return {};
+  if (!post.tmpl) return { structuralPosition: asSaid(HOLDS_THE_SEAT), settlementCondition: condition };
+  return {
+    structuralPosition: asSaid(pooledLineOf(POSITION_VARIANTS, 'structuralPosition', post.looked, post.tmpl.position, npc, settlement, facts, {}, said.position)),
+    activeConstraint: post.looked === OTHER_STABLE_DOMINANT && post.cat !== 'other' ? lineText(post.tmpl.constraint)
+      : pooledLineOf(CONSTRAINT_VARIANTS, 'activeConstraint', post.looked, post.tmpl.constraint, npc, settlement, facts, CONSTRAINT_ROW_GATES, said.constraint),
+    settlementCondition: condition,
+  };
+}
+
+/**
+ * A BIRTH'S LINES ON ITS FINISHED RECORD (round 2, class 1): the place and the limit are dealt before the last moves of the shares and of the ruler's
+ * place, so a line may speak of a calm seat that the record then calls contested. One the finished record does not give is dealt again as it
+ * would be today. In place; no draw; where nothing is refused, nothing is written.
+ * @param {any} settlement
+ */
+export function settleCardLinesToRecord(settlement) {
+  const cards = /** @type {any[]} */ (settlement?.npcs || []);
+  const facts = factsOf(settlement);
+  const refused = cards.filter((c) => {
+    if (!c?.structuralPosition) return false;
+    const lines = cardLinesOf(c, settlement, facts);
+    return !lines || !lines.positions.includes(c.structuralPosition) || (!!c.activeConstraint && !lines.constraints.includes(c.activeConstraint));
+  });
+  if (!refused.length) return;
+  const stay = cards.filter((c) => !refused.includes(c));
+  const said = { position: new Set(stay.map((c) => c.structuralPosition).filter(Boolean)), constraint: new Set(stay.map((c) => c.activeConstraint).filter(Boolean)) };
+  settlement.npcs = cards.map((c) => {
+    if (!refused.includes(c)) return c;
+    const { structuralPosition: _place, activeConstraint: _limit, settlementCondition: _condition, ...card } = c;
+    return { ...card, ...cardLinesDealt(c, settlement, facts, said) };
+  });
 }

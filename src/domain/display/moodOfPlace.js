@@ -97,6 +97,19 @@ export const GIVES_WAY = Object.freeze([
 const SAID_NARROWER = Object.freeze([
   [/People argue politics in the open, loudly, and seem to enjoy it\./, 'People argue in the open, loudly, and seem to enjoy it.'], // what they argue about is another page's: the politics nobody here speaks of
   [/The lanes are quiet, and nobody is hammering today\./, 'Nobody is hammering today.'],
+  // R2 PERSONS, class 4: a crisis's scene says what a traveller meets, never that the whole place has none left
+  [/There are no dogs in (.+?) any more, and nobody in the settlement will talk about it\./, 'No dog barks on the way into $1, and nobody in the settlement will talk about it.'],
+  [/^(.+?)'s young men have left\. The stalls and the fields of .+? are worked by the old, /, "Most of $1's young men have left. The stalls and the fields are worked mostly by the old, "],
+  [/^The horses in (.+?)'s paddocks are old, or lame, or foals\. Every sound animal of working age has a receipt where it used to be, /, "Most of the horses in $1's paddocks are old, or lame, or foals. Where the sound ones stood there is a receipt now, "],
+]);
+
+/** The scene in which no dog is heard, and the lines of the same page that meet one, each with the line of its own table said instead. */
+export const NO_DOG_BARKS = /\bNo dog barks on the way into /;
+/** @type {ReadonlyArray<readonly [RegExp, string]>} */
+const DOGS_MET = Object.freeze([
+  [/The dogs here still run to meet anyone coming up from the water, and get little for it these days\./, 'A gutting knife hangs by more than one doorway, and few of them have seen much use of late.'],
+  [/Even the dogs here smell of fish\./, 'A gutting knife hangs by more than one doorway, and few of them have seen much use of late.'],
+  [/A dog drives a handful of animals across the road, and you wait for them\./, 'You can smell the byres from here.'],
 ]);
 
 /** The road in that calls the place ordinary, and the same said without it where the eye meets magic. */
@@ -200,6 +213,7 @@ const TALK_OF_A_POWER = 'P14';
 export function arrivalShown(scene, settlement) {
   let out = scene;
   for (const [re, said] of SAID_NARROWER) out = out.replace(re, said);
+  if (NO_DOG_BARKS.test(out)) for (const [re, said] of DOGS_MET) out = out.replace(re, said);
   for (const [trade, re, said] of TRADE_FOR_THE_PLACE) {
     if (re.test(out) && (!livesBy(trade, settlement) || (trade === PILGRIMS_BY_ROAD && settlement?.config?.tradeRouteAccess === 'isolated'))) out = out.replace(re, said);
   }

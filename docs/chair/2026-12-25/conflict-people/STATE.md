@@ -237,9 +237,34 @@ Each case was run red with its cure taken out on the working tree and the file p
    back from either verb. Cases: tests/generators/eventVerb.test.js (every event name of the store, the stored and the printed
    sentence, an older save, the town the fault was found in).
 
+## FOURTH TURN (round 2; lane/join-7-2026-12-25 merged first, and again before the proof)
+
+The whole of it stands in docs/chair/2026-12-25/round-2/STATE-conflict-people.md: what stands, what is still wrong, what is red and
+why, and how to run the proof. In short:
+
+1. A CONFLICT ENDS WHEN ONE OF ITS PARTIES IS NO LONGER A POWER OF THE PLACE (the chair's new word on R82), by whatever change, at
+   the step's end (src/domain/townEdit/peaceEnds.js), unless its maker chose it by hand or wrote words on it. Where the lost party held
+   the seat it passes to the new holder, if its matter is open to the two and the same two people stand for its sides. What went
+   with a power comes back with it (`townPlaces.goneQuarrels`, in the record's own memory, on no reader's face). The rule that a
+   conflict kept such a power by its name alone, written in the second turn's record and in gonePowers.js, holds no more but for
+   the maker's own conflicts.
+2. THE SECOND READER'S FIVE CURES on a crisis that comes and goes (src/domain/townEdit/crisisQuarrels.js, houseCrisis.js, one line in
+   placeChange.js): a conflict drawn later over a matter of the crisis leaves with it; a conflict goes for want of a power only where
+   the power leaves in that step; the kept conflicts are laid before the words the crisis left are dealt again, and a want that
+   speaks of a conflict which is gone is dealt again; another size's names are laid on what the crisis kept; a later crisis keeps
+   its list when an earlier one is taken off. The sixth, the verb after an event its maker renamed, is left with its reason.
+   THIS CHANGES TWO SENTENCES OF THE THIRD TURN'S PART ABOVE: "one that came since by another road stays" holds for a matter that is
+   not the crisis's own; "one that leaves from under a later one ... the next one keeps what the settlement would have without both"
+   is now: each later one keeps its list with that crisis's part taken out.
+3. ONE HELPER FOR THE VERB OF AN EVENT: isOrAre (src/domain/facts/shapingEvent.js). eventVerb and its list of plural names, named in
+   the third turn's part above, are gone; the page's copy sets "are" to "is" only where the event stands alone as the subject.
+
+No new sentence for a reader in this turn.
+
 ## WHAT IS NEXT
 
-Nothing of the two orders is open on this lane. For whoever goes on:
+What the fourth turn leaves open stands in docs/chair/2026-12-25/round-2/STATE-conflict-people.md, "what is still wrong". Of the
+earlier orders nothing is open on this lane. For whoever goes on:
 1. The golden records, the bundles and the landing fixture are renewed once, by the chair, at the end (see RED AND WHY).
 2. The chair is moving the conflicts from Relationships to Power in files this lane's second turn did not touch; the line of step 2
    and its test of the pages (tests/ui/conflictPointPeople.test.jsx) go with that.

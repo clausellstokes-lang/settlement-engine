@@ -305,7 +305,7 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     for (const [key, chain] of TIMBER_CHAINS) expect(/** @type {any} */ (chain).rawResource).toBe(/** @type {any} */ (RESOURCE_CHAINS)[/** @type {string} */ (key)].rawResource);
     for (const [key, words] of Object.entries(TRADE_HOUSES)) expect(words).toEqual(/** @type {any} */ (ARRIVAL_SENSES.find((/** @type {any} */ x) => x.key === key)).institutions);
     // BAR5-THINGS (2026-11-16, LAW 4 "the kilns"): the kiln trade's two kinds join the keys (`tradeAtWork.js :: KILN_KINDS`)
-    const { KILN_KINDS } = await import('../../src/domain/facts/tradeAtWork.js');
+    const { BREAD_KINDS, KILN_KINDS } = await import('../../src/domain/facts/tradeAtWork.js');
     // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): the goods a scene shows join the keys (`tradeAtWork.js :: GOOD_TRADES`)
     const { GOOD_TRADES } = await import('../../src/domain/facts/tradeAtWork.js');
     // BAR8-SCENES (2026-11-17, BR17; re-keyed by identity): the two keys of the mark's worst state join them (`tradeAtWork.js ::
@@ -313,7 +313,7 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     const { IN_FULL, FISH_TAKEN_HERE } = await import('../../src/domain/facts/tradeAtWork.js');
     // BAR8-DESKS-2 (2026-11-18, the chair's ruling BR34; re-keyed by identity): `building`, the building houses by catalogue id
     // (`tradeAtWork.js :: BUILDING_HOUSE_IDS`), joins the keys; it has no house words (no arrival sense opens it)
-    expect([.../** @type {any} */ (FACT_DIMENSIONS)['trade at work'].keys].sort()).toEqual([...Object.keys(TRADE_HOUSES), ...Object.keys(KILN_KINDS), ...Object.keys(GOOD_TRADES), `ironwork${IN_FULL}`, FISH_TAKEN_HERE, 'building'].sort());
+    expect([.../** @type {any} */ (FACT_DIMENSIONS)['trade at work'].keys].sort()).toEqual([...Object.keys(TRADE_HOUSES), ...Object.keys(KILN_KINDS), ...Object.keys(GOOD_TRADES), `ironwork${IN_FULL}`, FISH_TAKEN_HERE, 'building', ...Object.keys(BREAD_KINDS)].sort());
   });
 
 });

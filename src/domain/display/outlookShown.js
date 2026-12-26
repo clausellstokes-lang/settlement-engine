@@ -211,3 +211,26 @@ export function choiceShown(row) {
   }
   return { ...it, institution: name, reason: line, suggestedFixes: [] };
 }
+
+/** The rows that say a house stands in a smaller place than it is usually found in. */
+const ABOVE_THE_SIZE = new Set(['out_of_tier', 'tier_violation']);
+/** From this many on, houses that stand above the size are named in one row. */
+const NAMED_TOGETHER = 4;
+
+/**
+ * THE MAKER'S CHOICES AS PRINTED (round 2, class 9): each row by `choiceShown`, but where many houses stand in a place too small for them, one row names
+ * all that the same sentence is true of, A to Z, and says the sentence once. A to Z by the name each prints.
+ * @param {ReadonlyArray<unknown>} rows @returns {Array<Record<string, any>>}
+ */
+export function choicesShown(rows) {
+  const shown = rows.map((row) => { const it = choiceShown(row); return ABOVE_THE_SIZE.has(String(it.type)) ? { ...it, institution: institutionHouseLabel(it.institution) || it.institution } : it; });
+  const above = shown.filter((it) => ABOVE_THE_SIZE.has(String(it.type)));
+  if (above.length < NAMED_TOGETHER) return orderByName(shown, (it) => it.institution);
+  /** @type {Map<string, Record<string, any>[]>} */ const bySentence = new Map();
+  for (const it of above) bySentence.set(it.reason, [...(bySentence.get(it.reason) ?? []), it]);
+  const together = [...bySentence].map(([line, all]) => (all.length < 2 ? all[0]
+    : { ...all[0], institution: orderByName([...new Set(all.map((it) => it.institution))], String).join(', '), reason: line.replace('; here it stands in ', '; here they stand in ') }));
+  return orderByName([...shown.filter((it) => !above.includes(it)), ...together], (it) => it.institution);
+}
+import { institutionHouseLabel } from './institutionDisplayName.js';
+import { orderByName } from './nameOrder.js';

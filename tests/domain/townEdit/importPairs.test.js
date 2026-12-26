@@ -38,7 +38,9 @@ describe('one of two wares taken off', () => {
       const [was, now] = [s, without].map((x) => tradeListsAsPrinted(x, { audience: 'owner' }));
       // a line the page left out beside the one taken off ("Incense" beside "Incense and votive candles") is no new one: it stood on the record, and is still brought in (2026-12-25, slips-economy)
       const stood = new Set(s.economicState.primaryImports);
-      for (const list of ['exports', 'imports', 'needed', 'local']) expect([label, now[list].filter((row) => !was[list].includes(row) && !(list === 'imports' && stood.has(row)))]).toEqual([label, []]);
+      // ROUND 2, wealth: what an institution lacks for want of the good now stands among the needs, first; the land's own wants gain none
+      const lacks = new Set(now.wanted);
+      for (const list of ['exports', 'imports', 'needed', 'local']) expect([label, now[list].filter((row) => !was[list].includes(row) && !(list === 'imports' && stood.has(row)) && !(list === 'needed' && lacks.has(row)))]).toEqual([label, []]);
       const town = goodsTownOf(without, without.economicState.foodSecurity);
       const plan = goodsPlanOf(town, { calm: true });
       const { goods } = goodsAccountOf(town);

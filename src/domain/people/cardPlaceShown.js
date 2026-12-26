@@ -43,6 +43,8 @@ const OF_LITTLE_WORD = Object.freeze(/** @type {Record<string, string>} */ ({
 }));
 const LEAVES_JUDGING = 'Holds the seat, and leaves judging to the court.';
 const JUDGES_TOO = 'Holds the seat, and deals with whatever comes to its door.';
+/** Every line this file puts in the place of another. */
+export const OTHER_PLACE_LINES = Object.freeze([...FIRST_OF_A_TRADE_LINES, ...Object.values(OF_LITTLE_WORD), JUDGES_TOO]);
 /** The person runs or keeps a smaller house; the leading house, "with many smaller houses behind it", does not. */
 const SMALLER_HOUSE = /^(?:Runs|Keeps)\b.*\bsmaller houses?\b/;
 /** The limits of a smaller house: each says that others in the trade are bigger, or come first. */

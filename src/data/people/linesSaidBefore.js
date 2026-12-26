@@ -36,11 +36,23 @@ export const LINES_SAID_BEFORE = Object.freeze({
   hooks: Object.freeze({
     'Each time they measure, something in the settlement is drawing in more magic.': 'Each time they measure, something in their own house is drawing in more magic.',
   }),
-  /** the trade secrets that were given a condition of the place when this list was made @type {ReadonlyArray<string>} */
+  /** the trade secrets that were given a condition of the place when this list was made; read by nobody since every secret is asked of its own row (linesThatFit.js :: stillBorne) @type {ReadonlyArray<string>} */
   newlyDeclared: Object.freeze([
     'Buys cheap iron and sells the work as good steel', // ROUND 2, trade 15
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once",
     'Owes the boats for a month of fish and has told each one the others were paid first',
+    // R2 PERSONS, class 6: each names another keeper of the place
+    'Pays the miller to send the best flour to the bakery and the poorer flour to every other oven',
+    'Mixes damp wood and earth into the sacks so they weigh more',
+    'Holds the best stalls in the market by paying the man who assigns them, every month, in coin',
+    'Takes the offerings left at the grove and sells them in the market',
+    'Arrests the people who complain loudest about the watch',
+    'Owes a great deal to a brewer who has been taking the debt in cheap malt',
+    'Lent money to a weaver at a rate that has taken half of everything the weaver earns for years',
+    "Owes rent on the rope walk for two years, and has been paying the landlord's steward instead of the landlord",
+    'Kept treating a fever with a remedy they had been warned against, and lost three patients in a week',
+    'Owes so much to a lender that the yard and everything in it already belongs to someone else on paper',
+    'Owes a lender more than the forge is worth',
   ]),
   /** how a trade deals, by its old words @type {Readonly<Record<string, string>>} */
   dealings: Object.freeze({

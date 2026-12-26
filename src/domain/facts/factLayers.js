@@ -151,6 +151,10 @@ export const LEAVES = Object.freeze({
   storesMonths: home('storesMonths', 2, ['economicState']),
   foodBroughtIn: home('foodBroughtIn', 2, ['economicState']), // the food record's pounds from outside
   loweredByCrisis: home('loweredByCrisis', 2, ['economicState', 'stress', 'stressors']), // the two words for prosperity, and the crises in force
+  workHeldUp: home('workHeldUp', 2, ['activeConditions', 'economicState', 'institutions', 'stress', 'stressors']), // the marks of the account of goods, and what a siege stops
+  handsIdle: home('handsIdle', 4, ['activeConditions', 'economicState', 'institutions', 'resourceAnalysis', 'stress', 'stressors']), // the same, and the grounds given up
+  theftForWant: home('theftForWant', 4, ['economicState.safetyProfile']), // the kinds of crime the record holds
+  minorSourceFailed: home('minorSourceFailed', 2, ['economicState']), // the source a famine failed, beside the one that gives most
   growsNearlyAll: home('growsNearlyAll', 2, ['economicState']), // the food record's part of what it eats that it grows
   growsMoreThanEats: home('growsMoreThanEats', 2, ['economicState']), // BAR6-DEFDESK (9c.nothing-over): the food record's flag
   imports: home('imports', 2, ['economicState']),
@@ -177,7 +181,7 @@ export const LEAVES = Object.freeze({
   // ROUND 2, trade 15: every house of a trade stands still, by the account's marks or a siege
   tradeAtAStand: home('tradeAtAStand', 4, ['institutions', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }),
   // BAR6-SCENES (6b): the goods of a scene of goods leaving are on the export list (`goodExported.js`)
-  goodExported: home('goodExported', 2, ['economicState'], { call: 'factsCall' }),
+  goodExported: home('goodExported', 2, ['economicState', 'stress', 'stressors'], { call: 'factsCall' }),
   // TAIL-CLOSE-SRC-2 (the chair's SR2): what the place can keep up (`keep.js :: keepOf`, d7d7f7787), read off the prosperity label
   keep: home('keep', 2, ['economicState']),
   magicDependents: leaf({ layer: 2, module: 'domain/magicReliance.js', exported: 'magicDependents', call: 'record', reads: ['economicState'] }),

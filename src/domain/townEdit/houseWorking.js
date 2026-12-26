@@ -124,6 +124,9 @@ const homesOfQuarrels = (s) => [rec(s), rec(rec(s).powerStructure)].filter((home
  * THE WEIGHT LEFT TO THE SEAM (TOWN SECOND 1; the chair's ruling of 05:25 UTC on 2026-12-20): with `unweighed`, the
  * simulator's pass of weight is not run on the working, so the seam (weightSeam.js) asks the rule of the simulator's own
  * figures and lays it once. Passed only by the institution kinds' paired working and by the seam itself.
+ * THE NUMBER OF PEOPLE HELD (round 2, class 5): the working reads the number the record holds and its page prints, never one drawn again within
+ * the size's bounds; a settlement whose number nobody changed holds the very number its settings draw.
+ * THE STORES OF A FAMINE HELD (class 6): where a famine ran before the change and still runs, the months in store are those of the record.
  * THE SEAT HELD (REMOVING 1): with `holdSeat`, the seat is not asked for anew: the decision handed (heldSeat.js) is laid on the
  * working's powers before the pass that would decide.
  * @param {{ holdTradeLists?: boolean | { primaryExports: string[], primaryImports: string[] }, crisisAdd?: string, crisisDrop?: string, unweighed?: boolean, holdSeat?: import('../seat/governmentRecord.js').SeatDecision | null }} [opts]
@@ -200,7 +203,9 @@ function workedAnew(settlement, roster, opts = {}) {
     if (name === SEAT_STEP) ctx._housesAreTheRecords = true; // the government a change brings about swaps no house of the settlement
     if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!(opts.crisisDrop || opts.crisisAdd), rec(settlement.powerStructure).criminalCaptureState);
   };
-  const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, passing: passingRootOf(settlement), ...(opts.unweighed === true ? { unweighed: true } : {}) };
+  // a famine that ran before the change and runs after it has eaten what it has eaten: the granary is not drawn on for its year again
+  const faminesStores = opts.crisisDrop !== 'famine' && [settlement.stress].flat().some((e) => rec(e).type === 'famine') ? Number(rec(rec(settlement.economicState).foodSecurity).storageMonths ?? NaN) : null;
+  const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, held: { people: /** @type {number} */ (settlement.population), ...(faminesStores !== null ? { stores: faminesStores } : {}) }, passing: passingRootOf(settlement), ...(opts.unweighed === true ? { unweighed: true } : {}) };
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
   // which wares a good taken off still leaves coming in is asked of the imports the record holds, not of the list this working draws (supply/goodsTownInputs.js :: struckLines)
   const lists = typeof opts.holdTradeLists === 'object' ? opts.holdTradeLists : rec(settlement.economicState);
@@ -409,8 +414,8 @@ function withQuarrelHomes(s, lay) {
 /** Every conflict of a record, from both homes. @param {Rec} s @returns {Rec[]} */
 const quarrelsOf = (s) => quarrelHomes(s).flatMap((home) => home ?? []);
 /**
- * Whether a conflict goes with a power that leaves: for the reader's face, and where a crisis ends and takes its powers along.
- * With every other power that leaves it stays, that power by its name alone, and its page offers the ones that stand (setQuarrel.js).
+ * Whether a conflict OF ITS MAKER'S (chosen by hand, or with their words on it) goes with a power that leaves: for the reader's face, and where a crisis ends and takes its powers along.
+ * With every other power that leaves it stays, that power by its name alone; one that is not the maker's ends at the step's end (peaceEnds.js).
  * @param {Rec} quarrel @param {Rec} before @param {Rec} after
  */
 function goesWithItsPower(quarrel, before, after) {

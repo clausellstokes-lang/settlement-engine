@@ -10,12 +10,15 @@ import { holdsCustomContent, workTown } from '../../../src/domain/townEdit/house
 import { importChoices } from '../../../src/domain/townEdit/houseGoods.js';
 import { goodsUniverse } from '../../../src/domain/townEdit/goodFit.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { movedForNothing } from '../../helpers/linesOfAfter.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
 
 let towns = [];
 const town = (label) => towns.find((t) => t.label === label).settlement;
 const low = (s) => String(s).toLowerCase();
 const holds = (list, label) => (list || []).some((l) => low(l) === low(label));
+/** A card without the lines a step's end asks again (linesToday.js). */
+const besidesTheAsked = ({ structuralPosition: _p, activeConstraint: _l, settlementCondition: _c, goal: _g, stressNote: _n, ...card }) => card;
 const settings = (s) => structuredClone([s.config, s._config]);
 const change = (s, c) => {
   const save = frozenSave(s);
@@ -62,7 +65,10 @@ describe('the goods kinds', () => {
         expect(holds(r.town.settlement.economicState[list], label), `${t.label} ${kind} ${label}`).toBe(false);
         expect(r.delta, `${t.label} ${kind}`).toContainEqual({ op: 'remove', thing: { kind: kind.slice(7), label }, cause: 'removed_by_maker' });
         expect(r.town.settlement.history, t.label).toEqual(s.history);
-        expect(r.town.settlement.npcs, t.label).toEqual(s.npcs);
+        // RE-AIMED 2026-12-25 (round 2, the lane "after", classes 1 and 2): the place and the wants of a card are read from what the settlement sells and
+        // what it lacks, so they are asked again; a line the settlement still gives stays letter for letter, and whatever else a card says is held
+        expect(movedForNothing(s, r.town.settlement), t.label).toEqual([]);
+        expect(r.town.settlement.npcs.map(besidesTheAsked), t.label).toEqual(s.npcs.map(besidesTheAsked));
       }
     }
   }, 600_000);

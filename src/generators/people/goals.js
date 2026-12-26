@@ -591,7 +591,9 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
       const below = rankOf(2);
       if (below) push(cellCandidates('RANK', 'defend', vantage, { power, below: personName(below) }, ctx, held, { target: { kind: 'npc', id: String(below.id) }, refs: [String(below.id)] }));
     } else {
-      push(cellCandidates('RANK', 'enter', vantage, { power }, ctx, held, { target: { kind: 'power', id: power } }));
+      // R2 PERSONS, class 9: one who is first in another power, the ruling one among them, asks nobody here to be heard. The lines stay in the draw, marked refused, so no draw moves
+      const leadsElsewhere = memberships.some((x) => str(x.power) !== power && Number(x.rank) === 1);
+      push(cellCandidates('RANK', 'enter', vantage, { power }, ctx, held, { target: { kind: 'power', id: power } }).map((c) => (leadsElsewhere ? { ...c, refused: true } : c)));
     }
   }
 

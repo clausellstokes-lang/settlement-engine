@@ -51,6 +51,18 @@ vi.mock('../../../src/domain/people/wantsThatFit.js', async (importOriginal) => 
   } };
 });
 
+/** RE-AIMED 2026-12-26 (round 2, after, class 2): a want that a birth's finished record refuses is dealt again once more (`wantsStand.js :: settleWantsToRecord`), and is
+ * marked likewise; the other want of the same person keeps the receipt of the deal it came from. (p) holds them all, and holds as it did. */
+vi.mock('../../../src/generators/people/wantsStand.js', async (importOriginal) => {
+  const real = /** @type {any} */ (await importOriginal());
+  return { ...real, settleWantsToRecord: (/** @type {any} */ town) => {
+    const [was, dealt] = [new Map((town?.npcs || []).map((/** @type {any} */ c) => [String(c.id), c.goal])), log.lists.length];
+    real.settleWantsToRecord(town);
+    log.lists.length = dealt;
+    for (const c of town?.npcs || []) for (const v of ['short', 'long']) if (c.goal?.[v] !== was.get(String(c.id))?.[v]) fitted.ids.add(`${c.id}.${v}`);
+  } };
+});
+
 /** The base's count by size (835fabd2d, `goals-final.base-835fabd2d.out.txt`): the gate's ceiling. */
 const CEILING = Object.freeze({ city: 1, metropolis: 2 });
 const TOWNS = 50;

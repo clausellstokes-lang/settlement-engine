@@ -2307,6 +2307,18 @@ const PERSONS_HELD = Object.freeze(['slavery', 'human_trafficking']);
 
 export const TITLE_LINE_DECLARATIONS = Object.freeze({
   secret: Object.freeze({
+    // R2 PERSONS, class 6 (2026-12-25): a line that names another keeper of the place, in its secret or in what it would cost, needs that house
+    'Pays the miller to send the best flour to the bakery and the poorer flour to every other oven': Object.freeze({ needs: Object.freeze(['institution: mill']) }),
+    'Mixes damp wood and earth into the sacks so they weigh more': Object.freeze({ needs: Object.freeze(['institution: smith']) }),
+    'Holds the best stalls in the market by paying the man who assigns them, every month, in coin': Object.freeze({ needs: Object.freeze(['market']) }),
+    'Takes the offerings left at the grove and sells them in the market': Object.freeze({ needs: Object.freeze(['market']) }),
+    'Arrests the people who complain loudest about the watch': Object.freeze({ needs: Object.freeze(['watch']) }),
+    'Owes a great deal to a brewer who has been taking the debt in cheap malt': Object.freeze({ needs: Object.freeze(['institution: brewery']) }),
+    'Lent money to a weaver at a rate that has taken half of everything the weaver earns for years': Object.freeze({ needs: Object.freeze(['trade at work: cloth']) }),
+    "Owes rent on the rope walk for two years, and has been paying the landlord's steward instead of the landlord": Object.freeze({ needs: Object.freeze(['institution: lordsSteward']) }),
+    'Kept treating a fever with a remedy they had been warned against, and lost three patients in a week': Object.freeze({ needs: Object.freeze(['institution: healer']) }),
+    'Owes so much to a lender that the yard and everything in it already belongs to someone else on paper': Object.freeze({ needs: Object.freeze(['institution: bank']) }),
+    'Owes a lender more than the forge is worth': Object.freeze({ needs: Object.freeze(['institution: bank']) }),
     // BAR6-PEOPLE (LAW 10 rule 10e-house, C200774): pay drawn for padded names needs someone paid to keep order
     // BAR6-PEOPLE (SV1, sovereign by XA1 from a804fa1b5): the reeve's lord's fields and meadow need a sovereign (a reeve's own house gives one)
     "Calls families out to the lord's fields on their own harvest days, unless they pay to be let off": Object.freeze({ needs: Object.freeze(['sovereign']) }),
@@ -2330,7 +2342,7 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // under a siege nobody carts, rides, sails or walks in, and nothing is caught or fetched outside the walls: a line that rests on
     // it now is not dealt; every title keeps at least one admitted line (or a twin, below)
     // a morning's catch needs one: where only salt fish is carted in, the title's next admitted secret prints; so with a debt to boats
-    "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ needs: Object.freeze(['navigable', 'trade at work: fish taken here']), excludes: Object.freeze(['crisis: under_siege']) }),
+    "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ needs: Object.freeze(['navigable', 'trade at work: fish taken here', 'market']), excludes: Object.freeze(['crisis: under_siege']) }), // and the market that would shut the stall
     'Owes the boats for a month of fish and has told each one the others were paid first': Object.freeze({ needs: Object.freeze(['navigable', 'trade at work: fish taken here']) }),
     'Waves through certain carts without inspection in return for a share of what they carry': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Lets certain carts across at night without the toll and takes part of the load as a bribe': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
@@ -2363,6 +2375,7 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     'Thins the ale with water after it is sold by the barrel and charges for full strength': Object.freeze({ needs: Object.freeze(['institution: tavern']) }),
   }),
   presentation: Object.freeze({
+    'Smells of sweet malt, warm and easy, with grain dust on the sleeves.': Object.freeze({ needs: Object.freeze(['institution: brewery']) }), // R2 PERSONS, class 6: talks of the brewers who buy from the malthouse
     'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({ needs: Object.freeze(['navigable']) }),
     'Smells of wax and soap, friendly and talkative, with a little of everything on the shelves.': Object.freeze({ needs: Object.freeze(['coast']) }),
     'Easy and talkative, proud of every boat on the river that came from the yard.': Object.freeze({ needs: Object.freeze(['river']) }),

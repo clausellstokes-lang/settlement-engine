@@ -233,7 +233,8 @@ describe('BAR3-PLACES-2 batch 2: the origin, the war and the table read the town
   /** [row, seed, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     ['C30340 no founding cause on the bank (the read town)', 'bar0-town-occupied-rand-7', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
-    ['C30340 (a thorp)', 'r2r-thorp-41', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
+    // RE-AIMED 2026-12-25 (round 2, after, class 8): the current hauls only where boats land, and this thorp has no landing
+    ['C30340 (a thorp)', 'r2r-thorp-41', /Founded on the bank, where the current/, /A river settlement, where work is planned round the months when the river floods or freezes/],
     ['C30340 (a city at war)', 'r2s-wartime-city-3', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
     // RE-KEYED 2026-12-25: bar0-city-wartime-rand-13 -> bar0-town-wartime-rand-4 and r2s-wartime-metropolis-0 -> r2s-wartime-town-2: some smith is short in every city and
     // metropolis whose war goes well (the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5)), so its garrison's line prints (0 of 400); the lowest towns that live on the army's contracts

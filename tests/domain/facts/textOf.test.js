@@ -83,6 +83,6 @@ describe('textOf', () => {
     // 316 -> 322 (round 1, magic, the second reading): the six twins that name no magic, for a place whose arcane trade is an alchemist alone
     // 322 -> 323 (the same, a third time): the twin of the shut doors where magic was worked
     // 323 -> 324 (the same, a fourth time): the signs where only a house of the maker's own sells enchanting
-    expect(rows.filter((r) => typeof r === 'object').length).toBe(324);
+    expect(rows.filter((r) => typeof r === 'object').length).toBe(332); // 324 -> 332 (2026-12-25): and eight twins for a smith, a mill or an oven at rest
   });
 });

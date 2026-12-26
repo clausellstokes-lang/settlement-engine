@@ -12,16 +12,17 @@ const LINE = '(?:goal|secret|presentation|plotHooks|activeConstraint)';
 /** A line set on an object, a copy of an object with a line of it anew, a line taken off. */
 const WRITES = [new RegExp(String.raw`\.${LINE}(?:\.\w+|\[[^\]]+\])?\s=\s(?!=)`), new RegExp(String.raw`\{\s*\.\.\.[^{}]*,\s*(?:\.\.\.\([^)]*\?\s*\{\s*)?${LINE}(?::|,|\s*\})`), new RegExp(String.raw`delete\s+[\w.]+\.${LINE}\b`)];
 /** What a file that asks calls (`mayDealAgain`: the question of the wants, wantWriters.walker.test.js). */
-const ASKS = /\b(?:isChosen|secretIsChosen|withChosenKept|markChosen|unchosen|unmark|mayDealAgain)\(/;
+const ASKS = /\b(?:isChosen|secretIsChosen|wayIsChosen|withChosenKept|markChosen|unchosen|unmark|mayDealAgain)\(/;
 
 /** The files that ask, by the number of their writes. */
 const ASKING = Object.freeze({
   'src/domain/display/npcInteriorityRead.js': 4,
   'src/domain/display/printRecord.js': 2,
-  'src/domain/people/linesThatFit.js': 11,
+  'src/domain/people/linesThatFit.js': 15,
   'src/domain/people/wantsThatFit.js': 1,
   'src/domain/people/chosenLines.js': 1,
   'src/domain/townEdit/houseRemove.js': 2,
+  'src/domain/townEdit/linesToday.js': 3,
   'src/domain/townEdit/personAttribute.js': 18,
   'src/domain/townEdit/setQuarrel.js': 1,
   'src/domain/townEdit/wordsAnew.js': 1,
@@ -64,7 +65,7 @@ const NEEDS_NONE = Object.freeze({
 });
 /** The readers that print a stored line of a card otherwise, each by the name of what asks in it. */
 const SAY_OTHERWISE = Object.freeze({
-  'src/domain/people/linesThatFit.js': ['hooksThatFit', 'secretsThatFit', 'dealingThatFits', 'looksInTurn', 'wordsSaidAnew', 'withTheRiteOfThePlace'],
+  'src/domain/people/linesThatFit.js': ['hooksThatFit', 'secretsThatFit', 'dealingsThatFit', 'waysStillBorne', 'looksInTurn', 'wordsSaidAnew', 'withTheRiteOfThePlace'],
   'src/domain/people/wantsThatFit.js': ['wantsThatFit'],
   'src/domain/display/churchLinesElsewhere.js': ['constraintShown'],
   'src/domain/display/dealingShown.js': ['dealingShown'],

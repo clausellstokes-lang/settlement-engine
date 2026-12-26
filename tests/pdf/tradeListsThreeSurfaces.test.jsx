@@ -154,14 +154,16 @@ describe('the trade lists print the same pills on the tab, the PDF and the journ
   // RE-KEYED BY IDENTITY (TAIL-DEFECON-C-3, D30 (b)): r2r-thorp-0's record listed only its medicinal herbs, which no
   // house there works (the record's exploitation names them unexploited): the record now lists nothing, and neither
   // surface prints a local good. The agreement claim moves to r2r-thorp-9 (it lost the same herbs, keeps its honey).
-  test('the local production: what no one here works is not made here (r2r-thorp-9; r2r-thorp-0 lists nothing)', () => {
+  // ROUND 2, wealth (the chair's word of 2026-12-25): a good sold as the settlement's own is produced here, so r2r-thorp-0 lists its exports
+  test('the local production: what no one here works is not made here (r2r-thorp-9; r2r-thorp-0 lists what it sells and nothing more)', () => {
     const { town, tab, pdf } = threeSurfaces('r2r-thorp-9');
     expect(town.economicState.localProduction.length, 'anchored: the record lists local goods').toBeGreaterThan(0);
     expect(sorted(pdf.local.items)).toEqual(sorted(tab.local || []));
     const empty = threeSurfaces('r2r-thorp-0');
     expect(empty.town.economicState.localProduction, 'D30 (b): the thorp makes nothing listed').toEqual([]);
-    expect(empty.pdf.local.items, 'the PDF prints no local good').toEqual([]);
-    expect(empty.tab.local || [], 'the tab prints no local good').toEqual([]);
+    const sold = sorted((empty.tab.exports || []).filter((/** @type {string} */ x) => !/transit/i.test(x)));
+    expect(sorted(empty.pdf.local.items), 'the PDF prints what is sold').toEqual(sold);
+    expect(sorted(empty.tab.local || []), 'the tab prints what is sold').toEqual(sold);
   }, 120000);
 
   test('the guard town: where the three already agreed every pill still prints on every surface (r2r-city-0)', () => {

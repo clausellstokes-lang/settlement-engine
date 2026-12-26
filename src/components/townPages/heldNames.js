@@ -10,11 +10,12 @@ import { governmentNameOf, seatPowerOf } from '../../domain/seat/governmentRecor
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { heldGoods } from '../../domain/townEdit/goodsListed.js';
 import { namesStanding } from '../../domain/townEdit/namesStanding.js';
+import { asPagesSay } from './saidOnPages.js';
 import { wholeNameTest } from '../../domain/townEdit/wholeName.js';
 import { houseLabel } from './changeSummary.js';
 import { upperFirst } from '../new/tabs/economicsView.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
-import { TOWN_PAGE_WORDS as W, goodTells, namedPage, nowReads, ownNamesLine, stillNamedLine } from '../../copy/townPages.js';
+import { FIELDS_APART, TOWN_PAGE_WORDS as W, goodTells, nowReads, ownNamesLine, pagesThatSay, stillNamedLine } from '../../copy/townPages.js';
 
 /**
  * townPages/heldNames.js: WHAT THE SETTLEMENT HAS, AND WHAT TAKING IT OUT LEAVES (REMOVING 1; the owner's words of 2026-12-18 and
@@ -115,15 +116,25 @@ function goneNames(before, after, altogether = false) {
   ];
 }
 
+/**
+ * Each removed name that some words still say, with the pages that print them, A to Z: `said` by the settlement's words, `own` by the maker's.
+ * @param {any} before @param {any} after @param {boolean} [altogether] @returns {Array<{ name: string, words: string[], anyCase: boolean, said: string[], own: string[] }>}
+ */
+export function namesOnPages(before, after, altogether = false) {
+  if (!before || !after) return [];
+  const names = goneNames(before, after, altogether);
+  const printed = names.length ? asPagesSay(after) : null;
+  return names.map((gone) => {
+    const found = (/** @type {any} */ town) => gone.words.map((w) => namesStanding(town, w, { anyCase: gone.anyCase, apart: FIELDS_APART }));
+    return { ...gone, said: pagesSaying(found(printed).flatMap((f) => f.parts)), own: pagesSaying(found(after).flatMap((f) => f.own)) };
+  });
+}
+
+/** The pages that print these parts and fields of the record, each once, A to Z. @param {string[]} places @returns {string[]} */
+export const pagesSaying = (places) => orderByName([...new Set(places.flatMap(pagesThatSay))], (p) => String(p)).map(String);
+
 /** A line for each removed name that some words still say, with the pages they stand on. @param {any} before @param {any} after @param {boolean} [altogether] @returns {string[]} */
 export function namesTold(before, after, altogether = false) {
-  if (!before || !after) return [];
-  const pages = (/** @type {string[]} */ parts) => orderByName([...new Set(parts.map(namedPage).filter(Boolean))], (p) => String(p)).map(String);
-  const lines = goneNames(before, after, altogether).flatMap(({ name, words, anyCase }) => {
-    const found = words.map((w) => namesStanding(after, w, { anyCase }));
-    const said = pages(found.flatMap((f) => f.parts));
-    const own = pages(found.flatMap((f) => f.own));
-    return [said.length ? stillNamedLine(name, said) : '', own.length ? ownNamesLine(name, own) : ''].filter(Boolean);
-  });
+  const lines = namesOnPages(before, after, altogether).flatMap(({ name, said, own }) => [said.length ? stillNamedLine(name, said) : '', own.length ? ownNamesLine(name, own) : ''].filter(Boolean));
   return [...new Set(lines)];
 }

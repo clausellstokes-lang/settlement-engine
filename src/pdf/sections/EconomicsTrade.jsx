@@ -188,7 +188,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
               : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => `${renderedTradeLabel(e, 'imports', item)}${tooFew.includes(item) ? TOO_FEW_TAIL : ''}`} />}
             c={<GoodsList title="Produced locally" items={trade.local} empty="None recorded" word={(item) => cap(label(printedName(goodNamePrinted(item))))} />}
           />
-          <NeededLine needed={trade.needed} />
+          <NeededLine needed={trade.needed} wanted={trade.wanted} />
         </ChapterPart>
       ) : (
         <ChapterPart title="Exports" {...said} mounts={MOUNTS.exports} />
@@ -345,8 +345,8 @@ function GoodsList({ title, items, empty, word, children = null }) {
 }
 
 /** What the settlement needs and nothing brings in: the page's one line, and none where nothing is lacking (row 1514). */
-function NeededLine({ needed }) {
-  const names = neededNamesOf(needed);
+function NeededLine({ needed, wanted }) {
+  const names = neededNamesOf(needed, wanted);
   if (names.length === 0) return null;
   return <SafeText style={{ ...type.body, fontSize: pt['9.5'], marginTop: 3 }}>{`Needed, and not brought in: ${names.join(', ')}.`}</SafeText>;
 }

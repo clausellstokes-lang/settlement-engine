@@ -44,6 +44,7 @@ import { powerOfRow } from '../seat/majorPowers.js';
 import { stabilityBandOf } from './labelBands.js';
 import { mayBeSaidIn, saysTheyAreStrangers } from './powerSaysNeeds.js';
 import { burnsItsDead } from './riteOfTheDead.js';
+import { andTheHunt } from './powerSaysNeeds.js'; // R2 PERSONS, class 12: a line of its own
 import { thorpePrinted } from './thorpePrinted.js';
 
 /** @typedef {Readonly<Record<string, ReadonlyArray<string>>>} Cells */
@@ -240,7 +241,7 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
   const key = str(settlement.id) || str(settlement.name);
   const size = isSmall(settlement) ? 'small' : 'large';
   const standing = standingOf(settlement);
-  const mayBeSaid = mayBeSaidIn(settlement, size === 'small');
+  const mayBeSaid = andTheHunt(settlement, mayBeSaidIn(settlement, size === 'small'));
   const burned = burnsItsDead(settlement);
   const crises = crisesOf(settlement);
   const place = (/** @type {Power} */ p) => { const at = order.indexOf(p.name); return at < 0 ? powers.length + p.at : at; };

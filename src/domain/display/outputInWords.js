@@ -37,6 +37,7 @@
  *   "The work done here earns nearly all that it should."
  *   "The work done here earns all that it should."
  *   "It gets more than its work alone could yield."
+ *   "Much of the work here is held up for want of iron and grain." (in place of the last three, where more than a third of the houses are)
  * Null where the record holds no figure or no dial (then the surface prints nothing in the figure's place).
  *
  * Pure: no store, no React, no rng.
@@ -44,6 +45,7 @@
 
 import { factsOf } from '../facts/factsOf.js';
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
+import { lackedMostOf, workHeldUpOf } from '../facts/workHeldUp.js';
 
 /**
  * @typedef {{ institutions?: unknown, economicState?: { compound?: { economyOutput?: unknown, raw?: { economy?: unknown } | null } | null } | null }} OutputRecord
@@ -90,6 +92,11 @@ export function outputReading(settlement) {
 export function outputInWords(settlement) {
   const r = outputReading(settlement);
   if (!r) return null;
+  // ROUND 2, wealth: the figure weighs the trade, the roads and the crises, and never asks whether the houses have their goods; where more than a third are held up, the line says so
+  if (['all', 'nearly all', 'more than'].includes(r.words) && workHeldUpOf(settlement)) {
+    const lacked = lackedMostOf(settlement);
+    return lacked.length > 0 ? `Much of the work here is held up for want of ${lacked.join(' and ')}.` : 'Much of the work here is held up.';
+  }
   if (r.words === 'all') return 'The work done here earns all that it should.';
   if (r.words === 'more than') return 'It gets more than its work alone could yield.';
   // the reading weighs what holds the trade back, never the work that nobody does: at the top it speaks of the work that is done

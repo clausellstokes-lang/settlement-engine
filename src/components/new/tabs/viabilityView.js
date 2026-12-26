@@ -18,7 +18,7 @@ import { isViabilityItem, trimViabilitySummary } from '../../../domain/display/v
 import { byDesignItemsOf, criticalIssuesOf, stressEffectsOf, viabilityIssueText, staffValidationRows } from '../../../domain/display/validationOnPage.js';
 import { houseLabelsInTextShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { stressEffectsShown } from '../../../domain/display/impairedListShown.js';
-import { choiceShown, outlookItemShown } from '../../../domain/display/outlookShown.js';
+import { choicesShown, outlookItemShown } from '../../../domain/display/outlookShown.js';
 import { viabilityVerdictRead } from '../viabilityDeskRead.js';
 
 // ── 1 · the verdict's body (ViabilityTab :: vmViability, summaryClean) ──
@@ -44,7 +44,7 @@ export function outlookOf(s, v, showStaffChecks) {
   const stressConsequences = orderByName(stressEffectsShown(stressEffectsOf(v), s).map((i) => outlookItemShown(i, stressTextOf(i, s))), (e) => e.title);
   // The generator's checks print only on the staff panel (READER-R1 ruling 1).
   const staffRows = showStaffChecks ? staffValidationRows(s) : [];
-  const byDesignIssues = orderByName(byDesignItemsOf(v, s).map(choiceShown), (e) => e.institution);
+  const byDesignIssues = choicesShown(byDesignItemsOf(v, s));
   // ONE COUNT, ONE HOME: the record's critical issues.
   const criticalIssues = orderByName(criticalIssuesOf(v), (e) => e.title);
   // Two critical stress rows can share one priority note; the note prints once, under the first (X-50).

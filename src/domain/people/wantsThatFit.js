@@ -13,6 +13,7 @@
  *   a tie              nobody wants what the pair's own sentence says has happened already, or has been refused
  *   a truce            where the seat leaves the ring alone, and the ring keeps its head down, nobody waits for the next blow
  *   a dispute          the one who speaks for a power in an open conflict does not want to speak for it once
+ *   a hearing          one who is first in another power does not want to be heard in this one
  *
  * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker picked or typed
  * (`chosenLines.js`), one of a crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
@@ -67,6 +68,18 @@ function patternOf(line) {
 const cellOf = (family, kind, v) => [GOAL_FAMILY_LINES, GOAL_RESERVE_LINES].flatMap((table) => /** @type {ReadonlyArray<Row>} */ (at(table, family, kind, v) ?? []));
 /** Whether these words are a line of the list their intent names, in the form a list holds or the person's own. @param {unknown} words @param {unknown} intent @param {Vantage} v */
 export const isLineOfIntent = (words, intent, v) => { const [was, it] = [heldCardLine(text(words)), rec(intent)]; return !!was && cellOf(text(it.family), text(it.kind), v).some((row) => patternOf(lineOf(row)).re.test(was)); };
+/**
+ * What a want names by some of its slots (a good, the matter of a conflict), read back by the line of the list its intent names; null where it is no line of it.
+ * @param {unknown} words @param {unknown} intent @param {Vantage} v @param {readonly string[]} slots @returns {string[] | null}
+ */
+export function namedInWant(words, intent, v, slots) {
+  const [was, it] = [heldCardLine(text(words)), rec(intent)];
+  for (const row of cellOf(text(it.family), text(it.kind), v)) {
+    const form = patternOf(lineOf(row)), m = form.re.exec(was);
+    if (m) return form.slots.flatMap((slot, i) => (slots.includes(slot) ? [m[i + 1]] : []));
+  }
+  return null;
+}
 /** A line with its slots filled; null where one has no words or takes its power's number, which is not known here. @param {string} line @param {Rec} slots */
 function filled(line, slots) {
   if (line.includes('|')) return null;
@@ -171,6 +184,8 @@ function asksOf(s, cards, facts) {
     if (GROWTH[family] === kind) return !ownRouteGone(s, text(rec(card.institution).key));
     if (family === 'POWER' && kind === 'tense') return TRUCE_LINES.has(line) || !truces.some((pair) => pair.includes(String(target?.id)) && pair.some((/** @type {string} */ p) => p !== String(target?.id) && powersOf(card).has(p)));
     if (family === 'RANK' && line === SPEAKS_ONCE) return !speaks(card);
+    // R2 PERSONS, class 9: one who is first in another power, the ruling one among them, asks nobody here to be heard (at a birth `generators/people/goals.js` refuses it)
+    if (family === 'RANK' && kind === 'enter') return !list(card.memberships).some((m) => text(m.power) !== String(target?.id) && Number(m.rank) === 1);
     const denied = Object.hasOwn(WANTS_DENIED_BY_TIE, line) ? WANTS_DENIED_BY_TIE[line] : null;
     if (denied && target?.kind === 'npc' && tiesOf(card, target.id).some((t) => denied.test(`${text(t.description)} ${text(t.tension)}`))) return false;
     if (family === 'TIES' && (kind === 'debtor' || kind === 'creditor')) { const debts = tiesOf(card, target?.id).filter((t) => t.type === 'debtor_creditor'); return !debts.length || debts.some((t) => kindOnTie(t, card) === kind); }

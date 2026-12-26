@@ -294,7 +294,6 @@ const ALLOWED = Object.freeze([
     why: "another branch holds the siege: a merchant town's dawn has its own besieged rows, drawn in place of these",
     lines: Object.freeze([
       "data/dailyLife/dawnWork.js :: Boats are loaded and unloaded at {docks} from first light, and the merchants are there to watch.",
-      "data/dailyLife/dawnWork.js :: Traders set out their goods at {market} in the dark, to be ready when the first buyers come.",
     ]),
   }),
   Object.freeze({

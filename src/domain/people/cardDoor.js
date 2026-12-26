@@ -85,3 +85,13 @@ export function faceNameOf(card, settlement) {
 }
 
 import { honorificSexOf, SEX_NOT_IN_HAND } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14); AR-17
+
+/**
+ * Whether a role is the same words as the title that a card's line prints beside the name already (R2 PERSONS, class 7): a person of no
+ * house and no power has the one for the other, and it is said once.
+ * @param {unknown} role @param {unknown} title @returns {boolean}
+ */
+export function saidBeside(role, title) {
+  const words = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+  return words(role) !== '' && words(role) === words(title);
+}

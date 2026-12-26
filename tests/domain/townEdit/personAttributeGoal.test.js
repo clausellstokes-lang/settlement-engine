@@ -54,7 +54,8 @@ describe('town editor: a person\'s goal, another option', () => {
             if (after.goal.short && after.goal.long && after.goal.long !== card.goal?.long) expect(after.goal.intent.long.family, `${label}: two families`).not.toBe(after.goal.intent.short.family);
             if (part === 'long') expect(after.goal.intent.long.family, `${label}: two families`).not.toBe(after.goal.intent.short?.family);
             expect(out.delta[0], label).toEqual({ op: 'change', thing: { kind: 'person', id: card.id }, field: 'goal', cause: 'attribute_set' });
-            for (const line of out.delta) expect(line.thing, label).toEqual({ kind: 'person', id: card.id });
+            // round 2: a line the maker chose is marked as theirs beside it (`townPlaces.chosen`)
+            for (const line of out.delta.filter((/** @type {any} */ l) => l.thing.name !== 'townPlaces')) expect(line.thing, label).toEqual({ kind: 'person', id: card.id });
             if (out.delta.some((/** @type {any} */ l) => l.cause === 'goal_long_redealt')) { redealt += 1; expect(after.goal.long, label).not.toBe(card.goal.long); }
             else expect(after.goal[part === 'short' ? 'long' : 'short'], `${label}: the other part kept`).toBe(card.goal?.[part === 'short' ? 'long' : 'short']);
             expect(unlistedDifferences(s, out.town.settlement, out.delta), label).toEqual([]);

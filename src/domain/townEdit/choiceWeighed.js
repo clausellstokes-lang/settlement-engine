@@ -5,8 +5,8 @@
  * works the settlement over under the seat as it was and under the seat as it is, by the forge's own functions, and takes what the two differ on, as
  * every step that weighs does it (houseWorking.js).
  *
- * The conflicts stay as they stood (R82), and the government is the one the choice has laid. A settlement that cannot be worked over keeps its
- * figures.
+ * The working moves no conflict (R82), and the government is the one the choice has laid. A conflict whose power the choice took off the list
+ * ends at the step's end, or passes with the seat (peaceEnds.js). A settlement that cannot be worked over keeps its figures.
  * @enforced-by tests/domain/townEdit/rulerChoose.test.js + tests/domain/townEdit/governmentChoose.test.js
  */
 import { heldSeatOf } from './heldSeat.js';

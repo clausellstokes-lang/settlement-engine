@@ -83,19 +83,21 @@ describe('item 3 and item 7 · the desks\' twins say a noun every tier bears', (
 
 describe('item 4 · the brewery\'s tavern lines declare the tavern', () => {
   const sets = Object.entries(DESC_LATE_SIBLINGS).filter(([k]) => /^(?:Commercial-scale ale and beer production|Brews ale and beer on a commercial scale)/.test(k));
-  test('two sets of two; every line that names the taverns needs one', () => {
+  test('two sets of three; every line that names the taverns needs one', () => {
     expect(sets.length).toBe(2);
     for (const [, set] of sets) {
-      expect(set.length).toBe(2);
-      for (const line of set) { expect(line.text).toMatch(/\btaverns\b/); expect(line.needs).toEqual(['institution: tavern']); }
+      expect(set.length).toBe(3);
+      // ROUND 2, wealth: the original sells across the region, so it asks that ale is exported; the twin sells to the taverns here
+      for (const line of set) { expect(line.text).toMatch(/\btaverns\b/); expect(line.needs).toEqual(['institution: tavern', ...(line.twinOf ? [] : ['exported: ale'])]); }
     }
   });
   test('the declaration reads the roster: a tavern admits the original, no tavern refuses it', () => {
+    const economicState = { primaryExports: ['Ale (barrel)'] };
     for (const [key, set] of sets) {
       const original = set.find((l) => l.text === key);
-      expect(declarationAdmits(declarationOf(original), factsOf({ institutions: [{ name: 'Brewery' }, { name: 'Tavern' }] })).admitted).toBe(true);
-      expect(declarationAdmits(declarationOf(original), factsOf({ institutions: [{ name: 'Brewery' }] })).refused).toEqual(['institution: tavern']);
-      expect(resolveSibling(key, DESC_LATE_SIBLINGS, { facts: () => factsOf({ institutions: [{ name: 'Brewery' }, { name: 'Tavern' }] }), poolId: 'test', surface: 'institutions', drawKind: 'T' })).toBe(key);
+      expect(declarationAdmits(declarationOf(original), factsOf({ economicState, institutions: [{ name: 'Brewery' }, { name: 'Tavern' }] })).admitted).toBe(true);
+      expect(declarationAdmits(declarationOf(original), factsOf({ economicState, institutions: [{ name: 'Brewery' }] })).refused).toEqual(['institution: tavern']);
+      expect(resolveSibling(key, DESC_LATE_SIBLINGS, { facts: () => factsOf({ economicState, institutions: [{ name: 'Brewery' }, { name: 'Tavern' }] }), poolId: 'test', surface: 'institutions', drawKind: 'T' })).toBe(key);
     }
   });
 });

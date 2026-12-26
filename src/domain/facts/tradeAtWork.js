@@ -178,6 +178,9 @@ export const CLOTH_KINDS = Object.freeze({
   'dyed cloth': GOOD_TRADES['dyed cloth'].houses,
 });
 
+/** The houses that grind and that bake, each by itself: true where no such house stands (people grind and bake at home), false where every one is short or stopped. */
+export const BREAD_KINDS = Object.freeze({ milling: Object.freeze(['mill', 'mills', 'miller']), baking: Object.freeze(['bakery', 'baker', 'bakers', 'bakehouse']) });
+
 /** A word at a word start of a name (the picker's rule). @param {string} word @param {string} name */
 const atWordStart = (word, name) => new RegExp(`(^|[^a-z])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(name);
 
@@ -286,7 +289,7 @@ export function tradeAtWorkOf(record, key) {
   if (good) return goodAtWork(record, good); // BAR6-SCENES (6b): the good itself, from the page's own lists
   if (key === 'building') return buildingAtWork(record); // BAR8-DESKS-2 (BR34): a building house at work, by catalogue id
   const kind =/** @type {Record<string, ReadonlyArray<string>>} */ (KILN_KINDS)[key];
-  const words = kind ?? /** @type {Record<string, ReadonlyArray<string>>} */ (TRADE_HOUSES)[key];
+  const words = kind ?? /** @type {Record<string, ReadonlyArray<string>>} */ (BREAD_KINDS)[key] ?? /** @type {Record<string, ReadonlyArray<string>>} */ (TRADE_HOUSES)[key];
   if (!words) return undefined;
   const houses = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).filter((inst) => {
     const name = String(nativeSemanticName(/** @type {object} */ (inst)) || /** @type {{ name?: unknown }} */ (inst)?.name || '').toLowerCase();

@@ -169,6 +169,15 @@ const escaped = (words) => words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** One phrase of a sentence exchanged for another, where it stands whole. @param {string} text @param {string} was @param {string} now */
 const exchanged = (text, was, now) => text.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escaped(was)}(?![\\p{L}\\p{N}])`, 'gu'), () => now);
 
+/**
+ * The matters one crisis opens, by their issue, from the forge's own table (`power/conflicts.js :: issueTemplatesOf`): what a town in that
+ * crisis may draw and a town without it may not. @param {string} type @returns {Set<string>}
+ */
+export const issuesOfCrisis = (type) => {
+  const always = new Set(issueTemplatesOf([]).map((row) => String(row.issue)));
+  return new Set(issueTemplatesOf([type]).map((row) => String(row.issue)).filter((issue) => !always.has(issue)));
+};
+
 /** What a goal part is aimed at: the power it names, and whether it was written of a conflict (`people/goals.js`, the family POWER). @param {Rec} intent */
 const aimOf = (intent) => ({ rival: rec(intent.target).kind === 'power' ? String(rec(intent.target).id) : null, ofQuarrel: intent.family === 'POWER' && intent.kind === 'conflict' });
 
@@ -246,6 +255,66 @@ export function quarrelGone(settlement, old, stream) {
   if (Array.isArray(settlement.conflicts)) settlement.conflicts = settlement.conflicts.filter((/** @type {Rec} */ c) => !gone(c));
   if (Array.isArray(settlement.powerStructure?.conflicts)) settlement.powerStructure = { ...settlement.powerStructure, conflicts: settlement.powerStructure.conflicts.filter((/** @type {Rec} */ c) => !gone(c)) };
   return goalsFollow(settlement, old, { parties: [], issue: '' }, stream);
+}
+
+/**
+ * A CONFLICT PASSES WITH THE SEAT (the chair's word on R82, 2026-12-25): the power that held the seat is a power of the place no more, and
+ * the conflict it stood in goes on with the power that holds the seat now, where no conflict stands between that power and the other
+ * party and the matter is one the forge could give these two here (or one of the house's own, true of any two). Its sentence is the
+ * forge's for the two; its issue, its stakes, its gravity and its hook stay; the note between the powers and the goals follow as where a
+ * maker gives a conflict another power. It is not the maker's: no mark is left.
+ * @param {Rec} settlement written in place: its lists are new lists, its people must be copies @param {Rec} old the conflict as it stands
+ * @param {string} lost its party that is gone @param {string} holder who holds the seat now @param {Parameters<typeof goalsFollow>[3]} stream
+ * @returns {{ next: Rec, delta: DeltaLine[], left: LeftLine[] } | null} null where it cannot pass: nothing is written then
+ */
+export function quarrelPassed(settlement, old, lost, holder, stream) {
+  const found = quarrelAt(settlement, CARD_KINDS.conflict.idOf(old));
+  if (!found) return null;
+  const { row, others } = found;
+  const other = String(row.parties.find((/** @type {unknown} */ name) => name !== lost) ?? '');
+  const ground = quarrelGround(settlement);
+  const stands = (/** @type {string} */ name) => ground.powers.some((p) => p.name === name);
+  if (!row.parties.includes(lost) || !other || holder === other || holder === lost || !stands(holder) || !stands(other) || paired(others, holder, other)) return null;
+  const parties = row.parties.map((/** @type {unknown} */ name) => (name === lost ? holder : String(name)));
+  const [a, b] = parties.map((/** @type {string} */ name) => powerAt(ground, name));
+  const about = quarrelKindOf(row.issue);
+  const fits = openIssues(ground, a, b, new Set(others.map((c) => String(c.issue)))).some((r) => r.issue === row.issue)
+    || (about !== null && QUARREL_KINDS[about].lines.some((line) => line.issue === row.issue));
+  if (!fits) return null;
+  const terms = { ...ground.issueTemplates.find((r) => r.issue === row.issue), issue: String(row.issue), stakes: String(row.stakes ?? '') };
+  const told = 'description' in row && !('desc' in row) ? 'description' : 'desc';
+  /** @type {Rec} */
+  const next = { ...row, parties, [told]: quarrelSentence(ground.powers, a, b, terms, String(row.intensity || 'moderate')) };
+  return { next, ...quarrelBecomes(settlement, row, next, stream) };
+}
+
+/**
+ * One conflict of the record becomes another, in both its homes, with the note between the powers (the old pair's as it stood without it,
+ * the new pair's with it) and the goals that spoke of it, as where a maker gives a conflict another power. No mark is left.
+ * @param {Rec} settlement written in place: its lists are new lists, its people must be copies @param {Rec} old as it stands @param {Rec} next
+ * @param {Parameters<typeof goalsFollow>[3]} stream @returns {{ delta: DeltaLine[], left: LeftLine[] }}
+ */
+export function quarrelBecomes(settlement, old, next, stream) {
+  const id = CARD_KINDS.conflict.idOf(old);
+  const isIt = (/** @type {Rec} */ c) => CARD_KINDS.conflict.idOf(c) === id;
+  const [ours, theirs] = homesOf(settlement);
+  const others = (ours.length ? ours : theirs).filter((c) => !isIt(c));
+  if (ours.some(isIt)) settlement.conflicts = ours.map((c) => (isIt(c) ? { ...next } : c));
+  if (theirs.some(isIt)) settlement.powerStructure = { ...settlement.powerStructure, conflicts: theirs.map((c) => (isIt(c) ? { ...next } : c)) };
+  if (settlement.powerStructure) settlement.powerStructure = withQuarrel(withoutQuarrel(settlement.powerStructure, old, others), next, [...others, next]);
+  return goalsFollow(settlement, old, next, stream);
+}
+
+/**
+ * A conflict that stood once stands again, in both homes, at its old place where the list is long enough, with its note between the two
+ * powers. @param {Rec} settlement written in place: its lists are new lists @param {Rec} next @param {number} at
+ */
+export function quarrelStandsAgain(settlement, next, at) {
+  const laid = (/** @type {unknown} */ home) => { const rows = Array.isArray(home) ? [...home] : []; rows.splice(Math.min(Math.max(0, at), rows.length), 0, { ...next }); return rows; };
+  const both = Array.isArray(settlement.conflicts) || !Array.isArray(settlement.powerStructure?.conflicts);
+  if (both) settlement.conflicts = laid(settlement.conflicts);
+  if (settlement.powerStructure && (Array.isArray(settlement.powerStructure.conflicts) || both)) settlement.powerStructure = { ...settlement.powerStructure, conflicts: laid(settlement.powerStructure.conflicts) };
+  if (settlement.powerStructure) settlement.powerStructure = withQuarrel(settlement.powerStructure, next, homesOf(settlement)[0]);
 }
 
 /** @param {Rec} settlement @param {Rec} change */

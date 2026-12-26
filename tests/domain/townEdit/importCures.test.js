@@ -237,12 +237,15 @@ describe('two lines that name one ware', () => {
 });
 
 describe('what follows on other pages', () => {
-  it('nobody wishes to buy at a fair price what is dear now, and the person is stored as before', () => {
+  it('nobody wishes to buy at a fair price what is dear now, and with the good put back the person wants what they wanted', () => {
     const buys = (s) => s.npcs.filter((p) => /^Buy iron/.test(p.goal?.short ?? ''));
     const without = off(wishTown, 'Iron');
-    expect(buys(without).map((p) => p.goal.short)).toEqual(buys(wishTown).map((p) => p.goal.short));
-    // ROUND 2, trade 16: of iron and fuel, only what the imports bring is named; no fuel comes in here
-    expect(buys(without).map((p) => npcGoalShownOf(without, p).goal.short)).toEqual(['Buy iron at the market in bulk this season, before it costs even more.']);
+    expect(buys(wishTown)).toHaveLength(1);
+    // RE-AIMED 2026-12-26 (round 2, after, class 2): where no iron comes nobody is given a want to buy it, so the want is dealt again and comes back with the good
+    expect(buys(without)).toEqual([]);
+    expect(buys(back(without, 'Iron')).map((p) => [p.id, p.goal])).toEqual(buys(wishTown).map((p) => [p.id, p.goal]));
+    // a settlement saved before keeps the want, and its page says it on the prices of today; ROUND 2, trade 16: of iron and fuel, only what the imports bring is named
+    expect(buys(wishTown).map((p) => npcGoalShownOf(without, p).goal.short)).toEqual(['Buy iron at the market in bulk this season, before it costs even more.']);
     for (const p of wishTown.npcs) expect(npcGoalShownOf(wishTown, p)).toBe(p);
   });
   it('the income speaks of bought fish and timber only while the imports name them', () => {

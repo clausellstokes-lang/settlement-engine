@@ -11,7 +11,9 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 import { CARD_KINDS } from '../../../src/domain/display/cardKinds.js';
 import { pointPeopleOf, pairsAtOdds } from '../../../src/domain/people/pointPeople.js';
-import { quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
+import { goalOfQuarrelGone, issuesOfCrisis, quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
+import { calledAnewBetween } from '../../../src/domain/seat/majorPowers.js';
+import { oneStepOfEach } from './oneStepOfEach.js';
 import { CRISIS_QUARRELS, keptQuarrelsOf, quarrelsBack, quarrelsKept, quarrelsUnder } from '../../../src/domain/townEdit/crisisQuarrels.js';
 
 const wire = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
@@ -19,10 +21,10 @@ const idOf = (/** @type {any} */ c) => String(CARD_KINDS.conflict.idOf(c));
 
 describe('the rules, on records made by hand', () => {
   const q = (/** @type {string} */ a, /** @type {string} */ b, /** @type {string} */ issue, more = {}) => ({ parties: [a, b], issue, stakes: 's', intensity: 'moderate', desc: `${a} and ${b} over ${issue}.`, plotHooks: [], ...more });
-  const town = (/** @type {any[]} */ conflicts, places = {}, powers = ['A', 'B', 'C', 'D']) => ({ _seed: 'x', npcs: [], relationships: [], conflicts: wire(conflicts),
+  const town = (/** @type {any[]} */ conflicts, places = {}, powers = ['A', 'B', 'C', 'D'], crises = []) => ({ _seed: 'x', npcs: [], relationships: [], stress: crises.map((type) => ({ type })), conflicts: wire(conflicts),
     powerStructure: { factions: powers.map((p) => (typeof p === 'string' ? { faction: p } : p)), conflicts: wire(conflicts) }, ...(Object.keys(places).length ? { townPlaces: places } : {}) });
   /** The record before the step that takes the crisis away, and that step's answer. */
-  const leave = (/** @type {any} */ before, type = 'famine', road = before.conflicts, last = type) => { const s = town(road, before.townPlaces, before.powerStructure.factions); const lines = quarrelsBack(s, type, before, last); return { s, lines }; };
+  const leave = (/** @type {any} */ before, type = 'famine', road = before.conflicts, last = type, after = before.powerStructure.factions, standing = []) => { const s = town(road, before.townPlaces, after, standing); const lines = quarrelsBack(s, type, before, last); return { s, lines }; };
   const mark = (/** @type {any} */ c) => ({ parties: c.parties, issue: c.issue });
   const kept = (/** @type {any[]} */ was, /** @type {any[]} */ under, type = 'famine') => ({ [CRISIS_QUARRELS]: [{ type, was, under: under.map(mark) }] });
 
@@ -61,6 +63,37 @@ describe('the rules, on records made by hand', () => {
     const before = town([q('B', 'C', 'n'), q('A', 'B', 'y')], kept([q('A', 'B', 'x')], [q('A', 'B', 'y')]));
     expect(leave(before).s.conflicts).toEqual([q('A', 'B', 'x'), q('B', 'C', 'n')]);
   });
+  test('one drawn later under the crisis over a matter of that crisis leaves with it, unless it is the maker\'s, stood before, or another crisis that stands opens the matter', () => {
+    const [matter] = [...issuesOfCrisis('famine')];
+    expect(matter).toMatch(/\S/);
+    const later = q('C', 'D', matter);
+    const kept0 = kept([q('A', 'B', 'x')], [q('A', 'B', 'x')]);
+    expect(leave(town([q('A', 'B', 'x'), later], kept0)).s.conflicts).toEqual([q('A', 'B', 'x')]);
+    // one drawn later over any other matter stays
+    expect(leave(town([q('A', 'B', 'x'), q('C', 'D', 'n')], kept0)).s.conflicts).toEqual([q('A', 'B', 'x'), q('C', 'D', 'n')]);
+    // the maker's own stays, and one that stood before the crisis
+    expect(leave(town([q('A', 'B', 'x'), later], { ...kept0, madeQuarrels: [{ issue: matter }] })).s.conflicts).toEqual([q('A', 'B', 'x'), later]);
+    expect(leave(town([later], kept([later], [later]))).s.conflicts).toEqual([later]);
+    // a matter that two crises open stays while the other of them stands
+    const shared = Object.keys(STRESS_TYPE_MAP).flatMap((a) => Object.keys(STRESS_TYPE_MAP).filter((b) => b !== a).flatMap((b) => [...issuesOfCrisis(a)].filter((i) => issuesOfCrisis(b).has(i)).map((i) => [a, b, i])))[0];
+    if (shared) {
+      const [a, b, issue] = shared;
+      const both = town([q('C', 'D', issue)], kept([], [], a));
+      expect(leave(both, a, both.conflicts, a, both.powerStructure.factions, [b]).s.conflicts).toEqual([q('C', 'D', issue)]);
+      expect(leave(both, a, both.conflicts, a, both.powerStructure.factions, []).s.conflicts).toEqual([]);
+    }
+  });
+  test('a conflict goes for want of a power only where that power leaves in this very step', () => {
+    // the maker's conflict, its power gone before the crisis came: it stood before the crisis, stands under it, and stays
+    const mine = q('A', 'Z', 'x');
+    const before = town([mine, q('A', 'B', 'y')], { ...kept([mine], [mine, q('A', 'B', 'y')]), madeQuarrels: [{ issue: 'x' }] });
+    expect(leave(before).s.conflicts).toEqual([mine]);
+    // a power that leaves with the crisis takes its conflicts along, the maker's too
+    const theirs = q('A', 'D', 'x');
+    const occupied = town([theirs, q('A', 'B', 'w')], { ...kept([q('A', 'B', 'w')], [q('A', 'B', 'w')]), madeQuarrels: [{ issue: 'x' }] });
+    expect(leave(occupied, 'famine', occupied.conflicts, 'famine', ['A', 'B', 'C']).s.conflicts).toEqual([q('A', 'B', 'w')]);
+    expect(leave(occupied, 'famine', occupied.conflicts, 'famine', ['A', 'B', 'C', 'D']).s.conflicts).toEqual([q('A', 'B', 'w'), theirs]);
+  });
   test('no conflict comes back whose power is gone; a power renamed meanwhile is read by its name of today', () => {
     const gone = town([], kept([q('A', 'Z', 'x')], []));
     expect(leave(gone).s.conflicts).toEqual([]);
@@ -81,6 +114,14 @@ describe('the rules, on records made by hand', () => {
     // and the plague, the later one, gone first: what stood under the famine alone; the famine keeps what it kept
     const later = leave(town([q('A', 'B', 'z'), q('C', 'D', 'n')], two), 'plague_onset', [q('C', 'D', 'road')], 'plague_onset');
     expect([later.s.conflicts, later.s.townPlaces]).toEqual([[q('A', 'B', 'y')], { [CRISIS_QUARRELS]: [two[CRISIS_QUARRELS][0]] }]);
+  });
+  test('three crises, the first taken off first: each later one keeps its list with that part taken out', () => {
+    // a famine took x for y; a plague took y for z; a war brought n
+    const three = { [CRISIS_QUARRELS]: [{ type: 'famine', was: [q('A', 'B', 'x')], under: [mark(q('A', 'B', 'y'))] }, { type: 'plague_onset', was: [q('A', 'B', 'y')], under: [mark(q('A', 'B', 'z'))] },
+      { type: 'wartime', was: [q('A', 'B', 'z')], under: [mark(q('A', 'B', 'z')), mark(q('C', 'D', 'n'))] }] };
+    const from = leave(town([q('A', 'B', 'z'), q('C', 'D', 'n')], three), 'famine', [q('C', 'D', 'road')], 'wartime');
+    expect(from.s.conflicts).toEqual([q('C', 'D', 'road')]);
+    expect(from.s.townPlaces[CRISIS_QUARRELS]).toEqual([{ type: 'plague_onset', was: [q('A', 'B', 'x')], under: [mark(q('A', 'B', 'z'))] }, { type: 'wartime', was: [q('A', 'B', 'z')] }]);
   });
   test('a crisis nothing is kept of leaves by the working, and what later ones kept under it is forgotten; nothing kept, nothing told', () => {
     const one = { [CRISIS_QUARRELS]: [{ type: 'plague_onset', was: [q('A', 'B', 'y')], under: [] }] };
@@ -113,6 +154,9 @@ describe('through the door, on forged settlements', () => {
     ranks: s.npcs.map((/** @type {any} */ p) => [p.id, p.memberships]) });
   const lines = (/** @type {any} */ s) => s.conflicts.map((/** @type {any} */ c) => `${c.parties.join(' against ')}: ${c.issue}`);
 
+  /** The people whose want speaks of a conflict that stands no more. */
+  const stale = (/** @type {any} */ s) => s.npcs.filter((/** @type {any} */ p) => goalOfQuarrelGone(p.goal, s)).map((/** @type {any} */ p) => `${p.name}: ${p.goal.short} / ${p.goal.long}`);
+
   test('every kind of crisis, every size: added and removed, the conflicts there were, word for word, the same people, sides and ranks', () => {
     let moved = 0;
     const by = new Set();
@@ -122,8 +166,10 @@ describe('through the door, on forged settlements', () => {
         const under = step(born, { kind: 'add-crisis', type }, where);
         expect(keptQuarrelsOf(under).map((m) => [m.type, m.was]), where).toEqual([[type, born.conflicts]]);
         if (String(lines(under)) !== String(lines(born))) { moved += 1; by.add(type); }
+        expect(stale(under), `${where}: under it, no want speaks of a conflict that is gone`).toEqual([]);
         const back = step(under, { kind: 'remove-crisis', type }, where);
         expect(read(back), where).toEqual(read(born));
+        expect(stale(back), `${where}: after it`).toEqual([]);
         expect(keptQuarrelsOf(back), where).toEqual([]);
       }
     }
@@ -216,6 +262,72 @@ describe('through the door, on forged settlements', () => {
       }
     }
     expect([set > 5, out > 5], JSON.stringify({ set, out })).toEqual([true, true]);
+  }, 300_000);
+
+  test('a crisis in, an institution in, the crisis out: nothing stays that was drawn over a matter of that crisis', () => {
+    let seen = 0;
+    for (const [at, born] of TOWNS) {
+      for (const type of ['occupied', 'insurgency', 'famine', 'wartime']) {
+        const under = step(born, { kind: 'add-crisis', type }, at);
+        const add = oneStepOfEach(under).find((/** @type {any} */ c) => c.kind === 'add-institution' && c.name);
+        const more = add ? /** @type {any} */ (applyTownChange({ id: 'x', settlement: under }, add)) : null;
+        if (!more?.ok) continue;
+        const built = wire(more.town.settlement);
+        const matters = issuesOfCrisis(type);
+        const before = new Set(born.conflicts.map(idOf));
+        const back = step(built, { kind: 'remove-crisis', type }, `${at}, ${type}, an institution in between`);
+        expect(back.conflicts.filter((/** @type {any} */ c) => matters.has(c.issue) && !before.has(idOf(c))).map((/** @type {any} */ c) => c.issue), `${at}, ${type}`).toEqual([]);
+        expect(stale(back), `${at}, ${type}`).toEqual([]);
+        seen += 1;
+      }
+    }
+    // what holds of every such settlement. The rule itself (one drawn later over a matter of the crisis leaves with it) is held by hand
+    // above: in these settlements no step drew such a conflict, so this case guards and does not prove
+    expect(seen).toBeGreaterThan(20);
+  }, 300_000);
+
+  test('a crisis in, the village made a town, the crisis out: the conflicts there were come back under the names the powers bear at that size', () => {
+    let seen = 0, renamed = 0;
+    for (const [at, born] of TOWNS.filter(([name]) => /^(?:hamlet|village)/.test(name))) {
+      for (const type of ['occupied', 'insurgency', 'famine']) {
+        const under = step(born, { kind: 'add-crisis', type }, at);
+        const grown = /** @type {any} */ (applyTownChange({ id: 'x', settlement: under }, { kind: 'change-place', size: 'town', population: 2400 }));
+        if (!grown.ok) continue;
+        const town = wire(grown.town.settlement);
+        const matters = issuesOfCrisis(type);
+        const stood = new Set(born.conflicts.map((/** @type {any} */ c) => c.issue));
+        const back = step(town, { kind: 'remove-crisis', type }, `${at}, ${type}, made a town`);
+        expect(back.conflicts.filter((/** @type {any} */ c) => matters.has(c.issue) && !stood.has(c.issue)).map((/** @type {any} */ c) => c.issue), `${at}, ${type}: over a matter of the crisis`).toEqual([]);
+        expect(stale(back), `${at}, ${type}`).toEqual([]);
+        const names = new Map(calledAnewBetween(born, back));
+        if (names.size) renamed += 1;
+        const today = (/** @type {string} */ name) => names.get(name) ?? name;
+        const powers = new Set(back.powerStructure.factions.map((/** @type {any} */ f) => f.faction));
+        for (const c of back.conflicts) expect(c.parties.every((/** @type {string} */ name) => powers.has(name)), `${at}, ${type}: ${c.parties}`).toBe(true);
+        // each conflict of before whose two powers stand at the new size, by their names there, and that the working of the new size did not replace
+        for (const c of born.conflicts) {
+          const parties = c.parties.map(today);
+          if (!parties.every((/** @type {string} */ name) => powers.has(name)) || town.conflicts.some((/** @type {any} */ x) => !under.conflicts.some((/** @type {any} */ y) => y.issue === x.issue) && ([...x.parties].sort().join() === [...parties].sort().join() || x.issue === c.issue))) continue;
+          expect(back.conflicts.map((/** @type {any} */ x) => [x.parties, x.issue]), `${at}, ${type}: ${c.issue}`).toContainEqual([parties, c.issue]);
+          seen += 1;
+        }
+        expect(keptQuarrelsOf(back)).toEqual([]);
+      }
+    }
+    expect([seen > 5, renamed > 0], JSON.stringify({ seen, renamed })).toEqual([true, true]);
+  }, 300_000);
+
+  test('three crises, the first taken off first, then the last, then the middle one: the conflicts there were', () => {
+    let seen = 0;
+    for (const [at, born] of TOWNS.filter(([, s]) => s.conflicts.length).slice(0, 6)) {
+      let s = born;
+      for (const type of ['famine', 'insurgency', 'occupied']) s = step(s, { kind: 'add-crisis', type }, at);
+      for (const type of ['famine', 'occupied', 'insurgency']) s = step(s, { kind: 'remove-crisis', type }, at);
+      expect([s.conflicts, s.powerStructure.conflicts], at).toEqual([born.conflicts, born.conflicts]);
+      expect(keptQuarrelsOf(s)).toEqual([]);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(3);
   }, 300_000);
 
   test('two crises: the later one gone gives back what stood under the first; the first gone from under the later one, then the later: as at first', () => {

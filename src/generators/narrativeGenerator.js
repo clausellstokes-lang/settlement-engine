@@ -795,7 +795,7 @@ function smallPlaceLineFor(key, prosperity) {
  *                                 When it records a meaningful deficit, the isolated
  *                                 wording acknowledges the gap instead of seeding the
  *                                 AI pass with a self-sufficiency claim.
- * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean, prosperity?: string }} [roster] - #10: the roster's docks/wharf flag; an explicit false
+ * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean, hasLanding?: boolean, prosperity?: string }} [roster] - #10: the roster's docks/wharf flag; an explicit false
  *                                 takes the terrain's arm, absent keeps the port arm.
  * @returns {string[]} Array of reason strings (shown as bullet list)
  */
@@ -832,7 +832,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
     hasDocks: roster?.hasDocks,
     supportChannels,
     specialResources: _config.specialResources ?? null,
-    seed: _config._seed ?? null, siege: siegeInForce, plague: Array.isArray(_config.stressTypes) && _config.stressTypes.includes('plague_onset'), tier, hasTravellerHouse: roster?.hasTravellerHouse, hasFoodImport: foodBalance ? Number(foodBalance.importCoverage) > 0 : undefined, isolationSupport: _config._isolationSupport ?? null, // R2-CODE-A-4 (#154, #ww-1227, #7): the rows a siege, the size or the roster refuses; what a shortfall with nothing brought in holds; one line so no cited line moves
+    seed: _config._seed ?? null, siege: siegeInForce, plague: Array.isArray(_config.stressTypes) && _config.stressTypes.includes('plague_onset'), tier, hasTravellerHouse: roster?.hasTravellerHouse, hasLanding: roster?.hasLanding, hasFoodImport: foodBalance ? Number(foodBalance.importCoverage) > 0 : undefined, isolationSupport: _config._isolationSupport ?? null, // R2-CODE-A-4 (#154, #ww-1227, #7): the rows a siege, the size or the roster refuses; what a shortfall with nothing brought in holds; one line so no cited line moves
   }));
 
   // Tier-specific context. THE OWNER'S STYLE LAW (W5 HIS 2026-11-07, STYLE-AUDIT §2a #11 and §2b-5):

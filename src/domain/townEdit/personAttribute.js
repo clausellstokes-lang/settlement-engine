@@ -693,11 +693,12 @@ function writeTraits(settlement, change, id, raw, base) {
 }
 
 /**
- * @param {Rec} settlement @param {Rec} change
+ * @param {Rec} settlement @param {Rec} change @param {Rec} [asItStands] the saved record, the unity of its powers' people included: the page lists from it,
+ *   and what is listed is what the door takes
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
  */
-function apply(settlement, change) {
-  const listed = personAttributeOptions(settlement, change.id, change.attribute, { part: change.part });
+function apply(settlement, change, asItStands = settlement) {
+  const listed = personAttributeOptions(asItStands, change.id, change.attribute, { part: change.part });
   if ('code' in listed) return { ok: false, code: listed.code };
   const seed = settlement._seed ?? settlement.id;
   if (seed == null || seed === '') return { ok: false, code: 'no_seed' };
@@ -717,7 +718,7 @@ function apply(settlement, change) {
     const asRow = dealingRows ? dealingRows.find((r) => r.behaviour === asOption)?.impression : options.includes(asOption) ? asOption : undefined;
     if (asOption && asRow !== undefined) {
       const { typed: _typed, ...picked } = change;
-      return apply(settlement, { ...picked, value: asRow });
+      return apply(settlement, { ...picked, value: asRow }, asItStands);
     }
     const lines = dealingRows ? dealingRows.map((r) => r.behaviour) : options;
     return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), lines), raw);
@@ -773,7 +774,7 @@ function apply(settlement, change) {
   }
   if (attribute === 'goal') {
     const part = change.part === 'long' ? 'long' : 'short';
-    const chosen = /** @type {{ text: string, intent: Rec, crisisNote: string | null }} */ (goalCandidates(settlement, card, part).find((c) => c.text === value));
+    const chosen = /** @type {{ text: string, intent: Rec, crisisNote: string | null }} */ (goalCandidates(asItStands, card, part).find((c) => c.text === value));
     /** @type {Rec} */
     const intent = { ...rec(rec(card.goal).intent) };
     /** @type {Rec} */
@@ -1001,7 +1002,7 @@ function leftOnRow(row, change) {
   return stringsAt(row.aiData, 'aiData', []).filter(([, str]) => test.test(str)).map(([where]) => ({ thing: { kind: 'person', id: String(card.id) }, cause: 'ai_copy_name_old', where }));
 }
 
-export default { kind: SET_PERSON_ATTRIBUTE, apply, leftOnRow };
+export default { kind: SET_PERSON_ATTRIBUTE, apply, leftOnRow, asItStands: true };
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves
@@ -1030,7 +1031,7 @@ export const isWantOfCrisis = (words, type) => linesOfCrisis(type).has(heldCardL
 export function typedWant(card, part) {
   const goal = rec(card?.goal);
   const words = goal[part];
-  if (typeof words !== 'string' || !words) return false;
+  if (typeof words !== 'string' || !words) return isChosen(card, `goal.${part}`); // left empty by hand: that is their word too
   const intent = rec(rec(goal.intent)[part]);
   if (!text(intent.family)) return true;
   if (!isChosen(card, `goal.${part}`)) return false;
@@ -1038,7 +1039,7 @@ export function typedWant(card, part) {
 }
 
 /** Whether a want is its maker's: picked from the list, or typed. @param {Rec} card @param {'short' | 'long'} part @returns {boolean} */
-export const makersWant = (card, part) => !!rec(card?.goal)[part] && (isChosen(card, `goal.${part}`) || typedWant(card, part));
+export const makersWant = (card, part) => isChosen(card, `goal.${part}`) || typedWant(card, part);
 
 /**
  * MAY THIS WANT BE DEALT AGAIN? The one question of every step that would write another in its place (`tests/domain/townEdit/wantWriters.walker.test.js`

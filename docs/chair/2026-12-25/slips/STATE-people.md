@@ -27,12 +27,20 @@ their kinds, their strengths and every number stand as the seed gives them.
 ## One mark for a maker's line (the chair's word of 2026-12-26)
 
 THE MARK. A line of a person's card that its maker chose or typed is marked in the card's own ledger of edits (`_userEdits`), at the line's own
-path, by src/domain/people/chosenLines.js: markChosen, unmark, isChosen, withChosenKept, and isPicked, which says that the line was taken
-from the list and not typed. It came with lane/r1-voices-2026-12-25, merged in at 5442a76a. The question
-of the wants (`mayDealAgain`, and wantWriters.walker.test.js beside it) came with lane/r1-ties-2026-12-25, merged in at cf9afd11, and stands as that lane wrote it.
+path, by src/domain/people/chosenLines.js: markChosen, markAgain, unmark, isChosen, withChosenKept, and isPicked, which says that the line was
+taken from the list and not typed. It came with lane/r1-voices-2026-12-25, merged in at 5442a76a. The question of the wants (`mayDealAgain`,
+and wantWriters.walker.test.js beside it) came with lane/r1-ties-2026-12-25, merged in at cf9afd11, and stands as that lane wrote it.
 
-GONE: `handLines` on a card, which was this lane's. Nothing had shipped, so nothing is moved over. TO GO: `townPlaces.chosen` of
-lane/r2-after-2026-12-25, when that lane is merged in; its `townPlaces.lines` stays.
+GONE, both of them. Nothing had shipped, so nothing is moved over:
+
+- `handLines` on a card, which was this lane's;
+- `townPlaces.chosen` of lane/r2-after-2026-12-25, merged in at f73f8ef1. Its `townPlaces.lines` stays: what a line was before the settlement
+  gave it no more.
+
+EACH WANT IS ASKED ALONE. A mark at `goal.short` says nothing of `goal.long`. Whoever asks names the half; a mark at `goal` is one on both.
+
+A LINE LEFT EMPTY BY HAND is typed, and is marked: nothing is dealt into its place. So with a want, a limit, a secret and a manner; not with a
+hook, for the next hook of the list stands there then.
 
 THE RULE, for every kind of line:
 
@@ -42,8 +50,8 @@ THE RULE, for every kind of line:
 - a chosen line that the settlement no longer gives stands: the guard gone, a siege laid, the road cut, another temper.
 
 THE WALKER, tests/lint/chosenLineWriters.walker.test.js, lists every file of src that writes a want, a secret, a hook, a limit or a way of
-coming across, and every reader that prints one otherwise. Eleven files ask the mark; the others say why they need not. A new one reds until
-it asks or says why.
+coming across, and every reader that prints one otherwise. Twelve files ask the mark; the others say why they need not. A new one reds until
+it asks or says why, and so does a second mark.
 
 THE WALK, tests/domain/coherence/chosenLinesWalk.test.js: twelve settlements of all sizes and twelve peoples, a line of every kind chosen for one
 person and typed for another, a chain of eleven kinds of change, and after each the page, Plot hooks, the PDF's record, the export, the
@@ -53,15 +61,37 @@ ONE CASE EACH, tests/domain/townEdit/chosenLinesPoints.test.js: a hook whose gua
 crisis comes; a want for life beside a new want for now; a want beside a new secret; whom a change took away; an institution a typed line
 names; and that every line the person's page offers is taken by the door (listedAlike in src/components/townPages/readyHand.js).
 
+AND WITH THE STEP'S END, tests/domain/townEdit/oneMarkAfter.test.js and the case "taken back" of tests/helpers/round2AfterSweep.js:
+
+- one want chosen stays, and the other is dealt again beside it (linesToday.js hands goalsAnew each refused half);
+- a limit, chosen or typed, comes back with its institution, and so does its mark;
+- a chosen line that went because it named what was gone comes back with its mark once the name stands again (`mark` in `townPlaces.lines`);
+- a remembered line goes by today's names, in its words, its aim and its mark, when a person or a power is renamed or a size gives a power
+  another name (`rememberedByTodaysNames`, handed the powers' pairs by the door);
+- a remembered want that names a good, or the matter of a conflict, is asked for that good and that matter (`namedInWant` in wantsThatFit.js);
+- a place or a limit that no list has, today's or an older one, is its maker's own, marked or not (`isListedCardLine` in npcStructure.js);
+- the hooks, the secrets, the ways of dealing and their second sayings ask the mark before anything else; so a full copy, which has no
+  `townPlaces`, says the maker's line too, for the ledger travels with it;
+- a crisis, an institution, a ruler and a power are taken back, and every line and every mark is as it was.
+
+CURED ON THE WAY: the door takes what the page lists where the unity of a power's people moves its figure (`asItStands` in door.js); the wants of a
+conflict that is over are asked half by half (houseCrisis.js); one who comes to be first of a trade is dealt no limit of a smaller house.
+
+A LIMIT OF THE MEMORY, known and left: after two refusals in a row of one line only the first of the lines is remembered, and it is the first that
+comes back.
+
 WHAT THE JOIN MUST KEEP when it takes this lane in place of four:
 
-- chosenLines.js with isPicked, and `{ picked: true }` at the six places of `apply` in src/domain/townEdit/personAttribute.js;
-- the questions in the eleven files of the walker;
+- chosenLines.js with isPicked and markAgain, and `{ picked: true }` at the six places of `apply` in src/domain/townEdit/personAttribute.js;
+- the questions in the twelve files of the walker;
 - a chosen want for life that shares the family of a new want for now stands and is named as what is left (personAttribute.js, `clash`);
 - the third argument of constraintShown (the card), at its five callers;
 - cardPlaceShown.js asks the one mark where it read the ledger by itself; ownLineHolds.js knows the noble families' lines as round 1 says them;
-- ownWordsLeft in door.js; the fourth argument of secretsAnew (does the secret name what is gone);
-- dealingThatFits of the trade lane asks the mark, where it asked the older ledger alone.
+- ownWordsLeft in door.js; the fourth argument of secretsAnew (does the secret name what is gone); `renamed` handed to linesToday;
+- linesThatFit.js: waysStillBorne took the place of the trade lane's dealingThatFits, for it asks the same of every way of dealing, the
+  standing trade among them; dealingsThatFit after it asks the temper;
+- goalsAnew takes a question of a card and a half, never a set of people: houseCrisis.js and linesToday.js call it so;
+- in display/moodOfPlace.js the dogs' lines come before the lines of a trade, which may say one of them otherwise.
 
 ## What is next
 

@@ -190,8 +190,8 @@ describe('a house put back', () => {
       expect(back.goal.short).toBe(picked.o);
       expect([isChosen(back, 'goal.short'), isChosen(back, 'plotHooks.0'), back.plotHooks[0]]).toEqual([true, true, 'Keeps a locked box']);
       expect(isChosen(put(without), 'goal.short')).toBe(true);
-      // the want has been dealt again since: it stays, and no mark comes back onto it
-      const since = { ...without, npcs: without.npcs.map((/** @type {any} */ x) => (x.id === n.id ? { ...x, goal: { ...x.goal, short: 'Be paid what the work is worth.' } } : x)) };
+      // the want has been dealt again since: it stays, and no mark comes back onto it (what a step's end remembers of a line, linesToday.js, is set aside: the house's own memory is asked)
+      const since = { ...without, townPlaces: { ...without.townPlaces, lines: [] }, npcs: without.npcs.map((/** @type {any} */ x) => (x.id === n.id ? { ...x, goal: { ...x.goal, short: 'Be paid what the work is worth.' } } : x)) };
       const other = put(since);
       expect(other.goal.short).not.toBe(picked.o);
       expect(isChosen(other, 'goal.short')).toBe(false);

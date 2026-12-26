@@ -601,13 +601,15 @@ const FAMINE_MOST_FROM = 50;
 /**
  * DS-ECO-9's famine-source lens (construction C3): only on the famine band and only when the
  * record names the source the famine failed. The cut is a BAND in the pool key, never a figure.
+ * ROUND 2, wealth: a source that never gave most of the food took no "most" with it, whatever the cut on the whole of it was.
  * @param {{band?: unknown, failedSource?: unknown, famineCutPct?: unknown}|null|undefined} foodRecord
+ * @param {boolean} [minor] the source that failed is not the one that gives most (`foodByYield.js :: minorSourceFailedOf`)
  * @returns {string|null}
  */
-export function famineSourcePoolKey(foodRecord) {
+export function famineSourcePoolKey(foodRecord, minor = false) {
   if (text(foodRecord?.band) !== 'famine') return null;
   if (!FOOD_SOURCE_WORDS[text(foodRecord?.failedSource)]) return null;
-  return share(foodRecord?.famineCutPct) >= FAMINE_MOST_FROM
+  return !minor && share(foodRecord?.famineCutPct) >= FAMINE_MOST_FROM
     ? 'ACTIVE FAMINE: the failed source, most of the harvest'
     : 'ACTIVE FAMINE: the failed source, part of the harvest';
 }
@@ -1204,7 +1206,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const hiddenRow = hiddenHouseRow(settlement?.institutions);
   const hiddenKey = hiddenHousePoolKey(hiddenRow);
   const foodRecord = eco.foodSecurity?.foodRecord || null;
-  const famineKey = famineSourcePoolKey(foodRecord);
+  const famineKey = famineSourcePoolKey(foodRecord, minorSourceFailedOf(settlement) === true);
   const meansKey = foodMeansPoolKey(foodRecord, securityKey);
   // The count is the food security's own `activeChainsCount` (W0 cause 4b: it now derives from
   // the record's sources); the NAME is the record's largest source. They agree by construction.
@@ -1480,7 +1482,7 @@ const besiegedHere = (settlement) => activeCrisisTypes(/** @type {object} */ (se
 import { loweredByCrisisOf } from '../prosperityInCrisis.js';
 import { standingLabelOf } from '../../facts/keep.js';
 import { activeCrisisTypes, crisisKindOf } from '../../facts/crisisKind.js';
-import { foodSourcesByYield } from '../../facts/foodByYield.js';
+import { foodSourcesByYield, minorSourceFailedOf } from '../../facts/foodByYield.js';
 import { sourceSpentOf } from '../../facts/leadingSourceSpent.js';
 
 /** The desk's facts with one of them as a lens reads it. @param {object} options @param {Record<string, unknown>} known @returns {object} */

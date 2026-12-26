@@ -25,6 +25,7 @@ import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
 import { membershipInPower, veiledCardIdFor } from '../../domain/people/cardVeil.js';
 import { structuralStandingOf } from '../../domain/people/membership.js';
 import { RAISED_VOICES, raisedVoiceOf } from '../../domain/crisis/crisisCast.js';
+import { ACCEPTS_NO_SEAT, DISSENTERS_SPEAKER } from '../../domain/crisis/speakerOfTheSplit.js';
 import { seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { factionArchetype } from '../../domain/factionArchetypes.js';
 import { crimeFactionNameOf, crimeSignalOf, withTownsOwnUnderworld } from '../../domain/crimeSignal.js';
@@ -63,7 +64,7 @@ export const PEOPLE_OF_A_CRISIS = Object.freeze({
   famine: [{ face: faceOf('Grain Holders'), of: 'merchant', says: RAISED_VOICES.famine.says }],
   religious_conversion: [{ face: faceOf('New Faith Community'), of: 'religious', says: RAISED_VOICES.religious_conversion.says }],
   recently_betrayed: [{ face: faceOf('The Inquiry'), says: 'leads the inquiry into the betrayal' }],
-  politically_fractured: [{ face: faceOf('The Independent Bloc'), says: 'speaks for those who claim the right to govern by other means' }, { face: faceOf('Third Bloc (Neutrals)'), says: 'speaks for those both sides are courting', second: true }],
+  politically_fractured: [{ face: { ...faceOf('The Independent Bloc'), title: DISSENTERS_SPEAKER }, says: ACCEPTS_NO_SEAT }, { face: faceOf('Third Bloc (Neutrals)'), says: 'speaks for those both sides are courting', second: true }],
   infiltrated: [{ face: { title: "the outsiders' agent", role: 'Leader', category: 'other', titleKey: 'lord' }, says: null }],
   mass_migration: [
     { face: faceOf("Newcomers' Settlement"), says: RAISED_VOICES.mass_migration.says, where: (config) => !leaving(config) },

@@ -25,7 +25,8 @@ const ASKS = Object.freeze({
   'src/domain/townEdit/goneWords.js': [/goalsAnew\(settlement, goalSays,/],
   'src/domain/townEdit/removePerson.js': [/goalsAnew\(settlement, goalNames,/],
   'src/domain/townEdit/houseKept.js': [/goalsAnew\(s,/, /marksOf\(was, true\)/], // a want comes back with its marks, onto one nobody touched since
-  'src/domain/townEdit/houseCrisis.js': [/layCrisisWants\(/], // crisisWants.js asks
+  'src/domain/townEdit/houseCrisis.js': [/layCrisisWants\(/, /goalsAnew\(settlement, says,/], // crisisWants.js asks
+  'src/domain/townEdit/linesToday.js': [/isChosen\(card, PATH_OF\[part\]\)/, /goalsAnew\(scratch,/, /markAgain\(next,/], // each want alone; one that comes back has its mark again
   'src/domain/townEdit/gonePowers.js': [/layCrisisWants\(/],
   'src/domain/townEdit/addPerson.js': [/dealGoals\([^\n]*\{ keep: kept \}/, /refuseWantsBesideSecrets\([^\n]*\{ keep: kept,/], // the newcomer alone
   // the crisis's own wants, at a birth and after a change
@@ -43,6 +44,7 @@ const ASKS = Object.freeze({
   'src/generators/narrativeGenerator.js': [/asDrawn: true/],
   'src/generators/people/crisisPeople.js': [/\{ keep \}/],
   'src/generators/generateSettlementPipeline.js': [/keep: new Set\(preserved\.map/],
+  'src/generators/people/wantsStand.js': [/refused\.get\(id\)/, /\{ keep \}/], // the refused want alone, which whoever hands it over has asked of
   'src/generators/settlePriceLines.js': [/export function settlePriceLines/],
 });
 /** Goals of another sort: what somebody of a power strives for in the world's own working, a facet's row, a head's or a successor's first wants, a line for tonight. */
