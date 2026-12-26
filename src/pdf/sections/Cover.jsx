@@ -129,8 +129,8 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   const marks = [isAnonymous ? 'Free preview. Forge your own at settlementforge.com' : isFounder ? 'Founder edition' : null, narrativeMode ? 'Narrated' : null].filter(Boolean);
   return (
     <Page size={size} style={{ backgroundColor: groundOf(paper), padding: 0 }}>
-      <View style={{ height: geo.height - 1, overflow: 'hidden' }}>
-        {art && paper !== 'plain' && <Image src={art} style={{ position: 'absolute', top: geo.height - pictureH, left: (geo.width - pictureW) / 2, width: pictureW, height: pictureH }} />}
+      <View style={{ height: geo.height - 1 }}>
+        {art && paper !== 'plain' && <Image src={art} style={{ position: 'absolute', top: geo.height + 1 - pictureH, left: (geo.width - pictureW) / 2, width: pictureW, height: pictureH }} />}
         <View style={{ position: 'absolute', top, left: geo.marginH, right: geo.marginH }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
             <Text style={type.label}>Settlement dossier</Text>

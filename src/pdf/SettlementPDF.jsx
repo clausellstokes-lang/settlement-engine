@@ -175,14 +175,12 @@ export function SettlementPDF({
     variant, phase, hasLiveWorld: !!vm.liveWorld, faithUnlocked,
     narrated: useAi, eventCount: eventLog?.length || 0,
   });
-  // THE TRADITIONS register (07B, T-5). A LIT town: variant/canon gated AND self-gating on the settlement.traditions
-  // MIRROR (the FaithWar off-state precedent). An UNLIT town (no mirror): the DM's own rites, ONLY them, in every variant
-  // the owner reads and in any phase (POINT 128 U3 (b), 128-S7 F6: variants.js :: dmRitesChapterVisible); with none, no chapter.
+  // TRADITIONS: one page for every case, composed by the caller as the site shows it, a founding preview included (ORDER, ruling 7). The variant
+  // says who prints it; where it does not, an UNLIT town (no mirror) still prints the DM's own rites, ONLY them, in every variant the owner reads
+  // and in any phase (POINT 128 U3 (b), 128-S7 F6: variants.js :: dmRitesChapterVisible).
   const litTraditions = Array.isArray(safe.traditions) && safe.traditions.length > 0;
-  const dmRitesOnly = dmRitesChapterVisible({ variant, lit: litTraditions, dmRites: Array.isArray(customTraditions) ? customTraditions.length : 0 });
-  // The page is composed by the caller as the site shows it (`traditions`), a founding preview included; a town of the live world without a
-  // composed page still prints its register from the record, in canon alone.
-  const showTraditions = dmRitesOnly || (inc('traditions') && ((Array.isArray(traditions) && traditions.length > 0) || (litTraditions && phase === 'canon')));
+  const dmRitesOnly = !inc('traditions') && dmRitesChapterVisible({ variant, lit: litTraditions, dmRites: Array.isArray(customTraditions) ? customTraditions.length : 0 });
+  const rites = !Array.isArray(traditions) ? null : inc('traditions') ? traditions : dmRitesOnly ? traditions.filter((rite) => rite.own) : null;
   // THE TOWN'S OWN RUMORS: the chapter's head is the page's own label, and the contents' row the same words
   const showRumors = inc('rumors') && Array.isArray(townRumors) && townRumors.length > 0;
   const rumorsHead = `Rumours in ${safe.name || 'this settlement'}`; // SPELLING 3 (K): the tab's own head
@@ -209,7 +207,7 @@ export function SettlementPDF({
     inc('notableNpcs') && { tab: 'World', key: 'npcs', title: 'NPCs', draw: (chapter) => <NotableNPCs {...common} chapter={chapter} voices={voiceQuotes} lines={cardLines} /> },
     inc('relationships') && relationshipsHold(vm.relationships) && { tab: 'World', key: 'relationships', title: 'Relationships', draw: (chapter) => <Relationships {...common} chapter={chapter} stateProse={stateProse} /> },
     inc('identityDailyLife') && { tab: 'World', key: 'dailyLife', title: 'Daily life', draw: (chapter) => <IdentityDailyLife {...common} chapter={chapter} stateProse={stateProse} /> },
-    showTraditions && { tab: 'World', key: 'traditions', title: 'Traditions', draw: (chapter) => <Traditions {...common} chapter={chapter} page={traditions} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} /> },
+    rites && { tab: 'World', key: 'traditions', title: 'Traditions', draw: (chapter) => <Traditions settlement={safe} narrativeMode={useAi} chapter={chapter} page={rites} voices={voiceQuotes} /> },
     inc('historyFounding') && { tab: 'World', key: 'history', title: 'History', draw: (chapter) => <HistoryFounding {...common} chapter={chapter} stateProse={stateProse} voices={voiceQuotes} /> },
     showRumors && { tab: 'World', key: 'rumors', title: rumorsHead, draw: (chapter) => <TownRumors settlement={safe} chapter={chapter} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} /> },
     // ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided, because `inc` lives here and no chapter can see the

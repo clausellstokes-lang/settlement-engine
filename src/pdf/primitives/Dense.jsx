@@ -74,7 +74,7 @@ export function ChapterBand({ chapter = null, title, sub = null }) {
     <>
       {band}
       <View style={{ marginBottom: space.sm }}>
-        <Text minPresenceAhead={24} style={{ ...type.label, color: palette.ai, marginBottom: 3 }}>Narrated</Text>
+        <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 3 }}>Narrated</Text>
         <Text style={{ ...type.prose, fontStyle: 'italic' }}>{val(proseToPlainText(chapter.note))}</Text>
       </View>
     </>
@@ -95,7 +95,7 @@ export function Ledger({ rows, labelWidth = 118 }) {
         <View key={`${r.label}-${i}`} wrap={false} style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 2.4, borderBottom: i < list.length - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
           <Text style={{ ...type.label, width: labelWidth, paddingRight: 8, paddingTop: 1.97 }}>{r.label ? `${r.label}:` : ''}</Text>
           {r.field ? <View style={{ flex: 1 }}>{r.field}</View> : (
-            <View style={r.of != null ? { width: 84 } : { flex: 1 }}>
+            <View style={r.of != null ? { width: 96 } : { flex: 1 }}>
               <Text style={type.body}>{r.value || r.value === 0 ? <Text style={{ fontWeight: 700, color: palette.ink }}>{val(r.value)}</Text> : null}{r.after ? <Text>{val(r.after)}</Text> : null}</Text>
               {r.note ? <Text style={{ ...type.small, fontStyle: 'italic' }}>{val(r.note)}</Text> : null}
             </View>

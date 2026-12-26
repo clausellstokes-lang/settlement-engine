@@ -29,12 +29,31 @@ SECTIONS can start: from commit 5d38def9 ("FRAME ONE:").
   the grounds and bars states.md names, the lost lines of ruling 1 that stand in your files.
 
 ## For CHOICES
-- `sections/Magic.jsx` and the composed half of `sections/Traditions.jsx` are a first, plain drawing of the shapes in caller.md, so that the
-  document has something to call. They are yours: replace them. The document calls `<Magic settlement chapter narrativeMode page={magic} />` and
-  `<Traditions ... page={traditions} voices customTraditions nameById />`.
+- All four things you asked are in: one page "Traditions" for every case, `traditions: true` for the brief and the canon dossier, only the maker's own
+  rites where the variant prints no page, the two old props gone.
+- The thorpe's cover is `cover-thorp.jpg`, by the record's own key, as its painting is; `src/lib/printArt.js` asks for `cover-thorpe`.
+
+## For SECTIONS
+- The three things you asked are in: the empty sheet with nothing but notes, the room before a ruler, "Narrated" in the red of every label.
+
+## The tests, by the lists of tests.md
+- Set to the new truth and green (the frame's own): printPaletteContract, coverFootApart, exportDateSeam, printNarratedAndScene, fullPdf.render,
+  brandDerivatives, organicLogo, freeFieldGlyphNotice, rawColorLiteral (721), aiMediaProvenance, brandAndStyle. New: `tests/pdf/bookFrame.test.jsx`.
+- Old, red on the start commit by the same names: goldenViewModel (2), recordBatteryReceiptOnly (1), oneSpelling (2), presumedThings (5), proseNumerics (3),
+  seedLoopTotality (2), seedNeverRendered (1), sourceCitationIntegrity (1), styleLaw (1), contractTestAntiVacuity (1), writerReach (the file).
+- The rest of list 2 and the 1c rows on Economics, Overview and the people belong to SECTIONS' files.
+- To record at the end: safetyReaderBytes (cover, overview, defence), proseNumerics' rows that left, chartProportionCensus.
 
 ## Next
-The guide, the tests.
+Every state printed and looked at on the three lanes together; the time of an export in a browser; the gates.
 
-## Red, and why
-Not run yet over the whole of `tests/pdf`; that is the next step.
+## Decided here
+- `leaves.py` stays Python: it makes the settled pictures byte for byte, a port would make others.
+- The cover's painting is never stretched. It stands on the foot of the sheet; US Letter shows less sky, and a cover with more to say shows a larger
+  piece of the painting's paper.
+- A name too long for the cover's 46 points is set in 34, then 22. In the head of a sheet it is cut at a word.
+- NOTES on free room stays drawn (ruling 8): a text there would have to know the room before the page is laid out.
+
+## How to run the proof again
+`npx vitest run tests/pdf/bookFrame.test.jsx tests/pdf/coverFootApart.test.js tests/pdf/printPaletteContract.test.js tests/docs/brandAndStyle.test.js`
+`npx vitest run tests/build/aiMediaProvenance.test.js tests/build/brandDerivatives.test.js tests/build/thirdPartyNoticesPage.test.js`

@@ -52,7 +52,8 @@ export function headLine(name, title, room) {
   if (fits(whole)) return whole;
   if (tail && title.includes(name)) return tail;
   const left = Math.max(8, Math.floor(room / (SIZE.small * 0.56)) - (tail ? tail.length + 4 : 1));
-  const cut = name.length > left ? `${name.slice(0, left).trimEnd()}…` : name;
+  const piece = name.slice(0, left); const word = piece.lastIndexOf(' ');
+  const cut = name.length > left ? `${(word > left / 2 ? piece.slice(0, word) : piece).trimEnd()}…` : name; // at a word's end, where there is one
   return tail ? `${cut} · ${tail}` : cut;
 }
 /** What the tabs take of the head's width: each its word in spaced capitals and its two margins. */
@@ -114,7 +115,7 @@ export function RuledRest() {
   return (
     <Canvas style={{ flexGrow: 1 }} paint={(painter, width, height) => {
       const top = 15; const first = top + 38; const step = 21;
-      if (height < first + 3 * step) return null;
+      if (!(height >= first + 3 * step)) return null; // also while the canvas is measured and has no height yet, or it claims a sheet for itself
       painter.moveTo(0, top).lineTo(width, top).lineWidth(0.75).strokeColor(palette.ink).stroke();
       painter.save().translate(0, top + 14).path(NOTES_WORD.d).fill(palette.gold).restore();
       painter.save(); for (let y = first; y <= height - 6; y += step) painter.moveTo(0, y).lineTo(width, y).lineWidth(0.7).dash(0.7, { space: 2.9 }).strokeColor(palette.dots).stroke(); painter.restore();
