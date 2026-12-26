@@ -212,13 +212,15 @@ describe('(c) the detector on the record: 6e of the houses', () => {
 });
 
 describe('LAW 5 WIDENED: the brewery sends nothing out through a siege (the wide read\'s C16139)', () => {
-  it(`${BREW_SIEGE}: the twin is stored where the original stood at afa46d644; under a war (${BREW_WAR}) the original stands`, () => {
+  it(`${BREW_SIEGE}: the twin is stored where the original stood at afa46d644, and under a war (${BREW_WAR}) too, since no ale is exported`, () => {
     expect(BREWERY.length).toBe(4); // the catalogue's two lines and, since 2026-12-25, the two varied ones
     const twins = BREWERY.map(([k, set]) => set.find((/** @type {any} */ l) => l.twinOf === k).text);
+    // ROUND 2, wealth: neither city exports ale, so in both the brewery sells to the taverns here; the original stands where ale is exported (below)
     const descs = (/** @type {any} */ s) => (s.institutions || []).map((/** @type {any} */ i) => String(i.desc));
-    const [original] = BREWERY.map(([k]) => k).filter((k) => descs(towns[BREW_WAR]).includes(k));
-    expect(original).toBeTypeOf('string');
-    expectAbsentWithAnchor(descs(towns[BREW_SIEGE]), original, twins[BREWERY.findIndex(([k]) => k === original)], `${BREW_SIEGE}: the twin, not the original`);
+    for (const seed of [BREW_SIEGE, BREW_WAR]) {
+      expect(descs(towns[seed]).filter((/** @type {string} */ d) => twins.includes(d)), seed).toHaveLength(1);
+      expect(descs(towns[seed]).filter((/** @type {string} */ d) => BREWERY.some(([k]) => k === d)), seed).toEqual([]);
+    }
   });
 });
 
@@ -238,16 +240,16 @@ describe('LAW 5 WIDENED: the reviewed reasons of these files are live (no stale 
 });
 
 describe('2026-12-25, by the chair\'s word: the brewery\'s two varied lines take the same condition', () => {
-  it('neither says it sells across the region under a siege; each gives way to the sentence of its neighbour, and stands at peace and under a war', () => {
+  it('neither says it sells across the region under a siege, or where no ale is exported; each stands at peace and under a war where some is', () => {
     const varied = BREWERY.filter(([k]) => /^(?:Brews ale and beer at commercial scale|Ale and beer, brewed in bulk)/.test(k));
     expect(varied).toHaveLength(2);
-    const read = (/** @type {string} */ key, /** @type {string[]} */ crises) => resolveSibling(key, DESC_LATE_SIBLINGS, { facts: factsOf({ ...FREE, institutions: [...FREE.institutions, { name: 'Brewery' }, { name: 'Tavern' }], stress: crises.map((type) => ({ type })) }), poolId: 'brewery', surface: 'institutions', drawKind: 'H' });
+    const read = (/** @type {string} */ key, /** @type {string[]} */ crises, primaryExports = ['Ale (barrel)']) => resolveSibling(key, DESC_LATE_SIBLINGS, { facts: factsOf({ ...FREE, economicState: { primaryExports }, institutions: [...FREE.institutions, { name: 'Brewery' }, { name: 'Tavern' }], stress: crises.map((type) => ({ type })) }), poolId: 'brewery', surface: 'institutions', drawKind: 'H' });
     for (const [key] of varied) {
       expect(key).toMatch(/region/);
       expect([read(key, []), read(key, ['wartime'])]).toEqual([key, key]);
       const besieged = String(read(key, ['under_siege']));
-      expect(besieged).toMatch(/while the siege holds the roads none of it goes further/);
-      expect(DESC_LATE_SIBLINGS['Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.'].map((/** @type {any} */ l) => l.text)).toContain(besieged);
+      expect(besieged).toMatch(/for the taverns here\./); // ROUND 2, wealth: one sentence for a siege and for a place that exports no ale
+      expect(read(key, [], ['Grain surplus'])).toBe(besieged);
     }
   });
 });

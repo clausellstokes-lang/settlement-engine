@@ -2,14 +2,14 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are last-small 55dbfc9a58, slips-place 6051b62eac, r1-wealth 1bb1b79ff2,
-r1-ties 70c2f3097c and slips-economy 7b458bf4e2.
-Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (832 chunks, 14890 edges), the fence with its number unmoved, gen:site-search --check,
-validate:packets, the migrations (270, contiguous); the whole of tests/domain/coherence with every sweep of the slips and round 1, tests/domain/people, and every test the five changed. Read by eye:
-Economics, History and NPCs at 1440x900, Daily life and Relationships at 390x844, nothing cut. Measured alone, those and Defence and Resources in 390x844, 820x1180, 1440x900 and
-2560x1440: no sideways scroll. Since the build only tests and this record changed. The wider list, 553 files that name what r1-ties and slips-economy changed, is still running.
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest is r2-trade 0371a951ca.
+THE ROUND NOW: cleared by the chair, in this order: r2-trade 0371a951ca (in), r2-force 71033e00c9 (next), r2-road f258db1ae3, slips-defence dae723defe, r1-crisis 0c94015961, slips-place 7cf8c9676f,
+r1-magic 35e62ae40e. The others of the order wait for the chair's word; lane/front-2026-12-25 goes last, and one lane for the PDF after it.
+Green on this head: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (833 chunks, 15022 edges), the fence with its number unmoved, validate:packets, the census, the state
+prose, the Compendium's copy and the search's text made anew, the whole of tests/domain/coherence with the sweeps of every lane that is in, and every test r2-trade changed. The wider list, the files that
+name what the round changed, runs over the whole round at its end.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth), be706a27f1 (r1-ties, slips-economy), 38c6c9e79d and 7f91d9aa15 (the wider list read, tests set to the page).
 
 ## The lanes that are in
 
@@ -69,6 +69,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | last-small | 55dbfc9a58 | nothing | |
 | r1-wealth | 1bb1b79ff2 | historyShown.js, wiring-census.json | an old event's lasting effect is asked by the place first and by the wealth after it (see "Where one cure gave way"); the census made anew |
 | r1-ties | 70c2f3097c | generateSettlementPipeline.js, wiring-census.json | both steps: the incomes are settled first, the lines of the people last; the census made anew |
+| r2-trade | 0371a951ca | nothing | |
 
 ## Cures that are the join's own
 
@@ -194,11 +195,38 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 
 ## What is next
 
-Each at the chair's word, in this order as they end: r2-trade, r2-persons, r2-force, r2-road, r2-after, slips-defence, slips-power, slips-economy ("R1 ECONOMY END:"), slips-people (it strikes
-the row "proseVariant on relationships" of scripts/lib/writer-dark-register.mjs), r1-voices, r1-crisis, r1-magic, conflict-people (seatKept waits for it), edges, dark.
+The round above, then at the chair's word: r2-persons, r2-after, slips-power, slips-economy, slips-people (it strikes the row "proseVariant on relationships" of
+scripts/lib/writer-dark-register.mjs), r1-voices, conflict-people (seatKept waits for it), the newer ends of the lanes that are in; last lane/front-2026-12-25 (the dark, the edges and the seal
+are in it and never merged on their own), and one lane for the PDF after it.
 What "cure j" is: the tenth of the ten cures a to j in the order this join was seated with. e2e/fixtures/createSearchHeldRest.json holds the boxes and the keyboard order of Create's
 institutions as they stand at rest, pixel for pixel; once the Forge page has its last form it is to be recorded again by e2e/create-search-held.spec.js itself
 (CREATE_SEARCH_HELD_RECORD=<path>). Until then that spec's first case may be red.
+
+## What the wider list found
+
+- On the pages, two cured. RUMOURS: r1-ties turns a debt by who truly owes, so a rumour that tells a debt the wrong way round could name a person who does owe, but somebody else; beside the
+  rumour of that second debt the page said one sentence twice ("Evfimia Ivanova owes Yaropolk Valentinov a favour."). Told the wrong way round it now names only one who owes nobody
+  (src/domain/rumors/townRumors.js). No new words; a settlement with such a pair of debts deals another rumour in its place.
+  THE DEVELOPER PAGE'S WORDS BEHIND THE CODES: slips-economy's line for a good that is only talked of as short had no entry (src/lib/suggestionWords.js); it stands under its own name now.
+- src/components/organic/DossierRail.jsx names the two parts of its usage count in words, so the register's test can read them; what is counted is the same.
+- Set to the new truth, the reason on each line: changeLogMakerAlone (the Chronicle's lead ends "Off the record."), wizardBackOrigin (three counts the mocks did not know), searchResultsAsPage (its
+  readers are handed the record as the page hands it: the test had "the head nun" where the site prints "the head priestess"), sampleBothRoads (the late lines are fetched first), storedHookShown and
+  finalRecordCensus (an old event's hook is told as past), defenceTwinLines (a caravans' stop has walls of its own), pdfCureIncomeMixServed (another town, rc-d13-649).
+- institutionsInverted: "Trade dependent" stands only where the imports name the ware (slips-economy), so its settlement brings grain in.
+- tests/generators/selfVouchReceipt.test.js: no settlement read is asked to review any more, so the test writes a contradiction into a born one, a hamlet that calls itself a town, and asks the
+  forge's own check of it.
+- Beside the wider list, the reds that the reports lane listed as older than itself were run by name. Those that are not old (green over the start commit, or red there for another cause) are
+  cured, each a test behind the page: generateWizardFocus, settlementsPanelLibraryLoad (a sample is a link to its page in the Gallery), savesColumnParity (the examples' file reads an id of the
+  table and writes nothing), veilMarksPerProducer (two call sites named: the server's own read, the copy the page shows), voicesSharedWhole (two titles claimed "every"), phoneChromeFloor.census
+  (seven floored lines left: they stand at 14 px at every width), the grid of cultures (two allowances no page needs left the list, 6 to 4).
+  servedStaleAddresses and servedVeilAddresses compared a page still opening, and React's own numbers differ between two draws; they compare the opened page now, and it is the same.
+- Then the test files that no list of the join had ever run were counted (3312) and run by name in parts; about 2000 are read: components, ui, lib and lint whole, half of the rest. Eight reds were
+  the join's: admintrends.smoke (its answer lacked the errors of the last hour), samenessCensus (the recorded examples are records, no pools), styleShorthandLonghand (77 to 75, two boxes left),
+  presumedThings (goalSecretRefusals 18 to 17, slips-economy reworded a line), aiSurfaceSourceScan (the sink of the crash reports named among the calls that carry no model output), and in the
+  source: "grave" left the search's table, for it is a rung of the severity ladder; "graves" finds the same, typed either way (src/domain/search/searchListWords.js); two rows of
+  src/generators/services/serviceCategoryTables.js share a line, for the file had reached its ceiling of 800. The other half runs with the round.
+- THE CHAIR'S: tests/components/pageCensus.walker.test.jsx. Its grid lost P16three for r2s-succession_void-city-0 (lowered here); r2r-metropolis-0 gained P18 and is red, over the start commit too.
+  old-reds STATE-pages.md read it already: the instrument reads a stored count the page does not print, and a row that rises goes in with the chair's word.
 
 ## What is red and why
 
@@ -308,3 +336,5 @@ It happened again on the same day: some searches for a sentence or a module's na
 the reading. Again nothing of them was printed, run or changed. Every search of the join goes through one command now that leaves the nine out by name.
 A third time, after the audit lane: a lint run by hand over the folder tests/lint read negativeAssertionAnchor.walker.test.js with the rest. It printed nothing of it, ran none of its cases and
 changed nothing. The lint by hand names src and single files since; the push hook's own lint is as it always was.
+A fourth, of another kind, on 2026-12-26: a script emptied its own list of tests, and the runner, handed no name, started the whole suite twice in a side tree (25 minutes, then a few) before it was seen.
+The nine closed files were in its reach and may have been run. It was stopped without a result, its log was empty, and nothing of it was read. The runner refuses an empty list and the nine now.

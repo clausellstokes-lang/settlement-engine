@@ -45,7 +45,7 @@ const KEEP = [
   ['B05887', 'r2r-thorp-46', 'Crisis Cutting the Food Supply :: The crops failed'],
   // RE-KEYED BY IDENTITY (BAR4-CORPUS-ECO, 2026-11-16): the true sibling is the same line, its degree word gone (C38176:
   // "thriving" said of the smallest income share in all 70 of the 720 that print it); the town and the row are unchanged.
-  ['03703', 'r2r-city-11', 'Reagents, remedies, and healing potions. People come from nearby settlements to buy them.'],
+  ['03703', 'r2r-city-6', 'Reagents, remedies, and healing potions. People come from nearby settlements to buy them.'], // ROUND 2, wealth: city-11 sells none of it away now; -6 is the lowest of the family that does
   ['15458', 'r2r-city-0', 'Complete production chain in place'],
 ];
 

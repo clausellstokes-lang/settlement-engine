@@ -231,7 +231,8 @@ describe('LAST-VARIETY item 2: the SUPPLY family keeps two admitted lines where 
     expectNoSeedFailures(failures, 'the want slot holds the need list\'s goods');
     // the citadel's dependency is the compound "stone and iron and grain"; its want line names only the stone the list prints
     const citadel = supplyOf('bar0-city-wartime-rand-45', 'npc_citadel', 'short').filter((x) => x.kind === 'want');
-    expect(citadel.map((c) => c.slots.resource)).toEqual(['stone', 'stone']);
+    // ROUND 2, wealth: the list names what the institutions lack, by their own marks: the stone cut, and the ore, and still no grain
+    expect(citadel.map((c) => c.slots.resource)).toEqual(['cut stone and iron ore', 'cut stone and iron ore']);
   });
 
   it('a want line is dealt on a card of the 900, filled with its house and its good', () => {

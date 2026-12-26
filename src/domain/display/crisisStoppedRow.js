@@ -91,7 +91,7 @@ import { serviceRowsOf } from '../dossier/entityLinks.js';
 import { chainCrisisStateShown } from './chainStateShown.js';
 import {
   SERVICE_DEPENDENCE, SERVICE_DEPENDENCE_BY_DESC, CHAIN_DEPENDENCE, INCOME_DEPENDENCE, SERVICE_FREE_OF_HOUSE,
-  SIEGE_TWINS_ON_OFFER, GATES_WORK_HELD_BY_RECORD, TRAVELLERS, GOODS, GATHERINGS, GRAIN, LIVESTOCK, FISH, GAME, INPUT, GATES, FIELD_WORK, IMPORTED_INPUT, INCOME_TRADE_HOUSES, NONE,
+  SIEGE_TWINS_ON_OFFER, GATES_WORK_HELD_BY_RECORD, TRAVELLERS, GOODS, GATHERINGS, GRAIN, LIVESTOCK, FISH, GAME, INPUT, GATES, FIELD_WORK, FREE_TABLE, IMPORTED_INPUT, INCOME_TRADE_HOUSES, NONE,
   IRON, WORKING_ANIMALS, INPUT_IMPORTED_AS, INCOME_REMEDY_HOUSES, INCOME_CLOTH_HOUSES,
 } from '../../data/crisisDependence.js';
 import { canonImports } from '../canonicalAccessors.js';
@@ -165,9 +165,13 @@ export const CURTAILED_BY = Object.freeze({ under_siege: Object.freeze([FIELD_WO
 
 /** The kinds of service a crisis curtails where the row's own line reads it as stopped (`serviceKinds.js`). @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 const CURTAILED_SERVICES = Object.freeze({ under_siege: Object.freeze(['rooms', 'stabling']) });
+/** The incomes a siege curtails where their line reads it as stopped: the people inside still buy and still pay (ROUND 2, trade 1). @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+const CURTAILED_INCOMES = Object.freeze({ under_siege: Object.freeze(['Market Taxes', 'Spellcasting Services']) });
 
 /** The mark kinds that say "Stopped": such a row has no price. @type {ReadonlyArray<string>} */
 const STOPS = Object.freeze(['under_siege', 'slave_revolt', 'occupied']);
+/** Whether a mark of this kind says that nothing of the row goes on. @param {string | null} kind @returns {boolean} */
+export const stopsWhole = (kind) => kind !== null && STOPS.includes(kind);
 
 /** A partial kind's crisis, a crisis's itself. @param {string} kind @returns {string} */
 export function crisisOfMarkKind(kind) {
@@ -213,7 +217,7 @@ function stoppedBy(kind, settlement) {
       ?.economicState?.foodSecurity?.foodRecord?.failedSource;
     // A famine whose record names no source failed "the crops" (foodBalance.js's own hook, FAILED_SOURCE_WORDS' fallback): the grain.
     const food = typeof failed === 'string' ? FOOD_OF_FAILED_SOURCE[failed] : GRAIN;
-    return food ? [food, ...harvestFoodsScarce(settlement, food)] : [];
+    return food ? [food, ...harvestFoodsScarce(settlement, food), FREE_TABLE] : [FREE_TABLE];
   }
   if (kind === 'wartime') {
     // WM1: what the page says the war took, and nothing more
@@ -602,13 +606,16 @@ function crisisOver(settlement, kind, row, crises = stoppingCrisesOf(settlement)
   for (const crisis of crises) {
     if (kind === 'service' && isCrisisTwin(desc, crisis)) continue;
     const stops = stoppedBy(crisis, settlement);
-    if (!deps.some((d) => stops.includes(d))) {
+    // the crops of a place that keeps no herds go on under a siege: that no meat comes in takes nothing from its own harvest
+    const herdsAlone = kind === 'income' && crisis === 'under_siege' && deps.includes(GRAIN);
+    if (!deps.some((d) => stops.includes(d) && !(herdsAlone && d === LIVESTOCK))) {
       // SV8: what the crisis curtails and does not stop; a later crisis that stops the row marks it before this
       const curtails = Object.prototype.hasOwnProperty.call(CURTAILED_BY, crisis) ? CURTAILED_BY[crisis] : NONE;
       if (!curtailed && deps.some((d) => curtails.includes(d))) curtailed = PARTLY_STOPPED_KIND[crisis] ?? null;
       continue;
     }
     if (kind === 'service' && curtailedService(settlement, row, crisis)) { curtailed ??= PARTLY_STOPPED_KIND[crisis]; continue; }
+    if (kind === 'income' && Object.hasOwn(CURTAILED_INCOMES, crisis) && CURTAILED_INCOMES[crisis].includes(String(row.source))) { curtailed ??= PARTLY_STOPPED_KIND[crisis]; continue; }
     if (kind === 'house' && Object.prototype.hasOwnProperty.call(PARTLY_STOPPED_KIND, crisis) && houseRowGoesOn(settlement, row, crisis, crises)) return PARTLY_STOPPED_KIND[crisis];
     return crisis;
   }
@@ -636,7 +643,7 @@ function incomeHouseKind(settlement, income, crises) {
  * @param {object | null | undefined} settlement @param {Record<string, unknown> | null | undefined} income
  * @returns {Array<Record<string, unknown>>}
  */
-function incomeTradeHousesOf(settlement, income) {
+export function incomeTradeHousesOf(settlement, income) {
   const title = typeof income?.source === 'string' ? income.source.trim() : '';
   const ids = Object.prototype.hasOwnProperty.call(INCOME_TRADE_HOUSES, title) ? INCOME_TRADE_HOUSES[title]
     : Object.prototype.hasOwnProperty.call(INCOME_REMEDY_HOUSES, title) ? INCOME_REMEDY_HOUSES[title] // BAR5-MARKS: the remedies' shares
@@ -777,13 +784,16 @@ function lackOfIncome(s, income, crises) {
   if (isCustom(income) || houses.length === 0) return null;
   /** @type {Supply[]} */
   const lacks = [];
+  let curtailed = false; // one that a crisis only curtails still works a part
   for (const house of houses) {
     const lack = supplyOfHouse(s, house.name);
-    if (lack && lack.state !== 'bought') lacks.push(lack);
-    else if (!crisisOfRow(s, 'house', house, crises) && !ventureOf(s, house.name)) return null; // an institution at work
+    if (lack && lack.state !== 'bought') { lacks.push(lack); continue; }
+    const crisis = crisisOfRow(s, 'house', house, crises);
+    if (!crisis && !ventureOf(s, house.name)) return null; // an institution at work
+    if (crisis && !stopsWhole(crisis)) curtailed = true;
   }
   if (lacks.length === 0) return null;
-  return said({ state: lacks.every((l) => l.state === 'stopped') ? 'stopped' : 'short', nouns: lacks.flatMap((l) => l.nouns) });
+  return said({ state: !curtailed && lacks.every((l) => l.state === 'stopped') ? 'stopped' : 'short', nouns: lacks.flatMap((l) => l.nouns) });
 }
 
 /** @param {Rec} s @returns {boolean} the settlement keeps an account of goods */

@@ -150,6 +150,7 @@ export const NON_AI_CLIENT_TRANSPORTS = Object.freeze({
   'create-customer-portal':  'Stripe billing portal link minting. No model call.',
   'founder-transfer':        'the founder-seat transfer/buyback state machine. No model call.',
   'ingest-events':           'the analytics event sink. No model call.',
+  'log-client-error':        'the sink of the browser\'s crash reports (reports, 2026-12-25: a production build sends them by its own address). No model call.',
   'og-image':                'the social share-card renderer. No model call.',
   'send-email':              'transactional lifecycle email dispatch. No model call.',
   'verify-checkout-session': 'post-checkout entitlement verification. No model call.',

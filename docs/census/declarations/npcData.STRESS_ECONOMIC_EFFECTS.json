@@ -2706,7 +2706,7 @@
     },
     {
       "id": "family_complication.tension#6",
-      "text": "{A}'s rivals have learned that {B} is family, and have started asking {B} questions.",
+      "text": "{A}'s rivals have started asking {B} questions, since the two are family.",
       "needs": [],
       "excludes": [],
       "crisis": [],

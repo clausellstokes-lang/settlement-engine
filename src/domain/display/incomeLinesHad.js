@@ -2,7 +2,8 @@
  * domain/display/incomeLinesHad.js: AN INCOME'S LINE THAT LEANS ON THE PLACE'S OWN GOODS, HELD AGAINST THE GOODS. The forge picks "Local ore feeds the smithy, so
  * metalwork here does not depend on the trade route." by one good nearby. The work needs a second: charcoal for the ore, a mine at the coal, salt for the fish, dyes
  * for the cloth, a standing wood and a saw for the planks, a quarry at work for the stone. Here every line of the table asks for all of them on the settlement as it stands today, so that it holds at a birth and after every change; where one
- * is bought, short or gone, the plainer line of the same trade stands in its place. Read at print by `economicsCrisisMarks.js :: incomeDescShown`; nothing is stored.
+ * is bought, short or gone, the plainer line of the same trade stands in its place. Read at print by `economicsCrisisMarks.js :: incomeDescShown`,
+ * after `incomeSoldAway.js` has asked the exports; nothing is stored.
  *
  * Pure: no draw, no clock, no write.
  * @enforced-by tests/domain/coherence/round1EconomyMusts.test.js
@@ -18,6 +19,7 @@ import {
   ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, METAL_WORKED_LINE, QUARRY_LINE,
   QUARRY_OWN_LINE, TIMBER_BOUGHT_LINE, TIMBER_LINE, TIMBER_MANAGED_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE,
 } from './incomeOrdinaryLines.js';
+import { TIMBER_SOLD_HERE_LINE, soldAwayLineIn } from './incomeSoldAway.js';
 
 /** @typedef {{ config?: Record<string, unknown> | null, economicState?: { primaryExports?: unknown } | null, institutions?: unknown } | null | undefined} Town */
 
@@ -34,8 +36,6 @@ const coalDug = (town) => {
 };
 /** An institution stands here. @param {Town} town @param {string} id the catalogue's */
 const stands = (town, id) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).some((i) => idOfHouse(i) === id);
-/** Something of this name is sold out of the place. @param {Town} town @param {RegExp} name */
-const sold = (town, name) => { const out = town?.economicState?.primaryExports; return Array.isArray(out) && out.some((line) => name.test(String(line))); };
 
 /** One of these institutions stands here and has not stopped. @param {Town} town @param {ReadonlySet<string>} ids */
 const atWork = (town, ids) => {
@@ -54,28 +54,30 @@ const groundGives = (town, good) => {
 const timberSaid = (town, line, sawn = false) => {
   if (sawn && lackedHere(town, ['timber'])) return TIMBER_SHORT_LINE;
   if (!groundGives(town, 'timber')) return wareBroughtIn(town, 'timber') !== null ? TIMBER_BOUGHT_LINE : line;
-  return !sawn || atWork(town, SAWMILLS) ? line : line === TIMBER_LINE ? TIMBER_MANAGED_LINE : TIMBER_PLAIN_LINE;
+  return !sawn || atWork(town, SAWMILLS) ? line : line === TIMBER_LINE ? TIMBER_MANAGED_LINE : String(soldAwayLineIn(TIMBER_PLAIN_LINE, town));
 };
 
-/** A line on the stone of the place: whether any of it is sold; no line where no quarry works. @param {Town} town */
+/** A line on the stone that is sold: no line where no quarry works, and no steady income where the stone is worked out or lacked. @param {Town} town */
 const quarrySaid = (town) => {
   if (!atWork(town, QUARRIES)) return '';
-  return groundGives(town, 'stone') && !lackedHere(town, ['stone', 'cut_stone']) && sold(town, /stone|marble|granite|slate/i) ? QUARRY_LINE : QUARRY_OWN_LINE;
+  return groundGives(town, 'stone') && !lackedHere(town, ['stone', 'cut_stone']) ? QUARRY_LINE : QUARRY_OWN_LINE;
 };
 
 /** Each line: the one that stands today, in its own words or in the plainer ones. @type {Readonly<Record<string, (town: Town) => string>>} */
 const HELD = Object.freeze({
   [LOCAL_ORE_LINE]: (town) => (hadHere(town, IRON) && hadHere(town, FUEL) ? LOCAL_ORE_LINE : METAL_WORKED_LINE),
   [LOCAL_COAL_LINE]: (town) => (coalDug(town) && !lackedHere(town, FUEL) && wareBroughtIn(town, 'bar_iron') !== null ? LOCAL_COAL_LINE : METAL_WORKED_LINE),
-  [WOOL_LOCAL_LINE]: (town) => (!hadHere(town, ['wool']) ? CLOTH_WORKED_LINE : lackedHere(town, ['dyes']) || !sold(town, /cloth|textile|wool/i) ? WOOL_LOCAL_WORKED_LINE : WOOL_LOCAL_LINE),
+  [WOOL_LOCAL_LINE]: (town) => (!hadHere(town, ['wool']) ? CLOTH_WORKED_LINE : lackedHere(town, ['dyes']) ? WOOL_LOCAL_WORKED_LINE : WOOL_LOCAL_LINE),
   [WOOL_LOCAL_WORKED_LINE]: (town) => (hadHere(town, ['wool']) ? WOOL_LOCAL_WORKED_LINE : CLOTH_WORKED_LINE),
   [ALCHEMIST_SUPPLEMENTS_LINE]: (town) => (stands(town, 'alchemist_shop') && !stands(town, 'alchemist_quarter') ? ALCHEMIST_SUPPLEMENTS_LINE : REMEDIES_LINE),
   [TIMBER_LINE]: (town) => timberSaid(town, TIMBER_LINE, true),
   [TIMBER_SAWN_LINE]: (town) => timberSaid(town, TIMBER_SAWN_LINE, true),
   [TIMBER_MANAGED_LINE]: (town) => timberSaid(town, TIMBER_MANAGED_LINE),
   [TIMBER_PLAIN_LINE]: (town) => timberSaid(town, TIMBER_PLAIN_LINE),
+  [TIMBER_SOLD_HERE_LINE]: (town) => timberSaid(town, TIMBER_SOLD_HERE_LINE),
   [QUARRY_LINE]: quarrySaid,
-  [FISH_EXPORT_LINE]: (town) => (lackedHere(town, ['salt']) || !sold(town, /\bsalt(?:ed)? fish\b/i) ? FISH_LANDED_LINE : FISH_EXPORT_LINE),
+  [QUARRY_OWN_LINE]: (town) => (atWork(town, QUARRIES) ? QUARRY_OWN_LINE : ''),
+  [FISH_EXPORT_LINE]: (town) => (lackedHere(town, ['salt']) ? FISH_LANDED_LINE : FISH_EXPORT_LINE),
 });
 
 /** @template T @param {T} line an income's line @param {unknown} town the settlement as it stands @returns {T | string} */

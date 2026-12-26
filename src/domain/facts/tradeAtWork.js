@@ -100,7 +100,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 import { housesOnSpentGround, housesShortOf, ownGroundHeld, worksTheGround } from './houseInputAtHand.js';
 import { canonExports, canonImports } from '../canonicalAccessors.js';
-import { crisisOf } from './crisisKind.js';
+import { crisisOf } from './crisisKind.js'; import { accountMarksOf } from './accountMarks.js';
 import { houseDependenceOf } from '../../data/crisisDependence.js'; // BAR8-SCENES (item 1a): the dependence table's own reader (the lazy table houseInputAtHand.js reads)
 import { FIELD_WORK, GATES, GATES_WORK_HELD_BY_RECORD, GOODS, IMPORTED_INPUT, LIVESTOCK, SERVICE_DEPENDENCE, SERVICE_FREE_OF_HOUSE, SIEGE_TWINS_ON_OFFER, TRAVELLERS } from '../../data/crisisDependence.js'; // FAULTS-WATCH item 4 (a): the siege's stop, in the table's own words
 import { crisesActOn } from '../../data/crisisServices.js'; // the settled table: which services a crisis stops, where services have prices
@@ -110,6 +110,7 @@ import { ironAtHandOf } from './ironAtHand.js'; // BAR8-SCENES (item 1b): the ir
 import { warHoldsIron } from './warIronHook.js'; // BAR8-SCENES (item 1b): the war's hold on the iron, the iron hook's own predicate (EG1: import-free)
 import { GROUND_YIELD, idOfHouse, sourceStoryOf, usedGroundOf } from './supplyStory.js'; // BAR8-SCENES (item 1c): the fish story
 import { SOURCE_GROUNDS, TAKERS } from './houseKinds.js';
+import { FOOD_SOURCE_GROUND } from '../../data/foodSourceGrounds.js';
 import { chainCarrierOf } from './chainCarrier.js'; // LAST-DECLARE item 3 (LR5): the chain's crisis state lives here (below)
 import { ACCESS_ONLY, liveInstitutionNames } from './institutions.js'; // LAST-DECLARE item 3 (LR5)
 import { catalogIdForName } from '../../data/institutionalCatalog.js'; // BAR8-DESKS-2 (BR34): the building houses, by catalogue id
@@ -214,6 +215,25 @@ function goodAtWork(record, good) {
   if (listed && arr(canonExports(/** @type {Parameters<typeof canonExports>[0]} */ (record))).some((x) => listed.test(itemText(x)))) return true;
   if (listed && good.imported && !crisisOf(record).has('under_siege') && arr(canonImports(/** @type {Parameters<typeof canonImports>[0]} */ (record))).some((x) => listed.test(itemText(x)))) return true;
   return false;
+}
+
+/** The trades a keeper's line may tell of work under way in (`data/people/titleSecretsPresentations.js`). */
+export const TRADES_AT_A_STAND = Object.freeze(['ironwork', 'cloth', 'woodwork', 'herbs']);
+/**
+ * ROUND 2, trade 15 (new vocabulary, vetoable by the owner): `trade at a stand: <trade>`: houses of the trade stand here, and the account of goods or a siege
+ * has stopped every one of them. False where one works, though it be with less, where none stands, and in a record that keeps no account: a line is
+ * refused only by a stop the page itself prints.
+ * @param {unknown} record @param {string} key one of `TRADES_AT_A_STAND` @returns {boolean | undefined}
+ */
+export function tradeAtAStandOf(record, key) {
+  if (!record || typeof record !== 'object' || !TRADES_AT_A_STAND.includes(key)) return undefined;
+  const words = /** @type {Record<string, { houses: ReadonlyArray<string> }>} */ (GOOD_TRADES)[key].houses;
+  const makers = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).filter((inst) => {
+    const name = String(nativeSemanticName(/** @type {object} */ (inst)) || /** @type {{ name?: unknown }} */ (inst)?.name || '').toLowerCase();
+    return !name.startsWith('access to') && words.some((w) => atWordStart(w, name));
+  });
+  const stopped = new Set((accountMarksOf(record) ?? []).filter(({ state }) => state === 'stopped').map(({ house }) => house));
+  return makers.length > 0 && makers.every((h) => stopped.has(rosterName(h)) || houseStoppedBySiege(record, h));
 }
 
 /**
@@ -469,14 +489,7 @@ function fishTakenHere(record) {
 /** The state a card prints as nothing: no chip (W2-C-LEAVES-4 item 1). */
 export const NO_STATE_SHOWN = '';
 
-/** The ground each food source of the food record is grown, grazed, fished or hunted on (`generators/foodLand.js`). */
-export const FOOD_SOURCE_GROUND = Object.freeze({
-  grain: Object.freeze(['grain_fields', 'fertile_floodplain']),
-  livestock: Object.freeze(['grazing_land', 'alpine_pasture']),
-  fish: Object.freeze(['fishing_grounds', 'river_fish']),
-  mill: Object.freeze(['river_mills']),
-  game: Object.freeze(['hunting_grounds']),
-});
+export { FOOD_SOURCE_GROUND };
 
 /** The chain that prints no state in a siege, as one worked only through a neighbour's house. */
 const ESCORT_CHAIN = 'adventuring_escort';

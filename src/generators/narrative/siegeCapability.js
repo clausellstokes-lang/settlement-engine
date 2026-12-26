@@ -68,3 +68,20 @@ export const generateSiegeCapability = (
     punctuatedTension
   );
 };
+
+/**
+ * The store's plural event names: the two a page prints as one thing (domain/display/historyShown.js :: EVENT_NAMES_SHOWN, whose keys they
+ * are; tests/generators/eventVerb.test.js holds the two lists to each other). Written here and not read from that file: the first page loads
+ * it, and a generator that imported it would carry this side of the forge onto the first page (tests/build).
+ */
+export const PLURAL_EVENT_NAMES = Object.freeze(['The Plague Years', 'The Heresy Trials']);
+
+/**
+ * THE VERB AN EVENT'S NAME TAKES (the chair's order of 2026-12-25): "is" for one thing, "are" where the name is one of the store's plural
+ * names. With or without its article. A page that prints such a name as one thing sets the verb to it again (historyShown.js :: `spelled`).
+ * @param {unknown} name @param {string} [one] @param {string} [many] @returns {string}
+ */
+export function eventVerb(name, one = 'is', many = 'are') {
+  const bare = String(name ?? '').trim().replace(/^(?:the|a|an)\s+/i, '').toLowerCase();
+  return PLURAL_EVENT_NAMES.some((plural) => plural.replace(/^The\s+/, '').toLowerCase() === bare) ? many : one;
+}

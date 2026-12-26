@@ -127,9 +127,11 @@ describe('TAIL-HOUSES-5 batch 8: the late re-read reaches a house description (H
     // 2026-12-25, by the chair's word: 38 → 40, the brewery's two varied lines that sell across the region
     expect(Object.keys(DESC_LATE_SIBLINGS)).toHaveLength(40);
     for (const [key, set] of Object.entries(DESC_LATE_SIBLINGS)) {
-      expect(set).toHaveLength(2);
+      // ROUND 2, wealth: the brewery's twin serves a siege and any other day; the sentence it had for a siege stands behind it, never drawn again,
+      // so that an older settlement that stores it is still read back to its original when the siege is taken away
+      expect(set).toHaveLength(set.some((l) => /while the siege holds the roads none of it goes further/.test(l.text)) ? 3 : 2);
       expect(set[0].text).toBe(key);
-      expect(set[1].twinOf).toBe(key);
+      expect(set.slice(1).every((l) => l.twinOf === key), key).toBe(true);
       expect(Object.prototype.hasOwnProperty.call(DESC_VARIANT_COLOUR_DECLARATIONS, key), key).toBe(false);
     }
   });

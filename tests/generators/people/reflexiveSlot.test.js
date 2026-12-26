@@ -2,7 +2,7 @@
  * reflexiveSlot.test.js — E8 (WORDS-1; the tenth chair's PRERELEASE-LIST row E8; the ninth chair's N26, amended by N28):
  * A REFLEXIVE SLOT IN THE TEMPLATES. A composed line whose reflexive binds ONE person the record genders writes that
  * person's own form ("himself", "herself"), never the they-form: "… an introduction he would rather keep to himself",
- * "Find a patron among those who lead the Guild, and make herself useful to them." Measured on the cures tip 0ec96f13d
+ * "Make herself useful to one of those who lead the Guild." Measured on the cures tip 0ec96f13d
  * (`docs/chair/2026-11-24/tenth/gen/words-1/tools/e8-records.mjs`, `e8-classes.mjs`, the hand-classed table): the tie
  * printed "themselves" for a gendered end on 157 places of C and 158 of V; the want line on 466 cards of C, 433 of V.
  * THE ORACLE is the raw record: the bound card's own `gender`, the card found by the name the line prints (the tie's
@@ -20,7 +20,7 @@ const OWN = Object.freeze({ male: 'himself', female: 'herself' });
 // (POWER.corrupted.long "Set the terms … themselves" keeps its they-form: its text is a banked red line of the shrink-only
 // `tests/lint/samenessHideable.existingReds.json`, which no door re-takes; named in WORDS-1's E8 hand-in)
 const BOUND_WANTS = [
-  /^Find a patron among those who lead .+, and make (\w+) useful to them\.$/,
+  /^Make (\w+) useful to one of those who lead .+\.$/,
 ];
 /** the bound tie line (mutual_leverage.tension[12]): the second card asked, its reflexive captured */
 const BOUND_TIE = /^(.+?) has asked (.+?) for an introduction (.+?) would rather keep to (\w+)\.$/;

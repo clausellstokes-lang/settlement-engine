@@ -57,41 +57,41 @@ export const FOOD_CULTURE = Object.freeze({
   ]),
   surplus: frozen([
     { id: 'S0', text: 'Few households go to bed hungry, and there is no lack of bread and broth.', needs: ['grain'] },
-    { id: 'S1', text: 'There is more than enough to eat here, even for the poorest.', needs: [] },
+    { id: 'S1', text: 'There is more than enough to eat here, even for the poorest.', needs: [], excludes: ['theft for want'] },
     { id: 'S2', text: 'Food is plentiful, and a guest is fed without anyone counting the cost.', needs: [], excludes: ['famine'] },
     { id: 'S3', text: 'Plain food is plentiful here, and second helpings are not begrudged.', needs: [], excludes: ['famine'] },
     { id: 'S4', text: 'Most households eat well, and what is left over is shared or put by.', needs: ['stores: ≥ 3'] }, // SURVEY S-D F2 (the chair's 15:45): it says stores are kept, the same side as the Economics tail
-    { id: 'S5', text: 'The place grows more than it eats, so every household has plenty.', needs: ['food surplus'] },
+    { id: 'S5', text: 'The place grows more than it eats, so every household has plenty.', needs: ['food surplus'], excludes: ['theft for want'] },
     { id: 'S6', text: 'Fish is eaten fresh most days, and there is plenty of it.', needs: ['fish'] },
     { id: 'S7', text: 'There is fresh bread every day, and plenty of it to go round.', needs: ['grain'] },
     { id: 'S8', text: 'Most meals have meat in them, and there is no shortage of it.', needs: ['livestock'] },
     { id: 'S9', text: 'Game is often in the pot, since the hunters bring in more than enough.', needs: ['game'] },
     { id: 'S11', text: 'People here eat well and can afford to. Even an ordinary supper has something extra in it.', needs: ['prosperity: ≥ comfortable'] },
-    { id: 'S12', text: 'People have little money here, but nobody goes short of food.', needs: ['prosperity: ≤ poor'] },
+    { id: 'S12', text: 'People have little money here, but nobody goes short of food.', needs: ['prosperity: ≤ poor'], excludes: ['theft for want'] },
   ]),
   adequate: frozen([
     { id: 'A0', text: 'Most people live on grain bread and turnip-and-onion stew. There is meat at festivals and on the wealthier streets.', needs: ['grain', 'livestock', 'tier: ≥ village'] },
     { id: 'A1', text: 'There is enough to eat, if nobody asks for much more than the day needs.', needs: [] },
     { id: 'A2', text: 'Meals are plain and filling, and little goes to waste.', needs: [] },
     { id: 'A3', text: 'Most households have simple food, and enough of it.', needs: [], excludes: ['food: = pressured'] },
-    { id: 'A4', text: 'Every household has enough to eat, and not much left over.', needs: [], excludes: ['food: = pressured'] }, // CURE-118 (3), G45 (8): every household has enough, A7's claim
+    { id: 'A4', text: 'Every household has enough to eat, and not much left over.', needs: [], excludes: ['theft for want', 'food surplus', 'food: = pressured'] }, // CURE-118 (3), G45 (8): every household has enough, A7's claim
     { id: 'A5', text: 'Most days there is a simple stew, and whatever else can be had.', needs: [] },
     { id: 'A6', text: 'Supper is a pot of stew over the fire, and there is usually enough to go round.', needs: [] },
-    { id: 'A7', text: 'Nobody here goes hungry, though few eat richly.', needs: ['prosperity: < comfortable'], excludes: ['food: = pressured'] }, // WORDS-2, G6 #8: a printed Pressured says the place falls short
+    { id: 'A7', text: 'Nobody here goes hungry, though few eat richly.', needs: ['prosperity: < comfortable'], excludes: ['theft for want', 'food: = pressured'] }, // WORDS-2, G6 #8: a printed Pressured says the place falls short
     { id: 'A8', text: 'Most meals here are fish, fresh or dried.', needs: ['fish'] },
     { id: 'A9', text: 'People live mostly on bread, with whatever else they can add to it.', needs: ['grain'] },
     { id: 'A10', text: 'What the hunters bring home goes into the common pot and is made to last.', needs: ['game'] },
     { id: 'A11', text: 'What the herds give fills out plain meals.', needs: ['livestock'] },
     { id: 'A12', text: 'The grain has to be bought in, so bread is never wasted.', needs: ['grain imported'] },
-    { id: 'A14', text: 'The better-off eat well. The rest eat plain food, but they have enough.', needs: ['tier: ≥ village'], excludes: ['food: = pressured'] }, // CURE-118 (3): as A4
+    { id: 'A14', text: 'The better-off eat well. The rest eat plain food, but they have enough.', needs: ['tier: ≥ village'], excludes: ['theft for want', 'food: = pressured'] }, // CURE-118 (3): as A4
     { id: 'A15', text: 'Ordinary suppers here have a little more in them than plain fare elsewhere.', needs: ['prosperity: ≥ comfortable'] },
-    { id: 'A16', text: 'Money is short, so meals are plain, but nobody goes without.', needs: ['prosperity: ≤ poor'], excludes: ['food: = pressured'] }, // WORDS-2, G6 #8: as A7
+    { id: 'A16', text: 'Money is short, so meals are plain, but nobody goes without.', needs: ['prosperity: ≤ poor'], excludes: ['theft for want', 'food: = pressured'] }, // WORDS-2, G6 #8: as A7
   ]),
   strained: frozen([
     { id: 'T1', text: 'Food is tight, so households stretch what they have.', needs: [] },
     { id: 'T2', text: 'There is less to eat than people would like, and nothing is thrown away.', needs: [] },
     { id: 'T3', text: 'Portions are small, and the stew is often thin.', needs: [] },
-    { id: 'T4', text: 'Most households get by, with little to spare at the end of the day.', needs: [], excludes: ['famine'] },
+    { id: 'T4', text: 'Most households get by, with little to spare at the end of the day.', needs: [], excludes: ['famine', 'food surplus'] },
     { id: 'T5', text: 'People make do with plain stew and whatever can be found to put in it.', needs: [] },
     { id: 'T6', text: 'There is enough to keep going, but not enough to feel easy.', needs: [] },
     { id: 'T7', text: 'Food costs more than most people can comfortably pay, so they buy less of it.', needs: ['market', 'dear food'] },

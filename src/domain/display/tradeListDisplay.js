@@ -183,7 +183,7 @@ export function revenuesOffTheLists(settlement) {
  *   resourceAnalysis?: { imports?: unknown } | null,
  *   institutions?: ReadonlyArray<unknown> | null,
  * } | null | undefined} settlement
- * @returns {{ arriving: string[], needed: string[] }} the raw items of each, in the order the record gives them
+ * @returns {{ arriving: string[], needed: string[], wanted: string[] }} the raw items of each, in the order the record gives them; `wanted`: the needs its institutions name
  */
 export function importsAsPrinted(settlement) {
   const eco = settlement?.economicState || {};
@@ -200,8 +200,10 @@ export function importsAsPrinted(settlement) {
   // the line where the town exports the good, produces it locally (as printed, `localProductionAsPrinted`), or a
   // working chain of the record makes it (its resource, its outputs, its name), matched as an import is (`needMetBy`).
   const made = madeHere(/** @type {Parameters<typeof madeHere>[0]} */ (settlement));
+  const bought = boughtByRecord(settlement); // a good left off the list because it is made here is no need either
+  const wanted = houseWantsOf(settlement, bought); // ROUND 2, wealth: what the institutions that stand are short of, and nothing brings
   return {
-    arriving,
+    arriving, wanted,
     // W2-C-LEAVES item 4(b): a need an arriving import already meets UNDER ANOTHER NAME is not a need left unmet
     // (`needMetBy`: "luxury goods" beside "Luxury textiles and exotic goods", "iron ore" beside "Iron").
     // BAR8 J-INCOME item 3 (11a.imported): a need a gap row of kind `imported` answers ("Smelter runs on imported iron ore",
@@ -212,9 +214,9 @@ export function importsAsPrinted(settlement) {
     // RULING-R (the eleventh chair, 2026-11-27), R8 luxury: a need the place's OWN resources supply (a commodity the Resources
     // tab lists for it, `commoditiesShown.js :: commoditiesShown`, not marked failed) is not printed as unmet, matched as an
     // import is (`needMetBy`): "luxury goods" beside the "luxury" of its gemstone deposits or precious-metal veins.
-    needed: kept.filter((x) => !fromTrade.has(x) && !arriving.some((imp) => needMetBy(x, imp)) && !made.some((m) => needMetBy(x, m))
+    needed: withHouseWants(wanted, kept.filter((x) => !fromTrade.has(x) && !bought.some((imp) => needMetBy(x, imp)) && !made.some((m) => needMetBy(x, m))
       && !importedByGapRow(settlement).some((g) => needMetBy(x, g)) && !dealtInHere(settlement).some((g) => needMetBy(x, g))
-      && !ownCommodities(settlement).some((c) => needMetBy(x, c))),
+      && !ownCommodities(settlement).some((c) => needMetBy(x, c)))),
   };
 }
 
@@ -325,7 +327,7 @@ export function needMetBy(need, imp) {
   if (needWords.some((w) => LUXURY_NEED.includes(w)) && LUXURY_WARE.test(imp.replace(/\([^)]*\)/g, ' '))) return true; // ROUND 1, wealth: a luxury by its own name meets the class word
   if (WORKED_GOOD.test(imp)) return false;
   const asked = familiesOf(needWords);
-  for (const [w, fams] of Object.entries(NEED_WIDE_WORDS)) if (needWords.includes(w)) for (const f of fams) asked.add(f);
+  if (!asked.size) for (const [w, fams] of Object.entries(NEED_WIDE_WORDS)) if (needWords.includes(w)) for (const f of fams) asked.add(f);
   if (!asked.size) return false;
   const have = familiesOf(wordsOf(imp));
   return [...asked].some((f) => have.has(f));
@@ -377,6 +379,7 @@ export function localProductionAsPrinted(settlement, options = {}) {
     if (halfWayDeniedHere(settlement, item)) return false; // SEAM-ECON item 4: the card's half-way reading
     if (everyMakerShortHere(settlement, item)) return false; // BAR7-ECON item 5 (8j.local): every maker marked short
     if (!pillBorneOut(raw, 'local', settlement)) return false; // W2-C-LEAVES-4 item 2: the one pill reader (below)
+    if (sourceGoneHere(settlement, raw, 'local')) return false; // ROUND 2, trade 2: a ground worked out or failed gives nothing to make it of
     if (outputs.has(raw.toLowerCase())) return made.has(raw.toLowerCase());
     const keys = yieldingHere(item, storedGrounds); // RULING 123-C2-1: the catalogue's grounds and the record's own
     const makers = HOUSE_MAKES[item];
@@ -387,7 +390,20 @@ export function localProductionAsPrinted(settlement, options = {}) {
   });
   const printed = withMagicRule(displayTradeList(kept, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }), settlement, options); // MS-1 (the chair's word "LOCAL")
   // Row 620: one thing is named once ("Honey" beside "Honey and beeswax").
-  return printed.some((x) => x.toLowerCase() === 'honey and beeswax') ? printed.filter((x) => x.toLowerCase() !== 'honey') : printed;
+  return namedOnce(printed.some((x) => x.toLowerCase() === 'honey and beeswax') ? printed.filter((x) => x.toLowerCase() !== 'honey') : printed);
+}
+/**
+ * One good stands once in the list of what is made here, whichever table names it (ROUND 2, trade 13): the ground's bare word ("flour", "honey", "iron") leaves
+ * where another entry names the same ware by a longer name that holds the word ("Flour and meal", "Wild honey"). "Milled flour" is flour.
+ * @param {string[]} list @returns {string[]}
+ */
+function namedOnce(list) {
+  const bareOf = (/** @type {string} */ label) => fold(label).replace(/_/g, ' ').replace(/^milled (?=flour$)/, '');
+  const wareOf = (/** @type {string} */ label) => { const wares = waresOfLabel(label); return wares.length === 1 ? wares[0] : null; };
+  return list.filter((label) => {
+    const ware = wareOf(label), word = bareOf(label);
+    return ware === null || word.includes(' ') || !list.some((other) => other !== label && bareOf(other) !== word && wareOf(other) === ware && fold(other).split(/[^a-z]+/).includes(word));
+  });
 }
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { chainPrintName } from './chainPrintName.js';
@@ -834,6 +850,7 @@ export function exportsAsPrinted(settlement, options = {}) {
     .filter((raw) => !(scarce && HARVEST_CROP_GOOD.test(fold(tradeMarkOf(raw).label))))
     .filter((raw) => !halfWayDeniedHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // SEAM-ECON item 4
     .filter((raw) => !everyMakerShortHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // BAR7-ECON item 5 (8j.exports)
+    .filter((raw) => !sourceGoneHere(settlement, raw, 'exports')) // ROUND 2, trade 2
     .map((raw) => pillAsPrinted(raw, 'exports', settlement))
     .filter((x) => x !== null && !seen.has(fold(tradeMarkOf(x).label)) && !!seen.add(fold(tradeMarkOf(x).label)))
     .map(String), settlement, { ...options, makersToo: true }), settlement);
@@ -1086,17 +1103,38 @@ import { crisisOf } from '../facts/crisisKind.js';
  *   · `imports`: what trade brings in (`importsAsPrinted(s).arriving`), and NOTHING where a siege in force stops trade
  *     (`chainStateShown.js :: tradeStoppedHere`, #169: the tab leaves its Imports heading out; `tradeStopped` says so);
  *   · `needed`: a need no import meets (the tab prints it apart, as a need not met);
- *   · `local`: `localProductionAsPrinted`.
+ *   · `local`: `localProductionAsPrinted`, and every good the Exports sell as the settlement's own (`withGoodsSoldAsOwn`).
  * Display only: the record's lists do not change.
  * @param {Parameters<typeof exportsAsPrinted>[0] & Parameters<typeof importsAsPrinted>[0]} settlement the record
  * @param {{ audience?: 'owner' | 'player' }} [options] MS-1: the surface's audience for the magic rule (default 'player')
- * @returns {{ exports: string[], arriving: string[], imports: string[], needed: string[], local: string[], tradeStopped: boolean }}
+ * @returns {{ exports: string[], arriving: string[], imports: string[], needed: string[], wanted: string[], local: string[], won: string[], tradeStopped: boolean }} `won`: what the record says is made here, before the goods sold as its own join it
  */
 export function tradeListsAsPrinted(settlement, options = {}) {
-  const { arriving, needed } = importsAsPrinted(settlement);
+  const { arriving, needed, wanted } = importsAsPrinted(settlement);
   const tradeStopped = tradeStoppedHere(settlement);
-  return { exports: exportsAsPrinted(settlement, options), arriving, imports: tradeStopped ? [] : arriving, needed, local: localProductionAsPrinted(settlement, options), tradeStopped };
+  const exports = exportsAsPrinted(settlement, options), won = localProductionAsPrinted(settlement, options);
+  return { exports, arriving, imports: tradeStopped ? [] : arriving, needed, wanted, local: withGoodsSoldAsOwn(won, exports), won, tradeStopped };
 }
+
+/**
+ * SOLD AS ITS OWN, MADE NOWHERE (ROUND 2, wealth; the chair's word; vetoable by the owner). "Produced locally" is whole for what the settlement sells: a
+ * good under Exports with no mark of passing through stands there too, under its printed name. A service that names no ware is offered and not made,
+ * so it stays with the services. One thing is named once: where the record's own word for the ware stands there already, the name the Exports print takes its place; and a
+ * ware the Exports say only passes through is not named as made here.
+ * @param {string[]} local what the record says is made here @param {ReadonlyArray<string>} exports the exports as printed @returns {string[]}
+ */
+function withGoodsSoldAsOwn(local, exports) {
+  const said = exports.map((raw) => ({ label: tradeMarkOf(raw).label, passes: tradeMarkOf(raw).kinds.includes('transit') }));
+  const own = said.filter(({ label, passes }) => !passes && (outputKindOf(label) === 'ware' || waresOfLabel(label).length > 0)).map(({ label }) => label);
+  const names = new Set(own.map(fold)), sold = new Set(own.flatMap(waresOfLabel));
+  const passing = new Set(said.filter(({ passes }) => passes).map(({ label }) => fold(label)));
+  const kept = local.filter((raw) => {
+    const name = fold(raw.replace(/_/g, ' ')), wares = waresOfLabel(raw);
+    return !names.has(name) && !passing.has(name) && !(wares.length > 0 && wares.every((ware) => sold.has(ware)));
+  });
+  return [...kept, ...own.filter((label, i) => own.findIndex((other) => fold(other) === fold(label)) === i)];
+}
+import { outputKindOf } from '../../data/townOffers.js';
 import { tradeStoppedHere } from './chainStateShown.js';
 
 
@@ -1387,6 +1425,7 @@ import { courtHoldersOf } from '../facts/defence.js'; // SLIPS (101): the court 
 import { LUXURY_NEED, LUXURY_WARE } from '../facts/criticalImportBroughtIn.js'; // at the end of the file, so no cited line moves
 import { waresOfLabel } from '../supply/goodsTownInputs.js';
 import { sellsOwnGrain } from '../foodways.js';
+import { houseWantsOf, withHouseWants } from '../facts/needNotBroughtIn.js';
 
 /** How many goods a settlement's list of imports holds, by size (`data/goodsTable.js :: GOODS_NUMBERS.listLengthBought`; the test holds the two together). */
 export const IMPORTS_LISTED = Object.freeze({ thorp: 2, hamlet: 3, village: 5, town: 9, city: 12, metropolis: 13 });
@@ -1434,3 +1473,15 @@ function importsBesideTheRest(arriving, settlement) {
   const least = free.filter(({ label }) => !waresOfLabel(label).some((w) => outside.has(w))).pop() ?? free.pop();
   return least ? [...list.filter((_, at) => at !== least.at), staple] : list;
 }
+
+/**
+ * Whether the good a list names comes of a ground here that gives nothing now (`supply/sourceGone.js`). What the maker put on the exports stays, and what passes through is no
+ * ground's of this place. @param {unknown} settlement @param {string} raw @param {'local' | 'exports'} side @returns {boolean}
+ */
+function sourceGoneHere(settlement, raw, side) {
+  const { label, kinds } = tradeMarkOf(raw);
+  if (kinds.includes('transit') || (side === 'exports' && addedByMaker(settlement, fold(label).replace(/_/g, ' ')))) return false;
+  const arriving = tradeStoppedHere(settlement) ? [] : boughtByRecord(/** @type {Parameters<typeof importsAsPrinted>[0]} */ (settlement)).map((x) => tradeMarkOf(x).label);
+  return sourceGoneOf(settlement, label.replace(/_/g, ' '), { failed: failedGroundsOf(settlement), arriving, sold: side === 'exports' });
+}
+import { sourceGoneOf } from '../supply/sourceGone.js';

@@ -171,10 +171,15 @@ const PRESENCE_SETTER = {
   // v1 v2, MODERATE v3 and DS-ECO-1 C3 v2: `place debt` (answered at the desks' door, `factsAnswered.js`) and `nothing laid by`
   'place debt': (f, _a, want) => ({ ...f, placeDebt: want }),
   'nothing laid by': (f, _a, want) => ({ ...f, nothingLaidBy: want }),
+  // ROUND 2, wealth: how the work goes by the marks, theft for want of food, and a famine that failed a lesser source
+  'work held up': (f, _a, want) => ({ ...f, workHeldUp: want }), 'hands idle': (f, _a, want) => ({ ...f, handsIdle: want }),
+  'theft for want': (f, _a, want) => ({ ...f, theftForWant: want }), 'minor source failed': (f, _a, want) => ({ ...f, minorSourceFailed: want }),
   // ROUND 1, wealth (2026-12-25): `deep reserves`, declared (excludes) by DS-ECO-8 MODERATE v2 now
   'deep reserves': (f, _a, want) => ({ ...f, deepReserves: want }),
   // BAR8-DESKS-2 (2026-11-18, the chair's ruling BR34): `trade at work` (keyed; `tradeAtWork.js`), now declared by a crisis-scoped
   // pool (DS-ECO-8 POOR v3: `no trade at work: building`); the key's answer set, every other key as it was
+  'trade at a stand': (f, a, want) => { const prior = f.tradeAtAStand; return { ...f, tradeAtAStand: (k) => (k === a.key ? want : (typeof prior === 'function' ? prior(k) : undefined)) }; }, // ROUND 2, trade 15
+  'grows nearly all': (f, _a, want) => ({ ...f, growsNearlyAll: want }), // ROUND 2, trade 9
   'trade at work': (f, a, want) => { const prior = f.tradeAtWork; return { ...f, tradeAtWork: (k) => (k === a.key ? want : (typeof prior === 'function' ? prior(k) : undefined)) }; },
   imports: (f, _a, want) => ({ ...f, imports: want ? ['X'] : [] }),
   exports: (f, _a, want) => ({ ...f, exports: want ? ['X'] : [] }),

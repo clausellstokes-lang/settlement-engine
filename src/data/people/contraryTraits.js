@@ -1,9 +1,10 @@
 /**
  * data/people/contraryTraits.js: THE TRAITS THAT DO NOT GO TOGETHER (TRAIT CHOICES; the owner's words of 2026-12-25: "it must not show the antithetical
  * of a temperament amongst the suggested to the flaw and vice versa"). THE LIST IS THE CHAIR'S, vetoable by the owner. Every word is one the forge
- * itself gives (`data/npcData.js :: NPC_PERSONALITY_TRAITS`), and every pair births already keep apart (`FLAWS_DENIED_BY_TEMPERAMENT`) stands in it.
+ * itself gives (`data/npcData.js :: NPC_PERSONALITY_TRAITS`), and births keep apart every pair of it (`FLAWS_DENIED_BY_TEMPERAMENT` is this table).
  *
- * It rules what is OFFERED: a word contrary to one that stands is not among the suggestions. What a maker types stands.
+ * It rules what a birth DEALS (the flaw stands and the temperament yields, `npcData.js :: temperamentAdmitting`) and what is OFFERED: a word contrary
+ * to one that stands is not among the suggestions. What a maker types stands.
  * Without a row, contrary to no flaw: charismatic, clever, resourceful, scholarly, pious, intuitive, perceptive, discerning, astute. "stubborn" is
  * contrary to nothing.
  * @enforced-by tests/data/contraryTraits.test.js

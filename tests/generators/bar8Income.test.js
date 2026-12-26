@@ -152,7 +152,9 @@ describe('BAR8 J-INCOME items 3 and 4: the need list reads the gap rows and the 
       const s = BORN.get(seed);
       const gapGoods = (s.resourceAnalysis?.gaps || []).filter((/** @type {any} */ g) => g?.kind === 'imported').map((/** @type {any} */ g) => String(g.chain).toLowerCase());
       expect(gapGoods.length, `${seed} still holds a gap row of kind imported`).toBeGreaterThan(0);
-      expect(importsAsPrinted(s).needed.filter((n) => gapGoods.includes(String(n).toLowerCase())), seed).toEqual([]);
+      // ROUND 2, wealth: one institution's gap row doesn't answer for another whose own mark says it is short of the good (a siege lets none of it in)
+      const { needed, wanted } = importsAsPrinted(s);
+      expect(needed.filter((n) => gapGoods.includes(String(n).toLowerCase()) && !wanted.includes(n)), seed).toEqual([]);
     }));
     expectNoSeedFailures(collectSeedFailures(seedsOf('livestock'), (seed) => {
       const s = BORN.get(seed);

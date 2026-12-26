@@ -58,7 +58,7 @@ const TOWN = 'Impairburg';
  * the rendered catalog are one catalog rather than two that happen to agree.
  *
  * A town tier expects food, healing, equipment, information and lodging; this one
- * keeps four of the five.
+ * keeps three of the five: with one kind missing no line is drawn (ROUND 2, trade 5), and with two the catalogue's own is.
  */
 const SERVICES = Object.freeze({
   equipment: [
@@ -67,7 +67,6 @@ const SERVICES = Object.freeze({
   ],
   food: [{ name: 'Tavern' }],
   healing: [{ name: 'Herbalist' }],
-  lodging: [{ name: 'Common room' }],
 });
 
 /**
@@ -230,7 +229,7 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
     // four of a town's five categories, so the line names the fifth.
     const absence = screen.getByText((_, el) => el?.tagName === 'P' // the tab's line (T-19: re-aimed from the old box)
       && /^Usual in a town, missing here:/.test(el.textContent || ''));
-    expect(absence.textContent).toBe('Usual in a town, missing here: Information.'); // RE-AIMED 2026-12-22 (RUN 2, row 545)
+    expect(absence.textContent).toBe('Usual in a town, missing here: Information, Lodging.'); // RE-AIMED 2026-12-22 (RUN 2, row 545)
     expect(absence.compareDocumentPosition(positionBlock) & Node.DOCUMENT_POSITION_FOLLOWING,
       'the catalog sentence does not follow the absence line it explains').toBeTruthy();
     const firstCard = document.getElementById('svc-cat-equipment');
@@ -254,13 +253,14 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
     // RS-15 (chair ruling 2026-10-30): on a COMPLETE catalog lens A is silent too, and so is
     // the Not-available line. Every member of the complete-catalog pool is absent from the
     // page, anchored on the rows that do render.
-    const full = { ...SERVICES, information: [{ name: 'Town crier' }] };
+    const full = { ...SERVICES, information: [{ name: 'Town crier' }], lodging: [{ name: 'Common room' }] };
     const done = { ...s, availableServices: full };
     const { container } = render(<ServicesTab services={full} settlement={done} narrativeNote={null} />);
     expect(container.textContent).toContain('Town crier');
+    expect(serviceCatalogPoolKey([], 'town')).toBeNull(); // ROUND 2, trade 5: the pool is closed
     const completeMembers = poolMemberTexts({
       leaf: 'economy', blockId: 'DS-SUP-3', seed: SEED, audience: 'dm',
-      poolKey: serviceCatalogPoolKey([], 'town'), slots: { settlement: TOWN },
+      poolKey: 'COMPLETE FOR ITS TIER', slots: { settlement: TOWN },
     });
     expect(completeMembers.length).toBeGreaterThan(0);
     for (const member of completeMembers) {

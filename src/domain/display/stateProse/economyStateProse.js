@@ -522,14 +522,18 @@ export function tradeProfilePoolKey(eco) {
  * false, so a bare ladder would have fallen through to null by luck rather than by
  * decision — this says it out loud so a later `|| 0` cannot quietly turn "unmeasured" into
  * "clean".
+ *
+ * A SMALL FIGURE THAT IS A LARGE PLACE (ROUND 2, trade 8): where the row of crime stands among the first three of the incomes the page prints, and above
+ * another that earns, the trade is not "small" beside them: it is told by the pool of a good part. The place is asked, not the figure.
  * @param {{blackMarketCapture?: unknown}|null|undefined} safetyProfile
+ * @param {boolean} [amongFirst] `shadowAmongTheFirst` of the incomes as printed
  * @returns {string|null}
  */
-export function shadowEconomyPoolKey(safetyProfile) {
+export function shadowEconomyPoolKey(safetyProfile, amongFirst = false) {
   const capture = Number(safetyProfile?.blackMarketCapture);
   if (!Number.isFinite(capture)) return null;
   if (capture >= 30) return 'TIER: a large share off the books (≥30)';
-  if (capture >= 15) return 'TIER: significant off-book activity (≥15)';
+  if (capture >= 15 || (capture >= 3 && amongFirst)) return 'TIER: significant off-book activity (≥15)';
   if (capture >= 3) return 'TIER: minor shadow activity (≥3)';
   return null;
 }
@@ -596,13 +600,15 @@ const FAMINE_MOST_FROM = 50;
 /**
  * DS-ECO-9's famine-source lens (construction C3): only on the famine band and only when the
  * record names the source the famine failed. The cut is a BAND in the pool key, never a figure.
+ * ROUND 2, wealth: a source that never gave most of the food took no "most" with it, whatever the cut on the whole of it was.
  * @param {{band?: unknown, failedSource?: unknown, famineCutPct?: unknown}|null|undefined} foodRecord
+ * @param {boolean} [minor] the source that failed is not the one that gives most (`foodByYield.js :: minorSourceFailedOf`)
  * @returns {string|null}
  */
-export function famineSourcePoolKey(foodRecord) {
+export function famineSourcePoolKey(foodRecord, minor = false) {
   if (text(foodRecord?.band) !== 'famine') return null;
   if (!FOOD_SOURCE_WORDS[text(foodRecord?.failedSource)]) return null;
-  return share(foodRecord?.famineCutPct) >= FAMINE_MOST_FROM
+  return !minor && share(foodRecord?.famineCutPct) >= FAMINE_MOST_FROM
     ? 'ACTIVE FAMINE: the failed source, most of the harvest'
     : 'ACTIVE FAMINE: the failed source, part of the harvest';
 }
@@ -955,6 +961,10 @@ export function leadingExploitation(analysis) {
  * first, because the corpus itself says a town with nowhere to buy a meal is "unusual at any
  * size", then HEALING, whose pool says "at a size where one is assumed" and is therefore the
  * tier-conditional one of the two.
+ *
+ * TWO POOLS ARE CLOSED (ROUND 2, trade 5): a catalogue counts the empty KINDS of service, and says nothing of the houses the other pages miss (a market, a
+ * wall, a granary, a court). So "one thing is missing" was printed over a dozen, and "the town can do what a town this size ought to do" over the same.
+ * One empty kind has no line.
  * @param {ReadonlyArray<{key?: string}>|null|undefined} absences
  * @param {unknown} tier
  * @returns {string|null}
@@ -964,14 +974,7 @@ export function serviceCatalogPoolKey(absences, tier) {
   const keys = absences.map((row) => text(row?.key));
   if (keys.includes('food')) return 'THE FOOD GAP';
   if (keys.includes('healing')) return 'THE HEALING GAP';
-  if (keys.length === 0) {
-    return text(tier) === 'metropolis'
-      ? 'A METROPOLIS-TIER CATALOG, COMPLETE'
-      : 'COMPLETE FOR ITS TIER';
-  }
-  return keys.length === 1
-    ? 'ONE EXPECTED CATEGORY MISSING'
-    : 'SEVERAL EXPECTED CATEGORIES MISSING';
+  return keys.length > 1 ? 'SEVERAL EXPECTED CATEGORIES MISSING' : null;
 }
 
 /**
@@ -1141,7 +1144,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   // size ladder's bottom rung, and "subsistence living" is no source of that money. There the slot is left unfilled, so the
   // variants naming it are not drawn (anchored liveness) and the pool keeps the lines that never needed it. Law 1 fills it.
   // ROUND 1, wealth: nor is it filled where the grade and the income shares below it tell of another economy (`gradeFitsShares`).
-  const incomeRows = (readings.incomeFrom ? readings.incomeFrom.economicState : eco)?.incomeSources; // PDF-CURE D-13b: the rows the served page shows, on the public road
+  const incomeRows = incomeRowsToday(readings.incomeFrom ?? settlement); // each with its share of today's money, as the page prints it; PDF-CURE D-13b: the rows the served page shows, on the public road
   const headerSlots = (complexityDisplay === COMPLEXITY_LABEL.SUBSISTENCE && (headerKey === MIDDLE_HEADER || (isSizeRelativeFortune(settlement) && HIGH_HEADERS.includes(String(headerKey)))))
     || !gradeFitsShares(complexityDisplay, incomeRows) ? { complexity: undefined } : null;
   const foodKey = foodTilePoolKey(foodBalance);
@@ -1150,9 +1153,9 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   // word, "Pressured" where the stored label says "Secure" over a daily gap), never the stored label it lowers.
   const securityKey = foodSecurityPoolKey(foodWordShown(settlement)?.label ?? eco.foodSecurity?.label, eco.foodSecurity?.stockpile);
   const mixKey = incomeMixPoolKey(incomeRows);
-  const crimeKey = criminalIncomePoolKey(eco.incomeSources);
+  const crimeKey = criminalIncomePoolKey(incomeRowsToday(settlement));
   const tradeKey = tradeProfilePoolKey(eco);
-  const shadowKey = shadowEconomyPoolKey(eco.safetyProfile);
+  const shadowKey = shadowEconomyPoolKey(eco.safetyProfile, shadowAmongTheFirst(incomeRowsToday(settlement)));
   const flowKey = tradeFlowPoolKey(readings.flowDrift);
   const exportKey = entrepotUnderNoImport(exportPosturePoolKey(readings.exportPosture), readings.exportsFrom ?? settlement, readings.exportPosture); // BAR7-DESKS (9h.entrepot); on the players' page of what that page serves: a trade its hidden institutions carry is not told by this line
 
@@ -1196,7 +1199,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const hiddenRow = hiddenHouseRow(settlement?.institutions);
   const hiddenKey = hiddenHousePoolKey(hiddenRow);
   const foodRecord = eco.foodSecurity?.foodRecord || null;
-  const famineKey = famineSourcePoolKey(foodRecord);
+  const famineKey = famineSourcePoolKey(foodRecord, minorSourceFailedOf(settlement) === true);
   const meansKey = foodMeansPoolKey(foodRecord, securityKey);
   // The count is the food security's own `activeChainsCount` (W0 cause 4b: it now derives from
   // the record's sources); the NAME is the record's largest source. They agree by construction.
@@ -1308,6 +1311,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
 // W2-C-LEAVES-3 P1-c: the grade the Resources tab's cards print (at the end of the file, so no line-keyed row above moves).
 import { exploitationForDesk } from '../validationOnPage.js';
 import { foodWordShown } from '../foodWordShown.js'; // BAR5-FOOD (c): the page's food word
+import { incomeRowsToday, shadowAmongTheFirst } from '../incomesToday.js';
 
 /**
  * "THE RAW MATERIAL MOVES" READS THE EXPORT LIST THE PAGE PRINTS (BAR6-ECON, LAW 9's rule 9d.no-exports of BRIEF-BAR6;
@@ -1471,7 +1475,7 @@ const besiegedHere = (settlement) => activeCrisisTypes(/** @type {object} */ (se
 import { loweredByCrisisOf } from '../prosperityInCrisis.js';
 import { standingLabelOf } from '../../facts/keep.js';
 import { activeCrisisTypes, crisisKindOf } from '../../facts/crisisKind.js';
-import { foodSourcesByYield } from '../../facts/foodByYield.js';
+import { foodSourcesByYield, minorSourceFailedOf } from '../../facts/foodByYield.js';
 import { sourceSpentOf } from '../../facts/leadingSourceSpent.js';
 
 /** The desk's facts with one of them as a lens reads it. @param {object} options @param {Record<string, unknown>} known @returns {object} */
