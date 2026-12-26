@@ -3,6 +3,33 @@
 Lane `lane/slips-power-2026-12-25`. The lists are `power.md` beside this file (nine classes) and `docs/chair/2026-12-25/round-2/again-power.md` on `lane/r2-after-2026-12-25` (six classes).
 What the lane did before stands in `docs/chair/2026-12-25/slips/STATE-power.md`; the numbers of the new sentences go on from there.
 
+## STOPPED 2026-12-26 07:23 UTC
+For somebody who knows nothing of the work so far. The lane is `lane/slips-power-2026-12-25`. Nothing on it is half done.
+
+Finished and proved, at a93d365d ("R1 POWER END:"): the second round of slips on who rules (`docs/chair/2026-12-25/slips/STATE-power.md`), the nine
+classes of round 1 (`docs/chair/2026-12-25/round-1/power.md`), the six classes of round 2 (`docs/chair/2026-12-25/round-2/again-power.md`, which stands on
+`lane/r2-after-2026-12-25`), and the chair's five points of 2026-12-26 (below). Join 7 at 096f8122 is in the lane. Types, strict types, lint, build,
+boot, the sweeps and the push's own gates were green there.
+Half done: nothing. No patch was needed and no merge is open.
+
+What would have come next, in order:
+1. The joining of this lane into join 7. It has not been joined at its end.
+2. At the joining, what is made anew or measured there: the engine bundle, the goldens, the prose counts and the shrinking lists (see "What is red and why").
+3. `lane/r1-ties-2026-12-25` and `lane/r1-voices-2026-12-25` bring `src/domain/people/chosenLines.js :: isChosen`, the common mark of a line that a maker
+   chose. When it stands in the tree, ask it in `written` of `src/domain/people/cardPlaceShown.js`, beside the person's ledger and `isMakersWords`.
+   This is the one word of the chair that is not on the lane, because the file is not here. The mark is laid in the same ledger, which is asked already.
+
+Red, and why: only what is red on the join tip as well; the list is under "What is red and why". The last wide comparison was made with join 7 at
+23da231a7c. After the last seven commits of the join only the near tests were run again.
+
+Open questions, each with advice:
+- `ruinFilterRoster` is red for `townEdit/seatKept.js`, on the join tip too. Advice: read its houses through `liveInstitutions`, or give it a row with a
+  reason, then measure the count again (this lane adds two readers to it).
+- Whether a force keeps order is asked by three readers: `facts/patrols.js`, `facts/orderForce.js` and `forceKept` in `display/forceTruths.js`. They were
+  not compared. Advice: make them one, after the joining.
+- `conflicts.js :: carryBornQuarrels` compares causes by their stored text. Advice: leave it until somebody owns the quarrels.
+- Three late chunks stand over their limit, on both trees. Advice: measure at the joining, not on a lane.
+
 ## What stands
 WHERE THE CURES LIVE. Almost all are asked where a line is printed, so a birth, a settlement its maker changed and one saved before say the same, and the record keeps its words. New readers:
 - `src/domain/seat/tieGround.js`: a tie between two powers is asked of the ground it stands on (who walks a round, whether anybody can be tried or held, what the crime weighs, whether somebody
