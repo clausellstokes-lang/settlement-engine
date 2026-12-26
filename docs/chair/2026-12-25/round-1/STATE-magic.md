@@ -1,6 +1,6 @@
 # Round 1, magic: STATE
 
-Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at 38c6c9e7. The list is magic.md beside this file.
+Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at 7f91d9aa. The list is magic.md beside this file.
 
 ## What stands
 
@@ -57,6 +57,20 @@ Left, with the reason:
 The sweep is tests/domain/coherence/round1MagicAfter.test.js: births as the Forge button sends them, and the same settlements after every
 house and every worker of magic was taken out through the editor's own door. sheet10OutlookLines follows sentence 9.
 
+## The third reading
+
+- Every line of the arcane sense that shows magic at work, or says that it was worked, asks for `caster`: also "A single sign offers
+  enchanting by the hour.", "Magic is still a trade in {name}: ...", "Little spellwork is done in {name} now. ..." and "The doors where magic
+  is worked are shut. ...". Where nobody works magic sentences 11, 18 and 26 stand. In every state one line keeps each slot, so no draw
+  moves; the sweep asks it state by state. A stored scene gives way in the same way (arrivalSceneShown.js).
+- "Component identification" is an alchemist's identifying of substances and opens no enchanting (facts/sceneSupply.js,
+  enchantingOfferedOf). The voices' line "Charms are selling well." asks the same fact.
+- bar4ScenePresumption leaves the twins of a place where nobody works magic to round1MagicAfter, which shows each of them printed; bar8Scenes
+  follows the changed twin.
+
+Left: a stored scene keeps the landmark sentence of a house that is gone ("The mage tower catches the light differently from the other
+buildings.", generators/structuralValidator.js, checkInstCompat). That is so for every landmark, not for magic alone, and is not cured here.
+
 ## New sentences
 
 1. "Magic is sold on the quiet: false faces, scrying and curses. Nobody will say who works it." [crimeOfMagic.js; Defence and its print]
@@ -89,6 +103,7 @@ of the line it stands for; arrivalSceneShown.js has the same words for a stored 
 23. "Strong magic and strong mages loosen the law, and a strong temple tightens it." [the Compendium, the first words of Magic legality; the same]
 24. "In a thorp or hamlet where nobody works magic, it reads Tolerated unless a faith rules on it." [the same]
 25. "no mage keeps a shop here." [Outlook, the second line of "Strong magic without arcane houses"; outlookShown.js]
+26. "One door off the lane is shut, and nobody answers a knock." [an arrival line for the shut doors, where nobody works magic; as 16 to 21]
 
 ## What my lane moves
 
@@ -115,7 +130,7 @@ magicRoleFoodProvision, magicRoleRowsReadTheirHomes, bar8Scenes, textOf; arcaneC
 ## How to run the proof again
 
 npx vitest run tests/domain/coherence/round1Magic.test.js (about half a minute; seventeen of its tests are red on the merged start).
-npx vitest run tests/domain/coherence/round1MagicAfter.test.js (about a minute; ten of its tests are red before the second reading's cures).
+npx vitest run tests/domain/coherence/round1MagicAfter.test.js (about a minute; ten of its first thirteen tests are red before the second reading's cures).
 A test that names a file of this lane and is red here is red by name on the joined copy be706a27 too, but for editCorpusRatchet, which I did
 not run there. The worker's size ceiling (tests/build/generationWorkerLazy.test.js) is red on both once both are built; this lane adds
 about seven thousand bytes to it.

@@ -81,6 +81,7 @@ describe('textOf', () => {
     // RE-AIMED 2026-12-25: 303 -> 311, counted at each commit: 307 at 42af2fc9e, 308 at 0049962a9, 310 at c2b45fb3c, 308 at 5645ad2bd, 311 at 6b022ba5f (a siege's twins, the herbs and the herds)
     // 311 -> 316 (round 1, magic, 2026-12-25): the five twins of the arcane lines that say much magic, or name who works it
     // 316 -> 322 (round 1, magic, the second reading): the six twins that name no magic, for a place whose arcane trade is an alchemist alone
-    expect(rows.filter((r) => typeof r === 'object').length).toBe(322);
+    // 322 -> 323 (the same, a third time): the twin of the shut doors where magic was worked
+    expect(rows.filter((r) => typeof r === 'object').length).toBe(323);
   });
 });

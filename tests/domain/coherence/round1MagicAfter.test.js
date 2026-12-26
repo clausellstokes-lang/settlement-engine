@@ -12,7 +12,10 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { arrivalSceneShown, WHERE_NOBODY_WORKS_IT } from '../../../src/domain/display/arrivalSceneShown.js';
 import { relianceShownOf } from '../../../src/domain/display/magicProvisionShown.js';
 import { outlookItemShown } from '../../../src/domain/display/outlookShown.js';
+import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
+import { enchantingOfferedOf } from '../../../src/domain/facts/sceneSupply.js';
 import { textOf } from '../../../src/domain/facts/textOf.js';
+import { tradeAtWorkOf } from '../../../src/domain/facts/tradeAtWork.js';
 import { casterHere } from '../../../src/domain/magicAtHand.js';
 import { controlHeldBy, deriveMagicProfile } from '../../../src/domain/magicProfile.js';
 import { foodMagicShare, incomeByMagicShare, isPractisingNpc, magicPractitioners, practisingInstitutions } from '../../../src/domain/magicReliance.js';
@@ -64,7 +67,7 @@ const failing = (wrong, of = () => true) => [...BORN, ...AFTER].filter(([, s]) =
 const clone = (/** @type {any} */ s) => structuredClone(s);
 
 /** Every line of an arrival scene that shows somebody's magic. */
-const WORKED = /glows faintly, even at midday|burns without oil|spellwork is done here that the air|in a colour no lamp gives|Some of them work|chalked circle|talk about spells|mentions a spell|worked inside its own houses|Magic is a trade in/;
+const WORKED = /glows faintly, even at midday|burns without oil|spellwork is done here that the air|in a colour no lamp gives|Some of them work|chalked circle|talk about spells|mentions a spell|worked inside its own houses|Magic is (?:still )?a trade in|A single sign offers|Little spellwork|doors where magic is worked/;
 
 test('the change is a real one: many settlements are left with nobody who works magic', () => {
   expect(AFTER.length).toBeGreaterThanOrEqual(60);
@@ -138,7 +141,7 @@ describe('an arrival line that shows magic at work asks for somebody who works i
   test('every such line of the table, stored in every emptied settlement', () => {
     const sense = ARRIVAL_SENSES.find((x) => x.key === 'arcane');
     const lines = [...(sense?.lines ?? []), ...(sense?.dominant ?? [])].map((l) => String(/** @type {any} */ (textOf(l))('Oakford'))).filter((l) => WORKED.test(l));
-    expect(lines.length).toBeGreaterThanOrEqual(10);
+    expect(lines.length).toBe(15);
     const nobody = AFTER.filter(([, s]) => casterHere(s) === false).map(([, s]) => s);
     for (const line of lines) expect(nobody.filter((s) => WORKED.test(String(arrivalSceneShown(line, { ...s, arrivalScene: line })))).length, line).toBe(0);
   });
@@ -146,9 +149,39 @@ describe('an arrival line that shows magic at work asks for somebody who works i
     const table = (ARRIVAL_SENSES.find((x) => x.key === 'arcane'));
     const plain = [...(table?.lines ?? []), ...(table?.dominant ?? [])].filter((l) => /** @type {any} */ (l).excludes?.includes('caster')).map((l) => String(/** @type {any} */ (textOf(l))('X')));
     for (const [, said] of WHERE_NOBODY_WORKS_IT) if (said) expect(plain).toContain(said);
-    const alchemist = (/** @type {number} */ k) => ({ name: 'Oakford', tier: 'village', _seed: `alone-${k}`, institutions: [{ name: 'Alchemist shop' }], npcs: [], config: { magicExists: true, priorityMagic: 60, magicLevel: 'medium' } });
+    const alchemist = (/** @type {number} */ k) => ({ name: 'Oakford', tier: 'village', _seed: `alone-${k}`, institutions: [{ name: 'Alchemist shop' }], npcs: [], config: { magicExists: true, priorityMagic: 60, magicLevel: 'medium' },
+      availableServices: { magic: [{ name: 'Component identification', institution: 'Alchemist shop' }] }, economicState: { primaryExports: k % 2 ? ['Potions and elixirs'] : [], activeChains: [{ chainId: 'alchemy', label: 'Alchemy', status: 'running', processingInstitutions: ['Alchemist shop'] }] } });
     expect(casterHere(alchemist(0))).toBe(false);
-    expect(Array.from({ length: 80 }, (_, k) => { setActiveRng(createPRNG(`alone-${k}`).fork('arrival-scene')); try { return String(composeArrivalScene(alchemist(k))); } finally { clearActiveRng(); } }).filter((scene) => WORKED.test(scene))).toEqual([]);
+    const sceneOf = (/** @type {any} */ town, /** @type {number} */ k) => { setActiveRng(createPRNG(`alone-${k}`).fork('arrival-scene')); try { return String(composeArrivalScene(town)); } finally { clearActiveRng(); } };
+    const short = (/** @type {number} */ k) => { const town = alchemist(k); return { ...town, economicState: { ...town.economicState, supplyMarks: [{ house: 'Alchemist shop', state: 'short', wares: ['reagents'] }] } }; };
+    expect([tradeAtWorkOf(alchemist(0), 'arcane'), tradeAtWorkOf(short(0), 'arcane')]).toEqual([true, false]);
+    const scenes = Array.from({ length: 300 }, (_, k) => [sceneOf(alchemist(k), k), sceneOf(short(k), k)]).flat();
+    expect(scenes.filter((scene) => WORKED.test(scene))).toEqual([]);
+    const said = plain.map((line) => line.replace(/\bX\b/, 'Oakford'));
+    expect(said.filter((line) => !scenes.some((scene) => scene.includes(line)))).toEqual([]); // each of them is reached
+  });
+  test('in every state one line keeps each slot, and where nobody works magic it shows none', () => {
+    const table = ARRIVAL_SENSES.find((x) => x.key === 'arcane');
+    const said = (/** @type {any} */ l) => { const t = /** @type {any} */ (textOf(l)); return typeof t === 'function' ? t('{name}') : t; };
+    let asked = 0;
+    for (const pool of [table?.lines ?? [], table?.dominant ?? []]) for (const line of pool.filter((l) => typeof /** @type {any} */ (l).twinOf !== 'string')) {
+      const slot = [line, ...pool.filter((l) => /** @type {any} */ (l).twinOf === said(line))];
+      const shortToo = slot.some((l) => /** @type {any} */ (l).twinOf && /** @type {any} */ (l).excludes?.includes('trade at work: arcane'));
+      for (const caster of [true, false]) for (const enchanting of [true, false]) for (const atWork of shortToo ? [true, false] : [true]) for (const magicAtHand of ['little', 'some', 'plenty']) {
+        const facts = /** @type {any} */ ({ caster, enchanting, magicAtHand, tradeAtWork: () => atWork });
+        const stand = slot.filter((l) => declarationAdmits(declarationOf(l), facts, {}).admitted).map((l) => String(said(l)));
+        const state = `${said(line)} ${JSON.stringify({ caster, enchanting, atWork, magicAtHand })}`;
+        expect(stand, state).toHaveLength(1);
+        if (!caster) expect(stand[0], state).not.toMatch(WORKED);
+        asked += 1;
+      }
+    }
+    expect(asked).toBeGreaterThan(100);
+  });
+  test('an alchemist who identifies substances sells no enchanting', () => {
+    const sells = (/** @type {string} */ name) => enchantingOfferedOf({ availableServices: { magic: [{ name }] } });
+    expect([sells('Component identification'), sells('Arcane identification'), sells('Enchantment')]).toEqual([false, true, true]);
+    expect(failing((s) => enchantingOfferedOf(s) && !Object.values(s.availableServices).flat().some((/** @type {any} */ r) => /enchant|identif/i.test(r?.name) && r.name !== 'Component identification'))).toEqual([]);
   });
   test('where somebody works magic the line stands', () => {
     const line = 'Sigils are scratched into door frames here and there. Some of them work.';

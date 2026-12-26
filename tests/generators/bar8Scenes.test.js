@@ -282,7 +282,7 @@ describe('BR23 (3): enchanting offered, the arcane trade not at work', () => {
   test('the trade line has the two twins, then the two of round 1 (magic at hand, and nobody who works it)', () => {
     const [first, second, little, nobody, ...more] = twinsOf(pool(), trade());
     expect([first, second, more]).toEqual([noSign(), slow(), []]);
-    expect([declarationOf(little).excludes, declarationOf(nobody).excludes]).toEqual([['magic at hand: ≥ plenty'], ['enchanting', 'caster']]);
+    expect([declarationOf(little).excludes, declarationOf(nobody).excludes]).toEqual([['magic at hand: ≥ plenty'], ['caster']]);
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35): "last in the pool" recorded the append of 2026-11-17, not a
     // law; L2 APPENDED three lines after it. The law is the twins' order above (the LAST admitted twin answers, `arrivalScene.js ::
     // drawAdmitted`), kept, and the twin keeps the index it was born at (6), so no row's id moved
