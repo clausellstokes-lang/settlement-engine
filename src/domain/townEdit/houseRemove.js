@@ -283,7 +283,7 @@ function apply(settlement, change) {
   });
   // a want its maker chose that does not name it stands, and the person's other want alone is dealt again (wantsThatStand.js)
   const aims = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => { const words = rec(p.goal)[v]; return rec(rec(rec(rec(p.goal).intent)[v]).target).id === name || (!!byWords && typeof words === 'string' && byWords.test(words)); };
-  const { whole: redeal, half } = partsGone(next, aims);
+  const { whole: redeal, half } = partsGone(next, aims, (words, intent) => rec(intent.target).id === name || (!!byWords && byWords.test(words))); // a line aimed at a house names it
   if (redeal.size) {
     const keep = new Set(next.map((p) => String(p.id)).filter((id) => !redeal.has(id)));
     const stream = removalRoot(settlement, name);
@@ -341,7 +341,7 @@ function apply(settlement, change) {
       const m = at ? /^npcs\[(\d+)\]\.goal\.(\w+)/.exec(at) : null;
       if (m) speaking.add(`${String(list(settlement.npcs)[Number(m[1])].id)}.${m[2]}`);
     }
-    const { whole: regoal, half: beside } = partsGone(list(settlement.npcs), (p, v) => speaking.has(`${String(p.id)}.${v}`));
+    const { whole: regoal, half: beside } = partsGone(list(settlement.npcs), (p, v) => speaking.has(`${String(p.id)}.${v}`), () => true); // the finding is what the words themselves name
     if (regoal.size || beside.size) {
       const cards = list(settlement.npcs);
       const keep = new Set(cards.map((p) => String(p.id)).filter((id) => !regoal.has(id)));

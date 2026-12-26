@@ -671,12 +671,13 @@ function writeTraits(settlement, change, id, raw, base) {
   const key = base.fork(`line-${part}-${line}`);
   let shortAnew = false;
   for (const gp of clusters.length ? GOAL_PARTS : []) {
-    if (typedWant(card, gp)) continue; // the maker's own words
     const intent = rec(rec(card.goal).intent);
     const it = rec(intent[gp]);
     const clash = shortAnew && text(it.family) && text(it.family) === text(rec(intent.short).family);
-    if (!clash && !(it.family === 'PERSONALITY' && !clusters.includes(text(it.kind)))) continue;
-    if (dealGoalPart(settlement, card, /** @type {'short' | 'long'} */ (gp), key.fork(`goal-${gp}`))) {
+    const unfit = it.family === 'PERSONALITY' && !clusters.includes(text(it.kind));
+    if (!clash && !unfit) continue;
+    if (!mayDealAgain(card, gp)) { if (unfit && !typedWant(card, gp)) left.push(standsUnfit(id, gp)); continue; }
+    if (dealGoalPart(settlement, card, gp, key.fork(`goal-${gp}`))) {
       delta.push({ op: 'change', thing, field: 'goal', cause: 'temperament_goal_redealt' });
       shortAnew = true;
     } else left.push({ thing, cause: 'goal_unfit' });
@@ -785,7 +786,8 @@ function apply(settlement, change) {
       else if (!note && 'stressNote' in card) { delete card.stressNote; delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'stressNote', cause: 'attribute_set' }); }
       // below the short: the long, of another family; one that no longer fits is dealt again from the deal's own lines
       // for the long, fitting the new short, on the change's own stream; none fitting: kept and listed
-      if (text(rec(intent.long).family) === chosen.intent.family) {
+      // (one its maker chose stands: two wants of one family contradict nothing)
+      if (text(rec(intent.long).family) === chosen.intent.family && mayDealAgain(card, 'long')) {
         const longs = goalCandidates(settlement, card, 'long', chosen.intent.family);
         if (longs.length) {
           const stream = base.fork(change.value !== undefined ? `value-${value}` : `ask-${ask}`).fork('long');
@@ -826,12 +828,18 @@ function apply(settlement, change) {
     // a want the new secret refuses, by the simulator's own post-pass, every other person kept
     const keep = new Set(people.filter((p) => p !== card).map((p) => String(p.id)));
     const refused = rec(refuseWantsBesideSecrets(settlement, people, list(settlement.relationships), { keep }).find((p) => p.id === card.id));
-    if (refused !== card && refused.goal && !GOAL_PARTS.some((part) => typedWant(card, part) && rec(refused.goal)[part] !== rec(card.goal)[part])) { // the maker's own words stand
-      const note = card.stressNote;
-      for (const part of GOAL_PARTS) if (rec(refused.goal)[part] !== rec(card.goal)[part]) unmark(card, `goal.${part}`);
-      card.goal = refused.goal;
-      if ('stressNote' in refused) card.stressNote = refused.stressNote;
-      delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_refused_beside_secret' });
+    if (refused !== card && refused.goal) {
+      const [note, anew] = [card.stressNote, rec(refused.goal)];
+      let dealt = false;
+      for (const part of GOAL_PARTS) {
+        if (anew[part] === rec(card.goal)[part]) continue;
+        if (!mayDealAgain(card, part)) { if (!typedWant(card, part)) left.push(standsUnfit(id, part)); continue; }
+        card.goal = { ...rec(card.goal), [part]: anew[part], intent: { ...rec(rec(card.goal).intent), [part]: rec(anew.intent)[part] } };
+        unmark(card, `goal.${part}`);
+        if (part === 'short' && 'stressNote' in refused) card.stressNote = refused.stressNote;
+        dealt = true;
+      }
+      if (dealt) delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_refused_beside_secret' });
       if (card.stressNote !== note) delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'stressNote', cause: 'goal_refused_beside_secret' });
     }
   }
@@ -889,11 +897,12 @@ export function belowTheTie(settlement, card, oldTo, value, key, gone = null) {
   for (const holder of [card, oldTo]) {
     if (!holder) continue;
     for (const part of /** @type {const} */ (['short', 'long'])) {
-      if (typedWant(holder, part)) continue; // the maker's own words
       const it = rec(rec(rec(holder.goal).intent)[part]);
       const clash = part === 'long' && text(it.family) && text(it.family) === text(rec(rec(rec(holder.goal).intent).short).family);
-      if (!clash && !(it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(debtorFirst(next, settlement.npcs), holder, it))) continue;
+      const unfit = it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(debtorFirst(next, settlement.npcs), holder, it);
+      if (!clash && !unfit) continue;
       const hid = String(holder.id);
+      if (!mayDealAgain(holder, part)) { if (unfit && !typedWant(holder, part)) left.push(standsUnfit(hid, part)); continue; }
       if (dealGoalPart(settlement, holder, part, key.fork(`goal-${hid}-${part}`))) delta.push({ op: 'change', thing: { kind: 'person', id: hid }, field: 'goal', cause: 'tie_goal_redealt' });
       else left.push({ thing: { kind: 'person', id: hid }, cause: 'goal_unfit' });
     }
@@ -949,14 +958,7 @@ function writeTyped(settlement, change, attribute, id, bound, raw) {
   /** @type {string} */
   let field = attribute;
   if (attribute === 'goal') {
-    const part = change.part === 'long' ? 'long' : 'short';
-    const intent = { ...rec(rec(card.goal).intent) };
-    delete intent[part];
-    /** @type {Rec} */
-    const goal = { ...rec(card.goal), [part]: words, intent };
-    if (!words) delete goal[part];
-    if (!Object.keys(intent).length) delete goal.intent;
-    card.goal = goal;
+    writeWant(card, change.part === 'long' ? 'long' : 'short', words);
   } else if (attribute === 'secret') {
     if (words) card.secret = { what: words }; else delete card.secret;
   } else if (attribute === 'presentation') {
@@ -974,7 +976,7 @@ function writeTyped(settlement, change, attribute, id, bound, raw) {
     if (words) card.activeConstraint = words; else delete card.activeConstraint;
   }
   // a line of its own, and what hung on the line it takes the place of
-  markChosen(card, attribute === 'goal' ? [`goal.${change.part === 'long' ? 'long' : 'short'}`] : attribute === 'secret' ? ['secret.what', 'secret.stakes']
+  if (attribute !== 'goal') markChosen(card, attribute === 'secret' ? ['secret.what', 'secret.stakes']
     : attribute === 'presentation' ? ['presentation.behaviour'] : attribute === 'hook' ? ['plotHooks.0'] : ['activeConstraint'], was);
   return { ok: true, settlement, delta: [{ op: 'change', thing: { kind: 'person', id }, field, cause: 'attribute_typed' }], left: [] };
 }
@@ -997,29 +999,52 @@ import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves
 import { traitLine, traitWords } from '../../data/people/traitWords.js'; import { contraryToAny } from '../../data/people/contraryTraits.js'; // TRAIT CHOICES; at the end, so no cited line moves
-import { isChosen, markChosen, unmark } from '../people/chosenLines.js'; import { linesOffered } from '../people/linesThatFit.js'; import { wantOnPrices } from '../display/wantOnPrices.js'; // what the maker set stands; at the end, so no cited line moves
+import { isChosen, markChosen, unmark, writeWant } from '../people/chosenLines.js'; import { linesOffered } from '../people/linesThatFit.js'; import { wantOnPrices } from '../display/wantOnPrices.js'; // what the maker set stands; at the end, so no cited line moves
 
-/** The lines of a crisis, which stand in no list of the families: every sentence of its tables. @type {Set<string> | null} */
-let crisisLines = null;
-/** @param {string} words */
-function isCrisisLine(words) {
-  if (!crisisLines) {
-    /** @type {Set<string>} */ const all = new Set();
-    const walk = (/** @type {unknown} */ v) => { if (typeof v === 'string') all.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
-    for (const table of [STRESS_GOAL_OVERRIDES, NPC_GOAL_SIBLINGS, Object.keys(NPC_GOAL_SIBLINGS), SIEGE_GOALS('')]) walk(table);
-    crisisLines = all;
-  }
-  return crisisLines.has(words) || /^Make the .+ last until the siege ends$/.test(words);
+/** @type {Map<string, Set<string>>} */
+const CRISIS_LINES = new Map();
+/** The wants a crisis's own table deals, which stand in no list of the families: every sentence of it, and what is said in its place. @param {string} type @returns {Set<string>} */
+function linesOfCrisis(type) {
+  const known = CRISIS_LINES.get(type);
+  if (known) return known;
+  /** @type {Set<string>} */ const all = new Set();
+  const walk = (/** @type {unknown} */ v) => { if (typeof v === 'string') { if (!all.has(v)) { all.add(v); walk(rec(NPC_GOAL_SIBLINGS)[v]); } } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+  walk([rec(STRESS_GOAL_OVERRIDES)[type], type === 'under_siege' ? SIEGE_GOALS('') : null]);
+  CRISIS_LINES.set(type, all);
+  return all;
 }
+/** Is this a want that the table of this crisis deals? @param {unknown} words @param {string} type @returns {boolean} */
+export const isWantOfCrisis = (words, type) => linesOfCrisis(type).has(heldCardLine(text(words))) || (type === 'under_siege' && /^Make the .+ last until the siege ends$/.test(text(words)));
 
 /**
- * Whether a want is its maker's own words: marked as theirs, and no line of the want still stored beside it (wantsThatStand.js).
- * @param {Rec} card @param {'short' | 'long'} part @returns {boolean}
+ * Whether a want is its maker's own words: it has none of the forge's stored beside it (as a page writes one, marked or, before the mark was kept,
+ * not), or it is marked as theirs and is no line of the one stored beside it. @param {Rec} card @param {'short' | 'long'} part @returns {boolean}
  */
 export function typedWant(card, part) {
   const goal = rec(card?.goal);
   const words = goal[part];
-  if (typeof words !== 'string' || !words || !isChosen(card, `goal.${part}`)) return false;
+  if (typeof words !== 'string' || !words) return false;
   const intent = rec(rec(goal.intent)[part]);
-  return !(isLineOfIntent(words, intent, part) || (intent.family === 'CRISIS' && isCrisisLine(heldCardLine(words))));
+  if (!text(intent.family)) return true;
+  if (!isChosen(card, `goal.${part}`)) return false;
+  return !(isLineOfIntent(words, intent, part) || (intent.family === 'CRISIS' && [...Object.keys(STRESS_GOAL_OVERRIDES), 'under_siege'].some((type) => isWantOfCrisis(words, type))));
 }
+
+/** Whether a want is its maker's: picked from the list, or typed. @param {Rec} card @param {'short' | 'long'} part @returns {boolean} */
+export const makersWant = (card, part) => !!rec(card?.goal)[part] && (isChosen(card, `goal.${part}`) || typedWant(card, part));
+
+/**
+ * MAY THIS WANT BE DEALT AGAIN? The one question of every step that would write another in its place (`tests/domain/townEdit/wantWriters.walker.test.js`
+ * names them all). One of the forge's may. One its maker typed may not. One they picked may only where its own words name a person, a house or a
+ * power that is no longer here, for then it would be untrue; that it fits its person no more is told, and it stands.
+ * @param {Rec} card @param {'short' | 'long'} part @param {(words: string, intent: Rec) => boolean} [gone] do these words name somebody or something that is gone?
+ * @returns {boolean}
+ */
+export function mayDealAgain(card, part, gone = () => false) {
+  if (!makersWant(card, part)) return true;
+  const goal = rec(card.goal);
+  return !typedWant(card, part) && gone(text(goal[part]), rec(rec(goal.intent)[part]));
+}
+
+/** What the maker is told of a want of their choice that stands where it fits no longer. @param {string} id @param {'short' | 'long'} part @returns {LeftLine} */
+export const standsUnfit = (id, part) => ({ thing: { kind: 'person', id }, cause: 'goal_unfit', where: `goal.${part}` });

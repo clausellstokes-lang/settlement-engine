@@ -65,11 +65,12 @@ export function goalsBesideChosen(settlement, half, stream) {
 /**
  * The goals that say what is no longer so dealt again: both of a person's, or the one alone where the other is their maker's choice.
  * @param {Rec} settlement @param {(card: Rec, part: 'short' | 'long') => boolean} says does this want say it? @param {Stream} stream
+ * @param {import('./wantsThatStand.js').Gone} [gone] do these words name a person, a house or a power that is gone? (asked of one its maker picked)
  * @returns {ReadonlySet<string>} whose were asked for again
  */
-export function goalsAnew(settlement, says, stream) {
+export function goalsAnew(settlement, says, stream, gone) {
   const people = list(settlement.npcs);
-  const { whole: ids, half } = partsGone(people, says);
+  const { whole: ids, half } = partsGone(people, says, gone);
   const asked = new Set([...ids, ...half.keys()]);
   if (!asked.size) return asked;
   if (ids.size) wholeGoalsAnew(settlement, people, ids, stream);

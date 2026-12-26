@@ -40,7 +40,7 @@ import { goalsAnew, secretsAnew } from './wordsAnew.js';
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {{ at: number, tie: Rec, drew: string | null, made?: Rec, mark?: Rec }} TieKept a tie that left, its place, whom the removal tied its first person to instead, and what the settlement knew of it */
-/** @typedef {{ id?: string, field: string, was: unknown, seal: string }} WordsKept what stood in a person's field, or in a part of the record where no id is, and the seal of what stands there since */
+/** @typedef {{ id?: string, field: string, was: unknown, seal: string, marks?: Rec }} WordsKept what stood in a person's field, or in a part of the record where no id is, and the seal of what stands there since; with a want, the marks of its maker's choice */
 /**
  * @typedef {Object} HouseMemory
  * @property {string} name        the institution, whose row stands in `goneInstitutions`
@@ -72,6 +72,23 @@ const sealOf = (/** @type {unknown} */ v) => fnv1a32(inOneOrder(v)).toString(36)
 /** Every string under a value, one a line. @param {unknown} v @returns {string} */
 const saidIn = (v) => (typeof v === 'string' ? v : v && typeof v === 'object' ? Object.values(v).map(saidIn).filter(Boolean).join('\n') : '');
 const says = (/** @type {string} */ said, /** @type {string} */ name) => wholeNameTest(name)?.test(said) === true;
+
+// THE MARKS OF WHAT A MAKER CHOSE (`people/chosenLines.js`) stand in one ledger on the card. The marks of the wants are kept with the wants they stand on and
+// come back with them alone; the ledger is kept, sealed and given back without them.
+const ofWants = (/** @type {string} */ path) => path === 'goal' || path.startsWith('goal.');
+/** The marks of a card's wants, or all its others; undefined for none. @param {Rec} card @param {boolean} wants @returns {Rec | undefined} */
+const marksOf = (card, wants) => { const own = Object.entries(card?._userEdits ?? {}).filter(([path]) => ofWants(path) === wants); return own.length ? Object.fromEntries(own) : undefined; };
+/** What a card says in a field; of its ledger, the marks that are of no want. @param {Rec} card @param {string} field @returns {any} */
+const fieldOf = (card, field) => (field === '_userEdits' ? marksOf(card, false) : card?.[field]);
+/** A card with a field given back, and with a want the marks it had. @param {Rec} card @param {{ field: string, was: any, marks?: Rec }} kept @returns {Rec} */
+function given(card, { field, was, marks }) {
+  if (field !== '_userEdits' && field !== 'goal') return { ...card, [field]: was };
+  const { _userEdits: ledger, ...rest } = field === 'goal' ? { ...card, goal: was } : card;
+  const next = { ...(field === 'goal' ? marksOf(card, false) : was && marksOf({ _userEdits: was }, false)), ...(field === 'goal' ? marks : marksOf(card, true)) };
+  if (Object.keys(next).length) return { ...rest, _userEdits: next, _authored: true };
+  if (ledger) delete rest._authored;
+  return rest;
+}
 
 /**
  * Two leavings in the other order: the places the first had with the second gone before it, and those the second had while the first still stood.
@@ -154,8 +171,8 @@ function memoryOf(before, after, row, alone) {
     if (!card) continue;
     const lost = was.institution?.key === name && !card.institution; // a person the maker put there, who stayed without a place
     for (const field of new Set([...Object.keys(was), ...Object.keys(card)])) {
-      if (WORKED_OUT.has(field) && !(lost && field === 'memberships') || same(was[field], card[field]) || !(lost || its(was[field]))) continue;
-      words.push({ id: String(was.id), field, was: was[field] ?? null, seal: sealOf(card[field]) });
+      if (field === '_authored' || WORKED_OUT.has(field) && !(lost && field === 'memberships') || same(fieldOf(was, field), fieldOf(card, field)) || !(lost || its(fieldOf(was, field)))) continue;
+      words.push({ id: String(was.id), field, was: fieldOf(was, field) ?? null, seal: sealOf(fieldOf(card, field)), ...(field === 'goal' && marksOf(was, true) ? { marks: marksOf(was, true) } : {}) });
     }
   }
   for (const field of LINES) if (!same(before[field], after[field]) && its(before[field])) words.push({ field, was: before[field] ?? null, seal: sealOf(after[field]) });
@@ -228,23 +245,23 @@ function handedOn(before, s, back, houses, after) {
     learns(to, tie);
   }
 
-  const theirs = memory.people.flatMap(({ card }) => Object.keys(card).filter((field) => !WORKED_OUT.has(field)).map((field) => ({ id: String(card.id), field, was: card[field], seal: '' })));
-  for (const { id, field, was, seal } of [...memory.words, ...theirs]) {
+  const theirs = memory.people.flatMap(({ card }) => Object.keys(card).filter((field) => !WORKED_OUT.has(field) && field !== '_authored').map((field) => ({ id: String(card.id), field, was: fieldOf(card, field), seal: '', ...(field === 'goal' && marksOf(card, true) ? { marks: marksOf(card, true) } : {}) })));
+  for (const { id, field, was, seal, marks } of [...memory.words, ...theirs]) {
     const whose = out.find((m) => id !== undefined && isOf(m, id));
     if (whose) { // it is a line of somebody who is out still: they come back with it
       const row = /** @type {{ card: Rec }} */ (whose.people.find(({ card }) => String(card.id) === id));
-      if (sealOf(row.card[field]) !== seal) continue;
-      row.card = { ...row.card, [field]: was };
+      if (sealOf(fieldOf(row.card, field)) !== seal) continue;
+      row.card = given(row.card, { field, was, marks });
       learns(whose, was);
       continue;
     }
-    const [stood, stands] = [before, s].map((r, i) => (id === undefined ? r : (i ? here : then).get(id))?.[field]);
+    const [stood, stands] = [before, s].map((r, i) => fieldOf(id === undefined ? r : (i ? here : then).get(id), field));
     const to = (id === undefined || here.has(id)) && !same(stands, was) ? out.find((m) => names(m, was)) : undefined;
     if (!to) continue;
     const by = seal ? sinceThen(wordsRewritten(later, id, field), seal, sealOf(stood)) : [];
     if (!by) continue; // somebody has touched it since
     const wrote = inherits(to, by, sealOf(stood));
-    to.words.push({ ...(id === undefined ? {} : { id }), field, was, seal: seal && same(stood, stands) ? wrote : sealOf(stands) });
+    to.words.push({ ...(id === undefined ? {} : { id }), field, was, seal: seal && same(stood, stands) ? wrote : sealOf(stands), ...(marks ? { marks } : {}) });
     learns(to, was);
   }
 
@@ -306,7 +323,7 @@ function toldForSize(s, memory) {
     ...memory, tier: String(s.tier),
     people: memory.people.map((row) => ({ ...row, card: weightAtSize(told(row.card), memory.tier, s.tier) })),
     ties: memory.ties.map((row) => ({ ...row, tie: told(row.tie) })),
-    words: memory.words.map((w) => ({ ...w, was: told({ [w.field]: w.was, ...(edits.get(String(w.id)) ? { _userEdits: edits.get(String(w.id)) } : {}) })[w.field] })),
+    words: memory.words.map((w) => ({ ...w, was: told({ [w.field]: w.was, ...(w.field === 'goal' ? (w.marks ? { _userEdits: w.marks } : {}) : edits.get(String(w.id)) ? { _userEdits: edits.get(String(w.id)) } : {}) })[w.field] })),
     quarrels: memory.quarrels && { ...memory.quarrels, was: teller.rows(memory.quarrels.was) },
   };
 }
@@ -318,7 +335,7 @@ function toldForSize(s, memory) {
 export function housesToldForSize(before, s) {
   const houses = list(s.townPlaces?.houses);
   if (!houses.length || before.tier === s.tier) return;
-  const line = (/** @type {Rec} */ r, /** @type {WordsKept} */ w) => (w.id === undefined ? r : list(r.npcs).find((p) => String(p.id) === w.id))?.[w.field];
+  const line = (/** @type {Rec} */ r, /** @type {WordsKept} */ w) => fieldOf(w.id === undefined ? r : list(r.npcs).find((p) => String(p.id) === w.id), w.field);
   const told = houses.map((entry) => toldForSize(s, /** @type {any} */ (entry)));
   // a seal of what stands, or of what a later leaving found, is the seal of the same line as it is told now
   /** @type {Map<string, string>} */ const seals = new Map();
@@ -350,7 +367,7 @@ function newNamesOf(s) {
 function byTodaysNames(s, memory) {
   const m = structuredClone(memory);
   const fields = m.words.filter((w) => w.id !== undefined && w.was && typeof w.was === 'object');
-  const stand = { npcs: [...m.people.map(({ card }) => card), ...fields.map(({ id, field, was }) => ({ id, [field]: was }))], relationships: m.ties.map(({ tie }) => tie) };
+  const stand = { npcs: /** @type {Rec[]} */ ([...m.people.map(({ card }) => card), ...fields.map(({ id, field, was, marks }) => ({ id, [field]: was, ...(marks ? { _userEdits: marks } : {}) }))]), relationships: m.ties.map(({ tie }) => tie) };
   for (const named of m.names.people) {
     const [id, was] = named;
     const now = list(s.npcs).find((p) => String(p.id) === id)?.name;
@@ -471,16 +488,16 @@ export function housePeopleBack(s, name, stream, quarrels = s.conflicts) {
   const ofCrisis = (/** @type {Rec} */ goal) => ['short', 'long'].some((part) => goal?.intent?.[part]?.family === 'CRISIS');
   const holds = (/** @type {string} */ field, /** @type {any} */ was) => !names(was) && (field !== 'goal' || !goalOfQuarrelGone(was, s)) && (crisesStand || !['goal', 'stressNote'].includes(field) || (field === 'goal' && !ofCrisis(was))); // and a goal that speaks of a conflict, while that conflict stands (peaceEnds.js)
   const next = new Map(people.map((p) => [String(p.id), p]));
-  for (const { id, field, was, seal } of memory.words) {
+  for (const { id, field, was, seal, marks } of memory.words) {
     const card = id === undefined ? s : next.get(id);
-    const by = card && sinceThen(wordsRewritten(later, id, field), seal, sealOf(card[field]));
+    const by = card && sinceThen(wordsRewritten(later, id, field), seal, sealOf(fieldOf(card, field)));
     if (!card || !by || !holds(field, was)) continue;
     for (const one of by) one.drop();
     // whoever lost their place with the institution has it back, with what it gives now
     const value = field === 'memberships' ? placed({ memberships: was }) : structuredClone(was);
     if (id === undefined) { s[field] = value; delta.push({ op: 'change', thing: { kind: 'part', name: field }, cause: 'line_named_removed' }); continue; }
     const { [field]: _old, ...others } = card;
-    next.set(id, value === null && !Object.hasOwn(card, field) ? others : { ...card, [field]: value });
+    next.set(id, value === null && !Object.hasOwn(card, field) ? others : given(card, { field, was: value, marks: marks && structuredClone(marks) }));
     delta.push({ op: 'change', thing: { kind: 'person', id }, field, cause: 'institution_added' });
   }
   s.npcs = people.map((p) => next.get(String(p.id)));
@@ -488,7 +505,7 @@ export function housePeopleBack(s, name, stream, quarrels = s.conflicts) {
 
   // THEIR OWN WORDS that no longer hold, by their writers
   const back = (/** @type {Rec} */ p) => ids.has(String(p.id));
-  goalsAnew(s, (/** @type {Rec} */ p, part) => back(p) && !!p.goal && !holds('goal', { [part]: p.goal[part], intent: { [part]: p.goal.intent?.[part] } }), stream.fork('goals'));
+  goalsAnew(s, (/** @type {Rec} */ p, part) => back(p) && !!p.goal && !holds('goal', { [part]: p.goal[part], intent: { [part]: p.goal.intent?.[part] } }), stream.fork('goals'), names);
   secretsAnew(s, (secret) => s.npcs.some((/** @type {Rec} */ p) => back(p) && p.secret === secret) && names(secret), stream.fork('secrets'));
   const masterless = s.npcs.filter((/** @type {Rec} */ p) => back(p) && p.allegiance && ((p.allegiance.handler && !next.has(String(p.allegiance.handler))) || (p.allegiance.house && !houses.has(p.allegiance.house))));
   if (masterless.length) {

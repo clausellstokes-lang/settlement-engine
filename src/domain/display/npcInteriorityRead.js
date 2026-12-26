@@ -340,7 +340,7 @@ export function npcGoalShownOf(settlement, npc) {
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
-  for (const k of withheld ?? []) shown[k] = '';
+  for (const k of withheld ?? []) if (!isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${k}`)) shown[k] = ''; // what its maker chose is theirs to say
   return /** @type {T} */ ({ ...card, goal: shown });
 }
 

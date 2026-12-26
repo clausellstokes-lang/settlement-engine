@@ -396,6 +396,8 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'stand_in_left': return { left: `${thing}, though the crisis is over` };
     case 'handler_none': return { left: `${thing}, who still answers to someone in secret, with nobody between them` };
     case 'secret_empty': return { left: `${thing}, now with no secret` };
+    // a want the maker chose, which fits its person no more, stands as it was chosen; one of the forge's that found no other is told by the page itself
+    case 'goal_unfit': return where ? { left: `${thing}, with the want you chose` } : null;
     case 'role_empty': return { left: 'One role in the crisis stays empty.' };
     case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)}, still counted in the crisis, with nobody to speak for it` };
     case 'no_market': return { left: `${town} is left with no market.` };

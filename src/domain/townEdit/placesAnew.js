@@ -27,7 +27,6 @@ import { layUnity, withoutUnity } from '../../generators/people/unity.js';
 import { withRulerPlaceCut } from '../factions/legitimacyPlace.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { isVeiledPower } from '../people/cardVeil.js';
-import { isChosen } from '../people/chosenLines.js';
 import { powerOrderOf, structuralStandingOf } from '../people/membership.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { nameOf } from '../rulingPower.js';
@@ -178,16 +177,14 @@ export function placesAnew(before, after, { own = new Set(), ownQuarrels = new S
       }
       const people = new Map(s.npcs.map((/** @type {Rec} */ p) => [String(p.id), p]));
       const powers = new Set(rowsOf(s).map((f) => nameOf(f)));
-      const stale = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => {
-        if (goalStands(p, p.goal?.intent?.[v], people)) return false;
-        if (!isChosen(p, `goal.${v}`)) return true;
-        // one its maker chose stands, but where its words name a person or a power that is here no more
-        const target = String(p.goal.intent[v].target?.id);
-        const gone = people.has(target) || powers.has(target) ? '' : String(list(before.npcs).find((x) => String(x.id) === target)?.name ?? target).replace(/\s*\(.*\)$/, '').trim();
-        return gone !== '' && String(p.goal[v]).includes(gone);
+      const stale = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => !goalStands(p, p.goal?.intent?.[v], people);
+      const gone = (/** @type {string} */ words, /** @type {Rec} */ intent) => {
+        const target = String(intent.target?.id);
+        const name = people.has(target) || powers.has(target) ? '' : String(list(before.npcs).find((x) => String(x.id) === target)?.name ?? target).replace(/\s*\(.*\)$/, '').trim();
+        return name !== '' && words.includes(name);
       };
       const seed = s._seed ?? s.id;
-      if (seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream));
+      if (seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream), gone);
     }
   } else if (!laid) return after;
   return reasonsToday(before, withPowersWords(before, layUnity(s), laid));

@@ -106,6 +106,9 @@ describe('D-3b: a saved town\'s goal line of a crossed pair is withheld where th
     // a card outside the crossed pairs, whose line names their own handler, is handed back as it is (the same object)
     expect(cast.kept.goal.short).toMatch(/^Win .+ one more useful friend this season\.$/);
     expect(npcGoalShownOf(saved, cast.kept)).toBe(cast.kept);
+    // what its maker chose is theirs to say, though it holds the same name (R1 TIES)
+    const own = { ...cast.crossed, _userEdits: { 'goal.short': {} } };
+    expect(npcGoalShownOf(saved, own).goal.short).toBe(cast.crossed.goal.short);
     // the record is untouched
     expect(cast.circleHead.goal.short).toBe(`Keep ${cast.crossed.name} from learning who really stands behind them.`);
   });

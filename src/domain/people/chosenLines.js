@@ -7,6 +7,7 @@
  *   unmark(card, path)                the line is the engine's again: it was dealt anew below another choice
  *   isChosen(card, path)              whether the line at the path, or a whole it is part of, is the maker's
  *   withChosenKept(card, said)        a card said anew, with those lines put back
+ *   writeWant(card, part, words)      a want in the maker's own words, with none of the forge's left beside it; no words, no want
  *
  * THE PATHS are the card's own: `secret.what`, `secret.stakes`, `goal.short`, `goal.long`, `presentation.impression`, `presentation.disposition`,
  * `presentation.behaviour`, `plotHooks.0`, `activeConstraint`. Writes in place on a card the caller owns; no clock, no randomness.
@@ -33,6 +34,15 @@ export function markChosen(card, paths, before) {
     const now = getAtPath(card, path);
     if (typeof now === 'string' && now) markUserEdit(card, path, getAtPath(before, path), NO_TIME); else forgetUserEdit(card, path);
   }
+}
+
+/** @param {Card} card @param {'short' | 'long'} part @param {string} words */
+export function writeWant(card, part, words) {
+  const was = { goal: card.goal };
+  const { [part]: _said, intent, ...goal } = /** @type {Card} */ (card.goal ?? {});
+  const { [part]: _dealt, ...others } = /** @type {Card} */ (intent ?? {});
+  card.goal = { ...goal, ...(words ? { [part]: words } : {}), ...(Object.keys(others).length ? { intent: others } : {}) };
+  markChosen(card, [`goal.${part}`], was);
 }
 
 /**

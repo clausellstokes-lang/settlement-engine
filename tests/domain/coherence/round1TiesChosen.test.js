@@ -162,22 +162,40 @@ describe('a want its maker set', () => {
   });
 
   test('picked or typed in a crisis, it stands when who the crisis touches is cast again, and a typed one when the crisis is lifted', () => {
-    let read = 0;
+    let [cast, moved, lifted] = [0, 0, 0];
+    const typed = 'Mend the old boat';
     for (const [i, type] of ['under_siege', 'famine', 'occupied', 'infiltrated'].entries()) {
       const s = bornUnder('town', `chosen-crisis-${i + 1}`, type);
-      for (const n of s.npcs.filter((/** @type {any} */ p) => String(p.goal?.intent?.short?.kind).startsWith(`${type}:`))) {
+      const roles = (/** @type {any} */ x) => JSON.stringify([x.stress].flat().map((/** @type {any} */ e) => e?.cast?.roles));
+      const isPart = (/** @type {any} */ n) => String(n?.goal?.intent?.short?.kind).startsWith(`${type}:`);
+      for (const gone of s.npcs.filter((/** @type {any} */ p) => p.memberships?.some((/** @type {any} */ m) => m.rank === 1)).slice(0, 8)) {
+        const after = step(s, { kind: 'remove-person', id: gone.id });
+        if (roles(after) === roles(s)) continue;
+        cast += 1;
+        // whom the recast gives a want because of the crisis, or takes one from: the same step leaves them the one their maker set
+        for (const n of s.npcs.filter((/** @type {any} */ p) => p.id !== gone.id && isPart(p) !== isPart(cardOf(after, p.id))).slice(0, 2)) {
+          const picked = offered(s, n.id, 'short').find((o) => !o.includes(gone.name));
+          if (!picked) continue;
+          moved += 1;
+          for (const [words, to] of /** @type {Array<[string, Record<string, string>]>} */ ([[picked, { value: picked }], [typed, { typed }]])) {
+            expect(cardOf(step(setGoal(s, n.id, 'short', to), { kind: 'remove-person', id: gone.id }), n.id).goal.short).toBe(words);
+          }
+        }
+      }
+      // as the page's inline line writes it: the crisis's own want is stored beside the maker's words
+      for (const n of s.npcs.filter(isPart)) {
         const mine = structuredClone(s);
-        applyUserEdit(cardOf(mine, n.id), 'goal.short', 'Mend the old boat', { editedAt: '2026-01-01T00:00:00.000Z' });
-        const gone = s.npcs.find((/** @type {any} */ p) => p.id !== n.id && p.memberships?.some((/** @type {any} */ m) => m.rank === 1));
-        expect(cardOf(step(mine, { kind: 'remove-person', id: gone.id }), n.id).goal.short).toBe('Mend the old boat');
+        applyUserEdit(cardOf(mine, n.id), 'goal.short', typed, { editedAt: '2026-01-01T00:00:00.000Z' });
         const calm = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: mine }, { kind: 'remove-crisis', type }));
         const there = calm.ok && cardOf(calm.town.settlement, n.id);
         if (!there) continue;
-        read += 1;
-        expect(there.goal.short).toBe('Mend the old boat');
+        lifted += 1;
+        expect(there.goal.short).toBe(typed);
       }
     }
-    expect(read).toBeGreaterThan(2);
+    expect(cast).toBeGreaterThan(1);
+    expect(moved).toBeGreaterThan(1);
+    expect(lifted).toBeGreaterThan(2);
   });
 });
 
