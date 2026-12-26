@@ -158,7 +158,7 @@ files (under tests/), on the last merge:
 - build: generationWorkerLazy; and with a build at hand, two ceilings of vendorPdfLazy.
 - components: dossierPhoneFloorAllViews, economicsFoodSentenceTrue, economicsImpactOnce, economicsNeedSentence.
 - data: dossierStateProseProjection.contract, sampleRecords.
-- domain: bar5SafetyLawBand, composeStateProse, editWorldFactResources, tailCrisisBatch2, townEdit/seatKept, worldFactRederive.
+- domain: bar5SafetyLawBand, composeStateProse, editWorldFactResources, people/wantsThatFit, tailCrisisBatch2, townEdit/seatKept, worldFactRederive.
 - generators: generationCertificationCorpus, generationForkCensus, institutionBudgetPromise, nameHeldThroughAssembly, rosterFinalUnderHeldRoster,
   tailNarrativeRows, x46NpcBand.
 - lint: appVoice, builderModeName, defenceFactReaders, domainAnyCastBaseline, factLayers, generationForkRegistry.contract, ledgerCitationIntegrity,
