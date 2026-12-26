@@ -49,6 +49,8 @@ export { withoutUnity, wordedQuarrelsOf };
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 const rowsOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions);
+/** The names of a record's powers, in the list's order. @param {Rec} s @returns {string[]} */
+const powerNamesOf = (s) => rowsOf(s).map((f) => String(f.faction ?? f.name ?? ''));
 const named = (/** @type {Rec} */ s) => new Map(rowsOf(s).map((f) => [String(nameOf(f)), f]));
 
 /** All that the places are read from. @param {Rec} s */
@@ -160,14 +162,22 @@ export function placesAnew(before, after, { own = new Set(), ownQuarrels = new S
     if (Array.isArray(s.relationships)) s.relationships = ties;
     // PEACE ENDS A CONFLICT (peaceEnds.js): where the step left nobody at odds across two powers that had people at odds, the conflict
     // goes; the places, which read the conflicts, are laid once more without it, and no further
-    const peace = endAtPeace(before, s, { worded: ownQuarrels, stream, settle: (town) => {
+    const settle = (/** @type {Rec} */ town) => {
       const again = settleStanding(town, town.npcs, list(town.relationships), { own });
       if (Array.isArray(town.relationships)) town.relationships = again.ties;
       return again.places;
-    } });
+    };
+    const peace = endAtPeace(before, s, { worded: ownQuarrels, stream, settle });
     if (peace.ended.length) places = new Set([...places, ...peace.places]);
     left.push(...peace.left);
+    const listed = powerNamesOf(s);
     weighedInCrisis(before, s, work);
+    // THE LAST WEIGHING MAY BRING OR TAKE A POWER: the conflicts of the powers that are gone or back are asked once more (peaceEnds.js)
+    if (!same(listed, powerNamesOf(s))) {
+      const more = endAtPeace(before, s, { worded: ownQuarrels, stream, peace: false, settle });
+      if (more.ended.length) places = new Set([...places, ...more.places]);
+      left.push(...more.left);
+    }
     titleAsHeld(s);
     bandsFollow(before, s);
     if (places.size) {

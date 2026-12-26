@@ -12,6 +12,9 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { seatMemoryOf } from '../../../src/domain/townEdit/seatKept.js';
+import { calledAnewBetween, nameAtSize } from '../../../src/domain/seat/majorPowers.js';
+import { powerNameWithArticle } from '../../../src/domain/display/powerSentenceName.js';
+import { GOAL_FAMILY_LINES } from '../../../src/data/people/goalFamilies.js';
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const forge = (settType, seed) => copy(generateSettlementPipeline({
@@ -54,6 +57,76 @@ describe('the seat comes back', () => {
       expect(standing(choose(away, rules(s))), at).toEqual(standing(s));
     }
   }, 120000);
+
+  test('another ruler, and the first one again: the conflicts whole, in both their homes, and the wants of those who spoke of them', () => {
+    let ended = 0, passed = 0;
+    for (const [at, s] of TOWNS) {
+      for (const { id: power } of rulerChoicesOf(s).filter((c) => !c.on)) {
+        const away = choose(s, power);
+        if (!rulerChoicesOf(away).some((c) => c.id === rules(s) && !c.on)) continue;
+        const kept = away.townPlaces?.goneQuarrels ?? [];
+        ended += kept.filter((m) => !m.now).length; passed += kept.filter((m) => m.now).length;
+        const back = choose(away, rules(s));
+        expect([back.conflicts, back.powerStructure.conflicts], `${at}, ${power}`).toEqual([s.conflicts, s.conflicts]);
+        expect(back.townPlaces?.goneQuarrels, `${at}, ${power}`).toBeUndefined();
+      }
+    }
+    expect([ended > 0, passed > 0], JSON.stringify({ ended, passed })).toEqual([true, true]);
+  }, 240000);
+
+  test('a want that spoke of a conflict which went with the seat is the want it was, once the first ruler rules again', () => {
+    let seen = 0;
+    for (const [at, born] of TOWNS) {
+      const first = rules(born);
+      for (const c of born.conflicts.filter((x) => x.parties.includes(first))) {
+        const rival = c.parties.find((name) => name !== first);
+        const person = born.npcs.find((p) => !p._userEdits && p.memberships?.some((m) => m.power === rival));
+        if (!person) continue;
+        // their want speaks of the conflict, as the writers' own table fills it
+        const s = copy(born);
+        const card = s.npcs.find((p) => p.id === person.id);
+        const issue = `${String(c.issue).charAt(0).toLowerCase()}${String(c.issue).slice(1)}`;
+        card.goal = { ...card.goal, short: String(GOAL_FAMILY_LINES.POWER.conflict.short[0]).replace('{rival}', powerNameWithArticle(first)).replace('{issue}', issue),
+          intent: { ...card.goal?.intent, short: { family: 'POWER', kind: 'conflict', target: { kind: 'power', id: first } } } };
+        const of = (t) => t.npcs.find((p) => p.id === card.id)?.goal;
+        for (const { id: power } of rulerChoicesOf(s).filter((x) => !x.on)) {
+          const away = choose(s, power);
+          const kept = away.townPlaces?.goneQuarrels ?? [];
+          if (!kept.some((m) => (m.wants ?? []).some((w) => w.id === String(card.id))) || !rulerChoicesOf(away).some((x) => x.id === first && !x.on)) continue;
+          expect(of(away), `${at}, ${power}`).not.toEqual(card.goal);
+          expect(of(choose(away, first)), `${at}, ${power}`).toEqual(card.goal);
+          seen += 1;
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, 240000);
+
+  test('a small place whose first ruler has gone is made a town: the same power, under the name it bears there, has its conflict again', () => {
+    let seen = 0;
+    for (const [at, s] of TOWNS.filter(([name]) => /^(?:thorp|hamlet|village)/.test(name))) {
+      const first = rules(s);
+      for (const { id: power } of rulerChoicesOf(s).filter((c) => !c.on)) {
+        const away = choose(s, power);
+        const kept = (away.townPlaces?.goneQuarrels ?? []).filter((m) => !m.now && m.was.parties.includes(first));
+        if (!kept.length) continue;
+        const town = change(away, { kind: 'change-place', size: 'town', population: 2400 });
+        const there = nameAtSize(first, 'town');
+        if (there === first || !rulerChoicesOf(town).some((c) => c.id === there && !c.on)) continue;
+        // what the record keeps names the power as a town calls it
+        expect((town.townPlaces?.goneQuarrels ?? []).flatMap((m) => m.was.parties), `${at}, ${power}`).not.toContain(first);
+        const back = choose(town, there);
+        const names = new Map(calledAnewBetween(s, back));
+        const today = (name) => (name === first ? there : names.get(name) ?? name);
+        for (const { was } of kept) {
+          if (town.conflicts.some((c) => c.issue === was.issue)) continue; // the town's own working drew that issue meanwhile
+          expect(back.conflicts.map((c) => [c.parties, c.issue]), `${at}, ${power}`).toContainEqual([was.parties.map(today), was.issue]);
+          seen += 1;
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, 240000);
 
   test('the Occupiers come and gone, on their own and after two changes of ruler', () => {
     let whole = 0;

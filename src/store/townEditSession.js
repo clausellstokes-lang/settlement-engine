@@ -467,9 +467,22 @@ async function writeTownEdit(get, set, also = {}) {
   if (!row || !stillTheSavedTown(row, edit.base)) return { ok: false, code: 'saved_town_moved' };
   if (isCanonSave(row)) return { ok: false, code: 'canon_locked' };
   const settlement = edit.steps[edit.steps.length - 1].town.settlement;
-  noteStood(get, edit.saveId);
   /** The working copy that asked, while it still stands. @param {any} draft */
   const mine = (draft) => { const held = editOf(draft); return held && held.saveId === edit.saveId ? held : null; };
+  // THE MARKS GO WITH THE CONFLICT (quarrelMarks.js): where a step moved a conflict's card, what its maker marked on it is carried to the
+  // card it has now, and written before the record; refused there, the save is refused and nothing is written. Asked of a row that holds
+  // marks alone, and lazily, so a save of a row with none reads nothing more.
+  let marksLanded = () => {};
+  if (row.gallery_member_overrides) {
+    set((draft) => { const held = mine(draft); if (held) held.inFlight = true; });
+    /** @type {{ ok: boolean, landed: () => void }} */
+    let marks = { ok: false, landed: marksLanded };
+    try { marks = await (await import('./quarrelMarks.js')).marksGoFirst(get, edit.saveId, row, edit.steps); } catch (error) { tellBroken('share.hides', error, settlement?._seed); }
+    set((draft) => { const held = mine(draft); if (held) held.inFlight = false; });
+    if (!marks.ok) return { ok: false, code: 'save_failed' };
+    marksLanded = marks.landed;
+  }
+  noteStood(get, edit.saveId);
   const result = await writeSavedRecord(get, set, row, settlement, {
     laid: (draft, written) => {
       const held = mine(draft);
@@ -481,6 +494,7 @@ async function writeTownEdit(get, set, also = {}) {
     back: (draft) => { const held = mine(draft); if (held) { held.inFlight = false; held.base = edit.base; } },
   });
   if (result.ok === false) return { ok: false, code: result.code };
+  marksLanded();
   // THE RECORD HAS LANDED: whatever is remembered of the change beside it, a throw there does not make it unsaved
   let nameKept = true;
   await asOneChange(async () => {

@@ -18,25 +18,35 @@
  * on it or chose it by hand. A power that only goes by another name is not gone: the step that renames it renames its conflicts. Where the
  * lost party held the seat, the conflict passes to the power that holds the seat now, if its matter is open to the two
  * (setQuarrel.js :: quarrelPassed) and the same two people stand for its two sides; else it ends.
- * WHAT WENT WITH A POWER COMES BACK WITH IT: such a conflict is kept in the record's own memory (`townPlaces.goneQuarrels`: the power, the
- * conflict as it stood, its place in the list, and what it passed into), which no page prints and which is on no reader's face. Where the
- * power is a power of the place again (the first ruler chosen again, a crisis over), the conflict stands again as it stood, or the one it
- * passed into is the old one again: unless that one is the maker's by now or gone, its two powers quarrel by another hand, its issue is
- * taken, or its other power is gone. So another ruler and the first one again leaves the conflicts as they were.
+ * WHAT WENT WITH A POWER COMES BACK WITH IT: such a conflict is kept in the record's own memory (`townPlaces.goneQuarrels`, whose reader and
+ * writer stand in crisisQuarrels.js: the conflict as it stood, its place in the list when its step began, the id its card had, what it
+ * passed into, and the wants that spoke of it), which no page prints and which is on no reader's face. It is kept as long as either of
+ * its two powers is away, also where both left in one step. Once both are powers of the place again (the first ruler chosen again, a
+ * crisis over, an institution built again), the conflict stands again as it stood and where it stood, or the one it passed into is the
+ * old one again: unless that one is the maker's by now or gone by another hand, its two powers quarrel by another hand, or its issue is
+ * taken. Where what it passed into is itself kept (the new holder's conflict went with the other power), the first one comes back. So
+ * another ruler and the first one again leaves the conflicts as they were.
+ * THE WANTS COME BACK WITH IT: the wants that spoke of the conflict when its step began are kept with it, each as it was; what each was
+ * dealt is read when the next step begins; and each is given back with the conflict where its person still had that dealt want when the
+ * step of the return began and no words of the maker's stand on it.
+ * ANOTHER SIZE calls some powers otherwise: what is kept of a power that is away follows (crisisQuarrels.js :: quarrelsAtSize).
+ * A CRISIS THAT LEAVES takes out of this memory what that crisis brought, and hands on what waits only for a power (crisisQuarrels.js).
+ * THE MARKS GO WITH THE CONFLICT: `quarrelCardsMoved` answers which conflict's card a step moved, for the save (store/quarrelMarks.js).
  *
- * Asked once by placesAnew.js, after the places are laid and before a crisis is weighed. Draw-free but for the goals, which are dealt on a
+ * Asked by placesAnew.js, after the places are laid and before a crisis is weighed; and once more, of the powers alone, where that last
+ * weighing moved the list of powers. Draw-free but for the goals, which are dealt on a
  * stream of the step's own.
  * @enforced-by tests/domain/townEdit/peaceEnds.test.js
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { pairsAtOdds, partiesOf, peaceMadeIn, pointPeopleOf } from '../people/pointPeople.js';
-import { goalOfQuarrelGone, isMakersQuarrel, quarrelBecomes, quarrelGone, quarrelPassed, quarrelStandsAgain } from './setQuarrel.js';
-import { applyFactionRenameToSettlement } from '../factionRename.js';
-import { newNamesOf } from './houseKept.js';
+import { goalOfQuarrel, goalOfQuarrelGone, isMakersQuarrel, quarrelBecomes, quarrelGone, quarrelPassed, quarrelStandsAgain } from './setQuarrel.js';
+import { GONE_QUARRELS, goneQuarrelsKept, goneQuarrelsOf, keptQuarrelsOf, quarrelsAtSize } from './crisisQuarrels.js';
 import { nameOf } from '../rulingPower.js';
+import { isEdited } from '../userEdits.js';
 
-export { goalOfQuarrelGone };
+export { goalOfQuarrelGone, GONE_QUARRELS, goneQuarrelsOf };
 
 /** @typedef {import('./setQuarrel.js').Rec} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -98,73 +108,116 @@ export function conflictsOfGonePowers(s, { worded = new Set() } = {}) {
  */
 const streamOf = (seed, what, stream, quarrel) => createPRNG(seed).fork('town-edit').fork(what).fork(stream).fork(quarrelIdOf(quarrel));
 
-/** The memory's key in `townPlaces`: the conflicts that went with a power. */
-export const GONE_QUARRELS = 'goneQuarrels';
-/** @typedef {{ power: string, was: Rec, at: number, now?: Rec }} Gone `now`: the conflict it passed into, by its two powers and its issue */
+/** @typedef {import('./crisisQuarrels.js').Gone} Gone */
 /** A conflict by its two powers and its issue. @param {Rec} c @returns {Rec} */
 const markOf = (c) => ({ ...(c.id == null ? {} : { id: c.id }), parties: structuredClone(c.parties), issue: c.issue });
-/** What the record keeps of the conflicts that went with a power, by the names its powers bear today. @param {Rec | null | undefined} s @returns {Gone[]} */
-export function goneQuarrelsOf(s) {
-  const kept = list(s?.townPlaces?.[GONE_QUARRELS]).map((m) => ({ power: String(m.power), was: m.was, at: Number(m.at) || 0, ...(m.now ? { now: m.now } : {}) }));
-  const names = kept.length ? newNamesOf(s ?? {}) : new Map();
-  if (!names.size) return kept;
-  return kept.map((m) => {
-    const stand = { conflicts: structuredClone([m.was, ...(m.now ? [m.now] : [])]) };
-    for (const [old, now] of names) applyFactionRenameToSettlement(stand, old, now);
-    return { ...m, power: names.get(m.power) ?? m.power, was: stand.conflicts[0], ...(m.now ? { now: stand.conflicts[1] } : {}) };
-  });
-}
-/** The memory written, or taken out where it is empty. @param {Rec} s written in place @param {Gone[]} kept */
-function keep(s, kept) {
-  const { [GONE_QUARRELS]: _was, ...rest } = s.townPlaces ?? {};
-  const next = kept.length ? { ...rest, [GONE_QUARRELS]: kept } : rest;
-  if (JSON.stringify(next) === JSON.stringify(s.townPlaces ?? {})) return;
-  if (Object.keys(next).length) s.townPlaces = next; else delete s.townPlaces;
-}
+/** A conflict's two powers, whichever is named first, and its issue. @param {Rec} c @returns {string} */
+const pairOf = (c) => [...(partiesOf(c) ?? [])].sort().join('\u0000');
+const matterOf = (/** @type {Rec} */ c) => `${pairOf(c)}\u0001${String(c.issue)}`;
 /** A trial's record laid on the step's own: `Object.assign` alone would leave a memory standing that the trial took out. @param {Rec} s @param {Rec} trial */
 function lay(s, trial) {
   Object.assign(s, trial);
   if (!('townPlaces' in trial)) delete s.townPlaces;
 }
-/** A conflict's place in the record's list. @param {Rec} s @param {Rec} quarrel */
-const placeOf = (s, quarrel) => Math.max(0, quarrelsOf(s).findIndex((c) => quarrelIdOf(c) === quarrelIdOf(quarrel)));
+/** Each person's want, by id. @param {Rec} s @returns {Map<string, string>} */
+const wantsOf = (s) => new Map(list(s.npcs).map((p) => [String(p.id), JSON.stringify(p.goal ?? null)]));
+/**
+ * THE WANTS A CONFLICT'S GOING DEALS ANEW: the people whose want spoke of it when the step began, each with that want. The step's own
+ * end may deal it before the conflict goes, where the want named the power that left (gonePowers.js), and what the step lays later may
+ * word it once more, so the want is read from the step's start, and what it was dealt is read when the next step begins (`wantsSeen`).
+ * @param {Rec} before the record at the step's start @param {Rec} quarrel @returns {Gone['wants']}
+ */
+const wantsOfQuarrel = (before, quarrel) => list(before?.npcs).filter((p) => p.id != null && goalOfQuarrel(p.goal, quarrel)).map((p) => ({ id: String(p.id), was: structuredClone(p.goal) }));
+/**
+ * WHAT EACH OF THOSE WANTS WAS DEALT, read when the next step begins: of the entries the record held then, each want that has no such
+ * reading yet takes the want its person had at that moment. One that is the want it was is no want to give back, and goes.
+ * @param {Rec} before the record at this step's start @param {Rec} s written in place
+ */
+function wantsSeen(before, s) {
+  const kept = goneQuarrelsOf(s);
+  if (!kept.some((m) => m.wants?.some((w) => !('now' in w)))) return;
+  const stood = new Set(goneQuarrelsOf(before).map((m) => `${m.card}\u0001${m.at}`));
+  const goals = new Map(list(before?.npcs).map((p) => [String(p.id), p.goal ?? null]));
+  goneQuarrelsKept(s, kept.map((m) => {
+    if (!m.wants || !stood.has(`${m.card}\u0001${m.at}`)) return m;
+    const wants = m.wants.map((w) => ('now' in w || !goals.has(w.id) ? w : { ...w, now: structuredClone(goals.get(w.id)) })).filter((w) => !('now' in w) || JSON.stringify(w.now) !== JSON.stringify(w.was));
+    const { wants: _was, ...rest } = m;
+    return wants.length ? { ...rest, wants } : rest;
+  }));
+}
+/**
+ * THE WANTS COME BACK WITH THE CONFLICT, each where nobody has touched it since: when this step began the person still had the want its
+ * going dealt them (the step's own end may have dealt it once more since, where it named a power that leaves now).
+ * Given after the conflict is laid again, for laying it deals the wants of those who spoke of what it had passed into.
+ * @param {Rec} before the record at the step's start @param {Rec} s @param {Gone[]} entries first the one whose going came last
+ * @returns {() => void} gives them back
+ */
+function wantsBack(before, s, entries) {
+  /** @type {Map<string, unknown>} */
+  const give = new Map();
+  /** @type {Map<string, string>} */
+  const held = wantsOf(before);
+  for (const m of entries) for (const w of m.wants ?? []) {
+    if (!('now' in w) || held.get(w.id) !== JSON.stringify(w.now ?? null)) continue;
+    held.set(w.id, JSON.stringify(w.was ?? null));
+    give.set(w.id, w.was);
+  }
+  return () => { if (give.size) s.npcs = list(s.npcs).map((p) => (give.has(String(p.id)) && !isEdited(p, 'goal') ? { ...p, goal: structuredClone(give.get(String(p.id))) } : p)); };
+}
 
 /**
- * THE CONFLICTS THAT COME BACK WITH THEIR POWER: each kept conflict whose power is a power of the place again (this file's head).
- * @param {Rec} s the step's record, its people copies; written @param {ReadonlySet<string>} worded @param {string} seed @param {string} stream
- * @returns {number} how many came back
+ * THE CONFLICTS THAT COME BACK WITH THEIR POWERS: each kept conflict whose two powers are powers of the place again (this file's head).
+ * An entry is kept as long as either of its two powers is away.
+ * @param {Rec} before the record at the step's start @param {Rec} s the step's record, its people copies; written
+ * @param {ReadonlySet<string>} worded @param {string} seed @param {string} stream @returns {number} how many came back
  */
-function backWithTheirPowers(s, worded, seed, stream) {
+function backWithTheirPowers(before, s, worded, seed, stream) {
   const kept = goneQuarrelsOf(s);
   if (!kept.length) return 0;
   const powers = powersOf(s);
   const makers = isMakersQuarrel(s);
-  const pairOf = (/** @type {Rec} */ c) => [...(partiesOf(c) ?? [])].sort().join('\u0000');
+  const stands = (/** @type {Rec} */ c) => { const parties = partiesOf(c); return !!parties && parties.every((name) => powers.has(name)); };
+  // WHERE WHAT IT PASSED INTO IS ITSELF KEPT (the new holder's conflict went with the other power), THE FIRST ONE COMES BACK: the
+  // passed one is forgotten, once the first can stand
+  /** @type {Map<Gone, Gone>} the first one to the kept one it had passed into */
+  const chained = new Map();
+  for (const m of kept) {
+    const passed = m.now && stands(m.was) ? kept.find((x) => x !== m && matterOf(x.was) === matterOf(/** @type {Rec} */ (m.now))) : undefined;
+    if (passed) chained.set(m, passed);
+  }
+  const forgotten = new Set(chained.values());
   /** @type {Gone[]} */
   const away = [];
   let back = 0;
-  for (const m of kept) {
-    if (!powers.has(m.power)) { away.push(m); continue; }
+  // in the order of their old places, so that two which went in one step stand again in the order they stood in
+  for (const m of [...kept].sort((a, b) => a.at - b.at)) {
+    if (forgotten.has(m)) continue;
+    if (!stands(m.was)) { away.push(m); continue; }
     const standing = quarrelsOf(s);
-    const parties = partiesOf(m.was);
-    if (!parties || !parties.every((name) => powers.has(name)) || standing.some((c) => quarrelIdOf(c) === quarrelIdOf(m.was))) continue;
-    const passed = m.now ? standing.find((c) => quarrelIdOf(c) === quarrelIdOf(/** @type {Rec} */ (m.now))) : null;
+    if (standing.some((c) => matterOf(c) === matterOf(m.was))) continue;
+    const passed = m.now ? standing.find((c) => matterOf(c) === matterOf(/** @type {Rec} */ (m.now))) : null;
     const others = standing.filter((c) => c !== passed);
-    if ((m.now && (!passed || makers(passed) || worded.has(quarrelIdOf(passed)))) || others.some((c) => pairOf(c) === pairOf(m.was) || c.issue === m.was.issue)) continue;
+    // not where what it passed into is gone by another hand, is the maker's by now, or the two powers or the issue are taken
+    if ((m.now && !passed && !chained.has(m)) || (passed && (makers(passed) || worded.has(quarrelIdOf(passed))))
+      || others.some((c) => pairOf(c) === pairOf(m.was) || c.issue === m.was.issue)) continue;
+    const give = wantsBack(before, s, [...(chained.has(m) ? [/** @type {Gone} */ (chained.get(m))] : []), m]);
     if (passed) quarrelBecomes(s, passed, m.was, streamOf(seed, 'power-back', stream, m.was));
     else quarrelStandsAgain(s, m.was, m.at);
+    give();
     back += 1;
   }
-  keep(s, away);
+  // the memory keeps the order it was written in
+  goneQuarrelsKept(s, kept.filter((m) => away.includes(m)));
   return back;
 }
 
 /**
  * A conflict whose lost party held the seat, passed to the power that holds it now, where its matter and its people still fit.
  * @param {Rec} before the record at the step's start @param {Rec} s the step's record, its people copies; written where it passes
- * @param {Rec} quarrel @param {string} seed @param {string} stream @returns {LeftLine[] | null} what the passing leaves; null where it does not pass
+ * @param {Rec} quarrel @param {number} at its place when the step began @param {string} seed @param {string} stream
+ * @returns {LeftLine[] | null} what the passing leaves; null where it does not pass
  */
-function passedWithTheSeat(before, s, quarrel, seed, stream) {
+function passedWithTheSeat(before, s, quarrel, at, seed, stream) {
   const parties = partiesOf(quarrel);
   const powers = powersOf(s);
   const lost = parties ? parties.filter((name) => !powers.has(name)) : [];
@@ -175,8 +228,9 @@ function passedWithTheSeat(before, s, quarrel, seed, stream) {
   const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
   const passed = quarrelPassed(trial, quarrel, held, holder, streamOf(seed, 'seat-passed', stream, quarrel));
   if (!passed || who.some((id) => id === null) || String(pointPeopleOf(trial, passed.next).people) !== String(who)) return null;
+  const dealt = wantsOfQuarrel(before, quarrel);
   lay(s, trial);
-  keep(s, [...goneQuarrelsOf(s), { power: held, was: structuredClone(quarrel), at: placeOf(before, quarrel), now: markOf(passed.next) }]);
+  goneQuarrelsKept(s, [...goneQuarrelsOf(s), { was: structuredClone(quarrel), at, card: quarrelIdOf(quarrel), now: markOf(passed.next), ...(dealt?.length ? { wants: dealt } : {}) }]);
   return passed.left;
 }
 
@@ -194,13 +248,16 @@ function takeOut(s, quarrel, seed, stream) {
 /**
  * THE CONFLICTS AT PEACE TAKEN OUT, each on its own: the conflict goes, and the places (which read the conflicts) are laid once more
  * without it. There it stops: whoever those places set at odds, the conflict has ended. No loop: each conflict is asked once.
+ * AND THE CONFLICTS OF THE POWERS THAT ARE GONE OR BACK (this file's head): what went with a power that stands again comes back first;
+ * then a conflict whose power is gone passes with the seat where it can, else ends and is kept for the day its powers stand again.
  * @param {Rec} before the record at the step's start @param {Rec} s the record the step leaves, its places laid; written where a conflict ends
- * @param {{ worded?: ReadonlySet<string>, stream?: string, settle: (town: Rec) => ReadonlySet<string> }} opts `stream`: the step's word; `settle`: lays the
- *   places of a record anew, writes its ties, and answers whose place moved
+ * @param {{ worded?: ReadonlySet<string>, stream?: string, peace?: boolean, settle: (town: Rec) => ReadonlySet<string> }} opts `stream`: the
+ *   step's word; `peace`: false where only the powers are asked (the step's last weighing moved the list: placesAnew.js); `settle`: lays
+ *   the places of a record anew, writes its ties, and answers whose place moved
  * @returns {{ ended: Rec[], places: Set<string>, left: LeftLine[] }} the conflicts that ended, whose place moved with them, and what their
  *   going leaves for the maker, each line once
  */
-export function endAtPeace(before, s, { worded = new Set(), stream = '', settle }) {
+export function endAtPeace(before, s, { worded = new Set(), stream = '', peace = true, settle }) {
   const seed = String(s?._seed ?? s?.id ?? '');
   /** @type {Rec[]} */
   const ended = [];
@@ -208,25 +265,33 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', settle 
   const places = new Set();
   /** @type {Map<string, LeftLine>} */
   const left = new Map();
+  // another size calls some powers otherwise: the kept conflicts of a power that is away follow (crisisQuarrels.js :: quarrelsAtSize)
+  if (before?.tier !== s?.tier && s?.townPlaces) quarrelsAtSize(s, s.tier);
   if (seed === '') return { ended, places, left: [] };
   // what went with a power that stands again comes back with it
   if (goneQuarrelsOf(s).length) {
+    wantsSeen(before, s);
     /** @type {Rec} */
     const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
-    if (backWithTheirPowers(trial, worded, seed, stream)) { for (const id of settle(trial)) places.add(id); ended.push({}); }
+    if (backWithTheirPowers(before, trial, worded, seed, stream)) { for (const id of settle(trial)) places.add(id); ended.push({}); }
     lay(s, trial);
   }
   // a conflict whose power is gone passes with the seat where it can, else ends; then those at peace
   const gone = conflictsOfGonePowers(s, { worded });
-  for (const quarrel of [...gone, ...conflictsAtPeace(before, s, { worded }).filter((c) => !gone.includes(c))]) {
+  // each one's place is read from the list as it stood when the step began; one the step itself brought, from the list as it stands here
+  const [atStart, here] = [quarrelsOf(before).map(matterOf), quarrelsOf(s).map(matterOf)];
+  const placeOf = (/** @type {Rec} */ c) => { const i = atStart.indexOf(matterOf(c)); return Math.max(0, i >= 0 ? i : here.indexOf(matterOf(c))); };
+  for (const quarrel of [...gone, ...(peace ? conflictsAtPeace(before, s, { worded }).filter((c) => !gone.includes(c)) : [])]) {
     /** @type {Rec} */
     const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
-    let lines = gone.includes(quarrel) ? passedWithTheSeat(before, trial, quarrel, seed, stream) : null;
+    let lines = gone.includes(quarrel) ? passedWithTheSeat(before, trial, quarrel, placeOf(quarrel), seed, stream) : null;
     if (!lines) {
-      // one that ends for want of a power is kept for the day that power stands again
-      const lost = gone.includes(quarrel) ? (partiesOf(quarrel) ?? []).filter((name) => !powersOf(trial).has(name)) : [];
-      if (lost.length === 1) keep(trial, [...goneQuarrelsOf(trial), { power: lost[0], was: structuredClone(quarrel), at: placeOf(trial, quarrel) }]);
       lines = takeOut(trial, quarrel, seed, stream);
+      // one that ends for want of a power is kept for the day its powers stand again, with the wants its going dealt anew
+      if (gone.includes(quarrel)) {
+        const dealt = wantsOfQuarrel(before, quarrel);
+        goneQuarrelsKept(trial, [...goneQuarrelsOf(trial), { was: structuredClone(quarrel), at: placeOf(quarrel), card: quarrelIdOf(quarrel), ...(dealt?.length ? { wants: dealt } : {}) }]);
+      }
     }
     for (const line of lines) left.set(JSON.stringify([line.thing, line.cause]), line);
     const moved = settle(trial);
@@ -235,6 +300,47 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', settle 
     for (const id of moved) places.add(id);
   }
   return { ended, places, left: [...left.values()] };
+}
+
+/**
+ * THE CARDS OF CONFLICTS A STEP MOVED (the marks go with the conflict): a conflict's card is known by its two powers and its issue, so one
+ * that passes with the seat, comes back with its power under another name, or is given back at a crisis's end under another name has
+ * another card id than it had. Each such conflict, by the id its card had and the id it has, read from the two records and from what the
+ * first of them remembers. Drawing nothing; neither record is written.
+ * @param {Rec | null | undefined} before the record at the step's start @param {Rec | null | undefined} after the record the step leaves
+ * @returns {Array<[string, string]>} each `[from, to]` once: `to` stands after the step and `from` does not
+ */
+export function quarrelCardsMoved(before, after) {
+  if (!before || !after) return [];
+  const [stood, now] = [quarrelsOf(before), quarrelsOf(after)];
+  const [had, has] = [new Set(stood.map(quarrelIdOf)), new Set(now.map(quarrelIdOf))];
+  const cardAt = new Map(now.map((c) => [matterOf(c), quarrelIdOf(c)]));
+  /** @type {Map<string, [string, string]>} */
+  const moves = new Map();
+  const move = (/** @type {string | undefined} */ from, /** @type {string | undefined} */ to) => { if (from && to && from !== to && has.has(to) && !has.has(from)) moves.set(`${from}\u0000${to}`, [from, to]); };
+  const [keptThen, keptNow] = [goneQuarrelsOf(before), goneQuarrelsOf(after)];
+  // it passed with the seat: what the record remembers since this step, with what it passed into
+  const then = new Set(keptThen.map((m) => `${m.card}\u0001${m.at}`));
+  for (const m of keptNow) if (m.now && !then.has(`${m.card}\u0001${m.at}`)) move(m.card, cardAt.get(matterOf(m.now)));
+  // it came back: what the record remembered and remembers no more, its conflict standing again (by the names its powers bear now)
+  const still = new Set(keptNow.map((m) => `${m.card}\u0001${m.at}`));
+  const byNow = goneQuarrelsOf({ ...after, townPlaces: before.townPlaces });
+  keptThen.forEach((m, i) => {
+    if (still.has(`${m.card}\u0001${m.at}`)) return;
+    const to = cardAt.get(matterOf(byNow[i]?.was ?? m.was));
+    if (!to || had.has(to)) return;
+    move(m.card, to);
+    const passed = m.now ? stood.find((c) => matterOf(c) === matterOf(/** @type {Rec} */ (m.now))) : undefined;
+    if (passed) move(quarrelIdOf(passed), to);
+  });
+  // it was given back at a crisis's end: what a crisis that left kept, standing again
+  const crises = new Set(keptQuarrelsOf(after).map((m) => m.type));
+  for (const kept of keptQuarrelsOf(before).filter((m) => !crises.has(m.type))) {
+    // by the names its powers bear now: the one reader of a kept conflict's names of today
+    const named = goneQuarrelsOf({ ...after, townPlaces: { [GONE_QUARRELS]: kept.was.map((was) => ({ was, at: 0 })) } });
+    kept.was.forEach((was, i) => { const to = cardAt.get(matterOf(named[i]?.was ?? was)); if (to && !had.has(to)) move(quarrelIdOf(was), to); });
+  }
+  return [...moves.values()];
 }
 
 /**

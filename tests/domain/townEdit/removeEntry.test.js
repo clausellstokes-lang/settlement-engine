@@ -15,6 +15,7 @@ import { tieIsOpen } from '../../../src/domain/townEdit/personAttribute.js';
 import { writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { withConflictRelations } from '../../../src/generators/factionDynamics.js';
 import { quarrelIdOf } from '../../../src/domain/townEdit/peaceEnds.js';
+import { isMakersQuarrel, quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
 import { saidOfPowers } from '../../../src/generators/power/tiesToday.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 
@@ -189,6 +190,32 @@ describe('each kind, on every size', () => {
     }
     expect([met.quarrels > 3, met.notes > 0, met.places > 3], `NOT VACUOUS: ${JSON.stringify(met)}`).toEqual([true, true, true]);
   }, 60_000);
+
+  test('a conflict its maker chose and then deletes: the mark that made it the maker\'s goes with it', () => {
+    let seen = 0;
+    for (const size of ['village', 'town', 'city']) {
+      const s = forge(size, `remove-${size}`);
+      for (const c of s.conflicts) {
+        const id = quarrelIdOf(c);
+        const may = quarrelChoices(s, id);
+        const about = may?.kinds.find((k) => k.fits && k.key !== may.about)?.key;
+        if (!may || !about) continue;
+        const made = applyTownChange({ id: 'x', settlement: copy(s) }, { kind: 'set-quarrel', id, from: may.from, to: may.to, about });
+        if (!made.ok) continue;
+        const mine = made.town.settlement;
+        const own = mine.conflicts.find((x) => !s.conflicts.some((y) => quarrelIdOf(y) === quarrelIdOf(x)));
+        expect(isMakersQuarrel(mine)(own), size).toBe(true);
+        const done = applyTownChange({ id: 'x', settlement: copy(mine) }, { kind: 'remove-quarrel', id: quarrelIdOf(own) });
+        expect(done.ok, size).toBe(true);
+        // a conflict of the site's own over the same issue, should one come, is no conflict of the maker's
+        expect([isMakersQuarrel(done.town.settlement)(own), (done.town.settlement.townPlaces?.madeQuarrels ?? []).map((m) => m.issue)], size).toEqual([false, []]);
+        expect(unlistedDifferences(mine, done.town.settlement, done.delta), size).toEqual([]);
+        seen += 1;
+        break;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
 
   test('an id that no entry has, or that two share, is refused by every kind', () => {
     const s = settlements[9];

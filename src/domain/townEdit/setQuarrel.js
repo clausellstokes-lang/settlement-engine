@@ -68,6 +68,20 @@ export const isMakersQuarrel = (settlement) => {
 };
 /** The marks as the record keeps them (the memory's own readers spell it so: seatKept.js, houseKept.js). @param {Rec | null | undefined} s @returns {Rec[]} */
 const marksOf = (s) => list(s?.townPlaces?.madeQuarrels);
+/**
+ * The mark of a conflict its maker deletes goes with it (removeEntry.js): the mark is kept by the issue alone, so one left behind would
+ * make a later conflict of the site's own over the same issue the maker's. @param {Rec} settlement written in place @param {Rec} quarrel
+ * @returns {boolean} whether a mark went
+ */
+export function makersMarkGone(settlement, quarrel) {
+  const marks = marksOf(settlement);
+  const kept = marks.filter((m) => String(m.issue) !== String(quarrel?.issue));
+  if (kept.length === marks.length) return false;
+  const { madeQuarrels: _was, ...rest } = rec(settlement.townPlaces);
+  const next = kept.length ? { ...rest, madeQuarrels: kept } : rest;
+  if (Object.keys(next).length) settlement.townPlaces = next; else delete settlement.townPlaces;
+  return true;
+}
 /** The mark written: the conflict as it stands now, for the one it was; a mark of a conflict that stands no more goes. @param {Rec} settlement written in place @param {Rec} old @param {Rec} next @param {Rec[]} others */
 function makersQuarrel(settlement, old, next, others) {
   const places = rec(settlement.townPlaces);
@@ -193,6 +207,19 @@ export function goalOfQuarrelGone(goal, settlement) {
     if (!ofQuarrel || rival === null) return false;
     const words = String(rec(goal)[part] ?? '').toLowerCase();
     return !standing.some((c) => Array.isArray(c.parties) && c.parties.includes(rival) && String(c.issue ?? '').trim() !== '' && words.includes(String(c.issue).trim().toLowerCase()));
+  });
+}
+
+/**
+ * Does a goal speak of this conflict: a part of it written of a conflict, which names one of its two powers as the other side, and its
+ * issue. @param {Rec | null | undefined} goal @param {Rec} quarrel @returns {boolean}
+ */
+export function goalOfQuarrel(goal, quarrel) {
+  const said = small(quarrel?.issue).toLowerCase();
+  const parties = Array.isArray(quarrel?.parties) ? quarrel.parties.map(String) : [];
+  return said !== '' && ['short', 'long'].some((part) => {
+    const { rival, ofQuarrel } = aimOf(rec(rec(rec(goal).intent)[part]));
+    return ofQuarrel && rival !== null && parties.includes(rival) && String(rec(goal)[part] ?? '').toLowerCase().includes(said);
   });
 }
 

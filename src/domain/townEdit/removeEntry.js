@@ -164,6 +164,8 @@ function removeQuarrel(settlement, change) {
     settlement.powerStructure = powers;
     delta.push(part('powerStructure', 'factionRelationships'));
   }
+  // the maker's own mark on it goes with it, so that no later conflict over the same issue is taken for the maker's
+  if (makersMarkGone(settlement, quarrel)) delta.push({ op: 'change', thing: { kind: 'part', name: 'townPlaces' }, cause: 'entry_removed' });
   // no other person moves: a goal that speaks of the quarrel stays as it was, and is told
   const issue = String(quarrel.issue ?? '').trim().toLowerCase();
   const speaks = (/** @type {Rec} */ p) => !!issue && [p.goal?.short, p.goal?.long].some((w) => String(w ?? '').toLowerCase().includes(issue));
@@ -181,3 +183,4 @@ export const eventRemoval = kindOf('event', 'event', removeEvent);
 export const tensionRemoval = kindOf('tension', 'tension', removeTension);
 export const tieRemoval = kindOf('relationship', 'tie', removeTie);
 export const quarrelRemoval = kindOf('conflict', 'quarrel', removeQuarrel);
+import { makersMarkGone } from './setQuarrel.js'; // the maker's mark on a deleted conflict; at the end, so no cited line moves
