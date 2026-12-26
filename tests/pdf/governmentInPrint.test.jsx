@@ -42,7 +42,9 @@ describe('the head of the Power page, in print', () => {
     expect([at('The seat'), said[said.indexOf('The seat:') + 2]]).toEqual(['Merchants', ` (${seat.powerLabel.toLowerCase()})`]);
     expect(at('Public legitimacy')).toBe(`${vm.power.legitimacy.label[0]}${vm.power.legitimacy.label.slice(1).toLowerCase()}`);
     expect(at('Stability')).toBeTruthy();
-    expect(at('Ruler')).toMatch(/^.+, Merchant Queen$/);
+    // 2026-12-26: as on the page the name alone is bold, the office a piece of its own behind it
+    expect(at('Ruler')).toBeTruthy();
+    expect(said[said.indexOf('Ruler:') + 2]).toBe(', Merchant Queen');
     // RE-AIMED 2026-12-25: "One family keeps the seat." was said after it with no reason; the Government row above says it, so it is gone, by 7772bd93b1
     expect(said).toContain('The Merchants rule because no other power here is as strong.');
     expectAbsentWithAnchor(said.join(''), 'One family keeps the seat', 'no other power here is as strong');

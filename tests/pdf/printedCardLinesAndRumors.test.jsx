@@ -117,7 +117,9 @@ describe('the printed dossier: the two lines of a person card', () => {
       expect(texts(doc).filter((t) => t === head).length, `${seed}: the head in the contents and on the chapter`).toBeGreaterThanOrEqual(2);
       let at = 0;
       for (const w of words) {
-        for (const part of [w.telling, w.heard, 'Off the record', `${w.kind}. ${w.so}`, `${w.card.tab}: ${w.card.name}`]) {
+        // 2026-12-26: on paper a person has an entry and no card, so the one line that sends the reader there names the entry
+        const so = w.so.replace(/ on their card\.$/, ' in their entry under NPCs.');
+        for (const part of [w.telling, w.heard, 'Off the record', `${w.kind}. ${so}`, `${w.card.tab}: ${w.card.name}`]) {
           const i = said.indexOf(curlyMarks(part), at);
           expect(i, `${seed}: "${part}" in its place`).toBeGreaterThanOrEqual(0);
           at = i + part.length;

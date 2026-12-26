@@ -1740,7 +1740,11 @@ The cover shows the painting of the settlement's size. Under it stand the name, 
 governs, prosperity, safety, a crisis, the day of printing, and a line for the campaign that can be typed in. At its foot stand
 the seal with the motto and, across from it, the settlement's emblem.
 
-A list that runs on to another sheet says its heads again. Free room at the end of a page is ruled for notes; where fewer than
+Labels are red capitals: the name of a fact, of a group, of a part of a list. Inside an entry, under a name, they are quiet brown, and so are
+column heads.
+
+A list that runs on to another sheet says there what it is: its column heads, or the name it stands under and the word
+"continued". Free room at the end of a page is ruled for notes; where fewer than
 four lines fit, it stays bare. A mark on a word is explained under the list it stands in, and only where it stands.
 
 The paper is a choice, and so is its size: A4 or US Letter, vellum or plain. On vellum, sheets that lie open together show the same
