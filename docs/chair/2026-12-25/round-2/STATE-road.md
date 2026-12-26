@@ -212,6 +212,8 @@ and `src/data/placeLines.js`:
 - `tests/components/crisisStoppedRows.test.jsx`: one town re-keyed, since nobody takes a toll in the old one.
 - `tests/domain/facts/groundsStanding.test.js`: the two grounds of the fish stand by the land alone.
 - `tests/ui/changeLogTab.test.jsx`: a mill that came names the grain fields it proves, as the Resources page prints them.
+- `tests/generators/foodDiversity.test.js`, `tests/domain/supply/supplyTownInputs.test.js`: the made places with the sea's fishing grounds lie by the sea. Every test file that names a ground of the
+  road, the water or the land was read for this.
 - `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
 
 ## The built site
@@ -219,6 +221,8 @@ and `src/data/placeLines.js`:
 Without the three pins two chunks import each other and the built site does not start; no unit test sees it, `node scripts/boot-smoke.mjs --dist dist` does.
 
 ## What is red, and why
+After the third reading, with join-7 at 7f91d9aa15: the same proof again, and every test file that names one of the seven grounds. Red beside the registers below, and red on join-7 alone too:
+`personRenameReachesSentences` (K12-S10) and `aboutTown` (the drawing of Economics).
 After the second reading: types, strict types, lint, build, boot smoke of both built sites, the spies' fence, `tests/domain/coherence`, `tests/domain/townEdit`, `tests/domain/facts` and the tests
 that name a touched file (all but the long goldens of a birth) are green on the tree with join-7 at 38c6c9e79d, but for the registers named below. The older part of this section is from before.
 Read against a copy of the start commit with r1-wealth (1bb1b79ff2) and join-7 (666032f135) merged in and nothing of this lane. After the last join the sweeps, `tests/domain/coherence`,
