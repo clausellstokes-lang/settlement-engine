@@ -1,5 +1,53 @@
 # STATE of FRAME (lane/pdf-frame-2026-12-26)
 
+## STOPPED 2026-12-26 07:22 UTC
+
+All work was stopped by order, before the close. Nothing is half written in the code: the tree is clean and what is here passed types, strict
+types and lint in the push hook. The task is ORDER.md beside this file; its last chapter, "The end", is what is left.
+
+**The three lanes**
+- CHOICES is closed ("CHOICES END:", 005847b6d4) and merged here whole.
+- SECTIONS has NOT ended. Merged here up to 1f7c83a746. Its branch stood at af156b1c9d, two commits of work further (23529417a4, 57971175b0).
+  The merge was tried without writing it: ONE conflict, . Both lanes cured the same thing (the walk has to
+  go into components); take the SECTIONS side.
+
+**Finished and proved**
+- The draft as code, one `chapter` for every page: 5d38def96b. Covers, title sheets, leaves, their makers, credits, register, notices, the guide,
+  bookmarks, language, the frame's tests: 38b479de2e. One page Traditions, no sheet with nothing but notes: 51ac372cac. A long value beside its
+  label, a kind named again on the next sheet: 645a21fedd.
+- Printed and looked at, every sheet or the sheets that differ: thorpe, village, town, city, metropolis, one crisis, two crises, famine, nobody, war and
+  faith, narrated with and without an appendix, Campaign State, Timeline Packet, founder, free, a very long name, A4, US Letter, vellum, plain.
+  That was on this lane at a8f104c999. The words were compared with the start commit's export: section "What was compared" below.
+- Timed in a browser on a built site: section "What was measured" below.
+
+**Not done, in this order**
+1. Wait for or finish SECTIONS (its STATE-sections.md says what it still owes), then merge it as said above.
+2. Print again and look: all states named above, and these, never printed: every variant in both phases side by side; a very long name together with
+   two crises over a whole document on US Letter and plain; a maker's own house with its star and key line (one was printed, its mark was not found on
+   the sheet that was looked at).
+3. The gates on the merged tree: types, strict types, lint, the build, `node scripts/boot-smoke.mjs --dist dist` (NEVER RUN HERE), the named tests of the
+   three lanes (their STATE files, "How to run the proof again"). The last build here was of 4603825245 and was green; two merges came after it.
+4. To settle at the end: `chartProportionCensus.walker` (two rows of the old print are drawn no more; `flex: k === row.length - 1 ? 1 : undefined` in
+   Overview reads as a chart), `characterDrift` (count of reads in Overview), `rawColorLiteral` (BUDGET is exact, 721 here; count again after the
+   merge), `proseNumerics` (rows that left), `layerBoundaries` line 373 (its anchor needs another true import than the tie colours).
+5. The last commit "FRAME END:", then the closing word with sheets, weight and seconds for a village, a town and a metropolis.
+
+**One whole PDF from the command line:** `PRINT-BY-HAND.md` beside this file holds the scripts and the commands.
+
+**Red, and why:** nothing of the frame's own is known to be red. Old reds, by the same names on the start commit, stand under "The tests" below; to them
+belong also safetyReaderBytes (all 3300 rows, so it was NOT recorded anew), storedHookShown (3), finalRecordCensus (1), cultureTrueGrid.owner (1) and
+`validate:packets`. Not run since the merges: the whole of `tests/pdf`; its first run is listed in tests.md's terms below, and SECTIONS has cured most.
+
+**Open questions, with advice**
+- A short document and then a full dossier in the same worker can lose full stops from the text layer or break a line inside a word. Old, measured by
+  CHOICES (STATE-choices.md, "Asked of the others"), the start commit has it. Advice: a new worker for each export; a second export then takes about
+  one second longer. Not built.
+- On a metropolis each power is one unbreakable block, so four sheets stay a quarter empty. Advice: let a long one run on, its name said again.
+- Tonight's notes take a sheet of their own when no room is left. Advice: leave it, the field to type in must stand somewhere.
+- The renderer writes a harmless warning about a canvas without height where a page has no room left. Advice: leave it.
+- 4603825245 reached GitHub without its push hook having passed (a push was refused, then the commit was found there). Types, strict types and lint were
+  run on it by hand afterwards and were green.
+
 SECTIONS can start: from commit 5d38def9 ("FRAME ONE:").
 
 ## What stands
