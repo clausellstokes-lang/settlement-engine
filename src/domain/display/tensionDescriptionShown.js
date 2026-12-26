@@ -56,6 +56,8 @@ function storesHold(settlement, good) {
 export const SCARCITY_STORED_PAST = 'A critical resource became scarce, causing hoarding and price gouging';
 /** `HISTORICAL_EVENTS_DATA` resource_scarcity `byMemory.unanchored.description`, as stored. */
 export const SCARCITY_STORED_LIVE = 'A critical resource is running short, and some are hoarding it while others cannot pay the prices asked';
+/** The same trouble where the good costs no more than usual and nobody is marked short of it. @param {string} good */
+export const shortageTalkedOf = (good) => `There is talk that ${slashInProse(good)} will run short, and some have begun to put a little by.`;
 const LEAD = 'A critical resource ';
 
 /** The two stored sentences, each led by "A critical resource ". @type {ReadonlySet<string>} */
@@ -83,7 +85,7 @@ export function tensionDescriptionShown(settlement, tension) {
   const imports = /** @type {{ resourceAnalysis?: { imports?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis?.imports;
   const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports), shortestGoodOf(settlement))?.good;
   if (!good || storesHold(settlement, good)) return withStop(pricedText(description, settlement));
-  if (goodIsShort(slashInProse(good), settlement) === false) return `There is talk that ${slashInProse(good)} will run short, and some have begun to put a little by.`; // it costs no more than usual, and nobody is marked short of it
+  if (goodIsShort(slashInProse(good), settlement) === false) return shortageTalkedOf(good); // it costs no more than usual, and nobody is marked short of it
   // the sentence names one good, so its words on the price are that good's: not said where it costs no more than usual
   return withStop(`A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement, { dear: goodIsDear(slashInProse(good), settlement) }).slice(LEAD.length)}`);
 }

@@ -30,7 +30,7 @@ export const GRID = Object.freeze([
     ['south_asian', 13], ['steppe', 1], ['greek', 18]].map(([culture, i]) => ({ seed: `dp-hamlet-${i}`, size: 'hamlet', culture: String(culture) })),
   { seed: 'dp-city-0', size: 'city', culture: 'arabic' },
   { seed: 'dp-metropolis-0', size: 'metropolis', culture: 'arabic' },
-  // ONE ROW MORE 2026-12-23 (RUN 22): the row's almshouse prints the line that church-endowment below reads, which no row above prints now; the lowest
+  // ONE ROW MORE 2026-12-23 (RUN 22): the row's almshouse prints the line that the allowance church-endowment read (it left on 2026-12-25), which no row above prints now; the lowest
   // town of the corpus that does. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   { seed: 'dp-town-12', size: 'town', culture: 'celtic' },
 ]);
@@ -137,10 +137,7 @@ export const ALLOWANCES = Object.freeze([
   { id: 'sexton', unit: '127c', source: 'institutionDescVariants.js (Parish burial grounds) -> institutions[].desc', pages: ['owner', 'players'], re: /\bsexton\b/i },
   { id: 'woodcarver-church', unit: '127c', source: 'institutionalCatalog.js / institutionDescVariants.js (Woodcarver) -> institutions[].desc', pages: ['owner', 'players'], re: /sacred images and reliquaries/ },
   { id: 'church-land', unit: '127c', source: 'factionDynamics.js:764 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Church land exemptions and the church's rules/ },
-  { id: 'church-endowment', unit: '127c', source: 'institutionDescVariants.js (Almshouse) -> institutions[].desc', pages: ['owner', 'players'], re: /church endowment/i },
   { id: 'parish-priest-rites', unit: '127c', source: 'institutionServices.js (Access to parish church) -> availableServices', pages: ['owner', 'players'], re: /said by the parish priest/ },
-  // 127c's DISPLAY pool (not stored; named to the chair as an omission of TABLE-127): the Overview's town-image desk
-  { id: 'overview-cathedral', unit: '127c', source: 'data/dossierStateProse/general.generated.js (the Overview desk)', pages: ['owner', 'players'], re: /given it from the cathedral|cathedral stands taller|keeps a cathedral, a bishop's church|by the cathedral bells|cathedral stands over the settlement|cathedral's spire/ },
 ]);
 
 /** The allowances may never grow past this count (lower it as they are cured). */
@@ -161,7 +158,8 @@ export const ALLOWANCES = Object.freeze([
 // do not stand so now, and no birth of the corpus prints the line (dp-town, dp-city and dp-metropolis -0..199). The judge is the stricter for it:
 // a row that prints it again is a violation. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
 // 6 (was 8) on 2026-12-25: after the wording pass no page of the grid prints 'church-embedded' or 'npc-no-say-church', so the two allowances are gone
-export const ALLOWANCE_CEILING = 6;
+// 4 (was 6) on 2026-12-25, the lanes joined: no page of the grid prints 'church-endowment' or 'overview-cathedral' any more, so the two leave by this file's law
+export const ALLOWANCE_CEILING = 4;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen
