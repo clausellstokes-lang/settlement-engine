@@ -183,8 +183,10 @@ function FactionCard({ faction, index, last = false, entityIndex, voices = null,
   const anchor = anchorTarget(entityIndex, f.id);
   const mark = [f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).join(' · ');
   const runsOn = rows.length > LONGEST_WHOLE; const of = `power-${index}`;
+  const foot = { borderBottom: last ? 'none' : `0.5pt solid ${palette.border}`, paddingBottom: 9 };
+  const rowsClose = runsOn && !(f.modifiers?.length > 0) && !(f.subFactions?.length > 0);
   return (
-    <View id={anchor} wrap={runsOn} style={{ borderBottom: last ? 'none' : `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
+    <View id={anchor} wrap={runsOn} style={{ paddingTop: index ? 8 : 0, ...(rowsClose ? null : foot) }}>
       {runsOn ? <View /> : null}{/* the name moves on with what follows it only where something stands before it */}
       <View wrap={false} minPresenceAhead={runsOn ? 70 : undefined}>{/* whole, or what tells its sheet stays behind when the words move on */}
         {runsOn ? <Again stood={stood} of={of} k={0} /> : null}
@@ -196,7 +198,7 @@ function FactionCard({ faction, index, last = false, entityIndex, voices = null,
       {f.blurb && <EditableProse name={`power.faction.${index}.blurb`} defaultValue={f.blurb} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
       {f.description && f.description !== f.blurb && <EditableProse name={`power.faction.${index}.description`} defaultValue={f.description} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
       <CardVoice quotes={voices} kind="power" id={powerCardId(f.name, settlement)} />
-      <PowerSays rows={rows} />
+      <PowerSays rows={rows} foot={rowsClose ? foot : null} />
       {f.modifiers?.length > 0 && <Text style={type.small}>{f.modifiers.map((m) => `${m.delta != null ? `${m.delta > 0 ? '+' : ''}${m.delta} ` : ''}${m.label}`).join(' · ')}</Text>}
       {f.subFactions?.length > 0 && f.subFactions.map((sf, si) => (
         <Text key={`sf-${index}-${si}`} style={type.small}>{si === 0 ? <Text style={type.label}>{'Groups within: '}</Text> : null}{label(sf)}{Array.isArray(sf?.members) && sf.members.length > 0 ? `: ${sf.members.map(label).filter(Boolean).join(', ')}` : ''}</Text>
