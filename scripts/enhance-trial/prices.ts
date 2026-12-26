@@ -16,12 +16,12 @@ if (Deno.args.includes('--onward')) {
     const adds = CHOICE_KEYS.map(() => [Infinity, 0]);
     for (let i = 0; i < many; i++) {
       const settlement = forged(size, i);
-      const plain = planOf({ settlement });
+      const plain = planOf({ settlement, choice: 'fine' });
       const words = plain.texts.map((t) => ({ part: t.part, field: t.field, was: t.was, text: `${t.words} ${'x'.repeat(Math.ceil(t.words.length / 10))}` }));
       const narration = { aiSettlement: { thesis: 'x'.repeat(620), narrativeNotes: Object.fromEntries(['economics', 'services', 'power', 'defense', 'npcs', 'history', 'resources', 'viability'].map((k) => [k, 'x'.repeat(240)])) }, enhancement: { words } };
       const changes = Array.from({ length: 12 }, (_, c) => ({ at: `2026-12-${10 + c}`, acts: [{ act: 'change', of: 'person', name: `Somebody ${c}`, was: 'x'.repeat(60) }] }));
-      const onward = planOf({ settlement, row: { continues: { data: settlement, narration, changes } } });
-      CHOICE_KEYS.forEach((key, k) => { const more = enhanceCredits(key, onward.calls) - enhanceCredits(key, plain.calls); adds[k] = [Math.min(adds[k][0], more), Math.max(adds[k][1], more)]; });
+      const row = { continues: { data: settlement, narration, changes } };
+      CHOICE_KEYS.forEach((key, k) => { const more = enhanceCredits(key, planOf({ settlement, row, choice: key }).calls) - enhanceCredits(key, planOf({ settlement, choice: key }).calls); adds[k] = [Math.min(adds[k][0], more), Math.max(adds[k][1], more)]; });
     }
     console.log(`${size}: ${CHOICE_KEYS.map((key, k) => `${key} +${adds[k][0]} to +${adds[k][1]}`).join(', ')}`);
   }
@@ -31,8 +31,7 @@ for (const size of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])
   const seen = CHOICE_KEYS.map(() => [Infinity, 0]);
   for (let i = 0; i < many; i++) {
     const settlement = forged(size, i);
-    const { calls } = planOf({ settlement });
-    CHOICE_KEYS.forEach((key, k) => { const credits = enhanceCredits(key, calls); seen[k] = [Math.min(seen[k][0], credits), Math.max(seen[k][1], credits)]; });
+    CHOICE_KEYS.forEach((key, k) => { const credits = enhanceCredits(key, planOf({ settlement, choice: key }).calls); seen[k] = [Math.min(seen[k][0], credits), Math.max(seen[k][1], credits)]; });
   }
   console.log(`  { size: '${size}', ${CHOICE_KEYS.map((key, k) => `${key}: [${seen[k].join(', ')}]`).join(', ')} },`);
 }

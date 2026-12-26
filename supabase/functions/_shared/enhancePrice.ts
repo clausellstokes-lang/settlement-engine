@@ -31,13 +31,18 @@ export type ChoiceProfile = {
   readingEffort: 'low';
   /** Tokens to think in, beside the text: a call's `max_tokens` counts both. The most any call of the kind thought in the trial (scripts/enhance-trial), and a quarter more. */
   room: Readonly<Record<CallKind, number>>;
+  /**
+   * The most letters of standing text one call writes anew. The harder a choice thinks the longer each call takes, so the trial set it by the clock: such a
+   * call should be done in some 70 seconds even where the model writes no more than sixty tokens a second. Fewer letters, and the writer sees too few neighbours.
+   */
+  callLetters: number;
 };
 
 /** The three choices, cheapest first. Mirrored for the page in src/config/pricing.js (a test holds the two together). */
 export const ENHANCE_CHOICES: Readonly<Record<EnhanceChoice, Readonly<ChoiceProfile>>> = Object.freeze({
-  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 850, texts: 2_550, notes: 2_350, reading: 6_850 }) }),
-  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 400, texts: 3_900, notes: 2_350, reading: 4_250 }) }),
-  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 650, texts: 4_800, notes: 2_850, reading: 4_100 }) }),
+  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 850, texts: 3_200, notes: 2_300, reading: 6_850 }), callLetters: 3_200 }),
+  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 400, texts: 3_900, notes: 2_050, reading: 4_800 }), callLetters: 3_200 }),
+  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 900, texts: 4_800, notes: 3_400, reading: 4_200 }), callLetters: 2_200 }),
 });
 export const CHOICE_KEYS = Object.freeze(['quick', 'fine', 'finest'] as const);
 export const DEFAULT_CHOICE: EnhanceChoice = 'fine';

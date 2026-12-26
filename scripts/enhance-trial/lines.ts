@@ -8,7 +8,7 @@ const plain = (t: string) => t.replace(/⟦(?:entity|pronoun):[^|]+\|([^⟧]+)�
 
 export function planOf(r: any) {
   const s = r.settlement;
-  return planEnhancement({ settlement: s, summary: augmentSummaryWithGrounding(s, summarizeSettlement(s)), dynamicPreservation: preservationBlockFor(s), held: r.row?.held, continues: r.row?.continues });
+  return planEnhancement({ settlement: s, summary: augmentSummaryWithGrounding(s, summarizeSettlement(s)), dynamicPreservation: preservationBlockFor(s), held: r.row?.held, continues: r.row?.continues }, r.choice);
 }
 export function linesOf(r: any): Line[] {
   const words = new Map<string, string>((r.done.enhancement?.words ?? []).map((w: any) => [JSON.stringify([w.part, w.field]), w.text]));

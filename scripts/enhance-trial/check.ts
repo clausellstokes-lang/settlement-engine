@@ -8,7 +8,7 @@
 import { flag, folder } from './claude.ts';
 import { linesOf, planOf } from './lines.ts';
 import { namesOfRecord, numbersIn } from '../../supabase/functions/generate-narrative/lineGate.ts';
-import { CHOICE_KEYS, creditsForMicros, ENHANCE_CHOICES, LETTERS_PER_TOKEN, mostARunCostsMicros } from '../../supabase/functions/_shared/enhancePrice.ts';
+import { CHOICE_KEYS, CLAUDE_RATES, creditsForMicros, ENHANCE_CHOICES, LETTERS_PER_TOKEN, mostARunCostsMicros } from '../../supabase/functions/_shared/enhancePrice.ts';
 
 const dir = folder();
 const only = flag('tag') ? `.${flag('tag')}.json` : '.json';
@@ -70,7 +70,13 @@ for (const r of runs) {
   }
   const plan = planOf(r);
   const micros = mostARunCostsMicros(r.choice, plan.calls);
-  const spent = r.calls.reduce((t: number, c: any) => t + c.inputTokens * (r.choice === 'quick' ? 2 : 4) + c.outputTokens * (r.choice === 'quick' ? 10 : 20), 0);
+  // The provider would keep the shared head from the first call; the command line does not tell of it, so it is reckoned: the plan's head, without the field it counts full.
+  const rates = CLAUDE_RATES[ENHANCE_CHOICES[r.choice as 'fine'].model];
+  const head = Math.round(((plan.calls[0].writtenLetters ?? 0) - 4_000 + r.field.length) / LETTERS_PER_TOKEN);
+  const spent = r.calls.reduce((t: number, c: any) => {
+    const shared = c.kind === 'reading' ? 0 : Math.min(head, c.inputTokens);
+    return t + shared * (c.kind === 'thesis' ? rates.cacheWrite : rates.cacheRead) + (c.inputTokens - shared) * rates.input + c.outputTokens * rates.output;
+  }, 0);
   table.push(`${r.name.padEnd(11)} ${r.choice.padEnd(7)} lines ${String(lines).padStart(3)}  in ${r.calls.reduce((t: number, c: any) => t + c.inputTokens, 0)}  out ${r.calls.reduce((t: number, c: any) => t + c.outputTokens, 0)} (think ${r.calls.reduce((t: number, c: any) => t + c.thinkingTokens, 0)})  ${seconds.toFixed(0)} s [${real.map((x) => x.toFixed(0)).join('+')}; at 60/s ${slow.map((x) => x.toFixed(0)).join('+')}]  most $${(micros / 1e6).toFixed(2)} = ${creditsForMicros(micros)} cr  spent $${(spent / 1e6).toFixed(2)}  over ${r.calls.filter((c: any) => c.outputTokens > c.maxTokens).length}  ends ${[...new Set(r.calls.map((c: any) => c.stopReason))].join('/')}  texts ${plan.texts.length} plain ${r.cameTo?.texts_plain}  failed ${(r.done.failedFields ?? ['ALL']).join(',') || '-'}  corrected ${r.done.corrected}  refused ${refused.length}`);
   for (const f of faults) table.push(`    ${f}`);
   if (strangers.size) table.push(`    names not in the record: ${[...strangers].join('; ')}`);
@@ -79,7 +85,7 @@ for (const r of runs) {
 console.log(table.join('\n'));
 const span = (a: number[]) => { const b = [...a].sort((x, y) => x - y); return `least ${b[0]?.toFixed(2)} middle ${b[Math.floor(b.length / 2)]?.toFixed(2)} most ${b.at(-1)?.toFixed(2)}`; };
 console.log('\nletters to a token:', Object.entries(perToken).map(([m, a]) => `${m} ${span(a)}`).join('; '), `(the table counts on ${LETTERS_PER_TOKEN})`);
-for (const k of CHOICE_KEYS) if (think[k]) console.log(`thinking at ${k}:`, Object.entries(think[k]).map(([kind, a]) => `${kind} ${span(a)} (room ${ENHANCE_CHOICES[k].room[(kind === 'texts' || kind === 'notes' ? 'parts' : kind) as 'parts']})`).join('; '));
+for (const k of CHOICE_KEYS) if (think[k]) console.log(`thinking at ${k}:`, Object.entries(think[k]).map(([kind, a]) => `${kind} ${span(a)} (room ${ENHANCE_CHOICES[k].room[kind as 'texts']})`).join('; '));
 console.log('text:', Object.entries(text).map(([k, a]) => `${k} ${span(a)}`).join('\n      '));
 console.log('\nSUM', JSON.stringify(sum));
 Deno.exit(0);

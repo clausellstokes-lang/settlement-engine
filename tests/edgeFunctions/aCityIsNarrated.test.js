@@ -39,9 +39,11 @@ describe.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('a %
       });
       expect(Math.max(buildThesisPrompt(summary, guidance, chronicleContext).length, ...prompts.map((p) => p.length))).toBeLessThan(maxPrompt);
       // An enhancement is priced with a full field and a full chronicle, and its last reading holds every text: its longest prompt and its price fit too.
-      const plan = planEnhancement({ settlement, summary, dynamicPreservation: preservationBlockFor(settlement) });
-      expect(plan.longestPrompt).toBeLessThan(maxEnhancementPrompt);
-      for (const choice of CHOICE_KEYS) expect(enhanceCredits(choice, plan.calls)).toBeLessThanOrEqual(MOST_CREDITS);
+      for (const choice of CHOICE_KEYS) {
+        const plan = planEnhancement({ settlement, summary, dynamicPreservation: preservationBlockFor(settlement) }, choice);
+        expect(plan.longestPrompt).toBeLessThan(maxEnhancementPrompt);
+        expect(enhanceCredits(choice, plan.calls)).toBeLessThanOrEqual(MOST_CREDITS);
+      }
     }), 'each seed\u0027s bodies and prompts stay under the caps');
   });
 });

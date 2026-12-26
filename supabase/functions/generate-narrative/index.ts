@@ -962,18 +962,18 @@ async function standsOn(admin: Asks, userId: string, settlementId: unknown, cont
   return (data as StandsOn | null) ?? null;
 }
 
-/** The calls of an enhancement on this settlement. Throws the reader's sentence where they are too long, or dearer than a spend may be. */
-function planOf(settlement: unknown, on: StandsOn | null, pinnedNpcIds: string[]): { input: EnhancementInput; plan: EnhancementPlan } {
+/** The calls of an enhancement on this settlement, under each choice. Throws the reader's sentence where they are too long, or dearer than a spend may be. */
+function planOf(settlement: unknown, on: StandsOn | null, pinnedNpcIds: string[]): { input: EnhancementInput; plans: Record<EnhanceChoice, EnhancementPlan> } {
   const town = settlement as Record<string, unknown>;
   const input: EnhancementInput = {
     settlement: town, edits: on?.dossier_edits, held: on?.held, continues: on?.continues, pinnedNpcIds,
     summary: augmentSummaryWithGrounding(town, summarizeSettlement(town)), dynamicPreservation: preservationBlockFor(town),
   };
-  const plan = planEnhancement(input);
-  if (plan.longestPrompt > MAX_ENHANCEMENT_PROMPT_CHARS || CHOICE_KEYS.some((key) => enhanceCredits(key, plan.calls) > MOST_CREDITS)) {
+  const plans = Object.fromEntries(CHOICE_KEYS.map((key) => [key, planEnhancement(input, key)])) as Record<EnhanceChoice, EnhancementPlan>;
+  if (CHOICE_KEYS.some((key) => plans[key].longestPrompt > MAX_ENHANCEMENT_PROMPT_CHARS || enhanceCredits(key, plans[key].calls) > MOST_CREDITS)) {
     throw new Error(TOO_LONG_TO_NARRATE);
   }
-  return { input, plan };
+  return { input, plans };
 }
 
 /** A paragraph of the day without the sentences that name what is held back from readers. */
@@ -1207,8 +1207,8 @@ export async function handleGenerateNarrative(
       if (!under) return answer({ error: 'Too many price requests. Try again later.' }, 429);
       const on = await standsOn(supabaseAdmin as unknown as Asks, user.id, settlementId, continuesFrom);
       if (goesOn && !on?.continues) throw NOTHING_TO_CONTINUE();
-      const { plan: { calls } } = planOf(settlement, on, normalizedPinnedNpcIds);
-      return answer({ ok: true, open: creditsOpen(user.id), choices: CHOICE_KEYS.map((key) => ({ key, credits: enhanceCredits(key, calls) })) });
+      const { plans } = planOf(settlement, on, normalizedPinnedNpcIds);
+      return answer({ ok: true, open: creditsOpen(user.id), choices: CHOICE_KEYS.map((key) => ({ key, credits: enhanceCredits(key, plans[key].calls) })) });
     }
 
     // ── THE PRICE AT THE PRESS ── worked out again, on the settlement as it was sent and the row as it stands, before anything is
@@ -1220,7 +1220,9 @@ export async function handleGenerateNarrative(
       const on = await standsOn(supabaseAdmin as unknown as Asks, user.id, settlementId, continuesFrom);
       if (!on) throw NOT_SAVED(); // two PDFs come with every enhancement, and one that cannot be kept has none
       if (goesOn && !on.continues) throw NOTHING_TO_CONTINUE();
-      enhancement = { choice: enhanceChoiceOf(askedChoice), ...planOf(settlement, on, normalizedPinnedNpcIds) };
+      const { input, plans } = planOf(settlement, on, normalizedPinnedNpcIds);
+      const choice = enhanceChoiceOf(askedChoice);
+      enhancement = { choice, input, plan: plans[choice] };
     }
     const enhancePrice = enhancement ? enhanceCredits(enhancement.choice, enhancement.plan.calls) : 0;
     if (enhancement && !(Number.isInteger(quotedCredits) && quotedCredits >= enhancePrice)) throw new PriceChanged(enhancePrice);

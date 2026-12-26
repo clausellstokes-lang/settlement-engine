@@ -663,7 +663,7 @@ scopedEnv.test('HOW A RUN STANDS is asked by its key or its settlement, for its 
 scopedEnv.test('the calls of the texts keep pages whole and no person is cut in two', () => {
   const many = { ...TOWN, npcs: Array.from({ length: 60 }, (_x, i) => ({ id: `n${i}`, name: `Ada ${i}`, role: 'miller', goal: { short: 'x'.repeat(200) }, secret: { what: 'y'.repeat(200) } })) };
   const texts = textsOf({ settlement: many, summary: {}, dynamicPreservation: '' });
-  const calls = callsOf(texts);
+  const calls = callsOf(texts, 3_200);
   assertEquals([calls.length > 2, calls.flat().length], [true, texts.length]);
   const homes = new Map<string, Set<number>>();
   calls.forEach((c, i) => c.forEach((t) => homes.set(t.part, (homes.get(t.part) ?? new Set()).add(i))));

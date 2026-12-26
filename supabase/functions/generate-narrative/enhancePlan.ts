@@ -21,18 +21,13 @@ import {
 } from './prompts.ts';
 import type { PassContext, ReadLine } from './prompts.ts';
 import { scrubRegister } from './register.ts';
-import { LETTERS_PER_TOKEN, type PlannedCall } from '../_shared/enhancePrice.ts';
+import { DEFAULT_CHOICE, ENHANCE_CHOICES, type EnhanceChoice, LETTERS_PER_TOKEN, type PlannedCall } from '../_shared/enhancePrice.ts';
 import { asLaid, makerTexts, partAt, PERSON_LINES, takenOver, withEnhancedWords } from '../_shared/enhancedWordsBundle.js';
 
 /** The parts that have a place of their own in an enhancement, as the two calls that write them take them. */
 const NOTE_CALLS = [['tabNotes', 'identityMarkers'], ['dmCompass', 'frictionPoints', 'connectionsMap']] as const;
 export const NOTE_PARTS = NOTE_CALLS.flat();
-/**
- * The most letters of standing text one call writes anew. The trial set it: at the dearest choice such a call thinks and writes some 4,000 tokens, so it is
- * done in 70 seconds even where the model writes no more than sixty a second. Fewer letters, and the writer sees too few neighbours.
- */
-const CALL_LETTERS = 3_200;
-/** The most texts one call of the last reading holds against the record, for the same reason. */
+/** The most texts one call of the last reading holds against the record, so that it is done in its time. */
 const READ_AT_ONCE = 150;
 
 /** The limit of the text the opening account may write, in tokens: a quarter more than the longest of the trial, for without it there is no run. */
@@ -115,8 +110,8 @@ export function textsOf(run: EnhancementInput): Text[] {
   });
 }
 
-/** The texts put together for the writer: pages kept whole where they fit, neighbours beside each other, a person or a tie never cut in two. */
-export function callsOf(texts: Text[]): Text[][] {
+/** The texts put together for the writer, at `most` so many letters to a call: pages kept whole where they fit, neighbours beside each other, a person or a tie never cut in two. */
+export function callsOf(texts: Text[], most: number): Text[][] {
   const out: Text[][] = [];
   let open: Text[] = [], letters = 0;
   const close = () => { if (open.length) out.push(open); open = []; letters = 0; };
@@ -125,7 +120,7 @@ export function callsOf(texts: Text[]): Text[][] {
     while (j < texts.length && texts[j].part === texts[i].part) j++;
     const one = texts.slice(i, j);
     const size = one.reduce((sum, t) => sum + t.words.length, 0);
-    if (open.length && letters + size > CALL_LETTERS) close();
+    if (open.length && letters + size > most) close();
     open.push(...one);
     letters += size;
     i = j;
@@ -140,8 +135,8 @@ export function readingsOf(texts: Text[]): Text[][] {
   return Array.from({ length: many }, (_, i) => texts.slice(Math.round(i * texts.length / many), Math.round((i + 1) * texts.length / many)));
 }
 
-/** The most tokens a text is counted at: longer by a third, a text of a few words up to a short sentence. The trial's texts came to three quarters of it. */
-const roomOf = (t: Text) => Math.ceil(Math.max(t.words.length * 1.33, t.words.length + 45) / LETTERS_PER_TOKEN) + LINE_TOKENS;
+/** The most tokens a text is counted at: longer by a half, a text of a few words up to a short sentence. The fullest call of the trial came to nine tenths of it. */
+const roomOf = (t: Text) => Math.ceil(Math.max(t.words.length * 1.5, t.words.length + 50) / LETTERS_PER_TOKEN) + LINE_TOKENS;
 /** Longer than this is no text for that place, whatever it says. */
 const TOO_LONG = (words: string) => Math.max(words.length * 2.4, words.length + 160);
 export const textsTokens = (texts: Text[]): number => texts.reduce((sum, t) => sum + roomOf(t), 0);
@@ -221,7 +216,7 @@ export function askedNotes(settlement: any, ctx: PassContext): AskedPart[] {
 /** The notes as their calls take them; one that has nothing to write is not made. */
 export const noteCallsOf = (notes: AskedPart[]): AskedPart[][] => NOTE_CALLS.map((keys) => notes.filter((p) => (keys as readonly string[]).includes(p.key))).filter((c) => c.length > 0);
 /** The most the notes of a call may write: the fullest of the trial's came to a little over half of what each part may write by itself, and a tenth more is left. */
-export const notesTokens = (parts: AskedPart[]): number => Math.ceil(parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0) * 0.62);
+export const notesTokens = (parts: AskedPart[]): number => Math.ceil(parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0) * 0.63);
 
 // ── The answers ─────────────────────────────────────────────────────────────
 
@@ -366,7 +361,7 @@ function standingOf(s: any): ReadLine[] {
 
 const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is]), ...(t.gm ? { gm: true as const } : null), text });
 /** Tokens of corrections: a fixed room, and more where there is more to read. */
-export const readingTokens = (texts: Text[]) => Math.max(1_500, texts.length * 10);
+export const readingTokens = (texts: Text[]) => Math.max(1_600, texts.length * 10);
 
 /** Of the account and the notes, those the players read too. */
 const OPEN_NOTES = new Set(['thesis', 'identityMarkers']);
@@ -444,12 +439,12 @@ export type EnhancementPlan = {
   longestPrompt: number;
 };
 
-/** The calls of a run on this settlement, priced with a full field and a full chronicle, so that neither moves the price. */
-export function planEnhancement(run: EnhancementInput): EnhancementPlan {
+/** The calls of a run on this settlement under the choice, priced with a full field and a full chronicle, so that neither moves the price. */
+export function planEnhancement(run: EnhancementInput, choice: EnhanceChoice = DEFAULT_CHOICE): EnhancementPlan {
   const guidance = 'g'.repeat(GUIDANCE_LETTERS);
   const thesis = 't'.repeat(THESIS_LETTERS);
   const texts = textsOf(run);
-  const pages = callsOf(texts);
+  const pages = callsOf(texts, ENHANCE_CHOICES[choice].callLetters);
   const readings = readingsOf(texts);
   const notes = askedNotes(run.settlement, { pinnedNpcIds: run.pinnedNpcIds ?? [] });
   const before = earlierOf(run.continues, texts);

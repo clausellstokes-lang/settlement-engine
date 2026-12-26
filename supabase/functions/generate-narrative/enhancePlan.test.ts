@@ -4,6 +4,7 @@ import {
   askedNotes, callsOf, changesOf, earlierOf, finished, gateOf, NOTE_PARTS, noteLines, type Notes, planEnhancement, readingPrompt, takeCorrections, takeNotes, takeSentences,
   takeTexts, textsOf, textsTokens, type Written,
 } from './enhancePlan.ts';
+import { CHOICE_KEYS, ENHANCE_CHOICES } from '../_shared/enhancePrice.ts';
 import { partsOfAnswer, REFINEMENT_PASSES, textsOfAnswer } from './prompts.ts';
 import { partAnswer } from './testkit.ts';
 
@@ -90,9 +91,12 @@ Deno.test('the plan prices the last reading at all the texts written to their li
   assertEquals(PLAN.texts.every((t) => textsTokens([t]) * 2.7 > t.words.length * 1.5), true);
   // a page is cut where a call would grow too long, never inside a person
   const many = { ...TOWN, npcs: Array.from({ length: 40 }, (_x, i) => ({ id: `p${i}`, name: `Person ${i}`, goal: { short: 'x'.repeat(300) }, secret: { what: 'y'.repeat(300) } })) };
-  const calls = callsOf(textsOf({ ...RUN, settlement: many }));
+  const calls = callsOf(textsOf({ ...RUN, settlement: many }), 3_200);
   assertEquals([calls.length > 3, calls.every((c) => c.reduce((n, t) => n + t.words.length, 0) <= 3_200)], [true, true]);
   assertEquals(calls.every((c, i) => i === 0 || c[0].part !== calls[i - 1].at(-1)!.part), true);
+  // the harder a choice thinks, the smaller its calls, so that each is done in its time
+  assertEquals(CHOICE_KEYS.map((k) => ENHANCE_CHOICES[k].callLetters), [3_200, 3_200, 2_200]);
+  for (const k of CHOICE_KEYS) assertEquals(planEnhancement({ ...RUN, settlement: many }, k).pages, callsOf(textsOf({ ...RUN, settlement: many }), ENHANCE_CHOICES[k].callLetters));
 });
 
 Deno.test('the last reading reads every text as it stands now, and corrects at an address it was shown and through the gate', () => {
