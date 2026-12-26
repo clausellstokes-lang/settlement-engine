@@ -80,7 +80,7 @@ import sharp from 'sharp';
 import HouseDevice, { HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
 import {
-  CARD, CARD_ARROW, CARD_LINE, CARD_MOTTO, CARD_PLAQUE, CARD_RIBBON, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
+  CARD, CARD_ARROW, CARD_HEADLINE, CARD_LINE, CARD_PLAQUE, CARD_RIBBON, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
   MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE, cardRibbon, cardSheet,
   SEAL, SIGNATURE_FIELDS, STRIP, WAX, WORDMARK,
   foreignStackLine, mintComparisonMode, runningSignature,
@@ -728,8 +728,8 @@ describe('the card of a link is a page of the site made small, at the size the m
   it('the sheet is whole behind the plaque and every word, gone at the rim, and nowhere ends in a line', () => {
     const strength = cardSheet();
     const at = (x, y) => strength[y * CARD.w + x];
-    const foot = CARD_MOTTO.top + CARD_MOTTO.lines.length * CARD_MOTTO.step;
-    expect(CARD_PLAQUE.top + 110, 'the plaque and the motto lie on each other').toBeLessThanOrEqual(CARD_MOTTO.top);
+    const foot = CARD_HEADLINE.top + CARD_HEADLINE.lines.length * CARD_HEADLINE.step;
+    expect(CARD_PLAQUE.top + 110, 'the plaque and the line under it lie on each other').toBeLessThanOrEqual(CARD_HEADLINE.top);
     let words = 1;
     for (let y = CARD_PLAQUE.top + 10; y < foot; y += 1) for (let x = 275; x < 925; x += 1) words = Math.min(words, at(x, y));
     expect(words, 'a word or the plaque stands on the fading part').toBeGreaterThan(0.99);
@@ -742,14 +742,14 @@ describe('the card of a link is a page of the site made small, at the size the m
     expect(step, 'the edge does not fade, it ends').toBeLessThan(0.12);
   });
 
-  it('the ribbon is whole along the foot, never reaches the motto, and its head is torn softly', () => {
+  it('the ribbon is whole along the foot, never reaches the line on the sheet, and its head is torn softly', () => {
     const strength = cardRibbon();
     const at = (x, y) => strength[y * CARD.w + x];
-    const foot = CARD_MOTTO.top + CARD_MOTTO.lines.length * CARD_MOTTO.step;
+    const foot = CARD_HEADLINE.top + CARD_HEADLINE.lines.length * CARD_HEADLINE.step;
     const heads = [];
     let step = 0;
     for (let x = 0; x < CARD.w; x += 1) {
-      for (let y = 0; y < foot + 40; y += 1) if (at(x, y)) throw new Error(`the ribbon reaches the motto at ${x}, ${y}`);
+      for (let y = 0; y < foot + 40; y += 1) if (at(x, y)) throw new Error(`the ribbon reaches the line on the sheet at ${x}, ${y}`);
       for (let y = CARD_RIBBON.top + 30; y < CARD.h; y += 1) if (at(x, y) !== 1) throw new Error(`the ribbon has a hole at ${x}, ${y}`);
       let y = foot;
       while (at(x, y) < 0.5) y += 1;
@@ -793,7 +793,7 @@ describe('the card of a link is a page of the site made small, at the size the m
     for (const [x, y] of [[2000, 40], [2080, 30], [1960, 95]]) expect(at(arrow, x + CARD.w - strip.width, y)).toEqual(at(strip, x, y));
   });
 
-  it('the shipped card shows the arrow with its three words, the plaque with its seal, the motto in ink, the ribbon with its line in gold, and the grain of the skin', async () => {
+  it('the shipped card shows the arrow with its three words, the plaque with its seal, the line on the sheet in ink, the ribbon with its line in gold, and the grain of the skin', async () => {
     const { data, info } = await sharp(readFileSync(join(ROOT, 'public', 'og-craft.png'))).raw().toBuffer({ resolveWithObject: true });
     const at = (x, y) => [0, 1, 2].map((c) => data[(y * info.width + x) * info.channels + c]);
     const count = (x0, x1, y0, y1, is) => {
@@ -806,7 +806,7 @@ describe('the card of a link is a page of the site made small, at the size the m
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) at(x, y).forEach((v, c) => { sum[c] += v; });
       return sum.map((v) => v / ((x1 - x0) * (y1 - y0)));
     };
-    // the bare sheet beside the motto keeps the skin's own colour, within what its grain moves
+    // the bare sheet beside the words keeps the skin's own colour, within what its grain moves
     const skin = [1, 3, 5].map((i) => parseInt(CARD_SKIN.tone.slice(i, i + 2), 16));
     mean(360, 840, 478, 514).forEach((v, c) => expect(Math.abs(v - skin[c]), `the sheet's colour, channel ${c}`).toBeLessThan(10));
     const ink = ([r, g, b]) => r < 60 && g < 55 && b < 45;
@@ -823,10 +823,10 @@ describe('the card of a link is a page of the site made small, at the size the m
     expect(count(mid - CARD_PLAQUE.width / 2, mid + CARD_PLAQUE.width / 2, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, brass), 'the plaque is not on the card').toBeGreaterThan(24000);
     expect(count(380, 690, CARD_PLAQUE.top + 18, CARD_PLAQUE.top + 80, ink), 'the plaque has lost its letters').toBeGreaterThan(2500);
     expect(count(680, 760, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, wax), 'the plaque has lost its seal').toBeGreaterThan(2500);
-    expect(count(270, 930, CARD_MOTTO.top, CARD_MOTTO.top + CARD_MOTTO.step * 2, ink), 'the motto is not in ink').toBeGreaterThan(17000);
+    expect(count(270, 930, CARD_HEADLINE.top, CARD_HEADLINE.top + CARD_HEADLINE.step * 2, ink), 'the line on the sheet is not in ink').toBeGreaterThan(17000);
     // the ribbon: dark from rim to rim, and on it the one line in gold, clear of the torn head and of the card's foot
     const gold = ([r, g, b]) => r > 150 && g > 110 && r - b > 70;
-    expect(CARD_LINE.text).toBe('Our Worlds Hold Together. Yours Can Too.');
+    expect(CARD_LINE.text).toBe('Our Towns Hold Together. Yours Can Too.');
     expect(count(150, 1050, CARD_LINE.top, CARD_LINE.top + 58, gold), 'the line in gold is not on the ribbon').toBeGreaterThan(3000);
     for (const [from, to] of [[0, 140], [1060, CARD.w]]) expect(count(from, to, CARD.h - 50, CARD.h, ink), 'the ribbon is not dark beside its line').toBe((to - from) * 50);
     expect(count(0, CARD.w, CARD.h - 6, CARD.h, gold), 'the line touches the foot of the card').toBe(0);

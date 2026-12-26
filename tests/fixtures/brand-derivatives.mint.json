@@ -21,9 +21,9 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "951111bfa79a10fa03fdc2290de7de95e4a1727f193f1de758d56f6c19d31a05",
+    "scripts/derive-brand-marks.mjs": "789f281b2e0574a89ff11ba8c664320941f1db97a65b8bd384e23344125638ff",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "1215a45504e49eeee0ae53ab5ecd8e87c8d7bcbdf6ee1370acf07b410a9490f9",
+    "scripts/ai-media-provenance.json": "c1fa225bfd5c9a1a4503305f8f41240ff83d23a0356a2c534481c0a9e2ce7671",
     "public/brand/arrow/arrow-strip.webp": "d97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
@@ -71,8 +71,8 @@
       "bytes": 34213
     },
     "public/og-craft.png": {
-      "sha256": "de368913481f6758efacecad1e5704f848d719ca9d157185022ff22c6dede99b",
-      "bytes": 486189
+      "sha256": "a93753e281c527176263b54b9407e0f83a0c2713d39b5582cbcc8afdfc88f8a6",
+      "bytes": 490846
     }
   }
 }

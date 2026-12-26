@@ -71,7 +71,7 @@
  * foot the footer's dark ribbon with its torn head and one line in gold. Between them, all on one skin, the Realm's table under a
  * slight veil of the paper's tone and a sheet of the site's own vellum whose edge melts into it, and
  * on the sheet the plaque with the name, cut out of the same arrow by its rim (lib/arrowPlates.mjs),
- * and the motto in ink with a capital on each word that carries it. The sheet's edge is the site's own
+ * and the card's own line in ink, each word with a capital. The sheet's edge is the site's own
  * recipe (scripts/generate-wash-outlines.mjs: a field from 1 in the middle to 0 outside, moved
  * by a noise that is strongest half way out, eased at both ends), worked out in arithmetic here
  * so that it does not hang on an SVG rasteriser.
@@ -248,12 +248,12 @@ const CARD_QUALITY = 80;
 export const CARD_ARROW = Object.freeze({ words: Object.freeze(['Freedom', 'Consequence', 'Exploration']), size: 35, colour: '#1E0801', baseline: 45 });
 
 /** Across its foot the ribbon: the middle of its torn head, how far that wanders and how softly it ends, and the ribbon's two tones, left to right. On it stands one line in the palette's gold, in the italic and leaning `lean` degrees more than that does by itself. */
-export const CARD_LINE = Object.freeze({ text: 'Our Worlds Hold Together. Yours Can Too.', size: 34, colour: '#D9B566', top: 578, lean: 10 });
+export const CARD_LINE = Object.freeze({ text: 'Our Towns Hold Together. Yours Can Too.', size: 34, colour: '#D9B566', top: 578, lean: 10 });
 export const CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) });
 
-/** The plaque with the name, cut out of the arrow by its own rim, and under it the motto, each centred on the sheet. */
+/** The plaque with the name, cut out of the arrow by its own rim, and under it the card's own line, as wide as the plaque, each centred on the sheet. */
 export const CARD_PLAQUE = Object.freeze({ width: 640, top: 186 });
-export const CARD_MOTTO = Object.freeze({ lines: Object.freeze(['Living Settlements', 'for Game Masters']), size: 70, colour: '#1B1408', top: 304, step: 79 });
+export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), size: 74, colour: '#1B1408', top: 303, step: 83 });
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
  * See "THE ENCODER IS NOT THE SAME ON EVERY PLATFORM" in the header for why these
@@ -727,7 +727,7 @@ async function main() {
       { input: arrow, top: 0, left: 0 },
       ...onWood,
       { input: plate, raw: { width: CARD_PLAQUE.width, height: plaqueH, channels: 4 }, top: CARD_PLAQUE.top, left: Math.round(mid - CARD_PLAQUE.width / 2) },
-      ...await Promise.all(CARD_MOTTO.lines.map((text, i) => line(text, CARD_MOTTO, CARD_MOTTO.top + i * CARD_MOTTO.step))),
+      ...await Promise.all(CARD_HEADLINE.lines.map((text, i) => line(text, CARD_HEADLINE, CARD_HEADLINE.top + i * CARD_HEADLINE.step))),
       await line(CARD_LINE.text, CARD_LINE, CARD_LINE.top, italic),
     ])
     .removeAlpha()

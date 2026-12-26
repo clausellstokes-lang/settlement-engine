@@ -83,18 +83,17 @@ sign-in form stands a small line that would be in capitals; since it holds the n
 **The logo is the seal**: the red wax with its uneven rim, `public/brand/seal.png`. There is no second sign. A mark drawn in
 lines stood in its place until December 2026; it is kept in `src/design/organic/logo.js` as a record, and no page draws it.
 
-**The motto is "Living settlements for game masters".** It stands in four places:
+**The motto is "Living settlements for game masters".** It stands in three places:
 
 | Place | How | File |
 |---|---|---|
 | The front page | As its first line, with a full stop | `src/copy/landing.js` |
-| The card of a link to the site | On the paper, with capitals: "Living Settlements for Game Masters" | `public/og-craft.png` |
 | The head of the About page | In type under the seal | `src/components/organic/HouseColophon.jsx` |
 | The foot of the printed cover | In small type, in the middle | `src/pdf/sections/Cover.jsx` |
 
-Two more lines belong to that card and stand nowhere else. "Our Worlds Hold Together. Yours Can Too." runs in gold along its
-foot (`scripts/derive-brand-marks.mjs`). "Forge your next world today!" is the title a chat prints below the picture
-(`index.html`).
+The card of a link to the site has lines of its own, and they stand nowhere else. "Living Worlds For Game Masters" is written
+large on its sheet, and "Our Towns Hold Together. Yours Can Too." runs in gold along its foot
+(`scripts/derive-brand-marks.mjs`). "Forge your next world today!" is the title a chat prints below the picture (`index.html`).
 
 No other line does the motto's work. A heading says what its own page is about, and the foot of a page holds the copyright alone.
 
@@ -1667,10 +1666,10 @@ ever reaches a card (`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
 Every other page shows the house card. It is a page of the site made small. Across its head lies the arrow without its
 menu and its plates. Four of its twines stay: one behind the feather, one at the head, and two between them that part the
 shaft into three equal lengths. Each length carries one word: "Freedom", "Consequence", "Exploration". They stand on the
-card alone. Across its foot lies the dark ribbon with its torn head, and on it, in gold, "Our Worlds Hold Together. Yours
+card alone. Across its foot lies the dark ribbon with its torn head, and on it, in gold, "Our Towns Hold Together. Yours
 Can Too." Between them, on one skin of vellum, lies the Realm's table under a slight veil of the paper's tone, and on it a
-sheet whose edge fades out softly. On the sheet stand the plaque and the motto, in ink and with capitals. Under the card a
-chat prints the title "Forge your next world today!".
+sheet whose edge fades out softly. On the sheet stand the plaque and, as wide as it, "Living Worlds For Game Masters" in ink.
+Under the card a chat prints the title "Forge your next world today!".
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1682,7 +1681,7 @@ chat prints the title "Forge your next world today!".
 | The grain, under the painting too | 3 times a page's own, since a card is shown small | `CARD_GRAIN = 3` | `scripts/derive-brand-marks.mjs` |
 | The words on the arrow | Lora bold, 35 px, `#1E0801`, the ink of the painted words | `size: 35, colour: '#1E0801', baseline: 45` | `scripts/derive-brand-marks.mjs` |
 | The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 186 })` | `scripts/derive-brand-marks.mjs` |
-| The motto | Lora bold, 70 px, two lines, `#1B1408` | `size: 70, colour: '#1B1408', top: 304, step: 79` | `scripts/derive-brand-marks.mjs` |
+| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408` | `size: 74, colour: '#1B1408', top: 303, step: 83` | `scripts/derive-brand-marks.mjs` |
 | The line on the ribbon | Lora italic, 34 px, `#D9B566`, leaning 10 degrees more than by itself | `size: 34, colour: '#D9B566', top: 578, lean: 10` | `scripts/derive-brand-marks.mjs` |
 | The ribbon | From 556 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
 
@@ -2141,7 +2140,7 @@ things in a settlement have none: institution, power, crisis.
 | "This cannot be undone." | A question before a loss | `src/copy/en.js` |
 | "A free account saves your settlements and opens every size." | Signing in | `src/copy/en.js` |
 | "Your credits are low" | Subject of a mail | `src/lib/emailTemplates.js` |
-| "SettlementForge: Living Settlements for Game Masters" | Description of a picture | `src/lib/seo.js` |
+| "SettlementForge: Living Worlds For Game Masters" | Description of a picture | `src/lib/seo.js` |
 
 ## 18 Spelling, signs, figures and dates
 

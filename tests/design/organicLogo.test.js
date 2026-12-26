@@ -25,7 +25,7 @@ import { color } from '../../src/design/tokens.js';
 import { logoSamples, LOGO_DIR } from '../../scripts/gen-organic-logo.mjs';
 import { landing } from '../../src/copy/landing.js';
 import { OG_IMAGE_ALT_DEFAULT } from '../../src/lib/seo.js';
-import { CARD_ARROW, CARD_LINE, CARD_MOTTO } from '../../scripts/derive-brand-marks.mjs';
+import { CARD_ARROW, CARD_HEADLINE, CARD_LINE } from '../../scripts/derive-brand-marks.mjs';
 
 describe('the device — canonical geometry', () => {
   it('ring + skyline + triangle follow the approved geometry (hand-inked within tolerance)', () => {
@@ -74,12 +74,12 @@ describe('the device — canonical geometry', () => {
 describe('the logo and the motto, wherever they stand', () => {
   const read = (...f) => readFileSync(resolve(process.cwd(), ...f), 'utf-8');
 
-  it('the front page opens with the motto, the card of a link carries it with capitals, and the title under the card is the owner\'s own line', () => {
+  it('the front page opens with the motto, and the card of a link and the title under it carry the owner\'s own lines', () => {
     expect(landing.hero.h1a).toBe(`${HOUSE_MOTTO}.`);
-    // the owner, 2026-12-26: capitals on the card, and "the caption should say" the line below
-    const onCard = CARD_MOTTO.lines.join(' ');
-    expect(onCard).toBe('Living Settlements for Game Masters');
-    expect(onCard.toLowerCase(), 'the card says another line than the motto').toBe(HOUSE_MOTTO.toLowerCase());
+    // the owner, 2026-12-26: the card's two lines ("Living Worlds for Game Masters / Our Towns Hold together.", "capitalize For") and its caption
+    const onCard = CARD_HEADLINE.lines.join(' ');
+    expect(onCard).toBe('Living Worlds For Game Masters');
+    expect(CARD_LINE.text).toBe('Our Towns Hold Together. Yours Can Too.');
     expect(OG_IMAGE_ALT_DEFAULT, 'the card is described in words it does not show').toBe(`SettlementForge: ${onCard}. ${CARD_ARROW.words.join(', ')}. ${CARD_LINE.text}`);
     const titles = [...read('index.html').matchAll(/<meta (?:property|name)="(?:og|twitter):title" content="([^"]*)"/g)].map((m) => m[1]);
     expect(titles).toEqual(['Forge your next world today!', 'Forge your next world today!']);
