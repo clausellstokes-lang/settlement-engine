@@ -1,6 +1,6 @@
 # Round 1, wealth: the state of the lane
 
-Lane: lane/r1-wealth-2026-12-25, cut at 686072c3, with lane/join-7-2026-12-25 merged in six times, last at 483b509c11. The list is wealth.md beside this file.
+Lane: lane/r1-wealth-2026-12-25, cut at 686072c3, with lane/join-7-2026-12-25 merged in seven times, last at 483b509c11. The list is wealth.md beside this file.
 No pull request, by the order.
 
 ## For lane/r2-trade and lane/r2-road: when the incomes are reckoned
