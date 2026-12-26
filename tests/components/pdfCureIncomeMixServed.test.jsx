@@ -35,6 +35,7 @@ import { incomeMixPoolKey } from '../../src/domain/display/stateProse/economySta
 import { speakTierNoun } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
 import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
+import { guardLineToShip, withGuardLineShipped } from '../../src/domain/display/defenseDisplay.js';
 import { courtHoldersOf } from '../../src/domain/facts/defence.js';
 import { criminalStructureOf } from '../../src/components/new/deskHostArgs.js';
 import { publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
@@ -164,7 +165,9 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
     /** The defence desk's draw of one unit on a record, as the composer's site draws it. @param {any} s @param {string} lens @param {string} unit */
     const defenceDraw = (s, lens, unit) => {
       const csd = criminalStructureOf(publicVeiledRecordOf(s));
-      return JSON.stringify(/** @type {any} */ (shippedProseOf(defenseDeskRead(s, { playerView: true, tier: s?.tier, crimStructure: csd?.key ?? null, veiledRecord: publicVeiledRecordOf(s) })[lens]))?.[unit] ?? null);
+      const drawn = defenseDeskRead(s, { playerView: true, tier: s?.tier, crimStructure: csd?.key ?? null, veiledRecord: publicVeiledRecordOf(s) })[lens];
+      // 2026-12-26: the guard's line beside the posture ships finished (publicProseCompose.js, the posture's site), so it is finished here as well
+      return JSON.stringify(/** @type {any} */ (shippedProseOf(lens === 'posture' ? withGuardLineShipped(drawn, guardLineToShip(s, servedOf(s))) : drawn))?.[unit] ?? null);
     };
     const failures = collectSeedFailures(cases, ([born, lens, unit]) => {
       const owner = born();
