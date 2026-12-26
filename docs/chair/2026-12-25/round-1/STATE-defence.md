@@ -3,6 +3,41 @@
 Lane lane/slips-defence-2026-12-25. The nine classes are defence.md beside this file. The points D1 to D3, and the two pools of the safety line, came to this lane after its first
 list (../slips/defence.md) was closed; they are answered here. The start commit of this round is f597fa81.
 
+## STOPPED 2026-12-26T07:22 UTC
+
+All work was stopped by the owner's order. This section is for somebody who knows nothing of the session that did it.
+
+Finished and proved: everything on this page, at aecfbed10 (lane/slips-defence-2026-12-25), which holds the join's 096f81229. The three gates of the push, the build and the boot smoke are green
+there. Each case of the fourth time is red on 3b165321d. The wide list of the lane's tests ran on the join's 23da231a7; on 096f81229 only this lane's tests, the gates of the page and those the
+join changed for it were run again.
+
+Half done: nothing. No file waits, no merge is open, no patch is kept, no reminder stands.
+
+What would have come next, in order:
+
+1. The second chair reads aecfbed10 (row slips-defence of docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26, WAITING when last seen). Points it sends back are cured as classes.
+2. The join takes the lane once it is cleared. docs/content/wiring-census.json clashes at every join: take either side and make it anew with node scripts/wiring-census.mjs and
+   npm run -s gen:dossier-prose, both twice.
+
+Red, and why: tests/lint/ruinFilterRoster.walker.test.js (src/domain/townEdit/seatKept.js has no row) and tests/security/houseDescEyeClosed.test.jsx (three thorps at rest). Both are red on the
+join without this lane. The older reds are listed under "What is left, and why" below.
+
+Open questions, each with advice:
+
+- The reader's face was settled for the loose structure alone. The other two structures and the kinds of crime were not gone through. Advice: go through them in the same way before the release.
+- The closed registers named below have rows that moved and were not edited. Advice: one hand sets them after the last join, not a lane.
+
+The chair's words that stand nowhere else on this lane:
+
+- engineBundle.js holds older words and is rebuilt at the end. The wiring census is made anew at the join. The stored note of the sample town Mossgate goes when the samples are forged again.
+- On the reader's face the record says only: one note for every loose structure.
+- No draw moves, no new row, heading or feature. No closed register is opened and no recorded golden is taken again. The number of tests/property/espionageRiderDormancyFence.test.js never moves.
+- What a maker wrote is never touched. A stored line is said otherwise at the print, never rewritten in the record. A thorp or a hamlet is never "the town".
+- Left alone by this lane: src/data/powerSays, src/domain/display/powerSays.js, src/generators/power/conflicts.js, src/data/samples, and src/components/map but for one label.
+- Nine test files were closed to this lane, not to be opened, run, changed or searched: in tests/edgeFunctions autoReloadLifetime, autoReloadWebhookRace, checkoutAsyncPaymentFailure,
+  sessionGateCensus and edgeClientIp; tests/lint/negativeAssertionAnchor.walker; in tests/security edgeLogRedaction and migrations100to102AccessGates.pglite; tests/docs/abuse-model-paths.
+- No pull request from a lane. The merge to master, the deploy and every migration are the owner's.
+
 ## What stands
 
 Every reading a cure asks stands in one leaf, src/domain/display/defenceTruths.js, read off the record as the page prints it: who judges by the printed name, whether a law stands
@@ -151,7 +186,7 @@ A sentence that names two things is said only where both stand. Each is held by 
 | "Nobody guards the way into {settlement}; only the toll is asked for." | A toll bridge, road, house or gate, or a customs house, and nobody on guard. A ferry's fare and a harbour master's dues still strike the lines that meet nobody |
 | "... nobody stands at it to count." (DS-DEF-5, walls, 5) | Nobody on guard |
 | "... they know how to slip past the toll." | The same toll, not a fare |
-| "A few people here deal in stolen or forbidden goods. ..." | Every crime house here deals in goods. Elsewhere the note that stood before |
+| "A few people here deal in stolen or forbidden goods. ..." | Every crime house here deals in goods. Elsewhere see "A third time" below |
 | "The country around is quiet, but an army could not be kept out." | No crisis of the threat family. Under a siege, an occupation or a war the row says "No walls, and no force that could keep an army out.", armed or not |
 | "The militia keeps no regular patrol." for "The militia keeps the peace." | A muster that thins, asked before the sentence of a militia alone, so neither overwrites the other |
 | "{settlement} has no money for paid defenders." and "{settlement} could keep soldiers and does not; ..." | Nobody is paid: no paid watch and no hired company |
@@ -163,6 +198,46 @@ New sentences:
 130. "Several gangs at odds with one another over ground." The same.
 
 R1 DEFENCE END A SECOND TIME: the cures of the chair's two readings are in, and nothing of them is open. The Food endurance line stays, and so does the word for criminal opportunity, by the chair's word.
+
+## A third time
+
+| Point | How it is closed |
+|---|---|
+| A strong place without walls | Lines 2 and 8 of the strong posture speak of what is built, so both are struck where no wall stands. postureLineDisqualifiers.js |
+| The note on loose crime | Where no gang stands the old note, with its gangs, routes and streets, never prints. Three notes take its place: people who deal in goods (a black market among them), people who live by gambling, and houses of another kind or of several. smallDealingKind |
+| A curfew | Read from the quarrels, the ties, the services and three crises. verySafeLineShown.js |
+| Beasts, the open country | The line names no hour |
+| Stored food | The famine's line in the crisis box, the garrison's line in a famine, and the small places' line on food sold in secret no longer speak of the food there is, at the forge and at the print. The siege's note ends before its last sentence on the Defence page (crisisNoteOnDefence); the crisis page and the Compendium keep it whole |
+| Tolls | The three lines of smuggling and the black market that name a toll stand only where a toll is taken. No twin was added, and no word of them moved: a crime pool takes no new line (samenessHideable.walker.test.js, RULE 1). Without a toll the black market keeps its other line, and smuggling has none |
+| The reader's face | See "A fourth time" below |
+| Poverty as a reason | ", but there is little here worth taking" prints at no birth now, for every land has something that others want. No true line is lost, and nothing is to be done |
+
+New sentences:
+
+131. "A few people here live by gambling and petty crime. They hold no ground, and nobody rules them." Defence, criminal structure.
+132. "No gang holds ground here, and nobody rules the crime." The same.
+133. "Whoever walks out of {settlement}, in any direction, is unlikely to meet a beast." Defence, Beasts and monsters.
+134. "Quarrels over food in {name} turn ugly fast, and everyone keeps watch on everyone else." Defence, the crisis box.
+135. "The garrison spends its days on thefts of food." Defence, safety in a famine.
+136. "Food is sold to whoever can pay the most." Defence, kinds of crime.
+
+R1 DEFENCE END A THIRD TIME: the seven points above are closed.
+
+## A fourth time
+
+| Point | How it is closed |
+|---|---|
+| The reader's face | One note for every loose structure. round2DefenceReaders.test.js |
+| Smugglers and no gang | The note is sentence 137, and the two lines of the pool that share out the ground are struck. smugglersOnly, smallDealingKind |
+| Tolls at a gate | Asked of the one home of the toll, domain/facts/tollTaken.js, which the join brought: a gate where a toll is taken counts, as a toll house does. The sweep of round1Defence.test.js asks it too |
+| "Tolls are counted at the gates in {settlement}'s wall ..." | Stands only where a toll is taken. Its words are unmoved. defenceLineDisqualifiers.js, DS-DEF-5 |
+
+New sentences:
+
+137. "Smugglers work the routes here, and nobody rules them." Defence, criminal structure.
+138. "Nobody rules all the crime here." The same.
+
+R1 DEFENCE END A FOURTH TIME: the four points above are closed.
 
 ## What is left, and why
 
@@ -181,8 +256,15 @@ tests/generators/tailNarrativeRows.test.js, B5. tests/lint/stablePickIds.walker.
 
 tests/security/veilMarksPerProducer.test.js, C1, came with the join too and is red on its 38c6c9e79 without this lane: two call sites of other lanes are not on its list yet.
 
+Red on the join's 483b509c1 without this lane as well: tests/domain/tailCrisisBatch2.test.js, tests/components/groveCircleSixSurfaces.test.jsx, one town of tests/components/pageCensus.walker.test.jsx, tests/data/sampleRecords.test.js and
+tests/design/organicHousesTowns.test.jsx. The frozen samples of the last two move by this lane's words too and are not taken again here.
+
 Round 2 set to the new truth, each with its reason in the line: bar3Defecon2Lines, bar6SeamDesks, bar7OrderUnderTheLaw, tailDisplayCivic4BatchB, tensionCause, dailyLifeFoodResentments,
 dailyLifeOutsiderUnspokenRecent and dailyLifeNoRepeat. The last two now also ask which side the place is on, as the page does, for a birth of theirs draws such a line now.
+
+The fourth time set to the new truth, each with its reason in the line: crisisTab (a siege's note ends before its last sentence on this page) and publicProseVeilInvariance (the reader's face).
+Red on the join's 23da231a7 without this lane as well: tests/lint/ruinFilterRoster.walker.test.js (seatKept.js) and tests/security/houseDescEyeClosed.test.jsx (three thorps at rest).
+The tests were run on that head; the join's 096f81229 came in after them, and the tests of this lane, of the page's gates and those the join changed for it were run again.
 
 Recorded surfaces that move by the cured words, red before this round and not recorded again: tests/property/espionageDormancyFence.test.js (the driven corpus),
 tests/ui/safetyReaderBytes.test.jsx, tests/data/dossierStateProseProjection.contract.test.js, and the counts of composeStateProse, stateProseKernel, proseComposed,
@@ -203,9 +285,9 @@ Closed registers, not edited. What this round moves in them, for the chair:
 
 ## What is next
 
-Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 38c6c9e79: the sweeps, tests/domain/coherence, every test file that names a touched
+Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 23da231a7, and in part again at 096f81229: the sweeps, tests/domain/coherence, every test file that names a touched
 file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again
 
-npx vitest run tests/domain/coherence/round2Defence.test.js tests/domain/coherence/round1Defence.test.js tests/domain/coherence/round1DefenceLines.test.js
+npx vitest run tests/domain/coherence/round2DefenceReaders.test.js tests/domain/coherence/round2Defence.test.js tests/domain/coherence/round1Defence.test.js tests/domain/coherence/round1DefenceLines.test.js

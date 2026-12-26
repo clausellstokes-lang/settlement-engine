@@ -10,10 +10,11 @@ import { deskFactsOf } from '../../../src/domain/facts/factsAnswered.js';
 import { casesHeardHere, comesByWater, courtOfLaw, courtSaidByItsName, judgesByNameOf, musterThins, openHarbour, smallDealingOnly, someoneArmed, someoneMetHere, tollTakenHere, whyPassedBy } from '../../../src/domain/display/defenceTruths.js';
 import { gatesAndTheWater, guardLineUnderTheLaw, safetyLineAsPrinted } from '../../../src/domain/display/guardLineUnderTheLaw.js';
 import { crimeDescShown } from '../../../src/domain/display/crimeKindsShown.js';
-import { SMALL_DEALING_NOTE, deriveCriminalStructure, deriveSupportingCapabilities, deriveDefenseReadiness } from '../../../src/domain/display/defenseDisplay.js';
+import { SMALL_DEALING_NOTES, deriveCriminalStructure, deriveSupportingCapabilities, deriveDefenseReadiness } from '../../../src/domain/display/defenseDisplay.js';
 import { foundationRowsShown } from '../../../src/domain/display/foundationRowsShown.js';
 import { declarationAdmits, declarationOfTags } from '../../../src/domain/facts/factVocabulary.js';
 import { DEFENCE_LINE_DISQUALIFIERS, corpusAdmittingDefenceLines } from '../../../src/domain/display/stateProse/defenceLineDisqualifiers.js';
+import { corpusAdmittingPostureLines } from '../../../src/domain/display/stateProse/postureLineDisqualifiers.js';
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../../src/data/dossierStateProse/defense.generated.js';
 
 const PEOPLES = ['germanic', 'latin', 'celtic', 'arabic', 'norse', 'slavic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'greek', 'west_african', 'east_african'];
@@ -60,12 +61,26 @@ describe('the reasons, the way in and the force', () => {
     expect(whyPassedBy(place([], { economicState: { prosperity: 'Poor' } }))).toBe(', but there is little here worth taking');
     expect(whyPassedBy(place([], { economicState: { prosperity: 'Poor' }, resourceAnalysis: { strategicValue: 'High - it lies on the coast' } })), 'the Resources page says that others want it').toBe('');
   });
+  test('2: smugglers alone share no ground out, and no line of theirs says so', () => {
+    const texts = (/** @type {string[]} */ names) => /** @type {any} */ (corpusAdmittingDefenceLines({ 'DS-DEF-4': /** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE)['DS-DEF-4'] }, 'DS-DEF-4', place(names)))['DS-DEF-4'].pools['structure semi-organized'].length;
+    expect([texts(['Smuggling operation']) < texts(['Street gang']), texts(['Smuggling operation']) > 0]).toEqual([true, true]);
+  });
+  test('4: tolls are counted at the gates only where one is taken', () => {
+    const counted = 'Tolls are counted at the gates';
+    const texts = (/** @type {string} */ wall) => /** @type {any} */ (corpusAdmittingDefenceLines({ 'DS-DEF-5': /** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE)['DS-DEF-5'] }, 'DS-DEF-5', place([wall])))['DS-DEF-5'].pools['FIXTURE: gates'].map((/** @type {any} */ v) => v.text);
+    expect(['Town walls', 'City walls and gates', 'Gates (if walled)', 'Massive walls and fortifications'].map((w) => texts(w).some((/** @type {string} */ t) => t.startsWith(counted)))).toEqual([true, true, true, false]);
+    expect(texts('Massive walls and fortifications').length).toBeGreaterThan(0);
+  });
   test('3, 4: the water and the toll are read off the route and the houses', () => {
     expect([comesByWater(place([])), comesByWater(place([], { config: { tradeRouteAccess: 'river' } })), comesByWater(place(["Fisher's landing"]))]).toEqual([false, true, true]);
     expect(openHarbour(place([], { config: { tradeRouteAccess: 'port' }, economicState: { compound: { inst: { hasPort: true, hasNavy: true } } } }))).toBe(false);
     // a ferry asks a fare and a harbour master a due: somebody is met there, and no toll is taken
     expect(['Toll bridge', 'Customs house', 'River ferry', "Harbour master's office", 'Inn'].map((n) => [tollTakenHere(place([n])), someoneMetHere(place([n]))]))
       .toEqual([[true, true], [true, true], [false, true], [false, true], [false, false]]);
+    // a wall with a gate where a toll is taken counts as a toll house does; a wall without one takes none
+    const GATES = ['Town walls', 'City walls and gates', 'Gates (if walled)'];
+    const WALLS = ['Massive walls and fortifications', 'Palisade'];
+    expect([...GATES, ...WALLS].map((n) => tollTakenHere(place([n])))).toEqual([true, true, true, false, false]);
     const easy = 'Smugglers move contraband overland. There are no gates, so goods come and go easily.';
     expect(crimeDescShown(easy, place(['River ferry']))).toBe(easy);
     expect(crimeDescShown(easy, place(['Toll bridge']))).toBe('Smugglers move contraband overland. There are no gates, and they know how to slip past the toll.');
@@ -80,10 +95,15 @@ describe('the reasons, the way in and the force', () => {
   test('2: a few dealers are no gang, and a street gang is one', () => {
     const crime = { powerStructure: { factions: [{ faction: 'Organized Crime', category: 'criminal', power: 3 }] } };
     expect([smallDealingOnly(place(['Pawnbroker'], crime)), smallDealingOnly(place(['Street gang'], crime))]).toEqual([true, false]);
-    // the note says that people deal in goods, so every crime house here has to: a gambling den, an assassins' guild and a gang do not
+    // each case by the note that prints: people who deal in goods, people who live by gambling, houses of another kind or of several, and a gang
     const loose = { economicState: { safetyProfile: { criminalInstitutions: ['Stolen goods'] } } }; // what makes the structure "semi-organized"
-    const noteOf = (/** @type {string[]} */ names) => deriveCriminalStructure(place(names, loose))?.note === SMALL_DEALING_NOTE;
-    expect([['Pawnbroker'], ['Gambling den'], ["Assassins' guild"], ['Pawnbroker', 'Gambling den'], ['Pawnbroker', "Assassins' guild"], ['Street gang'], []].map(noteOf)).toEqual([true, false, false, false, false, false, false]);
+    const noteOf = (/** @type {string[]} */ names) => deriveCriminalStructure(place(names, loose))?.note;
+    const { goods, gambling, other, routes } = SMALL_DEALING_NOTES;
+    expect(['Smuggling waypoint', 'Smuggling operation', 'Smuggling network', 'Underground network'].map((n) => noteOf([n]))).toEqual([routes, routes, routes, routes]);
+    expect(noteOf(['Smuggling operation', 'Street gang'])).not.toBe(routes);
+    expect([['Pawnbroker'], ['Black market'], ['Black market', 'Pawnbroker'], ['Gambling den'], ['Gambling halls'], ["Assassins' guild"], ['Pawnbroker', 'Gambling den'], ['Black market', "Assassins' guild"], []].map(noteOf))
+      .toEqual([goods, goods, goods, gambling, gambling, other, other, other, other]);
+    expect(noteOf(['Street gang'])).toMatch(/^The criminals are organized enough to hold routes and streets, but nobody rules them all\. Gangs may be at odds/);
   });
 });
 
@@ -94,6 +114,15 @@ describe('a line is drawn only where both things it speaks of stand', () => {
   test('4: a gap in a wall, and an open place, are unwatched only where nobody keeps a guard', () => {
     expect([[], ['Town watch'], ['Garrison'], ['Toll bridge']].map((more) => may('DS-DEF-5', 'walls PRESENT', place(['Palisade', ...more])).includes(5))).toEqual([true, false, false, false]);
     expect([['Toll bridge'], ['Toll bridge', 'Town watch'], ['River ferry'], []].map((names) => may('DS-DEF-5', 'walls ABSENT', place(names)).includes(4))).toEqual([true, false, false, false]);
+  });
+  test('1: a strong place without walls is not said to have built well, in peace or in a war', () => {
+    const strong = (/** @type {string[]} */ names, /** @type {any[]} */ stress = []) => {
+      const r = place(names, { stress, defenseProfile: { readiness: { label: 'Strong', score: 80 }, scores: { military: 70 } } });
+      return /** @type {any} */ (corpusAdmittingPostureLines(DOSSIER_STATE_PROSE_DEFENSE, r))['DS-DEF-1'].pools['readiness STRONG'].map((/** @type {any} */ v) => v.vid);
+    };
+    const war = [{ type: 'wartime' }];
+    expect([strong(['Garrison']).includes(2), strong(['Garrison', 'Town walls']).includes(2), strong(['Garrison'], war).includes(8), strong(['Garrison', 'Town walls'], war).includes(8)]).toEqual([false, true, false, true]);
+    expect(strong(['Garrison'], war)).toContain(7); // the pool still speaks
   });
   test('7: neither the wish nor the money is missing beside a watch or a company that is paid', () => {
     const poor = { economicState: { prosperity: 'Poor' } };

@@ -17,6 +17,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { orderForceOf } from '../facts/orderForce.js';
 import { criminalStructureKeyOf, decidesOnCrime } from '../facts/criminalStructureKey.js';
 import { isCriminalInstitution, rivalRingsOf } from '../corruption.js';
+import { tollTakenHere } from '../facts/tollTaken.js';
 import { strategicValueNamed } from './strategicValuePrinted.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
@@ -138,26 +139,37 @@ export function lawFearedHere(r) {
 }
 
 // ── 2: A FEW DEALERS ARE NO GANG ──
-/** A house that holds streets or routes, by its stored name. */
-const HOLDS_GROUND = /\bgangs?\b|smuggl|thieves|criminal factions|underground|syndicate/i;
+/** A house of a gang or a guild of thieves, by its stored name; and one of smugglers, who work routes and hold no streets. */
+const GANG = /\bgangs?\b|thieves|criminal factions|underground(?! network)|syndicate/i;
+const SMUGGLERS = /smuggl|underground network/i;
 /**
- * Whether the loose crime here is only a few people's small dealing: the structure reads "semi-organized", no gang, guild or smuggling
- * house stands, no two rings are rivals, and no criminal power holds a twentieth of the place's power.
+ * Whether the loose crime here is nobody's gang: the structure reads "semi-organized", no gang or guild stands, no two rings are rivals, and no
+ * criminal power is strong enough to decide what crime goes on.
  * @param {Rec} r @returns {boolean}
  */
-export function smallDealingOnly(r) {
+export function noGangHere(r) {
   if (criminalStructureKeyOf(r) !== 'semi-organized') return false;
   const seats = weighedRecord(r)?.powerStructure?.factions || [];
-  return !standing(r).some((n) => HOLDS_GROUND.test(n)) && !rivalRingsOf(seats, liveInstitutions(r))
-    && !seats.some(decidesOnCrime);
+  return !standing(r).some((n) => GANG.test(n)) && !rivalRingsOf(seats, liveInstitutions(r)) && !seats.some(decidesOnCrime);
 }
+/** No gang, and smugglers. @param {Rec} r @returns {boolean} */
+export const smugglersOnly = (r) => standing(r).some((n) => SMUGGLERS.test(n)) && noGangHere(r);
+/** No gang and no smugglers: a few people's small dealing. @param {Rec} r @returns {boolean} */
+export const smallDealingOnly = (r) => !standing(r).some((n) => SMUGGLERS.test(n)) && noGangHere(r);
 
-/** A house, or a tie, that deals in goods. A smuggling house holds routes (`HOLDS_GROUND`), so it is none of these. */
-const DEALS_IN_GOODS = /\bfence\b|pawnbroker|bandit/i;
-/** Whether every crime house here deals in goods and nothing else; false where none stands. @param {Rec} r @returns {boolean} */
-export function dealersOnly(r) {
-  const houses = liveInstitutions(r).filter((i) => isCriminalInstitution(i) || DEALS_IN_GOODS.test(String(i?.name ?? '')) || /gambl/i.test(String(i?.name ?? '')));
-  return houses.length > 0 && houses.every((i) => DEALS_IN_GOODS.test(String(i?.name ?? '')));
+/** A house, or a tie, that deals in goods. A smuggling house works routes (`SMUGGLERS`), so it is none of these. */
+const DEALS_IN_GOODS = /\bfence\b|pawnbroker|bandit|black market/i;
+const GAMBLING = /gambl/i;
+/**
+ * What the few people of a small dealing (`noGangHere`) do: they smuggle, they deal in goods, they live by gambling, or neither is all of it (houses of
+ * several kinds, or of another kind, or none by name). @param {Rec} r @returns {'routes' | 'goods' | 'gambling' | 'other'}
+ */
+export function smallDealingKind(r) {
+  if (standing(r).some((n) => SMUGGLERS.test(n))) return 'routes';
+  const houses = liveInstitutions(r).map((i) => ({ name: String(i?.name ?? ''), crime: isCriminalInstitution(i) }))
+    .filter(({ name, crime }) => crime || DEALS_IN_GOODS.test(name) || GAMBLING.test(name));
+  if (!houses.length) return 'other';
+  return houses.every(({ name }) => DEALS_IN_GOODS.test(name)) ? 'goods' : houses.every(({ name }) => GAMBLING.test(name)) ? 'gambling' : 'other';
 }
 
 // ── 3: THE WAY IN BY WATER ──
@@ -176,10 +188,9 @@ export function openHarbour(r) {
 }
 
 // ── 4: SOMEBODY ON THE WAY IN ──
-const TOLL_TAKEN = /\btoll (?:bridge|road|house|gate)|customs house/i;
 const FARE_ASKED = /\bferry\b|harbou?r ?master/i;
-/** Whether a toll or a duty is asked for on the way in, by a house that stands. A ferry's fare and a harbour master's dues are none. @param {Rec} r @returns {boolean} */
-export const tollTakenHere = (r) => standing(r).some((n) => TOLL_TAKEN.test(n));
+// whether a toll or a duty is asked for: the one reader (`facts/tollTaken.js`). A ferry's fare and a harbour master's dues are none
+export { tollTakenHere };
 /** Whether whoever comes in meets somebody who asks for money: a toll, a duty, a fare or a due. @param {Rec} r @returns {boolean} */
 export const someoneMetHere = (r) => tollTakenHere(r) || standing(r).some((n) => FARE_ASKED.test(n));
 
@@ -239,7 +250,7 @@ export function worksWantRepair(r) {
 
 /** What the desks' table of struck lines asks (`stateProse/defenceLineDisqualifiers.js`). @param {Rec} r */
 export const defenceTruthsOf = (r) => ({
-  lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
+  lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), smugglersOnly: smugglersOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
   toll: tollTakenHere(r), met: someoneMetHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r) || groundWanted(r), poor: poorHere(r), paidForce: orderForceOf(r).paid,
   armsShort: armsShortHere(r), worksWant: worksWantRepair(r),
 });

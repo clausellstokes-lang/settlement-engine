@@ -534,8 +534,9 @@ function wagesOfNobody(text, record) {
 
 /**
  * STORED FOOD HAS ONE READING ON THE DEFENCE PAGE, the Food endurance line (the owner's word of 2026-11-03): the siege's order clause ends
- * before it says how the food is going. Asked last, after the band's twin. The stored line stays as drawn. @param {string} text @returns {string}
+ * before it says how the food is going, and a garrison in a famine is busy with thefts. Asked last, after the band's twin. The stored line stays as drawn. @param {string} text @returns {string}
  */
 const storesLeftToTheirHome = (text) => text
   .replace(/\bmore harshly as the food runs down/, 'harshly')
-  .replace(/ as the food runs down/g, '');
+  .replace(/ as the food runs down/g, '')
+  .replace('The garrison spends its days guarding the food.', 'The garrison spends its days on thefts of food.');

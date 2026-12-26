@@ -15,6 +15,7 @@ import { corpusAdmittingLines } from './crimeLineDisqualifiers.js';
 export const DEFENCE_LINE_FACTS = Object.freeze({
   'no law to fear': (/** @type {Truths} */ f) => !f.lawFeared,
   'small dealing': (/** @type {Truths} */ f) => f.smallDealing,
+  'smugglers and no gang': (/** @type {Truths} */ f) => f.smugglersOnly,
   'a way in by water': (/** @type {Truths} */ f) => f.byWater,
   'an open harbour': (/** @type {Truths} */ f) => f.openHarbour,
   'no open harbour': (/** @type {Truths} */ f) => !f.openHarbour,
@@ -78,9 +79,17 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   }),
   // 2: a few dealers hold no routes; the structure's note says what they are, and no line of a crime pool is added
   'DS-DEF-4::structure semi-organized': Object.freeze({
-    1: line('The criminals at {settlement} work together well enough', 'small dealing'),
-    2: line('Everyone at {settlement} knows someone takes a cut', 'small dealing'),
+    1: line('The criminals at {settlement} work together well enough', 'small dealing', 'smugglers and no gang'),
+    2: line('Everyone at {settlement} knows someone takes a cut', 'small dealing', 'smugglers and no gang'),
     7: line('No one boss runs the crime at {settlement}', 'small dealing'),
+  }),
+  // 4: a toll that goes unpaid, where none is taken; the words stay letter for letter
+  'DS-DEF-4::FIXTURE: black market': Object.freeze({
+    1: line("Nothing sold at {settlement}'s black market reaches the toll book", 'no toll taken'),
+  }),
+  'DS-DEF-4::FIXTURE: smuggling': Object.freeze({
+    1: line("Goods moved by smuggling never pass through {settlement}'s toll book", 'no toll taken'),
+    2: line('A smuggling network runs through {settlement}, and some of what is sold', 'no toll taken'),
   }),
   // R1 CRISIS (the chair's round 2, class 1): the watch praised beside its own want of arms
   'DS-DEF-3::Very Safe': Object.freeze({
@@ -95,6 +104,9 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   }),
   'DS-DEF-11::WALLED-QUIET': Object.freeze({
     1: line('{settlement} keeps its {defwork} in repair', 'the works want repair'),
+  }),
+  'DS-DEF-5::FIXTURE: gates': Object.freeze({
+    2: line("Tolls are counted at the gates in {settlement}'s wall", 'no toll taken'),
   }),
   'DS-DEF-5::walls PRESENT': Object.freeze({
     1: line('{settlement} keeps the line around it in repair', 'the works want repair'),

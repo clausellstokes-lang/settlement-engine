@@ -94,9 +94,11 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // (`ringNote`, VEIL-FIX R3): the shared record has no seed to draw its vantage from.
   ...DEFENSE_LENSES.map((lens) => /** @type {const} */ ([`defense:${lens}`, (/** @type {any} */ s, /** @type {boolean} */ publicDossier, /** @type {{veiledRecord: any, servedRecord?: any}} */ ctx) => {
     const csd = criminalStructureOf(ctx?.veiledRecord ?? s); // AR-1: the ring's note read off the record after the strip (its seed kept), as the lens is
-    const drawn = defenseDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, crimStructure: csd?.key ?? null, veiledRecord: ctx?.veiledRecord })[lens];
+    const key = criminalStructureOf(s)?.key === 'semi-organized' ? 'semi-organized' : csd?.key ?? null; // the reader's face
+    const drawn = defenseDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, crimStructure: key, veiledRecord: ctx?.veiledRecord })[lens];
     if (lens === 'posture') return withGuardLineShipped(drawn, guardLineToShip(s, ctx?.servedRecord)); // the guard line beside these rungs ships finished
-    return lens === 'criminal' && drawn && typeof csd?.note === 'string' ? { ...drawn, ringNote: csd.note } : drawn;
+    const ringNote = lens === 'criminal' && drawn ? crimeNoteForReaders(csd?.note, key) : null;
+    return ringNote ? { ...drawn, ringNote } : drawn;
   }])),
   // THE POWER DESK (powerDeskRead.js is its one caller). The blocs (DS-POW-7) read the played
   // world's politics ledger: campaign-only, so their rungs are never shipped (owner-only).
@@ -226,7 +228,7 @@ function liftedRumorRowsOf(settlement, memberOverrides) {
     .map((w) => ({ telling: String(w.telling), heard: String(w.heard) }));
   return rows.length ? rows : null;
 }
-import { guardLineToShip, withGuardLineShipped } from '../../domain/display/defenseDisplay.js'; // at the END, so no cited line moves
+import { crimeNoteForReaders, guardLineToShip, withGuardLineShipped } from '../../domain/display/defenseDisplay.js'; // at the END, so no cited line moves
 
 /**
  * A ROSTER IN WHICH NO POWER THE PAGE SHOWS CARRIES A STANDING, no figure and no word of the old save's shape, prints no power (`printedFigures.js`), so what

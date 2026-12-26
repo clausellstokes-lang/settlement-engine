@@ -1294,3 +1294,6 @@ function withoutPowersWants(record) {
   return { ...record, economicState: kept };
 }
 import { withOfferStepsAsServed } from './offerStepsServed.js'; // at the end, so no cited line moves
+
+/** Whether a record is a served copy: a projection recorded its groupings, be the list empty or not. @param {unknown} settlement @returns {boolean} */
+export const isServedCopy = (settlement) => isRec(settlement) && VEILED_GROUPINGS.has(settlement);
