@@ -55,7 +55,8 @@ const RED = [
   // (then 6% -> 7%, and the Market taxes 27% -> 26%, at 81215189b0, R126 and R128: every major power stands and a crisis moves the houses; RUN 8)
   // (then 7% -> 4%, the Market taxes 26% -> 21% and the Gate tolls above 5% -> 4%, 2026-12-23 (RUN 25, 3d53e4737e, what stands where: other houses stand and the shares are laid over them); the rows and the marks are the same
   ['r2s-famine-town-1', 'Economics', '- Grain sales: 4%', '- Grain sales (scarce): 4%'],
-  ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 21%', '- Market taxes (curtailed): 21%'],
+  // (the Market taxes 21% -> 15%, 2026-12-26 (round 2, road, class 6): the gates by the river take a toll, so the River Tolls have their row and the shares are laid over it)
+  ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 15%', '- Market taxes (curtailed): 15%'],
   // re-aimed (the owner's number 124, 2026-12-24): a crisis's mark stands alone, with no state word beside it
   ['r2s-famine-town-1', 'Economics', '- **Grain and bread** *(running)*', '- **Grain and bread**: Scarce in the famine.'],
   ['r2s-plague_onset-town-0', 'Economics', '- **Caravan and overland trade** *(trade dependent)*', '- **Caravan and overland trade**: Curtailed by the outbreak.'],

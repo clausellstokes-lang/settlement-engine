@@ -63,7 +63,7 @@ The second reading moves no birth on any route but one no road reaches: there th
 
 ## Lines changed in files of other lanes
 `src/data/houseNameLinesByCulture.js` (the council's notables and the ward heads), `src/data/dailyLife/dawnWork.js` (one line), `src/domain/display/tradeListDisplay.js` and
-`src/domain/facts/needNotBroughtIn.js` (the camels, the reader of the grounds, the toll chain), `src/domain/display/chainNeedShown.js` (one service's name). Merged in: lane/join-7 at be706a27f1 (r1-ties, slips-place and slips-economy with it) and lane/r1-wealth at 1bb1b79ff2.
+`src/domain/facts/needNotBroughtIn.js` (the camels, the reader of the grounds, the toll chain), `src/domain/display/chainNeedShown.js` (one service's name). Merged in: lane/join-7 at be706a27f1 and at 38c6c9e79d (r1-ties, slips-place and slips-economy with it) and lane/r1-wealth at 1bb1b79ff2.
 Where r1-ties and slips-people met in `src/domain/people/linesThatFit.js`, both are kept: the looks in turn first, then the wants beside the ties.
 The truce's list in `wantsThatFit.js` held one want in the words it had before slips-people; it holds the words of today now, and its test with it.
 
@@ -205,6 +205,8 @@ and `src/data/placeLines.js`:
 - `tests/ui/townResourcesPage.test.jsx`: the resource put in is one that this land can hold.
 - `tests/data/w2FixDataDescs.test.js` (the customs house: docks at water), `tests/data/w2FixData3Round.test.js` (the smithies that stand, not the size),
   `tests/domain/display/institutionDescPlain.test.js` (six plain lines more).
+- `tests/foundry/journalMarksCrisisRows.test.js`: one share, in a river town whose gates take a toll. Its toll row is open though no toll chain runs there, since the row asks who takes a
+  toll and the chain asks for a house of its own list as well: no page contradicts another, and the chair may want the row to wait for the chain.
 - `tests/components/crisisStoppedRows.test.jsx`: one town re-keyed, since nobody takes a toll in the old one.
 - `tests/domain/facts/groundsStanding.test.js`: the two grounds of the fish stand by the land alone.
 - `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
@@ -214,6 +216,8 @@ and `src/data/placeLines.js`:
 Without the three pins two chunks import each other and the built site does not start; no unit test sees it, `node scripts/boot-smoke.mjs --dist dist` does.
 
 ## What is red, and why
+After the second reading: types, strict types, lint, build, boot smoke of both built sites, the spies' fence, `tests/domain/coherence`, `tests/domain/townEdit`, `tests/domain/facts` and the tests
+that name a touched file (all but the long goldens of a birth) are green on the tree with join-7 at 38c6c9e79d, but for the registers named below. The older part of this section is from before.
 Read against a copy of the start commit with r1-wealth (1bb1b79ff2) and join-7 (666032f135) merged in and nothing of this lane. After the last join the sweeps, `tests/domain/coherence`,
 `tests/domain/townEdit`, the spies' fence, types, strict types, lint, build and boot smoke were run again; the long list of older tests was not. Every test below is red there too.
 - The recorded goldens: `generator-golden-master.json` and those that read it (`generatorGoldenMaster`, `pipelinePinnedMode`, `pipelinePinnedChoosers`, `dmLayerGoldenIsolation`,
