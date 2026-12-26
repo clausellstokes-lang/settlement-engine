@@ -76,11 +76,19 @@ describe('the unsubscribe page', () => {
     expect([...said(), button.hidden]).toEqual(['This link does not work', 'Choose which emails you get in Account, under Preferences.', true]);
   });
 
+  it('opens in the look the reader chose, before its first paint, with dark letters on the gold in both', () => {
+    expect(html.indexOf('src="/look.js"')).toBeLessThan(html.indexOf('</head>'));
+    const night = /:root\[data-night\] \{([^}]*)\}/.exec(html)[1];
+    expect(night).toMatch(/--paper: #2A2217; --ink: #ECE0C6; --body: #D8C8A8;/);
+    expect(night.includes('--ongold') || night.includes('--gold')).toBe(false);
+    expect(html).toMatch(/color: var\(--ongold\); background: var\(--gold\)/);
+  });
+
   it('keeps out of the search engines and asks nothing the site\'s policy refuses', () => {
     expect(html).toMatch(/<meta name="robots" content="noindex" \/>/);
     const csp = readFileSync(join(ROOT, 'vercel.json'), 'utf8');
     expect(csp).toMatch(/connect-src 'self' https:\/\/\*\.supabase\.co/);
-    expect([...html.matchAll(/<script[^>]*>([^<]*)<\/script>/g)].map((m) => m[0])).toEqual(['<script src="/unsubscribe.js" defer></script>']);
+    expect([...html.matchAll(/<script[^>]*>([^<]*)<\/script>/g)].map((m) => m[0])).toEqual(['<script src="/look.js"></script>', '<script src="/unsubscribe.js" defer></script>']);
     expect(html.match(/\son[a-z]+=/g)).toBe(null);
   });
 });

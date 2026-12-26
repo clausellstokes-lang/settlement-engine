@@ -3,7 +3,7 @@
  *
  * At 1440 and at 768: the opening picture and the four papers after it each end with one line and an arrow under it, the line names
  * the part that follows, all of it in one lettering, and a press brings that part's label clear of the header; no line and no dot
- * stands between the papers any more; the last part has no such line. On a phone the home page is the opening picture alone.
+ * stands between the papers any more; the last part has no such line. On a phone the opening picture has one, to the paper with the three sample settlements.
  * The words against the registry, and the order of the parts: tests/ui/homeLanding.test.jsx.
  */
 import { test, expect } from '@playwright/test';
@@ -141,11 +141,18 @@ for (const [width, height] of [[844, 390], [1440, 520]]) {
   });
 }
 
-test('on a phone the home page is the opening picture alone, with no such line', async ({ page }) => {
+test('on a phone the opening picture has one such line, to the one paper under it, clear of the bar at the foot', async ({ page }) => {
   await home(page, 390, 844);
-  await page.waitForTimeout(1500); // the parts below would have come by now
+  const paper = page.locator('main #samples');
+  await expect(paper.getByRole('link', { name: /^Visit / })).toHaveCount(3);
   await expect(page.locator('main section.sf-landing-hero')).toHaveCount(1);
-  await expect(page.locator('main section')).toHaveCount(1);
-  await expect(page.locator('.sf-landing-cue')).toHaveCount(0);
-  expect(await page.locator('main').innerText()).not.toMatch(/scroll down/i);
+  const cue = page.locator('.sf-landing-cue');
+  await expect(cue).toHaveCount(1);
+  await expect(cue).toHaveAttribute('href', '#samples');
+  const read = await page.evaluate(() => {
+    const at = (el) => el.getBoundingClientRect();
+    const bar = [...document.querySelectorAll('nav')].filter((n) => getComputedStyle(n).position === 'fixed').map((n) => at(n).top).filter((y) => y > 400);
+    return { cue: at(document.querySelector('.sf-landing-cue')).bottom, bar: Math.min(window.innerHeight, ...bar) };
+  });
+  expect(read.bar - read.cue, 'room under the arrow').toBeGreaterThanOrEqual(12);
 });

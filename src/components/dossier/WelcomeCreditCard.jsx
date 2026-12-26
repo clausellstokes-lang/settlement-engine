@@ -23,7 +23,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { sans, FS, SP, swatch, BODY } from '../theme.js';
+import { sans, FS, SP, swatch, BODY, seenThrough } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { launchControlsShown } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -142,7 +142,7 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
     <div style={{
       margin: `${SP.md}px ${SP.lg}px`,
       padding: SP.md,
-      background: `linear-gradient(135deg, ${SLATE_BG}88, ${SLATE_BG}33)`,
+      background: `linear-gradient(135deg, ${seenThrough(SLATE_BG, '88')}, ${seenThrough(SLATE_BG, '33')})`,
       borderLeft: `3px solid ${SLATE}`,
       fontFamily: sans,
     }}>

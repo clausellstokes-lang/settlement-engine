@@ -78,18 +78,45 @@ Do not write "Settlement Forge", "Settlementforge" or "SF". Do not set the name 
 sign-in form stands a small line that would be in capitals; since it holds the name, its capitals are switched off
 (`src/styles/signinSheet.css`).
 
+### The logo and the motto
+
+**The logo is the seal**: the red wax with its uneven rim and the two drips that ran from under the stamp,
+`public/brand/seal.png`. There is no second sign. A mark drawn in
+lines stood in its place until December 2026; it is kept in `src/design/organic/logo.js` as a record, and no page draws it.
+The seal stands round, without its drips, where it is the o of the name in the plaque, in the tab icon and in print. In the
+dark look the same seal is blue wax, on every page and at the end of a forging (`public/brand/seal-night.png`). The tab
+icon, the card of a link, the print and the mails keep the red one.
+
+**The motto is "Living settlements for game masters".** It stands in three places:
+
+| Place | How | File |
+|---|---|---|
+| The front page | As its first line, with a full stop | `src/copy/landing.js` |
+| The head of the About page | In type under the seal | `src/components/organic/HouseColophon.jsx` |
+| The foot of the printed cover | In small type, in the middle | `src/pdf/sections/Cover.jsx` |
+
+The card of a link to the site has lines of its own, and they stand nowhere else. "Living Worlds For Game Masters" is written
+large on its sheet, and "Our Towns Hold Together. Yours Can Too." runs in gold along its foot
+(`scripts/derive-brand-marks.mjs`). "Forge your next world today!" is the title a chat prints below the picture (`index.html`).
+
+No other line does the motto's work. A heading says what its own page is about, and the foot of a page holds the copyright alone.
+
 ### The marks
 
-All marks but one are cut from one painting, the arrow at the head of every page. Because they share a source, the
-wood, the brass and the red wax are the same everywhere.
+All marks are cut from two paintings: the arrow at the head of every page, and the wax seal that closes a
+forging. The seal in the arrow's plaque is the same seal, painted in on 2026-12-25, so the wood, the brass and the red
+wax are the same everywhere.
 
 | File | Size | What it is | Where it stands |
 |---|---|---|---|
 | `public/brand/arrow/arrow-strip.webp` | 2133 × 182 | The arrow: feather, plaque, wood, six painted words, brass plate, head. The master. | The head of every page. |
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
-| `public/brand/seal.png` | 256 × 256 | The seal: red wax with the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px). |
-| `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | The card of a shared link. In the head it is part of the arrow. |
-| `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. | The end of a forging. |
+| `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine, the seal in blue wax. | The head of every page in the dark look. |
+| `public/brand/arrow/arrow-filler-night.webp` | 372 × 70 | The same piece of wood in ebony. | Between the bindings in the dark look. |
+| `public/brand/seal.png` | 268 × 336 | The seal: red wax with an uneven rim and two drips, and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px wide), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px). The printed cover has it round: beside the name and small at the foot. |
+| `public/brand/seal-night.png` | 268 × 336 | The same seal in blue wax. | The same places on the site in the dark look, and the end of a forging there. |
+| `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. On the card of a link it is cut along its brass, with nothing of the wood. |
+| `public/brand/seal-hot-wax.png` | 268 × 336 | The painting itself, the wax still fresh. The master of every seal. | The end of a forging. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
 | `public/brand/ribbon/ribbon-shadow.png` | 216 × 96 | The ribbon's shadow. | With the ribbon. |
 | `public/favicon.ico` | 16 × 16 and 32 × 32 | The seal. | The browser tab. |
@@ -97,12 +124,7 @@ wood, the brass and the red wax are the same everywhere.
 | `public/favicon-192.png` | 192 × 192 | The seal. | A shortcut on a phone. |
 | `public/favicon-512.png` | 512 × 512 | The seal. | A shortcut on a large screen. |
 | `public/apple-touch-icon.png` | 180 × 180 | The seal on the page's paper. | An Apple home screen. |
-| `public/og-craft.png` | 1200 × 630 | A dark band, and under it on paper the plaque with one line of text. | The card of a link to the site. |
-| `public/og-default.png` | 1200 × 630 | The same card with a second line. | Spare. Nothing links to it today. |
-
-One mark is drawn and not painted: the house device in `src/design/organic/logo.js`, a ring with a roofline, a
-triangle and one dark red point. It is a vector for the places where a painting would be too heavy at a small size: the foot of
-the printed cover, and the head of the About page, 56 px wide, over the line "State, never fate".
+| `public/og-craft.png` | 1200 × 630 | A page of the site made small: the arrow with three words of its own above, the plaque and the motto on a sheet of vellum over a painting under a veil, the dark ribbon with a line in gold below. | The card of a link to the site. |
 
 ### Room, ground and smallest size
 
@@ -111,23 +133,25 @@ the printed cover, and the head of the About page, 56 px wide, over the line "St
 | Arrow | A painting or plain paper. The shadow under the shaft is part of the picture. | The page begins below the hanging head of the arrow. | The painted words are never drawn under 0.48 of their full size (`WORD_FLOOR` in `src/components/nav/arrowGeometry.js`). Below that the short arrow stands in. |
 | Seal | Paper or dark ink. | A quarter of its own width on each side. | 16 px, as the favicon. On a page 20 px. |
 | Plaque | Plain paper. Its edge fades out over a few pixels, so a painting behind it would show through. | Half its own height on each side. | 196 px wide. Under that the letters close up. |
-| Hot wax seal | The paper of the forging sheet. | Nothing beside it. | 67 × 84 px, the size it is used at. |
+| Hot wax seal | Vellum: the forging sheet. | Nothing beside it. | 67 × 84 px, the size of the forging sheet. |
 
 ### How the smaller marks are made
 
-`scripts/derive-brand-marks.mjs` cuts the seal, the plaque, every icon and both cards out of the arrow. Nobody redraws
-them by hand.
+`scripts/derive-brand-marks.mjs` cuts the seal and every icon out of the hot wax seal and the plaque out of the arrow,
+and puts the card of a link together. Nobody redraws them by hand. On the pages the seal keeps its two drips; in the icons and in print it is
+cut round and they fall away. The uneven rim stays at every size, down to the tab.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Where the seal is cut | 44 px square of the strip | `SEAL_CROP = Object.freeze({ left: 365, top: 7, width: 44, height: 44 })` | `scripts/derive-brand-marks.mjs` |
+| Where the round seal is cut | 264 px square of the hot wax seal, inside a circle of 131.5 px | `WAX = Object.freeze({ left: 2, top: 0, width: 264, height: 264, r: 131.5 })` | `scripts/derive-brand-marks.mjs` |
 | Where the plaque is cut | 391 px by 63 px of the strip | `PLAQUE_CROP = Object.freeze({ left: 121, top: 0, width: 391, height: 63 })` | `scripts/derive-brand-marks.mjs` |
-| Seal, drawn at | 256 px | `SEAL_PX = 256` | `scripts/derive-brand-marks.mjs` |
+| The seal on the pages | The painting whole, 268 by 336 px, its drips a quarter of its width under it | `const WAX = Object.freeze({ width: 268, height: 336 });` | `src/components/brand/HouseDevice.jsx` |
 | Plaque, enlarged | twice | `PLAQUE_SCALE = 2` | `scripts/derive-brand-marks.mjs` |
 | Apple icon | 180 px, the seal in the inner 0.8 | `APPLE_TOUCH_PX = 180` `APPLE_TOUCH_SAFE = 0.8` | `scripts/derive-brand-marks.mjs` |
 | Seal in the print | 192 px | `PDF_SEAL_PX = 192` | `scripts/derive-brand-marks.mjs` |
+| Blue wax | The hue turned from 25 to 258 degrees, 0.6 as full, 1.07 times as light | `NIGHT_WAX = Object.freeze({ from: 25, to: 258, play: 0.4, full: 0.6, lift: 1.07 })` | `scripts/lib/nightWax.mjs` |
 
-To change a mark, change the arrow, run the script, commit the pictures, then run it once more with `--record`. That
+To change a mark, change its painting, run the script, commit the pictures, then run it once more with `--record`. That
 writes `tests/fixtures/brand-derivatives.mint.json`: the fingerprint of every input and output, and the machine they
 were made on. Picture libraries pack the same pixels differently on different systems, so the record is made on Linux;
 `.github/workflows/brand-mint.yml` does it for anyone who works on another system. `tests/build/brandDerivatives.test.js`
@@ -135,7 +159,8 @@ fails when a mark and the record disagree.
 
 ### What is never done with a mark
 
-- No mark is recoloured, tilted, outlined, stretched or given a shadow of its own.
+- No mark is recoloured, tilted, outlined, stretched or given a shadow of its own. The arrow and the seal in the dark look are
+  the exceptions, and they have files of their own.
 - The arrow is made longer with plain wood. It is never scaled in one direction.
 - The seal carries no letters. The name stands beside it, or in the plaque.
 - The seal is the o of Forge in the plaque and nowhere else.
@@ -146,8 +171,8 @@ fails when a mark and the record disagree.
 
 ## 2 The idea
 
-The page pretends to be a sheet of old paper lying on a painting. The painting shows the place the page is about. The
-paper is where you read and work: it has a torn or a faded edge, a faint grain, and no frame. The words are written in
+The page pretends to be a sheet of vellum lying on a painting. The painting shows the place the page is about. The
+paper is where you read and work: it has a torn or a faded edge, the grain of a scraped skin, and no frame. The words are written in
 brown-black ink. What you press is a blot of that ink, and what you chose stays black. Red ink is the scribe's second
 pen, for headings in a table, for warnings and for deleting. Gold is the brass of the arrow and marks the main action.
 Dark bars are the wood or leather that holds the sheet: they carry the name of a settlement and the foot of the page.
@@ -156,7 +181,7 @@ Wax seals a finished settlement. Nothing pretends to be glass, plastic or light.
 | Material | Stands for |
 |---|---|
 | Painting | The place. It is looked at, never read from. |
-| Paper | Reading and working. All text stands on it, but for the head of the home page. |
+| Paper, which is vellum | Reading and working. All text stands on it, but for the head of the home page. The printed dossier is made of it too. |
 | Ink | Words, lines and choices. |
 | Red ink | A label, a warning, a deletion. |
 | Brass and gold | The main action, a name on a dark bar. |
@@ -165,7 +190,8 @@ Wax seals a finished settlement. Nothing pretends to be glass, plastic or light.
 
 ## 3 Colours
 
-There is one theme, on light paper. There is no dark theme. The tokens are in `src/design/tokens.js` (`--color-*`,
+The site has two looks, light and dark, and one set of names for both. The tables of this chapter give the light look. "The
+dark look", further down, says what the names stand for by night. The tokens are in `src/design/tokens.js` (`--color-*`,
 `--sem-*`), the inks in `src/design/organic/ink.js` and the button inks in `src/design/organic/instruments.js`. The
 last two are written out to `src/styles/organicVars.css` and `src/styles/blot-inks.css` by
 `scripts/gen-organic-vars.mjs`.
@@ -174,9 +200,11 @@ last two are written out to `src/styles/organicVars.css` and `src/styles/blot-in
 
 | Name in the code | Value | Used for |
 |---|---|---|
-| `--sem-page-bg` | `#FBF5E6` | The paper of every page. Words on a dark blot. |
-| `--color-parchment-50` | `#FBF5E6` | The same paper, under its old name. |
-| `--parchment-step-page` | `#FBF5E6` | The same paper, as the first of three steps. |
+| `--oc-skin-hair` | `#F4E9CF` | The paper of a page that lies on the hair side of the vellum. |
+| `--oc-skin-flesh` | `#F7EED9` | The paper of a page that lies on the flesh side, which is paler. |
+| `--sem-page-bg` | `#FBF5E6` | Cream: words on a dark blot, a ground where no paper lies. On a paper the same name gives that paper's own colour. |
+| `--color-parchment-50` | `#FBF5E6` | The same, under its old name. |
+| `--parchment-step-page` | `#FBF5E6` | The same, as the first of three steps. |
 | `--parchment-step-card` | `#F4EAD0` | The second step: a card on the paper. |
 | `--color-parchment-100` | `#F4EAD0` | The same tone. Links in the foot. |
 | `--sem-card-hover` | `#F4EAD0` | The same tone, for a row under the mouse. |
@@ -243,7 +271,7 @@ because brown ink cannot be read there.
 | `--sem-cta-primary-active` | `#8C6F32` | The same gold. |
 | `--color-gold-100` | `#F3E7C6` | A pale gold fill. Words on dark. |
 | `--sf-focus` | `#A0762A` | The ring round what the keyboard is on. |
-| `--oc-btn-border` | `#A6863C` | The line under a field. |
+| `--oc-btn-border` | `#A1823A` | The line under a field. |
 
 ### Ink blots
 
@@ -365,6 +393,13 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 | `--color-green-700` | `--sem-page-bg` | 5.96 | all words |
 | `--color-amber-700` | `--sem-page-bg` | 5.85 | all words |
 | `--sem-info` | `--sem-page-bg` | 9.72 | all words |
+| `--oc-ink-deepest` | `--oc-skin-hair` | 15.13 | all words |
+| `--oc-ink-body` | `--oc-skin-hair` | 8.97 | all words |
+| `--oc-ink-secondary` | `--oc-skin-hair` | 5.92 | all words |
+| `--oc-rubric` | `--oc-skin-hair` | 6.88 | all words |
+| `--oc-ink-secondary` | `--oc-skin-flesh` | 6.19 | all words |
+| `--oc-btn-border` | `--oc-skin-hair` | 3.01 | the line under a field |
+| `--sf-focus` | `--oc-skin-hair` | 3.39 | the ring |
 | `--oc-ink-body` | `--parchment-step-card` | 9.03 | all words |
 | `--oc-ink-secondary` | `--parchment-step-card` | 5.96 | all words |
 | `--oc-rubric` | `--parchment-step-card` | 6.93 | all words |
@@ -372,7 +407,7 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 | `--color-gold-700` | `--sem-page-bg` | 4.35 | large words, lines |
 | `--sf-focus` | `--sem-page-bg` | 3.77 | the ring |
 | `--sf-focus` | `--parchment-step-card` | 3.42 | the ring |
-| `--oc-btn-border` | `--sem-page-bg` | 3.16 | the line under a field |
+| `--oc-btn-border` | `--sem-page-bg` | 3.34 | the line under a field |
 | `--color-gold-500` | `--sem-page-bg` | 2.20 | decoration only |
 | `--oc-ink-hairline` | `--sem-page-bg` | 1.79 | decoration only |
 | `--color-muted-500` | `--sem-page-bg` | 3.38 | no words |
@@ -394,6 +429,114 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 | `--oc-field-faint` | `--oc-field-ground` | 5.19 | all words |
 | `--color-gold-500` | `--color-ink-900` | 7.61 | all words |
 | `--color-parchment-100` | `--color-ink-900` | 15.23 | all words |
+
+### The dark look
+
+The dark look is the same book read by candlelight. The paper turns dark, the letters take the tone the paper had, gold stays
+gold and red ink gets lighter. No size, no space and no word changes, and of all the pictures only the arrow does.
+
+**Who chooses.** The reader does, on the account page under Preferences: "Light", "Dark" or "Automatic". Everyone starts on
+Automatic: dark from 8 pm to 7 am, by the clock of the reader's own device, so by the hour of the place they are in. The choice
+is kept on the device and sent nowhere. `public/look.js` sets the look before the first line is drawn, so no page opens in one
+look and turns into the other. Where the hour strikes while somebody reads, the page stands as it is. It turns when they open
+another page or come back to this one.
+
+**What stays as it is by day**
+
+- A painting. Only the veil over it takes the tone of the paper.
+- What is dark or brass by day already: the dark bar over a settlement, the foot of the page, a gold blot.
+- Whatever leaves the screen: a printed page, a PDF, a mail, the card of a shared link.
+
+**The arrow.** By night its wood is ebony, its letters are gold and its twine is blue, the blue of woad. The two plates keep
+their brass rims; behind the letters their metal is blackened. The seal is blue wax. The feather and the head are the same as by day.
+`scripts/derive-night-arrow.mjs` works both pictures out from the arrow by day, pixel by pixel, so the grain, the threads and the
+letters stay the painting's own. To change the arrow by night, change the arrow by day or a colour in that script, run it again
+and commit the pictures. `tests/build/nightArrow.test.js` fails when they disagree.
+
+**The seal.** By night its wax is blue: beside ebony, gold and woad-blue twine a crimson seal was the one red thing on the page.
+`scripts/lib/nightWax.mjs` turns the hue of the painting and leaves its light alone, so the sign, the lip and the gloss read as they
+do by day. The arrow, the logo and the fresh wax at the end of a forging all take it from there.
+
+**The road.** The film behind a forging has a night copy too, in which the red road and its red star are the same blue
+(`public/videos/realm-journey-night.mp4`, worked out frame by frame by `scripts/derive-night-film.mjs`). Nothing else in it is
+changed. A page loads the one or the other, never both.
+
+**What is chosen.** On dark paper a black blot cannot be seen. By night it has the tone the paper has by day, with dark
+letters, and thins to grey under the mouse as the black one does. Every other blot keeps its meaning: gold is the main action,
+brown another, red a loss, grey what the settlement had. What can be chosen and is not keeps its faint outline. By night it is a
+shade lighter than the paper, by day a shade darker, and in both looks nobody sees it who does not look for it.
+
+**How it is built.** Every colour has a name, and `src/styles/night.css` gives the names their values by night. By day that
+file says nothing.
+
+- A part never writes a colour of its own. It takes a name of this chapter, or one of `src/components/theme.js`, and is right
+  in both looks without another line.
+- A tone that lets the ground through is made with `seenThrough` in `src/design/tokens.js`. Two more figures behind a name do
+  not work.
+- A colour that must be the same by day and by night comes from `STAYS` in `src/components/theme.js`.
+- A new colour gets its value by night in the same commit. `tests/design/nightLook.test.js` fails without it.
+- Nothing asks the device by itself. The look stands on the root of the page as `data-night`, and there alone.
+- No part has a rule of its own for the night. Where one seems to be needed, the part uses the wrong name.
+
+| Name in the code | By night | What it is |
+|---|---|---|
+| `--sem-page-bg` | `#2A2217` | The paper of every page. |
+| `--oc-skin-hair` | `#2A2217` | The same: by night both sides of the vellum are of one dark tone. |
+| `--oc-skin-flesh` | `#2A2217` | The same. |
+| `--parchment-step-card` | `#352C1D` | The second step: a card on the paper. |
+| `--sem-card-hover` | `#352C1D` | The same tone, for a row under the mouse. |
+| `--parchment-step-nested` | `#453A27` | The third step. |
+| `--oc-ink-deepest` | `#ECE0C6` | Headings and names. |
+| `--oc-ink-strong` | `#E2D4B6` | Field labels, row heads, what you typed. |
+| `--oc-ink-body` | `#D8C8A8` | Running text. |
+| `--oc-ink-secondary` | `#C0AE8A` | Column heads, dates, notes. The palest ink for words. |
+| `--oc-ink-hairline` | `#5A4E38` | Thin lines. Never words. |
+| `--oc-rule` | `#907E56` | A line that holds two things apart. |
+| `--oc-rubric` | `#E8A860` | Labels of a fact, group heads, "What changes". |
+| `--oc-red` | `#E8937F` | A name in red, a warning, an error. |
+| `--color-red-600` | `#E8937F` | The same red. |
+| `--color-red-100` | `#46251D` | Its ground. |
+| `--oc-entry` | `#D9B566` | Gold ink for words. |
+| `--color-gold-900` | `#D9B566` | The same gold, for "Under development". |
+| `--sf-focus` | `#D9B566` | The ring. |
+| `--oc-btn-blotsepia` | `#5F4A32` | A brown blot. |
+| `--oc-btn-blotsepiaink` | `#F0E4CA` | Words on it. |
+| `--oc-btn-blotchosen` | `#E2D4B6` | What is chosen. What the mouse is on. |
+| `--oc-btn-blotchosenink` | `#1B1408` | Words on it. |
+| `--oc-btn-blotgrey` | `#A89C84` | What the settlement had. |
+| `--oc-btn-blotgreyink` | `#1B1408` | Words on it. |
+| `--oc-btn-blotwash` | `#3D3322` | Thin ink: cannot be pressed now. |
+| `--oc-btn-blotwashink` | `#C0AE8A` | Words on it. |
+| `--oc-btn-blotred` | `#9A3A33` | A red blot. |
+| `--color-green-600` | `#9CC088` | Something went well. |
+| `--color-amber-700` | `#E8A860` | Take care, in words. |
+| `--color-slate-700` | `#B4C5D4` | Words of a passage written by AI. |
+| `--color-slate-100` | `#31373C` | Its ground. |
+| `--sem-info` | `#A9B8E8` | A notice that only tells. |
+
+| Text | On | By night | Good for |
+|---|---|---|---|
+| `--oc-ink-deepest` | `--sem-page-bg` | 11.97 | all words |
+| `--oc-ink-strong` | `--sem-page-bg` | 10.69 | all words |
+| `--oc-ink-body` | `--sem-page-bg` | 9.51 | all words |
+| `--oc-ink-secondary` | `--sem-page-bg` | 7.21 | all words |
+| `--oc-rubric` | `--sem-page-bg` | 7.61 | all words |
+| `--oc-red` | `--sem-page-bg` | 6.65 | all words |
+| `--oc-entry` | `--sem-page-bg` | 8.02 | all words |
+| `--color-green-600` | `--sem-page-bg` | 7.69 | all words |
+| `--color-amber-700` | `--sem-page-bg` | 7.61 | all words |
+| `--color-slate-700` | `--sem-page-bg` | 8.86 | all words |
+| `--sem-info` | `--sem-page-bg` | 7.99 | all words |
+| `--oc-ink-body` | `--parchment-step-card` | 8.33 | all words |
+| `--oc-ink-secondary` | `--parchment-step-card` | 6.31 | all words |
+| `--oc-red` | `--parchment-step-card` | 5.82 | all words |
+| `--oc-rule` | `--sem-page-bg` | 3.95 | the line |
+| `--sf-focus` | `--sem-page-bg` | 8.02 | the ring |
+| `--oc-ink-hairline` | `--sem-page-bg` | 1.92 | decoration only |
+| `--oc-btn-blotsepiaink` | `--oc-btn-blotsepia` | 6.62 | all words |
+| `--oc-btn-blotchosenink` | `--oc-btn-blotchosen` | 12.45 | all words |
+| `--oc-btn-blotgreyink` | `--oc-btn-blotgrey` | 6.74 | all words |
+| `--oc-btn-blotwashink` | `--oc-btn-blotwash` | 5.70 | all words |
 
 ### What the colours mean
 
@@ -685,9 +828,9 @@ A line parts or carries something. It never frames a paragraph.
 | Under a table row | 1 px, hairline | `.sg .sg-table td` `border-bottom: 1px solid var(--oc-ink-hairline)` | `src/styles/siteGrammar.css` |
 | Under a field | 1 px, brown gold | `.sg.sg .sg-field select` `border: 0; border-bottom: 1px solid var(--oc-btn-border)` | `src/styles/siteGrammar.css` |
 | Round a card | 1 px, hairline | `.sg .sg-card` `border: 1px solid var(--oc-ink-hairline)` | `src/styles/siteGrammar.css` |
-| Over a section of a dossier | 1 px, strong ink | `.lk-block` `border-top: 1px solid var(--_ink-strong)` | `src/styles/organicDevices.css` |
-| Under a dossier's head | 3 px, double | `.lk-head` `border-bottom: 3px double var(--_ink-strong)` | `src/styles/organicDevices.css` |
-| Over a sum | 3 px, double | `.lk-account__fig--total` `border-top: 3px double var(--_ink-strong)` | `src/styles/organicDevices.css` |
+| Over a section of a dossier | 1 px, strong ink | `.lk-block` `border-top: 1px solid var(--_rule)` | `src/styles/organicDevices.css` |
+| Under a dossier's head | 3 px, double | `.lk-head` `border-bottom: 3px double var(--_rule)` | `src/styles/organicDevices.css` |
+| Over a sum | 3 px, double | `.lk-account__fig--total` `border-top: 3px double var(--_rule)` | `src/styles/organicDevices.css` |
 | Over a crisis | 2 px, red ink | `.lk-entry--crisis` `border-top: 2px solid var(--_rubric)` | `src/styles/organicDevices.css` |
 | Left of an entry that belongs to a group | 3 px | `.lk-entry--striped` `border-left: 3px solid var(--lk-stripe)` | `src/styles/organicDevices.css` |
 | Round what the keyboard is on | 3 px, 2 px away | `outline: 3px solid var(--sf-focus)` `--sf-focus-ring-offset: 2px` | `src/styles/a11y.css` |
@@ -738,10 +881,37 @@ dimmed page behind it.
 | The slow fade at a paper's sides, at a desk | As wide as the window leaves beside the paper, 24 px of painting kept free, 160 px at most past the edge's own | `(100vw - var(--frame-max)) / 2 - var(--wash-dl) - 24px, 160px))` | `src/styles/siteWash.css` |
 | Room under a settlement's sheet | The room over it, and 30 px for the torn edges | `--sheet-room: calc(var(--sf-page-room, 0px) + 30px)` | `src/styles/siteWash.css` |
 
-The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. Each page's address deals
-its own edge, so no two pages have the same one and a page always looks the same. An edge is never straight and never
-regular. The grain is two small pictures laid over each other, `public/textures/parchment-hair.png` and
-`public/textures/parchment-clouds.png`. It must stay so faint that nobody sees it while reading.
+The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. An edge is never straight and
+never regular.
+
+**The edges change.** A page's paper, a settlement's sheet with its dark band, the black ribbon at the foot and the bookmark each
+have a record of twelve edges. When a page loads, each takes another of its twelve, and keeps it while the reader reads, scrolls or
+goes back. A saved settlement keeps its own. Nothing is stored for it and nothing more is loaded: one edge is drawn, and a number
+says where on it a paper begins (`src/lib/edgeTurn.js`). The twelve were chosen by measure, so that none runs straight anywhere
+(`scripts/generate-edge-turns.mjs --check`).
+
+**The vellum.** Every paper is a sheet of vellum, the scraped calf skin of charters and registers: the page, a settlement's
+sheet, the bookmark, the menus, the page that says it is opening, the sheet of the forging, and every sheet of the printed
+dossier.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| The marks of the skin's side, drawn at | 704 px | `var(--skin-side) var(--paper-ot, 0px) var(--paper-ol, 0px) / 704px 704px` | `src/styles/night.css` |
+| Its slow, uneven tone, drawn at | 1152 px | `var(--vellum-tone) var(--paper-ob, 0px) var(--paper-or, 0px) / 1152px 1152px` | `src/styles/night.css` |
+| Its fine tooth, drawn at | 256 px | `var(--vellum-tooth) var(--paper-ot, 0px) var(--paper-ol, 0px) / 256px 256px` | `src/styles/night.css` |
+| How strong the marks are by night, beside the day's | 1 | `strength: 1` | `scripts/gen-vellum.mjs` |
+
+- It is as strong as on a printed sheet, by day and by night, and is meant to be seen. By night its marks are the dark paper's own light and shade.
+- The faintest ink keeps 4.5 to 1 on the darkest spot of it. `tests/build/paperEdge.test.js` measures that, by day and by night.
+- A skin has two sides: the hair side, yellower, with the small marks of the hair, and the flesh side, paler and smooth. A page
+  lies on one of them. Which side, and which piece of it, comes with the edge, so it changes from page to page and from load to
+  load, and a saved settlement keeps its own.
+- Its age shows in the slow tone, and at a desk in a little dirt down the two sides, which ends before the words. No stain, no
+  burnt edge, no fold, no crack.
+- It is made ahead of time, by arithmetic alone (`scripts/gen-vellum.mjs`). It is never a filter in the browser and never taken
+  from a painting.
+- A new paper takes `data-skin` for its side and `background: var(--skin-paper)`. Whatever lies flat on it and has to look like it
+  takes `var(--sem-page-bg)`. A colour of its own there shows as a patch without marks.
 
 **The paper ends with its last line,** on every page and on every page of a dossier. Its torn foot begins just under that
 line and has gone about a hundred pixels lower; under it stands the painting, then the foot of the site. So the reader sees
@@ -750,8 +920,7 @@ room of its own. A settlement's sheet has the same room under it as over it, up 
 than the window the paper is held long enough for that, and on a longer one it ends with its last line. A bookmark longer
 than the text hangs on beside it, and there the bookmark's side toward the sheet is torn like its other sides.
 
-Before a painting has loaded, and under the end of a page, the ground is the page's paper (`src/index.css`). There is no second
-cream.
+Before a painting has loaded, and under the end of a page, the ground is cream (`src/index.css`).
 
 On a phone the painting lies whole across the head of the page, moves with the page and dissolves into the paper. There the
 paper runs on to the foot of the site.
@@ -828,8 +997,8 @@ beside the words. What the words are stands in section 17.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Darker under the mouse | 8 % | `color-mix(in srgb, var(--blot-ink), var(--oc-ink-deepest) 8%)` | `src/styles/blot.css` |
-| Darker while its question is open | 32 % | `color-mix(in srgb, var(--blot-ink), var(--oc-ink-deepest) 32%)` | `src/styles/blot.css` |
+| Darker under the mouse | 8 % | `color-mix(in srgb, var(--blot-ink), var(--stay-dark) 8%)` | `src/styles/blot.css` |
+| Darker while its question is open | 32 % | `color-mix(in srgb, var(--blot-ink), var(--stay-dark) 32%)` | `src/styles/blot.css` |
 | A blot under a button, past its box | 17 px at the sides, 10 px above and below | `--blot-calm-rx: 17px` `--blot-calm-ry: 10px` | `src/styles/blot/blot-outlines.css` |
 | The same beside another, and on a phone | 8 px and 9 px | `--blot-tight-rx: 8px` `--blot-tight-ry: 9px` | `src/styles/blot/blot-outlines.css` |
 
@@ -846,7 +1015,8 @@ other never look stamped. A button keeps its outline.
 
 ### Black and grey
 
-1. **Black is chosen.** In a set where one thing holds, one is black. Where several may hold, each is.
+1. **Black is chosen.** In a set where one thing holds, one is black. Where several may hold, each is. (In the dark look
+   the black has the tone of the paper: section 3.)
 2. **Black under the mouse** says "this can be pressed". On a touch screen it does not appear, since it would stay after the
    tap and look chosen.
 3. **While the mouse is on another choice of the set, the chosen one turns grey.** So there is one black at a time. When
@@ -874,7 +1044,7 @@ for more contrast, and it is not printed.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| At rest in a text | Body ink, underlined 1 px, 0.15 em below | `.sg a:not(.sg-btn)` `color: var(--oc-ink-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em` | `src/styles/siteGrammar.css` |
+| At rest in a text | Body ink, underlined 1 px, 0.15 em below | `.sg a:not(.sg-btn, .sf-btn)` `color: var(--oc-ink-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em` | `src/styles/siteGrammar.css` |
 | Under the mouse | Full ink, 0.025 em bolder, 120 ms | `-webkit-text-stroke: 0.025em var(--sf-link-ink)` `transition: color 120ms ease-out` | `src/styles/a11y.css` |
 
 A link in a sentence is always underlined, and so is a name that opens something: a settlement in the Library, a chapter of the
@@ -958,7 +1128,10 @@ On a phone everything a finger presses has 44 px in height, except a link inside
 The home page is the one page that is not a sheet. Its head stands on a dark painting: the title in the paper's colour with
 a soft dark shadow, one line in italics, one gold blot, and, for a visitor, "Free. No account needed." All of it is centred.
 Below, the film of a growing valley (section 8) follows the scrolling, and each part of the page is a cream sheet through
-which it shows. Fog closes the first scene. On a phone the opening picture is the whole page.
+which it shows. Fog closes the first scene. **On a phone the page is the opening picture and one paper with the three sample
+settlements**, each with its "Visit" (`src/components/home/HomePhoneSamples.jsx`, `src/styles/homePhone.css`): the paper runs
+from edge to edge as every page's does there, its torn head over the picture's foot. The film and the other papers are not
+loaded.
 
 Each of its papers begins with a small label in capitals that names it: Forge, Narrate, The Realm, The Gallery. **Every
 paper but the last ends with a line that names the next one**, such as "Scroll down to see the Gallery", with an arrow under
@@ -972,7 +1145,7 @@ gaps under it shrink with the window's height, and the words keep clear of the l
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Cream over the film | 0.9 of the paper's colour | `.sf-landing-scene-cream` `background-color: rgba(251, 245, 230, 0.9)` | `src/styles/siteLate.css` |
+| Cream over the film | 90 % of the paper's colour | `.sf-landing-scene-cream` `background-color: color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 90%, transparent)` | `src/styles/siteLate.css` |
 | Room inside a paper | 32 px above and below, 36 px at the sides | `.sf-home-sheet` `padding: 32px 36px` | `src/styles/siteLate.css` |
 | The line to the next paper | 16 px, 700, 40 px under the text | `.sf-landing-cue` `font-size: 16px; font-weight: 700; margin: 40px auto 0` | `src/styles/siteLate.css` |
 | Its arrow | 20 px, a line 2 px thick | `width="20" height="20"` `strokeWidth="2"` | `src/components/home/ScrollCue.jsx` |
@@ -989,7 +1162,7 @@ colour. It is drawn once, in `src/styles/a11y.css`, and stands over the arrow on
 
 The arrow. At a desk it holds the plaque (home), six painted words (Forge, Library, Realm, Compendium, Gallery, About) and a
 brass plate for signing in or for your account. The words are part of the painting. Over each lies a control without a look
-of its own: under the mouse a soft light falls on the word, on a touch screen nothing does. The ring lies inside the control
+of its own: under the mouse a soft light falls on the word, by night a warm one, on a touch screen nothing does. The ring lies inside the control
 there and has two colours, dark outside and pale inside, because the wood is light in one place and dark in another.
 
 | What | Value | Rule | File |
@@ -1247,7 +1420,7 @@ box, no joke (`src/components/primitives/EmptyState.jsx`).
 
 While a page opens, the seal stands still over the words "Opening the page…" (`src/AppViews.jsx`). While a button works it
 shows a small wheel and cannot be pressed a second time. Forging has a sheet of its own: every step is brushed onto a black
-blot and stays there, the film of the valley plays behind the sheet, and at the end the wax falls and is stamped
+blot and stays there, the film of the road plays behind the sheet, and at the end the wax falls and is stamped
 (`src/components/generate/PipelineReveal.jsx`). No bars that guess, and no percentages.
 
 ### An error
@@ -1344,12 +1517,12 @@ the page's last line, above the bar at the foot of the window.
 | What | Value | Rule | File |
 |---|---|---|---|
 | Height of the torn edge | 34 px | `.page-strip` `--wash-strip-dt: 34px` | `src/styles/footerStripMask.css` |
-| The band's ink | The dark bar's, a shade lighter to the right | `linear-gradient(to right, ${INK}, ${INK_DEEP})` | `src/App.jsx` |
+| The band's ink | The dark bar's, a shade lighter to the right | `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})` | `src/App.jsx` |
 | Room for the phone's bar under it | 88 px | `${SP.lg}px ${SP.xl}px 88px` | `src/App.jsx` |
 
 ### A page on paper
 
-Printed from the browser, a page keeps its words and tables and loses the painting, the veil, the edge of the paper, the
+Paper is light, whatever look the site stands in. Printed from the browser, a page keeps its words and tables and loses the painting, the veil, the edge of the paper, the
 faint outlines and the bookmark. The arrow, the search, the tabs and the marks for editing still print, which they should
 not. The good way to print a settlement is its PDF, in section 9.
 
@@ -1359,7 +1532,8 @@ not. The good way to print a settlement is its PDF, in section 9.
 site. Their few colours and the two fonts are written into them by hand: paper, inks, hairline and ring as in this guide.
 They hold one short text each, so they have a narrow paper and sizes that do not grow: the only two pages that stand outside
 the law of space. There is no arrow, no painting and no blot; a button there is a plain gold box. If a colour moves here,
-move it there too.
+move it there too. They have a dark look of their own, written in by hand as well: the first follows the device's own
+setting, since it loads no script and cannot ask the clock, the second is set by `public/look.js` like the site.
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1415,13 +1589,14 @@ sizes (`src/components/HomeHero.jsx`).
 | `public/evolution/city.jpg` | 800 × 446 | city |
 | `public/evolution/metropolis.jpg` | 800 × 446 | metropolis |
 
-### The film
+### The films
 
-One film shows a valley from an empty desk to a great city, in six parts of about 7 MB each, with a still picture at every
-join (`public/media/journey-legs/bg/`). It plays in two places. On the home page it follows the scrolling and stands still
-when the reader does. Behind the sheet of a forging it runs once. It has thick dark outlines and stronger greens and reds
-than a painting, because it moves and is seen for a moment only. No other page has a film, no picture is drawn in its
-manner, and a page never waits for it. A reader who asked for less movement sees still pictures.
+Two films move on the site. The first shows a valley from an empty desk to a great city, in six parts of about 7 MB each, with
+a still picture at every join (`public/media/journey-legs/bg/`). It plays on the home page, follows the scrolling and stands
+still when the reader does. The second lasts fifteen seconds and runs once behind the sheet of a forging: a red road runs over a
+map, from a table with a lantern to a rolled scroll (`public/videos/realm-journey.mp4`). Both have thick dark outlines and stronger
+colours than a painting, because they move and are seen for a moment only. No other page has a film, no picture is drawn in their
+manner, and a page never waits for one. A reader who asked for less movement sees still pictures, or the sheet alone.
 
 ### Under the pages
 
@@ -1506,22 +1681,37 @@ house card `public/og-craft.png`. The title is "Name by maker". The text is what
 characters, or "Name, a village of 640 people. Forged and shared on SettlementForge." Nothing that is hidden from players
 ever reaches a card (`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
 
-Every other page shows the house card: a dark band with a gold rule under it, then on paper the plaque and the line "Living
-settlements for game masters".
+Every other page shows the house card. It is a page of the site made small. Across its head lies the arrow without its
+menu and its plates. Four of its twines stay: one behind the feather, one at the head, and two between them that part the
+shaft into three equal lengths. The feather lies between two of them, as on a real arrow: it begins where the one behind it
+ends, and the next binds bare wood just past its tip. No twine lies across it. Each length carries one word: "Freedom",
+"Consequence", "Exploration". They stand on the card alone. Across its foot lies the dark ribbon with its torn head, and on
+it, in gold, "Our Towns Hold Together. Yours Can Too." Between them, on one skin of vellum, lies the Realm's table under a
+slight veil of the paper's tone, and on it a sheet whose edge fades out softly. On the sheet stand the plaque and, as wide as
+it, "Living Worlds *For* Game Masters" in ink. Under the card a chat prints the title "Forge your next world today!".
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | A card | 1200 px by 630 px | `CARD = Object.freeze({ w: 1200, h: 630 })` | `scripts/derive-brand-marks.mjs` |
-| Its dark band | 150 px high | `CARD_BAND_H = 150` | `scripts/derive-brand-marks.mjs` |
-| The gold rule under it | 4 px | `CARD_RULE_TOP_H = 4` | `scripts/derive-brand-marks.mjs` |
-| Ink of the band | `#2C2210` to `#1B1408` | `CARD_INK_TOP = '#2C2210'` `CARD_INK_BOTTOM = '#1B1408'` | `scripts/derive-brand-marks.mjs` |
-| Gold of the rule | `#D9B566` to `#C9A24C` | `CARD_GOLD_LEFT = '#D9B566'` `CARD_GOLD_RIGHT = '#C9A24C'` | `scripts/derive-brand-marks.mjs` |
+| Its painting | The Realm's table, the piece with the city, the compass and the lantern | `file: 'public/backgrounds/realm-table.jpg', left: 329, top: 9, width: 1318, height: 692` | `scripts/derive-brand-marks.mjs` |
+| The veil over it | 0.34 of the paper's tone, lighter than a page's, so that the lantern still glows | `CARD_VEIL = 0.34` | `scripts/derive-brand-marks.mjs` |
+| The sheet | The hair side of the vellum, `#F4E9CF` | `tone: '#F4E9CF'` | `scripts/derive-brand-marks.mjs` |
+| The fade of its edge | 190 px at the sides, 96 px above, 104 px below | `side: 190, head: 96, foot: 104` | `scripts/derive-brand-marks.mjs` |
+| The grain, under the painting too | 3 times a page's own, since a card is shown small | `CARD_GRAIN = 3` | `scripts/derive-brand-marks.mjs` |
+| The arrow | 1588 px of the painting from rim to rim, a quarter smaller than painted | `long: 1588` | `scripts/derive-brand-marks.mjs` |
+| The words on the arrow | Lora bold, 33 px, `#1E0801`, the ink of the painted words | `size: 33, colour: '#1E0801', baseline: 36` | `scripts/derive-brand-marks.mjs` |
+| The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 176 })` | `scripts/derive-brand-marks.mjs` |
+| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408` | `size: 74, colour: '#1B1408', top: 293, step: 83` | `scripts/derive-brand-marks.mjs` |
+| Its small word "For" | Light Lora italic, 52 px, leaning 12 degrees more than by itself, its top level with the words beside it | `word: 'For', size: 52, lean: 12` | `scripts/derive-brand-marks.mjs` |
+| The line on the ribbon | Lora italic, 34 px, `#D9B566`, leaning 10 degrees more than by itself | `size: 34, colour: '#D9B566', top: 578, lean: 10` | `scripts/derive-brand-marks.mjs` |
+| The ribbon | From 556 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
 
 The drawn card (`supabase/functions/og-image/index.ts`) has a dark band 132 px high with the name of the site and "A shared
-settlement" in capitals, the same gold rule, the name of the settlement large in brown gold Lora, and up to three facts in
+settlement" in capitals, a gold rule under it, the name of the settlement large in brown gold Lora, and up to three facts in
 one row. Some of its colours are its own and stand in no table here. Take nothing from it.
 
-What carries over: paper, inks, gold, both fonts, the marks. What does not: blots, torn edges, anything that can be pressed.
+What carries over: the arrow, the ribbon, the vellum and its soft edge, the inks, Lora, the plaque. What does not: the menu,
+blots, anything that can be pressed.
 
 ### Mails
 
@@ -1559,7 +1749,7 @@ fade in print.
 
 From the second page on, the settlement's name stands at the upper left and "Settlement dossier" at the upper right,
 "SettlementForge" and "Page 3 of 12" at the foot. The cover has the name in capitals, made smaller until it fits, with
-"Settlement dossier" over it and the seal beside it. At its foot stand the drawn device, the settlement's emblem, a line for
+"Settlement dossier" over it and the seal beside it. At its foot stand the seal once more, small, the settlement's emblem, a line for
 the campaign and the day of printing. The print keeps its own darker red, and has cards with a thick line at the left that
 the site does not have. There is no green in print.
 
@@ -1971,7 +2161,7 @@ things in a settlement have none: institution, power, crisis.
 | "This cannot be undone." | A question before a loss | `src/copy/en.js` |
 | "A free account saves your settlements and opens every size." | Signing in | `src/copy/en.js` |
 | "Your credits are low" | Subject of a mail | `src/lib/emailTemplates.js` |
-| "SettlementForge: living settlements for game masters" | Description of a picture | `src/lib/seo.js` |
+| "SettlementForge: Living Worlds For Game Masters" | Description of a picture | `src/lib/seo.js` |
 
 ## 18 Spelling, signs, figures and dates
 

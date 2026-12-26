@@ -23,7 +23,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { INK_DEEP } from '../theme.js';
+import { STAYS } from '../theme.js';
 import { useJourneyConductor } from './useJourneyConductor.js';
 
 // Lazy-ratchet fingerprint (rendered as a data-attr so it survives minification):
@@ -87,7 +87,7 @@ export default function RealmUnfurlLoading({ bridgeReady = false }) {
       data-realm-unfurl={REALM_UNFURL_FINGERPRINT}
       style={{
         position: 'absolute', inset: 0, overflow: 'hidden',
-        pointerEvents: 'none', background: INK_DEEP,
+        pointerEvents: 'none', background: STAYS.INK_DEEP,
         // Fade the whole backdrop out as the final unfurl completes.
         opacity: dismissed ? 0 : 1, transition: 'opacity 0.5s ease-out',
       }}
@@ -118,7 +118,7 @@ export default function RealmUnfurlLoading({ bridgeReady = false }) {
       )}
 
       {/* z2 — THE SCRIM: solid ink dimmed by opacity (no rgba wash). */}
-      <div style={{ ...fill, background: INK_DEEP, opacity: 0.35 }} />
+      <div style={{ ...fill, background: STAYS.INK_DEEP, opacity: 0.35 }} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FS, swatch } from '../theme.js';
+import { FS, inked, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/goods/chains.js';
@@ -15,28 +15,28 @@ Object.values(SUPPLY_CHAIN_NEEDS || {}).forEach(cat => {
 
 // ── Status config ─────────────────────────────────────────────────────────────
 export const STATUS = {
-  active:      { color: '#1b1408', bg: '#faf8f4', border: '#d8c8a8', label: 'Active',      dot: '●' },
-  confirmed:   { color: '#6b5340', bg: '#f8f5f0', border: '#c8b898', label: 'Reviewed',    dot: '✓' },
-  stale:       { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', label: 'Needs Review', dot: '◐' },
-  blocked:     { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', label: 'Blocked',     dot: '◐' },
-  ineligible:  { color: '#6b5340', bg: '#f8f5f0', border: '#c8b898', label: 'Ineligible',  dot: '○' },
-  running:     { color: '#1b1408', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
-  operational: { color: '#1b1408', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
-  vulnerable:  { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', dot: '◐' }, // W2: no word here (the panel prints colour and the dot); a line's word is domain/display/supplyShown.js's
-  impaired:    { color: '#8b2e2e', bg: '#fdf4f4', border: '#e8b0b0', dot: '○' },
-  broken:      { color: '#8b2e2e', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken',      dot: '✕' },
+  active:      { color: inked('#1b1408'), bg: inked('#faf8f4'), border: inked('#d8c8a8'), label: 'Active',      dot: '●' },
+  confirmed:   { color: inked('#6b5340'), bg: inked('#f8f5f0'), border: inked('#c8b898'), label: 'Reviewed',    dot: '✓' },
+  stale:       { color: inked('#8a5010'), bg: inked('#fdf8ec'), border: inked('#e0c070'), label: 'Needs Review', dot: '◐' },
+  blocked:     { color: inked('#8a5010'), bg: inked('#fdf8ec'), border: inked('#e0c070'), label: 'Blocked',     dot: '◐' },
+  ineligible:  { color: inked('#6b5340'), bg: inked('#f8f5f0'), border: inked('#c8b898'), label: 'Ineligible',  dot: '○' },
+  running:     { color: inked('#1b1408'), bg: inked('#faf8f4'), border: inked('#d8c8a8'), label: 'Running',     dot: '●' },
+  operational: { color: inked('#1b1408'), bg: inked('#faf8f4'), border: inked('#d8c8a8'), label: 'Running',     dot: '●' },
+  vulnerable:  { color: inked('#8a5010'), bg: inked('#fdf8ec'), border: inked('#e0c070'), dot: '◐' }, // W2: no word here (the panel prints colour and the dot); a line's word is domain/display/supplyShown.js's
+  impaired:    { color: inked('#8b2e2e'), bg: inked('#fdf4f4'), border: inked('#e8b0b0'), dot: '○' },
+  broken:      { color: inked('#8b2e2e'), bg: inked('#fdf4f4'), border: inked('#e8b0b0'), label: 'Broken',      dot: '✕' },
   // Ported master fix: computeActiveChains emits 'entrepot' (a healthy re-export
   // hub); without its own chip it fell through to Vulnerable.
-  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Transit',             dot: '●' },
+  entrepot:            { color: inked('#a0762a'), bg: inked('#faf6ec'), border: inked('#d8c090'), label: 'Transit',             dot: '●' },
   // Ported master fix: EconomicsTab emits this status; without its own chip it
   // fell through to Vulnerable. Info-blue to match the magic tag (vetoable
   // cosmetic: master chose blue over the old purple).
-  magically_sustained: { color: swatch.info, bg: swatch.infoBg, border: '#a0b0d8', label: 'Magically sustained', dot: '✦' },
+  magically_sustained: { color: swatch.info, bg: swatch.infoBg, border: inked('#a0b0d8'), label: 'Magically sustained', dot: '✦' },
 };
 export const getStatus = s => STATUS[s] || STATUS.vulnerable;
 
 // ── Arrow component ───────────────────────────────────────────────────────────
-const Arrow = ({ color = '#9c8068' }) => (
+const Arrow = ({ color = inked('#9c8068') }) => (
   <span style={{ color, fontSize: FS['14'], fontWeight: 700, flexShrink: 0, userSelect: 'none', padding: '0 3px' }}>→</span>
 );
 
@@ -46,13 +46,13 @@ const ResourceNode = ({ icon, label, depleted, st }) => {
   return (
   <div style={{
     display: 'flex', alignItems: 'center', gap: 4,
-    background: depleted ? '#fdf8ec' : st.bg,
-    border: `1px solid ${depleted ? '#d8b060' : st.border}`,
+    background: depleted ? inked('#fdf8ec') : st.bg,
+    border: `1px solid ${depleted ? inked('#d8b060') : st.border}`,
     padding: '3px 8px', flexShrink: 0,
     opacity: depleted ? 0.75 : 1,
   }}>
     {icon && <span style={{ fontSize: FS.md }}>{icon}</span>}
-    <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: depleted ? '#8a5010' : st.color }}>
+    <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: depleted ? inked('#8a5010') : st.color }}>
       {label}{depleted ? ' (depleted)' : ''}
     </span>
   </div>
@@ -65,12 +65,12 @@ const InstNode = ({ name, present, st }) => {
   return (
   <div style={{
     display: 'flex', alignItems: 'center', gap: 3,
-    background: present ? st.bg : '#f8f5f0',
-    border: `1px ${present ? 'solid' : 'dashed'} ${present ? st.border : '#c8b898'}`,
+    background: present ? st.bg : inked('#f8f5f0'),
+    border: `1px ${present ? 'solid' : 'dashed'} ${present ? st.border : inked('#c8b898')}`,
     padding: '3px 8px', flexShrink: 0,
   }}>
     <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: present ? 700 : 400,
-      color: present ? st.color : '#9c8068',
+      color: present ? st.color : inked('#9c8068'),
       fontStyle: present ? 'normal' : 'italic' }}>
       {name}{!present ? ' (missing)' : ''}
     </span>
@@ -84,7 +84,7 @@ const ImportNode = ({ label }) => {
   return (
   <div style={{
     display: 'flex', alignItems: 'center', gap: 3,
-    background: swatch['#FAF8F4'], border: '1px dashed #a0b0d8',
+    background: swatch['#FAF8F4'], border: `1px dashed ${STATUS.magically_sustained.border}`,
     padding: '3px 8px', flexShrink: 0,
   }}>
     <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600, color: swatch.info }}>Import: {label}</span>
@@ -99,12 +99,12 @@ const OutputNode = ({ label, isExport }) => {
   <div style={{
     display: 'flex', alignItems: 'center', gap: 3,
     background: swatch['#FAF8F4'],
-    border: '1px solid #d8c8a8',
+    border: `1px solid ${swatch['#D8C8A8']}`,
     padding: '3px 8px', flexShrink: 0,
   }}>
     {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag }}>↗</span>}
     <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: isExport ? 700 : 500,
-      color: isExport ? '#1b1408' : '#6b5340' }}>
+      color: isExport ? inked('#1b1408') : inked('#6b5340') }}>
       {label}
     </span>
     {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag, marginLeft: 2, textTransform: 'uppercase' }}>Export</span>}
@@ -233,7 +233,7 @@ export function ChainRow({ chain, instNames, primaryExports, mobile }) {
         {importedUpstream.map((imp, i) => (
           <React.Fragment key={i}>
             <ImportNode label={imp} />
-            <Arrow color="#a0b0d8" />
+            <Arrow color={inked('#a0b0d8')} />
           </React.Fragment>
         ))}
 

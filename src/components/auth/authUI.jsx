@@ -9,7 +9,7 @@
 import { useState, useId } from 'react';
 import {
   GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, BORDER_STRONG, CARD, RED, sans, serif_,
-  SP, FS, swatch, SLATE, SLATE_BG, FORM_MAX,
+  SP, FS, swatch, SLATE, SLATE_BG, FORM_MAX, inked,
 } from '../theme.js';
 import DSButton from '../primitives/Button.jsx';
 import Page from '../primitives/Page.jsx';
@@ -293,8 +293,8 @@ export function RoleBadge({ role }) {
   const mobile = useIsMobile();
   if (role === 'user') return null;
   const cfg = {
-    developer: { color: '#7c3aed', bg: 'rgba(124,58,237,0.12)', label: 'Developer' },
-    admin:     { color: '#dc2626', bg: 'rgba(220,38,38,0.12)', label: 'Admin' },
+    developer: { color: inked('#7c3aed'), bg: 'rgba(124,58,237,0.12)', label: 'Developer' },
+    admin:     { color: inked('#dc2626'), bg: 'rgba(220,38,38,0.12)', label: 'Admin' },
   };
   const c = cfg[role] || cfg.admin;
   return (

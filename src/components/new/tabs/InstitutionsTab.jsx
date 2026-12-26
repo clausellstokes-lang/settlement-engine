@@ -31,7 +31,7 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { Entry, GroupLabel } from '../../organic/Devices.jsx';
 import { literaryTitle, tokenCase } from '../labelLadder.js';
 import { useStore } from '../../../store/index.js';
-import { FS, swatch, MUTED, GOLD_TINT, GOLD_DEEP } from '../../theme.js';
+import { FS, swatch, MUTED, GOLD_TINT, GOLD_DEEP, seenThrough } from '../../theme.js';
 import CardVoice from '../../primitives/CardVoice.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import useIsMobile from '../../../hooks/useIsMobile.js';
@@ -333,7 +333,7 @@ export function InstitutionCard({ inst, category, label, services, backs = [], a
   return (
     <section ref={focusRef} id={entityAnchor('institution', inst)} data-testid="institution-card" style={{
       ...FLUSH, padding: '8px 11px', background: swatch['#FAF8F4'],
-      ...(isCustom ? { ...GOLD_TINT, borderWidth: 1, borderStyle: 'solid' } : { border: `1px solid ${badge.color}30`, borderLeft: `3px solid ${badge.color}` }),
+      ...(isCustom ? { ...GOLD_TINT, borderWidth: 1, borderStyle: 'solid' } : { border: `1px solid ${seenThrough(badge.color, '30')}`, borderLeft: `3px solid ${badge.color}` }),
     }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
         <span title={isCustom ? 'Custom content' : badge.title} style={{ ...literaryTitle(FS.sm), color: swatch.inkMag }}>

@@ -13,6 +13,7 @@ import { render, cleanup } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import IconButton from '../../src/components/primitives/IconButton.jsx';
 import { IconsContext } from '../../src/components/primitives/IconsContext.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 afterEach(cleanup);
 
@@ -66,7 +67,7 @@ describe('the shared icon button in the new look', () => {
 
   test('inside the gate the old form stands, byte for byte', () => {
     const OLD_GLYPH = '<button type="button" aria-label="Close" title="Close" class="oc-m-press sf-btn" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;--sf-btn-bg:transparent;--sf-btn-hover-bg:rgba(160,118,42,0.08);color:#6b5340;border:1px solid transparent;border-radius:4px;cursor:pointer;opacity:1;transition:background 120ms, border-color 120ms"><span aria-hidden="true" style="font-size:15px;line-height:1;font-weight:700">×</span></button>';
-    expect(renderToStaticMarkup(inMap(<IconButton glyph="×" label="Close" tone="ghost" />))).toBe(OLD_GLYPH);
+    expect(dayOf(renderToStaticMarkup(inMap(<IconButton glyph="×" label="Close" tone="ghost" />)))).toBe(OLD_GLYPH); // by day, to the byte: its ink has a name since the dark look
     const icon = renderToStaticMarkup(inMap(<IconButton Icon={Sword} label="Undo" />));
     expect(icon).toContain('data-testid="lucide"');
     expect(icon).toContain('border-radius:4px');

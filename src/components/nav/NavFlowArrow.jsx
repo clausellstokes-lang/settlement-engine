@@ -28,7 +28,7 @@
  * against the tab button, which supplies `position: relative`.
  */
 import { NAV_FLOW } from '../../lib/routes.js';
-import { GOLD, BORDER } from '../theme.js';
+import { STAYS } from '../theme.js';
 
 /** True when `to` is the flow successor `from` declares in NAV_FLOW. */
 export function flowsInto(from, to) {
@@ -37,7 +37,7 @@ export function flowsInto(from, to) {
 
 export default function NavFlowArrow({ from, to, active = false }) {
   if (!flowsInto(from, to)) return null;
-  const stroke = active ? GOLD : BORDER;
+  const stroke = active ? STAYS.GOLD : STAYS.BORDER; // the bar is dark by day and by night, so its marks stay as well
   return (
     <span
       aria-hidden="true"

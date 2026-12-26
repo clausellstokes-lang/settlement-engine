@@ -18,7 +18,7 @@
  * Instant World premium card was earlier unmounted the same way (C1r-d).
  */
 
-import { BORDER, CARD, GOLD, MUTED, sans, SP, FS, LANDING_MAX } from '../theme.js';
+import { BORDER, CARD, GOLD, MUTED, PARCH, PARCH_100, sans, SP, FS, LANDING_MAX } from '../theme.js';
 import HomeHero from '../HomeHero.jsx';
 import PageHeader from '../primitives/PageHeader.jsx';
 import Button from '../primitives/Button.jsx';
@@ -87,7 +87,7 @@ export function WizardEmptyState({
             // the instant-generator hero divides it from the mode picker).
             maxWidth: LANDING_MAX, margin: '0 auto',
             padding: `${SP.xxl}px ${SP.xl}px`,
-            background: 'linear-gradient(180deg, #FBF5E6 0%, #F4EAD0 100%)',
+            background: `linear-gradient(180deg, ${PARCH} 0%, ${PARCH_100} 100%)`,
             border: `1px solid ${BORDER}`,
             fontFamily: sans,
             textAlign: 'center',

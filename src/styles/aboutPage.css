@@ -41,7 +41,7 @@
 .sg .sg-dossier { margin: var(--space-6) 0; }
 .sg .sg-dossier p { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: var(--sg-text); line-height: 1.5; color: var(--oc-ink-body); }   /* it grows with the page's text; its labels keep 14 px */
 .sg .sg-dossier .sf-home-mini-name { font-size: calc(1.5 * var(--sg-text)); line-height: 1.25; color: var(--oc-field-entry); }
-.sg .sg-dossier .sg-dossier-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-btn-blotwash); }
+.sg .sg-dossier .sg-dossier-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--stay-wash); }
 @media (max-width: 600px) { .sg .sg-dossier .sf-home-mini-tabs > span { padding: 8px 6px; } }   /* the four stand in one row, as on a phone's dossier */
 @media (max-width: 374px) { .sg .sg-dossier .sf-home-mini-tabs > span { padding: 8px 4px; font-size: 12px; } }   /* and on the narrowest phone, where the last was cut off */
 .sg .sg-dossier-page {

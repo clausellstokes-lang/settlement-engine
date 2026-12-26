@@ -9,7 +9,7 @@
  * own ink. Decorative — aria-hidden, with a prose caption carrying the meaning.
  */
 
-import { swatch } from '../../design/tokens.js';
+import { swatch } from '../theme.js';
 import { GOLD, INK, SECOND as SEC, BORDER as BOR, serif_, sans } from '../theme.js';
 
 // The five stations of the loop: the reader sets the first, each of the others is forged from what stands before it, and

@@ -18,6 +18,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { standsOnCreate } from './support/savedOnCreate.js';
+import { SKIN } from '../src/design/organic/material.js';
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -26,9 +27,10 @@ const MOCK_FREE_AUTH = {
 };
 const SAVES_KEY = 'dnd_settlement_saves';
 const WINDOWS = [[1440, 900], [1920, 800]]; // 1,920 wide, short enough that the opening tab scrolls
-/** The dossier's one paper: the page's own tone (#fbf5e6), in which the ground draws its paper past the sheet and the box draws its
- * own (the chair's T-34: one colour); and how far a painted pixel may stand from it. A line, a shadow or the picture is not it. */
-const PAPERS = [[251, 245, 230]];
+/** The dossier's one paper: the skin the page lies on, its hair side or its flesh side (src/design/organic/material.js :: SKIN), in which the
+ * ground draws its paper past the sheet and the box draws its own (the chair's T-34: one colour); and how far a painted pixel may stand
+ * from it. A line, a shadow or the picture is not it. */
+const PAPERS = Object.values(SKIN).map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
 const NEAR = 2; // ONE colour within 2 (the chair's T-35 point 4 (d); FIRST SCREEN 4)
 /* RE-AIMED (PAPER 7, (3b); the twenty-third chair's ruling of 16:44 UTC on 2026-12-19, Z-31 point 4): the page's paper and the box's
    own ground carry the parchment's grain (PAPER 6, (3)), so the paper is no longer one flat tone. Each pixel of the row is read
@@ -37,8 +39,11 @@ const NEAR = 2; // ONE colour within 2 (the chair's T-35 point 4 (d); FIRST SCRE
    is the page's paper, within the grain's own measured spread of PAPERS: below it by at most GRAIN levels a channel (red, green,
    blue), above it by at most NEAR. MEASURED by PAPER 7 on the grain's build (`51b89b481263`), at rest and 1,200 px down: the page's
    paper layer alone inside the card, made and saved pages at 1440 and 390, the lowest pixel 236,228,211 on every face, the highest
-   the paper's own 251,245,230; the box alone (its region, made and saved at 1440 and 1920), 249,243,228 on every pixel. */
-const GRAIN = [15, 17, 19];
+   the paper's own 251,245,230; the box alone (its region, made and saved at 1440 and 1920), 249,243,228 on every pixel. SET ANEW (the
+   vellum, 2026-12-26): lighter and darker marks over the skin's own colour, at most GRAIN levels under it and at most LIFT over it (measured
+   on both sides of the skin, every pixel of the tiles laid over one another). */
+const GRAIN = [21, 29, 43];
+const LIFT = [8, 15, 30];
 const PAPERS_ALONE = `body * { visibility: hidden !important; } .dossier-ground, aside.lk-dr { visibility: visible !important; }`;
 
 async function makerPage(page) {
@@ -149,7 +154,7 @@ async function offPaper(page, x0, x1, y) {
   const alone = await page.addStyleTag({ content: PAPERS_ALONE });
   const paperShot = await page.screenshot({ clip });
   await alone.evaluate((n) => n.remove());
-  return page.evaluate(async ({ b64, paperB64, papers, near, grain }) => {
+  return page.evaluate(async ({ b64, paperB64, papers, near, grain, lift }) => {
     const row = async (src) => {
       const img = new Image(); img.src = `data:image/png;base64,${src}`; await img.decode();
       const c = document.createElement('canvas'); c.width = img.width; c.height = 1; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
@@ -159,11 +164,11 @@ async function offPaper(page, x0, x1, y) {
     for (let i = 0; i < d.length / 4; i++) {
       const p = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]], under = [q[i * 4], q[i * 4 + 1], q[i * 4 + 2]];
       const same = p.every((v, k) => Math.abs(v - under[k]) <= near);
-      const paper = papers.some((tone) => under.every((v, k) => v >= tone[k] - grain[k] && v <= tone[k] + near));
+      const paper = papers.some((tone) => under.every((v, k) => v >= tone[k] - grain[k] - near && v <= tone[k] + lift[k] + near));
       if (!same || !paper) off.push(`${i}: ${p.join(',')} on paper ${under.join(',')}`);
     }
     return off;
-  }, { b64: shot.toString('base64'), paperB64: paperShot.toString('base64'), papers: PAPERS, near: NEAR, grain: GRAIN });
+  }, { b64: shot.toString('base64'), paperB64: paperShot.toString('base64'), papers: PAPERS, near: NEAR, grain: GRAIN, lift: LIFT });
 }
 
 test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to its side and sticking out', () => {

@@ -16,7 +16,7 @@ import { IconsContext } from '../../src/components/primitives/IconsContext.js';
 
 afterEach(cleanup);
 
-const ROOT_INK = /^var\(--oc-(ink-deepest|ink-strong|ink-body|ink-secondary|rubric|entry)\)$/;
+const ROOT_INK = /^var\(--oc-(ink-deepest|ink-strong|ink-body|ink-secondary|rubric|entry|red)\)$/;
 const TONES = ['neutral', 'muted', 'gold', 'success', 'warning', 'danger', 'info', 'ai'];
 
 describe('the shared badge is a word in the page\'s inks', () => {

@@ -21,6 +21,9 @@ import '../../styles/a11yLazy.css';
 import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 // Home's own outline (CURES LOOK 4, (h1)(a)): each cream scene's sheet dissolves along it (siteLate.css, its section).
 import '../../styles/wash/wash-home.css';
+import { edgeTurn, paperEdge, skinSide } from '../../lib/edgeTurn.js';
+import { useTurnedEdges } from '../../lib/edgeSeeds.js';
+import { FOG_EDGES, FOG_SALTS, HOME_SALTS } from '../../design/edgeSalts.js';
 import { Suspense, useEffect, useRef, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -28,11 +31,9 @@ import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import ScrollCue from './ScrollCue.jsx';
-import { fontFamily } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, GOLD_TXT,
-  PARCH, PARCH_100,
-  FS, SP, sans, serif_,
+  FS, SP, sans, serif_, STAYS,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 import { requestForgeAtOnce } from '../../lib/forgeAtOnce.js';
@@ -81,7 +82,6 @@ import {
 } from './LandingArtifacts.jsx';
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
 
-const MONO = fontFamily.mono;
 // The house's secondary ink (#6B5340, src/styles/organicVars.css), for ink type on paper plates.
 const SECONDARY_INK = 'var(--oc-ink-secondary)';
 // THE PAPERS' WORDS (the owner, 2026-12-25; styles/siteGrammar.css, THE LAW OF SPACE): a paper's content fills it, and its running text
@@ -139,7 +139,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = f
       {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span aria-hidden="true" style={{
-          fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
+          fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', // a label's face, as every label (the typewriter face is the "as forged" text's alone)
           ...(dark
             ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)' }
             : { color: BODY }), // a word, not a plate (LOOK SITE 1 unit 4; restored over the merge, the chair's ruling of 02:56 UTC)
@@ -157,15 +157,15 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = f
             {goldPill}
           </span>
         )}
-        {/* The mark at the waypoint's own face, at 14 px: it is a phrase, not a small capitals label (the
+        {/* The mark in the labels' face, at 14 px: it is a phrase, not a small capitals label (the
             strict pass's floor of letters, part two, row F1; it was 12). */}
         {markDoors && (
-          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}>
+          <span style={{ fontFamily: sans, fontSize: FS['14'], lineHeight: 1.4 }}>
             <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
         )}
         {atLaunch && !purchasesOpen() && (
-          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}><AvailableAtLaunchMark /></span>
+          <span style={{ fontFamily: sans, fontSize: FS['14'], lineHeight: 1.4 }}><AvailableAtLaunchMark /></span>
         )}
       </div>
     </div>
@@ -408,13 +408,13 @@ function GalleryCards({ onNavigate }) {
           }}>
             <span style={{
               position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
-              letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
+              letterSpacing: '0.05em', textTransform: 'uppercase', color: STAYS.PARCH_100,
               background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
             }}>{SIZE_LABEL[tile.tier] || tile.tier}</span>
             <span style={{
               position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 14px 10px',
               backgroundImage: 'linear-gradient(rgba(20,14,5,0), rgba(20,14,5,0.72))',
-              fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: PARCH,
+              fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: STAYS.PARCH,
             }}>{tile.name}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, padding: '7px 14px', minHeight: 52 }}>
@@ -534,7 +534,7 @@ function TierStrip() {
           padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>
+            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: STAYS.PARCH }}>{tier.name}</span>
             {tier.name === 'Cartographer' && !purchasesOpen() && (
               <span style={{ fontFamily: sans, fontSize: FS['14'] }}><AvailableAtLaunchMark ground="dark" /></span>
             )}
@@ -582,6 +582,9 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
   // The scroll-journey root: the film backdrop measures the `.leg` travel spacers
   // inside this container to drive its playhead (home/useScrollJourney).
   const rootRef = useRef(null);
+  // THIS LOAD'S EDGES (EDGES 1): each scene's sheet and every bank of its fog by the seeds of the turn
+  const turn = edgeTurn('page'), worn = paperEdge('/home');
+  useTurnedEdges(rootRef, Object.fromEntries([...Object.entries(HOME_SALTS).map(([scene, salts]) => [`--paper-${scene}`, salts[turn]]), ...FOG_EDGES.map((edge) => [`--fog-${edge}`, FOG_SALTS[turn]])]));
 
   return (
     <>
@@ -589,7 +592,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
           stops (zIndex 0). The stops + legs below sit at zIndex 1 over it. */}
       <WelcomeJourneyBackdrop rootRef={rootRef} />
       {/* `page-wash` and `data-wash` give the scenes' sheets Home's own outline (wash-home.css; no view's ground). */}
-      <div ref={rootRef} className="page-wash" data-wash="home" style={{ position: 'relative', zIndex: 1 }}>
+      <div ref={rootRef} className="page-wash" data-wash="home" data-skin={skinSide(worn)} style={{ position: 'relative', zIndex: 1, ...worn }}>
         {/* leg 1 · desk → thorp */}
         <div className="sf-welcome-leg" data-welcome-leg="0" aria-hidden="true" />
         {/* ══ 01 · Forge + the sample draft. Translucent cream
@@ -764,7 +767,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <div style={{ margin: `${SP.xxl * 2}px 0 0`, textAlign: 'center' }}>
           <h2 id="sf-closer-title" style={{
             margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : 'max(44px, calc(2.6 * var(--sg-text)))',
-            fontWeight: 600, lineHeight: 1.15, color: PARCH,
+            fontWeight: 600, lineHeight: 1.15, color: STAYS.PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => { if (!signedIn) requestForgeAtOnce(); onNavigate('generate'); }}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>

@@ -94,7 +94,7 @@ describe('every page\'s sheet, its own edge', () => {
   });
 
   it('an address gives the same offsets every time, and another address others', () => {
-    const a = ['/compendium/economy', '/compendium/powers', '/compendium/tiers', '/terms', '/library', '/settlements/abc'].map(paperOffsets);
+    const a = ['/compendium/economy', '/compendium/powers', '/compendium/tiers', '/terms', '/library', '/settlements/abc'].map((p) => paperOffsets(p));
     expect(paperOffsets('/compendium/economy')).toEqual(a[0]);
     expect(new Set(a.map((o) => JSON.stringify(o))).size).toBe(a.length);
     for (const o of a) for (const v of Object.values(o)) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThan(STRIP_LENGTH); }
@@ -102,7 +102,9 @@ describe('every page\'s sheet, its own edge', () => {
 
   it('App.jsx hands the wash\'s wrapper its number, and the wash cuts the sheet by the four strips', () => {
     const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
-    expect(app).toContain("paperOffsets(window.location.pathname)");
+    // EDGES 1: the number goes through the document's turn (src/lib/edgeTurn.js), which deals it by the same paperOffsets
+    expect(app).toContain("edgeStyle(window.location, paper, pageBg.width === 'dossier')");
+    expect(readFileSync(join(OUT_DIR, '..', '..', 'lib', 'edgeTurn.js'), 'utf8')).toContain('paperEdge(at.pathname)');
     expect(app).toContain("data-paper={paper ? '' : undefined}");
     const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
     expect(wash).toContain('mask-composite: subtract, add, add, add, add;');
@@ -110,118 +112,143 @@ describe('every page\'s sheet, its own edge', () => {
   });
 });
 
-/* P3: THE PARCHMENT, ON TRIAL. Two tiles made ahead of time under the material law's own ceiling; one list, the one name the
-   owner strikes; the wrapper of a page it names carries `data-parchment`; no filter in the browser. */
+/* THE SKIN UNDER EVERY PAPER (the owner's orders of 2026-12-26: "apply that ground and grain to every page", with "variation between pages", and "try full
+   strenght on the site", "for the day. the night version is as we have it now"). It takes the place of the parchment trial's four tiles of 2026-12-19, whose law was
+   that nobody sees them; every other demand made of those is made of these: made ahead of time by a script, seamless, soft, no filter in the browser, no gradient beside a
+   tile, each paper placed by its own number, the sides' stains ending before the words, and the faintest text at the site's floor on the darkest spot. */
+describe('the skin under every paper', () => {
+  const ROOT = join(OUT_DIR, '..', '..', '..'), TEX = join(ROOT, 'public', 'textures');
+  const sheet = (f) => readFileSync(join(OUT_DIR, '..', f), 'utf8'), source = (f) => readFileSync(join(ROOT, 'src', f), 'utf8');
+  const SKINS = { '': { hair: '#F4E9CF', flesh: '#F7EED9', faintest: '#6B5340' }, '-night': { hair: '#2A2217', flesh: '#2A2217', faintest: '#C0AE8A' } };
+  const DRAWN = { tone: 1152, hair: 704, flesh: 704, tooth: 256 };
+  const file = (name, when = '') => join(TEX, `vellum-${name}${when}.png`), weight = (name, when) => statSync(file(name, when)).size;
+  const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  const lin = (v) => { const u = v / 255; return u <= 0.03928 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4; };
+  const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const ratio = (x, y) => { const [hi, lo] = [lum(x), lum(y)].sort((m, n) => n - m); return (hi + 0.05) / (lo + 0.05); };
+  /** A tile laid on a skin, at the size it is drawn: three numbers a spot, and the tile's own strength. */
+  const laid = async (name, when, skin, size) => {
+    const sharp = (await import('sharp')).default; let s = sharp(file(name, when)).ensureAlpha(); if (size) s = s.resize(size, size, { kernel: 'cubic' });
+    const { data, info: { width: W, height: H } } = await s.raw().toBuffer({ resolveWithObject: true }); const on = new Float32Array(W * H * 3), own = new Uint8Array(W * H);
+    for (let k = 0; k < W * H; k++) { own[k] = data[k * 4 + 3]; for (let c = 0; c < 3; c++) on[k * 3 + c] = skin[c] + (data[k * 4 + c] - skin[c]) * (own[k] / 255); }
+    return { W, H, on, own };
+  };
 
-describe('the parchment, on trial', () => {
-  const TEX = join(OUT_DIR, '..', '..', '..', 'public', 'textures');
-  it('both tiles exist and clear the material law\'s tile ceiling (4,200 bytes)', () => {
-    for (const f of ['parchment-clouds.png', 'parchment-hair.png']) {
-      const size = statSync(join(TEX, f)).size;
-      expect(size).toBeGreaterThan(0);
-      expect(size).toBeLessThanOrEqual(4200);
+  it('its colours are the two the code names, by day and by night', async () => {
+    const { SKIN } = await import('../../src/design/organic/material.js');
+    const night = /:root\[data-night\] \{([\s\S]*?)\n {2}\}/.exec(sheet('night.css'))[1], vars = sheet('organicVars.css');
+    for (const side of ['hair', 'flesh']) {
+      expect(SKIN[side]).toBe(SKINS[''][side]);
+      expect(vars).toContain(`--oc-skin-${side}: ${SKINS[''][side]};`);
+      expect(night).toContain(`--oc-skin-${side}: ${SKINS['-night'][side]};`);
     }
   });
-  it('P6: no trial is left: every paper takes the parchment, the pages by their number and the landing\'s four sheets', () => {
-    const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
-    expect(app).toMatch(/export /);
-    expect(app).not.toMatch(/PARCHMENT_TRIAL|data-parchment/); // anchored: the same source is found to hold an export on the line above
-    const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
-    expect(wash).toContain('.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {\n  background:');
-    const late = readFileSync(join(OUT_DIR, '..', 'siteLate.css'), 'utf8');
-    expect(late).toContain('.page-wash[data-wash="home"] .sf-home-sheet::before {\n  --parch-reach-l');
+  it('a page loads at most 135,000 bytes of it, by day and by night', () => {
+    const of = (side, when) => ['tone', side, 'tooth', 'edge-l', 'edge-r'].reduce((sum, name) => sum + weight(name, when), 0);
+    for (const side of ['hair', 'flesh']) {
+      for (const when of ['', '-night']) { expect(of(side, when), side + when).toBeGreaterThan(0); expect(of(side, when), side + when).toBeLessThanOrEqual(135_000); }
+    }
   });
-  it('P6: no two papers carry the same clouds (each paper\'s tiles placed by its own number)', async () => {
-    const { ROUTES } = await import('../../src/lib/routes.js').catch(() => ({}));
+  it('every tile is seamless, and keeps the skin\'s own colour, so a flat patch of it beside the tiles shows no step', async () => {
+    for (const when of ['', '-night']) for (const [name, side] of [['tone', 'hair'], ['hair', 'hair'], ['flesh', 'flesh'], ['tooth', 'hair']]) {
+      const skin = hex(SKINS[when][side]), { W, H, on } = await laid(name, when, skin); const g = (x, y) => on[(y * W + x) * 3 + 1];
+      let inside = 0, across = 0, down = 0; const sum = [0, 0, 0];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        for (let c = 0; c < 3; c++) sum[c] += on[(y * W + x) * 3 + c];
+        if (x) inside = Math.max(inside, Math.abs(g(x, y) - g(x - 1, y))); if (y) inside = Math.max(inside, Math.abs(g(x, y) - g(x, y - 1)));
+      }
+      for (let y = 0; y < H; y++) across = Math.max(across, Math.abs(g(0, y) - g(W - 1, y)));
+      for (let x = 0; x < W; x++) down = Math.max(down, Math.abs(g(x, 0) - g(x, H - 1)));
+      expect(inside, `presence control: vellum-${name}${when} says something`).toBeGreaterThan(1);
+      expect(Math.max(across, down), `vellum-${name}${when}: its ends meet as its middle does`).toBeLessThanOrEqual(inside);
+      for (let c = 0; c < 3; c++) expect(Math.abs(sum[c] / (W * H) - skin[c]), `vellum-${name}${when}: its mean is the skin's`).toBeLessThan(1);
+    }
+  });
+  it('the faintest text keeps the site\'s floor even where the darkest spot of every tile falls on one letter', async () => {
+    for (const when of ['', '-night']) for (const side of ['hair', 'flesh']) {
+      const skin = hex(SKINS[when][side]), text = hex(SKINS[when].faintest); let worst = [...skin];
+      for (const name of ['tone', side, 'tooth']) {
+        const { W, H, on } = await laid(name, when, skin, DRAWN[name]); let spot = skin, seen = lum(skin); // a spot is three pixels across, as wide as a letter's stroke and its ground
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          const m = [0, 0, 0]; for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) { const at = (((y + j + H) % H) * W + (x + k + W) % W) * 3; for (let c = 0; c < 3; c++) m[c] += on[at + c] / 9; }
+          const l = lum(m); if (when ? l > seen : l < seen) { seen = l; spot = m; }
+        }
+        worst = worst.map((v, c) => v + spot[c] - skin[c]);
+      }
+      expect(ratio(text, skin), `${side}${when}: and more on the plain skin`).toBeGreaterThan(ratio(text, worst));
+      expect(ratio(text, worst), `${side}${when}: ${worst.map(Math.round)}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }, 40_000);
+  it('the stains down a sheet\'s two sides: soft, thin at the paper\'s edge, nothing before the words, their end wandering', async () => {
+    for (const side of ['l', 'r']) for (const when of ['', '-night']) {
+      const { W, H, own, on } = await laid(`edge-${side}`, when, hex(SKINS[when].hair)); const across = (x) => (side === 'l' ? x : W - 1 - x);
+      let peak = 0, edge = 0, inner = 0, jump = 0; const ends = [];
+      for (let y = 0; y < H; y++) {
+        let end = 0;
+        for (let x = 0; x < W; x++) {
+          const a = own[y * W + x], g = on[(y * W + x) * 3 + 1], t = across(x) / (W - 1); peak = Math.max(peak, a); if (a >= peak / 6) end = Math.max(end, across(x));
+          if (t <= 0.04) edge = Math.max(edge, a); if (t >= 0.92) inner = Math.max(inner, a);
+          if (x) jump = Math.max(jump, Math.abs(g - on[(y * W + x - 1) * 3 + 1])); jump = Math.max(jump, Math.abs(g - on[(((y + 1) % H) * W + x) * 3 + 1]));
+        }
+        ends.push(end);
+      }
+      expect(peak, `${side}${when}: seen`).toBeGreaterThan(24);
+      expect(edge, `${side}${when}: thin where the paper thins`).toBeLessThanOrEqual(peak / 8);
+      expect(inner, `${side}${when}: nothing at the words' side`).toBe(0);
+      expect(jump, `${side}${when}: no stain has a hard edge (neighbours differ by at most 3 of 255)`).toBeLessThanOrEqual(3);
+      expect(Math.max(...ends) - Math.min(...ends), `${side}${when}: the stains' end wanders`).toBeGreaterThanOrEqual(W * 0.15);
+    }
+  });
+  it('one sheet that is always there says what a paper is, and every paper of the site is such a sheet', () => {
+    const night = sheet('night.css'), outside = night.slice(0, night.indexOf('@media screen')); // the sheet every page has (styles/index.css), the front page and the pop-ups too
+    for (const name of ['tone', 'hair', 'flesh', 'tooth', 'edge-l', 'edge-r']) {
+      expect(outside).toContain(`--vellum-${name}: url('/textures/vellum-${name}.png');`);
+      expect(night).toContain(`--vellum-${name}: url('/textures/vellum-${name}-night.png');`);
+    }
+    expect(outside).toContain("[data-skin] { --skin-side: var(--vellum-hair); --skin: var(--oc-skin-hair); }");
+    expect(outside).toContain("[data-skin=\"flesh\"] { --skin-side: var(--vellum-flesh); --skin: var(--oc-skin-flesh); }");
+    expect(outside, 'the skin is the page\'s tone for what lies on it').toMatch(/--sem-page-bg: var\(--skin\); --sem-card-bg: var\(--skin\); --oc-page-ground: var\(--skin\); --parchment-step-page: var\(--skin\);/);
+    // the paper of a page, the front page's four sheets, the page while it opens, the forging sheet, a shared settlement that is gone, and the pop-ups
+    expect(source('App.jsx')).toMatch(/<main id="main-content"[^>]* data-skin=\{paper \? skinSide\(worn\) : undefined\}/);
+    expect(source('components/home/LandingBelowFold.jsx')).toMatch(/data-wash="home" data-skin=\{skinSide\(worn\)\} style=\{\{[^}]*\.\.\.worn \}\}/);
+    expect(source('AppViews.jsx')).toContain("background: 'var(--skin-paper, var(--sem-page-bg))'");
+    expect(source('components/generate/PipelineReveal.jsx')).toContain("data-skin={skinSide(paperEdge('forging'))}");
+    expect(source('components/gallery/GalleryDetail.jsx')).toContain("data-skin={skinSide(paperEdge('/gallery#gone'))}");
+    for (const f of ['CommandPalette', 'AccountMenu', 'dossier/SimulationDrawer']) expect(source(`components/${f}.jsx`), f).toMatch(/className="paper-pop" data-paper-pop="[\w-]+" data-skin="(?:hair|flesh)"/);
+    for (const f of ['components/generate/pipelineReveal.css', 'components/gallery/galleryVisit.css']) expect(source(f), f).toContain('  background: var(--skin-paper);\n');
+  });
+  it('which side of the skin a paper lies on, and which piece, goes by its own number, so no two pages carry the same', async () => {
+    const { ROUTES } = await import('../../src/lib/routes.js').catch(() => ({})); const { skinSide } = await import('../../src/lib/edgeTurn.js');
     const paths = (ROUTES || []).map((r) => r.path).filter((p) => typeof p === 'string' && !p.includes(':'));
     expect(paths.length, 'presence control: the routes are read').toBeGreaterThan(20);
-    const T = 768, key = (o) => `${((o.b % T) + T) % T}:${((o.r % T) + T) % T}:${((o.l % T) + T) % T}`;
-    const pages = paths.map((p) => key(paperOffsets(p)));
-    expect(new Set(pages).size, 'every address its own clouds').toBe(pages.length);
-    const late = readFileSync(join(OUT_DIR, '..', 'siteLate.css'), 'utf8');
-    const sheets = SCENES.map((scene) => {
+    const place = (o) => [o.t % 704, o.l % 704, o.b % 1152, o.r % 1152].join(':'); // what the marks and the slow tone are shifted by
+    const pages = paths.map((p) => place(paperOffsets(p)));
+    expect(new Set(pages).size, 'every address its own piece').toBe(pages.length);
+    const sides = paths.map((p) => skinSide({ '--paper-ot': `${paperOffsets(p).t}px` }));
+    expect(new Set(sides)).toEqual(new Set(['hair', 'flesh'])); expect(sides.filter((s) => s === 'hair').length).toBeGreaterThan(paths.length / 4);
+    const late = sheet('siteLate.css'), scenes = SCENES.map((scene) => {
       const m = new RegExp(`#${scene} \\{ --sheet-pl: (\\d+)px; --sheet-pr: (\\d+)px; --sheet-pt: (\\d+)px; --sheet-pb: (\\d+)px; \\}`).exec(late);
       expect(m, `${scene}: its own placing`).not.toBeNull();
       const o = paperOffsets(`/home#${scene}`);
       expect([m[1], m[2], m[3], m[4]].map(Number), `${scene}: dealt from its own number`).toEqual([o.l, o.r, o.t, o.b]);
-      return key(o);
+      return place(o);
     });
-    expect(new Set([...sheets, ...pages]).size).toBe(sheets.length + pages.length);
+    expect(new Set([...scenes, ...pages]).size).toBe(scenes.length + pages.length);
+    expect(late, 'and shifted at every load, as the pages are').toContain('calc(var(--sheet-pt) + var(--paper-ot, 0px)) calc(var(--sheet-pl) + var(--paper-ol, 0px)) / 704px 704px');
   });
-  it('the sheets lay the tiles only under the mark, and run no filter', () => {
-    for (const f of ['siteWash.css', 'siteLate.css']) {
-      const css = readFileSync(join(OUT_DIR, '..', f), 'utf8');
-      const rules = [...css.matchAll(/([^{}]+)\{[^{}]*parchment-(?:clouds|hair|margin-[lr])\.png[^{}]*\}/g)].map((m) => m[1].trim().split('\n').pop());
-      expect(rules.length, f).toBeGreaterThan(0);
-      for (const r of rules) expect(r).toMatch(/\[data-paper\]|\[data-wash="home"\] \.sf-home-sheet::before/);
-      expect(css).not.toMatch(/filter\s*:/); // anchored: the same sheet is found to hold parchment rules above
+  const lays = (f) => [...sheet(f).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*(?:var\(--vellum-|var\(--skin-(?:paper|slip|side)\))[^{}]*)\}/g)];
+  it('the tiles are laid under the papers alone, with no gradient beside them and no filter', () => {
+    for (const [f, on] of [['siteWash.css', /\[data-paper\]/], ['siteLate.css', /\[data-wash="home"\] \.sf-home-sheet::before/], ['paperPop.css', /\.paper-pop\[data-skin\]/], ['night.css', /\[data-skin(?:="flesh")?\]/]]) {
+      const rules = lays(f); expect(rules.length, f).toBeGreaterThan(0);
+      for (const [, sel, body] of rules) { expect(sel, f).toMatch(on); expect(body.replace(/mask[\w-]*:[^;]*;|border-image:[^;]*;/g, ''), `${f}: ${sel.trim()}`).not.toMatch(/gradient\(/); } // anchored: each body is a found rule's own, the list found non-empty above
+      expect(sheet(f)).not.toMatch(/[^-]filter\s*:/); // anchored: the same sheet is found to lay tiles above
     }
   });
-  /* P3b (PAPER 2; the chair's ruling of 05:45 UTC on 2026-12-19). */
-  const parchmentRules = (f) => [...readFileSync(join(OUT_DIR, '..', f), 'utf8').matchAll(/([^{}]+)\{([^{}]*parchment-[a-z-]+\.png[^{}]*)\}/g)];
-  it('no toning parallel to a side: no parchment rule lays a gradient', () => {
+  it('the sides\' stains are laid down the desk\'s sheets, one at each side, sized short of the words', () => {
     for (const f of ['siteWash.css', 'siteLate.css']) {
-      const rules = parchmentRules(f);
-      expect(rules.length, f).toBeGreaterThan(0);
-      for (const [, sel, body] of rules) expect(body, `${f}: ${sel.trim()}`).not.toMatch(/gradient\(/); // anchored: each body is a found rule's own, the list found non-empty above
-    }
-  });
-  /* P3c (PAPER 2; the chair's order of 06:33 UTC): the stains at about half their strength, no patch with a hard edge,
-     thinning with the paper; a real fine grain under the words, the words' contrast held at the site's floor (4.5). */
-  const pixels = async (file) => {
-    const sharp = (await import('sharp')).default;
-    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    return { W: info.width, H: info.height, alpha: (x, y) => data[(y * info.width + x) * 4 + 3], data };
-  };
-  it('the margins\' stains: two tiles under the ceiling, half strength, soft, thin at the paper\'s edge, nothing before the words, their end wandering', async () => {
-    for (const side of ['l', 'r']) {
-      const file = join(TEX, `parchment-margin-${side}.png`);
-      expect(statSync(file).size).toBeLessThanOrEqual(4200);
-      const { W, H, alpha } = await pixels(file);
-      const across = (x) => (side === 'l' ? x : W - 1 - x);
-      let peak = 0, edgePeak = 0, innerPeak = 0, jump = 0; const ends = [];
-      for (let y = 0; y < H; y++) {
-        let end = 0;
-        for (let x = 0; x < W; x++) {
-          const a = alpha(x, y), t = across(x) / (W - 1);
-          peak = Math.max(peak, a);
-          if (t <= 0.04) edgePeak = Math.max(edgePeak, a);
-          if (t >= 0.9) innerPeak = Math.max(innerPeak, a);
-          if (a >= 8) end = Math.max(end, across(x));
-          if (x + 1 < W) jump = Math.max(jump, Math.abs(a - alpha(x + 1, y)));
-          jump = Math.max(jump, Math.abs(a - alpha(x, (y + 1) % H)));
-        }
-        ends.push(end);
-      }
-      expect(peak, `${side}: seen, at about half the second try's 60`).toBeGreaterThanOrEqual(24);
-      expect(peak, `${side}: seen, at about half the second try's 60`).toBeLessThanOrEqual(36);
-      expect(jump, `${side}: no patch has a hard edge (neighbours differ by at most 3 of 255)`).toBeLessThanOrEqual(3);
-      expect(edgePeak, `${side}: thin where the paper thins`).toBeLessThanOrEqual(4);
-      expect(innerPeak, `${side}: nothing at the words' side`).toBe(0);
-      expect(Math.max(...ends) - Math.min(...ends), `${side}: the stains' end wanders`).toBeGreaterThanOrEqual(W * 0.15);
-    }
-  });
-  it('a fine grain under the words: the grain tile carries grain, faint, and the words keep the site\'s floor', async () => {
-    const file = join(TEX, 'parchment-hair.png');
-    expect(statSync(file).size).toBeLessThanOrEqual(4200);
-    const g = await pixels(file), c = await pixels(join(TEX, 'parchment-clouds.png'));
-    let lit = 0, gmax = 0, cmax = 0, gRgb = null, cRgb = null;
-    for (let i = 0; i < g.W * g.H; i++) { const a = g.data[i * 4 + 3]; if (a > 0) lit++; if (a > gmax) { gmax = a; gRgb = [...g.data.slice(i * 4, i * 4 + 3)]; } }
-    for (let i = 0; i < c.W * c.H; i++) { const a = c.data[i * 4 + 3]; if (a > cmax) { cmax = a; cRgb = [...c.data.slice(i * 4, i * 4 + 3)]; } }
-    expect(lit / (g.W * g.H), 'grain covers the tile').toBeGreaterThanOrEqual(0.2);
-    const over = (bg, ink, a) => bg.map((v, i) => v + (ink[i] - v) * (a / 255));
-    const lin = (v) => { const u = v / 255; return u <= 0.03928 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4; };
-    const lum = ([r, gg, b]) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
-    const ratio = (x, y) => { const [hi, lo] = [lum(x), lum(y)].sort((m, n) => n - m); return (hi + 0.05) / (lo + 0.05); };
-    const worst = over(over([251, 245, 230], cRgb, cmax), gRgb, gmax); // the paper (--sem-page-bg), the darkest cloud, the darkest grain
-    expect(ratio([0x6b, 0x53, 0x40], worst), 'the faintest text token (--oc-ink-secondary) on the worst pixel').toBeGreaterThanOrEqual(4.5);
-  });
-  it('the margins are laid on the trial\'s sheets, one strip at each side, sized short of the words', () => {
-    for (const f of ['siteWash.css', 'siteLate.css']) {
-      const bodies = parchmentRules(f).map((m) => m[2]).join('\n');
-      expect(bodies, f).toMatch(/parchment-hair\.png'\).*?\/ 128px 128px repeat/);
-      expect(bodies, f).toMatch(/parchment-margin-l\.png'\) left 0 top .*?\/ var\(--parch-reach-l\) 768px repeat-y/);
-      expect(bodies, f).toMatch(/parchment-margin-r\.png'\) right 0 top .*?\/ var\(--parch-reach-r\) 768px repeat-y/);
+      const bodies = lays(f).map((m) => m[2]).join('\n');
+      expect(bodies, f).toMatch(/var\(--vellum-edge-l\) left 0 top [^,]*(?:, 0px\)[^,]*)?\/ var\(--parch-reach-l\) 1152px repeat-y/);
+      expect(bodies, f).toMatch(/var\(--vellum-edge-r\) right 0 top [^,]*(?:, 0px\)[^,]*)?\/ var\(--parch-reach-r\) 1152px repeat-y/);
     }
   });
 });
@@ -317,7 +344,7 @@ describe('the sign-in dialog\'s head band, flat again (FIXES 5)', () => {
     const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
     const m = /aria-labelledby="auth-modal-title"[\s\S]*?>\s*\{\/\* Header \*\/\}\s*<div style=\{\{([\s\S]*?)\}\}>\s*<h2 id="auth-modal-title"/.exec(src);
     expect(m, 'the band is the dialog\'s first element').not.toBeNull();
-    expect(m[1]).toMatch(/background: `linear-gradient\(to right, \$\{INK\}, \$\{INK_DEEP\}\)`/);
+    expect(m[1]).toMatch(/background: `linear-gradient\(to right, \$\{STAYS\.INK\}, \$\{STAYS\.INK_DEEP\}\)`/); // the same two darks, by day and by night (theme.js, STAYS)
   });
 });
 
@@ -388,13 +415,13 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
   // shorter than it, the box hangs past the sheet's foot; that side is torn outward too, by the strip of its own side, in the box's tone.
   it('the box\'s side toward the sheet is torn as well, outward, under the box\'s head', () => {
     const u = unit();
-    const left = /\.page-wash\[data-paper\] \.lk-dr::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    const left = /\n {2}\.page-wash\[data-paper\] \.lk-dr::after \{([^}]*)\}/.exec(u)?.[1] || '';
     const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::after \{([^}]*)\}/.exec(u)?.[1] || '';
     expect(left).toMatch(/\n {4}top: 2rem;\n {4}bottom: 0;\n {4}left: 100%;\n {4}width: var\(--wash-box-dr\);/);
     expect(right).toMatch(/\n {4}left: auto;\n {4}right: 100%;\n {4}width: var\(--wash-box-dl\);/);
     expect(left).toMatch(/var\(--paper-strip-r\), var\(--paper-strip-b\);/);
     expect(right).toMatch(/var\(--paper-strip-l\), var\(--paper-strip-b\);/);
-    expect(left, 'the same tone as its other bands').toMatch(/--box-foot-tone: color-mix\(in srgb, var\(--sem-page-bg\) 99%, var\(--oc-ink-body\)\);/);
+    expect(u, 'of the same piece of skin as its other bands (the case of the box\'s skin below reads the tiles)').toContain('.page-wash[data-paper] .lk-dr, .page-wash[data-paper] .lk-dr::before, .page-wash[data-paper] .lk-dr::after {\n    background:');
     expect(left, 'no control under it is covered').toMatch(/pointer-events: none;/);
   });
   it('the box\'s layer ends at the box\'s foot, its foot\'s band its own border image, the mask reaching past the box', () => {
@@ -428,27 +455,29 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
     expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
   });
-  // PAPER 6, unit (3): THE GRAIN under a settlement's page and the box, by the parchment's own tiles placed by the page's number
+  // PAPER 6, unit (3): THE GRAIN under a settlement's page and the box, by the skin's own tiles placed by the page's number
   // (the box's apart), the page's layer its own (the scroll measured); the card's two inline grounds give way by one property the
   // sheet hands, and the tab page's and the section list's surface grounds give way, on a page with its number alone.
-  it('the page\'s layer and the box\'s carry the parchment\'s grain, and the grounds over the page\'s layer give way', () => {
+  it('the page\'s layer and the box\'s are the skin, and the grounds over the page\'s layer give way', () => {
     const u = unit();
     const g = u.slice(u.indexOf('PAPER 6, unit (3)'));
     expect(g).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \{ --dossier-ground-paint: transparent; \}/);
     expect(g).toMatch(/\.dossier-ground \.oc-surface\.lk-sl,\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \.oc-surface\.lk-page \{ background-color: transparent; \}/);
     const page = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(g)?.[1] || '';
-    const box = /\.page-wash\[data-paper\] \.lk-dr \{\n( {4}background:[^}]*)\}/.exec(g)?.[1] || '';
-    for (const b of [page, box]) {
-      expect(b).toMatch(/url\('\/textures\/parchment-hair\.png'\)/);
-      expect(b).toMatch(/url\('\/textures\/parchment-clouds\.png'\)/);
-    }
+    // THE BOX IS ONE PIECE OF THE SKIN (2026-12-26): its ground, its layer (which lies over that ground) and the layer of its side toward the sheet draw it in step
+    const box = /\.page-wash\[data-paper\] \.lk-dr, \.page-wash\[data-paper\] \.lk-dr::before, \.page-wash\[data-paper\] \.lk-dr::after \{\n( {4}background:[^}]*)\}/.exec(g)?.[1] || '';
+    expect(page).toMatch(/background: var\(--skin-paper\);/);
+    for (const [tile, x, y, size] of [['--vellum-tooth', 'ot', 'ol', 256], ['--skin-side', 'ot', 'ol', 704], ['--vellum-tone', 'ob', 'or', 1152]])
+      expect(box).toContain(`var(${tile}) calc(1024px - var(--paper-${x}, 0px) + var(--in-x, 0px)) calc(1024px - var(--paper-${y}, 0px) + var(--in-y, 0px)) / ${size}px ${size}px`);
+    expect(box).toMatch(/var\(--skin\);/);
+    expect(g, 'the layer begins past the box\'s corner by its two bands').toContain('--in-x: var(--wash-box-dl);\n    --in-y: calc(var(--wash-box-dt) + 20px);');
+    expect(g, 'on the right side the layer begins at the box').toContain('.page-wash[data-paper] .lk-dr-frame--right .lk-dr::before { --in-x: 0px; }');
+    expect(g, 'and the side toward the sheet at the box\'s far side').toContain('--in-x: calc(0px - var(--lk-bm-w, var(--lk-bm-box)));\n    --in-y: -2rem;');
     expect(page, 'the page\'s layer its own, so a scroll does not repaint the grain').toMatch(/will-change: transform;/);
-    expect(box, 'the box not a layer of its own (a seam at its side)').not.toMatch(/will-change/); // anchored: the same rule is found to hold the parchment tiles above
+    expect(box, 'the box not a layer of its own (a seam at its side)').not.toMatch(/will-change/); // anchored: the same rule is found to hold the skin's tiles above
     expect(g).not.toMatch(/\.lk-dr(::before)? \{[^}]*will-change/); // anchored: the same block is found to hold the layer's rules above
-    expect(page).toMatch(/var\(--paper-ot, 0px\) var\(--paper-ol, 0px\)/);
-    expect(box).toMatch(/calc\(1024px - var\(--paper-ot, 0px\)\) calc\(1024px - var\(--paper-ol, 0px\)\)/);
     expect(g, 'the box\'s own ground stays painted').not.toMatch(/\.lk-dr \{[^}]*transparent/); // anchored: the same block is found to hold the layer's rules above
-    expect(g, 'the foot band by the border image\'s bottom edge, no fill over the grain').toMatch(/--box-foot-tone: color-mix\(in srgb, var\(--sem-page-bg\) 99%, var\(--oc-ink-body\)\);\n {4}background-color: var\(--box-foot-tone\);\n {4}border-image: linear-gradient\(var\(--box-foot-tone\), var\(--box-foot-tone\)\) 0 0 1 0 \/ 0 0 var\(--wash-box-db\) 0 \/ 0 0 var\(--wash-box-db\) 0;/);
+    expect(g, 'the foot band by the border image\'s bottom edge, no fill over the grain').toMatch(/border-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\) 0 0 1 0 \/ 0 0 var\(--wash-box-db\) 0 \/ 0 0 var\(--wash-box-db\) 0;/);
     expect(g).not.toMatch(/filter\s*:/); // anchored: the same block is found to hold the layer's rules above
     const oc = readFileSync(join(OUT_DIR, '..', '..', 'components', 'OutputContainer.jsx'), 'utf8');
     expect(oc.match(/background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)'/g), 'the card\'s and the tab area\'s grounds').toHaveLength(2);
@@ -472,14 +501,14 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const ds = Number(/--jump-ds: (\d+)px;/.exec(row)?.[1]), dt = Number(/--jump-dt: (\d+)px;/.exec(row)?.[1]);
     const db = Number(/--jump-db: (\d+)px;/.exec(row)?.[1]);
     expect([ds > 0 && ds < 16, dt >= 12 && dt / 2 < 8, db >= 12], 'the side bands narrower than the row\'s least padding (1rem); the top deep enough to tear, half of it past the row; the foot deep enough to tear').toEqual([true, true, true]);
-    // the layer's rules, read together (its grain in a rule of its own, by the parchment's law: no parchment rule lays a gradient)
+    // the layer's rules, read together (its grain in a rule of its own, by the skin's law: no gradient beside its tiles)
     const layer = [...j.matchAll(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump::before \{([^}]*)\}/g)].map((m) => m[1]).join('');
     expect(layer).toMatch(/position: absolute;/);
     expect(layer).toMatch(/z-index: -1;/);
     expect(layer).toMatch(/top: calc\(0px - var\(--jump-dt\) \/ 2\);/);
     expect(layer).toMatch(/bottom: calc\(0px - var\(--jump-db\)\);/);
-    expect(layer).toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\)\) calc\(2048px - var\(--paper-ol, 0px\)\)/);
-    expect(layer).toMatch(/url\('\/textures\/parchment-clouds\.png'\)/);
+    expect(layer).toMatch(/var\(--skin-side\) calc\(2048px - var\(--paper-ot, 0px\)\) calc\(2048px - var\(--paper-ol, 0px\)\)/);
+    expect(layer).toMatch(/var\(--vellum-tooth\)[\s\S]*var\(--vellum-tone\)/);
     expect(layer).toMatch(/var\(--sem-page-bg\);/);
     expect(layer).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
     expect(layer).toMatch(/mask-size: 100% 100%, var\(--jump-ds\) 128px, var\(--jump-ds\) 128px, 128px var\(--jump-dt\), 128px var\(--jump-db\);/);
@@ -503,8 +532,8 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(back).toMatch(/left: var\(--jump-ds\);/);
     expect(back).toMatch(/right: var\(--jump-ds\);/);
     expect(back, 'over the inner half of the top band').toMatch(/height: calc\(var\(--jump-dt\) \/ 2\);/);
-    expect(back).toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2\)/);
-    expect(back).toMatch(/url\('\/textures\/parchment-clouds\.png'\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2\)/);
+    expect(back).toMatch(/var\(--skin-side\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2\)/);
+    expect(back).toMatch(/var\(--vellum-tone\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2\)/);
     expect(back).toMatch(/var\(--sem-page-bg\);/);
     expect(back).not.toMatch(/mask|gradient\(|filter/); // anchored: the same rule is found to hold its place and tiles above
   });
@@ -555,10 +584,10 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const back = /\.lk-sl-jump::after \{([^}]*)\}/.exec(q)?.[1] || '';
     expect(back).toMatch(/top: calc\(0px - var\(--jump-st\)\);/);
     expect(back, 'the same half-band inside the row, and the strip above it').toMatch(/height: calc\(var\(--jump-st\) \+ var\(--jump-dt\) \/ 2\);/);
-    expect(back, 'the tiles in step with the layer\'s: shifted by the same depth').toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
-    expect(back).toMatch(/url\('\/textures\/parchment-clouds\.png'\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
+    expect(back, 'the tiles in step with the layer\'s: shifted by the same depth').toMatch(/var\(--skin-side\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
+    expect(back).toMatch(/var\(--vellum-tone\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
     expect(back).toMatch(/var\(--sem-page-bg\);/);
-    expect(back, 'no gradient, no mask, no filter in a parchment rule').not.toMatch(/mask|gradient\(|filter/); // anchored: the same rule is found to hold its place and tiles above
+    expect(back, 'no gradient, no mask, no filter in a rule of the skin').not.toMatch(/mask|gradient\(|filter/); // anchored: the same rule is found to hold its place and tiles above
     // at rest nothing moves: the (3d) backing's own rule above is the one at rest, and nothing but the query changes the row's pseudo-elements
     expect(blk.replace(q, '')).toContain('.lk-sl-jump');
     expect(blk.replace(q, '')).not.toMatch(/::before|::after/); // anchored: the same text is found to hold the row's rule on the line above

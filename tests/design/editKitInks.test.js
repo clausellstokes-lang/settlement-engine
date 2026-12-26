@@ -26,7 +26,7 @@ describe('the kit\'s colours', () => {
   it('the four inks are the dossier\'s own names, the gold quill the house\'s named gold', () => {
     expect(colorOf('.ek-ink-ink')).toBe('var(--_ink-body)');
     expect(colorOf('.ek-ink-sepia')).toBe('var(--_ink-secondary)');
-    expect(colorOf('.ek-ink-red')).toBe('var(--_rubric)');
+    expect(colorOf('.ek-ink-red')).toBe('var(--_red)');
     expect(colorOf('.ek-ink-slate')).toBe('var(--lk-slate)');
     expect(colorOf('.ek-mark--gold')).toBe('var(--_entry)');
   });

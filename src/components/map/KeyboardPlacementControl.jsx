@@ -33,7 +33,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { PLACEMENT_REJECT_COPY } from '../../hooks/useMapBridge.js';
 import { clamp01 } from '../../kernel/math.js';
-import { GOLD, INK, PARCH_100, FS, sans } from '../theme.js';
+import { GOLD, INK, FS, sans, STAYS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -209,7 +209,7 @@ export default function KeyboardPlacementControl({
       {/* Sighted-keyboard instruction chip — same recipe as the drop-preview card. */}
       <div style={{
         position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)',
-        background: INK, color: PARCH_100, border: `1px solid ${GOLD}`,
+        background: STAYS.INK, color: STAYS.PARCH_100, border: `1px solid ${GOLD}`,
         padding: '6px 10px', fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans, lineHeight: 1.45,
         maxWidth: 320, textAlign: 'center',
       }}

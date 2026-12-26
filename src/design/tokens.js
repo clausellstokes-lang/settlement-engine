@@ -3,19 +3,16 @@
  *
  * This is the foundation the rest of the design system stands on. Every
  * colour, font, spacing value, radius, elevation, motion curve is meant to
- * come from here. Two consequences hold today, one is aspirational:
+ * come from here. Three things follow from it:
  *
  *   1. WCAG contrast fixes happen by editing token values here, not by
  *      hunting hard-coded hex strings across 80+ components. (Holds today.)
  *   2. Adding a brand variant means a new theme map, not a fork of every
  *      component file. (Holds today, for code that reads tokens.)
- *   3. ASPIRATIONAL — NOT YET TRUE: "dark mode is one map swap." The app
- *      ships ONLY the light theme; there is no dark theme, no toggle, and no
- *      prefers-color-scheme handling. A true one-swap dark mode is also blocked
- *      by two escape hatches that bypass this map: the exact-value `swatch[...]`
- *      hex keys below and inline `rgba()`/gradient literals in components. Those
- *      must be migrated to semantic tokens before a dark theme could "just work."
- *      Do not claim dark-mode support until that work lands.
+ *   3. The site has two looks, light and dark. The values here are the light
+ *      ones. An element reads a colour by its name (`named`, below), and
+ *      styles/night.css gives the names their values by night. A new colour
+ *      gets one there in the same commit (tests/design/nightLook.test.js).
  *
  * The legacy flat constants in `src/components/theme.js` are now a thin
  * re-export shim pointing here. New code should import from this file or
@@ -37,9 +34,7 @@
  */
 
 // ── Colours ────────────────────────────────────────────────────────────────
-// Light theme — the ONLY theme the app ships. A dark theme is NOT implemented;
-// adding one would mean defining `darkColors` with the same keys AND first
-// migrating the swatch/inline-rgba escape hatches (see header note 3).
+// The light look. What each name turns into by night stands in styles/night.css.
 const lightColors = Object.freeze({
   // Parchment — page + card surfaces
   'parchment-50':  '#FBF5E6',  // page background, default card surface
@@ -127,6 +122,19 @@ const lightColors = Object.freeze({
 });
 
 export const color = lightColors;
+
+/**
+ * A COLOUR AS AN ELEMENT READS IT: its name, and behind it the value it has by day. The names are what the dark look sets anew
+ * (src/styles/night.css); by day none of them is, so the element is drawn in the very value that stands here.
+ * @param {string} name @param {string} day @returns {string}
+ */
+export const named = (name, day) => `var(--${name}, ${day})`;
+
+/**
+ * A COLOUR SEEN THROUGH: `alpha` in the two letters a hex colour ends in ('2e'). A name takes no letters behind it, so there the browser
+ * mixes it with nothing, in the same share. @param {string} tone @param {string} alpha @returns {string}
+ */
+export const seenThrough = (tone, alpha) => (String(tone).startsWith('#') ? `${tone}${alpha}` : `color-mix(in srgb, ${tone} ${+(parseInt(alpha, 16) / 2.55).toFixed(3)}%, transparent)`);
 
 // ── Semantic colour aliases ─────────────────────────────────────────────────
 // These map "what is this colour for" to "which raw token". When you
@@ -723,7 +731,7 @@ export const legacy = Object.freeze({
   // both card (#FFFBF5) and page (#FBF5E6), satisfying WCAG 1.4.11 for UI
   // boundaries. The lighter BORDER (parchment-200) stays for decorative
   // dividers/card edges where the surface itself isn't the only affordance cue.
-  BORDER_STRONG: '#A6863C',
+  BORDER_STRONG: '#A1823A',
   PARCH_100: color['parchment-100'],
 
   sans:   fontFamily.sans,
@@ -787,7 +795,7 @@ export const GOLD_TXT  = '#6A511F';  // legible gold TEXT on light / gold-tint s
 // The under-development mark's colour on every light ground.
 export const GOLD_TXT_PAINTED = '#5C461B';
 export const GOLD_SOFT = '#F3E7C6';  // opaque soft-gold fill (tertiary gold button surface)
-export const BORDER_STRONG = '#A6863C'; // interactive-control border ≥3:1 vs card + page (WCAG 1.4.11)
+export const BORDER_STRONG = '#A1823A'; // interactive-control border ≥3:1 vs card + page (WCAG 1.4.11)
 
 // ── Founders' Hall role rings (tree-shakeable standalone exports) ────────────
 // Same discipline as the Realm/map chrome above, and for the same reason: these

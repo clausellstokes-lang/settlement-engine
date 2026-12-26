@@ -157,11 +157,15 @@ const FILES = {
     size: [STRIP_W, STRIP_H],
     // The owner's repaint of 2026-12-16 (Create painted as Forge): 69,618 B as repainted, plus the
     // credit put back on 2026-12-22. The ceiling moved with the file (70,500 for the first cut).
-    // Relit 2026-12-23 at the owner's order: 68,028 B as encoded, plus the credit.
-    bytes: 70474,
-    ceiling: 70474,
-    sha256: '105d4217efe38eaeb9dd45c42ae4dc27ac1c1f67240f146094566986f6b76ae8',
-    kitSha256: 'c483e10d247c1c176144e4ec247710a9820d74cb5551779e480cc47076fdb07a',
+    // Relit 2026-12-23 at the owner's order: 68,028 B as encoded, plus the credit. On 2026-12-25 the
+    // seal in the plaque was painted over with the hot wax seal, at the owner's order: 67,776 B. On
+    // 2026-12-26, at the owner's order, the old paper the first cut had left round the nock, the head
+    // and the feather, and between the feather's barbs, was taken out of the outline, and the wood's lower edge was
+    // cut "so that it is perfectly straight", in the strip and in the filler: one line, the middle of the old, wavering one.
+    bytes: 65318,
+    ceiling: 65318,
+    sha256: '136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9a84078',
+    kitSha256: 'c245ccd2b8bd1589ee7b7a3dc34e328181e58534bf60466ba52300effd199620',
     restored: '2026-09-16',
   },
   // The chair's re-cut (2026-09-17): the kit's arrow-filler-v3.q90.webp (6,366 B) plus the
@@ -169,10 +173,10 @@ const FILES = {
   // Relit with the strip on 2026-12-23: 5,968 B as encoded, plus the credit.
   [FILLER_REL]: {
     size: [FILLER_W, FILLER_H],
-    bytes: 7950,
-    ceiling: 7950,
-    sha256: 'cb79ed1f6eee394daa2c01e8510d2ff0faa7883ad74a821dfc2beb41e9331a85',
-    kitSha256: '33d165605e51870bd2272f0e882fdfe2efc2c6de680716afd687caab5eb1a221',
+    bytes: 7304,
+    ceiling: 7304,
+    sha256: '1c61eadaf26fc5538d494e90fe64d28e4e555e06b613b96ab15af36c0387687a',
+    kitSha256: 'e29fdd1d1615402bd1958598f489d926255c9498c0011ec0347ed737b1cd2b11',
     restored: '2026-09-17',
   },
 };
@@ -232,7 +236,7 @@ describe('(b) the page starts on wood, and the overhang ends where the constants
     }
     expect(failures).toEqual([]);
     // The painted notch between the socket and the arrowhead's upper barb is see-through.
-    expect(columns({ x0: 1962, x1: 1978 }).map((x) => alpha(strip, x, 0))).toEqual(Array(16).fill(0));
+    expect(columns({ x0: 1956, x1: 1985 }).map((x) => alpha(strip, x, 0))).toEqual(Array(29).fill(0));
   });
 
   it('the shaft band is opaque from the nock to the arrowhead', () => {
@@ -251,11 +255,24 @@ describe('(b) the page starts on wood, and the overhang ends where the constants
       for (let x = 0; x < STRIP_W; x += 1) if (!excepted(x) && alpha(strip, x, y) < 250) translucent.push(`${x},${y}`);
     }
     expect(translucent).toEqual([]);
-    // CONTROL: the shaft's anti-aliased lower edge begins on the next rows, where an overlap would
-    // double-draw it across the whole arrow; the same scan convicts them.
+    // CONTROL: the wood ends a few rows down, at row 66, where an overlap would
+    // double-draw it across the whole arrow; the same scan convicts it.
     let edge = 0;
-    for (let x = 0; x < STRIP_W; x += 1) if (!excepted(x) && alpha(strip, x, 65) < 250) edge += 1;
+    for (let x = 0; x < STRIP_W; x += 1) if (!excepted(x) && alpha(strip, x, 66) < 250) edge += 1;
     expect(edge).toBeGreaterThan(500);
+  });
+
+  it('the wood ends in one straight line along the whole arrow, painting and filler alike', () => {
+    // The owner, 2026-12-26: "at the bottom edge of the arrow ... cut it so that it is perfectly straight along the wood". Solid
+    // through row 65 and clear from row 66: from the lower prong, whose own outline comes down to the line at
+    // column 50, to the first twine, and from the end of the feather to the head's twine. A twine hangs lower, as it did.
+    const foot = (piece, x) => [65, 66].map((y) => alpha(piece, x, y));
+    const hangs = [[512, 548], [673, 717], [844, 881], [1009, 1040], [1196, 1242], [1369, 1400], [1530, 1566]];
+    const wood = [...columns({ x0: 50, x1: 80 }), ...columns({ x0: 470, x1: 1889 }).filter((x) => !hangs.some(([a, b]) => x >= a && x < b))];
+    expect(wood.filter((x) => String(foot(strip, x)) !== '255,0')).toEqual([]);
+    expect(columns({ x0: 0, x1: FILLER_W }).filter((x) => String(foot(filler, x)) !== '255,0')).toEqual([]);
+    // CONTROL: under a twine the line is not the wood's
+    expect(foot(strip, 530)).not.toEqual([255, 0]);
   });
 
   it('the feather ends at the last hang row, the barb at the last barb row, and nothing is cut off below', () => {
@@ -421,7 +438,7 @@ describe('(e) the filler tile', () => {
     let min = 255;
     for (let y = 1; y < 63; y += 1) for (let x = 0; x < FILLER_W; x += 1) min = Math.min(min, alpha(filler, x, y));
     expect(min).toBe(255);
-    // The anti-aliased edge, rows 63 to 69: row-mean alpha within 20 of the wood runs' (measured at most 17).
+    // Rows 63 to 69, where the wood ends: row-mean alpha within 20 of the wood runs' (one straight line in both since 2026-12-26).
     const gaps = [];
     for (let y = 63; y < FILLER_H; y += 1) {
       let tile = 0;
@@ -515,8 +532,14 @@ describe('(f2) the hover glow boxes sit on the plates and words, clear of the co
     // and the nock's binding [79, 118]; no pixel there moved by more than 28 levels. Read again
     // 2026-12-23, when the light was evened and each binding's threads varied, and once more that day,
     // when each binding got a thickness of its own: binding 1 is 30 columns; the nock's binding and
-    // the seal were not touched (no pixel there moved by more than 26 levels, the encode's own).
-    expect(cordRuns).toEqual([[82, 119], [369, 372], [376, 403], [406, 407], [515, 539]]);
+    // the seal were not touched (no pixel there moved by more than 26 levels, the encode's own). Read
+    // again 2026-12-25, when the plaque's seal became the hot wax one (its folds make four runs): the
+    // encode alone moved the nock's binding, by 17 levels at the most, and two of its columns (89 and
+    // 96) now carry two such pixels where they carried three and more. Read again 2026-12-26, after the
+    // outline was cleaned and the wood's edge set straight: neither the binding nor the seal was touched, the encode alone moved them.
+    expect(cordRuns).toEqual([
+      [81, 118], [370, 372], [373, 374], [376, 377], [380, 394], [396, 397], [400, 405], [515, 539],
+    ]);
     expect(LOGO_PLATE.x0).toBeGreaterThanOrEqual(119);
     expect(LOGO_PLATE.x1).toBeLessThanOrEqual(BINDINGS[0].x0);
     const failures = [];
@@ -532,8 +555,9 @@ describe('(g) contrast on real wood pixels', () => {
   const INK = lum(hexRgb(legacy.INK));
   const PARCH_100 = lum(hexRgb(legacy.PARCH_100));
   const BRONZE = lum(hexRgb('#a0762a')); // a11y.css --sf-focus, the house ring
-  /** Per band row: [INK against the darkest 1% of plain wood, PARCH_100 against the lightest 1%]. */
-  const rows = Array.from({ length: BAND_H }, (_, y) => {
+  /** Per row of the wood, which ends at row 66 (since 2026-12-26 in one straight line): [INK against its darkest 1%, PARCH_100 against its lightest 1%]. */
+  const WOOD_FOOT = 66;
+  const rows = Array.from({ length: WOOD_FOOT }, (_, y) => {
     const values = WOOD_COLUMNS.map((x) => lum(px(strip, x, y)));
     return [contrast(INK, percentile(values, 0.01)), contrast(PARCH_100, percentile(values, 0.99))];
   });
@@ -546,13 +570,13 @@ describe('(g) contrast on real wood pixels', () => {
     expect(rowsWhere(([ink]) => ink >= 3)).toEqual([...Array.from({ length: 34 }, (_, i) => 4 + i).filter((y) => y !== 32), 44, 45]);
   });
 
-  it('PARCH_100 clears 3:1 on the lower band, rows 52 to 66, and nowhere above row 52', () => {
+  it('PARCH_100 clears 3:1 on the lower band, rows 52 to 65, and nowhere above row 52', () => {
     expect(legacy.PARCH_100).toBe('#F4EAD0');
-    expect(rowsWhere(([, parch]) => parch >= 3)).toEqual(Array.from({ length: 15 }, (_, i) => 52 + i));
+    expect(rowsWhere(([, parch]) => parch >= 3)).toEqual(Array.from({ length: 14 }, (_, i) => 52 + i));
   });
 
   it('NEGATIVE: on row 32 and rows 38 to 51 but for 44 and 45 neither clears 3:1, so a one-colour mark cannot span the band; the INK and PARCH_100 pair does (15:1 against each other)', () => {
-    expect(rowsWhere(([ink, parch]) => ink < 3 && parch < 3)).toEqual([0, 1, 2, 3, 32, ...Array.from({ length: 14 }, (_, i) => 38 + i).filter((y) => y !== 44 && y !== 45), 67]);
+    expect(rowsWhere(([ink, parch]) => ink < 3 && parch < 3)).toEqual([0, 1, 2, 3, 32, ...Array.from({ length: 14 }, (_, i) => 38 + i).filter((y) => y !== 44 && y !== 45)]);
     expect(contrast(INK, PARCH_100)).toBeGreaterThan(15);
   });
 

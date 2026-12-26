@@ -42,10 +42,10 @@ describe('a11y navigation is wired into App', () => {
     const css = read('src/styles/a11y.css');
     const own = css.slice(css.search(/^\.skip-link\s*\{/m)).match(/\{([^}]*)\}/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
     expect(own).toMatch(/min-height: 44px/);
-    expect(own).toMatch(/background: var\(--oc-ink-deepest\);/);
+    expect(own).toMatch(/background: var\(--stay-dark\);/); // the near-black that stays by night (styles/night.css): the same #1B1408
     expect(own).toMatch(/\bcolor: #e8c98a;/);
     expect(own).toMatch(/--sf-link-ink: #e8c98a;/);
-    expect(own).toMatch(/--sf-focus: var\(--sem-page-bg\);/);
+    expect(own).toMatch(/--sf-focus: var\(--stay-paper\);/); // the paper's colour that stays by night
     expect(own).not.toMatch(/outline|radius/); // anchored: its height, ground and inks are read above
     const onFocus = css.match(/^\.skip-link:focus\s*\{([^}]*)\}/m)[1];
     expect(onFocus.trim()).toBe('top: 8px;');

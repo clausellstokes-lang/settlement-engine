@@ -25,6 +25,8 @@ import { clamp01 } from '../../kernel/math.js';
 // The socket contract path. The owner-supplied master lands here (present 2026-07-22,
 // 15.042 s, ~20 MB). When absent the overlay falls back to the current presentation.
 export const JOURNEY_VIDEO_SRC = '/videos/realm-journey.mp4';
+/** The same film with its red road in the blue of the seal, for a page in the dark look (scripts/derive-night-film.mjs; the owner, 2026-12-26). */
+export const JOURNEY_VIDEO_NIGHT_SRC = '/videos/realm-journey-night.mp4';
 
 /**
  * pipelineStepFraction(playedSteps, totalSteps) — the map-generation surface's real

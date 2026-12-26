@@ -43,8 +43,7 @@ describe('t()', () => {
   });
 
   it('does not interpolate when no vars passed (preserves braces)', () => {
-    // footer.copyright = "© {year} SettlementForge." (RULED-1 row F: the mark reads
-    // "© 2026 SettlementForge. Simulated from constraints.")
+    // footer.copyright = "© {year} SettlementForge."
     expect(t('footer.copyright')).toBe('© {year} SettlementForge.');
   });
 });
@@ -129,13 +128,9 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expectAbsentWithAnchor(Object.keys(en.pricing), 'antiAi', 'pageTitle', 'en.pricing copy block');
   });
 
-  it('exposes footer.antiAi positioning line', () => {
-    const line = t('footer.antiAi');
-    expect(typeof line).toBe('string');
-    expect(line.toLowerCase()).toContain('simulated');
-    // RULED-1 row F (RULE B): the footer says how a town is made and nothing about AI.
-    expect(line).toBe('Simulated from constraints.');
-    expect(line).not.toMatch(/\bAI\b/i); // anchored: the toBe above pins this line whole
+  // The owner, 2026-12-25: "Remove the "simulated from Constraints" text from the footer". The key went with the line.
+  it('carries no footer.antiAi key (the footer prints the copyright alone)', () => {
+    expectAbsentWithAnchor(Object.keys(en.footer), 'antiAi', 'copyright', 'en.footer copy block');
   });
 
   it('hero subtitle is the ruled line: no wait, never "generated"', () => {

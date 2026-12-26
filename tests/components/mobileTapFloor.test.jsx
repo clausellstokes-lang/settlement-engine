@@ -36,7 +36,8 @@ function installMatchMedia(initialMatches) {
     mql = {
       media: query,
       matches: initialMatches,
-      addEventListener: (_evt, fn) => { addEventListenerCalls += 1; listeners.add(fn); },
+      // counted for the breakpoint's own query alone: the buttons' late chunk listens to queries of its own whenever it arrives (lib/blotDeal.js)
+      addEventListener: (_evt, fn) => { if (/max-width/.test(query)) addEventListenerCalls += 1; listeners.add(fn); },
       removeEventListener: (_evt, fn) => { listeners.delete(fn); },
       __listenerCount: () => listeners.size,
       __setMatches: (next) => {

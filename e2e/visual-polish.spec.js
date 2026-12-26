@@ -199,15 +199,16 @@ test('(c) every cream stop fades its empty tail into the film, so no plain strip
   }
 });
 
-test('the phone landing does not scroll sideways, and is the hero alone (§934.27)', async ({ page }) => {
-  // ⚠ THIS ARM USED TO WAIT FOR #commons. The owner's §934.27 order takes the below-fold
-  // OFF the phone entirely — "I only want this part to show, not the other scroll down" —
-  // so the wait would time out on a page that is behaving exactly as ordered. It settles
-  // on the hero instead, and adds the order's own two measurements while it is there: no
-  // below-fold section mounted, and one painted image on the page.
+test('the phone landing does not scroll sideways, and is the hero and the paper with the three samples', async ({ page }) => {
+  // ⚠ THIS ARM USED TO WAIT FOR #commons. §934.27 took the desk's below-fold OFF the phone;
+  // since the owner's word of 2026-12-26 one paper with the three sample settlements stands
+  // there (RE-AIMED). It settles on that paper, and measures that nothing of the desk's
+  // below-fold is mounted, and that the page asks for no painting but the hero's and the
+  // three cards' own.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.waitForSelector('section.sf-landing-hero', { timeout: 30_000 });
+  await page.waitForSelector('#samples a[href^="/gallery/"]', { timeout: 30_000 });
   await settleRoute(page);
   const m = await page.evaluate(() => {
     const main = document.querySelector('main');
@@ -247,9 +248,9 @@ test('the phone landing does not scroll sideways, and is the hero alone (§934.2
   // set. Both are asserted before the count is believed.
   expect(m.mainCount, 'the landing has no single <main> for the census to scope to').toBe(1);
   expect(m.heroInMain, 'the hero is not inside <main>, so the census is not the landing body').toBe(true);
-  // "and its background image as the only one" — the hero's scene, and nothing else.
-  expect(m.images).toHaveLength(1);
-  expect(m.images[0]).toMatch(/still-0-desk/);
+  // the hero's scene is the one ground; besides it the three cards' own pictures, and nothing else.
+  expect(m.images.filter((u) => u !== 'IMG')).toEqual([expect.stringMatching(/still-0-desk/)]);
+  expect(m.images.filter((u) => u === 'IMG')).toHaveLength(3);
 });
 
 test('the TABLET landing keeps the below fold, and its two-column track never exceeds its column', async ({ page }) => {
