@@ -17,7 +17,8 @@ import { DAY, drawnToFile, playersFileOf } from './playersPdf.shared.jsx';
 import { generateSettlementPDF } from '../../src/utils/generateSettlementPDF.js';
 import { forged } from '../helpers/forgedTown.js';
 import { openedOf } from '../helpers/playersPage.jsx';
-import { stringsBesideTheSheets, textsOfPdf } from '../helpers/pdfWords.js';
+import { sheetsOf, stringsBesideTheSheets, textsOfPdf } from '../helpers/pdfWords.js';
+import { pageOf } from '../../src/pdf/theme.js';
 import { held } from '../helpers/playersMocks.js';
 
 const sheetsIn = (/** @type {any[]} */ texts) => Math.max(...texts.map((t) => t.sheet));
@@ -36,6 +37,20 @@ describe('the sheets', () => {
     const where = chapters.map((/** @type {string} */ title) => texts.find((t) => t.size > 18 && t.text === title && t.sheet > 2)?.sheet);
     expect(where.every(Boolean), 'each chapter has its head').toBe(true);
     expect(new Set(where).size, 'chapters share sheets').toBeLessThan(chapters.length);
+    // a chapter that opens a new sheet behind another left less than a third of the last one, but for what the last line keeps under it
+    const { height, marginTop, marginBottom } = pageOf('LETTER'); const third = (height - marginTop - marginBottom) / 3;
+    const footOf = (/** @type {number} */ sheet) => texts.find((t) => t.sheet === sheet && /^Page \d+ of/.test(t.text))?.y ?? 0;
+    const runs = sheetsOf(file);
+    let went = 0;
+    held.props.groups.forEach((/** @type {any} */ g) => g.chapters.slice(1).forEach((/** @type {any} */ c) => {
+      const at = where[chapters.indexOf(c.title)]; const head = texts.find((t) => t.sheet === at && t.size > 18 && t.text === c.title);
+      const foot = footOf(at); const down = Math.sign(foot - (head?.y ?? 0));
+      const above = runs[at - 1].filter((r) => (head.y - r.y) * down > 1 && (foot - r.y) * down < height - marginTop - 20);
+      if (above.length) { went += 1; return; } // it goes on behind the last
+      const lowest = Math.min(...runs[at - 2].filter((r) => Math.abs(footOf(at - 1) - r.y) > 20).map((r) => Math.abs(footOf(at - 1) - r.y)));
+      expect(lowest, `${c.title} opens a sheet, with this much left on the last`).toBeLessThan(third + 24);
+    }));
+    expect(went, 'chapters that go on behind another').toBeGreaterThan(2);
     // "Summary" is one chapter: no sheet is given to its title, and the tab's link still arrives
     expect(texts.filter((t) => t.size > 30 && /^(?:Summary|Systems|World)$/.test(t.text)).map((t) => t.text)).toEqual(['Systems', 'World']);
     expect(stringsBesideTheSheets(file)).toEqual(expect.arrayContaining(['part-Summary', 'part-Systems', 'part-World']));

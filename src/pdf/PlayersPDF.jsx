@@ -27,6 +27,8 @@ import { keepAsTyped } from '../domain/display/townPrinted.js';
 import { printedDay } from '../domain/display/printedDay.js';
 import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
 
+/** Between the end of a chapter and the name of the next. */
+const AIR = 22;
 const HAIR = `0.5pt solid ${palette.border}`;
 const NAME = { ...type.body_em, fontSize: SIZE.entry };
 const SMALL = { ...type.small, marginTop: 1 };
@@ -172,8 +174,8 @@ export function PlayersPDF({ name = '', cover = null, groups = [], typed = [], s
   const frame = { tabs, size: sheetSize, paper, leaves, stood: new Map() };
   const parts = groups.map(({ title, chapters }) => ({ title, chapters: chapters.map((c) => ({ key: c.key, title: c.title })) }));
   const { height, marginTop, marginBottom } = pageOf(sheetSize);
-  // a chapter that goes on behind another asks for a third of a sheet, its own name counted
-  const third = Math.round((height - marginTop - marginBottom) / 3) - 34;
+  // a chapter that goes on behind another asks for a third of a sheet from where that one ended: the air between them and its own name counted
+  const third = Math.round((height - marginTop - marginBottom) / 3) - AIR - 45;
   const rows = [...(cover?.rows || []), { label: 'Printed', after: printedDay(now) },
     { label: 'Campaign', field: <EditableText name="cover.campaign" defaultValue="" showField hideIfEmpty={false} style={{ ...type.body, color: palette.ink }} /> }];
   return (
@@ -190,7 +192,7 @@ export function PlayersPDF({ name = '', cover = null, groups = [], typed = [], s
               {...(alone ? { id: `part-${group.title}`, bookmark: /** @type {any} */ ({ title: group.title, ref: `tab-${group.title}`, expanded: true }) } : {})}>
               {group.chapters.map((chapter, n) => (
                 <Fragment key={chapter.key}>
-                  {n ? <View style={{ height: 22 }} /> : null}
+                  {n ? <View style={{ height: AIR }} /> : null}
                   <ChapterBand chapter={{ ...frame, key: chapter.key, tab: group.title, title: chapter.title, onPage: (sheet) => { firstSheet.set(chapter.key, sheet); } }} title={chapter.title} sub={chapter.sub || null} ahead={n ? third : 150} />
                   {chapter.parts.map((part, i) => drawPart(part, { key: chapter.key, size: sheetSize, stood: frame.stood }, i))}
                 </Fragment>
