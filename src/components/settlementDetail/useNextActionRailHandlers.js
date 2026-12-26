@@ -18,7 +18,7 @@
  * of its Realm steps can render or run.
  */
 
-import { useStore } from '../../store/index.js';
+import { openEnhancementPage } from '../../store/enhanceDesk.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
@@ -44,10 +44,9 @@ function scrollFocusWhenReady(selector) {
 
 /**
  * @param {Object} deps
- * @param {string|null} deps.saveId
  * @param {string} deps.phase
  * @param {boolean} deps.canEdit
- * @param {boolean} deps.canNarrate - may run the paid narrate/regenerate action (signed-in owner; not premium-gated)
+ * @param {boolean} deps.canNarrate - may have it enhanced (signed-in owner; not premium-gated)
  * @param {boolean} deps.editMode
  * @param {boolean} deps.narrated
  * @param {() => void} deps.toggleEditMode
@@ -57,7 +56,7 @@ function scrollFocusWhenReady(selector) {
  * @returns {{ railHandlers: Object, requestCanonize: () => void, confirmCanonize: () => void }}
  */
 export function useNextActionRailHandlers({
-  saveId, phase, canEdit, canNarrate, editMode, narrated,
+  phase, canEdit, canNarrate, editMode, narrated,
   toggleEditMode, canonize, setConfirmCanonizeOpen, openExportSheet,
   // Owner order (2026-07-22) — the relocated header verbs + the entitlement seam:
   exportAllowed = false,          // resolveExportAccess.allowed for this save
@@ -82,36 +81,15 @@ export function useNextActionRailHandlers({
     enterEdit();
     scrollFocusWhenReady('#event-composer');
   };
-  // Core narrate invocation — DECOUPLED from the editor (no edit-mode entry).
-  // It fires requestNarrative against the saved record exactly like the dossier's
-  // own paid CTA did; the read dossier shows progress via its in-progress chip and
-  // auto-flips to the prose on success (requestNarrative sets showNarrative). This
-  // is what lets the rail's Narrate button stand on its own rather than dragging
-  // the user into the edit surface. Shared by first-narrate and regenerate.
-  const runNarrate = () => {
-    const live = useStore.getState();
-    if (typeof live.requestNarrative === 'function' && saveId) {
-      live.requestNarrative(saveId).catch(e => {
-        console.warn('[NextActionRail] requestNarrative failed:', e);
-      });
-    }
-  };
-
-  // First narration — offered until a narrative exists.
-  const polishWithAi = () => runNarrate();
-
   const railHandlers = {
     onCanonize: (canEdit && phase !== 'canon') ? requestCanonize : undefined,
     // THE OLD PAID EDITOR LEFT THE SITE (EDITOR OUT 1; the chair's ruling of 14:02 UTC on 2026-12-20): no rung enters it, so a town
     // marked canon draws no "Apply an event" and no line "Full editor" is handed a press.
     onApplyEvent: undefined,
-    // Narration (first-narrate + regenerate) rides `canNarrate`, NOT `canEdit`:
-    // it is a paid, edit-mode-free action, so a signed-in free owner sees it too
-    // (the runNarrate pricing moment handles credits / the purchase prompt).
-    onPolishAi: (canNarrate && !narrated) ? polishWithAi : undefined,
-    // Regenerate is the same paid invocation as the first narrate; the rail wraps
-    // it in a discard-confirm (NextActionRail owns that dialog) before firing.
-    onRegenerateAi: (canNarrate && narrated) ? runNarrate : undefined,
+    // An enhancement rides `canNarrate`, NOT `canEdit`: a signed-in free owner has it too. The press leads to the page
+    // "Enhancement" and spends nothing: the price, the order and the one press that spends stand there (2026-12-26).
+    onPolishAi: (canNarrate && !narrated) ? openEnhancementPage : undefined,
+    onRegenerateAi: (canNarrate && narrated) ? openEnhancementPage : undefined,
     // Export: an entitled owner opens the variant sheet directly; a free/
     // unentitled owner gets the ExportUnlockDialog popup (owner order 2026-07-22).
     onExport: exportAllowed ? openExportSheet : (openExportUnlock || openExportSheet),

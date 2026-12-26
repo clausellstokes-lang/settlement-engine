@@ -8,7 +8,7 @@ import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
 import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
-import { useLiveAiCostResolver } from '../hooks/useLivePricing.js';
+import { holdEnhancementPage, openEnhancementPage } from '../store/enhanceDesk.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
@@ -19,7 +19,7 @@ import { useDossierPage, pagePressed, pageBroke, PageTimed } from '../hooks/useP
 import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { buildChronicleFeed } from '../domain/dossier/chronicleFeed.js';
 import { settlementWorldPulseEntries } from '../domain/dossier/settlementWorldChronicle.js';
-import DossierAiConfirms, { toFriendlyAiError } from './dossier/DossierAiConfirms.jsx';
+import { toFriendlyAiError } from './dossier/DossierAiConfirms.jsx';
 import { DossierEntityContext } from './dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from './dossier/useNavigateToEntity.js';
 import { useCrossSettlementFocus } from './dossier/useCrossSettlementFocus.js';
@@ -145,7 +145,7 @@ export const TAB_GROUPS = Object.freeze({
   // at the World tail (rumors → war → faith).
   world:   { label: 'World',   tabs: ['npcs', 'relationships', 'daily_life', 'traditions', 'history', 'rumors', 'war', 'faith'] },
   // STRIP-1: the Map group is REMOVED. The dossier reads Summary / Systems / World / Notes.
-  notes:   { label: 'Notes',   tabs: ['dm_notes', 'ai_notes', 'chronicle', 'versions'] },
+  notes:   { label: 'GM’s Tab', tabs: ['dm_notes', 'ai_notes', 'chronicle', 'versions'] },
 });
 
 // COMMUNITY (GALLERY VISITOR 1, unit (53); the owner's design of 2026-12-16): a LISTED Gallery settlement's page alone, the last
@@ -176,8 +176,8 @@ const TABS = [
   // beside Daily Life).
   { id: 'traditions', label: 'Traditions' },
   { id: 'npcs',       label: 'NPCs' },
-  { id: 'dm_notes',   label: 'DM notes' },
-  { id: 'ai_notes',   label: 'Campaign context' },
+  { id: 'dm_notes',   label: 'GM notes' },
+  { id: 'ai_notes',   label: 'Enhancement' },
 ];
 
 
@@ -238,8 +238,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
   const storeRegenerate = useStore(s => s.regenSection);
-  const requestNarrative = useStore(s => s.requestNarrative);
-  const getCost = useLiveAiCostResolver();
   const _creditBalance = useStore(s => s.creditBalance);
   const storeAiLoading = useStore(s => s.aiLoading);
   const storeAiRegenerating = useStore(s => s.aiRegenerating);
@@ -324,7 +322,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     pendingTabViaRef.current = via; if (id !== activeTab && !past) pagePressed(); setSearchQuery(''); // opening any tab ends a search
     screens.go(id, { replace: landing || via === 'leave_question' || id === selectedTab });
   }; const { open: openAdding, ...screens } = useDossierScreens({ of: screensOf, live: !!rawSettlement && !past?.bare, activeTab, adding: townAdding, setTab: _setActiveTab, setAdding: setTownAdding, onHistory: (tab) => { setSearchQuery(''); if (tab !== selectedTab) pendingTabViaRef.current = 'tab_click'; } }); useTownPlace(screensOf, !!rawSettlement && !past?.bare); const townDoor = React.useMemo(() => (mayAdd ? { saveId, open: (/** @type {string} */ kind) => { usedTool('town_page', 'open', { part: townPageCode(kind) }); openAdding(kind); } } : null), [mayAdd, saveId, openAdding]);
-  const [pendingAiAction, setPendingAiAction] = useState(null);
   // Whether the first-save WelcomeCreditCard is currently showing. When it is, it
   // owns the single violet Narrate pitch in this region, so DossierActionBand
   // collapses its redundant narrative eyebrow/copy/buttons to the plain
@@ -332,11 +329,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // point at a time. (Reported up from the card via onVisibilityChange.)
   const [welcomeCardVisible, setWelcomeCardVisible] = useState(false);
   const handleWelcomeCardVisibility = useCallback((v) => setWelcomeCardVisible(!!v), []);
-  // Regenerating the narrative discards the current prose (and spends credits
-  // when configured). When prose already exists we gate the destructive run
-  // behind a discard-confirm; first generation has nothing to lose, so the
-  // friction only applies when something is actually at risk.
-  const [pendingRegenerate, setPendingRegenerate] = useState(false);
   const [localAiLoading, setLocalAiLoading] = useState(false);
   const [localAiError, setLocalAiError]     = useState(null);
   const [aiProgress, setAiProgress] = useState('');
@@ -370,7 +362,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const sample = useSampleWords(rawSettlement, past || playerView ? null : sampleShared ? (rawSettlement?.aiSettlement || rawSettlement?.thesis ? null : 'shared') : !storeAi && !storeAiDay && saveId != null ? 'mine' : null); const tellSample = sample.tell; // SAMPLE WORDS: what is written for a sample settlement, on the maker's own page of it and on the Gallery's of one shared with its secrets shown
   const activeSettlementShown = withPeopleShown(withHistoryShown(showNarrative ? aiSettlement : rawSettlement), { narrated: showNarrative }); const activeSettlement = React.useMemo(() => withVeilMarksOf(rawSettlement, playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
-  const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
     () => (liveSaveEntry && !playerView ? collectChronicle(liveSaveEntry, rawSettlement, owningWorldState, allSavedSettlements) : []),
     [liveSaveEntry, playerView, rawSettlement, owningWorldState, allSavedSettlements],
@@ -379,48 +370,27 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // under Notes (spec §8 M3c relocation).
   const recentEvents = chronicle.slice(0, 8);
 
-  const executeAiAction = async (_kind) => {
-    if (isConfigured) {
-      await requestNarrative(saveId);
-    } else {
-      setLocalAiLoading(true);
-      setLocalAiError(null);
+  // AN ENHANCEMENT IS ASKED FOR ON ITS OWN PAGE ALONE (the owner's order of 2026-12-26): every press for one, here and in the bookmark, leads
+  // to it. Without a server (local development) the template text is written at once, as before.
+  const setTabRef = useRef(setActiveTab); useEffect(() => { setTabRef.current = setActiveTab; }); useEffect(() => holdEnhancementPage(() => setTabRef.current('ai_notes', 'bookmark_line')), []);
+  const runNarrativeLayer = async () => {
+    if (isConfigured) { openEnhancementPage(); return; }
+    setLocalAiLoading(true);
+    setLocalAiError(null);
+    setAiProgress('');
+    try {
+      const result = await runTemplateNarrative(rawSettlement, msg => setAiProgress(msg));
+      setAiSettlement?.(result);
+    } catch (e) {
+      // Never surface a raw transport/engine message on the trust surface;
+      // log it and show GM-facing domain language instead.
+      console.error('[OutputContainer] local narrative generation failed', e);
+      setLocalAiError(toFriendlyAiError(e));
+    } finally {
+      setLocalAiLoading(false);
       setAiProgress('');
-      try {
-        const result = await runTemplateNarrative(rawSettlement, msg => setAiProgress(msg));
-        setAiSettlement?.(result);
-      } catch (e) {
-        // Never surface a raw transport/engine message on the trust surface;
-        // log it and show GM-facing domain language instead.
-        console.error('[OutputContainer] local narrative generation failed', e);
-        setLocalAiError(toFriendlyAiError(e));
-      } finally {
-        setLocalAiLoading(false);
-        setAiProgress('');
-      }
     }
   };
-
-  const requestAiAction = (kind) => {
-    if (aiGuidance && isConfigured) {
-      setPendingAiAction(kind);
-      return;
-    }
-    executeAiAction(kind);
-  };
-
-  const confirmGuidedAiAction = () => {
-    const kind = pendingAiAction;
-    setPendingAiAction(null);
-    executeAiAction(kind);
-  };
-
-  // A full narrative already exists → regenerate is destructive, so gate the
-  // discard-and-spend behind a confirm. aiIsFullSettlement guards the
-  // compass-only partial (public shareDm dossier never trips it); first
-  // generation (no prose yet) proceeds straight through.
-  const runNarrativeLayer = () => (aiIsFullSettlement ? setPendingRegenerate(true) : requestAiAction('narrative'));
-  const confirmRegenerate = () => { setPendingRegenerate(false); requestAiAction('narrative'); };
 
   // DM Compass tab is visible only when the narrative layer has produced at
   // least one of its four fields (AI-3a). Unnarrated saves don't need the tab.
@@ -802,8 +772,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const renderNarrativeButtons = () => (
     <DossierNarrativeButtons
       narrativeEnabled={narrativeEnabled}
-      isConfigured={isConfigured}
-      getCost={getCost}
       aiSettlement={aiSettlement}
       aiLoading={aiLoading}
       aiRegenerating={aiRegenerating}
@@ -934,7 +902,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               hero content. (B1.) */}
           {session && <DossierSessionNotices /* N-16 point 4 (a): a reader's page draws no session of the store's */
             showNarrative={showNarrative}
-            aiError={aiError}
+            aiError={selectedTab === 'ai_notes' && saveId ? null : aiError /* the page Enhancement says it beside its verb */}
             aiErrorIsCredits={aiErrorIsCredits}
             openCreditsMoment={openCreditsMoment}
             partialFailure={storeAiPartialFailure}
@@ -945,16 +913,16 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           />}
           {/* ROW 476: on a desk the bookmark's own line says how the narration goes; at a phone's width, where that line stands inside the
               closed menu "Actions", one line of plain text at the head of the page says it (a first narration's too) */}
-          {phone && (aiRegenerating || (aiLoading && session)) && (
+          {phone && selectedTab !== 'ai_notes' && (aiRegenerating || (aiLoading && session)) && (
             <p role="status" data-narration-line="" style={{ margin: 0, padding: `${SP.sm}px ${SP.lg}px 0`, fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-body)', lineHeight: 1.55, color: 'var(--oc-ink-body)' }}>
-              {displayProgress || 'Narrating\u2026'}
+              {displayProgress || 'Enhancing\u2026'}
             </p>
           )}
           {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions; on a made
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
           <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
             {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
-            aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={searchQuery ? () => setSearchQuery('') : null} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} own={!!addingKind} marks={!addingKind && MARKED_PAGES.includes(selectedTab)} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={searchQuery ? () => setSearchQuery('') : null} narrativeEnabled={narrativeEnabled} own={!!addingKind} marks={!addingKind && MARKED_PAGES.includes(selectedTab)} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
             fallback={opening}
           >
@@ -977,7 +945,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 aria-labelledby={'sf-tab-' + selectedTab}
                 // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- WAI-ARIA tabs pattern: a tabpanel is an intentional focus stop so keyboard users can reach and scroll the panel after the tablist; tabIndex=0 is the spec-mandated affordance here
                 tabIndex={0}
-                style={{ opacity: aiRegenerating ? 0.6 : 1, transition: 'opacity 0.2s' }}
+                style={{ opacity: aiRegenerating && selectedTab !== 'ai_notes' ? 0.6 : 1, transition: 'opacity 0.2s' }}
               >
                 <VoicesAudience value={voicesAudience}>
                 {addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => screens.back(activeTab)} /> : <TownPagesOpen.Provider value={townDoor}>{searchQuery.trim() ? (
@@ -1012,11 +980,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           />
         </Suspense>
       )}
-      <DossierAiConfirms
-        pendingAiAction={pendingAiAction} onConfirmContext={confirmGuidedAiAction} onCancelContext={() => setPendingAiAction(null)}
-        pendingRegenerate={pendingRegenerate} onConfirmRegenerate={confirmRegenerate} onCancelRegenerate={() => setPendingRegenerate(false)}
-        regenerateBody={`This replaces the current narrative${isConfigured ? `, for ${getCost('narrative')} credits` : ''}.`}
-      />
      </RealmEntityContext.Provider>
     </TellingContext.Provider></DossierEntityContext.Provider>
   );

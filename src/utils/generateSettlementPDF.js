@@ -324,6 +324,8 @@ export async function generateSettlementPDF(settlement, options = {}) {
     customTraditions = null,
     // row 1223: the maker's own words (the row's `dossier_edits`), laid last over the record and the narrated one, in plain words
     dossierEdits = null,
+    // the whole name of the file, where the caller has one (the two PDFs of an enhancement, utils/enhancementPdf.js)
+    fileName = null,
   } = options;
 
   const startedAt = Date.now();
@@ -454,7 +456,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
     sep: '_', max: 40, empty: 'settlement', fallback: 'settlement',
   }).replace(/_+$/, '') || 'settlement';
   const suffix = narrativeMode ? '_narrated' : '_dossier';
-  a.download = `${safeName}${suffix}.pdf`;
+  a.download = fileName || `${safeName}${suffix}.pdf`;
 
   document.body.appendChild(a);
   a.click();

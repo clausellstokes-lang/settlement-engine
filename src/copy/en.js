@@ -742,7 +742,7 @@ export const en = Object.freeze({
     // Inline "Polish with AI" hook + CTA shown on the dossier (migrated here
     // from the retired copy/strings.js so there is one copy registry).
     inlineHook:   'Want table-ready prose?',
-    polishCta:    'Narrate with AI',
+    polishCta:    'Enhance',
     // Cost is interpolated at call time. Follows the house convention (see
     // ai.narrative.button / ai.insufficient) of always pluralizing "credits" —
     // the narrative cost is 3 (fast 2), so the singular case never renders.
@@ -752,7 +752,7 @@ export const en = Object.freeze({
     // In the price's place while the account's free narration is unused (MEND 2 (D)), in the Account page's own words.
     freeHint:     'Your first narration is free.',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
-    regenerateCta:  'Narrate again',
+    regenerateCta:  'Enhance again',
     regenerateHint: '{cost} credits · replaces the narration',
   },
 

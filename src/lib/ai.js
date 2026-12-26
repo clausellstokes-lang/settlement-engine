@@ -130,6 +130,9 @@ async function getAccessTokenSafe() {
 const keysUnderWay = new Map();
 const newKey = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
+/** The server's word that the price rose since it was shown, and nothing was taken. @param {any} said */
+const priceNow = (said) => (said?.code === 'price_changed' && Number.isInteger(said.credits) ? { code: 'price_changed', credits: said.credits } : null);
+
 /**
  * Generate an AI narrative for a settlement.
  * @param {'narrative' | 'dailyLife' | 'progression'} type
@@ -151,7 +154,11 @@ const newKey = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString
  * @param {string} [opts.changeLabel] - progression only: human-readable label chronicled with the run
  * @param {object|null} [opts.priorNarrative] - progression only: the previous aiSettlement (refined)
  * @param {object|null} [opts.priorDailyLife] - progression only: the previous aiDailyLife (reserved for future)
- * @returns {Promise<{ result: object, creditsRemaining: number|null, type: string, partialFailure?: boolean, failedFields?: string[], succeededFields?: string[], refunded?: boolean, mostMissing?: boolean }>}
+ * @param {string} [opts.choice] - how much care the enhancement takes (config/enhanceChoices.js)
+ * @param {number} [opts.quotedCredits] - the credits the reader was shown: the server takes this many or fewer. If the price has
+ *   risen it takes none, and the call rejects with an error whose `code` is 'price_changed' and whose `credits` is the new price.
+ * @returns {Promise<{ result: object, creditsRemaining: number|null, type: string, partialFailure?: boolean, failedFields?: string[], succeededFields?: string[], refunded?: boolean, mostMissing?: boolean, enhancement?: any, kept?: boolean }>}
+ *   `enhancement` is the row its copy is kept in for its two PDFs; `kept` is false where it could not be kept.
  *   A run that stops early after some of its text arrived rejects with an error that carries it: `result` (the server's
  *   own text as it stood, or the parts received laid over a copy of the settlement) and `refunded` (the server's word).
  */
@@ -181,6 +188,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   if (typeof opts.modelPreference === 'string' && opts.modelPreference.trim()) {
     body.modelPreference = opts.modelPreference.trim();
   }
+  if (opts.choice) Object.assign(body, { choice: opts.choice, quotedCredits: opts.quotedCredits });
   if (type === 'dailyLife' && opts.relationshipMemoryContext && typeof opts.relationshipMemoryContext === 'object') {
     body.relationshipMemoryContext = opts.relationshipMemoryContext;
   }
@@ -255,6 +263,9 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   let sawDone = false;
   let refunded = false;
   let mostMissing = false;
+  /** @type {any} */
+  let enhancement = null;
+  let kept = true;
   // The parts as they arrived, in order: laid over a copy of the settlement if the run stops without its last line.
   /** @type {Array<[string, unknown]>} */
   const received = [];
@@ -284,6 +295,9 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   };
 
   const handleMessage = (msg) => {
+    // The run's copy, kept for its two PDFs or not: beside the last line, or on a line of its own before it
+    if (msg.enhancement && typeof msg.enhancement === 'object') enhancement = msg.enhancement;
+    if (msg.kept === false) kept = false;
     // Status / phase events (progress hints for the UI)
     if (msg.status) {
       try { opts.onStatus?.(msg); } catch (_) { /* UI error should not break stream */ }
@@ -311,7 +325,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
     // Terminal error (function-level, e.g. thesis failed or all passes failed)
     if (msg.error && !msg.field) {
       fatalError = Object.assign(new Error(forReader(msg.error), { cause: new Error(String(msg.error)) }), {
-        refunded: msg.refunded === true,
+        refunded: msg.refunded === true, ...priceNow(msg),
         // A run that broke off carries its text as it stands.
         ...(msg.result && typeof msg.result === 'object' ? { result: scrubClerkRegister(msg.result) } : null),
       });
@@ -379,11 +393,13 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
     if (!res.ok) {
       const txt = await res.text().catch(() => '');
       let msg = `HTTP ${res.status}`;
+      let risen = null;
       try {
         const errBody = JSON.parse(txt);
         if (errBody?.error) msg = errBody.error;
+        risen = priceNow(errBody);
       } catch { /* not JSON; keep HTTP code */ }
-      throw new Error(forReader(msg), { cause: new Error(msg) });
+      throw Object.assign(new Error(forReader(msg), { cause: new Error(msg) }), risen);
     }
 
     // A 2xx with no body (e.g. a proxy stripped it) would otherwise throw an
@@ -444,7 +460,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   if (!sawDone) {
     throw withText(new Error(NARRATION_NOT_WHOLE, { cause: new Error('no completion marker: truncated') }));
   }
-  return { result, creditsRemaining, type: finalType, partialFailure, failedFields, succeededFields, refunded, mostMissing };
+  return { result, creditsRemaining, type: finalType, partialFailure, failedFields, succeededFields, refunded, mostMissing, enhancement, kept };
 }
 
 // ── Mock for local dev ──────────────────────────────────────────────────────

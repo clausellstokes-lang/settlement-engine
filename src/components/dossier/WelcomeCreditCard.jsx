@@ -15,19 +15,19 @@
  *     available for this user.
  *   - Dismisses permanently via localStorage flag.
  *
- * Once the user clicks "Narrate this town" the existing requestNarrative
- * flow handles the credit spend through the spend_credits RPC. The
- * card auto-dismisses on first narrate.
+ * Its press leads to the page "Enhancement", where the free one is ordered
+ * like every other, and dismisses the card.
  */
 
 import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { sans, FS, SP, swatch, BODY, seenThrough } from '../theme.js';
+import { sans, FS, SP, swatch, seenThrough } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { launchControlsShown } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { openEnhancementPage } from '../../store/enhanceDesk.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 
 const SLATE = swatch['#5A6E82'];
@@ -59,7 +59,6 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
   const tier = useStore(s => s.auth.tier);
   const userId = useStore(s => s.auth.user?.id);
   const savedCount = useStore(s => s.savedSettlements?.length || 0);
-  const requestNarrative = useStore(s => s.requestNarrative);
   const settlement = useStore(s => s.settlement);
 
   const [dismissed, setDismissed] = useState(() => readDismissed());
@@ -116,14 +115,9 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
   if (!welcomeUnspent) return null;
   if (!settlement) return null;
 
-  const onNarrate = async () => {
-    try {
-      await requestNarrative?.(saveId);
-      // Hashed opts lane, not props (see WELCOME_CREDIT_GRANTED above).
-      Funnel.track(EVENTS.WELCOME_CREDIT_SPENT, {}, { userId });
-    } catch (e) {
-      console.warn('[WelcomeCreditCard] requestNarrative failed:', e);
-    }
+  // The press leads to the page "Enhancement" and spends nothing: the order stands there (2026-12-26).
+  const onNarrate = () => {
+    openEnhancementPage();
     markDismissed();
     setDismissed(true);
   };
@@ -158,7 +152,7 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
             fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.14em',
             textTransform: 'uppercase', color: SLATE,
           }}>
-            One free narrative
+            One free enhancement
           </div>
         </div>
       </div>
@@ -166,14 +160,10 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
         marginTop: SP.lg, display: 'flex',
         alignItems: 'center', gap: SP.sm,
       }}>
-        <div style={{ flex: 1, fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>
-          <div>Cost: <s>5 credits</s></div>
-          <div style={{ fontWeight: 700, color: SLATE }}>This one: free</div>
-        </div>
         {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39) while the launch controls are drawn; it works
             today, so with the switch off (lib/launchGate.js) it is drawn as the AI kind, its words unchanged. */}
         <Button variant={launchControlsShown() ? 'launch' : 'ai'} size="md" onClick={onNarrate}>
-          {`Narrate this ${thorpePrinted(tierNounFor(settlement?.tier)) || 'settlement'}`}
+          {`Enhance this ${thorpePrinted(tierNounFor(settlement?.tier)) || 'settlement'}`}
         </Button>
         <Button variant="ghost" size="sm" onClick={onLater}>
           Maybe later

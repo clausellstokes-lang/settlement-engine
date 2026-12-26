@@ -1,0 +1,20 @@
+/* enhanceSheet.css: THE ROWS OF THE TWO POP-UPS WHERE CREDITS ARE BOUGHT AND SPENT (components/enhance/), under the sign-in sheet's own rules
+   (signinSheet.css): straight rows, hairlines, no blot, no picture, no colour of their own. */
+
+.sg .enh-order { margin: 0 0 var(--space-3); border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .enh-order__row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); column-gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--oc-ink-hairline); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
+.sg .enh-order__row:first-child { border-top: 0; padding-top: 0; }
+.sg .enh-order__row dt { font-weight: 700; color: var(--oc-ink-strong); }
+.sg .enh-order__row dd { margin: 0; text-align: right; color: var(--oc-ink-body); }
+.sg .enh-order__row--figure dd { font-weight: 700; color: var(--oc-ink-deepest); font-variant-numeric: tabular-nums lining-nums; }
+
+.sg .enh-packs { margin: 0 0 var(--space-3); border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .enh-pack { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); align-items: center; min-height: 44px; padding: var(--space-2) 0; border-top: 1px solid var(--oc-ink-hairline); cursor: pointer; font-family: 'Nunito', system-ui, sans-serif; }
+/* under the rows of an order the packs go on where the rows end, by the one line between them */
+.sg .enh-order:has(+ .enh-packs) { margin-bottom: 0; }
+.sg .enh-order + .enh-packs > .enh-pack:first-child { border-top: 0; }
+.sg .enh-pack__line { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest); font-variant-numeric: tabular-nums lining-nums; }
+.sg .enh-pack__more { grid-column: 2; display: flex; flex-direction: column; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary); }
+
+/* what is sold only from the opening on: the site's words under the press they close */
+.sg .enh-launch { margin: 0; text-align: center; font-size: 14px; }

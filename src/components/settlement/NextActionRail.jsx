@@ -28,15 +28,13 @@
  * ladder's next rung becomes the primary by its own order.
  */
 
-import { useState } from 'react';
 import {
   Save, BookMarked, Zap, Sparkles, FileText, MapPin, Edit3, Drama, Lock,
 } from 'lucide-react';
 import { useStore } from '../../store/index.js';
-import { getAiCostForModel, getTierDisplayName } from '../../config/pricing.js';
+import { getTierDisplayName } from '../../config/pricing.js';
 import ActionRail from '../primitives/ActionRail.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { t } from '../../copy/index.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
@@ -81,7 +79,6 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
   const purchasesAreOpen = purchasesOpen();
   const saveId = save?.id ?? null;
   const authTier = useStore(s => s.auth?.tier);
-  const modelPreference = useStore(s => s.auth?.modelPreference); // the price shown is the price charged (MEND 2 (E))
   const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
     || (typeof s.canExport === 'function' && s.canExport()));
   const cachedEntitlement = useStore(s => (saveId ? s.dossierEntitlements?.[saveId] : undefined));
@@ -89,36 +86,13 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
     tier: authTier, canExportFreely, saveId, entitled: cachedEntitlement === true,
   }).allowed;
 
-  // Regenerate discards the existing prose and re-spends credits, so the rung
-  // routes through a discard-confirm before firing the real action. Owning the
-  // dialog here keeps the regenerate lifecycle on the rail (and SettlementDetail
-  // at its size ratchet).
-  const [confirmRegen, setConfirmRegen] = useState(false);
-  const railHandlers = handlers.onRegenerateAi
-    ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
-    : handlers;
-
   const items = computeItems({
-    phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-    purchasesAreOpen, exportIsPurchase, modelPreference,
+    phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit, galleryPublished,
+    purchasesAreOpen, exportIsPurchase,
   });
   if (!items.length) return null;
-  return (
-    <>
-      {/* Owner order (2026-07-22): the panel is renamed "Actions" and hosts the
-          settlement's verbs (relocated out of the header toolbar). */}
-      <ActionRail title="Actions" items={items} />
-      <ConfirmDialog
-        open={confirmRegen}
-        tone="warning"
-        title="Narrate again?"
-        body={`The narration is replaced, and this spends ${getAiCostForModel('narrative', modelPreference)} credits. This cannot be undone.`}
-        confirmLabel="Narrate again"
-        onConfirm={() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }}
-        onCancel={() => setConfirmRegen(false)}
-      />
-    </>
-  );
+  // Owner order (2026-07-22): the panel is renamed "Actions" and hosts the settlement's verbs (relocated out of the header toolbar).
+  return <ActionRail title="Actions" items={items} />;
 }
 
 /**
@@ -147,7 +121,7 @@ function lockForLaunch(item) {
 /** Pure derivation — testable without the store. */
 export function computeItems({
   phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit = false, galleryPublished = false,
-  purchasesAreOpen = true, exportIsPurchase = false, narrationFree = false, modelPreference = null,
+  purchasesAreOpen = true, exportIsPurchase = false,
 }) {
   // `settlement` is destructured (previously dropped as `_settlement`) so callers
   // that branch on it can. The current ladder reads phase/event/narrated facts;
@@ -243,19 +217,15 @@ export function computeItems({
     items.push({
       id: 'polish', Icon: Sparkles,
       label: t('ai.polishCta'),
-      hint:  narrationFree ? t('ai.freeHint') : t('ai.inlineHint', { cost: getAiCostForModel('narrative', modelPreference) }),
       onClick: handlers.onPolishAi,
     });
   }
-  // Once a narrative exists, the first-narrate rung is replaced by Regenerate —
-  // the (confirm-gated, credit-spending) re-roll that used to live as a button in
-  // the dossier header. Surfacing it here keeps narration's full lifecycle on the
-  // rail, decoupled from the dossier/editor.
+  // Once a settlement is enhanced its rung keeps an id of its own and the same word: both lead to the page "Enhancement", where
+  // the price stands and the order is made (2026-12-26). No rung names a price.
   if (narrated && handlers.onRegenerateAi) {
     items.push({
       id: 'regenerate', Icon: Sparkles,
-      label: t('ai.regenerateCta'),
-      hint:  narrationFree ? t('ai.freeHint') : t('ai.regenerateHint', { cost: getAiCostForModel('narrative', modelPreference) }),
+      label: t('ai.polishCta'),
       onClick: handlers.onRegenerateAi,
     });
   }

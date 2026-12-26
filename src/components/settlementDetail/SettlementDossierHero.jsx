@@ -63,7 +63,7 @@ export default function SettlementDossierHero({
   const paid = usePaidReturn(exportAllowed ? null : saveId); // its PDF is paid for, the right on its way (MEND 1 (O))
 
   const { railHandlers, confirmCanonize } = useNextActionRailHandlers({
-    saveId, phase, canEdit, canNarrate, editMode, narrated,
+    phase, canEdit, canNarrate, editMode, narrated,
     toggleEditMode, canonize, setConfirmCanonizeOpen, openExportSheet,
     exportAllowed,
     openExportUnlock: () => setExportUnlockOpen(true),
