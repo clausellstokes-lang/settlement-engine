@@ -71,12 +71,12 @@ export function marksOf(settlement, entries) {
  *   `institutionDescription` is the tab's own (InstitutionsTab.jsx), handed in: the tab imports this view, so the view
  *   imports nothing back from it (tests/architecture/layerBoundaries.test.js).
  */
-export function houseCardOf({ inst, face = null, seatFaced: seatFacedRow = false }, { settlement, crisisMark, audience, institutionDescription }) {
+export function houseCardOf({ inst, face = null, seatFaced: seatFacedRow = false }, { settlement, crisisMark, audience, institutionDescription, ordinary = false }) {
   const seatFaced = seatFacedRow && !!face && !!cardOfficeOf(face);
   const connection = face && face.name ? connectionOf(face, settlement, seatFaced) : { name: '', tail: '' };
   const isCustom = inst.source === 'custom' || inst.isCustom === true;
   const badge = institutionBadge(inst);
   const shownDesc = institutionDescription(inst, settlement, { audience });
-  const description = crisisMark ? markedDescription(crisisMark, descOfOrdinaryTimes(shownDesc, settlement, { audience })) : shownDesc;
+  const description = crisisMark ? markedDescription(crisisMark, descOfOrdinaryTimes(shownDesc, settlement, { audience })) : ordinary && shownDesc ? descOfOrdinaryTimes(shownDesc, settlement, { audience }) : shownDesc;
   return { connection, isCustom, badge, description };
 }

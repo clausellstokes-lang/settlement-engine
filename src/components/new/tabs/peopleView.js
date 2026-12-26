@@ -127,7 +127,7 @@ export function powerTailOf(card, governing, keeper, seated = null) {
  * edit index). `reader` is the live card's `reader` (a players' page). `placeNames` the names of the places the record's
  * whereabouts cite, handed by the page's maker on the owner's page and null on a players' page (placeNameOf).
  */
-export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, editMode }) {
+export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, editMode, has = () => true }) {
   const wLine = whereaboutsLine(npc.whereabouts, placeNameOf(placeNames));
   const tieLines = town ? cardTieLines(town.relationships, npc?.id) : [];
   const npcId = durableIdOf(npc);
@@ -161,9 +161,9 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   const disposition = interiority?.disposition || [];
   const firstOf = cardFirstOfWeights(npc, page);
   const dealing = dealingShown(npc, page);
-  const houseMark = houseMarkShown(npc, page);
+  const houseMark = has('npcs.supply') ? houseMarkShown(npc, page) : null;
   const printedWants = new Set([...(interiority?.wants || []), ...wants].map((w) => String(w).trim().toLowerCase()));
-  const publicTraits = traits.filter((t) => t.visibility !== 'gm' && !printedWants.has(String(t.value).trim().toLowerCase()));
+  const publicTraits = traits.filter((t) => t.visibility !== 'gm' && (has('npcs.flaw') || KNOWN_TRAITS.includes(t.key)) && !printedWants.has(String(t.value).trim().toLowerCase()));
   const compromiseLc = describeCompromiseConjunction(npc.compromiseLifecycle, pinKeyOf(npc));
   const allegiance = allegianceOf(npc);
   const allegianceGuild = allegiance ? (allegiance.power || allegiance.house || null) : null;
@@ -176,7 +176,7 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   // more than one (E-83 ruling 3), and is dropped when nothing is left; Disposition is dropped where it equals Temperament.
   const lead = [nativeRole, showRoleArchetype ? `${roleArchetype} archetype` : '', cardDoor ? cardDoor.name : '', cardPowerTail, houseMark || '', honorific || ''].join(' ');
   const standingWords = orderByName(firstOf, (p) => p.power)
-    .map((p) => { const said = `first of ${powerNameWithArticle(p.power)}`; return lead.includes(said) ? (p.weightHere || '') : p.weightHere ? `${said}, ${p.weightHere}` : said; })
+    .map((p) => { const said = `first of ${powerNameWithArticle(p.power)}`; const weight = has('npcs.strength') ? p.weightHere || '' : ''; return lead.includes(said) ? weight : weight ? `${said}, ${weight}` : said; })
     .filter(Boolean).join('; ');
   const temper = publicTraits.find((t) => `${t.label}: ${t.value}`.startsWith('Temperament'));
   const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -199,3 +199,5 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
 /** Ties by the kind printed, A to Z (those of no kind last), then by the other person's name. @param {any[]} ties */
 const tiesInOrder = (ties) => orderByGroup(ties, { nameOf: (t) => t.withName, groupOf: (t) => t.kind || 'Tie', catchAll: ['Tie'] }).flatMap((g) => g.members);
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
+/** The traits a stranger is told of; the others are what a person is weak in, bound to or after. */
+const KNOWN_TRAITS = Object.freeze(['personality', 'ideal']);

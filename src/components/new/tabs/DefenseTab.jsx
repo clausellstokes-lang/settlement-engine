@@ -161,7 +161,9 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // The Armed Forces section's own open state is the kit's section fold's now (open on first paint, as before); the old
   // tab's phone floor (useIsMobile with proseFontSize) left with its inline sizes: the kit's sheet sets the type on a phone.
   const own = useOwnEdit(); const stands = useFieldStands(); const { editing } = useEditKit(); // QUILLS 1: the kit's reads, above the early return
+  const has = useReaderHas(); // what only the GM sees
   if (!r) return null;
+  if (!has('defense.posture')) return <ReadersDefence settlement={r} audience={publicDossierPassed ? 'reader' : 'owner'} safety={safetyShownOf(r, 'reader')} />;
 
   const d = defenceAsManned(r) || {};
   const scores = d.scores || {};
@@ -647,3 +649,22 @@ export function ForceGroup({ label, members, settlement, audience, at, onOpen = 
 }
 import { forceAddressOf } from '../../../domain/dossier/searchPlaces.js'; // the addresses the search opens this page at
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
+import { READER_FORCES } from '../../../domain/display/gmOnly.js'; import { FORCE_GROUPS } from '../../../domain/dossier/dossierSearchPages.js'; import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves
+
+/**
+ * THE READER'S PAGE: the safety word, and the walls, gates, towers, watches and garrisons that stand, each with its own text. With none of them the
+ * page is not in the strip (dossier/readerTabs.js). @param {{ settlement: any, audience: string, safety: any }} props
+ */
+function ReadersDefence({ settlement: r, audience, safety }) {
+  const stands = deriveArmedForces(r);
+  return (
+    <Surface as="article" className="lk-page lk-defense-page">
+      {safety.band && <div className="lk-defense-posture"><p className="lk-fields__label">{labelWords('Safety')}</p><p className="lk-defense-posture__word">{statusCase(safety.band)}</p></div>}
+      <section className="lk-block" id="defense-forces">
+        {FORCE_GROUPS.filter(([key]) => READER_FORCES.includes(key) && stands[key].length > 0).map(([key, label]) => (
+          <ForceGroup key={key} label={label} members={stands[key]} settlement={r} audience={audience} at={forceAddressOf(label)} />
+        ))}
+      </section>
+    </Surface>
+  );
+}

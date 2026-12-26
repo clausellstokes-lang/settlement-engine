@@ -442,7 +442,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // ever surfaces what the gallery projection already made public — the Compass
   // is stripped from the payload unless the owner opted into shareDm, so this can
   // never reveal more than is already shared.
-  const publicDossier = readOnly && !saveId && !past; const session = !past && !publicDossier && !playerView; // a past page is the maker's own, and no session of today stands on it
+  const fromBefore = React.useContext(FromBeforeContext); const publicDossier = readOnly && !saveId && !past; const session = !past && !publicDossier && !playerView; // a past page is the maker's own, and no session of today stands on it
   // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12, widened by the chair's order of 2026-12-25): the maker's own page hears the
   // townspeople's quotes, and so does a page shared with its secrets shown (`PublicDossierView` hands `playerView` false there alone): from the record as it
   // is served, and nothing of the visitor's own library. Secrets hidden, a private link and the player view hear none. Given ONCE, with the record every card's slot reads.
@@ -510,6 +510,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     tabGroups[gid] = group;
   }
   if (communityTabs.length) tabGroups.community = COMMUNITY_GROUP;
+  const copy = isReadersCopy(rawSettlement); const rules = React.useMemo(() => ({ playerView, publicDossier, fromBefore, copy }), [playerView, publicDossier, fromBefore, copy]); // who reads, for every part of the page (new/readerRules.js)
   const baseTabs = TABS.filter(t => {
     // Notes (DM/AI) are owner-private prep: hidden from the public player
     // view, but shown on saved settlements even though the dossier prose is
@@ -519,6 +520,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // view, so an unsaved settlement and a shared page have neither of them,
     // whatever their record holds.
     if (playerView && ['dm_notes', 'ai_notes'].includes(t.id)) return false;
+    if (!readerHasTab(t.id, rules, rawSettlement)) return false; // what only the GM sees
     // DM Notes and AI Notes are private prep spaces — never surface them on a
     // public / shared gallery dossier (readOnly with no owning saveId), even in
     // the full "Reveal DM-private content" view. They're truly confidential to
@@ -541,7 +543,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // only while a stress entry is active, for the DM alone (its cast names who exploits and who is
   // blamed), painted with the criminal mark. The presence read stays inline: the page's composer
   // is lazy-only.
-  const crisisMarkShown = useAddMarkShown(townDoor); const hasCrisisTab = !playerView && !publicDossier && (crisisMarkShown || [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)))); // TOWN PAGES 3: listed for the maker with no crisis, by the plus mark's one reading
+  const crisisMarkShown = useAddMarkShown(townDoor); const hasCrisisTab = !playerView && !publicDossier && (crisisMarkShown || !copy && [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)))); // TOWN PAGES 3: listed for the maker with no crisis, by the plus mark's one reading
   const allTabs = [...baseTabs,
     ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', tone: CRISIS_TONE }] : []),
     // Plot Hooks — a Summary sub-tab (spec §8); shown only when the settlement
@@ -561,8 +563,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // TAB_GROUPS.world + renderTab but was never registered here, so the resolver
     // dropped it and only the narrower Neighbours tab rendered. Shown when the
     // settlement surfaces any relational content.
-    ...(rawSettlement?.relationships?.length || rawSettlement?.powerStructure?.factions?.length
-      || rawSettlement?.neighbourNetwork?.length || rawSettlement?.neighborRelationship?.name
+    ...(readerHasTab('relationships', rules, rawSettlement) && (rawSettlement?.relationships?.length || rawSettlement?.powerStructure?.factions?.length
+      || rawSettlement?.neighbourNetwork?.length || rawSettlement?.neighborRelationship?.name)
       ? [{ id:'relationships', label:'Relationships' }] : []),
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
@@ -688,6 +690,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     };
   }, [readSessionSubject]);
 
+  const told = publicDossier || copy; // a copy taken from a shared page says the words it came with
   const renderTab = () => {
     const s = activeSettlement;
     // COMMUNITY (unit (53)): a page the listed Gallery settlement's host handed, drawn as handed; no settlement's tab
@@ -697,15 +700,15 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'plot_hooks': return <PlotHooksTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
       case 'chronicle':  return <ChangeLogTab save={liveSaveEntry} played={chronicle.length > 0 && <ChronicleTab entries={chronicle} />} />;
       case 'versions':   return <VersionsTab save={liveSaveEntry} />;
-      case 'daily_life': return <DailyLifeTab settlement={s} narratedDay={sample.parts?.narratedDay} aiSettlement={aiSettlement} publicDossier={publicDossier} playerView={playerView} />;
+      case 'daily_life': return <DailyLifeTab settlement={s} narratedDay={sample.parts?.narratedDay} aiSettlement={aiSettlement} publicDossier={told} playerView={playerView} />;
       // Traditions — the founding-traditions register (THE TRADITIONS wave, T-1).
       // Preview mode (view-time deriveFoundingTraditions) until the T-2 mover writes
       // the settlement.traditions mirror; then this same tab renders the live state.
-      case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
+      case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={told} playerView={playerView} />;
       // The Table View trigger moved here when the DM Summary tab, which carried it, was
       // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
-      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={SESSION_VIEW_SHOWN && !past && flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
-      case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={told} playerView={playerView} worldState={owningWorldState} onOpenTableView={SESSION_VIEW_SHOWN && !past && flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
+      case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={told} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;
       case 'crisis':     return <CrisisTab settlement={s} canAuthor={npcAuthoringAllowed} />;
@@ -725,7 +728,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       // STRIP-1: the `map` case is REMOVED with the tab (owner ruling, ODQ §725).
       // BUILD-T2 (T2-15): the magic-dependence block moves here from Outlook, so the audience
       // gate arrives from the router like every other desk-bearing tab's.
-      case 'magic':      return <MagicTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
+      case 'magic':      return <MagicTab settlement={s} publicDossier={told} playerView={playerView} />;
       // §805 — WAR (the believed unit picture + DM truth) and FAITH (OUR gated
       // FaithSection: full panel on an embed, generic teaser for free/anon naming
       // NO deity, nothing for a premium deity-free town). Never THEIRS' ungated
@@ -735,7 +738,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       // Rumors & News — the trade-carrier rumor ledger, player-scrubbed; the
       // DM-truth reveal self-gates inside (premium owner, never playerView /
       // public dossier — the includeGroundTruth convention).
-      case 'rumors':     return <RumorsTab settlement={s} saveId={saveId} playerView={playerView} publicDossier={publicDossier} />;
+      case 'rumors':     return <RumorsTab settlement={s} saveId={saveId} playerView={playerView} publicDossier={told} />;
       case 'defense':    return <DefenseTab settlement={s} narrativeNote={null}  publicDossier={publicDossier} playerView={playerView} />;
       case 'npcs':       return <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null}
         onRerollNPCs={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('npcs') : null} rerollRests={rerollRests}
@@ -744,7 +747,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       // THE REGENERATION BOUNDARY (the owner, 2026-11-09: regenerating a SECTION of a generated
       // settlement is post-generation editing, law (1)): the History reroll takes the NPC
       // reroll's gate, the authoring authority. Whole-settlement rerolls stay generation.
-      case 'history':    return <HistoryTab settlement={s} narrativeNote={null} recentEvents={recentEvents} onReroll={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('history') : null} rerollRests={rerollRests} publicDossier={publicDossier} playerView={playerView} />;
+      case 'history':    return <HistoryTab settlement={s} narrativeNote={null} recentEvents={recentEvents} onReroll={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('history') : null} rerollRests={rerollRests} publicDossier={told} playerView={playerView} />;
       case 'resources':  return <ResourcesTab settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'viability':  return <ViabilityTab settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'dm_compass': return <DMCompassTab settlement={compassSource || s} />;
@@ -852,7 +855,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   if (past?.bare) return <BarePage links={entityNav} realm={realmNav} voices={voicesAudience} page={activeTab} pages={pageIds} seed={rawSettlement._seed}>{narrationBanner}{renderTab()}</BarePage>;
 
   return (
-    <DossierEntityContext.Provider value={entityNav}><TellingContext.Provider value={tellSample}>
+    <DossierEntityContext.Provider value={entityNav}><TellingContext.Provider value={tellSample}><ReaderRulesContext.Provider value={rules}>
      <RealmEntityContext.Provider value={realmNav}>
       {/* The "How this was simulated" metadata lives behind the SimulationDrawer
           trigger in the action band below, not as a top-of-page rail — so the
@@ -1018,12 +1021,13 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         regenerateBody={`This replaces the current narrative${isConfigured ? `, for ${getCost('narrative')} credits` : ''}.`}
       />
      </RealmEntityContext.Provider>
-    </TellingContext.Provider></DossierEntityContext.Provider>
+    </ReaderRulesContext.Provider></TellingContext.Provider></DossierEntityContext.Provider>
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
 import { keepAsTyped, letPageGo } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate, useSavedOnCreateId } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
 import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
 import { leadingCrisisOf } from '../domain/display/crisesShown.js';
+import { FromBeforeContext, ReaderRulesContext } from './new/readerRules.js'; import { readerHasTab } from './dossier/readerTabs.js'; import { isReadersCopy } from '../domain/display/readersCopyMark.js'; // what only the GM sees; at the end of the file, so no cited line moves
 import { withVeilMarksOf } from '../domain/display/galleryVeil.js'; // what a page prints of a served record keeps that record's marks
 import { withPeopleShown } from '../domain/people/linesThatFit.js'; // the people's stored lines as every page prints them; at the end of the file, so no cited line moves

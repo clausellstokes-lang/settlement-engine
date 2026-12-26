@@ -22,7 +22,7 @@
  */
 import { useEditKit } from '../editKit/EditKitContext.jsx';
 import { cardPartAddress } from '../../domain/editKit/partFields.js';
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -154,7 +154,7 @@ const RENDERERS = Object.freeze({
       const { b, sets } = ctx.page.services;
       const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
       if (!row) return null;
-      return { svc: b.shown(row.svc), sets, settlement: ctx.page.record, kind: Ts[row.cat]?.label };
+      return { svc: ctx.has('services.supply') ? b.shown(row.svc) : row.svc, sets, settlement: ctx.page.record, kind: Ts[row.cat]?.label };
     },
   },
   // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster
@@ -323,13 +323,13 @@ function FoundGroup({ group, label, ctx, onOpenTab }) {
  * }} props  `children` is the tab body, kept in place while the query is still too short to search on.
  */
 export default function DossierSearchResults({ settlement, query, tabs, publicDossier = false, playerView = false, npcProps = {}, onOpenTab, children = null }) {
-  const customTraditions = useStore(shownCustomTraditions);
+  const customTraditions = useStore(shownCustomTraditions); const { fromBefore = false } = useContext(ReaderRulesContext); const has = useReaderHas(); // what only the GM sees
   const { navigateToEntity } = useDossierEntities();
   const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads; each result is still its page's own entry
   const { of: saysOf } = useSaysOf(); // what the powers say is searched where it is printed: the voices' audience decides (null for a reader)
   const enumeration = useMemo(
-    () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions, powerSays: saysPrinted(settlement, saysOf) }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
-    [settlement, laid, publicDossier, playerView, customTraditions, saysOf],
+    () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), { publicDossier, playerView, fromBefore }, { customTraditions, powerSays: saysPrinted(settlement, saysOf) }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
+    [settlement, laid, publicDossier, playerView, fromBefore, customTraditions, saysOf],
   );
   // The tabs array is rebuilt on every container render; the result keys on its id SET.
   const tabSignature = (tabs || []).map((t) => t.id).join('|');
@@ -345,7 +345,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   const page = useMemo(() => pageContext(pageRecord, { publicDossier, playerView, canAuthor }), [pageRecord, publicDossier, playerView, canAuthor]);
   // where a found thing stands on its page (null: at the page's head)
   const openAt = (object) => () => openPageAt(onOpenTab, object.tab, placeOf(object));
-  const ctx = { ...baseCtx, page, handed: settlement, openAt, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
+  const ctx = { ...baseCtx, page, has, handed: settlement, openAt, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
   if (!isSearchActive(query)) return children;
@@ -365,3 +365,4 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
     </Surface>
   );
 }
+import { ReaderRulesContext, useReaderHas } from '../new/readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

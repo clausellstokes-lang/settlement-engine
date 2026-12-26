@@ -14,7 +14,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js'; import { tellBroken } from './brokenDossier.js';
-import { openOwnWords } from '../domain/editKit/ownWords.js'; import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames, closedEventNewsIds, withoutClosedEventNews } from '../domain/display/publicSafe.js';
+import { readersCopy, withReadersWords } from '../domain/display/gmOnly.js'; import { openOwnWords } from '../domain/editKit/ownWords.js'; import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames, closedEventNewsIds, withoutClosedEventNews } from '../domain/display/publicSafe.js';
 import { projectShareVeil, veilChronicle, withVeilMarksOf, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
@@ -910,16 +910,15 @@ function sanitizeDossier(row, { partyLink = false, memberChronicle = false } = {
   // veiled facts, and this projection is what keeps them off the page.
   // G1 (EDIT PAGE 5): the read's own signal that its copy was pressed under the new rules (225, B1); anything but true is a copy
   // from before, drawn as it stands. On such a copy the twins follow the server's rule (B2); the players' link reveals nothing either way.
-  const pressed = row.pressed === true;
+  const pressed = row.pressed === true; const kept = !dmFull && (pressed || memberChronicle); // whether what only the GM sees is kept back
   // row 1223: the served record opened last: the record in plain words, and the maker's words beside it by part and field, which
   // leave through the same seam below as every other word
-  const projected = projectShareVeil(toPublicSafe(source, {
+  const shown = projectShareVeil(toPublicSafe(kept ? withReadersWords(source) : source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
     pressed,
-  }), veilOverrides, { pressed, full: dmFull });
-  const { settlement: opened, ownWords } = openOwnWords(projected);
-  const settlement = withVeilMarksOf(projected, foldNow(opened, { audience: 'reader' })); // a copy made after the veil keeps its marks
+  }), veilOverrides, { pressed, full: dmFull }); const projected = kept ? withVeilMarksOf(shown, readersCopy(shown)) : shown;
+  const { settlement: opened, ownWords } = openOwnWords(projected); const settlement = withVeilMarksOf(projected, foldNow(opened, { audience: 'reader' })); // a copy made after the veil keeps its marks
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,
@@ -931,7 +930,7 @@ function sanitizeDossier(row, { partyLink = false, memberChronicle = false } = {
     // Per-member overrides (092/093) reveal/hide individual NPCs regardless of the
     // settlement-level flag; the client projection mirrors the server splice. The veil: above.
     settlement, ownWords,
-    // Which mode the page is in, and when its frozen copy was taken (null for live).
+    fromBefore: !pressed && !memberChronicle, // shared before the rules changed: the page shows what it showed then (new/readerRules.js); below, the mode and when its frozen copy was taken
     galleryMode:  partyLink ? 'live' : (share.mode || 'live'), // the link always serves the saved row
     snapshotAt,
     // No chronicle on a shared page, whatever the answer holds (CHRONICLE 1; the server's twin: 233). A shared map's member alone keeps

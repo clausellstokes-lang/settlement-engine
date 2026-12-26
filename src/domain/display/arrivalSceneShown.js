@@ -61,9 +61,11 @@ function withoutWorkers(scene, settlement) {
 
 /** @template T @param {T} scene the stored scene @param {unknown} settlement @returns {T} */
 export function arrivalSceneShown(scene, settlement) {
+  if (isReadersCopy(settlement)) return scene; // the scene as it was drawn for its page
   const shown = churchLineShown(scene, /** @type {never} */ (settlement)); // first: that door knows the stored scene by its own words
   if (typeof shown !== 'string' || isMakersWords(/** @type {never} */ (settlement), scene)) return shown;
   if (casterHere(settlement) === false) return /** @type {T} */ (withoutWorkers(shown, settlement));
   const plainer = shown.replace(EVERYWHERE, PLAINER);
   return plainer === shown || magicAtHandOf(settlement) === 'plenty' ? shown : /** @type {T} */ (plainer);
 }
+import { isReadersCopy } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves

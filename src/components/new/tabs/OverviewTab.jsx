@@ -145,7 +145,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   // desk's blocks through `composeStateProse`; the memo is insurance taken before the cost exists.
   const stresses = overviewStressesOf(r); // deskHostArgs.js: shared with the public prose composer (SW-B7b)
   // EDIT TABS 1, unit (4): the kit's two reads, above the early return (rules-of-hooks); inert on every page but the maker's own
-  const stands = useFieldStands();
+  const stands = useFieldStands(); const has = useReaderHas(); // what only the GM sees
   const { editing, laid } = useEditKit(); const own = useOwnEdit();
   // ⛔ `stresses` IS DELIBERATELY NOT A DEPENDENCY, AND DELIBERATELY NOT ITSELF A `useMemo`: it is a
   // pure function of `r`, and the writer-reach register attributes a read differently inside a hook.
@@ -206,7 +206,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   ].map((d) => d?.sentence).filter(Boolean);
   // ⭐ UNDER A CRISIS THE CONDITION IS THE CRISIS (chair ruling T1-3, rubric R2): the card carries ONE
   // condition line, the DIRECTION lens; the own block below stays for a played-world condition (R7).
-  const conditionCardLine = drawnAtMount(CONDITIONS_MOUNT, stressorProse.conditionDirection)?.sentence
+  const conditionCardLine = !has('overview.crisisCourse') ? null : drawnAtMount(CONDITIONS_MOUNT, stressorProse.conditionDirection)?.sentence
     || conditionLines[0] || null;
   // THE PRESSURE SENTENCE has one home per page: under a crisis it is the card's last line (T1-3);
   // with no crisis it stands alone (T1-7), and it yields when it is the notable connection's
@@ -215,7 +215,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const pressureShared = sharesSentence(r?.pressureSentence, r?.prominentRelationship?.phrasing);
   // THE MAKER'S OWN PRESSURE LINE (QUILLS 1) is printed whatever it says; the forged one leaves with a tie the maker reworded
   const pressureOwn = own(PRESSURE, ['pressureSentence']);
-  const pressureLine = r?.pressureSentence && (pressureOwn || (!pressureShared
+  const pressureLine = has('overview.pressure') && r?.pressureSentence && (pressureOwn || (!pressureShared
     && r.pressureSentence !== r?.prominentRelationship?.phrasing))
     ? churchLineShown(r.pressureSentence, r) : null; // R1 CRISIS: a crisis's line by what stands here
   const pressureMarks = { address: PRESSURE, eyeAddress: 'block:overview.pressure', label: 'the pressure line', quill: true };
@@ -227,8 +227,9 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const phrasing = r?.prominentRelationship?.phrasing;
   const saidTie = (Array.isArray(r?.relationships) ? r.relationships : []).find((t) => saysAgain(phrasing, t?.tension) || saysAgain(phrasing, t?.description));
   const saidTieAt = saidTie ? cardPartAddress('relationship', saidTie) : null;
-  const connection = phrasing && (!laid || laid.prominentRelationship?.phrasing);
+  const connection = has('overview.connection') && phrasing && (!laid || laid.prominentRelationship?.phrasing);
 
+  const quarrels = has('overview.conflicts') ? r.conflicts || [] : [];
   // THE GENERAL DESK, read ONCE per render THROUGH ITS ONE CALLER. `healthLines`, `conflictLines`,
   // `warningLines`, `connectionLines`, `originLines` and `situationLine` are deliberately NOT taken
   // (owner order 2026-09-17; chair rulings T1-6, T1-8, T1-9, T1-10): their registry rows glance.
@@ -253,14 +254,14 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const headLines = (
     <>
       {/* DS-POP-3 at `overview.populationDirection`: the direction of the roll, silent until the ring carries two readings. */}
-      {populationLine&&<p className="lk-head__line lk-i">{populationLine}</p>}
+      {populationLine&&has('overview.trend')&&<p className="lk-head__line lk-i">{populationLine}</p>}
       {/* X-5 / T1-1: the culture scope phrase and who governs (governing name · stability). "GOVERNED BY" ON A ROW OF ITS OWN
           (FIXES 6, (GB); the owner's word of 2026-12-19, "Governed by should be in its own row"): the culture's sentence keeps its
           row, and the governing line stands under it in the head's own line; drawing alone, the words as served. Its separating
           dot ends the line before a fold and never begins one (FIXES 6, (T7)): the dot is held to the word before it. */}
       {scopeLine&&<p data-testid="overview-identity-line" className="lk-head__line">{scopeLine}</p>}
       {governs&&<p data-testid="overview-identity-governs" className="lk-head__line">
-        <span className="lk-head__label">{labelWords('Governed by')}</span>{' '}{governs.split(' · ').map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}<OverviewMentions text={w} /></React.Fragment>)}
+        <span className="lk-head__label">{labelWords('Governed by')}</span>{' '}{governs.split(' · ').slice(0, has('overview.stability') ? undefined : 1).map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}<OverviewMentions text={w} /></React.Fragment>)}
       </p>}
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
       {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
@@ -274,6 +275,10 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const headControls = typeof onOpenTableView==='function' ? <Verb onAction={onOpenTableView}>{TONIGHT_COPY.open}</Verb> : null;
 
   // THE SYSTEMS HEALTH REGISTER: the status tags, then the bars, each run A to Z by its labels (LISTS 2, Part 4).
+  const knownRows = [ // the two words a stranger is told in the street
+    statusRowOf({ label: 'Prosperity', value: eco.prosperity, note: prosperityInCrisis }),
+    statusRowOf({ label: 'Safety', value: safetyShown.band }),
+  ];
   const healthRows = [...orderByName([
     statusRowOf({ label: 'Prosperity', value: eco.prosperity, accent: PROSPERITY_COLORS[eco.prosperity], note: prosperityInCrisis }),
     statusRowOf({ label: 'Safety', value: safetyShown.band, accent: safetySeverityOf(sp.safetyLabel).color, note: safetyShown.qualifier, noteTestId: 'overview-safety-beside-law' }),
@@ -347,16 +352,16 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             {conditionCardLine&&<p className="lk-i">{thorpePrinted(conditionCardLine)}</p>}
             {pressureLine&&pressure({ 'data-testid': 'overview-crisis-pressure' })}
           </div>}
-          {crisisSectionLines.length>0&&<OverviewProse lines={crisisSectionLines} settlementName={r.name} tier={r.tier}/>}
+          {has('overview.crisisCourse')&&crisisSectionLines.length>0&&<OverviewProse lines={crisisSectionLines} settlementName={r.name} tier={r.tier}/>}
         </section>
       )}
 
       {/* ── SYSTEMS HEALTH: the status words, the three score bands and Food Security, one register. The vintage framing
             is the second sentence of the head's "?" (copy/sectionHelp.js :: SYSTEMS_HEALTH_VINTAGE). ⛔ NO SENTENCE LIST
             UNDER THE BARS (owner order 2026-09-17): the row `overview.systemsHealth` glances. ── */}
-      <SectionFold head="Systems Health" id="overview-health">
+      {has('overview.health') ? <SectionFold head="Systems Health" id="overview-health">
         <SituationRegister rows={healthRows} />
-      </SectionFold>
+      </SectionFold> : <section className="lk-block" data-testid="overview-known"><SituationRegister rows={knownRows} /></section>}
 
       {/* ── THE SITE LINES (OWNER-WORDS-DOSSIER item 2): DS-GEN-13 and DS-GEN-17, each trimmed to its first clause by
             the reader. NO heading of its own (the owner vetoed one, 2026-11-09); dark on a public dossier (§885.3). ── */}
@@ -367,15 +372,15 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       )}
 
       {/* ── CURRENT TENSIONS & CONFLICTS ── */}
-      {(hist.currentTensions?.length>0||(r.conflicts||[]).length>0)&&(
-        <SectionFold head="Tensions and Conflicts" id="overview-tensions">
+      {(hist.currentTensions?.length>0||quarrels.length>0)&&(
+        <SectionFold head={has('overview.conflicts') ? 'Tensions and Conflicts' : 'Current Tensions'} id="overview-tensions">
           {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
             <Entry key={`t${i}`} name={tensionHead(t)}>
               {t.factions?.length>0?<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {t.factions.map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<OverviewMentions text={sideShown(f)} structural/></React.Fragment>)}</p>:null}
             </Entry>
           ))}
           {/* worst first by the word this page prints, then A to Z by the first party */}
-          {conflictsWorstFirst(r.conflicts||[]).map((c,i)=>(
+          {conflictsWorstFirst(quarrels).map((c,i)=>(
             <Entry key={`c${i}`} name={conflictHead(c)} word={conflictWordOf(c)}>
               {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{writtenFor(c, 'issue') ?? thorpePrinted(c.issue)}</FieldWords></p>:null}<PointPeopleLine settlement={r} conflict={c} reader={publicDossier||playerView} />
             </Entry>
@@ -474,3 +479,4 @@ function sceneWithItsSpace(scene) {
   return /^[A-Za-z] /.test(said) ? <>{said[0]}<span className="lk-overview-space">{'\u00a0'}</span>{said.slice(2)}</> : said;
 }
 import { crisisStoryOf } from '../../../domain/crisis/crisisStory.js'; // R1 CRISIS: the crisis's account as the Crisis page says it
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

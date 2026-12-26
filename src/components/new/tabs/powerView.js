@@ -170,3 +170,9 @@ export function webShownOf(groups) {
  * InstitutionLink prints it), never the stored label: a house the door re-names stands where its printed name sorts.
  */
 export const supportShownOf = (groups, record) => groups.map((g) => ({ ...g, edges: orderByName(g.edges, (e) => houseNameShownOf(e.name, record)) }));
+
+/** A reader's powers: who holds the seat first, the rest by the alphabet, so that no place in the list weighs one. @param {any[]} roster @param {any} record */
+export function knownRosterOf(roster, record) {
+  const named = orderByName(roster.map((row, at) => ({ row, at, shownAbove: [] })), (x) => houseNameShownOf(/** @type {any} */ (x.row).name, record));
+  return [...named.filter((x) => x.row.powerRole === 'ruler'), ...named.filter((x) => x.row.powerRole !== 'ruler')];
+}

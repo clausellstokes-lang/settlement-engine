@@ -56,7 +56,7 @@ import { withoutRivalNotes } from '../display/rivalNotes.js';
 import { isMakersWords } from '../display/makersWords.js';
 
 /**
- * @typedef {{ publicDossier?: boolean, playerView?: boolean }} SearchViewer
+ * @typedef {{ publicDossier?: boolean, playerView?: boolean, fromBefore?: boolean }} SearchViewer
  *
  * @typedef {Object} SearchObject
  * @property {string} type        the object family ('npc', 'institution', 'tie', ...)

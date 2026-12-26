@@ -7,7 +7,7 @@
  * A house that stands here keeps its own work: the bakers bake, and their loaves are loaves, where the staple has left the bakers standing
  * (`BAKERS_OWN`). A mill grinds or husks whatever grain there is. What a maker typed never comes here. The record is never written.
  *
- * A leaf, with no import: the staple's writer stands in the generator, which this layer does not read (tests/build/domainGeneratorsBoundary.test.js),
+ * It imports one leaf: the staple's writer stands in the generator, which this layer does not read (tests/build/domainGeneratorsBoundary.test.js),
  * so the stored shares are read here by its two rules: a tie at the top keeps bread, and a grain is first where it stands above every other.
  * Pure: no randomness, no clock.
  * @enforced-by tests/domain/coherence/slipsEconomyWords.test.js
@@ -20,6 +20,7 @@
  * @param {unknown} record the settlement @returns {Daily | null}
  */
 export function dailyFoodOf(record) {
+  const drawn = drawnForReader(record, 'reader:daily_food'); if (drawn !== undefined) return drawn === 'rice' || drawn === 'maize' || drawn === 'food' ? drawn : null;
   const food = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { staple?: unknown } | null } | null } | null } | null | undefined} */ (record)?.economicState?.foodSecurity?.foodRecord;
   const staple = /** @type {{ need?: unknown, mix?: Record<string, unknown> | null } | null | undefined} */ (food?.staple);
   if (staple?.need === 'substitute') return 'food';
@@ -121,3 +122,4 @@ export function stapleSaid(text, daily) {
   const line = PHRASES.reduce((words, [was, is]) => words.replace(was, is[daily]), text);
   return BAKERS_OWN.test(line) ? line : WORDS.reduce((words, [was, is]) => words.replace(was, is[daily]), line);
 }
+import { drawnForReader } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves

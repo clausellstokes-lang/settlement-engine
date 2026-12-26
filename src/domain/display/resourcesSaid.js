@@ -13,6 +13,7 @@ import { tradeStoppedHere } from './chainStateShown.js';
 
 /** @param {any} settlement @returns {{ abundant: string[], available: string[], depleted: string[] }} */
 export function resourcesByState(settlement) {
+  const drawn = drawnForReader(settlement, 'reader:grounds'); if (drawn !== undefined) return { abundant: [], available: drawnStrings(drawn?.around), depleted: [] };
   const config = settingsStanding(settlement?.config ?? {}); // the grounds that today's road and land allow
   const near = Array.isArray(config.nearbyResources) ? config.nearbyResources : [];
   const implied = impliedGroundsOnPage(settlement);
@@ -29,3 +30,4 @@ export function resourcesByState(settlement) {
 
 /** Every resource that the Resources page prints, in any state: what a change is said to add or to remove is read here. @param {any} settlement @returns {string[]} */
 export const resourcesPrinted = (settlement) => { const said = resourcesByState(settlement); return [...new Set([...said.abundant, ...said.available, ...said.depleted])]; };
+import { drawnForReader, drawnStrings } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves

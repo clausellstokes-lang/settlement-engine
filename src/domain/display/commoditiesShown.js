@@ -108,6 +108,7 @@ const LUXURY_OF_GROUND = Object.freeze({ precious_metals: 'precious metals', gem
 /** The raw commodities as a page or a print LISTS them (the need logic reads `commoditiesShown`, whole).
  * @param {unknown} record @returns {Array<{ key: string, label: string, failed: boolean }>} */
 export function commoditiesListed(record) {
+  const drawn = drawnForReader(record, 'reader:grounds'); if (drawn !== undefined) return drawnStrings(drawn?.goods).map((label) => ({ key: label, label, failed: false }));
   const all = commoditiesShown(record);
   /** @type {Array<{ key: string, label: string, failed: boolean }>} */ const out = [];
   for (const c of all) {
@@ -122,3 +123,4 @@ export function commoditiesListed(record) {
   }
   return out;
 }
+import { drawnForReader, drawnStrings } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves

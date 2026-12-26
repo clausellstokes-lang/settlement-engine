@@ -1133,6 +1133,7 @@ export function deriveDailyLife(settlement, options = {}) {
     if (owner) empty[OWNER_ONLY_DAILY_LIFE_SLOT] = slot(OWNER_ONLY_DAILY_LIFE_SLOT, '', 'no settlement', []);
     return { slots: empty, summary: [] };
   }
+  const drawn = drawnForReader(settlement, 'reader:daily_life'); if (drawn !== undefined) return drawnDailyLifeOf(drawn);
   const ctx = buildContext(settlement);
   const slots = composePublic(settlement, ctx);
   const summary = DAILY_LIFE_SLOTS.map((key) => `${slots[key].label}: ${slots[key].text}`);
@@ -1246,3 +1247,10 @@ function rulersDisliked(s, ctx) {
  * @param {DailyLifeSettlement} s @returns {boolean}
  */
 const hallIsQuick = (s) => seatLensOf(/** @type {Parameters<typeof seatLensOf>[0]} */ (/** @type {unknown} */ (s)))?.rulingPower === 'autocrat';
+import { drawnForReader } from './display/readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves
+/** The day as it was drawn for a reader's copy; a line that was not is empty. @param {any} drawn */
+function drawnDailyLifeOf(drawn) {
+  /** @type {Record<string, DailyLifeSlot>} */ const slots = {};
+  for (const key of DAILY_LIFE_SLOTS) slots[key] = slot(key, typeof drawn?.[key] === 'string' ? drawn[key] : '', 'drawn for the page', []);
+  return { slots, summary: DAILY_LIFE_SLOTS.filter((key) => slots[key].text).map((key) => `${slots[key].label}: ${slots[key].text}`) };
+}

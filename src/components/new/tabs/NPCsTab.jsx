@@ -92,7 +92,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   const applyUserEditAction = useStore((s) => s.applyUserEditAction);
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
   const focusEntity = useStore((s) => s.focusEntity);
-  const c = personOf(npc, { page: settlement, town, reader, placeNames, canAuthorNpc, editMode });
+  const has = useReaderHas(); const c = personOf(npc, { page: settlement, town, reader, placeNames, canAuthorNpc, editMode, has }); // `has`: what only the GM sees
   const { index } = useDossierEntities();
   const selfId = entityIdFor('npc', npc);
   const [open, setOpen] = useState(false);
@@ -129,7 +129,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   const stands = useFieldStands();
   const editable = pageStands || (typeof npc.activeConstraint === 'string' && !!npc.activeConstraint); // TOWN PAGES 4: where the door stands every card asks the quill
   const onImports = npcOnImportsOf(settlement, npc); // with no good that nothing brings in any more
-  const constrained = npc.activeConstraint && stands(address, ['activeConstraint'], !!onImports.activeConstraint);
+  const constrained = has('npcs.constraint') && npc.activeConstraint && stands(address, ['activeConstraint'], !!onImports.activeConstraint);
   const summary = (
     <>
       <p className="lk-entry__lead lk-people-line">
@@ -176,7 +176,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
           {npc.replacedNpc && <p className="lk-entry__line lk-people-sentence">Newly installed. Replaced <PeopleMentions text={npc.replacedNpc} /> after a corruption scandal.</p>}
           {c.wLine && <p className="lk-entry__line"><PeopleMentions text={c.wLine} selfId={selfId} /></p>}
           {/* THE TIES' MARK (TABS SWITCH A 1, T-19 point 2 (d)): the old card's own marker on its ties, carried at the switch */}
-          {c.ties.length > 0 && <div data-testid="npc-card-ties">{c.ties.map((t, i) => (t.direction === 'own' ? (
+          {has('npcs.ties') && c.ties.length > 0 && <div data-testid="npc-card-ties">{c.ties.map((t, i) => (t.direction === 'own' ? (
             <Line key={`tie-${i}`} label={t.kind ? tieKindShown(t.kind) : 'Tie'} data-tie-direction={t.direction}>
               {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}
             </Line>
@@ -185,9 +185,9 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
               {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}{t.kind ? ` holds a tie to them: ${tieKindShown(t.kind)}` : ' holds a tie to them'}
             </p>
           )))}</div>}
-          {onImports.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={onImports.structuralPosition} selfId={selfId} /></p>}
+          {has('npcs.constraint') && onImports.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={onImports.structuralPosition} selfId={selfId} /></p>}
           {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={constraintShown(onImports.activeConstraint || npc.activeConstraint, settlement)} selfId={selfId} /></FieldWords></Line>}
-          {c.wants.length > 0 && (
+          {has('npcs.wants') && c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}
           {c.standingWords && <Line label={c.standingWords.startsWith('first of') ? 'Standing' : 'Their power'}><PeopleMentions text={c.standingWords} selfId={selfId} /></Line>}
@@ -289,3 +289,4 @@ import { orderByName } from '../../../design/organic/lookOrder.js'; import { nam
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { curlyNode } from '../../organic/curlyNode.js'; import { withStop } from '../../../domain/display/townText.js';
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

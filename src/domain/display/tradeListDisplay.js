@@ -1099,6 +1099,7 @@ import { crisisOf } from '../facts/crisisKind.js';
  * @returns {{ exports: string[], arriving: string[], imports: string[], needed: string[], local: string[], tradeStopped: boolean }}
  */
 export function tradeListsAsPrinted(settlement, options = {}) {
+  const drawn = drawnForReader(settlement, 'reader:trade'); if (drawn !== undefined) return readersTradeOf(drawn, tradeStoppedHere(settlement));
   const { arriving, needed } = importsAsPrinted(settlement);
   const tradeStopped = tradeStoppedHere(settlement);
   return { exports: exportsAsPrinted(settlement, options), arriving, imports: tradeStopped ? [] : arriving, needed, local: localProductionAsPrinted(settlement, options), tradeStopped };
@@ -1454,3 +1455,9 @@ function sourceGoneHere(settlement, raw, side) {
   return sourceGoneOf(settlement, label.replace(/_/g, ' '), { failed: failedGroundsOf(settlement), arriving, sold: side === 'exports' });
 }
 import { sourceGoneOf } from '../supply/sourceGone.js';
+import { drawnForReader, drawnStrings } from './readersCopyMark.js';
+/** The three lists of a reader's copy, as drawn. @param {any} drawn @param {boolean} tradeStopped */
+function readersTradeOf(drawn, tradeStopped) {
+  const [exports, arriving, local] = ['exports', 'imports', 'local'].map((key) => drawnStrings(drawn?.[key]));
+  return { exports, arriving, imports: tradeStopped ? [] : arriving, needed: /** @type {string[]} */ ([]), local, tradeStopped };
+}

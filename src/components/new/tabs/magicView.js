@@ -49,7 +49,7 @@ export const LEANS_ON_CASTERS = 'This place leans on its spellcasters: some of w
  * Services and nowhere else, so the row "Price" is left out here; an older settlement, which states none, keeps it.
  * @template {string} K @param {unknown} settlement @param {ReadonlyArray<K>} keys @returns {K[]}
  */
-export const facetsShownOf = (settlement, keys) => keys.filter((key) => key !== 'cost' || !hasGoodsAccount(settlement));
+export const facetsShownOf = (settlement, keys) => isReadersCopy(settlement) ? keys.filter((key) => drawnForReader(settlement, 'reader:magic')?.facets?.[key] != null) : keys.filter((key) => key !== 'cost' || !hasGoodsAccount(settlement));
 
 /**
  * WHETHER A ROLE ROW CAN PRINT (W2-C-LEAVES-SIDE item 7; BAR2-LABELS LB1): "absent" only where the record holds nothing
@@ -67,6 +67,7 @@ function roleRowShown(settlement, role, band) {
  * @param {any} settlement @param {{ publicDossier: boolean, playerView: boolean }} views
  */
 export function magicOf(settlement, { publicDossier, playerView }) {
+  const drawn = drawnForReader(settlement, 'reader:magic'); if (drawn !== undefined) return readersMagicOf(settlement, drawn);
   const posture = deriveMagicPosture(settlement);
   if (!posture.available) return { posture };
   // THE ONE RELIANCE READING DECIDES THE BLOCK (lane MAGIC, chair ruling 2, 2026-11-03).
@@ -87,8 +88,18 @@ export function magicOf(settlement, { publicDossier, playerView }) {
   return { posture, reliance, supply, relyFor, magicLine, magicFrozen, deity, magicCoupling };
 }
 
+/** Magic as it was drawn for a reader's copy: how common it is, the law, who controls it, its cost, how the faith sees it; nothing of what leans on it. */
+function readersMagicOf(settlement, drawn) {
+  const posture = { available: drawn?.available === true, magicExists: drawn?.exists === true, display: String(drawn?.display ?? ''), roleLines: [], roles: {}, ...drawn?.facets };
+  if (!posture.available) return { posture };
+  return {
+    posture, reliance: { shown: false, word: '', reliesOnMagic: false }, supply: { statable: false }, relyFor: '', magicLine: null, magicFrozen: false,
+    deity: settlement?.config?.primaryDeitySnapshot || null, magicCoupling: Array.isArray(drawn?.coupling) ? drawn.coupling.filter((/** @type {unknown} */ line) => typeof line === 'string') : [],
+  };
+}
+
 /** A facet's value (L1c, HR2: religious acceptance through its two readers). @param {any} settlement @param {any} posture @param {string} key */
-export const facetValueOf = (settlement, posture, key) => (key === 'religiousAcceptance'
+export const facetValueOf = (settlement, posture, key) => (isReadersCopy(settlement) ? posture[key] : key === 'religiousAcceptance'
   ? religiousAcceptanceShown(settlement, religiousAcceptanceUnderHeresy(settlement, posture[key])) : key === 'institutionalControl' ? controlHeldBy(posture) : posture[key]);
 
 /**
@@ -127,3 +138,4 @@ export const dependenceNotesOf = (settlement) => joinedByNote(orderByName(chains
   .map((/** @type {any} */ c) => [c, magicNoteShown(c, settlement)]).filter(([, note]) => note)
   .map(([c, note]) => ({ label: String(printedName(chainPrintName(c, settlement).label)), note })), ({ label }) => label));
 import { chainsOnPage } from '../../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+import { drawnForReader, isReadersCopy } from '../../../domain/display/readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves

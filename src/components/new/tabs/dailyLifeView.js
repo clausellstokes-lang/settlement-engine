@@ -41,8 +41,8 @@ export function foodLabelOf(shown) {
  * @param {any} ctx the settlement's context with `hasSurplus` @param {string} foodLabel
  * @returns {Array<{ label: string, value: string }>}
  */
-export function anchorFactsOf(ctx, foodLabel) {
-  const rows = [{ label: 'Food security', value: foodLabel }];
+export function anchorFactsOf(ctx, foodLabel, food = true) {
+  const rows = food ? [{ label: 'Food security', value: foodLabel }] : [];
   if (ctx.tradeRoute) rows.push({ label: 'Trade route', value: String(tokenCase(ctx.tradeRoute)) });
   if (ctx.culture && ctx.culture !== 'random') rows.push({ label: 'Culture', value: titleWords(ctx.culture) });
   if (ctx.stressTypes.length > 0) rows.push({ label: ctx.stressTypes.length > 1 ? 'Active crises' : 'Active crisis', value: orderByName(ctx.stressTypes.map(crisisNameOf), (w) => w).join(', ') });

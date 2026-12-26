@@ -154,7 +154,7 @@ function withoutRungs(desk, keys) {
  * @param {{publicDossier?: boolean, memberOverrides?: any}} [gate] the save boundary passes none: the owner draws. A
  *   caller that says `publicDossier: true` gets every site SILENT, as the readers' gate rules. `memberOverrides`: the
  *   share's stored overrides, read off the row by the save (THE LIFT, N-145); none lifts no rumour.
- * @returns {{v: string, law: number, blocks: Record<string, unknown>, ownWords?: Record<string, true>}|null} null with no record, or for a
+ * @returns {{v: string, law: number, blocks: Record<string, unknown>, reader?: Record<string, unknown>, ownWords?: Record<string, true>}|null} null with no record, or for a
  *   phantom stub
  */
 export function composePublicProse(settlement, { publicDossier = false, memberOverrides = null } = {}) {
@@ -162,6 +162,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // A phantom counterparty is EM-F1's frozen five-key stub, not a dossier: nothing is shared
   // from it, so the save stamps nothing and its persisted shape stays the mint's.
   if (isPhantomRecord(settlement)) return null;
+  if (isReadersCopy(settlement)) return settlement.publicProse; // a settlement taken from a shared page keeps the words it came with: what they were chosen by did not come
   // ONE 4: what is composed here is served, so every block is drawn from the reader's face of the town, the maker's hides with it
   const faced = withoutStandingless(readerFaceOf(settlement));
   const facedOverrides = readerFaceOverridesOf(memberOverrides, settlement);
@@ -191,7 +192,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   }
   // S-D-Y1-e: the DM's own words, as fixed keys (`display/ownWords.js`), read from the owner's ledger (the save boundary is the
   // one caller: `lib/saves.js`; no caller composes on a reader's record, so the reader's-compose arm was dead and is gone)
-  return { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: aliasRepeatedRungs(blocks), ownWords: ownWordsStampOf(settlement) }; // FIGURES: the stamp's law
+  return { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: aliasRepeatedRungs(blocks), reader: readersWordsOf(faced, blocks, ctx.servedRecord), ownWords: ownWordsStampOf(settlement) }; // FIGURES: the stamp's law
 }
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
 
@@ -238,3 +239,4 @@ function withoutStandingless(town) {
   if (!Array.isArray(rows) || !rows.length || rows.some((row) => row?.hidden !== true && ['number', 'string'].includes(typeof row?.power))) return town;
   return { ...town, powerStructure: { ...town.powerStructure, factions: [] } };
 }
+import { readersWordsOf } from './readersWords.js'; import { isReadersCopy } from '../../domain/display/readersCopyMark.js'; // what only the GM sees; at the END, so no cited line moves

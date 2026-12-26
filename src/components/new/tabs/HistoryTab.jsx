@@ -100,7 +100,7 @@ function TensionVoice({ id }) {
  * The tension's plot hooks live on the Plot Hooks tab (X-2).
  */
 export function TensionRow({t, settlement}) {
-  const stands = useFieldStands();
+  const stands = useFieldStands(); const has = useReaderHas();
   if (isNameOnlyCard('tension', t)) return <NameOnlyCard kind="tension" card={t} className="lk-history-tension" />;
   const v = tensionOf(t, settlement);
   // the tension's part is its eye's address; a tension kept as a bare sentence has none, so it takes no mark (K4b)
@@ -108,7 +108,7 @@ export function TensionRow({t, settlement}) {
   const desc = address && typeof t?.description === 'string' ? ['description'] : null;
   return (
     <Entry className="lk-history-tension" name={address ? <>{v.label}<PartMarks address={address} label={v.label} eye quill={!!desc} /></> : v.label}
-      particulars={v.sevOne && <span className="lk-history-scale">{v.sevOne}</span>}>
+      particulars={v.sevOne && has('history.weight') && <span className="lk-history-scale">{v.sevOne}</span>}>
       {(!desc || stands(address, desc)) && <p>{desc ? <FieldWords part={address} field={desc}><HistoryMentions text={v.text}/></FieldWords> : <HistoryMentions text={v.text}/>}</p>}
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
       {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
@@ -123,7 +123,8 @@ export function TensionRow({t, settlement}) {
  * 2026-12-21, "Remember there are no collapsible in the dossier."), and a link inside it follows its own address.
  */
 export function HistoryEventCard({evt, h}) {
-  const v = eventOf(evt, h);
+  const told = eventOf(evt, h);
+  const has = useReaderHas(); const v = { ...told, open: told.open && has('history.legacy'), effects: has('history.effects') ? told.effects : null, sev: has('history.weight') ? told.sev : null };
   const stands = useFieldStands();
   // the event's part is its eye's address (K4b: never its place in the list)
   const address = cardPartAddress('event', evt);
@@ -174,7 +175,7 @@ export function HistoryEventCard({evt, h}) {
 // re-styled was the Chronicle feed's first eight rows, so it is cut and the Chronicle tab
 // is the feed's one home. The router may still pass `recentEvents`; nothing reads it.
 export function HistoryTab({settlement:r, narrativeNote, onReroll, rerollRests = false, publicDossier = false, playerView = false}) {
-  const stands = useFieldStands();
+  const stands = useFieldStands(); const has = useReaderHas(); // what only the GM sees
   // DS-GEN-9 (who this town is, and the one event it is still explained by), DS-GEN-14
   // (founded once, grown since) and DS-GEN-16 (what the record still carries forward).
   // ⭐ MEMOISED, AND ABOVE THE EARLY RETURN (ARCH §4.1, X-F9, SEAM car 3g): from car 3 this
@@ -242,7 +243,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, rerollRests =
         {strip&&<div data-testid="history-timeline" className="lk-history-strip">
           <Timeline from="Founded" to="Now" points={strip.points.map((p)=>({
             at: p.at, chars: p.words.length,
-            label: <span title={p.title} className={p.open ? 'lk-history-open' : undefined}>{p.words}</span>,
+            label: <span title={p.title} className={p.open && has('history.legacy') ? 'lk-history-open' : undefined}>{p.words}</span>,
           }))} />
         </div>}
         <div className="lk-history-annals">
@@ -250,7 +251,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, rerollRests =
         </div>
         {/* ── DS-GEN-16 (history.legacy): the recent blow in living memory and the record's
             past-to-present link, UNDER the events they name (X-16). W5 construction 2026-11-07. */}
-        {legacyLines.length>0&&<HistoryProse lines={legacyLines} settlementName={r.name} tier={r.tier}/>}
+        {has('history.legacy')&&legacyLines.length>0&&<HistoryProse lines={legacyLines} settlementName={r.name} tier={r.tier}/>}
       </SectionFold>}
     </Surface>
   );
@@ -269,3 +270,4 @@ import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row
 import { OFF_THE_RECORD } from '../../../copy/offTheRecord.js'; // at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
 import { sideShown } from '../../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

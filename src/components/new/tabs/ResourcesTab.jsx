@@ -250,7 +250,7 @@ export function ledgerEntriesOf(r) {
  * @param {{ settlement: any, narrativeNote?: string|null, publicDossier?: boolean, playerView?: boolean }} props
  */
 export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = false, playerView = false }) {
-  const res = r?.resourceAnalysis;
+  const res = r?.resourceAnalysis; const has = useReaderHas(); // what only the GM sees
   if (!res) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No resources recorded.</p></Surface>;
   const deskProse = economyDeskRead(r, { publicDossier, playerView, publicSite: 'economy:resources', tier: r?.tier });
   const gapLines = resourceGapLines(r);
@@ -258,6 +258,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
   const strengths = strengthsOf(r);
   const g = groundsOf(r);
   const exportsShown = exportsOf(res, r);
+  const around = has('resources.value') ? g.available : orderByName([...g.abundant, ...g.available], (rk) => g.fmtKey(rk)); // a reader's grounds in one list, unrated
   const any = groups.unexploited.length > 0 || groups.partial.length > 0 || groups.full.length > 0 || groups.failed.length > 0;
 
   return (
@@ -269,7 +270,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
         {strengths.length > 0 && <Roll beside label="What the land offers" items={strengths} />}
       </section>
 
-      {any && (
+      {any && has('resources.workings') && (
         <SectionFold head={RESOURCES_HEADS['resources-exploitation']} id="resources-exploitation">
           {groups.unexploited.map((e) => <LedgerCard key={e.key} {...e.props} />)}
           {groups.partial.map((e) => <LedgerCard key={e.key} {...e.props} />)}
@@ -278,27 +279,27 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
         </SectionFold>
       )}
 
-      <LedgerLines mount={GROUND_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.strategicValue, deskProse.exploitation, deskProse.resourceCondition]} />
+      {has('resources.workings') && <LedgerLines mount={GROUND_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.strategicValue, deskProse.exploitation, deskProse.resourceCondition]} />}
 
-      {g.shown && (
+      {(has('resources.spent') ? g.shown : around.length > 0 || commoditiesListed(r).length > 0) && (
         <SectionFold head={RESOURCES_HEADS['resources-nearby']} id="resources-nearby">
           {/* the states from the richest down, which is A to Z by their labels too (LISTS 2, Part 10) */}
-          {g.abundant.length > 0 && <Roll beside label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
-          {g.available.length > 0 && <Roll beside label="Available" items={g.available.map((rk) => groundItem(g, rk))} />}
-          {g.depleted.length > 0 && <Roll beside label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
+          {has('resources.value') && g.abundant.length > 0 && <Roll beside label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
+          {around.length > 0 && <Roll beside label="Available" items={around.map((rk) => groundItem(g, rk))} />}
+          {has('resources.spent') && g.depleted.length > 0 && <Roll beside label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
           {commoditiesListed(r).length > 0 && (
-            <Roll beside label="Raw commodities" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+            <Roll beside label="Raw commodities" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed && has('resources.spent') ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
         </SectionFold>
       )}
 
-      {gapLines.length > 0 && (
+      {gapLines.length > 0 && has('resources.gaps') && (
         <SectionFold head={RESOURCES_HEADS['resources-gaps']} id="resources-gaps">
           {gapLines.map((gap, i) => <Entry key={i} name={null} todayStripe={gapStripeOf(gap.severity)}>{gap.impact}</Entry>)}
         </SectionFold>
       )}
 
-      {exportsShown.length > 0 && (
+      {exportsShown.length > 0 && has('resources.value') && (
         <SectionFold head={RESOURCES_HEADS['resources-exports']} open={false} id="resources-exports">
           {/* X-50, a sentence once on a tab (row 633 made this line a sentence): it stands under the first entry it is true of. */}
           {exportsShown.map((e, i) => (
@@ -307,7 +308,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
         </SectionFold>
       )}
 
-      {res.featureEffects?.length > 0 && (
+      {res.featureEffects?.length > 0 && has('resources.value') && (
         <SectionFold head={RESOURCES_HEADS['resources-effects']} open={false} id="resources-effects">
           {orderByName(res.featureEffects, (e) => String(e.feature ?? '')).map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect || e.description}</p>)}
         </SectionFold>
@@ -319,3 +320,4 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 export default React.memo(ResourcesTab);
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

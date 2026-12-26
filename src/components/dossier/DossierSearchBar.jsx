@@ -19,7 +19,7 @@
  * the sheet (organicChrome.css), named "Clear search" as before.
  */
 import { useEditKit } from '../editKit/EditKitContext.jsx'; import { usedTool } from '../../lib/usage.js';
-import { useMemo } from 'react';
+import { useContext, useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -50,7 +50,7 @@ const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeigh
 export default function DossierSearchBar({ query, onQueryChange, settlement, tabs, publicDossier = false, playerView = false, onOpenTab }) {
   const { index, navigateToEntity } = useDossierEntities();
   const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads
-  const customTraditions = useStore(shownCustomTraditions);
+  const customTraditions = useStore(shownCustomTraditions); const { fromBefore = false } = useContext(ReaderRulesContext);
   const active = isSearchActive(query);
   // "Jump to" and "Actions" stand at the line's end on a phone: the hint is printed whole without its example, and on the narrowest as its first word
   const narrow = useIsMobile(480);
@@ -58,13 +58,13 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   const tabIds = (tabs || []).map((t) => t.id).join(' ');
   // The example: a common word this search finds on this page for this reader (dossierSearchExample.js), else none.
   const example = useMemo(() => searchExampleFor(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }),
-    { publicDossier, playerView }, { tabs: tabIds ? tabIds.split(' ') : [], customTraditions, nameSource: settlement }),
-  [settlement, publicDossier, playerView, tabIds, customTraditions]);
+    { publicDossier, playerView, fromBefore }, { tabs: tabIds ? tabIds.split(' ') : [], customTraditions, nameSource: settlement }),
+  [settlement, publicDossier, playerView, fromBefore, tabIds, customTraditions]);
 
   // Enter: the best object of the best group. An indexed entity lands on its own card (the
   // navigator switches tab, focuses and scrolls); anything else opens its owning tab.
   const openBest = () => {
-    const { groups } = searchDossier(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), query, { publicDossier, playerView }, // SURVEY S-A-2
+    const { groups } = searchDossier(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), query, { publicDossier, playerView, fromBefore }, // SURVEY S-A-2
       { tabs: (tabs || []).map((t) => t.id), customTraditions });
     const best = groups[0]?.objects[0];
     usedTool('dossier_search', best ? 'found' : 'nothing_found'); if (!best) return;
@@ -104,3 +104,4 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
     </Surface>
   );
 }
+import { ReaderRulesContext } from '../new/readerRules.js'; // who reads; at the end of the file, so no cited line moves

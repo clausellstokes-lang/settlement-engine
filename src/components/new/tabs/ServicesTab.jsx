@@ -71,7 +71,8 @@ function BillLines({ mount, rungs, settlementName, tier }) {
 export function Service({ svc, sets, settlement, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
-  const { displayName, desc, provider, isCustom, status, price } = rowOf(svc, sets, settlement);
+  const { displayName, desc, provider, isCustom, status: supply, price: priced } = rowOf(svc, sets, settlement);
+  const has = useReaderHas(); const status = has('services.supply') ? supply : null; const price = priced && !has('services.reason') ? priced.split('. ')[0] : priced; // what only the GM sees
   return (
     <div ref={focusRef} className="lk-services-at" data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"
@@ -107,7 +108,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   const audience = publicDossier || playerView ? 'player' : 'owner';
   const entries = useMemo(() => serviceEntriesOf(settlement, audience, storedServices), [storedServices, settlement, audience]);
   const services = entries.services;
-  const [closed, setClosed] = useState(() => new Set());
+  const [closed, setClosed] = useState(() => new Set()); const has = useReaderHas();
   const root = useRef(null);
   const { hasServices } = entries;
   // A FOLD'S STATE, READ FROM THE PAGE: each category is a <details>; its toggle (which does not bubble) is caught on the
@@ -152,23 +153,23 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
         <div className="lk-services-head">
           {b.hasCustom && <span className="lk-services-hint">✦ Custom content</span>}
         </div>
-        {b.ordinaryLine && <p className="lk-services-line lk-i" data-testid="services-ordinary-times">{b.ordinaryLine}</p>}
+        {b.ordinaryLine && has('services.supply') && <p className="lk-services-line lk-i" data-testid="services-ordinary-times">{b.ordinaryLine}</p>}
         <>
-          {b.missing.length > 0 && <p className="lk-services-line"><strong>Usual in a {thorpePrinted(b.tier)}, missing here:</strong> {missingWords}.</p>}
-          <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.catalogStanding]} />
+          {b.missing.length > 0 && has('services.missing') && <p className="lk-services-line"><strong>Usual in a {thorpePrinted(b.tier)}, missing here:</strong> {missingWords}.</p>}
+          {has('services.standing') && <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.catalogStanding]} />}
           {b.catOrder.map((cat) => {
             const list = services[cat];
             if (!list?.length) return null;
             const meta = Ts[cat] || { label: cat };
             const cs = b.catStats[cat];
-            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.counts.map(({ words, ink }, n) => <span key={words}> <ClerksWord ink={ink}>{words}{n < cs.counts.length - 1 ? ',' : ''}</ClerksWord></span>)}</>;
+            const head = <>{tokenCase(meta.label)} ({cs.total}){(has('services.supply') ? cs.counts : []).map(({ words, ink }, n) => <span key={words}> <ClerksWord ink={ink}>{words}{n < cs.counts.length - 1 ? ',' : ''}</ClerksWord></span>)}</>;
             return (
               <div key={cat} data-cat={cat} className="lk-services-cat">
                 <SectionFold head={head} id={`svc-cat-${cat}`}>
                   {[...list].sort(b.cmp).map((svc, i) => (
                     <React.Fragment key={i}>
-                      <Service svc={b.shown(svc, failingAgain)} sets={b} settlement={settlement} />
-                      {deskProse.impairedService && b.impairedRow && b.impairedRow.cat === cat && b.impairedRow.svc === svc && (
+                      <Service svc={has('services.supply') ? b.shown(svc, failingAgain) : svc} sets={b} settlement={settlement} />
+                      {deskProse.impairedService && has('services.standing') && b.impairedRow && b.impairedRow.cat === cat && b.impairedRow.svc === svc && (
                         <div data-testid="services-impaired-house-line">
                           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.impairedService]} />
                         </div>
@@ -189,3 +190,4 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
 export default React.memo(ServicesTab);
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

@@ -19,7 +19,7 @@
 
 import { ArrowRight } from 'lucide-react';
 import OutputContainer from './OutputContainer.jsx';
-import { OwnWordsContext } from './editKit/OwnWordsContext.jsx';
+import { OwnWordsContext } from './editKit/OwnWordsContext.jsx'; import { FromBeforeContext } from './new/readerRules.js';
 import Button from './primitives/Button.jsx';
 import { TIER_LABELS } from './new/design.js';
 import { INK, BORDER, sans, serif_, SP, FS, swatch, PARCH, PARCH_100 } from './theme.js';
@@ -120,9 +120,9 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true,
           visitor facts through `rail` and `barVisit`; every other host hands
           neither, and its page is as it was. `sample`: the Gallery's page alone hands it, so that a sample settlement shared with its secrets
           shown stands with what is written for it (dossier/useSampleWords.js). */}
-      <OwnWordsContext.Provider value={ownWords}>
+      <OwnWordsContext.Provider value={ownWords}><FromBeforeContext.Provider value={dossier.fromBefore === true}>
         <OutputContainer settlement={settlement} readOnly playerView={!shareDm} rail={rail} barVisit={barVisit} barWord={barWord} sampleShared={sample && shareDm === true} />
-      </OwnWordsContext.Provider>
+      </FromBeforeContext.Provider></OwnWordsContext.Provider>
     </article>
   );
 }

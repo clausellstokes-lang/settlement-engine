@@ -50,6 +50,7 @@ export const USUAL_UNLESS_GIVEN = 'A price is given only where it is not the usu
  */
 export function pricesSaidOf(settlement) {
   if (!isRec(settlement) || !hasGoodsAccount(settlement)) return null;
+  const drawn = drawnForReader(settlement, 'reader:prices'); if (drawn !== undefined) return readersPricesOf(drawn);
   const derived = new Map(offerStepsOf(settlement).map((o) => [entryKey(o.name, o.institution), o]));
   const crises = stoppingCrisesOf(settlement);
   return (row) => {
@@ -83,4 +84,10 @@ function said(step, why, lack) {
 export function pricesShownOf(settlement) {
   const saidOf = pricesSaidOf(settlement);
   return saidOf && ((row) => saidOf(row)?.step ?? null);
+}
+import { drawnForReader } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves
+/** What a reader is told of a price: its word, and no reason. @param {any} drawn @returns {(row: any) => PriceSaid | null} */
+function readersPricesOf(drawn) {
+  const steps = new Map((Array.isArray(drawn) ? drawn : []).filter(isRec).map((row) => [entryKey(row.name, row.institution), row.step]));
+  return (row) => { const step = isRec(row) ? steps.get(entryKey(row.storedName ?? row.name, row.institution)) : null; return typeof step === 'string' ? said(priceStepOf(step), undefined, null) : null; };
 }

@@ -91,7 +91,7 @@ function isClosedPower(row) {
  * @template T @param {T} record @returns {T}
  */
 export function withPrintedFigures(record) {
-  if (!isRec(record)) return record;
+  if (!isRec(record) || isReadersCopy(record)) return record; // a reader's copy has no shares
   /** @type {Record<string, unknown>} */
   let out = record;
   const es = record.economicState;
@@ -102,3 +102,4 @@ export function withPrintedFigures(record) {
   if (powers) out = { ...out, powerStructure: { .../** @type {Record<string, unknown>} */ (ps), factions: powers } };
   return /** @type {T} */ (out);
 }
+import { isReadersCopy } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves

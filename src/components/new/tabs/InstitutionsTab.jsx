@@ -133,8 +133,8 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
 /** One house (InstitutionsTab :: InstitutionCard) as an entry. */
 export function House({ entry, ctx, kind, runAddress }) {
   const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
-  const { settlement, marks, audience, shared = false, canAuthor, powers, roster } = ctx;
-  const card = houseCardOf(entry, { settlement, crisisMark: marks.markOf(inst), audience, institutionDescription });
+  const { settlement, audience, shared = false, canAuthor, powers, roster } = ctx; const has = useReaderHas(); const marks = has('institutions.supply') ? ctx.marks : NO_MARKS; // what only the GM sees
+  const card = houseCardOf(entry, { settlement, crisisMark: marks.markOf(inst), audience, institutionDescription, ordinary: !has('institutions.supply') });
   const selfId = entityIdFor('institution', inst);
   const { ref: focusRef } = useEntityFocus(selfId);
   const backsQuill = useBacksQuillShown(); // TOWN SECOND 4, STEP 6: the Backs line's quill stands where the town's door does, wider than a phone
@@ -163,7 +163,7 @@ export function House({ entry, ctx, kind, runAddress }) {
       {others.map((o) => <React.Fragment key={o.id}>{', '}<EntityLink id={o.id} type="npc" fallback={o.name} verbatim style={LOOK_LINK_STYLE} />{o.tail}</React.Fragment>)}</p>
   ) : null;
   const lines = [];
-  if (!fabric && (backs.length > 0 || authored || mayEditBacks)) {
+  if (!fabric && has('institutions.backs') && (backs.length > 0 || authored || mayEditBacks)) {
     const said = [
       ...backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span>),
       ...(backs.length === 0 ? [<em key="nobody">nobody</em>] : []),
@@ -259,12 +259,12 @@ const FABRIC_LABEL = 'Everyday needs';
  */
 export function InstitutionsTab({ settlement, canAuthor = false, publicDossier = false, playerView = false }) {
   const { entries, houses, fabric, fabricRoll, ctx } = useMemo(() => housesPageOf(settlement, { publicDossier, playerView, canAuthor }), [settlement, publicDossier, playerView, canAuthor]);
-  const { marks } = ctx;
+  const { marks } = ctx; const has = useReaderHas();
   if (!entries.length) return <Surface as="article" className="lk-page lk-houses-page"><p className="lk-houses-line">No institutions recorded.</p></Surface>;
   return (
     <Surface as="article" className="lk-page lk-houses-page">
       <div className="lk-houses-head"><AddMark kind="institution" label={TOWN_PAGE_WORDS.changeInstitutions} /></div>
-      {marks.ordinaryLine && <p className="lk-houses-line lk-i">{marks.ordinaryLine}</p>}
+      {marks.ordinaryLine && has('institutions.supply') && <p className="lk-houses-line lk-i">{marks.ordinaryLine}</p>}
       <Roll entries={houses} ctx={ctx} />
       {fabric.length > 0 && (
         <>
@@ -428,3 +428,6 @@ import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; 
 import { goodsNeeding, defenceKindOf } from '../../../domain/display/houseWork.js'; // LINKS 2, point B; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves
+/** A house as it is, with nothing of what it lacks. */
+const NO_MARKS = Object.freeze({ markOf: () => null, pillOf: () => null, wordOf: () => null, ordinaryLine: null });

@@ -60,7 +60,7 @@ const OWNER_ONLY_SLOT = 'commoner_resentments_dm';
 export function DailyLifeTab({ settlement: r, _aiSettlement, narratedDay = null, publicDossier = false, playerView = false }) {
   const aiDailyLife = useLiveDailyLife(publicDossier || playerView) ?? narratedDay; // N-16: a reader's page draws from the record it is handed
   // THE OWNER'S OWN READ (never `publicDossier`, never `playerView`): the one read that carries the owner-only line.
-  const ownerRead = !publicDossier && !playerView;
+  const ownerRead = !publicDossier && !playerView; const has = useReaderHas(); // what only the GM sees
   // The page's slots, derived once from the settlement THIS PAGE IS HANDED (a shared read is handed the shared
   // document), once per render pass. A slot whose text is empty or "—" prints nothing. On the owner's read alone the
   // derivation is asked for the owner's audience (`deriveDailyLife(r, { audience: 'owner' })`, the module's one door to
@@ -97,7 +97,7 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, narratedDay = null,
   // ROUND THREE item 2b (the cut's #843 #1102 #1297: "Strained" under an active famine, "Tightening" beside "Secure"):
   // the fact prints the food label's ONE home (tonightSheet.js :: foodBandOf), the word the Tonight sheet and the Crisis
   // page print; an old record with no band prints the word the Overview prints.
-  const facts = anchorFactsOf(ctx, foodLabelOf(foodWordShown(r)));
+  const facts = anchorFactsOf(ctx, foodLabelOf(foodWordShown(r)), has('dailyLife.food'));
 
   return (
     <Surface as="article" className="lk-page lk-dailylife-page">
@@ -164,3 +164,4 @@ function withRecordSurplus(ctx, r) {
 }
 
 export default React.memo(DailyLifeTab);
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

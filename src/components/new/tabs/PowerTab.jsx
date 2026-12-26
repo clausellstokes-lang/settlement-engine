@@ -245,13 +245,13 @@ function groupSupportByBasis(support) {
 }
 
 /** PowerStrata :: TheFactions and FactionRow, each power an entry; its description and crisis note always beneath (NO FOLDS F10). */
-function TheFactions({ settlement, roster, reader, rowRefs, noShare = false, seatHead }) {
+function TheFactions({ settlement, roster, reader, rowRefs, noShare = false, seatHead, known = false }) {
   const own = useOwnEdit();
   if (!roster.length) return null;
   return (
     <div className="lk-power-roster">
-      <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
-        {rosterRowsOf(roster, settlement, (f) => !!own(cardPartAddress('faction', f), ['desc'])).map(({ row, at: i, shownAbove }) => (
+      <SectionFold head={`The Powers (${roster.length})${reader && !known && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
+        {(known ? knownRosterOf(roster, settlement) : rosterRowsOf(roster, settlement, (f) => !!own(cardPartAddress('faction', f), ['desc']))).map(({ row, at: i, shownAbove }) => (
           <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={shownAbove} reader={reader} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} seatHead={seatHead} onJump={jumpToPower} />
         ))}
       </SectionFold>
@@ -295,7 +295,9 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
   // floats it at the right of the first line), out of it last; its quill opens its description alone (QUILLS 1; its share is worked out),
   // and the powers' names, the ruler and the government change on the page "Change powers" of the bookmark's Actions (AddMark.jsx).
   const { editing } = useEditKit(); const own = useOwnEdit(); const says = usePowerSays(settlement, row.name); const hears = useHearsPowers(); // `says`, and why a power only could contend: for the audience of the voices alone
+  const has = useReaderHas(); // what only the GM sees
   if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard kind="faction" card={row.faction} className="lk-power-row" />;
+  if (!has('power.strength')) return <KnownPower settlement={settlement} row={row} rowRef={rowRef} served={isReadersCopy(settlement)} holds={row.powerRole === 'ruler'} kind={kindShownOf(settlement, row.name, row.archetype, reader)} ownName={<OwnName own={ownNameOf(settlement, row.name, { reader })} />} />;
   const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
   const members = membersByRank(settlement?.npcs || [], r.name);
   const memberCount = members.length;
@@ -483,7 +485,7 @@ function TheLadder({ settlement, factions, roster, publicDossier, playerView }) 
 export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publicDossier = false, playerView = false, worldState = null }) {
   // Dossier hyperlink focus (PowerTab's): a link to a power brings its roster row, always open (NO FOLDS F10), into view. N-17 point 4: on a
   // reader's page a target the store held at opening moves nothing (the old tab's own read, carried at the switch).
-  const focusedEntity = usePageFocusTarget();
+  const focusedEntity = usePageFocusTarget(); const has = useReaderHas(); // what only the GM sees
   const rowRefs = useRef([]);
   const focusFactionList = r?.factions || [];
   const focusIndex = focusedEntity?.id ? focusFactionList.findIndex((f) => factionIdFromName(f.faction) === focusedEntity.id) : -1;
@@ -517,7 +519,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const coupRiskSpoken = successionLines.length > 0;
   const captureSpoken = !!drawnCapture?.sentence;
   const reader = publicDossier || playerView;
-  const head = seatHeadOf(s, { reader });
+  const seen = seatHeadOf(s, { reader }); const head = has('power.strength') ? seen : headForReader(seen);
   const { powers, roster } = derivePowerStrata(s);
   const noShare = noShareOf(roster, reader); // P (EDIT TABS 4): no power of the readers' roster carries a share
   const seatPowers = seatPowersOf(powers, noShare);
@@ -536,24 +538,24 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
         {head && <SectionHead id="power-rulers">Who runs this settlement</SectionHead>}
         <WhoRuns parts={[
           ...headPartsOf(head, s, reader),
-          leg && { label: 'Public legitimacy', value: <Rating word={statusCase(leg.label)} level={leg.score} /> },
-          leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
-          ...standing,
-          drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />,
-          (accountShown || governanceAccount?.conflict) && <TheAccount key="account" account={accountShown} conflict={(governanceAccount.conflict && writtenFor(r, 'recentConflict')) || governanceAccount.conflict || ''} />,
+          has('power.standing') && leg && { label: 'Public legitimacy', value: <Rating word={statusCase(leg.label)} level={leg.score} /> },
+          has('power.standing') && leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
+          ...(has('power.standing') ? standing : []),
+          has('power.standing') && drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />,
+          has('power.standing') && (accountShown || governanceAccount?.conflict) && <TheAccount key="account" account={accountShown} conflict={(governanceAccount.conflict && writtenFor(r, 'recentConflict')) || governanceAccount.conflict || ''} />,
         ]} />
       </div>
-      <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
-      <TheFactions settlement={s} roster={roster} reader={reader} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
+      {has('power.contenders') && <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />}
+      <TheFactions settlement={s} roster={roster} known={!has('power.strength')} reader={reader} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
       {/* what is alive today stands before the long list of ties */}
-      <PowerConflicts settlement={s} reader={reader} />
-      <TheWeb groups={groups} />
-      <DeskBlock id="power-shape" head="How it is governed" lines={structureLines} settlement={s} />
+      {has('power.ties') && <PowerConflicts settlement={s} reader={reader} />}
+      {has('power.ties') && <TheWeb groups={groups} />}
+      {has('power.faults') && <><DeskBlock id="power-shape" head="How it is governed" lines={structureLines} settlement={s} />
       <DeskBlock id="power-succession" head="Rule and succession" lines={successionLines} settlement={s} />
-      <DeskBlock id="power-underside" head="Crime and the hall" lines={undersideLines} settlement={s} />
-      {!publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}
-      <DeskBlock id="power-blocs" head="Sides and combinations" lines={blocLines} settlement={s} />
-      {!noShare && <TheLadder settlement={s} factions={pf} roster={roster} publicDossier={publicDossier} playerView={playerView} />}
+      <DeskBlock id="power-underside" head="Crime and the hall" lines={undersideLines} settlement={s} /></>}
+      {has('power.behindTheSeat') && !publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}
+      {has('power.contenders') && <DeskBlock id="power-blocs" head="Sides and combinations" lines={blocLines} settlement={s} />}
+      {has('power.contenders') && !noShare && <TheLadder settlement={s} factions={pf} roster={roster} publicDossier={publicDossier} playerView={playerView} />}
     </Surface>
   );
 }
@@ -569,3 +571,4 @@ import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE 
 
 /** What stands after a power's name, in words and never a figure (whoRunsShown.js: "a little stronger than its own members make it"). @param {string} words */
 function inWords(words) { return words ? ` · ${words}` : ''; }
+import { useReaderHas } from '../readerRules.js'; import KnownPower from './power/KnownPower.jsx'; import { headForReader, isReadersCopy } from '../../../domain/display/gmOnly.js'; import { knownRosterOf } from './powerView.js'; // what only the GM sees; at the end of the file, so no cited line moves

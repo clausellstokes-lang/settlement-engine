@@ -35,12 +35,12 @@ import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 
 /**
  * @typedef {{ type: string, key: string, tab: string, id: string|null, names: unknown[], text: unknown[], kinds?: unknown[], prominence: number, raw: unknown, meta: Record<string, unknown> }} PageThing
- * @typedef {{ playerView?: boolean, publicDossier?: boolean }} Reader
+ * @typedef {{ playerView?: boolean, publicDossier?: boolean, fromBefore?: boolean }} Reader
  */
 
-/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
-function seatOf(view, reader) {
-  const head = seatHeadOf(view, { reader });
+/** @param {any} view @param {boolean} reader @param {boolean} kept what only the GM sees is kept back @returns {PageThing[]} */
+function seatOf(view, reader, kept) {
+  const seen = seatHeadOf(view, { reader }); const head = kept ? headForReader(seen) : seen;
   if (!head) return [];
   const holder = head.ruler ? rulingChainOf(view).npc?.name || head.ruler.name : null;
   return [{
@@ -69,8 +69,8 @@ function rumoursOf(view, reader) {
 export const TRADE_HEADS = Object.freeze({ exports: 'Exports', imports: 'Imports', local: 'Produced locally', needed: 'Needed, and not brought in', transit: 'Brought in and sold on' });
 const upperFirst = (/** @type {string} */ s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
-function goodsOf(view, reader) {
+/** @param {any} view @param {boolean} reader @param {boolean} kept what only the GM sees is kept back @returns {PageThing[]} */
+function goodsOf(view, reader, kept) {
   const eco = view?.economicState;
   if (!eco) return [];
   const lists = tradeListsAsPrinted(view, { audience: reader ? 'player' : 'owner' });
@@ -78,7 +78,7 @@ function goodsOf(view, reader) {
   const goods = new Map();
   const route = String(eco.tradeAccess || 'road').replace(/_/g, ' ');
   const put = (/** @type {unknown} */ word, /** @type {string[]} */ heads, /** @type {boolean} */ travels) => {
-    const good = upperFirst(String(word ?? '').trim());
+    const good = upperFirst(String((kept ? goodForReader(word) : word) ?? '').trim());
     if (!good) return;
     const row = goods.get(good.toLowerCase()) || { good, heads: [], route: '' };
     for (const h of heads) if (!row.heads.includes(h)) row.heads.push(h);
@@ -87,11 +87,11 @@ function goodsOf(view, reader) {
   };
   for (const raw of lists.exports) {
     const mark = tradeMarkOf(raw);
-    put(goodNamePrinted(tradeMarkOf(tradePillWord(raw, 'exports')).label), mark.kinds.includes('transit') ? [TRADE_HEADS.exports, TRADE_HEADS.transit] : [TRADE_HEADS.exports], true);
+    put(goodNamePrinted(tradeMarkOf(tradePillWord(raw, 'exports')).label), mark.kinds.includes('transit') && !kept ? [TRADE_HEADS.exports, TRADE_HEADS.transit] : [TRADE_HEADS.exports], true);
   }
   if (!lists.tradeStopped) for (const raw of lists.arriving) put(goodNamePrinted(tradePillWord(raw, 'imports')), [TRADE_HEADS.imports], true);
   for (const raw of lists.local) put(printedName(goodNamePrinted(String(raw).replace(/_/g, ' '))), [TRADE_HEADS.local], false);
-  for (const name of neededNamesOf(lists.needed)) put(name, [TRADE_HEADS.needed], false);
+  if (!kept) for (const name of neededNamesOf(lists.needed)) put(name, [TRADE_HEADS.needed], false);
   return [...goods.values()].map((row, i) => ({
     // what stands in brackets only explains the good: "timber (for large vessels)" is a timber
     type: 'good', key: `good:${i}`, tab: 'economics', id: null, names: [row.good.replace(/\s*\([^()]*\)\s*$/, '') || row.good], text: [row.good, row.route], kinds: row.heads, prominence: row.heads.length, raw: row, meta: { at: TRADE_PLACE },
@@ -103,10 +103,10 @@ export const FORCE_GROUPS = Object.freeze([
   ['fortifications', 'Fortifications'], ['standing', 'Local forces'], ['contracted', 'Contracted forces'], ['charter', 'Monster response'], ['arcane', 'Arcane defence'],
 ]);
 
-/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
-function forcesOf(view, reader) {
+/** @param {any} view @param {boolean} reader @param {boolean} kept what only the GM sees is kept back @returns {PageThing[]} */
+function forcesOf(view, reader, kept) {
   const groups = /** @type {Record<string, any[]>} */ (/** @type {unknown} */ (deriveArmedForces(view)));
-  return FORCE_GROUPS.flatMap(([key, label]) => (groups[key]?.length ? [{
+  return FORCE_GROUPS.flatMap(([key, label]) => (groups[key]?.length && (!kept || READER_FORCES.includes(key)) ? [{
     type: 'force', key: `force:${key}`, tab: 'defense', id: null, names: [label],
     text: groups[key].flatMap((i) => [institutionDisplayNameShownIn(i, /** @type {never} */ (view)), institutionDescShown(i, view, { audience: reader ? 'reader' : 'owner' })]),
     prominence: groups[key].length, raw: { label, members: groups[key] }, meta: { at: forceAddressOf(label) },
@@ -143,9 +143,10 @@ function crisesOf(view, reader) {
  * @param {unknown} view @param {Reader} viewer @returns {PageThing[]}
  */
 export function thingsOnPages(view, viewer) {
-  const reader = viewer.playerView === true || viewer.publicDossier === true;
+  const reader = viewer.playerView === true || viewer.publicDossier === true; const kept = isReader(viewer); // what only the GM sees
   return [seatOf, goodsOf, forcesOf, crisesOf, rumoursOf].flatMap((family) => {
     // a list its own page cannot read (a record saved broken) is no list to search, and must not take the search line down with it
-    try { return family(view, reader); } catch { return []; }
+    try { return family(view, reader, kept); } catch { return []; }
   });
 }
+import { READER_FORCES, goodForReader, headForReader, isReader } from '../display/gmOnly.js'; // at the end of the file, so no cited line moves

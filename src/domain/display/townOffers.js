@@ -217,6 +217,7 @@ const LAND_GOVERNORS = Object.freeze(DERIVED_OFFERS.filter((d) => d.key === 'lan
  * @returns {TownOffer[]}
  */
 function derivedOffersOf(record, stored, audience) {
+  const drawn = drawnForReader(record, 'reader:offers'); if (drawn !== undefined) return drawnOffersOf(record, drawn);
   const houses = housesOf(record);
   if (houses.size === 0) return [];
   const names = new Set(stored.map((r) => r.name.trim().toLowerCase()));
@@ -349,4 +350,10 @@ function servicesWithDerived(record, services, audience) {
     list.push({ name: row.name, desc: row.desc, institution: row.institution, derived: true });
   }
   return out;
+}
+import { drawnForReader } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves
+/** The derived rows drawn for a reader, each of a house that stands on the page. @param {any} record @param {any} drawn @returns {any[]} */
+function drawnOffersOf(record, drawn) {
+  const names = new Set((Array.isArray(record?.institutions) ? record.institutions : []).map((/** @type {any} */ i) => i?.name).filter((/** @type {unknown} */ n) => typeof n === 'string'));
+  return (Array.isArray(drawn) ? drawn : []).filter((row) => row && typeof row.name === 'string' && typeof row.category === 'string' && names.has(row.institution)).map((row) => ({ ...row, desc: String(row.desc ?? '') }));
 }

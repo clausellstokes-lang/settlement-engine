@@ -35,6 +35,7 @@ function Facet({ facetKey, label, value }) {
  *   Both are threaded from OutputContainer's magic case.
  */
 export default function MagicTab({ settlement, publicDossier = false, playerView = false }) {
+  const has = useReaderHas(); // what only the GM sees
   if (!settlement) return <Surface as="article" className="lk-page lk-magic-page"><p className="lk-magic-line">No magic recorded.</p></Surface>;
   const m = magicOf(settlement, { publicDossier, playerView });
   const { posture } = m;
@@ -43,7 +44,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
     return <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab"><p className="lk-magic-line">No magic recorded.</p></Surface>;
   }
   const { reliance, supply, relyFor, magicLine, magicFrozen, deity, magicCoupling } = m;
-  const facets = facetsShownOf(settlement, FACET_ORDER);
+  const facets = facetsShownOf(settlement, FACET_ORDER).filter((key) => key !== 'risk' || has('magic.risk'));
 
   return (
     <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab">
@@ -65,7 +66,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
           </section>
 
           {/* The four uses of magic (sheet 10, row 1133), each drawn as the lines above: label and value. */}
-          <section className="lk-block">
+          {has('magic.uses') && <section className="lk-block">
             <SectionHead id="magic-roles-head">Uses of magic</SectionHead>
             <div data-testid="magic-roles" className="lk-fields">
               {roleLinesOf(settlement, posture).map(({ label, value }) => (
@@ -75,11 +76,11 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
                 </div>
               ))}
             </div>
-          </section>
+          </section>}
 
           {/* RELIANCE ON MAGIC (T2-15; sheet 10, row 1136): the one reading in bold, then what the record says of it,
               UNDER the role bands it frames (the block law, X-16). */}
-          {((reliance.shown && supply.statable) || magicFrozen || magicLine) && (
+          {has('magic.reliance') && ((reliance.shown && supply.statable) || magicFrozen || magicLine) && (
             <section className="lk-block" data-testid="magic-dependence">
               <SectionHead id="magic-dependence-head">Reliance on magic</SectionHead>
               {reliance.shown && supply.statable && (
@@ -117,3 +118,4 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
     </Surface>
   );
 }
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

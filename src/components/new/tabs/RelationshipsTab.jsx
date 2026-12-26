@@ -85,7 +85,7 @@ function NeighbourFact({ label, words, selfId }) {
  * always shown (NO FOLDS 1). The local person of a connection links to their card.
  */
 export function NeighbourEntry({ link, settlement }) {
-  const { index } = useDossierEntities();
+  const { index } = useDossierEntities(); const has = useReaderHas(); // what only the GM sees
   const { label } = neighbourWordsOf(link);
   const neighbourId = neighbourIdFor(link);
   const { ref: cardRef, isFocused } = useEntityFocus(neighbourId);
@@ -106,7 +106,7 @@ export function NeighbourEntry({ link, settlement }) {
           <NeighbourFact label="Diplomatic status" words={link.diplomaticStatus ? [link.diplomaticStatus] : []} selfId={neighbourId} />
           <NeighbourFact label="Tensions" words={link.tensions} selfId={neighbourId} />
           <NeighbourFact label="Opportunities" words={link.opportunities} selfId={neighbourId} />
-          {link.npcConnections?.length > 0 && <div className="lk-relationships-list">
+          {has('relationships.contacts') && link.npcConnections?.length > 0 && <div className="lk-relationships-list">
             <p className="lk-entry__label">Contacts</p>
             {orderByName(link.npcConnections, (conn) => conn.primaryNPCName).map((conn, i) => {
               const lines = connectionLinesOf(conn, link, settlement);
@@ -215,14 +215,15 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
   // and the cards cannot describe two different sets. STILL ABOVE THE `!r` EARLY RETURN (ARCH §4.1,
   // X-F9): the assembler takes `!r` itself and answers the frozen silent lists. DS-REL-1
   // (`relationships.network`) is a GLANCE row by chair ruling (2026-10-30): the desk has no sentence here.
-  const entries = useMemo(() => relationshipsEntriesOf(r), [r]);
+  const entries = useMemo(() => relationshipsEntriesOf(r), [r]); const has = useReaderHas(); // what only the GM sees
   const relLists = entries.lists;
-  const crossConflicts = relLists.crossEngagements;
+  const crossConflicts = has('relationships.contacts') ? relLists.crossEngagements : [];
   const neighbours = relLists.neighbours;
 
   if (!r) return null;
 
-  const { rels, npcContacts, allSettlements, npcSettlement, hasAny } = entries.page;
+  const { rels: allRels, npcContacts: allContacts, allSettlements, npcSettlement, hasAny } = entries.page;
+  const rels = has('relationships.ties') ? allRels : []; const npcContacts = has('relationships.contacts') ? allContacts : [];
   const filteredRels = filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter);
   const reader = playerView || publicDossier;
 
@@ -312,3 +313,4 @@ import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE
 import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people
 import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { HOW_THE_CLERK_KNOWS } from '../../../copy/offTheRecord.js'; // at the end of the file, so no cited line moves
+import { useReaderHas } from '../readerRules.js'; // what only the GM sees; at the end of the file, so no cited line moves

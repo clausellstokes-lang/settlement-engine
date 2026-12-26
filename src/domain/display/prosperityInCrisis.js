@@ -92,6 +92,7 @@ const theNouns = (nouns) => listOf(nouns.map((n) => `the ${n}`));
  * @returns {string | null}
  */
 export function prosperityInCrisisLine(settlement) {
+  const drawn = drawnForReader(settlement, 'reader:before'); if (drawn !== undefined) return typeof drawn === 'string' ? drawn : null;
   const apart = crisisApartOf(settlement);
   if (!apart) return null;
   const { standing, shown, nouns, events } = apart;
@@ -123,3 +124,4 @@ export function laidByBeforeCrisis(settlement) {
 export function prosperityInCrisisLed(line) {
   return line ? `${LEAD_WORD}: ${line}` : null;
 }
+import { drawnForReader } from './readersCopyMark.js'; // a reader's copy says what was drawn for it; at the end of the file, so no cited line moves
