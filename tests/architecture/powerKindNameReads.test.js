@@ -132,7 +132,9 @@ const EXEMPT = Object.freeze({
   'src/generators/people/castPowers.js': { count: 2, reason: `${GENERATION}; the roster's members joined by name (291, the K3-3 key form)` },
   'src/generators/people/representatives.js': { count: 3, reason: 'routed (R2, the chair\'s ruling (4) of 20:17 UTC on 2026-11-29: the regen) — the dual hat\'s appointed seat: the record\'s seat answers first (the governments, ONE 7), then the governing row\'s stored kind.form.family, and APPOINTED_GOVERNMENTS over the name only where neither is stored; the noble\'s and the lord\'s names at birth (522, 523): the seat\'s kind answers where the record names one, the name only in a place born before' },
   'src/generators/power/claimStanding.js': { count: 1, reason: GENERATION },
-  'src/generators/power/conflictIssues.js': { count: 1, reason: GENERATION },
+  // R1 CRISIS (2026-12-25): the second read; a power of the crafts named anew loses the matters of the workshops, and is given no other for it
+  'src/generators/power/conflictIssues.js': { count: 2, reason: `${GENERATION}; ${NAMED('the power of the workshops, by its born name, after its category (economy)')}` },
+  'src/domain/dossier/plotHooks.js': { count: 1, reason: `${IDENTITY}: the power a famine raised, by the name it was born with (R1 CRISIS, 2026-12-25)` },
   'src/generators/power/conflicts.js': { count: 1, reason: GENERATION },
   'src/generators/power/factionStanding.js': { count: 5, reason: GENERATION },
   'src/generators/power/governanceNarrative.js': { count: 3, reason: GENERATION },

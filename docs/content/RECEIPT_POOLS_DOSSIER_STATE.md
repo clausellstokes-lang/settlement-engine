@@ -3537,14 +3537,16 @@ may not say the contract is failing unless the economic arm supplies that.
 6. `[visitor · crisis: under_siege · crisis: wartime]` With trouble at hand and no force to meet it, {settlement} leans on whoever owns a weapon and is willing to use it.
 
 **mercenary / contracted forces PRESENT** {colour}
-1. `[ledger]` Some of those who defend {settlement} are hired. They know their work and stay loyal until the contract ends.
-2. `[street · mercenary]` The town pays for some of its soldiers and knows which ones, and treats them accordingly.
-3. `[unfolding]` The hired companies at {settlement} are doing the job they were paid for, and their contracts will run out one day.
+1. `[ledger · no crisis: occupied]` Some of those who defend {settlement} are hired. They know their work and stay loyal until the contract ends.
+2. `[street · mercenary · no crisis: occupied]` The town pays for some of its soldiers and knows which ones, and treats them accordingly.
+3. `[unfolding · no crisis: occupied]` The hired companies at {settlement} are doing the job they were paid for, and their contracts will run out one day.
+4. `[ledger · crisis: occupied]` The hired companies are still in {settlement}, but the occupiers allow them no work.
 
 **charter hall PRESENT (specialist monster response)** {colour}
-1. `[ledger]` When ordinary arms are no use, {settlement} has people hired for the job under its charter for specialist work.
-2. `[street]` There is somewhere at {settlement} to take the problems that are no work for soldiers, and the town uses it more than it admits.
-3. `[visitor]` {settlement} keeps a chartered hall for trouble that ordinary arms cannot handle, and the hall is busy.
+1. `[ledger · no crisis: under_siege]` When ordinary arms are no use, {settlement} has people hired for the job under its charter for specialist work.
+2. `[street · no crisis: under_siege]` There is somewhere at {settlement} to take the problems that are no work for soldiers, and the town uses it more than it admits.
+3. `[visitor · no crisis: under_siege]` {settlement} keeps a chartered hall for trouble that ordinary arms cannot handle, and the hall is busy.
+4. `[ledger · crisis: under_siege]` Adventurers at {settlement} take no contracts while the siege lasts.
 
 **charter hall ABSENT where the country warrants one** {colour}
 1. `[ledger]` {settlement} has no specialists. Whatever comes out of the country is met by whoever is there, right for it or not.
@@ -3897,7 +3899,7 @@ street, the unfolding).
 5. `[street · no guardPresence]` With nobody at {settlement} paid to keep order, the hunger is policed by neighbours watching each other's doors.
 
 **override: UNDER OCCUPATION** {colour}
-1. `[ledger]` The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the people here could raise very little against them.
+1. `[ledger · no garrison]` The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the people here could raise very little against them.
 2. `[street]` The occupiers' troops at {settlement} protect it from everyone except the people who sent them.
 3. `[unfolding]` As long as the occupation lasts, {settlement}'s defence is someone else's to order.
 
@@ -7253,14 +7255,14 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 7. `[ledger · unrest · no threat · no danger coming · crisis: any]` {settlement} has its {defwork} to keep trouble out, but the trouble it has now is inside.
 
 **`WALLED-STRAINED`**
-1. `[ledger · watch · no soldiers · force: paid · no crisis: under_siege · no crisis: occupied]` {settlement} can pay to keep its {defwork} in repair but not much more, so the defences stand and too few people man them.
-2. `[unfolding · force: volunteers · no crisis: under_siege · no crisis: occupied]` Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, though it keeps its {defwork} in repair.
+1. `[ledger · watch · no soldiers · force: paid · no crisis: under_siege · no crisis: occupied]` {settlement} keeps its {defwork} standing as far as the money goes, and too few people man the defences.
+2. `[unfolding · force: volunteers · no crisis: under_siege · no crisis: occupied]` Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, and keeps its {defwork} standing as far as the money goes.
 3. `[unfolding · no soldiers · crisis: under_siege · no crisis: occupied]` {settlement} had too few hands for its defences before the siege; now everyone who can hold a weapon has a place on them, and most of them are learning as they go.
 4. `[ledger · crisis: under_siege · no crisis: occupied]` The siege has put more people on {settlement}'s defences than the town could ever find for them in quieter seasons.
-5. `[ledger · no guardPresence · no crisis: under_siege · no crisis: occupied]` {settlement} keeps its {defwork} in repair and pays nobody to stand guard there.
-6. `[street · no guardPresence · no crisis: under_siege · no crisis: occupied]` Manning the defences is nobody's work at {settlement}, though the town still mends its {defwork}.
-7. `[ledger · guardPresence · no watch · no crisis: under_siege · no crisis: occupied]` Only {settlement}'s own people would stand on the defences, but the town does keep its {defwork} in repair.
-8. `[unfolding · guardPresence · no crisis: under_siege · no crisis: occupied]` Fewer are kept on {settlement}'s defences each season. The town is slow to notice, though it keeps its {defwork} in repair.
+5. `[ledger · no guardPresence · no crisis: under_siege · no crisis: occupied]` {settlement} keeps its {defwork} standing as far as the money goes, and pays nobody to stand guard there.
+6. `[street · no guardPresence · no crisis: under_siege · no crisis: occupied]` Manning the defences is nobody's work at {settlement}, and the town keeps its {defwork} standing only as far as the money goes.
+7. `[ledger · guardPresence · no watch · no crisis: under_siege · no crisis: occupied]` Only {settlement}'s own people would stand on the defences, and the town keeps its {defwork} standing as far as the money goes.
+8. `[unfolding · guardPresence · no crisis: under_siege · no crisis: occupied]` Fewer are kept on {settlement}'s defences each season, and the town keeps its {defwork} standing as far as the money goes.
 
 **`UNWALLED-SMALL`** {crisis-scoped}
 1. `[street · no threat · crisis: any]` {settlement} is too small to wall, and its houses stand open.

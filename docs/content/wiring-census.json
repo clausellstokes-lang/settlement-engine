@@ -5,7 +5,7 @@
       "src/domain/display/stateProse/generalStateProse.js": "0c56850e9013a2783bce5c9801a319efa76cf6aefed83c5bd926b6f33eb9e7df",
       "src/domain/display/stateProse/powerStateProse.js": "fa154c8948db4c9bc89c19c7f130b7762920e07d25da0bb10fe92b33fdd44ba8",
       "src/domain/display/stateProse/economyStateProse.js": "866f40c23672500f7fec12ab7fec244e6dcd53d2609cdae5f5a02821bee2bc59",
-      "src/domain/display/stateProse/defenseStateProse.js": "3454c9e59e4ca701debb7a36268f063c777f24cc6193655cc0f36cf19b4f6de8",
+      "src/domain/display/stateProse/defenseStateProse.js": "946fdaef9acd05280721d268fd288582e89283628957154a43f4b32dfd6cb47d",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "e156c6bb4d8e36ca67270fce42fad9cfb3258a1b379c1c4bc53b220acafed93e"
@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1925
+    "producerIndexFiles": 1931
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3230,
+    "variants": 3232,
     "resolved": 488,
     "unresolved": 373,
     "resolvedWithPredicate": 321,
@@ -5579,7 +5579,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
+      "variants": 4,
       "grammars": 3,
       "predicate": [],
       "branchReads": [],
@@ -5627,7 +5627,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "mercenary": 1
+        "crisis: occupied": 1,
+        "mercenary": 1,
+        "no crisis: occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -5643,7 +5645,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
+      "variants": 4,
       "grammars": 1,
       "predicate": [
         {
@@ -5702,7 +5704,10 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "crisis: under_siege": 1,
+        "no crisis: under_siege": 3
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -8678,7 +8683,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no garrison": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -54990,7 +54997,7 @@
       "name": "CAST_REASONS",
       "drawKind": "T",
       "drawSite": "crisisCast.js:461-701 (src/domain/crisis/crisisCast.js)",
-      "lines": 52,
+      "lines": 54,
       "declares": [],
       "lineDeclares": {
         "crisis: hunger": 1,
@@ -55002,7 +55009,7 @@
         "no walls": 1,
         "walls": 1
       },
-      "undeclared": 44,
+      "undeclared": 46,
       "crisisScoped": false
     },
     {
@@ -56298,7 +56305,7 @@
       "pools": [
         "DS-DEF-5 :: charter hall PRESENT (specialist monster response)"
       ],
-      "variants": 3,
+      "variants": 4,
       "grammars": 1,
       "blocks": [
         "DS-DEF-5"
@@ -68484,7 +68491,7 @@
       "subject": "mercenary / contracted forces PRESENT",
       "fields": [],
       "readingFunction": "contractedForcePoolKey",
-      "count": "3 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68494,7 +68501,7 @@
         "forces.charter.present"
       ],
       "readingFunction": "charterPoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

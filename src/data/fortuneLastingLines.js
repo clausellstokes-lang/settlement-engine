@@ -30,6 +30,12 @@
  * @enforced-by tests/domain/fortuneLastingSentence.test.js
  */
 
+/** R1 CRISIS, class 14: the same two where the standing is lower than Approved, so that a long past is not told as today's favour. VETOABLE wording. */
+export const FORTUNE_LASTING_BELOW_APPROVED = Object.freeze({
+  alone: '{place} has lasted {span}, and that still counts for something with those who rule.',
+  both: '{place} has also lasted {span}, and that too still counts.',
+});
+
 /** The four rows, in the chair's order: A, B and C drawn where LASTING credits alone; the fixed row where both credit. */
 export const FORTUNE_LASTING_LINES = Object.freeze([
   Object.freeze({ id: 'A', when: 'alone', text: '{place} has lasted {span}, and its people count that in favour of {seat}.' }),

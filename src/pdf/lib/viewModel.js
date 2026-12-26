@@ -681,7 +681,7 @@ function viabilitySlice(active) {
     // so exclude them here — they must not double-print as apparent defects.
     // READER-R1 ruling 1: the structural validator's rule text never prints on a DM surface.
     structuralViolations:  [],
-    stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: pricedText(x?.summary, s), hook: crisisHookFor(s, x) })),
+    stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: crisisStoryOf(s, x), hook: crisisHookFor(s, x) })),
     stressConsequences:    stressConsequences.map(c => outlookItemShown(c)),
     magicDependency:       !!dp?.magicDependency,
     activeMagicChains:     v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
@@ -1061,7 +1061,7 @@ function tiesInOrder(ties) {
   const run = (/** @type {T[]} */ list) => orderByGroup(list, { nameOf: (t) => t.withName || '', groupOf: (t) => t.kind || '' }).flatMap((g) => g.members);
   return [...run(ties.filter((t) => t.direction === 'own')), ...run(ties.filter((t) => t.direction !== 'own'))];
 }
-import { pricedText } from '../../domain/display/priceLines.js'; // at the end, so no cited line moves
+import { crisisStoryOf } from '../../domain/crisis/crisisStory.js'; // at the end, so no cited line moves
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves

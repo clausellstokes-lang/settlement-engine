@@ -34,8 +34,8 @@ import { textOf } from '../facts/textOf.js';
 import { meritsOf, weatheredCatastrophe } from '../fortune/fortuneMerits.js';
 import { FORTUNE_LAW_TUNING } from '../fortune/fortuneLaw.js';
 import { pickRendezvous } from '../../kernel/proseHash.js'; import { pickKeyOf } from './pickKey.js';
-import { FORTUNE_MERIT_LINES, FORTUNE_MERIT_RECENT_YEARS, FORTUNE_MERIT_TIME_WORDS } from '../../data/fortuneMeritLines.js';
-import { FORTUNE_LASTING_CENTURIES_YEARS, FORTUNE_LASTING_LINES, FORTUNE_LASTING_TIME_WORDS } from '../../data/fortuneLastingLines.js';
+import { FORTUNE_MERIT_BELOW_APPROVED, FORTUNE_MERIT_LINES, FORTUNE_MERIT_RECENT_YEARS, FORTUNE_MERIT_TIME_WORDS } from '../../data/fortuneMeritLines.js';
+import { FORTUNE_LASTING_BELOW_APPROVED, FORTUNE_LASTING_CENTURIES_YEARS, FORTUNE_LASTING_LINES, FORTUNE_LASTING_TIME_WORDS } from '../../data/fortuneLastingLines.js';
 
 /** THE SEAT UNDER AN OCCUPATION (TAIL-POWERS-2, P4): the twins of the seat sentences, by draw (0-2), and of the headless
  *  (3) and unnamed (4) seat, and of a ruler the government is named for (5); each declared on the vocabulary's crisis atom, so it prints only where the record is occupied. */
@@ -427,7 +427,7 @@ export function governanceAccountOf(settlement, opts = {}) {
       /** @type {Record<string, string>} */
       const meritSlots = { event, place, seat: ruler, ...band };
       if (line) {
-        sentences.push(textOf(line).replace(/\{(\w+)\}/g, (_m, k) => meritSlots[k] ?? ''));
+        sentences.push((ADVERSE_BANDS.has(label) ? FORTUNE_MERIT_BELOW_APPROVED : textOf(line)).replace(/\{(\w+)\}/g, (_m, k) => meritSlots[k] ?? ''));
         meritPrinted = true;
       }
     }
@@ -452,7 +452,7 @@ export function governanceAccountOf(settlement, opts = {}) {
         surface: 'power',
         drawKind: 'H',
       }).line;
-      const wording = lasting ? textOf(lasting) : '';
+      const wording = !lasting ? '' : ADVERSE_BANDS.has(label) ? FORTUNE_LASTING_BELOW_APPROVED[both ? 'both' : 'alone'] : textOf(lasting); // R1 CRISIS, class 14
       const onIt = !both && !causes.length && standing.startsWith(`${place} `);
       /** @type {Record<string, string>} */
       const lastingSlots = { place, seat: ruler, ...(age < FORTUNE_LASTING_CENTURIES_YEARS ? FORTUNE_LASTING_TIME_WORDS.generations : FORTUNE_LASTING_TIME_WORDS.centuries) };

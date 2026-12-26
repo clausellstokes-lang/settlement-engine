@@ -24,6 +24,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
 import { titleShownIn } from './churchLinesElsewhere.js';
 import { quarrelJudgeOf } from './whoJudges.js';
+import { supplyOfHouse } from './crisisStoppedRow.js';
 
 /** @typedef {any} Rec a settlement as a page is handed it */
 
@@ -210,8 +211,35 @@ export function musterThins(r) {
   return defenceOf(r).walls && typeof paid === 'number' && Number.isFinite(paid) && paid < 1;
 }
 
+// ── R1 CRISIS (the chair's round 2, class 1; 2026-12-25): IS WHAT STANDS KEPT UP, AND IS THE FORCE ARMED ──
+/** What an institution lacks, where the lack is arms or what arms are made of. */
+const ARMING = /\b(?:iron|weapons|arms|armour|steel)\b/i;
+/**
+ * Whether a body that would fight here goes short of arms, by the words its own entry on Institutions prints (`supplyOfHouse`): the garrison, the
+ * watch, the militia or the hired company. The same with a crisis and without one.
+ * @param {Rec} r @returns {boolean}
+ */
+export function armsShortHere(r) {
+  const f = standingDefenseForces(r);
+  return [f.garrison, f.watch, f.militia, f.mercenary].some((g) => g.names.some((name) => {
+    const lack = supplyOfHouse(r, name);
+    return lack !== null && lack.state !== 'bought' && ARMING.test(lack.words);
+  }));
+}
+/**
+ * Whether the works here are not kept in full repair: they stand, and the page says that their upkeep is not paid in full, or that nothing gets
+ * decided and repairs are put off (`stressTypes.js`, the split between the powers).
+ * @param {Rec} r @returns {boolean}
+ */
+export function worksWantRepair(r) {
+  if (!defenceOf(r).walls) return false;
+  const paid = r?.defenseProfile?.economicGates?.military;
+  return (typeof paid === 'number' && Number.isFinite(paid) && paid < 1) || holds(r, 'crisis: politically_fractured');
+}
+
 /** What the desks' table of struck lines asks (`stateProse/defenceLineDisqualifiers.js`). @param {Rec} r */
 export const defenceTruthsOf = (r) => ({
   lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
   toll: tollTakenHere(r), met: someoneMetHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r) || groundWanted(r), poor: poorHere(r), paidForce: orderForceOf(r).paid,
+  armsShort: armsShortHere(r), worksWant: worksWantRepair(r),
 });

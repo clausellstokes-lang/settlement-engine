@@ -12,6 +12,7 @@
  * about who matters, what is urgent, or where play begins.
  */
 
+import { churchLineShown } from '../display/churchLinesElsewhere.js';
 import { crisisHookFor } from '../crisis/crisisHooks.js';
 import { resolveSibling } from '../facts/drawDeclared.js';
 import { bornNameOf } from '../../data/basePowerNames.js';
@@ -1114,7 +1115,7 @@ function foodSecurityClause(label, settlement) {
  * @returns {QuickGuideFact}
  */
 function composePressure(settlement) {
-  const direct = cleanText(settlement.pressureSentence);
+  const direct = cleanText(churchLineShown(settlement.pressureSentence, /** @type {never} */ (settlement))); // R1 CRISIS
   if (direct) {
     return fact(
       'immediate_pressure',
@@ -1129,7 +1130,7 @@ function composePressure(settlement) {
     : (Array.isArray(settlement.stress) ? settlement.stress : []);
   const stress = stressors.find(Boolean);
   const stressText = cleanText(
-    pricedText(stress?.summary, settlement)
+    crisisStoryOf(settlement, stress)
       || stress?.description
       || crisisHookFor(settlement, stress)
       || stress?.label
@@ -1309,6 +1310,7 @@ import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
 import { crisisOf } from '../facts/crisisKind.js'; // at the end, so no cited line moves
+import { crisisStoryOf } from '../crisis/crisisStory.js'; // at the end, so no cited line moves
 
 /** The incomes that passing trade brings (`generators/economy/incomeShares.js`), without the market's own dues. */
 const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties', 'Entrep\u00f4t Trade', 'River Tolls', 'International Commerce']);

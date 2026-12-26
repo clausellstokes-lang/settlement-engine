@@ -18,6 +18,9 @@ import { extractFullContext } from '../../src/generators/aiLayer.js';
 import { extractSettlementContext } from '../../src/components/new/dailyLifeLogic.js';
 import { generateConflicts } from '../../src/generators/powerGenerator.js';
 import { GUARD_TALLY_HOOK, GUARD_TALLY_HOOK_ROTA_TWIN, UNPAID_GUARD_HOOK, UNPAID_GUARD_HOOK_PAID_TWIN, UNPAID_GUARD_HOOK_ROTA_TWIN, buildConflictPlotHooks, gravityOf } from '../../src/generators/power/conflicts.js';
+import { applyTownChange } from '../../src/domain/townEdit/door.js';
+import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { quarrelKindOf } from '../../src/data/readyLines/quarrels.js';
 import { guardPayOf } from '../../src/domain/facts/guardPay.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -270,7 +273,12 @@ describe('the quarrel over the guard\'s cost, where the watch is an unpaid rota'
   test('a village whose only watch is the rota prints one of the two, never the wages line (r2r-village-11)', async () => {
     await loadGenerationLawPayloads();
     const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-    const village = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'village' }), null, { seed: 'r2r-village-11', customContent: {} });
+    const born = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'village' }), null, { seed: 'r2r-village-11', customContent: {} });
+    // RE-KEYED 2026-12-25 (R1 CRISIS: a matter is one that both sides could claim, so the village's quarrel was dealt another): the maker gives its two powers this one, by the one door
+    const issue = 'The cost of keeping the guard';
+    const answer = applyTownChange({ id: 'save-1', settlement: born }, { kind: 'set-quarrel', id: CARD_KINDS.conflict.idOf(born.conflicts[0]), from: 'Artisans', to: 'Military', about: quarrelKindOf(issue), take: issue });
+    expect(answer.ok, 'the premise: the two may quarrel over it').toBe(true);
+    const village = answer.town.settlement;
     expect(guardPayOf(village), 'the premise: nobody is paid for the watch').toBe('unpaid');
     const quarrels = [village.conflicts, village.powerStructure.conflicts].map((home) => home.filter((c) => c.issue === 'The cost of keeping the guard'));
     expect(quarrels.map((home) => home.length), 'the premise: the quarrel stands in both homes').toEqual([1, 1]);
