@@ -124,6 +124,6 @@ function joinedByNote(rows) {
 
 /** The dependence block's chain notes, each with the name its chain prints under (the card's own note, one home). @param {any} settlement */
 export const dependenceNotesOf = (settlement) => joinedByNote(orderByName(chainsOnPage(settlement)
-  .map(c => [c, magicNoteShown(c, settlement)]).filter(([, note]) => note)
-  .map(([c, note]) => ({ label: printedName(chainPrintName(c, settlement).label), note })), ({ label }) => label));
+  .map((/** @type {any} */ c) => [c, magicNoteShown(c, settlement)]).filter(([, note]) => note)
+  .map(([c, note]) => ({ label: String(printedName(chainPrintName(c, settlement).label)), note })), ({ label }) => label));
 import { chainsOnPage } from '../../../domain/display/chainsOnPage.js'; // E5: the chains a page prints

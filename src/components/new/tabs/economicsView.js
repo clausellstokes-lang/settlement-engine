@@ -44,7 +44,7 @@ import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'
 export { upperFirst };
 
 // ── 1 · the marks on goods (the export pill's `transit` test, the terrain's criticals, the necessity: domain/display/goodsMarksShown.js, which the print reads too) ──
-export { isNecessity, isTerrainCritical, isTransit };
+export { isNecessity, isTerrainCritical, isTransit, terrainCriticalsOf };
 
 // ── 2 · the food account (its rows, its unit and its sentence: domain/display/foodAccountShown.js, which the print reads too) ──
 export { FOOD_UNIT, foodSentenceOf } from '../../../domain/display/foodAccountShown.js';
@@ -193,4 +193,4 @@ export const neighbourLinksShown = (links, s, audience) => (links || []).filter(
 import { chainsOnPage } from '../../../domain/display/chainsOnPage.js';
 import { magicalGoodOfferedHere } from '../../../domain/display/tradeListDisplay.js';
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
-import { isNecessity, isTerrainCritical, isTransit, shownCriticalsOf, terrainCriticalsShown } from '../../../domain/display/goodsMarksShown.js';
+import { isNecessity, isTerrainCritical, isTransit, shownCriticalsOf, terrainCriticalsOf, terrainCriticalsShown } from '../../../domain/display/goodsMarksShown.js';
