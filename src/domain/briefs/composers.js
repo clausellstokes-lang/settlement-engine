@@ -23,6 +23,7 @@ import { settlementCredibility, realmCredibility } from '../display/credibilityR
 import { settlementRumors } from '../display/settlementRumors.js';
 import { warCausalBrief } from '../worldPulse/peaceReasons.js';
 import { playersRecordAtRest } from '../display/playersRecordAtRest.js';
+import { withTiesLaid } from '../people/linesThatFit.js';
 import { playersFeedAtRest } from '../display/playersFeedAtRest.js';
 import { tonightAtTheTable } from '../summary/tonightAtTheTable.js';
 import { collectPlotHooks } from '../dossier/plotHooks.js';
@@ -181,7 +182,7 @@ export function settlementBrief({ settlement, worldState = null, tick = 0 } = {}
 export function playerSafeBrief({ settlement, worldState = null, tick = 0 } = {}) {
   const sid = settlementIdOf(settlement);
   // A file made for players is made from the same record as the players' page at rest.
-  const publicProjection = playersRecordAtRest(settlement);
+  const publicProjection = playersRecordAtRest(withTiesLaid(settlement || {}));
   const blocs = settlementBlocs({ worldState, settlementId: sid, includeCovert: false, includeGroundTruth: false });
   // The world's record names the powers as the owner's does; the players' feed reads it as it reads the realm's news.
   const blocArr = playersFeedAtRest((blocs && Array.isArray(blocs.blocs)) ? blocs.blocs : [], [{ id: sid, settlement }]);

@@ -9,7 +9,8 @@ import { buildJournalPages } from '../../../src/foundry/journalPages.js';
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 import { collectPlotHooksShown } from '../../../src/domain/dossier/storedHookShown.js';
 import { madeFrom, storedRecordOf } from '../../../src/domain/display/storedRecord.js';
-import { playersRecordAtRest } from '../../../src/domain/display/playersRecordAtRest.js';
+import { buildWorldExport } from '../../../src/lib/worldExport.js';
+import { toScreenView } from '../../../src/domain/display/dmScreen.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { riteLineShown } from '../../../src/domain/display/riteOfTheDead.js';
 import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
@@ -115,13 +116,14 @@ describe('the reader\'s face says the same tie', () => {
       // a settlement saved before: its ties hold other lines of their kinds, some of which the two cannot bear
       const s = { ...born, relationships: born.relationships.map((/** @type {any} */ t) => ({ ...t, proseVariant: (Number(t.proseVariant) || 0) + 3 })) };
       const mine = new Map(/** @type {any} */ (withPeopleShown(s)).relationships.map((/** @type {any} */ t) => [t.id, t]));
-      for (const t of /** @type {any} */ (withPeopleShown(playersRecordAtRest(s))).relationships || []) {
+      const file = buildWorldExport({ settlements: [{ id: 'save-1', settlement: s }] }, { variant: 'player' }).settlements[0].dossier;
+      for (const t of [toScreenView(s, 'player'), file].flatMap((face) => /** @type {any} */ (withPeopleShown(face)).relationships || [])) {
         const own = mine.get(t.id);
         if (own && own.description !== s.relationships.find((/** @type {any} */ x) => x.id === t.id).description) cured += 1;
         if (own && t.description !== undefined) expect(t.description, `${s._seed} ${t.id}`).toBe(own.description);
       }
     }
-    expect(cured).toBeGreaterThan(50);
+    expect(cured).toBeGreaterThan(100);
   });
 });
 

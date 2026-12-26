@@ -14,7 +14,7 @@
  */
 import { forgetUserEdit, getAtPath, getEditedPaths, isEdited, markUserEdit } from '../userEdits.js';
 
-/** @typedef {Record<string, any>} Card */
+/** @typedef {Record<string, unknown>} Card */
 /** A change is made at no hour the record holds (the door has no clock). */
 const NO_TIME = '1970-01-01T00:00:00.000Z';
 
@@ -44,7 +44,7 @@ export function withChosenKept(card, said) {
   for (const path of getEditedPaths(card)) {
     const [key, end] = path.split('.');
     if (end === undefined || getAtPath(out, path) === getAtPath(card, path)) continue;
-    out = { ...out, [key]: Array.isArray(out[key]) ? out[key].map((/** @type {unknown} */ x, /** @type {number} */ i) => (String(i) === end ? getAtPath(card, path) : x)) : { ...out[key], [end]: getAtPath(card, path) } };
+    out = { ...out, [key]: Array.isArray(out[key]) ? out[key].map((/** @type {unknown} */ x, /** @type {number} */ i) => (String(i) === end ? getAtPath(card, path) : x)) : { .../** @type {Card} */ (out[key]), [end]: getAtPath(card, path) } };
   }
   return /** @type {C} */ (out);
 }
