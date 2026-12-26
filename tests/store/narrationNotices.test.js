@@ -114,11 +114,13 @@ it('nobody is signed in (row 1189): the page asks for the one act, and nothing i
   expect(global.fetch).not.toHaveBeenCalled();
 });
 
-// RE-AIMED 2026-12-26: the order counts the credits before it can be pressed (enhance/OrderSheet.jsx), and the price is the server's; the run works out none.
-it('the credits do not reach (row 1191): the service\'s own sentence', async () => {
+it('the credits do not reach (row 1191): one sentence, the page\'s own and the service\'s', async () => {
+  const short = storeOf({ isElevated: () => false, creditBalance: 1 });
+  await short.getState().requestNarrative('a', { quotedCredits: 5 }); // RE-AIMED 2026-12-26: the price is the server's, handed in by the order
+  expect(short.getState().aiError).toMatch(/^You need \d+ credits for this\. You have 1\.$/);
   answer(400, JSON.stringify({ error: 'You need 5 credits for this. You have 0.' }));
   expect(await told()).toBe('You need 5 credits for this. You have 0.');
-  expect(H.kinds).toEqual(['credits']);
+  expect(H.kinds).toEqual(['credits', 'credits']);
 });
 
 it('a narration that cannot begin (row 1199): each of the service\'s three sentences reaches the reader whole', async () => {

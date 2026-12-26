@@ -258,7 +258,7 @@ export const createAiSlice = (set, get) => ({
    * @param {any} saveId @param {{ choice?: string, quotedCredits?: number, continuesFrom?: string, onBegun?: () => void }} [order]
    */
   requestNarrative: async (saveId, order = {}) => {
-    const { settlement, aiLoading } = get();
+    const { settlement, aiLoading, activeSaveId } = get();
     if (!settlement || aiLoading) return undefined;
     // it is kept with a saved settlement
     if (!saveId) {
@@ -266,6 +266,7 @@ export const createAiSlice = (set, get) => ({
       return undefined;
     }
     const { runEnhancement } = await import('./enhanceRun.js');
+    if (get().activeSaveId !== activeSaveId || get().aiLoading) return undefined; // another one stands on the page by now, or runs
     return runEnhancement(get, set, saveId, order);
   },
 

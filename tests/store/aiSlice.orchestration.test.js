@@ -9,11 +9,11 @@
  *
  *   F18 — a stalled/aborted run clears aiLoading (no permanent wedge) and a
  *         retry succeeds; cancel / settlement-switch abort the in-flight
- *         AbortController and block the late result from committing.
+ *         AbortController; a finished text is laid on its own settlement alone.
  *   F19 — a request that resolves after the active view moved does NOT commit
  *         its prose/violations onto the settlement now on screen.
- *   F20 — a first-time generation that fails mid-stream clears the progressive
- *         partials so the dossier never presents a half-written narrative.
+ *   F20 — a first-time generation that breaks off mid-stream leaves nothing of
+ *         itself, so the dossier never presents a half-written narrative.
  *   F1  — a refund-failure notice surfaced by the transport is stored on the
  *         slice (aiRefundNotice), not dropped.
  *   + hydrateAiFromSave resets every ai-identity field (no cross-save bleed).
@@ -45,6 +45,7 @@ const stubSlice = (set) => ({
   isElevated: () => true,
   isPremium: () => false,
   setPurchaseModalOpen: () => {},
+  setCreditBalance: (n) => set(state => { state.creditBalance = n; }),
   lifetimeNarrateCount: 0,
   bumpLifetimeNarrate: () => set(state => {
     state.lifetimeNarrateCount = (state.lifetimeNarrateCount || 0) + 1;
@@ -62,7 +63,7 @@ function makeStore(overrides = {}) {
   store.setState(s => {
     s.settlement = overrides.settlement ?? SETTLEMENT;
     s.activeSaveId = overrides.activeSaveId ?? SAVE_ID;
-    s.savedSettlements = overrides.savedSettlements ?? [{ id: SAVE_ID, name: 'Testburg', aiData: { chronicle: [] } }];
+    s.savedSettlements = overrides.savedSettlements ?? [{ id: SAVE_ID, name: 'Testburg', settlement: SETTLEMENT, aiData: { chronicle: [] } }];
   });
   return store;
 }
@@ -144,25 +145,26 @@ describe('F19 — superseded / view-moved runs do not commit onto the wrong view
 // ─────────────────────────────────────────────────────────────────────
 // F20 — first-time failure must not leave partial output presented as complete
 // ─────────────────────────────────────────────────────────────────────
-describe('F20 — first-time failure clears progressive partials', () => {
+describe('F20 — a first run that breaks off leaves nothing', () => {
+  // RE-AIMED 2026-12-26 (the owner's order): no part is laid while it arrives, and a run the server has begun goes on without its reader, so a
+  // stream that ends is no failure (store/enhanceDesk.js :: takeUpRun asks how it stands).
   it('narrative: aiSettlement is null after a partial-then-truncated first run', async () => {
     const store = makeStore();
     generateNarrative.mockImplementation(async (_t, _s, _id, opts) => {
       opts.onField('thesis', 'partial thesis');
       opts.onField('institutions', [{ id: 'i1' }]);
-      // Confirm the partials were actually written into the live store first.
-      expect(store.getState().aiSettlement).not.toBeNull();
+      expect(store.getState().aiSettlement).toBeNull();
       throw new Error('AI generation ended without a completion marker (truncated response) — please retry.');
     });
 
-    await store.getState().requestNarrative(SAVE_ID);
+    expect(await store.getState().requestNarrative(SAVE_ID)).toEqual({ away: true });
 
     const s = store.getState();
-    expect(s.aiSettlement).toBeNull();           // phantom fragment cleared
+    expect(s.aiSettlement).toBeNull();           // no fragment
     expect(s.showNarrative).toBe(false);
     expect(s.aiLoading).toBe(false);
     expect(s.lifetimeNarrateCount).toBe(0);
-    expect(s.aiError).toMatch(/completion marker|truncat/i);
+    expect(s.aiError).toBeNull();
   });
 
   it('regenerate failure keeps the prior narrative intact', async () => {
@@ -202,38 +204,41 @@ describe('F18 — abort / stall clears the loading lock and allows retry', () =>
     expect(generateNarrative).toHaveBeenCalledTimes(2);
   });
 
-  it('cancelAiGeneration aborts the controller and blocks the late result', async () => {
+  // RE-AIMED 2026-12-26 (the owner's order: nobody pays for a text they never get): a finished text that still comes is laid on its own settlement;
+  // F19 above holds that it is laid on no other. Was: the late result was thrown away.
+  it('cancelAiGeneration aborts the controller, and a finished text that still comes is laid on its own settlement', async () => {
     const store = makeStore();
     const { resolve, signal } = deferredGen();
 
     const inflight = store.getState().requestNarrative(SAVE_ID);
-    expect(store.getState().aiLoading).toBe(true); // the sync prefix (guards + set(aiLoading) + abort stamp) still runs synchronously
+    // RE-AIMED 2026-12-26: the run is a file of its own (store/enhanceRun.js), so the lock is taken once it has loaded; the order holds its press till then
+    await vi.waitFor(() => expect(store.getState().aiLoading).toBe(true));
     // FP-2a: lib/ai.js is now dynamic-imported (settlementSlice loadEngine pattern),
     // so the transport (generateNarrative) is invoked one microtask later — yield so
     // it receives the controller signal before we assert on it. The abort CONTRACT is
     // unchanged (controller + signal are stamped synchronously; late results discarded).
-    await new Promise((r) => setTimeout(r));
+    await vi.waitFor(() => expect(signal()).toBeDefined());
     expect(signal()).toBeDefined();
 
     store.getState().cancelAiGeneration();
     expect(store.getState().aiLoading).toBe(false);  // lock released
     expect(signal().aborted).toBe(true);             // fetch signal aborted
 
-    // The transport eventually resolves; the late result must be discarded.
     resolve({ result: { thesis: 'Late' }, creditsRemaining: 1, partialFailure: false, failedFields: [] });
     await inflight;
-    expect(store.getState().aiSettlement).toBeNull();
-    expect(store.getState().showNarrative).toBe(false);
+    expect(store.getState().aiSettlement).toEqual({ thesis: 'Late' });
+    expect(store.getState().savedSettlements[0].aiData.aiSettlement).toEqual({ thesis: 'Late' });
+    expect(store.getState().lifetimeNarrateCount).toBe(0); // counted as no run of this page
   });
 
-  it('clearAiSettlement aborts the in-flight controller and supersedes the run', async () => {
+  it('clearAiSettlement aborts the in-flight controller, and a finished text that still comes is laid on its own settlement', async () => {
     const store = makeStore();
     const { resolve, signal } = deferredGen();
 
     const inflight = store.getState().requestNarrative(SAVE_ID);
-    expect(store.getState().aiLoading).toBe(true);
+    await vi.waitFor(() => expect(store.getState().aiLoading).toBe(true));
     // FP-2a: yield for the dynamic-imported transport call (see the cancel test above).
-    await new Promise((r) => setTimeout(r));
+    await vi.waitFor(() => expect(signal()).toBeDefined());
 
     store.getState().clearAiSettlement();
     expect(signal().aborted).toBe(true);
@@ -241,7 +246,7 @@ describe('F18 — abort / stall clears the loading lock and allows retry', () =>
 
     resolve({ result: { thesis: 'Late' }, creditsRemaining: 0, partialFailure: false, failedFields: [] });
     await inflight;
-    expect(store.getState().aiSettlement).toBeNull();
+    expect(store.getState().savedSettlements[0].aiData.aiSettlement).toEqual({ thesis: 'Late' });
   });
 });
 
