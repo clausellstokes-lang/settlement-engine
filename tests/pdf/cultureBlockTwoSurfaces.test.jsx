@@ -78,7 +78,8 @@ describe('the culture block of the PDF and the journal (EXPORTS-B24 · B2)', () 
       expect(p.journalNotes).toBe(null);
       expect(cultureScopeLine(town), 'anchored: the tab prints a scope line').not.toBe('');
       expect(p.pdf, 'the scope line is the Overview\'s').toContain(cultureScopeLine(town));
-      expect(p.pdf, 'the guard: the Foodways row still prints').toContain(foodwaysLineOf(town) || town.culturalIdentity.foodways);
+      // 2026-12-26: a row of the page's ledger, whose primitive curls the marks itself (format.js :: safe)
+      expect(p.pdf, 'the guard: the Foodways row still prints').toContain(String(foodwaysLineOf(town) || town.culturalIdentity.foodways).replace(/'/g, '\u2019'));
     }), 'a small place prints no raw row and no generated notes, and its scope line is the tab\'s');
   }, 180000);
 

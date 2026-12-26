@@ -16,7 +16,6 @@ import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, StatStrip, RegisterHead, SafeText, WordColumns } from '../primitives/Dense.jsx';
 import { economicsHeadline, economicsTone } from '../lib/headlines.js';
-import { StatusCard } from '../primitives/Visuals.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { cap, num, smart, label, safe, humanize } from '../lib/format.js';
 import { flag } from '../../lib/flags.js';
@@ -227,24 +226,18 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
             tier={settlement?.tier} town={settlement}
           />
         ) : orderByName(e.chains.map((c, i) => ({ c, i })), ({ c }) => c.name).map(({ c, i }) => (
-          <StatusCard
-            key={`ch-${i}`}
-            compact
-            name={c.name}
-            status={c.status}
-            statusLabel={cap(c.status)}
-            meta={[
+          <EntryBlock key={`ch-${i}`} name={c.name} facts={[cap(c.status)]}>
+            <SafeText style={type.small}>{[
               c.processingInstitutions?.length ? { label: 'PROC', value: byWord(chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean)).join(', ') } : null,
               // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
               // a chain whose card prints none keeps its row with no OUT cell
               outsShown(i).length ? { label: yieldLabelOf(chainLineShown(settlement, printedChains[i])) === NORMALLY_YIELDS ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: byWord(outsShown(i).map((o) => label(printedName(goodNamePrinted(o)))).filter(Boolean)).join(', ') } : null,
               c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
               c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
-            ].filter(b => b && b.value)}
-            description={c.description || null}
-            /* UX consolidation 2026-10-30 (RULINGS-CROSS X-2): a chain's hooks print in the
-               Plot Hooks chapter, not under the chain card. */
-          />
+            ].filter((m) => m && m.value).map((m) => `${m.label} ${m.value}`).join('  ·  ')}</SafeText>
+            {c.description ? <SafeText style={type.body}>{c.description}</SafeText> : null}
+            {/* UX consolidation 2026-10-30 (RULINGS-CROSS X-2): a chain's hooks print in the Plot Hooks chapter, not under its entry. */}
+          </EntryBlock>
         )))}
       </ChapterPart>
 

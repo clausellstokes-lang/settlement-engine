@@ -25,7 +25,7 @@ function Eyebrow({ children }) {
 }
 
 /** The least room the notes ask for, in points: their head and four lines. */
-const NOTES_ROOM = 122;
+const NOTES_ROOM = 117;
 
 // The space under a block that may run on is the block's own (padding): the print moves a whole block to the next page where it fits
 // and its margin does not, and leaves the page above half empty.
