@@ -66,7 +66,7 @@ export function setCrashForensics(provider) {
 // to each other): a sample's own, by its list, less what a copy of it adds; and a minted one, by what it is made of (kernel/prng.js, generateSeed): the
 // moment of its minting, which lies between the site's first day and now, then a count within that moment, then chance (the oldest have no count). A digit
 // stands in each: a word has none.
-const SAMPLES = ['cnocby-033a', 'lf-033', 'mossgate-004', 'blackcrag-045'];
+const SAMPLES = ['cnocby-033a', 'lf-033', 'mossgate-004', 'blackcrag-045', 'my3pwy7y00j85hbo9xucxmqzs9apqytw6f0xd'];
 const MINTED = /^(?=.*\d)[0-9a-z]{8}(?:[0-9a-z]{6}|00[0-9a-z](?:[0-9a-z]{6}|[0-9a-z]{13}|[0-9a-z]{26}))$/;
 /** @param {unknown} v @returns {string|undefined} */
 export function plainSeed(v) {

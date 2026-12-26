@@ -189,7 +189,23 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
  * SAMPLES NO PAGE DRAWS A CARD FOR (SAMPLE WORDS, 2026-12-25): a settlement the site knows as its own, with words written for it as for the three above,
  * whose card stands nowhere. A row is a row of the list above; `teaser` and `tags` may be left out. How one is added: docs/chair/2026-12-25/sample-words/STATE.md.
  */
-export const SAMPLES_WITHOUT_CARD = Object.freeze(/** @type {Array<(typeof SAMPLE_SETTLEMENTS)[number]>} */ ([]));
+export const SAMPLES_WITHOUT_CARD = Object.freeze(/** @type {Array<Omit<(typeof SAMPLE_SETTLEMENTS)[number], 'teaser' | 'tags' | 'config'> & { teaser?: string, tags?: string[], config: Record<string, any> }>} */ ([
+  {
+    // THE FILM'S VILLAGE (SAMPLES 4, 2026-12-26): what one press on "Forge a village" brings with nothing chosen on the form. The seed comes from such a
+    // press, made by program along the button's own road. The form had drawn another name there; this one is a name the same form draws for the same
+    // tradition (lib/formName.js), and no printed line hangs on it. The name and the seed are all that is told here; everything else is the form as it
+    // opens. Its alehouse keeper rules; with the alehouse taken out, the toll-keeper does.
+    id:      'sample-falkenbrook',
+    name:    'Falkenbrook',
+    tier:    'village',
+    terrain: 'forest',
+    config: {
+      settType:   'village',
+      customName: 'Falkenbrook',
+      seed:       'my3pwy7y00j85hbo9xucxmqzs9apqytw6f0xd',
+    },
+  },
+]));
 
 /** Every sample of the site. What draws cards reads SAMPLE_SETTLEMENTS; whatever asks "is this one of ours" reads this. */
 export const EVERY_SAMPLE = Object.freeze([...SAMPLE_SETTLEMENTS, ...SAMPLES_WITHOUT_CARD]);

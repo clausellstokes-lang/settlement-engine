@@ -103,6 +103,25 @@ export function rowOf(record, path) {
 }
 
 /**
+ * Where the house or the person a text was written for stands now, by its name: one that has moved up because another before it has gone is still the same.
+ * Null where the thing is no such row, or its name is not there once. A power's place is its rank and an event's its time: their texts stay with the place.
+ * @param {any} record @param {string} thing @returns {{ list: string, i: number } | null}
+ */
+function rowNow(record, thing) {
+  const [, at, i, name] = /^row:(institutions|npcs)\.(\d+):(.+)$/s.exec(thing) || [];
+  if (!at) return null;
+  const names = list(record[at]).map(nameOf);
+  const n = names[Number(i)] === name ? Number(i) : names.indexOf(name);
+  return n === Number(i) || (n >= 0 && names.lastIndexOf(name) === n) ? { list: at, i: n } : null;
+}
+
+/** The place of a text in the settlement as it stands: its own, or where its house or person has moved to. @param {any} record @param {string} path @param {string[]} needs */
+function placeNow(record, path, needs) {
+  const row = needs.map((thing) => rowNow(record, thing)).find(Boolean);
+  return row ? path.replace(/^\w+\.\d+/, `${row.list}.${row.i}`) : path;
+}
+
+/**
  * Every thing that stands in a settlement now, by its stored name, each as `kind:name`. The kinds: `settlement`, `tier`, `population`,
  * `institution`, `person`, `role` (who holds what), `power`, `resource` (with its state), `export`, `import`, `product`, `service`, `tie`,
  * `neighbour`, `crisis`, and `row` (which one stands at a numbered place).
@@ -167,12 +186,13 @@ export function standingWords(record, words) {
   const things = thingsOf(record);
   const written = new Set(textsOf(words).map(({ key }) => key).filter((key) => {
     const needs = Object.hasOwn(words.needs || {}, key) ? words.needs[key] : null;
-    return Array.isArray(needs) && needs.every((thing) => things.has(thing));
+    return Array.isArray(needs) && needs.every((thing) => things.has(thing) || rowNow(record, thing) !== null);
   }));
   const rows = (/** @type {string} */ part, /** @type {unknown} */ v) => list(v).filter((_, i) => written.has(`${part}.${i}`));
   const under = (/** @type {string} */ part, /** @type {any} */ v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k]) => written.has(`${part}.${k}`)));
 
-  const places = list(words.words).filter(({ path, was }) => written.has(`words.${path}`) && stands(record, path, was) && !typedByTheMaker(record, path))
+  const places = list(words.words).filter(({ path }) => written.has(`words.${path}`)).map((entry) => ({ ...entry, path: placeNow(record, entry.path, words.needs[`words.${entry.path}`]) }))
+    .filter(({ path, was }) => stands(record, path, was) && !typedByTheMaker(record, path))
     .flatMap(({ path, text }) => [path, ...twinsOf(record, path)].map((at) => ({ path: at, text })));
   const compass = {
     hooks: rows('dmCompass.hooks', words.dmCompass?.hooks),

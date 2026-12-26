@@ -1,0 +1,894 @@
+{
+  "words": [
+    {
+      "path": "settlementReason.0",
+      "was": "It stands beside the road. Carts come and go all day, and some stop for the night.",
+      "text": "Falkenbrook began with a hunting lodge and grew into a village because of the road. Carts still come and go all day, and a few stop for the night and pay for feed and stabling."
+    },
+    {
+      "path": "history.historicalCharacter",
+      "was": "The Trade Collapse and the Iron Dispute are the events people here still date things by",
+      "text": "People here still date things by the Trade Collapse and the Iron Dispute, though nobody living saw either of them."
+    },
+    {
+      "path": "arrivalScene",
+      "was": "Conversation in Falkenbrook's common room stops when the door opens, then starts again about nothing in particular. Nobody means to say any more about what happened here. Fresh horses stand saddled and waiting while the tired ones are led away. A notice of the next fair is nailed up beside a doorway, and someone is reading it aloud for the others.",
+      "text": "The road comes out of the forest at Falkenbrook’s bridge, where a man leaning on the gate with a cash box at his feet names the toll before a cart has quite stopped. Beyond him peat smoke hangs over the reed roofs round a stone house of worship. A tired horse is led to the stables, where its marks and its owner’s name are written down before it gets any water. The stall fees for market day are nailed up beside a doorway, and someone is reading them aloud for the others. Talk at the well stops when a stranger comes near, then starts again about nothing in particular."
+    },
+    {
+      "path": "prominentRelationship.phrasing",
+      "was": "Kunigunde Steiner and Wendelin Kaufmann are rivals, and neither gives the other ground. Kunigunde Steiner and Wendelin Kaufmann will both ask for the same thing this season, and only one of them can have it.",
+      "text": "Kunigunde Steiner’s council and Wendelin Kaufmann’s house of worship prop each other up, and the two of them are rivals all the same. This season both will ask for something that only one of them can have, and neither is in the habit of giving way."
+    },
+    {
+      "path": "pressureSentence",
+      "was": "The betrayal cost Falkenbrook something definite (a contract, a caravan, a name that vouched for the place), but the loss is only now showing in the accounts, and the two have not been connected.",
+      "text": "The betrayal cost Falkenbrook something definite, a contract or a caravan or a name that vouched for the place. The loss is only now being felt, and nobody has yet connected the two."
+    },
+    {
+      "path": "stress.summary",
+      "was": "Someone trusted in Falkenbrook sold something important, not long ago. Everyone knows, but nobody can say who it was or how much was lost.",
+      "text": "Somebody whom Falkenbrook trusted sold the place out, and not long ago. Everyone knows that much, and nobody can say who it was or how much was lost."
+    },
+    {
+      "path": "stress.crisisHook",
+      "was": "The harm from the betrayal is not over, and whoever did it may still be here.",
+      "text": "The harm is not over, and whoever did it may still be drawing water from the same wells as everybody else."
+    },
+    {
+      "path": "powerStructure.factions.0.desc",
+      "was": "The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased. The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+      "text": "The toll bridge, the stables and the market are in the same few hands, and so is the council. What suits the trade becomes what the village has decided. The craft masters object to the prices, which mostly stay where they are."
+    },
+    {
+      "path": "powerStructure.factions.1.desc",
+      "was": "They mark the births, the marriages and the burials, so few people here have never needed them. The gap between them and the Merchants is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.",
+      "text": "Hardly a household here has done without them, for a birth, a wedding or a burial. Next to nothing separates them from the Merchants except the seat, and one more scandal could hand them that. They tell people that the council rules by right, and since the betrayal people are waiting to hear whether they will go on saying it."
+    },
+    {
+      "path": "powerStructure.factions.2.desc",
+      "was": "A broken tool or a leaking roof puts anyone in their hands sooner or later, so their complaints are listened to. They are always at the table, but cannot set their own terms. The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",
+      "text": "Nobody here can do for long without a smith, a carpenter, a cobbler, a thatcher or a brewer, so when these five complain they are listened to. The council outvotes them on prices all the same. What they lose at the table they win back job by job, with a condition of their own added to every deal."
+    },
+    {
+      "path": "powerStructure.factions.3.desc",
+      "was": "The local lord's household; the land and the old duties owed on it give them a claim to rule, though other powers have more say day to day. The merchants now have more say: the noble families keep their titles, their land and their precedence, but the money has moved.",
+      "text": "The lord’s household has kept its titles, its land and the old duties owed on it, and still goes through a door first. The money has moved to the merchants and taken most of the say with it."
+    },
+    {
+      "path": "powerStructure.factions.4.desc",
+      "was": "They measure the place by how it could be defended. Ask one of them, and you will hear at length where it could not.",
+      "text": "A few neighbours with old spears and no pay. Nobody would call them a force, but they are all the council has to send when something goes wrong. Ask them how the place could be defended and they will tell you at length where it could not."
+    },
+    {
+      "path": "powerStructure.factions.5.desc",
+      "was": "Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly resented. The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.",
+      "text": "This is one woman, Hadoldis Schwarzbacherin die Junge. The council asks her advice, gives her no office and resents having had to ask. Her quarrel with the priest is out in the open."
+    },
+    {
+      "path": "powerStructure.recentConflict",
+      "was": "Someone told an outsider what should have stayed inside the settlement. No one has admitted it, and people suspect one another.",
+      "text": "Someone told an outsider what should have stayed in the village. Nobody has admitted it, so everybody suspects everybody else."
+    },
+    {
+      "path": "powerStructure.conflicts.0.issue",
+      "was": "Who is to host an important visitor",
+      "text": "Whose roof an important visitor is to sleep under"
+    },
+    {
+      "path": "powerStructure.conflicts.0.stakes",
+      "was": "Prestige",
+      "text": "Prestige, in a quarrel that began over a house."
+    },
+    {
+      "path": "history.founding.reason",
+      "was": "began as the hunting lodge of a noble who died without heirs",
+      "text": "There was a hunting lodge here before there was a village. The noble who kept it died without heirs."
+    },
+    {
+      "path": "history.founding.foundedBy",
+      "was": "a noble given land by the crown on condition of settling it",
+      "text": "A noble, given the land by the crown on condition of settling it."
+    },
+    {
+      "path": "history.founding.initialChallenge",
+      "was": "local people who did not want them there",
+      "text": "The people who already lived hereabouts did not want a village."
+    },
+    {
+      "path": "history.founding.overcoming",
+      "was": "with help from allies when it was most needed",
+      "text": "Allies came to help when it was most needed."
+    },
+    {
+      "path": "history.founding.stressNote",
+      "was": "Someone inside has just broken a promise, and neighbours here live by their promises.",
+      "text": "Falkenbrook is here because a promise to the crown was kept. Neighbours still live by their promises, and somebody among them has just broken one."
+    },
+    {
+      "path": "history.historicalEvents.0.description",
+      "was": "The overland trade that had built the settlement failed, and within a few hard years the money was gone",
+      "text": "The overland trade failed, and the carts that the young village lived by stopped coming. Within a few hard years the money was gone."
+    },
+    {
+      "path": "history.historicalEvents.1.description",
+      "was": "The settlement and a rival claimant were in dispute for years over the rights to the iron here. The outcome still decides who holds them.",
+      "text": "For years Falkenbrook and a rival claimant were in dispute over who had the right to the iron here. What was decided then still stands, although the iron has since been worked out and the right is now to a hole in the ground."
+    },
+    {
+      "path": "history.currentTensions.0.description",
+      "was": "There is proof that officials took bribes, and the ones named are blocking any inquiry",
+      "text": "There is proof that officials took bribes. An inquiry into the betrayal is under way, and the officials named are making sure there is none into the money."
+    },
+    {
+      "path": "institutions.0.desc",
+      "was": "Farmed in open fields, the crops rotated.",
+      "text": "Open fields, with the crops moved round from year to year. At harvest the grain is sold by the sack, straight off the stubble."
+    },
+    {
+      "path": "institutions.1.desc",
+      "was": "Common grazing held by the village as a whole, next to the open fields, for every household's beasts.",
+      "text": "Grazing beside the open fields, held by the whole village, where every household may turn out its beasts. There is room to spare, so a traveller’s animals can graze here too for a small fee."
+    },
+    {
+      "path": "institutions.2.desc",
+      "was": "A forest-edge camp of fellers and a yard where the logs are stacked. Timber and the hauling of it are the camp's whole living.",
+      "text": "Fellers work from a camp at the forest’s edge, with logs stacked in the yard and sawdust on the paths. Timber and the hauling of it are the camp’s whole living."
+    },
+    {
+      "path": "institutions.3.desc",
+      "was": "Local produce and goods. Requires a charter.",
+      "text": "Local produce and goods, once a week and by charter. A seller who comes in over the bridge has paid to cross, paid on the goods and paid for the stall before anything is sold."
+    },
+    {
+      "path": "institutions.4.desc",
+      "was": "Home-based. Ale brewed in the house and sold from it.",
+      "text": "Kunigunde Steiner brews in her own house and sells from it, along with bread and whatever is left in the household pot. Falkenbrook is short of places to eat and drink, so she asks a quarter more than is usual and gets it."
+    },
+    {
+      "path": "institutions.5.desc",
+      "was": "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. It is small money, but steady.",
+      "text": "A bridge with a toll house and a gate that lifts once the keeper has been paid. The toll goes by the load and is meant to pay for keeping the bridge in repair. It is small money, but steady."
+    },
+    {
+      "path": "institutions.6.desc",
+      "was": "Milling here is a monopoly, water or wind powered. Whoever holds it is usually the wealthiest villager, and is resented for it.",
+      "text": "Every household’s grain goes through this one mill. Whoever holds it is resented for that."
+    },
+    {
+      "path": "institutions.7.desc",
+      "was": "Works metal full-time. Tools and horseshoes depend on this work.",
+      "text": "Every working horse and every broken tool in the village comes here sooner or later. Falkenbrook’s own iron is worked out, so the forge runs on ore brought in from outside, and good tools are brought in as well."
+    },
+    {
+      "path": "institutions.8.desc",
+      "was": "Puts up houses, and makes carts and furniture.",
+      "text": "Puts up houses and makes carts and furniture. There are more builders here than there is building to do, so a repair comes cheaper than usual."
+    },
+    {
+      "path": "institutions.9.desc",
+      "was": "Lays roofs and mends them.",
+      "text": "Lays and mends roofs with reed cut in the marsh, and brings out peat for the hearths and now and then some waterfowl. What Falkenbrook does not lay on its own roofs goes down the road to other people’s."
+    },
+    {
+      "path": "institutions.10.desc",
+      "was": "Cuts and repairs footwear of every kind, and always has work.",
+      "text": "Cuts boots and mends them, and beside a road there is always work. Simple repairs are done the same day."
+    },
+    {
+      "path": "institutions.12.desc",
+      "was": "Consecrated ground beside the house of worship, on its own plot, with a resident priest to close it. The rite is held on the day of the death, with no wait for a travelling clergyman, and the congregation has begun keeping the names in the same book as the births. The ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it.",
+      "text": "Consecrated ground beside the house of worship. With a priest living in the village a burial is held on the day of the death, and the name now goes into the same book as the births. The plots nearest the wall are promised for generations to come, and everyone can say whose they are."
+    },
+    {
+      "path": "institutions.14.desc",
+      "was": "The oldest or most respected resident guides village decisions on the strength of standing alone; no office goes with it.",
+      "text": "Calls the moot, hears quarrels, witnesses betrothals and settles by custom who inherits. Land that nobody works belongs to whoever clears it first, and it is the elder who says who that was."
+    },
+    {
+      "path": "institutions.15.desc",
+      "was": "Timber-framed, raised on stone foundations.",
+      "text": "Timber-framed houses raised on stone foundations. The older ones have steep roofs and carved lintels, with a yard shut in behind."
+    },
+    {
+      "path": "institutions.16.desc",
+      "was": "Wells and springs throughout village.",
+      "text": "Wells and springs all through the village, so nobody carries a bucket far."
+    },
+    {
+      "path": "institutions.17.desc",
+      "was": "A minor caster who lives here and knows only small spells.",
+      "text": "Can tell when there is magic at work, sets a ward and breaks a minor hex. Will also light a dark room or mend a broken pot."
+    },
+    {
+      "path": "institutions.18.desc",
+      "was": "Keeps stables, and trains horses for riding and draught work.",
+      "text": "Trains horses for riding and draught work and sells them down the road. A traveller’s horse is fed, watered and put under cover for less than usual."
+    },
+    {
+      "path": "institutions.19.desc",
+      "was": "Brews ale in quantity from malted grain, for the alehouses and the households. After bread, nothing uses more grain.",
+      "text": "Brews ale from malted grain and sells it to the households, by the barrel or the jug. After bread, nothing here uses more grain."
+    },
+    {
+      "path": "npcs.0.secret.what",
+      "was": "Stumbled on evidence of who committed the betrayal, and hid it at once",
+      "text": "Stumbled on evidence of who committed the betrayal, and hid it at once. It points at the council as well."
+    },
+    {
+      "path": "npcs.1.goal.short",
+      "was": "Come through the betrayal with their secret still safe.",
+      "text": "Keep her own secret safe through Wela Neunhofer’s inquiry."
+    },
+    {
+      "path": "npcs.1.secret.what",
+      "was": "Is the betrayer, while the investigation goes after someone else",
+      "text": "Is the betrayer. The inquiry is after somebody else, on evidence that is strong but circumstantial, and all she has to do is keep quiet."
+    },
+    {
+      "path": "npcs.2.goal.short",
+      "was": "Keep Hartomund Waldmann from getting the thing they want most.",
+      "text": "Keep Hartomund Waldmann from getting the one thing he wants most."
+    },
+    {
+      "path": "npcs.2.secret.what",
+      "was": "Was approached before the betrayal, said no, and warned nobody. They still think they had good reason",
+      "text": "Was approached before the betrayal, said no, and warned nobody. He still thinks he had good reason."
+    },
+    {
+      "path": "npcs.3.secret.what",
+      "was": "Was held captive once, far from here, and has never said what they promised for their release",
+      "text": "Was held captive once, far from here, and has told nobody what he promised for his release. He may still owe it, and whoever let him go knows where he lives."
+    },
+    {
+      "path": "npcs.4.secret.what",
+      "was": "Has embezzled for three years from the place they run",
+      "text": "Has embezzled for three years, out of other people’s money that passed through her hands. They trusted her with it and would want her tried."
+    },
+    {
+      "path": "npcs.5.secret.what",
+      "was": "Pocketed the money for repairs to the crossing and never did the work",
+      "text": "Pocketed the money for repairs to the crossing and never did the work. One heavy load could bring the bridge down."
+    },
+    {
+      "path": "npcs.6.goal.short",
+      "was": "Fix a problem Viktor Zöllner left standing in the Merchants, and let people know who fixed it.",
+      "text": "Put right something Viktor Zöllner left undone for the Merchants, and get the credit for it."
+    },
+    {
+      "path": "npcs.6.secret.what",
+      "was": "Had a small part in the original betrayal, and has helped to frame someone else ever since",
+      "text": "Had a small part in the betrayal and has helped to frame someone else ever since. Radiger Neumann saw him at a meeting he denies attending, and has not yet worked out what it means."
+    },
+    {
+      "path": "npcs.7.secret.what",
+      "was": "Cannot bear to be alone, even for an hour, and always has people staying",
+      "text": "Cannot bear to be alone, even for an hour, and always has people staying. He is running out of guests."
+    },
+    {
+      "path": "npcs.8.secret.what",
+      "was": "Owes Radiger Neumann a debt from before either of them held their present position. Radiger Neumann has never called it in",
+      "text": "Owes Radiger Neumann a debt from before he was foreman or she had the shop. He has never called it in, and has never said it is forgiven."
+    },
+    {
+      "path": "npcs.9.secret.what",
+      "was": "Knows who the betrayer is and has said nothing, being deep in that person's debt",
+      "text": "Knows who the betrayer is and has kept quiet for six weeks, because he is deep in that person’s debt. If he speaks, the debt will be called in."
+    },
+    {
+      "path": "npcs.11.secret.what",
+      "was": "Reads Diebold Adalharts's letters through a go-between and has found nothing damaging so far",
+      "text": "Reads Diebold Adalharts’s letters through a go-between, and has found nothing damaging so far. The go-between has started asking for more money."
+    },
+    {
+      "path": "npcs.12.goal.short",
+      "was": "Do the work in the Artisans that no one else wants, without complaining.",
+      "text": "Do the work for the Artisans that nobody else wants, and do it without complaining."
+    },
+    {
+      "path": "npcs.13.secret.what",
+      "was": "Is terrified by what they believe are divine visions",
+      "text": "Is terrified by what she believes are divine visions. People would call her mad if she told them, and she is just as afraid of doing nothing."
+    },
+    {
+      "path": "economicState.safetyProfile.safetyDesc",
+      "was": "Since the betrayal, strangers are watched closely and neighbours test each other's loyalty.",
+      "text": "Since the betrayal a stranger is watched from the toll gate on, and neighbours test each other’s loyalty too."
+    }
+  ],
+  "thesis": "Falkenbrook stands in a clearing beside the forest road and is run by the few who trade along it. They will name a price for reed thatch, honey, a trained horse or a hearing before the council. Not long ago somebody the village trusted sold an outsider something that was never for sale, and nobody expects the council to look very hard for the seller.",
+  "notes": {
+    "economics": "Down the road from Falkenbrook go trained horses and sacred wood from the old grove, and back up it come the incense and candles for the village’s own prayers. The work that gets done still pays, but since the betrayal some of it is not getting done.",
+    "services": "There is no inn, so a traveller knocks and asks for a bed by the hearth. The houses stand open by day and have been barred after dark since the betrayal, so it can take a good deal of knocking.",
+    "power": "The Merchants and the Manor share a member, Radiger Neumann, the foreman at the woodcutters’ camp. This season he means to speak for the Manor in a dispute where the miller would usually speak.",
+    "defense": "Against trouble Falkenbrook has a few old spears and one hedge wizard. It used to have neighbours who told each other what they had seen, and since the betrayal it has had fewer of those.",
+    "npcs": "Only two of the people named here came from somewhere else, Viktor Zöllner years ago and Odalhard not long since. The rest belong to Falkenbrook by birth, and so, most likely, does whoever sold it out.",
+    "history": "Falkenbrook was six years old when the trade on its road failed, and twenty-four at the time of the Iron Dispute. The merchants have mattered here ever since the second.",
+    "resources": "There are veins of precious metal near Falkenbrook, and a stone quarry, but nobody in the village works either of them for a living. The village cuts reeds and gathers herbs instead, and sells those.",
+    "viability": "The carters who bring the iron want guards before they set out again, and Falkenbrook has no guards to give them. Salt comes in by the same road."
+  },
+  "dailyLife": {
+    "dawn": "By the time the sun clears the trees most of Falkenbrook is out in its fields, and the beasts have been turned out on the common. Sigwart Kamp has the forge fire hot and a horse waiting. Anybody who wishes him good morning gets one word back, between blows. Then the first load of timber comes in from the forest’s edge with Radiger Neumann, who talks in loads and cords and wants cash for it.",
+    "morning": "A good part of the morning’s business is shouted, since the thatcher is up on a roof and the carpenter is underneath a cart. Liuzwib Horst gives a price and a day without coming down. Odalhard answers from between the wheels, does not put his tools down and is in no hurry to come out. Diemoda Isanbald, the cobbler, does look at a customer, beginning with the feet. At the stables Diebold Adalharts folds a scrap of paper into smaller and smaller squares and watches who is leading which horse out.",
+    "midday": "By noon people are sitting on their sacks at the mill, and Hartomund Waldmann, who waits all day for the stones to turn, is glad of the company. While the grain goes through he will tell anyone how the harvest did, who brought what and who is short this year. Engelbot von Moorburg, the lord, talks about the weather first, however urgent his business is. Wela Neunhofer, in formal dress that has plainly never been rained on, leaves the weather out. She sets her terms, puts her questions about the betrayal and is thinking of the next house before the answer is finished.",
+    "evening": "Coming in from the fields, some people go the long way round sooner than pass the hedge wizard’s door. The ones who do stop find Hadoldis Schwarzbacherin die Junge easier to talk to than they expected, if they do not mind being corrected. Ursula Thalmann sells ale by the jug for the supper table. She offers a taste of it first and begins whatever she has to say in the middle, so that people have to ask what she is talking about.",
+    "night": "There is no watch in Falkenbrook, unless you count the neighbours. An old friend who calls late is let in, and next day somebody asks what he wanted. The carters who have stopped for the night are asleep by other people’s hearths, under the eye of whoever is still awake. In two houses a room stands made up for the same important visitor, who has not yet chosen between them."
+  },
+  "identityMarkers": [
+    "Since the betrayal the smith has been asked for so many repairs that mending a tool costs half as much again as usual.",
+    "The house of worship stands in the middle of everything, so nearly every errand in the village goes past the priest, who asks nothing and remembers more than he shows.",
+    "Since the bribes came to light, whoever keeps the common purse has to show the accounts to the heads of the families.",
+    "When the wind is from the woodcutters’ ground, the whole village smells of charcoal and sawdust.",
+    "Before the Contest of the Founding the people who are in it go off to train, and Viktor Zöllner complains that he is left doing their work."
+  ],
+  "frictionPoints": [
+    {
+      "who": "Liuzwib Horst and Odalhard",
+      "what": "They are family and they both mend roofs, and the relatives who took sides between them have pleased neither."
+    },
+    {
+      "who": "Hadoldis Schwarzbacherin die Junge and Wendelin Kaufmann",
+      "what": "He got the house she had been promised, and she has neither forgiven him nor pretended to."
+    },
+    {
+      "who": "Hartomund Waldmann and Sigwart Kamp",
+      "what": "They have courted the same patron all year, and the miller has found out who settled the last question the smith’s way."
+    },
+    {
+      "who": "The oldest families",
+      "what": "They have the last word when a neighbour does wrong, and several of the old names have not lived down the bribes themselves."
+    }
+  ],
+  "connectionsMap": [
+    {
+      "from": "Radiger Neumann",
+      "to": "Wendelin Kaufmann",
+      "via": "a family they see only at weddings and funerals",
+      "nature": "is blood kin to"
+    },
+    {
+      "from": "Sigwart Kamp",
+      "to": "Wendelin Kaufmann",
+      "via": "favours the priest has done him",
+      "nature": "owes loyalty to"
+    },
+    {
+      "from": "Hadoldis Schwarzbacherin die Junge",
+      "to": "Viktor Zöllner",
+      "via": "one small concession after another",
+      "nature": "is paying off"
+    },
+    {
+      "from": "Engelbot von Moorburg",
+      "to": "Kunigunde Steiner",
+      "via": "the one thing he knows about her",
+      "nature": "could undo"
+    },
+    {
+      "from": "Diemoda Isanbald",
+      "to": "Radiger Neumann",
+      "via": "an old debt he has never called in",
+      "nature": "is beholden to"
+    },
+    {
+      "from": "Liuzwib Horst",
+      "to": "Diebold Adalharts",
+      "via": "letters she has no business reading",
+      "nature": "keeps an eye on"
+    },
+    {
+      "from": "Ursula Thalmann",
+      "to": "Hartomund Waldmann",
+      "via": "a bargain neither has fully explained to the other",
+      "nature": "stands by"
+    }
+  ],
+  "dmCompass": {
+    "hooks": [
+      "An important visitor falls in with the characters on the road and asks them which room in Falkenbrook to take, the one at the priest’s or the one at the hedge wizard’s.",
+      "In the alehouse Engelbot von Moorburg taps the side of his nose and asks the characters to find out who is offering him money for what he knows about Kunigunde Steiner, who is pouring their ale as he says it.",
+      "Wela Neunhofer is close to naming the wrong person for the betrayal, and nobody will stop her unless the characters can get Radiger Neumann, Wendelin Kaufmann or Diebold Adalharts to say what he knows."
+    ],
+    "redFlags": [
+      "Taking what they have found to the council looks like the proper thing to do, and it puts everything into the hands of Kunigunde Steiner, who did it.",
+      "The priest has told people to take nothing from Hadoldis Schwarzbacherin die Junge’s hands, so characters who are seen buying a spell from her have picked a side."
+    ],
+    "twist": "One of Radiger Neumann’s timber carts, piled as high as it will go, pays the heavy toll and rolls out onto the bridge that Viktor Zöllner was paid to mend and never did."
+  },
+  "powers": {
+    "Merchants": {
+      "place": {
+        "was": "We'd have lent that one money. We very nearly did.",
+        "text": "Whoever it was, we’d have lent them money. For all we know, we did."
+      },
+      "Military": {
+        "was": "We see they're paid. When there's trouble they never ask what's in it for them, and we're not used to that.",
+        "text": "Nobody pays them. When there’s trouble they turn out with a spear and never ask what’s in it for them, and we’re not used to that."
+      }
+    },
+    "Religion": {
+      "self": {
+        "was": "Whoever's in charge says good morning to us first, and they mean it as a question.",
+        "text": "Nobody gets an office till we’ve been asked, and that’s about all we are asked. Whoever’s in charge says good morning to us first, though, and they mean it as a question."
+      },
+      "place": {
+        "was": "We keep thinking about that one's children. Somebody's got to sit with them at prayers.",
+        "text": "When it comes out, there’ll be a family nobody wants to sit by at prayers. We’ve said we’ll sit there."
+      }
+    },
+    "Manor": {
+      "place": {
+        "was": "Our father danced at the wedding of the one who sold us out.",
+        "text": "Our father danced at every wedding in this village, so he’ll have danced with whoever it was that sold us out."
+      }
+    },
+    "Military": {
+      "Merchants": {
+        "was": "They'll send us anywhere, but if one of us gets hurt they pay and don't haggle. They come past, and people go on with what they were doing.",
+        "text": "They’ve nobody else to ask, so they ask us, and if one of us gets hurt they pay for it and don’t haggle. They come past, and people go on with what they were doing."
+      }
+    },
+    "Arcane": {
+      "place": {
+        "was": "Everybody tells us now that they always had a feeling.",
+        "text": "Everybody had a feeling about somebody, they tell us now. It’s never the same somebody."
+      },
+      "Military": {
+        "was": "They ask if all's well, and they're back on the road before we've thought about it.",
+        "text": "They ask over the hedge if all’s well, and they’ve gone back to their digging before we’ve thought about it."
+      }
+    }
+  },
+  "needs": {
+    "words.settlementReason.0": [
+      "settlement:Falkenbrook",
+      "tier:village",
+      "institution:Village elder"
+    ],
+    "words.history.historicalCharacter": [],
+    "words.arrivalScene": [
+      "settlement:Falkenbrook",
+      "institution:Weekly market",
+      "institution:Toll bridge",
+      "institution:Parish church",
+      "institution:Multiple water sources",
+      "institution:Stable master",
+      "product:peat"
+    ],
+    "words.prominentRelationship.phrasing": [
+      "institution:Parish church",
+      "person:Wendelin Kaufmann",
+      "person:Kunigunde Steiner",
+      "tie:Kunigunde Steiner and Wendelin Kaufmann, Professional Rivalry"
+    ],
+    "words.pressureSentence": [
+      "settlement:Falkenbrook"
+    ],
+    "words.stress.summary": [
+      "settlement:Falkenbrook"
+    ],
+    "words.stress.crisisHook": [
+      "institution:Multiple water sources"
+    ],
+    "words.powerStructure.factions.0.desc": [
+      "tier:village",
+      "institution:Weekly market",
+      "institution:Toll bridge",
+      "institution:Village elder",
+      "institution:Stable master",
+      "row:powerStructure.factions.0:Merchants"
+    ],
+    "words.powerStructure.factions.1.desc": [
+      "power:Merchants",
+      "service:Burial",
+      "row:powerStructure.factions.1:Religion"
+    ],
+    "words.powerStructure.factions.2.desc": [
+      "institution:Carpenter",
+      "institution:Thatcher",
+      "institution:Cobbler",
+      "institution:Brewer",
+      "row:powerStructure.factions.2:Artisans"
+    ],
+    "words.powerStructure.factions.3.desc": [
+      "role:Engelbot von Moorburg, the lord",
+      "power:Merchants",
+      "row:powerStructure.factions.3:Manor"
+    ],
+    "words.powerStructure.factions.4.desc": [
+      "row:powerStructure.factions.4:Military"
+    ],
+    "words.powerStructure.factions.5.desc": [
+      "institution:Priest (resident)",
+      "role:Wendelin Kaufmann, the priest",
+      "person:Hadoldis Schwarzbacherin die Junge",
+      "row:powerStructure.factions.5:Arcane"
+    ],
+    "words.powerStructure.recentConflict": [
+      "tier:village",
+      "institution:Village elder"
+    ],
+    "words.powerStructure.conflicts.0.issue": [],
+    "words.powerStructure.conflicts.0.stakes": [],
+    "words.history.founding.reason": [
+      "tier:village",
+      "institution:Village elder"
+    ],
+    "words.history.founding.foundedBy": [],
+    "words.history.founding.initialChallenge": [
+      "tier:village",
+      "institution:Village elder"
+    ],
+    "words.history.founding.overcoming": [],
+    "words.history.founding.stressNote": [
+      "settlement:Falkenbrook"
+    ],
+    "words.history.historicalEvents.0.description": [
+      "tier:village",
+      "institution:Village elder",
+      "row:history.historicalEvents.0:The Trade Collapse"
+    ],
+    "words.history.historicalEvents.1.description": [
+      "settlement:Falkenbrook",
+      "row:history.historicalEvents.1:The Iron Dispute"
+    ],
+    "words.history.currentTensions.0.description": [],
+    "words.institutions.0.desc": [
+      "row:institutions.0:Farmland"
+    ],
+    "words.institutions.1.desc": [
+      "tier:village",
+      "institution:Common grazing land",
+      "institution:Village elder",
+      "row:institutions.1:Common grazing land"
+    ],
+    "words.institutions.2.desc": [
+      "row:institutions.2:Woodcutter's camp"
+    ],
+    "words.institutions.3.desc": [
+      "institution:Toll bridge",
+      "row:institutions.3:Weekly market"
+    ],
+    "words.institutions.4.desc": [
+      "settlement:Falkenbrook",
+      "person:Kunigunde Steiner",
+      "row:institutions.4:Ale house"
+    ],
+    "words.institutions.5.desc": [
+      "institution:Toll bridge",
+      "row:institutions.5:Toll bridge"
+    ],
+    "words.institutions.6.desc": [
+      "institution:Mill",
+      "row:institutions.6:Mill"
+    ],
+    "words.institutions.7.desc": [
+      "settlement:Falkenbrook",
+      "tier:village",
+      "institution:Village elder",
+      "row:institutions.7:Blacksmith"
+    ],
+    "words.institutions.8.desc": [
+      "row:institutions.8:Carpenter"
+    ],
+    "words.institutions.9.desc": [
+      "settlement:Falkenbrook",
+      "product:peat",
+      "row:institutions.9:Thatcher"
+    ],
+    "words.institutions.10.desc": [
+      "row:institutions.10:Cobbler"
+    ],
+    "words.institutions.12.desc": [
+      "tier:village",
+      "institution:Parish church",
+      "institution:Priest (resident)",
+      "institution:Village elder",
+      "service:Burial",
+      "row:institutions.12:Graveyard"
+    ],
+    "words.institutions.14.desc": [
+      "institution:Village elder",
+      "row:institutions.14:Village elder"
+    ],
+    "words.institutions.15.desc": [
+      "row:institutions.15:Dwellings (15-100)"
+    ],
+    "words.institutions.16.desc": [
+      "tier:village",
+      "institution:Village elder",
+      "row:institutions.16:Multiple water sources"
+    ],
+    "words.institutions.17.desc": [
+      "row:institutions.17:Hedge wizard"
+    ],
+    "words.institutions.18.desc": [
+      "row:institutions.18:Stable master"
+    ],
+    "words.institutions.19.desc": [
+      "service:Ale (barrel)",
+      "service:Ale (jug)",
+      "row:institutions.19:Brewer"
+    ],
+    "words.npcs.0.secret.what": [
+      "row:npcs.0:Wendelin Kaufmann"
+    ],
+    "words.npcs.1.goal.short": [
+      "person:Wela Neunhofer",
+      "row:npcs.1:Kunigunde Steiner"
+    ],
+    "words.npcs.1.secret.what": [
+      "row:npcs.1:Kunigunde Steiner"
+    ],
+    "words.npcs.2.goal.short": [
+      "person:Hartomund Waldmann",
+      "row:npcs.2:Sigwart Kamp"
+    ],
+    "words.npcs.2.secret.what": [
+      "row:npcs.2:Sigwart Kamp"
+    ],
+    "words.npcs.3.secret.what": [
+      "row:npcs.3:Engelbot von Moorburg"
+    ],
+    "words.npcs.4.secret.what": [
+      "row:npcs.4:Hadoldis Schwarzbacherin die Junge"
+    ],
+    "words.npcs.5.secret.what": [
+      "institution:Toll bridge",
+      "row:npcs.5:Viktor Zöllner"
+    ],
+    "words.npcs.6.goal.short": [
+      "person:Viktor Zöllner",
+      "power:Merchants",
+      "row:npcs.6:Diebold Adalharts"
+    ],
+    "words.npcs.6.secret.what": [
+      "person:Radiger Neumann",
+      "row:npcs.6:Diebold Adalharts"
+    ],
+    "words.npcs.7.secret.what": [
+      "row:npcs.7:Odalhard"
+    ],
+    "words.npcs.8.secret.what": [
+      "person:Radiger Neumann",
+      "row:npcs.8:Diemoda Isanbald"
+    ],
+    "words.npcs.9.secret.what": [
+      "row:npcs.9:Radiger Neumann"
+    ],
+    "words.npcs.11.secret.what": [
+      "person:Diebold Adalharts",
+      "row:npcs.11:Liuzwib Horst"
+    ],
+    "words.npcs.12.goal.short": [
+      "power:Artisans",
+      "row:npcs.12:Ursula Thalmann"
+    ],
+    "words.npcs.13.secret.what": [
+      "row:npcs.13:Wela Neunhofer"
+    ],
+    "words.economicState.safetyProfile.safetyDesc": [],
+    "thesis": [
+      "settlement:Falkenbrook",
+      "tier:village",
+      "institution:Village elder",
+      "export:Honey",
+      "export:Trained horses",
+      "product:honey"
+    ],
+    "notes.economics": [
+      "settlement:Falkenbrook",
+      "tier:village",
+      "institution:Village elder",
+      "resource:ancient_grove, available",
+      "export:Sacred wood",
+      "export:Trained horses"
+    ],
+    "notes.services": [],
+    "notes.power": [
+      "person:Radiger Neumann",
+      "role:Hartomund Waldmann, the miller",
+      "power:Merchants",
+      "power:Manor"
+    ],
+    "notes.defense": [
+      "settlement:Falkenbrook",
+      "institution:Hedge wizard"
+    ],
+    "notes.npcs": [
+      "settlement:Falkenbrook",
+      "person:Viktor Zöllner",
+      "person:Odalhard"
+    ],
+    "notes.history": [
+      "settlement:Falkenbrook",
+      "power:Merchants"
+    ],
+    "notes.resources": [
+      "settlement:Falkenbrook",
+      "tier:village",
+      "institution:Village elder",
+      "resource:stone_quarry, available",
+      "resource:precious_metals, available",
+      "export:Herbs"
+    ],
+    "notes.viability": [
+      "settlement:Falkenbrook",
+      "import:Salt"
+    ],
+    "dailyLife.dawn": [
+      "settlement:Falkenbrook",
+      "person:Sigwart Kamp",
+      "person:Radiger Neumann"
+    ],
+    "dailyLife.morning": [
+      "institution:Carpenter",
+      "institution:Thatcher",
+      "institution:Cobbler",
+      "institution:Stable master",
+      "person:Diebold Adalharts",
+      "person:Odalhard",
+      "role:Odalhard, the carpenter",
+      "person:Diemoda Isanbald",
+      "role:Diemoda Isanbald, the cobbler",
+      "person:Liuzwib Horst",
+      "role:Liuzwib Horst, the thatcher",
+      "tie:Liuzwib Horst and Odalhard, Family Complication"
+    ],
+    "dailyLife.midday": [
+      "institution:Mill",
+      "person:Engelbot von Moorburg",
+      "role:Engelbot von Moorburg, the lord",
+      "person:Hartomund Waldmann",
+      "person:Wela Neunhofer"
+    ],
+    "dailyLife.evening": [
+      "institution:Hedge wizard",
+      "person:Hadoldis Schwarzbacherin die Junge",
+      "role:Hadoldis Schwarzbacherin die Junge, the hedge wizard",
+      "person:Ursula Thalmann",
+      "service:Ale (barrel)",
+      "service:Ale (jug)"
+    ],
+    "dailyLife.night": [
+      "settlement:Falkenbrook"
+    ],
+    "identityMarkers.0": [
+      "role:Sigwart Kamp, the smith"
+    ],
+    "identityMarkers.1": [
+      "tier:village",
+      "institution:Parish church",
+      "institution:Priest (resident)",
+      "institution:Village elder",
+      "role:Wendelin Kaufmann, the priest"
+    ],
+    "identityMarkers.2": [],
+    "identityMarkers.3": [
+      "tier:village",
+      "institution:Village elder"
+    ],
+    "identityMarkers.4": [
+      "person:Viktor Zöllner"
+    ],
+    "frictionPoints.0": [
+      "person:Odalhard",
+      "person:Liuzwib Horst",
+      "tie:Liuzwib Horst and Odalhard, Family Complication"
+    ],
+    "frictionPoints.1": [
+      "person:Wendelin Kaufmann",
+      "person:Hadoldis Schwarzbacherin die Junge",
+      "tie:Hadoldis Schwarzbacherin die Junge and Wendelin Kaufmann, Unresolved History"
+    ],
+    "frictionPoints.2": [
+      "person:Sigwart Kamp",
+      "role:Sigwart Kamp, the smith",
+      "person:Hartomund Waldmann",
+      "role:Hartomund Waldmann, the miller",
+      "tie:Hartomund Waldmann and Sigwart Kamp, Professional Rivalry"
+    ],
+    "frictionPoints.3": [],
+    "connectionsMap.0": [
+      "person:Wendelin Kaufmann",
+      "person:Radiger Neumann",
+      "tie:Wendelin Kaufmann and Radiger Neumann, Family Complication"
+    ],
+    "connectionsMap.1": [
+      "institution:Priest (resident)",
+      "person:Wendelin Kaufmann",
+      "role:Wendelin Kaufmann, the priest",
+      "person:Sigwart Kamp",
+      "tie:Sigwart Kamp and Wendelin Kaufmann, Patron and Client"
+    ],
+    "connectionsMap.2": [
+      "person:Hadoldis Schwarzbacherin die Junge",
+      "person:Viktor Zöllner",
+      "tie:Viktor Zöllner and Hadoldis Schwarzbacherin die Junge, A Secret Between Them"
+    ],
+    "connectionsMap.3": [
+      "person:Kunigunde Steiner",
+      "person:Engelbot von Moorburg",
+      "tie:Engelbot von Moorburg and Kunigunde Steiner, A Secret Between Them"
+    ],
+    "connectionsMap.4": [
+      "person:Diemoda Isanbald",
+      "person:Radiger Neumann"
+    ],
+    "connectionsMap.5": [
+      "person:Diebold Adalharts",
+      "person:Liuzwib Horst"
+    ],
+    "connectionsMap.6": [
+      "person:Hartomund Waldmann",
+      "person:Ursula Thalmann",
+      "tie:Ursula Thalmann and Hartomund Waldmann, Pragmatic Alliance"
+    ],
+    "dmCompass.hooks.0": [
+      "settlement:Falkenbrook",
+      "institution:Priest (resident)",
+      "institution:Hedge wizard",
+      "role:Wendelin Kaufmann, the priest",
+      "role:Hadoldis Schwarzbacherin die Junge, the hedge wizard"
+    ],
+    "dmCompass.hooks.1": [
+      "institution:Ale house",
+      "person:Kunigunde Steiner",
+      "person:Engelbot von Moorburg",
+      "service:Ale (barrel)",
+      "service:Ale (jug)",
+      "tie:Engelbot von Moorburg and Kunigunde Steiner, A Secret Between Them"
+    ],
+    "dmCompass.hooks.2": [
+      "person:Wendelin Kaufmann",
+      "person:Diebold Adalharts",
+      "person:Radiger Neumann",
+      "person:Wela Neunhofer",
+      "tie:Wendelin Kaufmann and Radiger Neumann, Family Complication",
+      "tie:Diebold Adalharts and Radiger Neumann, Genuine Respect"
+    ],
+    "dmCompass.redFlags.0": [
+      "person:Kunigunde Steiner"
+    ],
+    "dmCompass.redFlags.1": [
+      "institution:Priest (resident)",
+      "role:Wendelin Kaufmann, the priest",
+      "person:Hadoldis Schwarzbacherin die Junge"
+    ],
+    "dmCompass.twist": [
+      "institution:Toll bridge",
+      "person:Viktor Zöllner",
+      "person:Radiger Neumann"
+    ],
+    "powers.Merchants.place": [
+      "power:Merchants"
+    ],
+    "powers.Merchants.Military": [
+      "power:Merchants",
+      "power:Military"
+    ],
+    "powers.Religion.self": [
+      "power:Religion"
+    ],
+    "powers.Religion.place": [
+      "power:Religion"
+    ],
+    "powers.Manor.place": [
+      "tier:village",
+      "institution:Village elder",
+      "power:Manor"
+    ],
+    "powers.Military.Merchants": [
+      "power:Merchants",
+      "power:Military"
+    ],
+    "powers.Arcane.place": [
+      "power:Arcane"
+    ],
+    "powers.Arcane.Military": [
+      "institution:Hedge wizard",
+      "power:Military",
+      "power:Arcane"
+    ]
+  }
+}

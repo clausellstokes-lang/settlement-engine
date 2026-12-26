@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import config from '../../vite.config.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const NAMES = ['black-crag', 'cnocby', 'mossgate'];
+const NAMES = ['black-crag', 'cnocby', 'falkenbrook', 'mossgate'];
 /** @param {string} dir @returns {string[]} */
 const sources = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? sources(p) : /\.(jsx?|tsx?)$/.test(n) ? [p] : []; });
 

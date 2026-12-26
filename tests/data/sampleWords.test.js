@@ -271,6 +271,17 @@ describe('a text is left out as soon as it is no longer true', () => {
     expect(left(words, (t) => { t.npcs.shift(); t.npcs[0].goal.short = captain().goal.short; })).toEqual([]);
   });
 
+  it('a house or a person that moved up keeps what is written for it, and a power that rose does not', () => {
+    const words = file({ words: [{ path: 'institutions.2.desc', was: cnocby.institutions[2].desc, text: 'C' }, { path: 'npcs.1.goal.short', was: cnocby.npcs[1].goal.short, text: 'B' },
+      { path: 'powerStructure.factions.1.desc', was: cnocby.powerStructure.factions[1].desc, text: 'D' }] });
+    const town = clone(cnocby);
+    town.institutions.shift(); town.npcs.shift(); town.powerStructure.factions.shift();
+    expect(standingWords(town, words)?.places.filter(({ path }) => !path.startsWith('defenseProfile'))).toEqual([{ path: 'institutions.1.desc', text: 'C' }, { path: 'npcs.0.goal.short', text: 'B' }]);
+    // two of the same name: it is not known which of them the text is for
+    town.institutions.unshift({ ...cnocby.institutions[0] }, { ...cnocby.institutions[2] }, { ...cnocby.institutions[1], name: 'Another' });
+    expect(standingWords(town, words)?.places.some(({ text }) => text === 'C')).toBe(false);
+  });
+
   it('a sentence the forge says otherwise now is not written over', () => {
     expect(left(one('pressureSentence', 'An old text.'), (t) => { t.pressureSentence = 'Another.'; })).toEqual([]);
   });

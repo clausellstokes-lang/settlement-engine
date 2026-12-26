@@ -89,7 +89,8 @@ describe('the landing prose quotes the fixture it is about', () => {
     // figure and the dials, and nothing bound the scene. A scene word the brief says
     // must be in town.prose (the arrival scene the card prints).
     const SCENE_WORDS = ['bakehouse', 'bake', 'oven', 'inn', 'tavern', 'market', 'smithy', 'forge', 'mill', 'well',
-      'shrine', 'temple', 'chapel', 'carter', 'merchant', 'enclosures', 'foundations', 'halls'];
+      'shrine', 'temple', 'chapel', 'carter', 'merchant', 'enclosures', 'foundations', 'halls',
+      'springs', 'sulphur', 'palisade', 'gate', 'hoe']; // 2026-12-26: the scene is the one written for Cnocby, and its own words stand in the list
     const body = landing.brief.body.toLowerCase();
     const prose = String(fixture.town.prose).toLowerCase();
     // Anchored: the prose is the arrival scene and carries scene words of its own.
@@ -158,6 +159,7 @@ describe('the landing prose quotes the fixture it is about', () => {
     // own dials derives a new run at lf-033 (the lord against the militia captain at week 5, the bond with the
     // neighbouring village put to the test at week 11).
     // 2026-12-23, the same day (the figures of a place set for the opening): the same village, the same two weeks.
+    // 2026-12-26 (the village forged once more for the opening): the same two weeks again.
     for (const spoken of [5, 11]) {
       expect(
         weeks,
@@ -195,6 +197,8 @@ describe('the landing prose quotes the fixture it is about', () => {
       // war footing at week 3, Étaín Sullivan and the crime at week 12 out; the beats below in, a war footing at week 10 among them.
       // 2026-12-23, the same day (the figures of a place set for the opening): the war footing at week 10 and Cairistìona's reforms
       // out; the captain exposed at week 6, her rally at week 10 and Riacán's reforms at week 12 in; the neighbour is Ile-pupa.
+      // 2026-12-26 (the village forged once more for the opening): the captain exposed, her rally and Riacán's reforms out; the
+      // conversion to Vael at week 1, the apothecary's reforms and the crime at week 10 in; the neighbour is Ilu-iyanrin.
       ['the artisans had joined the elders', 'the artisans join the elders'],
       // 2026-12-08 (SITE-PAGE LANDING 3, the sixteenth chair's order 6 on sample 6): body2 cut to 61 words, cutting
       // only; the split between the faiths (and Vael's patron-creed clause) left to the card, which prints all six
@@ -203,10 +207,10 @@ describe('the landing prose quotes the fixture it is about', () => {
       // 2026-12-06 (SITE-DEFECTS C, P40): re-grounded with body2 on the third join's timeline at lf-033 (64fcebd4dc);
       // Uathach O'Neill and the broken trade routes out, Étaín Sullivan in; five beats narrated, the Elder Council's
       // week-6 contest unnarrated (the paragraph says only what the card shows, not all of it).
-      ['síthmaith ní dwyer had exposed deòiridh fharranta', 'síthmaith ní dwyer exposes deòiridh fharranta'],
-      ['deòiridh fharranta rallied supporters', 'deòiridh fharranta rallies supporters'],
-      ['the bond with ile-pupa was put to the test', 'relations between ile-pupa and cnocby are put to the test'],
-      ['riacán mac fionnán pushed through reforms', 'riacán mac fionnán pushes through reforms'],
+      ['the village had turned to the faith of vael', 'cnocby turns to the faith of vael'],
+      ['seachnall caoch pushed through reforms', 'seachnall caoch pushes through reforms'],
+      ['there was crime', 'crime takes hold of cnocby'],
+      ['the bond with ilu-iyanrin was put to the test', 'relations between ilu-iyanrin and cnocby are put to the test'],
     ]) {
       expect(
         headlines,
@@ -264,11 +268,12 @@ describe('the landing prose quotes the fixture it is about', () => {
   // RE-AIMED 2026-12-23 (the village forged again): the run's last row is Week 11, the bond with Cúil Coll put to the test.
   // Was: Week 12, crime taking hold.
   // RE-AIMED 2026-12-23, the same day (the figures of a place set for the opening): the last row is Week 12, the smith's reforms.
-  it('the advance card\'s last row is the Week 12 beat, within the weeks its head names', () => {
+  // RE-AIMED 2026-12-26 (the village forged once more for the opening): the last row is Week 11, the bond with Ilu-iyanrin put to the test.
+  it('the advance card\'s last row is the Week 11 beat, within the weeks its head names', () => {
     const last = fixture.realm.advance.at(-1);
-    expect(last?.week, 'the advance card\'s last row moved to another week').toBe('Week 12');
+    expect(last?.week, 'the advance card\'s last row moved to another week').toBe('Week 11');
     expect(fixture.weeks, 'the card\'s head names fewer weeks than its rows run').toBeGreaterThanOrEqual(12);
-    expect(last.headline, 'the card\'s last row is another beat').toBe('Riacán mac Fionnán pushes through reforms');
+    expect(last.headline, 'the card\'s last row is another beat').toBe('Relations between Ilu-iyanrin and Cnocby are put to the test');
     // RE-AIMED (ruled line 24): the paragraph that placed it is gone; the card's last row is what the page prints.
     expect(landing.realm.body2).toBeUndefined();
   });
@@ -355,10 +360,12 @@ describe('the keys the rewrite retired stay retired', () => {
     // them can pass because a whole copy block was emptied or renamed — which is
     // exactly how a "the key is gone" assertion outlives the thing it guards.
     expectAbsentWithAnchor(Object.keys(landing.realm), 'whyTraceTag', 'whyTraceTitle', 'landing.realm copy block');
-    // RE-AIMED 2026-12-26: the block's `visit` is gone (its press is the samples' own), so the sibling that travels is `library`.
+    // RE-AIMED 2026-12-26: the block's `visit` is gone (its press is the samples' own), so it is held gone like the others, and the sibling that
+    // travels is `library`.
     expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'library', 'landing.brief copy block');
     expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'library', 'landing.brief copy block');
     expectAbsentWithAnchor(Object.keys(landing.brief), 'forgeExact', 'library', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'visit', 'library', 'landing.brief copy block');
     expectAbsentWithAnchor(Object.keys(landing.forge), 'cta', 'waypoint', 'landing.forge copy block');
     expectAbsentWithAnchor(Object.keys(landing.commons), 'cta', 'waypoint', 'landing.commons copy block');
     // The two "Read on" hand-offs were cut as signposts (RULED-1 L7, 2026-12-08), keys and links together.

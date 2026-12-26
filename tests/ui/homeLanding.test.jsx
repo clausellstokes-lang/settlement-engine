@@ -546,7 +546,7 @@ describe('HomeLanding — scrollable landing', () => {
       expect(screen.getAllByRole('button', { name: /^Visit / }).map((b) => b.textContent)).toEqual(others.slice(0, stand).map((r) => `Visit ${r.name}`));
       view.unmount();
     }
-    expect(galleryRows.asked.at(-1).pageSize, 'as many rows more as there are samples').toBe(6 + SAMPLE_SETTLEMENTS.length);
+    expect(galleryRows.asked.at(-1).pageSize, 'as many rows more as there are samples').toBe(6 + SAMPLE_NAMES.length);
   });
 
   test('commons fallback renders the curated Founding Worlds, never invented towns', async () => {
