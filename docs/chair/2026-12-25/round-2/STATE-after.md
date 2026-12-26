@@ -44,7 +44,8 @@ Lane `lane/r2-after-2026-12-25`, cut from the joined copy at 72c291af. The list 
   Before the lanes of round 2 were merged, this sweep was red on the pairs of r1-wealth, slips-economy and r1-crisis; it is green with them, and nothing waits.
 
 ## Merged in
-join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties come with it), conflict-people and r1-crisis, each at its newest head. Where they met this lane:
+join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties come with it), conflict-people and r1-crisis. Two newer heads are not in, for the join: r1-wealth from ebb087fce6 on and r2-trade from
+0cc4c40fef on; both meet this lane in `economicsCrisisMarks.js`, r2-trade in `linesThatFit.js` too, where lines stand side by side: keep both. Where they met this lane:
 - `src/domain/people/linesThatFit.js`: a way of dealing is asked twice, of the settlement (waysStillBorne) and then of the person's own flaw (dealingsThatFit, r2-persons).
   Each looks for the next line with the other's question too. r2-trade's reader of the same name is gone: a trade at a stand is one more need, and stillBorne asks it.
 - `src/domain/people/wantsThatFit.js` (r1-ties) says the next line of a list where a want cannot stand beside a tie, a house or a truce. It is asked at the print and at a
@@ -93,11 +94,12 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
   `src/generators/people/wantsStand.js` (how often a want is dealt again): for the chair to close.
 - presumedThings.walker, red on the start commit too, gains two rows by this lane, for the chair to close: `src/generators/history/troubleHooksOf.js` (the pool of a trouble in
   its settled order, asked row by row after it) and `src/components/townPages/saidOnPages.js` (the incomes off the two lists, read as Economics prints them).
-- New against the start commit, from the lanes merged in and not from this one: `institutionLabelSeam.census` (incomeLineOfPlace.js), `oneSpelling.walker` (historySaidOfToday.js,
-  economyStateProse.js), `seedNeverRendered.walker` (BrokenSettlements.jsx), two rows of `tuningRegister.walker` whose numbers r1-wealth and slips-economy moved elsewhere, and
-  `dossierStateProseProjection.contract` (r2-trade's count of the wiring).
-- Every other red in the files named by what this lane touched is red on the start commit too, by the same name.
-
+- `seatKept.test.js`, one case, "the Elders, on the list again, have their part of the whole": RED, and new against the start commit. In one village the Elders' figure is
+  two points off where the test allows one. A famine that came while another power ruled raised a quarrel between that power's rivals; with the Elders back, that quarrel
+  stands where the Elders' own would have (since r1-crisis a quarrel is over a matter that both of its powers could claim). The test is not touched: whether such a quarrel
+  should go when the first power is seated again is the chair's to say. The joined copy is red in the same file by another case, which is green here.
+- Three tests hold less of a card than they did, since what they held is asked again now: `houseGoods` and `houseAdd` (place, limit, condition, wants) and `houseCrisis` (the hooks
+  of a trouble). Each asks in its place that no line moves which the settlement still gives (`movedForNothing`, tests/helpers/linesOfAfter.js).
 ## How to run the proof
 `npx vitest run --maxWorkers=2 tests/domain/coherence/round2After1.test.js tests/domain/coherence/round2After2.test.js tests/domain/coherence/round2After3.test.js`
 `npx vitest run --maxWorkers=2 tests/domain/coherence/round2AfterFigures.test.js tests/domain/coherence/round2AfterPeople.test.js tests/domain/coherence/round2AfterPlace.test.js`
