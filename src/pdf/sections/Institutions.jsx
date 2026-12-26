@@ -105,8 +105,11 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
   );
 }
 
-/** About the height of one row of cards: the head of a kind goes to the next page with its first row. */
-const CARD_ROW = 130;
+/**
+ * About the height of a tall row of cards: the head of a kind goes to the next page with its first row. Measured 2026-12-26 over 36 settlements: with 130 six heads
+ * stood alone at a page's foot, with 160 three, with 190 none.
+ */
+const CARD_ROW = 190;
 
 function CategoryHeader({ cat, count, stats }) {
   return (

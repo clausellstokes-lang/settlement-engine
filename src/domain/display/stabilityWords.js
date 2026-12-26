@@ -10,6 +10,8 @@ import { crisisOf } from '../facts/crisisKind.js';
 import { stabilityAsItStands } from '../facts/stabilityUnderLegitimacy.js';
 import { defenceAsManned } from '../facts/worksManned.js';
 
+/** The dash of a stored word; no page prints it. */
+const DASH = String.fromCodePoint(0x2014);
 const DASHED = /^([^\u2014();]+?) \u2014 ([^\u2014();]+)(;.*)?$/;
 
 /**
@@ -37,5 +39,5 @@ export function stabilityShown(record) {
   const said = typeof ps?.stability === 'string' ? STRONG_FORCE.exec(ps.stability.trim()) : null;
   if (!said || !EXPOSED.includes(String(defenceAsManned(record)?.readiness?.label ?? ''))) return ps?.stability;
   if (crisisOf(record).has('infiltrated')) return `Vulnerable (decisions shaped from outside)${said[1] ?? ''}`;
-  return said[1] ? 'Tense \u2014 regional monster threat' : stabilityAsItStands('Stable', ps);
+  return said[1] ? `Tense ${DASH} regional monster threat` : stabilityAsItStands('Stable', ps);
 }
