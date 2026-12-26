@@ -240,7 +240,7 @@ export const SCOPE_LINE_FRAMES = Object.freeze([
   // [local] where people live
   Object.freeze({ id: 'local', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. It is ${phrase}` }),
   // [newcomer] what you are told when you ask
-  Object.freeze({ id: 'newcomer', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. The whole place is ${phrase}` }),
+  Object.freeze({ id: 'newcomer', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}. The place is ${phrase}` }),
   // [official] the plain description, headed
   Object.freeze({ id: 'official', say: (/** @type {string} */ label, /** @type {string} */ phrase) => `${label}: ${phrase}` }),
 ]);
@@ -857,7 +857,7 @@ const SCOPE_PHRASE = Object.freeze({
   celtic: 'built around kin districts and an assembly ground, among pastures and earthworks',
   arabic: 'built around courtyards and waterworks, living on endowments and the caravan road',
   norse: 'built around the hall and the water, on assembly and what the season allows',
-  slavic: 'built in timber compounds on common land, between river and forest',
+  slavic: 'built in timber compounds beside common land, between river and forest',
   east_asian: 'built in wards and courtyards, kept in order by officials and old families',
   mesoamerican: 'built around a plaza for rites and public business, on tribute, a market and waterworks',
   south_asian: 'built around the tank and the bazaar, in quarters by trade, under temple and guild',

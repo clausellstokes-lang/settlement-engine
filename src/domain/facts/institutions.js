@@ -92,6 +92,14 @@ export function severalStand(record, kind) {
   return names.length > 1 || names.some((n) => SEVERAL.test(n));
 }
 
+/** A house that a page calls a tavern or an alehouse; an inn is an inn. */
+const TAVERN = /\btaverns?\b|\bale ?houses?\b|\bwine ?houses?\b/i;
+/** Does more than one tavern stand here (round 1 of 2026-12-25, place.md class 11)? @param {{ institutions?: unknown } | null | undefined} record @returns {boolean} */
+export function severalTavernsStand(record) {
+  const names = liveInstitutionNames(record).filter((n) => !ACCESS_ONLY.test(n) && TAVERN.test(n));
+  return names.length > 1 || names.some((n) => /\btaverns\b|\bhouses\b/i.test(n));
+}
+
 /**
  * A GRAIN mill's name, lower-cased (a Mill, Mills (2-5)): a sawmill saws and a maltster malts, and neither grinds flour;
  * an "access to external" row is a neighbour's (TAIL-CLOSE-SRC-4: moved verbatim from `generators/computeActiveChains.js

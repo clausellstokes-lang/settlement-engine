@@ -159,7 +159,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
     twin(/\bLook after family plots, paid for in advance\./g, 'Look after a family\'s memorial place, paid for in advance.'),
     twin(/\bto close it\./g, 'to lead the rite at the pyre.'),
-    twin(/\bThe ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and everyone here can say who holds them.'),
+    twin(/\bThe ground nearest the wall is spoken for generations ahead, and (everyone here can say|the book says) who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and $1 who holds them.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
     twin(/^Burial$/g, 'Funeral rites'),
     // Burial ground; Graveyard
@@ -645,7 +645,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bSeveral aqueducts feed cisterns\b/g, 'Several conduits feed cisterns'),
     twin(/\bseveral aqueducts feed cisterns\b/g, 'several conduits feed cisterns'),
     // Palace/government complex
-    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of the city\'s government or the state\'s: a palace, the chancery\'s offices, and audience halls.'),
+    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of government: a palace, the chancery\'s offices, and audience halls.'),
     twin(/\bpalace, ministries, audience halls\b/g, 'palace, the chancery\'s offices, audience halls'),
     twin(/\bA palace with its ministries, audience halls\b/g, 'A palace with the chancery\'s offices, audience halls'),
     twin(/\ba palace with its ministries, audience halls\b/g, 'a palace with the chancery\'s offices, audience halls'),
@@ -884,7 +884,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // City hall
     twin(/^Impressive civic building\.$/g, 'A grand assembly hall, where the city\'s affairs are run.'),
     // Palace/government complex
-    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of the city\'s government or the state\'s: a great hall, with its audience halls and the hall\'s household.'),
+    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of government: a great hall, with its audience halls and the hall\'s household.'),
     twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s household'),
     twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s household'),
     twin(/\bPalace, ministries, halls of audience, and offices without number\b/g, 'The great hall, its halls of audience, and the hall\'s household'),
@@ -1037,7 +1037,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Impressive assembly hall\.$/g, 'A grand assembly hall, where the city\'s affairs are run.'),
     // Palace/government complex
     twin(/\bpalace, ministries, audience halls, administrative bureaux\b/g, 'the great hall, its audience halls, and the hall\'s household'),
-    twin(/^Seat of metropolitan or state government: the great hall, its audience halls, and the hall's household\.$/g, 'The seat of the city\'s government or the state\'s: a great hall, with its audience halls and the hall\'s household.'),
+    twin(/^Seat of metropolitan or state government: the great hall, its audience halls, and the hall's household\.$/g, 'The seat of government: a great hall, with its audience halls and the hall\'s household.'),
     twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s household'),
     twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s household'),
     twin(/\bpalace, ministries, halls of audience, and offices without number\b/g, 'the great hall, its halls of audience, and the hall\'s household'),

@@ -64,8 +64,8 @@ describe('food', () => {
   });
   test('a place that sells its own grain names its fields', () => {
     const food = { foodSources: ['livestock'], foodwaysLine: 'Its own food is meat and milk from the herds.' };
-    expect(foodwaysLineOf(townOf({ houses: ['Mill'], exports: ['Grain surplus'], food }))).toBe('Its own fields give it grain, and beyond that its food is meat and milk from the herds.');
-    expect(foodwaysLineOf(townOf({ houses: ['Subsistence farming'], exports: ['Grain surplus'], food }))).toBe('Its own fields give it grain, and beyond that its food is meat and milk from the herds.');
+    expect(foodwaysLineOf(townOf({ houses: ['Mill'], exports: ['Grain surplus'], food }))).toBe('Its own fields give it grain, and there is meat and milk from the herds besides.');
+    expect(foodwaysLineOf(townOf({ houses: ['Subsistence farming'], exports: ['Grain surplus'], food }))).toBe('Its own fields give it grain, and there is meat and milk from the herds besides.');
     expect(foodwaysLineOf(townOf({ houses: ['Mill'], food }))).toBe('Its own food is meat and milk from the herds.');
     expect(sellsOwnGrain(townOf({ exports: ['Grain surplus (transit)'] }))).toBe(false);
   });

@@ -66,21 +66,21 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Each congregation buries its own, and the keeper of the grounds keeps the roll of who lies where.", twinOf: "Each congregation buries its own, and the keeper of the grounds keeps the roll that inheritance disputes are settled from. Guilds buy plots together so their members lie among their trade." }),
   ]),
   "catalog:village/Religious/Priest (resident)": Object.freeze([
-    Object.freeze({ text: "Performs the rites, collects offerings. Often only literate person." }),
+    Object.freeze({ text: "Performs the rites and collects the offerings. One of the few here who can read." }),
   ]),
   "variant:village|Religious|Priest (resident)#0": Object.freeze([
-    Object.freeze({ text: "Performs the rites and gathers the offerings. Frequently the sole person here who can read." }),
+    Object.freeze({ text: "Performs the rites and gathers the offerings. One of the few here who can read." }),
   ]),
   "variant:village|Religious|Priest (resident)#1": Object.freeze([
-    Object.freeze({ text: "Says the rites, takes the offerings. Usually the one literate soul in the village." }),
+    Object.freeze({ text: "Says the rites, takes the offerings. One of the few here who can read." }),
   ]),
   "catalog:city/Religious/Cathedral (10,000+ only)": Object.freeze([
     Object.freeze({ text: "Seat of the region's high priest. Defines major city status.", needs: Object.freeze(["church", "priest"]) }),
     Object.freeze({ text: "Only a great city has one.", twinOf: "Seat of the region's high priest. Defines major city status." }),
   ]),
   "variant:city|Religious|Cathedral (10,000+ only)#0": Object.freeze([
-    Object.freeze({ text: "The high priest's seat, which few cities have.", needs: Object.freeze(["church", "priest"]) }),
-    Object.freeze({ text: "Few cities have one.", twinOf: "The high priest's seat, which few cities have." }),
+    Object.freeze({ text: "The high priest's seat.", needs: Object.freeze(["church", "priest"]) }),
+    Object.freeze({ text: "A great house of worship.", twinOf: "The high priest's seat." }),
   ]),
   "variant:city|Religious|Cathedral (10,000+ only)#1": Object.freeze([
     Object.freeze({ text: "Seat of a high priest, in a city of the first rank.", needs: Object.freeze(["church", "priest"]) }),

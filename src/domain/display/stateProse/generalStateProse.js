@@ -456,7 +456,7 @@ export function yearBand(years) {
   // and the page printed "a decade old" beside "23y ago". In years, past fifteen a span is a generation.
   // BAR7-LINES (the LOW "a generation old" of 40 to 60 years, 100 towns of the 720): from forty years the generation band
   // says two generations; it keeps its id, so a reader that asks which band it is reads what it read before
-  const generation = band.id === 'a_decade' && years > 15 ? (TIME_BANDS.find((b) => b.id === 'a_generation') ?? band) : band;
+  const generation = band.id === 'a_decade' && years > 15 ? (TIME_BANDS.find((b) => b.id === 'a_generation') ?? band) : band; if (generation.id === 'a_generation' && years <= 22) return /** @type {typeof band} */ (/** @type {unknown} */ (Object.freeze({ ...generation, attributive: "some twenty years'", span: 'some twenty years', since: 'some twenty years on', predicate: 'some twenty years old' }))); // ROUND 1 (place.md 17, the chair's word): a generation from 23 years; the band keeps its id
   return generation.id === 'a_generation' && years >= 40 ? /** @type {typeof band} */ (/** @type {unknown} */ (Object.freeze({ ...generation, attributive: "two generations'", span: 'two generations', since: 'two generations on', predicate: 'two generations old' }))) : generation;
 }
 

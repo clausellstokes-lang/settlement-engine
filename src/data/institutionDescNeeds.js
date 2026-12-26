@@ -151,7 +151,15 @@ export const DESC_NEEDS = Object.freeze([
     'A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.',
     "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.",
     'A lone inn catering to whoever the road brings, merchants and pilgrims among them. There are rooms and stabling, and a common meal.',
-  ], { excludes: ['route: isolated'] }, 'The one inn here, with rooms, stabling, and a common meal. Few travellers come this way.'),
+  ], { needs: ['tier: ≤ village'], excludes: ['route: isolated'] }, [
+    { text: 'An inn with rooms, stabling, and a common meal, for the traders and travellers who pass.', excludes: ['route: isolated'] },
+    'An inn with rooms, stabling, and a common meal. Few travellers come this way.',
+  ]),
+  row([
+    'A single inn serving the road, with rooms, stabling, and a common meal. Nobody has passed through since the siege began.',
+    "The village's one inn for whoever passes. Beds, a stable, and a shared table, and nobody on the road to use them while the siege lasts.",
+    'A lone inn catering in other times to whoever the road brings. There are rooms and stabling, and a common meal, but while the siege lasts the road brings nobody.',
+  ], { needs: ['tier: ≤ village'] }, 'An inn with rooms, stabling, and a common meal. Nobody has passed through since the siege began.'),
   row([
     'A fortified overnight stop with stabling, a well, and basic provisions, for merchant caravans and long-distance travellers. There is room for animals and loaded wagons, though an inn is more comfortable.',
     'A fortified halt for the night, with stabling, a well, and plain provisions for merchant caravans and travellers going far. It is made for beasts and loaded wagons more than for comfort.',
@@ -206,10 +214,16 @@ export const DESC_NEEDS = Object.freeze([
     'Bowyers and fletchers under one guild. Standard arrows by the sheaf, special broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.',
     'Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.',
     'A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. The caravans resupply here and outfit their guards.',
+  ], { excludes: ['route: isolated'] }, 'Bowyers and fletchers under one guild. They make standard arrows by the sheaf and special broadheads, and composite bows to order.'),
+  // the watch and the garrison they supply may be gone (round 2, again-place.md class 1)
+  row([
     'Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.',
     'Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.',
     "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.",
-  ], { excludes: ['route: isolated'] }, 'Bowyers and fletchers under one guild. They make standard arrows by the sheaf and special broadheads, and composite bows to order.'),
+  ], { needs: ['watch', 'garrison'], excludes: ['route: isolated'] }, 'Bowyers and fletchers under one guild. They make standard arrows by the sheaf and special broadheads, and composite bows to order.'),
+  row([
+    'Stone-built, and in the middle of everything. Tithing is not optional.',
+  ], { needs: ['tier: ≤ village'] }, 'A house of worship built of stone.'),
   row([
     'Keeps the stables and breaks horses to saddle and harness. Any settlement on a road needs one.',
   ], { excludes: ['route: isolated'] }),
@@ -232,7 +246,7 @@ export const DESC_NEEDS = Object.freeze([
   row([
     'Built of stone, at the centre of village life. The tithe is mandatory.',
     'Built in stone. Most of village life goes on in it or around it, and tithes are compulsory.',
-  ], { needs: ['tier: = village'] }),
+  ], { needs: ['tier: = village'] }, 'A house of worship built of stone.'),
   row([
     "Town rule belongs to the guilds; it is the guildmasters who fill the council's chairs.",
   ], { needs: ['tier: = town'] }),
@@ -417,28 +431,72 @@ export const DESC_NEEDS = Object.freeze([
   row([
     'The official voice, reading proclamations, market prices, and news at set hours in the market square. Town or guild pays the wage.',
   ], { needs: ['tier: = town'] }, 'The official voice, reading out proclamations, prices, and news at set hours.'),
-  // THE HOUSES: the first line of a pool that says what its others declare (their plain lines are laid by the lane of the houses)
+  // THE HOUSES (slips-place, again-place.md class 1): each line of a pool that supposes a house, and the plain line of a place without it
   row([
     'Full-scale tannery with several vats. Guild-trained workers make good leather here for shoes, armour, and saddlery.',
-  ], { needs: ['guild'] }),
+    'A full tannery of many vats, where guild-trained hands turn out fine leather for shoes, armour, and saddlery.',
+    'A proper tannery with many vats and guild-trained hands, whose leather is good enough for footwear, armour, and saddlery.',
+  ], { needs: ['guild'] }, 'A full tannery with several vats, which makes good leather for shoes, armour, and saddlery.'),
   row([
     'Bread production. Guild-regulated prices.',
-  ], { needs: ['guild'] }),
+    "The town's bread. Prices fixed by the guild.",
+    'Bread baked for sale, with the guild setting the price.',
+  ], { needs: ['guild'] }, 'Several bakers, who sell their bread to the households here.'),
   row([
     'Construction carpenters, joiners, and furniture makers, organized by guild.',
+    'Guild-organized carpenters, joiners, and furniture makers for building and fitting out.',
+    "Builders' carpenters, joiners, and furniture makers, each trade organized under its guild.",
+  ], { needs: ['guild'] }, 'Carpenters, joiners, and furniture makers, for building and for fitting out.'),
+  row([
     'Multiple alchemical workshops. Guild organization.',
+    'Several alchemical workshops, run under a guild.',
+    "A cluster of alchemists' workshops, organized into a guild.",
+  ], { needs: ['guild'] }, 'Several alchemical workshops, close together.'),
+  row([
     'Armourers, swordsmiths, jewellers. Separate guilds.',
-  ], { needs: ['guild'] }),
+    'Armourers, swordsmiths, and jewellers, each in its own guild.',
+    'Swordsmiths, armourers, and jewellers, kept to separate guilds.',
+  ], { needs: ['guild'] }, 'Armourers, swordsmiths, and jewellers, each in workshops of their own.'),
   row([
     'Official announcer who reads proclamations, market prices, and news at fixed times in the market square. Employed by the town or a guild.',
+    'The official voice, reading proclamations, market prices, and news at set hours in the market square. Town or guild pays the wage.',
+    'At fixed times the proclamations, the prices, and the news are called out in the market square. The town pays for it, or else a guild.',
     'Official announcer who reads proclamations, market prices, and news at fixed times in the market squares. Employed by the city or a guild.',
-  ], { needs: ['market'] }),
+    'The official announcer, reading proclamations, market prices, and news in the market squares at set hours, paid by the city or a guild.',
+    'Employed by the city or a guild to call proclamations, prices, and news in the market squares at fixed times.',
+  ], { needs: ['market'] }, 'The official announcer, who reads out proclamations and news at fixed times.'),
+  row([
+    'Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls.',
+    'Tall, crowded blocks and tenement courts, with suburbs spreading beyond the walls.',
+    'Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.',
+  ], { needs: ['walls'] }, 'Tall, crowded blocks and tenement courts.'),
+  row([
+    'A loft of message birds kept by people who file no returns. Word arrives unsigned and ahead of the watch. Only a standing criminal organization can protect a loft like this.',
+    'Message birds kept above a city yard by people who declare nothing. The word arrives unsigned and moves faster than the watch.',
+  ], { needs: ['watch'] }, 'A loft of message birds, kept by people who declare nothing. The word arrives unsigned.'),
+  row([
+    'Bards, jugglers, and acrobats, come for the festivals.',
+    'The festivals bring bards, jugglers, and acrobats through.',
+  ], { needs: ['market'] }, 'Bards, jugglers, and acrobats who pass through.'),
+  // a claim true of a hundred people (again-place.md class 3): one mill, one priest and one plot of a village
+  row([
+    'Performs sacraments, collects tithes. Often only literate person.',
+    'Administers the sacraments and gathers the tithe. Frequently the sole person here who can read.',
+    'Says the sacraments, takes the tithe. Usually the one literate soul in the village.',
+  ], { needs: ['tier: ≤ village'] }, 'Says the sacraments and takes the tithe.'),
+  row([
+    'Can read and write. Copies letters, draws up simple contracts, reads documents for the illiterate. Often the priest\'s assistant or a monastery-educated lay person.',
+    'One of the few here who can read and write: letters copied, plain contracts set down, documents read out for those who cannot. Usually schooled at a monastery, or by whoever here could teach.',
+  ], { needs: ['tier: ≤ village'] }, 'Copies letters, draws up simple contracts, and reads documents for people who cannot.'),
+  row([
+    'Water or windmill with monopoly milling rights. The miller is often the wealthiest and most resented figure in the village.',
+    'Water or wind drives the grindstones, and with them goes the sole right to grind. Whoever keeps them tends to be the richest in the village, and is seldom liked.',
+    'Milling here is a monopoly, water or wind powered. Whoever holds it is usually the wealthiest villager, and is resented for it.',
+  ], { needs: ['tier: ≤ village'], excludes: ['several mills'] }, 'Grinds the grain of the people here, for a share of it.'),
+  // THE HOUSES: the first line of a pool that says what its others declare 
   row([
     "A rough hall operating under a regional adventurers' charter. Posts bounties, shelters monster hunters, and coordinates local defence where no garrison stands. Dangerous frontiers have a good many of these halls.",
   ], { excludes: ['garrison'] }),
-  row([
-    'Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls.',
-  ], { needs: ['walls'] }),
   row([
     'Saws planks and beams for builders, by water power or with oxen, and keeps a permanent crew. A town near timber can supply an entire region this way.',
   ], { needs: ['timber at hand'] }),

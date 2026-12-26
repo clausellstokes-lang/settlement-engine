@@ -4021,9 +4021,9 @@ relied on by nothing.
 **PDF PARITY:** parity (`viewModel.js` viability slice).
 
 **`magicDependency` true** {colour}
-1. `[ledger]` {settlement} relies on help beyond ordinary work, so it needs those who give that help to stay, and to stay willing.
-2. `[street]` Some at {settlement} do work that nobody else there can do, and the town has come to lean on it without ever deciding to.
-3. `[unfolding]` {settlement} leans on the people who give it help beyond ordinary work. If they fell sick or fell out, the town would soon feel it.
+1. `[ledger]` {settlement} relies on help beyond ordinary work, so it must keep on good terms with those who give it.
+2. `[street]` Some of the work done for {settlement} is work that few can do, and the town has come to lean on it without ever deciding to.
+3. `[unfolding]` {settlement} leans on the people who give it help beyond ordinary work. If that help stopped, the town would soon feel it.
 4. `[visitor]` A visitor to {settlement} soon learns how much the town leans on help beyond ordinary work.
 
 **`magicDependency` true, with a NAMED dependent chain** {colour}
@@ -7564,9 +7564,9 @@ no compass word, no real-world place, no named analogy.*
 
 **`GREAT HOUSE: monastery`**
 1. `[traveller · institution: monastery · no crisis: under_siege]` Robed monks and nuns are a common sight on the way into {settlement}.
-2. `[local · institution: monastery]` The monks keep their own hours, and the rest of {settlement} leaves them to it.
-3. `[newcomer · institution: monastery · no institution: tavern · no crisis: under_siege]` Anyone new to {settlement} who needs a meal or a bed is sent to the monks.
-4. `[official · institution: monastery]` The monks answer to their own order before they answer to whoever governs {settlement}.
+2. `[local · institution: monastery]` Those in the monastery keep their own hours, and the rest of {settlement} leaves them to it.
+3. `[newcomer · institution: monastery · no institution: tavern · no crisis: under_siege]` Anyone new to {settlement} who needs a meal or a bed is sent to the monastery.
+4. `[official · institution: monastery]` The monastery answers to its own order before it answers to whoever governs {settlement}.
 
 ---
 

@@ -110,7 +110,7 @@ const ONE_CONGREGATION = Object.freeze([
 const SHRINE_PAINTED = /A shrine has been scrubbed clean of one faith's marks and painted with another's\./;
 const PILGRIMS_STILL = /Pilgrims still come through on the old route, and buy from the stalls along the road\./;
 
-/** @typedef {{ tier?: unknown, stress?: unknown, arrivalScene?: unknown, economicState?: { safetyProfile?: { safetyLabel?: unknown } | null } | null, history?: { historicalCharacter?: unknown, currentTensions?: unknown } | null }} Record_ */
+/** @typedef {{ tier?: unknown, stress?: unknown, arrivalScene?: unknown, economicState?: { safetyProfile?: { safetyLabel?: unknown } | null, incomeSources?: unknown } | null, config?: { tradeRouteAccess?: unknown } | null, history?: { historicalCharacter?: unknown, currentTensions?: unknown } | null }} Record_ */
 
 /** @param {string} text @returns {Side[]} */
 const sidesSaidIn = (text) => STANDS.flatMap(([re, sides]) => (re.test(text) ? [...sides] : []));
@@ -128,6 +128,71 @@ function sidesOfRecord(s) {
   return held;
 }
 
+/** The income lines of a trade, by the trade the arrival scene speaks of. @type {Readonly<Record<string, RegExp>>} */
+const INCOME_OF = Object.freeze({
+  fish: /fish|catch|harvest of the (?:sea|river)/i, cloth: /wool|textile|cloth|silk|linen|dye/i, animals: /livestock|cattle|sheep|wool|dairy|herd|pastur/i, pilgrims: /pilgrim|shrine/i,
+  stone: /stone|quarr|coal|ore\b|metal sales|gem|mining|marble/i, magic: /spell|enchant|arcane|magic|alchem|potion/i, metal: /iron|metal|arms|weapon|smith/i, ale: /ale\b|beer|brew|mead/i,
+  hides: /hide|leather|tann|fur\b|pelt/i, wood: /timber|wood|lumber|plank/i, kilns: /potter|brick|glass|charcoal|clay|kiln|ceramic/i, horses: /horse|haul|cart|caravan|transit|toll/i, herbs: /herb|spice|medicin|remed/i,
+});
+
+/** Whether a trade is a large part of what the place lives on: one of the first two lines of its income, or a tenth of it. @param {string} trade @param {Record_ | null | undefined} settlement @returns {boolean} */
+function livesBy(trade, settlement) {
+  const rows = settlement?.economicState?.incomeSources;
+  if (!Array.isArray(rows)) return true; // a record without its incomes answers nothing: the line stands
+  const share = (/** @type {any} */ r) => Number(r?.percentage) || 0;
+  const mine = [...rows].sort((x, y) => share(y) - share(x)).map((r, i) => ({ r, i })).filter(({ r }) => INCOME_OF[trade].test(String(r?.source ?? '')));
+  return mine.some(({ i }) => i < 2) || mine.reduce((sum, { r }) => sum + share(r), 0) >= 10;
+}
+
+/**
+ * The sentences that take one trade for the whole life of the place (round 1 of 2026-12-25, place.md class 5): each is said where the trade
+ * is a large part of the income, and elsewhere the line beside it, which any place with the trade can bear.
+ * @type {ReadonlyArray<readonly [string, RegExp, string]>}
+ */
+export const TRADE_FOR_THE_PLACE = Object.freeze([
+  ['fish', /Racks of drying fish line the way in, and the smell of salt and catch is everywhere\./, 'A rack of drying fish stands beside the way in.'],
+  ['fish', /Half of [^.]+? seems to be gutting, salting or selling fish\./, 'Someone is gutting fish in a doorway, and the gulls are watching.'],
+  ['fish', /Half of ([^.]+?) has worked with fish all its life, and now there is almost none\./, 'Some people in $1 work with fish, and now there is almost none.'],
+  ['fish', /Whatever people in ([^.]+?) are talking about, they end up talking about fish\./, 'Some people in $1 work with fish, and their clothes smell of it.'],
+  ['fish', /Sooner or later people in [^.]+? talk about fish, and lately about how few there are\./, 'Someone is mending a net, and says that there are few fish to catch.'],
+  ['fish', /A gutting knife hangs by more than one doorway, its blade worn thin with use\./, 'A gutting knife hangs by a doorway, its blade worn thin with use.'],
+  ['fish', /A gutting knife hangs by more than one doorway, and few of them have seen much use of late\./, 'A gutting knife hangs by a doorway, and it has not seen much use of late.'],
+  ['fish', /Even the dogs here smell of fish\./, 'A dog is asleep on a heap of fishing net.'],
+  ['cloth', /Nearly every shutter in ([^.]+?) has a loom going behind it\./, 'A loom is going behind a shutter somewhere in $1.'],
+  ['cloth', /Bolts of cloth hang drying in long bright strips across the yards\./, 'A few lengths of cloth hang drying in a yard.'],
+  ['animals', /Drovers push their herds along the road, and the pens stink\./, 'A few animals stand in a pen beside the road.'],
+  ['animals', /The lowing of penned cattle carries across ([^.]+?) at every hour\./, 'Only a few cattle low in the pens of $1.'],
+  ['animals', /Hurdles and holding pens crowd the edge of the settlement, full and noisy\./, 'Hurdles and holding pens stand along the edge of the settlement, most of them empty.'],
+  ['pilgrims', /Pilgrims crowd the road in, and every second stall sells candles, tokens or someone's blessing\./, 'A stall sells candles and tokens to anyone who has come to pray.'],
+  ['pilgrims', /Pilgrims in travel-stained cloaks queue patiently for their turn at the holy places\./, 'A visitor in a travel-stained cloak is waiting to go in and pray.'],
+  ['pilgrims', /Pilgrims caught here by the siege crowd the stalls for candles, tokens or someone's blessing\./, 'A pilgrim caught here by the siege is buying a candle at a stall.'],
+  ['pilgrims', /Pilgrims the siege has kept from going home queue patiently for their turn at the holy places\./, 'A pilgrim the siege has kept from going home is waiting to go in and pray.'],
+  ['stone', /Laden carts from the workings grind along the road one behind another\./, 'A laden cart or two comes down from the workings in a day, and no more.'],
+  ['magic', /People in the lanes of [^.]+? talk about spells as plainly as about the weather\./, 'A lamp that burns without oil lights a doorway off the lane.'],
+  ['magic', /Magic is a trade in ([^.:]+?) like any other: signs offer enchanting and identification by the hour\./, 'One sign in $1 offers enchanting by the hour.'],
+  ['magic', /Magic is still a trade in ([^.:]+?): the signs still offer it by the hour, but the work is slow( and dear)? for want of what it takes\./, 'One sign in $1 still offers enchanting, but the work is slow for want of what it takes.'],
+  ['magic', /So much spellwork is done here that the air prickles\./, 'Someone here works spells, and the air prickles outside the door.'],
+  ['metal', /Hammering echoes throughout ([^.]+?), and most of it is blades being made\./, 'There is hammering at a forge in $1, where a blade is being made.'],
+  ['ale', /(?<=^|[.!?] )([^.!?]+?) smells of malt from one end to the other\./, 'The sweet, heavy smell of malt hangs over the lane.'],
+  ['ale', /Barrels are stacked by every doorway, and the carts on the road out are loaded with more\./, 'Barrels are stacked by the brewhouse door, and a cart is being loaded with more.'],
+  ['ale', /Barrels are stacked by every doorway, all of them to be drunk here\./, 'Barrels are stacked by the brewhouse door, all of them to be drunk here.'],
+  ['hides', /Frames of drying leather line the lanes, and everything smells of the pits\./, 'Hides are drying on frames, and they stink.'],
+  ['wood', /Saws can be heard in one yard after another all day\./, 'Someone is sawing wood in a yard.'],
+  ['wood', /The smell of sawn timber is everywhere in [^.]+?, and so is the sawdust\./, 'The rasp of a saw and the smell of fresh-cut wood come from a workshop yard.'],
+  ['kilns', /The kilns are lit all day, and their heat is in every lane\./, 'You feel the heat of a kiln from across the lane.'],
+  ['horses', /Hooves and wheels fill the road, and the yards are crowded with teams changing over\./, 'The smell of horses and hay comes from the stables.'],
+  ['horses', /(?<=^|[.!?] )([^.!?]+?) is loud with horses being shod, sold, hired and fed at all hours\./, 'An ostler leads a tired horse past you towards the trough.'],
+  ['herbs', /Every other doorway seems to sell a remedy for something\./, 'Someone is grinding something pungent behind an open shutter.'],
+  ['herbs', /Spice and drying herbs scent every lane, and the stalls are piled with them\./, 'A few bundles of drying herbs hang by the stalls, and you can smell them from the lane.'],
+]);
+/** The crowd of pilgrims comes by a road: no place cut off from every route has one. */
+const PILGRIMS_BY_ROAD = 'pilgrims';
+
+/** The scene's lines that say what people here talk about. */
+const TALK_OF_ONE_THING = /\bthey end up talking about fish\b|\btalk about fish, and lately\b|\btalk about spells as plainly\b/;
+/** What a visitor says of the power that all the talk comes round to: not beside a scene in which the talk is of a trade. */
+const TALK_OF_A_POWER = 'P14';
+
 /**
  * The arrival scene as it prints: each sentence beside the rest of the scene and beside the record.
  * @param {string} scene the stored scene @param {Record_ | null | undefined} settlement @returns {string}
@@ -135,6 +200,9 @@ function sidesOfRecord(s) {
 export function arrivalShown(scene, settlement) {
   let out = scene;
   for (const [re, said] of SAID_NARROWER) out = out.replace(re, said);
+  for (const [trade, re, said] of TRADE_FOR_THE_PLACE) {
+    if (re.test(out) && (!livesBy(trade, settlement) || (trade === PILGRIMS_BY_ROAD && settlement?.config?.tradeRouteAccess === 'isolated'))) out = out.replace(re, said);
+  }
   const stands = standsToday(settlement);
   for (const [re, said] of ONE_CONGREGATION) if (re.test(out) && !stands('two congregations')) out = out.replace(re, said);
   if (SHRINE_PAINTED.test(out) && !stands('holy place')) out = out.replace(SHRINE_PAINTED, 'The sign of another observance still shows through the paint on an old door.');
@@ -195,7 +263,9 @@ export const NO_SIDE_LINE = Object.freeze({ id: 'O7', text: 'A visitor needs a d
  */
 export function linesOnItsSide(lines, branch, settlement, heard = '') {
   const held = new Set([...sidesOfPlace(settlement), ...sidesSaidIn(heard)]);
-  const left = lines.filter((l) => !sidesClash(OUTSIDER_SIDES[l.id] || [], held));
+  const scene = settlement?.arrivalScene;
+  const talk = typeof scene === 'string' && TALK_OF_ONE_THING.test(arrivalShown(scene, settlement));
+  const left = lines.filter((l) => !(talk && l.id === TALK_OF_A_POWER) && !sidesClash(OUTSIDER_SIDES[l.id] || [], held));
   if (left.length || !lines.length) return left.length === lines.length ? lines : left;
   return branch === 'ordinary' ? [/** @type {L} */ (/** @type {unknown} */ (NO_SIDE_LINE))] : lines;
 }

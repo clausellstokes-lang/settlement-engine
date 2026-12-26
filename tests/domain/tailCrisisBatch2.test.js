@@ -57,7 +57,7 @@ const FALSE = [
   // estates: an elder's, a priest's or a council's rule, no lord and no landed power standing (09631 03978 09633 09630 09632 09626)
   // RE-AIMED 2026-12-25 (five rows below): old the frames "Ask about the place and you are told it is", "and it shows:", "people here live in a place" and "on hillside ground",
   // new "The whole place is", "throughout,", "It is" and "on a hillside", by 6b022ba5f5 (powers, history and places, said plainly); the clause each bears is the same
-  ['r2s-plague_onset-hamlet-32', 'run by its estates', 'Germanic-inspired. The whole place is built in timber and stone.'],
+  ['r2s-plague_onset-hamlet-32', 'run by its estates', 'Germanic-inspired. The place is built in timber.'], // 2026-12-26: a hamlet of today has no house of stone
   ['r2r-village-27', 'run by its estates', 'built in timber and stone.'], // RE-KEYED 2026-12-25: village-21 -> village-27, why: a Lord of the Manor rules 21 since 63a3c7d1b1 (a power's figure follows its institutions), so its estates are true; the lowest of its family
   ['r2s-under_siege-metropolis-6', 'run by guild and estate', 'Germanic-inspired throughout, built in timber and stone.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-under_siege-metropolis-0, probed
   ['r2s-under_siege-city-3', 'run by guild and estate', 'built in timber and stone.'],
@@ -68,7 +68,7 @@ const FALSE = [
   ['r2s-occupied-hamlet-9', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'], // TAIL-CRISIS-4 (K19): re-keyed by identity (no herds, no pasture)
   ['r2s-occupied-metropolis-2', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'],
   ['r2s-occupied-metropolis-3', 'under temple and guild', 'in quarters by trade, held, for now, by another power.'],
-  ['r2r-thorp-1', 'run by patronage and law', 'Latin-inspired. The whole place is held, for now, by another power.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-24, probed
+  ['r2r-thorp-1', 'run by patronage and law', 'Latin-inspired. The place is held, for now, by another power.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-24, probed
   ['r2r-thorp-27', 'run by civic association', 'built by the river, held, for now, by another power.'],
   ['r2s-occupied-metropolis-1', 'run by civic association', 'on a hillside, held, for now, by another power.'],
   ['r2s-occupied-metropolis-0', 'run by civic association', 'in forest country, held, for now, by another power.'],

@@ -104,6 +104,7 @@ export const LEAVES = Object.freeze({
   goodsByWater: home('goodsByWater', 1, ['config', 'institutions']),
   severalSmithies: home('severalSmithies', 1, ['institutions']),
   severalMills: home('severalMills', 1, ['institutions']),
+  severalTaverns: home('severalTaverns', 1, ['institutions']),
   sacredHouse: home('sacredHouse', 1, ['institutions']),
   market: home('market', 1, ['institutions']),
   legalHouse: home('legalHouse', 2, ['availableServices', 'institutions']), // BAR5-THINGS (LAW 4): a house of written law (`legalHouse.js`); layer 2: it reads the services (CLOSE-SWEEP S2)
@@ -190,6 +191,7 @@ export const LEAVES = Object.freeze({
   legitimacyCrisis: home('legitimacyCrisis', 3, ['powerStructure']),
   // TAIL-TIES (the chair's ruling (T5)): ruled by a body of more than one, read off the government's label
   rulingBody: home('rulingBody', 3, ['powerStructure']),
+  stewardRules: home('stewardRules', 3, ['powerStructure']),
   guild: home('guild', 3, ['powerStructure', 'institutions']),
   // TAIL-CRISIS-2 (the chair's ruling K6): a power not the governing one, by its own standing
   rivalPower: home('rivalPower', 3, ['powerStructure']),
