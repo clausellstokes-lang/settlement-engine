@@ -21,14 +21,15 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "9fe760c79013dc5ff77ef8c4e1f43c4702766888d47fa262ed3b7236f8c260b0",
+    "scripts/derive-brand-marks.mjs": "951111bfa79a10fa03fdc2290de7de95e4a1727f193f1de758d56f6c19d31a05",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "070df0b0e93c77c1935b95b2fc8722a06d351067ed736f0d15a7bd5bbb476a98",
+    "scripts/ai-media-provenance.json": "1215a45504e49eeee0ae53ab5ecd8e87c8d7bcbdf6ee1370acf07b410a9490f9",
     "public/brand/arrow/arrow-strip.webp": "d97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
+    "public/fonts/Lora-Italic.ttf": "e51e2370c9e378fa337f4ac9f6f0fca8d5f4d147da191f33063a90011f3a58c8",
     "scripts/lib/skinNoise.mjs": "b066daee5be38d4c1c0579163e096779d111436defa583fb1e5127a76a0b325e",
-    "scripts/lib/arrowPlates.mjs": "6c3b963a9fb386f1f9c6102c2f992ceab7603cffe4a012611c29162df15642ef",
+    "scripts/lib/arrowPlates.mjs": "a37685a9ce554e23960af1297218141b2cc54df8a3a8e1121f4f516ed7afd650",
     "scripts/lib/bareArrow.mjs": "f6b12737af5483f283804a72c9fa96b7c2da5e3684ebf75382cecb49b75d856b",
     "public/brand/arrow/arrow-filler.webp": "cb79ed1f6eee394daa2c01e8510d2ff0faa7883ad74a821dfc2beb41e9331a85",
     "public/backgrounds/realm-table.jpg": "530e68d2f12bd4caf12aafdfbbbf16d28fdb15dbca8e87ba109abca71a4d0c01",
@@ -70,8 +71,8 @@
       "bytes": 34213
     },
     "public/og-craft.png": {
-      "sha256": "99691be9f55d3a46fb2460837db41f83f87fd4bb70752518e7120e2924fda824",
-      "bytes": 482218
+      "sha256": "de368913481f6758efacecad1e5704f848d719ca9d157185022ff22c6dede99b",
+      "bytes": 486189
     }
   }
 }

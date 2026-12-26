@@ -149,7 +149,7 @@ import { fileURLToPath } from 'node:url';
 
 import { buildXmpPacket, injectPngXmp } from './inject-ai-provenance.mjs';
 import { field } from './lib/skinNoise.mjs';
-import { NAME_PLATE, brassUnderSeal, cover } from './lib/arrowPlates.mjs';
+import { NAME_PLATE, cover } from './lib/arrowPlates.mjs';
 import { bareArrow } from './lib/bareArrow.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -247,14 +247,12 @@ const CARD_QUALITY = 80;
 /** Across the head of the card the bare arrow (lib/bareArrow.mjs), rim to rim at the painting's own size, and on each of its three free lengths of wood one word, in the ink of the painted ones. */
 export const CARD_ARROW = Object.freeze({ words: Object.freeze(['Freedom', 'Consequence', 'Exploration']), size: 35, colour: '#1E0801', baseline: 45 });
 
-/** Across its foot the ribbon: the middle of its torn head, how far that wanders and how softly it ends, and the ribbon's two tones, left to right. On it stands one line in the palette's gold. */
-export const CARD_LINE = Object.freeze({ text: 'Our Worlds Hold Together. Yours Can Too.', size: 44, colour: '#D9B566', top: 565 });
-export const CARD_RIBBON = Object.freeze({ top: 546, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) });
+/** Across its foot the ribbon: the middle of its torn head, how far that wanders and how softly it ends, and the ribbon's two tones, left to right. On it stands one line in the palette's gold, in the italic and leaning `lean` degrees more than that does by itself. */
+export const CARD_LINE = Object.freeze({ text: 'Our Worlds Hold Together. Yours Can Too.', size: 34, colour: '#D9B566', top: 578, lean: 10 });
+export const CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) });
 
 /** The plaque with the name, cut out of the arrow by its own rim, and under it the motto, each centred on the sheet. */
 export const CARD_PLAQUE = Object.freeze({ width: 640, top: 186 });
-/** The hot wax seal in the plaque's name, in the strip's pixels: the middle of its disc, its radius, how dark its shadow is, and how far the letters after it close up. Its long drip ends above the rim. */
-export const CARD_SEAL = Object.freeze({ cx: 387, cy: 24.1, r: 18.2, shade: 0.55, close: 4 });
 export const CARD_MOTTO = Object.freeze({ lines: Object.freeze(['Living Settlements', 'for Game Masters']), size: 70, colour: '#1B1408', top: 304, step: 79 });
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
@@ -281,6 +279,7 @@ export const DERIVATION_INPUTS = Object.freeze([
   STRIP,
   HOT_WAX,
   'public/fonts/Lora-Bold.ttf',
+  'public/fonts/Lora-Italic.ttf',
   'scripts/lib/skinNoise.mjs',
   'scripts/lib/arrowPlates.mjs',
   'scripts/lib/bareArrow.mjs',
@@ -485,7 +484,7 @@ export function cardRibbon() {
  * @param {string} color
  * @returns {{ svg: string, width: number, height: number }}
  */
-export function outlineLine(font, text, size, color) {
+export function outlineLine(font, text, size, color, lean = 0) {
   const run = font.layout(text);
   const scale = size / font.unitsPerEm;
   const parts = [];
@@ -504,6 +503,15 @@ export function outlineLine(font, text, size, color) {
   const width = Math.ceil(pen * scale);
   const ascent = font.ascent * scale;
   const height = Math.ceil(ascent - font.descent * scale);
+  if (lean) {
+    const slope = Math.tan((lean * Math.PI) / 180), under = Math.ceil(-font.descent * scale * slope), wide = width + under + Math.ceil(ascent * slope);
+    return {
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${height}">`
+        + `<g fill="${color}" transform="translate(${under} ${ascent}) skewX(${-lean})">${parts.join('')}</g></svg>`,
+      width: wide,
+      height,
+    };
+  }
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">`
       + `<g fill="${color}" transform="translate(0 ${ascent})">${parts.join('')}</g></svg>`,
@@ -648,6 +656,7 @@ async function main() {
 
   /* ── 5. the card of a link: a page of the site made small (see THE CARD) ────── */
   const lora = fontkit.openSync(resolve(FONTS, 'Lora-Bold.ttf'));
+  const italic = fontkit.openSync(resolve(FONTS, 'Lora-Italic.ttf'));
   const table = await sharp(readFileSync(resolve(ROOT, CARD_TABLE.file)))
     .extract({ left: CARD_TABLE.left, top: CARD_TABLE.top, width: CARD_TABLE.width, height: CARD_TABLE.height })
     .resize(CARD.w, CARD.h, { kernel: 'lanczos3' })
@@ -703,25 +712,14 @@ async function main() {
   const rim = NAME_PLATE.rim.map(([x]) => x);
   const from = Math.floor(Math.min(...rim)) - 1, across1 = Math.ceil(Math.max(...rim)) + 1 - from, deep = 64;
   const size = CARD_PLAQUE.width / across1, plaqueH = Math.round(deep * size);
-  const plain = await raw(STRIP);
-  brassUnderSeal(plain, SEAL, CARD_SEAL.close);
-  const { data: plate } = await sharp(plain.data, { raw: { width: plain.width, height: plain.height, channels: 4 } }).extract({ left: from, top: 0, width: across1, height: deep })
+  const { data: plate } = await sharp(strip).extract({ left: from, top: 0, width: across1, height: deep })
     .resize(CARD_PLAQUE.width, plaqueH, { kernel: 'lanczos3', fit: 'fill' }).sharpen({ sigma: 0.8, m1: 0.5, m2: 1.2 }).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
   const outline = NAME_PLATE.rim.map(([x, y]) => [(x - from) * size, y * size]);
   for (let y = 0; y < plaqueH; y += 1) for (let x = 0; x < CARD_PLAQUE.width; x += 1) plate[(y * CARD_PLAQUE.width + x) * 4 + 3] = Math.round(255 * cover(outline, x, y));
-  // The seal in the name: whole, with its two drips, a little smaller and higher than the painted one, so that they end on the brass.
-  const melt = (CARD_SEAL.r * size) / WAX.r, wax = readFileSync(resolve(ROOT, HOT_WAX));
-  const { width: waxW, height: waxH } = await sharp(wax).metadata();
-  const drop = await sharp(wax).ensureAlpha().resize(Math.round(waxW * melt), Math.round(waxH * melt), { kernel: 'lanczos3', fit: 'fill' })
-    .sharpen({ sigma: 0.5, m1: 0.4, m2: 0.8 }).keepMetadata().png().toBuffer();
-  const [dropX, dropY] = [(CARD_SEAL.cx - from) * size - (WAX.left + WAX.width / 2) * melt, CARD_SEAL.cy * size - (WAX.top + WAX.height / 2) * melt].map(Math.round);
-  const shade = await sharp(drop).ensureAlpha().extend({ top: 8, bottom: 8, left: 8, right: 8, background: { r: 0, g: 0, b: 0, alpha: 0 } }).extractChannel(3).blur(1.8).linear(CARD_SEAL.shade, 0).keepMetadata().raw().toBuffer({ resolveWithObject: true });
-  const shadow = Buffer.alloc(shade.info.width * shade.info.height * 4);
-  for (let i = 0; i < shade.info.width * shade.info.height; i += 1) { shadow.set([42, 16, 6], i * 4); shadow[i * 4 + 3] = shade.data[i * shade.info.channels]; }
 
   const mid = CARD_SHEET.left + CARD_SHEET.width / 2;
-  const line = async (text, { size, colour }, top) => {
-    const set = outlineLine(lora, text, size, colour);
+  const line = async (text, { size, colour, lean }, top, font = lora) => {
+    const set = outlineLine(font, text, size, colour, lean);
     return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), top, left: Math.round(mid - set.width / 2) };
   };
   const card = await sharp(ground, { raw: { width: CARD.w, height: CARD.h, channels: 3 } })
@@ -729,10 +727,8 @@ async function main() {
       { input: arrow, top: 0, left: 0 },
       ...onWood,
       { input: plate, raw: { width: CARD_PLAQUE.width, height: plaqueH, channels: 4 }, top: CARD_PLAQUE.top, left: Math.round(mid - CARD_PLAQUE.width / 2) },
-      { input: shadow, raw: { width: shade.info.width, height: shade.info.height, channels: 4 }, top: CARD_PLAQUE.top + dropY - 6, left: Math.round(mid - CARD_PLAQUE.width / 2) + dropX - 6 },
-      { input: drop, top: CARD_PLAQUE.top + dropY, left: Math.round(mid - CARD_PLAQUE.width / 2) + dropX },
       ...await Promise.all(CARD_MOTTO.lines.map((text, i) => line(text, CARD_MOTTO, CARD_MOTTO.top + i * CARD_MOTTO.step))),
-      await line(CARD_LINE.text, CARD_LINE, CARD_LINE.top),
+      await line(CARD_LINE.text, CARD_LINE, CARD_LINE.top, italic),
     ])
     .removeAlpha()
     // WhatsApp asks for a picture under 600 KB, and grain weighs: fewer colours than PALETTE's 256, dithered into the grain
