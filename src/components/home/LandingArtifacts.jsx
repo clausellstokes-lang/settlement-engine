@@ -462,12 +462,12 @@ export function RealmMapCard() {
  *
  * `size` is the image's pixel size (realm-cnocby.png). `markers` are the
  * centres of the drawn markers, as percentages of the WHOLE image, measured
- * from the image's own pixels (the brown fill's bounding box, 2026-12-23).
+ * from the image's own pixels (the brown fill's bounding box, 2026-12-23; the same places in the picture of 2026-12-26).
  * `printedNames` are the town names the image itself prints under its markers
  * (the five settlements of realm-cnocby.provenance.json). An overlay never
  * prints a second label for a name on this list. `focusX` is where the card cuts
  * the photograph across, in %: its five towns stand left of the middle, and a cut
- * at the middle lost Ile-pupa and half its tag on a narrow card.
+ * at the middle lost Ilu-iyanrin and half its tag on a narrow card.
  * @enforced-by tests/ui/landingRealmMapOverlay.test.jsx
  */
 export const REALM_MAP_GEOMETRY = Object.freeze({
@@ -478,9 +478,9 @@ export const REALM_MAP_GEOMETRY = Object.freeze({
     Bozkala: Object.freeze({ x: 44.23, y: 71.03 }),
     Sommersal: Object.freeze({ x: 44.14, y: 27.19 }),
     Belgunta: Object.freeze({ x: 24.54, y: 46.29 }),
-    'Ile-pupa': Object.freeze({ x: 27.61, y: 78.48 }),
+    'Ilu-iyanrin': Object.freeze({ x: 27.61, y: 78.48 }),
   }),
-  printedNames: Object.freeze(['Cnocby', 'Bozkala', 'Sommersal', 'Belgunta', 'Ile-pupa']),
+  printedNames: Object.freeze(['Cnocby', 'Bozkala', 'Sommersal', 'Belgunta', 'Ilu-iyanrin']),
 });
 
 /** Whether the photograph already prints this town's name. */
