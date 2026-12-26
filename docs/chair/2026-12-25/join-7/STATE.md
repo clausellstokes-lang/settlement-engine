@@ -1,6 +1,40 @@
 # JOIN 7: all lanes into one copy
 
-## STOPPED 07:30 UTC, 2026-12-26
+## FOR THE FIRST CHAIR
+
+- tests/property/statecraftExposureBand.test.js, the seeded run. ASKED, AND THIS IS WHAT MOVED. The two merges were asked one after the other, each on its own commit.
+  r2-trade (483b509c11) moved it. r2-force (321d36a99e) moved nothing there: the twenty years after it are the same, kind of news by kind of news.
+  In the four courts at their birth no power's share and no power's name moved, no government, no institution, no figure of a purse and no tie. What r2-trade moved:
+  a. the temperament of a few people of one of the four courts, none of them its ruler, whose flaw denied it (a paranoid person is not hospitable any more, a vindictive one not warm-hearted). Its cause is the one table of contraries, src/data/people/contraryTraits.js, which births
+     ask now as the editor does. MEANT: the rulings above name it, a temper dealt at a birth may move.
+  b. one good that a town's power wants and that is brought in for it: costly fittings before, plain food now, for the town is not rich (src/generators/demandProfile.js :: COSTLY_WANTS). MEANT: trade, class 11.
+  c. words alone: wants for now and wants in life of the same kind said otherwise, two first looks, one import's name.
+  ASKED FURTHER, by giving r2-trade's births each of the three back as it was before, one at a time: with the old temperaments the twenty years are again what they were at 7f91d9aa15, to the last scandal and the
+  last mobilization; with the old good, or the old words, nothing comes back. So a. alone moved the test, and a. was meant. The years add up the temperaments of a court's people into its will to make war (src/domain/worldPulse/disposition.js :: personalityDrive).
+  WHAT IS LEFT IS YOURS: the bounds are measurements of these four courts, and the test's own note says how they are measured anew (live, the head dark, the mutant).
+  THE FLOORS ARE NOT TOUCHED.
+
+## WHERE THE JOIN STANDS
+
+- THE HEAD THAT STANDS: the source of 808e90240b and the tests after it; nothing was merged since. No lane is cleared at the time of this line.
+- IN: the list under "In the join" below. OUT: conflict-people, r2-persons, slips-defence, r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies; then, at the first chair's word alone, the front lane and the print's.
+- RED ON THIS HEAD: "Red on this head, and why" below still holds. The test above is explained and stays red.
+- TRIED DRY, one after the other, as the lanes stood at 08:05 UTC. conflict-people meets nothing. r2-persons meets one test (both rows stand). slips-defence and r2-force meet the census alone.
+  slips-power meets three files: a crime's line (its one more sentence, with the older reading of a toll), the plural names of old events (its reader, which knows "were" and "have" too) and two imports.
+  slips-people meets twelve files, all settled dry: peaceEnds.js and crisisQuarrels.js are conflict-people's newer form; a card's line is its maker's by the one mark OR by the words laid in the record; the keeper
+  of a house whose trade is at a stand is asked by its waysStillBorne alone; the dawn lines ask the trade at work and the occupation both.
+  slips-economy was still being written. It meets slips-people over one thing of weight: the arrival scenes of smiths, mills and ovens have two cures, twins dealt at the birth and a table asked at the page.
+  Both can stand: the twins at the birth, and slips-economy's fuller table at the page.
+- FOR THE NEXT HAND: git's memory of settled clashes (rerere) is on in the checkout of the session at work and is not on GitHub; the lines above say how each was settled.
+
+## Left for after the opening
+
+- One line each, by the owner's line of 2026-12-26 (what needs three changes or more, what nobody is likely to choose, a better word, a repetition, a doubt nobody showed in a run).
+- Defence, Economic survival, says twice that money is short.
+- History says "a generation old" of a siege nineteen years ago.
+- "mapEdits" in the recorded examples: gone when they are made anew.
+
+## What the hand before left, 07:30 UTC, 2026-12-26
 
 For somebody who knows nothing of the session that stopped. All work was stopped by the owner's order. No merge is open. The source of this head is that of 808e90240b, which built, passed the boot check and
 had no ring of chunks; after it came tests and this record only. The branch is pushed by plain pushes, never forced, with the hook. No pull request, by the order.
@@ -12,8 +46,7 @@ wide-pages 95145dedf6; wide-site fe2f1f63f2; wide-forms c1ed1dae19; wide-text e7
 ### Still outside, in the order to take them
 
 Take a lane only at an id that its reader calls cleared. The verdicts stand on lane/reads-2026-12-26 in docs/chair/2026-12-26/reads/BOARD.md; when last read here none of these was cleared.
-1. conflict-people (being read at da6070c42d). A dry merge onto e898df95b0 met no clash. ONE HAND CURE: its src/domain/townEdit/crisisQuarrels.js imports newNamesOf from houseKept.js; it must import it from
-   ./newNames.js, or three edit files wait for each other again (tests/architecture/layerBoundaries.test.js is red then). seatKept waits for this lane.
+1. conflict-people (being read at da6070c42d). A dry merge onto e898df95b0 met no clash. The hand cure once named here (newNamesOf from ./newNames.js) is made on the lane itself since 25f2eb408a. seatKept waits for this lane.
 2. r2-persons (being read at 294b141953). The dry merge clashed in tests/generators/bar3People2Rows.test.js alone: a wrathful person is dealt "plain-dealing" now, not "good-humoured"; measure it on the merged tree.
 3. r2-force, a newer end in place of 71033e00c9. 4. slips-defence, a newer end in place of dae723defe. 5. slips-power (its end is to begin "R1 POWER END:").
 6. slips-people, ONE lane for r2-after, r1-voices and r1-ties, which are not taken by themselves (its end is to begin "R1 PEOPLE END A SECOND TIME:"). It makes one mark of three for a line its maker chose or
@@ -38,7 +71,7 @@ For 3 to 10 no dry merge was made; the files named are those that both sides are
 
 ### Red on this head, and why
 
-- NEW, FOUND AT THE STOP, NOT CURED: tests/property/statecraftExposureBand.test.js, the seeded run: scandals (and at the head measured, mobilizations too) fall under their floors. Green at 7f91d9aa15, red at
+- ANSWERED SINCE, see the top: tests/property/statecraftExposureBand.test.js, the seeded run: scandals (and at the head measured, mobilizations too) fall under their floors. Green at 7f91d9aa15, red at
   321d36a99e, so it came with r2-trade or r2-force; which of the two was not asked. The bounds are measurements that follow the four courts' births, and the test's own note says how to measure them anew (live,
   the head dark, the mutant). Advice: ask first whether a power's figure moved on purpose, then key it anew by that note; do not lower the floor alone.
 - For the close, the chair's: the engine's bundle (aiGroundingBundle.freshness), the recorded examples and the landing record, the golden records, generationWorkerLazy's ceiling, the registers tuningRegister,
