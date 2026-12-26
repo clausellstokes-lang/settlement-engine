@@ -67,10 +67,19 @@ export function stressEffectsShown(effects, s) {
   /** @type {StressEffect[]} */ const out = [];
   for (const item of Array.isArray(effects) ? effects : []) {
     const shown = impairedListMarked(item, s);
-    if (shown) out.push(shown);
+    if (shown) out.push(withTheSourceSaid(shown, s));
   }
   return out;
 }
+
+/** An effect whose text names the source a famine failed, that source told by its share (ROUND 2, wealth: every road to these effects comes by here). @param {StressEffect} item @param {unknown} s @returns {StressEffect} */
+function withTheSourceSaid(item, s) {
+  const said = (/** @type {unknown} */ v) => (typeof v === 'string' ? failedSourceShown(v, s) : v);
+  const { description, message } = /** @type {{ description?: unknown, message?: unknown }} */ (item);
+  const told = description && typeof description === 'object' ? { ...description, short: said(/** @type {any} */ (description).short), text: said(/** @type {any} */ (description).text) } : said(description);
+  return JSON.stringify([told, said(message)]) === JSON.stringify([description, message]) ? item : /** @type {StressEffect} */ ({ ...item, description: told, ...(message === undefined ? {} : { message: said(message) }) });
+}
+import { failedSourceShown } from './failedSourceShown.js';
 
 // ── ROUND 1, wealth: ONE TALLY OF WHO GOES SHORT ── The record's list comes from an older table of trade dependencies, the marks on the institutions
 // from the account of goods, and each claimed to be the whole list. Where a settlement keeps the account, the list is counted off the marks.

@@ -66,7 +66,7 @@ describe('one list of wants', () => {
 describe('an income line that says a good is sold away', () => {
   const place = (/** @type {string[]} */ exports, /** @type {string[]} */ roster = ['weaver', 'fuller', 'alchemist quarter']) => ({ roster, exports, besieged: false, imports: [], chains: [], top: false });
   test('asks the exports, when the forge writes it and when a page prints it', () => {
-    for (const say of [(/** @type {any} */ f) => trueIncomeDesc(WOOL_LOCAL_LINE, f), (/** @type {any} */ f) => soldAwayLine(WOOL_LOCAL_LINE, f)]) {
+    for (const say of [(/** @type {any} */ f) => trueIncomeDesc(WOOL_LOCAL_LINE, f), (/** @type {any} */ f) => soldAwayLine(WOOL_LOCAL_LINE, () => f.exports)]) {
       expect(say(place(['Finished cloth']))).toBe(WOOL_LOCAL_LINE);
       expect(say(place(['Raw wool', 'Finished cloth (transit)']))).toBe(WOOL_LOCAL_WORKED_LINE);
     }
@@ -78,8 +78,8 @@ describe('an income line that says a good is sold away', () => {
   });
   test('the row of a good asked for by name, and a line that says nothing of the kind', () => {
     const own = 'Money from the sale of local honey to merchants and nearby settlements.';
-    expect(soldAwayLine(own, place(['Honey and beeswax']))).toBe(own);
-    expect(soldAwayLine(own, place(['Timber']))).toBe('Money from the sale of local honey here.');
-    expect(soldAwayLine('Cloth is woven or finished here.', place([]))).toBe('Cloth is woven or finished here.');
+    expect(soldAwayLine(own, () => ['Honey and beeswax'])).toBe(own);
+    expect(soldAwayLine(own, () => ['Timber'])).toBe('Money from the sale of local honey here.');
+    expect(soldAwayLine('Cloth is woven or finished here.', () => [])).toBe('Cloth is woven or finished here.');
   });
 });

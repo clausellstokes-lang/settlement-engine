@@ -2,14 +2,13 @@
  * domain/display/incomeSoldAway.js: AN INCOME THAT SAYS A GOOD IS SOLD AWAY ASKS THE EXPORTS (ROUND 2, wealth; new words, vetoable by the owner).
  *
  * "Weavers and fullers here turn it into cloth that sells across the region." stood on the roster alone, beside a street where none of the cloth was
- * going anywhere. Each line below says a good leaves the place, so it is held against the list the Economics page prints as Exports, less what only
- * passes through; where that list names no such good, the line's twin claims the trade at home and no more. One reader, asked by the forge when the
- * record is finished (`generators/economy/incomeLineSiblings.js :: trueIncomeDesc`) and by the page, the printed dossier and the edit kit when they
- * print (`economicsCrisisMarks.js :: incomeDescShown`), so an export taken off later and a town saved before are answered too.
+ * going anywhere. Each line below says a good leaves the place, so it is held against the exports, less what only passes through; where they name no
+ * such good, the line's twin claims the trade at home and no more. One rule with two askers: the forge hands it the record's own list
+ * (`generators/economy/incomeLineSiblings.js :: trueIncomeDesc`), and the page, the printed dossier and the edit kit the list that the Economics page
+ * prints as Exports (`economicsCrisisMarks.js :: incomeDescShown`), so a good a crisis or a change took off the page is answered too.
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/coherence/round2Wealth.test.js
  */
-import { canonExports } from '../canonicalAccessors.js';
 import { TIMBER_PLAIN_LINE } from './incomeOrdinaryLines.js';
 
 export const GRAIN_SURPLUS_LINE = 'Surplus from local harvest, sold to nearby settlements and passing merchants. How much there is depends on the season.';
@@ -39,22 +38,15 @@ const PASSES_THROUGH = /\(transit\)/i;
 const OWN_GOOD = /^Money from the sale of local (.+) to merchants and nearby settlements\.$/;
 
 /**
- * @param {unknown} desc the income's line @param {{ exports: ReadonlyArray<unknown> }} asked the exports
+ * @param {unknown} desc the income's line @param {() => ReadonlyArray<unknown>} exportsOf the exports, read only for a line that asks them
  * @returns {unknown} the line, or its twin where nothing of the good is sold away
  */
-export function soldAwayLine(desc, { exports }) {
+export function soldAwayLine(desc, exportsOf) {
   if (typeof desc !== 'string') return desc;
-  const labels = exports.map((x) => String(typeof x === 'string' ? x : /** @type {{ name?: unknown } | null} */ (x)?.name ?? '')).filter((x) => !PASSES_THROUGH.test(x));
-  const own = OWN_GOOD.exec(desc)?.[1];
+  const own = OWN_GOOD.exec(desc)?.[1], row = SOLD_AWAY.get(desc);
+  if (!own && !row) return desc;
+  const labels = exportsOf().map((x) => String(typeof x === 'string' ? x : /** @type {{ name?: unknown } | null} */ (x)?.name ?? '')).filter((x) => !PASSES_THROUGH.test(x));
   if (own) return labels.some((x) => x.toLowerCase().includes(own.toLowerCase())) ? desc : `Money from the sale of local ${own} here.`;
-  const row = SOLD_AWAY.get(desc);
   if (!row || labels.some((x) => row.sold.test(x))) return desc;
   return row.else;
-}
-
-/** @param {unknown} desc @param {unknown} town the settlement's record @returns {unknown} */
-export function soldAwayLineIn(desc, town) {
-  const record = /** @type {Parameters<typeof canonExports>[0]} */ (town);
-  if (!Array.isArray(/** @type {{ economicState?: { primaryExports?: unknown } } | null} */ (town)?.economicState?.primaryExports)) return desc; // no list held: nothing to ask
-  return soldAwayLine(desc, { exports: canonExports(record) });
 }

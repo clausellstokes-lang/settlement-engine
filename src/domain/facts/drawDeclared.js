@@ -420,7 +420,10 @@ export function resolveSibling(line, siblings, options) {
   if (typeof line !== 'string' || !Object.prototype.hasOwnProperty.call(siblings, line)) return line;
   const facts = typeof options.facts === 'function' ? options.facts() : options.facts ?? null;
   if (!facts) { noteKept(line, siblings[line], options); return line; }
-  const r = resolveDeclared(siblings[line], { ...options, facts });
+  // ROUND 2, wealth: a set may hold more than one twin; the first of them that is true speaks, and where none is, the first is asked as before
+  const twins = siblings[line].filter((l) => isTwin(l) && /** @type {{ twinOf: string }} */ (l).twinOf === line);
+  const twin = twins.length > 1 && !options.twin ? () => twins.find((l) => declarationAdmits(declarationOf(l, { tagged: options.tagged === true }), /** @type {FactsLike} */ (facts), { crisisScoped: options.crisisScoped === true, ctx: options.ctx }).admitted) ?? twins[0] : options.twin;
+  const r = resolveDeclared(siblings[line], { ...options, facts, ...(twin ? { twin: /** @type {any} */ (twin) } : {}) });
   if (r.line == null) {
     // R-AU (CENSUS-1h): a site with no admitted twin DROPS its refused line (kind A, as site 15
     // does) — `null`, noted 'none' by `resolveDeclared` — never keeps-and-notes it.

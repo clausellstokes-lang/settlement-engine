@@ -52,7 +52,7 @@ import { filterDeclared, lineText, resolveSibling } from '../../domain/facts/dra
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { notePresumption, withPresumptionLedger } from '../../domain/facts/presumptionLedger.js';
 import { magicOf } from '../../domain/facts/magic.js';
-import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, goodsOfNeedBroughtIn, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
+import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, goodsOfNeedBroughtIn, landNeedsOf, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
 import { allegianceOf, criminalHousesOf, criminalPowersOf, organizedCrimeOf } from '../../domain/people/allegiance.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js'; // GR1: a wording held twice is never held by two of one power where another is free
 import { NPC_GOAL_SIBLINGS, SIEGE_GOALS, STRESS_GOAL_OVERRIDES, stressBucketOf } from '../npcGenerator.js';
@@ -343,6 +343,9 @@ export function goalContextOf(settlement, cards, relationships) {
   /** The record's need list, worked out once. @type {string[] | null} */
   let needs = null;
   const needList = () => (needs ??= needListOf(settlement));
+  /** The land's part of it alone, which the draw reads (ROUND 2, wealth). @type {string[] | null} */
+  let ofTheLand = null;
+  const landNeeds = () => (ofTheLand ??= landNeedsOf(settlement));
   return {
     view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties, workOf: (/** @type {Rec} */ card) => officeAsHeld(personShownOf({ powerStructure: settlement.powerStructure, npcs: cards }, card)), // R90: the ruler's work is the title
     isolation: iso.applicable === true && ISOLATION_STATUSES.includes(str(iso.status)),
@@ -354,7 +357,10 @@ export function goalContextOf(settlement, cards, relationships) {
     organized: organizedCrimeOf(settlement),
     facts: () => (facts ??= factsOf(view)),
     /** FAULTS-NEED item 2: whether a dependency's good is one the page's need list says is needed and not brought in */
-    needUnmet: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource, needList()),
+    // ROUND 2, wealth: THE DRAW ASKS THE LAND'S NEEDS ALONE, as it did before the institutions' own wants joined the page's list, so no draw moves
+    // by them; a goal drawn for a supply the page says is wanting is worded anew once every goal is dealt (`wantsInWords`)
+    needUnmet: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource, landNeeds()),
+    needListed: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource, needList()),
     // LAST-VARIETY (LR6 (5)): the unmet goods themselves, as the need list prints them (the `want` cell's {resource})
     needUnmetGoods: (/** @type {unknown} */ resource) => goodsNeededNotBroughtIn(settlement, resource, needList()),
     /** the goods of a dependency's label that are brought in (facts/needNotBroughtIn.js) */
@@ -1018,6 +1024,21 @@ export function dealGoals(settlement, cards, relationships, rng, options = {}) {
     hold(took.wording, d.card, took, took.text);
     (d.receipt.repeat ??= {})[v] = rung;
     if (rotated) { d[v] = took; d.rotated[v] = rotated; }
+  }
+
+  // ROUND 2, wealth: THE WORDS FOLLOW THE PAGE'S LIST. A dependency goal presumes a supply; where the page says the good is needed and not brought in, the
+  // card keeps its draw, its family, its house and its target, and says that it is wanting: the first such line whose wording nobody holds, else the
+  // first whose text nobody prints.
+  for (const d of dealt) if (d) for (const v of VANTAGES) {
+    const c = d[v];
+    if (c?.family !== 'SUPPLY' || c.kind !== 'dependency' || !ctx.needListed(c.slots.resource)) continue;
+    const resource = resourceFill(ctx.needUnmetGoods(c.slots.resource).join(' + '));
+    const lines = resource ? cellCandidates('SUPPLY', 'want', v, { resource, house: c.slots.house }, ctx, new Map(), { target: c.target }) : [];
+    const all = lines.length ? [...lines, ...(ctx.reserve.get(/** @type {number} */ (lines[0].call)) || [])] : [];
+    const took = all.find((x) => !(holders.get(x.wording) || []).length) ?? all.find((x) => !isPrinted(x.text));
+    if (!took) continue;
+    print(c.text, -1); hold(took.wording, d.card, took, took.text);
+    d[v] = took;
   }
 
   const out = cards.map((card, i) => {

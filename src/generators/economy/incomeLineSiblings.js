@@ -173,7 +173,7 @@ const METAL_CHAINS = Object.freeze(['iron', 'smelting']);
 const IRON_WARES = Object.freeze(['bar_iron', 'iron_ore']);
 const TIMBER_CHAINS = Object.freeze(['timber', 'mountain_timber_harvest']);
 export function trueIncomeDesc(desc, f) {
-  return /** @type {string} */ (soldAwayLine(borneOutDesc(desc, f), f)); // ROUND 2, wealth: a line that says the good is sold away asks the exports
+  return /** @type {string} */ (soldAwayLine(borneOutDesc(desc, f), () => f.exports)); // ROUND 2, wealth: a line that says the good is sold away asks the exports
 }
 
 /** @param {string} desc @param {Parameters<typeof trueIncomeDesc>[1]} f @returns {string} */

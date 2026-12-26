@@ -16,7 +16,7 @@
  * randomness, no clock, no write.
  */
 import { isMakersWords } from './makersWords.js'; import { incomeLineOfPlace } from './incomeLineOfPlace.js';
-import { soldAwayLineIn } from './incomeSoldAway.js'; // ROUND 2, wealth
+import { soldAwayLine } from './incomeSoldAway.js'; import { exportsAsPrinted } from './tradeListDisplay.js'; // ROUND 2, wealth
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
 import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
 import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow, yieldLabelOf } from './supplyShown.js';
@@ -133,7 +133,13 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, soldAwayLineIn(ordinary ?? src?.desc, town)), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, soldAwayHere(ordinary ?? src?.desc, town)), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+}
+
+/** A line that says a good is sold away, asked of the exports the page prints; a record that holds no list is asked nothing. @param {unknown} desc @param {unknown} town @returns {unknown} */
+function soldAwayHere(desc, town) {
+  const s = /** @type {Parameters<typeof exportsAsPrinted>[0]} */ (town);
+  return Array.isArray(s?.economicState?.primaryExports) ? soldAwayLine(desc, () => exportsAsPrinted(s, { audience: 'owner' })) : desc;
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */

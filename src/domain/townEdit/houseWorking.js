@@ -31,6 +31,9 @@ import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
+import { isMakersWords } from '../display/makersWords.js';
+import { writtenFor } from '../display/writtenWords.js';
+import { isEdited } from '../userEdits.js';
 import { passingRootOf } from '../facts/passingHere.js';
 import { issueAsNow } from '../../data/readyLines/quarrels.js';
 import { decisionUnderForgeNames, makersNamesOf, namesAway, standsAgain, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
@@ -95,7 +98,7 @@ const CRISIS_STEPS = Object.freeze(['resolveStress', 'isolationPass', 'stressCon
  */
 export const WORKED_PARTS = Object.freeze(['economicState', 'powerStructure', 'availableServices', 'spatialLayout',
   'structuralViolations', 'structuralSuggestions', 'resourceAnalysis', 'economicViability', 'settlementReason',
-  'defenseProfile', 'conflicts', 'crisisHolds']);
+  'defenseProfile', 'conflicts', 'crisisHolds', 'arrivalScene']); // the way in, whose sentences name what is made and sold here (ROUND 2, wealth)
 
 /**
  * The streams' root: the record's own `_seed`, else its id.
@@ -454,6 +457,9 @@ export function wordedQuarrelsStay({ dossier_edits: edits }, before, after) {
   });
 }
 
+/** Whether the maker wrote the way in: then no working's scene takes its place. @param {Rec} stored */
+const sceneIsTheMakers = (stored) => isEdited(stored, 'arrivalScene') || isMakersWords(stored, stored.arrivalScene) || writtenFor(stored, 'arrivalScene') !== undefined;
+
 /**
  * THE TAKE: the stored record's worked parts, with every unit the two workings differ on taken from the second.
  * @param {Rec} stored @param {Rec} first @param {Rec} second
@@ -468,7 +474,7 @@ export function takeUnits(stored, first, second, lateRef = first, partList = WOR
   /** @type {Rec} */
   const parts = {};
   for (const part of partList) {
-    if (sameJson(first[part], second[part])) continue;
+    if (sameJson(first[part], second[part]) || (part === 'arrivalScene' && sceneIsTheMakers(stored))) continue;
     const before = units.length;
     const next = takeValue(stored[part], first[part], second[part], lateRef[part], [part], units);
     if (units.length > before && !sameJson(next, stored[part])) parts[part] = part === 'powerStructure' ? withMakersWords(rec(stored[part]), rec(next)) : next;

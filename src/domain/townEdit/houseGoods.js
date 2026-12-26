@@ -66,8 +66,8 @@ const CTG_LISTS = Object.freeze(['exports', 'imports', 'transit', 'removed', 're
 const LEFT_BY = Object.freeze(/** @type {const} */ ({ exports: 'removedExports', imports: 'removedImports' }));
 /** The longest label taken. */
 export const LABEL_MAX = 80;
-/** The parts a goods working may move: the institutions' worked parts and the arrival scene. */
-export const GOODS_PARTS = Object.freeze([...WORKED_PARTS, 'arrivalScene']);
+/** The parts a goods working may move: the institutions' worked parts, the arrival scene among them. */
+export const GOODS_PARTS = WORKED_PARTS;
 
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});

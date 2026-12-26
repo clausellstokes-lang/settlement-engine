@@ -5,6 +5,7 @@
  * so it reads an older commit as well.
  */
 import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
+import { arrivalSceneShown } from '../../src/domain/display/arrivalSceneShown.js';
 import { neededNamesOf } from '../../src/domain/display/criticalImportsShown.js';
 import { incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.js';
 import { foodSentenceOf } from '../../src/domain/display/foodAccountShown.js';
@@ -13,6 +14,7 @@ import { ordinaryIncomeLineOf } from '../../src/domain/display/incomeOrdinaryLin
 import { outputInWords } from '../../src/domain/display/outputInWords.js';
 import { supplyOfHouse } from '../../src/domain/display/supplyShown.js';
 import { tensionDescriptionShown } from '../../src/domain/display/tensionDescriptionShown.js';
+import { buildThreatAssessment } from '../../src/domain/display/threatAssessment.js';
 import { tradeListsAsPrinted, tradeMarkOf } from '../../src/domain/display/tradeListDisplay.js';
 import { viabilityIssueText } from '../../src/domain/display/validationOnPage.js';
 import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
@@ -21,6 +23,7 @@ import { accountMarksOf } from '../../src/domain/facts/accountMarks.js';
 import { governmentChoicesOf } from '../../src/domain/townEdit/governmentChoose.js';
 import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 import { outputKindOf } from '../../src/data/townOffers.js';
+import { outlookOf } from '../../src/components/new/tabs/viabilityView.js';
 
 export const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const SMALLER = Object.freeze(/** @type {Record<string, [string, number]>} */ ({ hamlet: ['thorp', 40], village: ['hamlet', 160], town: ['village', 380], city: ['town', 2200], metropolis: ['city', 9000] }));
@@ -46,6 +49,11 @@ export const CHANGES = Object.freeze({
   'famine-over': { change: () => ({ kind: 'remove-crisis', type: 'famine' }), born: 'famine' },
   'mill-gone': { change: take(/mill/i) },
   'weavers-gone': { change: take(/weav|fuller|smith/i) },
+  'fuller-in': { change: (s) => (s.institutions.some((/** @type {any} */ i) => i.name === 'Fuller') ? null : { kind: 'add-institution', name: 'Fuller' }) },
+  'brewery-in': { change: () => ({ kind: 'add-institution', name: 'Brewery' }) },
+  'fuller-out': { change: (s) => { const name = s.institutions.map((/** @type {any} */ i) => i.name).find((/** @type {string} */ n) => /^fuller|^weaver/i.test(n)); return name && { kind: 'remove-institution', name }; } },
+  // every tavern, one after the other: a brewery that stands sells to none
+  'taverns-out': { change: (s) => s.institutions.map((/** @type {any} */ i) => i.name).filter((/** @type {string} */ n) => /tavern|alehouse|ale house|\binns?\b/i.test(n)).map((/** @type {string} */ name) => ({ kind: 'remove-institution', name })) },
   'import-iron': { change: noImport(/iron/i) },
   'import-first': { change: noImport(/./) },
   'export-added': { change: (s) => ({ kind: 'add-export', label: ADDED.find((g) => !s.economicState.primaryExports.includes(g)) }) },
@@ -71,7 +79,7 @@ export function pagesOf(s) {
   return {
     s, eco, lists, prose: straight(JSON.stringify(buildPrintProse(s))), sold: named(lists.exports),
     incomes: eco.incomeSources.map((/** @type {any} */ row) => ({ source: String(row.source), desc: straight(incomeDescShown(s, row, ordinaryIncomeLineOf)), criminal: row.isCriminal === true })),
-    daily: straight(/** @type {any} */ (deriveDailyLife(s)).slots?.food_culture?.text), street: straight(JSON.stringify(s.arrivalScene ?? '')),
+    daily: straight(/** @type {any} */ (deriveDailyLife(s)).slots?.food_culture?.text), street: straight(arrivalSceneShown(s.arrivalScene ?? '', s)),
     besieged: list(s.stress ?? s.config.stressTypes).some((x) => (x?.type ?? x) === 'under_siege'),
   };
 }
@@ -96,11 +104,14 @@ export const CHECKS = Object.freeze({
     const goes = (/** @type {RegExp} */ re) => sold.some(({ label, passes }) => !passes && re.test(label));
     const own = incomes.map(({ desc }) => /sale of local (.+) to merchants and nearby settlements/.exec(desc)?.[1]).filter(Boolean);
     const brewers = s.institutions.map((/** @type {any} */ i) => String(i.desc)).filter((/** @type {string} */ d) => /\bale\b/i.test(d) && /across the region|regional/.test(d));
+    const taverns = s.institutions.some((/** @type {any} */ i) => /tavern|alehouse|ale house|\binns?\b|roadhouse/i.test(i.name));
+    const poured = taverns ? [] : s.institutions.map((/** @type {any} */ i) => String(i.desc)).filter((/** @type {string} */ d) => /\bcommercial scale\b|brewed in bulk/.test(d) && /\btaverns\b/.test(d));
+    const out = /Bolts of cloth fill the carts waiting on the road out/.exec(street)?.[0];
     const says = incomes.filter(({ desc }) => SAYS_SOLD_AWAY.some(([re]) => re.test(desc)));
     const still = /little of it goes out these days|none of it is going anywhere|spearheads lie unsold/.exec(street)?.[0];
-    if (!own.length && !brewers.length && !says.length && !still) return null;
+    if (!own.length && !brewers.length && !says.length && !still && !out && !poured.length) return null;
     return said([...says.filter(({ desc }) => SAYS_SOLD_AWAY.some(([re, good]) => re.test(desc) && !goes(good))).map(({ desc }) => desc),
-      ...own.filter((good) => !sold.some(({ label }) => label.toLowerCase().includes(String(good).toLowerCase()))), ...(goes(/\b(?:ale|beer)\b/i) ? [] : brewers),
+      ...own.filter((good) => !sold.some(({ label }) => label.toLowerCase().includes(String(good).toLowerCase()))), ...(goes(/\b(?:ale|beer)\b/i) ? [] : brewers), ...poured, out && !goes(/\b(?:cloth|textiles?|linen)\b/i) ? out : null,
       still && !besieged && goes(/unsold/.test(still) ? /\b(?:weapons?|armou?r|blades?|swords?|spears?)\b/i : /\b(?:cloth|textiles?|linen)\b/i) ? still : null]);
   },
   '2 ease beside work held up': ({ s, prose }) => {
@@ -124,13 +135,15 @@ export const CHECKS = Object.freeze({
   '4 the lesser source that took most': ({ s, prose, incomes, eco }) => {
     const failed = eco.foodSecurity?.foodRecord?.failedSource, first = incomes.find(({ criminal }) => !criminal)?.source;
     if (!['fish', 'livestock', 'game'].includes(failed) || !['Harvest', 'Agricultural Rents'].includes(String(first))) return null;
-    const notes = [...list(s.economicViability?.issues).map((i) => viabilityIssueText(i, s)), ...list(s.history?.currentTensions).map((t) => tensionDescriptionShown(s, t))].map(straight);
+    const { stressConsequences } = /** @type {any} */ (outlookOf(s, s.economicViability, false)); // the crisis effects, as the Outlook prints them
+    const notes = [...stressConsequences.map((/** @type {any} */ e) => JSON.stringify(e)), ...list(s.economicViability?.issues).map((i) => viabilityIssueText(i, s)), ...list(s.history?.currentTensions).map((t) => tensionDescriptionShown(s, t))].map(straight);
     return said([...notes.map((n) => found(n, /failed this year and took most of the food/)), found(prose, /failed this year and took (?:most|a large part) of/), found(prose, /have lost most of what they eat/)]);
   },
   '5 nobody goes without, beside theft of food for want': ({ s, eco, prose, daily }) => {
     if (!list(eco.safetyProfile?.crimeTypes).some((c) => /^Survival crime/i.test(String(c?.type ?? c)))) return null;
+    const threats = straight(JSON.stringify(buildThreatAssessment(s))) + prose;
     const food = eco.foodSecurity ?? {}, count = straight(foodSentenceOf(s, eco, food, { deficitPct: food.deficitPct ?? 0 }, food, false, false));
-    return said([found(daily, /nobody goes without|Nobody here goes hungry|nobody goes short|even for the poorest|every household has plenty|Every household has enough|they have enough/),
+    return said([found(daily, /nobody goes without|Nobody here goes hungry|nobody goes short|even for the poorest|every household has plenty|Every household has enough|they have enough/), found(threats, /lies awake over a lean year/),
       found(prose, /Nobody is going without bread|Nobody at [^"]* goes short of food|Nobody in [^"]* worries about food|it does not go hungry/), found(count, /nobody goes short/)]);
   },
   '6 nothing to spare, beside a surplus': ({ eco, prose, daily }) => (eco.foodSecurity?.foodRecord?.growsMoreThanEats !== true ? null

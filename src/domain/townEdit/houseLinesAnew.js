@@ -32,7 +32,9 @@ const TABLE = new Map();
 /** @param {string} noun */
 function tableAt(noun) {
   let table = TABLE.get(noun);
-  if (!table) TABLE.set(noun, (table = new Map(Object.entries(DESC_LATE_SIBLINGS).flatMap(([first, set]) => set.map((line) => /** @type {[string, string]} */ ([speakTierNoun(String(lineText(line)), noun).trim(), first]))))));
+  // an institution the door has just added stores the catalogue's line, which no birth has yet said in the size's own noun
+  const said = (/** @type {(line: string) => string} */ as) => Object.entries(DESC_LATE_SIBLINGS).flatMap(([first, set]) => set.map((line) => /** @type {[string, string]} */ ([as(String(lineText(line))).trim(), first])));
+  if (!table) TABLE.set(noun, (table = new Map([...said((line) => line), ...said((line) => speakTierNoun(line, noun))])));
   return table;
 }
 
