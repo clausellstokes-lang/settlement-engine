@@ -87,6 +87,32 @@ describe('Power and the Overview', () => {
     expect(after.querySelector('#overview-connection')).toBeNull();
     expect(after.textContent).toContain('The ford toll doubles at midsummer.');
   });
+
+  it('a tie whose first sentence is the maker\'s is told nowhere on the Overview by the forged one: neither the connection nor the pressure line', () => {
+    const FIRST = 'Ana Ford holds the note on the forge of Bo Ash.';
+    const both = `${FIRST} ${TIE.tension}`;
+    const told = (/** @type {string} */ home) => { const t = { ...town(), relationships: [{ ...TIE, description: FIRST }] }; return home === 'pressure' ? { ...t, prominentRelationship: null, pressureSentence: both } : { ...t, prominentRelationship: { npc1: TIE.npc1Name, npc2: TIE.npc2Name, phrasing: both } }; };
+    function Fresh({ home, edits }) {
+      const record = React.useMemo(() => told(home), [home]);
+      const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, edits, record });
+      return <EditKitContext.Provider value={kit}><OverviewTab settlement={record} narrativeNote={null} /></EditKitContext.Provider>;
+    }
+    // the record of a settlement saved before holds the second sentence alone, and the page tells both
+    const before = (/** @type {string} */ home) => { const t = told(home); return home === 'pressure' ? { ...t, pressureSentence: TIE.tension } : { ...t, prominentRelationship: { ...t.prominentRelationship, phrasing: TIE.tension } }; };
+    function Saved({ home, edits }) {
+      const [record, shown] = React.useMemo(() => [before(home), told(home)], [home]);
+      const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, edits, record });
+      return <EditKitContext.Provider value={kit}><OverviewTab settlement={shown} narrativeNote={null} /></EditKitContext.Provider>;
+    }
+    for (const [Page, home] of [[Fresh, 'connection'], [Fresh, 'pressure'], [Saved, 'connection'], [Saved, 'pressure']]) {
+      expect(render(<Page home={home} edits={[]} />).container.textContent, home).toContain(FIRST);
+      cleanup();
+      const { container } = render(<Page home={home} edits={[edit('card:relationship:relationship.a-b', ['description'], 'They are old friends.')]} />);
+      expect(container.textContent).toContain('Quillmere');
+      expect(container.textContent, home).not.toContain(FIRST); // anchored: the same page is found to hold its name on the line above, and the sentence before the edit
+      cleanup();
+    }
+  });
 });
 
 describe('the dossier\'s search', () => {

@@ -5,7 +5,8 @@
 The reader's points stand in docs/chair/2026-12-26/reads/persons.md on lane/reads-2026-12-26. lane/join-7-2026-12-25 is merged in at b2d019e5d6.
 
 - 1 cured: a line of the Overview that holds a tie's forged words anywhere leaves with them, the first sentence as well as the second
-  (src/domain/editKit/ownWords.js :: saysAgain). The server asks this already: `_text_repeats` in migration 259 finds the forged words wherever they stand.
+  (src/domain/editKit/ownWords.js :: saysAgain). Where the record of an older settlement holds the second sentence alone and the page tells both, the page asks the same
+  (src/components/new/tabs/OverviewTab.jsx :: reworded). The server asks this already: `_text_repeats` in migration 259 finds the forged words wherever they stand.
 - 2 cured: the warning before the arrests, and the two lines of trust, are marked (src/domain/people/tieBesideTheRest.js). The sweep knows their words.
 - 3 cured: a way of dealing that the page would refuse beside the flaw or the temperament is not offered (src/domain/townEdit/personAttribute.js :: presentationRows).
   The sweep takes what the editor offers and holds that the page says the same words.

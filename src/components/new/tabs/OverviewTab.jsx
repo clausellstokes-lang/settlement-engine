@@ -215,7 +215,9 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const pressureShared = sharesSentence(r?.pressureSentence, r?.prominentRelationship?.phrasing);
   // THE MAKER'S OWN PRESSURE LINE (QUILLS 1) is printed whatever it says; the forged one leaves with a tie the maker reworded
   const pressureOwn = own(PRESSURE, ['pressureSentence']);
-  const pressureLine = r?.pressureSentence && (pressureOwn || (!pressureShared
+  // a line that the page tells with a tie's two sentences leaves with either of them, whichever of the two the record holds (people/tieToldAlone.js)
+  const reworded = (/** @type {unknown} */ line) => (Array.isArray(r?.relationships) ? r.relationships : []).some((t) => ['description', 'tension'].some((k) => saysAgain(line, t?.[k]) && own(cardPartAddress('relationship', t), [k])));
+  const pressureLine = r?.pressureSentence && (pressureOwn || (!pressureShared && !reworded(r.pressureSentence)
     && r.pressureSentence !== r?.prominentRelationship?.phrasing))
     ? churchLineShown(r.pressureSentence, r) : null; // R1 CRISIS: a crisis's line by what stands here
   const pressureMarks = { address: PRESSURE, eyeAddress: 'block:overview.pressure', label: 'the pressure line', quill: true };
@@ -227,7 +229,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const phrasing = r?.prominentRelationship?.phrasing;
   const saidTie = (Array.isArray(r?.relationships) ? r.relationships : []).find((t) => saysAgain(phrasing, t?.tension) || saysAgain(phrasing, t?.description));
   const saidTieAt = saidTie ? cardPartAddress('relationship', saidTie) : null;
-  const connection = phrasing && (!laid || laid.prominentRelationship?.phrasing);
+  const connection = phrasing && !reworded(phrasing) && (!laid || laid.prominentRelationship?.phrasing);
 
   // THE GENERAL DESK, read ONCE per render THROUGH ITS ONE CALLER. `healthLines`, `conflictLines`,
   // `warningLines`, `connectionLines`, `originLines` and `situationLine` are deliberately NOT taken
