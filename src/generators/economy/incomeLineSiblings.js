@@ -11,8 +11,8 @@
 
 // BAR8 J-INCOME item 1: the trade's ordinary lines and their reader, in an import-free leaf the printed export may read; re-exported
 // under the same names, so no importer of this module changes
-import { ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js';
-export { ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf };
+import { ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, TIMBER_LINE, TIMBER_MANAGED_LINE, TIMBER_BOUGHT_LINE, QUARRY_LINE, QUARRY_OWN_LINE, MASONS_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js';
+export { ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, TIMBER_LINE, TIMBER_MANAGED_LINE, TIMBER_BOUGHT_LINE, QUARRY_LINE, QUARRY_OWN_LINE, MASONS_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf };
 
 /** The grain line that sells a surplus, and its twin for a town whose own fields do not cover what it eats. */
 
@@ -65,10 +65,6 @@ export const FISH_RITES_LINE = 'The waters here are worked thin; rites keep the 
  * stands (TAIL-DEFECON-3, #07231, X9 29522): goods still pass through the crossroads; no house collects a duty on them. */
 export const ENTREPOT_LINE = 'Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on.';
 export const ENTREPOT_PLAIN_LINE = 'Goods passing through the crossroads, and what their traders spend while they stop.';
-export const QUARRY_LINE = 'Local quarry provides dressed stone to builders nearby, and the income is steady.';
-/** The quarry line's twin where the place sells no stone (TAIL-DEFECON-3, #18655): the quarry stands, its stone stays. */
-export const QUARRY_OWN_LINE = 'Stone is quarried here for the place\'s own building.';
-export const MASONS_LINE = 'Masons here work stone brought in from elsewhere and are paid for the work alone.';
 /** The tithes line declared on its own text (it names the faith's house), then its constant. */
 const TITHES_RENTS_SET = Object.freeze([
   Object.freeze({ text: 'Mandatory tithes, and rents from land the faith owns. No other income here is larger.', needs: Object.freeze(['sacredHouse']) }),
@@ -77,9 +73,6 @@ export const TITHES_RENTS_LINE = TITHES_RENTS_SET[0].text;
 export const TITHES_RENTS_PLAIN_LINE = 'Mandatory tithes, and rents from land the faith owns.';
 // The census's lines in this family (CENSUS-2, the chair's message of 2026-11-13): sawmilling where no sawmill stands;
 // trade by road, by sea or in transit under a siege.
-export const TIMBER_LINE = 'Local forest is managed so that it can be felled every year, and the logs are cut into planks here.';
-export const TIMBER_MANAGED_LINE = 'Local forest is managed so that it can be felled every year.';
-export const TIMBER_BOUGHT_LINE = 'Timber bought from forests farther away and sold again or worked here, as long as the trade route is open.';
 /** The market-day line, declared on its own text (it names the market; economicState.js prints its literal, registered there). */
 const MARKET_DAY_SET = Object.freeze([Object.freeze({ text: 'Market day stall fees, and a toll on goods brought into the market.', needs: Object.freeze(['market']), excludes: Object.freeze(['crisis: under_siege']) })]);
 export const MARKET_DAY_LINE = MARKET_DAY_SET[0].text;

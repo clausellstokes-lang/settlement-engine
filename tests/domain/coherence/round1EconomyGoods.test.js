@@ -6,6 +6,9 @@
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { ENTRY_MAKING_HOUSES } from '../../../src/data/entryMakingHouses.js';
 import { GOODS_TABLE } from '../../../src/data/goodsTable.js';
+import { GATHERER_WORDS, GROUND_GATHERERS } from '../../../src/data/groundGatherers.js';
+import * as NPC_STRUCTURE_VARIANTS from '../../../src/data/npcStructureVariants.js';
+import { SUPPLY_GOODS } from '../../../src/data/supplyGoods.js';
 import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
 import { SUPPLY_GROUNDS } from '../../../src/data/supplyRecipes.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -23,6 +26,7 @@ import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDispla
 import { resourceGapLines } from '../../../src/domain/display/validationOnPage.js';
 import { wareNameOf } from '../../../src/domain/display/wareNames.js';
 import { serviceRowsOf } from '../../../src/domain/dossier/entityLinks.js';
+import { gatheredHere } from '../../../src/domain/facts/gatheredHere.js';
 import { idOfHouse } from '../../../src/domain/facts/supplyStory.js';
 import { waresBroughtBy, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
 import { resourceKeysOf, resourceStateOf } from '../../../src/domain/supply/resourceState.js';
@@ -100,7 +104,9 @@ describe('births and changed settlements', () => {
       keepAsTyped(s);
       const lines = s.npcs.flatMap((/** @type {any} */ p) => [p.structuralPosition, p.activeConstraint]).filter((/** @type {unknown} */ x) => typeof x === 'string').map((/** @type {string} */ x) => townPrinted(x));
       const others = tradeListsAsPrinted(s, OWNER).exports.some((x) => waresOfLabel(x).length > 0);
-      return [...s.economicState.primaryExports, ...tradeListsAsPrinted(s, OWNER).exports].filter((x) => unwon.includes(x))
+      // asked by the ware, so that no other name of it stands either
+      const wares = unwon.flatMap(waresOfLabel), unsold = (/** @type {string} */ x) => waresOfLabel(x).length > 0 && waresOfLabel(x).every((w) => wares.includes(w));
+      return [...s.economicState.primaryExports.filter((/** @type {string} */ x) => !/transit/i.test(x)), ...tradeListsAsPrinted(s, OWNER).exports.filter((x) => !/transit/i.test(x))].filter(unsold)
         .concat(others ? unwon.filter((good) => lines.some((/** @type {string} */ line) => new RegExp(`(?:sends(?: out)?|gets for its|trade in) ${good.replace(/ \(.*/, '').toLowerCase()}`).test(line))) : []);
     })).toEqual([]);
   });
@@ -191,6 +197,25 @@ describe('births and changed settlements', () => {
 });
 
 describe('the words behind them', () => {
+  const town = (/** @type {string[]} */ houses, /** @type {string[]} */ primaryExports = []) => ({ name: 'Harrow', config: { nearbyResources: ['hot_springs'], _fortuneLawVersion: 3 }, institutions: houses.map((name) => ({ name })), economicState: { primaryExports, primaryImports: [], supplyMarks: [] } });
+  test('an institution of the maker\'s own is known by the word of its trade, wherever that stands in the name (R1 3)', () => {
+    for (const id of new Set(Object.values(GROUND_GATHERERS).flat())) expect(GATHERER_WORDS[id]?.length, id).toBeGreaterThan(0);
+    for (const [house, good] of [['Bathhouse of Oren', 'Healing waters (bottled)'], ['The Old Baths', 'Healing waters'], ['Hospital of the Lamp', 'Healing waters'], ['Oren\'s Library', 'Rare texts'], ['Guild of Mages', 'Rare texts'], ['The Red Sawmill', 'Milled lumber'], ['Salters\' guild', 'Salted fish']])
+      expect(gatheredHere(town([house]), good), `${house}: ${good}`).toBe(true);
+    for (const [house, good] of [['Great Hall', 'Rare texts'], ['Public stables', 'Healing waters (bottled)'], ['Elder council of the ford', 'Sacred wood'], ['Mineral spring', 'Raw gemstones']])
+      expect(gatheredHere(town([house]), good), `${house}: ${good}`).toBe(false);
+  });
+  test('a good is asked about under each name a list gives it, the account\'s own among them (R1 3)', () => {
+    const own = Object.keys(GROUND_GATHERERS).flatMap(waresOfLabel).map((ware) => (/** @type {any} */ (SUPPLY_GOODS))[ware].name);
+    expect(own.filter((name) => !Object.hasOwn(GROUND_GATHERERS, name))).toEqual([]);
+  });
+  test('a person\'s line on a sale that nobody makes is said without the good where nothing else is sold (R1 3)', () => {
+    const lines = Object.values(NPC_STRUCTURE_VARIANTS).flat(Infinity).flatMap((/** @type {any} */ v) => (v && typeof v === 'object' && !v.text ? Object.values(v).flat(Infinity) : [v])).map((/** @type {any} */ l) => String(l?.text ?? l)).filter((l) => l.includes('{export}'));
+    expect(lines.length).toBeGreaterThan(5);
+    const page = town(['Blacksmith'], ['Healing waters (bottled)']);
+    keepAsTyped(page);
+    for (const line of lines) expect(townPrinted(line.replace('{export}', 'healing waters')), line).not.toMatch(/healing waters/);
+  });
   test('who digs or grows the good speaks of no delivery of it (R1 2)', () => {
     const lines = Object.values(SAID_LINES).flat().filter((/** @type {any} */ l) => /^SAID\.inst\.any-short\./.test(l.id)).flatMap((/** @type {any} */ l) => Object.values(l.versions));
     const delivery = lines.filter((/** @type {any} */ v) => /doesn't come|all late|let us have some|carter|last load/i.test(v.text));

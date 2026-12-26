@@ -44,6 +44,14 @@ export const METAL_FORGE_IDLE_LINE = 'Digging goes on, but the metalworking stan
  * 2026-11-18, BR33 (2)) the metal arm's live house that smelts or works metal. Moved here unchanged from `incomeLineSiblings.js`. */
 export const FORGE_HOUSE_WORDS = Object.freeze(['smith', 'forge', 'foundr', 'smelt', 'metal', 'armor', 'armour', 'weapon']);
 
+/** The quarry's and the masons' lines, and the timber lines of a managed wood and of timber bought in: `incomeLinesHad.js` holds the first of each against the goods. */
+export const QUARRY_LINE = 'Local quarry provides dressed stone to builders nearby, and the income is steady.';
+/** The quarry line's twin where the place sells no stone (TAIL-DEFECON-3, #18655): the quarry stands, its stone stays. */
+export const QUARRY_OWN_LINE = 'Stone is quarried here for the place\'s own building.';
+export const MASONS_LINE = 'Masons here work stone brought in from elsewhere and are paid for the work alone.';
+export const TIMBER_LINE = 'Local forest is managed so that it can be felled every year, and the logs are cut into planks here.';
+export const TIMBER_MANAGED_LINE = 'Local forest is managed so that it can be felled every year.';
+export const TIMBER_BOUGHT_LINE = 'Timber bought from forests farther away and sold again or worked here, as long as the trade route is open.';
 /** The timber lines (the trade's ordinary line, with or without a sawmill, and the short twin). */
 export const TIMBER_PLAIN_LINE = 'Local forest is cut and the timber sold.';
 /** BAR2-LABELS LB6: the timber line's twin where a sawmill stands and no managed woodland does (vetoable by the owner). */

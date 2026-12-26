@@ -43,7 +43,7 @@ import { chainAsShown } from './chainStateShown.js';
 import { ACCESS_ONLY } from '../facts/institutions.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
-import { chainCardUnderCrisis, chainCrisisKind, mildestKind } from './chainUnderCrisis.js';
+import { chainCardUnderCrisis, chainCrisisKind, kindAsNamed, mildestKind } from './chainUnderCrisis.js';
 import { STOPPED_WORD, crisisMarkText, crisisOfRow, rowMarkText, rowVentureMark, stoppingCrisesOf, supplyOfHouse, supplyOfRow } from './crisisStoppedRow.js';
 import { ONE_WORDS, SUPPLY_WORDS, cutOff, importsOf, lackOfNeeds, nounsOfNeed, said, storedLack, storedLackSaid } from './supplyLack.js';
 import { fedFromOutside } from './spentGroundSaid.js';
@@ -188,7 +188,8 @@ export function chainLineShown(settlement, chain) {
   const works = /** @type {Record<string, string>} */ (SUPPLY_WORDS)[status] ?? SUPPLY_WORDS.operational;
   const own = status === 'vulnerable' || status === 'impaired' ? said(lackOfChain(s, rec(chain))) : null;
   const { makers, goodsOf } = hasGoodsAccount(/** @type {object} */ (s)) ? makersOf(s, rec(chain)) : { makers: [], goodsOf: undefined };
-  const houses = makers.length > 0 ? housesSay(s, makers, goodsOf) : null;
+  const say = makers.length > 0 ? housesSay(s, makers, goodsOf) : null, theirKind = say?.kind ? kindAsNamed(s, say.kind, /** @type {Parameters<typeof kindAsNamed>[2]} */ (shown)) : null;
+  const houses = say?.kind && !theirKind ? null : say && { ...say, kind: theirKind };
   if (!own && houses?.kind) return { chain: shown, state: STOPPED_WORD[houses.kind] ?? null, word: '', mark: crisisMarkText(s, houses.kind), lack: null };
   // its own good first, unless its institutions lack more than that; "Transit" and "Magically sustained" hold beside what comes from outside
   const theirs = houses?.lack && (own ? MILD_FIRST.indexOf(houses.lack.state) > MILD_FIRST.indexOf(own.state) : houses.lack.state !== 'bought' || works === SUPPLY_WORDS.running);

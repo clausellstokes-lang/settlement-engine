@@ -70,11 +70,13 @@ export function settleTradeLists({ exports, imports }, { goods, plan }, own = {}
   /** @type {Set<string>} */ const bought = new Set();
   const names = (/** @type {Set<string>} */ side, /** @type {string[]} */ wares) => { for (const w of wares) side.add(w); return true; };
 
-  let ungathered = 0;
+  /** The wares of the lines that left because nobody here wins them. */
+  /** @type {string[]} */ const ungathered = [];
+  let left = 0;
   const kept = exports.filter((label) => {
     if (PASSES.test(label)) return !namesOnly(label, plan.barred);
     const wares = waresOfLabel(label);
-    if (own.gathered?.(label) === false && !own.sold?.(label)) { ungathered += 1; return false; }
+    if (own.gathered?.(label) === false && !own.sold?.(label)) { left += 1; ungathered.push(...wares); return false; }
     if (wares.length && own.unmade?.(label) && !own.sold?.(label)) return false;
     const stays = !wares.length || own.sold?.(label) || CAUSE_NAMED.test(label) || wares.some((w) => !dear(w) && (!road || sellsOf(w)));
     return stays && names(sold, wares);
@@ -96,21 +98,23 @@ export function settleTradeLists({ exports, imports }, { goods, plan }, own = {}
   /** The list, or what was struck out, has a word for this good already ("Coal and fuel" for firewood). */
   const said = (/** @type {ReadonlyArray<string>} */ words, /** @type {string} */ name) => subsumeTradeGoods([...words, name]).length === subsumeTradeGoods([...words]).length;
   const nameOf = (/** @type {string} */ w) => /** @type {Record<string, string>} */ (JOINS_AS)[w] || SUPPLY_GOODS[/** @type {keyof typeof SUPPLY_GOODS} */ (w)].name;
-  /** @param {string[]} list @param {number} length @param {Set<string>} side @param {Set<string>} other @param {(w: string) => number} points @param {(w: string) => boolean} may */
-  const fill = (list, length, side, other, points, may) => {
+  /** @param {string[]} list @param {number} length @param {Set<string>} side @param {Set<string>} other @param {(w: string) => number} points @param {(w: string) => boolean} may @param {(w: string) => boolean} [won] */
+  const fill = (list, length, side, other, points, may, won = () => true) => {
+    let room = length;
     const missing = WARES.filter((w) => !goods[w].unknown && !side.has(w) && !other.has(w) && !struck.has(w) && may(w));
     missing.sort((x, y) => points(y) - points(x) || WARES.indexOf(x) - WARES.indexOf(y));
     for (const w of missing) {
-      if (list.length >= length) break;
+      if (list.length >= room) break;
       const name = nameOf(w);
       if (said(list, name) || said(own.struck || [], name)) continue;
+      if (!won(w)) { if (!ungathered.includes(w)) room -= 1; continue; }
       list.push(name);
       side.add(w);
     }
   };
-  // a line that nobody here gathers leaves its place empty: nothing begins to be sold for it
-  fill(kept, NUM.listLengthSold[plan.size] - ungathered, sold, bought, (w) => goods[w].sold,
-    (w) => goods[w].sold >= NUM.fillSold && !own.unmade?.(nameOf(w)) && !own.idle?.includes(w) && sellsOf(w) && !dear(w) && (w !== 'grain' || goods[w].over >= NUM.fillGrain));
+  // a good that nobody here gathers leaves its place empty, whether its line left or it would have joined under the account's own name: nothing begins to be sold for it
+  fill(kept, NUM.listLengthSold[plan.size] - left, sold, bought, (w) => goods[w].sold,
+    (w) => goods[w].sold >= NUM.fillSold && !own.unmade?.(nameOf(w)) && !own.idle?.includes(w) && sellsOf(w) && !dear(w) && (w !== 'grain' || goods[w].over >= NUM.fillGrain), (w) => own.gathered?.(nameOf(w)) !== false);
   fill(brought, NUM.listLengthBought[plan.size], bought, sold, (w) => goods[w].bought, (w) => w !== 'grain' && goods[w].bought >= NUM.fillBought && lacksOf(w));
   return { exports: kept, imports: brought };
 }

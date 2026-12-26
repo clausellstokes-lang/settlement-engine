@@ -14,12 +14,26 @@ The joined copy is merged in at 666032f1 and once more at be706a27f1.
   dealt anew. No name, person, institution, power, number of people or rank moved, and no list of imports. (Among births outside these 360, one is known whose rank is a step lower by it.)
   Left as it is: a salt works lives on bought salt where its flats are gone, by the table of the owner's (houseInputAtHand.js, RUNS_ON_BOUGHT), and bears a mark once too little comes.
 
+- THE SECOND READING (2026-12-26): eleven points the chair's readers found in the two batches, each cured as a class, each with a case that is red on f313491ff7. The points on R1-3, R1-7, R2-1, R2-2 and R2-3 below are
+  set right by it; where a line below and this part differ, this part holds.
+  - 1 and 2 (R2-2): a true line of the way in gave way to its resting twin under any crisis, and "short" counted like "stopped". Now the scene asks for the trade marks alone (arrivalScene.js, sceneOnTheAccount), and the
+    lines on smiths, mills and ovens keep in the record what was dealt. The page says each by the state of its trade, from the marks beside the institutions: at work, the line itself; every one short, the softer line that
+    already stood; every one stopped, the line that says so (display/sceneTradesShown.js, the one table). The eight twins that stood in arrivalProse.js are taken out of it, so the draw is again what it was before the first batch.
+  - 3 (R2-3): every chain card is asked, not only those of services. "Stopped" stands only where every service the card names is stopped, and no mark of a crisis where all of them go on (chainUnderCrisis.js, kindAsNamed; the
+    word its institutions give goes the same way, supplyShown.js). A card that names no service keeps its mark.
+  - 4 and 9: the hammering of blades, the sacks of flour and the smell of an oven have their rows; the turning stones at the mill ask that a mill works (childWarnings.js). The sweep asks every line that shows one of the three trades.
+  - 5 (R1-3): a good is asked about under the account's own name too, so a struck good does not come back by it (groundGatherers.js, settleTradeLists.js), and lists already saved are said right. Its place on the list stays empty.
+  - 6: the line on two trades says both only where both rest, and else the words of the one that does.
+  - 7 (R2-1): the lines on timber and stone ask for the wood, the saw and the quarry (incomeLinesHad.js). Their constants live in incomeOrdinaryLines.js with the others.
+  - 8: a good is gone only where nobody works on with a little of it (wantingLines.js).
+  - 10 (R1-3, R1-7): an institution of the maker's own is known by the word of its trade, wherever that stands in its name (GATHERER_WORDS in groundGatherers.js). A first word like "public" or "great" opens nothing any more.
+  - 11 (R1-3): where nothing else is sold, a person's line is said without the good (saleNamed.js).
 - THE FIRST BATCH OF BOTH LISTS (commit 920f1f764f). "R1" is economy.md, "R2" is again-economy.md. The sweep of all of them: tests/domain/coherence/round1EconomyMusts.test.js.
   - R2-1, incomes that say the work needs no trade: cured. A line that calls a good local asks for each good the work needs, by the marks of the account; coal is local only where a mine digs it
     (facts/hadHere.js, display/incomeLinesHad.js, read by economicsCrisisMarks.js). Else the plain line of the same income stands. No new words. Four plain lines moved house, from incomeLineSiblings.js to incomeOrdinaryLines.js.
-  - R2-2, a trade shown at work that stands still: cured for the smith, the miller and the baker, in the arrival scene, the dawn work and the warnings to children. The scene keeps the beat it was dealt and takes its twin;
-    no draw moves (arrivalScene.js, sceneOnTheAccount; saved settlements at the print step, display/sceneTradesShown.js). A ware that no longer comes at all is not dear: it is gone, and the hook says so (priceLines.js, wantingLines.js).
-  - R2-3, a chain stopped by a crisis while its services go on: cured. No bare crisis is said any more; the card takes the mark of the services it names, or none (chainUnderCrisis.js, supplyShown.js, crisisStoppedRow.js).
+  - R2-2, a trade shown at work that stands still: cured for the smith, the miller and the baker, in the arrival scene, the dawn work and the warnings to children. The scene keeps the beat it was dealt;
+    no draw moves (said at the print step, display/sceneTradesShown.js; see the second reading). A ware that no longer comes at all is not dear: it is gone, and the hook says so (priceLines.js, wantingLines.js).
+  - R2-3, a chain stopped by a crisis while its services go on: cured. No bare crisis is said any more; the card takes the mark of the services it names, or none, on every chain since the second reading (chainUnderCrisis.js, supplyShown.js, crisisStoppedRow.js).
   - R2-7, the word Export: cured on the chip alone (display/exportedShown.js; EconomicsTab.jsx, SupplyChainsPanel.jsx).
   - R1-12 and R2-9, the income a chain feeds: cured by a declared table (data/chainIncomes.js). A chain without a row there says nothing.
   - R1-1, a deposit shown because a house stands: at a birth the class no longer occurs, by the import marks of the third round. The rule is held for a settlement that was changed (houseInputAtHand.js, impliedGroundsOnPage).
@@ -56,19 +70,19 @@ The joined copy is merged in at 666032f1 and once more at be706a27f1.
 None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, crisisServices.js, foodBalance.js, townEdit/door.js or defenseDisplay.js.
 - tradeListDisplay.js: rows of the table of makers, one line in each of three functions, two imports.
 - institutionDescShown.js: its two last returns go through one function more (asWorking).
-- incomeLineSiblings.js: six texts moved to incomeOrdinaryLines.js and are given on from there.
+- incomeLineSiblings.js: twelve texts moved to incomeOrdinaryLines.js and are given on from there.
 - goodsAccount.js: pushesOfWare (the reason), nothing of what is made or sold.
-- arrivalProse.js: what the smith's, the miller's and the baker's beats ask for, and their twins.
+- arrivalProse.js: nothing any more; it stands as on the joined copy.
 
 ## New sentences (the numbers go on from the first record)
-63. The forges are cold, and nobody is hammering. (arrivalProse.js)
-64. The forge is cold, and a half-made blade lies on the anvil. (arrivalProse.js)
-65. The ovens are cold, and there is no smell of bread on the road in. (arrivalProse.js)
-66. Nobody has baked here this morning. (arrivalProse.js)
-67. The mill close by stands still today. (arrivalProse.js)
-68. Nobody is baking in {name} today. (arrivalProse.js)
-69. Few carts of grain go by today, and few ovens are lit. (arrivalProse.js)
-70. The ovens are cold, and the doorsteps have been swept clean. (arrivalProse.js)
+63. The forges are cold, and nobody is hammering. (sceneTradesShown.js)
+64. The forge is cold, and a half-made blade lies on the anvil. (sceneTradesShown.js)
+65. The ovens are cold, and there is no smell of bread on the road in. (sceneTradesShown.js)
+66. Nobody has baked here this morning. (sceneTradesShown.js)
+67. The mill close by stands still today. (sceneTradesShown.js)
+68. Nobody is baking in {name} today. (sceneTradesShown.js)
+69. Few carts of grain go by today, and few ovens are lit. (sceneTradesShown.js)
+70. The ovens are cold, and the doorsteps have been swept clean. (sceneTradesShown.js)
 71. There is no iron left here, and nothing gets mended. Somebody must find a carter who will bring some. (wantingLines.js)
 72. There is no timber left here, and nothing gets built. Somebody must find a carter who will bring some. (wantingLines.js)
 73. No grain comes in from outside any more. Somebody must find a carter who will bring some. (wantingLines.js)
@@ -79,17 +93,26 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 78. Watches the quarry face more than the visitor. (titleSecretsPresentations.js; reworded)
 79. The town takes the easy half of the work on its {resource}, and sells it on to whoever will do the hard half. (the annex, economy; reworded)
 
+80. Holds the seat in a place that has little to sell. (saleNamed.js)
+81. Runs a smaller house behind the leading one. (saleNamed.js)
+82. Heads the leading house in the trade. (saleNamed.js)
+83. Holds the seat while money is short. (saleNamed.js)
+84. The best of the trade is already spoken for. (saleNamed.js)
+85. Lives on trade, and would be the first to feel it if trade fell. (saleNamed.js)
+
 ## Tests set to the new truth
-- tests/domain/facts/textOf.test.js: the number of beats, for the new twins.
-- tests/generators/bar4ScenePresumption.test.js: the smith's, the miller's and the baker's beats ask for the trade at work, no longer for the house alone.
+- tests/domain/facts/textOf.test.js: as on the joined copy again, for the twins are no beats of the draw.
+- tests/domain/bar5ChainsLaw3.test.js: a card whose every named service goes on bears no crisis mark, whichever institution sells it (the second reading, 3).
+- tests/domain/coherence/round1EconomyMusts.test.js: iron or timber is gone only where nobody works on with a little (the second reading, 8).
+- tests/generators/bar4ScenePresumption.test.js: two keys more of the trade at work, for mills and for ovens.
 - tests/lint/chainPrintSites.walker.test.js: one row out, for a site that is gone.
-- tests/lint/partyPlacingLines.walker.test.js and tests/lint/siegeLines.walker.test.js: the counts shrink with the market lines that no longer stand under a siege.
+- tests/lint/siegeLines.walker.test.js: the count shrinks with the market lines that no longer stand under a siege.
 - tests/domain/supply/priceReasons.test.js: the reason of a bakery is its lack, not its hands.
 - tests/pdf/leftPdfReadsTheTabs.test.jsx: the chip reads the printed exports.
 - tests/ui/supplySaidOnce.test.jsx: the lack laid by hand is charcoal, since ore under a smithy is had.
 - tests/domain/bar6SeamEcon.test.js: the sibling that still prints is another good, since nobody there works the grove.
 - tests/components/crisisStoppedRows.test.jsx: the brick is told in the brickmaker's own words.
-- tests/components/economicsChainYieldLabel.test.jsx: one settlement joins the sample; the one card that stood still named planks and barrels that nobody there makes.
+- tests/components/economicsChainYieldLabel.test.jsx: a besieged town joins the sample at the second reading, since a chain stands still only where every service it names does; and before it one settlement; the one card that stood still named planks and barrels that nobody there makes.
 - tests/components/pdfCureRoutes3.test.jsx: the same question asked of a town with weavers and no dyer.
 - tests/domain/corpusEcoTailGuards.test.js: one row stands at another city; the worked-out ground made the first a step poorer.
 - tests/domain/display/exportedRawGoodIsWorked.test.js: the wood of a grove is laid on the exports by hand, since a birth without keepers sells none.
@@ -103,7 +126,7 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 - The register of the annex's wiring (docs/content/wiring-census.json) is made anew.
 
 ## What is next
-Both lists are done. Nothing is open on this lane but what "Left" names above.
+The eleven points of the second reading are done. Next: lane/r1-wealth-2026-12-25 and lane/r2-trade-2026-12-25 are merged in, with what the chair said of their meeting points; then the wide run once more.
 
 ## What is red, and why
 The wide run by name, over the joined copy as it is merged in here: no test is red here that is green there. What is red here is red there too; the last runs went over every file that was red, and over tests/domain/coherence,

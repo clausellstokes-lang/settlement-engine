@@ -6,7 +6,7 @@
  * stands where one of them is dear (`facts/prices.js`) or an institution is marked short of one (`facts/accountMarks.js`), and where neither is
  * so the same trouble is told while the good still comes. Where a settlement stores no prices every sentence stands as it is.
  *
- * Where an institution has stopped for want of the good, none is there: nothing is late and nothing is dear, and the line says that it is gone (`goodIsGone`).
+ * Where an institution has stopped for want of the good and none is merely short of it, none is there: nothing is late and nothing is dear, and the line says that it is gone (`goodIsGone`).
  *
  * `priceLines.js :: pricedText` asks here last, so the forge's stored sentences and those a saved settlement holds are said on one rule.
  *
@@ -74,10 +74,10 @@ export function goodIsWanting(wares, record) {
   return wares.length === 0 ? lacked.length > 0 : wares.some((ware) => lacked.includes(String(wareNameOf(ware))));
 }
 
-/** Whether none of a good is left: an institution stands still for want of it. @param {ReadonlyArray<string>} wares @param {unknown} record @returns {boolean} */
+/** Whether none of a good is left: an institution stands still for want of it, and no other works on with too little or buys it in. @param {ReadonlyArray<string>} wares @param {unknown} record @returns {boolean} */
 export function goodIsGone(wares, record) {
-  const missed = goodsMarked(record, ['stopped']) || [];
-  return wares.some((ware) => missed.includes(String(wareNameOf(ware))));
+  const nouns = wares.map((ware) => String(wareNameOf(ware))), of = (/** @type {ReadonlyArray<'stopped' | 'short' | 'bought'>} */ states) => { const marked = goodsMarked(record, states) || []; return nouns.some((noun) => marked.includes(noun)); };
+  return of(['stopped']) && !of(['short', 'bought']);
 }
 
 /** A text whose sentences on the want of a good stand only where the settlement feels it, and where some of the good is left. @param {string} text @param {unknown} record @returns {string} */

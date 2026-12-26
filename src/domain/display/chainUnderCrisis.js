@@ -9,6 +9,7 @@ import { chainCarrierOf } from '../facts/chainCarrier.js';
 import { liveHouseOf } from '../facts/presence.js';
 import { serviceRowsOf } from '../dossier/entityLinks.js';
 import { chainCrisisStateShown, failedGroundsOf } from './chainStateShown.js';
+import { chainOutputsShown } from './tradeListDisplay.js';
 import { crisisOfMarkKind, rowStoppedBy, STOPPED_WORD, stoppingCrisesOf } from './crisisStoppedRow.js';
 
 /** The states a flow card prints as working (`chainStateShown.js`'s own set). */
@@ -39,28 +40,44 @@ function rowsNamed(town, named) {
 /** The kinds of a crisis's marks on the services that the outputs name. @param {object | null | undefined} town @param {string} crisis @param {ReadonlyArray<unknown>} named @returns {string[]} */
 export const kindsOfNamed = (town, crisis, named) => rowsNamed(town, named).map((row) => serviceKind(town, crisis, row)).filter((kind) => kind !== null);
 
-/** The needs whose chains yield services: what they do is on the Services page. The others yield goods, and a siege that shuts out their ground or their road stops them. */
-const OF_SERVICES = new Set(['religion_civic', 'healing_medicine', 'knowledge_information', 'entertainment_culture', 'defense_security', 'trade_entrepot']);
-
-/**
- * How much of what a card names the Services page still offers unmarked: all of it, some, or none; null where it names no service of the page, or yields goods. A chain
- * of services is stopped only where every one it names is: the page takes the word from the same rows.
- * @param {object | null | undefined} town @param {ReadonlyArray<string>} crises @param {Record<string, unknown>} record @param {{ outputs?: unknown } | null | undefined} shown
- * @returns {'all' | 'some' | 'none' | null}
- */
-function namedGoOn(town, crises, record, shown) {
-  if (!OF_SERVICES.has(String(record?.needKey ?? ''))) return null;
-  const rows = rowsNamed(town, Array.isArray(shown?.outputs) ? shown.outputs : []);
-  const on = rows.filter((row) => crises.every((crisis) => serviceKind(town, crisis, row) === null)).length;
-  return rows.length === 0 ? null : on === rows.length ? 'all' : on > 0 ? 'some' : 'none';
+/** The word of a crisis on a service: "stopped" before a milder one; null where it goes on. @param {object | null | undefined} town @param {ReadonlyArray<string>} crises @param {Record<string, unknown>} row @returns {string | null} */
+function wordOnService(town, crises, row) {
+  const words = crises.map((crisis) => serviceKind(town, crisis, row)).filter((kind) => kind !== null).map((kind) => STOPPED_WORD[/** @type {string} */ (kind)] ?? null);
+  return words.includes('stopped') ? 'stopped' : words[0] ?? null;
 }
 
 /**
- * A chain of services keeps running: every one it names goes on, and no crisis marks all of its institutions.
- * @param {object | null | undefined} town @param {ReadonlyArray<string>} crises @param {Record<string, unknown>} record @param {unknown} shown @returns {boolean}
+ * A crisis's mark as a chain's card may carry it, whatever the chain yields: the page takes the word from the rows of the services that the card names. Where all of them go
+ * on, there is no mark; "stopped" stands only where every one of them is stopped, and else the work is curtailed. A card that names no service of the page keeps the mark.
+ * @param {object | null | undefined} town @param {string | null} kind @param {{ processingInstitutions?: unknown, outputs?: unknown } | null | undefined} card @returns {string | null}
  */
-function runsOn(town, crises, record, shown) {
-  return namedGoOn(town, crises, record, /** @type {{ outputs?: unknown }} */ (shown)) === 'all' && crises.every((crisis) => kindOfHouses(town, crisis, record) === null);
+export function kindAsNamed(town, kind, card) {
+  if (kind === null || !card) return kind;
+  const crises = stoppingCrisesOf(town), words = servicesOnCard(town, card).map((row) => wordOnService(town, crises, row));
+  if (words.length === 0) return kind;
+  if (words.every((word) => word === null)) return null;
+  const milder = `${crisisOfMarkKind(kind)}:curtailed`;
+  return STOPPED_WORD[kind] === 'stopped' && words.some((word) => word !== 'stopped') && Object.hasOwn(STOPPED_WORD, milder) ? milder : kind;
+}
+
+/**
+ * The rows of the Services page that a chain's card names: by its outputs; or, where the magic of the place takes every one of those off the card, what its institutions sell
+ * (`economicsCrisisMarks.js :: chainOutputsOnCard`). @param {object | null | undefined} town @param {{ processingInstitutions?: unknown, outputs?: unknown }} card
+ */
+function servicesOnCard(town, card) {
+  const shown = (/** @type {boolean} */ magicRule) => chainOutputsShown(card, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { magicRule, audience: 'owner' });
+  const named = shown(true);
+  if (named.length > 0 || shown(false).length === 0) return rowsNamed(town, named);
+  const names = housesOf(town, /** @type {Record<string, unknown>} */ (card)).map((house) => /** @type {{ name?: unknown }} */ (house).name);
+  const sold = rowsOf(town).filter((row) => names.includes(row.institution)), crises = stoppingCrisesOf(town);
+  const on = sold.filter((row) => wordOnService(town, crises, row) === null); // a card at work names what is still sold, and nothing else
+  return on.length > 0 ? on : sold;
+}
+
+/** Every service that a chain's card names goes on, and it names one. @param {object | null | undefined} town @param {ReadonlyArray<string>} crises @param {unknown} card @returns {boolean} */
+function runsOn(town, crises, card) {
+  const rows = servicesOnCard(town, /** @type {{ outputs?: unknown }} */ (card ?? {}));
+  return rows.length > 0 && rows.every((row) => wordOnService(town, crises, row) === null);
 }
 
 /** @param {object | null | undefined} town @param {ReadonlyArray<string>} crises @param {ReadonlyArray<unknown>} named @returns {boolean} */
@@ -89,8 +106,8 @@ function kindOfHouses(town, crisis, record) {
  * THE GENERAL FORM (the rulings L3, SW1, SW1b and CC1, vetoable by the owner). Under each crisis in force that marks rows
  * (`crisisStoppedRow.js :: stoppingCrisesOf`), a card printing a working word takes "impaired" where the siege marks the chain itself,
  * where an output it names is a service a crisis marks, or where one crisis marks every live institution of the chain. A card with one
- * institution the crisis leaves unmarked keeps its word; any other card is the one it was given. A chain of services keeps running while the Services page
- * offers every one of them unmarked, whatever took its supply: its institutions' own marks say what they lack.
+ * institution the crisis leaves unmarked keeps its word; any other card is the one it was given. A chain keeps running while the Services page
+ * offers every service it names unmarked, whatever took its supply: its institutions' own marks say what they lack.
  * @template {{ status?: unknown }} C
  * @param {object | null | undefined} town the settlement
  * @param {Record<string, unknown>} record the chain as the record holds it (`economicState.activeChains[]`)
@@ -99,11 +116,11 @@ function kindOfHouses(town, crisis, record) {
  */
 export function chainCardUnderCrisis(town, record, shown) {
   const crises = stoppingCrisesOf(town);
-  if (crises.length > 0 && shown?.status === 'impaired' && CARD_WORKING.has(String(record?.status ?? '')) && runsOn(town, crises, record, shown)) return { ...shown, status: record.status };
+  if (crises.length > 0 && shown?.status === 'impaired' && CARD_WORKING.has(String(record?.status ?? '')) && runsOn(town, crises, shown)) return { ...shown, status: record.status };
   if (!CARD_WORKING.has(String(shown?.status ?? '')) || crises.length === 0) return shown;
-  if (!runsOn(town, crises, record, shown) && crises.includes('under_siege') && rowStoppedBy(town, 'chain', record, ['under_siege']) === 'under_siege') return { ...shown, status: 'impaired' };
+  if (!runsOn(town, crises, shown) && crises.includes('under_siege') && rowStoppedBy(town, 'chain', record, ['under_siege']) === 'under_siege') return { ...shown, status: 'impaired' };
   const named = /** @type {{ outputs?: unknown } | null | undefined} */ (/** @type {unknown} */ (shown))?.outputs;
-  if (runsOn(town, crises, record, shown)) return shown;
+  if (runsOn(town, crises, shown)) return shown;
   if (outputNamesMarkedService(town, crises, Array.isArray(named) ? named : [])) return { ...shown, status: 'impaired' };
   return crises.some((crisis) => kindOfHouses(town, crisis, record) !== null) ? { ...shown, status: 'impaired' } : shown;
 }
@@ -118,11 +135,7 @@ export function chainCardUnderCrisis(town, record, shown) {
 export function chainCrisisKind(town, record, shown) {
   const crises = stoppingCrisesOf(town);
   if (crises.length === 0 || String(shown?.status ?? '') === '') return null;
-  const kind = kindOfCard(town, record, shown, crises);
-  if (kind === null || STOPPED_WORD[kind] !== 'stopped') return kind;
-  const on = namedGoOn(town, crises, record, shown);
-  if (on !== 'all' && on !== 'some') return kind;
-  return runsOn(town, crises, record, shown) ? null : `${kind}:curtailed`;
+  return kindAsNamed(town, kindOfCard(town, record, shown, crises), shown);
 }
 
 /** The crisis's own mark on the card, before what goes on is asked. @param {object | null | undefined} town @param {Record<string, unknown>} record @param {{ status?: unknown, outputs?: unknown } | null | undefined} shown @param {string[]} crises @returns {string | null} */

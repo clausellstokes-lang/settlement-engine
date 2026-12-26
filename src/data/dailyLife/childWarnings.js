@@ -124,7 +124,7 @@ export const CHILD_WARNINGS = Object.freeze({
     { id: 'X4', text: 'Children are warned to keep away from the edge of {docks}, and to be home before dark.', needs: ['docks'] },
     { id: 'X5', text: 'Children are warned not to climb about on {bridge}, and to be home before dark.', needs: ['institution: bridge'] },
     { id: 'X6', text: 'Don\'t stray too far from home and don\'t talk to strangers, children are told.', needs: [] },
-    { id: 'X7', text: 'Children must keep clear of the turning stones at {mill} and be home before dark.', needs: ['institution: mill'] },
+    { id: 'X7', text: 'Children must keep clear of the turning stones at {mill} and be home before dark.', needs: ['institution: mill', 'trade at work: milling'] },
     { id: 'X8', text: 'Children are not to go down to the water alone, or out of sight of the houses.', needs: ['institution: waterSource', 'institution: dwellings', 'tier: ≤ village'] },
     { id: 'X9', text: 'Children are scolded for trampling the young crops and for straying past the last of the fields.', needs: ['institution: farmland', 'tier: ≤ village'] },
     { id: 'X10', text: 'Children learn to keep out from under the feet of the beasts, and not to let any of them stray.', needs: ['livestock'] },

@@ -17,7 +17,9 @@ import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMark
 
 const TIERS = ['village', 'town', 'city', 'metropolis'];
 // 36 joined 2026-12-26: the one card of the first 24 that stood still named barrels and planks where neither a cooper nor a sawmill stands, and names nothing now
-const SEEDS = [...Array.from({ length: 24 }, (_, i) => i), 36].map((i) => ({ seed: `yield-label-${i}`, config: { settType: TIERS[i % TIERS.length] } }));
+// and one besieged town, 2026-12-26: a chain stands still only where every service it names does, and none of the calm ones has such a card
+const SEEDS = [...[...Array.from({ length: 24 }, (_, i) => i), 36].map((i) => ({ seed: `yield-label-${i}`, config: { settType: TIERS[i % TIERS.length] } })),
+  { seed: 'yield-label-besieged', config: { settType: 'town', selectedStresses: ['under_siege'], selectedStressesRandom: false } }];
 const countOf = (hay, needle) => hay.split(needle).length - 1;
 
 const ROWS = [];

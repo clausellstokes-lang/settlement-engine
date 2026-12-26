@@ -6,13 +6,13 @@
  * Read where the lists are settled (`supply/settleTradeLists.js`) and where a page prints them (`display/tradeListDisplay.js`). Pure.
  * @enforced-by tests/domain/coherence/round1EconomyGoods.test.js
  */
-import { GROUND_GATHERERS } from '../../data/groundGatherers.js';
+import { GATHERER_WORDS, GROUND_GATHERERS } from '../../data/groundGatherers.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { accountMarksOf } from './accountMarks.js';
 import { idOfHouse } from './supplyStory.js';
 
-/** The trades of a good's workers, by the first word of their ids: an institution of no catalogue (a maker's own, "Salters' guild") is read by it. @param {ReadonlySet<string>} ids @param {unknown} name */
-const tradeInName = (ids, name) => { const words = String(name ?? '').toLowerCase().split(/[^a-z]+/); return [...ids].some((id) => { const [trade] = id.split('_'); return trade.length > 3 && words.some((word) => word.startsWith(trade)); }); };
+/** The words of a good's workers: an institution of no catalogue (a maker's own, "Bathhouse of Oren") is read by them, each whole or in the plural. @param {ReadonlySet<string>} ids @param {unknown} name */
+const tradeInName = (ids, name) => { const words = new Set(String(name ?? '').toLowerCase().split(/[^a-z]+/)); return [...ids].some((id) => (GATHERER_WORDS[id] ?? []).some((word) => words.has(word) || words.has(`${word}s`))); };
 /** @type {ReadonlyMap<string, ReadonlySet<string>>} */
 const GATHERERS = new Map(Object.entries(GROUND_GATHERERS).map(([good, ids]) => [good.toLowerCase(), new Set(ids)]));
 

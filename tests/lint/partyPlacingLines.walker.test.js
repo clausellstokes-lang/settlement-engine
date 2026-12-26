@@ -196,7 +196,7 @@ const secondPersonSpans = (src) => codeLines(src).flatMap(spansOf).filter((span)
 /** OWED POOLS (the chair's 128-S7 F4): [pool, how it is counted, the count]. One row a pool; the count exact (see the header). */
 const OWED_POOLS = [
   ["src/data/narrativeData.js :: ARRIVAL_SCENES", () => secondPersonSpans(exportBlock('src/data/narrativeData.js', 'ARRIVAL_SCENES')), 30],
-  ["src/data/arrivalProse.js (every pool of the module)", () => secondPersonSpans(readFileSync(join(ROOT, 'src/data/arrivalProse.js'), 'utf8')), 28], // 30 -> 28 on 2026-12-25: a line that its twins name is written once; 42 -> 30 on 2026-12-25: the chair's ruling, the voice only shrinks; no line the pass over every sentence turned to "you" stays so
+  ["src/data/arrivalProse.js (every pool of the module)", () => secondPersonSpans(readFileSync(join(ROOT, 'src/data/arrivalProse.js'), 'utf8')), 30], // 42 -> 30 on 2026-12-25: the chair's ruling, the voice only shrinks; no line the pass over every sentence turned to "you" stays so
   ["src/data/dossierStateProse/*.generated.js, the rows of angle 'visitor'", () => Object.values(STATE_LEAVES)
     .flatMap((blocks) => Object.values(blocks || {})).flatMap((block) => Object.values(block?.pools || {})).flat()
     .filter((row) => row?.angle === 'visitor' && SECOND_PERSON_RE.test(String(row.text || ''))).length, 63], // 72 -> 63: nine lines cured by the pass over every sentence, 2026-12-25

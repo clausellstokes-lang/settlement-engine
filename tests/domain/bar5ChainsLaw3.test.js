@@ -29,6 +29,7 @@ import { chainsOfHouse, houseHead, tradeFinisherIn } from '../../src/domain/fact
 import { halfWayGoodsDenied } from '../../src/domain/facts/halfWayGoods.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
+import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js';
 import { chainOutputsShown, importsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { crisisOfMarkKind, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { housesShortOfInput } from '../../src/domain/display/supplyLack.js';
@@ -115,6 +116,9 @@ function stoppedCardInstances(/** @type {any} */ s, blind = false) {
     const outs = (Array.isArray(card.outputs) ? card.outputs : []).map(fold);
     const hit = rows.find((r) => fold(r.name).length >= 6 && crises.some((cr) => marked(cr, r)) && outs.some((o) => ` ${o} `.includes(` ${fold(r.name)} `)));
     if (hit) return [`output ${c.chainId}: ${hit.name}`];
+    // set to the new truth on 2026-12-26: a card whose every named service goes on bears no crisis mark, whichever institution sells it
+    const printed = blind ? [] : chainOutputsOnCard(card, s, { audience: 'owner' }).map(fold), offered = rows.filter((r) => fold(r.name).length >= 6 && printed.some((o) => ` ${o} `.includes(` ${fold(r.name)} `)));
+    if (offered.length > 0 && !offered.some((r) => crises.some((cr) => marked(cr, r)))) return [];
     const houses = (c.processingInstitutions || []).map((/** @type {unknown} */ h) => liveHouseOf(s, h)).filter(Boolean);
     const allStopped = houses.length > 0 && crises.some((cr) => houses.every((/** @type {any} */ h) => {
       const k = rowStoppedBy(s, 'house', h, [cr]);
