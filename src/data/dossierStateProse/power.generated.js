@@ -866,7 +866,8 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "gate"
+            "gate",
+            "no crisis: occupied"
           ],
           "text": "The {seat} at {settlement} governs a besieged town, which means it governs rationing, the gates and the watch rota, and defers the rest.",
           "slots": [

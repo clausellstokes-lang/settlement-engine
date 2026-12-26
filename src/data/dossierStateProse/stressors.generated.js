@@ -2892,6 +2892,9 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "watch",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "The besiegers draw closer to {settlement}, and every morning the lookouts count more of them.",
           "slots": [
             "settlement"

@@ -60,6 +60,43 @@ Nine more, each held by a row of the sweeps or of tests/components/round2ForceLi
 - A citadel with no wall of masonry beside it is named, by the name its house has among that people (Castle, Acropolis, Stronghold, Hillfort).
 - Daily life, on the page and in the book, prints the crises by the same list and in the same letters (crisesNamed).
 
+## The fifth pass (2026-12-26)
+
+THE CLASS: under an occupation no line says that the place's own people hold its walls, gates, watch, lookout, order or sea approaches. The join's head 9211ccf979 was merged first and the merge read by hand: the join's
+new words stand, with this lane's marks on them. Since that merge the Defence page leaves the stores out of public order, so the cure of the fourth pass reads the shorter words now.
+- 1, 8, 9, 10: the guard's line (forceTruths.js :: guardUnderOccupiers, gatesAsTheyStand). No force of the place keeps the gates or stands in a smuggler's way there. Wherever the line says that there is no watch, the
+  occupiers see to order, in every size and whichever of the four older lines was drawn. The militia alone walks the rounds the occupiers allow. The hired company alone was answered by the join already (HIRED_IDLE).
+- 2: the summary of the box is told by the occupation wherever one is in force (crisesShown.js :: crisisToldOnDefence), on the page and in the book; the head and the list stay. The siege's own lines on the cover, the
+  Overview and tonight's sheet have a twin with no lookout and no leaders in it (crisisSummaryVantage.js :: OCCUPIED_SIEGE_TWINS).
+- 3: the note on the warships says that they are in the port, and no more; the status word stays.
+- 4: the town watch's three lines about the gates exclude an occupation. The choice of a card's line is a hash and takes no draw: births made with and without the lane's edits differ in those words alone.
+- 5: the work on the walls is named as the page prints it (defworkFill); the stored name still says whether it is one.
+- 6: the row on a lone citadel reads the creatures' row again, as it did before.
+- 7: the marks on the pools: "People keep a lookout", "Nobody who defends", "Whoever keeps the gate can call on magic", the Power page's "the gates and the watch rota" and the condition's "the lookouts count more of them".
+- Beside them: nobody of the place is paid late or kept paid under an occupation; the quarantine and the guarded food of a famine name no garrison, watch or neighbours who keep them.
+- narrativeData.js, "There are people on the walls": yes. A birth holds a siege and an occupation together when its maker chooses both crises on Create, or, seldom, by chance (stressGenerator.js may keep two that fired together), and a siege's scene is
+  kept when an occupation is laid on it later. Four of the siege's scenes had the place's own people on the walls, at the gate, behind the barricades or at the lookout; crisisLinesHere.js answers each where it is printed.
+- What the sweep found besides, and is cured: the cards of the militia, the levy, the watch, the garrison, the citadel and a rough charter hall (institutionDescNeeds.js, which no draw reads); the siege's pressure line on
+  who asks for terms and on the people on the walls; the powers under arms that keep the order or take up arms (powerStrata.js); the weaknesses that name who would hold the works (guardLineUnderTheLaw.js ::
+  fundingReasonAsPrinted); the one who leads the defence, on the crisis page, in its hook and on tonight's sheet (crisis/defenderUnderOccupiers.js), and what that person wants; the first work of the day and a
+  visitor's word on order (dawnWork.js, outsiderImpressions.js).
+
+THE SWEEP. Real births as the button sends them, of all six sizes, several seeds a size and the cultures they fell to, some with two crises chosen at the forge; on each, by the door, no force, a militia, a watch, a garrison, a
+hired company or a navy, with no work, a palisade, walls with gates or a lone citadel, under an occupation alone and beside a siege, a famine or a sickness. Read: every tab of the page as its owner sees it, each
+fold opened; the guard, public order, the box with its summary and drawn line, the head, the rows, the notes, the weaknesses, the cards, the powers; the journal, whose slices are the book's; tonight's sheet; and
+what a maker is offered for the guard and for public order. A navy stands in no catalogue: it was laid in the record as a maker's own house, with its port.
+Every sentence that names a holder beside a verb of holding, keeping, manning, guarding, watching, defending, commanding or deciding was read once by eye. These stay, because they are true:
+- What a house is, or a trade does: housing for the guards; gates with keepers, who watch all who come and go (whose keepers, nobody says); arrows for the guard by contract; guard hire and night watch as goods; a toll at
+  the gates; "Defence: Palisade, Village watch" on the crisis page, which only sorts the houses.
+- What the force still does under the occupiers' eye: it walks the rounds they allow, enforces their curfew, catches offenders for the court, takes bribes, is thinly kept or short of pay; "The watch is small for the ground
+  it has to cover", "The watch is kept busy here"; the ties of the watch with the clergy, the guilds and the criminals.
+- Who holds an office or a house: the watch sergeant, the garrison commander and what they want, fear or hide; "Village watch, held by" its head; "Commands those under arms". A commander still commands, and the occupiers command them.
+- What people talk of, fear or offer: whether to hold out or give in; who should keep watch for fires; the young ones who offer to keep a lookout; what a power would like to be asked.
+- What the leaders decide that is no matter of arms: rations, imports, petitions. The occupation's own lines say that every decision goes to the occupiers for approval.
+- "The siege turns on the village watch, run by" its head: it says whose side the house may be won to, and not who holds the place.
+- "Told at the town gates by a watch sergeant", and its kind, on Rumours: who told it and where. The page names no keeper of the gates by it.
+- What is said of the occupiers themselves, of the time before them, or of the ground.
+
 ## What is next
 
 Nothing of the list. What is left, and why:
@@ -207,3 +244,43 @@ The third reading:
 The fourth pass:
 64. Those holding the place keep order, and more harshly as the food runs down. (The writer's own words, said where the occupiers hold a besieged place.)
 "the citadel", "a citadel" and their verb stand for the castle, the acropolis, the stronghold or the hillfort where the house has that name.
+The fifth pass (the parts of older sentences that stand alone are marked so):
+65. Everyone comes and goes by the gates. (The older sentence's beginning. The walls leave few ways in. The same.)
+66. The citizen militia walks only the rounds the occupiers allow. (The writer's own words, for the militia alone.)
+67. Nobody from here is paid to keep order; the occupiers see to that themselves. A thief is known by name within a day, and everyone shuns them until they make it right. (Two older sentences together; or with the quarrel: A quarrel goes to the heads of the oldest families, though many come to blows first.)
+68. There are warships in the port.
+69. There is a quarantine, but not everyone obeys. (The older sentence's end.)
+70. Those holding the place keep order, and harshly. (64 as the page prints it since the merge. Also: Those holding the place have taken charge of the streets, and their rule grows harsher. Those holding the place hold out, but order among the people has gone, and things get worse.)
+The crises, on the cover, the Overview and tonight's sheet:
+71. From {name} you can see the besiegers' fires on every road, and people count them each night.
+72. What is left in the stores of {name} is counted, and every family is told how much it gets.
+73. {name} is under siege and its supply roads are cut; every order given there is about lasting another week.
+74. The besiegers around {name} have not moved, and everyone inside waits for the night they do.
+75. The besiegers around {name} tighten their lines each week, and everyone inside waits for the night they attack.
+76. The besiegers around {name} have pulled their lines back, and everyone inside waits for the night they return.
+The arrival scene and the pressure on the place:
+77. The occupiers have people on the walls. They are watching the treeline.
+78. The occupiers' guards challenge anyone who comes near and let nothing through (and the older sentence goes on.)
+79. Carts and timber block the lanes into {name}, piled in a hurry. The faces in the doorways are farmers' faces, and none of them has slept.
+80. Every family from the outlying fields is sleeping under a neighbour's roof, the livestock are penned between the houses, and nobody goes out after dark.
+81. {name} is surrounded and its supply lines are cut. People are losing heart, and relief may not come.
+82. {name} counts its mouths and its days of grain every morning, and people have stopped trusting each other.
+The cards of the houses:
+83. Local people who drill together. They muster only when the occupiers allow it.
+84. One able-bodied adult from each household, with a hunting bow, a spear, or a farm tool. They muster only when the occupiers allow it.
+85. Unpaid householders who take turns walking the lanes after dark, on the rounds the occupiers allow.
+86. Part-time guards who walk the rounds the occupiers allow.
+87. About one officer for every hundred people, on the rounds the occupiers allow.
+88. A professional force, now under the command of the occupiers.
+89. The inner fortress. The occupiers hold it now.
+90. A rough hall held under a regional adventurers' charter. It posts bounties and shelters monster hunters.
+The powers, the weaknesses and the crisis's people:
+91. Town watch; it walks only the rounds the occupiers allow. (Or City watch.)
+92. Able-bodied residents who take up arms only when the occupiers allow it.
+93. No watch or patrol stands here. (The older sentence's beginning. Small for a place of this size. The same.)
+94. Creatures press in all the time. (The older sentence's beginning.)
+95. Embattled region with no military force of its own.
+96. Its defences are barely maintained, because so little is spent on them.
+97. {Person} would lead the defence if the occupiers allowed it.
+98. Would lead the defence in the siege if the occupiers allowed it. (The label on the crisis page: would defend.)
+99. Look after the people they have through the siege.

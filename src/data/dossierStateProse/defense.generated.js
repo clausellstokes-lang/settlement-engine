@@ -6044,7 +6044,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "visitor",
           "marks": [
-            "gate"
+            "gate",
+            "no crisis: occupied"
           ],
           "text": "Whoever keeps {settlement}'s gate can call on magic if steel is not enough.",
           "slots": [

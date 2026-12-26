@@ -2295,7 +2295,7 @@ causal clause; the stability string alone does not.
 
 **`siege` matched**
 1. `[street · walls]` Everything at {settlement} answers to the siege now. Whatever the hall was arguing about before, the walls have settled the argument.
-2. `[ledger · gate]` The {seat} at {settlement} governs a besieged town, which means it governs rationing, the gates and the watch rota, and defers the rest.
+2. `[ledger · gate · no crisis: occupied]` The {seat} at {settlement} governs a besieged town, which means it governs rationing, the gates and the watch rota, and defers the rest.
 3. `[visitor · colour]` Nobody gets into {settlement} and nobody gets out, and the town's ordinary business has stopped.
 4. `[unfolding · walls]` {faction}'s hold on {settlement} is being decided outside the walls rather than inside them, and the town knows it.
 5. `[street · no walls]` Everything at {settlement} answers to the siege now. Whatever the hall was arguing about before, the siege has settled the argument.
@@ -3555,7 +3555,7 @@ may not say the contract is failing unless the economic arm supplies that.
 
 **arcane defense PRESENT**
 1. `[ledger · colour]` Some of what protects {settlement} is magic.
-2. `[visitor · gate]` Whoever keeps {settlement}'s gate can call on magic if steel is not enough.
+2. `[visitor · gate · no crisis: occupied]` Whoever keeps {settlement}'s gate can call on magic if steel is not enough.
 3. `[street · colour]` People at {settlement} know that magic has a part in the town's defence.
 
 **arcane defense ABSENT** {colour}
@@ -5361,7 +5361,7 @@ THE STRESS TYPE IN THE POOL KEY (STYLE-RULINGS §1a; W4 PEOPLE, second seat, 202
 1. `[traveller]` The stores inside {settlement} keep going down, since no cart has got through in weeks.
 2. `[official]` {settlement} has less food and fewer ways out as the siege goes on. Its leaders see no relief coming.
 3. `[local]` The siege of {settlement} is tightening: the rations are cut again, and the sick and the old go without first.
-4. `[watch]` The besiegers draw closer to {settlement}, and every morning the lookouts count more of them.
+4. `[watch · no crisis: occupied]` The besiegers draw closer to {settlement}, and every morning the lookouts count more of them.
 
 **DIRECTION: `stable` · CRISIS: `under_siege`** {crisis: under_siege}
 1. `[local]` The siege of {settlement} has settled into a routine. The lines outside do not move and the ration does not change.

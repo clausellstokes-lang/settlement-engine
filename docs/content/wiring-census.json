@@ -5851,7 +5851,8 @@
       "declares": [],
       "lineDeclares": {
         "colour": 2,
-        "gate": 1
+        "gate": 1,
+        "no crisis: occupied": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -34354,6 +34355,7 @@
       "lineDeclares": {
         "colour": 1,
         "gate": 1,
+        "no crisis: occupied": 1,
         "no walls": 2,
         "walls": 2
       },
@@ -42420,7 +42422,9 @@
       "declares": [
         "crisis: under_siege"
       ],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no crisis: occupied": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
