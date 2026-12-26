@@ -59,6 +59,7 @@ export const CHANGES = Object.freeze({
   'holy house gone': [take(/church|temple|shrine|worship|chapel|cathedral/i), take(/priest|parish/i)],
   'court gone': [take(/court|gaol|prison/i), take(/court|gaol|prison/i)],
   siege: [() => ({ kind: 'add-crisis', type: 'under_siege' })],
+  plague: [() => ({ kind: 'add-crisis', type: 'plague_onset' })],
   beasts: [() => ({ kind: 'add-crisis', type: 'monster_pressure' })],
   war: [() => ({ kind: 'add-crisis', type: 'wartime' })],
   famine: [() => ({ kind: 'add-crisis', type: 'famine' })],

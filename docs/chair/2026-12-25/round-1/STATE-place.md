@@ -49,6 +49,20 @@ Round 2, after a change:
 7. What the place lives on: cured. The words ask that the first line of the income is of that good.
 8. The generator's reason: cured. The rows are chosen by the kind of finding and of house (`defenseDisplay.js`).
 
+## The second reading: four points, cured
+Each has a case that was red at the end commit before it (7cf8c9676f).
+1. The line under Settlement origin where the roads are shut: cured both ways. A row of today names the ground and no traffic. A row of the forge that tells of traffic loses it while a siege is in force,
+   and a road row while a plague is too (`foundingBesideItself.js :: ORIGIN_TRAFFIC`), for the forge asks this at the birth alone and the crisis may be laid later. Asked of births under a siege and a plague,
+   and of each laid later (`round1PlaceShutRoads.test.js`).
+2. The resident priest's plain line: cured. A plain line of the table of needs now has a place in the culture's step (`plain:<identity>`). Asked on the owner's page, a reader's, the PDF and the Foundry
+   export (`plainLinesChurchWords.test.js`). The class: no other plain line says a word of the church in the five cultures; a test walks the whole table.
+3. The maker's own words: cured for the danger and the founder, and for every line of the founding and of the tensions of today, the sides of a tension with them: `isMakersWords` is asked first.
+4. A house laid today in an old event: cured for every set of `HISTORY_DESC_SIBLINGS`. A stored line gives way to its twin, which claims less, or to a member that a crisis decides, and never to a
+   fuller one for the sake of a house.
+Types, the strict count, lint, the build and the smoke test are green. Every test that names a touched part was run on this lane (651 files), and each file that is red here on the end commit before
+it: what is red here is red there, under the same names. One test was set to a new truth: the table of the culture's lines (`institutionDescChurchTwins.test.js`) now also takes a line of the plain table
+as a source, for such a line now goes through that step. The dormancy fence of the riders stands; its number does not move.
+
 ## Lines changed in files of other lanes
 `institutionDisplayName.js` (one service), `npcInteriorityRead.js` (the words "lives on"), `saidLines.js` (three exclusions), `printedNames.js` (six names), `factVocabulary.js`, `factsOf.js`, `factLayers.js` and `institutions.js` (two atoms: `several taverns`, `a steward rules`),
 `changeOfRuler.js`, `seatKept.js`, `defenseDisplay.js`, one plain line of the inn in `institutionDescNeeds.js`.
@@ -72,7 +86,7 @@ that counts, the two houses that leave a search of the Compendium, and the table
 Nothing is open in the two lists but what is marked left above. For the chair: the two new readings of the record in the vocabulary (`several taverns`, `a steward rules`) are the owner's to veto.
 
 ## How to run the proof again
-`npx vitest run tests/domain/coherence/round1PlaceAtBirth.test.js tests/domain/coherence/round1PlaceAfterChange.test.js tests/domain/display/foundingBesideItself.test.js`. To see them red, copy
+`npx vitest run tests/domain/coherence/round1PlaceAtBirth.test.js tests/domain/coherence/round1PlaceAfterChange.test.js tests/domain/coherence/round1PlaceShutRoads.test.js tests/domain/display/foundingBesideItself.test.js tests/domain/display/historySiblingsShown.test.js tests/domain/display/plainLinesChurchWords.test.js`. To see them red, copy
 `tests/domain/coherence/round1Place*` into a worktree of a5fd273f with node_modules linked, and run the first two there.
 
 ## New sentences, letter for letter, with where they stand
@@ -183,16 +197,16 @@ A number in braces or a word in braces stands for what the record puts there.
 345. (descWordsBritish.js) "Performs the rites and collects the offerings. One of the few here who can read."
 346. (foundingBesideItself.js) "a military command, and the people who followed it"
 347. (foundingBesideItself.js) "a dynasty that made this the centre of its realm"
-348. (foundingBesideItself.js) "It stands along a road. Trade and travellers both come through it."
-349. (foundingBesideItself.js) "The road runs past its doors, and its news comes on somebody else's cart."
+348. (gone at the second reading; 486 stands for it)
+349. (gone at the second reading; 487 stands for it)
 350. (foundingBesideItself.js) "It stands on a road worn deep by long use."
-351. (foundingBesideItself.js) "It stands where the roads meet, at a place where travellers stop on their way."
-352. (foundingBesideItself.js) "It stands at the water's edge, and the river is the best road it has."
+351. (gone at the second reading; 488 stands for it)
+352. (gone at the second reading; 489 stands for it)
 353. (foundingBesideItself.js) "A river port, where the water runs deep and steady enough to take a loaded barge."
-354. (foundingBesideItself.js) "It stands on the coast beside a sheltered anchorage, and lives by the sea."
-355. (foundingBesideItself.js) "A coastal settlement that faces the water. Most of its trade goes by sea."
-356. (foundingBesideItself.js) "It stands {...}, and its trade goes by water."
-357. (foundingBesideItself.js) "It stands {...}, and it trades by water."
+354. (gone at the second reading; 490 stands for it)
+355. (gone at the second reading; 491 stands for it)
+356. (gone at the second reading; 492 stands for it)
+357. (gone at the second reading; 492 stands for it)
 358. (foundingBesideItself.js) "A newcomer is asked by the first evening what work they mean to do."
 359. (historyBesideItself.js) "a ledger that set down the wage theft once went round the labourers, and it has never been found"
 360. (historyBesideItself.js) "a guild master's records went missing ahead of an audit, and were never found"
@@ -321,3 +335,24 @@ A number in braces or a word in braces stands for what the record puts there.
 483. (the corpus) "Those in the monastery keep their own hours, and the rest of {settlement} leaves them to it."
 484. (the corpus) "Anyone new to {settlement} who needs a meal or a bed is sent to the monastery."
 485. (the corpus) "The monastery answers to its own order before it answers to whoever governs {settlement}."
+486. (foundingBesideItself.js) "It stands along a road."
+487. (foundingBesideItself.js) "The road runs past its doors."
+488. (foundingBesideItself.js) "It stands where the roads meet."
+489. (foundingBesideItself.js) "It stands at the water's edge, on the bank of the river."
+490. (foundingBesideItself.js) "It stands on the coast beside a sheltered anchorage."
+491. (foundingBesideItself.js) "A coastal settlement that faces the water."
+492. (foundingBesideItself.js) "It stands {...}."
+493. (foundingBesideItself.js) "Established along a road route."
+494. (foundingBesideItself.js) "It stands beside the road."
+495. (foundingBesideItself.js) "Built at a major crossroads."
+496. (foundingBesideItself.js) "Built where two roads cross, and laid out around the crossing."
+497. (foundingBesideItself.js) "A crossroads settlement."
+498. (foundingBesideItself.js) "It stands on the bank of the river."
+499. (foundingBesideItself.js) "Built on the river, which gives the place its water."
+500. (foundingBesideItself.js) "It stands where the water runs deep enough to unload a boat."
+501. (foundingBesideItself.js) "A port on navigable water."
+502. (foundingBesideItself.js) "Built around a landing."
+503. (foundingBesideItself.js) "A river port on navigable inland water."
+504. (foundingBesideItself.js) "An inland river port."
+505. (foundingBesideItself.js) "A seaport."
+506. (institutionDescChurchTwins.js) "Performs the rites and receives the offerings."

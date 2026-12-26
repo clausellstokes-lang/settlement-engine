@@ -18,7 +18,7 @@
  *     that crisis (the forge's own table of what a crisis opens), unless another crisis that stands opens the same matter; one that came
  *     since by another road over any other matter stays;
  *   - a conflict goes for want of a power only where that power leaves in this very step, the maker's own too; none comes back whose
- *     power does not stand; a power renamed meanwhile is read by its name of today (a maker's name: houseKept.js :: newNamesOf; another
+ *     power does not stand; a power renamed meanwhile is read by its name of today (a maker's name: newNames.js :: newNamesOf; another
  *     size's name: laid on the memory by the change of size itself, `quarrelsRenamed`).
  * The ranks, the notes between the powers and the cards are laid on the conflicts at the step's end, as after every step (door.js).
  *
@@ -40,7 +40,7 @@ import { CARD_KINDS } from '../display/cardKinds.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { nameOf } from '../rulingPower.js';
 import { GRID_POWER_OF_ROW } from '../seat/majorPowers.js';
-import { newNamesOf } from './houseKept.js';
+import { newNamesOf } from './newNames.js';
 import { isMakersQuarrel, issuesOfCrisis } from './setQuarrel.js';
 
 /** @typedef {import('./setQuarrel.js').Rec} Rec */
@@ -68,7 +68,7 @@ const crisesOf = (s) => list(Array.isArray(s?.stress) ? s?.stress : [s?.stress])
 
 /**
  * THE NAME A KEPT POWER BEARS TODAY, for each power some kept conflicts name that is no power of the place under that name: the name its
- * maker gave it since (houseKept.js :: newNamesOf); else the name of the row that is the same power at another size, where one stands
+ * maker gave it since (newNames.js :: newNamesOf); else the name of the row that is the same power at another size, where one stands
  * (the Elders of a village are the Officials of a town; the Manor, the Gentry, the Nobility: seat/majorPowers.js). A change of size
  * renames only the powers that stand (placeChange.js, which lays those names on the memory itself: `quarrelsRenamed`); a power that is
  * away has no row to be renamed by, and comes back under whichever of its names the place gives it. One that is away under every name
