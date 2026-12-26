@@ -70,3 +70,42 @@
 5. THE OWNER'S TEXTS for the opening (a post and a campaign page) are finished and with the owner. Nothing has been posted; the owner does that.
 
 6. NEXT: PICK-UP-HERE.md, "In this order". At the end of this account's week every builder stops, pushes and says STOPPED, and the table there says where each lane stands.
+
+
+## AE-3 (11:57 UTC, 2026-12-26). The first full run over the joined copy; what only the GM sees; the four examples written once more
+
+1. IN THE JOIN since AE-2: `read-print`, `face` (272), `front-2`, and `enhance-engine` at a1b332ae44 (271; each function it restates was compared with its newest body, and only the marked lines differ; the way a run is charged and
+   given back in `generate-narrative` was read from its first line to its last). The head is 2e75d0f523. NAMED TO IT since, each read by the chair: `lane/samples-2026-12-26` at 947a80fd26 (the four examples on the joined forge),
+   `lane/enhance-page-2026-12-26` at fd70e3cd85 (the page, Exports, both pop-ups; every sentence on money and law read one by one), and `lane/own-mark-2026-12-26` at the commit that will begin "MARK END:" (273;
+   `_dossier_edits_check` is 259's body with six lines changed, `shared_page_status` 225's with four).
+
+2. THE OWNER'S ORDERS SINCE, all with builders:
+   - what only the GM is to know leaves the players' PDF AND every dossier others open, in the Gallery and through a private link: a person's flaw, how strong each power is, who is tied to or at odds with whom, where defences
+     are thin and what is missing, what the living depends on, every gauge and verdict, what a past event left behind. A reader learns what a stranger could see or be told in the street. The maker's own page keeps everything.
+     `lane/gm-only-2026-12-26`, `274_what_only_the_gm_sees.sql`; the players' PDF follows the same rule on `lane/pdf-players-2026-12-26`;
+   - the prose of the four example settlements is written once more, at the best quality to be had, held against the record by another reader and cured by its writer; `lane/samples-2026-12-26` has the joined copy in it;
+   - on the Enhancement's page the credits are bought with an ink blot like every other button, and Exports, "Continue from" and "Last enhanced" show the day and the time.
+
+3. THE FIRST FULL RUN over the joined copy: run 51938633846, on `lane/check-2026-12-26` at d79a8313b7 (the join's 6182f4d720 with the server's bundles built). WHAT IT FOUND: see point 6.
+
+4. THE CHAIR'S RULING ON SIZES. The run's tree was built with maps and read. What grew is what was ordered: people, descriptions of houses, names and services in the forge's background program and in the engine's chunk, which no
+   visitor of the opened site loads, since the server forges there; and the dark look in the first style sheet and the first load (0.6 percent). Nothing needless stands at the top of the first load. At the close the ceilings are
+   recorded at what the final tree measures, each with its reason beside it, in a commit of its own. Should the first load grow by more than one percent again before the opening, its cause is looked for first.
+
+5. SLIPS AGAINST THE RULE OF THE NINE CLOSED FILES, plainly:
+   - the chair: a push of the checking commit to a branch that is no `lane/*` began the WHOLE local check at 10:57; it was stopped about a minute into the tests. Nothing was pushed, and nothing of the nine files was shown. Whether
+     one of them was among the first files run is not known. The right way is in PICK-UP-HERE.md: a lane of its own, its hook, and the run started by hand;
+   - the own mark's builder: one early search over tests/ that lists names only left out two of the nine and not all;
+   - the layout of the four examples: some lint walkers that were run read every file of tests/ themselves;
+   - the builder of the Enhancement's page: one plain recursive search over tests/, names only, its output thrown away.
+   As far as is known, nothing of what the nine files hold was read by anybody, and nothing was done with it.
+   A FIFTH SLIP, of another kind, the chair's: three pushes of `lane/samples-2026-12-26` (5500a38852, 74f783ac7c, 947a80fd26) went up without their three gates, because that worktree had no `.husky/_` and git says nothing when a
+   hook is missing. Found at 11:46 from a log of two lines. The hook is installed there now, and the three gates were run on 947a80fd26 as it stands: the type ratchet, the strict types and the linter each end with 0. Before the first push from a new worktree, look that
+   `.husky/_/pre-push` is there.
+
+6. WHAT IT FOUND, read by name while three of its parts still ran. Of the test files nine parts of twelve, 40,222 cases: 117 red in 63 files (the day before, the whole of it had 754 red in 392 files). Of the browser cases five
+   parts of eight, 684 cases: 9 red in 5 files, 2 green only at the second try. The other three browser parts were CUT at their limit of 45 minutes, with five more red cases in five files and some cases never reached.
+   What is red now is of four kinds: records and counts that the close takes once; tests that still say what a page said before a decision; files that call `each` where a plain loop is asked for; and sizes (point 4).
+   No fault that a reader would meet has been found in it so far; two browser cases are being looked at as if they were one (a press on "Change resources", and the speed of the search).
+   The cures are made on `lane/run-cures-2026-12-26`, cut from the join's head; the browser cases and the test files each have a hand of their own. Its first commit, 3684ef0c84, splits the browser cases into TWELVE parts
+   and sets their limit to 75 minutes by the house rule: without it the one verdict that the merge asks for could never turn green.
