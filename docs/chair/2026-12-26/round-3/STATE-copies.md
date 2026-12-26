@@ -1,5 +1,53 @@
 # Round 3, copies: STATE
 
+## STOPPED 09:05 UTC, 2026-12-26
+
+By the chair's word: the owner has paused all work on contradictions until after the opening. The lane has no end line and was not read by a reader. Nothing of it is to be joined before the proof below is finished.
+
+### Finished and proved
+
+Proved means: the sweep or the named test is green here, and the sweep is red on 9211ccf979.
+- 6, the reader's face, and 7, 8, 9, 10, 14, 15, 16, 17, 19: tests/domain/coherence/round3CopiesDoors.test.js; for 6 also tests/security/houseChosenClausesOnPlayersPage.test.jsx (every group of it green on the last code of 6; its two slow walks over all tabs were green before that, and were not run again).
+- 1, 3, 4: tests/domain/coherence/round3CopiesNames.test.jsx. 23: tests/domain/coherence/round3CopiesChanges.test.js.
+- The two tests that held the old words of 17 are set to the new truth, and so are two tests that the cures moved: tests/components/templeTithesWhereRowStands127.test.jsx (8: the export says the page's name of an income) and tests/domain/display/guardLineShips.test.js (6).
+- 21, 22 and 24 are refuted on this tree; the reasons stand in the next part.
+- lane/join-7-2026-12-25 is merged at 30e4285ec3. Types, strict types and lint were green in the push of 2ef45c28.
+
+### Half done
+
+- 2, 5 and 13 are cured in the code and have no sweep of their own.
+- The proof. Of the named tests of the touched files and the folder tests/domain/coherence, about two thirds ran. The files that did not run are listed at the end of this part.
+- Not run at all on this lane: the spies' fence (tests/property/espionageRiderDormancyFence.test.js), the build, the boot smoke, tests/domain/townEdit as a whole.
+
+### Next
+
+1. Merge the newest joined copy. 2. Run the files that did not run. 3. Run every red below on the joined copy in a second worktree: green there means it is this lane's. 4. The fence, the build, the boot smoke. 5. The commit "R3 COPIES END:", then the reader's board.
+
+### Red, and why
+
+Known to be old (red without this lane too):
+- tests/architecture/powerKindNameReads.test.js: red on the joined copy, two files not on its list.
+- tests/domain/personRenameReachesSentences.test.js, the case K12-S10: red on 9211ccf979.
+Red here, NOT yet compared with the joined copy, so nobody knows whose they are:
+- tests/lint/factLayers.walker.test.js, tests/lint/houseDescReader.walker.test.js, tests/lint/priceLines.walker.test.js, tests/domain/titleKeyDoor127.test.js: lists of what the code reads. Look at these first, for this lane has moved such lines.
+- tests/design/organicHousesTowns.test.jsx, tests/design/organicPeopleTowns.test.jsx: frozen states.
+- tests/data/dossierStateProseProjection.contract.test.js: its counts; the generator's own check is green.
+- tests/domain/stateProseKernel.test.js (two cases), tests/domain/bar5SafetyLawBand.test.js (one count), tests/components/dossierPhoneFloorAllViews.test.jsx (two cases).
+Cured since they were red: tests/build/domainGeneratorsBoundary.test.js, templeTithesWhereRowStands127, guardLineShips.
+
+### Did not run
+
+- tests/foundry: foundryManifest.test.js, journalAppendixReads.test.js, journalForcesNoProvenance.test.js, journalMarksCrisisRows.test.js, journalPrintsTheTabsLeaf.test.js, moduleDmPagesClosed.test.js, personRenamePrints.test.js
+- tests/generators: defenseEconomicGate.test.js, faultsWatch.test.js, foundryExportsFishTrade.test.js, serviceRolls.test.js
+- tests/generators/people: castMembersBeforeBase.test.js, lordNotGovernment.test.js, nobleFaces.test.js, successionClaimants.test.js
+- tests/joins: crisisTripleSync.test.js
+- tests/lint: chainPrintSites.walker.test.js, claimExclusions.walker.test.js, economyReadModelCoverage.walker.test.js, flavorFields.census.test.js, governmentNeverAPower.walker.test.js, institutionLabelSeam.census.test.js, nameListColumns.walker.test.js, rawColorLiteral.test.js, ruinFilterRoster.walker.test.js, settlementMapSurfaceAllowlist.walker.test.js, traditionDescriptionFrames.walker.test.js, wiringCensusDeclared.walker.test.js
+- tests/pdf: leftPdfReadsTheTabs.test.jsx, npcNoLookVoiceTell.test.jsx, parityContractExemptions.test.js, pdfCureChainVenture.test.jsx, pdfParityFixes.test.js, quartersNotPrinted.test.jsx, restoredSubsections.test.js, seamPdfReadsTheTabs.test.jsx, statePrintParity.test.jsx, tailDisplayCivic4V11.test.jsx, tradeListsThreeSurfaces.test.jsx, traditionsSection.test.jsx, cardVoicePdf.test.jsx, crimeSaidInPrint.test.jsx, cultureBlockTwoSurfaces.test.jsx, defenseCriminalNoteOnce.test.jsx, foodWordEverySurface.test.jsx, governmentInPrint.test.jsx, journalForceNoProvenance.test.js, labelLadderParity.test.jsx, listsPrintOrder.test.jsx, pageAccountsInPrint.test.jsx, pdf2ReadsTheTabs.test.jsx, pdfCureGoalResourceKeys.test.jsx, printedDossierCures.test.jsx, resourceChainsLikeTheTab.test.jsx, screenParitySource.test.js, sections.smoke.test.js, tailDisplayCivic3V2.test.jsx, tailExportsPdf3Batch3.test.jsx, tradePillWordEverySurface.test.jsx
+- tests/property: editCorpusRatchet.test.js
+- tests/security: allegianceVeil.pglite.test.js, chainRenameCarry.pglite.test.js, dailyLifeReadsThePage.test.jsx, dmEditDefenseCopyByName.test.jsx, editTabsDailyLife.test.jsx, editTabsNpcs.test.jsx, editTabsNpcsWordsOneWay.test.jsx, editTabsPower.test.jsx, finalGatesHeld.test.jsx, functionEyeCopy.test.js, hookNamesMakerOnly.test.jsx, houseDescEyeClosed.test.jsx, liveCardReadsItsPage.test.jsx, ownWordsStamp.test.jsx, renameKeepsTheVeil.test.jsx, searchResultsAsPage.test.jsx, servedStaleAddresses.pglite.test.jsx, sessionNoticesReadThePage.test.jsx, traditionDescriptionSharedPage.test.js, wordsFollowARename.pglite.test.js, chainPowerFieldEye.pglite.test.js, crisisMovesReaders.pglite.test.js, dmEditDefenseCopies.test.jsx, dossierSearchPages.test.jsx, editTabsEconomics.test.jsx, editTabsNpcsSecretEye.test.jsx, editTabsPlotHooks.test.jsx, editTabsPowerNoShare.test.jsx, finalGatesHeldPlanted.test.jsx, hideGoesFirstRoads.pglite.test.jsx, houseChosenClausesOnPlayersPage.test.jsx, incomeMixFollowsPrintedShares.test.js, oldRosterShapeOnPlayersPage.test.jsx, playerFilesAtRest.test.js, sampleBothRoads.pglite.test.jsx, servedFormerNames.pglite.test.jsx, servedVeilAddresses.pglite.test.jsx, showingKeepsToItsOwn.pglite.test.jsx, verySafeLineFloor.test.jsx
+- tests/store: factionRenameConvergence.test.js, personRenameAiCopy.test.js, personRenameCopyReferences.test.js, personRenameGuardWide.test.js, powerRenameGuardKeys.test.jsx, powerRenameNameWhole.test.jsx, settlementSlice.test.js, editSlice.test.js, hidesAcrossARestore.pglite.test.jsx, personRenameAiCopyHomes.test.js, personRenameGuard.test.js, powerRenameGuardCarried.test.jsx, powerRenameGuardText.test.jsx, powerRenameNeighbourCopy.test.js
+- tests/ui: backsWithoutHowLong.test.jsx, conflictPointPeople.test.jsx, dailyLifeLookMount.test.jsx, dossierEntityLink.test.jsx, dossierWordsHold.test.jsx, economicsTabFlow.test.js, housesLabelColon.test.jsx, institutionsRollProves.test.jsx, listsInOrder.test.jsx, peopleRollProves.test.jsx, powerPageMakersChoice.test.jsx, powerTabSwitch.test.jsx, prosperityInCrisisSurfaces.test.jsx, renameHidesWhole.test.js, safetyReaderBytes.test.jsx, searchExactNameLandsOpen.test.jsx, sectionListLive.test.jsx, settlementWorkbenchClosed.test.jsx, supplyShownSurfaces.test.jsx, tabs.smoke.test.js, townPowersPage.test.jsx, alsoEarnedOrder.test.jsx, compendiumSafetyDefense.test.jsx, curlyMark.test.jsx, defenseTabFlow.test.js, dossierHouseTwins.test.jsx, economicsLedgerProves.test.jsx, generalDeskTabFlow.test.js, institutionLinkTabs.integration.test.jsx, ledgerLinkForm.test.jsx, oneWordEverywhere.test.jsx, plotHooksLook.test.jsx, powerRegisterProves.test.jsx, pricesOnPages.test.jsx, renameHidesChain.test.js, resourcesLedgerProves.test.jsx, samplePowerSays.test.jsx, sectionHeadsDoNotFold.test.jsx, servicesBillProves.test.jsx, supplySaidOnce.test.jsx, supplyWordsLeft.test.jsx, townPagesPersonQuill.test.jsx
+
 ## Taken up again, 08:05 UTC, 2026-12-26
 
 The owner's line of this morning holds: a fault is cured where somebody who forges, reads and makes one change or two meets it; the rest is left for after the opening. No new search.
@@ -14,8 +62,6 @@ The owner's line of this morning holds: a fault is cured where somebody who forg
 - 24: cured on the joined copy already (src/domain/facts/groundsStanding.js): crossroads made a river's settlement print no crossroads as a ground or a trade on any page or in the export.
 - The two tests of 17 are set to the new words.
 - "The village" in a place that became a town: no fault on the page or in the export as it is handed its record (printRecordOf). What still says it is a house's own name (the village watch) and the past.
-
-Next: the proof on the merged copy, then the end line.
 
 ### Left for after the opening
 
