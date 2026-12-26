@@ -20,6 +20,8 @@ import { veilGroupingsOf, writeShareVeil } from '../../src/domain/display/galler
 import { EVERY_SAMPLE } from '../../src/data/sampleSettlements.js';
 import { SAMPLE_LISTING } from '../../src/data/samples/listing.js';
 import { readRecord, slugOf } from '../../scripts/sample-records.mjs';
+import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
+import { loadPowerSays } from '../../src/lib/powerSays.js';
 
 const OWNER = '27000000-0000-4000-8000-000000000001';
 /** @type {any} */ let db;
@@ -33,6 +35,8 @@ const as = async (/** @type {string} */ role, /** @type {string} */ uid, /** @ty
 beforeAll(async () => {
   window.scrollTo = () => {};
   await preloadCampaignRuntimeForStore(useStore);
+  await loadVoices(); // the lines of the people, and of the powers, are fetched by the first page drawn: here, so that both roads print them
+  await loadPowerSays();
   ({ db } = await bootHostedChain());
   await q('insert into auth.users (id, email) values ($1, $2)', [OWNER, 'owner@example.test']);
   for (const [i, sample] of EVERY_SAMPLE.entries()) {
