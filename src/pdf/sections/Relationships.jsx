@@ -13,13 +13,13 @@
  *   - relationships.shared.<i>.description
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
+import { PageChrome, movedOn } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule,
 } from '../primitives/Dense.jsx';
 import { relationshipsHeadline } from '../lib/headlines.js';
 import { EditableText } from '../primitives/Editable.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { type, palette, space, pt, SIZE } from '../theme.js';
 import { relColor } from '../../domain/display/relationshipColors.js';
 import { label, hookText, humanize } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
@@ -51,9 +51,11 @@ export const relationshipsHold = (r) => !!r && (
 export function Relationships({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const r = vm.relationships;
   if (!relationshipsHold(r)) return null;
+  const titles = new Map((vm.npcs?.sorted || []).map((n) => [n.name, titleShownIn(n.title, settlement, n.gender)]));
+  const titleOf = (n) => titles.get(n) || '';
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Relationships"
@@ -217,32 +219,23 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {r.internal?.length > 0 && (
         <View>
           <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
-              NPC relationships
-            </Text>
+            <Text style={{ ...type.sub, marginTop: 4, marginBottom: 3 }}>{`NPC relationships (${r.internal.length})`}</Text>
           </GroupHead>
           {/* VERIFIER F13 (X-2: a tie's tension is a FACT of the tie, not a hook) and N9: every tie
               prints, named by its pair and type rather than the "Link" fallback, with its tension
               line beside it, as the screen's tie card carries it. */}
-          {byKindThenName(r.internal, (rel) => tieKindShown(rel.typeName || (rel.type ? humanize(rel.type) : '')), tieName).map((rel, i) => (
-            <View key={`i-${i}`} style={{ flexDirection: 'row', marginBottom: 2 }} wrap={false}>
-              <Text style={{ color: palette.cool, marginRight: 4, fontSize: pt['9'] }}>•</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={{ ...type.body, fontSize: pt['9'] }}>
-                  <Text style={{ ...type.body_em, color: palette.ink }}>
-                    {tieName(rel)}
-                  </Text>
-                  {rel.description ? `  ${churchLineShown(rel.description, settlement)}` : ''}
-                </Text>
-                {tieTensionLine(rel) ? (
-                  <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic', marginTop: 1 }}>
-                    {churchLineShown(tieTensionLine(rel), settlement)}
-                  </Text>
-                ) : null}
+          {byKindThenName(r.internal, kindOf, tieName).map((rel, i, list) => {
+            const kind = kindOf(rel); const first = i === 0 || kindOf(list[i - 1]) !== kind; const at = list.slice(0, i).filter((x) => kindOf(x) === kind).length;
+            return (
+              <View key={`i-${i}`} wrap={false} style={{ flexDirection: 'row', borderTop: first ? `0.75pt solid ${palette.ink}` : 'none' }}>
+                <Text style={{ ...type.label, width: 104, paddingRight: 10, paddingTop: 5, letterSpacing: 0.6 }} render={({ pageNumber }) => (movedOn(chapter?.stood, `ties-${kind}`, at, pageNumber) || first ? kind : '')} />
+                <View style={{ flex: 1, paddingTop: 2.8, paddingBottom: 3.4, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
+                  <TieHead rel={rel} titleOf={titleOf} />
+                  <Text style={type.small}>{rel.description ? churchLineShown(rel.description, settlement) : ''}{tieTensionLine(rel) ? <Text style={{ fontStyle: 'italic' }}>{`${rel.description ? ' ' : ''}${churchLineShown(tieTensionLine(rel), settlement)}`}</Text> : null}</Text>
+                </View>
               </View>
-            </View>
-          ))}
+            );
+          })}
         </View>
       )}
     </PageChrome>
@@ -269,6 +262,17 @@ function tieName(rel) {
     return `${rel.npc1Name} and ${rel.npc2Name}${kind ? ` · ${kind}` : ''}`;
   }
   return humanize(rel?.label || rel?.title || (rel?.from && rel?.to ? `${rel.from} and ${rel.to}` : 'Tie'));
+}
+
+/** What binds two people, as it is printed. */
+const kindOf = (rel) => tieKindShown(rel.typeName || (rel.type ? humanize(rel.type) : ''));
+
+/** A tie's head: the two people and who they are; what binds them stands in the margin. */
+function TieHead({ rel, titleOf }) {
+  const name = { ...type.body_em, fontSize: SIZE.lead };
+  if (!(rel?.npc1Name && rel?.npc2Name)) return <Text style={name}>{tieName(rel)}</Text>;
+  const one = (n) => <>{n}{titleOf(n) ? <Text style={{ fontWeight: 400, fontSize: SIZE.register, color: palette.muted }}>{`, ${titleOf(n)}`}</Text> : null}</>;
+  return <Text style={name}>{one(rel.npc1Name)}<Text style={{ fontWeight: 400, color: palette.muted }}>{'  ·  '}</Text>{one(rel.npc2Name)}</Text>;
 }
 
 function NeighbourCard({ n, idx }) {
@@ -372,3 +376,4 @@ function relInk(relType) {
 
 export default Relationships;
 import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js';

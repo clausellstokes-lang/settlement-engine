@@ -142,7 +142,7 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
   const postureTone = POSTURE_TONE[posture.label] || 'muted';
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Faith and war"

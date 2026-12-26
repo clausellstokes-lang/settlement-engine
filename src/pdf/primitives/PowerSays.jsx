@@ -7,7 +7,7 @@
  * @enforced-by tests/pdf/powerSaysPdf.test.jsx
  */
 import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
-import { palette, type, pt } from '../theme.js';
+import { palette, type } from '../theme.js';
 
 /** @typedef {{ label: string, text: string }} PrintedRow */
 
@@ -18,12 +18,12 @@ export const powerSaysRowsOf = (says, name) => (says && typeof name === 'string'
 export default function PowerSays({ rows }) {
   if (!rows.length) return null;
   return (
-    <View style={{ marginTop: 4 }}>
-      <Text style={{ ...type.body_em, fontSize: pt['8.5'], color: palette.muted, marginBottom: 2 }} minPresenceAhead={24}>What they say</Text>
+    <View style={{ marginTop: 5 }}>
+      <Text style={{ ...type.label, marginBottom: 2 }} minPresenceAhead={28}>What they say</Text>
       {rows.map(({ label, text }) => (
-        <View key={label} style={{ flexDirection: 'row', marginBottom: 1.5 }} wrap={false}>
-          <Text style={{ ...type.body_em, width: 104, paddingRight: 8, fontSize: pt['8.5'], lineHeight: 1.35, color: palette.ink }}>{label}</Text>
-          <Text style={{ ...type.body, flex: 1, fontSize: pt['8.5'], lineHeight: 1.35, color: palette.second }}>{`“${text}”`}</Text>
+        <View key={label} style={{ flexDirection: 'row', paddingVertical: 1.2 }} wrap={false}>
+          <Text style={{ ...type.small, fontWeight: 700, color: palette.ink, width: 96, paddingRight: 8 }}>{label}</Text>
+          <Text style={{ ...type.small, flex: 1 }}>{`“${text}”`}</Text>
         </View>
       ))}
     </View>

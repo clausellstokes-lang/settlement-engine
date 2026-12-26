@@ -9,7 +9,7 @@
  *   - viability.contradiction.<i>
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead, Heading } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, BulletList, HairRule,
 } from '../primitives/Dense.jsx';
@@ -24,7 +24,7 @@ import { StateProse } from '../primitives/StateProse.jsx';
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { houseLabelsInTextShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4, CN-5): through the door
 
-export function ViabilityAssessment({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
+export function ViabilityAssessment({ settlement, chapter = null, narrativeMode, vm, stateProse, magicPrinted = false }) {
   const v = vm.viability;
   // ROUND THREE, ruling (a): a stored sentence that names a house (the siege's "N institutions
   // critically impaired by siege: Taverns (5-20), …", written at birth by viability.js) is read with
@@ -40,12 +40,13 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
   const violations = v.structuralViolations || [];
   const stressCons = v.stressConsequences || [];
   const contradictions = v.byDesignContradictions || [];
-  const { 'viability.magicDependency': magicProse = null, ...proseHere } = stateProse?.viability || {};
+  const { 'viability.magicDependency': relianceProse = null, ...proseHere } = stateProse?.viability || {};
+  const magicProse = magicPrinted ? null : relianceProse; // one home: the page Magic says it where that page is printed (ORDER, ruling 6)
   const magicChains = orderByName((v.activeMagicChains || []).map((ch) => statusCase(String(printedName(label(ch) || humanize(String(ch)))))).filter(Boolean), (w) => w).join(', ');
   const isCritical = (/** @type {any} */ iss) => String(iss?.severity || '').toLowerCase() === 'critical';
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Outlook"
@@ -70,12 +71,7 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
       {/* ── Reliance on magic: only where a chain is named or a paragraph speaks of it (row 1570) ── */}
       {(magicChains || magicProse) && (
         <View style={{ marginBottom: space.sm }} wrap={false}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-              Reliance on magic
-            </Text>
-          </GroupHead>
+          <Heading level={3}>Reliance on magic</Heading>
           {magicChains ? (
             <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{`Supply chains that run on magic: ${magicChains}.`}</Text>
           ) : null}

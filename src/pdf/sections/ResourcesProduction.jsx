@@ -13,7 +13,7 @@
 import { printedName, terrainPrinted } from '../../domain/display/printedNames.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import { ChapterBand, ChapterHeadline, SafeText, Tag } from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, LabelBlock, WordColumns, Tag } from '../primitives/Dense.jsx';
 import { resourcesHeadline } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
@@ -69,7 +69,7 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
     product: String((typeof e === 'string' ? e : e?.product || e?.good || e?.name) || '').split(', ').map((g) => printedName(goodNamePrinted(g))).join(', '), value: e?.value, why: printedName(e?.reason || e?.note) || '',
   }));
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Resources"
@@ -223,19 +223,10 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
 /** An entry with no name of its own: its text on the bare page, a hairline under it. */
 const ENTRY = { paddingVertical: 3, borderBottom: `0.3pt solid ${palette.border}` };
 
-function ResourceRow({ kicker, tone, items, customNames = [] }) {
+function ResourceRow({ kicker, items, customNames = [] }) {
   const customSet = new Set(customNames);
-  return (
-    <View style={{ marginBottom: 4 }} wrap={false}>
-      {/* RUNG 3: 'Abundant', 'Available' and 'Depleted' are the resource's STATE, not a section name. */}
-      {kicker && <SafeText style={{ ...type.label_plain, color: tone === 'bad' ? palette.bad : palette.muted, marginBottom: 1 }}>{kicker}</SafeText>}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-        {/* TAIL-DISPLAY-CIVIC-4 (V11): the catalogue's label, as the tab prints it; §14: a custom resource carries the
-            print's custom mark "*", and its maker's own name. */}
-        {items.map((it, i) => <Tag key={`r-${kicker}-${i}`} tone={tone}>{customSet.has(it) ? `${humanize(goodNamePrinted(label(it)))} *` : groundName(it)}</Tag>)}
-      </View>
-    </View>
-  );
+  return <LabelBlock label={kicker}><WordColumns items={items.map((it) => (customSet.has(it) ? `${humanize(goodNamePrinted(label(it)))} *` : groundName(it)))} /></LabelBlock>;
 }
 
 export default ResourcesProduction;
+

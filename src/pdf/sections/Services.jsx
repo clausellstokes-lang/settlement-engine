@@ -15,11 +15,10 @@
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
-  ChapterBand, Tag,
+  ChapterBand, LabelBlock, Tag,
 } from '../primitives/Dense.jsx';
 import { Heading } from '../primitives/Heading.jsx';
-import { Pill } from '../primitives/Pill.jsx';
-import { type, palette, space, pt } from '../theme.js';
+import { type, palette, space, pt, SIZE } from '../theme.js';
 import { humanize, label, stripZwnj } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -67,7 +66,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
   ]);
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Services"
@@ -113,51 +112,32 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
 }
 
 function CategoryGrid({ cats, town, priceOf }) {
-  // Render in pairs so each row is two columns side-by-side, a hairline between two rows.
-  const rows = [];
-  for (let i = 0; i < cats.length; i += 2) {
-    rows.push([cats[i], cats[i + 1] || null]);
-  }
-  return (
-    <View>
-      {rows.map((pair, ri) => (
-        <View key={`row-${ri}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 4, borderBottom: `0.3pt solid ${palette.border}` }}>
-          <View style={{ flex: 1, marginRight: 12 }}>
-            {pair[0] && <CategoryCard cat={pair[0]} town={town} priceOf={priceOf} />}
-          </View>
-          <View style={{ flex: 1 }}>
-            {pair[1] && <CategoryCard cat={pair[1]} town={town} priceOf={priceOf} />}
-          </View>
-        </View>
-      ))}
-    </View>
-  );
+  return <View style={{ borderTop: `0.75pt solid ${palette.ink}`, marginTop: 8 }}>{cats.map((cat, i) => <CategoryCard key={cat.key} first={i === 0} cat={cat} town={town} priceOf={priceOf} />)}</View>;
 }
 
-function CategoryCard({ cat, town, priceOf }) {
+function CategoryCard({ cat, town, priceOf, first = false }) {
   const buyable = cat.items.filter((svc) => buyableOnPage(town, svc)).length;
+  const said = cat.items.map((svc) => {
+    const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
+    const priceSaid = priceOf?.(svc);
+    const marks = custom ? [] : [svc && typeof svc === 'object' && !priceSaid?.saysLack ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
+    const price = priceSaid?.words ?? null;
+    const word = [...marks.map((mark) => (price ? mark?.replace(/\.$/, '') : mark)), price].filter(Boolean).join(', ');
+    return { name: `${lineBritish(svcLabel(svc, town))}${custom ? ' *' : ''}`, word };
+  });
+  const per = Math.ceil(said.length / 2);
   return (
-    <View>
-      {/* AR-14c (the chair's ruling, 2026-12-04): the count follows the buyable figure; a kind left with none prints (0)
-          over its marked rows. */}
-      <Heading level={3} marginTop={0} marginBottom={3}>{`${tokenCase(stripZwnj(serviceLabel(cat.key)))} (${buyable})`}</Heading>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-        {cat.items.map((svc, i) => {
-          // §14: a custom service carries the print's custom mark "*".
-          const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
-          // AR-14: after the door word, the venture's mark the page gives the row, in its words; then its price and the reason, where it isn't the usual one
-          const priceSaid = priceOf?.(svc);
-          const marks = custom ? [] : [svc && typeof svc === 'object' && !priceSaid?.saysLack ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
-          const price = priceSaid?.words ?? null;
-          const word = [...marks.map((mark) => (price ? mark?.replace(/\.$/, '') : mark)), price].filter(Boolean).join(', ');
-          return (
-            <Pill key={`svc-${cat.key}-${i}`} tone={cat.key === 'criminal' ? 'bad' : 'ink'}>
-              {`${lineBritish(svcLabel(svc, town))}${word ? ` (${word})` : ''}${custom ? ' *' : ''}`}
-            </Pill>
-          );
-        })}
+    <LabelBlock first={first} labelWidth={88} label={`${tokenCase(stripZwnj(serviceLabel(cat.key)))} (${buyable})`}>
+      <View style={{ flexDirection: 'row' }}>
+        {[said.slice(0, per), said.slice(per)].map((half, c) => (
+          <View key={c} style={{ flex: 1, paddingRight: c ? 0 : 14 }}>
+            {half.map((s) => (
+              <Text key={s.name} style={{ ...type.body, fontSize: SIZE.register, lineHeight: 1.29 }}>{s.name}{s.word ? <Text style={{ ...type.small, color: palette.muted }}>{`  ${s.word}`}</Text> : null}</Text>
+            ))}
+          </View>
+        ))}
       </View>
-    </View>
+    </LabelBlock>
   );
 }
 
@@ -191,3 +171,4 @@ import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { lineBritish } from '../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves
 import { USUAL_UNLESS_GIVEN, pricesSaidOf } from '../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves
+

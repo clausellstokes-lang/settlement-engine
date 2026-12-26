@@ -1,27 +1,37 @@
 /**
- * SettlementPDF — top-level Document tree.
+ * SettlementPDF: the printed dossier, whole. Cover, Contents, then the site's four tabs, each with a title sheet and its pages behind it, in the
+ * order the site has them (OutputContainer.jsx :: TAB_GROUPS). Every page begins a new sheet; a page the variant or the record leaves out has no
+ * row in Contents, none on its title sheet and no number, and a tab without pages has no title sheet (row 1475).
  *
- * Order: THE DOSSIER'S OWN GROUP ORDER (BUILD-W2-BLOCKLAW, X-17; OutputContainer.jsx ::
- * TAB_GROUPS). Cover → Contents → SUMMARY (Overview, Tonight at the Table, Current State,
- * Plot Hooks) → SYSTEMS (Services, Institutions, Economics, Resources, Power, Defense,
- * Viability) → WORLD (NPC Quick Reference, Notable NPCs, Relationships, Identity & Daily
- * Life, Traditions, History, Faith & War) → NOTES (Timeline) → optional AI Appendix, kept
- * last as an appendix. The chapters that are printed are numbered 01, 02, ... in
- * document order: one that is left out leaves no hole (row 1475).
+ * WHAT THE DOCUMENT IS HANDED for its look (the caller, utils/generateSettlementPDF.js, hands it over by these names; all of it is plain and can
+ * be cloned to the worker):
+ *   sheetSize     'A4' or 'LETTER'; without it 'A4'.
+ *   paper         'vellum' or 'plain'; without it 'vellum'. Plain is a white sheet: no leaf, no painting on the cover, no map on a title sheet.
+ *   art           { leaves: { hair1, hair2, flesh1, flesh2 }, cover, titles: { Summary, Systems, World, Notes } }, each a string
+ *                 'data:image/jpeg;base64,...' or null; without it null. A missing picture gives a sheet in the page's own tone, never an error.
+ *   magic         the page "Magic" as the site shows it, or null: no page. Drawn by sections/Magic.jsx, which says its shape.
+ *   traditions    the rows of the page "Traditions" as the site shows it, or null. Drawn by sections/Traditions.jsx, which says their shape.
+ * Its words come from:
+ *   settlement    the record; aiSettlement, aiDailyLife, narrativeMode: the narrated copy; the rest is told beside each prop below.
  *
- * The legacy Summary page was removed — Overview already carries everything
- * the one-pager held, and the duplication was confusing readers.
- *
- * Props
- *   settlement     — raw settlement object from the save / store
- *   aiSettlement   — narrative payload (thesis, factionBlurbs, npcs …) when
- *                    the user is viewing the AI lens. Optional.
- *   aiDailyLife    — { dawn, morning, midday, evening, night } prose blobs.
- *                    Optional. Drives the Daily Life chapter when present.
- *   narrativeMode  — true if the export should pull narrative content where
- *                    available. Drives the Cover badge and chapter accents.
+ * WHAT A PAGE IS HANDED: `chapter`, one plain object. Every section takes it and hands it on, whole, to PageChrome and to ChapterBand:
+ *   key           the page's own key ('overview', 'npcs', ...); `#chapter-<key>` is its place in the file.
+ *   title         its printed name: the head of the page, "<settlement> . <title>, continued" at the head of its next sheets.
+ *   no            its place among the pages that are printed, '01', '02', ...; it is printed nowhere.
+ *   note          the passage a narration wrote for this page, or null.
+ *   onPage(n)     told by the page's head which sheet it begins on; Contents and the title sheets print it.
+ *   tab, tabs     the tab it stands under ('Summary', 'Systems', 'World', 'Notes') and every tab this document has.
+ *   size, paper   'A4' or 'LETTER' (theme.js :: pageOf, bodyWidth), 'vellum' or 'plain'.
+ *   leaves        the four leaves of vellum, or null.
+ *   stood         Map, a list's name to the sheets its rows stood on: PageChrome.jsx :: movedOn and Again ask it whether a list runs on.
+ *   personPage    Map, a person's id to the sheet their entry stands on: NotableNPCs writes it, NPCQuickRef prints it.
+ * The two maps are made anew for each document. The worker lives on between two exports, so no module under src/pdf may keep such a map, and no
+ * hook stands here: most print tests walk the tree by hand. A page drawn without a `chapter` is a bare A4 sheet with no head.
  */
+import { Fragment } from 'react';
 import { Document } from '@react-pdf/renderer'; import { keepAsTyped } from '../domain/display/townPrinted.js';
+import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
+import { PartTitle } from './primitives/PageChrome.jsx';
 import { Cover } from './sections/Cover.jsx';
 import { TableOfContents } from './sections/TableOfContents.jsx';
 import { Overview } from './sections/Overview.jsx';
@@ -40,14 +50,18 @@ import { HistoryFounding } from './sections/HistoryFounding.jsx';
 import { NotableNPCs } from './sections/NotableNPCs.jsx';
 import { PlotHooks } from './sections/PlotHooks.jsx';
 import { Relationships, relationshipsHold } from './sections/Relationships.jsx';
-import { AIAppendix } from './sections/AIAppendix.jsx';
+import { AIAppendix, appendixHolds } from './sections/AIAppendix.jsx';
 import { SystemStateSnapshot } from './sections/SystemStateSnapshot.jsx';
 import { FaithWar } from './sections/FaithWar.jsx';
 import { Traditions } from './sections/Traditions.jsx';
+import { Magic } from './sections/Magic.jsx';
 import { Timeline as TimelineChapter } from './sections/Timeline.jsx';
 import { TownRumors } from './sections/TownRumors.jsx';
 import { buildViewModel } from './lib/viewModel.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible, dmRitesChapterVisible } from './variants.js';
+
+/** The site's four tabs, in its order. */
+const TABS = ['Summary', 'Systems', 'World', 'Notes'];
 
 /** The chapters whose page opens on a narrated passage of its own (DossierNarrativeBanner.jsx). */
 const NOTED = new Set(['economics', 'services', 'power', 'defense', 'npcs', 'history', 'resources', 'viability']);
@@ -100,6 +114,12 @@ export function SettlementPDF({
   // `new Date()`, so leaving it unset made every export of one unchanged
   // settlement differ in bytes. Null keeps that default: legacy callers unchanged.
   creationDate = null,
+  // THE LOOK: told at the head of this file
+  sheetSize = 'A4',
+  paper = 'vellum',
+  art = null,
+  magic = null,
+  traditions = null,
   // ⭐ THE MOUNTED STATE PROSE (owner order "impliment every fix", 2026-09-18) — the
   // fifty-one sentence-rung dossier positions the SCREEN draws and this document carried
   // none of, as `{ tab: { mount: paragraph } }`. Built by the CALLER
@@ -160,49 +180,63 @@ export function SettlementPDF({
   // the owner reads and in any phase (POINT 128 U3 (b), 128-S7 F6: variants.js :: dmRitesChapterVisible); with none, no chapter.
   const litTraditions = Array.isArray(safe.traditions) && safe.traditions.length > 0;
   const dmRitesOnly = dmRitesChapterVisible({ variant, lit: litTraditions, dmRites: Array.isArray(customTraditions) ? customTraditions.length : 0 });
-  const showTraditions = (litTraditions && inc('traditions')) || dmRitesOnly;
-
-  // ToC entries — must match the chapters actually rendered below, which
-  // are now variant-gated. Build by filtering against the same `inc()`
-  // helper so the ToC and the rendered set never diverge.
-  // THE CHAPTERS THAT ARE PRINTED ARE THE ONES THAT ARE NUMBERED (row 1475): one list, in
-  // document order, gives each its number, its name in Contents and what its section is handed.
+  // The page is composed by the caller as the site shows it (`traditions`), a founding preview included; a town of the live world without a
+  // composed page still prints its register from the record, in canon alone.
+  const showTraditions = dmRitesOnly || (inc('traditions') && ((Array.isArray(traditions) && traditions.length > 0) || (litTraditions && phase === 'canon')));
   // THE TOWN'S OWN RUMORS: the chapter's head is the page's own label, and the contents' row the same words
   const showRumors = inc('rumors') && Array.isArray(townRumors) && townRumors.length > 0;
   const rumorsHead = `Rumours in ${safe.name || 'this settlement'}`; // SPELLING 3 (K): the tab's own head
-  /** @type {Map<string, number>} each chapter's first page, told by its head as the document is laid out (row 1477) */
-  const pageOf = new Map();
-  const tocEntries = [
-    inc('overview') && { key: 'overview', title: 'Overview' },
-    inc('tonightAtTheTable') && { key: 'tonight', title: TONIGHT_COPY.title },
-    showState && { key: 'state', title: 'Foundations' },
-    inc('plotHooks') && { key: 'plotHooks', title: 'Plot hooks' },
-    inc('services') && { key: 'services', title: 'Services' },
-    inc('institutions') && { key: 'institutions', title: 'Institutions' },
-    inc('economicsTrade') && { key: 'economics', title: 'Economics' },
-    inc('resourcesProduction') && { key: 'resources', title: 'Resources' },
-    inc('powerStructure') && { key: 'power', title: 'Power' },
-    inc('defenseSecurity') && { key: 'defense', title: 'Defence' },
-    inc('viabilityAssessment') && { key: 'viability', title: 'Outlook' },
-    inc('npcQuickRef') && { key: 'npcQuickRef', title: 'NPC quick reference' },
-    inc('notableNpcs') && { key: 'npcs', title: 'NPCs' },
-    inc('relationships') && relationshipsHold(vm.relationships) && { key: 'relationships', title: 'Relationships' },
-    inc('identityDailyLife') && { key: 'dailyLife', title: 'Daily life' },
-    showTraditions && { key: 'traditions', title: 'Traditions' },
-    inc('historyFounding') && { key: 'history', title: 'History' },
-    showRumors && { key: 'rumors', title: rumorsHead },
-    showFaithWar && { key: 'faithWar', title: 'Faith and war' },
-    showTimeline && { key: 'timeline', title: 'Timeline' },
-    inc('aiAppendix') && { key: 'aiAppendix', title: 'Guidance' },
-  ].filter(Boolean).map((entry, i) => ({ ...entry, no: String(i + 1).padStart(2, '0'), page: () => pageOf.get(entry.key) }));
-  /** What a chapter's head is handed: its number, and the ear for the page it begins on. */
-  const chapterOf = (key) => {
-    const entry = tocEntries.find((e) => e.key === key);
-    const note = NOTED.has(key) && useAi ? vm.ai?.narrativeNotes?.[key] : null; // the page's own passages, on a narrated copy alone (row 1458)
-    return entry ? { no: entry.no, title: entry.title, note: typeof note === 'string' && note.trim() ? note : null, onPage: (n) => { if (!pageOf.has(key) || n < pageOf.get(key)) pageOf.set(key, n); } } : null;
-  };
+  const showMagic = inc('magic') && !!magic; // the caller's composed page
+  // ONE LIST, in the order of the site's tabs, says which pages are printed, what they are called and what draws them (row 1475).
+  const common = { settlement: safe, narrativeMode: useAi, vm };
+  /** @type {Array<{ tab: string, key: string, title: string, draw: (chapter: any) => any }>} */
+  const pages = [
+    // ⛔ ONE HOME PER EXPORT (STYLE-RULINGS-2 B4, the chair's ruling (2) of 2026-11-09): a variant without History (campaign_state) prints
+    // the tension descriptions and the historical character on the Overview in full; with it, the Overview carries their labels.
+    inc('overview') && { tab: 'Summary', key: 'overview', title: 'Overview', draw: (chapter) => <Overview {...common} chapter={chapter} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} /> },
+    inc('tonightAtTheTable') && { tab: 'Summary', key: 'tonight', title: TONIGHT_COPY.title, draw: (chapter) => <TonightAtTheTable {...common} chapter={chapter} audience={variantSpec.audience} /> },
+    showState && { tab: 'Summary', key: 'state', title: 'Foundations', draw: (chapter) => <SystemStateSnapshot {...common} chapter={chapter} /> },
+    inc('plotHooks') && { tab: 'Summary', key: 'plotHooks', title: 'Plot hooks', draw: (chapter) => <PlotHooks {...common} chapter={chapter} stateProse={stateProse} /> },
+    inc('institutions') && { tab: 'Systems', key: 'institutions', title: 'Institutions', draw: (chapter) => <Institutions {...common} chapter={chapter} voices={voiceQuotes} /> },
+    inc('services') && { tab: 'Systems', key: 'services', title: 'Services', draw: (chapter) => <Services {...common} chapter={chapter} stateProse={stateProse} /> },
+    inc('economicsTrade') && { tab: 'Systems', key: 'economics', title: 'Economics', draw: (chapter) => <EconomicsTrade {...common} chapter={chapter} stateProse={stateProse} /> },
+    inc('resourcesProduction') && { tab: 'Systems', key: 'resources', title: 'Resources', draw: (chapter) => <ResourcesProduction {...common} chapter={chapter} stateProse={stateProse} /> },
+    inc('powerStructure') && { tab: 'Systems', key: 'power', title: 'Power', draw: (chapter) => <PowerStructure {...common} chapter={chapter} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} says={powerSays} /> },
+    inc('defenseSecurity') && { tab: 'Systems', key: 'defense', title: 'Defence', draw: (chapter) => <DefenseSecurity {...common} chapter={chapter} stateProse={stateProse} /> },
+    showMagic && { tab: 'Systems', key: 'magic', title: 'Magic', draw: (chapter) => <Magic settlement={safe} chapter={chapter} narrativeMode={useAi} page={magic} /> },
+    inc('viabilityAssessment') && { tab: 'Systems', key: 'viability', title: 'Outlook', draw: (chapter) => <ViabilityAssessment {...common} chapter={chapter} stateProse={stateProse} magicPrinted={showMagic} /> },
+    inc('npcQuickRef') && { tab: 'World', key: 'npcQuickRef', title: 'NPC quick reference', draw: (chapter) => <NPCQuickRef {...common} chapter={chapter} /> },
+    inc('notableNpcs') && { tab: 'World', key: 'npcs', title: 'NPCs', draw: (chapter) => <NotableNPCs {...common} chapter={chapter} voices={voiceQuotes} lines={cardLines} /> },
+    inc('relationships') && relationshipsHold(vm.relationships) && { tab: 'World', key: 'relationships', title: 'Relationships', draw: (chapter) => <Relationships {...common} chapter={chapter} stateProse={stateProse} /> },
+    inc('identityDailyLife') && { tab: 'World', key: 'dailyLife', title: 'Daily life', draw: (chapter) => <IdentityDailyLife {...common} chapter={chapter} stateProse={stateProse} /> },
+    showTraditions && { tab: 'World', key: 'traditions', title: 'Traditions', draw: (chapter) => <Traditions {...common} chapter={chapter} page={traditions} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} /> },
+    inc('historyFounding') && { tab: 'World', key: 'history', title: 'History', draw: (chapter) => <HistoryFounding {...common} chapter={chapter} stateProse={stateProse} voices={voiceQuotes} /> },
+    showRumors && { tab: 'World', key: 'rumors', title: rumorsHead, draw: (chapter) => <TownRumors settlement={safe} chapter={chapter} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} /> },
+    // ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided, because `inc` lives here and no chapter can see the
+    // variant. Daily life carries it wherever the variant includes that chapter; `campaign_state` drops it and keeps this one, so there it is
+    // fed here instead. Never both.
+    showFaithWar && { tab: 'World', key: 'faithWar', title: 'Faith and war', draw: (chapter) => <FaithWar {...common} chapter={chapter} stateProse={inc('identityDailyLife') ? null : stateProse} /> },
+    showTimeline && { tab: 'Notes', key: 'timeline', title: 'Timeline', draw: (chapter) => <TimelineChapter {...common} chapter={chapter} /> },
+    inc('aiAppendix') && appendixHolds(vm) && { tab: 'Notes', key: 'aiAppendix', title: 'Guidance', draw: (chapter) => <AIAppendix {...common} chapter={chapter} /> },
+  ].filter(Boolean).map((entry, i) => ({ ...entry, no: String(i + 1).padStart(2, '0') }));
   // A line that names a chapter by number asks here; a chapter that is not printed has none.
-  const chapterNo = (key) => Number(tocEntries.find((e) => e.key === key)?.no) || null;
+  const chapterNo = (key) => Number(pages.find((e) => e.key === key)?.no) || null;
+
+  // WHAT THIS DOCUMENT ALONE KNOWS, made anew for each: the first sheet of every page (told by its head as the document is laid out, row 1477),
+  // where a list's rows stood, where a person's entry stands.
+  /** @type {Map<string, number>} */
+  const firstSheet = new Map();
+  const pageNoOf = (key) => firstSheet.get(key) || null;
+  const tabs = TABS.filter((tab) => pages.some((p) => p.tab === tab));
+  const leaves = paper === 'plain' ? null : art?.leaves || null;
+  const frame = { tabs, size: sheetSize, paper, leaves, stood: new Map(), personPage: new Map() };
+  /** What a page is handed: its shape is told at the head of this file. */
+  const chapterOf = ({ key, no, title, tab }) => {
+    const note = NOTED.has(key) && useAi ? vm.ai?.narrativeNotes?.[key] : null; // the page's own passages, on a narrated copy alone (row 1458)
+    return { ...frame, key, no, title, tab, note: typeof note === 'string' && note.trim() ? note : null, onPage: (n) => { firstSheet.set(key, n); } };
+  };
+  const parts = tabs.map((tab) => ({ title: tab, chapters: pages.filter((p) => p.tab === tab).map(({ key, title }) => ({ key, title })) }));
+  const name = safe.name || UNTITLED_SETTLEMENT;
 
   return (
     <Document
@@ -217,35 +251,14 @@ export function SettlementPDF({
       creationDate={creationDate ? new Date(creationDate) : undefined}
       subject={`Settlement dossier${useAi ? ' (narrated)' : ''}`}
     >
-      {inc('cover')               && <Cover                settlement={safe} narrativeMode={useAi} vm={vm} isFounder={isFounder} isAnonymous={isAnonymous} now={now} />}
-      {inc('toc')                 && <TableOfContents      settlement={safe} narrativeMode={useAi} entries={tocEntries} />}
-      {/* ⛔ ONE HOME PER EXPORT (STYLE-RULINGS-2 B4, the chair's ruling (2) of 2026-11-09): a variant
-          without History (campaign_state) prints the tension descriptions and the historical
-          character on the Overview in full; with it, the Overview carries their labels. */}
-      {inc('overview')            && <Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} />}
-      {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} audience={variantSpec.audience} />}
-      {showState                  && <SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} />}
-      {inc('plotHooks')           && <PlotHooks            settlement={safe} chapter={chapterOf('plotHooks')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('services')            && <Services             settlement={safe} chapter={chapterOf('services')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('institutions')        && <Institutions         settlement={safe} chapter={chapterOf('institutions')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
-      {inc('economicsTrade')      && <EconomicsTrade       settlement={safe} chapter={chapterOf('economics')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('resourcesProduction') && <ResourcesProduction  settlement={safe} chapter={chapterOf('resources')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('powerStructure')      && <PowerStructure       settlement={safe} chapter={chapterOf('power')} narrativeMode={useAi} vm={vm} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} says={powerSays} />}
-      {inc('defenseSecurity')     && <DefenseSecurity      settlement={safe} chapter={chapterOf('defense')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('viabilityAssessment') && <ViabilityAssessment  settlement={safe} chapter={chapterOf('viability')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('npcQuickRef')         && <NPCQuickRef          settlement={safe} chapter={chapterOf('npcQuickRef')} narrativeMode={useAi} vm={vm} />}
-      {inc('notableNpcs')         && <NotableNPCs          settlement={safe} chapter={chapterOf('npcs')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} />}
-      {inc('relationships') && relationshipsHold(vm.relationships) && <Relationships        settlement={safe} chapter={chapterOf('relationships')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} chapter={chapterOf('dailyLife')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {showTraditions             && <Traditions           settlement={safe} chapter={chapterOf('traditions')} narrativeMode={useAi} vm={vm} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
-      {inc('historyFounding')     && <HistoryFounding      settlement={safe} chapter={chapterOf('history')} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
-      {showRumors                 && <TownRumors           settlement={safe} chapter={chapterOf('rumors')} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} />}
-      {/* ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided,
-          because `inc` lives here and no chapter can see the variant. Daily life carries it wherever the variant includes that chapter; `campaign_state`
-          drops it and keeps this one, so there it is fed here instead. Never both. */}
-      {showFaithWar               && <FaithWar             settlement={safe} chapter={chapterOf('faithWar')} narrativeMode={useAi} vm={vm} stateProse={inc('identityDailyLife') ? null : stateProse} />}
-      {showTimeline               && <TimelineChapter      settlement={safe} chapter={chapterOf('timeline')} narrativeMode={useAi} vm={vm} />}
-      {inc('aiAppendix')          && <AIAppendix           settlement={safe} chapter={chapterOf('aiAppendix')} narrativeMode={useAi} vm={vm} />}
+      {inc('cover') && <Cover settlement={safe} narrativeMode={useAi} vm={vm} isFounder={isFounder} isAnonymous={isAnonymous} now={now} size={sheetSize} paper={paper} art={art?.cover || null} />}
+      {inc('toc') && <TableOfContents settlement={safe} narrativeMode={useAi} parts={parts} pageNoOf={pageNoOf} size={sheetSize} paper={paper} leaves={leaves} />}
+      {parts.map((part) => (
+        <Fragment key={part.title}>
+          <PartTitle part={part} name={name} pageNoOf={pageNoOf} size={sheetSize} paper={paper} art={art?.titles?.[part.title] || null} />
+          {pages.filter((p) => p.tab === part.title).map((p) => <Fragment key={p.key}>{p.draw(chapterOf(p))}</Fragment>)}
+        </Fragment>
+      ))}
     </Document>
   );
 }
