@@ -67,3 +67,8 @@ The mark in an address is `card=dark`; the light look has none (src/lib/cardMark
 - tests/build/vendorPdfLazy.test.js, four sizes. Of these the first load is a little of this lane's: 375,273 to 375,530 bytes gzip (limit 373,999) and
   314,708 to 315,079 Brotli (limit 313,994); the other two did not move.
 - tests/build/generationWorkerLazy.test.js (the worker's size), tests/components/phoneChromeFloor.census.test.js (two), tests/lint/generationForkRegistry.contract.test.js (A2).
+- tests/lint/appVoice.walker.test.js (four lines), tests/lint/newsVoiceContract.walker.test.js (its count of introductions).
+
+The close: 256 test files by name, red only as listed here, and once under load the case "Cnocby" of tests/security/sampleBothRoads.pglite.test.jsx, whose late
+part had not come yet; run again alone the whole file is green. Types, strict types, lint, the build and the boot smoke are green. Heads: 27 of 27. Walks: 97 and 95 of
+97 and 95.
