@@ -8,13 +8,14 @@
 .sg .enh-order__row dd { margin: 0; text-align: right; color: var(--oc-ink-body); }
 .sg .enh-order__row--figure dd { font-weight: 700; color: var(--oc-ink-deepest); font-variant-numeric: tabular-nums lining-nums; }
 
+.sg .enh-order .enh-dollars { display: inline; font-weight: 400; color: var(--oc-ink-body); }
+.sg .enh-order .enh-comma { display: inline; }
+.sg .enh-order__under { display: block; font-weight: 400; color: var(--oc-ink-secondary); }
+
 .sg .enh-packs { margin: 0 0 var(--space-3); border-bottom: 1px solid var(--oc-ink-hairline); }
 .sg .enh-pack { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); align-items: center; min-height: 44px; padding: var(--space-2) 0; border-top: 1px solid var(--oc-ink-hairline); cursor: pointer; font-family: 'Nunito', system-ui, sans-serif; }
-/* under the rows of an order the packs go on where the rows end, by the one line between them */
-.sg .enh-order:has(+ .enh-packs) { margin-bottom: 0; }
-.sg .enh-order + .enh-packs > .enh-pack:first-child { border-top: 0; }
+.sg .enh-short { font-weight: 700; }
 .sg .enh-pack__line { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest); font-variant-numeric: tabular-nums lining-nums; }
 .sg .enh-pack__more { grid-column: 2; display: flex; flex-direction: column; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary); }
+.sg .enh-pack__buys { color: var(--oc-ink-body); }
 
-/* what is sold only from the opening on: the site's words under the press they close */
-.sg .enh-launch { margin: 0; text-align: center; font-size: 14px; }

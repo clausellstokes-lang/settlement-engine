@@ -16,7 +16,7 @@ import { supabase, isConfigured } from './supabase.js'; import { sendReason } fr
 import { getActivePacks, findPackByKey, SINGLE_DOSSIER, TIERS } from '../config/pricing.js';
 import { fetchCreditBalanceFromLedger, readBalanceOwner } from './creditLedger.js';
 import { track, EVENTS, Funnel } from './analytics.js';
-import { PURCHASES_CLOSED_CODE, purchasesClosedError, purchasesOpen } from './launchGate.js';
+import { PURCHASES_CLOSED_CODE, creditsOpen, purchasesClosedError, purchasesOpen } from './launchGate.js';
 
 // PRODUCTS preserves the historical shape (object keyed by product id)
 // so existing imports (PurchaseModal, AccountPage) keep working. The
@@ -114,19 +114,21 @@ const PRODUCTS = new Proxy({}, {
  * Stripe follows regardless).
  *
  * @param {string} product — A key from the active PRODUCTS catalog or a legacy pack key.
- * @param {{ checkoutToken?: string, settlement?: object, redeemCode?: string, saveId?: string, captchaToken?: string, savePaymentMethod?: boolean, startedFrom?: 'account', returnTo?: string }} options
+ * @param {{ checkoutToken?: string, settlement?: object, redeemCode?: string, saveId?: string, captchaToken?: string, savePaymentMethod?: boolean, startedFrom?: 'account', returnTo?: string, openToMe?: boolean, stillWanted?: () => boolean }} options
  *   For single_dossier, `settlement` is persisted server-side before payment so
  *   the paid dossier survives a lost/overwritten local stash (F21/F23).
  *   `saveId` (single_dossier + signed-in only): binds the durable export right
  *   to that SAVED settlement (migration 108). The server re-verifies ownership;
  *   an anonymous checkout ignores it.
+ *   `openToMe` (a pack of credits): the server has said that this account may buy before everybody else. `stillWanted`: asked before the page is left;
+ *   a buyer who closed the pop-up meanwhile is taken nowhere.
  *   `returnTo` (a signed-in credit pack only): the page of this site the checkout comes back to. The server takes its own pages alone.
  * @returns {Promise<{ redeemNotice: string|null }>}
  */
 export async function startCheckout(product, options = {}) {
   // Purchases stay closed until launch (lib/launchGate.js). Checked FIRST, so a purchase
   // control the census missed still cannot open a Stripe session before the owner opens sales.
-  if (!purchasesOpen()) {
+  if (!purchasesOpen() && !(product in getActivePacks() && (creditsOpen() || options.openToMe))) {
     endedAction('checkout', 'refused', { reason: 'closed' }); throw purchasesClosedError();
   }
   if (!isConfigured) {
@@ -205,6 +207,7 @@ export async function startCheckout(product, options = {}) {
   }
   if (!data?.url) { endedAction('checkout', 'failed', { reason: 'server' }); throw new Error('No checkout URL returned'); }
 
+  if (options.stillWanted && !options.stillWanted()) return { redeemNotice: null };
   // Redirect to Stripe
   window.location.href = data.url;
   return { redeemNotice: data.redeemNotice ?? null };

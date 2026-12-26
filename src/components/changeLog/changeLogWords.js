@@ -135,7 +135,7 @@ function clause(acts) {
     case 'snapshot':
       if (act.act === 'rename') return [act.name ? `named the snapshot of ${momentWords(act.taken)} \u201c${act.name}\u201d` : `took the name off the snapshot of ${momentWords(act.taken)}`];
       return [act.name ? `took the snapshot \u201c${act.name}\u201d` : 'took a snapshot'];
-    default: return [`restored the ${act.name ? 'snapshot' : 'version of'} ${versionWords(act)}`];
+    default: return act.how === 'before' || act.how === 'enhanced' ? [`restored the version of ${momentWords(act.taken)}, ${act.how === 'before' ? 'before enhancing' : 'enhanced'}`] : [`restored the ${act.name ? 'snapshot' : 'version of'} ${versionWords(act)}`];
   }
 }
 

@@ -1,0 +1,31 @@
+/* brassPlate.css: THE ARROW'S BRASS PLATE WITH THE CREDITS ON IT (components/enhance/BrassPlate.jsx; the pictures by scripts/lib/brassPlate.mjs, whose slices
+   these are). The two ends keep their shape, the middle between them stretches, the openwork stands in the middle of it. By day the brass is lit a little, so
+   that the plate's own dark ink reads on its darkest place (4.7 to 1); by night the plate is dark and its letters are gold. */
+.sf-brass {
+  --brass-ink: var(--stay-dark); --brass-plate: url('/brand/brass-plate.png'); --brass-crest: url('/brand/brass-crest.png'); --brass-light: 1.16;
+  position: relative; isolation: isolate; display: flex; align-items: center; min-height: 56px; padding: 6px 44px 6px 58px; margin-bottom: 1.4rem; color: var(--brass-ink);
+}
+@media screen {
+  :root[data-night] .sf-brass { --brass-ink: var(--color-gold-500); --brass-plate: url('/brand/brass-plate-night.png'); --brass-crest: url('/brand/brass-crest-night.png'); --brass-light: 1; }
+}
+.sf-brass::before, .sf-brass::after { content: ''; position: absolute; inset: 0; z-index: -1; filter: brightness(var(--brass-light)); pointer-events: none; }
+.sf-brass::before { border-style: solid; border-color: transparent; border-width: 0 60px 0 58px; border-image: var(--brass-plate) 0 94 0 91 fill / 0 60px 0 58px stretch; }
+.sf-brass::after { background: var(--brass-crest) center / auto 100% no-repeat; }
+.lk-page .sf-brass__label { margin: 0 0.75rem 0 0; font-family: var(--_sans); font-size: max(var(--lk-t4), 0.875rem); font-weight: 700; color: var(--brass-ink); }
+.sf-brass__figure { font-family: var(--_sans); font-size: var(--lk-t2); line-height: 1; color: var(--brass-ink); font-variant-numeric: tabular-nums lining-nums; }
+.sf-brass__press { margin-inline-start: auto; }
+/* engraved: the line under the words is the plate's own ink, darker under the mouse; held one pixel lower */
+.sf-brass__press > span { box-shadow: inset 0 -1px 0 var(--brass-ink); padding-bottom: 2px; }
+.sf-brass__press:hover:not(:disabled) > span { box-shadow: inset 0 -2px 0 var(--brass-ink); }
+.sf-brass__press:active:not(:disabled) { transform: translateY(1px); }
+@media (max-width: 600px) {
+  .sf-brass { padding: 6px 26px 6px 34px; }
+  .sf-brass::before { border-width: 0 47px 0 45.5px; border-image-width: 0 47px 0 45.5px; }
+  .sf-brass::after { display: none; }
+  .lk-page .sf-brass__label { margin-right: 0.5rem; }
+  .sf-brass__figure { font-size: var(--lk-t3); }
+}
+@media (forced-colors: active) {
+  .sf-brass::before, .sf-brass::after { display: none; }
+  .sf-brass { border: 1px solid ButtonText; }
+}

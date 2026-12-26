@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usedTool } from '../../../lib/usage.js';
 import { useStore } from '../../../store/index.js';
 import { useNotesDraft, identityOf, draftKeyOf, saveKeyOf, keepNote, settleNotes, dropNotes } from '../../../store/notesDraft.js';
@@ -11,6 +11,9 @@ import { waitingSaveUpdate } from '../../../store/campaignSliceShared.js';
  * new/tabs/useSettlementNotes.js: THE TWO TEXTS OF A SETTLEMENT'S GM'S TAB AND THEIR SAVE, moved whole out of NotesTab.jsx when the page
  * "Enhancement" took a file of its own (2026-12-26): what is typed and not saved is kept in store/notesDraft.js, by its settlement; one save
  * writes the pair; "Undo" takes back what is not saved.
+ *
+ * WHAT IS TYPED FOR AN ENHANCEMENT SAVES ITSELF (the owner's order of the same day): `keepGuidance` writes that one text and leaves the GM's own notes as
+ * they are saved; the Chronicle hears of it once, when the field is left (`tellGuidance`), with what stood there when the writing began.
  * @param {string | number | null | undefined} saveId @param {{ dmNotes?: string, aiGuidance?: string } | null | undefined} notes
  */
 export default function useSettlementNotes(saveId, notes) {
@@ -80,5 +83,41 @@ export default function useSettlementNotes(saveId, notes) {
     }
   };
 
-  return { rowId, key, dmNotes, aiGuidance, setDmNotes, setAiGuidance, asking, typed, saving, saved, error, save };
+  const [kept, setKept] = useState(/** @type {'saving' | 'saved' | 'failed' | null} */ (null));
+  const now = useRef({ rowId, key, aiGuidance, storedAi, stored });
+  useEffect(() => { now.current = { rowId, key, aiGuidance, storedAi, stored }; });
+  /** what stood before the writing of this visit to the field, and what was written last */
+  const told = useRef(/** @type {null | { before: { dmNotes: string, aiGuidance: string }, after: { dmNotes: string, aiGuidance: string }, rowId: any }} */ (null));
+  const live = useRef(true);
+  useEffect(() => { live.current = true; return () => { live.current = false; }; }, []);
+  /** Saves what is typed for the enhancement; resolves false where it could not be saved, and the words stay as typed. */
+  const keepGuidance = useCallback(async () => {
+    const at = now.current;
+    if (!at.rowId || at.aiGuidance === at.storedAi) return true;
+    const before = notesPairOf(rowOfSave(useStore.getState?.(), at.rowId)?.aiData?.dossierNotes ?? at.stored);
+    const after = { dmNotes: before.dmNotes, aiGuidance: at.aiGuidance };
+    if (live.current) setKept('saving');
+    try {
+      await updateDossierNotes(at.rowId, after);
+      told.current = { before: told.current?.before ?? before, after, rowId: at.rowId };
+      settleNotes(at.key, { aiGuidance: at.aiGuidance });
+      if (live.current) setKept('saved');
+      return true;
+    } catch {
+      if (live.current) setKept('failed');
+      usedTool('notes', 'failed');
+      return false;
+    }
+  }, [updateDossierNotes]);
+  /** The field is left: one line of the Chronicle, and one change for "Undo". */
+  const tellGuidance = useCallback(() => {
+    const one = told.current;
+    told.current = null;
+    if (!one || one.before.aiGuidance === one.after.aiGuidance) return;
+    rememberChange(useStore.getState, (fn) => useStore.setState?.(fn), one.rowId, { road: 'notes', before: one.before, after: one.after });
+    usedTool('notes', 'saved');
+  }, []);
+
+  return { rowId, key, dmNotes, aiGuidance, setDmNotes, setAiGuidance, asking, typed, saving, saved, error, save, kept, keepGuidance, tellGuidance,
+    guidanceTyped: aiGuidance !== storedAi, failedWords: t('errors.notesSaveFail') };
 }

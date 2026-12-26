@@ -10,7 +10,7 @@ export default function CreditsSheet({ balance, onClose, packs }) {
   return (
     <SheetDialog title={ENHANCE.buyTitle} onClose={onClose}>
       {balance != null && <p className="sg-signin-prose">{ENHANCE.youHave(creditsWords(balance))}</p>}
-      <CreditPacks {...packs} onClose={onClose} said={ENHANCE.thenBack} />
+      <CreditPacks {...packs} onClose={onClose} />
     </SheetDialog>
   );
 }

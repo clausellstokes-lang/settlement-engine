@@ -1,5 +1,5 @@
 /**
- * config/bookmarkLines.js: TWO SWITCHES OF THE BOOKMARK'S ACTIONS (EDIT PAGE 6, unit (A); the owner's words of about 04:49 UTC
+ * config/bookmarkLines.js: THE SWITCHES OF THE BOOKMARK'S ACTIONS (EDIT PAGE 6, unit (A); the owner's words of about 04:49 UTC
  * on 2026-12-19, ordered by the twenty-third chair at 04:58 UTC), AND ONE OF THE LIBRARY'S (the owner's words of 2026-12-24).
  * Each is closed for release, follows no other switch, and is a constant of the code, not a flag of the flag registry, so that
  * no address and no stored setting can open it. The owner opens one by its one line.
@@ -20,16 +20,14 @@
  * development" (`pricing/closedLines.js`, `pricing/PricingBands.jsx`). Nothing else of a campaign changes: the store, the
  * campaigns that exist, their folders.
  */
-import { purchasesOpen } from '../lib/launchGate.js';
-
 export const CANONIZE_LINE_SHOWN = false;
 export const FULL_EDITOR_LINE_SHOWN = false;
 export const NEW_CAMPAIGN_SHOWN = false;
 
 /**
- * "EXPORT DOSSIER" IN THE BOOKMARK (the owner's order of 2026-12-25: "the export dossier needs to be hidden from all bookmarks").
- * No bookmark draws the line, in the box or in the docked row, on a draft, a saved, a shared or a sample settlement, for any reader, the
- * staff included (`organic/DossierRail.jsx`, `organic/DraftActions.jsx`). It follows the one switch of launch and no other: the PDF is
- * what a plan is bought for, so the line returns by itself, unchanged, on the day purchases open.
+ * "EXPORT DOSSIER" IS NO LINE OF THE BOOKMARK (the owner's order of 2026-12-26: "make sure export dossier are taken out of the actions in the
+ * bookmark"). Closed for good, whatever opens: no bookmark draws it, on a draft, a saved, a shared or a sample settlement, for any reader, the staff
+ * included (`organic/DossierRail.jsx`, `organic/DraftActions.jsx`), and no card of the Library its "Export PDF" (`settlements/SettlementCard.jsx`).
+ * A PDF is made under GM’s Tab, on the page Exports (`enhance/ExportsPage.jsx`).
  */
-export const exportLineShown = () => purchasesOpen();
+export const EXPORT_LINE_SHOWN = false;

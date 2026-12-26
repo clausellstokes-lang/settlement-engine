@@ -1,31 +1,11 @@
-/* enhancePage.css: THE PAGE "ENHANCEMENT" (the owner's orders of 2026-12-26; components/enhance/EnhancementPage.jsx), in the kit's own devices:
-   the field list's rows, the ruled field, hairlines, one double rule over the sum. No box but the button that opens the purchase, no colour of
-   its own. Loaded with the page alone. */
+/* enhancePage.css: THE PAGES "ENHANCEMENT" AND "EXPORTS" (the owner's orders of 2026-12-26; components/enhance/), in the kit's own devices: hairline
+   rows, its drawn rules between the parts, the ruled field. No box, no colour of their own; the brass plate has a sheet of its own (brassPlate.css). */
 
-/* the credits and the dossiers: two rows of the field list, a hairline between them and one under them */
-.enh-rows { border-bottom: 1px solid var(--_hairline); margin-bottom: 1.2rem; }
-.enh-row { color: var(--_ink-body); }
-.enh-row:first-child { border-top: 0; }
-.enh-row .lk-fields__label { line-height: inherit; }
-.enh-credits { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
-.enh-credits strong { font-family: var(--_sans); color: var(--_ink); font-variant-numeric: tabular-nums lining-nums; }
-.enh-dossiers { list-style: none; margin: 0; padding: 0; }
-.enh-dossiers__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; }
-.enh-dossiers__row + .enh-dossiers__row { border-top: 1px solid var(--_hairline); }
-.enh-dossiers__day { padding-top: 0.15rem; }
-.enh-links { display: inline-flex; gap: 1.5rem; }
-.lk-page .enh-row__error, .lk-page .enh-sum__failed { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_red); }
-.enh-row__error { flex-basis: 100%; }
+/* the page's questions, in the voice of a field's name */
+.lk-page .enh-ask { font-family: var(--_sans); font-size: max(var(--lk-t4), 0.875rem); font-weight: 700; line-height: 1.4; color: var(--_ink-strong); margin: 0; }
 
-/* the field begins with five lines, so that the choices come into view; it grows with its text */
-.enh-page .lk-notes-field { min-height: calc(5 * 1.75rem); }
-
-/* the two questions of the page, in the voice of a field's name */
-.enh-ask { font-family: var(--_sans); font-size: max(var(--lk-t4), 0.875rem); font-weight: 700; line-height: 1.4; color: var(--_ink-strong); margin: 0; }
-
-/* the three choices: the chosen name on its blot, what writes it under it, the price at the row's end */
-.enh-order-block { padding-top: 0.6rem; }
-.enh-choices { margin-top: 0.6rem; }
+/* the three scribes: the chosen name on its blot, the model under it, the price at the row's end */
+.enh-choices { margin: 0.6rem 0 0; padding: 0; list-style: none; }
 .enh-choice {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; min-height: 2.75rem; padding: 0.55rem 0; cursor: pointer;
   border-top: 1px solid var(--_hairline);
@@ -34,19 +14,40 @@
 .enh-choice__name { justify-self: start; margin-left: -13px; }
 .enh-choice__by { grid-row: 2; grid-column: 1; margin-top: -0.15rem; font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); line-height: 1.45; color: var(--_ink-secondary); }
 .enh-choice__cost { grid-row: 1 / span 2; grid-column: 2; font-family: var(--_sans); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink-strong); font-variant-numeric: tabular-nums lining-nums; text-align: right; }
+.enh-comma { display: none; }
+.enh-dollars { display: block; font-weight: 400; font-size: max(var(--lk-t5), 0.875rem); line-height: 1.45; color: var(--_ink-secondary); }
 .enh-quiet { font-weight: 400; font-size: max(var(--lk-t5), 0.875rem); color: var(--_ink-secondary); }
-
 /* the blot stays off the line under its name */
 .enh-choices .sf-blot { --blot-ry: 1px; }
+/* on a phone, to read */
+.enh-choices--read { margin-top: 0; border-bottom: 1px solid var(--_hairline); }
+.enh-choices--read .enh-choice { cursor: auto; }
+.enh-choices--read .enh-choice:first-child { border-top: 0; }
+.enh-choices--read .enh-choice__name { margin-left: 0; font-family: var(--_sans); font-size: max(var(--lk-t4), 0.875rem); font-weight: 700; color: var(--_ink-strong); }
 
-/* the sum, under the print's double rule */
-.enh-sum { border-top: 3px double var(--_rule); padding-top: 0.6rem; margin-top: 0.2rem; }
+/* the sum, under the drawn double rule */
 .lk-page .enh-sum__line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--_sans); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink-strong); }
-.enh-sum__line strong { color: var(--_ink); font-variant-numeric: tabular-nums lining-nums; }
-.lk-page .enh-sum__from { font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); line-height: 1.45; color: var(--_ink-secondary); margin-top: 0.2rem; }
+.enh-sum__line strong { color: var(--_ink); text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.lk-page .enh-sum__with { color: var(--_ink-secondary); }
+.lk-page .enh-row__error { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_red); }
 
-/* the foot: what is running or what was done, then the verbs */
-.enh-verbs { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; }
-.enh-verbs > .lk-notes-error { flex-basis: 100%; }
-.enh-page .lk-verb--main { font-size: var(--lk-t3); }
-.enh-loose { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; }
+/* what stands of the price or the run */
+.enh-state:not(:empty) { margin-top: 0.6rem; }
+
+/* the earlier enhancement it goes on from: one row, its value a list to choose from */
+.enh-from { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1rem; margin-top: 0.2rem; border-top: 1px solid var(--_hairline); }
+.lk-page .enh-from p { flex-basis: 100%; text-align: right; color: var(--_ink-secondary); }
+.enh-from select { min-height: 2.75rem; max-width: 65%; border: 0; border-radius: 0; background-color: transparent; font-family: var(--_sans); font-size: max(1rem, var(--lk-t4)); color: var(--_ink-strong); text-align: right; text-align-last: right; }
+
+/* what it should know: the field begins with five lines and grows with its text */
+.enh-words { margin-top: 0.9rem; }
+.enh-page .lk-notes-field { min-height: calc(5 * 1.75rem); }
+.enh-words .lk-notes-count { display: flex; justify-content: space-between; gap: 1rem; }
+.lk-page .enh-words__text { white-space: pre-wrap; color: var(--lk-slate); margin-top: 0.4rem; }
+
+/* the page "Exports": a row for each enhancement, its two PDFs at the row's end */
+.enh-links { display: inline-flex; flex-wrap: wrap; column-gap: 1.75rem; }
+.enh-link { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.enh-exports__rows { list-style: none; margin: 0.9rem 0 0; padding: 0; border-bottom: 1px solid var(--_hairline); }
+.enh-exports__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; padding: 0.35rem 0; border-top: 1px solid var(--_hairline); }
+.enh-exports__day { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); }

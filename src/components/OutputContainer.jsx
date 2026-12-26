@@ -8,7 +8,7 @@ import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
 import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
-import { holdEnhancementPage, openEnhancementPage } from '../store/enhanceDesk.js';
+import { askWhileClosed, holdEnhancementPage, openEnhancementPage, useCreditsOpen, useExportsStand } from '../store/enhanceDesk.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
@@ -29,8 +29,6 @@ import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; import useIsMobile from '../hooks/useIsMobile.js'; // D-10a: the preview's title homes
 import { sheetTurn } from '../lib/edgeTurn.js'; import { layDarkBand } from '../lib/edgeSeeds.js'; import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx'; import { usePastPage, PageDrawn } from './dossier/pastPage.js'; import BarePage from './dossier/BarePage.jsx';
 
-// P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
-// first-saved + ledger-unspent state; renders nothing otherwise.
 // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the card's paper begins where the dark bar inside it ends, so the card is handed
 // the bar's foot as its depth under the card's top (`--sheet-dark-h`; styles/siteWash.css, section 6), kept as the bar
 // grows. A ref callback with its own cleanup (React 19); a card that holds no bar is handed nothing. THE SAME READ ON A MADE DRAFT
@@ -54,7 +52,6 @@ const handSheetDark = (card, turn) => {
   ro?.observe(bar); if (above) ro?.observe(above.parentElement);
   return () => { ro?.disconnect(); card.style.removeProperty(prop); plain(); };
 };
-const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
 // P106 / E-2 — Pending changes drawer (queue + cascade preview).
 // Self-gates inside on flag + pending queue presence.
 const PendingChangesBar = lazy(() => import('./dossier/PendingChangesBar.jsx'));
@@ -88,7 +85,7 @@ import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 import {
   ChangeLogTab, ChronicleTab, DMCompassTab, DailyLifeTab, DefenseTab, DeityAssignmentPanel, EconomicsTab, FaithTab, HistoryTab,
   MagicTab, NPCsTab, NotesTab, OverviewTab, PlotHooksTab, PowerTab, RelationshipsTab, ResourcesTab, RumorsTab,
-  ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab,
+  ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab, ExportsPage,
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
 // A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
@@ -145,7 +142,7 @@ export const TAB_GROUPS = Object.freeze({
   // at the World tail (rumors → war → faith).
   world:   { label: 'World',   tabs: ['npcs', 'relationships', 'daily_life', 'traditions', 'history', 'rumors', 'war', 'faith'] },
   // STRIP-1: the Map group is REMOVED. The dossier reads Summary / Systems / World / Notes.
-  notes:   { label: 'GM’s Tab', tabs: ['dm_notes', 'ai_notes', 'chronicle', 'versions'] },
+  notes:   { label: 'GM’s Tab', tabs: ['dm_notes', 'ai_notes', 'exports', 'chronicle', 'versions'] },
 });
 
 // COMMUNITY (GALLERY VISITOR 1, unit (53); the owner's design of 2026-12-16): a LISTED Gallery settlement's page alone, the last
@@ -322,13 +319,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     pendingTabViaRef.current = via; if (id !== activeTab && !past) pagePressed(); setSearchQuery(''); // opening any tab ends a search
     screens.go(id, { replace: landing || via === 'leave_question' || id === selectedTab });
   }; const { open: openAdding, ...screens } = useDossierScreens({ of: screensOf, live: !!rawSettlement && !past?.bare, activeTab, adding: townAdding, setTab: _setActiveTab, setAdding: setTownAdding, onHistory: (tab) => { setSearchQuery(''); if (tab !== selectedTab) pendingTabViaRef.current = 'tab_click'; } }); useTownPlace(screensOf, !!rawSettlement && !past?.bare); const townDoor = React.useMemo(() => (mayAdd ? { saveId, open: (/** @type {string} */ kind) => { usedTool('town_page', 'open', { part: townPageCode(kind) }); openAdding(kind); } } : null), [mayAdd, saveId, openAdding]);
-  // Whether the first-save WelcomeCreditCard is currently showing. When it is, it
-  // owns the single violet Narrate pitch in this region, so DossierActionBand
-  // collapses its redundant narrative eyebrow/copy/buttons to the plain
-  // owner-actions utility row — only one Narrate pitch competes for the focal
-  // point at a time. (Reported up from the card via onVisibilityChange.)
-  const [welcomeCardVisible, setWelcomeCardVisible] = useState(false);
-  const handleWelcomeCardVisibility = useCallback((v) => setWelcomeCardVisible(!!v), []);
   const [localAiLoading, setLocalAiLoading] = useState(false);
   const [localAiError, setLocalAiError]     = useState(null);
   const [aiProgress, setAiProgress] = useState('');
@@ -372,7 +362,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   // AN ENHANCEMENT IS ASKED FOR ON ITS OWN PAGE ALONE (the owner's order of 2026-12-26): every press for one, here and in the bookmark, leads
   // to it. Without a server (local development) the template text is written at once, as before.
-  const setTabRef = useRef(setActiveTab); useEffect(() => { setTabRef.current = setActiveTab; }); useEffect(() => holdEnhancementPage(() => setTabRef.current('ai_notes', 'bookmark_line')), []);
+  const creditsAreOpen = useCreditsOpen(); const exportsStand = useExportsStand(saveId);
+  const setTabRef = useRef(setActiveTab); useEffect(() => { setTabRef.current = setActiveTab; }); useEffect(() => holdEnhancementPage((tab) => setTabRef.current(tab, 'bookmark_line')), []);
   const runNarrativeLayer = async () => {
     if (isConfigured) { openEnhancementPage(); return; }
     setLocalAiLoading(true);
@@ -498,7 +489,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // keyed on saveId, so tab PRESENCE is the whole boundary: an ai_notes tab
     // here rendered an editable, unsavable Campaign Context box to a visitor.
     if (['dm_notes', 'ai_notes'].includes(t.id) && readOnly && !saveId) return false;
-    return true;
+    return t.id !== 'ai_notes' || creditsAreOpen;
   });
   // §805 — the split presences. WAR is a campaign story: the tab registers only
   // for a clock-bound settlement (content self-gates to honest absence inside).
@@ -542,7 +533,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // changes the save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
     ...(liveSaveEntry && !playerView
-      ? [{ id:'chronicle', label:'Chronicle' }, { id:'versions', label:'Versions' }] : []),
+      ? [...(exportsStand ? [{ id:'exports', label:'Exports' }] : []), { id:'chronicle', label:'Chronicle' }, { id:'versions', label:'Versions' }] : []),
     // STRIP-1: the town-map tab registration is REMOVED (owner ruling, ODQ §725).
     // COMMUNITY (unit (53)): the tabs a listed Gallery settlement's host hands, each with something to show.
     ...communityTabs.map(({ id, label }) => ({ id, label })),
@@ -584,6 +575,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const selectedGroup = visibleGroupEntries.some(([gid]) => gid === desiredGroup)
     ? desiredGroup
     : (visibleGroupEntries[0]?.[0] || 'summary');
+  const askClosed = selectedGroup === 'notes' && liveSaveEntry && !playerView ? rawSettlement : null; useEffect(() => { if (askClosed) askWhileClosed(String(saveId), askClosed); }, [askClosed, saveId]);
   const handleGroupClick = (gid) => {
     setActiveGroup(gid);
     const group = tabGroups[gid];
@@ -667,6 +659,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'plot_hooks': return <PlotHooksTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
       case 'chronicle':  return <ChangeLogTab save={liveSaveEntry} played={chronicle.length > 0 && <ChronicleTab entries={chronicle} />} />;
       case 'versions':   return <VersionsTab save={liveSaveEntry} />;
+      case 'exports':    return <ExportsPage saveId={String(liveSaveEntry.id)} />;
       case 'daily_life': return <DailyLifeTab settlement={s} narratedDay={sample.parts?.narratedDay} aiSettlement={aiSettlement} publicDossier={publicDossier} playerView={playerView} />;
       // Traditions — the founding-traditions register (THE TRADITIONS wave, T-1).
       // Preview mode (view-time deriveFoundingTraditions) until the T-2 mover writes
@@ -755,9 +748,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   // The insufficient-credits AI error gets a recovery CTA, "View plans", that goes to the
   // pricing page (the purchase part is gone: THE OWNER'S WORD on the "Buy credits" part (2026-12-21): "Remove this entirely" (POP-UPS 10, unit (e))); other AI errors carry their own in-copy action. It opens NO
-  // pricing moment: the welcome_credit card promises a free Narrative, and a person
-  // out of credits has, as a rule, spent it (PLAIN REST 2, unit 4; held by
-  // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
+  // pricing moment (PLAIN REST 2, unit 4; held by tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
   // are closed DossierSessionNotices keeps the CTA disabled with its launch pill.
   // DossierSessionNotices owns the empty-band gating. (B1.)
   // A shortage alone: a narration that broke off speaks of its credits too, and they are not bought again (MEND 2 (Q)).
@@ -779,7 +770,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       storeShowNarrative={storeShowNarrative}
       setShowNarrative={setShowNarrative}
       runNarrativeLayer={runNarrativeLayer}
-      suppressNarrativeCta={suppressNarrativeCta}
+      suppressNarrativeCta={suppressNarrativeCta || phone}
     />
   );
 
@@ -854,7 +845,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             // views never mount the band). Suppressing the pitch here makes the
             // embedded band collapse to null (DossierActionBand returns null when
             // embedded && !showNarrativePitch), removing the band from the draft.
-            suppressNarrativePitch={welcomeCardVisible || !flag('narrativeLayerStrip') || hideHeader}
+            suppressNarrativePitch={!flag('narrativeLayerStrip') || hideHeader}
             narrativeButtons={renderNarrativeButtons()}
             settlement={settlement}
             saveId={saveId}
@@ -863,14 +854,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           />
         )}
         {barVisit?.line && <div className="lk-db__said">{barVisit.line}</div>}
-        {/* P104 — Welcome credit gift card. Self-gates inside; shown to
-            signed-in users on their first saved dossier when their ledger
-            still has an available welcome grant. */}
-        {!readOnly && (
-          <Suspense fallback={null}>
-            <WelcomeCreditCard saveId={saveId} onVisibilityChange={handleWelcomeCardVisibility} />
-          </Suspense>
-        )}
         {/* P106 / E-2 — Pending changes bar + cascade preview. Self-gates
             inside; renders nothing when no edits are queued. */}
         {!workbenchOpen() && session && (

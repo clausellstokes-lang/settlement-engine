@@ -1,9 +1,11 @@
 /** copy/versions.js: THE WORDS OF THE PAGE "Versions", ITS BOOKMARK AND ITS PREVIEW (VERSIONS, 2026-12-24). Every displayed apostrophe is U+2019. */
 export const VERSIONS = Object.freeze({
   title: 'Versions',
-  lead: 'Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Each one stays for 30 days.',
+  lead: 'Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Enhancing keeps two more, one from before and one from after. Each one stays for 30 days.',
   restoreLine: 'Restore brings back everything you see in the preview. Your notes stay as they are. If the settlement is shared, what comes back may be hidden from readers until you show it.',
   snapshot: 'Snapshot',
+  before: 'Before enhancing',
+  enhanced: 'Enhanced',
   name: 'Name',
   none: 'No versions yet.',
   unsaved: 'Versions are kept once the settlement is in your Library.',

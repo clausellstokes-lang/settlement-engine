@@ -5,7 +5,7 @@ import { bookmarksSideOf, marksHiddenOf } from '../../store/displayPrefsSlice.js
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { useEnhanceDesk } from '../../store/enhanceDesk.js';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { creditsOpen, purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js'; import { ENHANCE } from '../../copy/enhance.js';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
@@ -16,7 +16,7 @@ import { useEditKit } from '../editKit/EditKitContext.jsx';
 import { MARKS_LINE } from '../editKit/markedPages.js';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
-import { FULL_EDITOR_LINE_SHOWN, exportLineShown } from '../../config/bookmarkLines.js';
+import { FULL_EDITOR_LINE_SHOWN, EXPORT_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { useUndoLine } from '../lastChange/useUndoLine.js';
 import useRowActions from './useRowActions.js';
@@ -384,25 +384,23 @@ const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'ob
 
 /** The line "Enhance", by its ids: a first enhancement and another one, on the read page's list and in edit mode. */
 const ENHANCE_IDS = new Set(['polish', 'regenerate', 'edit-generate', 'edit-regenerate']);
-/** What leaving costs, under the running enhancement's own line in the quiet ink (MEND 2 (Q); refundPolicy.ts, rule 2). The page says it too. */
-const ENHANCEMENT_RUNS = ENHANCE.runs;
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
  * 2026-12-16, "in the actions of the bookmark, hide narrate with AI (5 Credits) and Export Dossier (at launch) right now its just
  * busy noise"): on a maker's page, a line that would say "At launch" ("Edit dossier" or "Export dossier": locked for launch, a
- * launch mark, or the export's launch teaser while exports are not open to this viewer), and "Enhance" while purchases are
- * not switched on, on an enhanced settlement too (2026-12-26). Each returns by itself, unchanged, when the switch that gates it turns on: `purchasesOpen()`
- * (lib/launchGate.js), which `exportsOpenFor` reads too. No switch of its own; no word changed.
+ * launch mark, or the export's launch teaser while exports are not open to this viewer), and "Enhance" while credits are
+ * not on sale, on an enhanced settlement too (2026-12-26). Each returns by itself, unchanged, when the switch that gates it turns on: `purchasesOpen()`
+ * (lib/launchGate.js), which `exportsOpenFor` reads too, and `creditsOpen()` for "Enhance". No switch of its own; no word changed.
  * @param {object[]} acts
- * @param {{ purchasesAreOpen: boolean, exportsOpen: boolean }} open
+ * @param {{ creditsAreOpen: boolean, exportsOpen: boolean }} open
  */
-export function hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen }) {
+export function hideNotYetUsable(acts, { creditsAreOpen, exportsOpen }) {
   return acts.filter((a) => {
     if (a.node) return true;
     if (lockedForLaunch(a) || a.launch) return false;
     if (a.gate && !exportsOpen) return false;
-    if (ENHANCE_IDS.has(a.id) && !purchasesAreOpen) return false;
+    if (ENHANCE_IDS.has(a.id) && !creditsAreOpen) return false;
     return true;
   });
 }
@@ -425,7 +423,7 @@ function Verbs({ acts, place, asks = true, onPressed = null }) {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: counted(a, onPressed && !staysOpen(a) ? () => { onPressed(); a.onAction?.(); } : a.onAction), words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
-          reason: a.busy && ENHANCE_IDS.has(a.id) ? ENHANCEMENT_RUNS : (a.reason ?? null),
+          reason: a.reason ?? null,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
           ...(a.title ? { title: a.title } : null), ...(a.reason ? { reason: a.reason } : null), ...(a.onMouseDown ? { onMouseDown: a.onMouseDown } : null), // "Undo" (UNDO 1)
         };
@@ -465,6 +463,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
     || save?.aiData?.aiSettlement || save?.aiData?.aiDailyLife
   );
   const purchasesAreOpen = purchasesOpen();
+  const openToMe = useEnhanceDesk((s) => s.openToMe);
+  const creditsAreOpen = openToMe || creditsOpen();
   const phone = useIsMobile(601);
   // THE SAVE'S SENTENCE (SAVED ON CREATE): on Create the saved page stands where the save's line stood, and prints what the store says of that save
   const onCreate = useStandsOnCreate();
@@ -530,13 +530,12 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (visit?.acts) {
     acts = visit.acts;
   }
-  // A phone offers it too (the owner's order of 2026-12-26, in place of MEND 2 (F)): the page and its order are made for its width.
-  acts = acts.map((a) => (ENHANCE_IDS.has(a.id) ? enhanceLine(a) : a));
+  // On a phone a settlement is read (MEND 2 (F); the owner again, 2026-12-26: "the phone is for viewing, not editing"): no "Enhance" there
+  acts = phone ? acts.filter((a) => !ENHANCE_IDS.has(a.id)) : acts.map((a) => (ENHANCE_IDS.has(a.id) ? enhanceLine(a) : a));
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
-  if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
-  // NO "Export dossier" BEFORE LAUNCH, for any reader (the owner's order of 2026-12-25; config/bookmarkLines.js), and none at a phone's
-  // width (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone
-  if (phone || !exportLineShown()) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
+  if (owner) acts = hideNotYetUsable(acts, { creditsAreOpen, exportsOpen });
+  // NO "Export dossier", for any reader (the owner's order of 2026-12-26; config/bookmarkLines.js): what is drawn alone
+  if (!EXPORT_LINE_SHOWN) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];

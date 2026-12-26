@@ -19,13 +19,16 @@ const NOT_THERE = new Set(['42P01', 'PGRST205', '42883', 'PGRST202']);
 const notThere = (error) => NOT_THERE.has(String(error?.code));
 
 /** @param {any} row @returns {Version} */
-const versionOf = (row) => ({ id: String(row.id), at: row.taken_at, kind: row.kind, name: typeof row.name === 'string' && row.name.trim() ? row.name : null });
+const versionOf = (row) => ({ id: String(row.id), at: row.taken_at, kind: row.kind, name: typeof row.name === 'string' && row.name.trim() ? row.name : null,
+  ...(row.enhancement_id ? { enhancement: String(row.enhancement_id) } : {}) });
 
 /** The versions kept of a settlement, the newest first. @param {string} saveId @returns {Promise<Version[]>} */
 export async function listVersions(saveId) {
   if (!isConfigured) return [];
-  const { data, error } = await supabase.from('settlement_versions').select('id, taken_at, kind, name').eq('settlement_id', saveId)
+  const read = (/** @type {string} */ columns) => supabase.from('settlement_versions').select(columns).eq('settlement_id', saveId)
     .order('taken_at', { ascending: false }).order('id', { ascending: false });
+  let { data, error } = await read('id, taken_at, kind, name, enhancement_id');
+  if (String(error?.code) === '42703') ({ data, error } = await read('id, taken_at, kind, name')); // a server that has no enhancements yet
   if (error) { if (notThere(error)) return []; throw error; }
   return (Array.isArray(data) ? data : []).map(versionOf);
 }

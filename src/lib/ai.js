@@ -130,8 +130,9 @@ async function getAccessTokenSafe() {
 const keysUnderWay = new Map();
 const newKey = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
-/** The server's word that the price rose since it was shown, and nothing was taken. @param {any} said */
-const priceNow = (said) => (said?.code === 'price_changed' && Number.isInteger(said.credits) ? { code: 'price_changed', credits: said.credits } : null);
+/** The server's word that the price rose since it was shown, or that the enhancement to go on from is gone; nothing was taken. @param {any} said */
+const priceNow = (said) => (said?.code === 'price_changed' && Number.isInteger(said.credits) ? { code: 'price_changed', credits: said.credits }
+  : said?.code === 'continues_unknown' ? { code: 'continues_unknown' } : null);
 
 /**
  * Generate an AI narrative for a settlement.
@@ -157,6 +158,8 @@ const priceNow = (said) => (said?.code === 'price_changed' && Number.isInteger(s
  * @param {string} [opts.choice] - how much care the enhancement takes (config/enhanceChoices.js)
  * @param {number} [opts.quotedCredits] - the credits the reader was shown: the server takes this many or fewer. If the price has
  *   risen it takes none, and the call rejects with an error whose `code` is 'price_changed' and whose `credits` is the new price.
+ * @param {string} [opts.continuesFrom] - the kept enhancement this one goes on from
+ * @param {string} [opts.sourceFingerprint] - what the settlement stood at when it was sent, kept with the text
  * @returns {Promise<{ result: object, creditsRemaining: number|null, type: string, partialFailure?: boolean, failedFields?: string[], succeededFields?: string[], refunded?: boolean, mostMissing?: boolean, enhancement?: any, kept?: boolean }>}
  *   `enhancement` is the row its copy is kept in for its two PDFs; `kept` is false where it could not be kept.
  *   A run that stops early after some of its text arrived rejects with an error that carries it: `result` (the server's
@@ -188,7 +191,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   if (typeof opts.modelPreference === 'string' && opts.modelPreference.trim()) {
     body.modelPreference = opts.modelPreference.trim();
   }
-  if (opts.choice) Object.assign(body, { choice: opts.choice, quotedCredits: opts.quotedCredits });
+  if (opts.choice) Object.assign(body, { choice: opts.choice, quotedCredits: opts.quotedCredits, ...(opts.continuesFrom ? { continuesFrom: opts.continuesFrom } : {}), sourceFingerprint: opts.sourceFingerprint });
   if (type === 'dailyLife' && opts.relationshipMemoryContext && typeof opts.relationshipMemoryContext === 'object') {
     body.relationshipMemoryContext = opts.relationshipMemoryContext;
   }

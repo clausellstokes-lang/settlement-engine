@@ -2,6 +2,7 @@
  * versionsView.js: VERSIONS' READS: a version's time and its printed name, as the page's line, the preview's bar and the Chronicle print them.
  */
 import { EMPTY_VALUE } from '../theme.js';
+import { VERSIONS } from '../../copy/versions.js';
 import { formatDate } from '../gallery/galleryUtils.js';
 
 /** Default label for a manual snapshot the user did not name. */
@@ -30,6 +31,8 @@ export function formatTs(ts) {
 
 /** @typedef {import('./versionPreview.js').Version} Version */
 /** What stands after a version's time on its line: a snapshot's name, or the word for one; nothing after a daily one. @param {Version} v @returns {string} */
-export const nameOf = (v) => (v.kind === 'daily' ? '' : shownLabel(v.name));
+export const nameOf = (v) => (v.kind === 'daily' || tagOf(v) ? '' : shownLabel(v.name));
+/** The state an enhancement's two versions are marked with; '' for every other. @param {{ kind?: string }} v @returns {string} */
+export const tagOf = (v) => (v.kind === 'before' ? VERSIONS.before : v.kind === 'enhanced' ? VERSIONS.enhanced : '');
 /** A version in one line, with its name where it has one. @param {Version} v @returns {string} */
-export const wordsOf = (v) => [formatTs(v.at), v.name ? shownLabel(v.name) : ''].filter(Boolean).join(' \u00b7 ');
+export const wordsOf = (v) => [formatTs(v.at), tagOf(v) || (v.name ? shownLabel(v.name) : '')].filter(Boolean).join(' \u00b7 ');

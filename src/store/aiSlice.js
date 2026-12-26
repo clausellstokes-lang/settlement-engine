@@ -32,7 +32,6 @@
 import { persistSaveUpdate } from './campaignSliceShared.js'; import { layNarration } from './narrationLine.js'; import { narrationFollowing } from './narrationFollows.js'; import { narrationReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
-import { freeNarrationModel, readFreeNarrationUnused } from '../lib/freeNarration.js';
 import { CREDITS_UNREAD } from './creditsSlice.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // researchCapture.js is reached through import() only (captureAiPolished below), the house
@@ -59,7 +58,7 @@ import { appendChronicleEntryAction } from './aiChronicleAppend.js';
 import {
   aiRequestDisposition,
   creditsShortWords,
-  FIRST_AI_PROGRESS,
+  FIRST_AI_PROGRESS, WRITING_AI_PROGRESS, LAST_AI_PROGRESS,
   NARRATIVE_FIELD_LABELS,
   rereadCreditBalance,
   resyncCreditBalanceAfterFailure,
@@ -280,10 +279,11 @@ export const createAiSlice = (set, get) => ({
    * until the new one completes atomically.
    *
    * Asked for by the order of the Enhancement page alone (store/enhanceDesk.js :: pressEnhance), which hands what the reader chose and the
-   * price they were shown, and hears when the server has begun. Answers with the text and its kept row, or with the price that rose.
-   * @param {any} saveId @param {{ choice?: string, quotedCredits?: number, free?: boolean, onBegun?: () => void }} [order]
+   * price they were shown, and hears when the server has begun. Answers with the text and its kept row, with the price that rose,
+   * or with `fromGone` where the enhancement it was to go on from is no longer there.
+   * @param {any} saveId @param {{ choice?: string, quotedCredits?: number, continuesFrom?: string, onBegun?: () => void }} [order]
    */
-  requestNarrative: async (saveId, { choice, quotedCredits, free: isFree = false, onBegun } = {}) => {
+  requestNarrative: async (saveId, { choice, quotedCredits, continuesFrom, onBegun } = {}) => {
     const { settlement, aiLoading, creditBalance, aiSettlement } = get();
     if (!settlement || aiLoading) return;
 
@@ -304,17 +304,10 @@ export const createAiSlice = (set, get) => ({
     const runDailyLife = get().aiDailyLife;
     const cost = quotedCredits ?? getAiCostForModel('narrative', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && !isFree && (creditBalance == null || creditBalance < cost)) {
-      // THE FREE FIRST NARRATION (MEND 2 (D)): the refusal gives way while the server's own mark says the account's free
-      // one is unused and its model is a standard one. The server stays the judge: it claims it, or refuses by its price.
-      const free = freeNarrationModel(modelPreference) && await readFreeNarrationUnused(get().auth?.user?.id);
-      // The settlement changed, or another run began, while the mark was read: this press is over.
-      if (get().aiLoading || get().settlement !== settlement) return;
-      if (!free) {
-        set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
-        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' }); endedAction('narration', 'refused', { reason: 'credits' });
-        return;
-      }
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
+      set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
+      track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' }); endedAction('narration', 'refused', { reason: 'credits' });
+      return;
     }
 
     track(EVENTS.AI_GENERATION_STARTED, {
@@ -353,10 +346,6 @@ export const createAiSlice = (set, get) => ({
       // Regenerate:   keep old aiSettlement in place (UI will dim it)
       if (!isRegenerate) state.aiSettlement = null;
     });
-
-    // The server says how many parts this settlement asks for; until it does, every part there is.
-    let totalFields = Object.keys(NARRATIVE_FIELD_LABELS).length;
-    let fieldsDone = 0;
 
     /** @type {any} the server's word that this run's credits could not be given back */
     let refundNotice = null;
@@ -503,7 +492,7 @@ export const createAiSlice = (set, get) => ({
       const { result, creditsRemaining, partialFailure, failedFields, refunded, mostMissing, enhancement, kept } =
         await generateNarrative('narrative', settlement, saveId, {
           aiGuidance,
-          modelPreference, choice, quotedCredits,
+          modelPreference, choice, quotedCredits, continuesFrom, sourceFingerprint: settlementFingerprint(settlement),
           signal: controller.signal,
           chronicleContext: buildChronicleContextFromSave(
             saveEntry, settlement, chronicleWorldFor(get(), saveId),
@@ -517,24 +506,15 @@ export const createAiSlice = (set, get) => ({
             set(state => { state.aiRefundNotice = notice; });
           },
           onStatus(msg) {
-            onBegun?.(); if (msg.status === 'started' && Number.isInteger(msg.totalFields) && msg.totalFields > 0) totalFields = msg.totalFields;
+            onBegun?.(); if (msg.phase === 'reading' && isCurrentRequest()) set(state => { state.aiProgress = LAST_AI_PROGRESS; });
           },
           onField(fieldName, value, error) {
             onBegun?.(); // F19 \u2014 a superseded/aborted request must stop writing progress or
             // partial prose into the store (it would clobber the new view).
             if (!isCurrentRequest()) return;
-            // Per-pass error: not fatal. Progress counter still advances so
-            // the percentage reflects passes *attempted*, not successful.
-            if (error) {
-              fieldsDone += 1;
-              set(state => {
-                state.aiProgress = `One part keeps its simulated text (${fieldsDone}/${totalFields})`;
-              });
-              return;
-            }
+            // A part that failed keeps its simulated text; the run goes on.
+            if (error) { set(state => { state.aiProgress = WRITING_AI_PROGRESS; }); return; }
 
-            fieldsDone += 1;
-            const label = NARRATIVE_FIELD_LABELS[fieldName] || `Writing ${fieldName}`;
             set(state => {
               // During regenerate, don't overwrite the old aiSettlement — the
               // final result will swap in atomically on success.
@@ -542,7 +522,7 @@ export const createAiSlice = (set, get) => ({
                 if (!state.aiSettlement) state.aiSettlement = {};
                 setNestedPath(state.aiSettlement, fieldName, value);
               }
-              state.aiProgress = `${label}\u2026 (${fieldsDone}/${totalFields})`;
+              state.aiProgress = WRITING_AI_PROGRESS;
             });
           },
         });
@@ -602,7 +582,7 @@ export const createAiSlice = (set, get) => ({
           state.aiProgress = '';
           state.aiAbortController = null;
           if (disposition === 'commit') {
-            state.aiError = e?.code === 'price_changed' ? null : words; // the order itself says the price that rose
+            state.aiError = e?.code ? null : words; // the order itself says a price that rose and an earlier one that is gone
             // F20 — a FIRST-TIME failure progressively wrote partial fields
             // into aiSettlement: a fragment is never left there as it stands. The
             // text that arrived, laid over the whole settlement, lands below. A
@@ -610,7 +590,7 @@ export const createAiSlice = (set, get) => ({
             if (!isRegenerate) state.aiSettlement = null;
           }
         });
-        if (e?.code === 'price_changed') return { priceNow: e.credits };
+        if (e?.code) return e.code === 'price_changed' ? { priceNow: e.credits } : { fromGone: true };
         if (disposition === 'commit') {
           track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: errorKindFromError(e?.cause ?? e) }); endedAction('narration', 'failed', { reason: narrationReason(errorKindFromError(e?.cause ?? e)), ms: Date.now() - startedAt });
           resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);

@@ -30,6 +30,8 @@ export const creditsShortWords = (cost, balance) => `You need ${cost} ${cost ===
 
 /** The wait before the first part arrives. */
 export const FIRST_AI_PROGRESS = 'Reading the settlement\u2026';
+export const WRITING_AI_PROGRESS = 'Writing\u2026';
+export const LAST_AI_PROGRESS = 'Checking names and numbers\u2026';
 
 export function aiRequestDisposition(get, requestId, saveId) {
   if ((get().aiRequestId || 0) !== requestId) return 'abandon';

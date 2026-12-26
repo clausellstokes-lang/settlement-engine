@@ -1,19 +1,17 @@
 /**
- * config/enhanceChoices.js: THE THREE CHOICES OF AN ENHANCEMENT (the owner's order of 2026-12-26), in the order the page draws them: the key
- * the server knows, the name a reader chooses by, and what writes it. No price stands here: the server works each one out from the settlement
- * and answers with it (lib/enhanceServer.js :: quoteEnhancement).
+ * config/enhanceChoices.js: THE THREE SCRIBES OF AN ENHANCEMENT, as its page, its order, its kept rows and its versions name them. Their names and
+ * models stand once, in config/pricing.js (ENHANCEMENT_CHOICES); here each gets the one line that says what writes it. `key` is what the server
+ * knows a choice by. No price stands here: the server works it out for each settlement (lib/enhanceServer.js :: quoteEnhancement).
  */
+import { DEFAULT_ENHANCEMENT_CHOICE, ENHANCEMENT_CHOICES } from './pricing.js';
 
-/** @typedef {'quick' | 'fine' | 'finest'} EnhanceChoice */
+/** @typedef {{ key: string, name: string, by: string }} EnhanceChoice */
 
-export const ENHANCE_CHOICES = Object.freeze([
-  Object.freeze({ key: 'quick', name: 'Quick', by: 'Claude Sonnet 5.6' }),
-  Object.freeze({ key: 'fine', name: 'Fine', by: 'Claude Opus 5.6' }),
-  Object.freeze({ key: 'finest', name: 'Finest', by: 'Claude Opus 5.6, thinking longer' }),
-]);
+/** @type {ReadonlyArray<EnhanceChoice>} */
+export const ENHANCE_CHOICES = Object.freeze(ENHANCEMENT_CHOICES.map((c) => Object.freeze({ key: c.key, name: c.name, by: c.effort === 'high' ? `${c.modelLabel}, thinking longer` : c.modelLabel })));
 
-/** Chosen where this browser has chosen nothing yet. */
-export const FIRST_CHOICE = 'fine';
+/** Chosen at first, before this browser remembers one. */
+export const FIRST_CHOICE = DEFAULT_ENHANCEMENT_CHOICE;
 
-/** @param {unknown} key */
+/** @param {unknown} key @returns {EnhanceChoice | null} */
 export const enhanceChoiceOf = (key) => ENHANCE_CHOICES.find((c) => c.key === key) ?? null;

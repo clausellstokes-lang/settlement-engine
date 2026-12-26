@@ -14,7 +14,7 @@ import useSettlementNotes from './useSettlementNotes.js';
  *
  * THE FORMS: GM notes on feint rules, a block under a section head that carries its address (the frame's list reads it), the save the kit's
  * verb, a failed save's line in the page's rubric. The page "Enhancement" stands in a file of its own (enhance/EnhancementPage.jsx) and is
- * handed the words of its field and this page's foot.
+ * handed the words of its field, which save themselves there.
  *
  * @param {{ saveId?: string|null, notes?: object, section?: 'dm'|'ai' }} props
  *   section 'dm'        → GM notes only (private; never sent to AI)
@@ -38,7 +38,7 @@ export default function NotesTab({ saveId, notes, section }) {
   const note = useSettlementNotes(saveId, notes);
   const { rowId, key, dmNotes, setDmNotes, asking, saving, saved, error, save } = note;
 
-  const foot = (/** @type {{ main: boolean, words: string }} */ { main, words }) => (asking ? (
+  const foot = asking ? (
     <InPlaceQuestion
       key={asking.n}
       title="Leave these notes?"
@@ -50,16 +50,16 @@ export default function NotesTab({ saveId, notes, section }) {
     />
   ) : rowId ? (
     <>
-      <Verb main={main} onAction={save} busy={saving}>
-        {saving ? 'Saving…' : saved ? 'Saved' : words}
+      <Verb main onAction={save} busy={saving}>
+        {saving ? 'Saving…' : saved ? 'Saved' : 'Save notes'}
       </Verb>
       {error && <p role="alert" className="lk-notes-error">{error}</p>}
     </>
   ) : (
     <p className="lk-notes-hint">Notes are kept when the settlement is saved.</p>
-  ));
+  );
 
-  const enhancement = <EnhancementPage note={note} max={AI_GUIDANCE_MAX} foot={foot({ main: false, words: 'Save' })} />;
+  const enhancement = <EnhancementPage note={note} max={AI_GUIDANCE_MAX} />;
   if (section === 'ai') return enhancement;
   return (
     <>
@@ -79,7 +79,7 @@ export default function NotesTab({ saveId, notes, section }) {
             <p className="lk-notes-count" aria-live="polite"><span>{`${dmNotes.length.toLocaleString('en-GB')} / ${DM_NOTES_MAX.toLocaleString('en-GB')}`}</span></p>
           )}
         </section>
-        <div className="lk-notes-foot">{foot({ main: true, words: 'Save notes' })}</div>
+        <div className="lk-notes-foot">{foot}</div>
       </Surface>
       {section !== 'dm' && enhancement}
     </>

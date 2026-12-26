@@ -1,43 +1,45 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicNotes.css';
 import '../../styles/enhancePage.css';
 import { Surface } from '../organic/Manuscript.jsx';
-import { SectionHead, FeintField, Verb } from '../organic/Devices.jsx';
+import { DeviceRule, FeintField, Verb } from '../organic/Devices.jsx';
 import { useStore } from '../../store/index.js';
-import { useEnhanceDesk, askPrice, chooseCare, closeSheet, costOf, openCredits, openOrder, pressEnhance, readKept, tellLine } from '../../store/enhanceDesk.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
+import { useCreditsOpen, useEnhanceDesk, askPrice, chooseCare, chooseFrom, closeSheet, costOf, openCredits, openExportsPage, openOrder, pressEnhance, readKept, rememberFrom, tellLine } from '../../store/enhanceDesk.js';
 import { ENHANCE, creditsWords } from '../../copy/enhance.js';
+import { formatCount } from '../../domain/formatNumber.js';
 import { enhanceChoiceOf } from '../../config/enhanceChoices.js';
 import { waitingOrder, dropOrder } from '../../lib/enhanceReturn.js';
-import { purchasesOpen } from '../../lib/launchGate.js';
 import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
 import { printedDay } from '../../domain/display/printedDay.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
-import { SheetPlainButton } from '../auth/sheetControls.jsx';
-import CareChoices from './CareChoices.jsx';
-import YourDossiers, { TwoPdfs } from './YourDossiers.jsx';
+import ScribeChoices, { Price, ScribeRows } from './ScribeChoices.jsx';
+import { PdfLink, rowsAsDrawn } from './ExportsPage.jsx';
+import BrassPlate from './BrassPlate.jsx';
 import CreditsSheet from './CreditsSheet.jsx';
 import OrderSheet from './OrderSheet.jsx';
 
-/** Two stamps of one enhancement, the browser's at its landing and the server's at its keeping, stand no further apart than this. */
-const SAME_RUN_MS = 10 * 60 * 1000;
+/** How long after the last letter the words save themselves. */
+const REST_MS = 1500;
 const NO_ROWS = Object.freeze([]);
 
 /**
- * enhance/EnhancementPage.jsx: THE PAGE "ENHANCEMENT" (the owner's orders of 2026-12-26). From the top down: the maker's credits; the dossiers of the
- * enhancements this settlement has had, each with its two PDFs; what the model should know or change; how much care it takes, each choice with
- * what writes it and its price; the sum; and the one verb, which opens the order. Nothing is sent or charged here: the order's gold press does
- * that (OrderSheet.jsx, store/enhanceDesk.js :: pressEnhance), and the bookmark's line opens the same order.
+ * enhance/EnhancementPage.jsx: THE PAGE "ENHANCEMENT" (the owner's orders of 2026-12-26). From the top down: the maker's credits on the brass
+ * plate; who scribes it, each with its model and its price; the earlier enhancement it goes on from; the sum, and under it whatever stands of the price
+ * or the run; and last what the model should know or change, which saves itself. The press stands in the bookmark alone and opens the order (OrderSheet.jsx, store/enhanceDesk.js ::
+ * pressEnhance): nothing is sent or charged here. The page's name stands right above it, so its heading is a screen reader's alone.
+ *
+ * ON A PHONE the page is to read, as the whole dossier is there: the credits, the three scribes with their prices, what stands, and the words as written.
  *
  * A settlement that is not saved offers no purchase: Stripe's page is another page, and leaving to it would lose the settlement.
  *
- * The words of the field, their saving and their leaving are the notes' own (new/tabs/NotesTab.jsx, which draws this page and hands them).
- *
- * @param {{ note: ReturnType<typeof import('../new/tabs/useSettlementNotes.js').default>, foot: import('react').ReactNode, max: number }} props
- *   `note`: the field's words and their save; `foot`: the leave question, the hint of a settlement not saved, or the quiet "Save"
+ * @param {{ note: ReturnType<typeof import('../new/tabs/useSettlementNotes.js').default>, max: number }} props `note`: the field's words and their save
  */
-export default function EnhancementPage({ note, foot, max }) {
+export default function EnhancementPage({ note, max }) {
+  const phone = useIsMobile(601);
+  const askId = useId();
   const saveId = note.rowId != null ? String(note.rowId) : null;
   const words = note.aiGuidance;
   const settlement = useStore((s) => (s.activeSaveId != null && String(s.activeSaveId) === saveId ? s.settlement : null));
@@ -48,114 +50,141 @@ export default function EnhancementPage({ note, foot, max }) {
   const running = useStore((s) => !!s.aiLoading);
   const progress = useStore((s) => s.aiProgress);
   const error = useStore((s) => s.aiError);
-  const enhanced = useStore((s) => !!s.aiSettlement && !s.aiLoading);
-  const madeAt = useStore((s) => s.aiDataVersion);
 
   const choice = useEnhanceDesk((s) => s.choice);
   const price = useEnhanceDesk((s) => (saveId ? s.prices[saveId] : undefined));
   const kept = useEnhanceDesk((s) => (saveId ? s.kept[saveId] : undefined));
   const loose = useEnhanceDesk((s) => (saveId ? s.loose[saveId] : undefined));
   const finished = useEnhanceDesk((s) => (saveId ? s.finished[saveId] : undefined));
-  const { open, pressing, risen, paid } = useEnhanceDesk();
+  const from = useEnhanceDesk((s) => (saveId ? s.from[saveId] ?? null : null));
+  const { open, pressing, risen, paid, fromGone, refusal } = useEnhanceDesk();
+  const mayBuy = useCreditsOpen();
   const rows = kept?.rows ?? NO_ROWS;
+  const earlier = useMemo(() => rowsAsDrawn(/** @type {any} */ (rows)), [rows]);
   const stands = signedIn && !!saveId && !!settlement;
 
-  const unasked = price === undefined; // the desk lets a price go when the free one has been used
-  useEffect(() => { if (stands && !running) askPrice(/** @type {string} */ (saveId), settlement); }, [stands, running, saveId, settlement, unasked]);
-  useEffect(() => { if (stands) readKept(/** @type {string} */ (saveId)); }, [stands, saveId]);
+  const listed = kept !== undefined;
+  useEffect(() => { if (stands) { readKept(/** @type {string} */ (saveId)); rememberFrom(/** @type {string} */ (saveId)); } }, [stands, saveId]);
+  // an enhancement remembered here and gone from the list is chosen no more
+  const lost = !!from && kept?.status === 'ready' && !rows.some((r) => r.id === from);
+  useEffect(() => { if (lost) chooseFrom(/** @type {string} */ (saveId), null); }, [lost, saveId]);
+  useEffect(() => { if (stands && listed && !lost && !running) askPrice(/** @type {string} */ (saveId), settlement); }, [stands, listed, lost, running, saveId, settlement, from]);
   // BACK FROM THE CHECKOUT: the same choice, and the order open again where it stood open; it never starts by itself
   useEffect(() => {
     const back = stands ? waitingOrder(saveId) : null;
     if (!back) return;
     dropOrder();
     chooseCare(back.choice);
-    if (back.order) openOrder();
+    if (back.order && !phone) openOrder();
     useEnhanceDesk.setState({ paid: back.paid ? { had: back.had } : null });
-  }, [stands, saveId]);
+  }, [stands, saveId, phone]);
   // a pop-up belongs to its page
   useEffect(() => () => closeSheet(), []);
 
-  const cost = costOf(price, choice);
-  const working = !price || price.status === 'working';
-  const ready = stands && cost.credits != null && !running;
-  const costWords = cost.credits == null ? null : cost.free ? ENHANCE.free : creditsWords(cost.credits);
-  // "Enhance" saves the words first: the row takes them at once, and the enhancement reads the row
+  // THE WORDS SAVE THEMSELVES: a little after the last letter, as the field is left, as the page goes, and before the order opens
   const latest = useRef(note);
   useEffect(() => { latest.current = note; });
-  const press = useCallback(() => { if (latest.current.typed) void latest.current.save(); openOrder(); }, []);
-  useLayoutEffect(() => {
-    if (!saveId) return undefined;
-    tellLine({ saveId, price: costWords, ready, press });
-    return () => tellLine(null);
-  }, [saveId, costWords, ready, press]);
+  useEffect(() => {
+    if (phone || !saveId) return undefined;
+    const id = setTimeout(() => { void latest.current.keepGuidance(); }, REST_MS);
+    return () => clearTimeout(id);
+  }, [words, saveId, phone]);
+  const leaveField = useCallback(() => { void latest.current.keepGuidance().then(() => latest.current.tellGuidance()); }, []);
+  useEffect(() => {
+    window.addEventListener('pagehide', leaveField);
+    return () => { window.removeEventListener('pagehide', leaveField); leaveField(); };
+  }, [leaveField, saveId]);
 
-  const today = printedDay();
-  const place = useMemo(() => (settlement ? ENHANCE.place(settlement.name, thorpePrinted(tierNounFor(settlement.tier)) || 'settlement', settlement.population ?? null) : ''), [settlement]);
-  const replaces = enhanced && madeAt ? { day: printedDay(new Date(madeAt)), kept: rows.some((r) => Math.abs(Date.parse(r.madeAt) - madeAt) < SAME_RUN_MS) } : null;
-  const packs = {
-    saveId, settlementName: settlement?.name ?? '', choice, had: balance, choices: price?.status === 'ready' ? price.choices : {},
-    beforeLeaving: () => { if (note.typed) void note.save(); }, onClose: closeSheet, said: '',
-  };
+  const credits = costOf(price, choice);
+  const working = !price || price.status === 'working';
+  const ready = stands && credits != null && !running;
+  const priceWords = credits == null ? null : creditsWords(credits);
+  const press = useCallback(() => { void latest.current.keepGuidance().then((saved) => { latest.current.tellGuidance(); if (saved) openOrder(); }); }, []);
+  useLayoutEffect(() => {
+    if (!saveId || phone) return undefined;
+    tellLine({ saveId, price: priceWords, ready, press });
+    return () => tellLine(null);
+  }, [saveId, phone, priceWords, ready, press]);
+
+  const noun = thorpePrinted(tierNounFor(settlement?.tier)) || 'settlement';
+  const place = useMemo(() => (settlement ? ENHANCE.place(settlement.name, noun, settlement.population ?? null) : ''), [settlement, noun]);
+  const packs = { saveId, name: settlement?.name ?? '', choice, credits, had: balance, beforeLeaving: leaveField, onClose: closeSheet };
+  const last = !loose && earlier[0];
+  const again = () => askPrice(/** @type {string} */ (saveId), settlement, { anew: true });
+
+  const state = stands && running ? (
+    <p role="status">{progress || ENHANCE.starts}</p>
+  ) : (
+    <>
+      {stands && price?.status === 'failed' && <p role="alert" className="enh-row__error">{ENHANCE.priceFailed} <Verb onAction={again}>{ENHANCE.again}</Verb></p>}
+      {stands && finished && !loose ? <p role="status">{ENHANCE.done} <Verb onAction={openExportsPage}>{ENHANCE.exports}</Verb>.</p>
+        : stands && last && <p>{ENHANCE.last(last.when)}</p>}
+      {stands && loose && <p>{ENHANCE.notKept} <PdfLink id="enh-loose" words={ENHANCE.full} of={printedDay(new Date(loose.madeAt))} make={() => import('../../utils/enhancementPdf.js').then((pdf) => pdf.saveFullPdf(loose.copy, loose.madeAt))} /></p>}
+      {stands && error && <p role="alert" className="enh-row__error">{error}</p>}
+      {signedIn && !saveId && <p>{ENHANCE.saveFirst}</p>}
+      {!signedIn && <p>{ENHANCE.signedOut} <Verb main onAction={() => useStore.getState().setAuthModalOpen?.(true)}>{ENHANCE.signIn}</Verb></p>}
+    </>
+  );
+  const askWords = words.trim();
+  const { kept: saving } = note;
 
   return (
     <Surface as="article" className="lk-page lk-notes-page enh-page">
-      <section className="lk-block lk-slate lk-notes-ai" aria-labelledby="notes-ai">
-        <SectionHead id="notes-ai" headCase="today">Enhancement</SectionHead>
-        {signedIn && (
-          <div className="enh-rows">
-            <div className="lk-fields__row enh-row">
-              <h3 className="lk-fields__label">{ENHANCE.credits}</h3>
-              <div className="lk-fields__value enh-credits">
-                <strong>{unlimited ? ENHANCE.unlimited : unread ? CREDITS_UNREAD : balance == null ? '…' : balance.toLocaleString('en-GB')}</strong>
-                {saveId && <SheetPlainButton onClick={openCredits}>{ENHANCE.purchaseMore}</SheetPlainButton>}
-              </div>
-            </div>
-            {saveId && (
-              <YourDossiers rows={rows} failed={kept?.status === 'failed'} onAgain={() => readKept(saveId, { anew: true })}
-                copyOf={(id) => import('../../lib/enhanceServer.js').then((server) => server.readEnhancementCopy(id))} />
-            )}
-          </div>
-        )}
-        <h3 className="enh-ask" id="enh-ask">{ENHANCE.ask}</h3>
-        <FeintField className="lk-notes-field" labelledBy="enh-ask" value={words} onChange={(e) => note.setAiGuidance(e.target.value)}
-          placeholder={ENHANCE.example} rows={5} grow maxLength={max} />
-        <p className="lk-notes-count" aria-live="polite"><span>{`${words.length.toLocaleString('en-GB')} / ${max.toLocaleString('en-GB')}`}</span></p>
-      </section>
-
-      {stands && (
-        <div className="enh-order-block">
-          <CareChoices chosen={choice} onChoose={chooseCare} costOf={(key) => costOf(price, key)} working={working} disabled={running} />
-          <div className="enh-sum">
-            <p className="enh-sum__line"><span>{ENHANCE.sum}</span>
-              <strong>{costWords ?? (working ? <span className="enh-quiet">{ENHANCE.working}</span> : '')}</strong></p>
-            {price?.status === 'failed'
-              ? <p role="alert" className="enh-sum__failed">{ENHANCE.priceFailed} <Verb onAction={() => askPrice(/** @type {string} */ (saveId), settlement, { anew: true })}>{ENHANCE.again}</Verb></p>
-              : <p className="enh-sum__from">{ENHANCE.sumFrom}</p>}
-          </div>
-        </div>
+      <h2 id="notes-ai" className="lk-visually-hidden">{ENHANCE.page}</h2>
+      {signedIn && (
+        <BrassPlate label={ENHANCE.credits} figure={unlimited ? ENHANCE.unlimited : unread ? CREDITS_UNREAD : balance == null ? '…' : formatCount(balance)}
+          press={saveId ? ENHANCE.purchaseMore : null} onPress={openCredits} />
       )}
 
-      <div className="lk-notes-foot enh-foot">
-        {stands && running ? (
-          <div role="status" className="enh-runs"><p>{progress || 'Enhancing…'}</p><p className="enh-sum__from">{ENHANCE.runs}</p></div>
-        ) : stands && (
-          <>
-            {finished && <p className="enh-done">{ENHANCE.done(enhanceChoiceOf(finished.choice)?.name ?? '', printedDay(new Date(finished.madeAt)))}</p>}
-            {loose && <div className="enh-loose"><p>{ENHANCE.notKept}</p><TwoPdfs id="enh-loose" of={printedDay(new Date(loose.madeAt))} madeAt={loose.madeAt} copy={() => Promise.resolve(loose.copy)} /></div>}
-            {error && <p role="alert" className="lk-notes-error">{error}</p>}
-          </>
-        )}
-        <div className="enh-verbs">
-          {stands && !running && <Verb main onAction={press} disabled={!ready}>{enhanced ? ENHANCE.pressAgain : ENHANCE.press}</Verb>}
-          {(signedIn || saveId || note.asking) && foot}
-        </div>
-        {!signedIn && <p className="enh-signin">{ENHANCE.signedOut} <Verb main onAction={() => useStore.getState().setAuthModalOpen?.(true)}>{ENHANCE.signIn}</Verb></p>}
-      </div>
+      {phone && <div className="enh-state">{state}</div>}
+      {stands && phone && <ScribeRows costOf={(key) => costOf(price, key)} working={working} />}
+      {stands && !phone && (
+        <>
+          <ScribeChoices chosen={choice} onChoose={chooseCare} costOf={(key) => costOf(price, key)} working={working} disabled={running} />
+          {earlier.length > 0 && (
+            <div className="enh-from">
+              <span className="enh-ask" id={`${askId}-from`}>{ENHANCE.continueFrom}</span>
+              <select aria-labelledby={`${askId}-from`} aria-describedby={from ? `${askId}-on` : undefined} value={from ?? ''} disabled={running} onChange={(e) => chooseFrom(/** @type {string} */ (saveId), e.target.value || null)}>
+                <option value="">{ENHANCE.nothing}</option>
+                {earlier.map((r) => <option key={r.id} value={r.id}>{r.when}</option>)}
+              </select>
+              {from && <p id={`${askId}-on`}>{ENHANCE.carriesOn}</p>}
+            </div>
+          )}
+          <DeviceRule variant="double" />
+          <div className="enh-sum">
+            <p className="enh-sum__line"><span>{ENHANCE.sum}</span>
+              <strong>{credits != null ? <Price credits={credits} /> : working ? <span className="enh-quiet">{ENHANCE.working}</span> : ''}</strong></p>
+            <p className="enh-sum__with">{ENHANCE.included}</p>
+          </div>
+        </>
+      )}
+      {!phone && <div className="enh-state">{state}</div>}
+
+      {(!phone || !!askWords) && <DeviceRule />}
+      {phone ? !!askWords && (
+        <section className="lk-slate enh-words" aria-labelledby={askId}>
+          <h3 className="enh-ask" id={askId}>{ENHANCE.ask}</h3>
+          <p className="enh-words__text">{askWords}</p>
+        </section>
+      ) : (
+        <section className="lk-slate lk-notes-ai enh-words" aria-labelledby={askId}>
+          <h3 className="enh-ask" id={askId}>{ENHANCE.ask}</h3>
+          <FeintField className="lk-notes-field" labelledBy={askId} value={words} onChange={(e) => note.setAiGuidance(e.target.value)} onBlur={leaveField}
+            placeholder={ENHANCE.example} rows={5} grow maxLength={max} />
+          <p className="lk-notes-count" aria-live="polite">
+            {saving === 'failed' ? <span role="alert" className="enh-row__error">{note.failedWords} <Verb onAction={leaveField}>{ENHANCE.again}</Verb></span>
+              : <span className="enh-saved">{saving === 'saving' ? ENHANCE.saving : saving === 'saved' && !note.guidanceTyped ? ENHANCE.saved : ''}</span>}
+            <span>{`${formatCount(words.length)} / ${formatCount(max)}`}</span>
+          </p>
+        </section>
+      )}
 
       {open === 'credits' && signedIn && <CreditsSheet balance={unlimited ? null : balance} onClose={closeSheet} packs={packs} />}
-      {open === 'order' && stands && (
-        <OrderSheet place={place} choice={/** @type {any} */ (enhanceChoiceOf(choice))} words={words} today={today} replaces={replaces} cost={cost} balance={balance}
-          unlimited={unlimited} risen={risen} pressing={pressing} paid={paid} onPress={() => { if (purchasesOpen()) void pressEnhance(/** @type {string} */ (saveId)); }} onClose={closeSheet} packs={packs} />
+      {open === 'order' && stands && !phone && (
+        <OrderSheet place={place} choice={/** @type {any} */ (enhanceChoiceOf(choice))} words={words} continues={earlier.find((r) => r.id === from)?.when ?? null}
+          credits={credits} balance={balance} unlimited={unlimited} risen={risen} fromGone={fromGone} refusal={refusal} pressing={pressing} paid={paid}
+          onPress={() => { if (mayBuy) void pressEnhance(/** @type {string} */ (saveId)); }} onClose={closeSheet} packs={packs} />
       )}
     </Surface>
   );

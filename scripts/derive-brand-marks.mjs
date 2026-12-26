@@ -154,6 +154,7 @@ import { fileURLToPath } from 'node:url';
 import { buildXmpPacket, injectJpegXmp, injectPngXmp } from './inject-ai-provenance.mjs';
 import { field } from './lib/skinNoise.mjs';
 import { namePlate } from './lib/namePlate.mjs';
+import { brassPlate } from './lib/brassPlate.mjs';
 import { arrowOf, onSkin, pixels, rgb, skinOf } from './lib/cardPaint.mjs';
 import { nightWax } from './lib/nightWax.mjs';
 import { PAINTINGS, settlementCards } from './lib/settlementCards.mjs';
@@ -316,6 +317,7 @@ export const DERIVATION_INPUTS = Object.freeze([
   'scripts/lib/skinNoise.mjs',
   'scripts/lib/arrowPlates.mjs',
   'scripts/lib/namePlate.mjs',
+  'scripts/lib/brassPlate.mjs',
   'scripts/lib/bareArrow.mjs',
   'scripts/lib/nightWax.mjs',
   'scripts/lib/cardPaint.mjs',
@@ -660,6 +662,14 @@ async function main() {
     .keepMetadata()
     .toBuffer();
   emit('public/brand/plaque.png', await sharp(plaqueRgba).png(PALETTE).keepMetadata().toBuffer());
+
+  /* ── 2b. the arrow's empty plate, the ground of one button, by day and by night (lib/brassPlate.mjs) ── */
+  for (const [night, look] of [['', CARD_LOOKS.day], ['-night', CARD_LOOKS.night]]) {
+    const pieces = brassPlate(await pixels(sharp, resolve(ROOT, look.strip)));
+    for (const [name, { data, width, height }] of Object.entries(pieces)) {
+      emit(`public/brand/brass-${name}${night}.png`, await sharp(data, { raw: { width, height, channels: 4 } }).png(PALETTE).toBuffer());
+    }
+  }
 
   /* ── 3. the icon set: the seal on clear ground, the touch icon's on parchment ── */
   for (const n of ICON_SIZES) emit(`public/favicon-${n}.png`, await sealAt(n, { tab: n <= 32 }));

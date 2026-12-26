@@ -482,7 +482,7 @@ export function Quotation({ lines }) {
  * theoretically be infinite and extend the bottom of the paper") it grows with its text: no scroll inside it and no drag handle,
  * its height its text's, never less than its rows; handed `maxLength`, it stops there. Without them, as before.
  */
-export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange, grow = false, maxLength }) {
+export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange, onBlur, grow = false, maxLength }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -493,7 +493,7 @@ export function FeintField({ className = '', labelledBy, placeholder, rows = 8, 
     return () => window.removeEventListener('resize', fit);
   }, [grow, value]);
   return <textarea ref={ref} className={cx('lk-feint', grow && 'lk-feint--grow', className)} aria-labelledby={labelledBy}
-    placeholder={placeholder} rows={rows} value={value} onChange={onChange} maxLength={maxLength} />;
+    placeholder={placeholder} rows={rows} value={value} onChange={onChange} onBlur={onBlur} maxLength={maxLength} />;
 }
 
 const LABEL = Object.freeze({ letter: 8.5, gap: 8 }); // a label's letters at 14 px, and the least air between two, in pixels
