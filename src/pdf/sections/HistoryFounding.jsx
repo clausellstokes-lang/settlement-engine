@@ -5,6 +5,7 @@
  * parties + severity. Their hooks print in the Plot Hooks chapter (X-2, F12).
  */
 import { withStop } from '../../domain/display/townText.js'; import { statusCase, upperFirst } from '../../domain/display/labelCase.js';
+import { isMakersWords } from '../../domain/display/makersWords.js';
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
 import { View, Svg, Line as SvgLine } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
@@ -35,8 +36,10 @@ const FOUNDING_FIELDS = [
 /** The position that speaks of the founding stands under the founding's own heading. */
 const FOUNDED = ['history.founded'];
 
-/** A stored line as a sentence with its full stop; '' for an empty one, and the words of one kept in an entry of its own. @param {any} v @returns {string} */
-const sentence = (v) => { const words = String((typeof v === 'string' ? v : v?.text || v?.description || v?.name) || '').trim(); return words ? withStop(words) : ''; };
+/** Whether the maker wrote this line, laid in the record or kept beside it as an edit. @param {any} town @param {string} words */
+const typedByMaker = (town, words) => isMakersWords(town, words) || Object.values(town?._userEdits || {}).some((e) => e?.value === words);
+/** A stored line as a sentence with its full stop, the maker's own words as typed; '' for an empty one, and the words of one kept in an entry of its own. @param {any} town @param {any} v @returns {string} */
+const sentence = (town, v) => { const words = String((typeof v === 'string' ? v : v?.text || v?.description || v?.name) || '').trim(); return !words || typedByMaker(town, words) ? words : withStop(words); };
 
 /** Quoted words inside the saying take the single marks: 'the old settlement' reads ‘the old settlement’. */
 const innerQuotes = (text) => String(text).replace(/(^|[\s(])'([^']+)'(?=[\s.,;:!?)]|$)/g, '$1‘$2’');
@@ -61,8 +64,9 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
   const events = [...(h.events || [])]
     .sort((a, b) => (a?.yearsAgo ?? 0) - (b?.yearsAgo ?? 0))
     .map(ev => ({ ...ev, open: eventHasOpenThread({ name: ev?.title, plotHooks: ev?.hooks }, threadHistory), description: tensions.some(t => t?.description && withStop(t.description) === tensionDescriptionShown(settlement, ev)) ? null : ev?.description })); // B4: a sentence a live tension carries prints there only (R6: read as the tension prints it)
+  const foundingLine = (/** @type {any} */ v) => { const said = sentence(settlement, v); return typedByMaker(settlement, said) ? said : upperFirst(said); };
   /** The founding as the page lists it, each line with its full stop; its summary first where the record holds one. */
-  const founding = FOUNDING_FIELDS.map((f) => ({ label: f.label, after: upperFirst(sentence(h.founding?.[f.key])) })).filter((row) => row.after);
+  const founding = FOUNDING_FIELDS.map((f) => ({ label: f.label, after: foundingLine(h.founding?.[f.key]) })).filter((row) => row.after);
   const has = (/** @type {string[]} */ mounts) => statePositions(stateProse, 'history', mounts).length > 0;
 
   return (
@@ -90,7 +94,7 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
           <Heading level={3}>{`Current tensions (${h.tensions.length})`}</Heading>
           {/* each with its own voice's card first, found by place in the record; then A to Z (LISTS 214) */}
           {orderByName(tensions.map((t, i) => ({ t, cardId: tensionCardId((settlement?.history?.currentTensions || [])[i]) })), ({ t }) => humanize(t.label || 'Tension')).map(({ t, cardId }, i) => (
-            <TensionRow key={`t-${i}`} tension={t} first={i === 0} voices={voices} cardId={cardId} />
+            <TensionRow key={`t-${i}`} tension={t} town={settlement} first={i === 0} voices={voices} cardId={cardId} />
           ))}
         </View>
       )}
@@ -111,7 +115,7 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
           <Heading level={3}>{`Past events (${events.length})`}</Heading>
           <Timeline size={chapter?.size} events={events} age={h.age} />
           {events.map((ev, i) => (
-            <EventRow key={`ev-${i}`} ev={ev} idx={i} />
+            <EventRow key={`ev-${i}`} ev={ev} idx={i} town={settlement} />
           ))}
         </View>
       )}
@@ -122,7 +126,7 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
 
 // ── Sub-components ─────────────────────────────────────────────
 
-function EventRow({ ev, idx }) {
+function EventRow({ ev, idx, town }) {
   const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'Past');
   const kind = ev.title ? kindShownBeside(ev.title, ev.type) : null;
   const fact = (name, words) => (words ? <Text key={name} style={type.small}><Text style={{ ...type.label, color: palette.muted }}>{`${name}: `}</Text>{words}</Text> : null);
@@ -137,14 +141,14 @@ function EventRow({ ev, idx }) {
           <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{ev.title || (ev.type ? eventKindNameOf(ev.type) : 'Event')}{kind ? <Text style={type.label}>{`   ${kind}`}</Text> : null}{ev.severity ? <Text style={{ ...type.small, fontStyle: 'italic', fontWeight: 400 }}>{`  ${String(ev.severity).toLowerCase()}`}</Text> : null}</Text>
         )}
         {ev.description && <EditableProse name={`history.event.${idx}.description`} defaultValue={withStop(ev.description)} lines={2} style={type.small} />}
-        {fact('Cause', sentence(ev.cause))}{fact('Outcome', sentence(ev.outcome))}
-        {ev.lastingEffects?.length > 0 && fact('Lasting effects', ev.lastingEffects.map(sentence).filter(Boolean).join(' '))}
+        {fact('Cause', sentence(town, ev.cause))}{fact('Outcome', sentence(town, ev.outcome))}
+        {ev.lastingEffects?.length > 0 && fact('Lasting effects', ev.lastingEffects.map((le) => sentence(town, le)).filter(Boolean).join(' '))}
       </View>
     </View>
   );
 }
 
-function TensionRow({ tension, first = false, voices = null, cardId = '' }) {
+function TensionRow({ tension, town, first = false, voices = null, cardId = '' }) {
   const severity = tension.severity && !isSeverityRange(tension.severity) ? statusCase(cap(String(tension.severity))) : '';
   return (
     <View wrap={false} style={{ paddingVertical: 3, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
@@ -153,7 +157,7 @@ function TensionRow({ tension, first = false, voices = null, cardId = '' }) {
         <Text style={type.small}><Text style={{ ...type.label, color: palette.muted }}>Sides: </Text>{orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).map(sideShown).join(' · ')}
         </Text>
       )}
-      {tension.description && <Text style={type.small}>{withStop(tension.description)}</Text>}
+      {tension.description && <Text style={type.small}>{sentence(town, tension.description)}</Text>}
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's History card carries it */}
       <CardVoice quotes={voices} kind="tension" id={cardId} />
       {/* VERIFIER F12 (X-2): the tension's hooks print in the Plot Hooks chapter only. */}

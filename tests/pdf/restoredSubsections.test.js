@@ -387,7 +387,8 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
       prominentRelationship: { npc1: 'Anna Weber', npc2: 'Karl Brandt', type: 'mutual leverage', tension: line },
       internal: [{ npc1Name: 'Anna Weber', npc2Name: 'Karl Brandt', typeName: 'Mutual Leverage', description: 'They work together.', tension: line }],
     } } }));
-    expect(rel).toContain('Anna Weber and Karl Brandt');
+    // 2026-12-26: the two people beside each other, what binds them in the margin
+    expect(rel).toMatch(/Anna Weber\s+·\s+Karl Brandt/);
     expect(rel).not.toContain('PROMINENT RELATIONSHIP'); // anchored: the pair's own row is asserted one line above
     expect(rel).not.toContain('Prominent relationship'); // anchored: same row
     expect(rel.split(line).length - 1, 'the line prints once, on its row').toBe(1);
@@ -439,7 +440,8 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     const lean = joined(Overview({ settlement, vm, historyPrinted: false }));
     for (const d of descs) expect(lean, 'campaign_state: the Overview is the home').toContain(d);
     const full = joined(Overview({ settlement, vm, historyPrinted: true, historyNo: 16 }));
-    expect(full).toContain('Each tension is described in chapter 16, History.');
+    // 2026-12-26: every tension that has a description says for itself where it stands
+    expect(full.split('Described in History').length - 1).toBe(descs.length);
     for (const d of descs) expect(full).not.toContain(d); // anchored: the pointer to History is asserted one line above
   });
 

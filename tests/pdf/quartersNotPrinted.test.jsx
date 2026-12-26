@@ -105,7 +105,8 @@ describe('X-47: no quarter name in any text export before the plat', () => {
     expect(zero.names).toContain('Religious Quarter');
     // Collected, so every row runs and the failure count is the true count (seedLoopTotality).
     const failures = collectSeedFailures(ROWS, ({ seed, s, vm, chapter15, pdf, journal, names }) => {
-      expect(chapter15.includes(s.name), `${seed}: chapter 15 carries the settlement's name`).toBe(true);
+      // 2026-12-26: the name stands in the sheet's running head, told by a `render`; the chapter's own title anchors the walk
+      expect(chapter15.includes('Daily life'), `${seed}: chapter 15 is on this render`).toBe(true);
       expect(pdf.includes('Daily life') && pdf.includes('Overview'), `${seed}: the PDF carries Overview and Daily life`).toBe(true);
       expect(vm.overview.quarters.map((q) => q.name), `${seed}: vm.overview.quarters`).toEqual(
         (s.spatialLayout?.quarters || []).map((q) => q.name),
