@@ -33,8 +33,14 @@ import { waterAccessKind } from '../tradeRouteSemantics.js';
 import { hasInstitution } from '../facts/institutions.js';
 import { atItsFirstPlace } from '../facts/placeAtFirst.js';
 import { goodsByWaterOf } from '../facts/water.js';
-import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 
+/** The powers a card gives its largest share to. Its rank there and the powers' order are today's, and move with a change of size; whose person it is does not
+ * (round 3 of 2026-12-26). @param {any} npc @returns {string[]} */
+const chiefPowersOf = (npc) => {
+  const rows = (Array.isArray(npc?.memberships) ? npc.memberships : []).filter((/** @type {any} */ m) => str(m?.power));
+  const most = Math.max(0, ...rows.map((/** @type {any} */ m) => Number(m.share) || 0));
+  return rows.filter((/** @type {any} */ m) => (Number(m.share) || 0) >= most).map((/** @type {any} */ m) => str(m.power));
+};
 /** Whether a card keeps a house that is itself a visitor's round: the travelling hedge wizard comes now and then, and belongs to no family here (round 3 of 2026-12-26). @param {any} npc @returns {boolean} */
 const isAVisitor = (npc) => npc?.institution?.key === 'Traveling hedge wizard';
 
@@ -171,7 +177,6 @@ function composeRoots(s) {
   const cameShare = Math.min(T.cameAtMost, (Object.hasOwn(T.cameByTier, tier) ? T.cameByTier[/** @type {keyof typeof T.cameByTier} */ (tier)] : T.cameByTier.town)
     * (Object.hasOwn(T.routeFactor, routeAtFirst) ? T.routeFactor[/** @type {keyof typeof T.routeFactor} */ (routeAtFirst)] : 1));
   const kinds = new Map(((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [])).map((/** @type {any} */ f) => [str(f?.faction) || str(f?.name), str(f?.category).toLowerCase()]));
-  const order = powerOrderOf(s);
   // the heads of the old households of a small place: nobody of theirs came lately, and the first of them did not come at all
   const elders = new Set(/^(?:thorp|hamlet|village)$/.test(tier) ? (Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).filter((/** @type {any} */ f) => str(f?.category).toLowerCase() === 'government' && f?.movement !== true).map((/** @type {any} */ f) => str(f?.faction) || str(f?.name)) : []);
   /** @param {any} npc @param {number} most @param {(power: string) => boolean} of whether a card stands among the first of such a power */
@@ -188,7 +193,7 @@ function composeRoots(s) {
   }
   for (const [fam, members] of families) {
     const eldest = Math.max(...members.map((m) => m.lower));
-    const powerKinds = members.map((m) => kinds.get(str(firstRankMembershipOf(m.npc, order)?.power)) || '');
+    const powerKinds = members.flatMap((m) => chiefPowersOf(m.npc)).map((power) => kinds.get(power) || '');
     const noble = powerKinds.some((k) => NOBLE_KINDS.has(k));
     const posts = powerKinds.some((k) => POSTING_KINDS.has(k));
     const fk = `${key}::voices.roots::${fam}`;
