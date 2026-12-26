@@ -319,7 +319,7 @@ describe('HK-3 draws — the corpus, through the real pipeline', () => {
     // anchored: her face is on the same roster, so these two absences are the withheld house's re-deal, not an empty cast
     expect((plavinick.npcs || []).filter((/** @type {any} */ c) => /^(?:Furrier|Vintner)/.test(String(c.institution?.key))).map((/** @type {any} */ c) => c.name), 'B1(i)c-2: the Furrier\'s district\'s and the Vintner\'s faces left').toEqual([]);
     expect((plavinick.npcs || []).filter((/** @type {any} */ c) => !(c.plotHooks || []).length && !String(c.id).startsWith('npc_temp_')).map((/** @type {any} */ c) => c.name), 'every standing card of the moved town carries its hook').toEqual([]);
-    expect(total, 'the corpus NPC-hook total moved — HK-3 must never drop a hook').toBe(2139);
+    expect(total, 'the corpus NPC-hook total moved — HK-3 must never drop a hook').toBe(2138); // RE-MEASURED 2026-12-26 (JOIN 7): 2139 -> 2138, with the cast of the joined lanes; still one hook a card, and none hookless (below)
     expect(duplicates, 'the exact-duplicate residual is bounded pool EXHAUSTION and must not move').toBe(HOOK_DUPLICATES_AT_TIP);
 
     // A PRE-EXISTING CONDITION, pinned here so HK-3 cannot be blamed for it and so
@@ -417,7 +417,7 @@ describe('HK-3 draws — the corpus, through the real pipeline', () => {
     // measured by this file's own corpus at the golden's tree 8c11f73ea; the hook total above reads 2147 (the hookless arm below is the law's, not re-taken).
     // 2149 -> 2147 at CLOSE-7 ANCHORS-4 (R24q, point 117), RE-KEYED BY IDENTITY: B1(i)'s desert metropolis hk-probe-metropolis-6, 75 -> 73 cards (the note above).
     // 2147 -> 2146 at point 119 B1(i)c-2 (7d8b79401b), RE-KEYED BY IDENTITY: the same town, two cards out and one in (the note above).
-    expect(npcTotal, 'the NPC denominator must be a real corpus').toBe(2140);
+    expect(npcTotal, 'the NPC denominator must be a real corpus').toBe(2139); // RE-MEASURED 2026-12-26 (JOIN 7): 2140 -> 2139
     expect(hookless, 'hookless NPCs grew — a hook-bearing record is being dropped downstream').toBe(0);
     expect(hooklessAll.filter((x) => !isStandIn(x)).map((x) => x.id), 'every hookless card is a crisis stand-in').toEqual([]);
     expect([...standIns].sort(), 'the crisis stand-ins of this corpus (HK1: the exemption is not vacuous)').toEqual(['npc_temp_grain']);
@@ -425,7 +425,7 @@ describe('HK-3 draws — the corpus, through the real pipeline', () => {
     // held on the lowest hamlet of the family that calls one in, hk-probe-hamlet-38: a stand-in by the same reading, and with no hook
     const healers = (genAt('hamlet', 38).npcs || []).filter((x) => x.id === 'npc_temp_healer');
     expect(healers.map((x) => [isStandIn(x), (x.plotHooks || []).length]), 'the healer who steps in, hookless by design (HK1)').toEqual([[true, 0]]);
-    expect(npcTotal - standIns.length - hookless, 'a hook-bearing NPC was dropped (561 at every step of the rung-1 window; 2157 = the cast at the car\'s tip; 2116 at STYLE-2-MERGE point 46; 2107 at point 47; 2147 at the close of the tail round; 2145 at CLOSE-7 ANCHORS-4, B1(i)\'s desert metropolis; 2144 at point 119 B1(i)c-2, the same town)').toBe(2139);
+    expect(npcTotal - standIns.length - hookless, 'a hook-bearing NPC was dropped (561 at every step of the rung-1 window; 2157 = the cast at the car\'s tip; 2116 at STYLE-2-MERGE point 46; 2107 at point 47; 2147 at the close of the tail round; 2145 at CLOSE-7 ANCHORS-4, B1(i)\'s desert metropolis; 2144 at point 119 B1(i)c-2, the same town)').toBe(2138); // 2026-12-26 (JOIN 7), with the cast
     expect(total, 'one plot hook per card (PEOPLE-3): the hook total is the cast').toBe(npcTotal - standIns.length);
   });
 
