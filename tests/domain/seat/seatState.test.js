@@ -13,9 +13,12 @@ describe('who stands above the seat is asked of the shares the page prints', () 
     expect(seatStateOf(town(22, { Merchants: 22 })).standing).toBe('level');
     expect(seatStateOf(town(23, { Merchants: 22 })).standing).toBe('ahead');
   });
-  test('a group that leans on a power is not counted, and a crisis\'s part is not the seat\'s own', () => {
-    expect(seatStateOf(town(19, {}, { rows: [{ faction: 'Rebels', of: 'Officials', power: 40 }] })).standing).toBe('ahead');
-    expect(sharesOf(town(40, { Merchants: 30 }, { seat: { crisis: { part: 0.5 } } })).seat.share).toBe(20);
+  // SET TO THE NEW TRUTH 2026-12-25 (the second round): the figures the page prints decide, so a crisis's part counts and a group that outweighs the ruler does too
+  test('a group that leans on a power is counted where it outweighs the ruler, and the ruler\'s figure is the printed one', () => {
+    expect(seatStateOf(town(19, {}, { rows: [{ faction: 'The Rebels', of: 'civic', power: 40 }] })).standing).toBe('behind');
+    expect(seatStateOf(town(19, {}, { rows: [{ faction: 'The Rebels', of: 'civic', power: 12 }] })).standing).toBe('ahead');
+    expect(seatStateOf(town(19, {}, { rows: [{ faction: 'The Old Faith', of: 'religious', power: 40, hidden: true }] })).standing).toBe('ahead');
+    expect(sharesOf(town(40, { Merchants: 30 }, { seat: { crisis: { part: 0.5 } } })).seat.share).toBe(40);
   });
   test('unanswered where nobody holds the seat, or the page prints no figure', () => {
     expect(seatStateOf({}).standing).toBeNull();

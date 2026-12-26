@@ -14,6 +14,8 @@
  * head, so there is no cycle.
  */
 import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
+import { leadingCrisisOf } from '../../domain/display/crisesShown.js';
+import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
@@ -162,7 +164,7 @@ export function economicsSlice(active) {
 
 export function defenseSlice(active) {
   const s = active || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const sp = s?.economicState?.safetyProfile || {};
   const stress = stressArray(s);
 
@@ -176,7 +178,7 @@ export function defenseSlice(active) {
   // so print and screen can never drift (pdf-4).
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the crisis
   // page keeps the full text.
-  const militaryEntry = stress.find(x => DEFENSE_STRESS_STATUS[x?.type]);
+  const militaryEntry = leadingCrisisOf(stress.filter(x => DEFENSE_STRESS_STATUS[x?.type])) || undefined; // ROUND 2 (5): the one that leads, by rank; the page names every one
   const militaryStress = militaryEntry ? { ...militaryEntry, summary: crisisSummaryForSurface(militaryEntry, s?.name, 'defence', undefined, pickKeyOf(s, s?.name), s) } : militaryEntry;
 
   // Criminal architecture. Operations come from the safety profile's criminal

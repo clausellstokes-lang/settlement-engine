@@ -1,0 +1,172 @@
+# Round 2, force: STATE
+
+Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: the last commits of lane/slips-defence-2026-12-25 (0b3d1abc) and lane/slips-power-2026-12-25 (fd6e05d8), both at their END, and through them the join as they had it. The join has gone on since; it meets this lane in npcData.js, linesSaidAnew.js, npcInteriorityRead.js and linesThatFit.js. Keep the meaning of both sides there. The list is force.md beside this file.
+
+## What stands
+
+- 1: cured. lawBand.js holds the band at "weak" at most where nobody enforces the law and the safety word is below Moderate, and at "strained" at most where a crisis has split the rule or the seat stands empty. The clause, the Foundations row and the lines that ask the band read it. No score moves.
+- 2: cured. src/domain/display/whoJudges.js is the one reader of who settles a quarrel where no court sits: the government's own box, the reeve's house, or a card that says so. The lines ask it where they are printed (defenceTruths.js, guardLineUnderTheLaw.js).
+
+- 3: cured. forceTruths.js names organized crime only where the page says that crime is organized; the chair's line stands letter for letter.
+- 4: cured. Under a siege, an occupation or a press of creatures the threats say what is (forceTruths.js :: invasionNow, beastsNow). The pool lines in the conditional carry the marks no crisis: under_siege, occupied, and five plain lines speak in a siege.
+- 5: cured at the print (crisesShown.js): the Defence page, the book and the journal name every crisis; the head of a dossier, the Library's line and the desk take the one that leads by rank. src/components/map is left alone, and so are the forge's readers.
+- 6: cured in print. facts/worksManned.js asks whether the people there are could man the works; where they could not, the badge reads "Lightly defended" at most and the marks for creatures and war Weak at most. The record is not written and no score moves.
+- 7: cured. The hireling hall is out of the safety lines, the card of military contracts and "for hire". The scores read what they read. Left: a mercenary quarter still asks for a hireling hall before it (spatialData.js), the ladder of the halls, and whom a crisis moves (crisisMoves.js): none of them says that the hall fights.
+- 8: cured. people/linesOfVolunteers.js holds one twin for every line of a paid force, chosen by orderForceOf after the same draw, and asked again at the print, through the card's whole row (cardPlaceShown.js :: cardRowShown). No pay is cut where nobody is paid. One member the list had missed: the guard's own line called a militia underpaid (guardLineUnderTheLaw.js :: wagesOfNobody).
+- 9, 10: cured by marks alone. For 10 one mark stands beside the list's: no crisis: unrest, for a revolt or an insurgency is trouble that has come.
+- 11: most of it stood cured by lane/slips-place-2026-12-25; the lines of the safety profile are now written whole for the many, and one that had no row ("Offenders the hall catches") has one. The rows stand in oneHouseOrMany.js, which that lane holds.
+- 12: cured, the one label.
+- 13: cured by the threat's line, and the desk's line gives way in a siege.
+
+## The second reading (2026-12-26)
+
+Eight cures after the chair's readers. Each has its row in the sweep, at a birth or after a change; six rows and the frontier row were seen red without the cures.
+- 1 (class 6): facts/monsterFrontier.js reads the creatures' mark as it is printed (defenceAsManned), so no line says that nothing threatens an open place beside a Weak mark in frontier country. What a person
+  dislikes of the place (personGrounds.js) and the cause of a quarrel over beasts follow the same answer; nothing after them needed a cure.
+- 2 (class 4): under an occupation the occupiers hold the works. invasionNow names them before a siege, beastsNow says its first sentence alone, and seven lines of the pools about a siege bear no crisis: occupied.
+- 3 (class 7): where no force stands, "the local guard" gives way to the line of a place that keeps none (forceTruths.js :: guardAsItStands), and the clause on the gates names no guard (gatesAsTheyStand, said
+  after the page has answered it for the houses it shows). The writer in safetyProfile.js is left as it is. The ready lines of the editing page follow; the eight ready lines of a "local guard" are offered by nobody now.
+- 4 (class 5): crisesNamed takes the crises alone and names them itself, a maker's own by its label; the page, the book and the journal hand over the same list.
+- 5 (class 2): in a small place a religious government's judge is the priest (council), the assembly, the steward or the lord and the lady; the priests stay for a town and a city.
+- 6 (class 6): a citadel with no wall beside it is called a citadel, with no word on length.
+- 7: stabilityWords.js :: stabilityShown is the one reader of the word on order as it is printed: beside a badge that says the place lies open, "Ordered (strong military presence)" gives way to what the writer
+  says without that arm. The Power page and its drawn line, the head of the Overview, the guide, the book, the journal, the lines of the powers and the words handed to the narrator read it. The stored word stays.
+  power/stabilityUnderLegitimacy.js went to src/domain/facts, handed on under its old name. Not changed: the arc of the likely future (simulationSpine.js), which says nothing of the word "Ordered".
+- 8: this file: sentence 52, and the count of what a hireling hall alone no longer sells.
+
+## What is next
+
+Nothing of the list. What is left, and why:
+- 6: in settled country the mark for creatures still reads high where the people are too few, as RULING G22 has it.
+- 1: a small volatile place with a split rule can still print "stretched but standing", which the list allows.
+- 5: the map keeps its own reader of the one crisis (src/components/map is left alone).
+- 7: a mercenary quarter still asks for a hireling hall before it stands (spatialData.js).
+
+## What is red and why
+
+Compared by name with the start commit 72c291af. Red there too, and not touched by this lane: bar5SafetyLawBand (b), powerKindNameReads (its two rows: seatState.js, ownLineHolds.js, factionDynamics.js),
+stateProseKernel (the counts of pools by size), worldFactRederive A7, tailTies3Batch1 KEEP (a), tailExportsPdf2Batch2 (one row of coal; green since the last merge), groveCircleSixSurfaces, storedHookShown (three).
+Red there too, in the wider lists: cultureTrueGrid.owner, proseComposed.walker, proseDrawnAnchors.walker, proseWaveGate.walker (the count of units), finalRecordCensus, corpusCureGuards (five towns of the economy
+desk), changeLogMakerAlone, presumedThings.walker, proseMoveGrammar.walker, dossierWordsHold, organicPeopleTowns, observedShapeReaders.walker, goldenViewModel, magicAudience, magicMeasuresApart,
+dossierStateProseProjection (the pinned measures of the corpus), fortuneLawSafety, presumptionClasses.walker, proseWiringCensus.walker, samenessHideable.walker, usageCodes.walker, safetyReaderBytes,
+dossierPhoneFloorAllViews, governingModifierSurfaces, pageCensus.walker, pdfCureIncomeMixServed, titleKeyDoor127, labelJoins, searchResultsAsPage, aboutTown, sampleWordsShown, sessionNoticesReadThePage.
+Red there too, met at the second reading: cultureTrueGrid.players, tailCrisisBatch2. Red by lane/reports as it came with the last merge: aiFallbackTotality (the surface log-client-error has no driver).
+Red by lane/last-small as it came with the same merge: recordBatteryReceiptOnly, for its settlements that needed review need none since that lane's 55dbfc9a. Whoever holds the test may want a planted fault there.
+They were compared by name; where such a test pins a count or a print of the page, this lane's lines move the figure further.
+NEW BY THIS LANE, and left for the chair, for its register may only shrink: factLayers.walker, POOLS. Three pools of the Defence page now ask a fact of a later layer: DS-DEF-11 WALLED-STRAINED (force: paid,
+force: volunteers), DS-DEF-2 Economic Survival: WEAK (force: paid) and DS-DEF-5 garrison PRESENT (danger coming). They are asked at the print, never at a draw. Its READERS arm is red at the start commit too.
+
+Lists and recorded pages this lane moves, left for the chair: presumptionClasses.register.json and presumedThings.widened.register.json, dossier-prose-manifest-golden.json, goldenViewModel's snapshot, the
+voice baselines, generator-golden-master (words of the cards of a force that is not paid).
+
+Set to the new truth, each with its reason beside it: bar5LawBandFloor, bar5SafetyLawBand, defenseStateProseDesk (DS-DEF-8), engineChunkLazy (the path of the stress rank), dossierBarLive, dossierBarOneRow,
+galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), proseWiringCensus.walker (one field root more), powerKindNameReads and domainGeneratorsBoundary (a file that moved, an edge that went), dossierStateProseProjection (one block more that asks for a threat), samenessHideable.houseReadings.json (one row less: a line asks for volunteers now, not for a militia).
+
+## The built site
+
+The start commit does not boot: two chunks wait for each other (engine-shared-lazy and coherence-lazy). The lanes that own the leaves have pinned them in vite.config.js, and this lane's own pins came out
+again. What stays of this lane there: the rank of the crises is data (src/data/stressPriority.js), and its rule names that path. The build passes and the smoke passes with every chunk begun.
+
+## How to run the proof again
+
+npx vitest run tests/domain/coherence tests/components/round2ForceLines.test.jsx
+npx vitest run tests/domain/townEdit tests/property/espionageRiderDormancyFence.test.js
+npx vite build, then node scripts/boot-smoke.mjs --dist dist
+
+No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and the card of military contracts that rested on a hireling hall.
+
+What was run where: after the second reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
+number has not moved), every test of the first list that had been red, types, strict types, lint, the build and the smoke. The wider list of the first turn ran before the last merges.
+Births made with the eight cures and without them are the same to the letter.
+
+## Lines changed in files that another lane holds
+
+oneHouseOrMany.js (slips-place), defenceTruths.js, guardLineUnderTheLaw.js, threatAssessment.js, crimeKindsShown.js, safetyProfile.js (slips-defence), cardPlaceShown.js,
+linesSaidAnew.js, npcStructure.js (slips-power), computeActiveChains.js (slips-economy: one word out of one row). At the merge with slips-power the crew's line took its position
+from that lane and its limit from the defence lane; "Finds it hard to argue for paying hired companies." stands in the defence lane's words.
+
+## Beyond words, for the owner to strike
+
+- 6: a badge and two marks are printed lower than the record holds them, only where the people there are are fewer than half the least people of the size the works are built for.
+- 1: the mark "Law and order" is printed lower where nobody enforces the law, or nobody holds the rule.
+- 7: at a birth, a card of military contracts that rested on a hireling hall alone is not made, and a city whose only house of the kind is a hireling hall sells one service fewer abroad.
+- the word on stability is printed lower than the record holds it, only beside a badge that is (the second reading, 7).
+
+## Every new sentence
+
+"{judge}" is whoever the page says settles quarrels: the priest, the priests, the lord, the lady, the warden, the elders, the assembly, the headman, the headwoman, the overseer,
+the heads of households, the one who leads here, whoever holds the seat, or the reeve by the title the page gives. "{force}" is the garrison, the militia, the watch or a hired company.
+"the walls" is "the palisade" where that is what stands, with its verb.
+
+Defence, crime and public order, and the kinds of crime:
+1. Quarrels go to {judge}, but no court or gaol stands behind the judgement. (With a gaol: but no court stands behind the judgement.)
+2. A dispute can go to {judge}, but no court stands behind the answer.
+3. Not everyone waits for a judgement, and people keep only what they can defend.
+4. Residents protect themselves through community networks.
+5. Residents protect themselves through their neighbours.
+6. The mercenary company behaves like a gang.
+7. Offenders are tried at the court, though that has not kept organized crime out.
+Defence, the guard:
+8. When a quarrel turns violent, the neighbours step in, and {judge} settles it.
+9. There is no watch. Quarrels go to {judge}; for the rest, people look after themselves and their own.
+10. A quarrel can still go to {judge}, but few heed the answer.
+11. A quarrel goes to {judge}, and most are settled before they come to blows. (And: {judge} has the last word.)
+12. Offenders who are caught go before the court; there is nowhere to hold them after. (The first four words are new.)
+13. Offenders the adventurers' guilds catch go before the court; there is nowhere to hold them after. (The same, for several guilds.)
+14. The citizen militia is poorly equipped: these are volunteers with day jobs, not soldiers.
+15. The citizen militia is disciplined but short of gear and of hands.
+Defence, internal security (letter for letter from the list):
+16. Violence and theft are the main danger here.
+Defence, invasion and war:
+17. {Force} is holding the walls against the siege. (Too few people for them: with too few people for their length.)
+18. There are no walls, so {force} has to hold off the siege in the open.
+19. The walls are held against the siege by people nobody has trained.
+20. The occupiers already hold the place, and the walls with it. (No walls: The occupiers already hold the place.)
+21. There are walls and a garrison, but too few people live here to man walls of this length. (No garrison: There are walls, but.)
+22. There is a palisade and a garrison, but too few people live here to fill the garrison's posts. (No works: There is a garrison, but too few people live here to fill its posts.)
+23. Walls stand, and the watch would have to hold them. (Or: A palisade stands, and the watch would have to hold it.)
+Defence, beasts and monsters:
+24. Creatures are pressing on the place now.
+25. {Force} meets them from the walls.
+26. There are no walls, so {force} has to meet them in the open.
+27. The walls stand, but nobody is organized to man them.
+28. There are no walls, and nobody is organized to meet them. (A charter hall alone: There are no walls.)
+29. The charter hall sends specialists against the worst of them.
+30. There are walls against the creatures, but too few people live here to watch their whole length.
+31. There is a garrison against the creatures, but too few people live here to fill its posts.
+Defence, the pools, under a siege:
+32. {settlement} is meeting the siege with just enough to defend itself. (DS-DEF-1, readiness ADEQUATE)
+33. {settlement} is weakly defended. (WEAK; under an occupation too, where the page does not print it)
+34. {settlement} has very little to defend itself with. (CRITICAL; the same)
+35. The fighters at {settlement} are meeting the siege with no wall to stand behind. (DS-DEF-2, force with no walls)
+People, a commander of volunteers:
+36. Keeps order with neighbours who have less time to give, and there is more trouble to stop.
+37. Cannot ask much of people who have their own work to do.
+38. Leads a squad that is short of gear and hands.
+39. Hide how short of gear and hands their squad has become before someone tests it.
+40. Keep the drills and the patrols going, and the old hands in charge of them.
+41. Cannot get the gear or the say that worse trouble would call for.
+42. Commands those under arms; the work is the rounds, the roll and the gear.
+43. Needs the council's leave for more hands or more gear, and seldom gets it.
+44. Commands those under arms, some of whom take money from criminals.
+45. Find out which of their own people are on the take, before the payers notice.
+46. Leads a squad in a force where some are known to take bribes.
+47. Must keep the citizen militia fed and armed on what the seat allows. (The house's own name.)
+Services and plot hooks:
+48. The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer.
+49. Someone wants a dispute settled, and does not trust the guild to do it fairly. (Or whoever the old line named.)
+The head of a dossier, the map's palette and its gazetteer:
+50. Embattled region
+Defence, the crises:
+51. Active crises: Famine, under siege (every crisis in force, A to Z; one crisis is said as before)
+Defence, crime and public order (missed above):
+52. There is a working court, and thieves know it.
+The second reading:
+53. {Force} is holding the citadel against the siege, with too few people to man it.
+54. There is a citadel, but too few people live here to hold it. (With a garrison: There is a citadel and a garrison, but too few people live here to man them.)
+55. There is a citadel against the creatures, but too few people live here to hold it.
+56. Everyone comes in by the gates. (By the water: Everyone who comes by road comes in by the gates.) (The end of the older sentence is taken off.)
+57. There are gates, but smugglers have ways in beneath the walls.
+58. There is no watch, only a court. (The writer's own first sentence, alone.)
+59. Nobody from here is paid to keep order; the occupiers see to that themselves. (The same.)
+"the walls" is "the citadel" too, where a citadel stands alone. {judge} may be the steward.

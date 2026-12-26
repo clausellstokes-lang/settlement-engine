@@ -1,0 +1,101 @@
+/**
+ * domain/display/stateProse/defenceLineDisqualifiers.js: THE DEFENCE DESK'S LINES AND THE FACT THAT MAKES EACH FALSE
+ * (ROUND 1, defence, 2026-12-25; docs/chair/2026-12-25/round-1/defence.md). The form is `crimeLineDisqualifiers.js`'s: a line is in its
+ * pool unless something about the place makes it false, and it is struck at the draw, so the kernel chooses among the lines that
+ * hold and a place no declaration touches draws as before. Each line is named by its block, its pool, its `vid` and the words it opens
+ * with. The facts are read once, in `display/defenceTruths.js`, off the record the page is handed.
+ *
+ * Pure: no randomness, no clock, no write.
+ * @enforced-by tests/domain/coherence/round1Defence.test.js
+ */
+import { defenceTruthsOf } from '../defenceTruths.js';
+import { corpusAdmittingLines } from './crimeLineDisqualifiers.js';
+
+/** @typedef {ReturnType<typeof defenceTruthsOf>} Truths */
+export const DEFENCE_LINE_FACTS = Object.freeze({
+  'no law to fear': (/** @type {Truths} */ f) => !f.lawFeared,
+  'small dealing': (/** @type {Truths} */ f) => f.smallDealing,
+  'a way in by water': (/** @type {Truths} */ f) => f.byWater,
+  'an open harbour': (/** @type {Truths} */ f) => f.openHarbour,
+  'no open harbour': (/** @type {Truths} */ f) => !f.openHarbour,
+  'a toll taken': (/** @type {Truths} */ f) => f.toll,
+  'no toll taken': (/** @type {Truths} */ f) => !f.toll,
+  'a prize': (/** @type {Truths} */ f) => f.prize,
+  'a poor place': (/** @type {Truths} */ f) => f.poor,
+  'a place that is not poor': (/** @type {Truths} */ f) => !f.poor,
+  'nobody paid to defend': (/** @type {Truths} */ f) => !f.paidForce,
+});
+
+/** @param {string} opens @param {keyof typeof DEFENCE_LINE_FACTS} falseWhere */
+const line = (opens, falseWhere) => Object.freeze({ opens, falseWhere });
+
+/** @type {Readonly<Record<string, Readonly<Record<number, Readonly<{ opens: string, falseWhere: keyof typeof DEFENCE_LINE_FACTS }>>>>>} */
+export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
+  // 3: strong by land, beside "any ship can sail in"
+  'DS-DEF-1::readiness STRONG': Object.freeze({
+    2: line('What {settlement} can field and what {settlement} has built', 'an open harbour'),
+    3: line('The town does not spend much time thinking about being attacked', 'an open harbour'),
+    4: line('Nothing presses {settlement} at present', 'an open harbour'),
+    9: line('{settlement} is well defended on the land side', 'no open harbour'),
+  }),
+  // 4: nobody met on the way in, beside a toll
+  'DS-DEF-1::readiness CRITICAL': Object.freeze({
+    3: line('You can walk into the centre of {settlement} without being stopped', 'a toll taken'),
+  }),
+  // D2: not worth an army's season, beside a prosperous place
+  'DS-DEF-1::strategic value LOW': Object.freeze({
+    1: line("Nothing at {settlement} is worth an army's season", 'a prize'),
+    2: line('{settlement} is not a prize', 'a prize'),
+    3: line('People at {settlement} know the town is not worth taking', 'a prize'),
+    4: line("Nothing at {settlement} was worth an army's season", 'a prize'),
+  }),
+  'DS-DEF-2::Invasion & War: walls AND professional garrison': Object.freeze({
+    1: line('{settlement} keeps paid soldiers behind its walls', 'an open harbour'),
+    2: line('Approaching {settlement}, you see the walls', 'an open harbour'),
+    3: line('People at {settlement} believe the town could be held', 'an open harbour'),
+    5: line('An army that came by land would pay dearly', 'no open harbour'),
+  }),
+  'DS-DEF-2::Invasion & War: neither walls nor force': Object.freeze({
+    3: line("The town's plan for an army is to not be interesting to one", 'a prize'),
+  }),
+  // 1: a ring that keeps the peace for fear of the law
+  'DS-DEF-4::structure organized': Object.freeze({
+    1: line('Crime at {settlement} is organized. Whoever runs it decides', 'no law to fear'),
+    4: line("The people who run {settlement}'s crime put down any violence", 'no law to fear'),
+  }),
+  // 2: a few dealers hold no routes; the structure's note says what they are, and no line of a crime pool is added
+  'DS-DEF-4::structure semi-organized': Object.freeze({
+    1: line('The criminals at {settlement} work together well enough', 'small dealing'),
+    2: line('Everyone at {settlement} knows someone takes a cut', 'small dealing'),
+    7: line('No one boss runs the crime at {settlement}', 'small dealing'),
+  }),
+  'DS-DEF-5::walls PRESENT': Object.freeze({
+    3: line('The town has a wall, and its day starts when the gates open', 'a way in by water'),
+    5: line('The wall around {settlement} turns back a wandering beast', 'a toll taken'),
+  }),
+  'DS-DEF-5::walls ABSENT': Object.freeze({
+    1: line('{settlement} is unfortified. It has no perimeter', 'a toll taken'),
+    2: line('You can walk into {settlement} from any direction', 'a toll taken'),
+    4: line('Nobody guards the way into {settlement}', 'no toll taken'),
+  }),
+  // 7: a lack told as a choice, in a place that has not the money
+  'DS-DEF-5::militia PRESENT (no garrison)': Object.freeze({
+    3: line('{settlement} could keep soldiers and does not', 'a poor place'),
+    4: line('{settlement} has no money for paid defenders', 'a place that is not poor'),
+  }),
+  'DS-DEF-11::UNWALLED-LARGE': Object.freeze({
+    1: line('Places as big as {settlement} usually raise a wall of stone', 'a poor place'),
+    2: line('{settlement} spends nothing on a wall', 'a poor place'),
+    3: line('{settlement} has no wall, and no money to raise one', 'a place that is not poor'),
+  }),
+  // 6: the paid are fewer, and do not turn out by the season
+  'DS-DEF-11::WALLED-STRAINED': Object.freeze({
+    8: line("Fewer are kept on {settlement}'s defences each season", 'nobody paid to defend'),
+  }),
+});
+
+/**
+ * The corpus as one place may draw a block of the defence desk. @template T @param {T} corpus @param {string} blockId
+ * @param {unknown} settlement the record the page is handed @returns {T}
+ */
+export const corpusAdmittingDefenceLines = (corpus, blockId, settlement) => corpusAdmittingLines(corpus, blockId, defenceTruthsOf(settlement), DEFENCE_LINE_DISQUALIFIERS, DEFENCE_LINE_FACTS);

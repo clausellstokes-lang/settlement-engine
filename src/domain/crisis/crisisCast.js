@@ -25,7 +25,7 @@
  * Pure: no store, no React, no I/O, no rng.
  */
 
-import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js'; import { waverersApartFrom } from './castApart.js';
+import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js'; import { castHeldApart, waverersApartFrom } from './castApart.js';
 import { GEN_TO_PULSE_TYPE } from '../stressorPicker.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { governingFactionOf } from '../rulingPower.js';
@@ -1337,7 +1337,7 @@ export function parseCastRoles(value) {
 export function effectiveCastOf(settlement, entry) {
   const engine = entry?.cast || null;
   const record = entry?._userEdits?.[CAST_EDIT_PATH];
-  if (!record) return { cast: engine, edited: false };
+  if (!record) return { cast: castHeldApart(engine, settlement?.npcs), edited: false };
   const npcs = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
   const factions = factionsOf(settlement || {});
   const houses = Array.isArray(settlement?.institutions) ? settlement.institutions : [];

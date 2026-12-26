@@ -56,7 +56,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
   const defence = defenceOf({ institutions });
   // COHERENCE-AGREE: the mercenary atom is the home's too (priorityHelpers' own list of names named
   // "a mercenary company" in towns whose defence record lists none).
-  const inst    = { ...flags.inst, hasWalls: defence.walls, hasWatch: defence.watch, hasGarrison: defence.garrison, hasGates: defence.gate, hasMilitia: defence.militia, hasMercenary: defence.mercenary }, courthouse = defenseFactsOf({ institutions }).hasCourthouse, small = SMALL_PLACES.includes(tier), tiny = TINY_PLACES.includes(tier), rosterRecord = { institutions }; // UPKEEP-8: the home's narrower court fact; the census's small places
+  const inst    = { ...flags.inst, hasWalls: defence.walls, hasWatch: defence.watch, hasGarrison: defence.garrison, hasGates: defence.gate, hasMilitia: defence.militia, hasMercenary: defence.mercenary, hasCharterHall: defenseFactsOf({ institutions }).hasCharter }, courthouse = defenseFactsOf({ institutions }).hasCourthouse, small = SMALL_PLACES.includes(tier), tiny = TINY_PLACES.includes(tier), rosterRecord = { institutions }; // UPKEEP-8: the home's narrower court fact; the census's small places
   // CENSUS-1e unit 2 (Appendix B item 23, the inline T branches): each line CENSUS-5b declared in
   // SAFETY_LINE_SIBLINGS (below) resolves at the branch that prints it, against the live roster's
   // facts — the original where the record holds its atom, else its twin. Draw-free.
@@ -322,8 +322,8 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     // enforcement is "present": the neighbours keep order (the tab's own "Nobody here is paid to keep order").
     const force = inst.hasGarrison ? 'garrison' : inst.hasWatch ? 'watch' : inst.hasMilitia ? 'militia' : 'none';
     const slot = (/** @type {string} */ id, /** @type {ReadonlyArray<{ text: string }>} */ pool) => safetyDescSlot(`safe.${id}`, pool, institutions, tier, config); // each sentence slot from its pool
-    const wallNote = inst.hasWalls && inst.hasGates ? ' The walls keep most trouble outside.' : ''; // AR-5: F5's gate home (defence.gate), as the Very-safe band reads it
-    const courtNote = inst.hasCourtSystem && courthouse ? ' With a working court, organized crime treads carefully.' : ''; // UPKEEP-8: a court named only where a courthouse stands
+    const wallNote = inst.hasWalls && inst.hasGates ? slot('walls', SAFE_WALLS) : ''; // AR-5: F5's gate home (defence.gate), as the Very-safe band reads it
+    const courtNote = inst.hasCourtSystem && courthouse ? slot('court', SAFE_COURT) : ''; // UPKEEP-8: a court named only where a courthouse stands
     safetyDesc = `${slot('opening', SAFE_OPENING)} ${slot(`force.${force}`, SAFE_FORCE[force])} ${slot('risk', SAFE_RISK)}; ` +
       `organized crime has ${footholdWord(hasCriminalOrg || flags.inst.hasCriminalInst || institutions.some((i) => /gambl/i.test(String(i?.name ?? ''))))}.${courtNote}${wallNote}`; // TAIL-DISPLAY-CIVIC-4 (V10): safetyLineTruth.js
   } else if (effectiveSafety >= 1.2) {
@@ -487,7 +487,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       ? ' The guild is careful. It keeps well away from violence, so it is hard to bring to court.'
       : inst.hasCourtSystem // COHERENCE-AGREE: a court and no prison is not "no court"
       ? lineText({ text: ' With nowhere to hold the guilty, it hardly troubles to hide.', needs: ['court'], excludes: ['prison'] })
-      : ' There is no reliable court to fear, so it hardly troubles to hide.';
+      : ' There is no court to fear, so it hardly troubles to hide.'; // ROUND 1 (1)
     crimeTypes.push({
       type: 'Organized guild crime',
       desc: `The thieves' guild is rich and well run. It takes protection money, smuggles, and does jobs for whoever pays.${courtNote}`,
@@ -527,7 +527,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const prosecuteNote = inst.hasPrison && inst.hasCourtSystem
       ? ' Smugglers do get caught and tried at the court, so the network is careful.'
       : inst.hasPrison
-      ? ' Offenders can be jailed, but with no reliable court it seldom happens.'
+      ? ' Offenders can be jailed, but with no court it seldom happens.'
       : inst.hasCourtSystem // COHERENCE-AGREE: a court and no prison is not "no court"
       ? lineText({ text: ' With nowhere to hold the guilty, a smuggler who is caught pays a fine at worst.', needs: ['court'], excludes: ['prison'] })
       : ' With no court or prison, a smuggler who is caught pays a fine at worst.';
@@ -574,7 +574,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
         ? ' Offenders are tried at the court, and that keeps organized crime from taking hold.'
         : inst.hasCourtSystem // COHERENCE-AGREE: a court and no prison is not "no court"
         ? lineText({ text: ' With nowhere to hold the guilty, most offenders get away with it.', needs: ['court'], excludes: ['prison'] })
-        : ' There is no reliable court or prison, and most offenders get away with it.';
+        : inst.hasPrison ? ' There is no court, and most offenders get away with it.' : ' There is no court or prison, and most offenders get away with it.';
       crimeTypes.push({
         type: 'Background crime',
         desc: `Petty theft, small frauds and chance violence go on all the time. No single dominant organization is behind them, only people who have too little.${courtNote}`,
@@ -1131,7 +1131,7 @@ const ENFORCEMENT_STRUGGLES = ' Enforcement struggles to distinguish survival cr
 // ─── PLACE-1 (2026-11-20): the safety line's sentence slots, each from its declared pool (at the end, so no line above moves) ───
 // UPKEEP-14 (the chair's ruling (f), the bar's #166 #218) stands in the pools: a thorp's or a hamlet's Moderate line names no
 // areas, main paths or corners (`TINY_MODERATE`, index 0 its line of then); the village-and-up slots are the others.
-import { pickVariantMixed } from '../kernel/proseHash.js'; import { MIXED_CORNERS, MIXED_FORCE, MIXED_OPENING, MODERATE_WALLS, SAFE_FORCE, SAFE_OPENING, SAFE_RISK, TINY_MODERATE, UNSAFE_ADVICE, UNSAFE_GARRISON, UNSAFE_OPENING, UNSAFE_WALLS, UNSAFE_WATCH } from '../data/safetyDescLines.js'; // one line: the file's line ceiling (max-lines)
+import { pickVariantMixed } from '../kernel/proseHash.js'; import { SAFE_COURT, SAFE_WALLS, MIXED_CORNERS, MIXED_FORCE, MIXED_OPENING, MODERATE_WALLS, SAFE_FORCE, SAFE_OPENING, SAFE_RISK, TINY_MODERATE, UNSAFE_ADVICE, UNSAFE_GARRISON, UNSAFE_OPENING, UNSAFE_WALLS, UNSAFE_WATCH } from '../data/safetyDescLines.js'; // one line: the file's line ceiling (max-lines)
 
 /**
  * ONE SENTENCE SLOT OF THE SAFETY LINE (PLACE-1, the owner's order of 2026-11-20 on the sameness fault;

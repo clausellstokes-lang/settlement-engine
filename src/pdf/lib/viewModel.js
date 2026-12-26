@@ -22,6 +22,7 @@
  */
 
 import { flag } from '../../lib/flags.js';
+import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
 import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
 import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
@@ -233,7 +234,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
   const factions = s?.powerStructure?.factions || [];
   const npcs = (s?.npcs || []).slice().sort((a, b) => (b?.power || 0) - (a?.power || 0));
   const top4 = npcs.slice(0, 4);
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const ec = s?.economicState || {};
   const stress = stressArray(s).filter(Boolean);
 
@@ -292,7 +293,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
 
 function identitySlice(s, canonical = s) {
   const ec = s?.economicState || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   // A+ P1.8: source food via the shared deriveFoodBalance (clamped, screen-parity),
   // not the raw unclamped metrics.foodBalance — the anchor mirrors DailyLifeTab, so
   // it must show the same number the screen + the PDF overview do (one source per fact).
@@ -375,7 +376,7 @@ function overviewSlice(active, ai, useAi) {
     hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
   const ec = s?.economicState || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const sp = ec?.safetyProfile || {};
   const v = s?.economicViability || {};
   const ra = s?.resourceAnalysis || {};
@@ -412,7 +413,7 @@ function overviewSlice(active, ai, useAi) {
     viability:          v?.viable,
     viabilityVerdict:   v?.verdict || null,
     viabilitySummary:   viabilitySummaryFor(s),
-    stability:          s?.powerStructure?.stability || null,
+    stability:          stabilityShown(s) || null,
     stress,
     tensions,
     conflicts,
@@ -549,7 +550,7 @@ function powerSlice(active) {
     factions,
     distribution,
     totalPower,
-    stability:       s?.powerStructure?.stability || null,
+    stability:       stabilityShown(s) || null,
     recentConflict:  s?.powerStructure?.recentConflict || null,
     legitimacy:      s?.powerStructure?.publicLegitimacy || null,
     // The engine emits breakdown as an object map ({ factor: delta }); normalize
@@ -611,7 +612,7 @@ function houseMarkOf(s, houseName) {
 function viabilitySlice(active) {
   const s = active || {};
   const v = s?.economicViability || {};
-  const dp = s?.defenseProfile || {};
+  const dp = defenceAsManned(s) || {};
   const stress = stressArray(s);
 
   // The engine doesn't emit stressConsequences / byDesignContradictions /
@@ -1064,3 +1065,4 @@ import { pricedText } from '../../domain/display/priceLines.js'; // at the end, 
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { stabilityShown } from '../../domain/display/stabilityWords.js'; // ROUND 2 (force): the word on order beside the badge as printed

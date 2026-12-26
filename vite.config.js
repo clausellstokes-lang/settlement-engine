@@ -487,7 +487,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/seat/majorPowers.js',
   '/src/domain/institutions/houseBonds.js',
   // The same ring (2026-12-25): a person's want on the prices reads the ventures and the houses' names, which ride here; a generator reads it too.
-  '/src/domain/display/wantOnPrices.js',
+  '/src/domain/display/wantOnPrices.js', '/src/domain/seat/ownLineHolds.js', // the second: a power's own line, weighed by the facts that ride here, for powerStrata.js and for the generators
   '/src/domain/display/institutionSentenceNoun.js',
   // The answers of the houses are read by the engine alone, and read the law of fortune: by the derivation they stood for a first-load file and
   // drew fortuneLaw.js into the first-paint closure (tests/build/engineChunkLazy.test.js, FORTUNE U6).
@@ -1323,7 +1323,7 @@ export default defineConfig({
           // its outside consumer is components/new/generalDeskRead.js, whose
           // 21,497 B chunk had to fetch the engine to read it. Zero imports, so
           // the chunk cannot drag anything. MUST stay before /src/generators/.
-          if (id.includes('/src/generators/stressPriority.js'))
+          if (id.includes('/src/data/stressPriority.js') || id.includes('/src/generators/stressPriority.js')) // its home is the data since ROUND 2, force (5)
             return 'stress-priority';
 
           // ══ FIX-B2, THE MED PAIR (TOOL-12 moves 2 and 3) ═════════════════

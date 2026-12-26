@@ -211,7 +211,7 @@ const CRIM_STRUCTURE_DATA = Object.freeze({
 export function deriveCriminalStructure(settlement) {
   const r = settlement || {};
   const key = criminalStructureKeyOf(r); // TAIL-TIES-9 (T28): the key's ladder (and its reasons) lives in the crime fact's leaf
-  return key ? ringNoteUnderStreetFighting(diffuseUnderCoordinatedWave(headedPowerAmongRivals(ringNoteAmongRivalGangs(ringWithoutSeat(withRingVantage(CRIM_STRUCTURE_DATA[key], r), r), r), r), r), r) : null; // TAIL-DEFECON-D: no ring the record names; BAR3-DEFECON-2 (T28b): nor one ring among rival gangs
+  return key ? ringNoteUnderStreetFighting(diffuseUnderCoordinatedWave(ringNoteAsTheLawStands(headedPowerAmongRivals(ringNoteAmongRivalGangs(ringWithoutSeat(withRingVantage(CRIM_STRUCTURE_DATA[key], r), r), r), r), r), r), r) : null; // TAIL-DEFECON-D: no ring the record names; BAR3-DEFECON-2 (T28b): nor one ring among rival gangs
 }
 
 export { runningCriminalChains } from '../facts/criminalStructureKey.js'; // TAIL-TIES-9 (T28): moved verbatim to the crime fact's leaf
@@ -326,8 +326,8 @@ export function deriveSupportingCapabilities(settlement) {
   const court = courtOnRoster(r), prison = defenceOf(r).prison; // FAULTS-WATCH item 5: the prison read off the LIVE roster (the defence home), as the court is; not the stamped `compound.inst.hasPrison`
   // V6 (TAIL-DISPLAY-CIVIC-4, the chair's ruling of 2026-11-15): where no courthouse stands and a council or a town hall
   // hears the cases, the row names what stands (the council's bench), not a court.
-  const bench = court ? courtBenchOf(r) : null;
-  const courtWord = bench ?? 'Court';
+  const judges = judgesByNameOf(r), bench = court ? courtBenchOf(r) : null; // ROUND 1 (D1): the printed name says who judges
+  const courtWord = judges?.word ?? bench ?? 'Court';
 
   const caps = [
     {
@@ -406,9 +406,9 @@ export function deriveSupportingCapabilities(settlement) {
     {
       // W2-C-LEAVES-SIDE (the chair's #575): the court is read off the live roster (`courtOnRoster`, below), not the flag.
       label: 'Legal Infrastructure',
-      status: court && prison ? `${courtWord} + Prison` : court ? `${courtWord} only` : prison ? 'Prison only' : 'None',
+      status: (court || judges) && prison ? `${courtWord} + Prison` : court || judges ? `${courtWord} only` : prison ? 'Prison only' : 'None',
       color: court && prison ? '#1a3a5a' : court ? '#3a5a7a' : prison ? '#7a5a3a' : '#9c8068', score: null,
-      note: court && prison ? 'Wrongdoers can be arrested, tried and jailed.' : court ? 'Cases are heard; with no prison, the sentence can only be a fine or exile.' : prison ? 'People are jailed without a trial.' : 'No court sits here, and there is nowhere to hold an offender.',
+      note: (court || judges) && prison ? 'Wrongdoers can be arrested, tried and jailed.' : court || judges ? 'Cases are heard; with no prison, the sentence can only be a fine or exile.' : prison ? 'People are jailed without a trial.' : courtOfLaw('No court sits here, and there is nowhere to hold an offender.', r),
     },
     {
       label: 'Medical Readiness',
@@ -503,7 +503,7 @@ const READINESS_GATE_FOR = Object.freeze({
  */
 export function deriveDefenseReadiness(settlement) {
   const r = settlement || {};
-  const scores = r.defenseProfile?.scores || {};
+  const scores = defenceAsManned(r)?.scores || {}; // ROUND 2 (6)
   const gates = r.defenseProfile?.economicGates || {};
   /** @type {Record<string, number>} */
   const scoreFor = {
@@ -1000,7 +1000,7 @@ function ringNoteAmongRivalGangs(row, settlement) {
 }
 
 // ── BAR5-SAFETY (LAW 2's L2.law.collapsed, the audit's C42116; vetoable by the owner) ── at the END: no line above moves.
-import { diffuseNoteAsPrinted, fundingReasonAsPrinted, guardLineUnderTheForce, guardLineUnderTheLaw, safetyLineAsPrinted } from './guardLineUnderTheLaw.js'; // BAR6-CRIME: the four readers after the first
+import { diffuseNoteAsPrinted, fundingReasonAsPrinted, gatesAndTheWater, guardLineUnderTheForce, guardLineUnderTheLaw, safetyLineAsPrinted } from './guardLineUnderTheLaw.js'; // BAR6-CRIME: the four readers after the first
 import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the ledger on the owner's page, the stamp on a reader's
 /**
  * The guard assessment as printed: a line that says how a wrong is answered reads the law's band the page prints
@@ -1008,7 +1008,7 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the l
  * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @param {boolean} [shipped] a reader's copy: the save's finished sentence, where it carries one @returns {string}
  */
 function guardLineAsPrinted(text, settlement, audience, shipped = false) {
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : saidOfMany(organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience)), settlement)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : saidOfMany(organizedShown(gatesAndTheWater(/** @type {string} */ (guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience)), settlement)), settlement)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.
@@ -1022,7 +1022,7 @@ function guardLineAsPrinted(text, settlement, audience, shipped = false) {
 export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : saidOfMany(organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)), settlement)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : saidOfMany(organizedShown(gatesAndTheWater(/** @type {string} */ (safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)), settlement)), settlement)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety
@@ -1092,3 +1092,21 @@ function guardLineShippedOf(settlement, stored) {
   return typeof line === 'string' && line.trim() !== stored ? line.trim() : null;
 }
 import { saidOfMany } from './oneHouseOrMany.js';
+
+// ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
+import { courtOfLaw, judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
+/** (1) One ring where no law stands to be feared, or where violence is common all the same. */
+export const RING_WITH_NO_LAW_NOTE = 'One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money.';
+/** (2) A few people's dealing, and no gang. */
+export const SMALL_DEALING_NOTE = 'A few people here deal in stolen or forbidden goods. They hold no ground, and nobody rules them.';
+/**
+ * The structure's note as the law and the size of the trade let it stand: every vantage of the one ring says that it keeps violence down
+ * for fear of the law, and the loose structure's own note speaks of gangs, routes and streets.
+ * @param {{ key: string, label: string, color: string, bg: string, note: string }} row @param {DefenseDisplaySettlement} settlement
+ * @returns {{ key: string, label: string, color: string, bg: string, note: string }}
+ */
+function ringNoteAsTheLawStands(row, settlement) {
+  if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/i.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
+  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
+}
+import { defenceAsManned } from '../facts/worksManned.js'; // ROUND 2 (6)

@@ -1171,9 +1171,9 @@ const INSTITUTIONAL_SERVICE_MAP = [
     incomeLabel:'Education & Scholarship', exportable:true, color:'#1a3a7a' },
   // Military / Mercenary — requires substantial military infrastructure (city+)
   // TAIL-DEFECON-C (row 03905, the chair's ruling D1): a garrison or a city watch is not for hire; the service
-  // stands only where a company that hires out its swords stands too (`requiresAny`).
+  // stands only where a company that hires out its swords stands too (`requiresAny`). ROUND 2 (7): a hireling hall hires out porters.
   { patterns:['mercenary quarter','multiple garrison','professional city watch'],
-    requiresAny:['mercenary quarter','free company hall','hireling hall','hired blades'],
+    requiresAny:['mercenary quarter','free company hall','hired blades'],
     output:'Armed escort & mercenary hire', exportLabel:'Military contract services',
     incomeLabel:'Military Contracts', exportable:true, color:'#8b1a1a' },
   // Arcane

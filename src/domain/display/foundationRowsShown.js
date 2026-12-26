@@ -9,6 +9,7 @@
  * @enforced-by tests/pdf/foundationsChapter.test.jsx
  */
 import { activeConditionWords, conditionsSentence } from './conditionWords.js';
+import { defenceAsManned } from '../facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { foundationWord, deriveCausalState, variablePolarity } from '../causalState.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { offersFoodSurplus } from '../foodSurplus.js';
@@ -61,9 +62,21 @@ function healthOrientedScore(row) {
  *   - Food reads the food record's own word (`foodWordShown.js`), as the Overview prints it;
  *   - Public legitimacy reads the record's stored label, as the Power tab prints it;
  *   - Trade connectivity, under a siege in force, reads the crisis's own label.
- * @param {any} settlement @param {string} key @returns {string | null}
+ *   - ROUND 1 (D3): Defence readiness reads the readiness badge, the word the Overview and the Defence page print; criminal opportunity
+ *     is not Contained beside one ring that decides what crime goes on, or gangs that hold ground, read off the record of the
+ *     page itself (a reader's page withholds the row unless the owner shows its input); no authority is Adequate where the page says that no stable one governs.
+ * @param {any} settlement @param {string} key @param {string} [band] the row's band @returns {string | null}
  */
-function recordWordOf(settlement, key) {
+function recordWordOf(settlement, key, band = '') {
+  if (key === 'defense_readiness') {
+    const label = defenceAsManned(settlement)?.readiness?.label;
+    return typeof label === 'string' && label.trim() ? String(statusCase(label.trim())) : null;
+  }
+  const good = band === 'adequate' || band === 'surplus';
+  if (good && ((key === 'criminal_opportunity' && crimeHoldsGround(settlement))
+    || ((key === 'ruling_authority' || key === 'faction_power') && /no stable governing authority/i.test(String(settlement?.powerStructure?.stability ?? ''))))) {
+    return String(tokenCase(foundationWord(key, 'strained')));
+  }
   if (key === 'food_security') {
     const shown = foodWordShown(settlement);
     return shown ? String(statusCase(foodWordPrinted(shown.label))) : null;
@@ -116,7 +129,7 @@ export function foundationRowsShown(settlement, reader = false) {
         label: VAR_LABEL[key] || humanizeToken(key) || 'Recorded condition',
         band,
         score: typeof v.score === 'number' ? v.score : (model.scores?.[key] ?? null),
-        word: recordWordOf(settlement, key) || String(tokenCase(foundationWord(key, band))),
+        word: recordWordOf(settlement, key, band) || String(tokenCase(foundationWord(key, band))),
       };
     })
     // Pressures first: worst band, then worst polarity-oriented score, then by label.
@@ -135,3 +148,11 @@ export function foundationNotesOf(settlement) {
   const conditions = activeConditionWords(settlement);
   return [reliance.shown ? `Reliance on magic: ${reliance.word}` : '', conditions.length > 0 ? conditionsSentence(conditions) : ''].filter(Boolean);
 }
+
+/** One ring decides what crime goes on, or a gang's house stands (ROUND 1, D3). @param {any} settlement @returns {boolean} */
+function crimeHoldsGround(settlement) {
+  return criminalStructureKeyOf(settlement) === 'organized' || gangHousesOf(liveInstitutions(settlement)) > 0;
+}
+import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
+import { gangHousesOf } from '../crimeSignal.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';

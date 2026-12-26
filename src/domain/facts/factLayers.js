@@ -204,7 +204,7 @@ export const LEAVES = Object.freeze({
   }),
   // BAR5-SAFETY (L2.law.collapsed; amendment 5b; vetoable by the owner): the law's band as the Foundations row prints it, read
   // off the finished record (`lawBand.js`); read where a line prints (the guard assessment's one reader), never at a draw.
-  lawBand: home('lawBand', 4, ['activeConditions', 'config', 'defenseProfile', 'economicState.safetyProfile', 'history', 'institutions', 'powerStructure', 'stress', 'stressors']), // BAR5-BAND: the floor reads the crisis container (LB1 (b))
+  lawBand: home('lawBand', 4, ['activeConditions', 'config', 'defenseProfile', 'economicState.safetyProfile', 'history', 'institutions', 'npcs', 'powerStructure', 'stress', 'stressors']), // BAR5-BAND: the floor reads the crisis container (LB1 (b)); ROUND 2 (force, 1): who enforces it (`npcs`)
   // BAR6-CRIME (BRIEF-BAR6 (b) (d)): the crime wave's one reading (`lawBand.js :: crimeWaveStands`, the live tensions) and the
   // force that keeps order (`orderForce.js`: the live roster, the funded gate, the cast under arms); read where a line prints.
   crimeWave: home('crimeWave', 4, ['history']),
@@ -229,7 +229,7 @@ export const LEAVES = Object.freeze({
     note: 'its value reads the config, the roster, the income and the factions (layer 3); it touches the cast (layer 3), banked; '
       + 'it reads the crisis container (stress, layer 0) for a siege that bars the road to the next village\'s church (R2-CODE-B-SIDE item 7, 8b27458cd; declared at the line\'s merge, R2-CODE-B-7)',
   }),
-  beastsReadiness: leaf({ layer: 3, module: 'domain/facts/beastsReadiness.js', exported: 'beastsReadinessOf', call: 'record', reads: ['config', 'defenseProfile'] }),
+  beastsReadiness: leaf({ layer: 3, module: 'domain/facts/beastsReadiness.js', exported: 'beastsReadinessOf', call: 'record', reads: ['config', 'defenseProfile', 'institutions', 'population'] }),
   leaderLead: leaf({ layer: 3, module: 'domain/facts/leaderLead.js', exported: 'leaderLeadOfRecord', call: 'record', reads: ['powerStructure'] }),
   // ── layer 4: over the cast ──
   powersList: leaf({ layer: 4, module: 'domain/dossier/powerStrata.js', exported: 'derivePowerStrata', call: 'record', reads: ['powerStructure', 'config', '_config', 'economicState', 'institutions', 'npcs', 'stress', 'stressors', 'tier'],
@@ -245,7 +245,7 @@ export const LEAVES = Object.freeze({
   // BAR8-DESKS-DEF (12e): the common people press, or have risen, against those in charge, a live popular-uprising tension (`uprising.js`)
   uprising: home('uprising', 4, ['history']),
   // BAR6-DEFDESK (7a): the page itself prints the country's beasts as a threat (`monsterFrontier.js`: the config and the monster score)
-  monsterFrontier: home('monsterFrontier', 3, ['config', 'defenseProfile']),
+  monsterFrontier: home('monsterFrontier', 3, ['config', 'defenseProfile', 'institutions', 'population']),
   // SURVEY S-B (RULING S-B-1, 2026-11-28): nothing laid by, the Economic Survival row Weak or Critical (`nothingLaidBy.js`)
   nothingLaidBy: home('nothingLaidBy', 3, ['defenseProfile']),
   // S-D (the chair's ruling of 13:45 UTC, 2026-11-28): deep reserves, the same row Strong (`nothingLaidBy.js :: deepReservesShown`)

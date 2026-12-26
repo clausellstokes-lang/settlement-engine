@@ -8,11 +8,11 @@
  */
 import { generateSafetyProfile, settleCrimeLinesToSignal } from '../../../generators/safetyProfile.js';
 import { withGuardPaidFromDefence } from '../../../generators/economy/guardPaidFromDefence.js';
-import { getInstFlags } from '../../../generators/priorityHelpers.js';
 import { DEFENSE_HOOK_LINES } from '../../../data/readyLines/defenseHooks.js';
 import { GUARD_LINES } from '../../../data/readyLines/guard.js';
 import { ORDER_CRISIS_LINES, ORDER_LINES } from '../../../data/readyLines/publicOrder.js';
 import { defenceOf } from '../../facts/defence.js';
+import { defenseFactsOf } from '../../defense/defenseFacts.js';
 import { itemAt } from './past.js';
 import { asWords, linesHere, saidOver, seedOf } from './handful.js';
 
@@ -42,11 +42,10 @@ function orderLines(settlement, label) {
  */
 function guardLines(settlement, houses, stands) {
   const has = defenceOf({ institutions: houses });
-  const { inst } = /** @type {any} */ (getInstFlags(settlement.config || {}, houses));
   const label = String(stands.safetyLabel ?? '');
   const crisis = conditionsOf(label);
   const force = has.garrison ? (has.watch ? 'garrison and watch' : 'garrison') : has.watch ? 'watch' : has.militia ? 'militia'
-    : has.mercenary ? 'mercenary' : inst.hasCharterHall ? 'charter hall' : inst.hasMilitaryInst ? 'local guard' : 'nobody';
+    : has.mercenary ? 'mercenary' : defenseFactsOf({ institutions: houses }).hasCharter ? 'charter hall' : 'nobody'; // ROUND 2 (force, 7): walls or a hireling hall alone keep no guard
   const of = (/** @type {string} */ key) => linesOf(settlement, GUARD_LINES, key);
   if (crisis.includes('Occupation Curfew')) return of(force === 'nobody' ? 'nobody, occupied' : 'a force, occupied');
   if (force === 'nobody') return of(force);

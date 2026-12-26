@@ -111,7 +111,7 @@ export const GUARD_LAW_FRAMES = Object.freeze([
  * @returns {string}
  */
 export function guardLineUnderTheLaw(text, record) {
-  return familiesUnheld(guardLineUnderTheBand(guardLineSaidNow(text), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
+  return quarrelGoesToItsJudge(familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(guardAsItStands(hallAsItStands(guardLineSaidNow(text), record), record), record), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
 }
 
 /**
@@ -179,7 +179,7 @@ export const MILITIA_TURNS_OUT = lineText({ text: 'The militia turns out when ca
  * @param {string} text the stored line @param {unknown} record the settlement @returns {string}
  */
 export function safetyLineAsPrinted(text, record) {
-  let out = String(text ?? '');
+  let out = strangersKnownByNobody(courtSaidByItsName(crimeNamedAsItStands(hallAsItStands(String(text ?? ''), record), record), record), record);
   const m = FOOTHOLD.exec(out);
   if (m) {
     const key = criminalStructureKeyOf(/** @type {never} */ (record)) ?? 'none';
@@ -190,6 +190,7 @@ export function safetyLineAsPrinted(text, record) {
   // the force's one reading (`orderForce.js`), not a word of the line, decides; a line without the claim is left as it is
   const f = orderForceOf(record);
   if (f.count.militia > 0 && f.count.garrison === 0 && f.count.watch === 0) out = out.replace(MILITIA_PRESENT, MILITIA_TURNS_OUT);
+  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps the peace.'); // ROUND 1 (6)
   // BAR7-ORDER (9a.order, C5430): the siege's order clause reads the band the page prints, as the guard line does
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
@@ -297,7 +298,7 @@ const PAY_CUT_TWINS = Object.freeze([
  * @param {string} text @param {unknown} record @returns {string}
  */
 export function guardLineUnderTheForce(text, record) {
-  let out = String(text ?? '');
+  let out = wagesOfNobody(String(text ?? ''), record); // ROUND 2 (8)
   const p = PAPER.exec(out);
   if (p) {
     const f = orderForceOf(record);
@@ -376,4 +377,75 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words are ne
 function peopleNamesOf(record) {
   const npcs = /** @type {{ npcs?: unknown } | null | undefined} */ (record)?.npcs;
   return (Array.isArray(npcs) ? npcs : []).map((n) => /** @type {{ name?: unknown } | null} */ (n)?.name).filter((n) => typeof n === 'string' && n !== '').map(String).sort((a, b) => b.length - a.length);
+}
+
+// ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
+import { comesByWater, courtSaidByItsName, musterThins } from './defenceTruths.js';
+import { migrationOf } from '../facts/migration.js';
+
+/** (6) The Safe line's sentences that say the militia comes when it is called, beside a muster that thins each season. */
+const MILITIA_COMES = /The militia (?:is present and responsive|turns out when it is called|can be counted on to turn out|is called out now and then, and comes|turns out when called, but it keeps no regular patrol)\./;
+
+/** (8) "Known by name within a day", in a place that newcomers have filled. */
+const KNOWN_BY_NAME = 'There is no watch here. A thief is known by name within a day, and everyone shuns them until they make it right.';
+const FACES_NOT_KNOWN = 'There is no watch. The neighbours settled quarrels before, and they do not know half the faces now.';
+/** @param {string} text @param {unknown} record @returns {string} */
+const noWatchAmongNewcomers = (text, record) => (text.includes(KNOWN_BY_NAME) && newcomersFill(record) ? text.replace(KNOWN_BY_NAME, FACES_NOT_KNOWN) : text);
+/** Whether a crisis of arrivals fills the place. @param {unknown} record @returns {boolean} */
+const newcomersFill = (record) => migrationOf(/** @type {never} */ (record))?.direction === 'influx';
+
+/** (8) "Whoever keeps order cannot tell", where nobody keeps order. @param {string} text @param {unknown} record @returns {string} */
+const strangersKnownByNobody = (text, record) => (/Whoever keeps order cannot tell/.test(text) && !orderForceOf(record).kept
+  ? text.replace('Whoever keeps order cannot tell one stranger from the next.', 'Nobody can tell one stranger from the next.') : text);
+
+/**
+ * (3) A SENTENCE THAT KNOWS NO WAY IN BUT THE GATES, where people and goods come by water too. Asked after a player's page has answered
+ * the gate clause on the houses it shows. The stored line stays as drawn.
+ */
+const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/ Everyone comes and goes by the gates, so smugglers have to get past the [^.]+\./, ' Everyone who comes by road comes through the gates; what comes by water is another matter.'],
+  [/ The walls leave few ways in, so smugglers have to get past the [^.]+\./, ' The walls leave few ways in by road; what comes by water is another matter.'],
+  [/ Everyone comes in by the gates, where the guard sees them\./, ' Everyone who comes by road comes in by the gates, where the guard sees them.'],
+  [/ The gates are watched, and trouble from outside rarely gets in\./, ' The gates are watched, so little trouble comes in by road.'],
+  [/ The walls see to what comes from outside, but the trouble here starts at home\./, ' The walls see to what comes by road, but the trouble here starts at home.'],
+  [/ Whoever comes in has to pass the gates, so the trouble is mostly home-made\./, ' Whoever comes in by road has to pass the gates. Boats do not.'],
+  [/ (?:The walls keep most trouble outside|Little trouble from outside gets past the walls|The walls see to most of what comes from outside)\./, ' The walls keep out most of the trouble that comes by road.'],
+]));
+/** @param {string} text @param {unknown} record @returns {string} */
+export function gatesAndTheWater(text, record) {
+  if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text)) return text;
+  return gatesAsTheyStand(comesByWater(record) ? BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text) : text, record);
+}
+
+// ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/force.md, class 2) ── at the END, so no cited line above moves.
+import { quarrelJudgeOf } from './whoJudges.js';
+import { casesHeardHere } from './defenceTruths.js';
+import { crimeNamedAsItStands, gatesAsTheyStand, guardAsItStands, hallAsItStands } from './forceTruths.js'; // classes 3 and 7
+
+/**
+ * THE NO-WATCH LINES NAME WHO SETTLES A QUARREL AS THE POWER PAGE DOES: "the heads of the oldest families" (or "of households") where the
+ * page says that the priest, the lord or an assembly judges, and "whoever is stronger" where the law has collapsed and somebody still hears
+ * quarrels. Said last, after the band and the party; a place where nobody is said to judge keeps its line.
+ * @param {string} text @param {unknown} record @returns {string}
+ */
+function quarrelGoesToItsJudge(text, record) {
+  if (!/[Qq]uarrel|last word/.test(text) || casesHeardHere(/** @type {any} */ (record))) return text;
+  const j = quarrelJudgeOf(record);
+  if (!j) return text;
+  return text
+    .replace(/A quarrel no longer goes to the heads of (?:the oldest families|households); it is settled by whoever is stronger\./, `A quarrel can still go to ${j.who}, but few heed the answer.`)
+    .replace(/A quarrel goes to the heads of (?:the oldest families|households)\b/, `A quarrel goes to ${j.who}`)
+    .replace(/\b(?:the oldest families|the heads of households) (no longer )?have the last word\b/, (_, /** @type {string | undefined} */ no) => `${j.who} ${no ? 'no longer ' : ''}${j.many ? 'have' : 'has'} the last word`);
+}
+
+/** ROUND 2 (8): the wage claims of the guard's line, and each without the wage, where the force is volunteers (a militia, a levy, the village's rota). */
+const NO_WAGE = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/^(The .+? (?:is|are)) chronically underpaid and poorly equipped/, '$1 poorly equipped'],
+  [/^(The .+? exists? on paper\.) Chronically underpaid and poorly equipped/, '$1 Poorly equipped'],
+  [/^(The .+? (?:is|are)) disciplined but resource-constrained: motivated with inadequate equipment and irregular pay\./, '$1 disciplined but short of gear and of hands.'],
+]));
+/** @param {string} text @param {unknown} record @returns {string} */
+function wagesOfNobody(text, record) {
+  const row = NO_WAGE.find(([re]) => re.test(text));
+  return row && orderForceOf(record).volunteers ? text.replace(row[0], row[1]) : text;
 }

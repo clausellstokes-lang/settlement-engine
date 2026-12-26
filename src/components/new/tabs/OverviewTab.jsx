@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { defenceAsManned } from '../../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { terrainPrinted } from '../../../domain/display/printedNames.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicOverview.css';
@@ -158,7 +159,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const crisisDoor = !publicDossier && !playerView && typeof onNavigateTab === 'function';
 
   const eco = r.economicState || {};
-  const dp = r.defenseProfile || {};
+  const dp = defenceAsManned(r) || {};
   const scores = scoresAsShown(r, dp.scores) || {}; // P9 (G22): the Monster Defense bar read against the need
   const magicReliance = deriveMagicRelianceView(r);
   const magicApart = magicMeasuresApartLine(r); // PAGE-1 MAGIC: what reliance and capability each count, where they sit apart

@@ -220,7 +220,7 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
   table and writes nothing), veilMarksPerProducer (two call sites named: the server's own read, the copy the page shows), voicesSharedWhole (two titles claimed "every"), phoneChromeFloor.census
   (seven floored lines left: they stand at 14 px at every width), the grid of cultures (two allowances no page needs left the list, 6 to 4).
   servedStaleAddresses and servedVeilAddresses compared a page still opening, and React's own numbers differ between two draws; they compare the opened page now, and it is the same.
-- Then the test files that no list of the join had ever run were counted (3312) and run by name in parts; about 2000 are read: components, ui, lib and lint whole, half of the rest. Eight reds were
+- Then the test files that no list of the join had ever run were counted (3312) and run by name in parts; about 2000 are read: components, ui, lib and lint whole, half of the rest. Seven reds were
   the join's: admintrends.smoke (its answer lacked the errors of the last hour), samenessCensus (the recorded examples are records, no pools), styleShorthandLonghand (77 to 75, two boxes left),
   presumedThings (goalSecretRefusals 18 to 17, slips-economy reworded a line), aiSurfaceSourceScan (the sink of the crash reports named among the calls that carry no model output), and in the
   source: "grave" left the search's table, for it is a rung of the severity ladder; "graves" finds the same, typed either way (src/domain/search/searchListWords.js); two rows of

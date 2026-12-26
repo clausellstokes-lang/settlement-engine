@@ -409,7 +409,7 @@ const FIX_B2_PINS = Object.freeze([
   { module: 'src/domain/content/livingContentSeam.js', chunk: 'living-content-seam' },
   { module: 'src/domain/content/livingContentLawVersion.js', chunk: 'living-content-seam' },
   { module: 'src/lib/narrativeMutations.js', chunk: 'narrative-mutations' },
-  { module: 'src/generators/stressPriority.js', chunk: 'stress-priority' },
+  { module: 'src/data/stressPriority.js', chunk: 'stress-priority' }, // moved down from src/generators, which hands it on (round 2, force, 5)
   { module: 'src/generators/computeActiveChains.js', chunk: 'resource-chains' },
   { module: 'src/generators/chainMagicSubstitution.js', chunk: 'resource-chains' },
   { module: 'src/generators/economy/forcedExports.js', chunk: 'resource-chains' }, // 2026-12-22: computeActiveChains reads this leaf
