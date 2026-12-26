@@ -995,7 +995,7 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
     expect(w, 'the dossier seal is too small to print').toBeGreaterThanOrEqual(128);
   });
 
-  it('the dossier cover mounts that seal beside the title, and small at its foot', async () => {
+  it('the dossier cover mounts that seal at its foot, beside the name and the motto', async () => {
     const { Cover } = await import('../../src/pdf/sections/Cover.jsx');
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const { buildViewModel } = await import('../../src/pdf/lib/viewModel.js');
@@ -1007,10 +1007,13 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
     const nodes = pdfNodes(Cover({ settlement, vm: buildViewModel({ settlement }) }));
     expect(nodes.length, 'the cover rendered no nodes, so finding no image proves nothing').toBeGreaterThan(20);
     const images = nodes.filter((n) => n.type === 'IMAGE');
-    // two: beside the title, and at the foot where the drawn device stood until 2026-12-25 (the owner: the logo is the seal)
-    expect(images.length, 'the cover does not draw the seal in its two places').toBe(2);
-    for (const image of images) expect(image.props.src, 'the cover image is not the shipped seal').toBe(BRAND_SEAL_PNG);
-    expect(images.map((image) => image.props.style.width)).toEqual([44, 14]);
+    // one, 46 pt high (the new look of 2026-12-26: a painting where the seal beside the title stood, and one larger seal at the foot)
+    expect(images.length, 'the cover does not draw the seal in its place').toBe(1);
+    expect(images[0].props.src, 'the cover image is not the shipped seal').toBe(BRAND_SEAL_PNG);
+    expect(images[0].props.style.height).toBe(46);
+    // ... and the painting beside it, where the caller hands one: drawn from the string it was handed, never from an address
+    const art = 'data:image/jpeg;base64,/9j/4AAQ'; const painted = pdfNodes(Cover({ settlement, vm: buildViewModel({ settlement }), art })).filter((n) => n.type === 'IMAGE');
+    expect(painted.map((image) => image.props.src)).toEqual([art, BRAND_SEAL_PNG]);
   }, 60_000);
 });
 

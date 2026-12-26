@@ -12,7 +12,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { Heading } from '../../src/pdf/primitives/Heading.jsx';
 import { StatStrip } from '../../src/pdf/primitives/Dense.jsx';
 import { PageChrome } from '../../src/pdf/primitives/PageChrome.jsx';
-import { palette } from '../../src/pdf/theme.js';
+import { palette, SIZE } from '../../src/pdf/theme.js';
 
 /**
  * Every node the chapter draws (the page's own frame left out), its functions executed.
@@ -85,8 +85,9 @@ describe('the settlement\'s own paragraphs stand under the page\'s headings', ()
     const drawn = chapter(prose);
     const heads = headings(drawn);
     expect(new Set(heads).size).toBe(heads.length);
+    const bare = (s) => String(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const italic = [];
-    walk(drawn, (n) => { if (n?.type && typeof n.type !== 'function' && n.props?.style?.fontStyle === 'italic' && n.props.style.fontSize === 10.5) italic.push(n); });
+    walk(drawn, (n) => { if (n?.type && typeof n.type !== 'function' && n.props?.style?.fontStyle === 'italic' && n.props.style.fontSize === SIZE.body && want.some((w) => bare(w) === bare(leaves(n).join('')))) italic.push(n); }); // 2026-12-26: the reading size; what stands in it is read too, so no other line counts
     expect(italic.length).toBe(want.length);
   });
 });
@@ -122,10 +123,11 @@ describe('ink on the bare page', () => {
       if (!style || typeof n.type === 'function') return;
       seen += 1;
       for (const key of ['borderRadius', 'borderLeft', 'borderLeftWidth', 'border', 'borderWidth']) expect(style[key], key).toBeUndefined();
-      if (style.backgroundColor) expect([palette.border, palette.muted, palette.gold], 'only the bars and the rules are filled').toContain(style.backgroundColor);
+      if (style.backgroundColor) expect([palette.ink, palette.second], 'only the rules are filled').toContain(style.backgroundColor);
       expect(GREEN_OR_VIOLET).not.toContain(style.color); // anchored: `seen` counts the styled nodes read
       if (style.fontSize) expect(style.fontSize).toBeGreaterThanOrEqual(8);
-      expect(style.textTransform ?? 'none').toBe('none');
+      // 2026-12-26: the labels stand in capitals by their style, as the site's; no other line does
+      if (style.textTransform && style.textTransform !== 'none') expect(style.fontFamily).toBe('Nunito');
     });
     expect(seen).toBeGreaterThan(60);
   });

@@ -30,7 +30,7 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
-import { ThreeCol } from '../../src/pdf/primitives/Dense.jsx';
+import { printedGoods } from '../helpers/printedGoods.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
@@ -73,25 +73,8 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
-/** @param {any} node @returns {any} the TRADE FLOWS columns' props, or null */
-const tradeFlows = (node) => {
-  if (node == null || typeof node !== 'object') return null;
-  if (Array.isArray(node)) { for (const n of node) { const r = tradeFlows(n); if (r) return r; } return null; }
-  if (node.type === ThreeCol) return node.props;
-  if (typeof node.type === 'function') return tradeFlows(node.type(node.props));
-  return tradeFlows(node.props?.children);
-};
-/** A column's heading and its bullets. @param {any} col */
-const column = (col) => {
-  const l = leaves(col); /** @type {string[]} */ const items = [];
-  for (let i = 0; i < l.length; i++) if (l[i] === '•' && l[i + 1] != null) items.push(l[++i]);
-  return { head: l[0] ?? null, items };
-};
-/** @param {any} town */
-const pdfLists = (town) => {
-  const cols = tradeFlows(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
-  return cols ? { exports: column(cols.a), imports: column(cols.b), local: column(cols.c) } : null;
-};
+/** The PDF's three lists (tests/helpers/printedGoods.js; its columns of bullets left with the old look, 2026-12-26). @param {any} town */
+const pdfLists = (town) => printedGoods(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
 /** The journal's Economics & Trade rows. @param {any} town */
 const journalRows = (town) => {
   const page = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics');

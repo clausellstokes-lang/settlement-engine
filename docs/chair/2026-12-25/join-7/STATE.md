@@ -2,30 +2,31 @@
 
 ## FOR THE FIRST CHAIR
 
-- tests/property/statecraftExposureBand.test.js, the seeded run. ASKED, AND THIS IS WHAT MOVED. The two merges were asked one after the other, each on its own commit.
-  r2-trade (483b509c11) moved it. r2-force (321d36a99e) moved nothing there: the twenty years after it are the same, kind of news by kind of news.
-  In the four courts at their birth no power's share and no power's name moved, no government, no institution, no figure of a purse and no tie. What r2-trade moved:
-  a. the temperament of a few people of one of the four courts, none of them its ruler, whose flaw denied it (a paranoid person is not hospitable any more, a vindictive one not warm-hearted). Its cause is the one table of contraries, src/data/people/contraryTraits.js, which births
-     ask now as the editor does. MEANT: the rulings above name it, a temper dealt at a birth may move.
-  b. one good that a town's power wants and that is brought in for it: costly fittings before, plain food now, for the town is not rich (src/generators/demandProfile.js :: COSTLY_WANTS). MEANT: trade, class 11.
-  c. words alone: wants for now and wants in life of the same kind said otherwise, two first looks, one import's name.
-  ASKED FURTHER, by giving r2-trade's births each of the three back as it was before, one at a time: with the old temperaments the twenty years are again what they were at 7f91d9aa15, to the last scandal and the
-  last mobilization; with the old good, or the old words, nothing comes back. So a. alone moved the test, and a. was meant. The years add up the temperaments of a court's people into its will to make war (src/domain/worldPulse/disposition.js :: personalityDrive).
-  DECIDED BY THE FIRST CHAIR, 08:20 UTC: the move is meant, and the bounds are measured anew ONCE, by the test's own note and nothing else, after the last of the builders' lanes that move a birth is in (the front
-  lane and the print's move none). Until then it stays red and holds no merge back. How: the test's own seeded run at three settings on the joined tree, live (EXPOSE_BASE 0.01), the head dark
-  (infoStatecraftEnabled false), the mutant (0.06 planted, run, taken out, the file proved unchanged by git diff). The ceiling two under the mutant's scandals; the floor at live x 5/7, rounded as before; the
-  mobilization floor the dark twin less 10; the headless pace is not touched. ONLY IF the mutant is still caught by the ceiling and the live figure lies at least 10 below it; else nothing is touched and it is
-  written here. One more paragraph in the test's note (date, cause, the figures of each setting, the relations used). The commit says "measured anew".
+- NOTHING IS ASKED at this line.
+- TO KNOW: the two legal pages each say one sentence shorter since a8befea783 (the order for short, plain pages), and are pinned again. Terms: "There is nothing to renew or keep paying for, and no plan that can
+  lapse." (was "There is no renewal, no plan that can lapse, and nothing to keep paying for."). Privacy: "We deliberately collect little." (was "We collect little, on purpose, and we tell you what."). If the older
+  words are wanted, say so.
+- THE BAND OF THE SPIES (tests/property/statecraftExposureBand.test.js, the seeded run) is measured anew by your word: the scandals between 33 and 115, the mobilizations from 122 up (live x 5/7, rounded down, by
+  a ruling, since the dark twin less ten no longer describes this one realm). The note in the test holds every figure, the three other seeds, and the better arm for after the opening: a relation pooled over the
+  four seeds.
+- ANSWERED BEFORE: what moved the test. r2-trade (483b509c11) did, r2-force moved nothing there. In the four courts no power's share or name, no government, no institution, no purse and no tie moved. The
+  temperament of a few people of one court did, none of them its ruler, whose flaw denied it (src/data/people/contraryTraits.js, the one table that births ask now as the editor does). MEANT, and allowed by the
+  rulings. The one import and the words that moved beside it have no part in it: each was given back alone, and only the old temperaments brought the old years back.
 
 ## WHERE THE JOIN STANDS
 
 - THE OWNER'S ORDER, 08:26 UTC: the work on contradictions pauses until the site is open. What is joined stays in; no further lane of it comes in before the opening (conflict-people, r2-persons, slips-defence,
   the newer r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies, r2-after). BIRTHS ARE FROZEN AT THIS HEAD: no draw, no table of a birth and no seeded text is changed, unless a red
   test proves a real fault and the first chair is asked first.
-- THE HEAD THAT STANDS: the merge of lane/front-2026-12-25 at ddcceed445. No file of a birth, of the data or of the domain moved with it.
-  Green on it: the build, the boot check (no ring of chunks), the spies' fence with its number unmoved, validate:packets, the edges' record, the outlines; types, strict types and lint with the push.
-- STILL TO COME, each at the commit the first chair names: the front lane's second end (the card of a shared settlement), lane/links-2026-12-26, and the print's lane/pdf-frame-2026-12-26.
-- AT WORK: the band of the spies measured anew on this head; the wide list of tests to its end.
+- THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d. No file of a birth moved with any of them.
+  Green after each: the build, the boot check (840 chunks, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
+  og-image were not run here, for no Deno stands on this machine; the lane ran them.
+- STILL TO COME, each at the commit the first chair names: lane/face-2026-12-26 with 272; lane/pdf-players-2026-12-26; lane/enhance-engine-2026-12-26 with 271 and lane/enhance-page-2026-12-26; the four example
+  settlements; what the reader of the print cures. No birth may move from a3f2e27b3f on.
+- AT WORK: the wide list of tests to its end, in three parts (what names a file the front lane changed; the other tests of the pages; the rest).
+- THE FILES OF property, simulation AND soak-harness THAT NO LIST HAD NAMED: all run. Nothing of theirs is red that was not red at 7f91d9aa15. Red there and here, all of them recorded settlements or figures
+  counted over them, for the close: dmLayerGoldenIsolation, dossierProseManifest, editCorpusRatchet (six counts; its two promises hold), espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
+  heraldKnowledgeDeskGolden, presetLightingWitness, and tierInertiaEnvelope (villages answer trouble a little less often than the floor asks; older than the round, not read further).
 - RED ON THIS HEAD: "Red on this head, and why" below still holds.
 
 FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
@@ -40,12 +41,25 @@ FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
   r2-after's raisedUnderAnother (a quarrel raised under another ruler goes when the first is seated again) is asked first in peaceEnds.js :: endAtPeace, before what comes back, in conflict-people's form of it.
 - FOR THE NEXT HAND: git's memory of settled clashes (rerere) is on in the checkout of the session at work and is not on GitHub; the lines above say how each was settled.
 
+## WHAT THE CLOSE OWES, once, on the last joined commit
+
+1. THE SERVER'S BUNDLES: `npm run build:edge-shared`, then commit what it writes. Files, all under supabase/functions/_shared: engineBundle.js and engineBundle.meta.json; the same pair for aiGroundingBundle,
+   analyticsEventsBundle, aiCharterBundle, intentAtlasBundle and aiOutputSchemaBundle. Until then supabase/functions/engine-generate does not build (the bundle in the record has no applyTownChange), so NO DEPLOY
+   BEFORE IT. It turns green: tests/build/engineBundleReplay, engineGenerateBodyCap, engineGenerateRecordOpsRest, engineServiceStoreParity; tests/edgeFunctions/aiGroundingBundle.freshness.
+2. THE LANDING SETTLEMENT: `node scripts/generate-landing-fixture.mjs` writes src/components/home/landingFixture.js. It turns green: tests/build/landingFixtureFreshness, landingChronicleTagCategory;
+   tests/ui/homeLanding.test.jsx.
+3. THE RECORDED EXAMPLES: `node scripts/sample-records.mjs` writes src/data/samples/*.record.json; lane/samples-2026-12-26 brings the words of the four.
+4. THE RECORDED SETTLEMENTS AND WHAT IS COUNTED OVER THEM, and the lists that only shrink: under "Red on this head, and why" and "What is red and why" below, with the files of property named above.
+5. The page census: tests/components/pageCensus.walker (r2r-metropolis-0 gains P18).
+6. Digests of recorded births, by each file's own note: tests/domain/editWorldFactResources (three rows), tests/data/sampleRecords, tests/design/organicHousesTowns, organicPeopleTowns and organicSamples.
+
 ## Left for after the opening
 
 - One line each, by the owner's line of 2026-12-26 (what needs three changes or more, what nobody is likely to choose, a better word, a repetition, a doubt nobody showed in a run).
 - Defence, Economic survival, says twice that money is short.
 - History says "a generation old" of a siege nineteen years ago.
 - "mapEdits" in the recorded examples: gone when they are made anew.
+- A priest who lives in a small place could be told as "Keeping the priest in repair takes alms" (src/data/npcStructureVariants.js); not met in the small places forged for it.
 
 ## What the hand before left, 07:30 UTC, 2026-12-26
 
@@ -90,7 +104,7 @@ For 3 to 10 no dry merge was made; the files named are those that both sides are
 - For the close, the chair's: the engine's bundle (aiGroundingBundle.freshness), the recorded examples and the landing record, the golden records, generationWorkerLazy's ceiling, the registers tuningRegister,
   defenceFactReaders, factLayers (pools), presumedThings, presumptionClasses, proseCorpusBytes, the page census (r2r-metropolis-0 gains P18), the news contract, settlementMapSurfaceAllowlist ("mapEdits" in the
   recorded examples), and record:conflicts.plotHooks in scripts/census/pool-dominance.register.json (r1-crisis; the chair raises it). The rest is under "What is red and why".
-- NOT RUN: 124 files of property, simulation and soak-harness that no list of the join had named (their run was stopped). Not run again since the last merges: the whole of tests/domain/coherence
+- RUN SINCE, see the top: the 124 files of property, simulation and soak-harness that no list of the join had named. Not run again since the last merges: the whole of tests/domain/coherence
   (slips-place's second end ran its own sweeps and those of the crisis).
 
 ### Open questions, each with advice
@@ -187,6 +201,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | slips-place | 7cf8c9676f, then db851423fe | institutionDescNeeds.js, npcData.js, historyShown.js, npcInteriorityRead.js, linesThatFit.js, institutionDescPlain (test), wiring-census.json | the rows of both; a tension's sides are asked by its kind and then by the place; an old event by its thing, its wealth, its crisis and who rules; the plain descriptions counted anew (213); the second end met the crisis in historyShown.js: the maker's words are asked first in all three places |
 | r1-magic | b4c925180c | printedWords.js, SummaryTab.jsx, DefenseTab.jsx, OverviewTab.jsx, crimeKindsShown.js, generate-dossier-state-prose.mjs, wiring-census.json | a crime's line has one reader for the page, the print and the editor (crimeLineShown), with every step of slips-defence and r2-force in it before the one of magic; the arrival scene one reader (arrivalSceneShown), which asks the place's and the crisis's steps first |
 | front | ddcceed445 | SummaryTab.jsx, PowerStrata.jsx, both in their imports | both sides' imports; the crisis card keeps the story the crisis tells (r1-crisis) with the look's see-through colour; nine rows of the packets' record quote theme.js as it is now |
+| links | 3e19b4caf8 | nothing | |
+| pdf-frame | 4fea7c78ef | the brand guide, the census, the register of made pictures with its test, the brand's record, DefenseSecurity.jsx, EconomicsTrade.jsx, Institutions.jsx | as the lane's STATE-frame.md says: the print's form, with every crisis in force named and the words behind an export and an import; both sides' rows; the reader surfaces recorded anew: the print's cover, Overview and Defense moved, nothing else |
+| front | 101e42a20d | the register of made pictures with its test, the brand's record | both sides' rows; the record minted anew, for the lane's own held an older digest of og-image/card.js |
 
 ## Cures that are the join's own
 

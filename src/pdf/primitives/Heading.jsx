@@ -12,11 +12,11 @@
  * A heading never ends a page (row 1471): it asks for room for its first lines after it (`GroupHead`).
  */
 import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
-import { type, palette, space } from '../theme.js';
+import { type, palette } from '../theme.js';
 import { oneCapital } from '../lib/format.js';
 
 /** The room, in points, a heading keeps under it before the page may end. */
-export const HEADING_AHEAD = 48;
+export const HEADING_AHEAD = 64;
 
 /**
  * What opens a group: under it `ahead` points must be free, else it goes to the next page with what follows. The renderer moves a piece only
@@ -35,14 +35,13 @@ const LEVELS = {
   4: type.sub_alt,
 };
 
-export function Heading({ level = 2, children, color, eyebrow, marginTop = space.md, marginBottom = space.sm, ahead = HEADING_AHEAD }) {
+export function Heading({ level = 2, children, color, eyebrow, marginTop = 11, marginBottom = 5, ahead = HEADING_AHEAD, line = true }) {
   const baseStyle = LEVELS[level] || type.section;
-  const style = color ? { ...baseStyle, color } : baseStyle;
+  const style = color && level > 3 ? { ...baseStyle, color } : baseStyle;
   return (
-    <GroupHead ahead={ahead} style={{ marginTop, marginBottom }}>
-      {eyebrow && (
-        <Text style={{ ...type.sub_alt, color: palette.muted, marginBottom: 2 }}>{eyebrow}</Text>
-      )}
+    <GroupHead ahead={ahead} style={{ marginTop: Math.max(line ? 11 : 0, marginTop), marginBottom: Math.max(4, marginBottom) }}>
+      {level <= 3 && line && <View style={{ height: 0.75, backgroundColor: palette.ink, marginBottom: 7 }} />}
+      {eyebrow && <Text style={{ ...type.sub_alt, marginBottom: 2 }}>{eyebrow}</Text>}
       <Text style={style}>{typeof children === 'string' ? oneCapital(children) : children}</Text>
     </GroupHead>
   );

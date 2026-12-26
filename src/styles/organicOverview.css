@@ -37,4 +37,3 @@
 
 /* Prose a block prints under its head, or alone where the live page gave it no head. */
 .lk-overview-page .lk-overview-prose { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); max-width: var(--lk-measure); }
-.lk-overview-page .lk-overview-verbs { margin-top: 0.5rem; }

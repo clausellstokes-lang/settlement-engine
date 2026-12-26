@@ -13,13 +13,9 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, labelWords } from '../../organic/Devices.jsx';
-import { orderByName } from '../../../design/organic/lookOrder.js';
 import NameColumns from '../../primitives/NameColumns.jsx';
 import { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx'; import { townPrinted } from '../../../domain/display/townPrinted.js';
-import { FACET_LABEL, facetsShownOf, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
-
-// the six facets A to Z by the label printed (LISTS 2, Part 12)
-const FACET_ORDER = orderByName(['availability', 'legality', 'institutionalControl', 'cost', 'risk', 'religiousAcceptance'], (key) => FACET_LABEL[key]);
+import { FACET_LABEL, FACET_ORDER, LEANS_ON_CASTERS, facetsShownOf, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
 
 /** One envelope facet, a row of the kit's field list: the label (with the look's colon) and its one word. */
 function Facet({ facetKey, label, value }) {
@@ -95,10 +91,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
               )}
               {magicLine
                 ? <p className="lk-prose lk-i">{magicLine}</p>
-                : magicFrozen && <p className="lk-prose">
-                  This place leans on its spellcasters: some of what it eats or makes, or some of the
-                  trouble it keeps at bay, depends on their work. If they were gone, it would show at once.
-                </p>}
+                : magicFrozen && <p className="lk-prose">{LEANS_ON_CASTERS}</p>}
               {magicFrozen && dependenceNotesOf(settlement).map(({ label, note }, i) => (
                 <p key={i} className="lk-magic-note lk-detail lk-i">{label}: {note}</p>
               ))}

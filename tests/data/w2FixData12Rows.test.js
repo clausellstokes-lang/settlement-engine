@@ -56,7 +56,7 @@ const pdfText = (node, out = []) => {
 /** The architecture's detail as the PDF's Buildings row prints it after the built form (row 1565), or null. @param {any} town */
 const pdfArchitecture = (town) => {
   const text = pdfText(IdentityDailyLife({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }) }));
-  const at = text.indexOf('Buildings');
+  const at = text.indexOf('Buildings:'); // the label of its row, with its colon since 2026-12-26
   const detail = String(town.culturalIdentity?.architecturalDetail || '');
   return at > -1 && text[at + 1].toLowerCase().includes(detail.toLowerCase()) ? detail : null;
 };

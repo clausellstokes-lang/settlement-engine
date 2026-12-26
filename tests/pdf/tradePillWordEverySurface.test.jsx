@@ -26,7 +26,7 @@ import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
 import { safe } from '../../src/pdf/lib/format.js';
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
-import { ThreeCol } from '../../src/pdf/primitives/Dense.jsx';
+import { printedGoods } from '../helpers/printedGoods.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
@@ -67,8 +67,6 @@ const find = (node, pred, acc = []) => {
   if (typeof node.type === 'function') return find(node.type(node.props), pred, acc);
   return find(node.props?.children, pred, acc);
 };
-/** The bulleted items of a PDF column. @param {any} col @returns {string[]} */
-const column = (col) => { const l = leaves(col); const items = []; for (let i = 0; i < l.length; i++) if (l[i] === '•' && l[i + 1] != null) items.push(l[++i]); return items; };
 
 const SEEDS = ['r2r-thorp-44', 'r2s-famine-city-2', 'r2s-wartime-metropolis-1', 'r2r-town-52'];
 /** @type {Record<string, any>} */ const TOWNS = {};
@@ -93,11 +91,11 @@ describe('a trade pill prints one word on the tab, the PDF and the journal (SURF
         const printed = (/** @type {string} */ w) => String(goodNamePrinted(w));
         for (const w of want.exports) expect(pillWords, `${seed}: the tab's export pill "${w}"`).toContain(printed(w));
         // the PDF
-        const cols = find(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }), (n) => n.type === ThreeCol)[0]?.props;
+        const goods = printedGoods(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null })); // 2026-12-26: its lists of the new look
         // row 1518: the PDF gives each pill's word its printed name
         const inPrint = (/** @type {string[]} */ list) => aToZ(list.map((w) => String(goodNamePrinted(w)))).map(safe);
-        expect(column(cols.a), `${seed}: the PDF's Exports`).toEqual(inPrint(want.exports));
-        if (!trade.tradeStopped) expect(column(cols.b), `${seed}: the PDF's Imports`).toEqual(inPrint(want.imports));
+        expect(goods?.exports.items, `${seed}: the PDF's Exports`).toEqual(inPrint(want.exports));
+        if (!trade.tradeStopped) expect(goods?.imports.items, `${seed}: the PDF's Imports`).toEqual(inPrint(want.imports));
         // the journal
         const md = String(buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '');
         const row = (/** @type {string} */ k) => (md.split('\n').find((l) => l.startsWith(`- **${k}:** `)) || '').slice(`- **${k}:** `.length).replace(/\\(.)/g, '$1').replace(/&amp;/g, '&');

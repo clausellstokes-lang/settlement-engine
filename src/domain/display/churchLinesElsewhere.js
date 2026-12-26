@@ -141,13 +141,24 @@ const CONSTRAINT_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => 
 /** The writers' own whole lines that `linesSaidAnew.js` says again. */
 const WHOLE_LINES_SAID_ANEW = new Set(LINES_SAID_ANEW.map(([was]) => was));
 
+/** The two limits that name the holder's own house of worship by the catalogue's word (`data/npcStructureVariants.js`, `house: 'building'`). */
+const IN_REPAIR = /^(Keeping the )(.+)( in repair (?:takes alms, and alms come slowly|and feeding the poor draw on the same thin purse)\.)$/;
+/** A house's name as a line says it: in small letters, no count in brackets behind it. @param {string} name */
+const asALineSaysIt = (name) => name.replace(/\s*\([^)]*\)/g, '').replace(/^multiple\s+/i, '').split('/')[0].trim().toLowerCase();
+/** The line with the house under the name this town's pages give it ("Grove circle", not "druid circle"). @template T @param {T & string} line @param {Parameters<typeof churchWordsHeld>[0]} record @returns {T} */
+function ownHouseNamed(line, record) {
+  const [, before, said, after] = /** @type {RegExpExecArray} */ (IN_REPAIR.exec(line));
+  const own = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).find((h) => h?.category === 'Religious' && asALineSaysIt(institutionHouseLabel(h)) === said);
+  return /** @type {T} */ (own ? `${before}${asALineSaysIt(houseNameShownIn(own, record))}${after}` : line);
+}
+
 /**
  * A person's constraint as this town prints it. Only a line that is, whole, one of the writers' own is said again (the two that name a
  * church, and those of `linesSaidAnew.js`): a constraint typed on the person's page carries no mark of its maker, and not a letter of it
  * may move.
  * @template T @param {T} line @param {Parameters<typeof churchWordsHeld>[0]} record @returns {T}
  */
-export const constraintShown = (line, record) => (typeof line === 'string' && (WHOLE_LINES_SAID_ANEW.has(line) || CONSTRAINT_PHRASES.some((p) => { p.re.lastIndex = 0; return p.re.test(line); })) ? churchLineShown(line, record) : line);
+export const constraintShown = (line, record) => (typeof line === 'string' && IN_REPAIR.test(line) ? ownHouseNamed(line, record) : typeof line === 'string' && (WHOLE_LINES_SAID_ANEW.has(line) || CONSTRAINT_PHRASES.some((p) => { p.re.lastIndex = 0; return p.re.test(line); })) ? churchLineShown(line, record) : line);
 
 /**
  * A line read for the words of its place alone (`data/placeLines.js`), in every culture: the hooks of the history, which name no house of

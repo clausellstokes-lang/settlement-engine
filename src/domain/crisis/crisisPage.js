@@ -55,7 +55,6 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   cancel: 'Cancel',
   remove: 'Remove',
   add: 'Add',
-  pointer: 'Go to Crisis',
   begunByYou: 'begun by your event',
   // SW-6 CRISIS-SURFACES (B3, A·C4: "split. not touched yet" contradicted itself on every untouched row): a power
   // the crisis has not touched prints as having no stake yet, never as split.

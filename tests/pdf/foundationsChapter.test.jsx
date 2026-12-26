@@ -11,6 +11,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
 import { SystemStateSnapshot } from '../../src/pdf/sections/SystemStateSnapshot.jsx';
+import { FactColumns } from '../../src/pdf/primitives/Dense.jsx';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
@@ -24,12 +25,16 @@ const text = (node) => {
   if (typeof node.type === 'function') return text(node.type(node.props));
   return text(node.props?.children);
 };
-/** Each row's text, in print order. @param {any} node @param {string[]} [out] @returns {string[]} */
+/** Each row's text, in print order: the facts handed to the page's columns (2026-12-26). @param {any} node @param {string[]} [out] @returns {string[]} */
 const rowsOf = (node, out = []) => {
   if (node == null || typeof node !== 'object') return out;
   if (Array.isArray(node)) { for (const n of node) rowsOf(n, out); return out; }
+  if (node.type === FactColumns) {
+    const printed = text(node);
+    for (const { label, value } of node.props.rows) { expect(printed, 'every fact handed over is printed').toContain(`${label}:${value}`); if (label !== 'Reliance on magic') out.push(`${label}: ${value}`); } // the reliance is the page's note, read below
+    return out;
+  }
   if (typeof node.type === 'function') return rowsOf(node.type(node.props), out);
-  if (typeof node.key === 'string' && /^[a-z]+_[a-z_]+$/.test(node.key)) { out.push(text(node)); return out; }
   return rowsOf(node.props?.children, out);
 };
 const TOWNS = [['thorp', 'found-1', {}], ['town', 'found-2', {}], ['city', 'found-3', {}], ['town', 'found-siege', { selectedStresses: ['under_siege'], selectedStressesRandom: false }], ['village', 'found-nomagic', { magicExists: false }]];
@@ -57,7 +62,7 @@ describe('the printed Foundations', () => {
       const all = text(chapter);
       expect(all).toContain('Foundations');
       expect(all).toContain('What is holding, what is strained');
-      for (const note of want.notes) expect(all, seed).toContain(note);
+      for (const note of want.notes) expect(all, seed).toContain(note.replace(/^(Reliance on magic): /, '$1:'));
       // anchored: the chapter's own title and rows stand on this render
       for (const gone of ['Current state', 'Four dimensions', 'Resilience', 'Volatility', 'External Threat', 'Resource Pressure', 'plot fuel', 'DRIVERS', 'RISKS']) expect(all, `${seed}: ${gone}`).not.toContain(gone);
     }), 'every row and note of the page prints in its order');
@@ -82,7 +87,7 @@ describe('the printed Foundations', () => {
     for (const phase of ['draft', 'canon']) {
       const doc = text(SettlementPDF({ settlement: town, systemState: deriveSystemState(town), phase }));
       expect(doc, phase).toContain('What is holding, what is strained');
-      expect(doc, phase).toContain(page(town).rows[0]);
+      expect(doc, phase).toContain(page(town).rows[0].replace(': ', ':'));
     }
   });
 });

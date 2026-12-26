@@ -25,10 +25,12 @@ import SurveyorDoor from './surveyor/SurveyorDoor.jsx';
 import '../styles/topPicture.css';
 import { startTopPicture } from '../lib/topPicture.js';
 import { keepPagePlaces } from '../lib/pagePlace.js'; // Back, and a page loaded again, stand where the reader stood
+import { keepBarMark } from '../lib/barMark.js'; // a page shared from the browser's own bar or button carries the look it is shared in
 
 export default function FloatingAffordances({ visible = true, backToTop = false }) {
   useEffect(() => startTopPicture(), []);
   useEffect(() => keepPagePlaces(), []);
+  useEffect(() => keepBarMark(), []);
   return (
     <>
       <SurveyorDoor visible={visible} />

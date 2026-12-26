@@ -22,6 +22,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { resolveLocation, viewToPath, isSafeNextPath } from '../lib/routes.js';
+import { withoutCardMark } from '../lib/cardMark.js';
 
 const NAV_EVENT = 'sf:navigate';
 
@@ -92,7 +93,7 @@ export function navigate(view, opts = {}) {
   const { params, replace = false, search = '', hash = '', scroll = true } = opts;
   const url = viewToPath(view, params) + search + hash;
   if (heldByGuard(() => navigate(view, opts), url)) return;
-  if (url === currentHref() && !replace) return; // don't stack identical entries
+  if (url === withoutCardMark(currentHref()) && !replace) return; // don't stack identical entries (the mark of the dark look names no page)
   if (replace) window.history.replaceState(window.history.state, '', url);
   else window.history.pushState(null, '', url);
   emit();

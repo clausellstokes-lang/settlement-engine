@@ -12,7 +12,8 @@ import { FAITH_YOURS_LINE } from '../../src/domain/dossier/faithReading.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { viabilityHeadline } from '../../src/pdf/lib/headlines.js';
-import { influenceGroups } from '../../src/domain/people/cardPowers.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
+import { groupCardsByFirstPower, influenceGroups } from '../../src/domain/people/cardPowers.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { AIAppendix } from '../../src/pdf/sections/AIAppendix.jsx';
 import { HistoryFounding } from '../../src/pdf/sections/HistoryFounding.jsx';
@@ -22,7 +23,7 @@ import { NPCQuickRef } from '../../src/pdf/sections/NPCQuickRef.jsx';
 import { PlotHooks } from '../../src/pdf/sections/PlotHooks.jsx';
 import { Relationships } from '../../src/pdf/sections/Relationships.jsx';
 import { ViabilityAssessment } from '../../src/pdf/sections/ViabilityAssessment.jsx';
-import { printedLines } from '../helpers/printedLines.js';
+import { labelledLines, printedLines } from '../helpers/printedLines.js';
 
 const town = generateSettlementPipeline({ settType: 'town', culture: 'germanic' }, null, { seed: 'printed-dossier-cures', customContent: {} });
 const vm = buildViewModel({ settlement: town });
@@ -38,7 +39,8 @@ describe('the people', () => {
     expect(tied.length).toBeGreaterThan(0);
     const book = lines(NotableNPCs);
     const journal = JSON.stringify(buildJournalPages(vm));
-    for (const t of tied) expect(book).toContain(curlyMarks(t.words));
+    const ties = labelledLines(book).filter((/** @type {string} */ l) => l.startsWith('Relationships: ')).flatMap((/** @type {string} */ l) => l.slice('Relationships: '.length).split(' · ')); // 2026-12-26: a person's ties run on in one line
+    for (const t of tied) expect(ties).toContain(curlyMarks(t.words));
     expect(`${book.join('\n')}${journal}`).not.toMatch(/called by/); // anchored: every tie's words are on this render, a line above
   });
 
@@ -52,7 +54,7 @@ describe('the people', () => {
   test('1542: a line of the last list ends on the power, with no bare number', () => {
     const cast = Array.from({ length: 9 }, (_, i) => ({ id: `p${i}`, name: `Person ${i}`, title: 'the master butcher', factionLabel: 'Officials', power: 2, relationships: [], secrets: [] }));
     const printed = lines(NotableNPCs, { npcs: { all: cast, sorted: cast } });
-    expect(printed.slice(printed.indexOf('Person 8')).slice(0, 3)).toEqual(['Person 8', '· the master butcher', 'Officials']);
+    expect(printed).toContain('Person 8, the master butcher · Officials'); // 2026-12-26: name, title and power on one line
     expect(printed).not.toContain('2'); // anchored: the row is on this render, a line above
   });
 
@@ -70,8 +72,19 @@ describe('the people', () => {
     expect(firsts).toEqual([...firsts].sort((a, b) => b - a));
     const printed = lines(NotableNPCs);
     const at = (/** @type {string} */ words) => printed.indexOf(curlyMarks(words));
-    expect(at('Others with influence')).toBeGreaterThan(at(most.at(-1).name));
-    expect(at(rest[0].name)).toBeGreaterThan(at('Everyone else'));
+    // 2026-12-26: the book lists them under the power each is first of or belongs to, as the tab does, A to Z in each; how much an entry says still follows the place
+    const row = (/** @type {any} */ n) => printed.findIndex((/** @type {string} */ l) => l.startsWith(curlyMarks(`${n.name},`)));
+    for (const { key, cards } of groupCardsByFirstPower(town.npcs, town)) {
+      const head = printed.findIndex((/** @type {string} */ l) => l === `${curlyMarks(key)}  (${cards.length})`);
+      expect(head, key).toBeGreaterThan(-1);
+      const rows = cards.map((/** @type {any} */ c) => vm.npcs.sorted.find((/** @type {any} */ n) => n.id === c.id)).sort((/** @type {any} */ a, /** @type {any} */ b) => row(a) - row(b));
+      expect(row(rows[0]), key).toBeGreaterThan(head);
+      expect(rows.map((n) => n.name), key).toEqual(orderByName(rows, (n) => n.name).map((n) => n.name));
+    }
+    const says = (/** @type {any} */ n) => printed.slice(row(n) + 1, printed.findIndex((/** @type {string} */ l, /** @type {number} */ i) => i > row(n) && l === 'How they deal:'));
+    expect(says(most[0])).toContain('Sex:');
+    expect(says(rest[0])).not.toContain('Sex:'); // anchored: the entry of the first of all holds the row, a line above
+    expect(at('NPCs')).toBe(0);
     const pages = buildJournalPages(vm).map((/** @type {any} */ p) => p.name);
     expect(pages.filter((/** @type {string} */ name) => vm.npcs.sorted.some((/** @type {any} */ n) => n.name === name))).toEqual(most.map((n) => n.name));
   });
@@ -101,7 +114,7 @@ describe('the ties and the hooks', () => {
       { sourceName: 'Under Siege', hook: 'The siege turns on the granary.', category: 'tension', priority: 'high' },
     ];
     const printed = lines(PlotHooks, { hooks: { all, tensions: [{ type: 'resource_scarcity' }] }, overview: { stress: [{ label: 'Under Siege' }] } });
-    expect(printed.slice(printed.indexOf('History (2)')).slice(0, 7)).toEqual([
+    expect(printed.filter((/** @type {string} */ l) => !['Source', 'Hook'].includes(l)).slice(printed.indexOf('History (2)')).slice(0, 7)).toEqual([
       'History (2)', 'Under siege', 'The Military leads the defence.', 'The siege turns on the granary.',
       'NPCs (1)', 'Riko Kobayashi', 'People ask their advice.',
     ]);
@@ -127,7 +140,8 @@ describe('daily life and the past', () => {
     const history = { ...vm.history, age: 296, historicalCharacter: "Everything before the fire is called 'the old settlement'.", tensions: [],
       events: [{ title: 'The Religious Conflict', type: 'religious', yearsAgo: 4 }, { title: 'The Occupation', type: 'exile_return', yearsAgo: 9 }, { title: 'The Siege', type: 'disaster', yearsAgo: 12 }] };
     const printed = lines(HistoryFounding, { history });
-    expect(printed).toEqual(expect.arrayContaining(['The Religious Conflict', 'The Occupation', 'The Siege  · Disaster', '“Everything before the fire is called ‘the old settlement’.”']));
+    // 2026-12-26: the kind stands after the name in the label's letters, no dot
+    expect(printed).toEqual(expect.arrayContaining(['The Religious Conflict', 'The Occupation', 'The Siege   Disaster', '“Everything before the fire is called ‘the old settlement’.”']));
   });
 });
 
@@ -186,10 +200,10 @@ describe('the founding', () => {
       return [printedLines(HistoryFounding({ settlement: record, narrativeMode: false, vm: view })).join('\n'), buildJournalPages(view).find((/** @type {any} */ p) => p.name === 'History').markdown];
     };
     for (const text of said(born('was founded as a coastal trading port'))) {
-      expect(text).toContain('founded as a coastal trading port');
+      expect(text).toMatch(/[Ff]ounded as a coastal trading port/); // 2026-12-26: the book's line opens with a capital and ends with its stop
       expect(text).not.toContain('was founded as a coastal'); // anchored: the clause stands, a line above
     }
-    for (const text of said(born('grew up round a ford'))) expect(text).toContain('grew up round a ford');
+    for (const text of said(born('grew up round a ford'))) expect(text).toMatch(/[Gg]rew up round a ford/);
     const own = 'was mine to begin with';
     for (const text of said(born(own, { _userEdits: { 'history.founding.reason': { value: own } } }))) expect(text).toContain(own);
   });

@@ -144,8 +144,17 @@ describe('STATECRAFT-BAND U1 — the seeded run: the chain at the band', () => {
     // test's seeded-run code at the three settings: 0.01 (live) -> scandals 72, mobilizations 242; head dark -> mobilizations 221;
     // 0.06 -> scandals 95, mobilizations 294. Re-keyed by the relations recorded above: the ceiling two under the mutant (95 - 2 = 93;
     // the mutant is still caught), the floor at the floor-to-live ratio 5:7 (72 x 5/7 -> 51), the mobilization floor the dark twin - 10.
-    expect.soft(scandals, 'spy scandals in twenty years').toBeGreaterThanOrEqual(51);
-    expect.soft(scandals).toBeLessThanOrEqual(93);
-    expect.soft(mobilizations, 'war mobilizations in twenty years (the dark twin: 221)').toBeGreaterThanOrEqual(211);
+    // RE-MEASURED 2026-12-26 (JOIN 7, the joined copy at a3f2e27b3, where the births are frozen for the opening). THE CAUSE: births ask the one table of
+    // contraries (src/data/people/contraryTraits.js), so four people of one of the four courts, none of them its ruler, bear another temperament than the one
+    // their flaw denied (bisected to 483b509c1; with the old temperaments given back the run is the old one again, 74 and 306). This test's seeded-run code at
+    // the three settings: 0.01 (live) -> scandals 46, mobilizations 172; head dark -> mobilizations 369; 0.06 -> scandals 117, mobilizations 435.
+    // Keyed by the relations recorded above: the ceiling two under the mutant (117 - 2 = 115; the mutant is still caught), the floor at the floor-to-live ratio
+    // 5:7 (46 x 5/7 -> 33). THE MOBILIZATION FLOOR IS KEYED BY A RULING OF THE FIRST CHAIR (2026-12-26): the older relation, the dark twin - 10 (359), no longer
+    // describes this one realm, whose live figure lies under its twin, as it did before the cause (306 beside 369). It takes the scandal floor's ratio: live x 5/7,
+    // rounded down (172 x 5/7 -> 122). Nothing is damped: the same four courts on three other seeds of the campaign give live / dark 27 / 27, 377 / 114 and
+    // 65 / 59, so the four together 641 / 569; recorded, not pinned. The better arm, for after the opening, is a relation pooled over the four seeds.
+    expect.soft(scandals, 'spy scandals in twenty years').toBeGreaterThanOrEqual(33);
+    expect.soft(scandals).toBeLessThanOrEqual(115);
+    expect.soft(mobilizations, 'war mobilizations in twenty years (live 172, the dark twin 369)').toBeGreaterThanOrEqual(122);
   }, 480_000);
 });

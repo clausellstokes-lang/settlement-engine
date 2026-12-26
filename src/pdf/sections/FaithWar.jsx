@@ -17,23 +17,14 @@
  * PDF where this chapter never appears — and never a deity name.
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
-import { ChapterBand, ChapterHeadline, HairRule, Tag } from '../primitives/Dense.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
+import { ChapterBand, ChapterHeadline, LabelBlock, Ledger } from '../primitives/Dense.jsx';
+import { PlainLines } from './Register.jsx';
+import { type, palette } from '../theme.js';
 import { cap, humanize } from '../lib/format.js';
 import { REALM_CONTEST_RECORD_HELP, REALM_CONTEST_RECORD_LABEL } from '../../domain/display/warStatus.js';
 import { tickCalendarLabel, tickDurationLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { StateProse } from '../primitives/StateProse.jsx';
-
-const POSTURE_TONE = {
-  Belligerent: 'bad',
-  Assertive: 'warn',
-  'Even-handed': 'muted',
-  Cautious: 'good',
-  Pacific: 'good',
-};
-
-const ALIGN_TONE = { evil: 'bad', good: 'good', neutral: 'muted' };
 
 /**
  * §69.3's float half, cured: an UNCAUSED multiplier or scalar is a leak, and the
@@ -48,42 +39,35 @@ const ALIGN_TONE = { evil: 'bad', good: 'good', neutral: 'muted' };
  * aggression, and inventing one here would be worse than the number was.
  *
  * `rested` and `war-weary` are deliberately absent: the band name is the whole
- * honest statement, so `sub` is undefined and Stat renders no caption line.
+ * honest statement, so the row adds nothing after it.
  */
 const WAR_WEARY_CAUSE = Object.freeze({
   'near peace': 'The worst of the fighting is over, and the settlement leans towards peace.',
   exhausted: 'Sustained fighting is pushing it to sue for peace.',
 });
 
-function Stat({ label, value, sub, tone = 'ink', flex = 1 }) {
-  const color = palette[tone] || palette.ink;
+/** One part of the chapter: its heading, then its rows on the bare page. */
+function Part({ title, children }) {
+  return <>{title ? <Heading level={3}>{title}</Heading> : null}{children}</>;
+}
+
+/** A row of the chapter's lists: a name in the left column, its words beside it, a hairline between two. */
+function Row({ name, first = false, children }) {
   return (
-    <View style={{ flex, padding: 6, backgroundColor: swatch['#FAF3E8'], border: `0.4pt solid ${palette.border}`, borderRadius: 2 }}>
-      <Text style={{ ...type.label, fontSize: pt['7'], color: palette.muted }}>{label}</Text>
-      <Text style={{ ...type.body_em, fontSize: pt['11'], color, marginTop: 1 }}>{value}</Text>
-      {sub && (
-        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}>{sub}</Text>
-      )}
+    <View wrap={false} style={{ flexDirection: 'row', paddingVertical: 2.6, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
+      <Text style={{ ...type.body_em, width: 150, paddingRight: 10 }}>{name}</Text>
+      <Text style={{ ...type.body, flex: 1 }}>{children}</Text>
     </View>
   );
 }
 
-function Line({ label, children, tone = 'ink' }) {
-  return (
-    <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.second, lineHeight: 1.45, marginBottom: 3 }}>
-      <Text style={{ ...type.body_em, color: palette[tone] || palette.ink }}>{label} </Text>
-      {children}
-    </Text>
-  );
-}
-
-// 0..1 legitimacy → band + PDF tone. Mirrors WarFaithSection.legitimacyBand (same
+// 0..1 legitimacy → its band's word. Mirrors WarFaithSection.legitimacyBand (same
 // thresholds) so the printed pantheon's bands match the screen exactly.
 function legitimacyBand(v) {
-  if (v >= 0.75) return { label: 'secure', tone: 'good' };
-  if (v >= 0.5) return { label: 'established', tone: 'gold' };
-  if (v >= 0.25) return { label: 'tenuous', tone: 'gold' };
-  return { label: 'contested', tone: 'bad' };
+  if (v >= 0.75) return 'secure';
+  if (v >= 0.5) return 'established';
+  if (v >= 0.25) return 'tenuous';
+  return 'contested';
 }
 
 // The share reads as its band on screen and in print (chair ruling F6, 2026-10-30). MIRRORS
@@ -139,16 +123,46 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
   const pestilence = lw.pestilence || null;
   // ambition-fit-3: the realm's treaties (the war-room table).
   const treaties = Array.isArray(lw.treaties) ? lw.treaties : [];
-  const postureTone = POSTURE_TONE[posture.label] || 'muted';
+  const effects = Array.isArray(deity?.effects) ? deity.effects.filter(Boolean).map((line) => (/[.!?]$/.test(line) ? line : `${line}.`)) : [];
+  /** How the settlement stands to its neighbours, a line each under its own label. */
+  const stands = [
+    { label: 'Posture', value: posture.label },
+    exhaustion && { label: 'War weariness', value: cap(exhaustion.band), after: WAR_WEARY_CAUSE[exhaustion.band] ? ` · ${WAR_WEARY_CAUSE[exhaustion.band]}` : '' },
+    standing && { label: REALM_CONTEST_RECORD_LABEL, value: `${standing.wins}W / ${standing.losses}L`, after: REALM_CONTEST_RECORD_HELP ? ` · ${REALM_CONTEST_RECORD_HELP}` : '' },
+  ].filter(Boolean);
+  /** The war and the trade as sentences, each led by what it is about. @type {Array<[string, string]>} */
+  const front = [
+    besiegingTargets.length > 0 && ['At war.', `Its army besieges ${besiegingTargets.join(', ')}.`],
+    besiegedBy.length > 0 && ['Under siege.', besiegedBy.length >= 2 ? `A coalition of ${besiegedBy.join(', ')} surrounds the walls.` : `${besiegedBy[0]} lays siege.`],
+    lw.occupied && ['Occupied.', `Held under ${lw.occupied.occupier} by right of conquest${lw.occupied.sinceTick != null ? ` (since ${tickCalendarLabel(lw.occupied.sinceTick)})` : ''}.`],
+    mobilization && ['War readiness.', `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `. Roughly ${tickDurationLabel(mobilization.ticksToDeploy)} from marching.` : '.'}`],
+    army && ['Army in the field.', `Marching on ${army.targetName}. ${cap(army.remainingPhrase)}; ${army.conditionPhrase}.`],
+    occupationLive && ['Occupied.', `Held by ${occupationLive.occupierName}. ${cap(occupationLive.statePhrase)}; the population is ${occupationLive.resistancePhrase}.`],
+    holdings && ['Occupier.', `Holds ${holdings.holds.join(', ')}${holdings.stretchedThin ? '. Stretched thin holding them.' : holdings.strengthened ? '. They now pay for themselves.' : '.'}`],
+    ...tradePressure.map((tie) => ['Trade pressure.', tie.role === 'dependent'
+      ? `Depends on ${tie.partnerName}. ${cap(tie.phrase)}; losing it would hurt badly.`
+      : tie.role === 'supplier'
+        ? `Holds leverage over ${tie.partnerName}. ${cap(tie.phrase)} it relies on.`
+        : `${cap(tie.phrase)} with ${tie.partnerName}. War between them would be costly.`]),
+    ...tradeWars.map((prize) => ['Trade war.', prize.role === 'market'
+      ? `Rival suppliers competed for its ${prize.commodityLabel} market; ${prize.winner} now supplies it.`
+      : prize.role === 'supplier'
+        ? `Now the primary supplier of ${prize.commodityLabel} to ${prize.buyer}.`
+        : prize.role === 'displaced'
+          ? `Displaced as supplier of ${prize.commodityLabel} to ${prize.buyer}.`
+          : `Contesting ${prize.buyer}’s market for ${prize.commodityLabel}.`]),
+    pestilence && ['Pestilence.', [pestilence.presence, pestilence.originFiction, pestilence.care?.fiction].filter(Boolean).join(' ')],
+    flowDrift && ['Trade flow.', `${flowDrift.label}: ${flowDrift.headline} (imports ${flowDrift.inbound}, exports ${flowDrift.outbound}).`],
+  ].filter(Boolean);
 
   return (
-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
         title="Faith and war"
         accent={narrativeMode ? palette.ai : palette.bad}
       />
-      {lw.atWar && <ChapterHeadline tone="bad">This settlement is at war.</ChapterHeadline>}
+      {lw.atWar && <ChapterHeadline>This settlement is at war.</ChapterHeadline>}
 
       {/* ── The faith prose, THE SECOND HALF OF ITS HOME (review 5).
           It normally renders from chapter 15 (IdentityDailyLife), because this chapter is
@@ -161,305 +175,92 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
           block), so the builder emits none. ── */}
       <StateProse stateProse={stateProse} tab="faith" />
 
-      {/* ── Posture / exhaustion / standing strip ─────────────────────── */}
-      <View style={{ flexDirection: 'row', gap: 6, marginBottom: space.sm }}>
-        <Stat
-          label="POSTURE"
-          value={posture.label}
-          tone={postureTone}
-          flex={2}
-        />
-        {exhaustion && (
-          <Stat
-            label="War weariness:"
-            value={cap(exhaustion.band)}
-            sub={WAR_WEARY_CAUSE[exhaustion.band]}
-            tone={exhaustion.band === 'exhausted' ? 'bad' : exhaustion.band === 'near peace' ? 'good' : 'warn'}
-          />
-        )}
-        {standing && (
-          <Stat
-            label={REALM_CONTEST_RECORD_LABEL.toUpperCase()}
-            value={`${standing.wins}W / ${standing.losses}L`}
-            sub={REALM_CONTEST_RECORD_HELP}
-            tone={standing.score > 0 ? 'good' : standing.score < 0 ? 'bad' : 'muted'}
-          />
-        )}
-      </View>
+      <Ledger rows={stands} />
 
-      {/* ── Live war front ────────────────────────────────────────────── */}
-      {(besiegingTargets.length > 0 || besiegedBy.length > 0 || lw.occupied) && (
-        <View style={{ marginBottom: space.sm }}>
-          {besiegingTargets.length > 0 && (
-            <Line label="At war." tone="bad">
-              Its army besieges {besiegingTargets.join(', ')}.
-            </Line>
-          )}
-          {besiegedBy.length > 0 && (
-            <Line label="Under siege." tone="bad">
-              {besiegedBy.length >= 2
-                ? `A coalition of ${besiegedBy.join(', ')} surrounds the walls.`
-                : `${besiegedBy[0]} lays siege.`}
-            </Line>
-          )}
-          {lw.occupied && (
-            <Line label="Occupied." tone="bad">
-              Held under {lw.occupied.occupier} by right of conquest
-              {lw.occupied.sinceTick != null ? ` (since ${tickCalendarLabel(lw.occupied.sinceTick)})` : ''}.
-            </Line>
-          )}
-        </View>
-      )}
+      {front.length > 0 && <View style={{ borderTop: `0.75pt solid ${palette.ink}`, paddingTop: 3, marginTop: 2 }}>
+        {front.map(([name, words], i) => <Row key={i} first={i === 0} name={name}>{words}</Row>)}
+      </View>}
 
-      {/* ── B-track heuristic surfaces (mobilization / army / occupation / trade) ── */}
-      {(mobilization || army || occupationLive || holdings || tradePressure.length > 0) && (
-        <View style={{ marginBottom: space.sm }}>
-          {mobilization && (
-            <Line label="War readiness." tone="warn">
-              {mobilization.phrase}
-              {mobilization.ticksToDeploy > 0
-                ? `. Roughly ${tickDurationLabel(mobilization.ticksToDeploy)} from marching.`
-                : '.'}
-            </Line>
-          )}
-          {army && (
-            <Line label="Army in the field." tone="bad">
-              Marching on {army.targetName}. {army.remainingPhrase}; {army.conditionPhrase}.
-            </Line>
-          )}
-          {occupationLive && (
-            <Line label="Occupied." tone="bad">
-              Held by {occupationLive.occupierName}. {occupationLive.statePhrase}; the population is {occupationLive.resistancePhrase}.
-            </Line>
-          )}
-          {holdings && (
-            <Line label="Occupier." tone={holdings.stretchedThin ? 'bad' : 'warn'}>
-              Holds {holdings.holds.join(', ')}
-              {holdings.stretchedThin ? '. Stretched thin holding them.' : holdings.strengthened ? '. They now pay for themselves.' : '.'}
-            </Line>
-          )}
-          {tradePressure.map((tie, i) => (
-            <Line key={`tp-${i}`} label="Trade pressure." tone="muted">
-              {tie.role === 'dependent'
-                ? `Depends on ${tie.partnerName}. ${cap(tie.phrase)}; losing it would hurt badly.`
-                : tie.role === 'supplier'
-                  ? `Holds leverage over ${tie.partnerName}. ${cap(tie.phrase)} it relies on.`
-                  : `${cap(tie.phrase)} with ${tie.partnerName}. War between them would be costly.`}
-            </Line>
-          ))}
-        </View>
-      )}
-
-      {/* ── Trade-war prizes ──────────────────────────────────────────── */}
-      {tradeWars.length > 0 && (
-        <View style={{ marginBottom: space.sm }}>
-          {tradeWars.map(prize => (
-            <Line key={prize.prizeId} label="Trade war." tone="warn">
-              {prize.role === 'market'
-                ? `Rival suppliers competed for its ${prize.commodityLabel} market; ${prize.winner} now supplies it.`
-                : prize.role === 'supplier'
-                  ? `Now the primary supplier of ${prize.commodityLabel} to ${prize.buyer}.`
-                  : prize.role === 'displaced'
-                    ? `Displaced as supplier of ${prize.commodityLabel} to ${prize.buyer}.`
-                    : `Contesting ${prize.buyer}’s market for ${prize.commodityLabel}.`}
-            </Line>
-          ))}
-        </View>
-      )}
-
-      {/* ── Pestilence (pdf-1) ────────────────────────────────────────── */}
-      {pestilence && (
-        <View style={{ marginBottom: space.sm }}>
-          <Line label="Pestilence." tone="bad">
-            {pestilence.presence} {pestilence.originFiction}
-            {pestilence.care?.fiction ? ` ${pestilence.care.fiction}` : ''}
-          </Line>
-        </View>
-      )}
-
-      {/* ── Treaties (ambition-fit-3: the war-room's crown page — the peace
-          engine's treaty table, the exact artifact the vision names) ──────── */}
+      {/* ── Treaties (ambition-fit-3: the war-room's crown page — the peace engine's treaty table, the exact artifact the vision names) ── */}
       {treaties.length > 0 && (
-        <View style={{ marginBottom: space.sm }}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>TREATIES</Text>
-          </GroupHead>
-          {treaties.map(doc => (
-            <View key={doc.pairKey} style={{ marginBottom: 4 }} wrap={false}>
-              <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink }}>
-                {doc.title}
-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}> · under {doc.victorName}’s terms · {doc.complianceState === 'honored' ? 'kept' : doc.complianceState}</Text>
-              </Text>
-              {doc.terms.map((term, i) => (
-                <Text key={i} style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
-                  {term.label}{Number.isFinite(term.yearsRemaining) ? ` (${term.yearsRemaining} ${term.yearsRemaining === 1 ? 'year' : 'years'} left)` : ''} · {term.strainLine}
+        <Part title="Treaties">
+          {treaties.map((doc, i) => (
+            <View key={doc.pairKey} wrap={false} style={{ paddingVertical: 3, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+              <Text style={type.body_em}>{doc.title}<Text style={{ fontWeight: 400, color: palette.muted }}>{` · under ${doc.victorName}’s terms · ${doc.complianceState === 'honored' ? 'kept' : doc.complianceState}`}</Text></Text>
+              {(doc.terms || []).map((term, j) => (
+                <Text key={j} style={type.small}>
+                  {`${term.label}${Number.isFinite(term.yearsRemaining) ? ` (${term.yearsRemaining} ${term.yearsRemaining === 1 ? 'year' : 'years'} left)` : ''}${term.strainLine ? ` · ${term.strainLine}` : ''}`}
                 </Text>
               ))}
-              {doc.frayingLine && (
-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], fontStyle: 'italic' }}>{doc.frayingLine}</Text>
-              )}
+              {doc.frayingLine && <Text style={{ ...type.small, fontStyle: 'italic' }}>{doc.frayingLine}</Text>}
             </View>
           ))}
-        </View>
+        </Part>
       )}
 
-      {/* ── Live trade-flow drift (M6d, pdf-1) ────────────────────────── */}
-      {flowDrift && (
-        <View style={{ marginBottom: space.sm }}>
-          <Line label="Trade flow." tone="warn">
-            {flowDrift.label}: {flowDrift.headline} (imports {flowDrift.inbound}, exports {flowDrift.outbound}).
-          </Line>
-        </View>
-      )}
-
-      {/* ── Patron deity + faith effects ──────────────────────────────── */}
+      {/* ── Patron deity + faith effects ── */}
       {deity && (
-        <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 3 }}>
-            <Text style={{ ...type.body_em, fontSize: pt['11'], color: palette.ink, marginRight: 6 }}>
-              {deity.name}
-            </Text>
-            {deity.rankAxis && <Tag tone="gold">{cap(deity.rankAxis)}</Tag>}
-            {deity.alignmentAxis && <Tag tone={ALIGN_TONE[deity.alignmentAxis] || 'muted'}>{cap(deity.alignmentAxis)}</Tag>}
-            {/* W-FAITH F7c: `temper` is the engine derivation off the liveWorld
-                slice (authored wins, else the axes; neutral is null and prints
-                nothing) — the retired stored temperamentAxis is gone from it. */}
-            {deity.temper && <Tag tone={deity.temper === 'warlike' ? 'bad' : 'cool'}>{cap(deity.temper)}</Tag>}
-            {deity.lawAxis && <Tag tone={deity.lawAxis === 'lawful' ? 'good' : 'warn'}>{cap(deity.lawAxis)}</Tag>}
+        <Part title={deity.name}>
+          {/* W-FAITH F7c: `temper` is the engine derivation off the liveWorld slice (authored wins, else the axes; neutral is null and
+              prints nothing) — the retired stored temperamentAxis is gone from it. */}
+          <Text style={type.body}>{[deity.rankAxis, deity.alignmentAxis, deity.temper, deity.lawAxis].filter(Boolean).map(cap).join(' · ')}</Text>
+          {deity.domain && <Text style={type.body}><Text style={{ color: palette.muted }}>{'Domain: '}</Text>{humanize(deity.domain)}</Text>}
+          {effects.length > 0 && <View style={{ marginTop: 4 }}><LabelBlock label="What worship changes" wrap><PlainLines lines={effects} style={type.small} /></LabelBlock></View>}
+        </Part>
+      )}
+
+      {/* ── Living pantheon: this settlement's own creeds (cults + standings + LEGITIMACY), the patron-contest forecast, and the
+            divine mandate. ── */}
+      {(livePantheon.length > 1 || cults.length > 0 || contestOdds?.length > 0 || mandate) && (
+        <Part title="Pantheon standings">
+          {livePantheon.length > 1 && livePantheon.map((d, i) => (
+            <Row key={i} first={i === 0} name={`${d.name}${d.isPatron ? ' (patron)' : ''}`}>{`${cap(d.standing)} · ${shareBandLabel(d.share)} · ${legitimacyBand(d.legitimacy)}`}</Row>
+          ))}
+          <View style={{ marginTop: 4 }}>
+            {cults.length > 0 && <LabelBlock first label="Cults:"><Text style={type.body}>{orderByName(cults, (c) => c.name).map((c) => `${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join(', ')}</Text></LabelBlock>}
+            {mandate && <LabelBlock first={cults.length === 0} label="Divine mandate:"><Text style={type.body}>{mandate.phrase}</Text></LabelBlock>}
           </View>
-          {deity.domain && (
-            <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 3, fontStyle: 'italic' }}>
-              Domain: {humanize(deity.domain)}
-            </Text>
+          {contestOdds?.length > 0 && (
+            <Text style={{ ...type.body, marginTop: 4 }}><Text style={{ fontWeight: 700, color: palette.ink }}>{'A rival faith may take the patron’s place. '}</Text>{`Chances: ${contestOdds.map((o) => `${o.name} ${Math.round(o.odds * 100)}%`).join(', ')}.`}</Text>
           )}
-          {deity.effects.length > 0 && (
-            <View>
-              <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['7'] }}>What worship changes</Text>
-              {deity.effects.map((eff, i) => (
-                <View key={i} style={{ flexDirection: 'row', marginBottom: 2, alignItems: 'flex-start' }}>
-                  <Text style={{ color: palette.gold, marginRight: 5, fontSize: pt['9.5'] }}>•</Text>
-                  <Text style={{ ...type.body, flex: 1, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>{eff}</Text>
-                </View>
-              ))}
-            </View>
-          )}
-        </View>
+        </Part>
       )}
 
-      {/* ── Living pantheon: this settlement's own creeds (cults + standings +
-            LEGITIMACY), the patron-contest forecast, and the divine mandate. ── */}
-      {(livePantheon.length > 1 || cults.length > 0 || contestOdds || mandate) && (
-        <View style={{ marginBottom: space.sm }}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Pantheon standings</Text>
-          </GroupHead>
-          {cults.length > 0 && (
-            <Line label="Cults:" tone="gold">
-              {orderByName(cults, (c) => c.name).map((c, i) => `${i > 0 ? ', ' : ''}${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join('')}
-            </Line>
-          )}
-          {livePantheon.length > 1 && livePantheon.map((d, i) => {
-            const band = legitimacyBand(d.legitimacy);
-            return (
-              <View key={i} style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
-                <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: d.isPatron ? palette.ink : palette.second, width: 120 }}>
-                  {d.name}{d.isPatron ? ' (patron)' : ''}
-                </Text>
-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], flex: 1 }}>
-                  {cap(d.standing)} · {shareBandLabel(d.share)} · <Text style={{ color: palette[band.tone] }}>{band.label}</Text>
-                </Text>
-              </View>
-            );
-          })}
-          {contestOdds && contestOdds.length > 0 && (
-            <Line label="A rival faith may take the patron’s place." tone="bad">
-              Chances:{' '}
-              {contestOdds.map((o, i) => `${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`).join('')}.
-            </Line>
-          )}
-          {mandate && (
-            <Line label="Divine mandate:" tone={mandate.propping ? 'good' : 'bad'}>
-              {mandate.phrase}
-            </Line>
-          )}
-        </View>
-      )}
-
-      {/* ── Realm pantheon standings ──────────────────────────────────── */}
+      {/* ── Realm pantheon standings ── */}
       {pantheon.length > 0 && (
-        <View style={{ marginBottom: space.sm }}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>REALM PANTHEON</Text>
-          </GroupHead>
-          {pantheon.map(p => (
-            <View key={p.id} style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
-              <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, width: 120 }}>{p.name}</Text>
-              <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], flex: 1 }}>
-                {cap(p.tier)} · {p.seats} settlement{p.seats === 1 ? '' : 's'}
-                {p.tier !== 'major' && p.fromMajor > 0 ? ` · ${p.fromMajor} more to be a major faith` : ''}
-                {p.wins || p.losses ? ` · ${p.wins} won, ${p.losses} lost` : ''}
-              </Text>
-            </View>
+        <Part title="Realm pantheon">
+          {pantheon.map((p, i) => (
+            <Row key={p.id} first={i === 0} name={p.name}>
+              {`${cap(p.tier)} · ${p.seats} settlement${p.seats === 1 ? '' : 's'}${p.tier !== 'major' && p.fromMajor > 0 ? ` · ${p.fromMajor} more to be a major faith` : ''}${p.wins || p.losses ? ` · ${p.wins} won, ${p.losses} lost` : ''}`}
+            </Row>
           ))}
-        </View>
+        </Part>
       )}
 
-      {/* ── Named realm arcs ──────────────────────────────────────────── */}
-      {realmArcs.length > 0 && (
-        <View>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Faiths and wars</Text>
-          </GroupHead>
-          {realmArcs.map((arc, i) => (
-            <View key={i} style={{ flexDirection: 'row', marginBottom: 2, alignItems: 'flex-start' }}>
-              <Text style={{ color: palette.gold, marginRight: 5, fontSize: pt['9.5'] }}>•</Text>
-              <Text style={{ ...type.italic, flex: 1, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>{arc}</Text>
-            </View>
-          ))}
-        </View>
-      )}
+      {/* ── Named realm arcs ── */}
+      {realmArcs.length > 0 && <Part title="Faiths and wars"><PlainLines lines={realmArcs} style={type.italic} /></Part>}
 
-      {/* ── Word from the roads (rumors, pdf-1) ───────────────────────── */}
+      {/* ── Word from the roads (rumors, pdf-1) ── */}
       {rumors.length > 0 && (
-        <View style={{ marginBottom: space.sm }}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Word from the wider realm</Text>
-          </GroupHead>
-          {rumors.map(r => (
-            <View key={r.id} style={{ marginBottom: 3 }} wrap={false}>
-              <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink }}>
-                {r.headline}
-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}> · {r.freshness}, {r.distance}</Text>
-              </Text>
-              {r.detail && (
-                <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>{r.detail}</Text>
-              )}
+        <Part title="Word from the wider realm">
+          {rumors.map((r, i) => (
+            <View key={r.id} wrap={false} style={{ paddingVertical: 2.6, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
+              <Text style={type.body_em}>{r.headline}<Text style={{ fontWeight: 400, color: palette.muted }}>{` · ${[r.freshness, r.distance].filter(Boolean).join(', ')}`}</Text></Text>
+              {r.detail && <Text style={type.small}>{r.detail}</Text>}
             </View>
           ))}
-        </View>
+        </Part>
       )}
 
-      {/* ── What they believe (belief-divergence, pdf-1) ──────────────── */}
+      {/* ── What they believe (belief-divergence, pdf-1) ── */}
       {beliefs.length > 0 && (
-        <View style={{ marginBottom: space.sm }}>
-          <GroupHead>
-            <HairRule />
-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>What it believes of its neighbours</Text>
-          </GroupHead>
+        <Part title="What it believes of its neighbours">
           {beliefs.map((b, i) => (
-            <Text key={i} style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4, marginBottom: 2 }}>
-              <Text style={{ ...type.body_em, color: palette.ink }}>{b.subject}: </Text>
-              believed {b.strength}, {b.readiness} ({b.confidence}, {b.staleness})
-              {b.divergence.length > 0 ? `: ${b.divergence.join('; ')}` : ''}
-            </Text>
+            <Row key={i} first={i === 0} name={`${b.subject}: `}>
+              {`believed ${[b.strength, b.readiness].filter(Boolean).join(', ')} (${[b.confidence, b.staleness].filter(Boolean).join(', ')})${b.divergence?.length > 0 ? `: ${b.divergence.join('; ')}` : ''}`}
+            </Row>
           ))}
-        </View>
+        </Part>
       )}
     </PageChrome>
   );

@@ -39,7 +39,8 @@ const textsOf = (node) => {
   if (node == null || typeof node === 'boolean') return [];
   if (typeof node === 'string' || typeof node === 'number') return [String(node)];
   if (Array.isArray(node)) return node.flatMap(textsOf);
-  return textsOf(node.props?.children);
+  // 2026-12-26: the print sets each part of the crisis as a component of its own, so the walk goes into it, as every other print test's does
+  return textsOf(typeof node.type === 'function' ? node.type(node.props) : node.props?.children);
 };
 
 describe('the Tonight sheet reads the crisis cast', () => {

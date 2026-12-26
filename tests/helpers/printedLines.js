@@ -16,3 +16,16 @@ export function printedLines(node, out = []) {
   else out.push(...inside);
   return out;
 }
+
+/**
+ * The same lines, each label joined with its words: an entry of the printed dossier sets the label in a column of its own, so the two are two
+ * Texts beside each other (the print's new look, 2026-12-26). @param {string[]} lines @returns {string[]}
+ */
+export function labelledLines(lines) {
+  /** @type {string[]} */
+  const out = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (/^[^:]+:$/.test(lines[i]) && i + 1 < lines.length) { out.push(`${lines[i]} ${lines[i + 1]}`); i += 1; } else out.push(lines[i]);
+  }
+  return out;
+}

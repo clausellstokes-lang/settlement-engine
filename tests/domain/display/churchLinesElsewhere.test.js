@@ -10,7 +10,7 @@
  * The lines are each writer's own, read from its module where the module exports it, else as the writer stores it.
  */
 import { describe, expect, test } from 'vitest';
-import { churchLineShown, churchTagsShown, houseNameShownIn, titleShownIn, CHURCH_PHRASES_ELSEWHERE, HOUSE_NAMES_BY_CULTURE } from '../../../src/domain/display/churchLinesElsewhere.js';
+import { churchLineShown, churchTagsShown, constraintShown, houseNameShownIn, titleShownIn, CHURCH_PHRASES_ELSEWHERE, HOUSE_NAMES_BY_CULTURE } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
@@ -219,6 +219,19 @@ describe('U1b (3): U1\'s residue in its words (SOUTH ASIAN BUILD 2; E-157 point 
 });
 
 describe('THE DOOR (N-8 point 4, N-11 point 2): one table keyed by the stored name and the culture, with the blend\'s plain column', () => {
+  test('a limit that names the holder\'s own house says it by the name the town prints, and every other limit stays to the letter', () => {
+    const town = (culture, name) => ({ config: { culture }, institutions: [{ name, category: 'Religious' }] });
+    const alms = (house) => `Keeping the ${house} in repair takes alms, and alms come slowly.`;
+    const purse = (house) => `Keeping the ${house} in repair and feeding the poor draw on the same thin purse.`;
+    for (const say of [alms, purse]) {
+      expect(constraintShown(say('druid circle'), town('south_asian', 'Druid Circle'))).toBe(say('grove circle'));
+      expect(constraintShown(say('house of worship'), town('arabic', 'Parish church'))).toBe(say('prayer hall'));
+      expect(constraintShown(say('druid circle'), town('celtic', 'Druid Circle'))).toBe(say('druid circle'));
+      expect(constraintShown(say('old mill'), town('south_asian', 'Druid Circle')), 'no house of that name stands here').toBe(say('old mill'));
+    }
+    expect(constraintShown('Has the druid circle to answer to.', town('south_asian', 'Druid Circle')), 'typed on the page').toBe('Has the druid circle to answer to.');
+  });
+
   test('a blend prints the plain column; a culture with no cell, the six and a record with no culture print the seam\'s label', () => {
     expect(houseNameShownIn('Druid Circle', town('mixed'))).toBe('Grove circle');
     expect(houseNameShownIn('Merchant guilds (15-40)', town('mixed'))).toBe('Merchant guilds');

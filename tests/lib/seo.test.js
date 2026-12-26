@@ -131,11 +131,24 @@ describe('setSharedDossierMeta — named share + CreativeWork', () => {
     expect(cw['@type']).toBe('CreativeWork');
     expect(cw.name).toBe('Ashford-on-Vell');
     expect(cw.url).toBe('https://settlementforge.com/gallery/ashford-9f2');
-    // RE-AIMED (the owner, 2026-12-23): the site's painting for a town, no longer the drawn card, and not at the house card's size
-    expect(cw.image).toBe('https://settlementforge.com/backgrounds/landing/village-1400.jpg');
+    // RE-AIMED (the owner, 2026-12-26: "if they use the default gallery image we apply the filter and the paper"): the card drawn over the
+    // painting, as the crawler's head has it; it is 1200 x 630 like the house card, and no PNG
+    expect(cw.image).toBe('https://proj.supabase.co/functions/v1/og-image?slug=ashford-9f2');
     expect(meta('property', 'og:image')).toBe(cw.image);
-    expect(document.querySelector('meta[property="og:image:width"]')).toBeNull();
+    expect(meta('property', 'og:image:width')).toBe('1200');
+    expect(document.querySelector('meta[property="og:image:type"]')).toBeNull();
     expect(cw.datePublished).toBe('2026-07-01T00:00:00Z');
+  });
+
+  it('a picture of the maker, and the bare painting where no card can be drawn, are not said to be the house card\'s size', () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://proj.supabase.co');
+    setSharedDossierMeta({ name: 'Ashford', slug: 'ashford-9f2', tier: 'town', imageUrl: 'https://proj.supabase.co/x/cover.jpg' });
+    expect(meta('property', 'og:image')).toBe('https://proj.supabase.co/x/cover.jpg');
+    expect(document.querySelector('meta[property="og:image:width"]')).toBeNull();
+    vi.stubEnv('VITE_SUPABASE_URL', '');
+    setSharedDossierMeta({ name: 'Ashford', slug: 'ashford-9f2', tier: 'town' });
+    expect(meta('property', 'og:image')).toBe('https://settlementforge.com/backgrounds/landing/village-1400.jpg');
+    expect(document.querySelector('meta[property="og:image:width"]')).toBeNull();
   });
 
   it('names the maker in the title where the page names one', () => {

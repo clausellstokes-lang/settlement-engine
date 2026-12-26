@@ -170,6 +170,7 @@ describe('(b) for each audience, the chains the line names are printed by that a
     // failures list above stays empty.
     // RE-MEASURED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): 63 -> 66 (3 x 22), read by this test; the failures
     // list above stays empty.
-    expect(named).toBe(66);
+    // RE-MEASURED 2026-12-26 (JOIN 7, the joined lanes of 2026-12-24 to 26 dealt the births anew): 66 -> 60 (3 x 20), read by this test; the failures list above stays empty.
+    expect(named).toBe(60);
   }, 900_000);
 });

@@ -116,7 +116,7 @@ export function StateProse({ stateProse, tab, mounts }) {
         const heading = mounts ? null : HEADING_OF[mount];
         const said = i > 0 && heading === HEADING_OF[entries[i - 1][0]];
         return (
-          <View key={mount} style={{ marginBottom: space.sm }}>
+          <View key={mount} style={{ marginBottom: mounts ? 2 : space.sm }}>
             {heading && !said && <Heading level={3} marginTop={space.xs} marginBottom={3}>{heading}</Heading>}
             <Text style={{ ...type.prose, fontStyle: 'italic' }}>{safe(proseToPlainText(paragraph))}</Text>
           </View>

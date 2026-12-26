@@ -3,7 +3,7 @@
  * printNarratedAndScene.test.jsx: rows 1457, 1458, 1488, 1475 and 1477 of the second pass. A narrated
  * copy prints what the narration wrote for each page and each crisis; every copy opens on the
  * page's own scene; what a reader's record does not carry, its print does not carry; the
- * chapters that are printed are numbered without a hole.
+ * pages that are printed stand once in Contents and once on their tab's title sheet, in the order they are printed in.
  */
 import { describe, test, expect } from 'vitest';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
@@ -69,11 +69,22 @@ describe('the scene the page opens on', () => {
   });
 });
 
-test('the chapters that are printed are numbered without a hole', () => {
-  const doc = leaves(SettlementPDF({ settlement: town }));
-  const nos = doc.filter((w) => /^\d\d$/.test(w)).map(Number);
-  const contents = nos.slice(0, nos.indexOf(1, 1));
-  expect(contents.length).toBeGreaterThan(12);
-  expect(contents).toEqual(contents.map((_, i) => i + 1));
-  for (const n of contents) expect(nos.filter((x) => x === n).length, `chapter ${n}: Contents and its own head`).toBeGreaterThanOrEqual(2);
+// 2026-12-26: no chapter number is printed any more; the sheets' own numbers stand there. What the numbers held is held by the pages themselves:
+// Contents and the title sheets name every printed page, none that is not, in the order of the document.
+test('Contents and the title sheets name the pages that are printed, each once, in their order', () => {
+  const tree = SettlementPDF({ settlement: town });
+  const found = { links: [], pages: [] };
+  const walk = (node) => {
+    if (node == null || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach((n) => walk(n)); return; }
+    const p = node.props || {};
+    if (typeof p.src === 'string' && p.src.startsWith('#chapter-')) found.links.push(p.src.slice(9));
+    if (typeof p.id === 'string' && p.id.startsWith('chapter-')) found.pages.push(p.id.slice(8));
+    walk(typeof node.type === 'function' ? node.type(p) : p.children);
+  };
+  walk(tree);
+  expect(found.pages.length).toBeGreaterThan(12);
+  expect(new Set(found.pages).size, 'no page is printed twice').toBe(found.pages.length);
+  expect(found.links.slice(0, found.pages.length), 'Contents').toEqual(found.pages);
+  expect(found.links.slice(found.pages.length), 'the title sheets').toEqual(found.pages);
 });

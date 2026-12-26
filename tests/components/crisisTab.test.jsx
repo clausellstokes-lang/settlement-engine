@@ -187,8 +187,8 @@ describe('the cast is the DM\'s to edit, here alone', () => {
   });
 });
 
-describe('the Overview points at the Crisis tab (one home)', () => {
-  test('the DM\'s Overview prints one pointer line and no crisis card; a player\'s keeps the record\'s summary', async () => {
+describe('the Overview names a crisis, and the Crisis tab tells it (one home)', () => {
+  test('the DM\'s Overview prints one line of names, no crisis card and no "Go to"; a player\'s keeps the record\'s summary', async () => {
     installMatchMedia(false);
     vi.resetModules();
     vi.doUnmock('../../src/components/new/tabs/OverviewTab');
@@ -200,8 +200,10 @@ describe('the Overview points at the Crisis tab (one home)', () => {
     for (const e of s.stress) expect(pointer.textContent.toLowerCase()).toContain(crisisNamePrinted(e.label).toLowerCase()); // RE-AIMED (row 494): the crises stand in one sentence
     expect(dm.container.textContent).toContain(s.stress.length > 1 ? 'Active crises' : 'Active crisis');
     expect(dm.container.textContent).not.toContain(s.stress[0].summary); // anchored: the pointer names this crisis above
-    fireEvent.click(within(pointer).getByRole('button', { name: CRISIS_PAGE_COPY.pointer }));
-    expect(nav).toHaveBeenCalledWith('crisis');
+    // SET TO THE OWNER'S ORDER OF 2026-12-26 ("remove the go to crisis here and similar "go to" instructions on the dossier"): the line names, it sends nowhere
+    expect(within(pointer).queryByRole('button')).toBeNull(); // anchored: the pointer names the crises above
+    expect(dm.container.textContent).not.toMatch(/Go to /);
+    expect(nav).not.toHaveBeenCalled();
     dm.unmount();
     const player = render(<OverviewTab settlement={s} narrativeNote={null} onNavigateTab={nav} playerView />);
     expect(player.container.textContent).toContain(s.stress[0].summary);

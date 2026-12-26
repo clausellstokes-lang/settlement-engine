@@ -1036,7 +1036,8 @@ describe('THE AUTHORED CORE HAS ONE READER — and this census is what makes it 
       // STYLE-2-MERGE at SW-B4's point (2026-11-09): 5 -> 4 — THE OWNER'S VETO 3 restores the fixed CHARACTER & ORIGIN
       // heading (cc1395b34), so the heading's own `o.character` test leaves; the reads of the character line stay.
       // THE PRINT'S LAST STEP (a1a25a4525, 2026-12-22): 4 -> 3, one read of the line gone.
-      'src/pdf/sections/Overview.jsx': 3,
+      // THE PRINT'S NEW LOOK (2026-12-26): 3 -> 1, the chapter reads the line once and asks its own name for it after that.
+      'src/pdf/sections/Overview.jsx': 1,
     };
     expect(readCensus()).toEqual(CENSUS);
   });

@@ -18,53 +18,44 @@
  * in mm (page margins).
  */
 import { Font, StyleSheet } from '@react-pdf/renderer';
-import { color, legacy as L } from '../design/tokens.js';
+import { color, swatch as tones } from '../design/tokens.js';
 
 // ── Color palette ────────────────────────────────────────────────────────────
 // Neutrals that legitimately equal the screen tokens reference them directly (so a
 // re-skin of those flows straight through). The chromatic accents are print-tuned
 // darker variants of their named screen token — see the header + the contract test.
+export const PAPER = '#F5EBD3'; // what a sheet of vellum shows until its leaf is drawn, or where the leaf could not be fetched
+export const PLAIN = tones.white; // plain paper: a white sheet
+const SECOND = '#2C2210'; const FAINT = '#6B5340';
 export const palette = {
-  ink:     L.INK,      // = ink-900; primary text (print neutral == screen)
-  second:  '#3d2b1a',  // body text — print brown near ink-800 (L.INK_DEEP)
-  muted:   '#6b5340',  // captions/meta — print brown, darker than muted-500 (L.MUTED)
-  faint:   '#6b5340',  // the smallest meta: the brown of the captions (row 1474: no words in a paler one)
-  gold:    '#a0762a',  // section accents/badges — print-tuned darker than gold-500 (L.GOLD)
-  goldBg:  '#f5ede0',  // gold tint for callouts
-  card:    L.CARD,     // = CARD (#FFFBF5); page background (print neutral == screen)
-  border:  '#e0d0b0',  // dividers/table borders — near parchment-200 (L.BORDER)
-
-  // Tone accents — print-tuned darker variants of the screen status tokens.
-  good:        '#3d2b1a',   // ok/allied: the brown of the words beside it (row 1473: no green in the print)
-  goodBg:      L.CARD,
-  warn:        '#a0762a',   // friction/mid stress — matches print gold
-  warnBg:      'rgba(160,118,42,0.08)',
-  bad:         '#8b1a1a',   // critical/hostile/criminal — darker than red-600 (L.RED)
-  badBg:       '#fde8e8',
-  cool:        L.BLUE,      // = blue; patron/client/infrastructure (print == screen)
-  coolBg:      '#f0f4ff',
-
-  // Narrated — the slate the site gives to AI Notes and to every narrated passage (row 1582; the
-  // owner's ruling of 2026-07-18, design/tokens.js: slate in violet's place). Text, ground, rule.
-  ai:          color['slate-700'],
-  aiTint:      color['slate-100'],
-  aiRule:      color['slate-500'],
+  ink:     '#1B1408',  // heads and names
+  second:  SECOND,  // running text
+  muted:   '#5C4630',  // the smaller lines
+  faint:   FAINT,
+  gold:    '#8B2E2E',  // the red of the site's labels
+  goldBg:  PAPER,
+  card:    PAPER,
+  border:  '#B09C70',  // hairlines
+  dots:    '#8F7B54',  // the dotted lines left for notes
+  initial: '#6B4E12',  // the tall first letter of a page's opening
+  good: SECOND, goodBg: PAPER, warn: FAINT, warnBg: PAPER, bad: '#8B2E2E', badBg: PAPER, cool: SECOND, coolBg: PAPER,
+  ai: color['slate-700'], aiTint: color['slate-100'], aiRule: color['slate-500'],
 };
 
 // Faction / category colors — match the tab components
 export const factionColors = {
-  government:    '#a0762a',
-  military:      '#8b1a1a',
-  economy:       '#7a5a1a',
-  religious:     '#2a3a7a',
-  magic:         '#5a2a8a',
-  criminal:      '#5a2a8a',
-  infrastructure:'#3d6b8a',
-  crafts:        '#7a5a1a',
-  defense:       '#8b1a1a',
-  entertainment: '#a06a8a',
-  adventuring:   '#a0762a',
-  other:         '#6b5340',
+  government:    '#6B5340',
+  military:      '#6B5340',
+  economy:       '#6B5340',
+  religious:     '#6B5340',
+  magic:         '#6B5340',
+  criminal:      '#6B5340',
+  infrastructure:'#6B5340',
+  crafts:        '#6B5340',
+  defense:       '#6B5340',
+  entertainment: '#6B5340',
+  adventuring:   '#6B5340',
+  other:         '#6B5340',
 };
 
 // ── Relationship colors — DELETED, NOT MOVED (§67.2) ────────────────────────
@@ -120,45 +111,34 @@ Font.register({
 
 // Disable hyphenation — looks bad in narrative prose and breaks names like
 // "Becanahau" mid-line.
-Font.registerHyphenationCallback(word => [word]);
+// Spaces come to this rule as a "word" too: each is told alone, for the renderer takes two spaces in a row for the middle of a
+// word, and would end the line there with a hyphen.
+Font.registerHyphenationCallback((word) => (word.trim() ? [word] : word.split('')));
 
 // ── Type scale ───────────────────────────────────────────────────────────────
-// Print-tuned. Body 10pt, labels 8.5pt, page heads 28pt, cover title 56pt.
+// THE SITE'S FIVE SIZES, on paper: a chapter's name, a section, the reading size, the smaller lines, the label.
+// Beside them the few an entry needs (entry, lead, register), the line under the cover's name, the tall first letter and the largest name.
+// Nothing is printed smaller than `label`.
+export const SIZE = { cover: 46, initial: 34, name: 22, section: 14.5, line: 13, entry: 11, lead: 10.5, body: 10, register: 9.4, small: 8.8, label: 8 };
 export const type = {
-  cover_title: { fontFamily: 'Lora', fontSize: 56, fontWeight: 700, lineHeight: 1.1, color: palette.ink },
-  cover_meta:  { fontFamily: 'Nunito', fontSize: 11, color: palette.muted, letterSpacing: 0.3 },
-
-  page_head:   { fontFamily: 'Lora', fontSize: 28, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
-  section:     { fontFamily: 'Lora', fontSize: 18, fontWeight: 700, color: palette.ink, lineHeight: 1.25 },
-  // One capital, as the site's headings (row 1468): no transform, and no tracking cut for capitals.
-  sub:         { fontFamily: 'Nunito', fontSize: 12, fontWeight: 800, color: palette.gold },
-  sub_alt:     { fontFamily: 'Nunito', fontSize: 11, fontWeight: 800, color: palette.muted },
-
-  body:        { fontFamily: 'Lora', fontSize: 10, color: palette.second, lineHeight: 1.45 },
-  body_em:     { fontFamily: 'Lora', fontSize: 10, color: palette.ink, fontWeight: 700, lineHeight: 1.45 },
-  prose:       { fontFamily: 'Lora', fontSize: 10.5, color: palette.second, lineHeight: 1.55 },
-  italic:      { fontFamily: 'Lora', fontSize: 10, color: palette.second, fontStyle: 'italic', lineHeight: 1.5 },
-
-  label:       { fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700 },
-  label_em:    { fontFamily: 'Nunito', fontSize: 9.5, color: palette.ink, fontWeight: 800 },
-
-  // THE LABEL RUNG WITHOUT THE CAPITALS — `label`'s non-shouting sibling, for the two rungs
-  // of the ladder that stopped shouting on screen (components/new/labelLadder.js): the FIELD
-  // NAME and the STATUS VALUE. `label` itself is unchanged and stays correct for rung 1, the
-  // section eyebrow, which keeps its capitals.
-  //
-  // ⚠ THE TRACKING GOES WITH THE TRANSFORM, and that is the whole reason this is a style and
-  // not a `textTransform: 'none'` written nine times. `letterSpacing: 0.2` exists to open up
-  // CAPITALS; positive tracking on sentence case is a typographic error, so a site that
-  // merely turned the transform off would print a correctly-cased word badly spaced. Both
-  // declarations are dropped together, once, where the next author cannot forget the second.
-  label_plain: { fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700, textTransform: 'none', letterSpacing: 0 },
-
-  caption:     { fontFamily: 'Nunito', fontSize: 8, color: palette.muted, lineHeight: 1.35 },
-  pill:        { fontFamily: 'Nunito', fontSize: 8.5, fontWeight: 700, letterSpacing: 0.2 },
-
-  numeric_xl:  { fontFamily: 'Lora', fontSize: 28, fontWeight: 700, color: palette.ink, lineHeight: 1 },
-  numeric:     { fontFamily: 'Lora', fontSize: 16, fontWeight: 700, color: palette.ink },
+  cover_title: { fontFamily: 'Lora', fontSize: SIZE.cover, fontWeight: 700, lineHeight: 1.05, color: palette.ink },
+  cover_meta:  { fontFamily: 'Nunito', fontSize: SIZE.small, color: palette.muted },
+  page_head:   { fontFamily: 'Lora', fontSize: SIZE.name, fontWeight: 700, color: palette.ink, lineHeight: 1.15 },
+  section:     { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
+  sub:         { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
+  sub_alt:     { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 },
+  body:        { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, lineHeight: 1.5 },
+  body_em:     { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.ink, fontWeight: 700, lineHeight: 1.5 },
+  prose:       { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, lineHeight: 1.5 },
+  italic:      { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, fontStyle: 'italic', lineHeight: 1.5 },
+  small:       { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.second, lineHeight: 1.42 },
+  label:       { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 },
+  label_em:    { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 },
+  label_plain: { fontFamily: 'Nunito', fontSize: SIZE.label, color: palette.faint, fontWeight: 700, textTransform: 'none', letterSpacing: 0 },
+  caption:     { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.muted, lineHeight: 1.42 },
+  pill:        { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, letterSpacing: 0.2 },
+  numeric_xl:  { fontFamily: 'Lora', fontSize: SIZE.name, fontWeight: 700, color: palette.ink, lineHeight: 1 },
+  numeric:     { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink },
 };
 
 // ── Raw point-size tokens ──────────────────────────────────────────────────────
@@ -170,10 +150,8 @@ export const type = {
 // byte-identical (zero visual change). With these in place the no-raw-fontsize
 // lint rule can go to error across the PDF subsystem too. Values are PDF points.
 export const pt = {
-  // Nothing is printed under 8 points (row 1474): the three smaller keys give the floor.
-  '6.5': 8, '7': 8, '7.5': 8, '8': 8, '8.5': 8.5, '9': 9, '9.5': 9.5,
-  '10': 10, '10.5': 10.5, '11': 11, '12': 12, '13': 13, '14': 14, '16': 16,
-  '22': 22, '50': 50,
+  '6.5': 8, '7': 8, '7.5': 8.8, '8': 8.8, '8.5': 8.8, '9': 8.8, '9.5': 10, '10': 10, '10.5': 10, '11': 10, '12': 10, '13': 14.5, '14': 14.5, '16': 14.5,
+  '22': 22, '50': 46,
 };
 
 // ── Spacing scale ────────────────────────────────────────────────────────────
@@ -189,11 +167,17 @@ export const space = {
 };
 
 // ── Page geometry ────────────────────────────────────────────────────────────
-// A4: 595.28 × 841.89 pt. Letter: 612 × 792 pt. Both portrait.
+// Both portrait. A sheet's words, its head and its foot stand inside the same margins.
 export const page = {
-  A4:     { size: 'A4',     marginTop: 51, marginBottom: 62, marginH: 45 },  // ~18mm/22mm/16mm
-  letter: { size: 'LETTER', marginTop: 51, marginBottom: 62, marginH: 48 },
+  A4:     { size: 'A4',     width: 595.28, height: 841.89, marginTop: 58, marginBottom: 46, marginH: 54 },
+  letter: { size: 'LETTER', width: 612,    height: 792,    marginTop: 51, marginBottom: 46, marginH: 48 },
 };
+/** The geometry of a sheet by its name in the export ('A4' or 'LETTER'). @param {string} [size] */
+export const pageOf = (size) => (size === 'LETTER' ? page.letter : page.A4);
+/** How wide the words of a page may run on that sheet, in points. @param {string} [size] */
+export const bodyWidth = (size) => { const p = pageOf(size); return p.width - 2 * p.marginH; };
+/** What a sheet shows where no picture lies: the vellum's own tone, or white. @param {string} [paper] 'vellum' or 'plain' */
+export const groundOf = (paper) => (paper === 'plain' ? PLAIN : PAPER);
 
 // ── Shared StyleSheets ───────────────────────────────────────────────────────
 export const sheet = StyleSheet.create({
@@ -218,6 +202,12 @@ export const sheet = StyleSheet.create({
   rule:       { height: 0.6, backgroundColor: palette.border, marginVertical: space.md },
   ruleAccent: { height: 1, backgroundColor: palette.gold, marginVertical: space.sm },
 });
+
+/** The style of a page's sheet, by its size and its paper. @param {string} [size] @param {string} [paper] */
+export const sheetStyle = (size, paper) => {
+  const p = pageOf(size);
+  return { ...sheet.page, backgroundColor: groundOf(paper), paddingTop: p.marginTop, paddingBottom: p.marginBottom, paddingLeft: p.marginH, paddingRight: p.marginH };
+};
 
 // ── Convenience helpers ──────────────────────────────────────────────────────
 export const tone = (k) => ({ color: palette[k] || palette.second });

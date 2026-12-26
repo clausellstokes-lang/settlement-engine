@@ -148,6 +148,8 @@
  * SUPPORT PICTURES (2026-12-25), by hand, by the grants migration 268 states: the Support page's call, its half that keeps the pictures, the list
  * and the storage rule's question, USER (revoked from public and anon, granted to authenticated by name), each in SIGNED_IN_ONLY; the two calls of
  * account-actions and the worker's list, SERVER; the one helper, NOBODY; the trigger function, TRIGGER. USER +4, SERVER +3, NOBODY +1, TRIGGER +1.
+ * AN EXAMPLE'S ADDRESS (2026-12-26), by hand, by the grants migration 270 states: set_example_address(uuid,text), USER (revoked from public, anon and
+ * authenticated, granted to authenticated by name; privileged people alone, checked inside), also in SIGNED_IN_ONLY. USER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"

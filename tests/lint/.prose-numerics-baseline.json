@@ -792,63 +792,21 @@
     "snippet": "{score ?? '–'}"
   },
   {
-    "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 376,
-    "category": "floatInterpolation",
-    "snippet": "`${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`"
-  },
-  {
-    "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 376,
+    "path": "src/pdf/sections/EconomicsTrade.jsx",
+    "line": 155,
     "category": "percentToken",
-    "snippet": "`${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`"
+    "snippet": "`${num(s.percentage || 0)}%`"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 446,
+    "line": 224,
     "category": "floatInterpolation",
-    "snippet": "{b.confidence}"
+    "snippet": "`${o.name} ${Math.round(o.odds * 100)}%`"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 446,
-    "category": "floatInterpolation",
-    "snippet": "{b.readiness}"
-  },
-  {
-    "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 446,
-    "category": "floatInterpolation",
-    "snippet": "{b.strength}"
-  },
-  {
-    "path": "src/pdf/sections/NPCQuickRef.jsx",
-    "line": 78,
-    "category": "floatInterpolation",
-    "snippet": "{npc.power || 0}"
-  },
-  {
-    "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 177,
-    "category": "floatInterpolation",
-    "snippet": "{npc.power}"
-  },
-  {
-    "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 345,
-    "category": "floatInterpolation",
-    "snippet": "{npc.power}"
-  },
-  {
-    "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 202,
-    "category": "floatInterpolation",
-    "snippet": "`${f.power}%`"
-  },
-  {
-    "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 202,
+    "line": 224,
     "category": "percentToken",
-    "snippet": "`${f.power}%`"
+    "snippet": "`${o.name} ${Math.round(o.odds * 100)}%`"
   }
 ]

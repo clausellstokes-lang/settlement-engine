@@ -49,18 +49,13 @@ import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
 import { shareAddressesOf } from '../domain/display/shareTrueAddresses.js';
 import { BORDER, CARD, sans, SP, FS, RED, INK, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
+import { sharedAddress } from '../lib/publicAddress.js';
 // THE NEW LOOK (LOOK PANELS 7, unit (c)): the panel stands on the paper. Its notes, its details body, its three options and
 // the "Public" mark carry no fill and no edge box; their inks are read from the root (`organicVars.css`). PRESENTATION
 // ALONE: every condition, call, handler and word is unchanged. Pinned in tests/components/lookPanelsSharePanel.test.jsx.
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 
 const _BODY  = swatch['#4A3B22'];
-
-function publicUrlFor(slug) {
-  const path = `/gallery?slug=${encodeURIComponent(slug)}`;
-  if (typeof window === 'undefined') return path;
-  return `${window.location.origin}${path}`;
-}
 
 function isCampaignCanonized(campaignState) {
   if (!campaignState) return true;
@@ -392,7 +387,7 @@ export default function ShareToGallery({
 
   function handleCopy() {
     if (!slug || typeof navigator === 'undefined' || !navigator.clipboard) return;
-    navigator.clipboard.writeText(publicUrlFor(slug))
+    navigator.clipboard.writeText(sharedAddress(slug))
       .then(() => {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
@@ -469,7 +464,7 @@ export default function ShareToGallery({
 
   function handleCopyUnlisted() {
     if (!unlistedSlug || typeof navigator === 'undefined' || !navigator.clipboard) return;
-    navigator.clipboard.writeText(publicUrlFor(unlistedSlug))
+    navigator.clipboard.writeText(sharedAddress(unlistedSlug))
       .then(() => {
         setUnlistedCopied(true);
         setTimeout(() => setUnlistedCopied(false), 2000);
