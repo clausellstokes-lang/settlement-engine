@@ -61,3 +61,9 @@ The mark in an address is `card=dark`; the light look has none (src/lib/cardMark
 - Two fresh readers read it. The first found a dollar sign in an address or a name read as an order by the head's writer (cured, tested) and nothing that breaks
   a sign-in, a payment's return, Back, a reload or the search engines' view; the second found no button or file that hands out an address without the mark.
 - vercel.json through Vercel's own package (@vercel/routing-utils, not added to the site): files, the Gallery's two, the marked page, the last one, in that order.
+
+## Red before this lane and red still (each run on ddcceed445 in a second worktree)
+
+- tests/build/vendorPdfLazy.test.js, four sizes. Of these the first load is a little of this lane's: 375,273 to 375,530 bytes gzip (limit 373,999) and
+  314,708 to 315,079 Brotli (limit 313,994); the other two did not move.
+- tests/build/generationWorkerLazy.test.js (the worker's size), tests/components/phoneChromeFloor.census.test.js (two), tests/lint/generationForkRegistry.contract.test.js (A2).
