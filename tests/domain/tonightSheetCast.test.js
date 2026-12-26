@@ -39,6 +39,8 @@ const textsOf = (node) => {
   if (node == null || typeof node === 'boolean') return [];
   if (typeof node === 'string' || typeof node === 'number') return [String(node)];
   if (Array.isArray(node)) return node.flatMap(textsOf);
+  // The print's rows are a part of their own since 2026-12-26 (a heading beside its lines), so the walk opens a hook-free part.
+  if (typeof node.type === 'function' && node.props?.lines) return textsOf(node.type(node.props));
   return textsOf(node.props?.children);
 };
 

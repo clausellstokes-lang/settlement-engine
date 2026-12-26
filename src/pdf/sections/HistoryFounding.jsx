@@ -149,10 +149,10 @@ function EventRow({ ev, idx, town }) {
 }
 
 function TensionRow({ tension, town, first = false, voices = null, cardId = '' }) {
-  const severity = tension.severity && !isSeverityRange(tension.severity) ? statusCase(cap(String(tension.severity))) : '';
+  const word = tension.severity && !isSeverityRange(tension.severity) ? statusCase(cap(String(tension.severity))) : '';
   return (
     <View wrap={false} style={{ paddingVertical: 3, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
-      <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{tensionNameOf(tension.label) || 'Tension'}{severity ? <Text style={type.label}>{`   ${severity}`}</Text> : null}</Text>
+      <Text style={{ ...type.body_em, fontSize: SIZE.lead }}>{tensionNameOf(tension.label) || 'Tension'}{word ? <Text style={type.label}>{`   ${word}`}</Text> : null}</Text>
       {tension.parties?.length > 0 && (
         <Text style={type.small}><Text style={{ ...type.label, color: palette.muted }}>Sides: </Text>{orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).map(sideShown).join(' · ')}
         </Text>
