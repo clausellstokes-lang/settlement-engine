@@ -485,7 +485,7 @@
     },
     {
       "id": "magic#2",
-      "text": "Each time they measure, something in the settlement is drawing in more magic.",
+      "text": "Each time they measure, something in their own house is drawing in more magic.",
       "needs": [
         "magic"
       ],

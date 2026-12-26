@@ -187,6 +187,18 @@ so.true.cold-tie	{person} and {other} are at odds.
 so.half.cold-tie	The bad blood in this tale is between {person} and {other}.
 so.true.cold-power	There is bad blood between {power} and {otherPower}.
 so.half.cold-power	The bad blood in this tale is between {power} and {rightPower}.
+so.cold.rivals	{person} and {other} are rivals.
+so.cold.orders	{person} and {other} are at odds over who gives the orders.
+so.cold.hold	{person} and {other} have a hold on each other.
+so.cold.secret	There is a secret between {person} and {other}.
+so.cold.half.rivals	The two rivals in this tale are {person} and {other}.
+so.cold.half.orders	The two at odds over who gives the orders are {person} and {other}.
+so.cold.half.hold	The two with a hold on each other are {person} and {other}.
+so.cold.half.secret	The secret in this tale is between {person} and {other}.
+so.cold-powers.tense	{power} and {otherPower} are at odds.
+so.cold-powers.competitive	{power} and {otherPower} compete.
+so.cold-powers.half.tense	The trouble in this tale is between {power} and {rightPower}.
+so.cold-powers.half.competitive	The rivalry in this tale is between {power} and {rightPower}.
 so.true.debt	{person} owes {other}.
 so.half.debt	It runs the other way: {other} owes {person}.
 so.debt.favour	{person} owes {other} a favour.

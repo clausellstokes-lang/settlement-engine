@@ -1,7 +1,7 @@
 /** TRAIT CHOICES: the traits that do not go together (`data/people/contraryTraits.js`), the chair's list: every word the forge's own, and every pair births keep apart. */
 import { describe, expect, test } from 'vitest';
 import { CONTRARY_WITHIN_A_LINE, FLAWS_CONTRARY_TO, contraryToAny } from '../../src/data/people/contraryTraits.js';
-import { FLAWS_DENIED_BY_TEMPERAMENT, NPC_PERSONALITY_TRAITS } from '../../src/data/npcData.js';
+import { FLAWS_DENIED_BY_TEMPERAMENT, NPC_PERSONALITY_TRAITS, temperamentAdmitting } from '../../src/data/npcData.js';
 
 const { positive, negative } = NPC_PERSONALITY_TRAITS;
 
@@ -17,10 +17,15 @@ describe('the traits that do not go together', () => {
     expect(positive.filter((t) => !FLAWS_CONTRARY_TO[t])).toEqual(['charismatic', 'clever', 'resourceful', 'scholarly', 'pious', 'intuitive', 'perceptive', 'discerning', 'astute']);
   });
 
-  test('every pair that births keep apart stands in it', () => {
+  test('births and the editor read the one table: every pair that births keep apart stands in it', () => {
+    expect(FLAWS_DENIED_BY_TEMPERAMENT).toBe(FLAWS_CONTRARY_TO); // 2026-12-25: births had a shorter table of their own
     const pairs = Object.entries(FLAWS_DENIED_BY_TEMPERAMENT).flatMap(([t, flaws]) => flaws.map((f) => [t, f]));
     expect(pairs.length).toBeGreaterThan(40);
     for (const [t, f] of pairs) expect(FLAWS_CONTRARY_TO[t], `${t}: ${f}`).toContain(f);
+  });
+
+  test('no temperament of the table is given beside a flaw it denies, whichever was drawn', () => {
+    for (const flaw of negative) for (const drawn of positive) expect(contraryToAny(flaw, [String(temperamentAdmitting(drawn, flaw))]), `${drawn} drawn beside ${flaw}`).toBe(false);
   });
 
   test('a word and its near ones are kept from the same flaws: the ten pairs of the second reading, both ways round', () => {

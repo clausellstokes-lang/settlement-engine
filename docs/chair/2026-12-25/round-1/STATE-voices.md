@@ -83,35 +83,56 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
 - G 29, left. A telling chosen by its number for a rookery's rumour was chosen from the lines of a house of thieves; the record does not say under which frame a number was chosen, so
   no rule could tell an old one from a new one. Its other words, its id and its place stand.
 
+## Taken up with the joined copy (lane/join-7-2026-12-25 at 7f91d9aa15)
+
+- Both sides' words are kept. Who owes is read as the tie's sentence says it (src/data/people/debtorOf.js), in the half right tale of a debt too; that tale is passed over where the one
+  it names owes somebody by a tie or by their own card. The deal in which a maker's changed rumour is looked for reads the tie as it is stored, as it did when they wrote.
+- A rumour the maker took off could come back: the page Rumours wrote the removal, and at the next change of another rumour, while the first was still shown to readers, the removal was gone
+  from the record. It was this lane's own fault: the door remembered a copy of the record it was still writing on. It reads a copy of its own now (src/domain/townEdit/rumourEdit.js).
+- A rumour first met beside a kept one lost its maker's words when both were held, or when the kept one was let go. It is looked for in the set dealt round the kept ones, then beside
+  each of the earlier ones (composeRumors in src/domain/rumors/townRumors.js).
+- The ties of a file for players are laid by whoever makes the file (src/domain/display/dmScreen.js, src/lib/worldExport.js, src/domain/briefs/composers.js; the world book is handed
+  records already laid by the print's door), so the workers that print carry no table of the ties.
+
 ## Left, and why
 
 - A share that is served live, and the players' link, are cut by the server from the stored row: a tie that the maker's page says anew stands there as it is stored. The frozen
   copy of a share, the files for players and the players' record are cut after the ties are laid. The server's side is a migration, which is the owner's hand.
+- Two powers of one kind can still say the same line of a third, as they could before: they draw from one pool, and to pass a line over because the other said it would move a draw.
 - What stays buried where the dead are burned is no funeral: a keepsake, a box, an affair, and a body hidden from everybody.
 
 ## What is red and why
 
-Every test file that names a file of this lane, and the scans of tests/lint, tests/architecture and tests/build, were laid beside the start commit with the joined copy in it,
-test name by test name and message by message. What is not named here is red there with the same words.
+Every test file that names a file of this lane, and the scans of tests/lint, tests/architecture and tests/build, were laid beside the joined copy without this lane, test name by
+test name and message by message. What touches the files changed after the last joining was laid beside 7f91d9aa15 once more. Red there and not on the joined copy: the one of
+stablePickIds below. Every other red is red on the joined copy too. The number of tests/property/espionageRiderDormancyFence.test.js stands. Types, strict types and lint are clean.
 
 Tests set to the new truth, each with its reason on the line:
 
 - tests/domain/voices/voicePlan.test.js: a power's card quotes its own (four cases), nobody in a crisis watches it (two), a bath-keeper's witness moved to
-  another village, a chain of moved speakers is held by a mouth and the tab's cap, and the groups of families are two more.
+  another village, a chain of moved speakers is held by a mouth and the tab's cap, the groups of families are two more, and a made card with two tiers holds the temper link.
 - tests/domain/voices/voicesLiarKind.test.js: the rookery is a house of secrets. tests/data/voicesLines.test.js: eleven lines and one pool more.
 - tests/domain/rumors/rumourEdits.test.js: its witness is a rumour of a tie, no dead wrong one.
-- tests/domain/display/powerSays.test.js, tests/property/powerSaysForge.test.js, tests/helpers/powerSaysStandIn.js: the cell `raised`, and a line said for the pyre.
+- tests/domain/display/powerSays.test.js, tests/property/powerSaysForge.test.js, tests/helpers/powerSaysStandIn.js: the cell `raised`, and a line said for the pyre only where the dead are burned.
+- tests/domain/townEdit/personAttributeConstraint.test.js, tests/helpers/townEditProof.js: a line the maker chose brings its mark in the card's ledger.
 
 For the chair to close, the lane has not touched them:
 
 - tests/lint/stablePickIds.walker.test.js: the eleven new lines of saidLines.js are to be banked by its door (seat-doubted 6 to 8, seat-captured 6 to 8,
   guild-ordinary 1 to 5).
-- tests/lint/observedShapeReaders.walker.test.js: one row more, `dmNotes` in src/domain/rumors/townRumors.js (whether the maker wrote on a rumour).
+- tests/lint/observedShapeReaders.walker.test.js: `dmNotes` in src/domain/rumors/townRumors.js and in rumoursKept.js (whether the maker wrote on a rumour), and `made`
+  in src/domain/people/linesThatFit.js (the ties the maker chose).
+- tests/lint/presumptionClasses.walker.test.js: three rows of src/data/riteLines.js that repeat a list's own line with a funeral in it, and three lines of the lists named one by one in
+  src/domain/display/powerSaysNeeds.js.
+- tests/lint/factLayers.walker.test.js: one line of src/domain/rumors/powersAtOdds.js, where `magic` is the category of a power and no reading of the place's magic.
+- tests/lint/tuningRegister.walker.test.js: the files that read src/domain/voices/personGrounds.js are one more; no number moved.
+- tests/lint/domainAnyCastBaseline.test.js: src/domain/people/linesThatFit.js, which the joined copy has without a row, holds two casts more.
 - tests/lint/sovereigntyLightingContract.walker.test.js: the count of the files moves by the new ones.
 - supabase/functions/_shared/engineBundle.js is older than the source, as on the join lane.
-- `npm run verify:dist` stops at the same tests as on the start commit with the joined copy in it; the built site starts (scripts/boot-smoke.mjs). Two new files are pinned in
-  vite.config.js (houseNamedPlainly.js, riteOfTheDead.js), without which it did not.
+- Two files are pinned in vite.config.js (houseNamedPlainly.js, riteOfTheDead.js), without which the built site did not start; it starts (scripts/boot-smoke.mjs).
 - No golden is moved by this lane: the births are the same. A recorded page model may hold the old words of a quote or of what a power says; words only.
+
+Not looked at: the pages in a browser and a printed file. Both were read through what they are made from.
 
 ## How to run the proof again
 
@@ -377,7 +398,7 @@ src/data/riteLines.js, the rows that took the place of the single words:
 200. I've been to enough funerals.
 201. I went to work the day after the funeral.
 202. the register of the dead gives
-203. follows the empty granary: the funerals rise
+203. the funerals rise each season the grain
 204. The register of the dead at
 205. irths and funerals run about even
 206. irths and funerals run level here
@@ -385,7 +406,7 @@ src/data/riteLines.js, the rows that took the place of the single words:
 208. the oath and the funeral rite
 209. Funerals do not wait for a priest
 210. the funeral itself does not wait for one
-211. the masons who work the burning ground
+211. who work the burning ground
 212. They have been asked to speak at a funeral for someone
 213. the feast days and the funerals
 214. weddings, feast days and funerals

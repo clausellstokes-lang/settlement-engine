@@ -353,7 +353,7 @@ export function housesToldForSize(before, s) {
 }
 
 /** What a maker has renamed and has no power under its old name today: each former name, and the name it goes by now. @param {Rec} s @returns {Map<string, string>} */
-function newNamesOf(s) {
+export function newNamesOf(s) {
   const here = new Set(powersOf(s));
   const out = new Map();
   for (const row of [...list(s.powerStructure?.factions), ...list(s.townPlaces?.powers).map((m) => m.row)]) for (const was of Array.isArray(row.formerNames) ? row.formerNames : []) if (!here.has(was) && !out.has(was)) out.set(was, String(nameOf(row)));

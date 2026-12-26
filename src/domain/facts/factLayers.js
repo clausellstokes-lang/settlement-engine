@@ -145,6 +145,7 @@ export const LEAVES = Object.freeze({
   storesMonths: home('storesMonths', 2, ['economicState']),
   foodBroughtIn: home('foodBroughtIn', 2, ['economicState']), // the food record's pounds from outside
   loweredByCrisis: home('loweredByCrisis', 2, ['economicState', 'stress', 'stressors']), // the two words for prosperity, and the crises in force
+  growsNearlyAll: home('growsNearlyAll', 2, ['economicState']), // the food record's part of what it eats that it grows
   growsMoreThanEats: home('growsMoreThanEats', 2, ['economicState']), // BAR6-DEFDESK (9c.nothing-over): the food record's flag
   imports: home('imports', 2, ['economicState']),
   exports: home('exports', 2, ['economicState']),
@@ -167,6 +168,8 @@ export const LEAVES = Object.freeze({
   enchanting: home('enchanting', 2, ['availableServices']),
   // BAR4-SCENES-2 (HW1): a trade the scene shows is at work (`tradeAtWork.js`, on `houseInputAtHand.js :: housesShortOf`)
   tradeAtWork: home('tradeAtWork', 4, ['institutions', 'resourceAnalysis', 'economicViability', 'config', '_config', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }), // `_config`: the law's marker, asked with the used-up ground of a mine. layer 4: it reads the resource analysis's gaps (layer 3); and the viability (layer 3, CLOSE-SWEEP S2)
+  // ROUND 2, trade 15: every house of a trade stands still, by the account's marks or a siege
+  tradeAtAStand: home('tradeAtAStand', 4, ['institutions', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }),
   // BAR6-SCENES (6b): the goods of a scene of goods leaving are on the export list (`goodExported.js`)
   goodExported: home('goodExported', 2, ['economicState'], { call: 'factsCall' }),
   // TAIL-CLOSE-SRC-2 (the chair's SR2): what the place can keep up (`keep.js :: keepOf`, d7d7f7787), read off the prosperity label

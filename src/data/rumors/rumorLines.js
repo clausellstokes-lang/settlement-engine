@@ -331,6 +331,42 @@ export const RUMOR_LINES = deepFreeze({
   "so.half.cold-power": [
     { id: "RUM.so.half.cold-power.1", text: "The bad blood in this tale is between {power} and {rightPower}." },
   ],
+  "so.cold.rivals": [
+    { id: "RUM.so.cold.rivals.1", text: "{person} and {other} are rivals." },
+  ],
+  "so.cold.orders": [
+    { id: "RUM.so.cold.orders.1", text: "{person} and {other} are at odds over who gives the orders." },
+  ],
+  "so.cold.hold": [
+    { id: "RUM.so.cold.hold.1", text: "{person} and {other} have a hold on each other." },
+  ],
+  "so.cold.secret": [
+    { id: "RUM.so.cold.secret.1", text: "There is a secret between {person} and {other}." },
+  ],
+  "so.cold.half.rivals": [
+    { id: "RUM.so.cold.half.rivals.1", text: "The two rivals in this tale are {person} and {other}." },
+  ],
+  "so.cold.half.orders": [
+    { id: "RUM.so.cold.half.orders.1", text: "The two at odds over who gives the orders are {person} and {other}." },
+  ],
+  "so.cold.half.hold": [
+    { id: "RUM.so.cold.half.hold.1", text: "The two with a hold on each other are {person} and {other}." },
+  ],
+  "so.cold.half.secret": [
+    { id: "RUM.so.cold.half.secret.1", text: "The secret in this tale is between {person} and {other}." },
+  ],
+  "so.cold-powers.tense": [
+    { id: "RUM.so.cold-powers.tense.1", text: "{power} and {otherPower} are at odds." },
+  ],
+  "so.cold-powers.competitive": [
+    { id: "RUM.so.cold-powers.competitive.1", text: "{power} and {otherPower} compete." },
+  ],
+  "so.cold-powers.half.tense": [
+    { id: "RUM.so.cold-powers.half.tense.1", text: "The trouble in this tale is between {power} and {rightPower}." },
+  ],
+  "so.cold-powers.half.competitive": [
+    { id: "RUM.so.cold-powers.half.competitive.1", text: "The rivalry in this tale is between {power} and {rightPower}." },
+  ],
   "so.true.debt": [
     { id: "RUM.so.true.debt.1", text: "{person} owes {other}." },
   ],

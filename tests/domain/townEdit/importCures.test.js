@@ -241,7 +241,8 @@ describe('what follows on other pages', () => {
     const buys = (s) => s.npcs.filter((p) => /^Buy iron/.test(p.goal?.short ?? ''));
     const without = off(wishTown, 'Iron');
     expect(buys(without).map((p) => p.goal.short)).toEqual(buys(wishTown).map((p) => p.goal.short));
-    expect(buys(without).map((p) => npcGoalShownOf(without, p).goal.short)).toEqual(['Buy iron and fuel at the market in bulk this season, before it costs even more.']);
+    // ROUND 2, trade 16: of iron and fuel, only what the imports bring is named; no fuel comes in here
+    expect(buys(without).map((p) => npcGoalShownOf(without, p).goal.short)).toEqual(['Buy iron at the market in bulk this season, before it costs even more.']);
     for (const p of wishTown.npcs) expect(npcGoalShownOf(wishTown, p)).toBe(p);
   });
   it('the income speaks of bought fish and timber only while the imports name them', () => {

@@ -769,7 +769,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // RANKS (2026-12-24): 153 -> 154, townEdit/placesAnew.js (EXEMPT above).
     // THE ORDERS OF 2026-12-24 AND 2026-12-25: 154 -> 161, seven readers: chainsOnPage, houseKept, houseLinesAnew, makersNames and crisisCastsAnew (EXEMPT
     // above), choiceWeighed and crisisWeighed (HANDS ON above). Read from this arm's own failure ("expected 161 to be 154").
-    expect(readers.length).toBe(161);
+    // ROUND 2, trade (2026-12-25): 161 -> 162, display/incomesToday.js, which reads its houses through the accessor and names the list as a part it is told from
+    expect(readers.length).toBe(162);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

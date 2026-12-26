@@ -318,8 +318,8 @@ const ROW_PATTERNS = Object.freeze(/** @type {readonly Family[]} */ (RARE_SECRET
  * @param {unknown} secret @returns {{ family: Family, row: RareRow, name: string | null } | null}
  */
 export function rareRowOf(secret) {
-  const what = heldCardLine(str(rec(secret).what)); const stakes = str(rec(secret).stakes); // E8b: in the held form
-  if (!what) return null;
+  const said = heldCardLine(str(rec(secret).what)); const told = str(rec(secret).stakes); // E8b: in the held form
+  if (!said) return null; const what = LINES_SAID_BEFORE.secrets[said] || said; const stakes = LINES_SAID_BEFORE.stakes[told] || told; // a row saved in the words it had before is that row still
   const hit = ROW_PATTERNS.find((p) => p.what.test(what) && p.stakes.test(stakes));
   if (!hit) return null;
   // AMENDMENT 3: the name the row's slot holds (the same name in both lines, or the row is not this row)
@@ -486,3 +486,4 @@ export function rareSecretRows() {
 /** The holder keys a row may carry (re-read from the data, for the guard). */
 export const RARE_HOLDER_KEYS = HOLDER_KEYS;
 import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves
+import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js'; // the words a row had before, likewise here

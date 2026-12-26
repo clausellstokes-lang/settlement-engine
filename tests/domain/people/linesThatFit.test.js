@@ -8,6 +8,10 @@ import { NPC_FACTION_LOYALTY, REVERSED_TIE, STRESS_ECONOMIC_EFFECTS } from '../.
 import { hasCustomers, holdsPost, makesThings, sameWork, sellsWares, yearsBetween } from '../../../src/data/people/workOf.js';
 import { LINES_SAID_BEFORE } from '../../../src/data/people/linesSaidBefore.js';
 import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES } from '../../../src/data/people/goalFamilies.js';
+import { RARE_SECRET_ROWS } from '../../../src/data/rareSecrets.js';
+import { STRESS_INSTITUTION_EFFECTS } from '../../../src/data/stressInstitutionEffects.js';
+import { TITLE_SECRETS } from '../../../src/data/people/titleSecretsPresentations.js';
+import { rareRowOf } from '../../../src/generators/people/rareSecrets.js';
 import { MAKERS_WORDS } from '../../../src/domain/display/makersWords.js';
 import { peopleLinesThatFit, withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { rootsOf } from '../../../src/domain/voices/roots.js';
@@ -142,6 +146,32 @@ describe('a person\'s own lines fit them', () => {
       expect(lines).toContain(JSON.stringify(now).slice(1, -1));
       expect(one({ goal: { short: was, long: '' } }).goal.short).toBe(now);
     }
+    const named = (/** @type {string} */ line) => line.replace(/\{(\w+)\}/g, (_, slot) => `the ${slot} of Aston`);
+    for (const [was, now] of LINES_SAID_BEFORE.wantsOfSomebody) {
+      expect(lines).toContain(JSON.stringify(now).slice(1, -1));
+      expect(one({ goal: { short: '', long: named(was) } }).goal.long).toBe(named(now));
+    }
+  });
+  test('a want that sends to the first of the faith is said of that person themselves', () => {
+    const bless = (/** @type {string} */ who) => ({ short: `Get ${who} to bless the house before the next new moon.`, long: '' });
+    expect(one({ name: 'Ada Marsh', goal: bless('Ada Marsh') }).goal.short).toBe('Bless their own house before the next new moon.');
+    expect(one({ name: 'Ada Marsh', goal: bless('Odo Reed') }).goal.short).toBe(bless('Odo Reed').short);
+  });
+  test('a secret and a hook stored in words since said anew print the new ones, and are lines of their lists today', () => {
+    const lines = JSON.stringify([STRESS_INSTITUTION_EFFECTS, TITLE_SECRETS, RARE_SECRET_ROWS, NPC_FACTION_LOYALTY]);
+    for (const [key, map] of /** @type {const} */ ([['what', LINES_SAID_BEFORE.secrets], ['stakes', LINES_SAID_BEFORE.stakes]])) {
+      for (const [was, now] of Object.entries(map)) {
+        expect(lines).toContain(JSON.stringify(now).slice(1, -1));
+        const card = one({ secret: { what: 'Keeps a second set of books', stakes: 'Nobody has asked yet', [key]: was } });
+        if (key === 'stakes' || !/emergency stores/.test(was)) expect(card.secret[key]).toBe(now);
+      }
+    }
+    for (const [was, now] of Object.entries(LINES_SAID_BEFORE.hooks)) {
+      expect(lines).toContain(JSON.stringify(now).slice(1, -1));
+      expect(one({ plotHooks: [was] }).plotHooks).toEqual([now]);
+    }
+    const old = { what: 'Went out alone and killed the thing that used to take the sheep', stakes: 'It had a mate' };
+    expect(rareRowOf(old)?.row.key).toBe('killedTheBeast');
   });
 });
 

@@ -104,6 +104,7 @@ export const OWNER_AUDIENCE = 'owner';
  * @property {string} text @property {unknown} [ineligible] why the version is answered nowhere, where it is
  * @property {ReadonlyArray<string>} [needs] @property {ReadonlyArray<string>} [excludes] @property {ReadonlyArray<string>} [crisis]
  * @property {ReadonlyArray<string>} [card] @property {ReadonlyArray<string>} [cardNot] @property {ReadonlyArray<string>} [power]
+ * @property {string} [supply] 'stopped' or 'short': the state of the house it is said in
  */
 /**
  * One line of a pool, its four versions by temper.

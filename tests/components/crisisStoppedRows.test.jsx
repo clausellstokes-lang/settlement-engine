@@ -186,6 +186,8 @@ const BATCH2_KEEP = [
 
 /** S6: (seed, kind, the record's key: a chain's `chainId` or an income source's `source`, the mark it must take). */
 const CHAIN_INCOME_MARKED = [
+  // ROUND 2, trade 1: a market inside the walls still trades, with less to sell, so its taxes are curtailed; the row stood among those with no mark
+  ['r2s-under_siege-town-0', 'income', 'Market Taxes', SIEGE_PARTLY],
   ['r2s-under_siege-town-0', 'chain', 'crossroads_trade', SIEGE], // "Strategic Crossroads » Toll bridge + … » Transit trade profit"
   // RE-KEYED 2026-12-25: r2s-under_siege-town-0 -> town-19, r2s-plague_onset-village-1 -> r2s-plague_onset-town-4 (no village of the first 150 takes tolls): a toll needs somebody to take it since b04432ed7a; the lowest of the family that shows it
   ['r2s-under_siege-town-19', 'income', 'Toll Revenue', SIEGE], // "Toll Revenue: n%"
@@ -205,7 +207,6 @@ const CHAIN_INCOME_MARKED = [
 ];
 /** S6 keep pairs: (seed, kind, key) the record holds and the leaf leaves unmarked: the town's own work, or a calm town. */
 const CHAIN_INCOME_KEEP = [
-  ['r2s-under_siege-town-0', 'income', 'Market Taxes'], // a market inside the walls still trades
   ['r2s-under_siege-town-0', 'income', 'Iron & Metalwork'],
   ['r2s-under_siege-town-0', 'chain', 'iron'],
   ['r2s-famine-town-1', 'income', 'Toll Revenue'], // a famine does not close the road

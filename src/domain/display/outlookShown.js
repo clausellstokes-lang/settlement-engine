@@ -56,10 +56,11 @@ const turned = (text, re, say) => { const m = re.exec(text); return m ? say(m) :
 /** @param {string} verbSingular @param {string} verbPlural @param {string} n */
 const these = (verbSingular, verbPlural, n) => (n === '1' ? `This institution ${verbSingular}` : `These ${n} institutions ${verbPlural}`);
 
-/** @type {Readonly<Record<string, string>>} */
+/** What an isolated place lives on, by the path as its receipt names it. "patronage" has no words (ROUND 2, trade 10): its evidence is a great house of the
+ * place's own, and the record names nobody who gives from outside. @type {Readonly<Record<string, string>>} */
 const LIVES_ON = Object.freeze({
   'local foodshed': 'what it grows', hinterland: 'the country around it', reserves: 'its stores',
-  'seasonal access': 'the tracks in a good season', patronage: 'the favour of a patron', 'magical transit': 'carriage by magic',
+  'seasonal access': 'the tracks in a good season', 'magical transit': 'carriage by magic',
 });
 
 /**

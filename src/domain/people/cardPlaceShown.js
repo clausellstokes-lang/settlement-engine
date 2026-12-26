@@ -57,9 +57,10 @@ function weighs(settlement, power) {
 
 /**
  * @param {unknown} card a person of the settlement @param {unknown} settlement
+ * @param {ReadonlySet<unknown>} [taken] the lines other cards have: none of them is said again while another is free
  * @returns {string} the line of the card's place, as it is so beside the rest of the record; '' where it has none
  */
-export function cardPlaceShown(card, settlement) {
+export function cardPlaceShown(card, settlement, taken = new Set()) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
   const line = typeof c.structuralPosition === 'string' ? c.structuralPosition : '';
   if (!line || (c._userEdits && Object.hasOwn(c._userEdits, 'structuralPosition'))) return line;
@@ -68,7 +69,8 @@ export function cardPlaceShown(card, settlement) {
   if (power && SMALLER_HOUSE.test(said)) {
     // a trade's head bears one id in most places, so the settlement's own key tells the places apart
     const key = String(pickKeyOf(settlement, /** @type {{ _seed?: unknown } | null} */ (settlement)?._seed ?? ''));
-    return pickVariantMixed(FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`) ?? FIRST_OF_A_TRADE_LINES[0];
+    const free = FIRST_OF_A_TRADE_LINES.filter((x) => !taken.has(x));
+    return pickVariantMixed(free.length ? free : FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`) ?? FIRST_OF_A_TRADE_LINES[0];
   }
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];
   if (said.startsWith(LEAVES_JUDGING)) {
