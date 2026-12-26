@@ -24,6 +24,10 @@
  * passed into is the old one again: unless that one is the maker's by now or gone, its two powers quarrel by another hand, its issue is
  * taken, or its other power is gone. So another ruler and the first one again leaves the conflicts as they were.
  *
+ * A QUARREL OF THE OTHERS THAT CAME UNDER ANOTHER RULER GOES WHEN THE FIRST ONE IS SEATED AGAIN (the chair's word of 2026-12-26): where a power takes back a
+ * seat it had lost, a conflict between two other powers that was raised in between ends, unless its maker wrote words on it or chose it. One that stood
+ * when the seat was lost stays, and so does one the power itself is in.
+ *
  * Asked once by placesAnew.js, after the places are laid and before a crisis is weighed. Draw-free but for the goals, which are dealt on a
  * stream of the step's own.
  * @enforced-by tests/domain/townEdit/peaceEnds.test.js
@@ -35,6 +39,7 @@ import { goalOfQuarrelGone, isMakersQuarrel, quarrelBecomes, quarrelGone, quarre
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { newNamesOf } from './houseKept.js';
 import { nameOf } from '../rulingPower.js';
+import { seatMemoryOf } from './seatKept.js';
 
 export { goalOfQuarrelGone };
 
@@ -90,6 +95,21 @@ export function conflictsOfGonePowers(s, { worded = new Set() } = {}) {
     const parties = partiesOf(c);
     return !!parties && !worded.has(quarrelIdOf(c)) && !makers(c) && parties.some((name) => !powers.has(name));
   });
+}
+
+/**
+ * THE CONFLICTS RAISED UNDER ANOTHER RULER, at the step that seats a power again: those between two others that did not stand when the seat left it.
+ * What the Occupiers leave behind is the crisis's own matter (crisisQuarrels.js). A seat lost before the settlement remembered its conflicts tells nothing, and nothing ends.
+ * @param {Rec} before the record at the step's start @param {Rec} s the record the step leaves @param {{ worded?: ReadonlySet<string> }} [opts] @returns {Rec[]}
+ */
+export function raisedUnderAnother(before, s, { worded = new Set() } = {}) {
+  const seat = seatOf(s);
+  const stood = seat && seat !== seatOf(before) && before.powerStructure?.seat?.kind !== 'occupation' ? seatMemoryOf(before, seat)?.quarrels : null;
+  if (!stood) return [];
+  const [makers, powers, passed] = [isMakersQuarrel(s), powersOf(s), goneQuarrelsOf(s).flatMap((m) => (m.now ? [quarrelIdOf(m.now)] : []))];
+  // a power that has another name since is no power's name today, and its conflict is known by the other of the two
+  const did = (/** @type {Rec} */ c) => list(stood).some((m) => m.issue === c.issue && (partiesOf(m) ?? []).every((name) => !powers.has(name) || partiesOf(c)?.includes(name)));
+  return quarrelsOf(s).filter((c) => !!partiesOf(c) && !partiesOf(c)?.includes(seat) && !did(c) && !passed.includes(quarrelIdOf(c)) && !worded.has(quarrelIdOf(c)) && !makers(c));
 }
 
 /**
@@ -209,6 +229,16 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', settle 
   /** @type {Map<string, LeftLine>} */
   const left = new Map();
   if (seed === '') return { ended, places, left: [] };
+  const end = (/** @type {Rec} */ quarrel, /** @type {(trial: Rec) => LeftLine[]} */ how) => {
+    /** @type {Rec} */
+    const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
+    for (const line of how(trial)) left.set(JSON.stringify([line.thing, line.cause]), line);
+    for (const id of settle(trial)) places.add(id);
+    lay(s, trial);
+    ended.push(quarrel);
+  };
+  // those of the others that came under another ruler go first: one of them may hold the matter of a conflict that comes back
+  for (const quarrel of raisedUnderAnother(before, s, { worded })) end(quarrel, (trial) => takeOut(trial, quarrel, seed, stream));
   // what went with a power that stands again comes back with it
   if (goneQuarrelsOf(s).length) {
     /** @type {Rec} */
@@ -218,28 +248,21 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', settle 
   }
   // a conflict whose power is gone passes with the seat where it can, else ends; then those at peace
   const gone = conflictsOfGonePowers(s, { worded });
-  for (const quarrel of [...gone, ...conflictsAtPeace(before, s, { worded }).filter((c) => !gone.includes(c))]) {
-    /** @type {Rec} */
-    const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
-    let lines = gone.includes(quarrel) ? passedWithTheSeat(before, trial, quarrel, seed, stream) : null;
-    if (!lines) {
-      // one that ends for want of a power is kept for the day that power stands again
-      const lost = gone.includes(quarrel) ? (partiesOf(quarrel) ?? []).filter((name) => !powersOf(trial).has(name)) : [];
-      if (lost.length === 1) keep(trial, [...goneQuarrelsOf(trial), { power: lost[0], was: structuredClone(quarrel), at: placeOf(trial, quarrel) }]);
-      lines = takeOut(trial, quarrel, seed, stream);
-    }
-    for (const line of lines) left.set(JSON.stringify([line.thing, line.cause]), line);
-    const moved = settle(trial);
-    lay(s, trial);
-    ended.push(quarrel);
-    for (const id of moved) places.add(id);
-  }
+  for (const quarrel of [...gone, ...conflictsAtPeace(before, s, { worded }).filter((c) => !gone.includes(c))]) end(quarrel, (trial) => {
+    const lines = gone.includes(quarrel) ? passedWithTheSeat(before, trial, quarrel, seed, stream) : null;
+    if (lines) return lines;
+    // one that ends for want of a power is kept for the day that power stands again
+    const lost = gone.includes(quarrel) ? (partiesOf(quarrel) ?? []).filter((name) => !powersOf(trial).has(name)) : [];
+    if (lost.length === 1) keep(trial, [...goneQuarrelsOf(trial), { power: lost[0], was: structuredClone(quarrel), at: placeOf(trial, quarrel) }]);
+    return takeOut(trial, quarrel, seed, stream);
+  });
   return { ended, places, left: [...left.values()] };
 }
 
 /**
  * The door's lines for the conflicts a step's end took out or passed on: one that ended in peace, one whose power is gone, one that passed
- * with the seat (it goes under its old address and comes under its new one).
+ * with the seat (it goes under its old address and comes under its new one). One of the others that goes with another ruler is told as one that ended in peace:
+ * no page prints the cause.
  * @param {Rec} ended the record the step left @param {Rec} placed the record at the step's end
  * @returns {DeltaLine[]}
  */

@@ -2,7 +2,7 @@
 
 Lane `lane/r2-after-2026-12-25`, cut from the joined copy at 72c291af. The list is `after.md` beside this file (11 classes), the way of working `ORDER.md`.
 
-The eleven classes are closed. One test is red by this lane's merges and is left for the chair (`seatKept`, below).
+The eleven classes are closed.
 
 ## What stands
 - CLASS 11, cured. The pages named under "What changes" are the pages where the words stand.
@@ -51,6 +51,12 @@ The eleven classes are closed. One test is red by this lane's merges and is left
   itself is neither dear nor late, Economics names it among what is needed and not brought in, a watch short of arms is not "well equipped" and the defences are not
   "in good order", nobody has a line that the settlement refuses, the past stands, and so does every tie, by its two people and its kind. With the good put back everybody says again what they said.
   Before the lanes of round 2 were merged, this sweep was red on the pairs of r1-wealth, slips-economy and r1-crisis; it is green with them, and nothing waits.
+
+- THE SEAT TAKEN BACK (the chair's word of 2026-12-26, on the case of `seatKept.test.js` that was red): a conflict between two other powers that was raised under another ruler
+  goes when the first one is seated again, unless its maker wrote words on it or chose it (`peaceEnds.js`: raisedUnderAnother). The memory of a lost seat holds the
+  conflicts that stood then, each by its two powers and its issue (`seatKept.js`: quarrels). It goes before the conflicts that come back with their power, since it may
+  hold the matter of one of them: that is what kept the Elders' own from coming back. What the Occupiers leave stays the crisis's own matter (`crisisQuarrels.js`), and a
+  seat lost in a settlement saved before ends nothing. The case is green as it was written; its rule has a case of its own beside it.
 
 ## Merged in
 join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties come with it), conflict-people and r1-crisis. Two newer heads are not in, for the join: r1-wealth from ebb087fce6 on and r2-trade from
@@ -114,12 +120,10 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
     settlement without one prints.
   - The joined copy, red there by the same names: `oneSpelling.walker` (three), `seedNeverRendered.walker`, `tuningRegister.walker` (two rows whose numbers live elsewhere now).
   - `whatChangesFollows`: its largest settlement runs past the time limit of the test on the start commit too; under load the city does as well.
+- `layerBoundaries`, the cycles of imports: red on the start commit with three files in one circle (`houseKept.js`, `houseCrisis.js`, `crisisQuarrels.js`), and four since conflict-people
+  is merged in (`peaceEnds.js`, which reads newNamesOf of `houseKept.js`). The seat taken back adds nothing to it. For the close: newNamesOf in a file of its own opens the circle.
 - Every other red in the files that were run is red on the start commit too, by the same name; so is the size of the worker's bundle (`generationWorkerLazy`), which is only
   measured where a build lies beside the tests.
-- `seatKept.test.js`, one case, "the Elders, on the list again, have their part of the whole": RED, and new against the start commit. In one village the Elders' figure is
-  two points off where the test allows one. A famine that came while another power ruled raised a quarrel between that power's rivals; with the Elders back, that quarrel
-  stands where the Elders' own would have (since r1-crisis a quarrel is over a matter that both of its powers could claim). The test is not touched: whether such a quarrel
-  should go when the first power is seated again is the chair's to say. The joined copy is red in the same file by another case, which is green here.
 - Three tests hold less of a card than they did, since what they held is asked again now: `houseGoods` and `houseAdd` (place, limit, condition, wants) and `houseCrisis` (the hooks
   of a trouble). Each asks in its place that no line moves which the settlement still gives (`movedForNothing`, tests/helpers/linesOfAfter.js).
 ## How to run the proof
