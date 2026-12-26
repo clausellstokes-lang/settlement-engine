@@ -106,15 +106,19 @@ function keepsTheLargest(c, settlement) {
 
 /**
  * @param {unknown} card a person of the settlement @param {unknown} settlement
+ * @param {ReadonlySet<unknown>} [taken] the lines other cards have: none of them is said again while another is free
  * @returns {string} the line of the card's place, as it is so beside the rest of the record; '' where it has none
  */
-export function cardPlaceShown(card, settlement) {
+export function cardPlaceShown(card, settlement, taken = new Set()) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
   const line = typeof c.structuralPosition === 'string' ? c.structuralPosition : '';
   if (!line || written(c, 'structuralPosition', settlement, line)) return line;
   const said = lineSaidAnew(line);
   const power = firstOf(c);
-  if (isPlaceOfASmallerHouse(said) && firstOfATrade(c, settlement, said)) return pickedFor(FIRST_OF_A_TRADE_LINES, c, settlement, 'cardPlace');
+  if (isPlaceOfASmallerHouse(said) && firstOfATrade(c, settlement, said)) {
+    const free = FIRST_OF_A_TRADE_LINES.filter((x) => !taken.has(x));
+    return pickedFor(free.length ? free : FIRST_OF_A_TRADE_LINES, c, settlement, 'cardPlace');
+  }
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];
   if (said === FAITH_OF_A_LARGE_PLACE && !keepsTheLargest(c, settlement)) return FAITH_OF_A_HOUSE;
   if (Object.hasOwn(WITHOUT_ORDER, said) && !somebodyPatrols(settlement)) return WITHOUT_ORDER[said];
@@ -128,11 +132,11 @@ export function cardPlaceShown(card, settlement) {
 
 /**
  * THE WHOLE ROW: the place, and with it the limit and the want that were dealt in the same row. What a maker wrote stays, field by field.
- * @param {unknown} card @param {unknown} settlement @returns {{ place: string, limit: unknown, want: unknown }} the limit and the want as stored where they hold
+ * @param {unknown} card @param {unknown} settlement @param {ReadonlySet<unknown>} [taken] the places other cards have @returns {{ place: string, limit: unknown, want: unknown }} the limit and the want as stored where they hold
  */
-export function cardRowShown(card, settlement) {
+export function cardRowShown(card, settlement, taken = new Set()) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
-  const place = cardPlaceShown(c, settlement);
+  const place = cardPlaceShown(c, settlement, taken);
   const want = /** @type {{ short?: unknown } | null | undefined} */ (c.goal)?.short;
   const first = !!place && !written(c, 'structuralPosition', settlement, c.structuralPosition) && firstOfATrade(c, settlement, place);
   return {

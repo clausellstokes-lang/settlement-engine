@@ -1593,7 +1593,7 @@ export const NPC_FACTION_LOYALTY = {
   magic: [
     "They have sealed the results of an experiment that failed in a way that should not be possible.",
     "They still cannot answer a question a student asked them three weeks ago.",
-    { text: 'Each time they measure, something in the settlement is drawing in more magic.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
+    { text: 'Each time they measure, something in their own house is drawing in more magic.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
     "They've been approached by someone who knows things about their research that were never made public.",
     'A colleague who was declared dead six years ago has written to ask for a meeting.',
     { text: 'Someone got past the ward on their vaults who must have known how it was made.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
@@ -2824,7 +2824,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} cannot agree what to do with the money from a family property that must be sold.`, colour: true },
       { line: (r, s) =>
-        `${r.name}'s rivals have learned that ${s.name} is family, and have started asking ${s.name} questions.`, colour: true },
+        `${r.name}'s rivals have started asking ${s.name} questions, since the two are family.`, colour: true },
       { line: (r, s) =>
         `The family has asked ${r.name} and ${s.name} to end their quarrel before the next feast. Neither will apologize first.`, crisis: ['any'] }, // BAR5-THINGS (LAW 5): the next feast is a day of the calendar, which no crisis takes away
     ]),
@@ -3006,32 +3006,7 @@ export { secretOwes }; // its body stands in the leaf that says which end of a t
  * "ruthless" stand). Read by `npcGenerator.js :: generateReligionType`, which keeps every draw.
  * @type {Readonly<Record<string, readonly string[]>>}
  */
-export const FLAWS_DENIED_BY_TEMPERAMENT = Object.freeze({
-  honest: Object.freeze(['deceitful', 'mendacious', 'corrupt', 'hypocritical']),
-  incorruptible: Object.freeze(['corrupt']),
-  principled: Object.freeze(['corrupt', 'hypocritical']),
-  'fair-minded': Object.freeze(['corrupt']),
-  equitable: Object.freeze(['corrupt']),
-  'plain-dealing': Object.freeze(['deceitful', 'mendacious']),
-  candid: Object.freeze(['deceitful', 'mendacious']),
-  forthright: Object.freeze(['deceitful', 'mendacious']),
-  brave: Object.freeze(['cowardly']),
-  stalwart: Object.freeze(['cowardly']),
-  compassionate: Object.freeze(['cruel', 'callous', 'cold-blooded']),
-  merciful: Object.freeze(['cruel', 'vengeful', 'vindictive']),
-  'warm-hearted': Object.freeze(['cruel', 'callous', 'cold-blooded']),
-  magnanimous: Object.freeze(['petty', 'vindictive']),
-  generous: Object.freeze(['greedy']),
-  patient: Object.freeze(['wrathful', 'volatile']),
-  humble: Object.freeze(['arrogant', 'vain', 'imperious']),
-  diligent: Object.freeze(['lazy']),
-  conscientious: Object.freeze(['lazy']),
-  temperate: Object.freeze(['volatile', 'wrathful']),
-  'level-headed': Object.freeze(['volatile', 'reckless']),
-  unflappable: Object.freeze(['volatile']),
-  prudent: Object.freeze(['reckless']),
-  courteous: Object.freeze(['dismissive']),
-});
+export const FLAWS_DENIED_BY_TEMPERAMENT = FLAWS_CONTRARY_TO; // 2026-12-25: ONE TABLE for births and for what the editor offers (`people/contraryTraits.js`); it was a shorter one of its own
 /**
  * BAR6-PEOPLE (LAW 10 rule 10e-temper; BRIEF-BAR6 fact (e); vetoable by the owner): A SECRET NEVER DENIES ITS HOLDER'S
  * TEMPERAMENT, AND THE SECRET STANDS (it is drawn after the temperament, from three pools: the title's lines, the faction
@@ -3183,3 +3158,4 @@ import { hasCustomers, holdsPost, sameWork, workKnown, yearsBetween } from './pe
 /** Who votes, or speaks as one who does, in a line that says so (`votes`): the first the line names, the second, or both. @param {any} row @param {any} a @param {any} b @returns {any[]} */
 export const votersOf = (row, a, b) => (row.votes === 'both' ? [a, b] : [row.votes === 's' ? b : a]);
 import { secretOwes } from './people/debtorOf.js'; // at the end of the file, so no cited line moves
+import { FLAWS_CONTRARY_TO } from './people/contraryTraits.js'; // at the end of the file, so no cited line moves

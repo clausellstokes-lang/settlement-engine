@@ -35,6 +35,7 @@ import { shadowCaptureShown } from '../../../domain/display/shadowEconomyShown.j
 import { factsOf } from '../../../domain/facts/factsOf.js';
 import { neededNamesOf } from '../../../domain/display/criticalImportsShown.js';
 import { incomeKindShown, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { incomeRowsToday, incomeStateToday, shadowAmongTheFirst } from '../../../domain/display/incomesToday.js';
 import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, supplyCountWords } from '../../../domain/display/supplyShown.js';
 import { tradePillWord } from '../../../domain/display/tradePillWord.js';
 import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
@@ -111,7 +112,7 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
     safeIncome, chains: sets.all.chains, lineOf: new Map(lines.map((line) => [line.chain, line])), filtered: chosen.chains, services: chosen.services, filters,
     lackingCount: count(sets.impaired),
     countWords: flowCountWords([...lines, ...services].map(({ state }) => state)),
-    incomeStopped: (/** @type {any} */ income) => incomeKindShown(town, income) !== null,
+    incomeStopped: (/** @type {any} */ income) => incomeKindShown(town, income) !== null || (!!town && incomeStateToday(town, income) === 'stopped'),
   };
 }
 
@@ -125,7 +126,7 @@ export function shadowOf(s) {
   if (!sp || !bmc) return null;
   const scaleNote = bmc >= 30
     ? 'Much of the trade here is never taxed, so the duties come in far short and those who pay their dues are undersold by traders who pay none.'
-    : bmc >= 15
+    : bmc >= 15 || shadowAmongTheFirst(incomeRowsToday(s))
       ? 'A good part of the trade here goes unrecorded, and merchants who pay their duties and guild fees are undersold by those who do not.'
       : 'Some petty theft goes on here, and some trading without a licence.';
   return { bmc, dragDesc, crimChains, scaleNote };

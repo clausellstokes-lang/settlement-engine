@@ -209,23 +209,70 @@ export function whenWords(n) { return n <= 2 ? 'not long ago' : 'years ago'; }
 
 const HOW_WORDS = Object.freeze({ road: 'by road', river: 'by the river', sea: 'by sea' });
 const WHY_WORDS = Object.freeze({ work: 'for work', 'fresh-start': 'for a fresh start', 'after-someone': 'to follow someone', posted: 'on a posting', trouble: 'to leave trouble behind' });
+const when = (/** @type {Roots} */ r) => whenWords(/** @type {number} */ (r.years));
+const how = (/** @type {Roots} */ r) => HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)];
+const why = (/** @type {Roots} */ r) => WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)];
+/** @param {Array<(r: Roots) => string>} forms */ const wordings = (forms) => Object.freeze(forms);
+/** The wordings that belong to one reason alone. @type {Readonly<Record<string, ReadonlyArray<(r: Roots) => string>>>} */
+const CAME_FOR = Object.freeze({
+  work: wordings([(r) => `There was work to be had here. Came ${how(r)} ${when(r)}.`, (r) => `Came ${how(r)} ${when(r)}, looking for work.`, (r) => `Work brought them here ${when(r)}, ${how(r)}.`]),
+  'fresh-start': wordings([(r) => `Left another place ${when(r)} to start again here.`, (r) => `Came ${how(r)} ${when(r)} to begin again.`, (r) => `Wanted a new start, and came here ${how(r)} ${when(r)}.`]),
+  'after-someone': wordings([(r) => `Followed someone here ${when(r)}, ${how(r)}.`, (r) => `Came ${how(r)} ${when(r)}, after someone who had come before.`, (r) => `Came here ${when(r)} because of someone who had already come.`]),
+  posted: wordings([(r) => `Was posted here ${when(r)}, and came ${how(r)}.`, (r) => `Sent here ${when(r)} to take up a post.`, (r) => `A posting brought them here ${when(r)}, ${how(r)}.`]),
+  trouble: wordings([(r) => `Had trouble in another place, and came here ${how(r)} ${when(r)}.`, (r) => `Came ${how(r)} ${when(r)}, to get away from trouble elsewhere.`, (r) => `Left somewhere else in a hurry ${when(r)}, and came here ${how(r)}.`]),
+});
+const forWhy = (/** @type {number} */ at) => (/** @type {Roots} */ r) => CAME_FOR[/** @type {string} */ (r.why)][at](r);
 
 /**
- * THE CARD'S ROOTS LINE, in the page's plain voice (N-96 point 2 (b)): a few wordings a kind, chosen on the town's key and
- * the person's id, so that a page of cards does not read as a form. Null where the person has no roots told.
+ * THE CARD'S ROOTS LINE, in the page's plain voice (N-96 point 2 (b)): the wordings of each kind. A person's own is drawn on
+ * the town's key and their id, and the wordings of a kind are given out in turn (`rootsLineOf`), so that a page of cards does
+ * not read as a form. Null where the person has no roots told.
  * @type {Readonly<Record<string, ReadonlyArray<(r: Roots) => string>>>}
  */
 export const ROOTS_WORDINGS = Object.freeze({
-  'old-family': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Of an old family here.', () => 'Family here for generations.', () => 'Old family in the place.'])),
-  'born-here': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Born here.', () => 'Born and raised here.', () => 'Local born.'])),
-  'came-child': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Came here as a child.', () => 'Brought here as a child.', () => 'Grew up here; came as a child.'])),
-  'came-young': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came here ${whenWords(/** @type {number} */ (r.years))}.`, (r) => `Not born here; came ${whenWords(/** @type {number} */ (r.years))}.`])),
-  founding: Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Came with the founding.', () => 'One of the first settlers.', () => 'Here since the founding.'])),
-  'came-grown': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([
-    (r) => `Came ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}, ${whenWords(/** @type {number} */ (r.years))}.`,
-    (r) => `Arrived ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${whenWords(/** @type {number} */ (r.years))}, ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}.`,
-  ])),
+  'old-family': wordings([() => 'Of an old family here.', () => 'Family here for generations.', () => 'Old family in the place.', () => 'From one of the old families here.',
+    () => 'Comes of old local stock.', () => 'The family was here before most others.', () => 'Born into an old family of the place.']),
+  'born-here': wordings([() => 'Born here.', () => 'Born and raised here.', () => 'Local born.', () => 'From here by birth.', () => 'A native of the place.', () => 'Born here, and still here.', () => 'Has been here since birth.']),
+  'came-child': wordings([() => 'Came here as a child.', () => 'Brought here as a child.', () => 'Grew up here; came as a child.', () => 'Not born here, but raised here.', () => 'Has been here since childhood.']),
+  'came-young': wordings([(r) => `Came here ${when(r)}.`, (r) => `Not born here; came ${when(r)}.`, (r) => `Came from another place ${when(r)}.`, (r) => `Moved here ${when(r)}.`]),
+  founding: wordings([() => 'Came with the founding.', () => 'One of the first settlers.', () => 'Here since the founding.', () => 'Came when the place was founded.', () => 'Has been here from the first.']),
+  'came-grown': wordings([
+    (r) => `Came ${how(r)} ${why(r)}, ${when(r)}.`,
+    (r) => `Arrived ${how(r)} ${when(r)}, ${why(r)}.`,
+    (r) => `Not born here; came ${how(r)} ${why(r)}, ${when(r)}.`,
+    (r) => `From another place; came ${how(r)} ${when(r)}, ${why(r)}.`,
+    (r) => `Moved here ${when(r)} ${why(r)}, and came ${how(r)}.`,
+    forWhy(0), forWhy(1), forWhy(2),
+  ]),
 });
+
+/** @type {WeakMap<object, Map<string, string>>} */
+const LINES = new WeakMap();
+
+/**
+ * Every person's line, by id: the wording drawn for them where nobody before them has it, else the next of the same kind that is
+ * said least. So one wording stands on two cards only where every other true one has been used.
+ * @param {Record<string, any>} s @returns {Map<string, string>}
+ */
+function linesOf(s) {
+  const held = LINES.get(s);
+  if (held) return held;
+  /** @type {Map<string, string>} */ const out = new Map();
+  /** @type {Map<string, number>} */ const said = new Map();
+  const key = str(s.id) || str(s._seed) || str(s.name);
+  for (const [id, r] of [...rootsOf(s)].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    if (!Object.hasOwn(ROOTS_WORDINGS, r.kind)) continue;
+    const forms = ROOTS_WORDINGS[r.kind];
+    const from = Math.floor(drawOf(`${key}::voices.roots.line::${id}`) * forms.length);
+    const inTurn = forms.map((_, k) => forms[(from + k) % forms.length](r));
+    const least = Math.min(...inTurn.map((line) => said.get(line) || 0));
+    const line = /** @type {string} */ (inTurn.find((x) => (said.get(x) || 0) === least));
+    said.set(line, least + 1);
+    out.set(id, line);
+  }
+  LINES.set(s, out);
+  return out;
+}
 
 /**
  * @param {Record<string, unknown> | null | undefined} settlement @param {Record<string, unknown> | null | undefined} npc
@@ -233,11 +280,7 @@ export const ROOTS_WORDINGS = Object.freeze({
  */
 export function rootsLineOf(settlement, npc) {
   if (!settlement || !npc) return null;
-  const r = rootsOf(settlement).get(str(npc.id));
-  if (!r || !Object.hasOwn(ROOTS_WORDINGS, r.kind)) return null;
-  const forms = ROOTS_WORDINGS[r.kind];
-  const key = str(settlement.id) || str(settlement._seed) || str(settlement.name);
-  return forms[Math.floor(drawOf(`${key}::voices.roots.line::${str(npc.id)}`) * forms.length)](r);
+  return linesOf(settlement).get(str(npc.id)) ?? null;
 }
 import { readNameParts } from '../../data/people/nameParts.js'; // NAME FORMS BUILD 6: familyNameOf reads a name's parts through the one reader; at the end of the file, so no cited line moves
 import { bornToTheTitle } from '../seat/rulerTitleShown.js'; // the one who wears a crown, at the end for the same reason

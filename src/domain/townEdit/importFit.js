@@ -73,7 +73,7 @@ export function importFit(town, label, _options = {}) {
     ...asked,
     ...(['town', 'city', 'metropolis'].includes(w.tier) ? w.depletedResources.map((r) => resourceShortageImport(r)).filter(Boolean) : []),
     ...computeFinishedGoodsDemand(w.tier, w.tradeRoute, w.institutions, w.nearbyResources, [], []).nativeImportsAdded,
-    ...computeDemandImports(weighedRecord(withoutUnity(town))?.powerStructure?.factions || [], w.config.culture, w.activeChains, w.tier, others, w.config),
+    ...computeDemandImports(weighedRecord(withoutUnity(town))?.powerStructure?.factions || [], w.config.culture, w.activeChains, w.tier, others, w.config, eco.prosperity),
   ].map(String);
   const isAsked = askedBy.some((a) => same(a, key));
   // The seed's pick of a house's input: its plain words, or the shortage words of the land spent here.

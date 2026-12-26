@@ -482,6 +482,8 @@ function applyCrisis(add, settlement, change, saved = settlement) {
   const forgets = !remembers && Object.hasOwn(rec(settlement._config), CRISIS_WAS);
   if (remembers) settlement._config = { ...rec(settlement._config), [CRISIS_WAS]: { type } };
   if (forgets) settlement._config = withoutMemory(settlement, CRISIS_WAS)._config;
+  // THE CONFLICTS THERE WERE: a crisis that comes keeps them; one that leaves gives them back, each on its own (crisisQuarrels.js)
+  const quarrelLines = add ? quarrelsKept(settlement, type, before) : quarrelsBack(settlement, type, before, String(held[held.length - 1]?.type ?? type));
   /** @type {Set<string>} */
   const seen = new Set();
   /** @type {DeltaLine[]} */
@@ -496,6 +498,7 @@ function applyCrisis(add, settlement, change, saved = settlement) {
     ...settingsLines(before, settlement),
     ...landingLines,
     ...peopleLines,
+    ...quarrelLines,
   ].filter((l) => { const k = JSON.stringify([l.op, l.thing, l.field ?? null]); if (seen.has(k)) return false; seen.add(k); return true; });
 
   /** @type {LeftLine[]} */
@@ -534,7 +537,7 @@ function applyCrisis(add, settlement, change, saved = settlement) {
   return { ok: true, settlement, delta, left: left.filter((l) => !(l.thing.kind === 'person' && departed.has(String(l.thing.id)))) };
 }
 
-const atTheEnd = (/** @type {Rec} */ before, /** @type {Rec} */ after) => withTheWayBack(before, after, CRISIS_WAS);
+const atTheEnd = (/** @type {Rec} */ before, /** @type {Rec} */ after) => withTheWayBack(before, quarrelsUnder(after), CRISIS_WAS);
 export const addCrisis = { kind: ADD_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c, /** @type {Rec} */ saved) => applyCrisis(true, s, c, saved), atTheEnd };
 export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c, /** @type {Rec} */ saved) => applyCrisis(false, s, c, saved), atTheEnd };
 
@@ -542,3 +545,4 @@ export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s,
 const CRISIS_READS = Object.freeze([...CRISIS_PARTS, 'stress', 'institutions', 'history', 'coherenceNotes']);
 import { settleStanding } from '../../generators/people/settleStanding.js';
 import { asAtFirst, CRISIS_WAS, linesBetween, withoutMemory, withTheWayBack } from './firstPlace.js'; // an older settlement's way back; at the end, so no cited line moves
+import { quarrelsBack, quarrelsKept, quarrelsUnder } from './crisisQuarrels.js'; // the conflicts a crisis keeps and gives back; at the end, so no cited line moves
