@@ -9,6 +9,8 @@
  * @enforced-by tests/domain/coherence/round2Force.test.js
  */
 import { resolvePrimaryStress } from '../../data/stressPriority.js';
+import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
+import { crisisNamePrinted } from './crisisNamePrinted.js';
 import { orderByName } from './nameOrder.js';
 
 /** @param {unknown} stress the record's `stress`, one entry or a list @returns {any[]} */
@@ -21,12 +23,16 @@ export function leadingCrisisOf(stress) {
   return entries.find((e) => e.type === first) ?? entries[0] ?? null;
 }
 
+/** A crisis as every page names it: the site's own name of its kind, or the words its maker gave it. @param {any} entry @returns {string} */
+const nameOf = (entry) => String(crisisNamePrinted(/** @type {Record<string, { label?: string }>} */ (STRESS_TYPE_MAP)[String(entry.type)]?.label || entry.label) || '').trim();
+
 /**
- * The names of the crises given, each once, A to Z, and the word that stands before them.
- * @param {unknown} stress @param {(entry: any) => string} nameOf a crisis as the page names it
+ * The names of every crisis in force, a maker's own among them, each once, A to Z, and the word that stands before them. One list and one
+ * reader of the name for the page, the book and the journal.
+ * @param {unknown} stress the record's `stress`
  * @returns {{ word: 'Active crisis' | 'Active crises', names: string }}
  */
-export function crisesNamed(stress, nameOf) {
+export function crisesNamed(stress) {
   const names = [...new Set(entriesOf(stress).map(nameOf).filter(Boolean))];
   return { word: names.length > 1 ? 'Active crises' : 'Active crisis', names: orderByName(names, (n) => n).join(', ') };
 }

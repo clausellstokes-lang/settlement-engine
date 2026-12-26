@@ -17,6 +17,9 @@ import { safetyShownOf } from '../../src/domain/display/safetyShown.js';
 import { townPrinted } from '../../src/domain/display/townPrinted.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { defenseSlice } from '../../src/pdf/lib/viewModelBodySlices.js';
+import { stabilityPrinted, stabilityShown } from '../../src/domain/display/stabilityWords.js';
+import { governsLine } from '../../src/domain/summary/settlementQuickGuide.js';
+import { crisesNamed } from '../../src/domain/display/crisesShown.js';
 
 /** What the Forge button sends, all else left to chance. */
 const BUTTON = Object.freeze({ tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', contentProfile: 'grounded', settlementAgeMode: 'auto',
@@ -36,8 +39,9 @@ const CRISIS = Object.freeze({ siege: 'under_siege', war: 'wartime', occ: 'occup
 const names = (/** @type {any} */ s, /** @type {RegExp} */ re) => (s.institutions || []).map((/** @type {any} */ i) => i.name).filter((/** @type {string} */ n) => re.test(n));
 const sized = (/** @type {string} */ size) => [{ kind: 'change-place', size, population: POPULATION[/** @type {keyof typeof POPULATION} */ (size)] }];
 const last = (/** @type {any[]} */ rows) => rows.filter((r) => !r.on).at(-1)?.id;
-/** The steps of one change. @param {any} s @param {string} kind @returns {any[]} */
+/** The steps of one change, or of several laid one after another ("occ+beasts"). @param {any} s @param {string} kind @returns {any[]} */
 function stepsOf(s, kind) {
+  if (kind.includes('+')) return kind.split('+').flatMap((one) => stepsOf(s, one));
   if (Object.hasOwn(CRISIS, kind)) return [{ kind: 'add-crisis', type: CRISIS[/** @type {keyof typeof CRISIS} */ (kind)] }];
   const without = (/** @type {RegExp} */ re) => names(s, re).map((/** @type {string} */ name) => ({ kind: 'remove-institution', name }));
   switch (kind) {
@@ -47,11 +51,17 @@ function stepsOf(s, kind) {
     case 'larger': return sized(SIZES[SIZES.indexOf(s.tier) + 1]);
     case 'smaller': return sized(s.tier === 'metropolis' || s.tier === 'city' ? 'village' : SIZES[SIZES.indexOf(s.tier) - 1]);
     case 'walls': return [{ kind: 'add-institution', name: ['thorp', 'hamlet', 'village'].includes(s.tier) ? 'Palisade or earthworks' : 'Town walls' }];
+    case 'frontier': return [{ kind: 'change-place', threat: 'frontier' }];
+    case 'nowalls': return without(/walls|palisade|citadel|gates/i);
+    case 'citadel': return [{ kind: 'add-institution', name: 'Citadel' }];
+    case 'hall': return [{ kind: 'add-institution', name: 'Hireling hall' }];
+    case 'nohall': return without(/adventurers'|mercenar|hired blades|free company/i);
     case 'garrison': return [{ kind: 'add-institution', name: 'Garrison' }];
     case 'spent': return (s.config?.nearbyResources || []).slice(0, 2).map((/** @type {string} */ key) => ({ kind: 'change-resource', key, state: 'depleted' }));
     case 'gov': return [{ kind: 'choose-government', name: last(governmentChoicesOf(s)) }];
     case 'ruler': return [{ kind: 'choose-ruler', power: last(rulerChoicesOf(s)) }];
     case 'plagued': return [{ kind: 'change-place', threat: 'plagued' }];
+    case 'own': return []; // laid by `changed`
     default: throw new Error(`no such change: ${kind}`);
   }
 }
@@ -59,6 +69,7 @@ function stepsOf(s, kind) {
 export function changed(s, kind) {
   let row = /** @type {any} */ ({ id: s.id, settlement: s }); let done = 0;
   for (const step of stepsOf(s, kind)) { const r = /** @type {any} */ (applyTownChange(row, step)); if (r.ok) { row = r.town; done += 1; } }
+  if (kind.split('+').includes('own')) { row = { settlement: { ...row.settlement, stress: [...[row.settlement.stress].flat().filter(Boolean), { type: 'own_bells', label: 'The bells went silent', summary: 'No bell has rung here since the spring.', isCustom: true }] } }; done += 1; } // a maker's own crisis
   return done ? { ...row.settlement, id: s.id } : null;
 }
 
@@ -80,6 +91,7 @@ export function pagesOf(s) {
     guard: deriveGuardAssessment(s, { audience: 'owner' }) || '', safety, kinds: kinds.join('\n'), beasts: threat('Beasts & Monsters'), invasion: threat('Invasion & War'), internal: threat('Internal Security'),
     heads: heads.join('\n'), services: String(townPrinted(services)), leads: defenseSlice(s).militaryStress?.type ?? null,
     drawn: ['a', 'b', 'c', 'd'].map((p) => sentencesOf(defenseDeskRead({ ...s, id: `${s.id}-${p}` }, { tier: s.tier, crimStructure: crime?.key ?? null })).join('\n')).join('\n'),
+    stability: String(stabilityPrinted(stabilityShown(s)) ?? ''), governs: governsLine(s), crisisNames: crisesNamed(s.stress).names,
     crime: crime?.key ?? null, houses: liveInstitutions(s).map((i) => String(i?.name ?? '')), crises: [s.stress].flat().filter(Boolean).map((/** @type {any} */ x) => x.type),
   };
 }
@@ -112,5 +124,12 @@ export const CLASSES = Object.freeze([
   ['9: a walled place is not all but undefended', (p) => has(p, /walls|palisade|citadel/i) && /all but undefended/.test(p.drawn)],
   ['10: nobody is calm about a danger that is at hand', (p) => p.crises.some((c) => ['under_siege', 'wartime', 'occupied', 'monster_pressure'].includes(c)) && /does not have to raise anyone/.test(p.drawn)],
   ['11: several halls take one number through the whole line', (p) => has(p, /^Multiple adventurers' guilds$/) && /adventurers' charter hall|guilds [^.]*\. It /.test(`${p.guard}\n${p.safety}`)],
+  ['4: under an occupation no force of the place holds the works', (p) => p.crises.includes('occupied') && /\b(?:garrison|militia|watch|company) (?:is holding|has to|meets them)|people nobody has trained|to man (?:them|it)\b|charter hall sends/.test(p.crises.includes('monster_pressure') ? `${p.invasion}\n${p.beasts}` : p.invasion)],
+  ['4: the works have one holder', (p) => p.crises.includes('occupied') && /holding [^.]* walls against the siege|is meeting the siege|are meeting the siege/.test(`${p.invasion}\n${p.drawn}`)],
+  ['5: every crisis is named, a maker\'s own among them', (p, s) => p.crises.length > 0 && p.crisisNames.split(', ').length !== new Set([s.stress].flat().filter(Boolean).map((/** @type {any} */ x) => x.type)).size],
+  ['6: nothing is said to threaten no one beside creatures marked as weakly met', (p, s) => s.config?.monsterThreat === 'frontier' && /^(?:WEAK|CRITICAL)/.test(p.beasts) && /nothing threatens it now/.test(p.drawn)],
+  ['6: a citadel is no long wall', (p) => has(p, /^Citadel$/) && !has(p, /walls|palisade/i) && /\blength\b|\bwalls\b/.test(`${p.invasion}\n${p.beasts}`)],
+  ['6: no strong armed force beside a badge that says the place lies open', (p) => /strong military presence/i.test(`${p.stability}\n${p.governs}`) && /Undefended|Lightly defended|Vulnerable/i.test(p.badge)],
+  ['7: no guard is named where nobody keeps one', (p) => !isKept(p) && !has(p, /adventurers'/i) && /local guard|where the guard sees them|The guard keeps the gates/.test(`${p.guard}\n${p.safety}`)],
   ['13: a watch that was never meant for war does not keep the walls in one', (p) => /a watch to keep (?:them|it)\./.test(p.invasion)],
 ]);

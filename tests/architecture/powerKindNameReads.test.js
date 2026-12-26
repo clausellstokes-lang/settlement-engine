@@ -62,7 +62,7 @@ const EXEMPT = Object.freeze({
   'src/domain/townEdit/houseKept.js': { count: 1, reason: `${IDENTITY} (a maker's rename: each former name to the name it goes by now, 342)` },
   'src/domain/townEdit/houseWorking.js': { count: 2, reason: `${IDENTITY} (what a maker wrote on a power's row laid back on the power of that name, 484 and 486)` },
   'src/domain/townEdit/makersNames.js': { count: 3, reason: `${IDENTITY} (the renamed powers that left the list, kept by the name the forge gave them, 80, 81, 83)` },
-  'src/generators/power/stabilityUnderLegitimacy.js': { count: 1, reason: `${IDENTITY} (a tie between the ruler and an armed power found by both names; which power is armed is its stored category's to say, 35)` },
+  'src/domain/facts/stabilityUnderLegitimacy.js': { count: 1, reason: `${IDENTITY} (a tie between the ruler and an armed power found by both names; which power is armed is its stored category's to say, 35)` },
   'src/lib/balanceCodes.js': { count: 1, reason: 'the kind is handed in: derivePowerStrata\'s archetype with the row beside it; the name goes to kindOnPageOf as the page itself hands it (78)' },
   'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
   'src/data/governmentGrid.js': { count: 2, reason: 'not a power: the grid\'s own rows: a box and a crisis\'s government told by the name the table itself gives them (521, 563), never a name a record holds' },

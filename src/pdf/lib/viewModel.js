@@ -413,7 +413,7 @@ function overviewSlice(active, ai, useAi) {
     viability:          v?.viable,
     viabilityVerdict:   v?.verdict || null,
     viabilitySummary:   viabilitySummaryFor(s),
-    stability:          s?.powerStructure?.stability || null,
+    stability:          stabilityShown(s) || null,
     stress,
     tensions,
     conflicts,
@@ -550,7 +550,7 @@ function powerSlice(active) {
     factions,
     distribution,
     totalPower,
-    stability:       s?.powerStructure?.stability || null,
+    stability:       stabilityShown(s) || null,
     recentConflict:  s?.powerStructure?.recentConflict || null,
     legitimacy:      s?.powerStructure?.publicLegitimacy || null,
     // The engine emits breakdown as an object map ({ factor: delta }); normalize
@@ -1065,3 +1065,4 @@ import { pricedText } from '../../domain/display/priceLines.js'; // at the end, 
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { stabilityShown } from '../../domain/display/stabilityWords.js'; // ROUND 2 (force): the word on order beside the badge as printed

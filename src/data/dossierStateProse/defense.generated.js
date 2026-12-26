@@ -181,7 +181,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} is meeting the siege with just enough to defend itself.",
           "slots": [
@@ -1109,7 +1110,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "unfolding",
           "marks": [
             "garrison",
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "Paid soldiers are holding {settlement}'s walls against the siege, and so far they have held.",
           "slots": [
@@ -1253,7 +1255,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no watch",
             "no mercenary",
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} had nobody to put on its walls until the siege came; the people on them now have never held a wall before.",
           "slots": [
@@ -1264,7 +1267,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "Since the siege began, {settlement}'s walls are manned by whoever can be spared from everything else.",
           "slots": [
@@ -1308,7 +1312,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "The fighters at {settlement} are meeting the siege with no wall to stand behind.",
           "slots": [
@@ -11359,7 +11364,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "unfolding",
           "marks": [
             "no soldiers",
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} had too few hands for its defences before the siege; now everyone who can hold a weapon has a place on them, and most of them are learning as they go.",
           "slots": [
@@ -11370,7 +11376,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "The siege has put more people on {settlement}'s defences than the town could ever find for them in quieter seasons.",
           "slots": [

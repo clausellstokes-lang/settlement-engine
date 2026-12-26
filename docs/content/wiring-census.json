@@ -3,7 +3,7 @@
   "stamp": {
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "3cd3072d3f710a48bdba195378abcda33f50c64e54d3e86472c4e402353003ed",
-      "src/domain/display/stateProse/powerStateProse.js": "940057b1257cad8eb454185f4a0d5e0d3dc767cf5ec565e0acabe7bbfe1dde61",
+      "src/domain/display/stateProse/powerStateProse.js": "fa154c8948db4c9bc89c19c7f130b7762920e07d25da0bb10fe92b33fdd44ba8",
       "src/domain/display/stateProse/economyStateProse.js": "505d6c50cebff414ce0cdcb2c8f9554acac1d1a9580560a33f72329eb80f18eb",
       "src/domain/display/stateProse/defenseStateProse.js": "3454c9e59e4ca701debb7a36268f063c777f24cc6193655cc0f36cf19b4f6de8",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1910
+    "producerIndexFiles": 1911
   },
   "totals": {
     "pools": 861,
@@ -262,6 +262,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 1,
+        "no crisis: occupied": 1,
         "no crisis: occupied, under_siege": 3,
         "no crisis: threat, unrest": 1
       },
@@ -1232,7 +1233,7 @@
       "lineDeclares": {
         "crisis: under_siege": 1,
         "garrison": 5,
-        "no crisis: occupied": 3,
+        "no crisis: occupied": 4,
         "no crisis: occupied, under_siege": 1,
         "no crisis: under_siege": 3,
         "stores: < 6": 1
@@ -1375,7 +1376,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 2,
-        "no crisis: occupied": 5,
+        "no crisis: occupied": 7,
         "no crisis: under_siege": 5,
         "no mercenary": 6,
         "no watch": 4,
@@ -1448,6 +1449,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 1,
+        "no crisis: occupied": 1,
         "no crisis: under_siege, occupied": 3
       },
       "undeclared": 0,
@@ -11823,7 +11825,7 @@
         "force: paid": 1,
         "force: volunteers": 1,
         "guardPresence": 2,
-        "no crisis: occupied": 6,
+        "no crisis: occupied": 8,
         "no crisis: under_siege": 6,
         "no guardPresence": 2,
         "no soldiers": 2,
@@ -34319,22 +34321,22 @@
       "grammars": 5,
       "predicate": [],
       "branchReads": [
-        "power.stability"
+        "stability"
       ],
       "fieldsRead": [
-        "power.stability"
+        "stability"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "stabilityPoolKey",
       "rung": "literal",
       "reads": [
-        "power.stability"
+        "stability"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "power.stability": "measured"
+        "stability": "measured"
       },
       "covert": false,
       "objectClasses": [],
@@ -34352,7 +34354,7 @@
           "court"
         ],
         "fields": {
-          "power.stability": "court"
+          "stability": "court"
         },
         "holder": null,
         "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
@@ -59762,6 +59764,15 @@
         ]
       },
       {
+        "field": "stability",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "power"
+        ],
+        "modifierMounts": []
+      },
+      {
         "field": "stress",
         "mountsSpine": 1,
         "mountsModifier": 0,
@@ -63759,7 +63770,7 @@
           ]
         },
         {
-          "field": "power.stability",
+          "field": "stability",
           "attach": [
             "stable matched",
             "unstable matched",
@@ -66860,7 +66871,7 @@
       "leafBoth": 0,
       "leafEither": 3,
       "leafRows": [],
-      "deskRoots": 113,
+      "deskRoots": 114,
       "deskSegments": 279
     }
   },
@@ -67175,11 +67186,6 @@
       "roll",
       "rolls"
     ],
-    "power.stability": [
-      "record",
-      "roll",
-      "rolls"
-    ],
     "readings": [
       "book",
       "books",
@@ -67316,6 +67322,11 @@
     ],
     "settlement.tier": [
       "muster",
+      "roll",
+      "rolls"
+    ],
+    "stability": [
+      "record",
       "roll",
       "rolls"
     ],

@@ -242,7 +242,7 @@ export const LEAVES = Object.freeze({
   // BAR8-DESKS-DEF (12e): the common people press, or have risen, against those in charge, a live popular-uprising tension (`uprising.js`)
   uprising: home('uprising', 4, ['history']),
   // BAR6-DEFDESK (7a): the page itself prints the country's beasts as a threat (`monsterFrontier.js`: the config and the monster score)
-  monsterFrontier: home('monsterFrontier', 3, ['config', 'defenseProfile']),
+  monsterFrontier: home('monsterFrontier', 3, ['config', 'defenseProfile', 'institutions', 'population']),
   // SURVEY S-B (RULING S-B-1, 2026-11-28): nothing laid by, the Economic Survival row Weak or Critical (`nothingLaidBy.js`)
   nothingLaidBy: home('nothingLaidBy', 3, ['defenseProfile']),
   // S-D (the chair's ruling of 13:45 UTC, 2026-11-28): deep reserves, the same row Strong (`nothingLaidBy.js :: deepReservesShown`)

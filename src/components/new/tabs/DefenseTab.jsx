@@ -9,14 +9,14 @@ import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfold
 import {buildThreatAssessment, disasterReadinessScore, threatLabelPrinted} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
 import {NarrativeNote} from '../NarrativeNote';
-import { deriveArmedForces, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, crisisNameShown, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
+import { deriveArmedForces, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
 import { capabilityNameShown, capabilityStatusShown, crimeKindShown, criminalPowerNamed, organizedShown } from '../../../domain/display/defenceWordsShown.js';
 import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../../domain/display/noForceLine.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { scoreWordPrinted } from '../../../domain/display/townText.js'; import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
 import { crisesNamed, leadingCrisisOf } from '../../../domain/display/crisesShown.js';
-import { statusCase } from '../labelLadder.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js';
+import { statusCase } from '../labelLadder.js';
 // THE DEFENSE DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns all eight reads, each gated in its own statement.
 import { defenseDeskRead, criminalRingNoteRead, orderLineStandsBeside } from '../defenseDeskRead.js';
@@ -304,7 +304,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // screen and the PDF defenseSlice raise the SAME active-military-status callouts.
   const STRESS_STATUS = DEFENSE_STRESS_STATUS;
   const activeStress = leadingCrisisOf(stresses.filter((s) => STRESS_STATUS[s?.type]))?.type; // ROUND 2 (5): the crisis that leads, by rank; every one is named below
-  const crisesHere = crisesNamed(stresses.filter((s) => STRESS_STATUS[s?.type]), (s) => crisisNamePrinted(crisisNameShown(s.type)));
+  const crisesHere = crisesNamed(stresses);
   const stressStatus = activeStress ? STRESS_STATUS[activeStress] : null;
   const stressEntry  = stresses.find(s=>s?.type===activeStress);
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the Crisis tab keeps the full text.

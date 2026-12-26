@@ -14,6 +14,12 @@ const CHANGES = [
   ['b-village-2', 'gov siege'], ['b-village-3', 'siege'], ['b-town-1', 'nowatch beasts siege'], ['b-town-10', 'gov occ smaller'], ['b-town-15', 'smaller siege void'], ['b-town-17', 'siege war'], ['b-town-24', 'siege'],
   ['b-city-3', 'nowatch siege'], ['b-city-8', 'fracture void'], ['b-city-14', 'beasts nocourt'], ['b-city-16', 'nocourt smaller siege'], ['b-metropolis-5', 'smaller'],
   ['x-occupied-thorp-1', 'lift siege'], ['x-occupied-town-2', 'lift'], ['x-under_siege-thorp-2', 'lift'], ['x-under_siege-hamlet-0', 'walls lift'], ['x-famine-town-0', 'siege lift'], ['x-politically_fractured-thorp-0', 'lift siege'],
+  // 2026-12-26, the second reading: two crises at once, a citadel alone, walls or a hireling hall with nobody under arms, a crisis of the maker's own
+  ['b-hamlet-8', 'nowalls+frontier+garrison'], ['b-hamlet-10', 'nowalls+frontier+garrison'], ['b-hamlet-1', 'nowalls+frontier+garrison occ+beasts occ+siege+walls'], ['b-village-2', 'nowalls+frontier+garrison siege+own occ+beasts+walls'], ['b-village-11', 'occ+siege occ+siege+beasts'], ['b-town-10', 'occ+beasts occ+siege siege+own'],
+  ['b-city-3', 'occ+siege occ+beasts'], ['x-under_siege-town-1', 'occ own'], ['x-occupied-village-1', 'siege beasts'], ['x-monster_pressure-city-0', 'occ'],
+  ['b-thorp-6', 'nowalls+citadel nowalls+citadel+siege nowalls+citadel+beasts nowalls+citadel+garrison'], ['b-hamlet-14', 'nowalls+citadel+garrison+siege nowalls+citadel+occ'],
+  ['b-town-15', 'nohall+nowatch+walls nohall+nowatch+walls+hall'], ['b-city-16', 'nohall+nowatch nohall+nowatch+hall'], ['b-metropolis-12', 'smaller smaller+plagued'], ['b-metropolis-5', 'nohall+nowatch nohall+nowatch+hall'], ['b-village-10', 'nohall+nowatch+walls nohall+nowatch+walls+hall'],
+  ['b-city-8', 'garrison+smaller'], ['b-metropolis-2', 'smaller'], ['b-city-1', 'smaller'], ['b-city-5', 'smaller'],
 ];
 /** @type {Array<{ key: string, s: any, p: ReturnType<typeof pagesOf> }>} */
 const TOWNS = [];

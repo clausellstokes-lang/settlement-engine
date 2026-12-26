@@ -2884,7 +2884,7 @@ margin *arm*. They are different fields on different rows and both are kept;
 2. `[visitor · no crisis: threat, unrest]` To anyone arriving, {settlement} looks well enough defended, though only just.
 3. `[street · no crisis: occupied, under_siege]` People at {settlement} think they could hold off the kind of trouble they are used to.
 4. `[threshold · no crisis: occupied, under_siege]` {settlement} has enough for the usual trouble, but a second trouble at the same time would find a gap.
-5. `[ledger · crisis: under_siege]` {settlement} is meeting the siege with just enough to defend itself.
+5. `[ledger · crisis: under_siege · no crisis: occupied]` {settlement} is meeting the siege with just enough to defend itself.
 
 **readiness `WEAK`** {crisis-scoped}
 1. `[ledger · crisis: any · no crisis: occupied, under_siege · law: > collapsed]` {settlement} could deal with a brawl or a thief, but the town could not hold off a raid.
@@ -3004,7 +3004,7 @@ supplies the ancestry.
 1. `[ledger · garrison · stores: < 6 · no crisis: under_siege · no crisis: occupied]` {settlement} keeps paid soldiers behind its walls, so raiders keep their distance and an army would pay dearly; a long siege would be another matter.
 2. `[visitor · garrison · no crisis: under_siege · no crisis: occupied]` Approaching {settlement}, you see the walls and the soldiers who belong on them, and any attacker would think again about the cost.
 3. `[street · garrison · no crisis: occupied, under_siege]` People at {settlement} believe the town could be held, and the soldiers on the walls give them good reason to.
-4. `[unfolding · garrison · crisis: under_siege]` Paid soldiers are holding {settlement}'s walls against the siege, and so far they have held.
+4. `[unfolding · garrison · crisis: under_siege · no crisis: occupied]` Paid soldiers are holding {settlement}'s walls against the siege, and so far they have held.
 5. `[ledger · garrison · no crisis: under_siege · no crisis: occupied]` An army that came by land would pay dearly for {settlement}'s walls, and paid soldiers stand on them.
 
 **`Invasion & War`: walls with citizen militia** {colour}
@@ -3019,14 +3019,14 @@ supplies the ancestry.
 3. `[street · no watch · no mercenary · no crisis: under_siege · no crisis: occupied]` Ask who holds {settlement}'s walls and people admit that nobody does.
 4. `[ledger · watch · no mercenary · no crisis: under_siege · no crisis: occupied]` The watch alone keeps {settlement}'s walls. It can see who comes and goes, but it could not hold them against anyone.
 5. `[street · watch · no mercenary · no crisis: under_siege · no crisis: occupied]` The only people on {settlement}'s walls are the watch on their rounds, and they would not stop an army.
-6. `[unfolding · no watch · no mercenary · crisis: under_siege]` {settlement} had nobody to put on its walls until the siege came; the people on them now have never held a wall before.
-7. `[street · crisis: under_siege]` Since the siege began, {settlement}'s walls are manned by whoever can be spared from everything else.
+6. `[unfolding · no watch · no mercenary · crisis: under_siege · no crisis: occupied]` {settlement} had nobody to put on its walls until the siege came; the people on them now have never held a wall before.
+7. `[street · crisis: under_siege · no crisis: occupied]` Since the siege began, {settlement}'s walls are manned by whoever can be spared from everything else.
 
 **`Invasion & War`: force with NO walls** {colour}
 1. `[ledger · no crisis: under_siege, occupied]` {settlement} keeps a professional force and has no perimeter. The force answers raiders well, but in a siege it would have nothing to hold.
 2. `[street · no crisis: under_siege, occupied]` The town has fighters but no works to defend it, so attackers can go around them.
 3. `[visitor · no crisis: under_siege, occupied]` There are armed fighters at {settlement}, but with no wall to stand behind they would have to fight wherever the attacker chose.
-4. `[ledger · crisis: under_siege]` The fighters at {settlement} are meeting the siege with no wall to stand behind.
+4. `[ledger · crisis: under_siege · no crisis: occupied]` The fighters at {settlement} are meeting the siege with no wall to stand behind.
 
 **`Invasion & War`: militia only** {colour}
 1. `[ledger · no crisis: under_siege, occupied]` {settlement} can arm its own citizens, and on their own ground they would be some use against a disorganized raid. A disciplined force would beat them.
@@ -7254,8 +7254,8 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 **`WALLED-STRAINED`**
 1. `[ledger · watch · no soldiers · force: paid · no crisis: under_siege · no crisis: occupied]` {settlement} can pay to keep its {defwork} in repair but not much more, so the defences stand and too few people man them.
 2. `[unfolding · force: volunteers · no crisis: under_siege · no crisis: occupied]` Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, though it keeps its {defwork} in repair.
-3. `[unfolding · no soldiers · crisis: under_siege]` {settlement} had too few hands for its defences before the siege; now everyone who can hold a weapon has a place on them, and most of them are learning as they go.
-4. `[ledger · crisis: under_siege]` The siege has put more people on {settlement}'s defences than the town could ever find for them in quieter seasons.
+3. `[unfolding · no soldiers · crisis: under_siege · no crisis: occupied]` {settlement} had too few hands for its defences before the siege; now everyone who can hold a weapon has a place on them, and most of them are learning as they go.
+4. `[ledger · crisis: under_siege · no crisis: occupied]` The siege has put more people on {settlement}'s defences than the town could ever find for them in quieter seasons.
 5. `[ledger · no guardPresence · no crisis: under_siege · no crisis: occupied]` {settlement} keeps its {defwork} in repair and pays nobody to stand guard there.
 6. `[street · no guardPresence · no crisis: under_siege · no crisis: occupied]` Manning the defences is nobody's work at {settlement}, though the town still mends its {defwork}.
 7. `[ledger · guardPresence · no watch · no crisis: under_siege · no crisis: occupied]` Only {settlement}'s own people would stand on the defences, but the town does keep its {defwork} in repair.

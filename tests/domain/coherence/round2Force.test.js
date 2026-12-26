@@ -5,6 +5,8 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { born, CLASSES, pagesOf, SIZES } from '../../helpers/round2Force.js';
+import { GOVERNMENT_BOXES } from '../../../src/data/governmentGrid.js';
+import { quarrelJudgeOf } from '../../../src/domain/display/whoJudges.js';
 
 /** Eight of every size by chance, and the crises that the lines speak in. */
 const BIRTHS = [
@@ -29,5 +31,17 @@ describe('round 2, force: no line stands beside the fact that denies it, at a bi
   });
   test.each(CLASSES)('%s', (_name, stands) => {
     expect(TOWNS.filter(({ p, s }) => stands(p, s)).map((t) => t.key)).toEqual([]);
+  });
+});
+
+describe('2: under a religious government the judge is the one its own line names', () => {
+  const judgeOf = (/** @type {any} */ b, /** @type {string} */ sex) => quarrelJudgeOf({ powerStructure: { seat: { name: b.name, box: b.key, kind: 'religious', sex }, factions: [], governingName: b.name }, institutions: [], npcs: [] })?.who;
+  const boxes = GOVERNMENT_BOXES.filter((b) => b.power === 'religion');
+  test('a small place names the priest, the assembly, the steward, or the lord and the lady', () => {
+    const small = Object.fromEntries(boxes.filter((b) => b.band === 'small').map((b) => [b.way, [judgeOf(b, 'male'), judgeOf(b, 'female')]]));
+    expect(small).toEqual({ crown: ['the lord', 'the lady'], office: ['the priest', 'the priest'], council: ['the priest', 'the priest'], assembly: ['the assembly', 'the assembly'], steward: ['the steward', 'the steward'] });
+  });
+  test('a town or a city names the priests', () => {
+    expect([...new Set(boxes.filter((b) => b.band !== 'small').map((b) => judgeOf(b, 'male')))]).toEqual(['the priests']);
   });
 });

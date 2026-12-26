@@ -40,7 +40,7 @@ export function extractSettlementContext(s) {
   const govPower      = governing?.power     || null;
   // powerStructure.stability is a LABEL ('Tense (external threat)'), not a
   // 0-100 score — same trap aiLayer fixed; formatStability handles both.
-  const stability     = ps.stability         ?? 50;
+  const stability     = stabilityShown(s)    ?? 50;
   // Conflicts are written TOP-LEVEL by assembleSettlement (which now also
   // dual-writes them onto powerStructure) — reading only ps.conflicts kept
   // this prompt conflict-blind (same phantom read aiLayer fixed).
@@ -223,3 +223,4 @@ const DEFENSE_CONTEXT = {
 };
 import { chainPrintName } from '../../domain/display/chainPrintName.js'; // COHERENCE-AGREE-6 (F1): what a chain prints under
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+import { stabilityShown } from '../../domain/display/stabilityWords.js'; // ROUND 2 (force): the word on order beside the badge as printed

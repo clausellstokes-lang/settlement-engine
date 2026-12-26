@@ -111,7 +111,7 @@ export const GUARD_LAW_FRAMES = Object.freeze([
  * @returns {string}
  */
 export function guardLineUnderTheLaw(text, record) {
-  return quarrelGoesToItsJudge(familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(hallAsItStands(guardLineSaidNow(text), record), record), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
+  return quarrelGoesToItsJudge(familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(guardAsItStands(hallAsItStands(guardLineSaidNow(text), record), record), record), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
 }
 
 /**
@@ -413,14 +413,14 @@ const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
 ]));
 /** @param {string} text @param {unknown} record @returns {string} */
 export function gatesAndTheWater(text, record) {
-  if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text) || !comesByWater(record)) return text;
-  return BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text);
+  if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text)) return text;
+  return gatesAsTheyStand(comesByWater(record) ? BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text) : text, record);
 }
 
 // ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/force.md, class 2) ── at the END, so no cited line above moves.
 import { quarrelJudgeOf } from './whoJudges.js';
 import { casesHeardHere } from './defenceTruths.js';
-import { crimeNamedAsItStands, hallAsItStands } from './forceTruths.js'; // classes 3 and 7
+import { crimeNamedAsItStands, gatesAsTheyStand, guardAsItStands, hallAsItStands } from './forceTruths.js'; // classes 3 and 7
 
 /**
  * THE NO-WATCH LINES NAME WHO SETTLES A QUARREL AS THE POWER PAGE DOES: "the heads of the oldest families" (or "of households") where the

@@ -18,6 +18,22 @@ Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: the last commits of l
 - 12: cured, the one label.
 - 13: cured by the threat's line, and the desk's line gives way in a siege.
 
+## The second reading (2026-12-26)
+
+Eight cures after the chair's readers. Each has its row in the sweep, at a birth or after a change; six rows and the frontier row were seen red without the cures.
+- 1 (class 6): facts/monsterFrontier.js reads the creatures' mark as it is printed (defenceAsManned), so no line says that nothing threatens an open place beside a Weak mark in frontier country. What a person
+  dislikes of the place (personGrounds.js) and the cause of a quarrel over beasts follow the same answer; nothing after them needed a cure.
+- 2 (class 4): under an occupation the occupiers hold the works. invasionNow names them before a siege, beastsNow says its first sentence alone, and seven lines of the pools about a siege bear no crisis: occupied.
+- 3 (class 7): where no force stands, "the local guard" gives way to the line of a place that keeps none (forceTruths.js :: guardAsItStands), and the clause on the gates names no guard (gatesAsTheyStand, said
+  after the page has answered it for the houses it shows). The writer in safetyProfile.js is left as it is. The ready lines of the editing page follow; the eight ready lines of a "local guard" are offered by nobody now.
+- 4 (class 5): crisesNamed takes the crises alone and names them itself, a maker's own by its label; the page, the book and the journal hand over the same list.
+- 5 (class 2): in a small place a religious government's judge is the priest (council), the assembly, the steward or the lord and the lady; the priests stay for a town and a city.
+- 6 (class 6): a citadel with no wall beside it is called a citadel, with no word on length.
+- 7: stabilityWords.js :: stabilityShown is the one reader of the word on order as it is printed: beside a badge that says the place lies open, "Ordered (strong military presence)" gives way to what the writer
+  says without that arm. The Power page and its drawn line, the head of the Overview, the guide, the book, the journal, the lines of the powers and the words handed to the narrator read it. The stored word stays.
+  power/stabilityUnderLegitimacy.js went to src/domain/facts, handed on under its old name. Not changed: the arc of the likely future (simulationSpine.js), which says nothing of the word "Ordered".
+- 8: this file: sentence 52, and the count of what a hireling hall alone no longer sells.
+
 ## What is next
 
 Nothing of the list. What is left, and why:
@@ -70,7 +86,8 @@ from that lane and its limit from the defence lane; "Finds it hard to argue for 
 
 - 6: a badge and two marks are printed lower than the record holds them, only where the people there are are fewer than half the least people of the size the works are built for.
 - 1: the mark "Law and order" is printed lower where nobody enforces the law, or nobody holds the rule.
-- 7: at a birth, a card of military contracts that rested on a hireling hall alone is not made.
+- 7: at a birth, a card of military contracts that rested on a hireling hall alone is not made, and a city whose only house of the kind is a hireling hall sells one service fewer abroad.
+- the word on stability is printed lower than the record holds it, only beside a badge that is (the second reading, 7).
 
 ## Every new sentence
 
@@ -139,3 +156,14 @@ The head of a dossier, the map's palette and its gazetteer:
 50. Embattled region
 Defence, the crises:
 51. Active crises: Famine, under siege (every crisis in force, A to Z; one crisis is said as before)
+Defence, crime and public order (missed above):
+52. There is a working court, and thieves know it.
+The second reading:
+53. {Force} is holding the citadel against the siege, with too few people to man it.
+54. There is a citadel, but too few people live here to hold it. (With a garrison: There is a citadel and a garrison, but too few people live here to man them.)
+55. There is a citadel against the creatures, but too few people live here to hold it.
+56. Everyone comes in by the gates. (By the water: Everyone who comes by road comes in by the gates.) (The end of the older sentence is taken off.)
+57. There are gates, but smugglers have ways in beneath the walls.
+58. There is no watch, only a court. (The writer's own first sentence, alone.)
+59. Nobody from here is paid to keep order; the occupiers see to that themselves. (The same.)
+"the walls" is "the citadel" too, where a citadel stands alone. {judge} may be the steward.

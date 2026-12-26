@@ -30,14 +30,15 @@ const LIGHT_TOP = READINESS_CUTS.defensible - 1;
 
 /**
  * Which works are too great for the people there are. A record that holds no number of people is not judged.
- * @param {unknown} record a settlement @returns {Readonly<{ walls: boolean, soldiers: boolean, any: boolean }>}
+ * `citadel` is a citadel alone: a stronghold too great for them, and no long wall beside it that is.
+ * @param {unknown} record a settlement @returns {Readonly<{ walls: boolean, citadel: boolean, soldiers: boolean, any: boolean }>}
  */
 export function tooFewHands(record) {
   const people = Number(/** @type {{ population?: unknown } | null | undefined} */ (record)?.population);
   const names = people > 0 ? liveInstitutions(/** @type {never} */ (record)).map((h) => String(/** @type {{ name?: unknown } | null} */ (h)?.name ?? '')) : [];
   const over = (/** @type {Readonly<Record<string, 'town' | 'city' | 'metropolis'>>} */ table) => names.some((n) => Object.hasOwn(table, n) && people < POPULATION_RANGES[table[n]].min / 2);
   const walls = over(WALLS_FOR), soldiers = over(SOLDIERS_FOR);
-  return Object.freeze({ walls, soldiers, any: walls || soldiers });
+  return Object.freeze({ walls, citadel: walls && !names.some((n) => n !== 'Citadel' && Object.hasOwn(WALLS_FOR, n)), soldiers, any: walls || soldiers });
 }
 
 /**

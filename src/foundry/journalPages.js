@@ -428,7 +428,7 @@ function defensePage(vm, settlement = vm.raw) {
   const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane']
     .flatMap(k => d.armedForces?.[k] || []);
   const endurance = foodEnduranceLine(settlement);
-  const crisesHere = crisesNamed(d.stress, (x) => String(crisisNamePrinted(crisisNameShown(x.type) || x.label) || '')); // ROUND 2 (5): every crisis in force
+  const crisesHere = crisesNamed(d.stress); // ROUND 2 (5): every crisis in force
   return md(
     lede(defenseHeadline(d, vm.identity, settlement)),
     '',

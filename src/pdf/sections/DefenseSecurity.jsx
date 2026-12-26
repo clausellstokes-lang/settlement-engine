@@ -96,7 +96,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
   const capabilities = orderByName((d.supportingCapabilities || []).filter((sc) => sc.label !== 'Economic Backing'), (sc) => String(capabilityNameShown(sc.label))); // T2-23: Economic Backing restates the threat row Economic Survival; dropped as on screen
 
   // Criminal capture prints in Power Structure since the UX consolidation (T2-20 parity).
-  const crisesHere = crisesNamed(d.stress, (x) => String(crisisNamePrinted(crisisNameShown(x.type) || x.label) || '')); // ROUND 2 (5): every crisis in force, as the page names them
+  const crisesHere = crisesNamed(d.stress); // ROUND 2 (5): every crisis in force, as the page names them
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>

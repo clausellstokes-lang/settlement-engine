@@ -24,6 +24,10 @@ const judge = (who, many = false) => Object.freeze({ who, many });
 /** The box of the grid whose own line says that people take their quarrels there, or decide in common. @type {Readonly<Record<string, Judge>>} */
 const BY_BOX = Object.freeze({
   'religion.small.office': judge('the priest'),
+  'religion.small.council': judge('the priest'),
+  'religion.small.assembly': judge('the assembly'),
+  'religion.small.steward': judge('the steward'), // the temple that owns the land is elsewhere, and its steward keeps the place
+  'religion.small.crown': judge('the lord'),
   'nobility.small.crown': judge('the lord'),
   'mages.small.office': judge('the warden'),
   'folk.small.council': judge('the elders', true),
@@ -34,11 +38,12 @@ const BY_BOX = Object.freeze({
 /** Where one box of the grid holds more than one government: by the grid's own word for the one who rules, and the same for a woman. @type {Readonly<Record<string, readonly [Judge, Judge?]>>} */
 const BY_RULER = Object.freeze({
   Lord: Object.freeze(/** @type {const} */ ([judge('the lord'), judge('the lady')])),
+  'Priest Lord': Object.freeze(/** @type {const} */ ([judge('the lord'), judge('the lady')])),
   Headman: Object.freeze(/** @type {const} */ ([judge('the headman'), judge('the headwoman')])),
   Overseer: Object.freeze(/** @type {const} */ ([judge('the overseer')])),
   'Speaker of the Households': Object.freeze(/** @type {const} */ ([judge('the heads of households', true)])),
 });
-/** The clergy rule: people take their quarrels to those they take their prayers to (the Power desk's own line of a theocracy). */
+/** The clergy rule, in a town or a city: people take their quarrels to those they take their prayers to (the Power desk's own line of a theocracy). */
 const CLERGY = judge('the priests', true);
 
 /** What a card says of the one it stands on. @type {ReadonlyArray<readonly [RegExp, Judge]>} */
@@ -53,7 +58,7 @@ function seatJudgeOf(record) {
   if (!seat || seat.vacant === true || seat.crisis?.government) return null;
   const box = boxOfSeat(seat);
   const [power, ...rest] = String(seat.box ?? box?.key ?? '').split('.');
-  if (power === 'religion' && rest.join('.') !== 'small.office') return CLERGY;
+  if (power === 'religion' && rest[0] !== 'small') return CLERGY;
   const open = power === 'crime' ? 'folk' : power;
   const named = open === 'folk' && rest[1] === 'office' && rest[0] === 'small' ? judge('the one who leads here') : null;
   const at = BY_BOX[`${open}.${rest.join('.')}`] ?? named;

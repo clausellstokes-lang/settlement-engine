@@ -49,7 +49,9 @@ describe('5: every crisis that stands is named, and the heaviest leads', () => {
     expect(leadingCrisisOf([{ type: 'famine' }, { type: 'under_siege' }]).type).toBe('under_siege');
     expect(leadingCrisisOf({ type: 'famine' }).type).toBe('famine');
     expect(leadingCrisisOf([])).toBeNull();
-    expect(crisesNamed([{ type: 'famine' }], (x) => x.type)).toEqual({ word: 'Active crisis', names: 'famine' });
+    expect(crisesNamed([{ type: 'famine' }])).toEqual({ word: 'Active crisis', names: 'Famine' });
+    const own = { type: 'own_bells', label: 'The bells went silent', isCustom: true };
+    expect(crisesNamed([{ type: 'under_siege' }, own])).toEqual({ word: 'Active crises', names: 'The bells went silent, Under siege' });
   });
 });
 
