@@ -14,14 +14,17 @@ The page and the file may come in either order.
 ## Proved
 
 - tests/domain/coherence/readersFace.test.js: births, a copy composed today, a copy composed before, the search inside it.
-- tests/security/readersFaceThreeLines.pglite.test.js: the whole chain, every road a reader takes, and both sides alike for every house of the catalogue. Without 272 all of its cases on the server were red.
-- 84 births of every size beside the joined copy: the records are the same but for the pressing line, in the two births that point 2 is about. No draw moves.
+- tests/security/readersFaceThreeLines.pglite.test.js: the whole chain, every road a reader takes, and both sides alike for every house of the catalogue. On a copy without the cures all of its cases are red, and so are the four of the first file.
+- 84 births of every size beside the joined copy: the records are the same but for the pressing line, in the two births that point 2 is about. No draw moves. The number of tests/property/espionageRiderDormancyFence.test.js is unmoved.
+- Types, strict types, lint, build and boot smoke; the shared page beside the maker's look at the players' page, line for line (publicProseEquality, 418 cases); 45 named test files nearest to the files touched, the reds below apart.
 
 ## The examples (src/data/samples/*.record.json; three of them stand on this lane: Black Crag, Cnocby, Mossgate)
 
-- No line of any record moves but in its stamp (`publicProse`): composed again, the rung `shadowEconomy` of the four economy hosts is gone from all three (in Mossgate it was empty already). The files here are not touched.
+- No line of any record moves but in its stamp (`publicProse`): composed again, the line of point 1 is not in it (in Mossgate it was empty already). The files here are not touched.
 - The pressing line stands as it was in all three.
 - For the readers of Black Crag the guard's line says "Everyone who comes by road comes through the gates." where it named the garrison and city watch. The maker's page of all three is unmoved, word for word.
+
+FACE END at the commit that begins so. Nothing is half done.
 
 ## For the join
 
@@ -33,6 +36,8 @@ The page and the file may come in either order.
 ## Red here, and on the joined copy without this lane
 
 - tests/security/hostedDefaultGrants.pglite.test.js, 31 cases: migration 270's set_example_address has no row in tests/security/functionGrantClasses.js. Every function of 272 has its row.
+- tests/ui/economicsLedgerProves.test.jsx, its part (c): a filter's label it cannot read.
+- tests/security/migrationSequenceAll.pglite.test.js, one case, on this lane alone: the number 271 is missing until its lane is in.
 
 ## Left out, on purpose
 
