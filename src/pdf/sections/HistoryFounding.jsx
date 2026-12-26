@@ -129,7 +129,7 @@ function EventRow({ ev, idx, town, stood = null }) {
   const kind = ev.title ? kindShownBeside(ev.title, ev.type) : null;
   const fact = (name, words) => (words ? <Text key={name} style={type.small}><Text style={{ ...type.label, color: palette.muted }}>{`${name}: `}</Text>{words}</Text> : null);
   return (
-    <View wrap={false}>
+    <View wrap={String(ev.description || '').length > 3000}>{/* whole, but where it would not stand on one sheet */}
     <Again stood={stood} of="events" k={idx}><View style={{ marginBottom: 4 }}><Continued>Past events</Continued></View></Again>
     <View style={{ flexDirection: 'row', paddingVertical: 1.3, borderTop: idx ? `0.5pt solid ${palette.border}` : 'none' }}>
       <View style={{ width: 104, paddingRight: 14, alignItems: 'flex-end' }}>

@@ -8,6 +8,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { openSettlement } from '../../src/domain/openSettlement.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
+import { HistoryFounding } from '../../src/pdf/sections/HistoryFounding.jsx';
+import { PlotHooks } from '../../src/pdf/sections/PlotHooks.jsx';
 import { RunningHead } from '../../src/pdf/primitives/PageChrome.jsx';
 
 const saves = JSON.parse(readFileSync('tests/fixtures/legacy-saves/april-2026-v1.json', 'utf8'));
@@ -36,5 +39,24 @@ describe('a record that is not whole', () => {
     /** @type {Array<(at: { subPageNumber: number }) => string>} */ const lines = [];
     (function walk(/** @type {any} */ el) { if (Array.isArray(el)) el.forEach(walk); else if (el?.props) { if (el.props.render) lines.push(el.props.render); walk(el.props.children); } }(RunningHead({ name: /** @type {any} */ (42), title: 'Overview', tab: 'Summary', tabs: ['Summary'] })));
     expect(lines.flatMap((line) => [1, 2].map((subPageNumber) => line({ subPageNumber })))).toEqual(['42', '42 · Overview, continued']);
+  });
+
+  test('an entry longer than a sheet runs on to the next, and a short one stays whole', () => {
+    const LONG = 'The maker wrote this sentence about the place. '.repeat(110).trim(); const SHORT = 'A short word.';
+    const settlement = openSettlement({
+      name: 'Here', tier: 'village', institutions: [LONG, SHORT].map((desc, i) => ({ id: `h${i}`, name: `House ${i}`, category: 'Economy', desc })),
+      npcs: [LONG, SHORT].map((hook, i) => ({ id: `p${i}`, name: `Person ${i}`, plotHooks: [hook] })),
+      history: { age: 90, historicalEvents: [LONG, SHORT].map((description, i) => ({ name: `Event ${i}`, yearsAgo: 9 + i, description })) },
+    });
+    const vm = buildViewModel({ settlement });
+    for (const Page of [Institutions, HistoryFounding, PlotHooks]) {
+      /** The nearest `wrap` above the words. @param {string} words @returns {unknown[]} */
+      const above = (words) => { /** @type {unknown[]} */ const out = [];
+        (function walk(/** @type {any} */ el, /** @type {unknown} */ wrap) {
+          if (typeof el === 'string') { if (el.includes(words)) out.push(wrap); } else if (Array.isArray(el)) el.forEach((e) => walk(e, wrap));
+          else if (el && typeof el === 'object') { const own = typeof el.type === 'string' && 'wrap' in el.props ? el.props.wrap : wrap; if (typeof el.type === 'function') walk(el.type(el.props), own); else { walk(el.props.children, own); walk(el.props.value, own); } }
+        }(Page({ settlement, vm, narrativeMode: false }), undefined)); return out; };
+      expect([above('The maker wrote this sentence')[0], above(SHORT)[0]], Page.name).toEqual([true, false]);
+    }
   });
 });
