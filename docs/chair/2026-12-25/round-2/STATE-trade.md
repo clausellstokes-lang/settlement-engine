@@ -1,5 +1,39 @@
 # Round 2, trade: the state of the lane
 
+## STOPPED 07:24 UTC, 2026-12-26
+
+All work on this release was ordered to stop. Nothing on this lane is half written. The lane was about to end a third time, and only its end line was not yet written.
+
+Finished and proved
+- The seventeen classes of trade.md: commit 0371a951ca, already in lane/join-7-2026-12-25.
+- An import taken off that nobody felt, and the six points of the second reading: commit 57c77d148d.
+- The three points of the third reading, the stricter sweep and the keeper's lines after a change: commit d9884cd4e5.
+- lane/join-7-2026-12-25 at 096f81229c merged in: commit 11983dd69a. The commit that holds this section changes this page alone.
+- Run on 11983dd69a: the tests that name a file touched for the third reading, tests/domain/coherence, tests/domain/townEdit, tests/domain/supply and the riders' fence. The strict types, the lint and the push hook are green on it.
+
+Not run
+- The build and the boot smoke were green before the third reading and were not run again on 11983dd69a. Advice: npm run build, then node scripts/boot-smoke.mjs --dist dist. Only src/domain/supply/goodsTownInputs.js and servicePrices.js changed in between, besides what the join brought.
+- Births were last compared letter for letter with the join's head before the six points and the third reading, and were the same. All that the third reading changed in the source is read only once an import was taken off. The six points change what a page prints, not what is forged. Advice: compare once more.
+- The other older tests that name a file touched by the six points (the page of Economics, the PDF, the edit page) were last run on eb4fe3ee43 with the small correction after it, not on 11983dd69a.
+
+Half done, by file and line: nothing.
+
+What would have come next, in this order
+1. The end line "R2 TRADE END A THIRD TIME:". The page docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26 had this lane as WAITING.
+2. The reading of 11983dd69a by the second chair, then slips-economy takes the lane in; it waits for this one and for r1-wealth.
+
+Red, and why
+- tests/lint/presumedThings.walker.test.js, tuningRegister.walker.test.js and ruinFilterRoster.walker.test.js are red on the join's head too. In presumedThings the first two arms count one more here: the first note of coherenceNotePrinted.js is worded anew, so its old row is stale and its new wording has none. The register is moved at the close, by the chair.
+- What was red in the wider runs before is listed further down, under "What is red and why" and "The proof of the second kind". Two were not listed there: tests/lint/proseNumerics.test.js and tests/lint/observedShapeReaders.walker.test.js, both registers, red on the join's head too.
+
+Open questions, with advice
+- A market that only passes a good on bears no mark when that good's import is taken off; its line of the exports says "(stopped)". The order spoke of the market that deals in it. Advice: leave it, since no market is ever marked for goods, in a siege either, and it would be a new kind of mark.
+- An import of which the settlement makes three quarters or more itself is taken off without a word. Advice: leave it, since an institution is called short by the same measure. A step dearer for every such line would say that something is short where it is not.
+- Some settlements import what they make enough of (see "Left for the chair"). Advice: look at the choice of the imports at the forging, not at the prices.
+- Tin and copper are one ware, so either label stands in for the other. Advice: leave it.
+
+Words of the chair not on this lane yet: none. The six points and the three points are all in. The older order that a want be asked again at the end of a change belongs to r2-after.
+
 Lane: lane/r2-trade-2026-12-25. The list is trade.md beside this file. No pull request, by the order.
 Merged in: lane/r1-wealth-2026-12-25 (R1 WEALTH END), lane/slips-economy-2026-12-25 (its end a second time) and lane/join-7-2026-12-25 (with r1-ties in it). Where they met: both sides' words are kept, the wiring census and the state prose were made anew by their own scripts.
 
