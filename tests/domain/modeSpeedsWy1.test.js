@@ -563,7 +563,9 @@ const BASE_DIGEST_HASH = '3ddda43a3ff1421c339a4b1922cb0b48895083c6c824f8f246e898
 // 2026-12-23, THE ONE RECORDING (DIAL 3): RE-KEYED BY IDENTITY, cf9cb704... -> 877f5c02..., TEXT ONLY, the spelling of every pool at its source
 // (ea521f2beb). Leaf-diffed at e74a9cce6d -> here: 225 string leaves of 28,265, the sentences named above and "neighbour",
 // "favourable", "rumours"; no id, tick, number, length or key moved. Still no datum: the absent arm holds.
-const BASE_PULSE_HASH = '877f5c02c9bd75b9fd14c1cb8ee22d20fd096f97ef25d4e74aaf20e8254e63d1';
+// 2026-12-26, THE LANES JOINED: RE-KEYED BY IDENTITY, 877f5c02... -> afc87b99..., TEXT ONLY, one sentence. Leaf-diffed at e604dbd5d4 (which reproduces 877f5c02...) -> here: 10 string leaves
+// of 28,265, every one "Deepmoor's granaries are running low, and bread has gone dear." -> "... and food has gone dear."; no id, tick, number, length or key moved.
+const BASE_PULSE_HASH = 'afc87b999d342c831610a4c124531c6cd6ec8dfedc4235d27f2386c894bd66b3';
 
 describe('WY-1 A5 — dark by ABSENT DATA: the digest and the pulse record are byte-identical to the base', () => {
   it('ABSENT or refused datum: the golden digest hashes to the base, whatever refused shape was supplied', () => {

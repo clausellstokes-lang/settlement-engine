@@ -89,7 +89,7 @@ describe('S-A census: the final record refuses no stored line the page prints (a
     expect(stored.some((x) => x.startsWith('V:dp-metropolis-2 desc Customs house'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-12 desc Charcoal burner'))).toBe(true);
     expect(stored.some((x) => x.startsWith('C:dp-hamlet-26 hook: Someone sabotaged both guilds'))).toBe(true);
-    expect(stored.some((x) => x.startsWith('V:dp-hamlet-106 hook: A journeyman denied mastership'))).toBe(true); // HOOKS 3 (2026-12-21, the chair's ruling (a)): re-aimed from 'V:dp-town-107 hook: Three guards have gone missing' (the town no longer draws it since the hook stores grew); a stored person's hook is witnessed in finalRecordCensusPlanted.test.js
+    expect(stored.some((x) => x.startsWith('V:dp-hamlet-106 hook: A journeyman was denied mastership'))).toBe(true); // told as past since 2026-12-26 (the event is some years old); HOOKS 3 (2026-12-21, the chair's ruling (a)): re-aimed from 'V:dp-town-107 hook: Three guards have gone missing' (the town no longer draws it since the hook stores grew); a stored person's hook is witnessed in finalRecordCensusPlanted.test.js
   }, 120000); // as below
 
   it('THE TARGET: 0 refused-and-printed lines on the owner\'s page', () => {
