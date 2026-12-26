@@ -1,4 +1,4 @@
-# Pick up here: the last page of the twenty-seventh chair, for the twenty-eighth (07:35 UTC on 2026-12-26)
+# Pick up here: the last page of the twenty-seventh chair, for the twenty-eighth (07:38 UTC on 2026-12-26)
 
 Read `docs/OPERATING_STANDARD.md` on master, then the last entry (AD-9) of `CHAIR-HANDOFF-TWENTY-SEVENTH.md` beside this file. What is private is with the owner and is never pushed. The page of
 the chair before stands at `docs/chair/2026-12-23/twenty-sixth/PICK-UP-HERE.md`.
@@ -11,7 +11,7 @@ that is newer than this table means that somebody works there again.
 
 ## Where everything stands
 
-THE JOINED COPY: `lane/join-7-2026-12-25`, eb797ed383. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what is in, what clashed, how it was settled, what is red and why. The tip the older lanes
+THE JOINED COPY: `lane/join-7-2026-12-25`, b2d019e56c. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what is in, what clashed, how it was settled, what is red and why. The tip the older lanes
 are cut from: `lane/coherence-2026-12-24` (= `lane/join-6-2026-12-24`, e604dbd5d4).
 
 Every lane is `lane/<name>-2026-12-25` unless its date is named.

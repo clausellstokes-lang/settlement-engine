@@ -263,7 +263,8 @@
 9. NEXT: PICK-UP-HERE.md, "In this order".
 
 
-## AD-9 (07:35 UTC, 2026-12-26). The stop: every lane is saved, the next chair takes over; the look is finished but for two cards; the print is nearly there; finished work waits to be read
+
+## AD-9 (07:38 UTC, 2026-12-26). The stop: every lane is saved, the next chair takes over; the look is finished but for two cards; the print is nearly there; finished work waits to be read
 
 1. THE STOP. On the owner's word of 07:21 UTC all work stopped and this chair hands over. Every builder saved, pushed and ended; the STATE file of each lane begins with a part "STOPPED". Nothing is half
    written outside the lanes. PICK-UP-HERE.md holds the table of heads and the order of what is left.
