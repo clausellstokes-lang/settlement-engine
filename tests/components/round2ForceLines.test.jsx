@@ -27,6 +27,13 @@ import { defenceAsManned, tooFewHands } from '../../src/domain/facts/worksManned
 import { orderForceOf } from '../../src/domain/facts/orderForce.js';
 import { crisesNamed, leadingCrisisOf } from '../../src/domain/display/crisesShown.js';
 import { born, changed } from '../helpers/round2Force.js';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { DefenseSecurity } from '../../src/pdf/sections/DefenseSecurity.jsx';
+import { buildJournalPages } from '../../src/foundry/journalPages.js';
+import { listingTags } from '../../src/components/gallery/listingWords.js';
+import { seatStateOf } from '../../src/domain/seat/seatState.js';
+import { ready } from '../../src/domain/editKit/ready/safety.js';
+import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 
 afterEach(cleanup);
 /** @type {any} */ let hungry;
@@ -34,6 +41,16 @@ beforeAll(async () => { await loadGenerationLawPayloads(); hungry = changed(born
 
 /** A place of a few houses, with the safety lines a save holds. @param {string[]} houses @param {Record<string, string>} lines @param {Record<string, unknown>} [more] @returns {any} */
 const place = (houses, lines, more = {}) => ({ tier: 'city', population: 9000, name: 'Here', institutions: houses.map((name) => ({ name, status: 'active' })), economicState: { safetyProfile: { safetyLabel: 'Moderate', ...lines } }, ...more });
+/** Every text of a print's element tree, each function component called. @param {any} node @param {string[]} [out] @returns {string[]} */
+function leavesOf(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) leavesOf(n, out); return out; }
+  const t = node.type;
+  if (typeof t === 'function') return leavesOf(t.prototype?.isReactComponent ? new t(node.props).render() : t(node.props), out);
+  if (t && typeof t === 'object' && typeof t.type === 'function') return leavesOf(t.type(node.props), out);
+  return leavesOf(node.props?.children, out);
+}
 /** The page of the settlement's own maker. */
 const OWNER = Object.freeze({ audience: /** @type {const} */ ('owner') });
 const HALL = "The adventurers' charter hall sends people out against threats. It deals with monsters and serious trouble, but seldom with ordinary crime. Offenders the adventurers' charter hall catches go before the court; there is nowhere to hold them after.";
@@ -43,7 +60,7 @@ describe('5: every crisis that stands is named, and the heaviest leads', () => {
     expect([hungry.stress].flat().map((x) => x.type)).toEqual(['famine', 'under_siege']);
     const text = render(<DefenseTab settlement={hungry} />).container.textContent || '';
     expect(text).toContain('Active crises');
-    expect(text).toMatch(/Famine, Under siege/);
+    expect(text).toMatch(/Famine, under siege/);
   });
   test('by rank and not by the list, and one crisis is said as before', () => {
     expect(leadingCrisisOf([{ type: 'famine' }, { type: 'under_siege' }]).type).toBe('under_siege');
@@ -51,7 +68,16 @@ describe('5: every crisis that stands is named, and the heaviest leads', () => {
     expect(leadingCrisisOf([])).toBeNull();
     expect(crisesNamed([{ type: 'famine' }])).toEqual({ word: 'Active crisis', names: 'Famine' });
     const own = { type: 'own_bells', label: 'The bells went silent', isCustom: true };
-    expect(crisesNamed([{ type: 'under_siege' }, own])).toEqual({ word: 'Active crises', names: 'The bells went silent, Under siege' });
+    expect(crisesNamed([{ type: 'under_siege' }, own])).toEqual({ word: 'Active crises', names: 'The bells went silent, under siege' });
+  });
+  test('the page, the book and the journal print one list, and a maker\'s name keeps its letters', () => {
+    const s = { ...hungry, stress: [...hungry.stress, { type: 'own_fair', label: 'Lost Bell of Saint Orla', summary: 'The bell is gone.', isCustom: true }] };
+    const said = 'Famine, Lost Bell of Saint Orla, under siege';
+    expect(crisesNamed(s.stress).names).toBe(said);
+    expect(render(<DefenseTab settlement={s} />).container.textContent).toContain(said);
+    const vm = buildViewModel({ settlement: s, phase: 'canon' });
+    expect(buildJournalPages(vm).map((/** @type {any} */ p) => p.markdown).join('\n')).toContain(said);
+    expect(leavesOf(<DefenseSecurity settlement={s} vm={vm} stateProse={null} narrativeMode={false} />).join('')).toContain(said);
   });
 });
 
@@ -62,6 +88,25 @@ describe('11: a hall or several, the sentence whole', () => {
   });
   test('one hall is one', () => {
     expect(deriveGuardAssessment(place(["Adventurers' charter hall"], { guardEffectivenessDesc: HALL }), OWNER)).toBe(HALL);
+  });
+});
+
+describe('the third reading: what stands beside the printed page', () => {
+  test('the Gallery card says nothing of a strong armed force, and keeps every other word', () => {
+    expect(listingTags({ stability: 'Ordered (strong military presence)' })).toEqual([]);
+    expect(listingTags({ stability: 'Ordered (strong military presence); monsters on the roads' })).toEqual([]);
+    expect(listingTags({ stability: 'Tense (external threat)' })).toEqual(['Tense (external threat)']);
+  });
+  test('the seat is read by the word on order that the page prints', () => {
+    const dp = { scores: { military: 90, monster: 80 }, readiness: { score: 80, label: 'Fortress' } };
+    const at = (/** @type {number} */ population) => place(['City walls and gates', 'Garrison'], {}, { population, defenseProfile: dp, powerStructure: { stability: 'Ordered (strong military presence)', factions: [] } });
+    expect([seatStateOf(at(9000)).stable, seatStateOf(at(380)).stable]).toEqual([false, true]);
+  });
+  test('no line is offered of a guard that is not there', () => {
+    const bare = changed(born('b-town-1'), 'nohall+nowatch+walls');
+    const offered = ['part:defense.guard', 'part:defense.order'].flatMap((address) => ready(/** @type {any} */ ({ settlement: bare, houses: liveInstitutions(bare), address, id: null, field: ['words'] })).map((x) => x.words));
+    expect(offered.length).toBeGreaterThan(5);
+    expect(offered.filter((line) => /local guard|where the guard sees them|The guard keeps the gates/.test(line))).toEqual([]);
   });
 });
 

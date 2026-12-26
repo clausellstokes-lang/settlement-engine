@@ -11,8 +11,9 @@
  */
 import { corpusAdmittingLines } from './crimeLineDisqualifiers.js';
 import { seatStateOf } from '../../seat/seatState.js';
+import { quarrelJudgeOf } from '../whoJudges.js';
 
-/** @typedef {import('../../seat/seatState.js').SeatState} SeatState */
+/** @typedef {import('../../seat/seatState.js').SeatState & { judge?: string | null }} SeatState the seat's state, and who settles a quarrel here by the page's own word */
 
 /** What strikes a line. @type {Readonly<Record<string, (s: SeatState) => boolean>>} */
 export const SEAT_LINE_FACTS = Object.freeze({
@@ -32,6 +33,7 @@ export const SEAT_LINE_FACTS = Object.freeze({
   'the majority decides': (s) => s.way === 'assembly',
   'the crafts hold the seat': (s) => s.kind === 'craft',
   'the crafts do not hold the seat': (s) => s.kind !== 'craft',
+  'somebody other than the priests judges': (s) => !!s.judge && !/^the priests?$/.test(s.judge),
 });
 
 /** @param {string} opens @param {ReadonlyArray<keyof typeof SEAT_LINE_FACTS>} falseWhere */
@@ -90,6 +92,9 @@ export const SEAT_LINE_DISQUALIFIERS = Object.freeze({
     1: line('The {seat} at {settlement} is run by the houses that keep the account books', 'the crafts hold the seat'),
     5: line('People who work at a trade run {settlement}', 'the crafts do not hold the seat'),
   }),
+  'DS-POW-5::theocracy': Object.freeze({
+    2: line('The town takes its quarrels over land and law', 'somebody other than the priests judges'), // ROUND 2 (force, 2): the Defence page names the steward, the lord or the assembly there
+  }),
 });
 
 /**
@@ -97,4 +102,4 @@ export const SEAT_LINE_DISQUALIFIERS = Object.freeze({
  * @template T
  * @param {T} corpus @param {string} blockId @param {unknown} settlement @returns {T}
  */
-export const corpusAdmittingSeatLines = (corpus, blockId, settlement) => corpusAdmittingLines(corpus, blockId, seatStateOf(settlement), SEAT_LINE_DISQUALIFIERS, SEAT_LINE_FACTS);
+export const corpusAdmittingSeatLines = (corpus, blockId, settlement) => corpusAdmittingLines(corpus, blockId, { ...seatStateOf(settlement), judge: quarrelJudgeOf(settlement)?.who ?? null }, SEAT_LINE_DISQUALIFIERS, SEAT_LINE_FACTS);

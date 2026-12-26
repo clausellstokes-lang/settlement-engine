@@ -1170,7 +1170,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "Every household at {settlement} has someone under arms now, but they are ordinary people with spears and no training.",
           "slots": [
@@ -5486,7 +5487,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement}'s wall is all that stands between the town and the siege, and every stretch of it is watched now.",
           "slots": [
@@ -5510,7 +5512,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "ledger",
           "marks": [
             "no gate",
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "With no gate in its wall, {settlement} has no proper way to shut itself in against the siege.",
           "slots": [
@@ -5523,7 +5526,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no gate",
             "guardPresence",
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "The people who keep order in {settlement} are spread along a wall with no gate in it, and the siege can try it anywhere.",
           "slots": [
@@ -5831,7 +5835,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "{settlement} kept no defenders of its own, and the people defending it now are neighbours who stepped forward when the trouble came.",
           "slots": [
@@ -5842,7 +5847,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege",
+            "no crisis: occupied"
           ],
           "text": "There was never a force at {settlement}; whoever leads the defence now is learning the work as the trouble goes on.",
           "slots": [
@@ -5854,7 +5860,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "crisis: under_siege",
-            "crisis: wartime"
+            "crisis: wartime",
+            "no crisis: occupied"
           ],
           "text": "With trouble at hand and no force to meet it, {settlement} leans on whoever owns a weapon and is willing to use it.",
           "slots": [
@@ -8338,7 +8345,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "guardPresence"
+            "guardPresence",
+            "no crisis: occupied"
           ],
           "text": "With an army outside, every guard and every store at {settlement} is counted against how long the siege can last.",
           "slots": [
@@ -8349,7 +8357,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "Everyone at {settlement} who can hold a weapon has a place in the defence, and the whole day is arranged around the siege.",
           "slots": [
@@ -8360,7 +8368,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "Each week the siege lasts, {settlement} has less to hold out with.",
           "slots": [

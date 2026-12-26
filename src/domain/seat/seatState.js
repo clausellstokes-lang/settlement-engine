@@ -70,6 +70,7 @@ export function seatStateOf(s) {
     successionOpen: successionArgued(s),
     questioned: liveTension(s, QUESTIONS_THE_RULE),
     crooked: liveTension(s, CROOKED),
-    stable: /^stable\b/i.test(String(ps?.stability ?? '').trim()),
+    stable: /^stable\b/i.test(String(stabilityShown(s) ?? '').trim()),
   };
 }
+import { stabilityShown } from '../display/stabilityWords.js'; // ROUND 2 (force): the word on order beside the badge as printed; at the end, so no cited line moves

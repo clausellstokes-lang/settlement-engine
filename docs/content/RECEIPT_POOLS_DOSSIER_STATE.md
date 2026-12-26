@@ -3011,7 +3011,7 @@ supplies the ancestry.
 1. `[ledger · no crisis: under_siege, occupied]` {settlement} has walls and people to man them, which would do against raiders but not against professionals with siege gear.
 2. `[street · no crisis: under_siege, occupied]` Every household at {settlement} would send someone to the walls with a spear, but that does not make them an army.
 3. `[unfolding · no crisis: under_siege, occupied]` The walls and people of {settlement} would see off a raid but not a proper army.
-4. `[street · crisis: under_siege]` Every household at {settlement} has someone under arms now, but they are ordinary people with spears and no training.
+4. `[street · crisis: under_siege · no crisis: occupied]` Every household at {settlement} has someone under arms now, but they are ordinary people with spears and no training.
 
 **`Invasion & War`: walls with NO force** {colour}
 1. `[ledger · no watch · no mercenary · no crisis: under_siege · no crisis: occupied]` {settlement} has walls and nobody to put on them. A determined attacker could take the town with ladders and some patience.
@@ -3492,10 +3492,10 @@ may not say the contract is failing unless the economic arm supplies that.
 3. `[street · gate · no crisis: under_siege]` The town has a wall, and its day starts when the gates open and ends when they shut.
 4. `[visitor · no gate · no crisis: under_siege]` {settlement} has a wall but no proper gate in it: people come and go by gaps everyone knows, and the wall slows trouble more than it stops it.
 5. `[street · no gate · no crisis: under_siege]` The wall around {settlement} turns back a wandering beast and slows a raid. The way in is only a gap, and nobody stands at it to count.
-6. `[ledger · crisis: under_siege]` {settlement}'s wall is all that stands between the town and the siege, and every stretch of it is watched now.
+6. `[ledger · crisis: under_siege · no crisis: occupied]` {settlement}'s wall is all that stands between the town and the siege, and every stretch of it is watched now.
 7. `[ledger · no gate · no crisis: under_siege]` Nothing closes the few ways through {settlement}'s wall, because it has no gate.
-8. `[ledger · no gate · crisis: under_siege]` With no gate in its wall, {settlement} has no proper way to shut itself in against the siege.
-9. `[street · no gate · guardPresence · crisis: under_siege]` The people who keep order in {settlement} are spread along a wall with no gate in it, and the siege can try it anywhere.
+8. `[ledger · no gate · crisis: under_siege · no crisis: occupied]` With no gate in its wall, {settlement} has no proper way to shut itself in against the siege.
+9. `[street · no gate · guardPresence · crisis: under_siege · no crisis: occupied]` The people who keep order in {settlement} are spread along a wall with no gate in it, and the siege can try it anywhere.
 10. `[counterforce · gate · no crisis: under_siege]` The wall around {settlement} brings every road in through its gates.
 11. `[threshold · gate · no crisis: under_siege]` {settlement}'s wall is only any use if somebody shuts the gates.
 12. `[ledger · gate · no crisis: under_siege]` {settlement} has to go on paying for the upkeep of its wall.
@@ -3531,9 +3531,9 @@ may not say the contract is failing unless the economic arm supplies that.
 1. `[ledger · no crisis: under_siege · no crisis: wartime · no crisis: occupied]` {settlement} has no organized force, only armed citizens with no training and nobody in command.
 2. `[street · no crisis: under_siege · no crisis: wartime · no crisis: occupied]` If {settlement} were attacked, its people would fight with no leaders and no plan, each household for itself.
 3. `[visitor · no crisis: under_siege · no crisis: wartime · no crisis: occupied]` Ask at {settlement} who is responsible for defending the town, and nobody can name anyone.
-4. `[unfolding · crisis: under_siege]` {settlement} kept no defenders of its own, and the people defending it now are neighbours who stepped forward when the trouble came.
-5. `[street · crisis: under_siege]` There was never a force at {settlement}; whoever leads the defence now is learning the work as the trouble goes on.
-6. `[visitor · crisis: under_siege · crisis: wartime]` With trouble at hand and no force to meet it, {settlement} leans on whoever owns a weapon and is willing to use it.
+4. `[unfolding · crisis: under_siege · no crisis: occupied]` {settlement} kept no defenders of its own, and the people defending it now are neighbours who stepped forward when the trouble came.
+5. `[street · crisis: under_siege · no crisis: occupied]` There was never a force at {settlement}; whoever leads the defence now is learning the work as the trouble goes on.
+6. `[visitor · crisis: under_siege · crisis: wartime · no crisis: occupied]` With trouble at hand and no force to meet it, {settlement} leans on whoever owns a weapon and is willing to use it.
 
 **mercenary / contracted forces PRESENT** {colour}
 1. `[ledger]` Some of those who defend {settlement} are hired. They know their work and stay loyal until the contract ends.
@@ -3884,9 +3884,9 @@ banner a player already sees, so the player face is not silent. Three vantages e
 street, the unfolding).
 
 **override: ACTIVE SIEGE**
-1. `[ledger · guardPresence]` With an army outside, every guard and every store at {settlement} is counted against how long the siege can last.
-2. `[street · colour]` Everyone at {settlement} who can hold a weapon has a place in the defence, and the whole day is arranged around the siege.
-3. `[unfolding · colour]` Each week the siege lasts, {settlement} has less to hold out with.
+1. `[ledger · guardPresence · no crisis: occupied]` With an army outside, every guard and every store at {settlement} is counted against how long the siege can last.
+2. `[street · no crisis: occupied]` Everyone at {settlement} who can hold a weapon has a place in the defence, and the whole day is arranged around the siege.
+3. `[unfolding · no crisis: occupied]` Each week the siege lasts, {settlement} has less to hold out with.
 
 **override: INTERNAL PRESSURE (famine)**
 1. `[ledger · guardPresence]` Those who defend {settlement} eat cut rations like everyone else, and they cannot do much for long on so little.

@@ -26,13 +26,28 @@ Eight cures after the chair's readers. Each has its row in the sweep, at a birth
 - 2 (class 4): under an occupation the occupiers hold the works. invasionNow names them before a siege, beastsNow says its first sentence alone, and seven lines of the pools about a siege bear no crisis: occupied.
 - 3 (class 7): where no force stands, "the local guard" gives way to the line of a place that keeps none (forceTruths.js :: guardAsItStands), and the clause on the gates names no guard (gatesAsTheyStand, said
   after the page has answered it for the houses it shows). The writer in safetyProfile.js is left as it is. The ready lines of the editing page follow; the eight ready lines of a "local guard" are offered by nobody now.
-- 4 (class 5): crisesNamed takes the crises alone and names them itself, a maker's own by its label; the page, the book and the journal hand over the same list.
+- 4 (class 5): crisesNamed takes the crises alone and names them itself, a maker's own by its label; the page, the book and the journal hand over the same list. A crisis of
+  the maker's own with none of the site's beside it opens no box on the page, in the book or in the journal, as before.
 - 5 (class 2): in a small place a religious government's judge is the priest (council), the assembly, the steward or the lord and the lady; the priests stay for a town and a city.
 - 6 (class 6): a citadel with no wall beside it is called a citadel, with no word on length.
 - 7: stabilityWords.js :: stabilityShown is the one reader of the word on order as it is printed: beside a badge that says the place lies open, "Ordered (strong military presence)" gives way to what the writer
-  says without that arm. The Power page and its drawn line, the head of the Overview, the guide, the book, the journal, the lines of the powers and the words handed to the narrator read it. The stored word stays.
+  says without that arm. The Power page and its drawn line, the head of the Overview, the guide, the book, the journal, the lines of the powers and the words handed to the narrator read it (the narrator is handed the whole defence as manned, aiLayer.js :: extractFullContext, and not only this word). The stored word stays.
   power/stabilityUnderLegitimacy.js went to src/domain/facts, handed on under its old name. Not changed: the arc of the likely future (simulationSpine.js), which says nothing of the word "Ordered".
 - 8: this file: sentence 52, and the count of what a hireling hall alone no longer sells.
+
+## The third reading (2026-12-26)
+
+Nine more, each held by a row of the sweeps or of tests/components/round2ForceLines.test.jsx, and each row seen red without its cure.
+- 1: the Power page's line that the town takes its quarrels to the people it takes its prayers to is struck where the judge is anyone but the priest or the priests (seatLineDisqualifiers.js, DS-POW-5 theocracy 2).
+- 2: under every occupation outside settled country the row on creatures says what the country is, or that creatures press on it, and names no holder of the works (forceTruths.js :: beastsNow).
+- 3: a citadel too great for the people here is named as a citadel, whatever stands beside it (worksOf).
+- 4: ten more lines of the pools about a siege bear no crisis: occupied (DS-DEF-2 walls with citizen militia, DS-DEF-5 walls PRESENT and NO organized force at all, DS-DEF-8 override: ACTIVE SIEGE; two of the last
+  give up the mark "colour", which stands alone or not at all), and the guard's two sentences about a siege follow the occupiers (guardUnderOccupiers). Under both crises some of these places on the page stay silent.
+- 5: the lines offered to a maker for the guard and for public order are offered as the page would print them (editKit/ready/safety.js).
+- 6: crisesNamed spells the list once: the site's names take a capital only at its head, a maker's name keeps its letters, and the page, the book and the journal print it letter for letter.
+- 7: seatState.js reads the word on order as it is printed.
+- 8: the Gallery's card says nothing of order where the stored word is "Ordered (strong military presence)" (listingWords.js :: orderOnCard). GalleryCard.jsx prints the stored word too, and is mounted nowhere.
+- 9: the two clauses above, on the narrator and on a maker's crisis alone.
 
 ## What is next
 
@@ -77,7 +92,7 @@ No draw moves: births made with this lane's lines in the generators and without 
 
 What was run where: after the second reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
 number has not moved), every test of the first list that had been red, types, strict types, lint, the build and the smoke. The wider list of the first turn ran before the last merges.
-Births made with the eight cures and without them are the same to the letter.
+Births made with the cures of the second and the third reading and without them are the same to the letter.
 
 ## Lines changed in files that another lane holds
 
@@ -158,7 +173,7 @@ Services and plot hooks:
 The head of a dossier, the map's palette and its gazetteer:
 50. Embattled region
 Defence, the crises:
-51. Active crises: Famine, under siege (every crisis in force, A to Z; one crisis is said as before)
+51. Active crises: Famine, under siege (every crisis in force, A to Z; one crisis is said as before; a maker's own crisis in its own letters)
 Defence, crime and public order (missed above):
 52. There is a working court, and thieves know it.
 The second reading:
@@ -170,3 +185,8 @@ The second reading:
 58. There is no watch, only a court. (The writer's own first sentence, alone.)
 59. Nobody from here is paid to keep order; the occupiers see to that themselves. (The same.)
 "the walls" is "the citadel" too, where a citadel stands alone. {judge} may be the steward.
+The third reading:
+60. An embattled region, with creatures always at its edges. (The older sentence's beginning, alone.)
+61. Frontier country, with creatures in the wild around it.
+62. The gates are shut against the siege. (The end of the older sentence is taken off.)
+63. {Force} walks only the rounds the occupiers allow. (The writer's own words, said under a siege too. With good pay: is well paid and well equipped, but walks only the rounds the occupiers allow.)

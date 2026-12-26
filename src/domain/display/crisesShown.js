@@ -23,16 +23,21 @@ export function leadingCrisisOf(stress) {
   return entries.find((e) => e.type === first) ?? entries[0] ?? null;
 }
 
-/** A crisis as every page names it: the site's own name of its kind, or the words its maker gave it. @param {any} entry @returns {string} */
-const nameOf = (entry) => String(crisisNamePrinted(/** @type {Record<string, { label?: string }>} */ (STRESS_TYPE_MAP)[String(entry.type)]?.label || entry.label) || '').trim();
+/** A crisis as every page names it: the site's own name of its kind, or, as written, the words its maker gave it. @param {any} entry @returns {{ name: string, own: boolean }} */
+function nameOf(entry) {
+  const site = /** @type {Record<string, { label?: string }>} */ (STRESS_TYPE_MAP)[String(entry.type)]?.label;
+  return { name: String(site ? crisisNamePrinted(site) : entry.label ?? '').trim(), own: !site };
+}
 
 /**
- * The names of every crisis in force, a maker's own among them, each once, A to Z, and the word that stands before them. One list and one
- * reader of the name for the page, the book and the journal.
+ * The names of every crisis in force, a maker's own among them, each once, A to Z, and the word that stands before them. One list, spelled once
+ * for the page, the book and the journal, which print it letter for letter: the site's names take a capital only at the head of the list, and a
+ * maker's name keeps the letters it was given.
  * @param {unknown} stress the record's `stress`
  * @returns {{ word: 'Active crisis' | 'Active crises', names: string }}
  */
 export function crisesNamed(stress) {
-  const names = [...new Set(entriesOf(stress).map(nameOf).filter(Boolean))];
-  return { word: names.length > 1 ? 'Active crises' : 'Active crisis', names: orderByName(names, (n) => n).join(', ') };
+  const named = new Map(entriesOf(stress).map(nameOf).filter((n) => n.name).map((n) => [n.name, n]));
+  const spelled = orderByName([...named.values()], (n) => n.name).map((n, i) => (i && !n.own ? n.name.charAt(0).toLowerCase() + n.name.slice(1) : n.name));
+  return { word: spelled.length > 1 ? 'Active crises' : 'Active crisis', names: spelled.join(', ') };
 }

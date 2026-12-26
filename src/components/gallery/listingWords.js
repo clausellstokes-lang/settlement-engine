@@ -31,6 +31,13 @@ export function tagWords(tag) {
 }
 
 /**
+ * The word on order a card may print: none where the stored word speaks of a strong armed force. The opened page takes that word back where too few
+ * people live there to man the works (`stabilityWords.js :: stabilityShown`), and a card does not hold what it asks. Every other word stays.
+ * @param {unknown} stored @returns {unknown}
+ */
+export const orderOnCard = (stored) => (/^Ordered \(strong military presence\)/i.test(String(stored ?? '').trim()) ? '' : stored);
+
+/**
  * The card's line of tags: the government, the magic, the stability and the resource, then the culture and any other tag that
  * repeats no fact of the card; five at most.
  * @param {any} item the listing's tile
@@ -38,7 +45,7 @@ export function tagWords(tag) {
  */
 export function listingTags(item = {}) {
   const resource = item.primaryResource ? resourceDisplayName(item.primaryResource) : '';
-  const facts = [sentence(human(item.governmentType)), magicWords(item.magicLevel), sentence(human(stabilityPrinted(item.stability))), resource,
+  const facts = [sentence(human(item.governmentType)), magicWords(item.magicLevel), sentence(human(stabilityPrinted(orderOnCard(item.stability)))), resource,
     item.culture ? (CULTURE_LABELS[item.culture] || sentence(human(item.culture))) : ''].filter(Boolean);
   const held = new Set([...facts, tagWords(item.tier), tagWords(item.terrain), item.primaryResource].map(key));
   const own = [];

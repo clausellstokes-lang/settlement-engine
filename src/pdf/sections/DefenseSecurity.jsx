@@ -115,7 +115,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
         <Callout tone="bad" kicker={crisesHere.word}>
           {d.militaryStress && (
             <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['11'] }}>
-              {safe(statusCase(crisesHere.names || crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label) || cap(d.militaryStress.icon || 'Active')))}
+              {safe(crisesHere.names || statusCase(crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label) || cap(d.militaryStress.icon || 'Active')))}
             </Text>
           )}
           {d.militaryStress?.summary && (

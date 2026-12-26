@@ -1307,6 +1307,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 1,
+        "no crisis: occupied": 1,
         "no crisis: under_siege, occupied": 3
       },
       "undeclared": 0,
@@ -5147,6 +5148,7 @@
         "crisis: under_siege": 3,
         "gate": 7,
         "guardPresence": 2,
+        "no crisis: occupied": 3,
         "no crisis: under_siege": 10,
         "no gate": 5,
         "no port": 1
@@ -5561,7 +5563,7 @@
       "lineDeclares": {
         "crisis: under_siege": 2,
         "crisis: under_siege, wartime": 1,
-        "no crisis: occupied": 3,
+        "no crisis: occupied": 6,
         "no crisis: under_siege": 3,
         "no crisis: wartime": 3
       },
@@ -8549,8 +8551,8 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 2,
-        "guardPresence": 1
+        "guardPresence": 1,
+        "no crisis: occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false

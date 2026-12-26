@@ -19,6 +19,10 @@ const CHANGES = [
   ['b-city-3', 'occ+siege occ+beasts'], ['x-under_siege-town-1', 'occ own'], ['x-occupied-village-1', 'siege beasts'], ['x-monster_pressure-city-0', 'occ'],
   ['b-thorp-6', 'nowalls+citadel nowalls+citadel+siege nowalls+citadel+beasts nowalls+citadel+garrison'], ['b-hamlet-14', 'nowalls+citadel+garrison+siege nowalls+citadel+occ'],
   ['b-town-15', 'nohall+nowatch+walls nohall+nowatch+walls+hall'], ['b-city-16', 'nohall+nowatch nohall+nowatch+hall'], ['b-metropolis-12', 'smaller smaller+plagued'], ['b-metropolis-5', 'nohall+nowatch nohall+nowatch+hall'], ['b-village-10', 'nohall+nowatch+walls nohall+nowatch+walls+hall'],
+  // 2026-12-26, the third: an occupation alone in open country, the second crisis laid on a birth under the first, a citadel beside a palisade, the clergy's governments
+  ['b-village-3', 'frontier+walls+garrison+occ plagued+walls+garrison+occ frontier+walls+occ walls+citadel+siege'], ['b-town-24', 'frontier+occ plagued+occ siege+occ'], ['b-hamlet-26', 'walls+citadel+siege frontier+occ+siege'],
+  ['b-city-1', 'frontier+occ siege+occ'], ['x-under_siege-city-1', 'occ'], ['x-under_siege-village-1', 'occ'], ['x-under_siege-hamlet-0', 'occ walls+occ'], ['x-occupied-city-0', 'siege frontier plagued'],
+  ...['Temple Stewardship', 'Assembly of the Faithful', 'Priest Lord', 'Temple Council'].flatMap((name) => [['b-village-0', `faith:${name}`], ['b-village-25', `faith:${name}`]]),
   ['b-city-8', 'garrison+smaller'], ['b-metropolis-2', 'smaller'], ['b-city-1', 'smaller'], ['b-city-5', 'smaller'],
 ];
 /** @type {Array<{ key: string, s: any, p: ReturnType<typeof pagesOf> }>} */
@@ -27,7 +31,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const [key, kinds] of CHANGES) {
     const s = born(key);
-    for (const kind of kinds.split(' ')) { const after = changed(s, kind); if (after) TOWNS.push({ key: `${key} ${kind}`, s: after, p: pagesOf(after) }); }
+    for (const kind of (kinds.startsWith('faith:') ? [kinds] : kinds.split(' '))) { const after = changed(s, kind); if (after) TOWNS.push({ key: `${key} ${kind}`, s: after, p: pagesOf(after) }); }
   }
 }, 180_000);
 

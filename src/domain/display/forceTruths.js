@@ -68,7 +68,18 @@ export function guardAsItStands(text, r) {
   if (typeof text !== 'string' || !/\blocal guard\b/.test(text) || forceKept(r)) return text;
   return /** @type {T} */ (/** @type {unknown} */ (nobodyKeepsOrder(r)));
 }
-/** The same in the clause on the gates, said last, after the page has answered it for the houses it shows. @param {string} text @param {any} r @returns {string} */
+/**
+ * A SIEGE WITH AN OCCUPATION IN FORCE: the writer asks for the siege first, so its line has the place's own force hold the gates and the defence. The
+ * works are the occupiers', and the force walks the rounds they allow, in the writer's words for an occupation (`safetyLineTruth.js :: patrolTwin`).
+ * @template T @param {T} text @param {any} r @returns {T}
+ */
+export function guardUnderOccupiers(text, r) {
+  if (typeof text !== 'string' || !/held for the defence|shut against the siege/.test(text) || !crisisOf(r).has('occupied')) return text;
+  return /** @type {T} */ (/** @type {unknown} */ (text
+    .replace(/\b(is|are) held for the defence, and few patrols can be spared from it\./, (_, /** @type {string} */ be) => `${be === 'are' ? 'walk' : 'walks'} only the rounds the occupiers allow.`)
+    .replace(/ The gates are shut against the siege, and the [^.]+? holds? them\./, ' The gates are shut against the siege.')));
+}
+/** The guard that is not there, in the clause on the gates, said last, after the page has answered it for the houses it shows. @param {string} text @param {any} r @returns {string} */
 export function gatesAsTheyStand(text, r) {
   if (!/\bgates, where the guard sees them\.|The guard keeps the gates, /.test(text) || forceKept(r) || standingDefenseForces(r).charter.present) return text;
   return text.replace(/\bgates, where the guard sees them\./, 'gates.').replace('The guard keeps the gates, but', 'There are gates, but');
@@ -82,10 +93,10 @@ function defendersOf(r) {
 }
 /** @param {string} s @returns {string} */
 const headed = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-/** The works as the page calls them; a citadel with no wall beside it is a citadel. @param {any} r @returns {{ stand: boolean, name: string, many: boolean }} */
+/** The works as the page calls them; a citadel with no wall beside it, or one too great for the people here beside a palisade, is a citadel. @param {any} r @returns {{ stand: boolean, name: string, many: boolean }} */
 function worksOf(r) {
   const walls = standingDefenseForces(r).walls;
-  const alone = walls.present && walls.names.every((name) => name === 'Citadel');
+  const alone = walls.present && (tooFewHands(r).citadel || walls.names.every((name) => name === 'Citadel'));
   const palisade = defenseFactsOf(r).wallKind === 'palisade';
   return { stand: walls.present, name: alone ? 'citadel' : palisade ? 'palisade' : 'walls', many: !alone && !palisade };
 }
@@ -110,12 +121,18 @@ export function invasionNow(r) {
 
 /**
  * BEASTS AND MONSTERS, WHILE CREATURES PRESS ON THE PLACE: who meets them, and where. Null where no such crisis is in force. Under an occupation the
- * works and the arms are the occupiers', so the danger alone is said.
+ * works and the arms are the occupiers', so the danger alone is said: the creatures that press, or else what the country is, outside settled
+ * country, whose own line names nobody.
  * @param {any} r @returns {string | null}
  */
 export function beastsNow(r) {
-  if (!crisisOf(r).has('monster_pressure')) return null;
-  if (crisisOf(r).has('occupied')) return 'Creatures are pressing on the place now.';
+  const pressing = crisisOf(r).has('monster_pressure');
+  if (crisisOf(r).has('occupied')) {
+    const country = r?.config?.monsterThreat || 'frontier'; // as the row itself reads it (`threatAssessment.js`)
+    return pressing ? 'Creatures are pressing on the place now.' : country === 'plagued' ? 'An embattled region, with creatures always at its edges.'
+      : country === 'frontier' ? 'Frontier country, with creatures in the wild around it.' : null;
+  }
+  if (!pressing) return null;
   const w = worksOf(r);
   const who = defendersOf(r);
   const hall = standingDefenseForces(r).charter.present;
