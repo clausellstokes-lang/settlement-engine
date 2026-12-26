@@ -175,8 +175,8 @@ export function stillLeft(left, ended) {
   const parts = new Set(crisesStanding(ended).flatMap((e) => list(e.cast?.roles).map((r) => `${String(e.type)}:${String(r.role)}`)));
   const cards = new Map(list(ended.npcs).map((p) => [String(p.id), p]));
   const chosen = (/** @type {import('./delta.js').LeftLine} */ l, /** @type {number} */ i) => {
-    const [card, part] = [cards.get(String(l.thing?.id)), l.where === 'goal.long' ? 'long' : 'short'];
-    return !!card && makersWant(card, part) && left.findIndex((x) => x.cause === l.cause && x.where === l.where && x.thing?.id === l.thing?.id) === i;
+    const card = cards.get(String(l.thing?.id));
+    return !!card && makersWant(card, l.where === 'goal.long' ? 'long' : 'short') && left.findIndex((x) => x.cause === l.cause && x.where === l.where && x.thing?.id === l.thing?.id) === i;
   };
   return left.filter((l, i) => l.cause === 'goal_unfit' && l.where ? chosen(l, i) : l.cause === 'role_empty' ? !parts.has(l.thing?.kind === 'crisis' ? `${String(l.thing.type)}:${String(l.where)}` : String(l.where)) : l.cause === 'membership_power_gone' ? held.has(String(l.where))
     : l.cause === 'no_member' ? stands.has(String(l.thing?.name)) : l.cause !== 'power_without_member' || !held.has(String(l.thing?.name)));

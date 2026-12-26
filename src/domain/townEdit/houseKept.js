@@ -78,13 +78,13 @@ const says = (/** @type {string} */ said, /** @type {string} */ name) => wholeNa
 const ofWants = (/** @type {string} */ path) => path === 'goal' || path.startsWith('goal.');
 /** The marks of a card's wants, or all its others; undefined for none. @param {Rec} card @param {boolean} wants @returns {Rec | undefined} */
 const marksOf = (card, wants) => { const own = Object.entries(card?._userEdits ?? {}).filter(([path]) => ofWants(path) === wants); return own.length ? Object.fromEntries(own) : undefined; };
-/** What a card says in a field; of its ledger, the marks that are of no want. @param {Rec} card @param {string} field @returns {any} */
+/** What a card says in a field; of its ledger, the marks that are of no want. @param {Rec} card @param {string} field @returns {unknown} */
 const fieldOf = (card, field) => (field === '_userEdits' ? marksOf(card, false) : card?.[field]);
-/** A card with a field given back, and with a want the marks it had. @param {Rec} card @param {{ field: string, was: any, marks?: Rec }} kept @returns {Rec} */
+/** A card with a field given back, and with a want the marks it had. @param {Rec} card @param {{ field: string, was: unknown, marks?: Rec }} kept @returns {Rec} */
 function given(card, { field, was, marks }) {
   if (field !== '_userEdits' && field !== 'goal') return { ...card, [field]: was };
   const { _userEdits: ledger, ...rest } = field === 'goal' ? { ...card, goal: was } : card;
-  const next = { ...(field === 'goal' ? marksOf(card, false) : was && marksOf({ _userEdits: was }, false)), ...(field === 'goal' ? marks : marksOf(card, true)) };
+  const next = { ...(field === 'goal' ? marksOf(card, false) : marksOf({ _userEdits: was }, false)), ...(field === 'goal' ? marks : marksOf(card, true)) };
   if (Object.keys(next).length) return { ...rest, _userEdits: next, _authored: true };
   if (ledger) delete rest._authored;
   return rest;
