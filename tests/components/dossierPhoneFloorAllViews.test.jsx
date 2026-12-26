@@ -120,7 +120,7 @@ const PANEL_MIN_CHARS = 100;
 const SHORT_PANELS = Object.freeze({
   // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): the maker's own DM notes, on a save that holds no notes, are the heading and the
   // Save notes control alone. The maker's walk only (the shared page draws no Notes).
-  dm_notes: { text: 'DM notesSave notes', makerOnly: true },
+  dm_notes: { text: 'GM notesSave notes', makerOnly: true },
   // RE-AIMED 2026-12-24 (VERSIONS): at a phone's width Versions is read, not changed: on a save that holds no version it is the heading and
   // its two lines, letter for letter. The desk keeps the 100-character floor.
   versions: { text: `${VERSIONS.title}${VERSIONS.lead}${VERSIONS.none}`, makerOnly: true, phoneOnly: true },
@@ -912,9 +912,9 @@ const DESKTOP_BASELINE = Object.freeze({
   "World/Traditions":    { measured: 8, sub14: 0 },
   "World/History":       { measured: 21, sub14: 0 },
   "Summary/Crisis": { measured: 15, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/DM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Campaign context": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Versions": { measured: 3, sub14: 0 }, // 1 -> 3 (VERSIONS, 2026-12-24: the page's two lines, and the one of an empty list) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/GM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Enhancement": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Versions": { measured: 3, sub14: 0 }, // 1 -> 3 (VERSIONS, 2026-12-24: the page's two lines, and the one of an empty list) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 /**
@@ -1130,9 +1130,9 @@ const MOBILE_BASELINE = Object.freeze({
   "World/Traditions":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
   "World/History":       { prose: 21, chrome: 0, sub14: 0, sub12: 0 },
   "Summary/Crisis": { prose: 14, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/DM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Campaign context": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Versions": { prose: 4, chrome: 0, sub14: 0, sub12: 0 }, // 2 -> 4 (VERSIONS, 2026-12-24: the head and the page's three lines) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/GM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Enhancement": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Versions": { prose: 4, chrome: 0, sub14: 0, sub12: 0 }, // 2 -> 4 (VERSIONS, 2026-12-24: the head and the page's three lines) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 describe('THE PHONE FLOORS — every dossier view', () => {

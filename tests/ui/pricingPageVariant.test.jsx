@@ -67,7 +67,7 @@ describe('PricingPage — A/B copy variant', () => {
     // row reads "Credits every month" since the strict pass (unit B, row 70; STRICT-B ruled (e)).
     expect(text).toContain('credits every month');
     // anchored: the row's label is in the same text on the line above; only the card line's tail is gone
-    expect(text).not.toContain('narrative credits every month');
+    expect(text).not.toContain('credits every month, then');
   });
 
   it('flag ON renders the simulation-led line + features', async () => {
