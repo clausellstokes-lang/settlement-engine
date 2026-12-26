@@ -18,15 +18,17 @@
 - THE OWNER'S ORDER, 08:26 UTC: the work on contradictions pauses until the site is open. What is joined stays in; no further lane of it comes in before the opening (conflict-people, r2-persons, slips-defence,
   the newer r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies, r2-after). BIRTHS ARE FROZEN AT THIS HEAD: no draw, no table of a birth and no seeded text is changed, unless a red
   test proves a real fault and the first chair is asked first.
-- THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d, read-print 889ab8929e, face be8e882126 (database change 272), front-2 4c435c4b26.
-  Green after each: the build, the boot check (840 chunks, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
+- THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d, read-print 889ab8929e, face be8e882126 (database change 272), front-2 4c435c4b26,
+  the Enhancement's engine a1b332ae44 (database change 271), the four example settlements 947a80fd26, the page Enhancement fd70e3cd85.
+  Green after each: the build, the boot check (847 chunks now, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
   og-image were not run here, for no Deno stands on this machine; the lane ran them.
 - BIRTHS: no draw moves. face be8e882126 lets the pressing line of a birth be another one now and then (one line in one metropolis of the births read before and after it); the three example settlements on the
   tree are the same to the letter.
-- STILL TO COME, each at the commit the first chair names: lane/pdf-players-2026-12-26; lane/enhance-engine-2026-12-26 with 271 and lane/enhance-page-2026-12-26; the four example settlements.
-- THE CHAIN OF DATABASE CHANGES HAS A GAP AT 271 until the Enhancement's engine is in. Then, once for 271 and 272: the wave and the head in scripts/ops/migrationRehearsalCore.mjs with
-  tests/ops/migrationRehearsal.test.js, the head line of docs/DEPLOY.md, scripts/check-migration-head.mjs.
-- AT WORK: the wide list of tests to its end, those of behaviour first; the frozen lists of tests/lint once, after the last lane, for every lane moves them.
+- STILL TO COME: the signature, lane/own-mark-2026-12-26 with 273, when its last commit begins "MARK END:"; then, each at the commit the first chair names, lane/run-cures-2026-12-26, the players' PDF
+  (lane/pdf-players-2026-12-26), what only the GM sees with 274, later heads of the Enhancement's engine and page, and the last words of the four example settlements.
+- THE CHAIN OF DATABASE CHANGES IS WHOLE TO 272. Once, after 274: the wave and the head in scripts/ops/migrationRehearsalCore.mjs with tests/ops/migrationRehearsal.test.js, the head line of docs/DEPLOY.md,
+  scripts/check-migration-head.mjs. Until then deployRunbookFreshness, testRatchet and migrationRehearsal are red.
+- NO WIDE LIST OF TESTS HERE any more, by the first chair's word: the full run on GitHub is read by the first chair. The frozen lists of tests/lint are closed once, after the last lane, for every lane moves them.
 - THE FILES OF property, simulation AND soak-harness THAT NO LIST HAD NAMED: all run. Nothing of theirs is red that was not red at 7f91d9aa15. Red there and here, all of them recorded settlements or figures
   counted over them, for the close: dmLayerGoldenIsolation, dossierProseManifest, editCorpusRatchet (six counts; its two promises hold), espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
   heraldKnowledgeDeskGolden, presetLightingWitness, and tierInertiaEnvelope (villages answer trouble a little less often than the floor asks; older than the round, not read further).
@@ -49,9 +51,8 @@ FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
 1. THE SERVER'S BUNDLES: `npm run build:edge-shared`, then commit what it writes. Files, all under supabase/functions/_shared: engineBundle.js and engineBundle.meta.json; the same pair for aiGroundingBundle,
    analyticsEventsBundle, aiCharterBundle, intentAtlasBundle and aiOutputSchemaBundle. Until then supabase/functions/engine-generate does not build (the bundle in the record has no applyTownChange), so NO DEPLOY
    BEFORE IT. It turns green: tests/build/engineBundleReplay, engineGenerateBodyCap, engineGenerateRecordOpsRest, engineServiceStoreParity; tests/edgeFunctions/aiGroundingBundle.freshness.
-2. THE LANDING SETTLEMENT: `node scripts/generate-landing-fixture.mjs` writes src/components/home/landingFixture.js. It turns green: tests/build/landingFixtureFreshness, landingChronicleTagCategory;
-   tests/ui/homeLanding.test.jsx.
-3. THE RECORDED EXAMPLES: `node scripts/sample-records.mjs` writes src/data/samples/*.record.json; lane/samples-2026-12-26 brings the words of the four.
+2. THE LANDING SETTLEMENT: made anew by lane/samples-2026-12-26 and in; `node scripts/generate-landing-fixture.mjs --check` tells whether it still stands. Once more with the last words, if the arrival scene moves.
+3. THE RECORDED EXAMPLES: made anew by lane/samples-2026-12-26 and in, the film's village with them. Its last words (src/data/samples/*.words.json) come in one more commit.
 4. THE RECORDED SETTLEMENTS AND WHAT IS COUNTED OVER THEM, and the lists that only shrink: under "Red on this head, and why" and "What is red and why" below, with the files of property named above.
 5. The page census: tests/components/pageCensus.walker (r2r-metropolis-0 gains P18).
 6. The words of the dossier's pages, by its door, once: `DOSSIER_WORDS_RECORD=1 npx vitest run tests/ui/dossierWordsHold.test.jsx` writes tests/ui/dossierWordsHold.base.json.
@@ -211,6 +212,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | read-print | 889ab8929e | two imports of the print's view model | both |
 | face | be8e882126 | nothing | |
 | front-2 | 4c435c4b26 | nothing | |
+| enhance-engine (271) | a1b332ae44 | the two lists of grants | the lane's rows |
+| samples | 947a80fd26 | nothing | |
+| enhance-page | fd70e3cd85 | nothing by hand | the search's text and the record of the made pictures made anew |
 
 ## Cures that are the join's own
 
