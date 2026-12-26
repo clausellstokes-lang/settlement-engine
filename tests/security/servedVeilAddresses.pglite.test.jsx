@@ -16,7 +16,7 @@
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, waitFor } from '@testing-library/react';
 import { chainDb } from './migrationChainPglite.js';
 import { servedRoads, opensAny } from './servedRecordPglite.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
@@ -25,6 +25,8 @@ import { recordCaptureTransitionsIntoHistory, captureTransitionNewsEntries } fro
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { unseenVeilAddresses, veilCardsOf, veilCardId } from '../../src/domain/display/unseenCaptureIds.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
+import { loadPowerSays } from '../../src/lib/powerSays.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -119,6 +121,8 @@ let served;
 let db;
 let CASES;
 beforeAll(async () => {
+  await loadVoices(); // the people's lines and the powers' are fetched by the first page drawn: here, so that the pages compared both have them
+  await loadPowerSays();
   ({ db } = await chainDb());
   served = await servedRoads(db);
   H.rpc = async (fn, args) => {
@@ -178,6 +182,17 @@ function depthServed(settlement) {
 }
 const pages = async (slug) => [(await fetchPublicDossier(slug)).settlement, (await fetchPartyLinkDossier(`${slug}-link`)).settlement];
 
+// read once the page has opened, and without the numbers React gives its parts in the order they are drawn (`_r_5_`): they differ between two draws of one page
+const html = async (d) => {
+  const { container, unmount } = render(<PublicDossierView dossier={d} showHeader={false} />);
+  await waitFor(() => { if (container.querySelector('[aria-busy=true]') || !container.querySelector('[role="tabpanel"]')?.textContent) throw new Error('the page is opening'); }, { timeout: 20_000 });
+  const out = container.innerHTML.replace(/_r_[0-9a-z]+_/g, '_r_');
+  unmount();
+  expect(out.length, 'the page, not its opening').toBeGreaterThan(8000);
+  return out;
+};
+const htmls = async (ds) => { const out = []; for (const d of ds) out.push(await html(d)); return out; };
+
 describe('(f) the measure as an arm: no form minted from a hidden name on any road', () => {
   it('every leaf and key served on the gallery road and the party link carries none, whichever road the maker took', async () => {
     const hits = [];
@@ -232,12 +247,10 @@ describe('(h) an entry left out addresses nothing on the served page', () => {
       tried += out.length;
       const s = await serve(c.rec, { eventLog: c.news, overrides });
       const without = await pages(s.slug);
-      const htmlWithout = [await fetchPublicDossier(s.slug), await fetchPartyLinkDossier(`${s.slug}-link`)]
-        .map((d) => { const { container, unmount } = render(<PublicDossierView dossier={d} showHeader={false} />); const html = container.innerHTML; unmount(); return html; });
+      const htmlWithout = await htmls([await fetchPublicDossier(s.slug), await fetchPartyLinkDossier(`${s.slug}-link`)]);
       H.extra = (ov) => ({ ...ov, $veil: { ...ov.$veil, deltas: [...ov.$veil.deltas, ...out] } });
       const withIt = await pages(s.slug);
-      const htmlWith = [await fetchPublicDossier(s.slug), await fetchPartyLinkDossier(`${s.slug}-link`)]
-        .map((d) => { const { container, unmount } = render(<PublicDossierView dossier={d} showHeader={false} />); const html = container.innerHTML; unmount(); return html; });
+      const htmlWith = await htmls([await fetchPublicDossier(s.slug), await fetchPartyLinkDossier(`${s.slug}-link`)]);
       H.extra = null;
       expect(withIt, `${c.label}: the page's record`).toEqual(without);
       expect(htmlWith, `${c.label}: the rendered page`).toEqual(htmlWithout);
