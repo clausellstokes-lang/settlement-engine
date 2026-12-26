@@ -34,8 +34,8 @@ beforeAll(async () => {
 describe('a world without magic (15)', () => {
   test('no page names a magical good, at a birth and after a change', () => {
     expect(ALL.length).toBeGreaterThan(90);
-    expect(ALL.filter((x) => saidBy(x.s).includes('Sacred herbs')).length).toBeGreaterThan(5);
     expect(ALL.map((x) => [x.key, magicalOn(x.s)]).filter(([, lines]) => lines.length)).toEqual([]);
+    expect(ALL.filter((x) => saidBy(x.s).includes('Sacred herbs')).length).toBeGreaterThan(5);
   });
   test('the stored names stand, and a world with magic prints them', () => {
     const magic = { config: { magicExists: true } };

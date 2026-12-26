@@ -1,27 +1,31 @@
 # Round 3, lands: STATE
 
 ## WHERE IT STANDS
-Going on from the head of 07:25 UTC, under the owner's word of this morning: only what somebody meets who forges a settlement, reads it and changes one thing or two.
+Ended. The line followed is the owner's word of 2026-12-26: a fault is cured where somebody who forges a settlement, reads it and changes one thing or two
+meets it, and it is plainly false or two lines deny each other on a matter that counts. The rest stands under "Left for after the opening".
 
-Done since then:
-- The people's step: `src/domain/people/linesThatFit.js :: withTheWordsOfThePlace` says a person's secret, stakes, impression and behaviour through
-  `src/data/placeLines.js`, and leaves alone what a maker wrote or chose. The sweep reads `withPeopleShown` plainly.
-- Four stakes that spoke of a stream have a second saying for a desert.
-- Class 8, the great fair where no road goes. Class 12, the tension over bribed officials in a thorp or a hamlet.
-- lane/join-7-2026-12-25 merged at b2d019e5.
+To run the sweeps again: `npx vitest run tests/domain/coherence/round3Lands.test.js tests/domain/coherence/round3LandsChanged.test.js
+tests/domain/coherence/round3LandsNoMagic.test.js`. The first two are red on 9211ccf979; the third is red on 4190ad41, the commit before its cure (9211ccf979
+does not have the module it reads the pages by).
 
-- Class 15: `src/domain/display/goodNamesPrinted.js :: goodNamePrinted(name, record)` tells a good without magic where the record's world has none, and every
-  list on the site, the search, the column "What changes" and the VTT journal hand it their settlement. Sentences: `placeLines.js`, class 15. Its sweep:
-  tests/domain/coherence/round3LandsNoMagic.test.js.
+PROOFTEXT
 
-Next: the red proof on 9211ccf979, then the whole proof of ORDER.md, then the end line.
+## Left for after the opening
+- Class 7: marshland, woodland and grain fields among the resources of a desert. Ending it stops a draw: the owner's.
+- Class 11: "Food is sold at the market, and meals are eaten together." of a city, whose own road is `src/data/foodwaysPrintSiblings.js`: a word that could be better.
+- Class 16: a healing chain served only by a house of worship, seldom met.
+- Classes 21 to 29: the join asks them.
+- A great fair where no road goes, under a siege: "in other years" merchants come from other lands. Two rare things at once.
+- The page that adds an export or an import lists magical goods in a world without magic, in red with the reason for exports: the list of everything that is not offered.
+- A maker's own good named, letter for letter, "Potions" or "Ritual components" in a world without magic: made in the place itself, it would print as the remedy. Nobody is likely to choose it.
+- A partner settlement, caravans and a caravanserai where no road goes: tracks in a good season bear them.
 
 ## For the print's lane (src/pdf is theirs, and was not touched for class 15)
 The book still names a magical good in a world without magic. The cure is one word at each place: hand `settlement` to `goodNamePrinted` as its second
 argument in `EconomicsTrade.jsx` (three places), `SupplyChainFlow.jsx`, `ResourcesProduction.jsx`, `Cover.jsx` and `lib/viewModelBodySlices.js`.
 
 ## Merged in
-lane/join-7-2026-12-25 at 096f81229c, and lane/slips-people-2026-12-25 at cbde799d4d, which holds nearly every other lane at work (this lane's first cure stands
+lane/join-7-2026-12-25 at JOINID, and lane/slips-people-2026-12-25 at cbde799d4d, which holds nearly every other lane at work (this lane's first cure stands
 on its lines in `src/domain/voices/roots.js`).
 
 ## For the lanes that wait
@@ -34,17 +38,17 @@ reads the past. Where nobody changed the place it is the same object.
    element's own name gives way to the next.
 3. Cured. `src/domain/facts/houseInputAtHand.js :: neverHeldGroundsUsed`: a ground is told as spent only where the first road was cut off too.
 4. Cured. `src/domain/display/historyOnTheLand.js`, read by `historyShown.js`: founding, first trial, old events and tensions fit the land of today.
-5. Half cured: `roots.js` and the history are; the people's lines are not (above).
-6. Half cured: `src/data/placeLines.js` for houses, services and hooks; the people's lines are not.
+5. Cured. `roots.js`, the history, and `linesThatFit.js :: withTheWordsOfThePlace` for a person's lines.
+6. Cured. `src/data/placeLines.js` for houses, services and hooks, and the same for a person's lines.
 7. Left, for the owner.
-8. Half cured: `placeLines.js`; the line on foreign merchants is not.
+8. Cured. `placeLines.js`, the great fair by the words the house's line is stored in.
 9. Cured. `src/domain/display/economicsCrisisMarks.js :: incomeNameShown` and `incomeDisplayName.js`, used by the Economics page, saidOnPages.js and the book.
 10. Cured. `economicsCrisisMarks.js :: harvestLineShown`: the sentence stands from a third of the income up.
-11. Half cured: `placeLines.js`, `gatheringPlaces.js`, `dawnWork.js`; the people's lines and the food line are not.
-12. Half cured: marks in the corpus, `tradeListDeclarations.js :: VESSEL_TIMBER_WANTED`; two tensions are not.
+11. Cured but for the food line (left): `placeLines.js`, `gatheringPlaces.js`, `dawnWork.js`.
+12. Cured. Marks in the corpus, `tradeListDeclarations.js :: VESSEL_TIMBER_WANTED`, and the tension over bribes in `placeLines.js`.
 13. Cured. `src/data/dailyLife/dawnWork.js`: the guard by turns needs a paid watch.
 14. Cured. The new fact "older than memory" (`src/domain/facts/olderThanMemory.js`), asked by `placeLines.js`.
-15. Not begun.
+15. Cured on the site and in the VTT journal: `goodNamesPrinted.js :: GOOD_NAMES_WITHOUT_MAGIC`, `placeLines.js`. The book waits for the print's lane (above).
 16. Cured in the main: `roots.js :: isAVisitor`, `defenseDisplay.js :: whatTheyWard`. Left: a healing chain served only by a house of worship, seldom met.
 17. Cured. `src/components/new/tabs/economicsView.js`: the head counts as the filters do. A chain in transit counts as active in both.
 18. Cured. `src/data/npcData.js`: two more kinds of wrong are held against the temperaments that deny them.
@@ -124,6 +128,22 @@ reads the past. Where nobody changed the place it is the same object.
 69. same, what a hedge wizard who visits wards: "small spells only, and only on the days of a visit."
 70. same, what a hedge wizard who lives here wards: "small spells only, and no match for a trained mage."
 71. src/domain/crisis/crisisHooks.js: "the target is [the house]"
+72. src/data/placeLines.js: "Everybody who passes can see where it comes from"
+73. src/data/placeLines.js: "Animals have sickened nearby, and their owners would not wait for the law"
+74. src/data/placeLines.js: "The people nearby would want paying for their dead animals"
+75. src/data/placeLines.js: "Families nearby have lost animals to it"
+76. src/data/placeLines.js: "Few merchants come, and letters of credit are honoured."
+77. src/data/placeLines.js: "Few traders attend, and credit by letter is taken."
+78. src/data/placeLines.js: "Some of the leading households are resisting questions about bribes that have come to light" (and "resisted", "had")
+79. src/data/placeLines.js: "There is proof that some of those in charge took bribes, and the ones named" (and "was", "had taken")
+80. src/data/placeLines.js: "It has come out that bribes were taken here, but those in power are refusing to look into it" (and "had", "were")
+81. src/data/placeLines.js: "Remedies and alchemical wares."
+82. src/data/placeLines.js: "Sells remedies and alchemical goods."
+83. src/data/placeLines.js: "A shop of alchemical wares and remedies,"
+84. src/data/placeLines.js: "Reagents and remedies."
+85. src/data/placeLines.js: "Herbal remedies, made and sold by the local alchemist."
+86. src/data/placeLines.js: "Remedies, sold only"
+87. src/domain/display/goodNamesPrinted.js, names of goods: "Sacred herbs", "Remedies and tinctures", "Alchemical trade (remedies, reagents)", "Reagents", "Remedies", "draughts", "remedies"
 One row of placeLines.js takes a sentence out and puts none in its place.
 
 ## For the owner
