@@ -1,6 +1,6 @@
 # Pick up here: the twenty-eighth chair's page for whoever comes next
 
-Written 13:08 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
+Written 13:11 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
 before stands at `docs/chair/2026-12-25/twenty-seventh/PICK-UP-HERE.md`. Fetch the lanes first: a head newer than this table means that somebody works there.
 
 ## What the owner decided on 2026-12-26
@@ -20,7 +20,7 @@ Credits are on sale from the deploy on; the monthly plan stays closed. The owner
 | `enhance-engine-2026-12-26` | the server of the Enhancement, 271_enhancements.sql | 8d50c61d41 | no | IN THE JOIN at 1a06eb9334; its last head to be named to the join (every choice passed the blind reading; the prices for six sizes); open: the continuation, which repeats sentences of the first telling, contradictions at the first choice since its last change, a metropolis against the clock; ends ENHANCE ENGINE END: |
 | `enhance-page-2026-12-26` | its pages, pop-ups, words, and the texts on money and law | e023a6808a | no | IN THE JOIN at 355224a13a; its last head (e023a6808a) to be named to the join after the engine's; telemetry's events are sent; open: the tests of the old shape in tests/components after t, tests/lint from e on, tests/security, tests/ui, tests/utils and the rest of tests/copy and tests/store, the example prices of the engine's table on every page that names one, the pictures again, the staff page for telemetry; ends PAGE END: |
 | `own-mark-2026-12-26` | the mark beside words a maker typed, 273_typed_by_the_maker.sql | f8d5442954 | no | FINISHED (MARK END 13:06): 08b166c7a4 with 273 is in the join; f8d5442954 on top (tests, one small change in rumourEdit.js, the pictures taken out) is to be named to the join; what is red and why stands in its STATE |
-| `gm-only-2026-12-26` | what only the GM sees, on every page others open; 274_what_only_the_gm_sees.sql | e60b203fe5 | no | pages, 274 with its parity test and its way back, words and photographs are built (e60b203fe5); open: twenty test files that still ask for what a reader is no longer sent, the database tests not yet run with 274, one more decision of the chair (private hand-over) off the list (a decision of the chair), the chair's reading of 274 and of the legal sentences |
+| `gm-only-2026-12-26` | what only the GM sees, on every page others open; 274_what_only_the_gm_sees.sql | e60b203fe5 | no | pages, 274 with its parity test and its way back, words and photographs are built (e60b203fe5); open: twenty test files that still ask for what a reader is no longer sent, the database tests not yet run with 274, one more decision of the chair (private hand-over), the chair's reading of 274 and of the legal sentences |
 | `run-cures-2026-12-26` | the cures of the first full run: browser cases and test files | 32f1a3fac1 | no | 32f1a3fac1, read by the chair, named to the join at 12:37; what is left for a hand is a list in the private hand-over; ends RUN CURES END: |
 | `samples-2026-12-26` | the three example settlements and the film's village | 947a80fd26 | yes | IN THE JOIN at 947a80fd26 with the first texts; the final texts of all four are written and lie in the private hand-over until they are held against the record and cured; laid in last, then SAMPLES END: |
 
@@ -53,5 +53,8 @@ The release's head (merge request 75, open, a draft): `lane/join-2026-11-14`, f4
 5. The opening-day page for the owner. The merge of request 75; the push and the deploy on the owner's own computer, the list of database changes shown first (205 to the last one); the database, then the functions, then the site.
 6. The owner's own purchase on the live site. The monthly plan stays closed.
 7. After that: the contradictions again (the paused lanes above), the released code made readable, the recording of a walk through the site, the ties' nudge.
+
+A FULL RUN is made on GitHub only: one commit with the server's bundles (`npm run build:edge-shared`) over the join's head, pushed with its hook onto a lane named `lane/check-<day>`, then the workflow `ci.yml` started by dispatch on that lane.
+Never a push to any branch but `lane/*`, and never a push with nothing to send: its hook runs the whole local check, the nine closed files among it. Look with `git ls-remote` first; make no commit while a push runs.
 
 No other pull request is opened. Never master, never forced, never past the hooks. No session touches the live database or the live site.
