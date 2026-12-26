@@ -2,6 +2,35 @@
 
 Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 9211ccf9. The list is people.md beside this file.
 
+## STOPPED 2026-12-26 08:38 UTC, at d9b4b86ced
+
+All work on contradictions pauses by the owner's order, until the site is open. Nothing of this lane goes into the release; it is taken up again from here.
+This section is for somebody who knows nothing of the lane. No merge is open, no patch lies beside it, and nothing stands outside a commit. The lane has NOT
+ended: no line "PEOPLE END:" was pushed, and no reader has cleared it. This commit changes this file alone.
+
+DONE AND PROVED
+- The three lanes and the newest joined copy are merged in, and every point of the reader is cured or answered; the next section names each with its file.
+- The power born with a share of nought stays in the list as it was. Seen lost in a run before the cure, and standing after three changes with it.
+- Run on that code and green: types, strict types and lint (the push hook); tests/property/espionageRiderDormancyFence.test.js, its number unmoved;
+  round2After1 to 3, round1TiesWants, round1TiesChosenStand, round1VoicesChosen and slipsPeople in tests/domain/coherence; wantsThatFit and linesThatFit in
+  tests/domain/people; pushedPowers, backsFeed, setQuarrel, houseKept, oneMarkAfter, chosenLinesPoints, chosenLinesStand and wantWriters.walker in
+  tests/domain/townEdit; tests/domain/rumors; tests/domain/successorNpc; tests/components/goalNotCrossed; tests/ui/stillNamedPages, whole;
+  tests/lint/chosenLineWriters.walker, which has one row more (saidOnPages.js: a copy of what the pages print, never stored).
+
+HALF DONE: nothing in the code. Broken off before they said anything, so to be run from the start:
+- the two fresh readings of today's work ("is it true everywhere", "is a maker's own word safe after one change and after two");
+- the comparison with the joined copy: no file of it is read since the merges.
+
+OPEN, IN THIS ORDER
+1. The comparison: of docs/chair/2026-12-26/stopped/r1-voices-not-compared.txt the files that name a file touched here; the walkers of tests/lint; tests/pdf; and
+   in tests/ui frameFloatingPanel, generalDeskTabFlow, importTakenOffPages1 to 5, oneWordEverywhere and townPlacePage. A red is this lane's only if the same
+   test is green on the joined copy.
+2. The two readings.
+3. All of tests/domain/townEdit, tests/domain/people and tests/domain/coherence, npm run build, node scripts/boot-smoke.mjs --dist dist: not run since the merges.
+4. The commit "PEOPLE END:", then the reader.
+
+RED: nothing known beyond "What is red and why" below, which was not asked again since the merges.
+
 ## WHERE THE LANE STANDS, 2026-12-26
 
 THE LANE'S ORDER. It is the one lane on people's lines: the join takes it in place of four (this lane, r1-voices, r1-ties, r2-after).
@@ -28,8 +57,6 @@ THE POINTS OF THE READER (docs/chair/2026-12-26/reads/after.md and ties.md on la
 A POWER BORN WITH A SHARE OF NOUGHT stays in the list with its share (src/domain/townEdit/pushedPowers.js). The first step gave it one point as a shift, for
 "every listed power holds one point at least"; the second took the shift back, and the power passed for one that a slider had raised. The forge's row is known
 by its `rawPower`, which no slider writes: it is never taken out there, and where its own share is nought it is given no point. Case: pushedPowers.test.js.
-
-UNDER WAY: the rest of the comparison with the joined copy, two fresh readings of today's work, then the end.
 
 LEFT FOR AFTER THE OPENING, one line each:
 
