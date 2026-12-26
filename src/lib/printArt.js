@@ -18,8 +18,9 @@ const pictureAt = (/** @type {string} */ name) => `/print/${name}.jpg`;
 
 /** The leaves of vellum: the hair side and the flesh side, two of each. */
 const LEAVES = { hair1: 'leaf-hair-1', hair2: 'leaf-hair-2', flesh1: 'leaf-flesh-1', flesh2: 'leaf-flesh-2' };
-/** The title sheets, one for each part of the dossier. */
-const TITLES = { Summary: 'title-summary', Systems: 'title-systems', World: 'title-world', Notes: 'title-notes' };
+/** The title sheets, one for each part of the dossier; "Notes" is a part of a settlement in canon or of a narrated copy alone. */
+const TITLES = { Summary: 'title-summary', Systems: 'title-systems', World: 'title-world' };
+const NOTES_TITLE = 'title-notes';
 /** The cover's painting, by the settlement's own size. */
 const COVERS = /** @type {Record<string, string>} */ ({
   thorp: 'cover-thorpe', hamlet: 'cover-hamlet', village: 'cover-village', town: 'cover-town', city: 'cover-city', metropolis: 'cover-metropolis',
@@ -67,12 +68,12 @@ async function picturesOf(names) {
 
 /**
  * The pictures of one export, or null on plain paper.
- * @param {{ paper: 'vellum' | 'plain', tier?: unknown }} ask `tier` is the settlement's size
+ * @param {{ paper: 'vellum' | 'plain', tier?: unknown, notes?: boolean }} ask `tier` is the settlement's size; `notes`, whether the part "Notes" may print
  */
-export async function printArtFor({ paper, tier }) {
+export async function printArtFor({ paper, tier, notes = false }) {
   if (paper === 'plain') return null;
-  const [leaves, cover, titles] = await Promise.all([
-    picturesOf(LEAVES), pictureOf(Object.hasOwn(COVERS, String(tier)) ? COVERS[String(tier)] : undefined), picturesOf(TITLES),
+  const [leaves, cover, titles, Notes] = await Promise.all([
+    picturesOf(LEAVES), pictureOf(Object.hasOwn(COVERS, String(tier)) ? COVERS[String(tier)] : undefined), picturesOf(TITLES), pictureOf(notes ? NOTES_TITLE : undefined),
   ]);
-  return { leaves, cover, titles };
+  return { leaves, cover, titles: { ...titles, Notes } };
 }
