@@ -279,6 +279,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {boolean} [foodBroughtIn] `foodBroughtIn.js :: foodBroughtInOf`
  * @property {boolean} [growsNearlyAll] `growsMoreThanEats.js :: growsNearlyAllOf`
  * @property {boolean} [loweredByCrisis] `display/prosperityInCrisis.js :: loweredByCrisisOf`
+ * @property {boolean} [workHeldUp] @property {boolean} [handsIdle] `workHeldUp.js` @property {boolean} [theftForWant] `theftForWant.js` @property {boolean} [minorSourceFailed] `foodByYield.js`
  * @property {boolean} [monsterFrontier] BAR6-DEFDESK: `monsterFrontier.js`
  * @property {boolean} [crimeWave] BAR6-CRIME: `lawBand.js :: crimeWaveStands`
  * @property {boolean} [rivalRings] BAR7-DESKS: `rivalRings.js :: rivalRingsStand`
@@ -704,6 +705,13 @@ export const FACT_DIMENSIONS = Object.freeze({
   // ROUND 1, wealth (new vocabulary, vetoable by the owner): a crisis in force has lowered the word for prosperity, as the header says it ("Comfortable
   // before the famine; ..."). A line that says what the place always is ("short more often than not") excludes it.
   'lowered by crisis': dim({ shape: 'presence', home: 'loweredByCrisis', reader: (/** @type {FactsLike} */ f) => bool(f.loweredByCrisis) }),
+  // ROUND 2, wealth (new vocabulary, vetoable by the owner): `work held up` = more than a third of the institutions that work with goods are short or stopped,
+  // `hands idle` = one has stopped or a ground is given up (both `workHeldUp.js`); `theft for want` = the crime page tells of food stolen by people with too
+  // little (`theftForWant.js`); `minor source failed` = the source a famine failed is not the one that gives the place most of its food (`foodByYield.js`).
+  'work held up': dim({ shape: 'presence', home: 'workHeldUp', reader: (/** @type {FactsLike} */ f) => bool(f.workHeldUp) }),
+  'hands idle': dim({ shape: 'presence', home: 'handsIdle', reader: (/** @type {FactsLike} */ f) => bool(f.handsIdle) }),
+  'theft for want': dim({ shape: 'presence', home: 'theftForWant', reader: (/** @type {FactsLike} */ f) => bool(f.theftForWant) }),
+  'minor source failed': dim({ shape: 'presence', home: 'minorSourceFailed', reader: (/** @type {FactsLike} */ f) => bool(f.minorSourceFailed) }),
   crime: dim({ shape: 'band', home: 'crime', order: CRIME_WORDS, reader: (/** @type {FactsLike} */ f) => f.crime }),
   // BAR6-CRIME (LAW 9's `9a.wave`, BRIEF-BAR6 (b) and B6; vetoable by the owner, on the veto list as new vocabulary): `crime
   // wave` = the live tensions hold a crime wave (`lawBand.js :: crimeWaveStands`, the one reading). A line that says crime is

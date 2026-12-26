@@ -527,7 +527,7 @@ const NO_ROUTE_CLAUSE = / and has no dependable trade route\./;
 export function viabilityIssueText(issue, s) {
   const d = issue?.description;
   const text = typeof d === 'object' && d ? str(d.short || d.text) : str(d || issue?.message);
-  if (!NO_ROUTE_CLAUSE.test(text)) return isolatedTally(text, s);
+  if (!NO_ROUTE_CLAUSE.test(text)) return isolatedTally(failedSourceShown(text, s), s);
   const route = s?.config?.tradeRouteAccess ?? s?.economicViability?.metrics?.tradeAccess;
   if (!route || isTradeRouteDisconnected(route)) return text;
   return text.replace(NO_ROUTE_CLAUSE, ' and its trade route is cut.');
@@ -555,4 +555,5 @@ export function staffValidationRows(s) {
   for (const n of arr(s?.resourceAnalysis?.priorityNotes)) rows.push({ source: 'priorityNote', label: '', text: str(n) });
   return rows;
 }
+import { failedSourceShown } from './failedSourceShown.js'; // ROUND 2, wealth: a failed source that never gave most of the food
 import { isolatedTally } from './impairedListShown.js'; // ROUND 1, wealth: who goes short, counted off the marks

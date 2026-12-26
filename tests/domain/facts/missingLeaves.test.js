@@ -91,8 +91,8 @@ describe('the chain\'s carrier (pattern 11: never the catalogue\'s resource wher
 describe('the imports as printed (pattern 6, re-ruled by REVIEW-W2A F1: what arrives and what is needed, kept apart)', () => {
   test('arriving: the record\'s imports (the export wins); needed: each terrain-critical good no import names', () => {
     const s = { tier: 'town', economicState: { primaryImports: ['Iron', 'Salt'], primaryExports: ['Salt'] }, resourceAnalysis: { imports: { critical: ['iron', 'timber'] } } };
-    expect(importsAsPrinted(s)).toEqual({ arriving: ['Iron'], needed: ['timber'] });
-    expect(importsAsPrinted({ economicState: { primaryImports: ['Grain'] }, resourceAnalysis: { imports: [] } })).toEqual({ arriving: ['Grain'], needed: [] });
-    expect(importsAsPrinted(null)).toEqual({ arriving: [], needed: [] });
+    expect(importsAsPrinted(s)).toEqual({ arriving: ['Iron'], needed: ['timber'], wanted: [] }); // ROUND 2, wealth: `wanted`, the needs an institution names; none here
+    expect(importsAsPrinted({ economicState: { primaryImports: ['Grain'] }, resourceAnalysis: { imports: [] } })).toEqual({ arriving: ['Grain'], needed: [], wanted: [] });
+    expect(importsAsPrinted(null)).toEqual({ arriving: [], needed: [], wanted: [] });
   });
 });

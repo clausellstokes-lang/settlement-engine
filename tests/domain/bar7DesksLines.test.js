@@ -108,7 +108,8 @@ describe('items 1 and 2 · the plenty lines declare the band that denies them, o
       if (band === 'pressured' || f.crisis?.has?.('under_siege') || f.crisis?.has?.('famine')) { want.push(false, false, false); got.push(...[v1, v2, v3].map((v) => admits(v, s))); }
       if (band === 'pressured') {
         pressured += 1;
-        want.push(...pressuredLines.map((x) => meets(x, Number(f.storesMonths))));
+        // ROUND 2, wealth: the two that say the road is not missed are refused, too, where the work of the place is held up
+        want.push(...pressuredLines.map((x) => meets(x, Number(f.storesMonths)) && !((x.v.marks || []).includes('no work held up') && f.workHeldUp === true)));
         got.push(...pressuredLines.map((x) => admits(x, s)));
       }
       expect(got, seed).toEqual(want);

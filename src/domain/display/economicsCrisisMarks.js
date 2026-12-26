@@ -18,6 +18,7 @@
 import { CHAIN_INCOMES } from '../../data/chainIncomes.js';
 import { incomeLineHad } from './incomeLinesHad.js';
 import { isMakersWords } from './makersWords.js'; import { incomeLineOfPlace } from './incomeLineOfPlace.js';
+import { soldAwayLineIn } from './incomeSoldAway.js'; // ROUND 2, wealth
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
 import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
 import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow, yieldLabelOf } from './supplyShown.js';
@@ -132,7 +133,7 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(incomeLineHad(harvestLineShown(town, ordinary ?? src?.desc), town), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(incomeLineHad(harvestLineShown(town, soldAwayLineIn(ordinary ?? src?.desc, town)), town), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */

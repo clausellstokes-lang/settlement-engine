@@ -171,7 +171,7 @@ function LedgerTrade({ v, s, eco, posture }) {
               {necessity && <span className="lk-ledger-necessity">The settlement cannot do without it</span>}
             </p>
           )}
-          {neededNamesOf(v.unmetNeeds).length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds).join(', ')}.</p>}
+          {neededNamesOf(v.unmetNeeds, v.houseWants).length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds, v.houseWants).join(', ')}.</p>}
         </div>
       </div>
       {posture}
@@ -329,7 +329,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
       )}
       <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />
 
-      {!(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds).length > 0 || v.shownLocal.length > 0) && <TradeMarkFold head={LEDGER_HEADS['economics-trade']} id="economics-trade" />}{(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds).length > 0 || v.shownLocal.length > 0) && ( /* TOWN PAGES 3: the Trade Profile for the maker alone where there is none */
+      {!(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds, v.houseWants).length > 0 || v.shownLocal.length > 0) && <TradeMarkFold head={LEDGER_HEADS['economics-trade']} id="economics-trade" />}{(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds, v.houseWants).length > 0 || v.shownLocal.length > 0) && ( /* TOWN PAGES 3: the Trade Profile for the maker alone where there is none */
         <SectionFold head={LEDGER_HEADS['economics-trade']} id="economics-trade">
           <LedgerTrade v={v} s={s} eco={eco}
             posture={<LedgerLines mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]} />} />

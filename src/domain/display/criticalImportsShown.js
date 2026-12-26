@@ -63,7 +63,17 @@ export const ONE_GOOD_NAMES = Object.freeze(/** @type {Record<string, ReadonlyAr
 /**
  * The names the line "Needed, and not brought in" prints, each good once, A to Z (the owner's word of 2026-12-12): the
  * Economics page and the printed dossier (row 1514) both print it. Moved from the page's view, which hands it on.
+ * ROUND 2, wealth: by group, each A to Z: what the institutions that stand are short of, then what the land cannot give.
  * @param {ReadonlyArray<string>} needs the needs no import meets (`tradeListsAsPrinted().needed`)
+ * @param {ReadonlyArray<string>} [wanted] those of them the institutions name (`tradeListsAsPrinted().wanted`)
  * @returns {string[]}
  */
-export const neededNamesOf = (needs) => orderByName(neededNamesShown(needs.map((n) => plainGoodName(resourceDisplayName(n) || n)).map((n) => n.charAt(0).toLowerCase() + n.slice(1))).map((n) => { const said = goodNamePrinted(upperFirst(n)); return said.charAt(0).toLowerCase() + said.slice(1); }), String); // row 1455: the printed name, last; A to Z (the owner's word of 2026-12-12)
+export function neededNamesOf(needs, wanted = []) {
+  const goods = new Set(wanted); // an institution's want is a good's name already, never the name of the ground that gives it
+  const bare = (/** @type {string} */ n) => plainGoodName((goods.has(n) ? '' : resourceDisplayName(n)) || n);
+  const lowered = (/** @type {string} */ n) => n.charAt(0).toLowerCase() + n.slice(1);
+  const first = new Set(wanted.map((n) => lowered(bare(n))));
+  const shown = neededNamesShown(needs.map((n) => lowered(bare(n))));
+  const printed = (/** @type {string[]} */ names) => orderByName(names.map((n) => lowered(goodNamePrinted(upperFirst(n)))), String); // row 1455: the printed name, last
+  return [...printed(shown.filter((n) => first.has(n))), ...printed(shown.filter((n) => !first.has(n)))];
+}

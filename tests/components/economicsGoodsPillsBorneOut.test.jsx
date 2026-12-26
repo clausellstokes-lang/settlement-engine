@@ -84,7 +84,8 @@ describe('the goods pills print only where the record bears them out (item 2)', 
     const local = pillsUnder(town, 'Produced locally');
     // the list prints (re-keyed by W2-C-LEAVES-12: its anchor was "Preserved foods", which a Shepherd and Common grazing land
     // made by the default read; ruling (3), a good no house of its maker row makes is not printed, takes it off)
-    expectAbsentWithAnchor(local, 'Preserved foods', 'Wool', 'preserved foods by a shepherd alone (ruling 3)');
+    // ROUND 2, wealth: a good sold as the settlement's own stands there by the name the Exports print, so the anchor is "Raw wool"
+    expectAbsentWithAnchor(local, 'Preserved foods', 'Raw wool', 'preserved foods by a shepherd alone (ruling 3)');
     for (const good of ['Guild-manufactured goods', 'Barrels and containers', 'Fine wool cloth']) expect(local, good).not.toContain(good); // anchored: the line above
   }, 60000);
 
@@ -95,8 +96,8 @@ describe('the goods pills print only where the record bears them out (item 2)', 
     expect(pillsUnder(town, 'Exports'), 'the exports print').toContain('Quarried stone');
     expect(pillsUnder(town, 'Exports')).not.toContain('Milled flour'); // anchored: the line above finds Quarried stone among the same pills
     const local = pillsUnder(town, 'Produced locally').map((p) => p.toLowerCase());
-    expect(local, 'the list prints').toContain('stone');
-    expect(local).not.toContain('grain'); // anchored: the line above finds stone among the same pills
+    expect(local, 'the list prints').toContain('quarried stone'); // ROUND 2, wealth: by the name the Exports print
+    expect(local).not.toContain('grain'); // anchored: the line above finds the stone among the same pills
 
     // W2-C-LEAVES-12, the chair's ruling (3), HIGH (REVIEW-W2-C-LEAVES [13]): A RAW GOOD WHOSE OWN CARD THE PAGE MARKS IMPAIRED BY
     // THE CRISIS IN FORCE IS NOT LISTED AS AN EXPORT ("Raw wool, Livestock" beside "The herds failed this year", 12 towns). The unit:
