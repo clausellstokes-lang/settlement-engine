@@ -660,7 +660,7 @@ function ReadersDefence({ settlement: r, audience, safety }) {
   return (
     <Surface as="article" className="lk-page lk-defense-page">
       {safety.band && <div className="lk-defense-posture"><p className="lk-fields__label">{labelWords('Safety')}</p><p className="lk-defense-posture__word">{statusCase(safety.band)}</p></div>}
-      <section className="lk-block" id="defense-forces">
+      <section id="defense-forces">
         {FORCE_GROUPS.filter(([key]) => READER_FORCES.includes(key) && stands[key].length > 0).map(([key, label]) => (
           <ForceGroup key={key} label={label} members={stands[key]} settlement={r} audience={audience} at={forceAddressOf(label)} />
         ))}
