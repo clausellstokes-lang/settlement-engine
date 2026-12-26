@@ -116,7 +116,8 @@ One finding of the house that leaves counts as naming it: where the record's own
 ## The fifth order: the edges of the one question
 
 r1-voices' newest head came in first, which had settled the verdict on bad blood, then the joined copy's. Where the two met, both sides are kept: the rite of the dead and the new words of the
-wall, the past and the history; the want of the first of a trade is read with its row, but never over a want its maker chose.
+wall, the past and the history; the want of the first of a trade is read with its row, but never over a want its maker chose. That reading asks the four whole lines now, no longer three words
+of them (cardPlaceShown.js), since a want typed before the mark was kept may speak of the big houses too.
 
 1. A successor whom the world's own working makes has the ousted's want in life with what it speaks of, and an intent for their own first want. One of an older save has none, and an unmarked
    want of theirs is not taken for a typed one, here or where a line is withheld. A step that takes out whoever the want names deals it again (successorNpc.js, typedWant).
@@ -132,9 +133,10 @@ wall, the past and the history; the want of the first of a trade is read with it
    (removeEntry.js, by goalsFollow).
 And the case that was to be put back stands in round1TiesChosen.test.js, counted: words typed over the crisis's own want, by one whom the recast leaves no part.
 
-FOUND BESIDE IT, NOT TOUCHED: a settlement can lose powers by steps that have nothing to do with them. Where an institution that weighs much backs them, the first step of any kind moves the
-powers' figures (cause maker_backs), and the second takes the smaller powers off the list, with the wants, the seats and the conflicts that hang on them. Setting one person's want twice is
-enough. It is so on the start commit of this lane and on the joined copy. The place to look is the door's end of a step, src/domain/townEdit/backsFeed.js. For the chair.
+FOUND BESIDE IT, NOT TOUCHED: a power that is born with a share of nought is lost by two steps that have nothing to do with it. At the end of the first step it is given one point as a carried
+shift, though no institution holds a push; at the end of the second the shift is taken back, and the power leaves the list, with the wants, the places and the conflicts that hang on it. Setting one
+person's want twice is enough. It is so on the start commit of this lane and on the joined copy. The place to look: src/domain/townEdit/backsFeed.js (feedBacks) and pushedPowers.js (settlePushed).
+For the chair.
 
 ## Every new sentence
 

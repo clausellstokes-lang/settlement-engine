@@ -335,9 +335,12 @@ export function npcGoalShownOf(settlement, npc) {
   const own = /** @type {{ key?: unknown } | null | undefined} */ (card?.institution)?.key;
   const intent = /** @type {Record<string, unknown> | null | undefined} */ (goal.intent);
   // what its maker picked or typed stands word for word; words with no intent of the forge's beside them are no line of the forge's to say otherwise
-  // (the want of now is read with the place and the limit of the same row)
-  const said = (/** @type {'short' | 'long'} */ part) => (isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${part}`) ? goal[part]
-    : houseWordsPrinted(intent?.[part] ? wantOnPrices(part === 'short' ? cardRowShown(card, settlement).want : goal[part], settlement, own) : goal[part]));
+  // (the want of now is read with the place and the limit of the same row: lines of the forge's own, which an older save holds with no intent)
+  const said = (/** @type {'short' | 'long'} */ part) => {
+    if (isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${part}`)) return goal[part];
+    const want = part === 'short' ? cardRowShown(card, settlement).want : goal[part];
+    return houseWordsPrinted(intent?.[part] ? wantOnPrices(want, settlement, own) : want);
+  };
   const [short, long] = [said('short'), said('long')];
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
