@@ -54,6 +54,19 @@ Eight settlements (a thorpe to a metropolis, a siege, two crises, a famine), the
 today's print is gone but the chapter numbers. What is printed less often: the settlement's name and "Settlement dossier" in the heads, "and" between two
 people, a tie's kind (once for its group), the three heads over the people.
 
+## What was measured
+On the built site in Chromium, from the press on "Export PDF" to the file (first export, then a second one), the start commit's build beside it:
+
+| | Before | Vellum, A4 | Plain or no picture |
+|---|---|---|---|
+| Village | 2.2 s, 1.1 s | 2.3 s, 1.3 s | |
+| Town | 2.9 s, 1.7 s | 3.0 s, 1.9 s | 2.9 s, 1.9 s (every picture a 404) |
+| Metropolis | 5.5 s, 4.2 s | 6.1 s, 5.1 s | 6.2 s, 4.9 s (plain, US Letter) |
+
+Sixteen prints (six sizes of place, siege, two crises, famine, nobody, war and faith, narrated with and without an appendix, a maker's own house,
+Campaign State, Timeline Packet, plain, US Letter) read by `pdftotext -bbox` and `pdfimages`: no word off the sheet or in the foot, no word over another,
+no heading alone at a foot, each picture held once.
+
 ## Next
 Every state printed and looked at on the three lanes together; the time of an export in a browser; the gates.
 
