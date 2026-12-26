@@ -2,7 +2,7 @@
  * domain/townEdit/wantsThatStand.js: WHICH WANTS OF A PERSON A STEP MAY DEAL AGAIN. A want its maker picked or typed bears the mark of the card's
  * own ledger (`people/chosenLines.js`), and a pass at a step's end leaves it as it is, with two halves of one rule:
  *
- *   picked   it is the forge's own line; it is dealt again only where its own words name a person, a house or a power that is gone
+ *   picked   it is the forge's own line; it is dealt again only where its own words name a person, a house, a power or a dispute that is gone
  *   typed    it is nobody's line, whatever intent is still stored beside it; it is never dealt again, and is told where it names what is gone
  *
  * The question is `mayDealAgain` (personAttribute.js, which has the tables of every line).
@@ -16,7 +16,7 @@ import { makersWant, mayDealAgain } from './personAttribute.js';
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {'short' | 'long'} Part */
 /** @typedef {(card: Rec, part: Part) => boolean} Says does this want say what is no longer so? */
-/** @typedef {(words: string, intent: Rec) => boolean} Gone do these words name a person, a house or a power that is gone? */
+/** @typedef {(words: string, intent: Rec) => boolean} Gone do these words name a person, a house, a power or a dispute that is gone? */
 
 export const PARTS = Object.freeze(/** @type {const} */ (['short', 'long']));
 export const GOAL_PATHS = Object.freeze(PARTS.map((part) => `goal.${part}`));

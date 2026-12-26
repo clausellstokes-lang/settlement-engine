@@ -344,13 +344,13 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.cold.secret.1", text: "There is a secret between {person} and {other}." },
   ],
   "so.cold.half.rivals": [
-    { id: "RUM.so.cold.half.rivals.1", text: "The rivalry in this tale is between {person} and {other}." },
+    { id: "RUM.so.cold.half.rivals.1", text: "The two rivals in this tale are {person} and {other}." },
   ],
   "so.cold.half.orders": [
-    { id: "RUM.so.cold.half.orders.1", text: "The quarrel in this tale is between {person} and {other}, over who gives the orders." },
+    { id: "RUM.so.cold.half.orders.1", text: "The two at odds over who gives the orders are {person} and {other}." },
   ],
   "so.cold.half.hold": [
-    { id: "RUM.so.cold.half.hold.1", text: "The hold in this tale is the one that {person} and {other} have on each other." },
+    { id: "RUM.so.cold.half.hold.1", text: "The two with a hold on each other are {person} and {other}." },
   ],
   "so.cold.half.secret": [
     { id: "RUM.so.cold.half.secret.1", text: "The secret in this tale is between {person} and {other}." },

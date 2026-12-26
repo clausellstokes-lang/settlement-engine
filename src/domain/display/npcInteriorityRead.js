@@ -335,13 +335,19 @@ export function npcGoalShownOf(settlement, npc) {
   const own = /** @type {{ key?: unknown } | null | undefined} */ (card?.institution)?.key;
   const intent = /** @type {Record<string, unknown> | null | undefined} */ (goal.intent);
   // what its maker picked or typed stands word for word; words with no intent of the forge's beside them are no line of the forge's to say otherwise
-  const said = (/** @type {'short' | 'long'} */ part) => (isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${part}`) ? goal[part] : houseWordsPrinted(intent?.[part] ? wantOnPrices(words[part], settlement, own) : words[part]));
-  const words = { short: cardRowShown(card, settlement).want, long: goal.long }; // the want for now with the place and the limit of the same row
+  // (the want of now is read with the place and the limit of the same row: lines of the forge's own, which an older save holds with no intent)
+  const said = (/** @type {'short' | 'long'} */ part) => {
+    if (isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${part}`)) return goal[part];
+    const want = part === 'short' ? cardRowShown(card, settlement).want : goal[part];
+    return houseWordsPrinted(intent?.[part] ? wantOnPrices(want, settlement, own) : want);
+  };
   const [short, long] = [said('short'), said('long')];
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
-  for (const k of withheld ?? []) if (!isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${k}`)) shown[k] = ''; // what its maker chose is theirs to say
+  // what its maker chose is theirs to say, and so are the words of an older save with no want of the forge's beside them (a successor's are the forge's: successorNpc.js)
+  const makers = (/** @type {'short' | 'long'} */ k) => isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${k}`) || (!!goal[k] && !/** @type {{ family?: unknown } | null | undefined} */ (intent?.[k])?.family && !card?.replacedNpc);
+  for (const k of withheld ?? []) if (!makers(k)) shown[k] = '';
   return /** @type {T} */ ({ ...card, goal: shown });
 }
 

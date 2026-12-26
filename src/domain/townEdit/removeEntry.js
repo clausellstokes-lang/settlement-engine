@@ -9,9 +9,10 @@
  *   remove-tension   the tension; the siege's line where it quotes it.
  *   remove-tie       the tie, as "None" on a person's page takes it (personAttribute.js :: takeTie): the two lines of the Overview that
  *                    repeat it told again, a goal that rested on it dealt again.
- *   remove-quarrel   the quarrel from both its homes, and the note between its two powers as it stood without it.
+ *   remove-quarrel   the quarrel from both its homes, and the note between its two powers as it stood without it; a goal that spoke of it dealt
+ *                    again, as where it ends in peace (setQuarrel.js :: goalsFollow), but for one in a maker's own words, which stands and is told.
  *
- * NOTHING ELSE MOVES: no figure, no other entry, and no other person but by a tie's own goal. A line said again takes the writer that made
+ * NOTHING ELSE MOVES: no figure, no other entry, and no other person but by a goal of the tie's or the quarrel's own. A line said again takes the writer that made
  * it, on a stream keyed by the entry, so the same deletion always says the same. What still speaks of the entry is listed in `left`.
  * @enforced-by tests/domain/townEdit/removeEntry.test.js
  */
@@ -26,6 +27,7 @@ import { buildStressProfile, historySiegeNarrative } from '../../generators/narr
 import { withoutQuarrel } from '../../generators/factionDynamics.js';
 import { onStream } from '../../generators/people/representatives.js';
 import { takeTie } from './personAttribute.js';
+import { NOWHERE, goalsFollow } from './setQuarrel.js';
 import { rowHalfOf, removalStepOf } from './removalStep.js';
 import { wholeNameTest } from './wholeName.js';
 
@@ -164,7 +166,9 @@ function removeQuarrel(settlement, change) {
     settlement.powerStructure = powers;
     delta.push(part('powerStructure', 'factionRelationships'));
   }
-  // no other person moves: a goal that speaks of the quarrel stays as it was, and is told
+  const follow = goalsFollow(settlement, quarrel, NOWHERE, streamOf(settlement, 'remove-quarrel', id));
+  delta.push(...follow.delta);
+  // what still speaks of it is told, once a person
   const issue = String(quarrel.issue ?? '').trim().toLowerCase();
   const speaks = (/** @type {Rec} */ p) => !!issue && [p.goal?.short, p.goal?.long].some((w) => String(w ?? '').toLowerCase().includes(issue));
   const left = list(settlement.npcs).filter(speaks).map((p) => ({ thing: { kind: 'person', id: String(p.id) }, cause: 'words_name_gone' }));

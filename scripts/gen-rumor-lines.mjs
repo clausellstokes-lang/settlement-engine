@@ -31,7 +31,7 @@ const SLOTS = Object.freeze({
   'so.true.secret': ['person'], 'so.half.secret': ['person'], 'so.true.crime': ['house'], 'so.half.crime': ['house'],
   'so.true.trouble': ['power', 'trouble'], 'so.half.trouble': ['rightPower', 'power', 'trouble'], 'so.true.cold-tie': ['person', 'other'],
   'so.half.cold-tie': ['person', 'other'], 'so.true.cold-power': ['power', 'otherPower'], 'so.half.cold-power': ['power', 'rightPower'],
-  // what is so of a bad feeling told of two, by the kind of what lies between them (2026-12-25)
+  // what is so of a bad feeling told of two, by the kind of what lies between them (2026-12-25); a half right one speaks of the tale and clears nobody
   'so.cold': ['person', 'other'], 'so.cold.half': ['person', 'other'], 'so.cold-powers': ['power', 'otherPower'], 'so.cold-powers.half': ['power', 'rightPower'],
   'so.true.debt': ['person', 'other'], 'so.half.debt': ['person', 'other'], 'so.debt': ['person', 'other'], 'so.true.want': ['good'], 'so.true.bond': ['person', 'other'], 'so.false': ['target'],
   // the maker's line under a dead wrong rumor of a matter with a line of its own (RUMORS REDESIGN 2; T-6 point 3 (c))

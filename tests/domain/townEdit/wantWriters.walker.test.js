@@ -2,6 +2,9 @@
  * wantWriters.walker.test.js: EVERY PLACE THAT WRITES A PERSON'S WANT (`goal.short`, `goal.long`), BY NAME, with how it asks whether the want is its
  * maker's. A step that deals one again asks the one question, `mayDealAgain` (townEdit/personAttribute.js), itself or through `partsGone` and `goalsAnew`.
  * A new writer is red here until it is listed with the words by which it asks.
+ *
+ * WHAT IT DOES NOT SEE: a write by a computed key (`card[field] = x`), a goal laid by what a function returns, and a write by a path
+ * (`setAtPath(card, 'goal.short', x)`). Whoever writes a want so lists the file by hand.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -10,7 +13,7 @@ import { describe, expect, test } from 'vitest';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 /** A writer by its call, a line set on a card's goal, or a card laid with another goal. */
-const WRITES = /\b(?:dealGoals|dealGoalPart|goalsAnew|goalsBesideChosen|layCrisisWants|refuseWantsBesideSecrets|writeWant|partsGone)\(|\.goal\s*=[^=]|\bgoal\.(?:short|long)\s*=[^=]|\bgoal\[[^\]]+\]\s*=[^=]|\bgoal:\s*(?:\{|\w+\.goal\b|(?:next|shown|was)\b)/g;
+const WRITES = /\b(?:dealGoals|dealGoalPart|goalsAnew|goalsBesideChosen|goalsFollow|quarrelGone|layCrisisWants|refuseWantsBesideSecrets|writeWant|partsGone)\(|\.goal\s*=[^=]|\bgoal\.(?:short|long)\s*=[^=]|\bgoal\[[^\]]+\]\s*=[^=]|\bgoal:\s*(?:\{|\w+\.goal\b|(?:next|shown|was)\b)/g;
 
 /** How a writer asks: the words that must stand in its code, or why it has nobody's choice before it. */
 const ASKS = Object.freeze({
@@ -18,7 +21,9 @@ const ASKS = Object.freeze({
   'src/domain/townEdit/personAttribute.js': [/mayDealAgain\(card, 'long'\)/, /mayDealAgain\(card, gp\)/, /mayDealAgain\(holder, part\)/, /mayDealAgain\(card, part\)/],
   'src/domain/townEdit/wantsThatStand.js': [/mayDealAgain\(card, part, gone\)/],
   'src/domain/townEdit/wordsAnew.js': [/partsGone\(people, says, gone\)/],
-  'src/domain/townEdit/setQuarrel.js': [/mayDealAgain\(card, part\)/],
+  'src/domain/townEdit/setQuarrel.js': [/mayDealAgain\(card, part, \(\) => ofIt\)/, /if \(typed\) \{/],
+  'src/domain/townEdit/peaceEnds.js': [/quarrelGone\(/], // setQuarrel.js asks
+  'src/domain/townEdit/removeEntry.js': [/goalsFollow\(settlement, quarrel, NOWHERE,/],
   'src/domain/townEdit/houseRemove.js': [/partsGone\(next, aims,/, /partsGone\(list\(settlement\.npcs\),/],
   'src/domain/townEdit/placesAnew.js': [/goalsAnew\(s, stale,/],
   'src/domain/townEdit/crisisCastsAnew.js': [/goalsAnew\(s,/],

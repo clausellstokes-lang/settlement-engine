@@ -27,7 +27,7 @@
  * a required row) where the forge reads a maker's toggle, or takes out the add's `{ require: true }` for the name.
  */
 import { createPRNG } from '../../kernel/prng.js';
-import { dealGoals } from '../../generators/people/goals.js';
+import { dealGoals, houseFill } from '../../generators/people/goals.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { pairedWorking, lateInstitutions, holdsCustomContent } from './houseWorking.js';
 import { unitLines, powersLeft, FACE_MARK, writeToggles, isAddToggle } from './houseLines.js';
@@ -283,7 +283,11 @@ function apply(settlement, change) {
   });
   // a want its maker chose that does not name it stands, and the person's other want alone is dealt again (wantsThatStand.js)
   const aims = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => { const words = rec(p.goal)[v]; return rec(rec(rec(rec(p.goal).intent)[v]).target).id === name || (!!byWords && typeof words === 'string' && byWords.test(words)); };
-  const { whole: redeal, half } = partsGone(next, aims, (words, intent) => rec(intent.target).id === name || (!!byWords && byWords.test(words))); // a line aimed at a house names it
+  // the words may call it as the forge does ("the charcoal kilns"), where no other house that stands is called so; a line that only leans on it names nothing
+  const called = houseFill(name);
+  const bySaid = called && !rest.some((i) => houseFill(i.name) === called) ? wholeNameTest(called.replace(/^the /, '')) : null;
+  const wordsName = (/** @type {string} */ words) => !!byWords?.test(words) || !!bySaid?.test(words.toLowerCase());
+  const { whole: redeal, half } = partsGone(next, aims, wordsName);
   if (redeal.size) {
     const keep = new Set(next.map((p) => String(p.id)).filter((id) => !redeal.has(id)));
     const stream = removalRoot(settlement, name);

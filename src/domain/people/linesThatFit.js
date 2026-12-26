@@ -427,8 +427,8 @@ const declared = (d, facts) => !d || (!d.topic && declarationAdmits(declarationO
 function secretSaidAnew(s, card) {
   const [what, stakes] = [heldCardLine(text(card.secret?.what)), heldCardLine(text(card.secret?.stakes))];
   const said = { what: LINES_SAID_BEFORE.secrets[what] || card.secret?.what, stakes: LINES_SAID_BEFORE.stakes[stakes] || card.secret?.stakes };
-  if ((said.what === card.secret?.what && said.stakes === card.secret?.stakes) || isMakersWords(s, card.secret.what) || secretIsChosen(card)) return card;
-  return boundReflexives({ ...card, secret: { ...card.secret, ...said } });
+  if ((said.what === card.secret?.what && said.stakes === card.secret?.stakes) || isMakersWords(s, card.secret.what) || isChosen(card, 'secret.what')) return card;
+  return withChosenKept(card, boundReflexives({ ...card, secret: { ...card.secret, ...said } }));
 }
 
 /**
@@ -517,7 +517,7 @@ function looksInTurn(s, cards) {
     }
     if (line !== own) { said.set(own, times(own) - 1); said.set(line, times(line) + 1); }
     first.add(line);
-    return line === own ? card : boundReflexives({ ...card, presentation: { ...card.presentation, impression: line } });
+    return line === own ? card : withChosenKept(card, boundReflexives({ ...card, presentation: { ...card.presentation, impression: line } }));
   });
 }
 

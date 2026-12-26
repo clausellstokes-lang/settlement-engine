@@ -49,8 +49,13 @@ export const OTHER_PLACE_LINES = Object.freeze([...FIRST_OF_A_TRADE_LINES, ...Ob
 const SMALLER_HOUSE = /^(?:Runs|Keeps)\b.*\bsmaller houses?\b/;
 /** The limits of a smaller house: each says that others in the trade are bigger, or come first. */
 const LIMIT_OF_A_SMALLER = /\bbigger houses?\b|\bbig houses\b|\bbiggest name\b|\bleading house will not let\b|\bToo many small houses\b|\bothers have the pick of it\b|\bis already spoken for\b|\bHas little voice when the council sets the dues\b/;
-/** The wants of a smaller house. */
-const WANT_OF_A_SMALLER = /\bbiggest house in the trade\b|\bbig dealers\b|\bbig houses\b/;
+/** The wants of a smaller house, whole (generators/npcStructure.js): a want in a maker's own words may speak of the big houses too. */
+const WANTS_OF_A_SMALLER = new Set([
+  'Take customers from the biggest house in the trade while the seat is too weak to care.',
+  'Find something else to sell while the big dealers hold what food there is.',
+  'Find the small trade the big houses will not bother to fight them for.',
+  'Win more custom without treading on the biggest house in the trade.',
+]);
 /** What limits the first of a trade's own power, whatever stands here. */
 export const LIMITS_OF_THE_FIRST = Object.freeze([
   'Every complaint about the trade is brought to them first.',
@@ -122,7 +127,7 @@ export function cardRowShown(card, settlement) {
   return {
     place,
     limit: first && !written(c, 'activeConstraint') && LIMIT_OF_A_SMALLER.test(String(c.activeConstraint)) ? pickedFor(LIMITS_OF_THE_FIRST, c, settlement, 'cardLimit') : written(c, 'activeConstraint') ? c.activeConstraint : lineOfTheForce(c.activeConstraint, settlement), // ROUND 2, force (8): by who bears the arms, as the place
-    want: first && !written(c, 'goal.short') && WANT_OF_A_SMALLER.test(String(want)) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : written(c, 'goal.short') ? want : lineOfTheForce(want, settlement),
+    want: first && !written(c, 'goal.short') && WANTS_OF_A_SMALLER.has(String(want)) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : written(c, 'goal.short') || written(c, 'goal') ? want : lineOfTheForce(want, settlement),
   };
 }
 /** The limits that may stand on a card: the first of a trade takes none of a smaller house. @param {string[]} lines @param {unknown} card @param {unknown} settlement @returns {string[]} */

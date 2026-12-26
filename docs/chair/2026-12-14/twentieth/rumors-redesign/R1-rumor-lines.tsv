@@ -191,9 +191,9 @@ so.cold.rivals	{person} and {other} are rivals.
 so.cold.orders	{person} and {other} are at odds over who gives the orders.
 so.cold.hold	{person} and {other} have a hold on each other.
 so.cold.secret	There is a secret between {person} and {other}.
-so.cold.half.rivals	The rivalry in this tale is between {person} and {other}.
-so.cold.half.orders	The quarrel in this tale is between {person} and {other}, over who gives the orders.
-so.cold.half.hold	The hold in this tale is the one that {person} and {other} have on each other.
+so.cold.half.rivals	The two rivals in this tale are {person} and {other}.
+so.cold.half.orders	The two at odds over who gives the orders are {person} and {other}.
+so.cold.half.hold	The two with a hold on each other are {person} and {other}.
 so.cold.half.secret	The secret in this tale is between {person} and {other}.
 so.cold-powers.tense	{power} and {otherPower} are at odds.
 so.cold-powers.competitive	{power} and {otherPower} compete.

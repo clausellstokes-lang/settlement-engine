@@ -46,6 +46,8 @@ test('the whole row goes together: the limit and the want of a smaller house lea
 test('a limit true of any house stays, a second keeps the row, and a maker\'s own field stays', () => {
   const any = 'Whatever the house wins in the disorder it can lose again just as fast.';
   expect(cardRowShown(card(SMALLER, 'Artisans', 1, { activeConstraint: any }), town()).limit).toBe(any);
+  // a want its maker typed before the mark was kept may speak of the big houses, and is no line of a smaller one
+  expect(cardRowShown(card(SMALLER, 'Artisans', 1, { goal: { short: 'Dine at the big houses once.' } }), town()).want).toBe('Dine at the big houses once.');
   const limit = 'The leading house will not let a smaller one grow into its trade.';
   expect(cardRowShown(card(SMALLER, 'Artisans', 2, { activeConstraint: limit }), town())).toMatchObject({ place: SMALLER, limit });
   expect(cardRowShown(card(SMALLER, 'Artisans', 1, { activeConstraint: limit, _userEdits: { activeConstraint: {} } }), town()).limit).toBe(limit);

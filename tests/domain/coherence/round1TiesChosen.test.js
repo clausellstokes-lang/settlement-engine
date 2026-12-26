@@ -3,7 +3,7 @@
  * the road, the trade or the places become. One picked is dealt again only where what it names is gone, and one typed never is; the maker is told.
  * And the page of one person offers no want that the settlement's prices would say otherwise.
  */
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { wantOnPrices } from '../../../src/domain/display/wantOnPrices.js';
@@ -26,6 +26,7 @@ beforeAll(async () => {
   onTheRoad = [6, 12, 14].map((i) => bornAs('city', `chosen-road-${i}`, { tradeRouteAccess: 'crossroads' }));
 }, 90000);
 
+vi.setConfig({ testTimeout: 90000 }); // each case takes many settlements through the door
 const cardOf = (/** @type {any} */ s, /** @type {string} */ id) => s.npcs.find((/** @type {any} */ n) => n.id === id);
 const change = (/** @type {any} */ s, /** @type {any} */ asked) => { const r = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: s }, asked)); expect(r.ok, JSON.stringify(asked) + r.code).toBe(true); return r; };
 const step = (/** @type {any} */ s, /** @type {any} */ asked) => change(s, asked).town.settlement;
@@ -162,10 +163,10 @@ describe('a want its maker set', () => {
   });
 
   test('picked or typed in a crisis, it stands when who the crisis touches is cast again, and a typed one when the crisis is lifted', () => {
-    let [cast, moved, lifted] = [0, 0, 0];
+    let [cast, moved, inline, lifted] = [0, 0, 0, 0];
     const typed = 'Mend the old boat';
-    for (const [i, type] of ['under_siege', 'famine', 'occupied', 'infiltrated'].entries()) {
-      const s = bornUnder('town', `chosen-crisis-${i + 1}`, type);
+    for (const [i, type] of /** @type {Array<[number, string]>} */ ([[1, 'under_siege'], [2, 'famine'], [3, 'occupied'], [4, 'infiltrated'], [7, 'recently_betrayed']])) {
+      const s = bornUnder('town', `chosen-crisis-${i}`, type);
       const roles = (/** @type {any} */ x) => JSON.stringify([x.stress].flat().map((/** @type {any} */ e) => e?.cast?.roles));
       const isPart = (/** @type {any} */ n) => String(n?.goal?.intent?.short?.kind).startsWith(`${type}:`);
       for (const gone of s.npcs.filter((/** @type {any} */ p) => p.memberships?.some((/** @type {any} */ m) => m.rank === 1)).slice(0, 8)) {
@@ -181,6 +182,13 @@ describe('a want its maker set', () => {
             expect(cardOf(step(setGoal(s, n.id, 'short', to), { kind: 'remove-person', id: gone.id }), n.id).goal.short).toBe(words);
           }
         }
+        // and typed on the page's inline line, with the crisis's own want still stored beside it, by one who has no part in it any more
+        for (const n of s.npcs.filter((/** @type {any} */ p) => p.id !== gone.id && isPart(p) && !isPart(cardOf(after, p.id)))) {
+          const mine = structuredClone(s);
+          applyUserEdit(cardOf(mine, n.id), 'goal.short', typed, { editedAt: '2026-01-01T00:00:00.000Z' });
+          inline += 1;
+          expect(cardOf(step(mine, { kind: 'remove-person', id: gone.id }), n.id).goal.short).toBe(typed);
+        }
       }
       // as the page's inline line writes it: the crisis's own want is stored beside the maker's words
       for (const n of s.npcs.filter(isPart)) {
@@ -195,6 +203,7 @@ describe('a want its maker set', () => {
     }
     expect(cast).toBeGreaterThan(1);
     expect(moved).toBeGreaterThan(1);
+    expect(inline).toBeGreaterThan(0);
     expect(lifted).toBeGreaterThan(2);
   });
 });

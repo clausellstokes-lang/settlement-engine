@@ -36,10 +36,13 @@ import { newTiesOf } from './removePerson.js';
 import { holderBack, wordsBack } from './seatKept.js';
 import { wholeNameTest } from './wholeName.js';
 import { newNamesOf } from './newNames.js';
+import { isWantOfCrisis, makersWant, standsUnfit, typedWant } from './personAttribute.js';
+import { PARTS } from './wantsThatStand.js';
 import { goalsAnew, secretsAnew } from './wordsAnew.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+/** @typedef {import('./delta.js').LeftLine} LeftLine */
 /** @typedef {{ at: number, tie: Rec, drew: string | null, made?: Rec, mark?: Rec }} TieKept a tie that left, its place, whom the removal tied its first person to instead, and what the settlement knew of it */
 /** @typedef {{ id?: string, field: string, was: unknown, seal: string, marks?: Rec }} WordsKept what stood in a person's field, or in a part of the record where no id is, and the seal of what stands there since; with a want, the marks of its maker's choice */
 /**
@@ -392,7 +395,7 @@ const peopleCanReturn = (s, memory) => {
  * The people of an institution that stands again, back with it: the ties, the words and the seat as they were, as far as they hold.
  * @param {Rec} s the record, the institution in it again and the powers as they are now; written in place
  * @param {string} name @param {any} stream the step's own @param {unknown} [quarrels] the conflicts before the step was worked out
- * @returns {DeltaLine[] | null} what came back; null where the settlement remembers nothing of the institution or its people cannot come back
+ * @returns {{ delta: DeltaLine[], left: LeftLine[] } | null} what came back, and what is told of it; null where the settlement remembers nothing of the institution or its people cannot come back
  */
 export function housePeopleBack(s, name, stream, quarrels = s.conflicts) {
   const remembered = houseMemoryOf(s, name);
@@ -498,7 +501,13 @@ export function housePeopleBack(s, name, stream, quarrels = s.conflicts) {
 
   // THEIR OWN WORDS that no longer hold, by their writers
   const back = (/** @type {Rec} */ p) => ids.has(String(p.id));
-  goalsAnew(s, (/** @type {Rec} */ p, part) => back(p) && !!p.goal && !holds('goal', { [part]: p.goal[part], intent: { [part]: p.goal.intent?.[part] } }), stream.fork('goals'), names);
+  // a dispute that ended while they were away is one of the things that are gone
+  const wordsName = (/** @type {string} */ words, /** @type {Record<string, unknown>} */ intent) => names(words) || goalOfQuarrelGone({ short: words, intent: { short: intent } }, s);
+  goalsAnew(s, (/** @type {Rec} */ p, part) => back(p) && !!p.goal && !holds('goal', { [part]: p.goal[part], intent: { [part]: p.goal.intent?.[part] } }), stream.fork('goals'), wordsName);
+  // a want of a crisis that has ended meanwhile, which its maker picked, stands and is told
+  const ended = memory.crises.filter((type) => !crisesOf(s).includes(type));
+  /** @type {LeftLine[]} */
+  const left = s.npcs.filter(back).flatMap((/** @type {Rec} */ p) => PARTS.filter((part) => makersWant(p, part) && !typedWant(p, part) && ended.some((type) => isWantOfCrisis(p.goal[part], type))).map((part) => standsUnfit(String(p.id), part)));
   secretsAnew(s, (secret) => s.npcs.some((/** @type {Rec} */ p) => back(p) && p.secret === secret) && names(secret), stream.fork('secrets'));
   const masterless = s.npcs.filter((/** @type {Rec} */ p) => back(p) && p.allegiance && ((p.allegiance.handler && !next.has(String(p.allegiance.handler))) || (p.allegiance.house && !houses.has(p.allegiance.house))));
   if (masterless.length) {
@@ -521,7 +530,7 @@ export function housePeopleBack(s, name, stream, quarrels = s.conflicts) {
     const byHand = (/** @type {unknown} */ id) => (s.npcs.find((/** @type {Rec} */ p) => String(p.id) === id)?.handPlaces ?? []).includes(theirs.power);
     s.townPlaces = { ...s.townPlaces, seats: list(s.townPlaces?.seats).map((m) => (m.power === theirs.power && !byHand(m.id) ? { ...m, ...theirs } : m)) };
   }
-  return delta;
+  return { delta, left };
 }
 
 /** The row an institution had when it was last taken out. @param {Rec} s @param {string} name */

@@ -34,7 +34,8 @@ import { factsOf } from '../facts/factsOf.js';
 import { guardPayOf } from '../facts/guardPay.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nameOf } from '../rulingPower.js';
-import { dealGoalPart, mayDealAgain, standsUnfit, typedWant } from './personAttribute.js';
+import { unmark } from '../people/chosenLines.js';
+import { dealGoalPart, mayDealAgain, typedWant } from './personAttribute.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -177,6 +178,8 @@ export const issuesOfCrisis = (type) => {
   const always = new Set(issueTemplatesOf([]).map((row) => String(row.issue)));
   return new Set(issueTemplatesOf([type]).map((row) => String(row.issue)).filter((issue) => !always.has(issue)));
 };
+/** What a conflict that is gone has become. */
+export const NOWHERE = Object.freeze({ parties: Object.freeze([]), issue: '' });
 
 /** What a goal part is aimed at: the power it names, and whether it was written of a conflict (`people/goals.js`, the family POWER). @param {Rec} intent */
 const aimOf = (intent) => ({ rival: rec(intent.target).kind === 'power' ? String(rec(intent.target).id) : null, ofQuarrel: intent.family === 'POWER' && intent.kind === 'conflict' });
@@ -203,7 +206,7 @@ export function goalOfQuarrelGone(goal, settlement) {
  * @param {Rec} settlement written in place @param {Rec} old @param {Rec} next @param {any} stream
  * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
  */
-function goalsFollow(settlement, old, next, stream) {
+export function goalsFollow(settlement, old, next, stream) {
   /** @type {DeltaLine[]} */ const delta = [];
   /** @type {LeftLine[]} */ const left = [];
   const said = small(old.issue);
@@ -220,18 +223,19 @@ function goalsFollow(settlement, old, next, stream) {
       const typed = typedWant(card, part); // the maker's own words stay, and are told
       const ofIt = names && ofQuarrel && rival !== null && old.parties.includes(rival);
       const clash = part === 'long' && dealt && intent.family != null && intent.family === rec(rec(goal.intent).short).family;
-      if (typed) { if (names) left.push({ thing, cause: 'words_name_gone' }); continue; }
+      if (typed) { if (names && small(next.issue) !== said) left.push({ thing, cause: 'words_name_gone' }); continue; }
       if (!ofIt && !clash) continue;
-      if (!mayDealAgain(card, part)) { if (ofIt) left.push(standsUnfit(String(card.id), part)); continue; } // one they picked stands as it was picked
       const mine = old.parties.find((/** @type {string} */ name) => name !== rival);
       const facing = next.parties.includes(mine) ? next.parties.find((/** @type {string} */ name) => name !== mine) : null;
       if (ofIt && facing && words.includes(said)) {
         const now = exchanged(exchanged(words, powerNameWithArticle(String(rival)), powerNameWithArticle(facing)), said, small(next.issue));
-        if (now === words) continue;
+        if (now === words) continue; // the two may have changed places alone
+        unmark(card, `goal.${part}`); // one they picked named a dispute that is fought so no more: the same line of the one that is, dealt by the step
         card.goal = { ...goal, [part]: now, intent: { ...rec(goal.intent), [part]: { ...intent, target: { ...rec(intent.target), id: facing } } } };
         moved = true;
         continue;
       }
+      if (!mayDealAgain(card, part, () => ofIt)) continue; // one they picked goes with the dispute it names, and for nothing else
       if (dealGoalPart(settlement, card, part, stream.fork(`goal-${String(card.id)}-${part}`))) { dealt = true; moved = true; }
       else left.push({ thing, cause: 'goal_unfit' });
     }
@@ -254,7 +258,7 @@ export function quarrelGone(settlement, old, stream) {
   if (settlement.powerStructure) settlement.powerStructure = withoutQuarrel(settlement.powerStructure, old, stand);
   if (Array.isArray(settlement.conflicts)) settlement.conflicts = settlement.conflicts.filter((/** @type {Rec} */ c) => !gone(c));
   if (Array.isArray(settlement.powerStructure?.conflicts)) settlement.powerStructure = { ...settlement.powerStructure, conflicts: settlement.powerStructure.conflicts.filter((/** @type {Rec} */ c) => !gone(c)) };
-  return goalsFollow(settlement, old, { parties: [], issue: '' }, stream);
+  return goalsFollow(settlement, old, NOWHERE, stream);
 }
 
 /**

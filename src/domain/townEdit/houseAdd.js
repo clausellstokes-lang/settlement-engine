@@ -195,7 +195,8 @@ function apply(settlement, change) {
   // who left with it comes back with it; one the settlement does not remember, or whose people cannot come back, is given its own
   const back = housePeopleBack(settlement, name, addRoot(settlement, name), Object.hasOwn(stored, 'conflicts') ? stored.conflicts : settlement.conflicts);
   if (back) {
-    delta.push(...back);
+    delta.push(...back.delta);
+    left.push(...back.left);
     // conflicts that stand as they did are no change, whatever the working drew
     if (Object.hasOwn(stored, 'conflicts') && sameJson(stored.conflicts, settlement.conflicts)) delta.splice(0, delta.length, ...delta.filter((l) => !(l.thing.kind === 'part' && (l.thing.name === 'conflicts' || (l.thing.name === 'powerStructure' && l.field === 'conflicts')))));
   }
