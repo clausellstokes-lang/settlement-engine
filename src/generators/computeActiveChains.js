@@ -42,6 +42,7 @@ import {
   nativeSemanticName,
 } from '../domain/content/customContentSemanticAuthority.js';
 import { druidicFaithRole } from '../domain/arcaneInstitutionIdentity.js';
+import { goesOnWithoutGround } from '../domain/supply/chainHeld.js';
 import { resourceKeyForLabel } from '../domain/resourceSemantics.js';
 import { defenseFactsOf } from '../domain/defense/defenseFacts.js'; import { namesGrainMill } from '../domain/facts/institutions.js'; import { sawnGoodFed } from '../domain/facts/houseInputAtHand.js'; // TAIL-CLOSE-SRC-4, BAR4-RECORD: one line
 
@@ -170,8 +171,9 @@ function seedOfThisForge() {
   return step > 0 ? seed.slice(0, step) : seed;
 }
 
-/** @param {string | null} [seed] the settlement's own seed, for the draw of what passes through; the forge's own where it is not handed in */
-export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50, grainWithheld = [], /** @type {string | null | ReadonlySet<string>} */ seed = seedOfThisForge()) { // STAPLE BUILD 9, K3 (N-41 point 3 (b)): `grainWithheld`, the rows the staple withheld in a place that lives on a grain it works at home
+/** @param {string | null} [seed] the settlement's own seed, for the draw of what passes through; the forge's own where it is not handed in
+ * @param {ReadonlyArray<string>} [held] the chains a settlement under change had (domain/supply/chainHeld.js); a birth has none */
+export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50, grainWithheld = [], /** @type {string | null | ReadonlySet<string>} */ seed = seedOfThisForge(), /** @type {ReadonlyArray<string>} */ held = []) { // STAPLE BUILD 9, K3 (N-41 point 3 (b)): `grainWithheld`, the rows the staple withheld in a place that lives on a grain it works at home
   const insts = institutions.filter(Boolean);
   /** @type {Readonly<Record<string, unknown>> | null} */
   let facts = null;
@@ -339,7 +341,10 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
         : (primaryCondition === 'depleted' || resourceActive || resourceAvailable || substituteActive ||
            (chain.entrepot && isEntrepotRoute && matchedInsts.length > 0));
 
-      if (!runnable) return;
+      // R2-6: a chain the settlement had goes on while whoever works its raw good stands and has it; a birth holds none
+      const heldOn = !runnable && !chain.entrepot && !PASSING_TRADE[chain.id] && held.includes(chain.id)
+        && goesOnWithoutGround(chain.id, String(resourceKey ?? ''), insts.filter((institution) => matchedInsts.some((pattern) => institutionMatchesProcessor(institution, pattern))), availableResourceKeys, tradeRoute);
+      if (!runnable && !heldOn) return;
 
       // External mill detection: if the settlement has "Access to external mill" but no
       // actual local mill institution, the grain chain functions (food security is real)
@@ -391,13 +396,13 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
         label,
         upstreamChains: chain.upstreamChains || [],
         resourceIcon: chain.resourceIcon,
-        resource: chain.resource,
+        resource: heldOn ? null : chain.resource,
         resourceKey,
         resourceCondition: primaryCondition,
         resourceActive,
         resourceInputKey,
         resourceInputCondition: substituteActive ? 'available' : primaryCondition,
-        resourceInputAvailable: resourceAvailable || resourceActive || substituteActive,
+        resourceInputAvailable: resourceAvailable || resourceActive || substituteActive || heldOn,
         processingInstitutions: matchedInsts,
         outputs: outputs.slice(0, 4),
         services: chain.services,

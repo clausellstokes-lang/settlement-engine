@@ -1764,7 +1764,7 @@ A composed page draws one of each grain, never two.
 1. `[ledger · no crisis: under_siege]` {settlement} sells some of its {resource} raw and leaves the rest of the work to others.
 2. `[visitor · no crisis: under_siege]` {settlement} sends some of its {resource} out unfinished.
 3. `[threshold]` The {chain} from {resource} to {good} is begun here and not finished, for want of one {institution}.
-4. `[street · no crisis: under_siege]` The town takes the easy half of this trade and sells the rest of it to whoever will do the hard half.
+4. `[street · no crisis: under_siege]` The town takes the easy half of the work on its {resource}, and sells it on to whoever will do the hard half.
 5. `[unfolding · crisis: under_siege]` With the roads cut by the siege, {settlement} can no longer send out its {resource}, and what it has stays in the town.
 
 **EXPLOITATION: `partiallyExploited`, nothing exported** *(BAR6-ECON: the twin of the pool above where the export list the Economics tab prints holds nothing: "No significant exports.")*

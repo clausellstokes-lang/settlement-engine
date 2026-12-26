@@ -152,7 +152,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.inst.any-short.5', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
-        welcoming: { text: 'A neighbour let us have some of their {good}.' },
+        welcoming: { text: 'A neighbour let us have some of their {good}.', cardNot: ['digs or grows its own'] },
         transactional: { text: 'What {good} there is goes to whoever pays the most.' },
         cautious: { text: 'Somebody round here is sitting on {good}. I\'ve an idea who.' },
         dismissive: { text: 'Out of {good} again.' },
@@ -161,12 +161,12 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'We\'ve kept everybody on. They sit about, mostly.' },
         transactional: { text: 'We still pay the hands each week for doing nothing.' },
-        cautious: { text: 'If the {good} doesn\'t come soon, people will be let go.' },
+        cautious: { text: 'If the {good} doesn\'t come soon, people will be let go.', cardNot: ['digs or grows its own'] },
         dismissive: { text: 'We all went home early.' },
       } },
     { id: 'SAID.inst.any-short.7', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
-        welcoming: { text: 'It\'s all late, and people have been very good about it.' },
+        welcoming: { text: 'It\'s all late, and people have been very good about it.', cardNot: ['digs or grows its own'] },
         transactional: { text: 'Some of the work can\'t be done for want of {good}.' },
         cautious: { text: 'Half-finished work is piling up in the back.' },
         dismissive: { text: 'We\'re behind on everything.' },

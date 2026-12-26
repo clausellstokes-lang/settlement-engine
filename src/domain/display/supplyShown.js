@@ -46,6 +46,9 @@ import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
 import { chainCardUnderCrisis, chainCrisisKind, mildestKind } from './chainUnderCrisis.js';
 import { STOPPED_WORD, crisisMarkText, crisisOfRow, rowMarkText, rowVentureMark, stoppingCrisesOf, supplyOfHouse, supplyOfRow } from './crisisStoppedRow.js';
 import { ONE_WORDS, SUPPLY_WORDS, cutOff, importsOf, lackOfNeeds, nounsOfNeed, said, storedLack, storedLackSaid } from './supplyLack.js';
+import { fedFromOutside } from './spentGroundSaid.js';
+import { lackForGoods } from './madeOf.js';
+import { chainOutputsShown, houseMakesGoodNamed } from './tradeListDisplay.js';
 import { wareNameOf } from './wareNames.js';
 
 export { ONE_WORDS, SUPPLY_WORDS, rowMarkText, rowVentureMark, supplyOfHouse, supplyOfRow };
@@ -103,20 +106,25 @@ const MILD_FIRST = Object.freeze(/** @type {Lack['state'][]} */ (['bought', 'sho
  * What several institutions come to together: the mildest of what they lack, with the goods of all that lack it so; where a crisis marks every one of
  * them, the mildest of its marks. Null where one works in full, or none is handed in.
  * @param {unknown} settlement @param {ReadonlyArray<Rec>} houses rows of the roster
+ * @param {(house: Rec) => string[]} [goodsOf] the goods of each that are asked about: what else it lacks is not counted (R1 ECONOMY, 8)
  * @returns {{ lack: Supply | null, kind: string | null } | null} one of the two
  */
-export function housesSay(settlement, houses) {
+export function housesSay(settlement, houses, goodsOf = () => []) {
   const s = rec(settlement);
   const crises = stoppingCrisesOf(s);
   /** @type {Supply[]} */ const lacks = [];
   /** @type {string[]} */ const kinds = [];
+  let aside = 0; // who lacks something else alone
   for (const house of houses) {
     const kind = crisisOfRow(s, 'house', house, crises);
-    const lack = kind ? null : supplyOfHouse(s, house.name);
+    const whole = kind ? null : supplyOfHouse(s, house.name), forThese = whole && whole.state !== 'stopped' ? lackForGoods(s, house.name, goodsOf(house)) : undefined;
+    const lack = forThese === undefined ? whole : forThese;
     if (kind) kinds.push(kind);
     else if (lack) lacks.push(lack);
+    else if (whole) aside += 1;
     else if (!rowVentureMark(s, 'house', house)) return null;
   }
+  if (aside > 0 && lacks.length === 0) return null; // each lacks something, and nothing of these goods
   const state = MILD_FIRST.find((x) => lacks.some((lack) => lack.state === x));
   if (state) return { lack: said({ state, nouns: lacks.filter((lack) => lack.state === state).flatMap(({ nouns }) => nouns) }), kind: null };
   const kind = mildestKind(kinds);
@@ -178,11 +186,13 @@ export function chainLineShown(settlement, chain) {
   if (status === '') return { chain: shown, state: null, word: '', mark: null, lack: null };
   const works = /** @type {Record<string, string>} */ (SUPPLY_WORDS)[status] ?? SUPPLY_WORDS.operational;
   const own = status === 'vulnerable' || status === 'impaired' ? said(lackOfChain(s, rec(chain))) : null;
-  const houses = hasGoodsAccount(/** @type {object} */ (s)) ? housesSay(s, workersOf(s, rec(chain))) : null;
+  const { makers, goodsOf } = hasGoodsAccount(/** @type {object} */ (s)) ? makersOf(s, rec(chain)) : { makers: [], goodsOf: undefined };
+  const houses = makers.length > 0 ? housesSay(s, makers, goodsOf) : null;
   if (!own && houses?.kind) return { chain: shown, state: STOPPED_WORD[houses.kind] ?? null, word: '', mark: crisisMarkText(s, houses.kind), lack: null };
   // its own good first, unless its institutions lack more than that; "Transit" and "Magically sustained" hold beside what comes from outside
   const theirs = houses?.lack && (own ? MILD_FIRST.indexOf(houses.lack.state) > MILD_FIRST.indexOf(own.state) : houses.lack.state !== 'bought' || works === SUPPLY_WORDS.running);
-  const lack = theirs ? houses.lack : own;
+  const fed = !own && !houses?.lack && works === SUPPLY_WORDS.running && hasGoodsAccount(/** @type {object} */ (s)) && fedFromOutside(s, rec(shown), goodsNamed(s, rec(chain)));
+  const lack = theirs ? houses.lack : fed ? said({ state: 'bought', nouns: [] }) : own;
   if (!lack) return { chain: shown, state: 'active', word: works, mark: null, lack };
   // what stands still yields nothing (`chainYield.js`)
   const drawn = theirs && lack.state === 'stopped' ? /** @type {C} */ ({ ...shown, status: 'impaired', supply: { state: lack.state } }) : shown;
@@ -198,6 +208,22 @@ export const yieldLabelOf = (line) => (line.state === ONE_WORDS.stopped && chain
 /** The institutions here that work a chain; a road to a neighbour's is none. @param {Rec} s @param {Rec} chain @returns {Rec[]} */
 const workersOf = (s, chain) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (s))
   .filter((h) => !ACCESS_ONLY.test(String(h?.name ?? '')) && arr(chain.processingInstitutions).some((pattern) => institutionMatchesProcessor(h, pattern)));
+
+/** How many outputs a card names. */
+const NAMED = 3;
+/** The goods a chain's card names. @param {Rec} s @param {Rec} chain @returns {string[]} */
+const goodsNamed = (s, chain) => chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (/** @type {unknown} */ (s))).slice(0, NAMED);
+/**
+ * Who makes what a chain's card names, and what that is: whoever only carries, sells or stores it does not make the chain run (R1 ECONOMY, 8). Where none of the card's goods
+ * has a maker among them, all who work the chain. @param {Rec} s @param {Rec} chain @returns {{ makers: Rec[], goodsOf: ((house: Rec) => string[]) | undefined }}
+ */
+function makersOf(s, chain) {
+  const workers = workersOf(s, chain), town = /** @type {Parameters<typeof chainOutputsShown>[1]} */ (/** @type {unknown} */ (s));
+  const goods = goodsNamed(s, chain);
+  const goodsOf = (/** @type {Rec} */ h) => goods.filter((good) => houseMakesGoodNamed(good, String(h?.name ?? ''), town));
+  const makers = workers.filter((h) => goodsOf(h).length > 0);
+  return makers.length > 0 ? { makers, goodsOf } : { makers: workers, goodsOf: undefined };
+}
 
 /** @param {Rec} s @param {Rec} chain one whose status is a lowered one @returns {Lack | null} null: what it needs comes from outside, and the list of imports names none of it */
 function lackOfChain(s, chain) {

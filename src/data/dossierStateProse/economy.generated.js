@@ -6386,8 +6386,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "The town takes the easy half of this trade and sells the rest of it to whoever will do the hard half.",
-          "slots": [],
+          "text": "The town takes the easy half of the work on its {resource}, and sells it on to whoever will do the hard half.",
+          "slots": [
+            "resource"
+          ],
           "vid": 4
         },
         {

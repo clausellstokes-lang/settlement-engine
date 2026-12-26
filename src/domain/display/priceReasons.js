@@ -9,6 +9,7 @@
  * @enforced-by tests/domain/display/priceReasons.test.js
  */
 import { crisisNamedOf } from './crisisStoppedRow.js';
+import { plainlyHad } from '../facts/plainlyHad.js';
 import { wareIsCounted, wareNameOf } from './wareNames.js';
 import { GOODS_TABLE } from '../../data/goodsTable.js';
 import { serviceKindOf } from '../../data/serviceKinds.js';
@@ -91,6 +92,10 @@ export function reasonOnPage(why, settlement, row = {}) {
   if (!ware || rest.length || (cause !== 'outside' && cause !== 'short')) return why;
   if (NOT_MADE_OF[String(row.name ?? '')] === ware) return 'short';
   if (Object.hasOwn(GOODS_TABLE, ware) && GOODS_TABLE[ware].food && serviceKindOf(String(row.name ?? ''), String(row.institution ?? ''))?.kind === 'rooms') return 'food';
+  if (cause === 'short' && plainlyHad(settlement).has(ware)) { // R2-5: the ground gives it; what is short is the iron itself, and of the meat there is nothing to say
+    const known = serviceKindOf(String(row.name ?? ''), String(row.institution ?? ''));
+    return ware !== 'iron_ore' ? null : known?.kind === 'goods' && waresSold(known.entry).includes('bar_iron') ? 'short' : 'short:bar_iron';
+  }
   if (cause === 'short') return why;
   const brought = wareBroughtIn(settlement, ware);
   return brought ? `outside:${brought}` : `little:${ware}`;

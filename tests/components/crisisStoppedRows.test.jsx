@@ -122,7 +122,7 @@ const SHORT_KEEP = [
   ['r2r-town-15', 'services', 'Plain plates, jugs, and storage crocks.'], // a potter clay reaches
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-15; it sells no brick now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   // RE-KEYED 2026-12-25: r2r-town-11 -> town-18; no brick is sold there now; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
-  ['r2r-town-18', 'services', 'Kiln-fired clay bricks for construction.'],
+  ['r2r-town-18', 'services', 'Standard-size fired clay bricks by the cartload.'], // set 2026-12-26: the brickmaker's own row, no longer the potter's
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-village-3 makes no salt now; the first of the family that does
   ['r2s-under_siege-village-74', 'services', 'Raw salt from evaporation, boiling, or mining, for keeping food.'], // RE-AIMED 2026-12-25: "Evaporation, boiling, or mining to produce raw salt." -> this line, by d3583ad1a8; // B06897: the page reads its salt as bought in (no gap line)
   // BAR5-CHAINS (2026-11-16, BRIEF-BAR5 (b), the chair's direction under HW1; re-keyed by identity, the assertion unchanged): the

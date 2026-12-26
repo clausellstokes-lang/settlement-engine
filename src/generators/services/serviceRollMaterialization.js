@@ -24,6 +24,7 @@ import {
   isMaterializedCustomContent,
   nativeSemanticName,
 } from '../../domain/content/customContentSemanticAuthority.js';
+import { idOfHouse } from '../../domain/facts/supplyStory.js';
 import { birthFactsOf } from '../../domain/facts/factsOf.js';
 import { courtHoldersOf, defenceOf } from '../../domain/facts/defence.js'; // BAR6-CRIME (e): the court and the gaol; BAR8-K-WATCH (13a): the court the Legal row prints
 import { drawDeclared, lineText } from '../../domain/facts/drawDeclared.js'; import { SERVICE_DESC_SIBLINGS } from '../../data/institutionServices.js';
@@ -206,6 +207,18 @@ const BOUGHT_CATEGORIES = new Set(['healing', 'lodging', 'food', 'equipment', 't
 const isOwnService = (service, institutionName) => Number(service.p) >= 1
   || serviceDomainOf(service.name, institutionName) === 'religion';
 
+/** Services that two kinds of institution offer, and who of them lives by it: a potter fires a brick beside the pots, a brickmaker nothing else. By catalogue id. */
+const LIVES_BY = Object.freeze({
+  'Fired brick': Object.freeze({ makers: Object.freeze(['brickmaker']), beside: Object.freeze(['potter']) }),
+  'Mercenary hire': Object.freeze({ makers: Object.freeze(['free_company_hall', 'mercenary_quarter']), beside: Object.freeze(['garrison']) }),
+});
+/** Whether this institution lives by a service that stands under one of the others. @param {any} service @param {any} institution @param {any} held the row as it stands */
+function livesByIt(service, institution, held) {
+  const row = Object.hasOwn(LIVES_BY, service.name) ? LIVES_BY[/** @type {keyof typeof LIVES_BY} */ (service.name)] : null;
+  if (!row || service.custom === true || service.source === 'custom' || held.custom === true || isMaterializedCustomContent(institution)) return false;
+  return row.makers.includes(idOfHouse(institution)) && row.beside.includes(idOfHouse({ name: held.institution }));
+}
+
 /**
  * @param {{
  *   buckets:Record<string, Array<Record<string, unknown>>>,
@@ -237,6 +250,8 @@ export function materializeInstitutionServiceRolls(input) {
   const seen = new Set();
   const materializedByIdentity = new Map();
   const ambiguousDefinitionKeys = new Set();
+  /** @type {Array<{ rows: any[], service: any, maker: string }>} */ const madeByAnother = []; // R1 ECONOMY, 10
+  /** @type {Map<string, number>} */ const rowsOfHouse = new Map();
   let criminalByForceAlone = 0; // the criminal rows no roll gave: the overlay after this pass reads the others alone
   // The rolls' own seed: the birth's, which the record holds.
   const rollSeed = serviceRollSeed(input.upkeep?.seed);
@@ -306,6 +321,7 @@ export function materializeInstitutionServiceRolls(input) {
       const leftOutBefore = seen.has(identityKey) && !materializedByIdentity.has(identityKey);
       if (seen.has(identityKey) && !(forced && leftOutBefore)) {
         const materialized = materializedByIdentity.get(identityKey) || [];
+        if (materialized.length > 0 && !forced && livesByIt(service, institution, materialized[0])) madeByAnother.push({ rows: materialized, service, maker: String(institution.name || '') });
         for (const existing of materialized) {
           if (ambiguousDefinitionKeys.has(identityKey)) {
             clearCustomDefinitionIdentity(existing);
@@ -389,6 +405,18 @@ export function materializeInstitutionServiceRolls(input) {
     }
     if (placedRows === 0 && heldBack) {
       place(heldBack.row, heldBack.category, heldBack.identityKey, heldBack.customService, heldBack.service);
+    }
+    rowsOfHouse.set(String(institution.name || ''), placedRows);
+  }
+  // Every roll is made: a service that stands under whoever stood first on the roster goes to whoever lives by it, as that one tells it. A house's only row stays its own.
+  for (const { rows, service, maker } of madeByAnother) {
+    const first = String(rows[0].institution || ''), left = rowsOfHouse.get(first) || 0;
+    const row = left > 1 ? resolveServiceRow(service, facts) : null;
+    if (!row) continue;
+    rowsOfHouse.set(first, left - 1);
+    for (const held of rows) {
+      for (const key of Object.keys(held)) delete held[key];
+      Object.assign(held, projectAvailableService(row, maker));
     }
   }
 

@@ -34,6 +34,8 @@ import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys } from '../resourceSemantics.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
 import { institutionDisplayNameStraightIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 4, unit 2)
+import { SUPPLY_RECIPES } from '../../data/supplyRecipes.js';
+import { gatheredHere } from '../facts/gatheredHere.js';
 import { resourceDisplayName } from './resourceDisplayName.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { exportsAsPrinted, houseMakesGoodNamed, tradeMarkOf } from './tradeListDisplay.js';
@@ -191,7 +193,32 @@ function tradeFinisherHere(s, name) {
 
 /** The live house of the named house's finishing trade (`tradeFinisherHere`'s reading), or undefined. @param {PageRecord} s @param {string} name */
 function tradeFinisherOn(s, name) {
-  return tradeFinisherIn(liveInstitutions(s), name); // BAR5-CHAINS (a): one table, read by identity, with the gap writer
+  return tradeFinisherIn(liveInstitutions(s), name) // BAR5-CHAINS (a): one table, read by identity, with the gap writer
+    ?? (name.toLowerCase() === FINISHERS_OF_TIMBER ? liveInstitutions(s).find((inst) => TIMBER_ENDS_AT.has(idOfHouse(inst))) : undefined);
+}
+/** Who makes an end of timber beside the trades that `FINISHING_TRADES` names: a ship and a carved bowl are finished work (R1 ECONOMY, 6). */
+const FINISHERS_OF_TIMBER = "carpenters' guild", TIMBER_ENDS_AT = new Set(['shipyard', 'river_boatyard', 'woodcarver']);
+
+/** A material that is dug, and the ground it is dug from (R1 ECONOMY, 6). @type {Readonly<Record<string, string>>} */
+const DUG_FROM = Object.freeze({ 'iron ore': 'iron_deposits', 'gold/silver ore': 'precious_metals', gemstones: 'gemstone_deposits', stone: 'stone_quarry', desert_salt: 'desert_salt', hot_springs_mineral: 'hot_springs_mineral' });
+/**
+ * Whether nobody here digs a material nor works it up: no institution wins its ground, none is of a kind or a trade that its chain names. One of a neighbouring
+ * trade (a blacksmith beside gold ore) lifts the record's grade to "partial", and nobody has begun the work.
+ * @param {PageRecord} s @param {unknown} rawResource @returns {boolean} false for a material that no table asks about
+ */
+export function dugByNobody(s, rawResource) {
+  const raw = str(rawResource), ground = Object.hasOwn(DUG_FROM, raw) ? DUG_FROM[raw] : null, entry = ground && chainFor(raw);
+  if (!ground || !entry) return false;
+  const wins = (/** @type {string} */ id) => (/** @type {Record<string, { wins?: ReadonlyArray<string> }>} */ (SUPPLY_RECIPES)[id]?.wins || []).includes(ground);
+  if (liveInstitutions(s).some((inst) => wins(idOfHouse(inst)))) return false;
+  return housesStillNeeded(s, entry[1].processingInstitutions).length === entry[1].processingInstitutions.length && !resourceWorkReading(s, raw).worked;
+}
+/** The institutions here that work a material, by the kinds and the trades its chain names, and whether none of those is missing or one finishes it. @param {PageRecord} s @param {unknown} rawResource */
+export function workersOfMaterial(s, rawResource) {
+  const names = arr(chainFor(str(rawResource))?.[1].processingInstitutions).map(str).filter((n) => !/^access to/i.test(n));
+  const absent = names.filter((n) => !houseOfKindHere(s, n));
+  const houses = names.map((n) => houseOfKindOn(s, n) ?? tradeFinisherOn(s, n)).filter((inst) => inst !== undefined);
+  return { houses: [...new Set(houses)], finished: names.length > 0 && (absent.length === 0 || absent.some((n) => tradeFinisherHere(s, n))) };
 }
 
 /**
@@ -242,7 +269,7 @@ export function resourceWorkReading(s, rawResource) {
   const keys = gapResourceKeys(s, entry ? entry[0] : null);
   const leaf = chainWorksResource(s, keys, spec?.noun);
   const exportsText = arr(s?.economicState?.primaryExports).map(str)
-    .filter((x) => !OTHER_GROUNDS_GOODS.some((o) => norm(x).includes(norm(o)))).map(norm).join('|');
+    .filter((x) => !OTHER_GROUNDS_GOODS.some((o) => norm(x).includes(norm(o))) && gatheredHere(s, x)).map(norm).join('|');
   const sold = !!spec && spec.words.some((w) => holds(exportsText, w));
   const worked = leaf || sold;
   return { modelled: worked || chainModelsResource(s, keys), worked, leaf, sold, keys, good: spec?.noun };
@@ -282,6 +309,7 @@ export function exploitationCardShown(s, card, filed) {
   // P1-a (the chair's second word): a modelled chain idle here, the leaf's house list included: the record bears the
   // leaf out, and the card reads Unexploited (an apothecary working herbs the town buys does not work its ground).
   if (filed !== 'unexploited' && reading.modelled && !reading.worked) return { card, stage: 'unexploited', filed, moved: true };
+  if (filed === 'partial' && dugByNobody(s, card?.rawResource)) return { card, stage: 'unexploited', filed, moved: true }; // R1 ECONOMY, 6
   return { card, stage: filed, filed, moved: false };
 }
 
@@ -442,7 +470,7 @@ export function resourceGapLines(s) {
     // holds a chain on the resource and none of its chains works it (where it holds none, the model is silent).
     const { worked, modelled } = reading;
     const modelledIdle = !worked && modelled;
-    if (/not being processed/.test(str(g.impact))) {
+    if (/not being processed/.test(str(g.impact)) || dugByNobody(s, g.chain)) {
       if (worked) continue;
       push({ chain: null, impact: `No one here works the ${raw} near ${str(s?.name) || 'the place'}.`, severity: str(g.severity) || 'low' });
     } else if (missing.length && !modelledIdle) {

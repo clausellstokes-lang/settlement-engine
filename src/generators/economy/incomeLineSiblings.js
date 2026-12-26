@@ -11,8 +11,8 @@
 
 // BAR8 J-INCOME item 1: the trade's ordinary lines and their reader, in an import-free leaf the printed export may read; re-exported
 // under the same names, so no importer of this module changes
-import { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js';
-export { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf };
+import { ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js';
+export { ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf };
 
 /** The grain line that sells a surplus, and its twin for a town whose own fields do not cover what it eats. */
 
@@ -51,9 +51,7 @@ export const INCOME_LINE_SIBLINGS = Object.freeze({
 // BAR4-CORPUS-ECO (REVIEW-BAR-4 C38176, WEAK: one word): "thriving" said of the smallest income share in every one of the 70
 // towns of the census's 720 that print the line (8aef8e7d4): the degree word goes, the trade and its customers stay.
 export const ALCHEMY_TRADE_LINE = 'Reagents, remedies, and healing potions. People come from nearby settlements to buy them.';
-export const ALCHEMIST_SUPPLEMENTS_LINE = 'Herbal remedies and a few potions, made and sold by the local alchemist.';
 export const ALCHEMY_UNDER_SIEGE_LINE = 'Remedies and healing potions, sold only to the people inside while the siege keeps others out.';
-export const REMEDIES_LINE = 'A small trade in remedies and simple preparations, made here.';
 export const REMEDIES_SHORT_LINE = 'Herbs and reagents are running short, so few remedies are made here.';
 export const GRAIN_BOUGHT_LINE = 'Grain bought in farming country, to be sold again or made into other goods here. It earns only while supplies keep coming.';
 export const WOOL_BOUGHT_LINE = 'Cloth made here from wool that is bought in sheep country. The work stops when the wool does not come.';
@@ -184,6 +182,7 @@ export function trueIncomeDesc(desc, f) {
     case ALCHEMY_TRADE_LINE: case ALCHEMIST_SUPPLEMENTS_LINE:
       if (impaired(['alchemy', 'herbalism'])) return REMEDIES_SHORT_LINE;
       if (!has(/alchemist/)) return REMEDIES_LINE; // an apothecary, a herbalist or a hedge wizard is not an alchemist
+      if (desc === ALCHEMIST_SUPPLEMENTS_LINE && (has(/alchemist quarter/) || !has(/alchemist shop/))) return REMEDIES_LINE; // a quarter is not one alchemist (R1 ECONOMY, 5)
       return desc === ALCHEMY_TRADE_LINE && f.besieged ? ALCHEMY_UNDER_SIEGE_LINE : desc;
     // BAR7-ECON item 1 (8f): an impaired metal chain is not described as working (the cloth line's arm, for metal)
     case LOCAL_ORE_LINE: return !(has(/smith/) || forge) ? '' : impaired(METAL_CHAINS) ? METAL_SHORT_LINE : has(/smith/) ? desc : METAL_WORKED_LINE;

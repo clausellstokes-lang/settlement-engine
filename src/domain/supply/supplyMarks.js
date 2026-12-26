@@ -45,6 +45,9 @@ const WORST_FIRST = Object.freeze(/** @type {SupplyState[]} */ (['stopped', 'sho
 /** Work that goes on without its goods (`makes` of supplyRecipes.js). */
 const GOES_ON = new Set(['defence', 'governance', 'justice', 'worship', 'teaching', 'healing', 'entertainment', 'labour', 'crime']);
 
+/** What goes into a ware by another's hand: a fuller finishes cloth and never dyes it. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+const NOT_ITS_PART = Object.freeze({ fuller: Object.freeze(['dyes']) });
+
 /** The wares these goods count as, each once. @param {ReadonlyArray<string>} goods @returns {string[]} */
 const waresOf = (goods) => [...new Set(goods.flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
 
@@ -110,7 +113,7 @@ function lacksOf(account, grounds, id) {
   };
 
   // What goes into the wares it makes.
-  const inputs = made.map((w) => (account.inputs[w] || []).filter(({ any }) => !any.some((i) => won.includes(i))));
+  const inputs = made.map((w) => (account.inputs[w] || []).filter(({ any }) => !any.some((i) => won.includes(i) || NOT_ITS_PART[id]?.includes(i))));
   // Where an import was taken off, a ware it makes that the place has without it serves in its stead, if its recipe says so: a butcher has the game of his own woods.
   const { barred, absent } = account.plan;
   const served = (/** @type {Lack | null} */ lack) => !!lack && barred?.has(lack.ware) === true

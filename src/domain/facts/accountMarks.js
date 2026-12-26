@@ -12,6 +12,7 @@
  * @enforced-by tests/domain/facts/oneFactForShort.test.js
  */
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { plainlyHad } from './plainlyHad.js';
 import { wareNameOf } from '../display/wareNames.js';
 
 /** @typedef {'stopped' | 'short' | 'bought'} MarkState */
@@ -22,8 +23,11 @@ export function accountMarksOf(record) {
   const marks = /** @type {{ economicState?: { supplyMarks?: unknown } | null } | null | undefined} */ (record)?.economicState?.supplyMarks;
   if (!Array.isArray(marks)) return null;
   const standing = new Set(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).map((i) => i?.name));
-  return marks.filter((m) => m && standing.has(m.house))
-    .map(({ house, state, wares }) => ({ house, state, nouns: (Array.isArray(wares) ? wares : []).map(wareNameOf).filter((noun) => noun !== null) }));
+  const had = plainlyHad(record);
+  return marks.filter((m) => m && standing.has(m.house)).flatMap(({ house, state, wares }) => {
+    const all = Array.isArray(wares) ? wares : [], lacks = state === 'bought' ? all : all.filter((ware) => !had.has(ware));
+    return all.length > 0 && lacks.length === 0 ? [] : [{ house, state, nouns: lacks.map(wareNameOf).filter((noun) => noun !== null) }];
+  });
 }
 
 /**

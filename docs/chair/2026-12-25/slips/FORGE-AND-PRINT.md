@@ -26,7 +26,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
 (async () => {
   const [port, file, out] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
   const st = JSON.parse(fs.readFileSync(file, 'utf8')); const id = 'slip-1';
-  const save = { id, name: st.name, tier: st.tier, timestamp: new Date().toISOString(), settlement: { ...st, id }, campaignState: { phase: 'draft', eventLog: [], locks: {} } };
+  const save = { id, name: st.name, tier: st.tier, timestamp: new Date().toISOString(), settlement: { ...st, id: st.id ?? id }, campaignState: { phase: 'draft', eventLog: [], locks: {} } };
   const auth = { user: { id: 'mock-paid', email: 'paid@example.test', user_metadata: {} }, session: { access_token: 'mock-token' }, tier: 'premium', role: 'user', displayName: 'Cartographer', isFounder: false, needsVerification: false };
   const br = await chromium.launch(); const ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   await ctx.addInitScript(([a, s]) => { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); localStorage.setItem('dnd_settlement_saves', JSON.stringify([s])); }, [auth, save]);

@@ -25,8 +25,8 @@ import { LUXURIES, namesOnly, WARES, WARE_OF_GOOD, waresOfLabel } from './goodsT
 
 /** @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount */
 /** @typedef {{ exports: ReadonlyArray<string>, imports: ReadonlyArray<string> }} TradeLists */
-/** @typedef {{ sold?: (label: string) => boolean, bought?: (label: string) => boolean, wanted?: (label: string) => boolean, unmade?: (label: string) => boolean, struck?: ReadonlyArray<string>, idle?: ReadonlyArray<string>, fill?: boolean, rich?: boolean, feedsItself?: boolean }} MakersOwn the lines that stay whatever the account says, those a power wants, and the names that never join; `fill` false:
- *   nothing joins yet, since a later step still adds to the lists; unmade: only a line that has stopped makes it, so it isn't sold; idle: the wares of a ground nobody
+/** @typedef {{ sold?: (label: string) => boolean, bought?: (label: string) => boolean, wanted?: (label: string) => boolean, unmade?: (label: string) => boolean, gathered?: (label: string) => boolean, struck?: ReadonlyArray<string>, idle?: ReadonlyArray<string>, fill?: boolean, rich?: boolean, feedsItself?: boolean }} MakersOwn the lines that stay whatever the account says, those a power wants, and the names that never join; `fill` false:
+ *   nothing joins yet, since a later step still adds to the lists; unmade: only a line that has stopped makes it, so it isn't sold; gathered: false for a good of the ground that nobody here wins, which isn't sold either; idle: the wares of a ground nobody
  *   digs, which nobody starts to sell; rich: its prosperity is one of the two highest words; feedsItself: it grows nearly all it eats */
 
 /** Goods that only pass through. */
@@ -70,9 +70,11 @@ export function settleTradeLists({ exports, imports }, { goods, plan }, own = {}
   /** @type {Set<string>} */ const bought = new Set();
   const names = (/** @type {Set<string>} */ side, /** @type {string[]} */ wares) => { for (const w of wares) side.add(w); return true; };
 
+  let ungathered = 0;
   const kept = exports.filter((label) => {
     if (PASSES.test(label)) return !namesOnly(label, plan.barred);
     const wares = waresOfLabel(label);
+    if (own.gathered?.(label) === false && !own.sold?.(label)) { ungathered += 1; return false; }
     if (wares.length && own.unmade?.(label) && !own.sold?.(label)) return false;
     const stays = !wares.length || own.sold?.(label) || CAUSE_NAMED.test(label) || wares.some((w) => !dear(w) && (!road || sellsOf(w)));
     return stays && names(sold, wares);
@@ -106,7 +108,8 @@ export function settleTradeLists({ exports, imports }, { goods, plan }, own = {}
       side.add(w);
     }
   };
-  fill(kept, NUM.listLengthSold[plan.size], sold, bought, (w) => goods[w].sold,
+  // a line that nobody here gathers leaves its place empty: nothing begins to be sold for it
+  fill(kept, NUM.listLengthSold[plan.size] - ungathered, sold, bought, (w) => goods[w].sold,
     (w) => goods[w].sold >= NUM.fillSold && !own.unmade?.(nameOf(w)) && !own.idle?.includes(w) && sellsOf(w) && !dear(w) && (w !== 'grain' || goods[w].over >= NUM.fillGrain));
   fill(brought, NUM.listLengthBought[plan.size], bought, sold, (w) => goods[w].bought, (w) => w !== 'grain' && goods[w].bought >= NUM.fillBought && lacksOf(w));
   return { exports: kept, imports: brought };

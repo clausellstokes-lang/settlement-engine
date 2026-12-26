@@ -15,6 +15,9 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 export const CLOTH_SHORT_LINE = 'Little cloth is made here while the cloth trade is short of what it needs.';
 export const CLOTH_WORKED_LINE = 'Cloth is woven or finished here.';
 
+/** The small apothecary share's two lines (`incomeLinesHad.js`). */
+export const ALCHEMIST_SUPPLEMENTS_LINE = 'Herbal remedies and a few potions, made and sold by the local alchemist.';
+export const REMEDIES_LINE = 'A small trade in remedies and simple preparations, made here.';
 /** The lines on the wool of the place and on its catch, which `incomeLinesHad.js` holds against the goods. */
 export const WOOL_LOCAL_LINE = 'Local flocks give the wool. Weavers and fullers here turn it into cloth that sells across the region.';
 export const WOOL_LOCAL_WORKED_LINE = 'Local flocks provide raw wool, and some of it is worked into cloth here.';

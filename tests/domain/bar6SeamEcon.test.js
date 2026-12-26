@@ -51,7 +51,7 @@ describe('SEAM-ECON item 1 (8c.export): a crop the scarce harvest denies is not 
   const GONE = [
     ['bar0-village-famine-rand-27', 'Pressed dates', 'Sacred wood'], // the crops failed (no source named): "Harvest Scarce in the famine." (R11: the palms' good, "Desert grain" before)
     // RE-KEYED 2026-12-25: rand-38 -> rand-66, why: 38 mills no flour for sale now (befb22eda6: a harvest follows its grain land); the lowest of its family with another crop than the row above
-    ['bar0-village-famine-rand-66', 'Dates and fruit', 'Sacred wood'], // was -38: the herds failed; the mark reads the harvest's grain scarce with them
+    ['bar0-village-famine-rand-66', 'Dates and fruit', 'Oasis provisions'], // the sibling set 2026-12-26: nobody there works the grove, so its wood is not sold; // was -38: the herds failed; the mark reads the harvest's grain scarce with them
   ];
   test('each town: the record exports the crop, the page does not; its sibling prints (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(GONE, ([seed, crop, still]) => {

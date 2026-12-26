@@ -30,6 +30,7 @@ import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
+import { chainsHeldOf } from '../supply/chainHeld.js';
 import { passingRootOf } from '../facts/passingHere.js';
 import { decisionUnderForgeNames, makersNamesOf, namesAway, standsAgain, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
 
@@ -201,7 +202,7 @@ function workedAnew(settlement, roster, opts = {}) {
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
   // which wares a good taken off still leaves coming in is asked of the imports the record holds, not of the list this working draws (supply/goodsTownInputs.js :: struckLines)
   const lists = typeof opts.holdTradeLists === 'object' ? opts.holdTradeLists : rec(settlement.economicState);
-  const settings = Array.isArray(rec(config.customTradeGoods).removed) ? { ...config, _importsHeld: lists.primaryImports ?? [] } : config;
+  const settings = { ...config, _chainsHeld: chainsHeldOf(settlement), ...(Array.isArray(rec(config.customTradeGoods).removed) ? { _importsHeld: lists.primaryImports ?? [] } : {}) };
   const again = rec(generateSettlementPipeline(copy(settings), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
   for (const [i, { home }] of homesOfQuarrels(again).entries()) if (made[i]) home.conflicts = made[i].quarrels;
   const worked = rec(settlement.powerStructure).seat ? foldSeat(again, { twin: settlement }) : again;

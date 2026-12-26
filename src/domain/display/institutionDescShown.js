@@ -32,6 +32,8 @@ import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
 import { traditionFloorOf } from '../traditions/traditionFloor.js';
 import { houseLineHeld, inWorshipWords } from './churchWordCultures.js';
+import { isDugOut } from './supplyLack.js';
+import { exportsAsPrinted } from './tradeListDisplay.js';
 import { DESC_CHURCH_TWIN_SETS, twinIdentityOf, twinPresumingNothing } from './institutionDescChurchTwins.js';
 
 /**
@@ -83,17 +85,31 @@ export function institutionDescShown(inst, settlement, options = {}) {
   if (!set) { // SPELLING 3 (B): the one spelling printed for a line the tables know; a custom house's words print as stored
     if (ofItsMaker(inst) && !isKnownDescLine(own, noun)) return own;
     const line = churchLineShown(cultureWordsOf(isKnownDescLine(own, noun) ? line0 : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
-    return isKnownDescLine(own, noun) ? asOffered(descPrintedBritish(line, noun), /** @type {{ name?: unknown } | null} */ (inst)) : line;
+    return isKnownDescLine(own, noun) ? asWorking(asOffered(descPrintedBritish(line, noun), /** @type {{ name?: unknown } | null} */ (inst)), inst, settlement) : line;
   }
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
   const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
-  return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
+  return asWorking(descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun), inst, settlement); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
 }
 
 /** Is this a house of the maker's own making? @param {unknown} inst @returns {boolean} */
 const ofItsMaker = (inst) => { const h = /** @type {{ source?: unknown, isCustom?: unknown, custom?: unknown } | null} */ (inst); return h?.source === 'custom' || h?.isCustom === true || h?.custom === true; };
+
+/** What a mine's or a quarry's line says of its work, and that is no longer so where nothing is left to dig (R1 ECONOMY, 2). */
+const WORKED_WHILE = /, (?:at work|worked) whenever (?:good stone|ore) can be had(?=\.)/;
+/** What a brewery's line says of its sale abroad, and that is no longer so where no ale and no beer is among the exports (R2-6). */
+const SOLD_ABROAD = /(?<=\btaverns) and for (?:sale across the region|regional sale)(?=\.)/;
+/**
+ * A house's line less the clause that the settlement does not bear out today; the line itself is the table's.
+ * @param {string} line @param {{ name?: unknown, desc?: unknown } | null | undefined} inst @param {object} settlement @returns {string}
+ */
+function asWorking(line, inst, settlement) {
+  if (WORKED_WHILE.test(line) && isDugOut(settlement, String(inst?.name ?? ''))) return line.replace(WORKED_WHILE, '');
+  if (!SOLD_ABROAD.test(line)) return line;
+  return exportsAsPrinted(/** @type {Parameters<typeof exportsAsPrinted>[0]} */ (settlement)).some((sold) => /^(?:ale|beer)\b/i.test(sold)) ? line : line.replace(SOLD_ABROAD, '');
+}
 
 /** The three lines' words for letting an animal out. */
 const LETS_ANIMALS = / Rents animals to travellers and merchants with a load to carry\.$|, and hires them out to travellers and merchants who need something to carry a load down the road(?=\.$)| A traveller or a merchant can rent one for the road\.$/;

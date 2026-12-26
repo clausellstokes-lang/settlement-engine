@@ -75,6 +75,8 @@
  */
 import { housesWantingTradeInput, impliedGroundsOnPage } from '../facts/houseInputAtHand.js'; // BAR4-SCENES-2 (HW1): the spent-ground reading's one home; BIRTH-2: the failed venture
 import { CRISIS_NOUN as BARE_NOUNS } from '../crisis/crisisNoun.js';
+import { pastureSpent } from './spentGroundSaid.js';
+import { lacksForService } from './madeOf.js';
 import { FAMILY_NOUN, GROUND_YIELD } from '../facts/supplyStory.js';
 import { MATERIAL_OF } from '../facts/houseKinds.js'; // LEFT-MARKS M7: a house's material, by family // BIRTH-2: the failed venture's mark; BIRTH-3: the whole record's story
 import { crisisOf } from '../facts/crisisKind.js'; import { asThePoolsSpell } from './poolSpelling.js';
@@ -797,12 +799,14 @@ export function supplyOfRow(settlement, kind, row, crises) {
   if (crisisOfRow(s, kind, r, active)) return null;
   if (kind === 'income') return lackOfIncome(s, r, active);
   const lack = supplyOfHouse(s, r.institution);
+  if (r.name === 'Pasturage' && hasGoodsAccount(/** @type {any} */ (s)) && pastureSpent(s)) return said({ state: 'short', nouns: ['pasture'] }); // R2-4: a service of a ground, and of no ware
   if (!lack) return null;
   // an institution of which nothing goes on sells nothing (supply/supplyMarks.js :: supplyMarksOf)
   if (lack.state === 'stopped') return lack;
   // all that a mine or a quarry sells is what it digs
   const depends = isDigging(s, r.institution) || serviceDepends(serviceRowDependence(s, r)) || (!hasGoodsAccount(/** @type {any} */ (s)) && supplyToldShort(s, r.institution));
-  return depends ? lack : null;
+  if (depends) return lack;
+  return hasGoodsAccount(/** @type {any} */ (s)) && lacksForService(s, String(r.institution ?? ''), r.name) ? lack : null; // R1 ECONOMY, 9: the dyer's cloth wants the dyer's dyes
 }
 
 /** The one mark a row prints: a crisis's alone, else a failed venture's, else its lack's; null where it takes none.

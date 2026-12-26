@@ -193,7 +193,7 @@ describe('(3) an institution a reader is not shown', () => {
   test('no page, count, PDF, journal or shared page names or counts its lack', async () => {
     let read = 0;
     for (const settType of ['town', 'city']) {
-      const town = laid(await forgedTown(`said-once-kept-${settType}`, { settType }), 'short', ['iron_ore']);
+      const town = laid(await forgedTown(`said-once-kept-${settType}`, { settType }), 'short', ['charcoal']); // set 2026-12-26: iron ore under a smithy is had, and nobody is told short of it (facts/plainlyHad.js)
       const lacking = town.institutions.filter((i) => supplyOfHouse(town, i.name)?.mark);
       expect(lacking.length, 'anchored: institutions that lack something').toBeGreaterThan(1);
       const kept = lacking[0].name;

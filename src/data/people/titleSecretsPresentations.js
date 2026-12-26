@@ -858,10 +858,10 @@ const ROWS = [
       "The families were told that nobody could have known, and one of the foremen knows better"),
   ], [
     P("transactional", "Stone dust on everything, a hard handshake and a voice used to shouting over picks.",
-      "Sells by the block and the cart, from what the quarry still gives, with half paid before cutting begins."),
+      "Sells by the block and the cart when there is any to sell, with half paid before cutting begins."),
     P("dismissive", "Busy and blunt. Visitors are a danger near the face.",
       "Keeps you at the gate and gives a price."),
-    P("cautious", "Watches the quarry face and the workers more than the visitor.",
+    P("cautious", "Watches the quarry face more than the visitor.",
       "Goes quiet when the accidents come up."),
   ]],
   ["the boat-headman", 198, [

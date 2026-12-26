@@ -391,6 +391,8 @@ import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { chainPrintName } from './chainPrintName.js';
 import { chainAtWork, chainWorksResource, chainsWorking, WORKING_CHAIN_STATUSES } from '../facts/chainWorking.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { gatheredHere } from '../facts/gatheredHere.js';
+import { wentOnWithoutGround } from '../supply/chainHeld.js';
 import { ventureOnPage } from '../facts/supplyStory.js'; // BAR8 J-INCOME item 4: the failed venture's material (read)
 /** The model's own identifiers in the local list (a position and the commodity categories): never a good. */
 const LOCAL_IDENTIFIERS = new Set(['trade access', 'maritime access', 'luxury', 'craft', 'textile', 'herbs', 'fuel', 'precious metal']);
@@ -510,6 +512,7 @@ function pillAsPrinted(raw, side, settlement) {
   const good = fold(mark.label).replace(/_/g, ' ');
   if (NOT_A_GOOD_HERE.has(good)) return null;
   if (side === 'exports' && addedByMaker(settlement, good)) return raw;
+  if (!mark.kinds.includes('transit') && !gatheredHere(settlement, mark.label, { atWork: true })) return null; // R1 (3): nobody here wins or works it
   if (NEVER_MADE_HERE.some((ware) => fold(ware) === good)) return null; // E7: it passes (`withPassingWares` adds it, with its mark), or it is no export
   if (side === 'exports' && mark.kinds.includes('transit') && PASSING_WARES.has(good)) return passingPill(good, mark, settlement);
   const eco = settlement?.economicState || {};
@@ -635,8 +638,8 @@ const MADE_GOOD_ROWS = Object.freeze([
   [['religious services', 'education (basic)', 'sanctuary'], /\bchurch|\bcathedral|\bchapel|\bshrine|\btemple|\babbey|\bmonaster|\bfriary|\bpriest/],
   // guild goods with no guild (rww-village-famine-1: a Shepherd alone)
   [['guild-manufactured goods'], /\bguild/],
-  // barrels need a cooper or a woodworker (rww-village-famine-1: a Thatcher alone)
-  [['barrels and containers'], /\bcooper|\bcarpenter|\bjoiner|wright\b/],
+  // barrels need a cooper (R1 (7), as the export writer has it; rww-village-famine-1: a Thatcher alone)
+  [['barrels and containers'], /\bcooper/],
   // tools, arms and metalwork need a smithy (rww-thorp-plague_onset-1: "metalwork" with no smith)
   [['quality tools and weapons', 'advanced weapons and armor', 'master-crafted weapons', 'weapons and armour', 'basic metalwork', 'metalwork', 'ironwork'], /smith|\bforge|\bmetalwork|\barmou?r|\bweapon/],
   [['fine metalwork and jewelry', 'jewellery', 'cut gemstones'], /\bmetalwork|\bjewel|goldsmith|silversmith|\bgem/],
@@ -646,12 +649,19 @@ const MADE_GOOD_ROWS = Object.freeze([
   // a courthouse stands on the roster; the catalogue gives these three to the Courthouse alone, a Town hall arbitrates)
   [['civil disputes', 'criminal trials', 'notary services'], /\bcourthouse|\bcourt buildings?\b/],
   // leather needs a tannery or a leatherworker (a hamlet's grazing alone tans nothing, rr2s-hamlet-calm-rand-1)
-  [['leather goods', 'boots and shoes', 'tanned leather', 'leather'], /\btann|\bleather|\bcobbler|\bcordwain|\bsaddler|\bfurrier/],
+  [['tanned leather', 'leather'], /\btann|\bleather/],
+  // R1 (7): a tanner's leather is not yet boots, as the export writer has it
+  [['leather goods', 'boots and shoes'], /\bleather|\bcobbler|\bcordwain|\bsaddler/],
   // cloth needs a weaver, a fuller, a dyer or a tailor (a Shepherd spins no cloth, rww-village-famine-1)
-  [['processed textiles', 'finished clothing', 'dyed cloth', 'fine wool cloth', 'fine textiles', 'fulled cloth', 'cloth'], /\bweav|\btextile|\bfuller|\bdyer|\btailor|\bcloth|\bdraper|\bsilk/],
-  // flour needs a mill (a sawmill is none) or a baker; bread a baker
+  // R1 (7): each step of the cloth is its own trade's
+  [['processed textiles', 'fine wool cloth', 'cloth'], /\bweav|\btextile|\bfuller|\bcloth/],
+  [['fine textiles'], /\bweav|\btextile|\btailor|\bsilk|\bluxury goods/],
+  [['fulled cloth'], /\bfuller/],
+  [['dyed cloth'], /\bdyer/],
+  [['finished clothing'], /\btailor|\bseamst/],
+  // flour needs a mill (a sawmill is none) or a baker; bread a baker, and no miller (R1 (7))
   [['milled flour', 'flour and meal', 'flour'], /(?:^|[^a-z])mill(?:s|er|ers)?\b|\bbaker/],
-  [['baked goods'], /(?:^|[^a-z])mill(?:s|er|ers)?\b|\bbaker/],
+  [['baked goods'], /\bbaker/],
   // ── W2-C-LEAVES-12, the chair's rulings (3) and (2b) of 2026-11-14: A GOOD WITH NO MAKER ROW IS NOT PRINTED BY DEFAULT;
   // THE HOUSE THAT FINISHES A GOOD MAKES THAT GOOD. The default read any house of the chain by the first word of its name,
   // so a Mine made "Master-crafted weapons" (the reader's [11], 21 of 21), a Mill brewed beer, "Multiple market squares"
@@ -731,13 +741,14 @@ const MADE_GOOD_ROWS = Object.freeze([
   [['hunting dogs'], /beast trainer|kennel|\bhunter/],
   [['trained falcons'], /beast trainer|falconer/],
   // leather, cloth, bows
-  [['saddles and harness', 'belts and straps'], /\bsaddler|\bleather|\btann|\bcobbler|harness/],
-  [['leather armour'], /\bleather|\btann|\barmou?r/],
+  [['saddles and harness', 'belts and straps'], /\bsaddler|\bleather|\bcobbler|harness/],
+  [['leather armour'], /\bleather|\bcobbler|\barmou?r/],
   [['tailored garments', 'livery and uniforms'], /\btailor|\bdraper|seamst/],
   [['bows and crossbows', 'arrows (sheaf)', 'crossbow bolts', 'hunting equipment'], /\bbowyer|\bfletcher/],
   // metal, stone, clay, wood and fuel: a Mine digs ore, it forges no blade
   [['refined iron ingots', 'pig iron', 'cast iron goods'], /\bsmelt|foundry|ironworks|\bmetalwork/],
-  [['refined ingots', 'assay certificates'], /\bmint\b|\bmetalwork|\bjewel|goldsmith|silversmith|\bassay|\bsmelt/],
+  [['refined ingots'], /\bmint\b|\bassay|\bsmelt/],
+  [['assay certificates'], /\bmint\b|\bmetalwork|\bjewel|goldsmith|silversmith|\bassay|\bsmelt/],
   [['gem appraisal'], /\bjewel|lapidar|\bgem/],
   [['fuel wood'], /charcoal|sawmill|woodcutter|forester/],
   [['structural timber'], /sawmill|sawyer|\bcarpenter|lumber|forester/],
@@ -746,7 +757,7 @@ const MADE_GOOD_ROWS = Object.freeze([
   // boats and ships: the reader's MEDIUM, "Ship construction"/"Ocean-going vessels" with no shipyard
   [['ship construction', 'ocean-going vessels', 'coastal craft'], /shipyard|shipwright/],
   [['river barges', 'fishing boats'], /shipyard|shipwright|boatyard|boatwright/],
-  [['river craft', 'cargo barges'], /shipyard|boatyard|boatwright|\bbarge/],
+  [['river craft', 'cargo barges'], /shipyard|boatyard|boatwright/],
   [['ferries'], /\bferry|boatyard/],
   [['vessel maintenance'], /shipyard|\bdocks?\b|port facilit|harbou?r|boatyard/],
   // trade's own houses
@@ -754,7 +765,7 @@ const MADE_GOOD_ROWS = Object.freeze([
   // (the caravan's trade goods and exotic imports are carried through, not made: no row, so an entrepôt prints them as transit)
   [['overland cargo transport', 'escorted caravan', 'pack animal hire', 'route intelligence', 'overland freight revenue'], /caravan|carriers|pack animal|waystation/],
   [['financial services', 'international banking services'], /\bbank|money ?changer|moneylender/],
-  [['extreme luxury goods'], /luxury goods|\bjewel|goldsmith|\bsilk|\bmetalwork/],
+  [['extreme luxury goods'], /luxury goods|\bjewel|goldsmith|\bsilk/],
 ]);
 /** @type {ReadonlyMap<string, RegExp>} */
 const MADE_GOOD_HOUSES = new Map(MADE_GOOD_ROWS.flatMap(([goods, re]) => goods.map((g) => /** @type {[string, RegExp]} */ ([g, re]))));
@@ -916,6 +927,7 @@ export function houseDoesChainsWork(chain, house) {
  * @returns {boolean}
  */
 function chainMakesHere(c, good, settlement, roster) {
+  if (!gatheredHere(settlement, good, { atWork: true })) return false; // R1 (7): the ground alone yields no planks, pots or salt fish
   const own = roster.filter((n) => !n.startsWith('access to'));
   const heads = (Array.isArray(c.processingInstitutions) ? c.processingInstitutions : []).map((h) => String(h).toLowerCase().split(/[\s(]/)[0]).filter(Boolean);
   const houseRe = MADE_GOOD_HOUSES.get(good);
@@ -1294,7 +1306,7 @@ export function chainStandingOf(chain, settlement) {
   if (!key && !row) return 'house';
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null }} */ (settlement && typeof settlement === 'object' ? settlement : {});
   if (key && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(key)) return 'own';
-  if (c.substituteActive === true) return 'own';
+  if (c.substituteActive === true || wentOnWithoutGround(c)) return 'own';
   const route = String(s.config?.tradeRouteAccess ?? '');
   const ground = /** @type {Record<string, { requires?: unknown, commodities?: unknown }>} */ (/** @type {unknown} */ (RESOURCE_DATA))[key];
   if (Array.isArray(ground?.requires) && ground.requires.includes(route)) return 'own';

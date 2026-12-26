@@ -14,7 +14,7 @@ The joined copy is merged in at 666032f1.
   dealt anew. No name, person, institution, power, number of people or rank moved, and no list of imports.
   Left as it is: a salt works lives on bought salt where its flats are gone, by the table of the owner's (houseInputAtHand.js, RUNS_ON_BOUGHT), and bears a mark once too little comes.
 
-- THE FIRST BATCH OF BOTH LISTS (this commit). "R1" is economy.md, "R2" is again-economy.md. The sweep of all of them: tests/domain/coherence/round1EconomyMusts.test.js.
+- THE FIRST BATCH OF BOTH LISTS (commit 920f1f764f). "R1" is economy.md, "R2" is again-economy.md. The sweep of all of them: tests/domain/coherence/round1EconomyMusts.test.js.
   - R2-1, incomes that say the work needs no trade: cured. A line that calls a good local asks for each good the work needs, by the marks of the account; coal is local only where a mine digs it
     (facts/hadHere.js, display/incomeLinesHad.js, read by economicsCrisisMarks.js). Else the plain line of the same income stands. No new words. Four plain lines moved house, from incomeLineSiblings.js to incomeOrdinaryLines.js.
   - R2-2, a trade shown at work that stands still: cured for the smith, the miller and the baker, in the arrival scene, the dawn work and the warnings to children. The scene keeps the beat it was dealt and takes its twin;
@@ -27,12 +27,36 @@ The joined copy is merged in at 666032f1.
     serviceKinds.js). Refuted part: "more of them than needed" with one house does not occur; it already asks for two.
   - R1-11, care of foundlings: cured, it has no price (serviceKinds.js).
   - R1-13, a market's daily life under a siege: cured by the excludes their neighbours carry; one line of the annex reworded. Left: "It is kept at the weekly market", which speaks of the year's custom and not of today.
+- THE SECOND BATCH OF BOTH LISTS. The sweep of all of them: tests/domain/coherence/round1EconomyGoods.test.js.
+  - R1-2, a house that digs its own goods: cured. Three sayings that speak of a delivery are kept from whoever digs or grows (saidLines.js); the quarry master's two lines reworded, and the older ones are said anew at
+    the print step (linesResaid.js); a mine or a quarry that is dug out loses "worked whenever ... can be had" from its line (institutionDescShown.js). The mine captain's line was right already.
+  - R1-3, goods sold off a ground that nobody gathers: cured by a table of who wins them (data/groundGatherers.js, facts/gatheredHere.js), at the last settling of the lists (settleTradeLists.js, goodsAtSeam.js), on every
+    printed list, and in a person's line of an older save (display/saleNamed.js). The place on the list stays empty: nothing begins to be sold for it. Refuted part: wood, wool, herbs, honey, reeds, dates and camels are what
+    households bring home, by the account's own rule, and stay.
+  - R1-5, one alchemist for a whole quarter: cured (incomeLinesHad.js, incomeLineSiblings.js).
+  - R1-6, half-way work: cured (validationOnPage.js, exportPotentialShown.js). A material that nobody digs or works is told as such; timber that ends as a ship, a barrel or a carved bowl is finished; one line of the annex names its resource.
+  - R1-7, outputs whoever works the chain: cured by the goods' own table of makers (tradeListDisplay.js). Left: "short" does not take a ware off "Produced locally". A house that is short works on with less, by the rule of the
+    third round; only one that has stopped makes none.
+  - R1-8, the mildest mark of all the houses: cured (supplyShown.js, display/madeOf.js). Only a maker of the card's goods makes the chain run, and of its lacks only what goes into those goods is told.
+  - R1-9, a mark that never reaches what the house sells: cured (crisisStoppedRow.js, display/madeOf.js). The service takes its house's words whole. A fuller wants no dyes (supplyMarks.js), and fulled cloth is priced as cloth (serviceKinds.js).
+  - R1-10, a ware filed under the first house: cured for brick and for the hired sword, after every roll and with none moved (serviceRollMaterialization.js); a house's only service stays its own. Left: rope at a chandler, who sells it,
+    and the names that two houses give alike. A saved settlement keeps the row it has until it is changed.
+  - R1-14, export potential: cured (exportPotentialShown.js). No food where too little is grown; no note where a house of the chain is marked.
+  - R2-4, the spent ground still running: cured in the words (display/spentGroundSaid.js). A chain whose raw good is brought in now is "Trade dependent"; the grazing on a bare common is "Short of pasture". Where the card prints a note
+    of magic, the note stands. No price moved.
+  - R2-5, a lack that is none: cured in the marks as the pages read them (facts/plainlyHad.js, accountMarks.js, supplyLack.js, priceReasons.js). No figure moved, no row is new.
+  - R2-6, brewing: cured. After a change a workshop's chain stays while its house stands and has its raw good (supply/chainHeld.js, computeActiveChains.js, houseWorking.js); a birth opens none by it. A brewery says that it sells
+    across the region only where ale or beer is among the exports.
+  - The bound of R1-3 at a birth: 360 births laid beside the first batch. Only the exports, the lines that read them, and the shares of a few incomes that are weighed by the exports differ. No name, person, house or number moved.
+- The page of forging and printing (docs/chair/2026-12-25/slips/FORGE-AND-PRINT.md): its second script keeps the settlement's own id.
 - The order of the chair names three classes as first (the number of people held from the record, the share of an income that hears its trade has stopped, the made and sold goods of a source that is spent, cut off or failed). None of the
   three stands under those numbers in the two economy lists; the last two belong to lane/r2-trade-2026-12-25. Nothing was done for them here beyond the worked-out ground.
 
 ## Files that other lanes hold, and what was changed there
-None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, crisisServices.js, tradeListDisplay.js, foodBalance.js, townEdit/door.js, institutionDescShown.js or defenseDisplay.js.
-- incomeLineSiblings.js: four texts moved to incomeOrdinaryLines.js and are given on from there.
+None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, crisisServices.js, foodBalance.js, townEdit/door.js or defenseDisplay.js.
+- tradeListDisplay.js: rows of the table of makers, one line in each of three functions, two imports.
+- institutionDescShown.js: its two last returns go through one function more (asWorking).
+- incomeLineSiblings.js: six texts moved to incomeOrdinaryLines.js and are given on from there.
 - goodsAccount.js: pushesOfWare (the reason), nothing of what is made or sold.
 - arrivalProse.js: what the smith's, the miller's and the baker's beats ask for, and their twins.
 
@@ -51,6 +75,9 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 74. With the siege closing the road, {settlement}'s market has nobody to sell to but the town's own people, when it is held at all. (the annex, general; reworded)
 75. Curtailed by the revolt. (crisisStoppedRow.js)
 76. Curtailed by the occupiers. (crisisStoppedRow.js)
+77. Sells by the block and the cart when there is any to sell, with half paid before cutting begins. (titleSecretsPresentations.js; reworded)
+78. Watches the quarry face more than the visitor. (titleSecretsPresentations.js; reworded)
+79. The town takes the easy half of the work on its {resource}, and sells it on to whoever will do the hard half. (the annex, economy; reworded)
 
 ## Tests set to the new truth
 - tests/domain/facts/textOf.test.js: the number of beats, for the new twins.
@@ -59,12 +86,20 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 - tests/lint/partyPlacingLines.walker.test.js and tests/lint/siegeLines.walker.test.js: the counts shrink with the market lines that no longer stand under a siege.
 - tests/domain/supply/priceReasons.test.js: the reason of a bakery is its lack, not its hands.
 - tests/pdf/leftPdfReadsTheTabs.test.jsx: the chip reads the printed exports.
+- tests/ui/supplySaidOnce.test.jsx: the lack laid by hand is charcoal, since ore under a smithy is had.
+- tests/domain/bar6SeamEcon.test.js: the sibling that still prints is another good, since nobody there works the grove.
+- tests/components/crisisStoppedRows.test.jsx: the brick is told in the brickmaker's own words.
+- tests/components/economicsChainYieldLabel.test.jsx: one settlement joins the sample; the one card that stood still named planks and barrels that nobody there makes.
+- tests/components/pdfCureRoutes3.test.jsx: the same question asked of a town with weavers and no dyer.
+- tests/design/organicSectionList.test.jsx: the thorp of the drawings sold only relics that nobody digs, so its page has one section less.
 
 ## What this lane moves in the chair's own registers
-- The register of presumed things and the third phase of the sameness test: the new lines stand in them with other words. Both were red on the joined copy, and only their lists differ.
+- The register of presumed things and the third phase of the sameness test: the new lines, and the lines that moved house, stand in them with other words. Both were red on the joined copy, and only their lists differ.
+- src/domain/goods.schema.js: two rows for two new files that read the resources.
+- The register of the annex's wiring (docs/content/wiring-census.json) is made anew.
 
 ## What is next
-R1: 2, 3, 5, 6, 7, 8, 9, 10, 14. R2: 4, 5, 6. Then the fault in docs/chair/2026-12-25/slips/FORGE-AND-PRINT.md, the joined copy once more, and the wide run by name.
+The joined copy once more, the wide run by name, build and start; then the end of both lists.
 
 ## What is red, and why
 Beside the joined copy, no test is newly red. tests/lint/factLayers.walker.test.js is red with the same lines on the joined copy.

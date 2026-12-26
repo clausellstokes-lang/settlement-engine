@@ -88,12 +88,13 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
     window.matchMedia = window.matchMedia || (() => /** @type {any} */ ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
   });
 
-  test('the killswitch cell is its card (Grünbrücke: "Dyed cloth" is a service on offer; the card leaves it off, and so does the cell)', () => {
+  test('the killswitch cell is its card (weavers and a fuller, and no dyer: the card leaves "Dyed cloth" off, and so does the cell)', () => {
     setFlagOverride('pdfVisualChains', false);
-    const town = birth('pdfcure-village-34', 'village');
+    // re-aimed 2026-12-26: Grünbrücke has a dyer and no weaver, so its card names the dyed cloth alone; here weavers and a fuller work, and no dyer
+    const town = birth('pdfcure-town-4', 'town');
     const cells = cellsOf(town);
-    expect(cells).toContain('Fine textiles, Processed textiles'); // RE-AIMED 2026-12-22 (RUN 2, the same order): A to Z
-    expect(cells).toContain('Finished clothing');
+    expect(cells).toContain('Fine textiles, Guild-manufactured goods, Processed textiles'); // RE-AIMED 2026-12-22 (RUN 2, the same order): A to Z
+    expect(cells).toContain('Finished clothing, Tailored garments');
     const textiles = town.economicState.activeChains.find((/** @type {any} */ c) => c.chainId === 'textiles');
     expect(textiles.outputs, 'the record holds it (non-vacuity)').toContain('Dyed cloth');
     expectAbsentWithAnchor(cells.join(' | '), 'Dyed cloth', 'Processed textiles', 'the cells');

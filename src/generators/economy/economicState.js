@@ -701,7 +701,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     depletedResources,
     // Effective magic dial: a dead-magic world is 0 regardless of the slider
     // (mirrors magicLedger) — gates druid/divine/arcane/alchemy substitution.
-    config.magicExists === false ? 0 : (config.priorityMagic ?? 50), /** @type {{ need?: string }} */ (storedStapleOf(_foodRecord)).need === 'substitute' ? [] : (stapleWithheld || []), passing, // STAPLE BUILD 9, K3 (N-41 point 3 (b)): a place that lives on a grain it works at home hands in the rows its staple withheld
+    config.magicExists === false ? 0 : (config.priorityMagic ?? 50), /** @type {{ need?: string }} */ (storedStapleOf(_foodRecord)).need === 'substitute' ? [] : (stapleWithheld || []), passing, /** @type {{ _chainsHeld?: string[] }} */ (config)._chainsHeld, // STAPLE BUILD 9, K3 (N-41 point 3 (b)): a place that lives on a grain it works at home hands in the rows its staple withheld
   ).map(chain => (stapleWithheld?.length ? { ...chain, processingInstitutions: housesNotWithheld(chain.processingInstitutions, stapleWithheld, institutions, worksStapleOf) } : chain)).map(chain => { // STAPLE BUILD 8, K7 (N-33 point 2 (g)): NO STORED LIST OF A CHAIN'S HOUSES NAMES A WITHHELD HOUSE
     const outputs = goodsHeldByFoodRecord(chain.outputs || [], _foodRecord)
       .filter(generationWorldLaw.allowsGeneratedContent);

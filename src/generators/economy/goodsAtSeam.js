@@ -15,6 +15,7 @@ import { trueIncomeDesc } from './incomeLineSiblings.js';
 import { idleWares, settleTradeLists } from '../../domain/supply/settleTradeLists.js';
 import { lacksByHouse, settleLineSupply } from '../../domain/supply/supplyMarks.js';
 import { ventureHouseOf } from '../../domain/facts/houseInputAtHand.js';
+import { gatheredHere } from '../../domain/facts/gatheredHere.js';
 import { familyWord } from '../../domain/facts/supplyStory.js';
 import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js';
 import { generateFoodSecurity } from '../foodGenerator.js';
@@ -79,8 +80,9 @@ const feedsItself = (economicState) => Number(economicState.foodSecurity?.foodRe
  *   nothing joins the lists
  * @param {any} [resourceAnalysis] its gaps name the failed venture, if there is one: neither its material, which lies nowhere near and is not brought
  *   in, nor what nobody else here makes joins a list
+ * @param {boolean} [held] the place is finished, and the lists are laid on it once more: like the last time, what nobody here gathers leaves them
  */
-export function tradeListsAtSeam(ctx, economicState, finished, resourceAnalysis) {
+export function tradeListsAtSeam(ctx, economicState, finished, resourceAnalysis, held = false) {
   const account = finished ?? goodsAccountOf(goodsTownOf(seamRecordOf(ctx, economicState), quietFoodAtSeam(ctx, economicState)));
   const { tier, goodsToggles } = ctx;
   const { exports: added = [], imports: asked = [], transit: _through, removed = [] } = ctx.effectiveConfig.customTradeGoods || {};
@@ -95,8 +97,9 @@ export function tradeListsAtSeam(ctx, economicState, finished, resourceAnalysis)
   const venture = ventureHouseOf({ institutions: ctx.institutions, economicState, resourceAnalysis });
   const failed = venture ? [familyWord(venture.family), ...madeOnlyBy(venture.name, ctx, economicState, account)] : [];
   const stopped = goodsOnlyRefusedChainsMake(economicState.activeChains);
+  const gathered = finished || held ? { gathered: (/** @type {string} */ label) => gatheredHere(ctx, label) } : {};
   const { exports, imports } = settleTradeLists({ exports: economicState.primaryExports || [], imports: economicState.primaryImports || [] }, account, {
-    sold: (label) => makersSale(label) || forced.some((name) => label.toLowerCase().includes(name)),
+    ...gathered, sold: (label) => makersSale(label) || forced.some((name) => label.toLowerCase().includes(name)),
     bought: oneOf(labels.imports || [], asked), wanted: oneOf(economicState.factionWants || []),
     unmade: (label) => stopped.has(label.replace(/\s*\([^)]*\)/g, '').toLowerCase()), struck: [...excluded, ...removed, ...failed], idle: finished ? idleWares(seamRecordOf(ctx, economicState), account) : [], fill: !!finished, rich: RICH.includes(economicState.prosperity), feedsItself: feedsItself(economicState),
   });
@@ -119,7 +122,7 @@ export function heldListsAtSeam(ctx, lists) {
   const { economicState } = ctx;
   Object.assign(economicState, lists);
   if (!hasGoodsAccount(ctx.effectiveConfig)) return;
-  tradeListsAtSeam(ctx, economicState);
+  tradeListsAtSeam(ctx, economicState, undefined, undefined, true);
   incomeSentencesAtSeam(ctx, economicState);
 }
 

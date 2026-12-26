@@ -13,7 +13,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { wareBroughtIn } from '../supply/broughtIn.js';
 import { resourceStateOf } from '../supply/resourceState.js';
 import {
-  CLOTH_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, METAL_WORKED_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE,
+  ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, CLOTH_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, METAL_WORKED_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE,
 } from './incomeOrdinaryLines.js';
 
 /** @typedef {{ config?: Record<string, unknown> | null, economicState?: { primaryExports?: unknown } | null, institutions?: unknown } | null | undefined} Town */
@@ -29,6 +29,8 @@ const coalDug = (town) => {
   return Array.isArray(near) && near.includes('coal_deposits') && resourceStateOf(town?.config, 'coal_deposits') !== 'depleted'
     && liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).some((i) => MINES.has(idOfHouse(i)));
 };
+/** An institution stands here. @param {Town} town @param {string} id the catalogue's */
+const stands = (town, id) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).some((i) => idOfHouse(i) === id);
 /** Something of this name is sold out of the place. @param {Town} town @param {RegExp} name */
 const sold = (town, name) => { const out = town?.economicState?.primaryExports; return Array.isArray(out) && out.some((line) => name.test(String(line))); };
 
@@ -38,6 +40,7 @@ const HELD = Object.freeze({
   [LOCAL_COAL_LINE]: (town) => (coalDug(town) && !lackedHere(town, FUEL) && wareBroughtIn(town, 'bar_iron') !== null ? LOCAL_COAL_LINE : METAL_WORKED_LINE),
   [WOOL_LOCAL_LINE]: (town) => (!hadHere(town, ['wool']) ? CLOTH_WORKED_LINE : lackedHere(town, ['dyes']) || !sold(town, /cloth|textile|wool/i) ? WOOL_LOCAL_WORKED_LINE : WOOL_LOCAL_LINE),
   [WOOL_LOCAL_WORKED_LINE]: (town) => (hadHere(town, ['wool']) ? WOOL_LOCAL_WORKED_LINE : CLOTH_WORKED_LINE),
+  [ALCHEMIST_SUPPLEMENTS_LINE]: (town) => (stands(town, 'alchemist_shop') && !stands(town, 'alchemist_quarter') ? ALCHEMIST_SUPPLEMENTS_LINE : REMEDIES_LINE),
   [FISH_EXPORT_LINE]: (town) => (lackedHere(town, ['salt']) || !sold(town, /\bsalt(?:ed)? fish\b/i) ? FISH_LANDED_LINE : FISH_EXPORT_LINE),
 });
 

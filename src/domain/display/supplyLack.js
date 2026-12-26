@@ -22,6 +22,7 @@ import { hasTradeRouteConnection } from '../tradeRouteSemantics.js';
 import { carriersOf } from './foodCarrier.js';
 import { foodRowShown } from './foodRowShown.js';
 import { gapNounOf } from './houseLack.js';
+import { plainlyHad } from '../facts/plainlyHad.js';
 import { wareNameOf } from './wareNames.js';
 
 /** @typedef {'stopped' | 'short' | 'bought'} SupplyState */
@@ -72,7 +73,9 @@ export function storedLack(stored) {
  * cobbler depends. @param {Rec} s @param {unknown} stored @returns {Lack | null}
  */
 export function storedLackSaid(s, stored) {
-  const lack = storedLack(stored), wares = arr(rec(stored).wares);
+  const named = arr(rec(stored).wares), had = rec(stored).state === 'bought' ? null : plainlyHad(s), wares = had ? named.filter((ware) => !had.has(ware)) : named;
+  if (named.length > 0 && wares.length === 0) return null; // the place plainly has it (R2-5)
+  const lack = storedLack({ ...rec(stored), wares });
   return lack?.state === 'bought' && wares.length > 0 && !wares.some((ware) => wareBroughtIn(s, ware)) ? null : lack;
 }
 

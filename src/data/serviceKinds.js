@@ -486,7 +486,7 @@ export const SERVICE_KINDS = frozen({
     'Malt (surplus)': { ware: 'malt' },
     'Tanned leather': { ware: 'leather' },
     'Rawhide': { ware: 'raw_hides' },
-    'Fulled cloth': { ware: 'finished_cloth' },
+    'Fulled cloth': { ware: 'cloth' }, // a fuller dyes nothing: dyes are the dyer's want (R1 ECONOMY, 9)
     'Dyed cloth': { ware: 'finished_cloth' },
     'Dye materials': { ware: 'dyes' },
     'Pottery and ceramics': { ware: 'pottery' },

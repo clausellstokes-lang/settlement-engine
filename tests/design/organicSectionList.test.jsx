@@ -338,7 +338,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
       expect(doc.querySelectorAll('.lk-f3-jump').length, id).toBe(listed ? 1 : 0);
       expect(doc.querySelectorAll('script').length, id).toBe(listed ? 1 : 0);
     }
-    expect(partsOf('look-f3-economics-thorp').printed).toHaveLength(3);
+    expect(partsOf('look-f3-economics-thorp').printed).toHaveLength(2); // set 2026-12-26: its one export was relics that nobody there digs, so no trade is told of
     expect(partsOf('look-f3-economics-players-city').printed).toHaveLength(4);
     // People: one head; its group labels (the city 7, the thorp 1) are what the list may take.
     const pc = partsOf('look-f3-people-city'); const pt = partsOf('look-f3-people-thorp');
@@ -368,7 +368,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     // entries and one group label); People prints one (its parts are group labels and a fold per person).
     const TABLE = {
       'look-overview-city': 4, 'look-overview-thorp': 4, 'look-f1-overview-city': 4, 'look-f1-overview-thorp': 4,
-      'look-f2-economics-city': 5, 'look-f2-economics-thorp': 3, 'look-f2-economics-players-city': 4, 'look-f2-economics-players-thorp': 3,
+      'look-f2-economics-city': 5, 'look-f2-economics-thorp': 2, 'look-f2-economics-players-city': 4, 'look-f2-economics-players-thorp': 2,
       'look-history-city': 3, 'look-history-thorp': 3, 'look-f1-history-city': 3, 'look-f1-history-thorp': 3,
       'look-people-city': 1, 'look-people-thorp': 1, 'look-notes-city': 3, 'look-notes-thorp': 3,
       'look-institutions-city-a': 0, 'look-institutions-city-b': 0, 'look-institutions-city-c': 0,

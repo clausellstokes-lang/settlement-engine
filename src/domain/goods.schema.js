@@ -94,6 +94,7 @@
  * R | E | identity        | surface | src/domain/display/chainPrintName.js
  * R | E | identity        | surface | src/domain/events/mutateWorld.js
  * R | E | none            | member  | src/domain/facts/fishBoughtIn.js
+ * R | E | none            | member  | src/domain/facts/plainlyHad.js
  * R | E | chains          | direct  | src/domain/region/tradeLinks.js
  * R | E | identity        | surface | src/domain/resourceTerrainCompatibility.js
  * R | l | identity+chains | surface | src/components/admin/usage/pickedNames.js
@@ -111,6 +112,7 @@
  * R | l | chains          | surface | src/domain/display/houseLack.js
  * R | l | chains          | surface | src/domain/display/houseWork.js
  * R | l | none            | member  | src/domain/display/supplyLack.js
+ * R | l | none            | member  | src/domain/display/spentGroundSaid.js
  * R | l | identity        | surface | src/domain/display/tradeListDisplay.js
  * R | l | identity+chains | surface | src/domain/display/validationOnPage.js
  * R | l | identity        | direct  | src/domain/edit/pools.js
