@@ -1,0 +1,84 @@
+// deno-lint-ignore-file no-explicit-any
+/**
+ * The texts of the trial, read by program against the record: (a) the calls: tokens, letters to a token, seconds, limits; (b) every name and every
+ * number of the simulated text is still there, and none was brought in. Beside the names the function's own gate knows it reads the texts
+ * by themselves: whatever a simulated line writes with a capital inside a sentence, and every figure in it, must stand in the new one.
+ * See README.md.
+ */
+import { flag, folder } from './claude.ts';
+import { linesOf } from '../../supabase/functions/generate-narrative/enhancePlan.ts';
+import { namesOfRecord, numbersIn } from '../../supabase/functions/generate-narrative/lineGate.ts';
+import { CHOICE_KEYS, creditsForMicros, ENHANCE_CHOICES, LETTERS_PER_TOKEN, mostARunCostsMicros } from '../../supabase/functions/_shared/enhancePrice.ts';
+import { planEnhancement } from '../../supabase/functions/generate-narrative/enhancePlan.ts';
+import { augmentSummaryWithGrounding, preservationBlockFor, summarizeSettlement } from '../../supabase/functions/generate-narrative/prompts.ts';
+
+const dir = folder();
+const only = flag('tag') ? `.${flag('tag')}.json` : '.json';
+const runs = [...Deno.readDirSync(dir)].filter((e) => e.name.endsWith(only) && /^[\w-]+\.(quick|fine|finest)(\.\w+)?\.json$/.test(e.name))
+  .map((e) => JSON.parse(Deno.readTextFileSync(`${dir}/${e.name}`))).sort((a, b) => a.name.localeCompare(b.name) || a.choice.localeCompare(b.choice));
+
+const plain = (t: string) => t.replace(/⟦(?:entity|pronoun):[^|]+\|([^⟧]+)⟧/g, '$1');
+const holds = (text: string, name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+/** Every word group written as a name inside a sentence: capitals that no sentence begins with. */
+function properIn(text: string): string[] {
+  const out: string[] = [];
+  for (const m of text.matchAll(/(?<=[\p{Ll},;:]['’]?\s(?:the |a |of |to )?)((?:\p{Lu}[\p{L}'’-]+)(?:\s(?:of the |of |the |mac |Ní |de |von )?\p{Lu}[\p{L}'’-]+)*)/gu)) out.push(m[1].replace(/['’]s$/, ''));
+  return out;
+}
+const table: string[] = [];
+const sum = { lost: 0, changed: 0, figures: 0, strangers: 0 };
+const perToken: Record<string, number[]> = {};
+const think: Record<string, Record<string, number[]>> = {};
+const text: Record<string, number[]> = {};
+for (const r of runs) {
+  const s = r.settlement;
+  const d = r.done.result ?? {};
+  const told = JSON.stringify(s) + r.field;
+  const numbersTold = (() => { const n = numbersIn(told); return new Set([...n.figures, ...n.words]); })();
+  const names = namesOfRecord(s);
+  const before = new Map(linesOf(s).map((l) => [l.address, plain(l.text)]));
+  const faults: string[] = [];
+  const strangers = new Set<string>();
+  const whole = linesOf(d).map((l) => plain(l.text)).join('\n');
+  let lines = 0;
+  for (const l of linesOf(d)) {
+    const now = plain(l.text);
+    const was = before.get(l.address);
+    if (was === now) continue;
+    lines += 1;
+    if (was !== undefined) {
+      for (const n of names) if (holds(was, n) && !holds(now, n)) { faults.push(`LOST NAME ${n} @${l.address}${holds(whole, n) ? ' (stands elsewhere)' : ''}`); sum.lost += 1; }
+      const flat = (t: string) => t.toLowerCase().replace(/[’']/g, "'");
+      for (const n of new Set(properIn(was))) if (n !== 'Settlement' && !flat(now).includes(flat(n))) { faults.push(`LOST CAPITAL ${n} @${l.address}`); sum.lost += 1; }
+      const [a, b] = [numbersIn(was), numbersIn(now)];
+      for (const m of was.match(/\d+/g) ?? []) if (!now.includes(m) && !b.words.has(Number(m))) { faults.push(`LOST FIGURE ${m} @${l.address}`); sum.changed += 1; }
+      for (const n of [...a.figures, ...[...a.words].filter((x) => x > 1)]) if (!b.figures.has(n) && !b.words.has(n)) { faults.push(`CHANGED NUMBER ${n} @${l.address}`); sum.changed += 1; }
+    }
+    const b = numbersIn(now);
+    for (const n of [...b.figures, ...[...b.words].filter((x) => x > 12)]) if (!numbersTold.has(n)) { faults.push(`NEW NUMBER ${n} @${l.address}: ${now.slice(0, 160)}`); sum.figures += 1; }
+    for (const p of properIn(now)) if (!told.toLowerCase().includes(p.toLowerCase()) && !p.split(' ').every((w) => told.includes(w))) strangers.add(`${p} @${l.address}`);
+  }
+  sum.strangers += strangers.size;
+  const refused = r.log.filter((x: string) => /refused/.test(x));
+  const at = (kind: string) => r.calls.filter((c: any) => c.kind === kind);
+  const seconds = Math.max(0, ...at('thesis').map((c: any) => c.seconds)) + Math.max(0, ...at('parts').map((c: any) => c.seconds)) + Math.max(0, ...at('reading').map((c: any) => c.seconds));
+  for (const c of r.calls) {
+    (perToken[c.model] ??= []).push(c.letters / c.inputTokens);
+    ((think[r.choice] ??= {})[c.kind] ??= []).push(c.thinkingTokens);
+    for (const key of c.parts.length ? [c.parts.join('+')] : [c.kind]) (text[key] ??= []).push(c.outputTokens - c.thinkingTokens);
+  }
+  const plan = planEnhancement({ settlement: s, summary: augmentSummaryWithGrounding(s, summarizeSettlement(s)), dynamicPreservation: preservationBlockFor(s) });
+  const micros = mostARunCostsMicros(r.choice, plan.calls);
+  const spent = r.calls.reduce((t: number, c: any) => t + c.inputTokens * (r.choice === 'quick' ? 2 : 4) + c.outputTokens * (r.choice === 'quick' ? 10 : 20), 0);
+  table.push(`${r.name.padEnd(11)} ${r.choice.padEnd(7)} lines ${String(lines).padStart(3)}  in ${r.calls.reduce((t: number, c: any) => t + c.inputTokens, 0)}  out ${r.calls.reduce((t: number, c: any) => t + c.outputTokens, 0)} (think ${r.calls.reduce((t: number, c: any) => t + c.thinkingTokens, 0)})  ${seconds.toFixed(0)} s  most $${(micros / 1e6).toFixed(2)} = ${creditsForMicros(micros)} cr  spent $${(spent / 1e6).toFixed(2)}  over ${r.calls.filter((c: any) => c.outputTokens > c.maxTokens).length}  ends ${[...new Set(r.calls.map((c: any) => c.stopReason))].join('/')}  failed ${(r.done.failedFields ?? ['ALL']).join(',') || '-'}  corrected ${r.done.corrected}  refused ${refused.length}`);
+  for (const f of faults) table.push(`    ${f}`);
+  if (strangers.size) table.push(`    names not in the record: ${[...strangers].join('; ')}`);
+  if (Deno.args.includes('--refused')) for (const x of refused) table.push(`    ${x}`);
+}
+console.log(table.join('\n'));
+const span = (a: number[]) => { const b = [...a].sort((x, y) => x - y); return `least ${b[0]?.toFixed(2)} middle ${b[Math.floor(b.length / 2)]?.toFixed(2)} most ${b.at(-1)?.toFixed(2)}`; };
+console.log('\nletters to a token:', Object.entries(perToken).map(([m, a]) => `${m} ${span(a)}`).join('; '), `(the table counts on ${LETTERS_PER_TOKEN})`);
+for (const k of CHOICE_KEYS) if (think[k]) console.log(`thinking at ${k}:`, Object.entries(think[k]).map(([kind, a]) => `${kind} ${span(a)} (room ${ENHANCE_CHOICES[k].room[kind as 'parts']})`).join('; '));
+console.log('text:', Object.entries(text).map(([k, a]) => `${k} ${span(a)}`).join('\n      '));
+console.log('\nSUM', JSON.stringify(sum));
+Deno.exit(0);

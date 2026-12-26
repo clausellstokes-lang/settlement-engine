@@ -53,8 +53,9 @@ export function numbersIn(text: string): { figures: Set<number>; words: Set<numb
   const figures = new Set<number>();
   for (const m of text.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)) figures.add(Number(m[0].replaceAll(',', '')));
   const words = new Set<number>();
-  let total = 0, run = 0, open = false;
-  const end = () => { if (open) words.add(total + run); total = 0; run = 0; open = false; };
+  let total = 0, run = 0, open = false, bare = false;
+  // "a hundred and six" is a number; "a hundred" alone is a turn of speech.
+  const end = () => { if (open && !(bare && (total + run === 100 || total + run === 1000))) words.add(total + run); total = 0; run = 0; open = false; bare = false; };
   for (const token of text.toLowerCase().match(/[a-z]+|[^a-z\s-]+/g) ?? []) {
     const value = WORD_VALUE.get(token);
     if (value !== undefined) {
@@ -62,8 +63,8 @@ export function numbersIn(text: string): { figures: Set<number>; words: Set<numb
       if (open && !(run % 100 === 0 || (run % 100 >= 20 && run % 10 === 0 && value > 0 && value < 10))) end();
       run += value;
       open = true;
-    } else if (token === 'hundred' && open) run = Math.max(1, run) * 100;
-    else if (token === 'thousand' && open) { total += Math.max(1, run) * 1000; run = 0; }
+    } else if (token === 'hundred') { if (!open) { bare = true; open = true; } run = Math.max(1, run) * 100; }
+    else if (token === 'thousand') { if (!open) { bare = true; open = true; } total += Math.max(1, run) * 1000; run = 0; }
     else if (!(token === 'and' && open && run % 100 === 0 && run > 0)) end();
   }
   end();

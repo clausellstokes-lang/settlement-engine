@@ -222,6 +222,12 @@ function capStr(v: unknown, maxLen: number): unknown {
   return v.length > maxLen ? `${v.slice(0, maxLen).trimEnd()}…` : v;
 }
 
+/**
+ * Who a conflict is between. The engine writes the sides as `parties`; `factions` is the older name. Without them the writer was
+ * asked to refine a quarrel and not told whose it is (seen in the trial of 2026-12-26: its lines named nobody).
+ */
+const sidesOf = (c: { factions?: unknown; parties?: unknown } | null | undefined) => c?.factions ?? c?.parties;
+
 function summarizeSettlement(settlement: Record<string, unknown>): Record<string, unknown> {
   const s = settlement as Record<string, any>;
   const ps = s.powerStructure || {};
@@ -259,7 +265,7 @@ function summarizeSettlement(settlement: Record<string, unknown>): Record<string
     conflicts: (ps.conflicts || []).slice(0, 4).map((c: any) => ({
       issue: capStr(c?.issue, CAP_SHORT),
       stakes: capStr(c?.stakes, CAP_SHORT),
-      factions: c?.factions,
+      factions: sidesOf(c),
     })),
     institutions: (s.institutions || []).slice(0, 12).map((i: any) => ({
       name: capStr(i?.name, CAP_NAME),
@@ -613,7 +619,7 @@ Return JSON: { "items": [{ "id": <number>, "desc": "<refined>" }, ...] }. Includ
     extract: (s) => {
       const conflicts = (s.powerStructure?.conflicts || []).slice(0, 8).map((c: any, idx: number) => ({
         id: idx,
-        factions: c?.factions,
+        factions: sidesOf(c),
         issue: c?.issue,
         stakes: c?.stakes,
       })).filter((x: any) => x.issue || x.stakes);
@@ -993,7 +999,7 @@ Return JSON: { "items": [{ "from": "<name>", "to": "<name>", "via": "<name or em
       })).filter((x: any) => x.label);
       if (stressors.length) out.stressors = stressors;
       const conflicts = (s.powerStructure?.conflicts || []).slice(0, 3).map((c: any) => ({
-        factions: c?.factions, issue: c?.issue, stakes: c?.stakes,
+        factions: sidesOf(c), issue: c?.issue, stakes: c?.stakes,
       })).filter((x: any) => x.issue);
       if (conflicts.length) out.conflicts = conflicts;
       const npcs = (s.npcs || []).slice(0, 3).map((n: any) => ({
@@ -1085,7 +1091,7 @@ No preamble, no markdown.`,
         name: i?.name, category: i?.category,
       })).filter((x: any) => x.name);
       const conflicts = (s.powerStructure?.conflicts || []).slice(0, 2).map((c: any) => ({
-        factions: c?.factions, issue: c?.issue,
+        factions: sidesOf(c), issue: c?.issue,
       })).filter((x: any) => x.issue);
       const exports_ = (s.economicState?.primaryExports || []).slice(0, 4);
       const imports_ = (s.economicState?.primaryImports || []).slice(0, 4);
@@ -1317,6 +1323,7 @@ function buildPartsPrompt(
   return `${refinementGrounding(thesis, summary, dynamicPreservationBlock)}
 
 RULES FOR EVERY PART BELOW:
+- Every name and every number that stands in an item must stand in that item's own refined text, word for word: a refined text that drops one is thrown away.
 ${PRESERVATION_RULES}${styled ? `\n\n${HOUSE_STYLE}` : ''}
 ${guidanceBlock(aiGuidance)}
 

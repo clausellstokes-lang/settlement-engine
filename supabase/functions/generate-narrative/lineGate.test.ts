@@ -20,6 +20,7 @@ Deno.test('numbers are read by value, in figures and in words', () => {
   assertEquals(read('2,046 people, 45% and 3.5'), [[2046, 45, 3.5], []]);
   assertEquals(read('forty-five per cent; two hundred and six; three thousand'), [[], [45, 206, 3000]]);
   assertEquals(read('two, three, twenty one'), [[], [2, 3, 21]]);
+  assertEquals(read('a hundred and thirty-nine years; a hundred times; thousands'), [[], [139]]);
   assertEquals(read('nobody answers'), [[], []]);
 });
 

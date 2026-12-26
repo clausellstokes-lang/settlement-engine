@@ -13,7 +13,7 @@ import { deepClone, getByPath, isEmptyPayload, safeJsonParse } from './jsonUtils
 import { stripTokens } from './entityRefWrapper.ts';
 import { faultsOf, type Gate, makeGate, namesOfRecord, plainName } from './lineGate.ts';
 import {
-  buildLastReadingPrompt, buildPartsPrompt, buildThesisPrompt, partsOfAnswer, REFINEMENT_PASSES,
+  buildLastReadingPrompt, buildPartsPrompt, buildThesisPrompt, REFINEMENT_PASSES,
 } from './prompts.ts';
 import type { PassContext, ReadLine } from './prompts.ts';
 import { LETTERS_PER_TOKEN, type PlannedCall } from '../_shared/enhancePrice.ts';
@@ -192,9 +192,19 @@ function strangersIn(key: string, row: any, gate: Gate): string[] {
   return [...faultsOf(gate, row.who), ...(gate.names.some(({ word }) => word.test(row.who)) ? [] : [NOBODY])];
 }
 
-/** The thesis is new text: the gate asks it for everything but a source. */
-export function takeThesis(text: string, gate: Gate): string[] {
-  return faultsOf(gate, text);
+/**
+ * The thesis is new text, with no simulated one to fall back on: it is read sentence by sentence, and one the gate refuses is left out.
+ * Throws where none is left: without a thesis there is no run.
+ */
+export function takeThesis(text: string, gate: Gate): { thesis: string; refused: string[] } {
+  const refused: string[] = [];
+  const kept = text.split(/(?<=[.!?]["'”’]?)\s+/).filter((sentence) => {
+    const faults = faultsOf(gate, sentence);
+    refused.push(...faults);
+    return faults.length === 0;
+  });
+  if (!kept.length) throw new Error(`the thesis was refused: ${refused.join('; ')}`);
+  return { thesis: kept.join(' '), refused };
 }
 
 // ── The record and the last reading ─────────────────────────────────────────

@@ -72,7 +72,7 @@ import {
   stripGuidanceFences, buildThesisPrompt, buildRefinementPrompt, buildProgressionThesisPrompt,
   partsOfAnswer, buildDailyLifePrompt, summarizeSettlement, augmentSummaryWithGrounding, overlayPriorRefinedProse, sanitizeWarMoraleContext,
   sanitizeChronicleContext, preservationBlockFor,
-  DAILY_LIFE_FIELDS, PRESERVATION_RULES, PROGRESSION_AFFECTED_FIELDS, REFINEMENT_PASSES,
+  DAILY_LIFE_FIELDS, PROGRESSION_AFFECTED_FIELDS, REFINEMENT_PASSES,
 } from './prompts.ts';
 import type { PassContext } from './prompts.ts';
 // Re-exported so promptCache.test.ts can keep importing them from ./index.ts.
@@ -820,7 +820,7 @@ async function callClaude(
       };
     }
     text = (Array.isArray(json?.content) ? json.content : [])
-      .filter((b: any) => b?.type === 'text' && typeof b.text === 'string').map((b: any) => b.text).join('').trim();
+      .map((b: { type?: string; text?: unknown } | null) => (b?.type === 'text' && typeof b.text === 'string' ? b.text : '')).join('').trim();
     if (json?.stop_reason !== WHOLE_ANSWER) throw new Error(`the answer ended early (${json?.stop_reason ?? 'no reason given'})`);
     if (!text) throw new Error('the answer holds no text');
     ok = true;
@@ -1136,8 +1136,11 @@ class PriceChanged extends Error {
   constructor(readonly credits: number) { super(`The price is now ${credits} ${credits === 1 ? 'credit' : 'credits'}.`); }
 }
 
+/** As much of a database client as the next question needs. */
+type Asks = { rpc: (fn: string, args?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }> };
+
 /** Whether this account's first enhancement is still free. The staff pay nothing anyway, so they are told no; any doubt is a no. */
-async function freeFirstStands(userClient: any, admin: any, userId: string): Promise<boolean> {
+async function freeFirstStands(userClient: Asks, admin: Asks, userId: string): Promise<boolean> {
   try {
     const { data: staff, error: staffErr } = await userClient.rpc('current_user_is_privileged');
     if (staffErr || staff === true) return false;
@@ -1338,7 +1341,7 @@ export async function handleGenerateNarrative(
       return answer({
         ok: true,
         choices: CHOICE_KEYS.map((key) => ({ key, credits: enhanceCredits(key, calls) })),
-        free: await freeFirstStands(supabaseUser, supabaseAdmin, user.id) ? FREE_FIRST_CHOICE : null,
+        free: await freeFirstStands(supabaseUser as unknown as Asks, supabaseAdmin as unknown as Asks, user.id) ? FREE_FIRST_CHOICE : null,
       });
     }
 
@@ -1350,7 +1353,7 @@ export async function handleGenerateNarrative(
     const enhancePrice = enhancement ? enhanceCredits(enhancement.choice, enhancement.plan.calls) : 0;
     const shownFree = quotedCredits === 0;
     if (enhancement) {
-      const freeHolds = shownFree && enhancement.choice === FREE_FIRST_CHOICE && await freeFirstStands(supabaseUser, supabaseAdmin, user.id);
+      const freeHolds = shownFree && enhancement.choice === FREE_FIRST_CHOICE && await freeFirstStands(supabaseUser as unknown as Asks, supabaseAdmin as unknown as Asks, user.id);
       if (!freeHolds && !(Number.isInteger(quotedCredits) && quotedCredits >= enhancePrice)) throw new PriceChanged(enhancePrice);
     }
 
@@ -2097,11 +2100,11 @@ export async function handleGenerateNarrative(
           // 1. The thesis. Without it there is no run: refundPolicy.ts gives the credits back.
           let thesis: string;
           try {
-            thesis = scrubRegister(await ask(
-              'thesis', buildThesisPrompt(summary, confirmedAiGuidance, confirmedChronicleContext), THESIS_TEXT_TOKENS, partsEnd));
-            const faults = takeThesis(thesis, gate);
-            // The thesis has no simulated text to fall back on, so its faults are told to the log and to the last reading's eye.
-            if (faults.length) console.warn('[generate-narrative] thesis faults', JSON.stringify(faults.slice(0, 8)));
+            const written = await ask(
+              'thesis', buildThesisPrompt(summary, confirmedAiGuidance, confirmedChronicleContext), THESIS_TEXT_TOKENS, partsEnd);
+            const taken = takeThesis(scrubRegister(written), gate);
+            thesis = taken.thesis;
+            if (taken.refused.length) console.warn('[generate-narrative] thesis sentences refused', JSON.stringify(taken.refused.slice(0, 8)));
           } catch (e) {
             const refunded = await settle({ ended: false, made: 0, failed: 0 });
             const aiUsage = aggregateAiUsage(usageTelemetry);
