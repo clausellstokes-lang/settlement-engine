@@ -14,3 +14,6 @@ Read: 96c1c6c6cc to a0b554bb46, by two readers, each point seen in a run. Three 
    Cure: said otherwise where it is printed, as crisisLinesHere.js does for the scene of the siege; the stored line stays.
 
 Left for after the opening: the crisis editor's list says "defends" where the page says "Would defend"; a reader's search finds a house by its stored card.
+
+STOPPED 2026-12-26: the points were written ahead of the lane's end, and its builder had not met them at the newest head seen (b7bf24b622, which is not read). Read again only what is new since the head named at the top, and ask these points first.
+Not asked yet: the shared page and the players' view in a browser; the daily life pools, the cards of houses and the history in places without an occupation; births with a high share of arms.

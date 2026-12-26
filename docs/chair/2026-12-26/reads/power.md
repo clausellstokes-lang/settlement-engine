@@ -14,3 +14,15 @@ What is good: no draw moves (people, houses, powers, shares, ties, past and conf
 8. SHOULD, certain by one reader. src/domain/dossier/powerSupport.js :: houseBacksOnPageOf: a crisis's power is known by its printed name, so a new name alone moves a house behind it; and the seat's own houses are known by category, so a palace backs the creditors. Cure: by the power's stored origin, and by the house's own kind.
 
 Not yet checked: that the raw stored line of a power reaches the list "Who rules" on the change page (rulerChoose.js :: rulerChoicesOf); that kindClaimNotFlat.test.jsx, which compares with the function it tests, would see point 1.
+
+# The second reader: c6f24b4937, the eight points, stopped in the middle
+
+The builder has cured the eight points in c6f24b4937. "POWER END:" had not come. The commit was read by its differences and in few runs. No verdict.
+
+Seen in a run, by one reader, from the functions and not from the printed page:
+9. src/domain/display/governanceAccount.js :: governanceAccountOf, with src/domain/people/seatKeeper.js :: nobodyGoverns. Born with the succession unsettled, then a plague or a siege laid on: "The seat at <place> stands empty, and a regent governs." beside the government "Quarantine Council" or "War Council". No regent stands there. It comes with this commit by its differences; not asked on the joined copy. Cure: a regent is said only where the crisis's government is the Regency.
+10. Point 7 is not closed for a hook typed through the change of a person: src/domain/display/makersWords.js :: isTypedForAPerson. Typed: "Let the rest of the council see the miller get something wrong."; the reader of the lines gives back "Let people see the miller get something wrong.". The mark that the guard asks was not on that person. Not seen on the page, not asked on the joined copy.
+
+A doubt, not shown to be a fault: with the succession unsettled and the ruler taken out, one tie speaks of "the few who smuggle" and another of a hunt "in earnest" against the same power (tieGround.js :: smallCrime asks each pair by itself).
+Held in the few runs made: the head and the book give one line on the government (point 2); under the Regency no tie calls the seat empty (point 4).
+Not asked yet: points 1, 3, 5, 6 and 8 in runs of their own; an occupation, the creditors, a power as strong as the ruler; the list "Who rules" on the change page; the journal and the world export; the shared copy; typed lines on a power or a tie; no page was read whole.

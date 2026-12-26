@@ -12,3 +12,4 @@ One line each, with the lane's name.
 - slips-defence: with the walls taken out the guard's line is said in other words than before; both are true.
 - r2-force: the crisis editor's list says "defends" where the page says "Would defend"; a reader's search finds a house by its stored card.
 - r3-crises: an occupation lifted, a debt laid and the debt lifted leave one line on the debt (three changes in a row).
+- slips-economy: taking out a mill or the docks may deal the whole arrival scene again; "Adventuring and escort" bears no word under a siege.

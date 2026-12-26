@@ -13,3 +13,6 @@ Read: 53b9e60538 and ff4ced4aa5, each point seen in a run; points 1 and 2 stand 
    Cure: one rule for everybody a crisis brings: whoever carries typed words of the maker stays, without the crisis's mark, and is told under "What is left"; everybody else leaves as now.
 
 Left for after the opening: a town that has gone through an occupation lifted, a debt laid and the debt lifted keeps a line on the debt (three changes in a row).
+
+STOPPED 2026-12-26: the points were written ahead of the lane's end, and its builder had not met them at the newest head seen (9bacc8dbf2, whose one new line of source was not read in a run). Read again only what is new since the head named at the top, and ask these points first.
+Not asked yet: the shared copy and the journal; the book beyond a search for the old lines; a maker's words on a power, a note or a conflict through a crisis that comes and goes.
