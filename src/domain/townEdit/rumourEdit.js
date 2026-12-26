@@ -88,7 +88,7 @@ function poolLines() {
  * A choice with those of its texts named that its maker typed (`typed`). A text that says what was stored keeps what was known of it; another is held
  * against what the settlement tells there itself and every rumour suggested for it.
  * @param {Rec} settlement @param {string} id @param {Rec} choice @param {Rec | undefined} was the stored one
- * @param {(choice: Rec) => Rec} alone the overlay that holds a choice and no other @returns {Rec}
+ * @param {((choice: Rec) => Rec) | null} alone the overlay that holds a choice and no other; null for a rumour the settlement tells nothing of itself @returns {Rec}
  */
 function withTyped(settlement, id, choice, was, alone) {
   const fields = /** @type {const} */ (['words', 'truth']).filter((field) => choice[field]);
@@ -100,15 +100,15 @@ function withTyped(settlement, id, choice, was, alone) {
   /** @type {import('../rumors/rumorWords.js').RumorWords | null | undefined} */
   let told;
   const own = (/** @type {'words' | 'truth'} */ field) => {
-    if (told === undefined) told = townRumorWordsOf({ ...s, dmNotes: { rumours: alone(bare) } }).find((w) => w.id === id) ?? null;
+    if (told === undefined) told = !alone ? null : townRumorWordsOf({ ...s, dmNotes: { rumours: alone(bare) } }).find((w) => w.id === id) ?? null;
     return !told ? '' : field === 'words' ? told.telling : `${told.kind}. ${told.so}`;
   };
   /** @type {ReturnType<typeof readyRumoursOf> | undefined} */
   let ready;
   const typed = fields.filter((field) => {
     if (was?.[field] && wordsCompared(was[field], names) === wordsCompared(choice[field], names)) return was.typed?.includes(field);
-    // the suggestions are worked out only for words that are no line of the pools with a name of the settlement in each place for one
-    return isTyped(choice[field], [own(field)], names) && !poolLines()[field].has(wordsCompared(choice[field], names))
+    // the quickest first: a line of the pools with a name of the settlement in each place for one; then what is told here; the suggestions last
+    return !poolLines()[field].has(wordsCompared(choice[field], names)) && isTyped(choice[field], [own(field)], names)
       && isTyped(choice[field], (ready ??= readyRumoursOf(s, id)).map((r) => r[field]), names);
   });
   return typed.length ? { ...choice, typed } : choice;
@@ -157,7 +157,7 @@ function apply(settlement, change) {
     if ('code' in got) return { ok: false, ...got };
     if (!pool && !got.choice.words) return { ok: false, code: 'bad_pool' };
     if (pool && got.choice.line === undefined) return { ok: false, code: 'bad_line' };
-    storedAdded.push(withTyped(settlement, a.id, { id: a.id, ...(pool ? { pool } : {}), ...got.choice }, was, (choice) => ({ edits: {}, added: pool ? [choice] : [] })));
+    storedAdded.push(withTyped(settlement, a.id, { id: a.id, ...(pool ? { pool } : {}), ...got.choice }, was, pool ? (choice) => ({ edits: {}, added: [choice] }) : null));
   }
   const notes = rec(settlement.dmNotes) || {};
   settlement.dmNotes = { ...notes, rumours: { edits: storedEdits, added: storedAdded, ...(removed.length ? { removed: [...removed] } : {}) } };

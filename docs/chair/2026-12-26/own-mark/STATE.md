@@ -22,7 +22,7 @@
   the brand book, 273 with supabase/rollback/273_typed_by_the_maker.down.sql, held on the whole chain (tests/security/typedByTheMaker.pglite.test.js).
 - 273 also restates the maker's own answer on whether the shared copy is up to date: the copy holds no `typed`, so entries are compared with it aside.
 - The columns, measured at 1180 on History, NPCs, Rumours and Economics: signature 1023, eye 1059, quill 1095, the last two the same with it and without it.
-- docs/chair/2026-12-26/own-mark/pictures: History by day and by night (typed, suggested, untouched), NPCs with an added person, two at 402. They leave with the last commit.
+- The photographs were seen by the first chair and are out of the tree again (they stand in the lane's second commit).
 - The first chair's word on the pictures: whoever was added with no house had their role printed twice on their card, by the page as in the sample. It stands once now, on
   NPCs and on the shared page (NPCsTab.jsx); the PDF's lists had it once already. tests/components/roleSaidOnce.test.jsx.
 
@@ -39,5 +39,11 @@
   at present, so nobody meets it.
 - A person's line put back to words the forge wrote for that person alone is known again where it was typed over directly. Where a suggestion was saved in between, those
   words are no longer kept anywhere but in "Undo" and the versions, and typing them out by heart counts as typing.
-- Red before this lane and not of it: tests/security/printedFiguresOnPlayersPage.test.js, "a hidden power has one writer", which finds src/lib/edgeSeeds.js.
+- Red, and of this lane by its order: the pins of the migration number and head (architectureFreshness, docCounts, deployRunbookFreshness, testRatchet's owner-gated row,
+  migrationRehearsal), until 271 and 272 are in and the head's pages are written.
+- Red on the join's own head in the same way, run there to know it: the engine bundle's cases (engineTownChange, engineGenerateRecordOpsRest), appVoice, guideControls,
+  sourceCitationIntegrity, writerReach, storedTitleHonorific127, printedFiguresOnPlayersPage, organicPeopleTowns, dossierWordsHold, ruinFilterRoster by seatKept.js alone.
+- The size check of the build is red as on the join: the first paint is 40 bytes heavier with this lane, 376,979 against 376,939 zipped; its style sheet is the same.
+- Past their 20 seconds beside other work: logMask on the map road (on the join's head too, alone), foodBroughtIn, balanceCodes, houseChosenClauses. Alone, foodBroughtIn and
+  houseChosenClauses are green here. rumourNames' longest case takes 14 seconds where it took 10: it saves hundreds of rumours, and each Save now asks who typed them.
 - A breach of the rules, told at once: one early search over tests/ left out two of the nine files only. None was opened or run, and none was listed.
