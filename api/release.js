@@ -10,7 +10,7 @@
 const RELEASE_PATTERN = /^[a-f0-9]{7,64}$/i;
 
 /** @param {Request} request */
-export default function handler(request) {
+function handler(request) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, {
       status: 405,
@@ -49,3 +49,6 @@ export default function handler(request) {
   });
 }
 
+// THE FORM VERCEL CALLS WITH A `Request`: a default export that has `fetch` (its Node.js runtime's documents name this and the named
+// GET, POST... and no other). A plain function is called with Node's own request and response, and what it returns is thrown away.
+export default Object.assign(handler, { fetch: handler });

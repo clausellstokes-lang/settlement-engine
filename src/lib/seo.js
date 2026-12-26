@@ -51,7 +51,7 @@ function supabaseUrl() {
 
 /**
  * The dynamic OG-card URL for a shared dossier. Points at the og-image edge
- * function, which renders that settlement's coarse public projection as a PNG.
+ * function, which renders that settlement's coarse public projection as a JPEG.
  * Falls back to the static default when the project URL is unavailable.
  * Exported for the lazy per-dossier enricher (seoDossier.js).
  */
@@ -222,7 +222,7 @@ export function siteGraph() {
 /** Set the OG + Twitter image trio (image, dimensions, type, alt) in one place. */
 export function setSocialImage(image, alt) {
   upsertMeta('property', 'og:image', image);
-  upsertMeta('property', 'og:image:type', 'image/png');
+  upsertMeta('property', 'og:image:type', image.includes('/og-image?') ? 'image/jpeg' : 'image/png'); // the drawn card is a JPEG
   upsertMeta('property', 'og:image:width', '1200');
   upsertMeta('property', 'og:image:height', '630');
   upsertMeta('property', 'og:image:alt', alt);
