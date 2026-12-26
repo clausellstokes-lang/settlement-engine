@@ -594,7 +594,7 @@ describe('THE PAINTED ARROW HEADER: the plate slip and the ring tones (the fourt
 
   test('the source spends exactly those tones: INK on PARCH_100, and the three rules by status', () => {
     const menu = READ('src/components/AccountMenu.jsx');
-    expect(menu).toMatch(/background: PARCH_100, border: `1px solid \$\{rule\}`/);
+    expect(menu).toMatch(/background: `var\(--arrow-slip, \$\{PARCH_100\}\)`, border: `1px solid \$\{rule\}`/); // THE DARK LOOK (2026-12-25): by day the slip is PARCH_100; by night the letters stand on the ebony in gold (night.css)
     expect(menu).toMatch(/const rule = isAnon \? GOLD_TXT : isElevated \? SLATE : GREEN;/);
     expect(menu).toMatch(/color: INK, fontFamily: sans, fontWeight: 700/);
   });

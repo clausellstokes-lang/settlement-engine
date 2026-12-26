@@ -39,7 +39,8 @@ const ANCHORS = ['what-this-is', 'who-we-are', 'the-premise', 'how-it-works', 'f
   'when-time-passes', 'how-we-compare', 'examine-it'];
 
 // Shared parts the page shows and does not draw: read apart, as they are drawn for every page.
-const SHARED = 'button, svg, .oc-colophon, [data-under-development-mark]';
+// RE-AIMED 2026-12-26: a button that leads to an address is drawn as a link (primitives/Button.jsx, `href`: "Visit Cnocby"), the site's own button all the same.
+const SHARED = 'button, a.sf-btn, svg, .oc-colophon, [data-under-development-mark]';
 // A property a page's own markup may not carry in the grammar: a size, a stripe or border, a corner, a shadow, a fill.
 const OWN = /^(font-size|border|border-left|border-top|border-bottom|border-right|border-radius|box-shadow|background|background-color|background-image)/;
 
