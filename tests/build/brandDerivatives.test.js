@@ -865,6 +865,14 @@ describe('the card of a link is a page of the site made small, at the size the m
     expect(glowing, "the plaque's rim still glows in the colour of the wood").toBeLessThan(6);
     expect(count(680, 760, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, wax), 'the plaque has lost its seal').toBeGreaterThan(2500);
     expect(count(270, 930, CARD_HEADLINE.top, CARD_HEADLINE.top + CARD_HEADLINE.step * 2, ink), 'the line on the sheet is not in ink').toBeGreaterThan(17000);
+    // its small word hangs from the top of the words beside it and is smaller than they are (the owner, 2026-12-26: "its top pixel is in line");
+    // measured at the G, where no letter of the line above hangs down
+    const second = CARD_HEADLINE.top + CARD_HEADLINE.step;
+    const span = (x0, x1) => { const rows = []; for (let y = second; y < second + CARD_HEADLINE.step; y += 1) if (count(x0, x1, y, y + 1, ink) > 0) rows.push(y); return [rows[0], rows[rows.length - 1]]; };
+    const [small, bold] = [span(280, 392), span(396, 450)];
+    expect(Math.abs(small[0] - bold[0]), `the tops: ${small[0]} and ${bold[0]}`).toBeLessThanOrEqual(1);
+    expect(small[1] - small[0], 'the small word is about seven tenths of the others').toBeGreaterThan(30);
+    expect(small[1] - small[0], 'the small word is about seven tenths of the others').toBeLessThan(42);
     // the ribbon: dark from rim to rim, and on it the one line in gold, clear of the torn head and of the card's foot
     const gold = ([r, g, b]) => r > 150 && g > 110 && r - b > 70;
     expect(CARD_LINE.text).toBe('Our Towns Hold Together. Yours Can Too.');

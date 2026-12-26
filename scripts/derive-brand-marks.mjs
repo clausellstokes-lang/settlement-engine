@@ -256,9 +256,13 @@ export const CARD_ARROW = Object.freeze({ words: Object.freeze(['Freedom', 'Cons
 export const CARD_LINE = Object.freeze({ text: 'Our Towns Hold Together. Yours Can Too.', size: 34, colour: '#D9B566', top: 578, lean: 10 });
 export const CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) });
 
-/** The plaque with the name, cut out of the arrow by its own rim, and under it the card's own line, as wide as the plaque, each centred on the sheet. */
+/**
+ * The plaque with the name, cut out of the arrow by its own rim, and under it the card's own line, about as wide as the plaque, each centred on the
+ * sheet. `light`: the small word of that line, in the light italic, leaning `lean` degrees more than that does by itself, smaller than its
+ * neighbours and hung from the top of their letters (the owner, 2026-12-26); `gap`: the air between it and them.
+ */
 export const CARD_PLAQUE = Object.freeze({ width: 640, top: 176 });
-export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), light: 'For', size: 74, colour: '#1B1408', top: 293, step: 83 });
+export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), size: 74, colour: '#1B1408', top: 293, step: 83, light: Object.freeze({ word: 'For', size: 52, lean: 12, gap: 17 }) });
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
  * See "THE ENCODER IS NOT THE SAME ON EVERY PLATFORM" in the header for why these
@@ -724,17 +728,23 @@ async function main() {
     const set = outlineLine(font, text, size, colour, lean);
     return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), top, left: Math.round(mid - set.width / 2) };
   };
-  // The small word of the headline is set light and leaning beside the bold ones, as old title pages set it; the space after it is its own.
+  /** A line of letters as pixels, with the box its ink fills. */
+  const inked = async (set) => {
+    const { data, info } = await sharp(Buffer.from(set.svg)).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
+    const box = { x0: info.width, x1: 0, y0: info.height };
+    for (let y = 0; y < info.height; y += 1) for (let x = 0; x < info.width; x += 1) if (data[(y * info.width + x) * 4 + 3] > 127) { box.x0 = Math.min(box.x0, x); box.x1 = Math.max(box.x1, x + 1); box.y0 = Math.min(box.y0, y); }
+    return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), ...box };
+  };
+  // The small word of the headline stands light and leaning beside the bold ones, as old title pages set it, its top level with theirs
   const headline = async (text, top) => {
     const { light, size, colour } = CARD_HEADLINE;
-    const runs = text.startsWith(`${light} `) ? [[italic, `${light} `], [lora, text.slice(light.length + 1)]] : [[lora, text]];
-    const sets = runs.map(([font, words]) => outlineLine(font, words, size, colour));
-    let left = Math.round(mid - sets.reduce((sum, set) => sum + set.width, 0) / 2);
-    return Promise.all(sets.map(async (set) => {
-      const at = left;
-      left += set.width;
-      return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), top, left: at };
-    }));
+    if (!text.startsWith(`${light.word} `)) return [await line(text, CARD_HEADLINE, top)];
+    const small = await inked(outlineLine(italic, light.word, light.size, colour, light.lean)), bold = await inked(outlineLine(lora, text.slice(light.word.length + 1), size, colour));
+    const left = Math.round(mid - (small.x1 - small.x0 + light.gap + bold.x1 - bold.x0) / 2);
+    return [
+      { input: small.input, top: top + bold.y0 - small.y0, left: left - small.x0 },
+      { input: bold.input, top, left: left + small.x1 - small.x0 + light.gap - bold.x0 },
+    ];
   };
   const card = await sharp(ground, { raw: { width: CARD.w, height: CARD.h, channels: 3 } })
     .composite([

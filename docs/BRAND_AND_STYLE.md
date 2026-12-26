@@ -1683,7 +1683,8 @@ it, "Living Worlds *For* Game Masters" in ink. Under the card a chat prints the 
 | The arrow | 1588 px of the painting from rim to rim, a quarter smaller than painted | `long: 1588` | `scripts/derive-brand-marks.mjs` |
 | The words on the arrow | Lora bold, 33 px, `#1E0801`, the ink of the painted words | `size: 33, colour: '#1E0801', baseline: 36` | `scripts/derive-brand-marks.mjs` |
 | The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 176 })` | `scripts/derive-brand-marks.mjs` |
-| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408`; the small word "For" in light Lora italic | `light: 'For', size: 74, colour: '#1B1408', top: 293, step: 83` | `scripts/derive-brand-marks.mjs` |
+| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408` | `size: 74, colour: '#1B1408', top: 293, step: 83` | `scripts/derive-brand-marks.mjs` |
+| Its small word "For" | Light Lora italic, 52 px, leaning 12 degrees more than by itself, its top level with the words beside it | `word: 'For', size: 52, lean: 12` | `scripts/derive-brand-marks.mjs` |
 | The line on the ribbon | Lora italic, 34 px, `#D9B566`, leaning 10 degrees more than by itself | `size: 34, colour: '#D9B566', top: 578, lean: 10` | `scripts/derive-brand-marks.mjs` |
 | The ribbon | From 556 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
 
