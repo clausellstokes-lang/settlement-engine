@@ -1,7 +1,7 @@
 Legal
 Privacy policy
 What SettlementForge keeps about you and why, what it leaves out, and how you change or end it.
-Last updated 25 December 2026. Version 3, a draft not yet reviewed by a lawyer.
+Last updated 26 December 2026. Version 3, a draft not yet reviewed by a lawyer.
 Your account and your work
 We deliberately collect little. If you create an account, we keep:
 Your email address and your account settings.
@@ -12,7 +12,7 @@ Your recovery answers, as one-way codes, so that you can get back in.
 Your public name is seen by everyone: on what you share, on your comments, and on a page of your own in the Gallery. Every account has that page, even with nothing shared. A picture you upload stands beside your name on the settlements you share in the Gallery. You can change both under “Profile” in your account.
 The first hundred accounts are also shown to every visitor, by public name and picture, on the page called “The First Hundred”.
 What you save to your account is stored so that you can open it again. What you share leaves out a settlement’s seed, the code it was forged from, and its private settings.
-We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a snapshot. Each is deleted after 30 days. The Chronicle lists every change you make, with what stood there before, for as long as the settlement does. So what you remove from a settlement stays in them. On the site, only you can open them.
+We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every day at 9 a.m. Eastern if the settlement has changed since the last one, one each time you take a snapshot, and two with each enhancement, from before and from after. Each is deleted after 30 days. The Chronicle lists every change you make, with what stood there before, for as long as the settlement does. So what you remove from a settlement stays in them. On the site, only you can open them.
 Pictures you send to Support are kept with your ticket until your account is deleted. Only you and Support can open them. If a message fails to send, its pictures are deleted after about a day.
 How you use the site
 We record which features are used and where people get stuck. That includes which pages you open and for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event; together they keep the site working and let us find and fix problems.
@@ -37,9 +37,9 @@ Crash reports are separate, and neither the switches nor Do Not Track stops them
 What usage and research leave out, and what we do not sell
 Usage events and research never include your private campaign text, your NPCs’ secrets, your personal notes or your private messages. We do not sell your personal data.
 What goes to an AI
-When you use an AI feature, such as enhancement, the content it works on goes to the AI provider that writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so both may receive it.
-What you write under “Enhancement”, in a settlement’s “GM’s Tab”, goes with every enhancement of it.
-Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs, until the settlement or the account is deleted.
+When you use an AI feature, such as enhancement, the content it works on goes to Anthropic, whose AI writes the result.
+What you write under “Enhancement”, in a settlement’s “GM’s Tab”, goes with every enhancement of it. Your GM notes are never sent.
+Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs, until the settlement or the account is deleted. It also keeps two versions of the settlement, from before and from after, for 30 days like every other version.
 Who else handles your data
 Other companies do some of the work:
 Our hosting and database providers run the site and store your account.

@@ -42,7 +42,7 @@
 
 ## OPEN
 - The rest of the tests of the old shape. Mine, not turned yet: the others of tests/store,
-  tests/copy/pins/legal-*. Red and not mine: appVoice.walker (four lines of howto/AboutManifesto.jsx, as on the base). To compare with the base first:
+  most of tests/utils and tests/ui. Red and not mine: appVoice.walker (four lines of howto/AboutManifesto.jsx, as on the base). To compare with the base first:
   pageCensus.walker (P18), beastsGradeOneReader, defenceFactReaders. Not run yet: tests/components after "t", tests/lint from e on, tests/security, most of
   tests/store, tests/ui, tests/utils. Next command: run these through scripts/gate-mutex.sh in parts of about 60, and compare each red one with 4c435c4b26.
 - tests/components/dossierPhoneFloorAllViews.test.jsx holds Summary/Overview at 20, as the joined copy measured it; this lane and its base alone measure 19.

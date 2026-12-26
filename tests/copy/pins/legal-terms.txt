@@ -1,7 +1,7 @@
 Legal
 Terms of service
 The agreement between you and SettlementForge when you use the service: what each owes the other.
-Last updated 25 December 2026. Version 3, a draft not yet reviewed by a lawyer.
+Last updated 26 December 2026. Version 3, a draft not yet reviewed by a lawyer.
 The service
 SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from conditions such as its size and terrain.
 Two parts are optional. One is enhancement: AI writes it from what the simulator made. The other is the Realm, where time passes and your settlements change with it; it is under development.
@@ -29,19 +29,22 @@ Resell or redistribute access to the service as your own.
 If someone sends you a message like that, you can block them and report it, under “Messages” in your account.
 If the same private message or the same comment is sent several times within a day, an automatic check pauses that person’s messages or comments and hides those comments. It opens a ticket with Support in their name, where they can answer, and our staff decide.
 Plans and purchases
-The Pricing page describes the paid plans, the one-time purchases and the credits that enhancement spends. For what each of them includes and costs, that page is the one that counts. Payments are processed by Stripe.
+The Pricing page describes the paid plans and the packs of credits. For what each of them includes and costs, that page is the one that counts. Payments are processed by Stripe.
+Credits are sold in packs, each a single payment, and those you buy never expire. The monthly plan is not open yet; it will bring credits each month. No PDF is sold on its own.
 If you turn on “Auto-reload” in your account, the card of your Cartographer subscription is charged for more credits whenever an AI task leaves your balance below the amount you set, within your monthly cap, until you turn it off.
 Refunds and cancellation
 If you are charged for something you never received, we correct the charge. To ask about billing, or for a refund, email Support. For a refund, write from your account’s email address, include your Stripe receipt, and tell us what happened.
 When a payment is refunded, or your bank takes it back, the credits that came with it go back too. If you have already spent them, they come out of the next credits you get.
+A pack with none of its credits spent can be returned within 14 days of buying it, for its full price: press “Return this pack” in your account, under “Past purchases”. Where the law of your country gives you more, it holds.
 Cancelling your plan
 The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under “Subscription”. Your access then continues to the end of the billing period you have already paid for, and you are not charged again. We do not generally refund part of a month, except where consumer law in your jurisdiction requires it.
 The Privacy policy says what becomes of your saved work after that.
 Enhancement
-Your first enhancement is free, unless you have chosen a fast model under “AI model” in your account. Every other enhancement spends credits, and you are only charged for enhancements you actually receive. If an enhancement fails, its credits are returned automatically, and you keep any text that had already arrived.
-There are two exceptions. The credits are spent if you leave the page, or your connection is lost, after some of the text has arrived, or if the enhancement reached its end with at least half of it written. If credits that should come back do not, write to Support and we will correct the charge.
+An enhancement is paid in credits, and each is paid in full. The price depends on the length of the settlement and on the scribe you choose, and you see it before you order. The credits are taken when you press “Enhance”, and given back if the enhancement fails. If a part of it could not be finished, its share of the credits comes back.
+The work starts at once, so a finished enhancement cannot be returned. It goes on if you leave the page, and the text is kept when it is done. When you change what a text tells of, that text goes back to plain words. If credits that should come back do not, write to Support and we will correct the charge.
+Each enhancement comes with two PDFs, a full one and one for your players, kept under “Exports” for as long as the settlement. Two versions of the settlement, from before and from after, are kept for 30 days.
 Dossier PDF
-One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page you return to. If you are charged and the PDF never arrives, write to Support and we will make it right.
+We no longer sell one settlement’s dossier as a PDF on its own. If you bought one, you downloaded it from the page you returned to after payment. If you were charged and the PDF never arrived, write to Support and we will make it right.
 The PDF stays yours to download again for as long as that settlement is saved. If you delete the settlement, your right to download its PDF goes with it.
 Founder chairs
 A founder holds a chair in the Founders’ Hall, and has all the Cartographer plan’s features for as long as SettlementForge runs. The plan’s monthly credits do not come with a chair. There is nothing to renew or keep paying for, and no plan that can lapse.
