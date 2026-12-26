@@ -35,6 +35,7 @@ const NOT_A_CARD = 'no person\'s card';
 /** The files that need not ask, by the number of their writes and why. @type {Readonly<Record<string, readonly [number, string]>>} */
 const NEEDS_NONE = Object.freeze({
   'src/components/townPages/TownPersonPage.jsx': [4, 'a trial copy for the lister, never stored; the last lays the maker\'s own older words'],
+  'src/components/townPages/saidOnPages.js': [1, 'a copy of what the pages print, read for the names in it and never stored'],
   'src/components/editKit/printedWords.js': [1, 'a trial copy for the reader of the limit, which asks'],
   'src/domain/coherence/hookTruthRecord.js': [3, 'hooks of events, of the outlook and of the order of the place'],
   'src/domain/display/historyShown.js': [1, 'a hook of an event of the past'],
