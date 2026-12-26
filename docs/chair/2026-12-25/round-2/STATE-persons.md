@@ -1,7 +1,7 @@
 # STATE: round 2, persons, ties and voices that deny another page
 
 Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to work is ORDER.md. lane/slips-people-2026-12-25 is merged in at its end,
-and lane/join-7-2026-12-25 up to 9df3f0578b (the round of seven with it).
+and lane/join-7-2026-12-25 up to 9211ccf979 (the round of seven with it).
 
 ## What stands
 
@@ -47,11 +47,23 @@ F. The pins in vite.config.js (above).
 
 ## What is next
 
-The named tests of every file touched, on the merged tree, against the head of lane/join-7-2026-12-25.
+Nothing is left to do on this lane. The owner may strike A to F.
 
 ## What is red, and why
 
-Every red below is red on the start commit too, by the same name; the texts of the list gates were laid side by side as well.
+Every red below is red on lane/join-7-2026-12-25 at the merged commit too, by the same name; the texts were laid side by side as well.
+Run by name on the merged tree: every test that names a file of this lane, every test that reads the whole of src, tests/domain/coherence, tests/domain/townEdit,
+tests/domain/people, and the tests of the pressing line. espionageRiderDormancyFence is green and its number has not moved.
+
+- The files that hold one: appVoice, bar3CorpusGuards, bar5SafetyLawBand, barePopulationComparison, builderModeName, composeStateProse,
+  crisisStoppedRows, defenceFactReaders, dossierStateProseProjection, dossierWordsHold, economicStructure, economicsLedgerProves,
+  economicsNeedSentence, editCorpusRatchet, espionageDormancyFence, factLayers, finalRecordCensus, generationCertificationCorpus,
+  generationForkCensus, generatorGoldenMaster, generatorGoldenMasterLit, goldenViewModel, houseDescEyeClosed, labelJoins, layerBoundaries,
+  magicAudience, nameHeldThroughAssembly, organicHousesTowns, pageClashCensus, pdfCureIncomeMixServed, personRenameReachesSentences,
+  powerEconomyFreshness, powerKindNameReads, powerVerbAgreement, presumedThings, presumptionClasses, priceLines, proseComposed, proseCorpusBytes,
+  proseEntryContradiction, proseWaveGate, proseWiringCensus, rosterFinalUnderHeldRoster, ruinFilterRoster, samenessHideable, searchCardAudience,
+  seedNeverRendered, settlementMapSurfaceAllowlist, sovereigntyLightingContract, stateProseKernel, storedTitleHonorific127, strategyMoveVocabulary,
+  tailNarrativeRows, titleKeyDoor127, troubleHooksPools, voiceMechanics, worldFactRederive, writerReach.
 
 - The recorded settlements (generatorGoldenMaster, dmLayerGoldenIsolation, espionageDormancyFence's driven golden, worldFactRederive's A7, heraldKnowledgeDeskGolden)
   were red before and are not recorded again. What this lane moves in them, laid beside the start commit seed for seed: words, the number of the chosen
@@ -62,13 +74,16 @@ Every red below is red on the start commit too, by the same name; the texts of t
   (src/data/people/dealingsShow.js, secretsOfMoney.js, linesSaidBefore.js) and four rows of titleSecretsPresentations.js whose lines now declare what they need;
   to presumptionClasses one line of dealingsShow.js, and it takes one line out of each of two files.
 - Not moved by this lane at all: domainAnyCast, tuningRegister, seedLoopTotality, samenessCensus, proseComposed, proseEntryContradiction, proseWiringCensus,
-  defenceFactReaders, pageClashCensus.
+  defenceFactReaders, pageClashCensus. The loose types counted in rumorWords.js, rumourEdits.js, personGrounds.js and roots.js came with slips-people.
+- Moved by a little inside a test that was red already: editCorpusRatchet (A3, A7), generationForkCensus (A1), sampleRecords: this lane's words in what they count.
 - Green here and red on the start commit: vendorPdfLazy, dailyLifeOffice (the eager graph), the boot smoke.
 
 ## Where other lanes meet this one
 
 With r1-ties in, two things of that lane were set to the words and rules of this one: the line of a truce in wantsThatFit.js takes the wording the lists have now,
 and two witnesses of a vote line in tests/generators/tailTies2Batch1.test.js are the next hamlets that print it. In linesThatFit.js both sides' asks are asked of every line of a tie.
+Tests set to the new truth, each with its reason beside it: suggestionWords (a pressing line that is a tie's own two sentences is filed once, under the tie),
+bar3PeopleTies and tailTies2Batch1 (hamlets), crisisMovesUnsaid (armed coercion), and one count in presumedThings.shared.mjs (a secret of the grove declares its market).
 Trial merges with slips-people, r1-voices, r1-ties, r1-crisis and r1-magic conflict in powerSays.js, crisisHooks.js, linesThatFit.js and historyShown.js.
 Those looked at are lines that stand side by side: keep both. The census of the wired prose is made anew by its own script.
 
