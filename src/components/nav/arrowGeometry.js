@@ -90,9 +90,9 @@ export const STRIP_W = 2133;
 export const STRIP_H = 182;
 
 /**
- * THE SHAFT BAND: rows [0, 68). The shaft's lower anti-aliased edge wanders over rows 66 to
- * 72 (the first row under half alpha is 67 or 68 in most columns). The header box is this
- * band; everything below it is overhang.
+ * THE SHAFT BAND: rows [0, 68). The wood ends in one straight line, solid through row 65 and
+ * clear from row 66 (the owner, 2026-12-26; it wandered over rows 66 to 72 before), and each
+ * twine hangs a little lower. The header box is this band; everything below it is overhang.
  */
 export const BAND_H = 68;
 
@@ -102,8 +102,8 @@ export const BAND_H = 68;
  */
 export const HANG_H = 110;
 
-/** The arrowhead's lower barb: alpha of 8 or more ends at row 108, so rows [68, 109). */
-export const BARB_HANG_H = 41;
+/** The arrowhead's lower barb: alpha of 8 or more ends at row 107, so rows [68, 108). */
+export const BARB_HANG_H = 40;
 
 /**
  * THE SEAM BETWEEN THE TWO PAINTED LAYERS. The header draws the band and a sticky layer under
@@ -120,7 +120,7 @@ export const BARB_HANG_H = 41;
  * pins where it is not: the nock's tip, the socket's notch and the arrowhead's point), so the
  * two layers paint identical opaque wood over each other and each layer's fractional clip row
  * lies over the other's full coverage. The eight rows are at least 2 CSS px at the smallest
- * scale, and the band's anti-aliased lower edge (rows 64 to 72) is drawn once, by the hang.
+ * scale, and the band's lower edge (rows 63 to 72) is drawn once, by the hang.
  * The header BOX is still the full band, BAND_H: every sticky offset reads that.
  */
 export const SEAM_HANG_FROM = 55;
@@ -128,14 +128,14 @@ export const SEAM_BAND_TO = 63;
 
 /**
  * Row 0 (the page's first row) is opaque wood, alpha 250 or more, across these runs. The
- * gap between them, [1947, 1989), is the painted notch where the arrowhead's upper barb
- * leaves the socket: anti-aliased at its sides and fully transparent across [1962, 1978),
+ * gap between them, [1947, 1986), is the painted notch where the arrowhead's upper barb
+ * leaves the socket: anti-aliased at its sides and fully transparent across [1956, 1985),
  * by the painting.
  * @type {ReadonlyArray<Readonly<{ x0: number, x1: number }>>}
  */
 export const ROW0_OPAQUE = /* @__PURE__ */ Object.freeze([
-  /* @__PURE__ */ Object.freeze({ x0: 82, x1: 1947 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1989, x1: 2056 }),
+  /* @__PURE__ */ Object.freeze({ x0: 60, x1: 1947 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1986, x1: 2061 }),
 ]);
 
 /**

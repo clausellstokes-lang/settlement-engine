@@ -110,7 +110,7 @@ wax are the same everywhere.
 | `public/brand/arrow/arrow-strip-night.webp` | 2133 × 182 | The arrow by night: ebony, gold letters, blue twine. | The head of every page in the dark look. |
 | `public/brand/arrow/arrow-filler-night.webp` | 372 × 70 | The same piece of wood in ebony. | Between the bindings in the dark look. |
 | `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px), and the printed cover: beside the name and small at the foot. |
-| `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. On the card of a link it is cut out along its own rim. |
+| `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | For the press. No page draws it by itself; in the head it is part of the arrow. On the card of a link it is cut along its brass, with nothing of the wood. |
 | `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
 | `public/brand/ribbon/ribbon-shadow.png` | 216 × 96 | The ribbon's shadow. | With the ribbon. |
@@ -1668,7 +1668,7 @@ menu and its plates. Four of its twines stay: one behind the feather, one at the
 shaft into three equal lengths. Each length carries one word: "Freedom", "Consequence", "Exploration". They stand on the
 card alone. Across its foot lies the dark ribbon with its torn head, and on it, in gold, "Our Towns Hold Together. Yours
 Can Too." Between them, on one skin of vellum, lies the Realm's table under a slight veil of the paper's tone, and on it a
-sheet whose edge fades out softly. On the sheet stand the plaque and, as wide as it, "Living Worlds For Game Masters" in ink.
+sheet whose edge fades out softly. On the sheet stand the plaque and, as wide as it, "Living Worlds *For* Game Masters" in ink.
 Under the card a chat prints the title "Forge your next world today!".
 
 | What | Value | Rule | File |
@@ -1681,7 +1681,7 @@ Under the card a chat prints the title "Forge your next world today!".
 | The grain, under the painting too | 3 times a page's own, since a card is shown small | `CARD_GRAIN = 3` | `scripts/derive-brand-marks.mjs` |
 | The words on the arrow | Lora bold, 35 px, `#1E0801`, the ink of the painted words | `size: 35, colour: '#1E0801', baseline: 45` | `scripts/derive-brand-marks.mjs` |
 | The plaque | 640 px wide, a little over half the card | `CARD_PLAQUE = Object.freeze({ width: 640, top: 186 })` | `scripts/derive-brand-marks.mjs` |
-| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408` | `size: 74, colour: '#1B1408', top: 303, step: 83` | `scripts/derive-brand-marks.mjs` |
+| The line on the sheet | Lora bold, 74 px, two lines, `#1B1408`; the small word "For" in light Lora italic | `light: 'For', size: 74, colour: '#1B1408', top: 303, step: 83` | `scripts/derive-brand-marks.mjs` |
 | The line on the ribbon | Lora italic, 34 px, `#D9B566`, leaning 10 degrees more than by itself | `size: 34, colour: '#D9B566', top: 578, lean: 10` | `scripts/derive-brand-marks.mjs` |
 | The ribbon | From 556 px down, `#1B1408` on the left to `#2C2210` on the right | `CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise: 'card:ribbon:1', waves: Object.freeze([40, 160]), tones: Object.freeze(['#1B1408', '#2C2210']) })` | `scripts/derive-brand-marks.mjs` |
 

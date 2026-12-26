@@ -21,17 +21,18 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "789f281b2e0574a89ff11ba8c664320941f1db97a65b8bd384e23344125638ff",
+    "scripts/derive-brand-marks.mjs": "88e62426c9103f9911aa61f99ba15a9c0557180f1ae927120e87998c820bbe9b",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "c1fa225bfd5c9a1a4503305f8f41240ff83d23a0356a2c534481c0a9e2ce7671",
-    "public/brand/arrow/arrow-strip.webp": "d97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1",
+    "scripts/ai-media-provenance.json": "1d7d35025e673d04ed0b404bf681fac1e8d0eab624ece0ce4f377dfa2b18bc69",
+    "public/brand/arrow/arrow-strip.webp": "136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9a84078",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
     "public/fonts/Lora-Italic.ttf": "e51e2370c9e378fa337f4ac9f6f0fca8d5f4d147da191f33063a90011f3a58c8",
     "scripts/lib/skinNoise.mjs": "b066daee5be38d4c1c0579163e096779d111436defa583fb1e5127a76a0b325e",
-    "scripts/lib/arrowPlates.mjs": "a37685a9ce554e23960af1297218141b2cc54df8a3a8e1121f4f516ed7afd650",
+    "scripts/lib/arrowPlates.mjs": "3efa81729e84dab6cdd93dc87f44a75af55dccb91c98ee16b9fe2c9db2c4e5ad",
+    "scripts/lib/namePlate.mjs": "0a1ff5e948b9175ae43266c12fe1e5e3769cedee9c38cb13235a58659a128873",
     "scripts/lib/bareArrow.mjs": "f6b12737af5483f283804a72c9fa96b7c2da5e3684ebf75382cecb49b75d856b",
-    "public/brand/arrow/arrow-filler.webp": "cb79ed1f6eee394daa2c01e8510d2ff0faa7883ad74a821dfc2beb41e9331a85",
+    "public/brand/arrow/arrow-filler.webp": "1c61eadaf26fc5538d494e90fe64d28e4e555e06b613b96ab15af36c0387687a",
     "public/backgrounds/realm-table.jpg": "530e68d2f12bd4caf12aafdfbbbf16d28fdb15dbca8e87ba109abca71a4d0c01",
     "public/textures/vellum-tone.png": "1204a31ee344ef49f75947143dff8f5d3307a7e86a49cfe555f6836fceb1def7",
     "public/textures/vellum-hair.png": "eb1764fdca82c253f33245062ce529f36d57138e7b8c22b9ce3c25130154191c",
@@ -43,8 +44,8 @@
       "bytes": 43591
     },
     "public/brand/plaque.png": {
-      "sha256": "9fd02c5ea593ef881bc555dfe7fd14d54fa74050b3b7559d43738464eff1ed37",
-      "bytes": 50480
+      "sha256": "f4baf43709625202a816891efdd26f343ee9aa20851c94ddc0aa24246e330d7a",
+      "bytes": 50527
     },
     "public/favicon-32.png": {
       "sha256": "6f94f1499fe75a04e5edf78621d20b059d8d2018fbc9b2cb0dafa39583745fd5",
@@ -71,8 +72,8 @@
       "bytes": 34213
     },
     "public/og-craft.png": {
-      "sha256": "a93753e281c527176263b54b9407e0f83a0c2713d39b5582cbcc8afdfc88f8a6",
-      "bytes": 490846
+      "sha256": "283a023654b9438ccb5067fd951e4c4813bc4f345ae150e5d975dc4ad9e227a4",
+      "bytes": 489061
     }
   }
 }

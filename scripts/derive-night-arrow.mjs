@@ -29,7 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { BINDINGS, SLOT_TONE, WOOD_RUNS } from '../src/components/nav/arrowGeometry.js';
 import { buildXmpPacket, injectWebpXmp } from './inject-ai-provenance.mjs';
-import { BLANK_PLATE, NAME_PLATE, cover } from './lib/arrowPlates.mjs';
+import { BLANK_PLATE, NAME_PLATE, brassOf, cover } from './lib/arrowPlates.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -190,7 +190,7 @@ export function nightOf(strip, filler) {
 
       // the plates
       const plate = [NAME_PLATE, BLANK_PLATE].find((q) => x > q.from && x < q.to);
-      const over = plate ? cover(plate.rim, x, y) : 0;
+      const over = plate ? brassOf(plate, x, y) : 0;
       if (over) {
         let metal = day.map((v, k) => v * DIMMED[k]);
         const from = Math.hypot(x + 0.5 - SEAL.x, y + 0.5 - SEAL.y);

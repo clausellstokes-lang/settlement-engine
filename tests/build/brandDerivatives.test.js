@@ -79,6 +79,7 @@ import sharp from 'sharp';
 
 import HouseDevice, { HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
+import { namePlate } from '../../scripts/lib/namePlate.mjs';
 import {
   CARD, CARD_ARROW, CARD_HEADLINE, CARD_LINE, CARD_PLAQUE, CARD_RIBBON, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, FILLER, HOT_WAX,
   MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE, cardRibbon, cardSheet,
@@ -99,7 +100,7 @@ const register = JSON.parse(readFileSync(join(ROOT, 'scripts', 'ai-media-provena
  * below is a guess about pixels that no longer exist, and this is the arm that
  * says so first.
  */
-const STRIP_SHA256 = 'd97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1';
+const STRIP_SHA256 = '136ef477dc1ac605412f3d8b2ae82beca284ca28b8fd23eafe674db5a9a84078';
 
 /** Every file the derivation writes, repo-relative, in the script's own order. */
 const DERIVED = Object.freeze([
@@ -822,12 +823,36 @@ describe('the card of a link is a page of the site made small, at the size the m
     const mid = CARD.w / 2;
     expect(count(mid - CARD_PLAQUE.width / 2, mid + CARD_PLAQUE.width / 2, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, brass), 'the plaque is not on the card').toBeGreaterThan(24000);
     expect(count(380, 690, CARD_PLAQUE.top + 18, CARD_PLAQUE.top + 80, ink), 'the plaque has lost its letters').toBeGreaterThan(2500);
+    // cut along its brass (the owner, 2026-12-26: "leaking some of the arrow you cut it from", "cutting off parts of the plaque itself"):
+    // outside the brass's own line the piece is clear but for the openwork, and the openwork stands whole over head and foot
+    const strip = await sharp(join(ROOT, STRIP)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const piece = namePlate({ data: strip.data, width: strip.info.width, height: strip.info.height }, CARD_PLAQUE.width);
+    const shown = (x, y) => piece.data[(y * piece.width + x) * 4 + 3], scale = piece.width / 378;
+    const over = [], under = [];
+    for (let x = 0; x < piece.width; x += 1) {
+      let top = 0; while (top < piece.height && shown(x, top) < 128) top += 1;
+      let foot = piece.height - 1; while (foot > 0 && shown(x, foot) < 128) foot -= 1;
+      over.push(top); under.push(foot);
+    }
+    const [a0, b0] = [piece.width * 0.3, piece.width * 0.7].map(Math.round), middle = Math.round(piece.width * 0.468);
+    expect(Math.min(over[a0], over[b0]) - over[middle], 'the openwork at the head is cut off').toBeGreaterThan(2.2 * scale);
+    expect(under[middle] - Math.max(under[a0], under[b0]), 'the openwork at the foot is cut off').toBeGreaterThan(2.2 * scale);
+    const woody = ([r, g, b]) => r - g > 0.42 * r && r > 110 && b < g; // lit wood; the brass's own shade is a darker brown
+    let wooden = 0;
+    for (let x = 0; x < piece.width; x += 1) for (const y of [over[x], over[x] + 1, under[x] - 1, under[x]]) if (y >= 0 && y < piece.height && woody([0, 1, 2].map((c) => piece.data[(y * piece.width + x) * 4 + c]))) wooden += 1;
+    expect(wooden, 'wood of the arrow stands along the edge of the plaque').toBe(0);
+    // nor the wood's glow on the lit lip of its scrolls: away from the wood a peach-coloured lip looks like a piece of it
+    const glow = ([r, g, b]) => r > 140 && r > g && g > b && (60 * (g - b)) / (r - b) > 12 && (60 * (g - b)) / (r - b) < 26;
+    let glowing = 0;
+    for (let x = 0; x < piece.width; x += 1) for (let d = 0; d < 5; d += 1) for (const y of [over[x] + d, under[x] - d]) if (y >= 0 && y < piece.height && glow([0, 1, 2].map((c) => piece.data[(y * piece.width + x) * 4 + c]))) glowing += 1;
+    expect(glowing, "the plaque's rim still glows in the colour of the wood").toBeLessThan(6);
     expect(count(680, 760, CARD_PLAQUE.top, CARD_PLAQUE.top + 105, wax), 'the plaque has lost its seal').toBeGreaterThan(2500);
     expect(count(270, 930, CARD_HEADLINE.top, CARD_HEADLINE.top + CARD_HEADLINE.step * 2, ink), 'the line on the sheet is not in ink').toBeGreaterThan(17000);
     // the ribbon: dark from rim to rim, and on it the one line in gold, clear of the torn head and of the card's foot
     const gold = ([r, g, b]) => r > 150 && g > 110 && r - b > 70;
     expect(CARD_LINE.text).toBe('Our Towns Hold Together. Yours Can Too.');
-    expect(count(150, 1050, CARD_LINE.top, CARD_LINE.top + 58, gold), 'the line in gold is not on the ribbon').toBeGreaterThan(3000);
+    // 2,986 of its pixels are full gold (3,016 before the plaque was cut anew: the card's 256 colours are chosen over the whole picture)
+    expect(count(150, 1050, CARD_LINE.top, CARD_LINE.top + 58, gold), 'the line in gold is not on the ribbon').toBeGreaterThan(2950);
     for (const [from, to] of [[0, 140], [1060, CARD.w]]) expect(count(from, to, CARD.h - 50, CARD.h, ink), 'the ribbon is not dark beside its line').toBe((to - from) * 50);
     expect(count(0, CARD.w, CARD.h - 6, CARD.h, gold), 'the line touches the foot of the card').toBe(0);
     // and the painting, under a veil: darker than the sheet at the right where the table's wood is, never black
@@ -929,7 +954,7 @@ describe('the register names every file the derivation ships', () => {
   it('the card is what the register says of it', () => {
     const { mapped_by: mapped, credit } = register.assets['public/og-craft.png'];
     const { left, top, width, height, file } = CARD_TABLE;
-    for (const said of [file, `columns [${left}, ${left + width})`, `rows [${top}, ${top + height})`, `${CARD.w}x${CARD.h}`, STRIP, FILLER, 'three words in Lora', `rim at ${CARD_PLAQUE.width} px`]) {
+    for (const said of [file, `columns [${left}, ${left + width})`, `rows [${top}, ${top + height})`, `${CARD.w}x${CARD.h}`, STRIP, FILLER, 'three words in Lora', `brass at ${CARD_PLAQUE.width} px`]) {
       expect(mapped.includes(said), `the register does not say ${said}`).toBe(true);
     }
     expect(credit, 'the painting\'s credit').toBe(register.assets[file].credit);

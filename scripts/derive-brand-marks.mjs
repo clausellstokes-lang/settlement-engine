@@ -70,8 +70,8 @@
  * twines (lib/bareArrow.mjs) and a word on each of the three lengths of wood between them; across its
  * foot the footer's dark ribbon with its torn head and one line in gold. Between them, all on one skin, the Realm's table under a
  * slight veil of the paper's tone and a sheet of the site's own vellum whose edge melts into it, and
- * on the sheet the plaque with the name, cut out of the same arrow by its rim (lib/arrowPlates.mjs),
- * and the card's own line in ink, each word with a capital. The sheet's edge is the site's own
+ * on the sheet the plaque with the name, cut out of the same arrow along its brass (lib/namePlate.mjs),
+ * and the card's own line in ink, each word with a capital, its small "For" light and leaning. The sheet's edge is the site's own
  * recipe (scripts/generate-wash-outlines.mjs: a field from 1 in the middle to 0 outside, moved
  * by a noise that is strongest half way out, eased at both ends), worked out in arithmetic here
  * so that it does not hang on an SVG rasteriser.
@@ -149,7 +149,7 @@ import { fileURLToPath } from 'node:url';
 
 import { buildXmpPacket, injectPngXmp } from './inject-ai-provenance.mjs';
 import { field } from './lib/skinNoise.mjs';
-import { NAME_PLATE, cover } from './lib/arrowPlates.mjs';
+import { namePlate } from './lib/namePlate.mjs';
 import { bareArrow } from './lib/bareArrow.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -253,7 +253,7 @@ export const CARD_RIBBON = Object.freeze({ top: 556, wander: 7, soft: 20, noise:
 
 /** The plaque with the name, cut out of the arrow by its own rim, and under it the card's own line, as wide as the plaque, each centred on the sheet. */
 export const CARD_PLAQUE = Object.freeze({ width: 640, top: 186 });
-export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), size: 74, colour: '#1B1408', top: 303, step: 83 });
+export const CARD_HEADLINE = Object.freeze({ lines: Object.freeze(['Living Worlds', 'For Game Masters']), light: 'For', size: 74, colour: '#1B1408', top: 303, step: 83 });
 
 /* ── THE MINT RECORD ───────────────────────────────────────────────────────────
  * See "THE ENCODER IS NOT THE SAME ON EVERY PLATFORM" in the header for why these
@@ -282,6 +282,7 @@ export const DERIVATION_INPUTS = Object.freeze([
   'public/fonts/Lora-Italic.ttf',
   'scripts/lib/skinNoise.mjs',
   'scripts/lib/arrowPlates.mjs',
+  'scripts/lib/namePlate.mjs',
   'scripts/lib/bareArrow.mjs',
   FILLER,
   CARD_TABLE.file,
@@ -709,25 +710,31 @@ async function main() {
       left: Math.round((a + b - set.width) / 2),
     };
   }));
-  const rim = NAME_PLATE.rim.map(([x]) => x);
-  const from = Math.floor(Math.min(...rim)) - 1, across1 = Math.ceil(Math.max(...rim)) + 1 - from, deep = 64;
-  const size = CARD_PLAQUE.width / across1, plaqueH = Math.round(deep * size);
-  const { data: plate } = await sharp(strip).extract({ left: from, top: 0, width: across1, height: deep })
-    .resize(CARD_PLAQUE.width, plaqueH, { kernel: 'lanczos3', fit: 'fill' }).sharpen({ sigma: 0.8, m1: 0.5, m2: 1.2 }).ensureAlpha().keepMetadata().raw().toBuffer({ resolveWithObject: true });
-  const outline = NAME_PLATE.rim.map(([x, y]) => [(x - from) * size, y * size]);
-  for (let y = 0; y < plaqueH; y += 1) for (let x = 0; x < CARD_PLAQUE.width; x += 1) plate[(y * CARD_PLAQUE.width + x) * 4 + 3] = Math.round(255 * cover(outline, x, y));
+  const plate = namePlate(await raw(STRIP), CARD_PLAQUE.width);
 
   const mid = CARD_SHEET.left + CARD_SHEET.width / 2;
   const line = async (text, { size, colour, lean }, top, font = lora) => {
     const set = outlineLine(font, text, size, colour, lean);
     return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), top, left: Math.round(mid - set.width / 2) };
   };
+  // The small word of the headline is set light and leaning beside the bold ones, as old title pages set it; the space after it is its own.
+  const headline = async (text, top) => {
+    const { light, size, colour } = CARD_HEADLINE;
+    const runs = text.startsWith(`${light} `) ? [[italic, `${light} `], [lora, text.slice(light.length + 1)]] : [[lora, text]];
+    const sets = runs.map(([font, words]) => outlineLine(font, words, size, colour));
+    let left = Math.round(mid - sets.reduce((sum, set) => sum + set.width, 0) / 2);
+    return Promise.all(sets.map(async (set) => {
+      const at = left;
+      left += set.width;
+      return { input: await sharp(Buffer.from(set.svg)).keepMetadata().png().toBuffer(), top, left: at };
+    }));
+  };
   const card = await sharp(ground, { raw: { width: CARD.w, height: CARD.h, channels: 3 } })
     .composite([
       { input: arrow, top: 0, left: 0 },
       ...onWood,
-      { input: plate, raw: { width: CARD_PLAQUE.width, height: plaqueH, channels: 4 }, top: CARD_PLAQUE.top, left: Math.round(mid - CARD_PLAQUE.width / 2) },
-      ...await Promise.all(CARD_HEADLINE.lines.map((text, i) => line(text, CARD_HEADLINE, CARD_HEADLINE.top + i * CARD_HEADLINE.step))),
+      { input: plate.data, raw: { width: plate.width, height: plate.height, channels: 4 }, top: Math.round(CARD_PLAQUE.top - plate.above), left: Math.round(mid - plate.width / 2) },
+      ...(await Promise.all(CARD_HEADLINE.lines.map((text, i) => headline(text, CARD_HEADLINE.top + i * CARD_HEADLINE.step)))).flat(),
       await line(CARD_LINE.text, CARD_LINE, CARD_LINE.top, italic),
     ])
     .removeAlpha()
