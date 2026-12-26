@@ -335,7 +335,7 @@ function mattersOf(facts, beside = true) {
   /** two people the record has at odds: a tale of bad blood between them is no wrong one, so the draw passes on to the next */
   const atOdds = (/** @type {string} */ x, /** @type {string} */ y) => recordsOf(s.relationships).some((t) => TIE_GROUP[str(t.type)] === 'rival' && [str(t.from), str(t.to)].includes(x) && [str(t.from), str(t.to)].includes(y));
   /** whether somebody owes a debt, by a tie or by their own card */
-  const owes = (/** @type {string} */ id) => recordsOf(s.relationships).some((t) => str(t.type) === 'debtor_creditor' && str(t.from) === id) || cardSaysOwes(s, people.get(id));
+  const owes = (/** @type {string} */ id) => recordsOf(debtorFirst(s.relationships, s.npcs)).some((t) => str(t.type) === 'debtor_creditor' && str(t.from) === id) || cardSaysOwes(s, people.get(id));
   for (const [id, n] of people) {
     if (!n.secret) continue;
     const w = wrongPerson(`secret::${id}`, [id]);
@@ -369,7 +369,7 @@ function mattersOf(facts, beside = true) {
         half: lose ? { matter: 'trouble', trouble: type, power: lose, rightPower: power, wrongIs: 'side', card: { kind: 'power', id: power } } : null });
     }
   }
-  // who owes is read as the tie's sentence says it; the deal of before (`beside` false) read the tie's own ends
+  // who owes is read as the tie's sentence says it; the deal a maker's words are found in reads the tie as it is stored, as it did when they wrote
   for (const t of recordsOf(beside ? debtorFirst(s.relationships, s.npcs) : s.relationships)) {
     const a = str(t.from); const b = str(t.to);
     if (!people.has(a) || !people.has(b)) continue;

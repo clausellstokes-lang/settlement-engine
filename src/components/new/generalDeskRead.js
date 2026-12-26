@@ -434,5 +434,5 @@ export function generalDeskLines(settlement, options = {}) {
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE ROUTES 4: the printed imports' one home; at the end of the file, so no cited line moves
 import { chainsOnPage, waresPassHere } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
-import { supplyOfChain } from '../../domain/display/supplyShown.js';
 import { riteLineShown } from '../../domain/display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
+import { supplyOfChain } from '../../domain/display/supplyShown.js';

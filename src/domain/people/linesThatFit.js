@@ -43,9 +43,9 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { seatPowerOf, wayOf } from '../seat/governmentRecord.js';
 import { personShownOf, rulerTitleOn } from '../seat/rulerTitleShown.js';
 import { isEdited } from '../userEdits.js';
-import { wantsThatFit } from './wantsThatFit.js';
 import { madeFrom } from '../display/storedRecord.js';
 import { isChosen, withChosenKept } from './chosenLines.js';
+import { wantsThatFit } from './wantsThatFit.js';
 import { bondsOf, secretIsOfHeart } from '../voices/bonds.js';
 import { familyNameOf, headsOldFamily, rootsOf, secretIsPast } from '../voices/roots.js';
 
@@ -196,11 +196,11 @@ function tiesThatFit(s, f, facts, narrated) {
   /** @type {Map<string, Set<number>>} */ const used = new Map();
   // the ties the record remembers another kind of (`generators/people/tiesFollow.js`): their line is one that says nothing of a place
   const remembered = new Set(list(s.townPlaces?.ties).map((was) => String(was.id)));
+  // the ties whose person or kind its maker chose (`townEdit/placesMade.js`)
+  const chosen = new Set(list(s.townPlaces?.made).map((m) => `${m.id}|${m.to}|${m.kind}`));
   /** @type {Map<string, Set<string>>} the lines each person's ties say so far: nobody has one and the same thing happen with two people */ const told = new Map();
   const toldAt = (/** @type {Rec} */ card, /** @type {string} */ line) => told.get(String(card.id))?.has(line) === true;
   const tell = (/** @type {Rec} */ card, /** @type {string} */ line) => { const id = String(card.id); told.set(id, (told.get(id) ?? new Set()).add(line)); };
-  // the ties whose person or kind its maker chose (`townEdit/placesMade.js`)
-  const chosen = new Set(list(s.townPlaces?.made).map((m) => `${m.id}|${m.to}|${m.kind}`));
   let moved = false;
   const next = ties.map((/** @type {Rec} */ tie) => {
     const kind = tie && Object.hasOwn(KINDS, String(tie.archetypeKey)) ? KINDS[tie.archetypeKey] : null;

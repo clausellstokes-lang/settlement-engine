@@ -23,7 +23,8 @@ import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
 import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
 import { effectOfToday } from './effectsOfToday.js'; import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
-import { madeFrom } from './storedRecord.js'; import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
+import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
+import { madeFrom } from './storedRecord.js';
 
 /** @typedef {Record<string, unknown>} Row */
 
