@@ -61,7 +61,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
             // a tension and its sides are never cut; many of them may run on to the next page
             <View key={`${t.name}|${t.text}`} style={{ marginBottom: 4 }} wrap={false}>
               <Text style={{ ...lead, fontSize: SIZE.small }}>{[t.name, t.text].filter(Boolean).join(': ')}</Text>
-              {t.sides.length ? <Text style={small}>{`${TONIGHT_COPY.sides}: ${t.sides.join(' · ')}`}</Text> : null}
+              {t.sides.length ? <Text style={small}><Text>{`${TONIGHT_COPY.sides}: `}</Text>{t.sides.join(' · ')}</Text> : null}
             </View>
           ))}
           {urgent.line ? <Text style={urgent.tensions.length ? small : lead}>{urgent.line}</Text> : null}

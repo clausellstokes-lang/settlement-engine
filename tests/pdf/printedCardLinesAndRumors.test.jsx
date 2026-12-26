@@ -53,7 +53,8 @@ const texts = (node, acc = []) => {
   if (typeof node.type === 'function') return texts(node.type(node.props), acc);
   return texts(node.props?.children, acc);
 };
-const CARD = new Set(['FullCard', 'CompactCard']);
+/** The entry of a person who has all their fields; the members and those in no power have no roots' line (2026-12-26: one form of entry for everybody). */
+const CARD = (/** @type {any} */ n) => n.type.name === 'Person' && !n.props.brief;
 
 /** @type {Array<{ seed: string, s: any }>} */ const towns = [];
 beforeAll(async () => {
@@ -81,15 +82,17 @@ describe('the printed dossier: the two lines of a person card', () => {
     expectNoSeedFailures(collectSeedFailures(dossiers, ({ seed, s, doc }) => {
       const byId = new Map((s.npcs || []).map((/** @type {any} */ n) => [String(n.id), n]));
       const every = new Set((s.npcs || []).flatMap((/** @type {any} */ n) => [rootsLineOf(s, n), bondLineOf(s, n)]).filter(Boolean));
-      for (const card of find(doc, (n) => typeof n.type === 'function' && CARD.has(n.type.name))) {
+      for (const card of find(doc, (n) => typeof n.type === 'function' && CARD(n))) {
         const npc = byId.get(String(card.props.npc?.id));
         expect(npc, `${seed}: a printed card's person is the town's`).toBeTruthy();
         cards += 1;
         const said = texts(card);
         const roots = rootsLineOf(s, npc); const bond = bondLineOf(s, npc);
         const want = [roots, bond].filter(Boolean);
-        for (const line of want) expect(said, `${seed}: ${npc.name}'s card`).toContain(line);
-        expect(said.filter((t) => every.has(t)), `${seed}: ${npc.name}'s card holds its own lines and no other`).toEqual(want);
+        // the two run on in one line
+        if (want.length) expect(said, `${seed}: ${npc.name}'s card`).toContain(want.join(' '));
+        const own = said.filter((t) => t !== want.join(' '));
+        expect(own.filter((t) => [...every].some((line) => t.includes(line))), `${seed}: ${npc.name}'s card holds its own lines and no other`).toEqual([]);
         if (roots) withRoots += 1;
         if (bond) withBond += 1;
       }

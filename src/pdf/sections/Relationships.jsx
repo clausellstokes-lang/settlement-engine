@@ -110,7 +110,7 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
           {orderByName(r.crossConflicts, conflictName).map((c, i) => (
             <View key={`cc-${i}`} wrap={false} style={{ paddingVertical: 3, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
               <Text style={NAME}>{conflictName(c) || `Conflict ${i + 1}`}</Text>
-              {Array.isArray(c.parties) && c.title && <Text style={{ ...type.small, color: palette.muted }}>{`Sides: ${c.parties.map((p) => label(p) || humanize(String(p))).join(' · ')}`}</Text>}
+              {Array.isArray(c.parties) && c.title && <Text style={{ ...type.small, color: palette.muted }}><Text>Sides: </Text>{c.parties.map((p) => label(p) || humanize(String(p))).join(' · ')}</Text>}
               {wordsOf(c.description) && <Text style={type.small}>{wordsOf(c.description)}</Text>}
             </View>
           ))}

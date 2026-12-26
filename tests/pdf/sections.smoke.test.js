@@ -182,19 +182,19 @@ describe('IdentityDailyLife — the food balance reads as a tri-state, not a bin
 
   test('a DEFICIT is no verdict of this chapter', () => {
     const text = chapterText(DEFICIT);
-    expect(text).toContain('Balanceford');
+    expect(text).toContain('Daily life'); // 2026-12-26: the name stands in the running head; the title is the chapter's own
     for (const said of VERDICTS) expect(text).not.toMatch(said); // anchored: the chapter is on this render, a line above
   });
 
   test('a SURPLUS is no verdict of this chapter', () => {
     const text = chapterText(SURPLUS);
-    expect(text).toContain('Balanceford');
+    expect(text).toContain('Daily life'); // 2026-12-26: the name stands in the running head; the title is the chapter's own
     for (const said of VERDICTS) expect(text).not.toMatch(said); // anchored: the chapter is on this render, a line above
   });
 
   test('a BALANCED settlement is never told it runs a surplus of zero', () => {
     const text = chapterText(BALANCED);
-    expect(text).toContain('Balanceford');
+    expect(text).toContain('Daily life'); // 2026-12-26: the name stands in the running head; the title is the chapter's own
     expect(text).not.toContain('Surplus of 0 units'); // anchored: the chapter is on this render, a line above
     for (const said of VERDICTS) expect(text).not.toMatch(said); // anchored: same
   });
@@ -214,10 +214,10 @@ describe('IdentityDailyLife — the food balance reads as a tri-state, not a bin
     const text = chapterText(null);
     // anchored: the chapter demonstrably rendered (the identity rows are present),
     // so the absence below is a suppression rather than an empty page.
-    expect(text).toContain('Balanceford');
-    expect(text).not.toContain('+0 units'); // anchored: 'Balanceford' asserted present above — the chapter rendered, so this absence is a suppression
-    expect(text).not.toContain('Surplus of 0 units'); // anchored: same anchor ('Balanceford' above)
-    expect(text).not.toContain('Balanced'); // anchored: same anchor ('Balanceford' above) — no food data means NO third word either
+    expect(text).toContain('Daily life'); // 2026-12-26: the name stands in the running head; the title is the chapter's own
+    expect(text).not.toContain('+0 units'); // anchored: the title is asserted above — the chapter rendered, so this absence is a suppression
+    expect(text).not.toContain('Surplus of 0 units'); // anchored: same anchor (the title above)
+    expect(text).not.toContain('Balanced'); // anchored: same anchor (the title above) — no food data means NO third word either
   });
 });
 

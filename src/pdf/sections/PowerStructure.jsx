@@ -16,7 +16,7 @@ import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { isMakersWords } from '../../domain/display/makersWords.js';
 import { powerCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
+import { PageChrome, Again } from '../primitives/PageChrome.jsx'; import { Heading } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, Ledger, RegisterHead,
 } from '../primitives/Dense.jsx';
@@ -90,9 +90,9 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
       <StateProse stateProse={stateProse} tab="power" />
 
       {/* ── The powers (row 1505): a bloc stands under the power it leans on and is not counted beside it ── */}
-      <PlainHead ahead={230}>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
+      <PlainHead ahead={110}>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
       {p.factions.map((f, i) => (
-        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} says={says} settlement={settlement} />
+        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} says={says} settlement={settlement} stood={chapter?.stood} />
       ))}
 
       {/* The current tensions print in the History chapter (UX consolidation 2026-10-30, RULINGS-CROSS X-4), the active
@@ -158,8 +158,8 @@ const LINEAGE = { rule: { width: 210, paddingRight: 10 }, end: { flex: 1, paddin
 /** @type {Array<[string, any]>} */
 const LINEAGE_HEADS = [['Government', LINEAGE.rule], ['Ended by', LINEAGE.end], ['When', LINEAGE.when]];
 
-/** A power's card stands whole on one page; with more rows than these it would be taller than a page, and runs over. */
-const LONGEST_WHOLE = 24;
+/** A power with more rows than these runs on to the next sheet, its name said again there, so that no sheet stands a third empty for it. */
+const LONGEST_WHOLE = 4;
 
 /** What the description says beside the rows. @param {any} settlement @param {{ name: string, description: string | null }} faction @returns {string | null} */
 function descriptionBesideRows(settlement, faction) {
@@ -169,16 +169,22 @@ function descriptionBesideRows(settlement, faction) {
   return powerDescShownOf(settlement, row, row.desc) === faction.description ? powerDescShownOf(settlement, { ...row, desc: withoutRivalNotes(row.desc) }, withoutRivalNotes(row.desc)) : withoutRivalNotes(faction.description);
 }
 
-function FactionCard({ faction, index, entityIndex, voices = null, says = null, settlement = null }) {
+function FactionCard({ faction, index, entityIndex, voices = null, says = null, settlement = null, stood = null }) {
   const rows = powerSaysRowsOf(says, faction.name);
   // where the rows stand the description gives up its notes on one rival, as on the page; the maker's own words are never cut
   const f = { ...faction, description: rows.length ? descriptionBesideRows(settlement, faction) : faction.description };
   // Phase-D: this card is the anchor TARGET for any faction id reference.
   const anchor = anchorTarget(entityIndex, f.id);
   const mark = [f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).join(' · ');
+  const runsOn = rows.length > LONGEST_WHOLE; const of = `power-${index}`;
   return (
-    <View id={anchor} wrap={rows.length > LONGEST_WHOLE} style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
-      <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{f.listed}<Text style={{ ...type.label, fontWeight: 700 }}>{`   ${mark}`}</Text></Text>
+    <View id={anchor} wrap={runsOn} style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
+      {runsOn ? <View fixed render={({ pageNumber }) => (pageNumber > (stood?.get(of)?.[0] ?? pageNumber) ? <Text style={{ ...type.label, marginBottom: 3 }}>{f.listed}</Text> : null)} /> : null}
+      {runsOn ? <View /> : null}{/* the name moves on with what follows it only where something stands before it */}
+      <View minPresenceAhead={runsOn ? 70 : undefined}>
+        {runsOn ? <Again stood={stood} of={of} k={0} /> : null}
+        <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{f.listed}<Text style={{ ...type.label, fontWeight: 700 }}>{`   ${mark}`}</Text></Text>
+      </View>
       {f.crisisNote && <Text style={{ ...type.small, color: palette.bad, fontStyle: 'italic' }}>{f.crisisNote}</Text>}
       {f.blurb && <EditableProse name={`power.faction.${index}.blurb`} defaultValue={f.blurb} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
       {f.description && f.description !== f.blurb && <EditableProse name={`power.faction.${index}.description`} defaultValue={f.description} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
