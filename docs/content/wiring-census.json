@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1951
+    "producerIndexFiles": 1952
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3236,
+    "variants": 3237,
     "resolved": 488,
     "unresolved": 373,
     "resolvedWithPredicate": 321,
@@ -11248,7 +11248,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 11,
+      "variants": 12,
       "grammars": 1,
       "predicate": [
         {
@@ -56931,7 +56931,7 @@
         "DS-DEF-12 :: CAPACITY: enough",
         "DS-DEF-12 :: CAPACITY: short"
       ],
-      "variants": 18,
+      "variants": 19,
       "grammars": 3,
       "blocks": [
         "DS-DEF-12"
@@ -69333,7 +69333,7 @@
         "settlement.isolationSupport.capacity"
       ],
       "readingFunction": "isolationSupportPoolKey",
-      "count": "11 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "12 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

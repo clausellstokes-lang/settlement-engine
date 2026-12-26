@@ -6,7 +6,8 @@
  * src). An identity names where the stored line lives:
  *   `catalog:<tier>/<Category>/<House>`   the catalogue's description (`data/institutionalCatalog.js`, `.desc`);
  *   `variant:<tier|Category|House>#<i>`   a variant (`data/institutionDescVariants.js :: INSTITUTION_DESC_VARIANTS`);
- *   `late:<identity>#<i>`                 a late sibling of that line (`DESC_LATE_SIBLINGS`, the siege's form).
+ *   `late:<identity>#<i>`                 a late sibling of that line (`DESC_LATE_SIBLINGS`, the siege's form);
+ *   `plain:<identity>`                    the plain line that takes that line's place where the settlement refuses it (`data/institutionDescNeeds.js`).
  * Each identity holds a DECLARED SET drawn through the door (`drawDeclared.js :: resolveSibling`, in
  * `institutionDescShown.js`), as the pools' own sibling sets are: the culture's line first, naming the thing plainly and
  * declaring what it needs (the church a temple's line names, the shrine, the priest, the guild and the court, and the
@@ -20,7 +21,7 @@
  * @enforced-by tests/domain/display/institutionDescChurchTwins.test.js
  */
 import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../data/institutionDescVariants.js';
-import { institutionalCatalog } from '../../data/institutionalCatalog.js'; import { asThePoolsSpell } from './poolSpelling.js';
+import { institutionalCatalog } from '../../data/institutionalCatalog.js'; import { DESC_NEEDS } from '../../data/institutionDescNeeds.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, twinOf?: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string> }>>>>} */
 export const DESC_CHURCH_TWIN_SETS = Object.freeze({
@@ -67,6 +68,9 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
   ]),
   "catalog:village/Religious/Priest (resident)": Object.freeze([
     Object.freeze({ text: "Performs the rites and collects the offerings. One of the few here who can read." }),
+  ]),
+  "plain:catalog:village/Religious/Priest (resident)": Object.freeze([
+    Object.freeze({ text: "Performs the rites and receives the offerings." }),
   ]),
   "variant:village|Religious|Priest (resident)#0": Object.freeze([
     Object.freeze({ text: "Performs the rites and gathers the offerings. One of the few here who can read." }),
@@ -181,6 +185,11 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
  * @param {string} id @returns {string | null}
  */
 export function poolLineOf(id) {
+  const plain = /^plain:(.+)$/.exec(id);
+  if (plain) {
+    const base = poolLineOf(plain[1]);
+    return DESC_NEEDS.find((row) => base !== null && row.lines.includes(base) && row.plain.length)?.plain[0].text ?? null;
+  }
   const late = /^late:(.+)#(\d+)$/.exec(id);
   if (late) {
     const base = poolLineOf(late[1]);

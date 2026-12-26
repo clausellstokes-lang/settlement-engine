@@ -41,7 +41,7 @@ export const PLACE_LINES = Object.freeze([
   where(/^Ask at the right tavern, and someone will move goods for you without questions\.$/g, 'Ask at the right tavern, and someone will move goods for you without questions.', ['several taverns'], 'Ask around, but not loudly. Someone here will move goods without questions.'),
   where(/'s people know which taverns ([^.]+?) uses\./g, "'s people know which taverns $1 uses.", ['several taverns'], "'s people know where $1 goes of an evening."),
   where(/\bpasses on what the taverns are saying\b/g, 'passes on what the taverns are saying', ['several taverns'], 'passes on what people are saying'),
-  where(/\b(Brews ale and beer (?:on a|at) commercial scale|Ale and beer, brewed in bulk) for the taverns\b/g, '$1 for the taverns', ['several taverns'], '$1 to be drunk here'),
+  where(/\b(Brews ale and beer (?:on a|at) commercial scale|Ale and beer, brewed in bulk) for the taverns( here)?\b/g, '$1 for the taverns$2', ['several taverns'], '$1 to be drunk here'),
   where(/\b([Ss]uppl(?:ies|ying)) the (\w+)'s taverns\b/g, "$1 the $2's taverns", ['several taverns'], '$1 the $2'),
   where(/\bIt keeps the taverns stocked, and\b/g, 'It keeps the taverns stocked, and', ['several taverns'], 'It keeps the place in ale, and'),
   where(/\bBulk ale for taverns and households\./g, 'Bulk ale for taverns and households.', ['several taverns'], 'Ale by the barrel, for the households here.'),

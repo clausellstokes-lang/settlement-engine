@@ -80,27 +80,56 @@ export function founderBeside(line, founding) {
 
 /**
  * The rows under "Settlement origin" that claim a beginning (`generators/narrative/settlementOriginProse.js`), each with the kind of founding
- * that bears it out and the row that speaks of today (class 8, the chair's word).
+ * that bears it out and the row that speaks of today (class 8, the chair's word). The row of today names the ground and no traffic, so that it
+ * is true in a siege and in a plague as well.
  * @type {ReadonlyArray<readonly [RegExp, ReadonlyArray<string>, string]>}
  */
 export const ORIGIN_OF_TODAY = Object.freeze([
-  [/^Established along a road route\. Trade and travellers both come through it\.$/, ['road'], 'It stands along a road. Trade and travellers both come through it.'],
-  [/^The road was here first\. The settlement grew along its verge, and its news has always come on somebody else's cart\.$/, ['road'], "The road runs past its doors, and its news comes on somebody else's cart."],
+  [/^Established along a road route\. Trade and travellers both come through it\.$/, ['road'], 'It stands along a road.'],
+  [/^The road was here first\. The settlement grew along its verge, and its news has always come on somebody else's cart\.$/, ['road'], 'The road runs past its doors.'],
   [/^Sited on a route that was already worn deep before anyone built here\.$/, ['road'], 'It stands on a road worn deep by long use.'],
-  [/^It stands where the roads meet, on ground travellers stopped at long before anyone built here\.$/, ['crossing', 'road'], 'It stands where the roads meet, at a place where travellers stop on their way.'],
-  [/^Sited at the water's edge, where the river was the only road worth having\.$/, ['river'], "It stands at the water's edge, and the river is the best road it has."],
+  [/^It stands where the roads meet, on ground travellers stopped at long before anyone built here\.$/, ['crossing', 'road'], 'It stands where the roads meet.'],
+  [/^Sited at the water's edge, where the river was the only road worth having\.$/, ['river'], "It stands at the water's edge, on the bank of the river."],
   [/^A river port, founded where the water runs deep and steady enough to take a loaded barge\.$/, ['river', 'sea'], 'A river port, where the water runs deep and steady enough to take a loaded barge.'],
-  [/^Built on the coast around a sheltered anchorage, and it has lived by the sea ever since\.$/, ['sea'], 'It stands on the coast beside a sheltered anchorage, and lives by the sea.'],
-  [/^A coastal settlement built to face the water; most of its trade has always gone by sea\.$/, ['sea'], 'A coastal settlement that faces the water. Most of its trade goes by sea.'],
-  [/^(?:Built|It stands|It was built) ([^;,]+)(?:; its trade|, and its trade|, and what it trades) has always gone by water\.$/, ['sea', 'river'], 'It stands $1, and its trade goes by water.'],
-  [/^The first families built (.+?), and have traded by water from the start\.$/, ['sea', 'river'], 'It stands $1, and it trades by water.'],
+  [/^Built on the coast around a sheltered anchorage, and it has lived by the sea ever since\.$/, ['sea'], 'It stands on the coast beside a sheltered anchorage.'],
+  [/^A coastal settlement built to face the water; most of its trade has always gone by sea\.$/, ['sea'], 'A coastal settlement that faces the water.'],
+  [/^(?:Built|It stands|It was built) ([^;,]+)(?:; its trade|, and its trade|, and what it trades) has always gone by water\.$/, ['sea', 'river'], 'It stands $1.'],
+  [/^The first families built (.+?), and have traded by water from the start\.$/, ['sea', 'river'], 'It stands $1.'],
   // class 14: five houses need no second day to notice a stranger
   [/^A newcomer is noticed by the second day here, and asked what work they mean to do\.$/, [], 'A newcomer is asked by the first evening what work they mean to do.'],
-  [/^Founded (.+?), it has always traded by water\.$/, ['sea', 'river'], 'It stands $1, and it trades by water.'],
+  [/^Founded (.+?), it has always traded by water\.$/, ['sea', 'river'], 'It stands $1.'],
 ]);
 
-/** @param {string} line @param {Founding} founding @returns {string} the line under "Settlement origin", beside the founding's reason */
-export function originBeside(line, founding) {
+/**
+ * The rows that tell of the traffic of today, with the crises that stop it and the same row without it. The forge refuses them while such a
+ * crisis is in force (`settlementOriginProse.js :: ORIGIN_ROW_ADMITS`), but a siege or a plague may be laid on a settlement that has one.
+ * @type {ReadonlyArray<readonly [RegExp, ReadonlyArray<string>, string]>}
+ */
+export const ORIGIN_TRAFFIC = Object.freeze([
+  [/^Established along a road route\. Trade and travellers both come through it\.$/, ['under_siege', 'plague_onset'], 'Established along a road route.'],
+  [/^It stands beside the road\. Carts come and go all day, and some stop for the night\.$/, ['under_siege', 'plague_onset'], 'It stands beside the road.'],
+  [/^A road settlement, where some of the people passing through stop for a meal\.$/, ['under_siege', 'plague_onset'], 'It stands beside the road.'],
+  [/^Built at a major crossroads, and trade comes in on every road\.$/, ['under_siege', 'plague_onset'], 'Built at a major crossroads.'],
+  [/^Built where two busy roads cross, and laid out around the crossing\.$/, ['under_siege', 'plague_onset'], 'Built where two roads cross, and laid out around the crossing.'],
+  [/^A crossroads settlement, with trade coming in by every road and trouble now and then\.$/, ['under_siege', 'plague_onset'], 'A crossroads settlement.'],
+  [/^It stands on the bank, and the current does most of the hauling\.$/, ['under_siege'], 'It stands on the bank of the river.'],
+  [/^Built on the river, which gives the place its water and carries what the fields produce\.$/, ['under_siege'], 'Built on the river, which gives the place its water.'],
+  [/^It stands where the water runs deep enough to unload, and its trade comes in over the side of a boat\.$/, ['under_siege'], 'It stands where the water runs deep enough to unload a boat.'],
+  [/^A working port, which lives on the cargo it unloads\.$/, ['under_siege'], 'A port on navigable water.'],
+  [/^Built around a landing: what it trades comes in by boat, and the place is laid out around the unloading\.$/, ['under_siege'], 'Built around a landing.'],
+  [/^A river port on navigable inland water\. In the season, barges come to its wharves\.$/, ['under_siege'], 'A river port on navigable inland water.'],
+  [/^An inland river port, which lives by moving cargo from barges to carts\.$/, ['under_siege'], 'An inland river port.'],
+  [/^A seaport, where work in the harbour goes by the tide\.$/, ['under_siege'], 'A seaport.'],
+  [/^A seaport that lives by its ships far more than by the land behind it\.$/, ['under_siege'], 'A seaport.'],
+]);
+
+/**
+ * @param {string} line @param {Founding} founding @param {ReadonlySet<string>} [crises] the crises in force
+ * @returns {string} the line under "Settlement origin", beside the founding's reason and beside what stops the roads today
+ */
+export function originBeside(line, founding, crises = new Set()) {
   const row = ORIGIN_OF_TODAY.find(([re]) => re.test(line));
-  return row && !isOf(reasonOf(founding), row[1]) ? line.replace(row[0], row[2]) : line;
+  if (row && !isOf(reasonOf(founding), row[1])) return line.replace(row[0], row[2]);
+  const traffic = ORIGIN_TRAFFIC.find(([re, stops]) => re.test(line) && stops.some((kind) => crises.has(kind)));
+  return traffic ? line.replace(traffic[0], traffic[2]) : line;
 }
