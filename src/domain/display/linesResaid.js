@@ -33,6 +33,7 @@ export const LINES_RESAID = Object.freeze([
   ['Watches the quarry face and the workers more than the visitor.', 'Watches the quarry face more than the visitor.'],
   ['There is no coin for the repairs and relief that people are asking for.', 'Cannot pay for all the repairs and relief that people are asking for.'], // ROUND 1, wealth
   ["Sells the hospital's medicines to an apothecary and treats the poor with cheaper ones", "Sells off the hospital's medicines and treats the poor with cheaper ones"],
+  ['A few finished spearheads lie unsold on a workshop bench.', 'A few finished spearheads lie on a workshop bench.'],
   // two sides of a shortage, in a settlement where nothing costs more: their stored names are keys, and stay
   ['Those hoarding what they can', 'Those putting by what they can'],
   ['Those who cannot pay the prices', 'Those who fear they will go without'],
@@ -51,7 +52,7 @@ const NAMED = Object.freeze([
   [/ are one of the mainstays of ([^.]+)\./g, ' bring $1 money too.'],
 ]);
 /** A word every line above holds, so that a text without one is left at once. */
-const ANY = /coin to spare|no coin for the repairs|just enough land|for the table\.|dried fish|barrels of salt fish|sends its ore here|crude ore from|settlement lives on|afraid for their|flocks provide|be reopened, but|bales of wool|this small|public purse|workings still|the quarry (?:still|face and)|an apothecary and|good share of|its living from|the mainstays of|favour of a patron|carts from the country around it|^Those (?:hoarding|who cannot pay)/;
+const ANY = /coin to spare|no coin for the repairs|just enough land|for the table\.|dried fish|barrels of salt fish|sends its ore here|crude ore from|settlement lives on|afraid for their|flocks provide|be reopened, but|bales of wool|this small|public purse|workings still|the quarry (?:still|face and)|an apothecary and|good share of|its living from|the mainstays of|favour of a patron|carts from the country around it|lie unsold on|^Those (?:hoarding|who cannot pay)/;
 
 /** @param {string} text @returns {string} */
 export function lineResaid(text) {
