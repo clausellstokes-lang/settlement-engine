@@ -55,11 +55,11 @@ export function SafeText({ children, ...props }) {
 // prints (row 1477). `chapter.note` is the passage a narration wrote for the page of that name
 // (row 1458). `eyebrow` stands for a caller with a number of its own.
 /** @param {{ chapter?: any, title: any, sub?: any, [handed: string]: any }} props `accent` and `eyebrow` are still handed by some pages and draw nothing */
-export function ChapterBand({ chapter = null, title, sub = null }) {
+export function ChapterBand({ chapter = null, title, sub = null, ahead = 150 }) {
   // the page's own line in the file's bookmarks, under its tab's (PageChrome.jsx :: PartTitle)
   const bookmark = chapter?.key && chapter?.tab ? { title: stripZwnj(String(chapter.title || title)), ref: `page-${chapter.key}`, parent: `tab-${chapter.tab}`, expanded: false } : undefined;
   const band = (
-    <GroupHead ahead={150} style={{ marginBottom: 9 }}>
+    <GroupHead ahead={ahead} style={{ marginBottom: 9 }}>
       <View id={chapter?.key ? `chapter-${chapter.key}` : undefined} bookmark={bookmark} style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         {chapter?.onPage && <View render={({ pageNumber }) => { chapter.onPage(pageNumber); return null; }} />}
         <Text style={{ ...type.page_head, flex: 1 }}>{val(title)}</Text>

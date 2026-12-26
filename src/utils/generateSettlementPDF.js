@@ -324,11 +324,11 @@ export async function generatePlayersPDF(opened, { now = null, creationDate = nu
   const pages = playersPagesOf(opened);
   const startedAt = Date.now();
   const { sheetSize, paper } = keptSheet();
-  const art = await printArtFor({ paper, tier: pages.settlement.tier });
+  const art = await printArtFor({ paper, tier: pages.tier });
   const blob = await renderedBlob({ ...pages, variant: 'players', sheetSize, paper, art, now, creationDate });
   handOver(blob, fileName || 'Settlement, for the players.pdf');
   try {
-    track(EVENTS.PDF_EXPORT_COMPLETED, { scope: 'settlement', narrative_mode: !!pages.settlement.thesis, canon_phase: 'draft', duration_band: durationBand(Date.now() - startedAt) });
+    track(EVENTS.PDF_EXPORT_COMPLETED, { scope: 'settlement', narrative_mode: !!opened.settlement.thesis, canon_phase: 'draft', duration_band: durationBand(Date.now() - startedAt) });
   } catch { /* analytics never breaks export */ }
 }
 

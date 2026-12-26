@@ -64,7 +64,7 @@ function crisisRows(chips) {
   });
 }
 
-export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, players = false, now = null, size = 'A4', paper = 'vellum', art = null }) {
+export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, now = null, size = 'A4', paper = 'vellum', art = null }) {
   // The export date is the ONE non-reproducible byte on a cover, so it rides the
   // same injectable seam the World Book cover uses (generateWorldBook opts.now):
   // a caller/fixture may pass the already-formatted label, and omitting it keeps
@@ -109,7 +109,6 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
     ? (!econ.tradeStopped && econ.exportsShown[0] ? toLabel(econ.exportsShown[0]) : null)
     : (situation.economy?.topExport || null);
 
-  const geo = pageOf(size); const width = bodyWidth(size);
   const id = vm?.identity || {}; const access = id.tradeAccess && id.tradeAccess !== 'random' ? cap(humanize(id.tradeAccess)) : null;
   const line = [tier, race && cap(race), popValue && `population ${popValue}`, access, id.age ? `${id.age} years old` : null, region && cap(region)].filter(Boolean).join(' · ');
   const rows = [
@@ -122,21 +121,30 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
     { label: 'Printed', after: date },
     { label: 'Campaign', field: <EditableText name="cover.campaign" defaultValue="" showField hideIfEmpty={false} style={{ ...type.body, color: palette.ink }} /> },
   ].filter(Boolean);
+  // ⛔ ONE TIER WORD PER COVER (STYLE-RULINGS-2 B1(d), 2026-11-09): an anonymous export is the free preview, and a founder is a signed-in
+  // account, so the two never name one export; where a caller passes both, the preview's word stands. tests/pdf/restoredSubsections.test.js (B4)
+  const marks = [isAnonymous ? 'Free preview. Forge your own at settlementforge.com' : isFounder ? 'Founder edition' : null, narrativeMode ? 'Enhanced' : null].filter(Boolean);
+  return <CoverSheet heading="Settlement dossier" name={name} line={line} rows={rows} marks={marks} emblem={settlement?.name || ''} size={size} paper={paper} art={art} />;
+}
+
+/**
+ * THE COVER'S SHEET, of words worked out already: the maker's above and the players' (PlayersPDF.jsx) are set alike.
+ * @param {{ heading: string, name: string, line: string, rows: any[], marks?: string[], emblem?: string, size?: string, paper?: string, art?: string | null }} props
+ */
+export function CoverSheet({ heading, name, line, rows, marks = [], emblem = '', size = 'A4', paper = 'vellum', art = null }) {
+  const geo = pageOf(size); const width = bodyWidth(size);
   const shownName = stripZwnj(name);
   const needed = heightOf({ name: shownName, line, rows, width }) + FOOT.bottom + FOOT.seal + FOOT.air;
   // the picture as wide as the sheet, or wider where the words ask for more of its paper
   const pictureW = Math.max(geo.width + 1, needed / (PICTURE.ratio * PICTURE.words)); const pictureH = pictureW * PICTURE.ratio;
   const top = geo.height - pictureH * PICTURE.words;
-  // ⛔ ONE TIER WORD PER COVER (STYLE-RULINGS-2 B1(d), 2026-11-09): an anonymous export is the free preview, and a founder is a signed-in
-  // account, so the two never name one export; where a caller passes both, the preview's word stands. tests/pdf/restoredSubsections.test.js (B4)
-  const marks = [isAnonymous ? 'Free preview. Forge your own at settlementforge.com' : isFounder ? 'Founder edition' : null, narrativeMode ? 'Enhanced' : null].filter(Boolean);
   return (
     <Page size={size} style={{ backgroundColor: groundOf(paper), padding: 0 }}>
       <View style={{ height: geo.height - 1 }}>
         {art && paper !== 'plain' && <Image src={art} style={{ position: 'absolute', top: geo.height + 1 - pictureH, left: (geo.width - pictureW) / 2, width: pictureW, height: pictureH }} />}
         <View style={{ position: 'absolute', top, left: geo.marginH, right: geo.marginH }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
-            <Text style={type.label}>{players ? 'For the players' : 'Settlement dossier'}</Text>
+            <Text style={type.label}>{heading}</Text>
             <View style={{ flexDirection: 'row' }}>
               {marks.map((m) => <Text key={m} style={{ ...type.label_plain, color: palette.muted, marginLeft: 12 }}>{m}</Text>)}
             </View>
@@ -156,7 +164,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
             <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: SIZE.section, color: palette.ink }}>SettlementForge</Text>
             <Text style={{ fontFamily: 'Lora', fontSize: SIZE.body, color: palette.muted, marginTop: 1 }}>{HOUSE_MOTTO}</Text>
           </View>
-          {settlement?.name && <HouseCountersealSeal seed={settlement.name} size={30} ink={palette.muted} />}
+          {emblem && <HouseCountersealSeal seed={emblem} size={30} ink={palette.muted} />}
         </View>
       </View>
     </Page>

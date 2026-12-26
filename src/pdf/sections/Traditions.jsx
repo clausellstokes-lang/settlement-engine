@@ -17,7 +17,7 @@ import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { type, palette } from '../theme.js';
 
 /** One rite, a hairline under it but for the last. @param {{ rite: import('../../lib/printedPages.js').PrintedTradition, voices: any, first: boolean, last: boolean }} props */
-function Rite({ rite, voices, first, last }) {
+export function Rite({ rite, voices, first, last }) {
   const kept = [rite.keptBy && `Kept by: ${rite.keptBy}`, rite.lastHeld && `Last held: ${rite.lastHeld}`].filter(Boolean).join(' · ');
   const when = [rite.word, rite.when].filter(Boolean).join(' · ');
   return (

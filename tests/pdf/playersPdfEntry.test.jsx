@@ -65,19 +65,48 @@ describe('what the entry takes', () => {
     await generatePlayersPDF(opened, { now: DAY, creationDate: new Date('2026-12-26T12:00:00Z'), fileName: 'Saarbrook, for the players, 2026-12-26.pdf' });
     press.mockRestore();
     expect(names).toEqual(['Saarbrook, for the players, 2026-12-26.pdf']);
-    expect(Object.keys(held.props).sort()).toEqual(['art', 'creationDate', 'governance', 'magic', 'now', 'paper', 'people', 'powers', 'scope', 'settlement', 'sheetSize', 'stateProse', 'threats', 'ties', 'townRumors', 'traditions', 'variant', 'veiled']);
-    expect(structuredClone(held.props).settlement.name).toBe(opened.settlement.name);
+    expect(Object.keys(held.props).sort()).toEqual(['art', 'cover', 'creationDate', 'groups', 'name', 'now', 'paper', 'sheetSize', 'staple', 'tier', 'typed', 'variant']);
+    expect(structuredClone(held.props).name).toBe(opened.settlement.name);
   }, 60_000);
 });
 
-test('an answer copied on its way here, which loses what is told beside its record, prints nothing more for it', async () => {
+test('an answer copied on its way here prints the same, and nothing of a record is handed to the document', async () => {
   const opened = await openedOf(await forged('town', 'pl-1'));
-  const whole = playersPagesOf(opened);
-  const copied = playersPagesOf(structuredClone(opened));
-  expect(whole.veiled).toContain('block:defense.criminalStructure');
-  expect(copied.veiled).toEqual(['block:defense.criminalStructure']);
   const said = async (/** @type {any} */ of) => { const file = await playersFileOf(of); return [textsOfPdf(file).map((t) => t.text), stringsBesideTheSheets(file)]; };
   expect(await said(structuredClone(opened))).toEqual(await said(opened));
+  const pages = playersPagesOf(opened);
+  expect(Object.keys(pages).sort()).toEqual(['cover', 'groups', 'name', 'staple', 'tier', 'typed']);
+  const handed = JSON.stringify(pages);
+  expect(handed).toContain(opened.settlement.name);
+  expect(handed).not.toMatch(/"(?:npcs|institutions|config|id|score|power|percentage|flaw|desc|npc_[a-z_]+)":/); // anchored: the same words are found to hold the settlement's name above
+}, 60_000);
+
+test('the power in the seat stands first and the rest by the alphabet, each with what it is and nothing of its standing', async () => {
+  const pages = playersPagesOf(await openedOf(await forged('town', 'pl-1')));
+  const rows = pages.groups.flatMap((g) => g.chapters).find((c) => c.key === 'power')?.parts.find((p) => p.head === 'The powers')?.rows;
+  expect(rows.map((/** @type {any} */ x) => [x.name, x.mark, x.words])).toEqual([
+    ['Officials', 'Holds the seat', 'Ordinary residents trusted with the common business, whatever their trade.'],
+    ['Arcane', '', ''], ['Artisans', '', 'Craft guilds regulating production and apprenticeships.'], ['Gentry', '', 'Gentry families with land nearby.'],
+    ['Merchants', '', 'The established merchants fund civic works.'], ['Military', '', 'Town watch; it enforces ordinances, manages disorder, and reports to the council.'],
+    ['Organized Crime', '', ''], ['Religion', '', ''],
+  ]);
+}, 60_000);
+
+test('a line the maker wrote themselves is printed whole, though it weighs a power', async () => {
+  const maker = await forged('town', 'pl-1');
+  const line = 'They are stronger than the Artisans, and everyone depends on them.';
+  const opened = await openedOf(maker);
+  const artisans = opened.settlement.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
+  artisans.desc = line;
+  const said = (/** @type {any} */ of) => JSON.stringify(playersPagesOf(of).groups);
+  expect(said(opened)).not.toContain(line); // anchored: the same line is found where it is the maker's own, on the line below
+  expect(said({ ...opened, ownWords: [{ part: 'card:faction:x', field: ['desc'], html: `<p>${line}</p>`, font: 'lora', size: 'body', ink: 'ink' }] })).toContain(line);
+}, 60_000);
+
+test('a crisis nobody there knows of is not named', async () => {
+  const said = JSON.stringify(playersPagesOf(await openedOf(await forged('city', 'pl-22', ['infiltrated']))));
+  expect(said).toContain('Current tensions');
+  expect(said).not.toMatch(/infiltrated|worked their way|Active cris/i); // anchored: the same words are found to hold the tensions above
 }, 60_000);
 
 describe('the two entries stay apart', () => {
@@ -94,12 +123,12 @@ describe('the two entries stay apart', () => {
 });
 
 describe('the document', () => {
-  test('looks at nothing but what a reader was served: handed the maker\'s own beside it, the file is the same, letter for letter', async () => {
+  test('looks at nothing but the lines it is handed: given the maker\'s own beside it, the file is the same, letter for letter', async () => {
     const maker = await forged('village', 'pl-10', ['famine']);
     const file = await playersFileOf(await openedOf(maker));
     const { props } = held;
     const more = {
-      aiSettlement: maker, aiDailyLife: { dawn: 'A dawn.' }, narrativeMode: true, isFounder: true, isAnonymous: true, phase: 'canon', eventLog: [{ id: 'e', type: 'NOTE', label: 'x', appliedAt: '2026-01-01T00:00:00Z' }], faithUnlocked: true,
+      settlement: maker, aiSettlement: maker, aiDailyLife: { dawn: 'A dawn.' }, narrativeMode: true, isFounder: true, isAnonymous: true, phase: 'canon', eventLog: [{ id: 'e', type: 'NOTE', label: 'x', appliedAt: '2026-01-01T00:00:00Z' }], faithUnlocked: true,
       campaign: { worldState: { stressors: [] } }, systemState: {}, voiceQuotes: { 'power:x': { text: 'x', signature: 'y' } }, powerSays: {}, cardLines: {}, customTraditions: [{ name: 'A rite of the maker\'s' }], primaryStress: 'famine',
     };
     const again = await drawnToFile({ ...props, art: null, ...more });

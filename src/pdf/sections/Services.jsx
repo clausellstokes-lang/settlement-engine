@@ -54,7 +54,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
   const s = vm.services || {};
   // BH: the owner's document lists the rows a town offers because it holds their house, after its stored rows; the
   // absences are read off the same list, so a category a derived row fills is not named absent.
-  const available = /** @type {Record<string, unknown>} */ (servicesShownOf(settlement, { audience: vm.reader ? 'reader' : 'owner', stored: s.available }) || {});
+  const available = /** @type {Record<string, unknown>} */ (servicesShownOf(settlement, { audience: 'owner', stored: s.available }) || {});
   const absences = orderByName(deriveNotableAbsences(s.tier, available), (a) => a.label);
   const cats = SERVICE_KINDS
     .map(k => ({ key: k, items: orderByName(normalizeServiceList(available[k]), (svc) => svcLabel(svc, settlement)) }))
@@ -72,7 +72,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      {priceOf && cats.length > 0 && <Text style={{ ...type.body, color: palette.second }}>{vm.reader ? 'Price: usual, where none is given.' : USUAL_UNLESS_GIVEN}</Text>}
+      {priceOf && cats.length > 0 && <Text style={{ ...type.body, color: palette.second }}>{USUAL_UNLESS_GIVEN}</Text>}
 
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
       <StateProse stateProse={stateProse} tab="services" />
@@ -91,7 +91,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
       {cats.some((c) => c.items.some(isCustom)) && <KeyLine marks={[CUSTOM_MARK]} />}
 
       {/* ── Notable absences ──────────────────────────────────── */}
-      {absences.length > 0 && !(vm.reader && cats.length === 0) && (
+      {absences.length > 0 && (
         <View wrap={false}>
           <Heading level={3}>{`Usual in a ${thorpePrinted(settlement?.tier || 'settlement')}, missing here`}</Heading>
           {/* RS-18: the list names a category exactly as its own heading does, the

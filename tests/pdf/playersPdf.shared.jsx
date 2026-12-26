@@ -8,7 +8,9 @@
  *      date or a page number.
  *   2. No string of the maker's record that the reader's page does not show stands anywhere in the file: on no sheet, in no bookmark, link, name of a
  *      target, description or other string of it.
- *   3. What the page has and the file has not is of the parts listed in OMITTED, each with its reason.
+ *   3. WHAT ONLY THE GM SEES is in no text of it (helpers/onlyTheGm.js): no person's flaw, no share, tie, threat, gauge or lasting effect, by the
+ *      words the record and the page have for them. The owner's order of 2026-12-26 rests on this.
+ *   4. What the page has and the file has not is of the parts listed in utils/playersPages.js :: OMITTED, each with its reason.
  */
 import { freshFaces } from '../helpers/printFaces.js'; // first: before the document names its faces
 import React from 'react';
@@ -16,11 +18,15 @@ import { expect } from 'vitest';
 import { renderToBuffer } from '@react-pdf/renderer';
 import { fetchPartyLinkDossier } from '../../src/lib/gallery.js';
 import { generatePlayersPDF } from '../../src/utils/generateSettlementPDF.js';
+import { OMITTED } from '../../src/utils/playersPages.js';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
+import { openCardsOf } from '../../src/domain/display/nameOnlyCard.js';
+import { rulerNameShown } from '../../src/domain/seat/rulerTitleShown.js';
 import { forged } from '../helpers/forgedTown.js';
 import { cardsOf, enhancedCopyOf } from '../helpers/enhancedCopy.js';
 import { notInThePrint, notOnThePage, pageToHoldAgainst, standsOnPage } from '../helpers/heldAgainstPage.js';
 import { stringsBesideTheSheets, textsOfPdf } from '../helpers/pdfWords.js';
+import { gmsInFile, lettersOf } from '../helpers/onlyTheGm.js';
 import { held } from '../helpers/playersMocks.js';
 import { readersPages } from '../helpers/playersPage.jsx';
 
@@ -52,34 +58,8 @@ const HIDES = Object.freeze(/** @type {Record<string, (s: any) => string[]>} */ 
   'the face of the seat': (s) => cardsOf(s, 'government'),
 }));
 
-/** What the page has and the print leaves out, by the page, the head it stands under and, where only some of it is meant, its words. @type {ReadonlyArray<{ page: string, under?: RegExp, words?: RegExp, why: string }>} */
-export const OMITTED = Object.freeze([
-  { page: 'overview', under: /^Systems health$/, words: /magical capability|counts/, why: 'a note beside the word on magic; the word is printed' },
-  { page: 'overview', words: /^[^.]+ and [^.]+$/, why: 'the crises in one line; in print each stands by its name' },
-  { page: 'substrate', words: /^What is holding, what is strained$/, why: 'a line under the head that says nothing of the settlement' },
-  { page: 'institutions', words: /^(Everyday needs|\((scarce|short|curtailed|stopped)\))$/, why: 'the catch-all head, printed "Other", and the mark on a service, printed on Services' },
-  { page: 'services', words: /^(Price: .*|[()]|\d+ (scarce|short|curtailed|stopped|failing|abandoned|trade dependent),?|.*(cannot do half of what it is known for|can offer less the longer its supplies stay short|has stopped every service it keeps).*)$/, why: 'one line says once how a price is read; the counts of the marks and the sentence on a house in trouble stand on the page alone' },
-  { page: 'economics', under: /^Supply chains/, why: 'the counts and filters of the list, the needs as heads in a small place, and the trades that are no chain of goods' },
-  { page: 'economics', under: /^Food security$/, why: 'the account of food is printed in its figures and its one sentence; the stores and the table of the settlement are not' },
-  { page: 'economics', under: /^Income sources/, words: /^Income sources/, why: 'the head, printed "Income sources"' },
-  { page: 'economics', under: /^Trade profile$/, words: /\($|^\)$/, why: 'a good whose note stands in brackets, cut in two by the page alone' },
-  { page: 'resources', words: /\(failed\)$|→|,/, why: 'a chain drawn with arrows, and the mark on a ground that failed; the ground is printed' },
-  { page: 'power', under: /^(The seat|The seat and its contenders|Contenders for the seat)$/, why: 'the houses behind each power and who could contend: the printed dossier has no such part' },
-  { page: 'power', under: /^Active conflicts$/, why: 'the quarrels are printed on Overview; the head and what is told of them here are not' },
-  { page: 'power', under: /^The powers$/, words: /^(The powers|Contender|Could contend|Go to|No one person|(\d+ )?members?$|·)/, why: 'the head with its counts, and the ways to another part of the page' },
-  { page: 'power', under: /^Who is rising in each power$/, why: 'the printed dossier has no such part' },
-  { page: 'defense', words: /^(Unfortified|.*of what it needs)\.$/, why: 'the walls stand or do not in their list; the note on money for one threat has no line in print' },
-  { page: 'defense', under: /^$/, why: 'what a crisis does if nothing is done: a note in the head of the page' },
-  { page: 'npcs', words: /^NPCs \(\d+\)$/, why: 'the head with its count' },
-  { page: 'relationships', words: /^(All|Allies|Patronage|Rivals|Enemies|Family|Other ties) \(\d+\)$|^the .* · the |^[^.]* · [^.]*$/, why: 'the filters of the list, and the two trades of a pair on one line; in print each stands behind its name' },
-  { page: 'daily_life', words: /^(Culture:|[\p{Lu}][\p{L} -]{2,24})$/u, why: 'the culture is told in the line on Overview' },
-  { page: 'viability', words: /^Crisis effects/, why: 'the head with its count' },
-  { page: 'rumors', words: /^No rumours at present\.$/, why: 'a page with nothing on it is not printed' },
-  { page: 'history', words: /^(Founded|Now)$/, why: 'the ends of the line of years' },
-]);
 const listed = (/** @type {{ page: string, head: string, words: string }} */ m) => OMITTED.some((o) => o.page === m.page && (!o.under || o.under.test(m.head)) && (!o.words || o.words.test(m.words.trim())));
 
-const lettersOnly = (/** @type {string} */ s) => s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /** Every string a record holds, at any depth. @param {any} v @param {Set<string>} [out] */
 function stringsIn(v, out = new Set()) {
   if (typeof v === 'string') out.add(v); else if (v && typeof v === 'object') for (const x of Object.values(v)) stringsIn(x, out);
@@ -92,14 +72,14 @@ function stringsIn(v, out = new Set()) {
  */
 function keptFromTheReader(maker, opened, page) {
   const has = stringsIn(opened.settlement);
-  const served = ` ${[...has].map(lettersOnly).join(' | ')} `;
-  return [...stringsIn(maker)].filter((s) => /\p{L}/u.test(s) && s.length >= 6 && !/^[a-z_]+$/.test(s) && !has.has(s) && !standsOnPage(s, page)).map(lettersOnly).filter((s) => s.length >= 6 && !served.includes(` ${s} `));
+  const served = ` ${[...has].map(lettersOf).join(' | ')} `;
+  return [...stringsIn(maker)].filter((s) => /\p{L}/u.test(s) && s.length >= 6 && !/^[a-z_]+$/.test(s) && !has.has(s) && !standsOnPage(s, page)).map(lettersOf).filter((s) => s.length >= 6 && !served.includes(` ${s} `));
 }
 
 /** Which of these words stand in the file, on a sheet or beside the sheets. @param {Buffer} file @param {string[]} words */
 export function foundInFile(file, words, texts = textsOfPdf(file)) {
-  const sheets = ` ${texts.map((t) => lettersOnly(t.text)).join(' | ')} `;
-  const beside = ` ${stringsBesideTheSheets(file).map(lettersOnly).join(' | ')} `;
+  const sheets = ` ${texts.map((t) => lettersOf(t.text)).join(' | ')} `;
+  const beside = ` ${stringsBesideTheSheets(file).map(lettersOf).join(' | ')} `;
   return words.filter((w) => sheets.includes(` ${w} `) || beside.includes(` ${w} `));
 }
 
@@ -109,11 +89,11 @@ export async function heldAgainstItsPage(maker, answer) {
   const { pages, under, head } = await readersPages(opened, held);
   const page = pageToHoldAgainst(pages, head);
   const file = await playersFileOf(opened);
-  const texts = textsOfPdf(file);
+  const texts = textsOfPdf(file); const { gms, found } = gmsInFile(maker, { pages, under }, texts, held.props);
   const kept = keptFromTheReader(maker, opened, page);
   return {
-    opened, file, texts, page, kept,
-    beyond: notOnThePage(texts, page, (w) => w === DAY.toLowerCase() || /^(page )?\d+( of \d+)?$/.test(w)).map((b) => `sheet ${b.sheet}: ${b.words}`),
+    opened, file, texts, page, kept, gms, found,
+    beyond: notOnThePage(texts, page, (w) => w === DAY.toLowerCase() || /^(page )?\d+( of \d+)?$/.test(w) || /^founded \d+ years? ago$/.test(w)).map((b) => `sheet ${b.sheet}: ${b.words}`),
     leaked: foundInFile(file, kept, texts),
     unlisted: notInThePrint(pages, under, texts).filter((m) => !listed(m)).map((m) => `${m.page} | ${m.head} | ${m.words}`),
   };
@@ -124,15 +104,24 @@ export function provePlayersPdf({ describe, test }, server, places) {
   describe.each(places)('%s %s', (size, seed, crises) => {
     /** @type {any} */ let maker; /** @type {string} */ let bare;
     const settled = async () => { maker ??= await forged(size, seed, crises); return maker; };
-    const clean = (/** @type {any} */ r) => { expect(r.beyond, 'in the PDF and not on the page').toEqual([]); expect(r.leaked, 'kept from the reader and in the file').toEqual([]); };
+    const clean = (/** @type {any} */ r) => { expect(r.beyond, 'in the PDF and not on the page').toEqual([]); expect(r.leaked, 'kept from the reader and in the file').toEqual([]); expect(r.found, 'what only the GM sees, in the file').toEqual([]); };
     test('nothing hidden by hand: the file says what the page says, and what it leaves out is listed', async () => {
       const answer = await server()(await settled());
       bare = JSON.stringify(answer.dossier);
       const r = await heldAgainstItsPage(maker, answer);
       clean(r);
       expect(r.unlisted, 'on the page, not in the PDF, and in no list').toEqual([]);
-      expect(r.texts.length, 'the file was read').toBeGreaterThan(250);
+      expect(r.texts.length, 'the file was read').toBeGreaterThan(150);
       expect(r.kept.length, 'the maker\'s record holds what the reader is not shown').toBeGreaterThan(20);
+      expect(r.gms.flaws.length, 'the people have flaws to find').toBeGreaterThan(0);
+      const gathered = Object.entries(r.gms.sentences).filter(([, said]) => said.length > 0).map(([kind]) => kind);
+      expect(gathered, 'what only the GM sees was gathered').toEqual(expect.arrayContaining(['a threat, a gap in the defences or a crime', 'the food, the income and what they hang on', 'what a person wants, hides or is held by']));
+      expect(gathered.length).toBeGreaterThan(6);
+      // and what anybody in the street could tell is there
+      const said = ` ${r.texts.map((t) => lettersOf(t.text)).join(' ')} `;
+      const { settlement } = r.opened;
+      expect(held.props.groups.flatMap((/** @type {any} */ g) => g.chapters).find((/** @type {any} */ c) => c.key === 'history').parts.find((/** @type {any} */ x) => x.kind === 'events').rows.length).toBe(settlement.history.historicalEvents.length);
+      for (const name of openCardsOf('npc', settlement.npcs).map((/** @type {any} */ n) => rulerNameShown(settlement, n))) expect(said, name).toContain(` ${lettersOf(name)} `);
     }, 120_000);
     test.each(Object.keys(HIDES))('hidden: %s', async (kind) => {
       const hides = HIDES[kind](await settled());
@@ -150,7 +139,8 @@ export function provePlayersPdf({ describe, test }, server, places) {
       const { copy } = enhancedCopyOf(await settled());
       const r = await heldAgainstItsPage(copy, await server()(copy, Object.values(HIDES).flatMap((of) => of(copy).slice(0, 3))));
       clean(r);
-      expect(r.texts.map((t) => t.text).join(' '), 'the opening account is printed').toContain('The opening account of the enhanced copy.');
+      // the opening account of an enhanced copy judges the place whole: it is on the page and, since the owner's order, not in the players' file
+      expect(r.texts.map((t) => t.text).join(' ')).not.toContain('The opening account of the enhanced copy.'); // anchored: the same texts are found to hold the enhanced words on the line below
       expect(r.texts.some((t) => /Line \d+ of the enhanced copy\./.test(t.text)), 'the enhanced words are printed').toBe(true);
     }, 120_000);
   });

@@ -33,7 +33,7 @@ import { WhoRunsThisTown } from './WhoRunsThisTown.jsx';
 import { governanceAccountOf } from '../../domain/display/governanceAccount.js';
 import { stabilityPrinted } from '../../domain/display/stabilityWords.js';
 
-export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, stateProse, primaryStress = null, governance = null, powers = null, ties = null, voices = null, says = null }) {
+export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, stateProse, primaryStress = null, ties = null, voices = null, says = null }) {
   const p = vm.power;
   const index = vm.entityIndex; // Phase-D id»card resolver
   const governing = p.factions.find(f => f.isGoverning);
@@ -51,9 +51,9 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
         sub={p.head?.government || (p.governmentType ? cap(p.governmentType) : undefined)}
       />
 
-      {!vm.reader && (<ChapterHeadline tone={powerTone(p)}>
-          {powerHeadline(p, vm.identity)}
-        </ChapterHeadline>)}
+      <ChapterHeadline tone={powerTone(p)}>
+        {powerHeadline(p, vm.identity)}
+      </ChapterHeadline>
 
       <PlainHead line={false}>Who runs this settlement</PlainHead>
       <Ledger rows={[
@@ -75,7 +75,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
           the consequence, and the vignette itself only where no estranged power is named. The
           DS-POW-1/2 readings above glance at their registry rows, as on the screen. Row 1507: no box, no heading of its own. */}
       {(() => {
-        const text = vm.reader ? governance || '' : governanceAccountOf(vm.narrativeMode ? vm.active : settlement, { primaryStress })?.text || ''; // a reader's: the account the maker's save drew for the page, handed in
+        const text = governanceAccountOf(vm.narrativeMode ? vm.active : settlement, { primaryStress })?.text || ''; // an enhanced copy's account is read off that copy, as its page reads it
         if (!text.trim()) return null;
         return (
           <EditableProse
@@ -91,12 +91,10 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
       <StateProse stateProse={stateProse} tab="power" />
 
       {/* ── The powers (row 1505): a bloc stands under the power it leans on and is not counted beside it ── */}
-      {vm.reader ? <ReadersPowers powers={powers || []} /> : <>
       <PlainHead ahead={110}>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
       {p.factions.map((f, i) => (
         <FactionCard key={`f-${i}`} faction={f} index={i} last={i === p.factions.length - 1} entityIndex={index} voices={voices} says={says} settlement={settlement} stood={chapter?.stood} />
       ))}
-      </>}
 
       <TiesBetween groups={ties || []} stood={chapter?.stood} />
 
@@ -109,25 +107,6 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
       {/* ── Who really runs this town (the DM view, car 3; self-gating on vm.dm) ── */}
       <WhoRunsThisTown dm={vm?.dm} settlement={settlement} chapter={chapter} />
     </PageChrome>
-  );
-}
-
-/**
- * THE POWERS OF THE PLAYERS' PDF, as the reader's page lists them, handed whole (utils/playersPages.js :: readersPowersOf): a power whose share the
- * served record does not hold prints none, and one its maker closed is a name. @param {{ powers: Array<{ name: string, mark: string, words: string[] }> }} props
- */
-function ReadersPowers({ powers }) {
-  if (!powers.length) return null;
-  return (
-    <>
-      <PlainHead ahead={90}>{`The powers (${powers.length})`}</PlainHead>
-      {powers.map((f, i) => (
-        <View key={i} wrap={false} style={{ paddingTop: i ? 8 : 0, paddingBottom: 9, borderBottom: i === powers.length - 1 ? 'none' : `0.5pt solid ${palette.border}` }}>
-          <Text style={{ ...type.body_em, fontSize: SIZE.entry }}>{f.name}{f.mark ? <Text style={{ ...type.label, fontWeight: 700 }}>{`   ${f.mark}`}</Text> : null}</Text>
-          {f.words.map((said) => <Text key={said} style={{ ...type.body, lineHeight: 1.42 }}>{said}</Text>)}
-        </View>
-      ))}
-    </>
   );
 }
 

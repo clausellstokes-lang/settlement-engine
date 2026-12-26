@@ -11,7 +11,7 @@ import { influenceGroups, groupCardsByFirstPower, UNRANKED_GROUP, NO_POWER_GROUP
 import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { personCardId } from '../../domain/voices/cardIds.js';
-import { Fragment } from 'react'; import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { npcsHeadline } from '../lib/headlines.js'; import { BORN_OPENS_LINE } from '../../domain/seat/rulerTitleShown.js';
@@ -55,8 +55,7 @@ function PersonLines({ npc, index = null, record = null }) {
   );
 }
 
-export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voices = null, lines = null, people = null }) {
-  if (vm.reader) return <ReadersPeople settlement={settlement} chapter={chapter} narrativeMode={narrativeMode} index={vm.entityIndex} people={people || { groups: [], named: [] }} />;
+export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voices = null, lines = null }) {
   const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? nameMarkPrinted(houseNameShownIn(n.house, settlement)) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted by place; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   const { rest: other } = influenceGroups(all);
@@ -67,7 +66,7 @@ export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voi
   return (
     <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
       <ChapterBand chapter={chapter} title="NPCs" />
-      {!vm.reader && <ChapterHeadline tone="gold">{npcsHeadline(vm.npcs)}</ChapterHeadline>}
+      <ChapterHeadline tone="gold">{npcsHeadline(vm.npcs)}</ChapterHeadline>
       {all.length === 0 && <Text style={{ ...type.body, fontStyle: 'italic' }}>No NPCs recorded.</Text>}
       {groups.map(({ label: name, members }) => members.map(({ n }, k) => (
         <Person key={`${n.id}-${k}`} chapter={chapter} npc={n} group={name} at={k} last={k === members.length - 1} opens={k === 0 ? `${name}` : ''} count={members.length} index={index} voices={voices} lines={lines} town={settlement} brief={less.has(n)} />
@@ -136,43 +135,6 @@ function Person({ chapter = null, npc, group = '', at = 0, last = false, opens =
         {!brief && npc.relationships?.length > 0 && row('Relationships', npc.relationships.map((r) => safe(r?.words)).filter(Boolean).join(' · '))}
       </View>
     </>
-  );
-}
-
-/**
- * THE PEOPLE OF THE PLAYERS' PDF: each card as the reader's page words it, handed whole (utils/playersPages.js :: readersPeopleOf). Nothing is worked out
- * here, so nothing can stand here that the page has not; a person their maker closed is a name at the end.
- */
-function ReadersPeople({ settlement, chapter, narrativeMode, index, people }) {
-  const { groups, named } = people;
-  return (
-    <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
-      <ChapterBand chapter={chapter} title="NPCs" />
-      {!groups.length && !named.length && <Text style={{ ...type.body, fontStyle: 'italic' }}>No NPCs recorded.</Text>}
-      {groups.map(({ label: group, people: list }) => list.map((p, k) => {
-        const beside = [p.title, p.parts.join(' · ')].filter(Boolean);
-        const facts = p.lines.filter((l) => l.label && l.words.length < 40); const rest = p.lines.filter((l) => !facts.includes(l));
-        return (
-          <Fragment key={`${group}-${k}`}>
-            {k === 0 ? (
-              <GroupHead ahead={60} style={{ marginTop: 12, marginBottom: 2, borderTop: `0.75pt solid ${palette.ink}`, borderBottom: `0.5pt solid ${palette.border}`, paddingVertical: 4 }}>
-                <Text style={type.label}>{group}<Text style={{ color: palette.faint, letterSpacing: 0 }}>{`  (${list.length})`}</Text></Text>
-              </GroupHead>
-            ) : null}
-            <View id={anchorTarget(index, p.id)} wrap={p.lines.reduce((n, l) => n + l.words.length, 0) > LONGEST_WHOLE} style={{ paddingTop: 4, paddingBottom: 4.6, borderBottom: k === list.length - 1 ? 'none' : `0.5pt solid ${palette.border}` }}>
-              <View wrap={false}>
-                <Again stood={chapter?.stood} of={`people-${group}`} k={k}><View style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingBottom: 4, marginBottom: 5 }}><Continued>{group}</Continued></View></Again>
-                <Text style={type.body}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(p.name || 'Unnamed')}</Text>{beside.length ? <Text style={{ color: palette.muted }}>{` · ${safe(beside.join(' · '))}`}</Text> : null}</Text>
-              </View>
-              {p.mark ? <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(p.mark)}</Text> : null}
-              <EntryFacts pairs={facts.map((l) => ({ label: l.label, value: safe(l.words) }))} />
-              {rest.map((l, i) => (l.label ? <Field key={i} name={l.label}>{safe(l.words)}</Field> : <Text key={i} style={type.small}>{safe(l.words)}</Text>))}
-            </View>
-          </Fragment>
-        );
-      }))}
-      {named.map((name, i) => <Text key={name} style={{ ...type.body_em, fontSize: SIZE.entry, paddingVertical: 4, borderTop: i ? `0.5pt solid ${palette.border}` : `0.75pt solid ${palette.ink}`, marginTop: i ? 0 : 12 }}>{safe(name)}</Text>)}
-    </PageChrome>
   );
 }
 

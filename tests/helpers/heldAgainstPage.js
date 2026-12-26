@@ -9,14 +9,12 @@
  * A sentence is never one of them. A new one is written here by hand or the proof is red.
  */
 export const PRINTS_OWN_WORDS = Object.freeze({
-  'for the players': 'the cover', printed: 'the cover', campaign: 'the cover, a field to write in', 'top export': 'the cover, before the first export the page lists', prosperity: 'the cover', safety: 'the cover', defence: 'the cover',
+  'for the players': 'the cover', printed: 'the cover', campaign: 'the cover, a field to write in', prosperity: 'the cover', safety: 'the cover',
   'governed by': 'the cover', 'active crisis': 'the cover', 'active crises': 'the cover', 'more inside': 'the cover, how many crises stand inside', settlementforge: 'the foot of every sheet', 'living settlements for game masters': 'the cover, the motto',
-  contents: 'the head of Contents', summary: 'a tab', systems: 'a tab', world: 'a tab', continued: 'the head of a list or a page that runs on',
-  overview: 'a page', foundations: 'a page', institutions: 'a page', services: 'a page', economics: 'a page', resources: 'a page', power: 'a page', magic: 'a page', outlook: 'a page', npcs: 'a page', relationships: 'a page', 'daily life': 'a page', traditions: 'a page', history: 'a page',
-  size: 'Overview, a label', population: 'Overview, a label', age: 'Overview, a label', terrain: 'Overview, a label', stability: 'Overview, a label',
-  enhanced: 'Overview, the label over the opening account', 'character and origin': 'Overview, a head', 'notable connection': 'Overview, a head', 'what the settlement is living through': 'Overview, a head', 'settlement origin': 'Overview, a label', 'described in history': 'Overview, where a tension is told',
-  'where none is given': 'Services, how a price is read', source: 'Economics, a column', 'what it comes from': 'Economics, a column', share: 'Economics, a column', from: 'Economics, a label', via: 'Economics, a label', outputs: 'Economics, a label', 'supply chains': 'Economics, a head',
-  'resource exploitation': 'Resources, a head', 'the present crisis': 'History, a label', 'criminal structure': 'Defence, a label', 'the powers': 'Power, a head',
+  contents: 'the head of Contents', summary: 'a tab', systems: 'a tab', world: 'a tab', continued: 'the head of a list that runs on',
+  overview: 'a chapter', institutions: 'a chapter', services: 'a chapter', economics: 'a chapter', resources: 'a chapter', power: 'a chapter', defence: 'a chapter', magic: 'a chapter', npcs: 'a chapter', 'daily life': 'a chapter', traditions: 'a chapter', history: 'a chapter',
+  size: 'Overview, a label', population: 'Overview, a label', age: 'Overview, a label', terrain: 'Overview, a label', 'character and origin': 'Overview, a head', 'settlement origin': 'Overview, a label',
+  'where none is given': 'Services, how a price is read', 'kind of market': 'Economics, a label', trade: 'Economics, a head', nearby: 'Resources, a label', 'the powers': 'Power, a head',
 });
 
 const plain = (/** @type {string} */ text) => text.normalize('NFC').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();

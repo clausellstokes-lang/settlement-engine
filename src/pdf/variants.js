@@ -178,9 +178,9 @@ export const PDF_VARIANTS = {
 };
 
 /**
- * FOR THE PLAYERS: the pages a reader of the private link sees (OutputContainer.jsx with `playerView`, PublicDossierView with the secrets hidden),
- * and no other. What such a page has not, stands here with `false`: "Tonight" and the quick reference are the game master's, and no hook, no
- * timeline, nothing of a campaign and no guidance is handed.
+ * FOR THE PLAYERS: the chapters of a file a player may hold (utils/playersPages.js, whose list OMITTED says what is left out and why). What weighs the
+ * place, "Foundations" and "Outlook", is the game master's, as "Tonight" and the quick reference are; nobody's ties are told; no hook, no timeline,
+ * nothing of a campaign and no guidance is handed.
  *
  * IT IS NO ROW OF `PDF_VARIANTS`: the panel "Export dossier" offers every row of that map for the maker's own record. This one is reached by its own
  * entry alone (generateSettlementPDF.js :: generatePlayersPDF), which takes a reader's copy and refuses any other record.
@@ -193,7 +193,7 @@ export const PLAYERS_VARIANT = {
     cover: true,
     toc: true,
     overview: true,
-    systemState: true,
+    systemState: false,
     timeline: false,
     faithWar: false,
     traditions: true,
@@ -210,8 +210,8 @@ export const PLAYERS_VARIANT = {
     defenseSecurity: true,
     historyFounding: true,
     magic: true,
-    viabilityAssessment: true,
-    relationships: true,
+    viabilityAssessment: false,
+    relationships: false,
     rumors: true,
     aiAppendix: false,
   },

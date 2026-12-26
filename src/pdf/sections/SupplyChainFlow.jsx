@@ -67,13 +67,13 @@ export function EntryBlock({ name, state = '', facts = [], again = null, last = 
 }
 
 /** @param {{ chain: any, word: string, mark: string | null, yieldsAs: string, instNames: string[], town: any }} props the chain as the page's card renders it, and its state's word, or the crisis's mark in its place; `yieldsAs` the label over its outputs */
-function ChainRow({ chain, word, mark, yieldsAs, instNames, town, audience = 'owner', again = null, last = false }) {
+function ChainRow({ chain, word, mark, yieldsAs, instNames, town, again = null, last = false }) {
   const shown = chainPrintName(chain, town); // COHERENCE-AGREE-6 (F1): the name and the source print under the town's access
   const source = chainSourceOf(chain, shown); // R2-CODE-B round 3, ruling (d) (#804): no ground the record says is absent
   // The houses by the seam's house label, each once, handed the card and its town as the page's card is (PDF-2 item 1).
   const houses = chainHousesOf(chain.processingInstitutions, instNames, town ? { chain, town } : null)
     .map((inst) => `${nameMarkPrinted(institutionDisplayName(inst.name))}${inst.present ? '' : ' (missing)'}`);
-  const outputs = (town ? chainOutputsOnCard(chain, town, { audience }) : (chain.outputs || [])).slice(0, 3).map((o) => printedName(goodNamePrinted(o))); // no town, no page: the bare chain's own
+  const outputs = (town ? chainOutputsOnCard(chain, town, { audience: 'owner' }) : (chain.outputs || [])).slice(0, 3).map((o) => printedName(goodNamePrinted(o))); // no town, no page: the bare chain's own
   return (
     <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} state={word} again={again} last={last}>
       {mark ? <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic' }}>{safe(mark)}</Text> : null}
@@ -90,7 +90,7 @@ function FactsInOne({ facts }) {
 }
 
 /** One need: its name and how many chains serve it, then the chains. The name stays with its first chain. */
-function CategoryGroup({ needLabel, needKey, chains, instNames, town, audience, stood, last = false }) {
+function CategoryGroup({ needLabel, needKey, chains, instNames, town, stood, last = false }) {
   const need = tokenCase(printedName(printedGroupingOf(safe(needLabel || needKey))));
   return (
     <>
@@ -98,14 +98,14 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town, audience, 
         {need} ({chains.length})
       </Text>
       {chains.map((c, i) => (
-        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} yieldsAs={yieldLabelOf(c)} instNames={instNames} town={town} audience={audience} last={last && i === chains.length - 1}
+        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} yieldsAs={yieldLabelOf(c)} instNames={instNames} town={town} last={last && i === chains.length - 1}
           again={<Again stood={stood} of={`chains-${needKey}`} k={i}><View style={{ marginBottom: 3 }}><Continued>{need}</Continued></View></Again>} />
       ))}
     </>
   );
 }
 
-export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town = null, stood = null, audience = 'owner' }) {
+export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town = null, stood = null }) {
   // The chain the page's card renders and its state's word (SURFACES-1 item 1, PDF-2 items 5 and 6), A to Z by the name printed.
   const list = orderByName((chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainLineShown(town, c)), (c) => String(chainPrintName(c.chain, town).label || ''));
   if (!list.length) return null;
@@ -121,7 +121,7 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
     const sorted = orderByName(Object.values(groups), (g) => printedName(printedGroupingOf(g.needLabel || g.needKey)));
     return (
       <>
-        {sorted.map((g, i) => <CategoryGroup key={g.needKey} {...g} last={i === sorted.length - 1} instNames={instNames} town={town} audience={audience} stood={stood} />)}
+        {sorted.map((g, i) => <CategoryGroup key={g.needKey} {...g} last={i === sorted.length - 1} instNames={instNames} town={town} stood={stood} />)}
       </>
     );
   }
@@ -129,7 +129,7 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
   return (
     <>
       {list.map((c, i) => (
-        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} yieldsAs={yieldLabelOf(c)} instNames={instNames} town={town} audience={audience} last={i === list.length - 1} />
+        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} yieldsAs={yieldLabelOf(c)} instNames={instNames} town={town} last={i === list.length - 1} />
       ))}
     </>
   );

@@ -63,18 +63,18 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
         sub={r.terrain ? cap(terrainPrinted(r.terrain)) : null}
       />
 
-      {!vm.reader && (<ChapterHeadline tone="gold">
+      <ChapterHeadline tone="gold">
         {/* resourcesHeadline reads exportPotential + nearbyDepleted; the old
             `primaryImports` key was never consulted, so the depleted-resources
             clause silently dropped. Pass the keys the function actually expects. */}
         {resourcesHeadline({ exportPotential: sold, nearbyDepleted: r.nearbyDepleted })}
-      </ChapterHeadline>)}
+      </ChapterHeadline>
 
       {/* ── Strategic value ────────────────────────────────────── */}
       {/* ONE strategic-value sentence in print (RULINGS-T2 T2-9 parity): the DM-editable
           generator line below is print's home for it, so printProse.js does not print
           DS-ECO-11's strategic-value lens beside it. */}
-      {!vm.reader && r.strategicValue && (
+      {r.strategicValue && (
         <View style={{ marginBottom: space.sm }}>
           <EditableProse name="resources.strategicValue" defaultValue={strategicValueLine(r.strategicValue)} lines={2} style={type.body} />
         </View>

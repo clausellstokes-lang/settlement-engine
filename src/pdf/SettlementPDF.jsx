@@ -15,9 +15,8 @@
  * Its words come from:
  *   settlement    the record; aiSettlement, aiDailyLife, narrativeMode: the narrated copy; the rest is told beside each prop below.
  *
- * THE PLAYERS' PDF is `variant="players"` (variants.js :: PLAYERS_VARIANT): `settlement` is then a reader's copy, every line this document works out
- * for itself is worked out for a reader, and beside the look it takes `stateProse`, `governance`, `scope`, `threats`, `people`, `powers`, `ties`, `magic`, `traditions`, `townRumors`, `veiled`, `now` and
- * `creationDate` alone. Whatever else is handed is not looked at: no narrated copy, no campaign, no quote, no rite of the maker's library.
+ * THE PLAYERS' PDF is `variant="players"` (variants.js :: PLAYERS_VARIANT): a document of its own, PlayersPDF.jsx, which is handed the lines it prints and no
+ * record. This function only sends it there, so that the worker and the page draw either by one name.
  *
  * WHAT A PAGE IS HANDED: `chapter`, one plain object. Every section takes it and hands it on, whole, to PageChrome and to ChapterBand:
  *   key           the page's own key ('overview', 'npcs', ...); `#chapter-<key>` is its place in the file.
@@ -64,7 +63,7 @@ import { Timeline as TimelineChapter } from './sections/Timeline.jsx';
 import { TownRumors } from './sections/TownRumors.jsx';
 import { buildViewModel } from './lib/viewModel.js';
 import { variantSpecOf, shouldInclude, faithChapterVisible, dmRitesChapterVisible } from './variants.js';
-import { markVeiled } from '../domain/display/galleryVeil.js';
+import { PlayersPDF } from './PlayersPDF.jsx';
 
 /** The site's four tabs, in its order. */
 const TABS = ['Summary', 'Systems', 'World', 'Notes'];
@@ -73,12 +72,7 @@ const TABS = ['Summary', 'Systems', 'World', 'Notes'];
 const NOTED = new Set(['economics', 'services', 'power', 'defense', 'npcs', 'history', 'resources', 'viability']);
 
 export function SettlementPDF(props) {
-  return variantSpecOf(props.variant).audience === 'players' ? drawn(whatPlayersAreHanded(props)) : drawn(props);
-}
-
-/** What the players' document looks at, by name; every other prop falls back to its default. */
-function whatPlayersAreHanded({ settlement, variant, stateProse, governance, scope, threats, people, powers, ties, magic, traditions, townRumors, veiled, now, creationDate, sheetSize, paper, art }) {
-  return { settlement, variant, stateProse, governance, scope, threats, people, powers, ties, magic, traditions, townRumors, veiled, now, creationDate, sheetSize, paper, art };
+  return variantSpecOf(props.variant).audience === 'players' ? PlayersPDF(props) : drawn(props);
 }
 
 function drawn({
@@ -169,25 +163,14 @@ function drawn({
   // THE DM'S RITES (POINT 128 U3 (b)): plain authored rows from the caller. An UNLIT town (no mirror) that has some prints
   // the Traditions chapter with ONLY these; a lit town is unchanged (its mirror alone, as before). Null: no rites.
   customTraditions = null,
-  // FOR THE PLAYERS alone: who governs, the line on the culture, what is said of each threat, the people and the powers in the page's words, and the parts the maker hid by their group (display/galleryVeil.js), which a record's
-  // copy to the worker loses and which are told to it again here.
-  governance = null,
-  scope = null,
-  threats = null,
-  people = null,
-  powers = null,
-  veiled = null,
 }) {
   const variantSpec = variantSpecOf(variant);
-  const players = variantSpec.audience === 'players';
-  if (players && settlement) markVeiled(settlement, veiled || []);
   const safe = settlement || {}; keepAsTyped(safe); // what the maker typed is printed as typed (primitives/PrintText.jsx), as on the page
   const vm = buildViewModel({
     settlement, aiSettlement, aiDailyLife, narrativeMode,
     systemState, eventLog, phase, campaign,
     // the DM's own dossier carries the DM view (Power Structure's last block; design §9)
-    ...(players ? {} : { dmView: true }),
-    audience: players ? 'reader' : 'owner',
+    dmView: true,
   });
   const useAi = vm.narrativeMode;
   const ctx = { phase, narrated: useAi, eventCount: eventLog?.length || 0 };
@@ -218,7 +201,7 @@ function drawn({
   const pages = [
     // ⛔ ONE HOME PER EXPORT (STYLE-RULINGS-2 B4, the chair's ruling (2) of 2026-11-09): a variant without History (campaign_state) prints
     // the tension descriptions and the historical character on the Overview in full; with it, the Overview carries their labels.
-    inc('overview') && { tab: 'Summary', key: 'overview', title: 'Overview', draw: (chapter) => <Overview {...common} chapter={chapter} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} scope={scope} /> },
+    inc('overview') && { tab: 'Summary', key: 'overview', title: 'Overview', draw: (chapter) => <Overview {...common} chapter={chapter} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} /> },
     inc('tonightAtTheTable') && { tab: 'Summary', key: 'tonight', title: TONIGHT_COPY.title, draw: (chapter) => <TonightAtTheTable {...common} chapter={chapter} audience={variantSpec.audience} /> },
     showState && { tab: 'Summary', key: 'state', title: 'Foundations', draw: (chapter) => <SystemStateSnapshot {...common} chapter={chapter} /> },
     inc('plotHooks') && { tab: 'Summary', key: 'plotHooks', title: 'Plot hooks', draw: (chapter) => <PlotHooks {...common} chapter={chapter} stateProse={stateProse} /> },
@@ -226,12 +209,12 @@ function drawn({
     inc('services') && { tab: 'Systems', key: 'services', title: 'Services', draw: (chapter) => <Services {...common} chapter={chapter} stateProse={stateProse} /> },
     inc('economicsTrade') && { tab: 'Systems', key: 'economics', title: 'Economics', draw: (chapter) => <EconomicsTrade {...common} chapter={chapter} stateProse={stateProse} /> },
     inc('resourcesProduction') && { tab: 'Systems', key: 'resources', title: 'Resources', draw: (chapter) => <ResourcesProduction {...common} chapter={chapter} stateProse={stateProse} /> },
-    inc('powerStructure') && { tab: 'Systems', key: 'power', title: 'Power', draw: (chapter) => <PowerStructure {...common} chapter={chapter} stateProse={stateProse} primaryStress={primaryStress} governance={governance} powers={powers} ties={ties} voices={voiceQuotes} says={powerSays} /> },
-    inc('defenseSecurity') && { tab: 'Systems', key: 'defense', title: 'Defence', draw: (chapter) => <DefenseSecurity {...common} chapter={chapter} stateProse={stateProse} threats={threats} /> },
+    inc('powerStructure') && { tab: 'Systems', key: 'power', title: 'Power', draw: (chapter) => <PowerStructure {...common} chapter={chapter} stateProse={stateProse} primaryStress={primaryStress} ties={ties} voices={voiceQuotes} says={powerSays} /> },
+    inc('defenseSecurity') && { tab: 'Systems', key: 'defense', title: 'Defence', draw: (chapter) => <DefenseSecurity {...common} chapter={chapter} stateProse={stateProse} /> },
     showMagic && { tab: 'Systems', key: 'magic', title: 'Magic', draw: (chapter) => <Magic settlement={safe} chapter={chapter} narrativeMode={useAi} page={magic} /> },
     inc('viabilityAssessment') && { tab: 'Systems', key: 'viability', title: 'Outlook', draw: (chapter) => <ViabilityAssessment {...common} chapter={chapter} stateProse={stateProse} magicPrinted={showMagic} /> },
     inc('npcQuickRef') && { tab: 'World', key: 'npcQuickRef', title: 'NPC quick reference', draw: (chapter) => <NPCQuickRef {...common} chapter={chapter} /> },
-    inc('notableNpcs') && { tab: 'World', key: 'npcs', title: 'NPCs', draw: (chapter) => <NotableNPCs {...common} chapter={chapter} voices={voiceQuotes} lines={cardLines} people={people} /> },
+    inc('notableNpcs') && { tab: 'World', key: 'npcs', title: 'NPCs', draw: (chapter) => <NotableNPCs {...common} chapter={chapter} voices={voiceQuotes} lines={cardLines} /> },
     inc('relationships') && relationshipsHold(vm.relationships) && { tab: 'World', key: 'relationships', title: 'Relationships', draw: (chapter) => <Relationships {...common} chapter={chapter} stateProse={stateProse} /> },
     inc('identityDailyLife') && { tab: 'World', key: 'dailyLife', title: 'Daily life', draw: (chapter) => <IdentityDailyLife {...common} chapter={chapter} stateProse={stateProse} /> },
     rites && { tab: 'World', key: 'traditions', title: 'Traditions', draw: (chapter) => <Traditions settlement={safe} narrativeMode={useAi} chapter={chapter} page={rites} voices={voiceQuotes} /> },
@@ -275,9 +258,9 @@ function drawn({
       // undefined ⇒ react-pdf's own `new Date()` default, the pre-seam behaviour.
       creationDate={creationDate ? new Date(creationDate) : undefined}
       language="en-GB"
-      subject={players ? 'Settlement dossier for the players' : `Settlement dossier${useAi ? ' (enhanced)' : ''}`}
+      subject={`Settlement dossier${useAi ? ' (enhanced)' : ''}`}
     >
-      {inc('cover') && <Cover settlement={safe} narrativeMode={useAi} vm={vm} isFounder={isFounder} isAnonymous={isAnonymous} players={players} now={now} size={sheetSize} paper={paper} art={art?.cover || null} />}
+      {inc('cover') && <Cover settlement={safe} narrativeMode={useAi} vm={vm} isFounder={isFounder} isAnonymous={isAnonymous} now={now} size={sheetSize} paper={paper} art={art?.cover || null} />}
       {inc('toc') && <TableOfContents settlement={safe} narrativeMode={useAi} parts={parts} pageNoOf={pageNoOf} size={sheetSize} paper={paper} leaves={leaves} />}
       {parts.map((part) => (
         <Fragment key={part.title}>

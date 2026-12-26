@@ -218,7 +218,6 @@ export function buildViewModel({
     hooks:         hooksSlice(active),
     relationships: relationshipsSlice(active),
     aiAppendix:    useAi ? appendixSlice(ai) : null,
-    ...(audience === 'reader' ? { reader: true } : {}), // what a section asks; the maker's own view has no such key
     // read from the canonical save (`raw`): the allegiance and the ranks are owner facts
     ...(dmView ? { dm: dmPowerViewOf(raw) } : {}),
     ...(dmView ? { safetyQualifier: safetyShownOf(active, 'owner').qualifier } : {}), // PAGE-1 SAFETY (F3a): the owner's line beside the Safety label, ONLY in the DM's own document (the Foundry journal and every other caller leave dmView off: no such key); one line, so the line-keyed rows below keep their address

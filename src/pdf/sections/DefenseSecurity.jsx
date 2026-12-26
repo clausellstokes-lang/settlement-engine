@@ -86,7 +86,7 @@ const statusOf = (sc) => [capabilityStatusShown(sc), sc.score != null ? scoreWor
 const NAME = { ...type.body_em, fontSize: SIZE.lead };
 const TEXT = type.small;
 
-export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm, stateProse, threats = null }) {
+export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const d = vm.defense;
   const foodEndurance = foodEnduranceLine(settlement);
   const has = (part) => statePositions(stateProse, 'defense', PROSE_UNDER[part]).length > 0;
@@ -107,9 +107,9 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      {!vm.reader && (<ChapterHeadline tone={defenseTone(d)}>
-          {defenseHeadline(d, vm.identity, settlement)}
-        </ChapterHeadline>)}
+      <ChapterHeadline tone={defenseTone(d)}>
+        {defenseHeadline(d, vm.identity, settlement)}
+      </ChapterHeadline>
 
       {/* ── Military status override ──────────────────────────────── */}
       {(d.militaryStress || has('status')) && (
@@ -174,7 +174,6 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
             <Text style={{ ...NAME, width: 168 }}>{safe(threatPrinted(row.label))}</Text><Text style={{ ...type.label, width: 78 }}>{scoreWordPrinted(row.status)}</Text>
             {Number.isFinite(row.score) ? <Ruler value={row.score} /> : null}
           </View>
-          {threats?.[row.label] ? <Text style={{ ...TEXT, fontStyle: 'italic' }}>{safe(threats[row.label])}</Text> : null}
           {row.assess ? <Text style={TEXT}>{safe(row.assess)}</Text> : null}
         </Entry>
       ))}

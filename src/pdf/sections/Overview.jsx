@@ -31,7 +31,7 @@ import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { Heading } from '../primitives/Heading.jsx';
 import { systemsHealthWords } from '../../domain/display/systemsHealthShown.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
-export function Overview({ settlement, chapter = null, narrativeMode, vm, stateProse, historyPrinted = true, historyNo = null, scope = null }) {
+export function Overview({ settlement, chapter = null, narrativeMode, vm, stateProse, historyPrinted = true, historyNo = null }) {
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): with History in the variant, the tension
   // descriptions and the historical character live there; without it (campaign_state), here in full.
   const o = vm.overview;
@@ -46,10 +46,6 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
   const warnings = (o.warnings || []).map((it) => noteText(it)).filter(Boolean);
   const leftOut = [...(o.coherenceNotes || []), ...(o.structuralSuggestions || [])].map((it) => noteText(it)).filter(Boolean);
 
-  // the connection as the reader's page prints it, by its own sentence alone; the maker's print names the pair and the kind of their tie
-  const connection = vm.reader ? prominentPhrase(o.prominentRelationship) : prominentPair(o.prominentRelationship) || 'Notable pair';
-  const tied = o.prominentRelationship && (!vm.reader || connection);
-
   const populationFmt = id.population ? formatCount(id.population) : null;
   const ageFmt = id.age ? `${id.age} ${id.age === 1 ? 'year' : 'years'}` : id.age === 0 ? 'Newly founded' : null;
 
@@ -61,11 +57,9 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
-      {!vm.reader && (<ChapterHeadline tone={overviewTone(o)}>
-          {overviewHeadline(o, id)}
-        </ChapterHeadline>)}
-
-      {scope && <Text style={{ ...type.body, marginBottom: space.sm }}>{safe(scope)}</Text>}
+      <ChapterHeadline tone={overviewTone(o)}>
+        {overviewHeadline(o, id)}
+      </ChapterHeadline>
 
       {/* ── The scene to read aloud, the first thing on the page (row 1488) ── */}
       {o.arrivalScene && (
@@ -188,7 +182,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
         </>
       )}
 
-      {(o.settlementReason || character || tied) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
+      {(o.settlementReason || character || o.prominentRelationship) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
       {(o.settlementReason || character) && (
         <View style={{ flex: 1, paddingRight: 18 }}>
           <Heading level={3} line={false} marginTop={6} marginBottom={3}>
@@ -202,13 +196,13 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
           </Text> : null}
         </View>
       )}
-      {tied && (
+      {o.prominentRelationship && (
         <View style={{ flex: 1 }}>
           <Heading level={3} line={false} marginTop={6} marginBottom={3}>
             Notable connection
           </Heading>
-          <Text style={vm.reader ? type.body : type.body_em}>{connection}</Text>
-          {!vm.reader && <Text style={{ ...type.label, marginTop: 1 }}>{prominentType(o.prominentRelationship) || 'linked'}</Text>}
+          <Text style={type.body_em}>{prominentPair(o.prominentRelationship) || 'Notable pair'}</Text>
+          <Text style={{ ...type.label, marginTop: 1 }}>{prominentType(o.prominentRelationship) || 'linked'}</Text>
           {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the tie's own line prints in Relationships (14). */}
         </View>
       )}
@@ -231,9 +225,6 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
 }
 
 // ── helpers ─────────────────────────────────────────────────────────────────
-
-/** @param {any} pr @returns {string} */
-const prominentPhrase = (pr) => (typeof pr?.phrasing === 'string' ? pr.phrasing.trim() : '');
 
 /** A tension's sides on one line. @param {any} t */
 const sidesOf = (t) => (t.parties || []).map((p) => (typeof p === 'string' ? p : label(p))).filter(Boolean).map(sideShown).join(' / ');
@@ -276,7 +267,7 @@ function worstFirst(conflicts) {
  *  the words of the first two lines are counted out by the letter's widths. The words take their last printed form (PrintText.jsx) before
  *  they are cut, so that no phrase is cut in two before it is read. A scene that opens on anything but a letter, a quotation mark first, is set
  *  without the tall one; a line break in the record begins a line here too. */
-function Opened({ text, width, size = SIZE.body }) {
+export function Opened({ text, width, size = SIZE.body }) {
   const [opening, ...after] = printedChildren(text).join('').split(/\s*\n\s*/).filter(Boolean);
   if (!opening) return null;
   const following = after.map((line, i) => <Text key={i} style={{ ...type.prose, fontStyle: 'italic', marginTop: 3 }}>{line}</Text>);
@@ -308,7 +299,7 @@ function levelOf(r, name) {
 const ONE_FACT = { width: '25%', paddingRight: 10 };
 const LAST_FACT = { flex: 1, paddingRight: 10 };
 /** The first facts in an even grid, four to a row, the name over its word; the last one takes what its row leaves. */
-function FactGrid({ facts }) {
+export function FactGrid({ facts }) {
   const list = facts.filter((f) => f && f.value); const rows = [list.slice(0, 4), list.slice(4)].filter((r) => r.length);
   return (
     <View wrap={false} style={{ marginTop: 3, marginBottom: 4, borderTop: `0.5pt solid ${palette.border}` }}>
