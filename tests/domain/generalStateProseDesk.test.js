@@ -1402,7 +1402,8 @@ describe('the viability verdict and the hook framing', () => {
     // contradictions the Outlook tab lists by title do (the third argument; the R7 block at the foot of this file).
     expect(criticalIssuePoolKey(2)).toBeNull();
     expect(criticalIssuePoolKey(2, true)).toBeNull();
-    expect(criticalIssuePoolKey(2, true, 2)).toBe('criticalIssueCount: critical contradictions on the record');
+    // ROUND 2, trade 4 (2026-12-25): the contradiction pool has left the page, so a listed issue opens nothing either
+    expect(criticalIssuePoolKey(2, true, 2)).toBeNull();
     // The zero pool vouches for the record, so it needs the receipt's battery judgment
     // (lane SELF-VOUCH): passed → zero; contradicted → the contradiction pool; unasked → nothing.
     // STYLE-2 FIRST-IMPRESSIONS (B·#28, 2026-11-09): the zero pool LEAVES — beside a by-design
@@ -1415,10 +1416,10 @@ describe('the viability verdict and the hook framing', () => {
     expect(criticalIssuePoolKey(undefined), 'an unmeasured record read as zero').toBeNull();
     expect(criticalIssuePoolKey(undefined, true), 'an unmeasured record read as zero').toBeNull();
     expect(criticalIssuePoolKey('2')).toBeNull();
-    // TOTAL the other way: the six pools are claimed by these three lenses and no other.
+    // TOTAL the other way: the pools are claimed by these two lenses and no other, but for the one that is closed.
     expect([...new Set([
       viabilityVerdictPoolKey(true), viabilityVerdictPoolKey(false), viabilityVerdictPoolKey(undefined),
-      criticalIssuePoolKey(1, undefined, 1), 'THE FIRST-SURVEY QUALIFICATION',
+      'criticalIssueCount: critical contradictions on the record', 'THE FIRST-SURVEY QUALIFICATION',
     ])].sort()).toEqual(poolsOf('DS-GEN-11').sort());
   });
 
@@ -2198,7 +2199,9 @@ describe('⛔ DS-POP-1 and DS-POP-2 stay dark — a written fence and a ledger w
 // title. It printed where the count held only stress consequences (the crisis, not a contradiction) and where the count
 // was 0 and the battery said "needs review" alone (its findings print only on the staff panel). It is keyed now by the
 // critical issues the Outlook lists by title that are not a stress consequence; else it is silent.
-describe('R7: the contradiction pool prints only beside a contradiction the Outlook tab lists by title', () => {
+// ROUND 2, trade 4 (2026-12-25): it is silent beside a listed issue too. Hunger, a siege and a missing market are troubles, not contradictions, and a
+// settlement never says of itself that its record is broken.
+describe('R7: the contradiction pool prints beside no issue', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
   /** @param {string} seed */
   const bornC = (seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
@@ -2208,10 +2211,10 @@ describe('R7: the contradiction pool prints only beside a contradiction the Outl
   const listed = (s) => criticalIssuesOf(s.economicViability).filter((i) => i?.type !== 'stress_consequence' && i?.title);
   /** @param {any} s */
   const battery = (s) => (s.generationCoherenceReceipt?.judgments || []).find((j) => j?.id === 'record_coherence_battery')?.status;
-  it('C dp-thorp-12 (the guard): a listed non-stress critical issue keeps the pool', () => {
+  it('C dp-thorp-12: beside a listed non-stress critical issue the pool is silent', () => {
     const s = bornC('dp-thorp-12');
     expect(listed(s).map((i) => i.title)).toEqual(['Uncovered Local Food Deficit']);
-    expect(printed(s)).toBe(1);
+    expect(printed(s)).toBe(0);
   }, 120000);
   // RE-KEYED 2026-12-25: dp-thorp-28 -> -105, why: the battery passes 28 now; the lowest C thorp it asks to review with no critical issue
   it('C dp-thorp-105 (the measure\'s worked example was -28): count 0 and the battery\'s "needs review" alone: the pool is silent', () => {
@@ -2221,7 +2224,6 @@ describe('R7: the contradiction pool prints only beside a contradiction the Outl
     s.generationCoherenceReceipt.judgments.find((/** @type {any} */ j) => j?.id === 'record_coherence_battery').status = 'needs_review';
     expect(s.economicViability.metrics.criticalIssueCount).toBe(0);
     expect(battery(s)).toBe('needs_review');
-    // anchored: the guard above prints the pool through the same reader, so a silence here is the key's, not the desk's
     expect(printed(s)).toBe(0);
   }, 120000);
   it('C dp-hamlet-117: only stress consequences are critical: the pool is silent', () => {
@@ -2231,10 +2233,9 @@ describe('R7: the contradiction pool prints only beside a contradiction the Outl
     expect(critical.every((i) => i.type === 'stress_consequence')).toBe(true);
     expect(printed(s)).toBe(0);
   }, 120000);
-  it('the key: only a listed contradiction opens the pool; neither the raw count nor the battery alone does', () => {
-    const CONTRA = 'criticalIssueCount: critical contradictions on the record';
-    expect(criticalIssuePoolKey(2, true, 1)).toBe(CONTRA);
-    expect(criticalIssuePoolKey(0, false, 1)).toBe(CONTRA);
+  it('the key: neither a listed issue, nor the raw count, nor the battery opens the pool', () => {
+    expect(criticalIssuePoolKey(2, true, 1)).toBeNull();
+    expect(criticalIssuePoolKey(0, false, 1)).toBeNull();
     expect(criticalIssuePoolKey(2, true, 0), 'stress consequences only').toBeNull();
     expect(criticalIssuePoolKey(2, undefined), 'a count with no listed contradiction').toBeNull();
     expect(criticalIssuePoolKey(0, false, 0), 'the battery\'s needs review alone').toBeNull();

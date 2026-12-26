@@ -190,6 +190,7 @@ export function isLawfulSpeaker(npc) {
  * @property {ReadonlyArray<string>} wrongedFit the house families ruling 3 prefers for a grievance
  * @property {Record<string, unknown> | null} npc a person card's own person
  * @property {string | null} keeperTier0 the keepers of a rite are the first tier (the line's "keeper of the rites")
+ * @property {string | null} [supply] the state of a house that is stopped or short for want of a good (its versions say which, `cardWords.js`)
  * @property {string | null} catalogId the card's house's catalogue id (an institution's own; a person's house's): what
  *   answers a line's card-level words (`cardWords.js`)
  * @property {boolean} body whether a power card's power is a body by the record (V-4 (J)); true on every other card
@@ -322,7 +323,7 @@ export function cardsOf(settlement, options = {}) {
     if (rowVentureMark(s, 'house', inst)) return { family, silent: 'failing', pools: [], state: 'failing', fill: {}, marked: true };
     const lack = supplyOfHouse(s, inst.name);
     const good = lack?.nouns[0];
-    if (lack?.mark) return { family, silent: null, pools: ['institution.any-short'], state: 'short', fill: good && good.split(/\s+/).length <= 2 ? { good } : {}, marked: true };
+    if (lack?.mark) return { family, silent: null, pools: ['institution.any-short'], state: 'short', fill: good && good.split(/\s+/).length <= 2 ? { good } : {}, marked: true, supply: lack.state };
     const lines = linesFamilyOf(family, inst.name);
     if (crises.length) return { family, silent: null, pools: [`institution.${lines}-ordinary`, 'institution.any-crisisunmarked'], state: 'crisisunmarked', fill: { crisisNoun }, marked: false };
     return { family, silent: null, pools: [`institution.${lines}-ordinary`], state: 'ordinary', fill: {}, marked: false };
@@ -336,7 +337,7 @@ export function cardsOf(settlement, options = {}) {
     push({
       kind: 'institution', id: institutionCardId(inst), tab: 'institutions', label: name, state: `${cond.family}-${cond.state}`,
       pools: cond.pools, silent: cond.silent, weight: WEIGHTY.institution({ crisisRole: lever.has(name), marked: cond.marked }) ? 'weighty' : 'lesser',
-      tiers: [face ? [face] : [], people], house: name, fill: cond.fill, catalogId: str(inst.catalogId) || null,
+      tiers: [face ? [face] : [], people], house: name, fill: cond.fill, catalogId: str(inst.catalogId) || null, supply: 'supply' in cond ? cond.supply : null,
     });
   }
 

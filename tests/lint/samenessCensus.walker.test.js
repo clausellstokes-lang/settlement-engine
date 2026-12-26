@@ -253,6 +253,8 @@ const SKIP_HOMES = new Set(['data/faceHonorifics.js', 'data/institutionalCatalog
  *  (the tools of tests/design/organic*Towns.test.jsx write them), read whole by the sample pages
  *  as a record and never drawn from as a pool; their titles and captions are the record's own fields. */
 const FROZEN_RECORDS = 'components/organic/samples/towns/';
+/** And the recorded examples of the site (SAMPLE WORDS, 2026-12-25; scripts/sample-records.mjs writes them): each is one settlement as the forge made it, read whole. */
+const RECORDED_EXAMPLE = /^data\/samples\/[a-z-]+\.record\.json$/;
 /**
  * E13d-2: read ONE source file's literals by its syntax tree. `rel` is the path under src/. Every string literal, template
  * (its expressions as `{…}`), JSX text and JSON value is cut by the door's `sentencesOf` after the door's digit mask; an
@@ -304,7 +306,7 @@ function scanSourceTree(skip, titles) {
       const full = join(d, e.name);
       if (e.isDirectory()) { walkDir(full); continue; }
       const rel = relative(root, full).split(sep).join('/');
-      if (SKIP_HOMES.has(rel) || rel.startsWith(FROZEN_RECORDS)) continue;
+      if (SKIP_HOMES.has(rel) || rel.startsWith(FROZEN_RECORDS) || RECORDED_EXAMPLE.test(rel)) continue;
       out.files++;
       const r = scanSource(rel, readFileSync(full, 'utf8'), skip, titles);
       out.hits.push(...r.hits); out.unread.push(...r.unread); out.literals += r.literals;

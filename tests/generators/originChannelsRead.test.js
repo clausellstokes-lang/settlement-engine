@@ -19,13 +19,15 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const CHANNEL_WORDS = /carriage by magic|caravans|favour of a patron|roads in a good season|tracks in a good season|carts from the country/;
 
 describe('the channels are the receipt\'s own', () => {
+  // ROUND 2, trade 10 (2026-12-25): the record's "patronage" is a great house of the place's own and names nobody who gives from outside, so no patron is
+  // spoken of; and what comes from the country around is brought by its people, for no cart goes where no road does
   it('one phrase a path that carries food in from outside, none for a path the receipt lacks', () => {
     expect(supportChannelsOf({ paths: [{ type: 'local_foodshed' }, { type: 'seasonal_access', evidence: ['inferred:local tracks only'] }] }))
       .toBe('the tracks in a good season');
     expect(supportChannelsOf({ paths: [{ type: 'seasonal_access', evidence: ['institution:Caravanserai'] }, { type: 'patronage' }] }))
-      .toBe('the tracks in a good season or the favour of a patron'); // TAIL-NARRATIVE-2 B3 (18781): a caravan house is not caravans that come
+      .toBe('the tracks in a good season'); // TAIL-NARRATIVE-2 B3 (18781): a caravan house is not caravans that come
     expect(supportChannelsOf({ paths: [{ type: 'magical_transit' }, { type: 'hinterland' }, { type: 'seasonal_access' }, { type: 'patronage' }] }))
-      .toBe('carriage by magic, carts from the country around it, the tracks in a good season, or the favour of a patron');
+      .toBe('carriage by magic, the people of the country around it, or the tracks in a good season');
     expect(supportChannelsOf({ paths: [{ type: 'local_foodshed' }, { type: 'reserves' }] })).toBe(null);
   });
   it('what the record holds', () => {
@@ -53,7 +55,7 @@ describe("the readers' towns, born as the app births them", () => {
   it('rww-village-famine-1: food comes in, and the receipt\'s own channels are named', () => {
     const s = born('rww-village-famine-1');
     expect(s.economicState.foodSecurity.importCoverage).toBeGreaterThan(0);
-    expect(s.settlementReason[0]).toContain('carts from the country around it or the tracks in a good season');
+    expect(s.settlementReason[0]).toContain('the people of the country around it or the tracks in a good season');
     expect(/carriage by magic|patron|caravans/.test(s.settlementReason[0])).toBe(false);
   });
 });

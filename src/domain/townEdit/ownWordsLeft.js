@@ -5,6 +5,7 @@
  * this, by its own writer, and its mark is gone with it.) Pure.
  * @enforced-by tests/domain/coherence/chosenLinesWalk.test.js
  */
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { isChosen } from '../people/chosenLines.js';
 import { getAtPath, getEditedPaths } from '../userEdits.js';
 import { wholeNameTest } from './wholeName.js';
@@ -17,7 +18,7 @@ const bare = (/** @type {unknown} */ name) => String(name ?? '').replace(/\s*\(.
 /** The names a record bears: its people's by their id, so that a new name is nobody's leaving, its institutions' and its powers'. @param {Rec} s @returns {Map<string, string>} */
 const namesOf = (s) => new Map([
   ...list(s.npcs).map((p) => /** @type {[string, string]} */ ([`person ${p.id}`, bare(p.name)])),
-  ...list(s.institutions).map((i) => /** @type {[string, string]} */ ([`house ${i.name}`, bare(i.name)])),
+  ...list(liveInstitutions(s)).map((i) => /** @type {[string, string]} */ ([`house ${i.name}`, bare(i.name)])),
   ...list(s.powerStructure?.factions).map((f) => /** @type {[string, string]} */ ([`power ${f.faction}`, bare(f.faction).replace(/^The /, '')])),
 ]);
 

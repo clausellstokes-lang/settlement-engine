@@ -38,6 +38,7 @@ export const LINES_SAID_BEFORE = Object.freeze({
   }),
   /** the trade secrets that were given a condition of the place when this list was made @type {ReadonlyArray<string>} */
   newlyDeclared: Object.freeze([
+    'Buys cheap iron and sells the work as good steel', // ROUND 2, trade 15
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once",
     'Owes the boats for a month of fish and has told each one the others were paid first',
   ]),
