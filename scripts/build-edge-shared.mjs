@@ -13,6 +13,7 @@
  *   - aiCharter        (src/domain/aiCharter.js)        → aiCharterBundle.js
  *   - intentAtlas      (src/domain/intentAtlas.js)      → intentAtlasBundle.js
  *   - aiOutputSchema   (src/domain/aiOutputSchema.js)   → aiOutputSchemaBundle.js
+ *   - enhancedWords    (src/domain/editKit/enhancedWords.js) → enhancedWordsBundle.js
  *   - engine           (src/engine/serviceEntry.js)     → engineBundle.js
  *       The engine service's bundle (engine-generate / engine-version). Its entry
  *       carries `version: true`, so its meta also records:
@@ -33,11 +34,12 @@
  * imports. The per-bundle *.freshness.test.js tests fail on stale bundles.
  *
  *   node scripts/build-edge-shared.mjs      (or: npm run build:edge-shared)
+ *   node scripts/build-edge-shared.mjs enhancedWords      builds the named bundles alone
  */
 
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -52,6 +54,7 @@ const ENTRIES = [
   { label: 'aiCharter',       entry: 'src/domain/aiCharter.js',    out: 'aiCharterBundle.js',       meta: 'aiCharterBundle.meta.json' },
   { label: 'intentAtlas',     entry: 'src/domain/intentAtlas.js',  out: 'intentAtlasBundle.js',     meta: 'intentAtlasBundle.meta.json' },
   { label: 'aiOutputSchema',  entry: 'src/domain/aiOutputSchema.js', out: 'aiOutputSchemaBundle.js', meta: 'aiOutputSchemaBundle.meta.json' },
+  { label: 'enhancedWords',   entry: 'src/domain/editKit/enhancedWords.js', out: 'enhancedWordsBundle.js', meta: 'enhancedWordsBundle.meta.json', usedAlone: true },
   { label: 'engine',          entry: 'src/engine/serviceEntry.js', out: 'engineBundle.js',         meta: 'engineBundle.meta.json', version: true },
 ];
 
@@ -81,7 +84,16 @@ function banner(entryRel) {
 
 if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
 
-async function buildOne({ label, entry, out, meta, version = false }) {
+/**
+ * `usedAlone`: the modules an entry reaches are taken to do nothing by being loaded, so what the entry does not use is left out, and the meta names only the
+ * files that are in the bundle. For an entry that reaches a wide module for one small thing. Its freshness test holds the bundle to the source by behaviour.
+ */
+const doesNothingByItself = {
+  name: 'does-nothing-by-itself',
+  setup(b) { b.onResolve({ filter: /^\./ }, (a) => ({ path: resolve(a.resolveDir, a.path), sideEffects: false })); },
+};
+
+async function buildOne({ label, entry, out, meta, version = false, usedAlone = false }) {
   const OUT_FILE = join(OUT_DIR, out);
   const META_FILE = join(OUT_DIR, meta);
 
@@ -99,9 +111,12 @@ async function buildOne({ label, entry, out, meta, version = false }) {
     external: [],
     banner: { js: banner(entry) },
     metafile: true,
+    absWorkingDir: ROOT,
+    plugins: usedAlone ? [doesNothingByItself] : [],
   });
 
-  const inputPaths = Object.keys(result.metafile.inputs).sort();
+  const used = Object.values(result.metafile.outputs)[0].inputs;
+  const inputPaths = Object.keys(result.metafile.inputs).filter((p) => !usedAlone || used[p]?.bytesInOutput > 0).sort();
   const inputContents = inputPaths.map(p => `${p}:${readFileSync(join(ROOT, p), 'utf8')}`).join('\n');
   const sourceHash = createHash('sha256').update(inputContents).digest('hex').slice(0, 16);
 
@@ -141,7 +156,9 @@ async function buildOne({ label, entry, out, meta, version = false }) {
   console.log(`✓ ${label}: ${out}  (inputs: ${inputPaths.length}, ${kb} KB, hash ${sourceHash})`);
 }
 
+const asked = process.argv.slice(2);
+const unknown = asked.filter((name) => !ENTRIES.some((e) => e.label === name));
+if (unknown.length) throw new Error(`no such bundle: ${unknown.join(', ')}`);
 for (const e of ENTRIES) {
-   
-  await buildOne(e);
+  if (!asked.length || asked.includes(e.label)) await buildOne(e);
 }

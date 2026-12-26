@@ -18,6 +18,8 @@ Stands since then:
   403 `not_on_sale` (a past pack, the single PDF). Four states and a tester: create-checkout/whatIsOnSale.test.ts.
 - `STRIPE_AUTOMATIC_TAX`. scripts/deploy.sh and docs/DEPLOY.md ("Opening credits"); no secret is printed or shown while it is typed.
 - The grants row for 270's `set_example_address`.
+- 271 as amended, with its tests: the runs, the two versions, the reader's face, the players' copy, nothing free. THE FUNCTION generate-narrative DOES NOT YET
+  FOLLOW IT: until the commit "ENGINE CONTRACT STANDS, AMENDED:" the two do not fit together, and only the contract below may be built on.
 
 ## Open, in this order
 1. First to stand: quote and press without anything free, `not_saved`, one run at a time, a run that goes on without its reader, the kept row with its two
@@ -28,23 +30,38 @@ Stands since then:
 If time were short, what could wait until after the opening: the staff's numbers (the rows are written from the first run on, so nothing is lost by drawing
 them later) and `continuesFrom` (its column would stand, the choice not be drawn). Nothing of 1, nothing of 2 and none of the events could.
 
-## THE CONTRACT, for the page
-- QUOTE. `{"type":"quote","settlement":...}` answers `{"ok":true,"choices":[{"key","credits"} x3],"free":"quick"|null}`. 429 above its own light limit.
-- PRESS. `{"type":"narrative","choice","quotedCredits","settlement","settlementId",...}` as before otherwise.
-  409 `{"error":"The price is now 13 credits.","code":"price_changed","credits":13}`: nothing was charged, claimed or counted.
-  A press WITHOUT `quotedCredits` is answered the same way: it was shown no price.
-  `quotedCredits` 0 says "the page showed this one as free": it runs only while the first one is free at quick, else 409. A page that shows the
-  price beside the word "free" may send the price instead; then a free one that is already used is charged at that price.
-- THE STREAM. `started` carries `choice` and `totalFields` (the thesis and the parts asked for). A new status line
-  `{"status":"phase","phase":"reading"}` when the last reading begins. The closing line adds `choice`, `corrected` (how many lines the last
-  reading mended), `kept`, and where a row was kept `"enhancement":{"id","made_at","choice","credits"}`. `credits` is what was charged: 0 for
-  the free one and for the staff.
-- THE TABLE. `settlement_enhancements`: id, settlement_id, user_id, made_at, choice, credits, spend_id, copy = { name, tier, data, dossier_edits,
-  narration: { aiSettlement, aiDailyLife } }. `aiSettlement` is letter for letter the text the page shows (the server applies the page's own scrub).
-  Read by the maker alone; no table (PGRST205) means no kept dossiers.
-- src/config/pricing.js exports ENHANCEMENT_CHOICES (key, model, modelLabel, effort), DEFAULT_ENHANCEMENT_CHOICE, FREE_FIRST_ENHANCEMENT_CHOICE.
+## THE CONTRACT, for the page (AMENDED 2026-12-26; it takes the place of the first one whole)
+- QUOTE. `{"type":"quote","settlementId":"<id>","settlement":{...},"continuesFrom":"<enhancement id>"|null}` answers
+  `{"ok":true,"open":true|false,"choices":[{"key","credits"} x3]}`. SEND `settlementId`: the maker's own words (`dossier_edits`) are what the writer works
+  from, and the server reads them from the saved row. Without it the price is that of the settlement as sent, and the press may answer another one.
+  `open`: whether this account can buy credits and spend them now. The quote answers while everything is closed. 429 above a light limit.
+- PRESS. `{"type":"narrative","settlementId","settlement","choice","quotedCredits","aiGuidance","idempotencyKey","sourceFingerprint","continuesFrom"}`.
+  `sourceFingerprint`: at most 200 letters, kept as it came. Nothing is free, so `quotedCredits` is the price that was shown, never 0.
+  Refused with nothing charged, each `{"error":"<sentence for the reader>","code":"..."}`:
+  409 `price_changed` (with `credits`, the new price; also where no price was sent) - 409 `not_saved` ("Save this settlement first. No credits were
+  charged.") - 409 `running` (one run at a time for a settlement) - 409 `repeated` (that key was pressed before: ask `run`) - 409 `continues_unknown` -
+  403 `purchases_not_open`.
+- THE STREAM. `started` (choice, totalFields), `{"field":"<part>","value":{"ok":true}}` for each part as it is done, `{"status":"phase","phase":"reading"}`,
+  and the last event: `{"done":true,"result":<aiSettlement>,"enhancement":{...}|null,"refunded":bool,"creditsRemaining",...}`.
+  `enhancement` = `{ id, made_at, choice, words, over, credits, versions: { before, enhanced } }`. Null: the run was given back (`refunded` true).
+- WHAT THE PAGE STORES beside `aiSettlement` in `ai_data`: `enhancement` = `{ id, made_at, choice, words, over }`, letter for letter. It belongs to the
+  `aiSettlement` it came with: a narration laid without one stores `enhancement: null`. A restore and a version carry it (271).
+  `words`: `[{ part, field, was, text }]`, `part` and `field` as an entry of `dossier_edits` names them. A person's lines: `card:npc:<veil id>` with
+  `["goal","short"]`, `["goal","long"]`, `["secret","what"]`, `["presentation","impression"]`, `["plotHooks",0]`, `["activeConstraint"]`: the one table
+  both sides read is src/domain/editKit/personLines.js. `was`: the record's own text. `over`: the entries of `dossier_edits` whose place has a new text;
+  such an entry, letter for letter the same, is not laid over the enhanced copy; one written since is; over the simulated copy all are.
+- A RUN GOES ON WITHOUT ITS READER. `{"type":"run","requestKey":"<the press's idempotencyKey>"}` or `{"type":"run","settlementId":"<id>"}` (the
+  settlement's newest) answers `{"ok":true,"state":"working"|"finished"|"given_back"|"unknown","enhancement":{"id","made_at","choice","credits","laid",
+  "continues_from","versions"}|null}`. The text is `copy.narration` of that row of `settlement_enhancements`. A page that lays a finished text it was not there
+  to receive calls the function `mark_enhancement_laid(p_enhancement)`; a row with `laid` true is not laid again by itself.
+- THE TABLE. `settlement_enhancements`: id, settlement_id, user_id, made_at, choice, credits, spend_id, laid, continues_from, copy = { name, tier, data,
+  dossier_edits, narration: { aiSettlement, aiDailyLife, narrativeMode, narrativeGeneratedAt, narrativeSourceFingerprint, enhancement } }. Read by its maker
+  alone, by a plain select without `copy` for a list: that list is what "goes on from" is chosen from. No table (PGRST205): no kept dossiers.
+- THE VERSIONS. `settlement_versions` has two kinds more, `before` and `enhanced`, with `enhancement_id`; 30 days like the rest; no name of their own.
+- THE PLAYERS' PDF. `enhancement_players_copy(p_enhancement)` answers what the private link would serve (`{ dossier, gallery_member_overrides, name, ... }`),
+  the enhanced text, today's hides, every secret hidden; null where anything is in doubt.
+- src/config/pricing.js: ENHANCEMENT_CHOICES (key, name, model, modelLabel, effort), DEFAULT_ENHANCEMENT_CHOICE, SINGLE_DOSSIER_ON_SALE. Nothing names a free one.
 - Without 271: "The enhancement is unavailable for now. No credits were charged. Try again later."
-
 - CHECKOUT. create-checkout takes `"returnTo":"/settlements/<id>?page=..."`: a path of the site itself. It comes back there with
   `checkout=success|cancelled&product=...` and, paid, `&session_id=...`. A path that already carries `checkout`, `product`, `session_id` or `dt`, or is
   over 300 letters, is ignored, and the buyer comes back where they did before.

@@ -75,6 +75,8 @@ const TARGETS = [
   // What the daily job last saw of each settlement, and when a hide was last laid by hand in it: the definer functions of 266 alone.
   ['settlement_version_marks', () => SRC_266],
   ['settlement_closings', () => SRC_266],
+  // The runs of enhancements, from their press to their end: the definer functions of 271 alone.
+  ['settlement_enhancement_runs', () => SRC_271],
   // The pictures of a message to Support: the definer functions of 268 alone.
   ['support_pictures', () => SRC_268],
 ];
@@ -89,7 +91,7 @@ const OWNER_SELECT = [
   ['settlement_changes', () => SRC_265],
   // A settlement's versions: the maker's own, for their 30 days (the rule asks gone_at too); the definer functions of 266 are the only writers.
   ['settlement_versions', () => SRC_266],
-  // The kept enhancements: the maker's own; generate-narrative writes them with the service key.
+  // The kept enhancements: the maker's own; finish_enhancement() of 271 is the only writer.
   ['settlement_enhancements', () => SRC_271],
 ];
 
@@ -142,6 +144,7 @@ describe.runIf(have)('deny-all RLS census (pglite)', () => {
       create table public.settlement_version_marks (settlement_id uuid primary key);
       create table public.settlement_closings (settlement_id uuid, what text, n bigint, primary key(settlement_id,what));
       create table public.support_pictures (name text primary key);
+      create table public.settlement_enhancement_runs (id uuid primary key);
     `);
   }, 60000);
 

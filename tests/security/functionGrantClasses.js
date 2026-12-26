@@ -158,6 +158,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "_support_picture_may_be_added(text)": "the storage rule asks it as the account that adds the file; 268 revokes it from anon and public",
   "add_settlement_change(uuid,jsonb)": "one change written into the Chronicle: the maker alone, signed in; 265 revokes it from anon and public",
   "block_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "enhancement_players_copy(uuid)": "the players' copy of one's own enhancement: the maker alone, signed in; 271 revokes it from anon and public",
   "find_person_to_write(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "get_my_mail_counts()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "get_my_mail_export()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
@@ -167,6 +168,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "list_my_mail(text,text,integer,timestamp with time zone,text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "list_my_mail_blocks()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "list_support_pictures(uuid)": "the pictures of a ticket, for whoever may read it: signed in alone; 268 revokes it from anon and public",
+  "mark_enhancement_laid(uuid)": "one's own enhancement laid: the maker alone, signed in; 271 revokes it from anon and public",
   "name_settlement_version(uuid,text)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "press_dossier_eyes(uuid,text[],boolean)": "one press of several eyes: the maker alone, signed in; 228 revokes it from anon and public",
   "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
@@ -185,7 +187,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "set_my_mail_from(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_my_mail_state(text,uuid[],text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
-  "spend_credits_at(text,integer)": "a spend of one's own credits at a named price: signed in alone; 271 revokes it from anon and public",
+  "spend_credits_at(text,integer,uuid)": "a spend of one's own credits at a named price: signed in alone; 271 revokes it from anon and public",
   "take_settlement_snapshot(uuid)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "unblock_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
@@ -269,6 +271,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_edit_part_places(jsonb,text[])": 'NOBODY', // 259
   "_edit_parts()": 'NOBODY', // 259
   "_end_pause()": 'TRIGGER', // 263
+  "_enhanced_copy_served(settlements)": 'NOBODY', // 271
+  "_enhancement_held(settlements)": 'NOBODY', // 271
+  "_enhancement_run_came_to(uuid,text,jsonb)": 'NOBODY', // 271
   "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_eye_press(uuid,text[],boolean)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
@@ -367,6 +372,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
   "_odd_letters(text)": 'NOBODY', // 258
   "_one_letter(text)": 'NOBODY', // 258
+  "_own_words_placed_as_laid(jsonb,settlements,text[],text)": 'NOBODY', // 271
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
   "_page_fold_pairs(text)": 'NOBODY', // 258 (225's table)
   "_pause_copy_gone()": 'TRIGGER', // 263
@@ -386,6 +392,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
   "_party_link_served_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_private_forward_gone()": 'TRIGGER', // 263
+  "_reader_faced_row_as_worded(settlements,boolean)": 'NOBODY', // 271
   "_reads_as_an_id(text)": 'NOBODY', // 263
   "_refuse_site_like_name()": 'TRIGGER', // 263
   "_private_thread_unpaired()": 'TRIGGER', // 263
@@ -563,6 +570,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "assert_create_route_half(jsonb,jsonb,text,text,text,text)": 'NOBODY',
   "assert_current_session()": 'USER',
   "attach_ai_spend_to_claim(uuid,text,uuid)": 'SERVER',
+  "begin_enhancement(uuid,uuid,text,text,integer,uuid)": 'SERVER', // 271
   "bind_redemption_session(uuid,text)": 'SERVER',
   "block_person_in_mail(uuid)": 'USER', // 263
   "bump_map_import(text)": 'SERVER',
@@ -583,7 +591,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "claim_due_buyback_payout()": 'SERVER',
   "claim_due_transfer_payout()": 'SERVER',
   "claim_founder_seat_buyback(uuid,text)": 'SERVER',
-  "claim_free_narrative(uuid)": 'SERVER',
+  "claim_free_narrative(uuid)": 'NOBODY', // 271: closed to every caller, no enhancement is free
   "claim_next_founder_seat(uuid)": 'SERVER',
   "claim_operator_message_delivery_jobs(integer,integer)": 'SERVER',
   "claim_operator_message_recipient(uuid,uuid,uuid)": 'SERVER',
@@ -630,19 +638,22 @@ export const FUNCTION_CLASSES = Object.freeze({
   "enforce_moderation_ban()": 'TRIGGER',
   "enforce_save_limit()": 'TRIGGER',
   "enforce_version_history_cap()": 'TRIGGER',
+  "enhancement_players_copy(uuid)": 'USER', // 271
+  "enhancement_run_state(uuid,uuid,text)": 'SERVER', // 271
   "expire_stale_transfer_cases()": 'SERVER',
   "export_custom_content_archive(uuid)": 'USER',
   "fail_account_deletion_cleanup_job(uuid,uuid,text,integer)": 'SERVER',
   "fail_operator_message_delivery_job(uuid,uuid,text)": 'SERVER',
   "finalize_application_command(uuid,text,text,text,jsonb,text)": 'NOBODY',
   "find_person_to_write(text)": 'USER', // 263
+  "finish_enhancement(uuid,jsonb,jsonb,text,jsonb,jsonb)": 'SERVER', // 271
   "first_hundred_roll()": 'ANYONE', // 230 (HUNDRED 1, the chair's named order): granted to anon and authenticated by name
   "format_ticket_number(bigint)": 'ANYONE',
   "founder_buyback_enabled()": 'USER',
   "founder_seats_taken()": 'ANYONE',
   "founder_transfer_enabled()": 'USER',
   "founders_roll()": 'ANYONE',
-  "free_narrative_available(uuid)": 'USER',
+  "free_narrative_available(uuid)": 'NOBODY', // 271: closed to every caller, no enhancement is free
   "gen_account_number()": 'ANYONE',
   "gen_external_name()": 'ANYONE',
   "get_ai_pricing()": 'USER',
@@ -668,6 +679,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_unlisted_dossier(text)": 'ANYONE',
   "get_unlisted_dossier_version(text)": 'ANYONE',
   "get_unlisted_map(text)": 'ANYONE',
+  "give_back_dead_enhancements(uuid)": 'SERVER', // 271
+  "give_back_enhancement(uuid,text,jsonb)": 'SERVER', // 271
   "grant_dossier_entitlement(uuid,uuid,text,text)": 'SERVER',
   "grant_referral(uuid,text,integer)": 'SERVER',
   "grant_surveyor_entitlement(uuid,text,text,text)": 'SERVER',
@@ -727,6 +740,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "load_sim_metrics(jsonb)": 'SERVER',
   "mark_account_deletion_auth_revoked(uuid,uuid)": 'SERVER',
   "mark_application_command_reconcile(uuid,text,text,text)": 'NOBODY',
+  "mark_enhancement_laid(uuid)": 'USER', // 271
   "mark_gallery_comment_notice_read(uuid)": 'USER',
   "mark_low_balance_notified(uuid,text)": 'SERVER',
   "mark_operator_message_read(uuid)": 'USER',
@@ -774,7 +788,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "refund_credits(uuid,text)": 'SERVER',
   "release_ai_spend_reservation(uuid)": 'SERVER',
   "release_founder_seat_on_clawback(uuid)": 'SERVER',
-  "release_free_narrative(uuid)": 'SERVER',
+  "release_free_narrative(uuid)": 'NOBODY', // 271: closed to every caller, no enhancement is free
   "release_payment_refund_obligation_lease(text,uuid,text,integer)": 'SERVER',
   "release_stripe_webhook_event(text,uuid)": 'SERVER',
   "renew_operator_message_delivery_job_lease(uuid,uuid,integer)": 'SERVER',
@@ -865,7 +879,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "share_settlement_unlisted(uuid)": 'ANYONE',
   "shared_page_status(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "spend_credits(text,text,text)": 'USER',
-  "spend_credits_at(text,integer)": 'USER', // 271
+  "spend_credits_at(text,integer,uuid)": 'USER', // 271
   "stop_sharing_settlement(uuid)": 'USER',
   "support_pictures_without_message(integer)": 'SERVER', // 268
   "support_ticket_assign_number()": 'TRIGGER',

@@ -96,11 +96,11 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
     // 266 (2026-12-24): the maker's three calls on a settlement's versions
     // 268 (2026-12-25): a message to Support with pictures: the call, its half, the list and the storage rule's question
     // 270 (2026-12-25): the address of one of the site's own examples, for the staff
-    // 271 (2026-12-26): the spend at a named price
-    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', '_support_picture_may_be_added(text)', 'add_settlement_change(uuid,jsonb)', 'block_person_in_mail(uuid)', 'find_person_to_write(text)', 'get_my_mail_counts()', 'get_my_mail_export()', 'get_my_mail_settings()', 'get_my_mail_thread(uuid)', 'keep_my_support_pictures(uuid,text[])', 'list_my_mail(text,text,integer,timestamp with time zone,text)', 'list_my_mail_blocks()', 'list_support_pictures(uuid)', 'name_settlement_version(uuid,text)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'read_reported_message(uuid)', 'report_private_message(uuid,text,text)', 'restore_settlement_state(uuid,timestamp with time zone,jsonb)', 'save_dossier_part(uuid,text,jsonb)', 'send_private_message(uuid,text,text,uuid,text,text,uuid)', 'send_support_message(text,text,text,text,text,text[])', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_example_address(uuid,text)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'set_founder_chair_bio(text)', 'set_my_mail_from(text)', 'set_my_mail_state(text,uuid[],text)', 'shared_page_status(uuid)', 'spend_credits_at(text,integer)', 'take_settlement_snapshot(uuid)', 'unblock_person_in_mail(uuid)', 'update_shared_page(uuid)']);
+    // 271 (2026-12-26): the spend at a named price, the players' copy, a text laid
+    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', '_support_picture_may_be_added(text)', 'add_settlement_change(uuid,jsonb)', 'block_person_in_mail(uuid)', 'enhancement_players_copy(uuid)', 'find_person_to_write(text)', 'get_my_mail_counts()', 'get_my_mail_export()', 'get_my_mail_settings()', 'get_my_mail_thread(uuid)', 'keep_my_support_pictures(uuid,text[])', 'list_my_mail(text,text,integer,timestamp with time zone,text)', 'list_my_mail_blocks()', 'list_support_pictures(uuid)', 'mark_enhancement_laid(uuid)', 'name_settlement_version(uuid,text)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'read_reported_message(uuid)', 'report_private_message(uuid,text,text)', 'restore_settlement_state(uuid,timestamp with time zone,jsonb)', 'save_dossier_part(uuid,text,jsonb)', 'send_private_message(uuid,text,text,uuid,text,text,uuid)', 'send_support_message(text,text,text,text,text,text[])', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_example_address(uuid,text)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'set_founder_chair_bio(text)', 'set_my_mail_from(text)', 'set_my_mail_state(text,uuid[],text)', 'shared_page_status(uuid)', 'spend_credits_at(text,integer,uuid)', 'take_settlement_snapshot(uuid)', 'unblock_person_in_mail(uuid)', 'update_shared_page(uuid)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
     expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
-    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(35);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(37);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;
@@ -304,6 +304,8 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         '_gallery_world_snapshot_is_safe(jsonb)',
         // FIX 8: before 244 and 256 a client is handed these three (NOBODY since 256; SERVER since 244)
         'admin_grant_credits(uuid,integer,text)', 'admin_set_role(uuid,text)', 'bump_map_import(text)',
+        // before 271 a signed-in person may ask whether the free one stands (NOBODY since 271)
+        'free_narrative_available(uuid)',
         // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
         'has_role(uuid,text[])',
         // FIX 6: before 253 the hosted default hands a client these two (SERVER since 253)
