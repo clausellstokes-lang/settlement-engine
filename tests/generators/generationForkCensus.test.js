@@ -275,7 +275,7 @@ const REPEATED_VIAS = ['fork', 'direct', 'direct', 'direct'];
 // re-derived once more, by the same label-keyed fork, so it draws the same crop fortune (no stream moves; the register's
 // economyReconcilePass|economicState row reads 'varies' with it). The power-structure quartet is unmoved.
 const STORES_SEED = `${CENSUS_ROW._seed}::generateEconomy::food.cropFortune`;
-const STORES_VIAS = ['fork', 'fork', 'fork'];
+const STORES_VIAS = ['fork', 'fork', 'fork', 'fork', 'fork', 'fork']; // 2026-12-26 (JOIN 7): 3 -> 6, the fields' yield is asked again beside the finished lists
 // 2026-10-01, the urban band (ODQ §934.86): 96 -> 107 pickVariant calls on the probe row (+11, measured; the institution
 // registry rebuild changed what the same seed assembles); every call is still a real choice with its own seed.
 // 2026-10-31, tension variety (GS-1, ODQ §934.101): 107 -> 69 pickVariant calls and 6 -> 15 external fnv1a32 calls
@@ -286,7 +286,9 @@ const STORES_VIAS = ['fork', 'fork', 'fork'];
 // -> 31 car 3 I7 (6ca454d2b). NO VARIANT FAMILY IS LOST: the probe row's seeds, read at 79c442330 and at the tip, carry
 // the same five families (institution description, settlement origin, stress note, five history events, three history
 // anchors); only the institution family's population moved.
-const PICK_VARIANT_CALLS = 31;
+/** 2026-12-26 (JOIN 7): the forks of the questions asked again once the steps are done: four of the trade that passes through, six of the fields and the yield under each. */
+const FORKS_AFTER_THE_STEPS = 16;
+const PICK_VARIANT_CALLS = 34; // 2026-12-26 (JOIN 7): 31 -> 34, measured on the joined copy
 // 2026-11-04, window-end pin re-key (REGISTERS seat): 15 -> 16 external fnv1a32 calls on the probe row (measured;
 // FOOD-3, food diversity, traced at stage T3 in DOORS-4).
 // 2026-11-05 (LANDING-6, bisected by first-parent stage): 16 -> 17 X-46 car 1 (1264a8152) -> 15 X-46 car 3 (90dc22f18),
@@ -391,7 +393,7 @@ const PICK_VARIANT_CALLS = 31;
 // seatsFor, 3 seats by `seat|<seed>|<power or id>`), N-43 (a) and its find 2. No stream draws; the register moves with it.
 // COMPOSED ON THE WORDS BASE, MEASURED (2026-12-22): with the births, ties and names lanes together A6 reads 187. The three
 // notes above are each lane's own measure on its own tree; no caller is attributed anew here.
-const FNV_EXTERNAL_CALLS = 187;
+const FNV_EXTERNAL_CALLS = 400; // 2026-12-26 (JOIN 7): 187 -> 400, measured on the joined copy: a person's lines are chosen by a hash of their place, without a draw
 /** The fork law A1 pins: the mint wrapper's equivalence rests on this line and nothing else. */
 const FORK_LAW = 'fork: (label) => createPRNG(`${seed}::${label}`),';
 /** §6.4's off-corpus block: a wizard-reachable switch, the keys it moves, and 24 seeds. */
@@ -418,8 +420,8 @@ const OFF_CORPUS_STEP = 'resolveConfig';
  * this packet asserts nothing about their cure.
  */
 const DISPLAY_NAME_KEYED_SITES = [
-  { site: 'src/generators/steps/assembleInstitutions.js:1004', channel: 'hash', marker: 'inst.name' }, // 2026-10-01, the urban band (ODQ §934.86): a pure line move, 774 -> 863; 2026-11-05 (LANDING-6, read per first-parent step): the same pickVariant line, 863 -> 888 terrain-pools (ac09ea83b) -> 891 its re-merge (fb5edb7f5) -> 910 car 3 (90dc22f18) -> 911 PINS (37b1e746d) -> 1004 F6 (6d84aa834)
-  { site: 'src/data/npcData.js:2098', channel: 'hash', marker: '?.name' }, // 2026-12-22 (words base: 1687 -> 2098, re-addressed by identity on the merged tree, the same line byte for byte; the names lanes added lines above it). 2026-12-21 (TIES 3: 1686 -> 1687, re-addressed by identity: the line at :1687 is byte-identical (sha256 f82b8da7…) to :1686 of b81a15f60, a pure line move by TIES 2's import of the widened lines, b58bb868) // 2026-11-20 (NAMES-1, CN2: 1683 -> 1686, re-addressed by identity: the line at :1686 is byte-identical (sha256 f82b8da7…) to :1683 of 85fccf898, a pure line move: the personMention import at :6 and the two comment lines of pairProse's second mentions above it) // 2026-11-18 (CLOSE-DOORS-1B, ruling FA1's general form, the close of 2026-11-18: 1678 -> 1683, re-addressed by identity: the line at :1683 of the frozen tree 70e557d5b is byte-identical (sha256 f82b8da7…) to :1678 of 6483322cc, a pure line move: +2 at JOIN-16 point 9 (BAR5-THINGS, db62ab299), +3 at JOIN-17 point 8 (BAR6-PEOPLE, 57a3bda67)) // 2026-11-16 (BAR4-CLOSE-DOORS-1, ruling FA1's general form, the close of the round BAR4: 1676 -> 1678, re-addressed by identity: the line at :1678 of the merged tree is byte-identical (sha256 f82b8da7…) to :1676 of 2d80aa740, a pure line move by BAR4-CLOSE-SWEEP PD1b's two lines above it (4ed8a41e9: the pairPlace import at :7, the twin's gate made two lines at :1672)) // 2026-11-15 (BAR3-CLOSE-DOORS-1, ruling FA1, the close of the round BAR3: 1661 -> 1676, re-addressed by identity: the line at :1676 of 98363cb84 is byte-identical (sha256) to :1661 of the line's closed tip 83fc14ad6, the same pickVariant hash call, a pure line move by lane BAR3-PEOPLE batch 1's additions above it (the shared-power import and closureFor), no seed changed); 2026-11-15 (BAR2-PEOPLE-3, the books: 1637 -> 1661, re-addressed by its text: the same pickVariant hash call, its wrapper opened by BAR2-PEOPLE-2's batch C to write the shared-trade twin, no seed changed); 2026-11-15 (TAIL-TIES-2, ruling (T6)): 1635 -> 1637, a pure line move (the wrapper's body opened to read the stored order; the pickVariant call and its marker unchanged); 2026-11-09 (STYLE-2-MERGE point 19, SW-10 HOOKS composed over SW-7): 1537 -> 1635, a pure line move (SW-10's NPC_FACTION_LOYALTY growth of 98 lines, 4ba2a241d..fbbe4a992, above SW-7's 1537), measured at the merged tree; 2026-11-09 (STYLE-2 SW-7, B10(b) the dealing pool): 1436 -> 1537, a pure line move (DEALING_TRAIT_FAMILY, NPC_DEALING_BY_TRAIT and dealingLineFor above it); 2026-11-08 (ALLEGIANCE-CAR1): 1435 -> 1436, a pure line move (the HANDLER_TIE_LINES import above it); 2026-11-07 (LANDING-R2, the pool census composed): a pure line move, 1334 -> 1342 census-4c unit 4 (99fbe262f) -> 1400 census-4g unit 2 (6e9cbc676) -> 1435 census-4h unit 4 (ea6b9e1eb), traced through every census commit touching the file; the pickVariant call and its marker unchanged (99fbe262f adds a `lines` field to the wrapper's trailer only)
+  { site: 'src/generators/steps/assembleInstitutions.js:1008', channel: 'hash', marker: 'inst.name' }, // 2026-12-26: 1004 -> 1008, the same line. // 2026-10-01, the urban band (ODQ §934.86): a pure line move, 774 -> 863; 2026-11-05 (LANDING-6, read per first-parent step): the same pickVariant line, 863 -> 888 terrain-pools (ac09ea83b) -> 891 its re-merge (fb5edb7f5) -> 910 car 3 (90dc22f18) -> 911 PINS (37b1e746d) -> 1004 F6 (6d84aa834)
+  { site: 'src/data/npcData.js:2099', channel: 'hash', marker: '?.name' }, // 2026-12-26: 2098 -> 2099, the same line. // 2026-12-22 (words base: 1687 -> 2098, re-addressed by identity on the merged tree, the same line byte for byte; the names lanes added lines above it). 2026-12-21 (TIES 3: 1686 -> 1687, re-addressed by identity: the line at :1687 is byte-identical (sha256 f82b8da7…) to :1686 of b81a15f60, a pure line move by TIES 2's import of the widened lines, b58bb868) // 2026-11-20 (NAMES-1, CN2: 1683 -> 1686, re-addressed by identity: the line at :1686 is byte-identical (sha256 f82b8da7…) to :1683 of 85fccf898, a pure line move: the personMention import at :6 and the two comment lines of pairProse's second mentions above it) // 2026-11-18 (CLOSE-DOORS-1B, ruling FA1's general form, the close of 2026-11-18: 1678 -> 1683, re-addressed by identity: the line at :1683 of the frozen tree 70e557d5b is byte-identical (sha256 f82b8da7…) to :1678 of 6483322cc, a pure line move: +2 at JOIN-16 point 9 (BAR5-THINGS, db62ab299), +3 at JOIN-17 point 8 (BAR6-PEOPLE, 57a3bda67)) // 2026-11-16 (BAR4-CLOSE-DOORS-1, ruling FA1's general form, the close of the round BAR4: 1676 -> 1678, re-addressed by identity: the line at :1678 of the merged tree is byte-identical (sha256 f82b8da7…) to :1676 of 2d80aa740, a pure line move by BAR4-CLOSE-SWEEP PD1b's two lines above it (4ed8a41e9: the pairPlace import at :7, the twin's gate made two lines at :1672)) // 2026-11-15 (BAR3-CLOSE-DOORS-1, ruling FA1, the close of the round BAR3: 1661 -> 1676, re-addressed by identity: the line at :1676 of 98363cb84 is byte-identical (sha256) to :1661 of the line's closed tip 83fc14ad6, the same pickVariant hash call, a pure line move by lane BAR3-PEOPLE batch 1's additions above it (the shared-power import and closureFor), no seed changed); 2026-11-15 (BAR2-PEOPLE-3, the books: 1637 -> 1661, re-addressed by its text: the same pickVariant hash call, its wrapper opened by BAR2-PEOPLE-2's batch C to write the shared-trade twin, no seed changed); 2026-11-15 (TAIL-TIES-2, ruling (T6)): 1635 -> 1637, a pure line move (the wrapper's body opened to read the stored order; the pickVariant call and its marker unchanged); 2026-11-09 (STYLE-2-MERGE point 19, SW-10 HOOKS composed over SW-7): 1537 -> 1635, a pure line move (SW-10's NPC_FACTION_LOYALTY growth of 98 lines, 4ba2a241d..fbbe4a992, above SW-7's 1537), measured at the merged tree; 2026-11-09 (STYLE-2 SW-7, B10(b) the dealing pool): 1436 -> 1537, a pure line move (DEALING_TRAIT_FAMILY, NPC_DEALING_BY_TRAIT and dealingLineFor above it); 2026-11-08 (ALLEGIANCE-CAR1): 1435 -> 1436, a pure line move (the HANDLER_TIE_LINES import above it); 2026-11-07 (LANDING-R2, the pool census composed): a pure line move, 1334 -> 1342 census-4c unit 4 (99fbe262f) -> 1400 census-4g unit 2 (6e9cbc676) -> 1435 census-4h unit 4 (ea6b9e1eb), traced through every census commit touching the file; the pickVariant call and its marker unchanged (99fbe262f adds a `lines` field to the wrapper's trailer only)
   { site: 'src/domain/townMap/glyphAssign.js:125', channel: 'mint', marker: 'createPRNG(`glyph:${seedId}`)' },
 ];
 
@@ -770,7 +772,7 @@ describe('EM-P2 — generation census by execution: the instrument, the classifi
     // classes of isolationSupport (varies -> same) and generationRepairs (absent -> varies); the six varies rows stay six.
     // LANDING-8 (2026-11-06, ODQ §934.105): 17 -> 13, the same cause (8befe5a0d): the four `stress` rows' two comparands
     // now agree ('varies' both), because the record holds a copy of exactly what the stress steps produced.
-    expect(disagreeing.length, 'the rows where the two comparands disagree').toBe(16); // CLOSE-DOORS-1B (2026-11-18): 13 -> 14, measured by this arm at the frozen tree 70e557d5b: economyReconcilePass|availableServices reads same on the record and varies after the step (BAR8-FISH-ROWS, the sixth chair's point 53, whose hand-back names this count); MERGE-234 (one tie writer): 14 -> 13, measured by this arm at the 1+2+3+4 tip — the seam's `::tie` fork is retired, so `relationships` is transformed on both comparands // 2026-11-07 PEOPLE-1 CAST: 13 -> 14, the seam's tie moves `relationships` on a crisis-cast row (A4's own reading) // lane CRISIS (2026-11-03): resolveCrisisCast joins: assembleSettlement|stress's produced value differs from the record where a crisis is cast (16 -> 17)
+    expect(disagreeing.length, 'the rows where the two comparands disagree').toBe(17); // 2026-12-26 (JOIN 7): 16 -> 17, by A3e's own literal. // CLOSE-DOORS-1B (2026-11-18): 13 -> 14, measured by this arm at the frozen tree 70e557d5b: economyReconcilePass|availableServices reads same on the record and varies after the step (BAR8-FISH-ROWS, the sixth chair's point 53, whose hand-back names this count); MERGE-234 (one tie writer): 14 -> 13, measured by this arm at the 1+2+3+4 tip — the seam's `::tie` fork is retired, so `relationships` is transformed on both comparands // 2026-11-07 PEOPLE-1 CAST: 13 -> 14, the seam's tie moves `relationships` on a crisis-cast row (A4's own reading) // lane CRISIS (2026-11-03): resolveCrisisCast joins: assembleSettlement|stress's produced value differs from the record where a crisis is cast (16 -> 17)
     expect(nonUnanimous.length, 'exactly one row lands in two places, and it is already varies').toBe(1);
     // ⛔ THERE IS NO producedPath, AND THAT IS A MEASUREMENT. If this ever becomes non-zero a
     // second path field is owed and the register is telling half a truth about WHERE.
@@ -786,7 +788,7 @@ describe('EM-P2 — generation census by execution: the instrument, the classifi
     }
   }, 120_000);
 
-  it('A5 — the mint channel: four DIRECT mints, every seed root-prefixed, and one seed minted four times with a fork-first via list', () => {
+  it('A5 — the mint channel: fourteen DIRECT mints, every seed root-prefixed, and one seed minted four times with a fork-first via list', () => {
     const seen = censusRun(CENSUS_ROW);
     const direct = seen.mints.filter((record) => record.via === 'direct');
     const viaFork = seen.mints.filter((record) => record.via === 'fork');
@@ -800,19 +802,22 @@ describe('EM-P2 — generation census by execution: the instrument, the classifi
       + ` repeatedSeeds=${repeated.map(([seed, vias]) => `${seed} x${vias.length} [${vias.join('|')}]`).join(' ; ')}\n`);
 
     expect(direct.length, 'STOP-6: the DIRECT count is the assertion').toBe(GENERATION_CHANNELS.mints.direct);
+    // 2026-12-26 (JOIN 7): and none of them is drawn from: each forks to a name of its own first, so asking a question again moves no other draw
+    expect(direct.filter((record) => record.calls > 0).map((record) => record.seed), 'a stream minted directly draws nothing itself').toEqual([]);
     expect(GENERATION_CHANNELS.mints.instrument, 'the register names the mint door').toBe('src/kernel/prng.js#createPRNG');
     expect(GENERATION_CHANNELS.mints.rootSeedPrefixed, 'the register claims root-prefixed seeds').toBe(true);
     expect(seen.mints.filter((record) => !record.seed.startsWith(CENSUS_ROW._seed)).map((record) => record.seed),
       'a foreign-prefix seed would be a stream this census cannot attribute').toEqual([]);
     expect(viaFork.length, 'every fork the proxy saw is a mint the census saw')
-      .toBe(getStepOrder().length + subForks);
+      .toBe(getStepOrder().length + subForks + FORKS_AFTER_THE_STEPS);
     expect(seen.mints.length, 'total mints is row-dependent and is recorded, not pinned').toBeGreaterThanOrEqual(35);
     // ⭐ THE SHARPEST DISCRIMINATOR. Under a naive wrapper this seed is minted x3 with vias
     // [direct|direct|direct]; the fork-minted member of the quartet is exactly what the
     // re-implementation buys, so the via list alone convicts a mock that did not take.
     expect(bySeed.get(REPEATED_SEED), `${REPEATED_SEED} vias`).toEqual(REPEATED_VIAS);
     expect(bySeed.get(STORES_SEED), `${STORES_SEED} vias`).toEqual(STORES_VIAS);
-    expect(repeated.map(([seed]) => seed), 'exactly these two seeds are minted more than once').toEqual([STORES_SEED, REPEATED_SEED]);
+    // 2026-12-26 (JOIN 7): two -> five: the root, and the two forks of it that are asked again with the same name, each giving the same stream again
+    expect(repeated.map(([seed]) => seed), 'exactly these seeds are minted more than once').toEqual([CENSUS_ROW._seed, `${CENSUS_ROW._seed}::generateEconomy`, `${CENSUS_ROW._seed}::passingTrade.camel_caravan`, STORES_SEED, REPEATED_SEED]);
   }, 120_000);
 
   it('A6 — the hash channel: 69 distinct pickVariant seeds, sixteen external fnv1a32 calls, and two censuses disjoint by construction', () => {

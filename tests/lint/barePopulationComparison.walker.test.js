@@ -109,6 +109,8 @@ describe('X-46 3b: no bare population comparison in the engine', () => {
  * @type {Readonly<Record<string, string>>}
  */
 const BAND_READERS = Object.freeze({
+  // 2026-12-26 (round 2, force 6): no threshold between two sizes. A wall or a barracks is asked of the size the catalogue builds it for, at half that size's own floor.
+  'src/domain/facts/worksManned.js :: over': 'own floor, halved: the size a work was built for, asked whether the people there are could man it; it moves nobody from one size to the next',
   // A current tier's own floor (the file's law: a place rolled anywhere in its own band is legitimate).
   'src/domain/worldPulse/tierResourceDynamics.js :: currentMin': 'own floor: the demotion floor of the tier the place holds',
   'src/domain/worldPulse/settlementLifecycleKernel.js :: parentMin': 'own floor: a parent never founds or feeds a steading below its own tier floor',

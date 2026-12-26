@@ -286,7 +286,7 @@ describe('MG-4.1 — the mundane realm, measured across every member', () => {
  * MEASURED (seed 'mg4-acceptance-79', small/realistic_regional/highIsland). ALL FIVE AXES the
  * envelope compares, mundane vs magical, machine-checked by the last pin in MG-4.2 against
  * this very line — see THE RECORD IS CHECKED below:
- *   RECORDED-CENSUS: members 5 vs 5 · institutions 102 vs 105 · factions 29 vs 30 · services 123 vs 134 · historyEvents 16 vs 16
+ *   RECORDED-CENSUS: members 5 vs 5 · institutions 103 vs 106 · factions 29 vs 30 · services 135 vs 142 · historyEvents 16 vs 16
  * Ratios: members 1.000 · institutions 0.971 · factions 0.967 · services 0.918 ·
  * historyEvents 1.000 — the mundane realm is at parity on two of five axes.
  * ⚠️ RE-RECORDED 2026-12-23 (RUN 25), ONE SAME-SEED SHIFT, BOTH TWINS MOVE: institutions 96 vs 99 -> 102 vs 105, factions 29 vs 31 ->
