@@ -50,6 +50,8 @@ Red there too, in the wider lists: cultureTrueGrid.owner, proseComposed.walker, 
 desk), changeLogMakerAlone, presumedThings.walker, proseMoveGrammar.walker, dossierWordsHold, organicPeopleTowns, observedShapeReaders.walker, goldenViewModel, magicAudience, magicMeasuresApart,
 dossierStateProseProjection (the pinned measures of the corpus), fortuneLawSafety, presumptionClasses.walker, proseWiringCensus.walker, samenessHideable.walker, usageCodes.walker, safetyReaderBytes,
 dossierPhoneFloorAllViews, governingModifierSurfaces, pageCensus.walker, pdfCureIncomeMixServed, titleKeyDoor127, labelJoins, searchResultsAsPage, aboutTown, sampleWordsShown, sessionNoticesReadThePage.
+Red there too, met at the second reading: cultureTrueGrid.players, tailCrisisBatch2. Red by lane/reports as it came with the last merge: aiFallbackTotality (the surface log-client-error has no driver).
+Red by lane/last-small as it came with the same merge: recordBatteryReceiptOnly, for its settlements that needed review need none since that lane's 55dbfc9a. Whoever holds the test may want a planted fault there.
 They were compared by name; where such a test pins a count or a print of the page, this lane's lines move the figure further.
 NEW BY THIS LANE, and left for the chair, for its register may only shrink: factLayers.walker, POOLS. Three pools of the Defence page now ask a fact of a later layer: DS-DEF-11 WALLED-STRAINED (force: paid,
 force: volunteers), DS-DEF-2 Economic Survival: WEAK (force: paid) and DS-DEF-5 garrison PRESENT (danger coming). They are asked at the print, never at a draw. Its READERS arm is red at the start commit too.
@@ -58,7 +60,7 @@ Lists and recorded pages this lane moves, left for the chair: presumptionClasses
 voice baselines, generator-golden-master (words of the cards of a force that is not paid).
 
 Set to the new truth, each with its reason beside it: bar5LawBandFloor, bar5SafetyLawBand, defenseStateProseDesk (DS-DEF-8), engineChunkLazy (the path of the stress rank), dossierBarLive, dossierBarOneRow,
-galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), dossierStateProseProjection (one block more that asks for a threat), samenessHideable.houseReadings.json (one row less: a line asks for volunteers now, not for a militia).
+galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), proseWiringCensus.walker (one field root more), powerKindNameReads and domainGeneratorsBoundary (a file that moved, an edge that went), dossierStateProseProjection (one block more that asks for a threat), samenessHideable.houseReadings.json (one row less: a line asks for volunteers now, not for a militia).
 
 ## The built site
 
@@ -73,8 +75,9 @@ npx vite build, then node scripts/boot-smoke.mjs --dist dist
 
 No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and the card of military contracts that rested on a hireling hall.
 
-What was run where: the wide list of tests that name a touched file ran before the last two merges with slips-defence and slips-power. After the last merge ran the coherence and townEdit tests, the fence of
-the spies (its number has not moved), this lane's own tests, every test of the first list that had been red, types, strict types, lint, the build and the smoke; what is red there is named above.
+What was run where: after the second reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
+number has not moved), every test of the first list that had been red, types, strict types, lint, the build and the smoke. The wider list of the first turn ran before the last merges.
+Births made with the eight cures and without them are the same to the letter.
 
 ## Lines changed in files that another lane holds
 
