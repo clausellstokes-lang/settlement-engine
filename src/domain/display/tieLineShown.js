@@ -4,11 +4,13 @@
  * in the hall when it wants something"); its verb says how many they are, so the slip is mended where the line is printed and
  * nothing stored moves. A power that "pays" keeps "it wants".
  * NOBODY VOTES AGAINST A POWER THEY ARE BOUND TO: beside a tie that says so the pair votes together on trade alone, as a birth has it now
- * (`factionDynamics.js`); a settlement saved before holds the older line, so the other ties are asked here. Pure.
+ * (`factionDynamics.js`); a settlement saved before holds the older line, so the other ties are asked here.
+ * A line of arrests, of orders or of taxes is asked of the ground it stands on (`seat/tieGround.js`). Pure.
  * @enforced-by tests/domain/display/stabilityWords.test.js
  */
 
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
+import { tieOnGround } from '../seat/tieGround.js';
 
 const PAY_FOR_A_HEARING = /\bpay for a hearing in the hall when it wants something\b/g;
 
@@ -23,6 +25,8 @@ const pairOf = (/** @type {unknown} */ tie) => { const pair = /** @type {Tie | n
  */
 export function tieLineShown(line, tie, settlement) {
   if (typeof line !== 'string') return line;
+  const said = tieOnGround(line, tie, settlement);
+  if (said !== line) return said;
   const against = VOTE_AGAINST.exec(line)?.[1];
   const ties = /** @type {{ powerStructure?: { factionRelationships?: unknown } } | null | undefined} */ (settlement)?.powerStructure?.factionRelationships;
   const voters = pairOf(tie);

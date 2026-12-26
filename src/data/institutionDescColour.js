@@ -272,7 +272,7 @@ export const DESC_VARIANT_COLOUR_DECLARATIONS = Object.freeze({
   "Kept for the poor, the old, and the crippled who have no work in them, funded by church endowment and rich patrons. It feeds and houses its residents, who repay the kindness in prayer for those who gave it.": COLOUR,
   "Takes in abandoned infants and small children and keeps them in basic care until they are apprenticed, placed with families, or raised on within its walls. The church usually runs it. A turning wheel set in the wall lets a child be left anonymously after dark.": COLOUR,
   "Abandoned babies and young children are received here and given plain care until they are apprenticed or a family takes them, or else they grow up in the house itself. Generally a church foundation. The wheel in the wall admits a child by night, no name asked.": COLOUR,
-  "One of the lord's choosing governs, and noble authority overrides whatever the town was accustomed to.": COLOUR,
+  "One of the lord's choosing governs, on the lord's authority.": COLOUR,
   "Rule falls to the lord's appointee, whose noble warrant stands above local custom.": COLOUR,
   "The town's leadership, whether elected or named to office.": COLOUR,
   "A mayor and council, come to office by vote or appointment.": COLOUR,

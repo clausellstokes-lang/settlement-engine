@@ -55,7 +55,7 @@ const RED = [
 
 /** [seed, house, the words its text still names]: green before and after. */
 const KEEP = [
-  ['r2r-town-59', APPOINTEE, 'noble authority overrides whatever the town was accustomed to'],
+  ['r2r-town-59', APPOINTEE, "governs, on the lord's authority"], // SLIPS POWER, 2026-12-25: the clause on what the town was used to stood beside "because the town is used to it"
   ['r2r-town-54', APPOINTEE, "Rule falls to the lord's appointee", 'law 2'], // the older seat law: no census town of today draws this line
 ];
 

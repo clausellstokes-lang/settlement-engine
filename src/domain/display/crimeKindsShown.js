@@ -7,7 +7,7 @@
  * architecture on carries no kinds, so none is said. Pure: no draw, no clock, no write.
  * @enforced-by tests/pdf/crimeSaidInPrint.test.jsx
  */
-import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { churchLineShown } from './churchLinesElsewhere.js'; import { orderWordsShown } from './orderWordsShown.js'; // SOUTH ASIAN BUILD 1, U1
 import { crimeKindShown, organizedShown } from './defenceWordsShown.js';
 import { orderByName } from './nameOrder.js';
 
@@ -63,6 +63,6 @@ export function crimeKindsShown(settlement, orderLine) {
     ?.economicState?.safetyProfile?.crimeTypes;
   return orderByName((Array.isArray(kinds) ? kinds : []).filter((k) => k && typeof k === 'object').map((k) => ({
     type: crimeKindShown(k.type),
-    said: wholeSentencesWithin(sentencesNotIn(organizedShown(churchLineShown(chanceViolenceSaidNow(k.desc), /** @type {never} */ (settlement))), orderLine), LINES_WITHIN),
+    said: wholeSentencesWithin(sentencesNotIn(organizedShown(orderWordsShown(churchLineShown(chanceViolenceSaidNow(k.desc), /** @type {never} */ (settlement)), settlement)), orderLine), LINES_WITHIN),
   })), (k) => k.type);
 }

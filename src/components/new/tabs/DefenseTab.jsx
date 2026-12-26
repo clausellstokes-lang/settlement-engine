@@ -1,5 +1,5 @@
 import { MentionText } from '../../ProseParagraph.jsx';
-import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; import { crisisNoteFor } from '../../../domain/crisis/crisisHooks.js'; // SOUTH ASIAN BUILD 1, U1
+import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; import { orderWordsShown } from '../../../domain/display/orderWordsShown.js'; import { crisisNoteFor } from '../../../domain/crisis/crisisHooks.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -499,7 +499,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               // repeats a sentence the public-order paragraph above already printed (a slave
               // revolt's "Active armed conflict between revolt participants …") keeps its name
               // and the rest of its description; the sentence is said once, up there.
-              const desc = sentencesNotIn(organizedShown(churchLineShown(ct.desc, r)), orderOwn ? '' : safetyLine); // SOUTH ASIAN BUILD 1, U1
+              const desc = sentencesNotIn(organizedShown(orderWordsShown(churchLineShown(ct.desc, r), r)), orderOwn ? '' : safetyLine); // SOUTH ASIAN BUILD 1, U1
               const at = itemPartAddress('crimePattern', ct);
               const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (

@@ -152,7 +152,7 @@ function guardLineUnderTheBand(text, record) {
 // moves. Each reader leaves the stored line as drawn (a DM's own line is the caller's to keep: `defenseDisplay.js`). ───
 import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
 import { crimeWaveCoordinated } from '../facts/lawBand.js';
-import { orderForceOf } from '../facts/orderForce.js';
+import { orderForceOf } from '../facts/orderForce.js'; import { guardWhereOneStands, orderWordsShown } from './orderWordsShown.js';
 import { rowMarkText, supplyOfHouse } from './crisisStoppedRow.js';
 import { lineText } from '../facts/drawDeclared.js';
 
@@ -179,7 +179,7 @@ export const MILITIA_TURNS_OUT = lineText({ text: 'The militia turns out when ca
  * @param {string} text the stored line @param {unknown} record the settlement @returns {string}
  */
 export function safetyLineAsPrinted(text, record) {
-  let out = String(text ?? '');
+  let out = orderWordsShown(String(text ?? ''), record);
   const m = FOOTHOLD.exec(out);
   if (m) {
     const key = criminalStructureKeyOf(/** @type {never} */ (record)) ?? 'none';
@@ -297,7 +297,7 @@ const PAY_CUT_TWINS = Object.freeze([
  * @param {string} text @param {unknown} record @returns {string}
  */
 export function guardLineUnderTheForce(text, record) {
-  let out = String(text ?? '');
+  let out = guardWhereOneStands(String(text ?? ''), record); // walls or a citadel alone are no guard
   const p = PAPER.exec(out);
   if (p) {
     const f = orderForceOf(record);

@@ -6,7 +6,7 @@ import { Entry, SectionHead, SectionFold, ClerksWord, FieldList, GroupLabel, Rol
 import { usePageFocusTarget } from '../../dossier/useEntityFocus.js'; // N-17 point 4, the old tab's own cure, carried
 import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
-import { derivePowerStrata, groupRelationships, crisisNoteFor, powerDescShownOf, withoutShownSentences } from '../../../domain/dossier/powerStrata.js';
+import { derivePowerStrata, groupRelationships, crisisNoteFor, powerDescShownOf, withoutShownSentences, descBesideShown } from '../../../domain/dossier/powerStrata.js';
 import { deriveFactionSupport, SUPPORT_BASIS } from '../../../domain/dossier/powerSupport.js';
 import { heldBackOf } from '../../../domain/institutions/houseBonds.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
@@ -37,7 +37,7 @@ import CardVoice from '../../primitives/CardVoice.jsx';
 import { DossierSelf } from '../../dossier/DossierEntityContext.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { stabilityPrinted } from '../../../domain/display/stabilityWords.js';
-import { tieLineShown } from '../../../domain/display/tieLineShown.js';
+import { tieLineShown } from '../../../domain/display/tieLineShown.js'; import { tieKindOnGround } from '../../../domain/seat/tieGround.js';
 import { captureLabelOf, kindLabelOf, kindWordOf, powerMarkOf, directionWordOf, seatListNamed, seatListTitle, shareKnown, chipDirection, titleAfter, seatShownOf, rosterShownOf, ladderShownOf, webShownOf, supportShownOf, houseNameShownOf } from './powerView.js';
 
 /**
@@ -302,7 +302,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
   const selfId = factionIdFromName(f.faction || r.name); // the power's own card: its own name there stays text
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   const leaderless = ranked.some((x) => x.rank === 1) ? '' : leaderlessLineOf(settlement, r.name); // nobody leads two powers: one may stand with members and no first
-  const [desc, crisisNote] = rowWordsOf(settlement, says.stands && !isMakersWords(settlement, f.desc) ? { ...f, desc: withoutRivalNotes(f.desc) } : f).map((words) => withoutShownSentences(words, shownAbove));
+  const [desc, crisisNote] = rowWordsOf(settlement, says.stands && !isMakersWords(settlement, f.desc) ? { ...f, desc: withoutRivalNotes(f.desc) } : f).map((words, n) => (n ? withoutShownSentences : descBesideShown)(words, shownAbove));
   const holds = r.powerRole === 'ruler';
   const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
   const mine = own(address, ['desc']); // the maker's own words: no sentence of theirs is dropped for a likeness, no claim is read in them
@@ -523,7 +523,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const seatPowers = seatPowersOf(powers, noShare);
   // PowerStrata :: the web's ties, each narrative read through the door as the live tab reads it (SOUTH ASIAN BUILD 1, U1;
   // mirrored by JOIN CURES 11, unit 3).
-  const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...t, narrative: churchLineShown(tieLineShown(t.narrative, t, s), s) } : t)));
+  const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...tieKindOnGround(t, s), narrative: churchLineShown(tieLineShown(t.narrative, t, s), s) } : t)));
   const factionSupport = deriveFactionSupport(s);
 
   const standing = [{ label: 'Stability', value: stabilityPrinted(m) }];

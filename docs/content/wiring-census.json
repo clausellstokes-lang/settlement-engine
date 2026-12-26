@@ -3,7 +3,7 @@
   "stamp": {
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "3cd3072d3f710a48bdba195378abcda33f50c64e54d3e86472c4e402353003ed",
-      "src/domain/display/stateProse/powerStateProse.js": "940057b1257cad8eb454185f4a0d5e0d3dc767cf5ec565e0acabe7bbfe1dde61",
+      "src/domain/display/stateProse/powerStateProse.js": "447f8f174222f9094885ae166c0d34678e3805d831badbaf5295770b4981254d",
       "src/domain/display/stateProse/economyStateProse.js": "505d6c50cebff414ce0cdcb2c8f9554acac1d1a9580560a33f72329eb80f18eb",
       "src/domain/display/stateProse/defenseStateProse.js": "06b4a479508d2870f12b288803883008ae1ddaadebc059eb6e6070f7a2c80e2a",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1901
+    "producerIndexFiles": 1904
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3218,
+    "variants": 3221,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -2978,6 +2978,7 @@
       "lineDeclares": {
         "court or gaol": 1,
         "crime wave": 1,
+        "force: kept": 1,
         "militia": 1,
         "no court or gaol": 1,
         "no guardPresence": 1,
@@ -3662,7 +3663,10 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "court or gaol": 1,
+        "force: kept": 2
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -4559,8 +4563,8 @@
         "seat"
       ],
       "hasBag": true,
-      "variants": 3,
-      "grammars": 2,
+      "variants": 4,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -4592,7 +4596,11 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "force: kept": 3,
+        "no force: kept": 1,
+        "no mercenary": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -36989,7 +36997,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 11,
+      "variants": 12,
       "grammars": 3,
       "predicate": [
         {
@@ -37073,7 +37081,7 @@
         "no crisis: wartime": 4,
         "no watch": 2,
         "tier: ≤ hamlet": 1,
-        "tier: ≥ village": 9,
+        "tier: ≥ village": 10,
         "watch": 2
       },
       "undeclared": 0,
@@ -37092,7 +37100,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 4,
+      "variants": 5,
       "grammars": 3,
       "predicate": [
         {
@@ -37166,7 +37174,7 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 3,
+        "colour": 4,
         "watch": 1
       },
       "undeclared": 0,
@@ -56001,7 +56009,7 @@
         "DS-POW-6 :: capture pressure ADVANCING (weak security, poor prosperity)",
         "DS-POW-6 :: capture pressure RECOVERING (strong security, prosperity)"
       ],
-      "variants": 15,
+      "variants": 17,
       "grammars": 6,
       "blocks": [
         "DS-POW-6"
@@ -56013,7 +56021,7 @@
         "DS-POW-6 :: capture pressure ADVANCING (weak security, poor prosperity)",
         "DS-POW-6 :: capture pressure RECOVERING (strong security, prosperity)"
       ],
-      "variants": 15,
+      "variants": 17,
       "grammars": 6,
       "blocks": [
         "DS-POW-6"
@@ -68364,7 +68372,7 @@
       "subject": "capture adversarial",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 2 grammar(s) · slots {seat, settlement}"
+      "count": "4 variant(s) · 3 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72752,7 +72760,7 @@
         "breakdown.prosperity"
       ],
       "readingFunction": "capturePoolKey",
-      "count": "11 variant(s) · 3 grammar(s) · slots {seat, settlement}"
+      "count": "12 variant(s) · 3 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "THIN",
@@ -72763,7 +72771,7 @@
         "breakdown.prosperity"
       ],
       "readingFunction": "capturePoolKey",
-      "count": "4 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "COVERED",

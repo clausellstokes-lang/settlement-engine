@@ -40,6 +40,20 @@ import { powerDescShownOf, rulingChainOf } from './powerStrata.js';
 /** @param {unknown} v @returns {string} */
 const text = (v) => (typeof v === 'string' ? v.trim() : '');
 
+/** The occupiers' government is told as an officer's own; where a person of the place stands first of them, they rule through that person. */
+const BY_AN_OFFICER = Object.freeze(/** @type {const} */ ([
+  ['An officer of the occupying force governs, and the old laws stand only where the occupiers allow them.', 'The occupiers rule through someone from here, and the old laws stand only where they allow them.'],
+  ['An officer of the occupying force gives the orders, and the old ways last only where the occupiers allow them.', 'The occupiers give their orders through someone from here, and the old ways last only where they allow them.'],
+]));
+/** @param {any} settlement @param {unknown} desc @returns {unknown} */
+function occupiersLineShown(settlement, desc) {
+  const row = BY_AN_OFFICER.find(([line]) => typeof desc === 'string' && desc.startsWith(line));
+  if (!row) return desc;
+  const power = seatPowerOf(settlement);
+  const first = (Array.isArray(settlement?.npcs) ? settlement.npcs : []).find((/** @type {any} */ n) => (Array.isArray(n?.memberships) ? n.memberships : []).some((/** @type {any} */ m) => m?.power === power && m.rank === 1));
+  return first?.institution?.kind === 'house' ? String(desc).replace(row[0], row[1]) : desc; // whoever the crisis brought keeps no institution of the place
+}
+
 /**
  * @param {any} settlement @param {{ reader?: boolean }} [at] `reader`: a shared page, or the maker's preview of one
  * @returns {SeatHead | null} null where the record holds no power at all in the seat
@@ -68,7 +82,7 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
   return {
     government: text(printedGovernmentName(raw)),
     modifier: governingModifierWordsOf(settlement),
-    line: text(powerDescShownOf(settlement, row, seat.crisis?.government?.desc || seat.desc)),
+    line: text(powerDescShownOf(settlement, row, occupiersLineShown(settlement, seat.crisis?.government?.desc || seat.desc))),
     seat: { name: seatPowerOf(settlement), strength: text(row?.powerLabel) },
     ruler: person ? { name: person.shown, title: rulerWordsOf(settlement, person.name) || person.title } : null,
     absence,

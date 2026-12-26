@@ -27,6 +27,7 @@ import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
 import { hasInstitution } from '../facts/institutions.js'; import { waterOf } from '../facts/water.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { KIND_OF_POWER } from '../../data/governmentGrid.js';
+import { powerOfRow } from './majorPowers.js';
 import { eventOfReason } from './pastReasons.js';
 import { oldOrderOf, whyOnTheList } from './seatContest.js';
 import { sharesOf } from './seatState.js';
@@ -37,7 +38,7 @@ export const LEAST_WORTH = 0.02;
 /** At most this many reasons are named. */
 export const MOST_REASONS = 2;
 
-/** @typedef {{ key: string, years?: number }} WayReason */
+/** @typedef {{ key: string, years?: number, rival?: string }} WayReason `rival`: the kind of the power that was nearly as strong when the reason was drawn */
 /** @typedef {{ faction?: string, name?: string, power?: number, isGoverning?: boolean, of?: string }} PowerRow */
 
 /**
@@ -100,6 +101,28 @@ export function reasonHolds(s, reason) {
   }
 }
 
+/** The rows of the powers proper: no bloc, no hidden one. @param {any} s @returns {any[]} */
+const powersOf = (s) => (Array.isArray(s?.powerStructure?.factions) ? s.powerStructure.factions.filter((/** @type {any} */ f) => f && !f.of && f.hidden !== true) : []);
+/** Do the soldiers answer to the seat: its own power is the Military or the occupiers, or no Military stands apart? @param {any} s @returns {boolean} */
+const commandsTheForce = (s) => s?.powerStructure?.seat?.kind === 'occupation' || !powersOf(s).some((f) => !f.isGoverning && powerOfRow(f) === 'military');
+/** The kind of the strongest power beside the seat. @param {any} s @returns {string | null} */
+const rivalOf = (s) => { const name = sharesOf(s).others.find((o) => !o.leans)?.name; return name === undefined ? null : powerOfRow(powersOf(s).find((f) => (f.faction ?? f.name) === name)); };
+
+/**
+ * Is a reason that holds said? Whose force and whose rival it is, is asked here, at print, so the record keeps the reason: walls and a garrison are no reason
+ * for one commander where another power commands them, a rival is named only where the strongest today is the one the reason was drawn on (a record that did
+ * not keep which one is not asked), and "the only tower here" stands where one does. @param {any} s @param {WayReason} reason @returns {boolean}
+ */
+export function reasonSaid(s, reason) {
+  if (!reasonHolds(s, reason)) return false;
+  switch (reason.key) {
+    case 'walls': case 'garrison': return commandsTheForce(s);
+    case 'near_equal': return !reason.rival || rivalOf(s) === reason.rival;
+    case 'lone_tower': return liveInstitutionNames(s).filter((/** @type {string} */ n) => LONE_HOUSES.includes(n)).length === 1;
+    default: return true;
+  }
+}
+
 /** @param {any} s @returns {boolean} */
 const raided = (s) => activeCrisisTypes(s).includes('monster_pressure');
 /** A siege stands. @param {any} s @returns {boolean} */
@@ -129,9 +152,10 @@ export function seatKeyOnTheShares(s, key) {
  */
 export function whyTheRecordBears(settlement, why) {
   if (!why || !Array.isArray(why.way)) return why;
-  const way = why.way.filter((r) => reasonHolds(settlement, r));
+  const rival = rivalOf(settlement);
+  const way = why.way.filter((r) => reasonHolds(settlement, r)).map((r) => (r.key === 'near_equal' && !r.rival && rival ? { ...r, rival } : r));
   const seat = seatKeyOnTheShares(settlement, why.seat);
-  return way.length === why.way.length && seat === why.seat ? why : /** @type {W} */ ({ ...why, seat, way });
+  return way.length === why.way.length && way.every((r, i) => r === why.way[i]) && seat === why.seat ? why : /** @type {W} */ ({ ...why, seat, way });
 }
 
 /** @param {string} line @param {Record<string, string>} words @returns {string} */
@@ -209,12 +233,13 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const seatKey = stored && !(stored === 'alone' && powers) ? stored : powers ? 'strongest' : 'alone';
   const first = seatSentence(settlement, holder, others, seatKey, holder.share);
   if (seatKey === 'occupied') return first || null;
+  if (seat.crisis?.government && first) return first; // a government of the crisis rules in the way of another: the ordinary seat's way and its reasons are not said beside it
   const words = wordsKeyOf(settlement, kind);
   const ways = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
   if (!ways) return first || null;
   // a power whose name is one ("Organized Crime") has leaders: "They" would have nobody to stand for
   const plain = basePowerWordsOf(holder.name)?.plural === false ? ways.replace(/^They /, 'Its leaders ') : ways;
-  const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonHolds(settlement, r)).slice(0, MOST_REASONS);
+  const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonSaid(settlement, r)).slice(0, MOST_REASONS);
   const reasons = held.length ? reasonWords(settlement, held) : '';
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
   // the page has said how this government rules in the line above: the bare way is not said a second time

@@ -2634,7 +2634,7 @@ own entailment and licenses nothing about who runs it.
 **capture pressure ADVANCING (weak security, poor prosperity)** *(every variant `dm-only`)* {colour}
 1. `[unfolding · dm-only · tier: ≥ village · no crisis: threat · no crisis: wartime · no watch]` Criminal money would go a long way with the officials of {settlement}. The town is poor and its streets are badly watched.
 2. `[ledger · dm-only · tier: ≥ village · no crisis: threat · no crisis: wartime · no watch]` It gets easier each season to buy an official at {settlement}. The town stays poor, the streets stay badly guarded, and the {seat} does nothing about either.
-3. `[street · dm-only · no crisis: occupied]` Officials at {settlement} are badly paid and hardly watched, and a bribe would not be turned away.
+3. `[street · dm-only · tier: ≥ village · no crisis: occupied]` Officials at {settlement} are badly paid and hardly watched, and a bribe would not be turned away.
 4. `[ledger · dm-only · tier: ≤ hamlet]` {settlement} is too poor to pay the few people who hold office here, and anyone with money to spare could buy their goodwill cheaply.
 5. `[ledger · dm-only · tier: ≥ village · crisis: threat · no crisis: occupied]` Whoever holds {settlement}'s streets now, nobody is watching its officials, and they are paid poorly enough to be bought.
 6. `[unfolding · dm-only · tier: ≥ village · crisis: wartime]` The war has everyone's attention, and {settlement}'s officials are left to themselves on pay that makes a bribe hard to refuse.
@@ -2643,12 +2643,14 @@ own entailment and licenses nothing about who runs it.
 9. `[street · dm-only · tier: ≥ village · crisis: threat · no crisis: occupied]` Nobody at {settlement} has time to watch the officials while the danger lasts, and they are badly paid.
 10. `[ledger · dm-only · tier: ≥ village · crisis: wartime]` {settlement}'s officials are poorly paid and, with the war on, nobody is checking their accounts.
 11. `[ledger · dm-only · tier: ≥ village · crisis: occupied]` {settlement}'s officials work under the occupiers' eye now, but they are paid little, and a purse the occupiers never see would still be welcome.
+12. `[street · dm-only]` Those who decide things at {settlement} are paid nothing for it, and a gift would not be turned away.
 
 **capture pressure RECOVERING (strong security, prosperity)** *(every variant `dm-only`)*
 1. `[unfolding · dm-only · colour]` The criminals at {settlement} are losing their grip on the hall: the town is doing well again and it is well guarded.
 2. `[counterforce · dm-only · watch]` The approach was made at {settlement} and did not take. The town is doing well, and it has a working watch.
 3. `[ledger · dm-only · colour]` The criminals at {settlement} still own a few officials, but keeping them bought now costs more than it brings in.
 4. `[ledger · dm-only · colour]` Criminal money finds little purchase at {settlement}: the town is doing well, and its officials have little reason to sell.
+5. `[ledger · dm-only · colour]` {settlement} is doing well, and those who decide things there have little reason to take a gift.
 
 **capture reached an AGENT of a faction** *(every variant `dm-only`; print-deferred)* {colour}
 1. `[ledger · dm-only]` Someone in {faction} at {settlement} is paid to pass on what they hear, and they hear a great deal.
@@ -3231,7 +3233,7 @@ reading rather than a settled one.
 
 **`Unsafe`**
 1. `[street · watch]` Crime at {settlement} is outrunning the watch, and the people doing it no longer expect to be caught.
-2. `[ledger · court or gaol]` The town's record of crimes at {settlement} grows faster than its record of arrests.
+2. `[ledger · court or gaol · force: kept]` The town's record of crimes at {settlement} grows faster than its record of arrests.
 3. `[unfolding · watch]` Each season the watch at {settlement} answers a smaller share of what happens.
 4. `[ledger · no court or gaol · no watch]` {settlement} has no court and no gaol. Custom and neighbours put some wrongs right, and nobody deals with the rest.
 5. `[street · no guardPresence · crime wave]` Theft at {settlement} grows each season, and with nobody under arms, every household guards its own.
@@ -3302,9 +3304,9 @@ the ledger).
 5. `[ledger · colour]` What counts as an offence at {settlement} depends on who is asked, because each power keeps its own rules and enforces them on its own people.
 
 **COMPOUND: succession crisis** {colour}
-1. `[street]` With nobody clearly in charge at {settlement}, those who keep order are unsure whose orders to follow, and petty crime has risen in the gap.
+1. `[street · force: kept]` With nobody clearly in charge at {settlement}, those who keep order are unsure whose orders to follow, and petty crime has risen in the gap.
 2. `[visitor]` Petty theft at {settlement} has risen since the succession was left open, and nobody seems sure who should stop it.
-3. `[ledger]` The arrest book at {settlement} fills with names that are let go again, because nobody is sure whose authority the arrests were made under.
+3. `[ledger · force: kept · court or gaol]` The arrest book at {settlement} fills with names that are let go again, because nobody is sure whose authority the arrests were made under.
 
 **COMPOUND: betrayal** {colour}
 1. `[street]` Since the betrayal, people at {settlement} trust no one they do not know, and strangers are watched closely.
@@ -3415,9 +3417,10 @@ the leash is the state, not a fate.
 3. `[street · colour]` Whatever is run at {settlement} is run outside the hall, and business with the hall is straight.
 
 **capture `adversarial`** {colour}
-1. `[ledger]` The {seat} at {settlement} and the town's criminals are at open odds, and the hall's accounts show the cost: money spent on the fight is not spent on the town.
-2. `[street]` The hall at {settlement} moves against the operators and the operators move back, and the town is where the two of them meet.
-3. `[unfolding]` The hall and the operators at {settlement} are each spending on the other and neither is gaining, and the spending is coming out of things the town needed.
+1. `[ledger · force: kept]` The {seat} at {settlement} and the town's criminals are at open odds, and the hall's accounts show the cost: money spent on the fight is not spent on the town.
+2. `[street · force: kept]` The hall at {settlement} moves against the operators and the operators move back, and the town is where the two of them meet.
+3. `[unfolding · force: kept]` The hall and the operators at {settlement} are each spending on the other and neither is gaining, and the spending is coming out of things the town needed.
+4. `[street · no force: kept · no mercenary]` The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.
 
 **capture `equilibrium`** {colour}
 1. `[ledger]` The {seat} at {settlement} and the criminal interest have found a line and both keep to it; nothing is bought here, and nothing is pressed either.

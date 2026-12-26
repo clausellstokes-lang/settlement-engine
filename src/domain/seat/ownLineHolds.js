@@ -108,8 +108,18 @@ export const CLAIMS = Object.freeze([
     (/** @type {Ground} */ at) => at.rows.filter(isCriminalPower).every((crime) => share(crime) > share(at.row)) && !weighsInPlace(at.row, at.rows)],
   [/^(?:The trades regulate their own production and apprenticeships|Craft guilds regulating production and apprenticeships); a reliable secondary presence in civic life\./,
     (/** @type {Ground} */ at) => at.rows.some((r) => share(r) > share(at.row))],
+  // beside the merchants: richer than the landed families, or taking their place, only where the merchants weigh more than they do
   [/^Gentry families with land nearby; [^.]*\./,
-    (/** @type {Ground} */ at) => at.rows.some((r) => nameNow(String(r?.faction)) === 'Merchants')],
+    (/** @type {Ground} */ at) => merchantsAbove(at)],
+  [/^Old landed families being systematically displaced by merchant wealth; [^.]*\. A dangerous combination of pride and declining power\./,
+    (/** @type {Ground} */ at) => merchantsAbove(at)],
+  [/^Landed families increasingly outpaced by merchant capital; [^.]*\./,
+    (/** @type {Ground} */ at) => merchantsAbove(at)],
+  // the first of the trades, and the crime that holds a hall: of a power whose word bears it out, and beside no stronger one than the ruler
+  [/^Dominant commercial class\b[^.]*\./,
+    (/** @type {Ground} */ at) => counts(at.row) && at.rows.every((r) => r === at.row || r?.isGoverning === true || r?.faction === at.row.faction || share(r) <= share(at.row))],
+  [/^Underworld effectively controls [^.]*\./,
+    (/** @type {Ground} */ at) => counts(at.row)],
   [/^The \w+ priest is the most educated person for miles; [^.]*\./,
     (/** @type {Ground} */ at) => !at.magicHouses && !at.names.some((n) => LEARNED.test(n))],
   // how little it weighs: the lines beside the birth's own list (`claimStanding.js :: littleSayOf`), and that list for a settlement saved before
@@ -122,6 +132,11 @@ export const CLAIMS = Object.freeze([
   [/^(?:The traders of the place|Those who make and mend things here|The trades regulate their own production and apprenticeships, but|Merchants with local reach; they trade here)\b[^.]*\./,
     (/** @type {Ground} */ at) => !weighsInPlace(at.row, at.rows)],
 ]);
+
+/** Is a power's word Significant or more? @param {Rec} row @returns {boolean} */
+const counts = (row) => (LABEL_RANK[String(row?.powerLabel)] ?? 0) >= LABEL_RANK.Significant;
+/** Do the merchants weigh more than the power that speaks of them? @param {Ground} at @returns {boolean} */
+const merchantsAbove = (at) => at.rows.some((r) => nameNow(String(r?.faction)) === 'Merchants' && share(r) > share(at.row));
 
 const houseOf = (/** @type {Rec | undefined} */ person) => (person?.institution?.kind === 'house' ? String(person.institution.key ?? '') : '');
 const rankIn = (/** @type {Rec} */ person, /** @type {string} */ power) => (Array.isArray(person?.memberships) ? person.memberships : []).find((/** @type {Rec} */ m) => m?.power === power)?.rank;
@@ -182,6 +197,8 @@ export function ledAsItIs(s, row, desc) {
 /** "Their support is worth buying" of a third that stands below half of the first. */
 const WORTH_BUYING = /Close enough to the two above that their support is worth buying; they play .+? against each other when they can\./;
 const AT_THE_TABLE = 'They are always at the table, but cannot set their own terms.';
+/** What a power of little weight says in its place (`generators/power/factionStanding.js :: LADDER`). */
+const ON_FEW_MATTERS = 'They have a say on only a few matters; on everything else they side with whoever will deal with them that week.';
 
 /** The grid's name of a power -> the kind of its ready lines. */
 const KIND_OF_NAME = Object.freeze(/** @type {Record<string, keyof typeof POWER_DESCRIPTION_LINES>} */ ({ Manor: 'Nobility', Gentry: 'Nobility' }));
@@ -212,6 +229,7 @@ export function ownLineShown(settlement, faction, desc) {
   let out = ledAsItIs(s, row, desc);
   if (row.isGoverning === true || typeof row.power !== 'number') return out;
   if (WORTH_BUYING.test(out) && share(row) * WORTH_BUYING_WITHIN <= Math.max(...rows.map(share))) out = out.replace(WORTH_BUYING, AT_THE_TABLE);
+  if (['Minor', 'Suppressed'].includes(String(row.powerLabel))) out = out.replace(AT_THE_TABLE, ON_FEW_MATTERS); // a seat at the table is a power's that counts
   if (out.startsWith(CLERGY_AT_MARGINS)) return weighsInPlace(row, rows) ? out.replace(CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT) : out;
   const denied = deniedLineOf(s, rows, { ...row, desc: out });
   const ready = denied ? readyLine(s, row) : null;

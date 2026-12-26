@@ -14,7 +14,8 @@ const place = (rows, { houses = [], npcs = [], prosperity = 'Moderate', stress =
   economicState: { prosperity }, powerStructure: { seat: { kind: 'civic', way: 'council' }, factions: [row('Officials', 40, '', { isGoverning: true }), ...rows, ...(crime ? [row('Organized Crime', crime, '', { category: 'criminal' })] : [])] } });
 const person = (power, house, rank = 1) => ({ id: `${power}-${house}`, name: 'Ada', memberships: [{ power, rank }], institution: { kind: 'house', key: house } });
 const shown = (s, faction) => { const f = s.powerStructure.factions.find((x) => x.faction === faction); return powerDescShownOf(s, f, f.desc); };
-const REST = ' They are always at the table, but cannot set their own terms.';
+const REST = ' No one clearly leads here; one scandal or one lost ally could change who does.';
+const AT_THE_TABLE = 'They are always at the table, but cannot set their own terms.', ON_FEW = 'They have a say on only a few matters; on everything else they side with whoever will deal with them that week.';
 
 /** [the power, its share, its line, a place where the line is not so, a place where it is] */
 const CASES = [
@@ -33,7 +34,16 @@ const CASES = [
   ['Religion', 12, 'The village priest is the most educated person for miles; in a place this small, people follow the priest in practical matters too.', { houses: ['Parish church', 'Hedge wizard'] }, { houses: ['Parish church'] }],
   ['Religion', 12, 'The faith has a settled place in public life; its leaders are asked about appointments, taxes and laws, and are usually listened to.', { houses: ['Parish church'], stress: [{ type: 'religious_conversion' }] }, { houses: ['Parish church'] }],
   ['Religion', 30, 'The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected.', { houses: ['Parish church'] }, null],
+  ['Merchants', 12, 'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.', {}, null],
+  ['Organized Crime', 8, 'Underworld effectively controls vice and key officials; the seat is stronger, but has not moved to break its hold.', {}, null],
 ];
+test('beside the merchants: the landed families are outpaced or less rich only where the merchants weigh more', () => {
+  for (const line of ['Gentry families with land nearby; active in local politics, but not as rich as the merchants.', 'Landed families increasingly outpaced by merchant capital; they compete for council seats, marriage alliances, and royal appointments to maintain relevance.',
+    'Old landed families being systematically displaced by merchant wealth; they retain hereditary title but little real leverage. A dangerous combination of pride and declining power.']) {
+    expect(shown(place([row('Nobility', 12, line), row('Merchants', 9)]), 'Nobility'), line).not.toContain('merchant');
+    expect(shown(place([row('Nobility', 12, line), row('Merchants', 24)]), 'Nobility'), line).toBe(line);
+  }
+});
 test.each(CASES)('%s at %i: "%s"', (faction, power, desc, not, so) => {
   const denied = place([row(faction, power, desc + REST)], not);
   expect(deniedLineOf(denied, denied.powerStructure.factions, denied.powerStructure.factions[1])).toBe(desc);
@@ -65,7 +75,8 @@ describe('a power somebody stands first of', () => {
 describe('a settlement saved before, opened unchanged', () => {
   test('its third power is worth buying above half of the first alone', () => {
     const buying = 'Close enough to the two above that their support is worth buying; they play Religion and the Officials against each other when they can.';
-    expect(shown(place([row('Religion', 20), row('Military', 12, `They keep order. ${buying}`)]), 'Military')).toBe(`They keep order.${REST}`);
+    expect(shown(place([row('Religion', 20), row('Military', 12, `They keep order. ${buying}`)]), 'Military')).toBe(`They keep order. ${ON_FEW}`); // round 1: a power whose word is Minor is not "always at the table"
+    expect(shown(place([row('Religion', 40), row('Military', 18, `They keep order. ${buying}`)]), 'Military')).toBe(`They keep order. ${AT_THE_TABLE}`);
     expect(shown(place([row('Religion', 30), row('Military', 24, `They keep order. ${buying}`)]), 'Military')).toContain('worth buying');
   });
   test('its clergy stand at the margins only while they weigh little', () => {

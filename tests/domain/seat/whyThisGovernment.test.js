@@ -53,7 +53,7 @@ describe('how they rule', () => {
   test('the way is said with its reason, or as the power likes it; alone it is not said, for the line above has said it', () => {
     const said = (over) => whyLineOf(place(over)).split('. ')[1];
     expect(said({ way: 'council' })).toBe('They rule as a council, as merchants like it.');
-    const garrison = { institutions: [house('Garrison')], why: { way: [{ key: 'garrison' }] } };
+    const garrison = { others: [['Religion', 20]], institutions: [house('Garrison')], why: { way: [{ key: 'garrison' }] } };
     expect(said({ way: 'crown', ...garrison })).toMatch(/^One family keeps the seat because /);
     expect(said({ way: 'office', ...garrison })).toMatch(/^One of the merchants holds the seat because /);
     expect(said({ way: 'office', kind: 'government', name: 'Elders', tier: 'village', ...garrison })).toMatch(/^One of them is trusted to decide because /);
@@ -88,8 +88,9 @@ describe('how they rule', () => {
   });
   test('walls and garrison are one reason; the palisade is not called walls', () => {
     const both = { way: [{ key: 'walls' }, { key: 'garrison' }] };
-    expect(whyLineOf(place({ way: 'office', institutions: [house('Town walls'), house('Garrison')], why: both }))).toContain('because the walls and the garrison need one commander.');
-    expect(whyLineOf(place({ way: 'office', tier: 'village', institutions: [house('Palisade or earthworks')], why: both }))).toContain('because the palisade needs one commander.');
+    const others = [['Religion', 20]]; // set to the new truth, 2026-12-25: with the Military a power apart the soldiers answer to it, and this is no reason for the seat
+    expect(whyLineOf(place({ way: 'office', others, institutions: [house('Town walls'), house('Garrison')], why: both }))).toContain('because the walls and the garrison need one commander.');
+    expect(whyLineOf(place({ way: 'office', others, tier: 'village', institutions: [house('Palisade or earthworks')], why: both }))).toContain('because the palisade needs one commander.');
   });
   test('while a crisis governs, its own line stands above: this one begins with the power and says it no second time', () => {
     for (const kind of ['under_siege', 'wartime', 'plague_onset', 'succession_void']) {
@@ -97,6 +98,32 @@ describe('how they rule', () => {
       expect(line, kind).toMatch(/^The Merchants rule /);
       expect(line, kind).not.toMatch(/governs until/); // anchored: the line is shown to stand just above
     }
+  });
+});
+
+describe('a reason is asked whose it is', () => {
+  const plain = 'The Merchants rule because no other power here is as strong.';
+  test('walls and a garrison are no reason of the seat where another power commands them', () => {
+    const why = { way: [{ key: 'walls' }, { key: 'garrison' }] }, institutions = [house('Town walls'), house('Garrison')];
+    expect(whyLineOf(place({ way: 'office', institutions, why }))).toBe(plain);
+    expect(whyLineOf(place({ way: 'office', name: 'Military', kind: 'military', others: [['Religion', 20]], institutions, why }))).toContain('need one commander');
+    expect(whyLineOf(place({ way: 'office', others: [['Religion', 20], ["The Soldiers' Bloc", 9, 'Military']], institutions, why }))).toContain('need one commander');
+  });
+  test('a rival is named where it is the one the reason was drawn on; a record that did not keep which is not asked', () => {
+    const near = (rival, first) => whyLineOf(place({ others: [[first, 38], ['Artisans', 12]], why: { way: [{ key: 'near_equal', ...(rival ? { rival } : {}) }] } }));
+    expect(near('religion', 'Religion')).toContain('because Religion is nearly as strong');
+    expect(near('religion', 'Military')).not.toContain('nearly as strong');
+    expect(near(null, 'Military')).toContain('because the Military is nearly as strong');
+    expect(whyTheRecordBears(place({ others: [['Religion', 38]] }), { seat: 'strongest', way: [{ key: 'near_equal' }] })).toEqual({ seat: 'strongest', way: [{ key: 'near_equal', rival: 'religion' }] });
+  });
+  test('a government of the crisis leaves the first sentence alone', () => {
+    const crisis = { kind: 'plague_onset', part: 0.2, government: { name: 'Quarantine Council', way: 'council' } };
+    expect(whyLineOf(place({ way: 'office', others: [['Religion', 20]], institutions: [house('Garrison')], why: { way: [{ key: 'garrison' }] }, crisis }))).toBe(plain);
+  });
+  test('the only tower is said where one stands', () => {
+    const mages = (...houses) => whyLineOf(place({ name: 'Mages', kind: 'arcane', way: 'crown', institutions: houses.map(house), why: { way: [{ key: 'lone_tower' }] } }));
+    expect(mages("Wizard's tower")).toContain('the only tower here answers to them');
+    expect(mages("Wizard's tower", "Wizard's tower")).not.toContain('only tower');
   });
 });
 

@@ -49,6 +49,7 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Holds the seat, with the council beside it and only ordinary business to settle.', 'Holds the seat, with the council beside it and something new to settle at every meeting.'],
   ['Holds the seat in good years, when it can meet its costs.', 'Holds the seat in a place where there is money to be had, and is asked for some of it every day.'],
   ['Holds the seat, and people accept it.', 'Holds the seat, and people bring their business to it.'],
+  ["One of the lord's choosing governs, and noble authority overrides whatever the town was accustomed to.", "One of the lord's choosing governs, on the lord's authority."],
   ['Few will support mending what has not broken yet.', 'Few will pay to mend a thing before it breaks.'],
   ['Holds an office that runs from day to day without trouble.', 'Holds an office with the same work to do every day.'],
   ['Holds a post under the council, with a quiet daily round.', 'Holds a post under the council, with a daily round to keep.'],
@@ -91,7 +92,7 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
 ]));
 
-const HINT = /is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
+const HINT = /whatever the town was accustomed|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

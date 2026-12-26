@@ -2226,7 +2226,12 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `Whenever ${r.name} needs results, ${s.name} names someone to arrest. The rest of the time ${r.name} leaves ${s.name}'s crew alone.`, colour: true },
       { line: (r, s) =>
         `${s.name} pays ${r.name} to choose where ${r.name}'s people go. The streets ${s.name} uses are very quiet.`, colour: true },
-    ], ['military', 'criminal']),
+    ], ['military', 'criminal'], false, [ // reached only by a pair whose first keeps no order here (linesThatFit.js :: TIE_LINE_ASKS)
+      { line: (r, s) =>
+        `${s.name} pays ${r.name} to keep out of what ${s.name}'s people do, and ${r.name} keeps out of it.`, colour: true },
+      { line: (r, s) =>
+        `${r.name} has taken ${s.name}'s silver more than once, and asks nothing about where it comes from.`, colour: true },
+    ]),
     tension: pairProse('t', [
       { line: (r, s) =>
         `Someone with a hold over ${r.name} has started asking why ${s.name}'s people never meet any trouble. ${r.name} or ${s.name} will have to do something about it.`, colour: true },
@@ -2242,7 +2247,12 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `With the last payment to ${r.name}, ${s.name} sent the name of someone ${s.name} wants dealt with.`, colour: true },
       { line: (r, s) =>
         `Someone is working out whether ${r.name} spends more than ${r.name} earns, and ${s.name} is watching how it goes.`, colour: true },
-    ], ['military', 'criminal']),
+    ], ['military', 'criminal'], false, [
+      { line: (r, s) =>
+        `Somebody has noticed what ${r.name} has been spending, and ${s.name} has heard about it.`, colour: true },
+      { line: (r, s) =>
+        `${r.name} has told ${s.name} that the next purse must be a heavier one.`, colour: true },
+    ]),
     type: 'ally',
   },
   mil_crim_suppression: {

@@ -206,7 +206,7 @@ export function derivePowerStrata(settlement, options) {
   const ruler = apart?.holder || governing;
   // D6: the ruler as printed, and the form whose seat it holds where it stands apart
   const rulers = [ruler ? nameOf(ruler) : '', apart && governing ? nameOf(governing) : ''].filter(Boolean);
-  const web = /** @type {{ factionRelationships?: unknown }} */ (ps).factionRelationships;
+  const ties = /** @type {{ factionRelationships?: unknown }} */ (ps).factionRelationships; const web = Array.isArray(ties) ? ties.map((tie) => tieKindOnGround(tie, settlement)) : ties;
   if (ruler) {
     const name = nameOf(ruler);
     pushPower({
@@ -560,6 +560,13 @@ export function withoutShownSentences(note, shown) {
 }
 
 /**
+ * A power's own description beside the sentences printed above it: a sentence said there is not said again, but the last thing a power has to say of itself
+ * is never dropped (two groups of one kind share one line, `data/blocNames.js :: BLOC_LINES`).
+ * @param {string} desc @param {ReadonlyArray<string>} shown @returns {string}
+ */
+export const descBesideShown = (desc, shown) => withoutShownSentences(desc, shown) || desc;
+
+/**
  * BAR2-PEOPLE (PP2, the chair's ruling of 2026-11-15, vetoable by the owner): ONE HOME FOR WHO DECIDES. Under an
  * occupation the power the occupation sent in decides (factionDynamics.js: the hall "carries out what" it "decides"),
  * whatever the figures: the note named the strongest power ("made by Merchant Guilds" beside "The Guild Council carries
@@ -655,7 +662,7 @@ export function powerDescShownOf(settlement, faction, text) {
 }
 
 /** The line as it holds of the power that stands there (`seat/ownLineHolds.js`); what a maker wrote stands. @param {unknown} settlement @param {unknown} faction @param {string} desc */
-const heldLine = (settlement, faction, desc) => (isMakersWords(settlement, desc) || /** @type {{ _userEdits?: { desc?: unknown } } | null | undefined} */ (faction)?._userEdits?.desc ? desc : ownLineShown(settlement, faction, desc));
+const heldLine = (settlement, faction, desc) => (isMakersWords(settlement, desc) || /** @type {{ _userEdits?: { desc?: unknown } } | null | undefined} */ (faction)?._userEdits?.desc ? desc : cardOnGround(ownLineShown(settlement, faction, desc), settlement));
 
 /** D-1's reading of the description, before its words are read in the town's culture. @param {unknown} settlement
  * @param {{ isGoverning?: unknown } | null | undefined} faction @param {unknown} text @returns {string} */
@@ -697,4 +704,4 @@ export function ofClaimedKind(card, kinds) {
 /** SLIPS: the power's line in a record born before 2026-12-25 calls a militia that cannot patrol every day an armed patrol; it prints in today's words. */
 const PATROL_BEFORE = /^Armed patrol of able-bodied residents;/;
 import { writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS: a text written for a power is printed as written
-import { ownLineShown } from '../seat/ownLineHolds.js';
+import { ownLineShown } from '../seat/ownLineHolds.js'; import { cardOnGround, tieKindOnGround } from '../seat/tieGround.js';

@@ -37,8 +37,8 @@ import { isMakersWords } from '../display/makersWords.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
-import { liveInstitutions } from '../institutions/institutionRoster.js';
-import { seatPowerOf } from '../seat/governmentRecord.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js'; import { somebodyPatrols } from '../facts/patrols.js';
+import { seatPowerOf } from '../seat/governmentRecord.js'; import { isLawEnforcementInstitution } from '../../data/institutionalCatalog.js';
 import { personShownOf, rulerTitleOn } from '../seat/rulerTitleShown.js';
 import { isEdited } from '../userEdits.js';
 import { bondsOf, secretIsOfHeart } from '../voices/bonds.js';
@@ -85,6 +85,8 @@ function readersOf(s) {
     inPublicOffice: (/** @type {Rec} */ c) => servesOffice(c) || rules(c) || memberships(c).some((m) => m.power === governing && typeof m.rank === 'number'),
     /** the power of trade a person belongs to openly, or '' */
     tradePower: (/** @type {Rec} */ c) => text(memberships(c).find((m) => m.veiled !== true && /^(?:economy|crafts)$/.test(kindOfPower.get(m.power) || ''))?.power),
+    /** does anybody walk rounds here? */
+    patrolled: somebodyPatrols(s),
     guildStands: names.some((n) => /\bguilds?\b/i.test(n)),
   };
 }
@@ -100,6 +102,10 @@ const all = (...asks) => (r, s, f) => asks.every((ask) => ask(r, s, f));
 const namesApart = (r, s) => { const [a, b] = [familyNameOf(text(r.name)), familyNameOf(text(s.name))]; return a === '' || a !== b; };
 /** @type {Ask} the power both sit in has somebody above the first of the two */
 const placeAbove = (r, s, f) => !f.rules(r) && !f.rules(s) && list(r.memberships).some((m) => typeof m.rank === 'number' && m.rank > 1 && list(s.memberships).some((n) => n.power === m.power));
+/** Does this person keep a house of law enforcement? @param {Rec} card @returns {boolean} */
+const keepsOrder = (card) => !card.institution || isLawEnforcementInstitution({ name: card.institution.key });
+/** @type {Ask} the first keeps a house of law enforcement (a watch, a garrison, a citadel); a card that names no house is not asked */
+const ordersKeptBy = (r) => keepsOrder(r);
 /** @type {Ask} a place that a person of this place could have been given in the other's stead */
 const placeExpected = (r, s, f) => !f.bornToIt(r) && !f.rules(s) && !f.isNew(s);
 
@@ -136,8 +142,9 @@ export const TIE_LINE_ASKS = Object.freeze({
   long_acquaintance: Object.freeze({ 0: bothLongHere, 1: all(bothLongHere, (r, s) => Math.abs(yearsBetween(r, s) ?? 0) <= 8), 3: bothLongHere, 4: bothLongHere, 7: bothLongHere }),
   conscience_counsel: Object.freeze({ 3: bothLongHere, 6: bothLongHere }),
   money_on_account: Object.freeze({ 0: bothLongHere, 3: bothLongHere }),
-  mil_crim_corruption: Object.freeze({ 4: bothLongHere }),
-  mil_crim_suppression: Object.freeze({ 7: bothLongHere }),
+  // nobody pays for a patrol to pass by, or fears a cell, but of one whose house keeps order: a hired captain or a fighting master has neither to give
+  mil_crim_corruption: Object.freeze({ 0: ordersKeptBy, 1: ordersKeptBy, 2: ordersKeptBy, 3: ordersKeptBy, 4: all(ordersKeptBy, bothLongHere), 5: ordersKeptBy, 6: ordersKeptBy, 7: ordersKeptBy }),
+  mil_crim_suppression: Object.freeze({ 1: ordersKeptBy, 3: ordersKeptBy, 4: ordersKeptBy, 7: all(ordersKeptBy, bothLongHere) }),
   gov_mil_friction: Object.freeze({ 0: bothLongHere }),
   econ_mil_contract: Object.freeze({ 0: bothLongHere }),
   handler_partnership: Object.freeze({ 1: bothLongHere, 3: all((r, _s, f) => !f.bornToIt(r)) }),
@@ -223,6 +230,8 @@ const FAITH_WORDS = /shrine|parishioner|congregation|novice|relic|ceremony|offer
 const OF_ANYBODY = /^Three different parties have asked|^Someone who knew the work picked their lock|^The hiding place only they knew|^Someone is running up debts under/;
 /** @type {ReadonlyArray<readonly [RegExp, OwnAsk]>} by the words of a hook; the first that matches is asked */
 const HOOK_ASKS = Object.freeze([
+  // told to arrest somebody: one whose house keeps order
+  [/they have since been told to arrest\.$/, (c) => keepsOrder(c)],
   // the house's own trade
   [/^There is a shipment in their warehouse|^One of their most reliable suppliers|^A valuable cargo|^A buyer has paid them in advance|^Two buyers are coming|^Their scales were found|^A buyer who always haggled|^Someone they cannot afford to refuse wants them to price|^They cannot work out why a rival has started praising their goods|keep the neighbour's tally|^Half the street bought on credit|^Both their price lists|^A supplier is providing|^They have quietly stopped paying a supplier/, (c, f) => sellsWares(c) && !f.rules(c)],
   [/their master craftsman|^Customers are blaming them|offered their apprentice|brought back a piece of their work|^They have made something flawed|^They have had an order that only they|^Someone is paying their workers to say|^Their apprentice talked/, (c) => makesThings(c)],
@@ -291,6 +300,8 @@ const OF_PUBLIC_OFFICE = /embezzling civic funds|taxes they collect|enforcing th
 const OF_THE_FAITH = /deeds and endowments of the old religious|senior figure in the old faith|^Staged the 'miracle'/;
 /** @type {ReadonlyArray<readonly [RegExp, OwnAsk]>} */
 const SECRET_ASKS = Object.freeze([
+  // patrol routes to sell: where somebody walks them
+  [/^Has been selling patrol routes and schedules/, (_c, f) => f.patrolled],
   [/^Has embezzled for three years from the place they run/, (c, f) => f.hereFor(c, 3) && f.aged(c, 23)],
   [OF_PUBLIC_OFFICE, (c, f) => f.inPublicOffice(c)],
   [OF_THE_FAITH, (c) => isOfWork(c, 'faith')],

@@ -1,0 +1,101 @@
+# R1 POWER: the state of the lane, with the classes of round 2 that are this lane's
+
+Lane `lane/slips-power-2026-12-25`. The lists are `power.md` beside this file (nine classes) and `docs/chair/2026-12-25/round-2/again-power.md` on `lane/r2-after-2026-12-25` (six classes).
+What the lane did before stands in `docs/chair/2026-12-25/slips/STATE-power.md`; the numbers of the new sentences go on from there.
+
+## What stands
+WHERE THE CURES LIVE. Almost all are asked where a line is printed, so a birth, a settlement its maker changed and one saved before say the same, and the record keeps its words. New readers:
+- `src/domain/seat/tieGround.js`: a tie between two powers is asked of the ground it stands on (who walks a round, whether anybody can be tried or held, what the crime weighs, whether somebody
+  sits in the seat, whether command still holds). Read by `tieLineShown.js`, by the marks of `powerStrata.js` and by both Power pages.
+- `src/domain/facts/patrols.js`: does anybody walk rounds here. A garrison, a watch, a militia, a hired company or a charter hall do; walls and a citadel alone do not.
+- `src/domain/display/orderWordsShown.js`: the lines on safety, on the guard and on the kinds of crime.
+
+Round 1:
+- 1, cured. The ties ask force, court or prison, and weight. The sentences of a card on arrests (`cardOnGround`) with them, so the forge's list and its two mirrors keep their words. The arrest book, the record of
+  arrests and the hall that moves against the criminals ask the force by their marks in the corpus, with one new line for a place that has nobody to send. The head of a crew: `cardPlaceShown.js`. Patrol
+  routes to sell, and somebody one is told to arrest: `linesThatFit.js`. The occupiers have soldiers of their own, so their hunt stands. `governanceAccount.js` names no hunt; nothing to cure there.
+- 2, cured. An empty seat gives no orders, sets no rules and takes no taxes in any tie; the lines on how a government decides are silent while nobody sits in it, as the lines on the succession were.
+- 3, cured by the chair's word: the backing stays; "Leads the faith across a large place" is the keeper's of the faith's largest house, by the weight the houses have.
+- 4, cured. What a crisis moved of a house puts it on another power's list only where no power has more of it; a house of the seat or of the faith, a wall and a gate never stand on a crisis power's list. No share moves.
+- 5, cured in `ownLineHolds.js`, `tieGround.js` and, already in the second round, the clergy pushed aside and "close to the ruling power". "Always at the table" is a power's whose word is Significant or more. The line of the
+  artisans outpaced by the merchants stays: it is said only where the merchants stand well above them.
+- 6, cured. Beside a government of the crisis the first sentence stands alone. The clause on what the town was used to is gone from the appointee's line; a settlement saved before prints it so too.
+- 7, cured by the chair's word. Local is whoever keeps an institution of the place; an officer whom the crisis brought keeps today's line. "External administrative body" and the two secrets that name a commander stay: a local may
+  stand first of a body from outside, and somebody commands it. What the occupiers say is the voices'.
+- 8, cured. A thorp, a hamlet and the Elders of any place have no paid officials: one new line in each of the two pools.
+- 9, cured. The last thing a power has to say of itself is never dropped (`powerStrata.js :: descBesideShown`).
+Round 2:
+- 1, cured in `tieGround.js`. The words alone change in the record's place; the kind of the tie changes on the page alone (its heading, and "bound to"), for the wants read the record's. The merchants, the faith and the noble families are asked too.
+- 2, cured. "They have their routes, and nobody patrols them." is the chair's. Walls and a citadel alone print the forge's own line of a place without a watch.
+- 3, cured. The rival a reason was drawn on is kept with it (`seat.why.way[].rival`, its kind and not its name, so a new name moves nothing); a record without it is not asked. "The only tower here" stands where one does.
+- 4, cured for every audience: the live tension that officials took bribes strikes the four lines. "Nobody disputes it" has been struck beside a questioned right since the second round.
+- 5, cured in `TIE_LINE_ASKS`; the kind of the tie stays. Two sentences more a side for the bought officer, reached only by a pair whose first keeps no order, so no draw moves.
+- 6, cured in the second round; held now for changed settlements too.
+
+NO DRAW MOVES: 330 births compared before and after have the same people, houses, shares, ties and past in the same order. In the record move words, the number of a tie's line where it is another one, and the rival's kind.
+
+## How to run the proof again
+- `npx vitest run tests/domain/coherence/round1Power.test.js` (births) and `tests/domain/coherence/round2Power.test.js` (settlements changed through the one door in twelve ways), under a minute together; one list of rules for both,
+  `tests/helpers/whoRulesPages.js`. Before the cures 21 of the 25 rules are red in each. The other four (how a government decides in an empty seat, the faith of a large place, the right nobody disputes, the limit of a
+  smaller house) are held by `whoRulesLines.test.js` and `slipsPowerSecond.test.js`.
+- `npx vitest run tests/domain/seat/tieGround.test.js tests/domain/display/orderWordsShown.test.js tests/domain/seat/whoRulesLines.test.js tests/domain/seat/whyThisGovernment.test.js tests/domain/seat/ownLineHolds.test.js`
+
+## What is red and why
+(to be filled from the last run)
+
+## Every new sentence
+Power, the ties, the crime and the ruler:
+99. The {ruler} keep an eye on the few who deal in stolen goods, and do little more.
+100. Nobody holds the seat to order a hunt, and {crime} goes about its business.
+101. The {ruler} know who works for {crime} and want them gone, and have nobody to send.
+102. The {ruler} have those who work for {crime} driven out whenever they are caught, and some of them come back.
+103. {crime} has bought key people in the {ruler}. Its own crimes go unpunished, and nobody who asks about them gets an answer.
+104. {crime} decides the taxes and who gets office; the hall keeps up appearances because that suits {crime}. (its second sentence)
+The crime and the Military:
+105. The Military knows who deals in stolen goods here, and leaves them be while nothing worse comes of it.
+106. The Military knows who works for {crime}, but nobody stands watch here to go after them.
+107. The Military drives out whoever it catches working for {crime}, and some of them come back.
+108. The Military and {crime} have a working arrangement: each knows what the other is doing, and neither speaks of it.
+109. The Military knows where {crime} works, and {crime} knows that nobody stands watch here. Neither pushes the other hard enough to start a fight.
+The ruler and the others:
+110. While nobody holds the seat, the Military waits to see whose orders to take.
+111. The Military should carry out what the {ruler} decide, but since the split it chooses which orders to follow. (or: since the revolt; while the rising lasts; with the succession open; now that people no longer follow the seat)
+112. While nobody holds the seat, the {merchants} settle among themselves what used to be asked of the hall.
+113. The {merchants} are meant to work under the rules the {ruler} set, but since the split they keep the ones that suit. (and as in 111)
+114. While nobody holds the seat, the {merchants} have nobody to uphold their contracts, and lend the hall nothing.
+115. The {ruler} need the taxes and loans of the {merchants}, who doubt, since the split, that anyone can make a contract hold. (and as in 111)
+116. Nobody holds the seat, and Religion tells people to be patient until somebody does.
+117. Religion tells people that the rule of the {ruler} is right and ordained, and since the split fewer of them believe it. (and as in 111)
+118. Nobody holds the seat. Religion had long told people that the {ruler} ruled by right.
+119. The {nobles} keep their own rights, whoever comes to hold the seat.
+Power, a power's card:
+120. They can only go where it is safe to, and everyone knows it.
+121. A slow war with the criminals: some are driven out, others take their place, and deals are struck and quietly broken.
+122. They survive by bribing the lower ranks and keeping out of sight.
+123. They are roughly even with the military: each could make trouble for the other, and both know it.
+Power, the government's line and the bribe:
+124. The occupiers rule through someone from here, and the old laws stand only where they allow them.
+125. The occupiers give their orders through someone from here, and the old ways last only where they allow them.
+126. Those who decide things at {settlement} are paid nothing for it, and a gift would not be turned away.
+127. {settlement} is doing well, and those who decide things there have little reason to take a gift.
+Defence:
+128. The {seat} at {settlement} would be rid of the town's criminals, and has nobody to send after them.
+129. They have their routes, and nobody patrols them.
+130. They get past the gates and walls by bribing officials, or by hidden ways in. (and without the walls)
+131. A court and a prison stand here, but nobody brings a smuggler to either.
+132. Nobody inspects the loads.
+133. That spreads the sickness, and nobody is there to stop them.
+134. Nobody tries to tell survival crime from organized theft.
+135. Everyone comes in by the gates, and nobody stands guard there.
+136. The gates stand, but smugglers have ways in beneath the walls.
+People, their place:
+137. Heads the crew that has bought some of those who might speak against it.
+138. Heads the crew while everyone is busy with the doubts about the seat.
+139. Heads the crew, which works in a place where nobody keeps watch.
+Ties between people:
+140. {crime's person} pays {officer} to keep out of what {crime's person}'s people do, and {officer} keeps out of it.
+141. {officer} has taken {crime's person}'s silver more than once, and asks nothing about where it comes from.
+142. Somebody has noticed what {officer} has been spending, and {crime's person} has heard about it.
+143. {officer} has told {crime's person} that the next purse must be a heavier one.
+Institutions:
+144. One of the lord's choosing governs, on the lord's authority.

@@ -2,7 +2,7 @@ import { partAt, partFields } from '../../domain/editKit/partFields.js';
 import { hookPlace } from '../../domain/editKit/hookSlots.js';
 import { churchLineShown, constraintShown } from '../../domain/display/churchLinesElsewhere.js';
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js';
-import { tieLineShown } from '../../domain/display/tieLineShown.js';
+import { tieLineShown } from '../../domain/display/tieLineShown.js'; import { orderWordsShown } from '../../domain/display/orderWordsShown.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
 import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js';
@@ -32,7 +32,7 @@ const SAID = Object.freeze({
   'powerTie.narrative': (words, part, s) => churchLineShown(tieLineShown(words, part, s), s),
   'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
-  'crimePattern.desc': (words, _part, s) => churchLineShown(words, s),
+  'crimePattern.desc': (words, _part, s) => orderWordsShown(churchLineShown(words, s), s),
   'person.activeConstraint': (words, part, s) => constraintShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });

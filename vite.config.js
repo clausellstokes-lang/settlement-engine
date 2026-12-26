@@ -487,7 +487,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/seat/majorPowers.js',
   '/src/domain/institutions/houseBonds.js',
   // The same ring (2026-12-25): a person's want on the prices reads the ventures and the houses' names, which ride here; a generator reads it too.
-  '/src/domain/display/wantOnPrices.js', '/src/domain/seat/ownLineHolds.js', // the second: a power's own line, weighed by the facts that ride here, for powerStrata.js and for the generators
+  '/src/domain/display/wantOnPrices.js', '/src/domain/seat/ownLineHolds.js', '/src/domain/seat/tieGround.js', '/src/domain/display/orderWordsShown.js', // the second and those after it: a power's own line, a tie and a patrol, weighed by the facts that ride here, for powerStrata.js and for the generators
   '/src/domain/display/institutionSentenceNoun.js',
   // The answers of the houses are read by the engine alone, and read the law of fortune: by the derivation they stood for a first-load file and
   // drew fortuneLaw.js into the first-paint closure (tests/build/engineChunkLazy.test.js, FORTUNE U6).

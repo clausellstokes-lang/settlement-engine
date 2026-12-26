@@ -56,7 +56,7 @@ import { editedValueOf } from '../servedEditRecords.js';
 import { BACKS_SEPARATOR, backsNamesOf, formatBacksValue, parseBacksPush, parseBacksValue } from '../userEditLines.js';
 import { orderByName } from '../display/nameOrder.js'; // the editing page's order of the powers, A to Z (TOWN SECOND 5)
 import { backingRowFor } from '../../data/institutionBacking.js'; import { baseContextOf, baseReaderOf } from '../institutions/backingBase.js'; // POWER LAW (unit 5): the base of a house's support, in layers
-import { powerOfCrisis, sharesAfterMove } from '../institutions/crisisMoves.js'; // R128: what a house moves in a crisis
+import { powerOfCrisis, sharesAfterMove } from '../institutions/crisisMoves.js'; import { raisedByCrisis } from '../../data/blocNames.js'; // R128: what a house moves in a crisis
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
 import { markIsThePower } from '../seat/governmentRecord.js'; import { fnv1a32 } from '../../kernel/proseHash.js';
@@ -870,8 +870,13 @@ export function houseBacksOnPageOf(settlement) {
     return !(oweOfficeOnly && back.why === oweOfficeOnly && back.share <= OFFICE_TENTH && nameOf(seated) === back.faction);
   };
   /** @type {Map<string, HouseBack[]>} */ const listed = new Map();
+  // what a crisis moved of a house puts it on another power's list only where no power has more of it; and an institution of the seat or of the faith is
+  // never told as a crisis power's own, however much of it moved (a palisade is not the grain holders', nor the parish church the newcomers'). No share moves
+  const OF_SEAT_OR_FAITH = /^(?:government|civic|religio(?:us|n))$/i;
+  const heldBy = new Set((/** @type {any[]} */ (settlement.institutions)).filter((inst) => OF_SEAT_OR_FAITH.test(String(inst?.category ?? inst?.priorityCategory ?? '')) || /\bwalls?\b|\bpalisade\b|\bgates?\b/i.test(String(inst?.name ?? ''))).map((inst) => String(inst?.name || '')));
+  const led = (/** @type {string} */ name, /** @type {HouseBack} */ back, /** @type {HouseBack[]} */ all) => back.basis !== 'crisis' || (all.every((b) => b.share <= back.share) && !(heldBy.has(name) && raisedByCrisis(back.faction)));
   for (const name of backs.keys()) {
-    const standing = (calm.get(name) || []).filter(counts);
+    const standing = (calm.get(name) || []).filter((back, _i, all) => counts(back) && led(name, back, all));
     const kept = calm === backs ? standing : (backs.get(name) || []).filter((back) => counts(back) && standing.some((b) => b.faction === back.faction));
     // a house the crises lean wholly away stands behind nobody; one the crisis alone leaned anywhere answers to whoever it does without it
     const onlyOwed = !kept.length && standing.every((b) => b.basis === 'default');

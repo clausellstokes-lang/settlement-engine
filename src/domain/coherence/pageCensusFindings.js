@@ -140,7 +140,7 @@ function poolsOf(corpus, want) {
   }
   return out;
 }
-/** @type {Array<{ re: RegExp, falseWhere: keyof typeof CRIME_LINE_FACTS }> | null} */ let crimeLines = null;
+/** @type {Array<{ re: RegExp, falseWhere: keyof typeof CRIME_LINE_FACTS | ReadonlyArray<keyof typeof CRIME_LINE_FACTS> }> | null} */ let crimeLines = null;
 /** Each declared crime line's printed form, and the fact that makes it false. */
 const declaredCrimeLines = () => {
   if (crimeLines) return crimeLines;
@@ -281,8 +281,8 @@ export function pageCensusFindings(settlement, views) {
     const facts = crimeLineFactsOf(/** @type {Parameters<typeof crimeLineFactsOf>[0]} */ (rec), 'dm'); // the owner's page: the DM's facts
     const lines = [...PW, ...D];
     for (const l of lines) {
-      const hit = declaredCrimeLines().find((c) => c.re.test(l) && CRIME_LINE_FACTS[c.falseWhere](facts));
-      if (hit) return [l, `${hit.falseWhere} (officials in pay ${facts.officialsInPay}, hall ${facts.captureState || 'absent'})`];
+      const hit = declaredCrimeLines().find((c) => c.re.test(l) && [c.falseWhere].flat().some((where) => CRIME_LINE_FACTS[/** @type {keyof typeof CRIME_LINE_FACTS} */ (where)](facts)));
+      if (hit) return [l, `${[hit.falseWhere].flat().join(', ')} (officials in pay ${facts.officialsInPay}, hall ${facts.captureState || 'absent'})`];
       if (RING_BOUGHT.test(l) && CRIME_LINE_FACTS['no official in pay'](facts)) return [l, 'no official in pay'];
     }
     return null;

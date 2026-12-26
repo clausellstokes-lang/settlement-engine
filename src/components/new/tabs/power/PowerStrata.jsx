@@ -21,7 +21,7 @@
  * rendered without a dossier entity provider (its safe no-op default).
  */
 
-import { useState } from 'react'; import { churchLineShown, houseNameShownIn } from '../../../../domain/display/churchLinesElsewhere.js'; import { tieLineShown } from '../../../../domain/display/tieLineShown.js'; // SOUTH ASIAN BUILD 1, U1
+import { useState } from 'react'; import { churchLineShown, houseNameShownIn } from '../../../../domain/display/churchLinesElsewhere.js'; import { tieLineShown } from '../../../../domain/display/tieLineShown.js'; import { tieKindOnGround } from '../../../../domain/seat/tieGround.js'; // SOUTH ASIAN BUILD 1, U1
 import { FS, MUTED, BORDER, swatch } from '../../../theme.js'; import { bringTo } from '../../../dossier/bringTo.js';
 import { Section } from '../../Primitives.jsx';
 import { FACTION_COLORS } from '../../tabConstants.js';
@@ -490,7 +490,7 @@ function seatListTitle(powers) {
  */
 export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [], reader = false }) {
   const { powers, roster } = derivePowerStrata(settlement);
-  const groups = groupRelationships((Array.isArray(powerStructure?.factionRelationships) ? powerStructure.factionRelationships : []).map((r) => (r && typeof r === 'object' ? { ...r, narrative: churchLineShown(tieLineShown(r.narrative, r, settlement), settlement) } : r))); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  const groups = groupRelationships((Array.isArray(powerStructure?.factionRelationships) ? powerStructure.factionRelationships : []).map((r) => (r && typeof r === 'object' ? { ...tieKindOnGround(r, settlement), narrative: churchLineShown(tieLineShown(r.narrative, r, settlement), settlement) } : r))); // SOUTH ASIAN BUILD 1, U1: the culture's words
   const factionSupport = deriveFactionSupport(settlement);
 
   return (

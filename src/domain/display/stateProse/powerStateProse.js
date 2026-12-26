@@ -1159,13 +1159,15 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // powerStrata :: rulingChainOf). Every risk pool speaks of a HOLDER ("keeps the hall", "the {seat} is exposed"), and
   // an empty seat has none, so the block is silent there rather than contradict the chain an inch above it.
   const seat = seatOfRecord(settlement);
-  const riskKey = (seat ? seat.vacant === true : seatVacantOf(power.factions)) ? null : riskPoolKey(readings.riskLabel);
+  const empty = seat ? seat.vacant === true : seatVacantOf(power.factions);
+  const riskKey = empty ? null : riskPoolKey(readings.riskLabel);
   const holdKey = legitimacyHoldPoolKey(legitimacy.govMultiplier);
   const challenger = powerFill(readings.contenders?.challengers?.[0]?.name);
 
   // DS-POW-5. The lens is the caller's reading; both of its words are canonical vocabularies
   // and both mappers are total, so these two lenses answer on every generated world.
-  const rulingKey = rulingPowerPoolKey(readings.structuralLens);
+  // how a government works is said of one that sits: an empty seat decides nothing, quickly or slowly
+  const rulingKey = empty ? null : rulingPowerPoolKey(readings.structuralLens);
   const namedKey = governing ? GOVERNING_NAME_POOL : null;
   // WIRING W3: the structure flag (DS-POW-5) and the GM advisory (DS-POW-6), both read off the
   // generator's own record; the advisory's {faction} is the OTHER party of the advised pair.
@@ -1201,7 +1203,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
     governingTitle: namedKey ? legibilityRung('', line5(namedKey), []) : null,
     structureFlag: flagKey ? legibilityRung('', line5(flagKey), []) : null,
     gmAdvisory: advisoryKey
-      ? legibilityRung('', numbered(composeStateProse(CORPUS, 'DS-POW-6', {
+      ? legibilityRung('', numbered(composeStateProse(corpus6, 'DS-POW-6', {
         ...options,
         slots: { settlement: town, seat: governingSeat, faction: advisedParty },
         spineKey: advisoryKey,

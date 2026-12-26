@@ -6,6 +6,8 @@
  *   - "a smaller house behind the leading one", of the person who stands first of the Artisans or the Merchants. THE ROW GOES TOGETHER: the
  *     limit and the want that were dealt with that line speak of the bigger houses too, so they give way with it (`cardRowShown`);
  *   - "its word counts for little beyond the trade", of the head of one of the two strongest powers, or of one near the ruler;
+ *   - "leads the faith across a large place", of anybody but the keeper of the faith's largest house;
+ *   - "those who keep order", beside the head of a crew where nobody does;
  *   - "leaves judging to the court", of a ruler whom a tie has appointed to judge.
  * Another line of the same table, or one of those below, takes its place, always the same one for a person. No draw.
  *
@@ -15,12 +17,15 @@
  * @enforced-by tests/domain/people/cardPlaceShown.test.js
  */
 import { pickVariantMixed } from '../../kernel/proseHash.js';
+import { backingRowFor } from '../../data/institutionBacking.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { pickKeyOf } from '../display/pickKey.js';
 import { sharesOf } from '../seat/seatState.js';
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
+import { somebodyPatrols } from '../facts/patrols.js';
 
 /** @typedef {{ power?: unknown, rank?: unknown }} Membership */
-/** @typedef {{ id?: unknown, name?: unknown, structuralPosition?: unknown, activeConstraint?: unknown, goal?: unknown, memberships?: unknown, _userEdits?: Record<string, unknown> | null }} PlacedCard */
+/** @typedef {{ id?: unknown, name?: unknown, structuralPosition?: unknown, activeConstraint?: unknown, goal?: unknown, institution?: unknown, memberships?: unknown, _userEdits?: Record<string, unknown> | null }} PlacedCard */
 
 /** What the first of a trade's own power is said to do; none claims a calm, and none names the power, which a maker may rename. */
 export const FIRST_OF_A_TRADE_LINES = Object.freeze([
@@ -41,6 +46,15 @@ const OF_LITTLE_WORD = Object.freeze(/** @type {Record<string, string>} */ ({
 }));
 const LEAVES_JUDGING = 'Holds the seat, and leaves judging to the court.';
 const JUDGES_TOO = 'Holds the seat, and deals with whatever comes to its door.';
+/** The head of the faith in a large place: the keeper of the faith's largest house, and nobody else. */
+const FAITH_OF_A_LARGE_PLACE = 'Leads the faith across a large place, where its people are too many for one priest to know.';
+const FAITH_OF_A_HOUSE = 'Leads the faith, and sees to its weddings, feast days and burials.';
+/** The heads of a crew told beside those who keep order, each with the line for a place where nobody does. */
+const WITHOUT_ORDER = Object.freeze(/** @type {Record<string, string>} */ ({
+  'Heads the crew that has bought some of those who keep order.': 'Heads the crew that has bought some of those who might speak against it.',
+  'Heads the crew while those who keep order are busy with the doubts about the seat.': 'Heads the crew while everyone is busy with the doubts about the seat.',
+  'Heads the crew, which works only where those who keep order choose not to look.': 'Heads the crew, which works in a place where nobody keeps watch.',
+}));
 /** The person runs or keeps a smaller house; the leading house, "with many smaller houses behind it", does not. */
 const SMALLER_HOUSE = /^(?:Runs|Keeps)\b.*\bsmaller houses?\b/;
 /** The limits of a smaller house: each says that others in the trade are bigger, or come first. */
@@ -85,6 +99,14 @@ function weighs(settlement, power) {
   return !!mine && (all.filter((r) => r.share > mine.share).length < 2 || (!!seat && mine.share >= seat.share * NEAR_THE_SEAT));
 }
 
+/** Does this person keep the faith's largest house, by the weight each house has in the place? A card that names no house is not asked. @param {PlacedCard} c @param {any} settlement */
+function keepsTheLargest(c, settlement) {
+  const own = /** @type {{ kind?: unknown, key?: unknown } | null | undefined} */ (c.institution);
+  if (!own || own.kind !== 'house') return true;
+  const weight = (/** @type {unknown} */ name) => Number(backingRowFor(String(name))?.weight) || 0;
+  return liveInstitutions(settlement).filter((/** @type {any} */ i) => i?.category === 'Religious').every((/** @type {any} */ i) => weight(i.name) <= weight(own.key));
+}
+
 /**
  * @param {unknown} card a person of the settlement @param {unknown} settlement
  * @returns {string} the line of the card's place, as it is so beside the rest of the record; '' where it has none
@@ -97,6 +119,8 @@ export function cardPlaceShown(card, settlement) {
   const power = firstOf(c);
   if (SMALLER_HOUSE.test(said) && firstOfATrade(c, settlement, said)) return pickedFor(FIRST_OF_A_TRADE_LINES, c, settlement, 'cardPlace');
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];
+  if (said === FAITH_OF_A_LARGE_PLACE && !keepsTheLargest(c, settlement)) return FAITH_OF_A_HOUSE;
+  if (Object.hasOwn(WITHOUT_ORDER, said) && !somebodyPatrols(settlement)) return WITHOUT_ORDER[said];
   if (said.startsWith(LEAVES_JUDGING)) {
     const ties = /** @type {{ relationships?: unknown }} */ (settlement)?.relationships;
     const judges = (Array.isArray(ties) ? ties : []).some((t) => typeof t?.tension === 'string' && t.tension.startsWith(`${String(c.name)} has been appointed to judge a case `));

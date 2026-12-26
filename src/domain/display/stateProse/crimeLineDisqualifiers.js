@@ -41,16 +41,19 @@ export const CRIME_LINE_FACTS = Object.freeze({
   'no agent in the hall': (/** @type {CrimeLineFacts} */ f) => f.captureState === 'none' || f.captureState === 'adversarial',
   // BAR3-LABELS-2 item 5 (C20093): an official who sells: one in criminal pay, or one the page prints corrupt
   // (`facts/officialsInPay.js :: corruptOfficialsOf`: "Flaw: corrupt" on a person of the hall, the watch or the ruling power)
-  'an official who sells': (/** @type {CrimeLineFacts} */ f) => (f.officialsInPay ?? 0) > 0 || HALL_HELD.includes(f.captureState) || (f.corruptOfficials ?? 0) > 0,
+  'an official who sells': (/** @type {CrimeLineFacts} */ f) => (f.officialsInPay ?? 0) > 0 || HALL_HELD.includes(f.captureState) || (f.corruptOfficials ?? 0) > 0 || f.scandal === true, // or the live tension that officials took bribes, which every reader is told
+  // round 1 of the readings, who rules: a thorp, a hamlet and the Elders of any place decide things without pay, and employ no officials; asked of every audience
+  'nobody is paid to rule': (/** @type {CrimeLineFacts} */ f) => f.unpaidRule === true,
+  'somebody is paid to rule': (/** @type {CrimeLineFacts} */ f) => f.unpaidRule !== true,
   // SLIPS (20, 276): the structure's note beside the line says that the one criminal power answers to one head
   // (`defenseDisplay.js :: crimeAnswersToOneHead`, printed to every reader); the defence desk hands it in
   'one head': (/** @type {CrimeLineFacts} */ f) => f.oneHead === true,
 });
 
-/** @typedef {{ officialsInPay: number|null, captureState: string, corruptOfficials?: number|null, oneHead?: boolean }} CrimeLineFacts */
-/** @typedef {{ opens: string, falseWhere: keyof typeof CRIME_LINE_FACTS, says: string }} CrimeLineDeclaration */
+/** @typedef {{ officialsInPay: number|null, captureState: string, corruptOfficials?: number|null, oneHead?: boolean, scandal?: boolean, unpaidRule?: boolean }} CrimeLineFacts */
+/** @typedef {{ opens: string, falseWhere: keyof typeof CRIME_LINE_FACTS | ReadonlyArray<keyof typeof CRIME_LINE_FACTS>, says: string }} CrimeLineDeclaration */
 
-/** @param {string} opens @param {keyof typeof CRIME_LINE_FACTS} falseWhere @param {string} says @returns {Readonly<CrimeLineDeclaration>} */
+/** @param {string} opens @param {keyof typeof CRIME_LINE_FACTS | ReadonlyArray<keyof typeof CRIME_LINE_FACTS>} falseWhere @param {string} says @returns {Readonly<CrimeLineDeclaration>} */
 const line = (opens, falseWhere, says) => Object.freeze({ opens, falseWhere, says });
 
 /**
@@ -65,10 +68,28 @@ export const CRIME_LINE_DISQUALIFIERS = Object.freeze({
   // fact. Keyed by vid, the two declarations had moved onto the re-said lines and struck them where they are true.
   'DS-POW-6::capture pressure RECOVERING (strong security, prosperity)': Object.freeze({
     1: line('The criminals at {settlement} are losing their grip on the hall', 'no agent in the hall', 'the criminals had a grip on the hall'),
-    2: line('The approach was made at {settlement} and did not take', 'an official in pay', 'no official was bought'),
-    3: line('The criminals at {settlement} still own a few officials', 'no official in pay', 'the criminals own officials'),
+    2: line('The approach was made at {settlement} and did not take', 'an official who sells', 'no official was bought'),
+    3: line('The criminals at {settlement} still own a few officials', ['no official in pay', 'nobody is paid to rule'], 'the criminals own officials'),
     // the line W2-WRITE-3 wrote for the case the table left empty (a5e74f02): true where no official sold
-    4: line('Criminal money finds little purchase at {settlement}', 'an official who sells', 'no official sells'),
+    4: line('Criminal money finds little purchase at {settlement}', ['an official who sells', 'nobody is paid to rule'], 'no official sells'),
+    5: line('{settlement} is doing well, and those who decide things there', ['an official who sells', 'somebody is paid to rule'], 'nobody takes a gift'),
+  }),
+  // where the Elders decide, a village of theirs as a thorp, there is no paid official to buy (vid 4 speaks of the few who hold office in the smallest places)
+  'DS-POW-6::capture pressure ADVANCING (weak security, poor prosperity)': Object.freeze({
+    1: line('Criminal money would go a long way with the officials of {settlement}', 'nobody is paid to rule', 'it has officials'),
+    2: line('It gets easier each season to buy an official at {settlement}', 'nobody is paid to rule', 'it has officials'),
+    3: line('Officials at {settlement} are badly paid and hardly watched', 'nobody is paid to rule', 'it has officials'),
+    5: line("Whoever holds {settlement}'s streets now, nobody is watching its officials", 'nobody is paid to rule', 'it has officials'),
+    6: line("The war has everyone's attention, and {settlement}'s officials", 'nobody is paid to rule', 'it has officials'),
+    7: line('{settlement} has a watch, but nobody keeps an eye on the officials', 'nobody is paid to rule', 'it has officials'),
+    8: line("A watch walks {settlement}'s streets, but the danger is in the hall", 'nobody is paid to rule', 'it has officials'),
+    9: line('Nobody at {settlement} has time to watch the officials', 'nobody is paid to rule', 'it has officials'),
+    10: line("{settlement}'s officials are poorly paid and, with the war on", 'nobody is paid to rule', 'it has officials'),
+    11: line("{settlement}'s officials work under the occupiers' eye now", 'nobody is paid to rule', 'it has officials'),
+    12: line('Those who decide things at {settlement} are paid nothing for it', 'somebody is paid to rule', 'nobody is paid'),
+  }),
+  'DS-POW-6::GM ADVISORY: officials with criminal arrangements': Object.freeze({
+    1: line('Some officials of the {seat} at {settlement}', 'nobody is paid to rule', 'it has officials'),
   }),
   'DS-DEF-4::structure semi-organized': Object.freeze({
     2: line('Everyone at {settlement} knows someone takes a cut, but who it is changes', 'one head', 'no one person takes the cut'),
@@ -101,7 +122,21 @@ export function crimeLineFactsOf(settlement, audience) {
     corruptOfficials: audience === 'dm' ? corruptOfficialsOf(settlement).length : null,
     // the hall's rung is veiled too (`publicSafe.js`, `galleryVeil.js` strip it): the DM's alone
     captureState: audience === 'dm' ? String(settlement?.powerStructure?.criminalCaptureState ?? '') : '',
+    // two facts that no veil covers: the tension is printed to every reader, and so are the size and who rules
+    scandal: scandalStands(settlement), unpaidRule: ruledWithoutPay(settlement),
   };
+}
+
+/** Is there proof today that officials took bribes (`history.currentTensions`, as `facts/uprising.js` reads a rising)? @param {unknown} settlement @returns {boolean} */
+export function scandalStands(settlement) {
+  const tensions = /** @type {{ history?: { currentTensions?: unknown } | null } | null | undefined} */ (settlement)?.history?.currentTensions;
+  return Array.isArray(tensions) && tensions.some((t) => t && typeof t === 'object' && t.type === 'corruption_scandal');
+}
+/** Do those who decide here do it without pay: any ruler of a thorp or a hamlet, and the Elders at every size? @param {unknown} settlement @returns {boolean} */
+export function ruledWithoutPay(settlement) {
+  const s = /** @type {{ tier?: unknown, powerStructure?: { factions?: unknown } | null } | null | undefined} */ (settlement);
+  const rows = s?.powerStructure?.factions;
+  return ['thorp', 'hamlet'].includes(String(s?.tier)) || (Array.isArray(rows) && rows.some((r) => r?.isGoverning === true && /^(?:the )?elders$/i.test(String(r.faction ?? '').trim())));
 }
 
 /** @type {Map<unknown, Map<string, unknown>>} */
