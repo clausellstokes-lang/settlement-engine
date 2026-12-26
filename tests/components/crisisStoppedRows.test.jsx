@@ -186,7 +186,8 @@ const BATCH2_KEEP = [
 
 /** S6: (seed, kind, the record's key: a chain's `chainId` or an income source's `source`, the mark it must take). */
 const CHAIN_INCOME_MARKED = [
-  ['r2s-under_siege-town-0', 'chain', 'crossroads_trade', SIEGE], // "Strategic Crossroads » Toll bridge + … » Transit trade profit"
+  // RE-KEYED 2026-12-26 (round 2, road, class 6): was r2s-under_siege-town-0, where nobody takes a toll, so its chain is closed; the lowest of the family that shows it
+  ['r2s-under_siege-town-11', 'chain', 'crossroads_trade', SIEGE], // "Strategic Crossroads » Toll bridge + … » Transit trade profit"
   // RE-KEYED 2026-12-25: r2s-under_siege-town-0 -> town-19, r2s-plague_onset-village-1 -> r2s-plague_onset-town-4 (no village of the first 150 takes tolls): a toll needs somebody to take it since b04432ed7a; the lowest of the family that shows it
   ['r2s-under_siege-town-19', 'income', 'Toll Revenue', SIEGE], // "Toll Revenue: n%"
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-town-0; no caravans run there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)

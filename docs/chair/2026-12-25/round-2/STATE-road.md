@@ -9,7 +9,8 @@ Lane `lane/r2-road-2026-12-25`. The list is road.md beside this file; how to wor
 - `groundsStandingOf(settlement.config)`: the keys, in the record's order.
 - `groundStands(config, key)`: one ground.
 - `settingsStanding(config)`: the settings with every list of grounds read so; the same object where nothing falls away.
-A crossroads, a harbour, a mill site on the river, river fish, sea fishing, a mountain pass and an oasis count only where the forge itself would offer them.
+A crossroads, a harbour, a mill site on the river, a mountain pass and an oasis count only where the forge itself would offer them; river fish by a riverside and
+sea fishing by a coast, whatever road leads there.
 The record keeps the ground, so it comes back with the road. Whoever writes the record's own list back reads `config.nearbyResources` itself.
 `nativeSemanticResourceKeys(config)` and `nativeResourceConditionRecords(config)` ask it already, and so does every working of a change (houseWorking.js).
 
@@ -34,16 +35,21 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
 3. Cured. The size is told once, on the line as it is printed (`toldAtSize.js`, called at the end of `institutionDescShown.js`); a change of size stores the
    tables' own line again (`placeWords.js`), and a line that an earlier change stored as it was printed is known for the same line. Wards, quarters, districts
    and the city's scale have their rows. The services, the income line of the markets, "city defence" in a need, the ward heads and the notables of the council too
-   (`placeLines.js`, `chainNeedShown.js`, `houseNameLinesByCulture.js`).
+   (`placeLines.js`, `chainNeedShown.js`, `houseNameLinesByCulture.js`). Also a size in any other form: a free hamlet, a bound village, a whole city's, a villager.
+   A service is told at the size of the place where it prints (`serviceLinePrinted.js`), so a city hall put into a village by hand speaks of the village. The sweep reads
+   every description and every service of the catalogue at every size. General sayings stay ("most villages lack one", "treaties with other cities").
 4. Cured. New atoms `several smithies` and `several mills` (home `institutions.js :: severalStand`). The arrival's lines ask them in place of the size, and a stored
    arrival is said by them at the print (`placeLines.js`). Births stand to the letter: at every one the two agree. The mills' plural is cured at the print alone.
    Left: the bells over one church, since one church can have several.
 5. Cured by the one reader (above). The pages read it, a stored toll chain and "Central trade hub" leave the page with the road (`chainStandingOf`,
    `strengthsShown.js`), and a landing proves the river's fish on any river, the sea's fishing grounds at the sea, and none where the water is gone (`houseInputAtHand.js`).
-   Narrower than the list in one point: river fish and sea fishing stay by a road, since the forge itself gives them there; they go where no road reaches,
-   unless a landing still works the river or the sea that lies there.
+   River fish and sea fishing stand by the land alone (the chair's ruling of 2026-12-25): no road that is cut takes them away, uses them up or heals them.
+   A ground that the record holds as used up stays so through every change that leaves it standing, also beside a landing. "What changes" and the log of
+   changes read the grounds that stand, before and after, so that a crossroads is named as gone with its road and as come back with it.
 6. Cured (`tollTaken.js`, asked by the income, by the chain and by the page). A hub where nobody takes a toll runs no toll chain. The row opens on a river, at a port
-   and over a pass wherever a toll is taken, with the figure the toll row had. Rows at docks stand as they were.
+   and over a pass wherever a toll is taken, with the figure the toll row had. Rows at docks stand as they were on a river or port route.
+   No toll and no dues stand where no road reaches (`tollTaken.js :: passedHere`): the rows of the docks, the river, the crossroads and the pass close by the test
+   that closes the two chains, also in a place that sends and fetches by spell. That is wider than the chair's word "trulyIsolated" by those places, so that no row stands without its chain.
    Left: a plain road with a toll bridge or a customs house and no gate. No toll chain runs there, so no page contradicts another, and opening the row
    would move more than a few births. A settlement saved before keeps its shares, which are figures; its row opens with its next change.
 
@@ -51,6 +57,9 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
 Laid beside the start commit with r1-wealth merged: the records are the same letter for letter but where a toll row opens or a toll chain closes (class 6).
 There the shares are laid by the one reckoner, and a want that aimed at the toll chain aims at another thing. No draw is added or taken.
 The same holds over the corpus of the golden master: every row that moves is one of those two, and nothing else in it moves.
+The commit "R2 ROAD END" (one want in the words it has now) gives some people another short want at a birth: a truce between the seat and a ring bears the want
+that slips-people had said anew, so that it stands where another was drawn in its place. That is right.
+The second reading moves no birth on any route but one no road reaches: there the rows of docks close in a place that travels by spell.
 
 ## Lines changed in files of other lanes
 `src/data/houseNameLinesByCulture.js` (the council's notables and the ward heads), `src/data/dailyLife/dawnWork.js` (one line), `src/domain/display/tradeListDisplay.js` and
@@ -166,6 +175,18 @@ In `src/generators/economy/economicState.js`:
 90. Duties on the goods that are landed and loaded here.
 91. Tolls on the boats and the goods that pass on the river.
 92. Tolls taken on the road over the pass.
+In the second reading, `src/data/institutionDescNeeds.js`:
+93. No lord has a man here. The elders settle shared affairs by agreement.
+94. The oldest or most respected person here guides what is decided, and holds no office.
+95. The steward collects the rents for the lord and holds people here to their duties.
+96. Local people, organized to defend the place. They muster against raiders and monsters. (a line of the militia's own pool)
+97. A shaft or working dug for iron ore, coal, or stone. The poorest do the digging.
+98. A quarry for building stone, its workings laid out in order.
+99. The official voice, reading out proclamations, prices, and news at set hours.
+and `src/data/placeLines.js`:
+100. Write letters for people who cannot write.
+101. Loads carried over a short distance.
+102. Runs the offices, wards, and officers here.
 
 ## For the owner to strike
 - A ground the maker forced on a place whose road does not allow it (a crossroads where no roads cross) does not count either, until the road is there.
@@ -184,6 +205,8 @@ In `src/generators/economy/economicState.js`:
 - `tests/ui/townResourcesPage.test.jsx`: the resource put in is one that this land can hold.
 - `tests/data/w2FixDataDescs.test.js` (the customs house: docks at water), `tests/data/w2FixData3Round.test.js` (the smithies that stand, not the size),
   `tests/domain/display/institutionDescPlain.test.js` (six plain lines more).
+- `tests/components/crisisStoppedRows.test.jsx`: one town re-keyed, since nobody takes a toll in the old one.
+- `tests/domain/facts/groundsStanding.test.js`: the two grounds of the fish stand by the land alone.
 - `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
 
 ## The built site
