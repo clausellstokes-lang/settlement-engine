@@ -75,7 +75,7 @@ export const RITE_LINES = Object.freeze(/** @type {Array<[RegExp, string]>} */ (
   [/\bConsecrated earth set apart for the dead\./g, 'Consecrated earth about the pyre-place.'],
   // a power, a people, a page: the lists' other lines that say it in a word
   [/\bthe burial register gives\b/g, 'the register of the dead gives'],
-  [/\bfollows the empty granary: the burials rise\b/g, 'follows the empty granary: the funerals rise'],
+  [/\bthe burials rise each season the grain\b/g, 'the funerals rise each season the grain'],
   [/\bThe burial register at\b/g, 'The register of the dead at'],
   [/irths and burials run about even\b/g, 'irths and funerals run about even'],
   [/irths and burials run level here\b/g, 'irths and funerals run level here'],
@@ -83,7 +83,7 @@ export const RITE_LINES = Object.freeze(/** @type {Array<[RegExp, string]>} */ (
   [/\bthe oath and the burial rite\b/g, 'the oath and the funeral rite'],
   [/\bBurials do not wait for a priest\b/g, 'Funerals do not wait for a priest'],
   [/\bthe burial itself does not wait for one\b/g, 'the funeral itself does not wait for one'],
-  [/\bthe masons who work the burial ground\b/g, 'the masons who work the burning ground'],
+  [/\bwho work the burial ground\b/g, 'who work the burning ground'],
   [/\bThey have been asked to speak at a burial for someone\b/g, 'They have been asked to speak at a funeral for someone'],
   [/\bthe feast days and the burials\b/g, 'the feast days and the funerals'],
   [/\bweddings, feast days and burials\b/g, 'weddings, feast days and funerals'],

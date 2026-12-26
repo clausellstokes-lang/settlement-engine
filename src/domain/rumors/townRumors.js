@@ -463,8 +463,21 @@ function composeRumors(s) {
   // A RUMOUR ITS MAKER TOOK IN HAND STAYS THE ONE IT WAS, IN ITS PLACE: what they wrote on it stands on its id, so the places they wrote on are
   // kept from the deal as it stood before the other pages were asked, and the rest are dealt round them
   const handled = handledIdsOf(s);
-  const kept = new Map((handled.size ? named(facts, dealtOf(facts, false)) : []).filter(({ r }) => handled.has(r.id)).map(({ d }) => [d.at, d]));
-  return named(facts, dealtOf(facts, true, kept)).map(({ r }) => r);
+  if (!handled.size) return named(facts, dealtOf(facts, true)).map(({ r }) => r);
+  /** @type {Map<number, Dealt>} */ const kept = new Map();
+  const missing = new Set(handled);
+  const keep = (/** @type {Array<{ d: Dealt, r: Rumor }>} */ set) => set.reduce((n, { d, r }) => { if (!missing.has(r.id) || kept.has(d.at)) return n; kept.set(d.at, d); missing.delete(r.id); return n + 1; }, 0);
+  const before = named(facts, dealtOf(facts, false));
+  keep(before);
+  // then the ones first met in a set dealt round those
+  let now = named(facts, dealtOf(facts, true, kept));
+  while (missing.size && keep(now)) now = named(facts, dealtOf(facts, true, kept));
+  // and the ones met beside a kept rumour that its maker has since let go
+  if ([...missing].some((id) => /^rumor\.\d/.test(id))) {
+    for (const { d } of before) if (missing.size && !kept.has(d.at)) keep(named(facts, dealtOf(facts, true, new Map([...kept, [d.at, d]]))));
+    now = named(facts, dealtOf(facts, true, kept));
+  }
+  return now.map(({ r }) => r);
 }
 
 /** What was dealt, each with its id and its note. @param {RumorFacts} facts @param {Dealt[]} dealt @returns {Array<{ d: Dealt, r: Rumor }>} */

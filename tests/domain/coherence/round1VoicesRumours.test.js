@@ -4,6 +4,7 @@
  * the code it watches.
  */
 import { debtorFirst } from '../../../src/data/people/debtorOf.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { readyRumoursOf, townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
@@ -127,13 +128,13 @@ describe('what is called false is false beside the card', () => {
       // a debt dealt by the ends the tie is stored with, before who owes was read from its sentence (debtorOf.js)
       ['v-town-12', 'rumor.1.78802e5a'], ['v-village-3', 'rumor.1.a825ac38'],
     ]);
-    for (const [seed, id] of before) {
+    expectNoSeedFailures(collectSeedFailures(before, ([seed, id]) => {
       const s = /** @type {any} */ (births.find((b) => b._seed === seed));
       const ids = (/** @type {any} */ rumours) => townRumorsOf({ ...s, dmNotes: { rumours } }).map((r) => r.id);
       expect(ids({ edits: {}, added: [] }), `${seed} ${id}`).not.toContain(id);
       expect(ids({ edits: { [id]: { words: 'The maker\'s own.' } }, added: [] }), `${seed} ${id}`).toContain(id);
       expect(ids({ edits: {}, removed: [id], added: [] }), `${seed} ${id}`).toContain(id);
-    }
+    }), 'a passed-over tale stands where its maker wrote on it');
   });
 });
 
