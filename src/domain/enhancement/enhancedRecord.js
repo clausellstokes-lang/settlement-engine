@@ -16,6 +16,7 @@ import { sameField } from '../editKit/editEntry.js';
 import { withEnhancedWords } from '../editKit/enhancedWords.js';
 import { namesMoved, wordsFollowBeside } from '../editKit/wordsFollowNames.js';
 import { townNameRewrite } from '../townRename.js';
+import { withWritten } from '../display/writtenWords.js';
 
 /** @typedef {{ part: string, field: Array<string|number>, was: string, text: string }} Word */
 /** @typedef {{ id: string, made_at: string, choice: string, words: Word[], over: unknown[] }} Enhancement */
@@ -60,6 +61,20 @@ export function enhancedRecord(record, enhancement, held) {
   const { publicProse: _stamp, ...own } = record;
   const notes = Object.fromEntries(NOTES.filter((k) => held?.[k] !== undefined).map((k) => [k, held[k]]));
   return { ...withEnhancedWords(own, standingWords(own, enhancement)), ...notes };
+}
+
+/**
+ * The record with the lines written for its people hung beside their own (domain/display/writtenWords.js), for a person's page in Edit mode: it opens with
+ * the words that are printed, and a line left as it is writes nothing. @template T @param {T} record @param {Enhancement | null | undefined} enhancement @returns {T}
+ */
+export function withPeopleTold(record, enhancement) {
+  const npcs = /** @type {any} */ (record)?.npcs;
+  if (!enhancement || !Array.isArray(npcs)) return record;
+  const places = standingWords(record, enhancement).filter((w) => isPerson(w.part)).map((w) => {
+    const person = partAt(record, w.part)?.part;
+    return { path: ['npcs', npcs.indexOf(person), ...w.field].join('.'), text: w.text };
+  });
+  return places.length ? withWritten(record, places) : record;
 }
 
 /** Two entries of the maker's words, letter for letter. @param {unknown} a @param {unknown} b */

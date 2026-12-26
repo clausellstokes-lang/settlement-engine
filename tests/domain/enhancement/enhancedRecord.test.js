@@ -5,7 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { makerTexts } from '../../../src/domain/editKit/enhancedWords.js';
-import { editsOverEnhanced, enhancedRecord, enhancedTextAt, enhancementFollows, keptEnhancement, plainAgain } from '../../../src/domain/enhancement/enhancedRecord.js';
+import { editsOverEnhanced, enhancedRecord, enhancedTextAt, enhancementFollows, keptEnhancement, plainAgain, withPeopleTold } from '../../../src/domain/enhancement/enhancedRecord.js';
+import { writtenFor } from '../../../src/domain/display/writtenWords.js';
 import { applyNpcRenameToSettlement } from '../../../src/domain/factionRename.js';
 import { renameTownInRecord } from '../../../src/domain/townRename.js';
 
@@ -44,6 +45,13 @@ describe('the settlement of today with the texts of its enhancement', () => {
     expect(plainAgain(now, KEPT)).toBe(lost);
     expect(enhancedRecord(now, KEPT, NOTES).npcs).toHaveLength(RECORD.npcs.length - 1);
   });
+});
+
+it('a person\'s lines hang beside their own words for the page that changes them', () => {
+  const told = withPeopleTold(RECORD, KEPT);
+  expect(goalOf(told)).toBe(goalOf(RECORD));
+  expect(writtenFor(told.npcs[0].goal, 'short')).toContain('New ');
+  expect(withPeopleTold(RECORD, null)).toBe(RECORD);
 });
 
 describe('a new name', () => {

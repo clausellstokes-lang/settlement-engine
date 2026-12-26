@@ -1756,7 +1756,7 @@ export const en = Object.freeze({
   accountFaq: {
     creditGrant: {
       q: 'What do credits pay for?',
-      a: 'Enhancements. The price depends on the settlement’s length and on the scribe, and stands before you order. Credits are sold in packs, on the Pricing page, and those you buy never expire.',
+      a: 'Enhancements. The price depends on the settlement’s length and on the scribe, and you see it before you order. Credits are sold in packs, on the Pricing page, and those you buy never expire.',
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',

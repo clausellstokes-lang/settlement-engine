@@ -86,7 +86,7 @@ export const pricingPage = {
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
       heads: { pack: 'Pack', price: 'Price', each: 'Per credit', buy: 'Buy' },
       // What an enhancement costs is worked out for each settlement; the scribes' names and models from config/pricing.js.
-      lead: 'Credits pay for enhancements: a scribe, an AI, writes a settlement’s dossier anew. The price depends on the settlement’s length and on the scribe, and stands before you order.',
+      lead: 'Credits pay for enhancements: a scribe, an AI, writes a settlement’s dossier anew. The price depends on the settlement’s length and on the scribe, and you see it before you order.',
       scribes: 'Three scribes to choose from: {scribes}.',
       pdfs: 'Every enhancement comes with two PDFs, a full one and one for your players.',
       note: 'Credits you buy never expire and add up. One payment, no subscription.',
