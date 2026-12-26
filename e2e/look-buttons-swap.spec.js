@@ -13,8 +13,9 @@ import { test, expect } from '@playwright/test';
 const PAGES = ['/', '/create', '/pricing'];
 const WIDTHS = [1440, 390];
 const SEL = '.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain';
-/** The home page's parts below the fold come in a file of their own, and on a phone they are not drawn: both loads wait for the last. */
-const lastPart = (path, phone) => (path === '/' && !phone ? '#sf-closer-title' : null);
+/** The home page's parts below the fold come in a file of their own: both loads wait for the last. RE-AIMED 2026-12-26: a phone has one such part
+ * since that day, the paper with the three samples (home/HomePhoneSamples.jsx), so there both loads wait for the third "Visit". */
+const lastPart = (path, phone) => (path !== '/' ? null : phone ? ':nth-match(#samples .sg-fw-foot a, 3)' : '#sf-closer-title');
 
 async function boxes(browser, path, width, refuse) {
   const phone = width < 600;

@@ -179,7 +179,7 @@ test('(c) every cream stop fades its empty tail into the film, so no plain strip
     return {
       id: section.id, pad: style.paddingBottom, ground: style.backgroundColor, mask: style.maskImage || style.webkitMaskImage,
       bankMask: bank.maskImage || bank.webkitMaskImage, bankGround: bank.backgroundColor, bankBottom: bank.bottom,
-      bankFoot: (bank.maskSize || bank.webkitMaskSize).split(',').pop().trim(),
+      bankFoot: (bank.maskSize || bank.webkitMaskSize).split(',').pop().trim(), side: section.closest('[data-skin]')?.dataset.skin,
     };
   }));
   expect(stops.map((s) => s.id)).toEqual(['forge', 'voice', 'realm', 'commons']);
@@ -188,7 +188,12 @@ test('(c) every cream stop fades its empty tail into the film, so no plain strip
     expect(stop.ground, `${stop.id} lays no flat veil of its own`).toBe('rgba(0, 0, 0, 0)');
     expect(stop.mask, `${stop.id} draws no straight mask`).toBe('none');
     // RE-AIMED (one paper on every page, 2026-12-25): old, a cream of the landing's own (247, 240, 228); new, the site's one paper, 251, 245, 230
-    expect(stop.bankGround, `${stop.id}'s bank is the veil`).toBe('rgba(251, 245, 230, 0.9)');
+    // RE-AIMED 2026-12-26 (every paper is a sheet of vellum, by the owner's order of that day; styles/night.css): the paper is the hair side, 244, 233, 207, or
+    // the flesh side, 247, 238, 217, and the bank is nine tenths of the side the scene lies on
+    const paper = { hair: [244, 233, 207], flesh: [247, 238, 217] }[stop.side];
+    expect(paper, `${stop.id} lies on one of the two sides`).toBeDefined();
+    const [r, g, b, a] = stop.bankGround.replace(/^color\(srgb/, '').match(/[\d.]+/g).map(Number);
+    expect([...[r, g, b].map((v) => Math.round(v * 255)), a], `${stop.id}'s bank is the veil`).toEqual([...paper, 0.9]);
     const layers = stop.bankMask.split(/,\s*(?=url|linear)/);
     expect(layers, `${stop.id}'s bank: head, flat veil, foot`).toHaveLength(3);
     expect(layers[0]).toMatch(/^url\("data:image\/svg\+xml/);

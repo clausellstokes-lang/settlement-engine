@@ -91,6 +91,15 @@ test('what a settlement had keeps a grey blot with the mouse away, what it will 
   const ink = (kind, key) => page.locator(`[data-town-page="${kind}"] [data-town-choice="${key}"]`).evaluate((el) => getComputedStyle(el, '::before').backgroundColor);
   const first = (kind, more) => page.locator(`[data-town-page="${kind}"] .tp-class [data-town-choice]${more}`).first().getAttribute('data-town-choice');
   const [OWN, NOT] = ['[aria-pressed="true"]:not([data-town-state])', '[aria-pressed="false"]:not([data-town-red]):not([data-town-state])'];
+  /**
+   * RE-AIMED 2026-12-26: a land may give no more names than the settlement has (a port's six, five of them taken; about one town in nine), and once
+   * the last was pressed in the case waited for a plain name that was not there. Old: the first name neither had nor in red. New: every name not
+   * pressed and not had, those in red among them, for they too stand with no blot. Read together: how many there are, and the inks behind them.
+   */
+  const rest = (kind) => page.locator(`[data-town-page="${kind}"] .tp-class [data-town-choice][aria-pressed="false"]:not([data-blot-had])`)
+    .evaluateAll((all) => ({ any: all.length > 0, inks: [...new Set(all.map((el) => getComputedStyle(el, '::before').backgroundColor))] }));
+  /** The first name to press in: one the land gives, or one in red where the settlement has them all. */
+  const toPut = async (kind) => first(kind, (await page.locator(`[data-town-page="${kind}"] .tp-class [data-town-choice]${NOT}`).count()) ? NOT : '[aria-pressed="false"]:not([data-town-state])');
   /** Presses one of the page's own out and another in, and takes the mouse away. */
   async function pressAndLeave(kind, out, put) {
     const at = (key) => page.locator(`[data-town-page="${kind}"] [data-town-choice="${key}"]`);
@@ -111,11 +120,11 @@ test('what a settlement had keeps a grey blot with the mouse away, what it will 
     await openTab(page, group, tab);
     await bookmark(page, press).click();
     await expect(page.locator(`[data-town-page="${kind}"] [data-town-choice]`).first()).toBeVisible({ timeout: 15_000 });
-    const keys = kind === 'place' ? { own: 'size:town', put: 'size:city', plain: 'size:thorp' } : { own: await first(kind, OWN), put: await first(kind, NOT), plain: null };
+    const keys = kind === 'place' ? { own: 'size:town', put: 'size:city' } : { own: await first(kind, OWN), put: await toPut(kind) };
     await pressAndLeave(kind, kind === 'place' ? null : keys.own, keys.put);
     await expect.poll(() => ink(kind, keys.own), { message: `${press}: what it had` }).toBe(INK.grey);
     await expect.poll(() => ink(kind, keys.put), { message: `${press}: what it will have` }).toBe(INK.black);
-    await expect.poll(async () => ink(kind, keys.plain ?? await first(kind, `${NOT}:not([data-blot-had])`)), { message: `${press}: the rest` }).toBe(INK.plain);
+    await expect.poll(() => rest(kind), { message: `${press}: the rest` }).toEqual({ any: true, inks: [INK.plain] });
     expect((await page.locator(`[data-town-page="${kind}"] .tp-pick`).innerText()).trim().split('\n')[0].toLowerCase()).toBe('what changes');
     await leave(kind);
   }

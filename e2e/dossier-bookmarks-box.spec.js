@@ -288,7 +288,8 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       requestAnimationFrame(tick);
     });
     await page.reload();
-    await expect(page.locator('aside.lk-dr')).toHaveCount(1);
+    // the settlement's page and its box come in files of their own after the load (4 s here, 7 to 10 s on a machine a third to a sixth as fast)
+    await expect(page.locator('aside.lk-dr')).toHaveCount(1, { timeout: 30_000 });
     await page.waitForTimeout(1500);
     const lefts = await page.evaluate(() => window.__lefts);
     const centred = await page.evaluate(() => { const c = document.querySelector('.lk-dossier-card').getBoundingClientRect(); return Math.round(c.left); });

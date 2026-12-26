@@ -126,7 +126,8 @@ const Sep = () => <span aria-hidden="true" style={{ color: SEP, fontSize: PRESSE
  * ghost buttons with no address: a reader could not open Pricing in a new tab, and a
  * counter found no link to prices or to help on any page. Each is now an <a> with the
  * page's own address, drawn exactly as the ghost button drew it (the same box, the same
- * parchment register, the sf-btn hover floor and the house focus ring), and a plain click
+ * parchment register and the house focus ring), and it takes the links' sign under the pointer
+ * (a11y.css), which passes over the class sf-btn: so it does not wear that class. A plain click
  * still navigates in place; a click with a modifier key, or any button but the first, is
  * left to the browser. Feedback & support is a page too now (K1, POP-UPS 7): its address
  * is /feedback.
@@ -173,7 +174,6 @@ export default function LegalRibbonRow({
             {i > 0 && !isMobile && <Sep />}
             <a
               href={viewToPath(row.view)}
-              className="sf-btn"
               onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onNavigate(row.view); } }}
               style={pageLinkStyle(isMobile)}
             >

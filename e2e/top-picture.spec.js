@@ -179,7 +179,15 @@ test('the desk: half way down and at the end nothing moves, and the paper ends b
   const tones = (y) => Array.from({ length: 400 }, (_, k) => { const i = (y * info.width + 520 + k) * info.channels; return (data[i] + data[i + 1] + data[i + 2]) / 3; });
   const spread = (y) => { const t = tones(y); return Math.max(...t) - Math.min(...t); };
   const [paper, painting] = [foot.last + 5 - seen, foot.end + 4 - seen];
-  expect(Math.min(...tones(paper)), 'under the last line, the paper').toBeGreaterThan(222);
+  // RE-AIMED 2026-12-26 (every paper is a sheet of vellum, by the owner's order of that day; styles/night.css, `--skin`): old, one flat cream of 242 with
+  // nothing darker than 222, twenty under it. New: the colour of the side this page lies on (228 or 234), its grain no darker than twenty under it, and the
+  // row as a whole that colour.
+  const skin = await page.evaluate(() => getComputedStyle(document.querySelector('[data-skin]')).getPropertyValue('--skin').trim());
+  expect(['#F4E9CF', '#F7EED9'], 'the page lies on one of the two sides').toContain(skin.toUpperCase());
+  const own = [1, 3, 5].reduce((sum, i) => sum + parseInt(skin.slice(i, i + 2), 16), 0) / 3;
+  const row = tones(paper);
+  expect(Math.min(...row), 'under the last line, the paper').toBeGreaterThan(own - 20);
+  expect(Math.abs(row.reduce((sum, t) => sum + t, 0) / row.length - own), 'and the row is the paper\'s own colour').toBeLessThan(4);
   expect(spread(painting), 'under the paper, the painting').toBeGreaterThan(spread(paper) + 5);
   await ctx.close();
 });

@@ -6,7 +6,8 @@
  * closed page, at 390, 768, 1024 and 1440, read at the page's end: the
  * ribbon has one height, one ground and line, the same links in the same order, size and ink, the same torn head (its depth, its
  * place, its drawing but for the seed each page draws by), and it begins where the page ends. The paper's own foot stands the same
- * way above it on every page with a paper; the home page's last part is a picture with no paper, which runs down to the ribbon. A
+ * way above it on every page with a paper; the home page's last part is a picture with no paper, which runs down to the ribbon, and on a
+ * phone a paper that runs on under the ribbon's torn head (styles/homePhone.css). A
  * settlement's sheet has the room under it that it has over it (siteWash.css, EQUAL ROOM OVER AND UNDER A SETTLEMENT'S SHEET).
  */
 import { test, expect } from '@playwright/test';
@@ -15,7 +16,7 @@ import { makeSettlement, prepare } from './support/pageProof.js';
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Measured in Chromium; the windows are set by the case itself');
 
 const TOWN = '/settlements/proof-save-1';
-/** The home page's last part is a picture, the Realm's closed page a dark panel, and a settlement's paper is its card's own. */
+/** The home page's last part is a picture (from a tablet on), the Realm's closed page a dark panel, and a settlement's paper is its card's own. */
 const PAPERLESS = ['/home', '/realm', TOWN];
 const PAGES = ['/home', '/compendium', '/forge', '/pricing', '/about', '/gallery', '/terms', '/settlements', TOWN, '/realm'];
 
@@ -28,8 +29,8 @@ async function atTheEnd(page, path) {
     if (at === '/realm') return !!main.querySelector('[data-under-development]'); // its two words are drawn, not text
     return at.includes('proof-save') ? !!main.querySelector('[role="tabpanel"]') : main.innerText.trim().length > 40;
   }, null, { timeout: 30_000 });
-  // the home page's scenes under its first picture come late, and a phone has none: until they stand the page's end is not its end
-  if (path === '/home' && page.viewportSize().width > 600) await page.locator('#commons').waitFor({ timeout: 30_000 });
+  // the home page's parts under its first picture come late, on a phone the paper with the three samples: until they stand the page's end is not its end
+  if (path === '/home') await page.locator(page.viewportSize().width > 600 ? '#commons' : '#samples').waitFor({ timeout: 30_000 });
   // the torn head's sheet is a late one, on the home page above all
   await page.waitForFunction(() => getComputedStyle(document.querySelector('.parchment-bg > footer'), '::before').maskImage.startsWith('url('), null, { timeout: 15_000 });
   await page.evaluate(() => document.fonts.ready);
@@ -91,7 +92,16 @@ for (const [width, height] of [[390, 844], [768, 1024], [1024, 768], [1440, 900]
       expect(read[path].ribbon.gap, `${path}: the ribbon begins where the page ends`).toBe(0);
     }
     // the paper's foot over the ribbon: one distance on every page that has a sheet of paper
-    for (const path of PAPERLESS) expect(read[path].paper, `${path} has no such sheet at its foot`).toBeNull();
+    // RE-AIMED 2026-12-26: since that day a phone's home page ends in a paper of its own, the three samples (home/HomePhoneSamples.jsx). Old: none at
+    // any width. New: none from a tablet on; on a phone it runs on under the ribbon's torn head, by no less than the head is deep, so no bare
+    // ground shows between them.
+    const paperless = PAPERLESS.filter((p) => width > 600 || p !== '/home');
+    if (width <= 600) {
+      const deep = parseFloat(one.ribbon.head.split(' / ')[1]);
+      expect(deep, 'presence control: the torn head has a depth').toBeGreaterThan(10);
+      expect(parseFloat(read['/home'].paper), `the home page's paper runs on under the ribbon's head of ${deep} px`).toBeLessThanOrEqual(-deep);
+    }
+    for (const path of paperless) expect(read[path].paper, `${path} has no such sheet at its foot`).toBeNull();
     const papers = PAGES.filter((p) => !PAPERLESS.includes(p)).map((p) => read[p].paper);
     expect(papers.every((p) => /^\d/.test(p)), JSON.stringify(papers)).toBe(true);
     expect(new Set(papers).size, JSON.stringify(papers)).toBe(1);

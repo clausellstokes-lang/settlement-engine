@@ -485,13 +485,17 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     // SAME SEVEN CONTROLS, BY NAME, that CI convicted on /founders at +60px and +116px in
     // job 106158996888. The /founders red IS this test's red-first, so a regression here is
     // that CI failure returning, and a reader need not take that on trust.
-    await page.goto('/');
-    await settle(page, '/');
+    //
+    // RE-AIMED 2026-12-26: on Support (/feedback), which ends 284 px down. Until that day it was the landing, whose own end lay above
+    // the arrow's 400 px; the landing on a phone now has the three samples under its picture (some 1,800 px), so its end has the arrow by right.
+    const SHORT = '/feedback';
+    await page.goto(SHORT);
+    await settle(page, SHORT);
     const clean = await unreachable(page);
-    expect(clean.reachedEnd, reachEndReport('/', clean)).toBe(true);
-    expect(clean.under, 'presence control: the landing is clean before the plant').toEqual([]);
+    expect(clean.reachedEnd, reachEndReport(SHORT, clean)).toBe(true);
+    expect(clean.under, 'presence control: the page is clean before the plant').toEqual([]);
     // RE-AIMED (the owner's words of 2026-12-25: "the phone view gets the back to the top floating arrow in the bottom right"): was the bar's last seat, hidden
-    await expect(page.locator('[aria-label="Back to top"]'), 'control: at the landing\'s own end the arrow "Back to top" is not drawn').toHaveCount(0);
+    await expect(page.locator('[aria-label="Back to top"]'), 'control: at the short page\'s own end the arrow "Back to top" is not drawn').toHaveCount(0);
 
     const cleanHeight = clean.reachHeight;
     // A SEPARATE TASK from the plant below, so the scroll event this queues is dispatched
@@ -536,10 +540,10 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     });
 
     const planted = await unreachable(page);
-    // the corner's arrow "Back to top", absent at the landing's own end and drawn at the grown page's end, outside the bar (below)
+    // the corner's arrow "Back to top", absent at the page's own end and drawn at the grown page's end, outside the bar (below)
     const arrows = await page.evaluate((attr) => [...document.querySelectorAll('[aria-label="Back to top"]')]
       .map((a) => (a.closest(`[${attr}]`) ? 'in the bar' : a.closest('.sf-back-to-top') ? 'in the corner' : 'elsewhere')), BOTTOM_NAV_ATTR);
-    expect(planted.reachedEnd, reachEndReport('/ (with a late-growing block planted)', planted))
+    expect(planted.reachedEnd, reachEndReport('/feedback (with a late-growing block planted)', planted))
       .toBe(true);
     expect(
       planted.reachHeight - cleanHeight,
@@ -547,7 +551,7 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     ).toBeGreaterThan(2_000);
     expect(
       planted.underCount,
-      'the end-reaching loop stopped short of the grown page\'s end: the landing\'s own '
+      'the end-reaching loop stopped short of the grown page\'s end: the page\'s own '
       + 'controls are being convicted along with the plant, which is the /founders defect '
       + 'reproduced inside the instrument that is supposed to be immune to it',
     ).toBe(1);
@@ -558,13 +562,13 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     // drawn at `y > 400` (App.jsx). Was: the bar's last seat, which the count leaves out.
     expect(
       arrows,
-      'the corner\'s "Back to top" is drawn at `y > 400` and the landing\'s own end is 281px, so it is absent at the '
+      'the corner\'s "Back to top" is drawn at `y > 400` and the page\'s own end is 284px, so it is absent at the '
       + 'clean measurement and drawn once the plant has grown the page past three thousand. Its arrival is itself '
-      + 'evidence that the loop came to rest at the GROWN page\'s end and not at the landing\'s own.',
+      + 'evidence that the loop came to rest at the GROWN page\'s end and not at its first one.',
     ).toEqual(['in the corner']);
     expect(
       planted.pageControls,
-      'the page\'s own controls should be the clean landing plus the two plants and the corner\'s arrow, and no more: '
+      'the page\'s own controls should be the clean page plus the two plants and the corner\'s arrow, and no more: '
       + 'anything larger means the page gained a control this control does not know about.',
     ).toBe(clean.pageControls + 3);
   });

@@ -213,7 +213,7 @@ for (const [face, width] of /** @type {const} */ ([['saved', 1440], ['saved', 19
         }
         // the bookmark's own paper: its far side, its head and its foot
         expect(g.box, 'presence control: the bookmark stands').not.toBeNull();
-        const m = await seen(`body { background: #fff !important; } body * { visibility: hidden !important; } .lk-dr { visibility: visible !important; background: #000 !important; } .lk-dr::before { visibility: visible !important; background-color: #000 !important; } .lk-dr::after { content: none !important; }`);
+        const m = await seen(`body { background: #fff !important; } body * { visibility: hidden !important; } .lk-dr { visibility: visible !important; background: #000 !important; } .lk-dr::before { visibility: visible !important; background: #000 !important; } .lk-dr::after { content: none !important; }`);
         const ink = (/** @type {number} */ x, /** @type {number} */ y) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : 1 - m.g(x, y) / 255), q = /** @type {any} */ (g.box);
         const tall = Math.min(H, Math.floor(q.b)) - Math.ceil(q.t), far = Math.round(q.l) - 34;
         const side = edge(tall - 24, 40, (i, d) => ink(far + d, Math.ceil(q.t) + 12 + i));
