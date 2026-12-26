@@ -5,6 +5,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { TIER_ORDER } from '../../src/data/constants.js';
 
 const JPEG = Uint8Array.from([0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3]);
 const came = (bytes = JPEG, ok = true) => ({ ok, arrayBuffer: async () => bytes.slice().buffer });
@@ -19,15 +20,23 @@ afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 describe('the pictures of an export', () => {
   test('the four leaves, the cover of the settlement\'s own size and the four title sheets, each a string the worker can be sent', async () => {
     serve(async () => came());
-    const got = await art.printArtFor({ paper: 'vellum', tier: 'thorp' });
+    const got = await art.printArtFor({ paper: 'vellum', tier: 'thorp', notes: true });
     expect(Object.keys(got.leaves)).toEqual(['hair1', 'hair2', 'flesh1', 'flesh2']);
     expect(Object.keys(got.titles)).toEqual(['Summary', 'Systems', 'World', 'Notes']);
     for (const picture of [...Object.values(got.leaves), got.cover, ...Object.values(got.titles)]) {
       expect(picture).toBe(`data:image/jpeg;base64,${Buffer.from(JPEG).toString('base64')}`);
     }
-    expect(asked).toContain('/print/cover-thorpe.jpg');
+    expect(asked).toContain('/print/cover-thorp.jpg');
     expect(asked).toHaveLength(9);
     expect(structuredClone(got)).toEqual(got);
+  });
+
+  test('the title sheet "Notes" is asked for only where that part may print', async () => {
+    serve(async () => came());
+    const got = await art.printArtFor({ paper: 'vellum', tier: 'town' });
+    expect(got.titles.Notes).toBeNull();
+    expect(asked).toHaveLength(8);
+    expect(asked.filter((a) => a.includes('notes'))).toEqual([]);
   });
 
   test('a picture larger than one call can take comes through whole', async () => {
@@ -83,8 +92,9 @@ describe('a picture that does not come', () => {
   });
 });
 
-test('the addresses that stand today are files of the site', async () => {
+test('every address is a file of the site, a cover for each size among them', async () => {
   serve(async () => came());
-  await art.printArtFor({ paper: 'vellum', tier: 'town' });
+  for (const tier of TIER_ORDER) await art.printArtFor({ paper: 'vellum', tier, notes: true });
+  expect(asked).toHaveLength(8 + TIER_ORDER.length);
   for (const address of asked) expect(existsSync(resolve('public', address.slice(1))), address).toBe(true);
 });

@@ -348,7 +348,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   const kept = keptSheet();
   const sheet = { sheetSize: sheetSize || kept.sheetSize, paper: paper || kept.paper };
   // asked for first, so that they come while the words are read; it never throws and gives null for a picture that does not come
-  const artComing = printArtFor({ paper: sheet.paper, tier: settlement?.tier });
+  const artComing = printArtFor({ paper: sheet.paper, tier: settlement?.tier, notes: phase === 'canon' || !!narrativeMode });
 
   // Run the canonical-shape adapter at the export boundary. Saves loaded
   // from before Phase 6 don't yet carry version stamps; normalizing here

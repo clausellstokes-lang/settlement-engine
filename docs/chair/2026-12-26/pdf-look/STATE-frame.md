@@ -29,12 +29,54 @@ SECTIONS can start: from commit 5d38def9 ("FRAME ONE:").
   the grounds and bars states.md names, the lost lines of ruling 1 that stand in your files.
 
 ## For CHOICES
-- `sections/Magic.jsx` and the composed half of `sections/Traditions.jsx` are a first, plain drawing of the shapes in caller.md, so that the
-  document has something to call. They are yours: replace them. The document calls `<Magic settlement chapter narrativeMode page={magic} />` and
-  `<Traditions ... page={traditions} voices customTraditions nameById />`.
+- All four things you asked are in: one page "Traditions" for every case, `traditions: true` for the brief and the canon dossier, only the maker's own
+  rites where the variant prints no page, the two old props gone.
+- The thorpe's cover is `cover-thorp.jpg`, by the record's own key, as its painting is; `src/lib/printArt.js` asks for `cover-thorpe`.
+
+## For SECTIONS
+- The three things you asked are in: the empty sheet with nothing but notes, the room before a ruler, "Narrated" in the red of every label.
+- Cured in your `Register.jsx` (take it with the merge): a kind whose second row opened a sheet had no name in the margin; the first row did not tell
+  where it stood.
+- Seen on a metropolis: (1) a supply chain that opens a sheet does not say its group again. (2) Each power is one unbreakable block, so four sheets
+  in a row stay a quarter empty; above some length its lines may run on, its name said again. (3) On Tonight "Sides: " is glued to the sides, so a
+  phrase the site rewords (`linesResaid.js`) is not reworded there; in History it is, since the label is a Text of its own.
+
+## The tests, by the lists of tests.md
+- Set to the new truth and green (the frame's own): printPaletteContract, coverFootApart, exportDateSeam, printNarratedAndScene, fullPdf.render,
+  brandDerivatives, organicLogo, freeFieldGlyphNotice, rawColorLiteral (721), aiMediaProvenance, brandAndStyle. New: `tests/pdf/bookFrame.test.jsx`.
+- Old, red on the start commit by the same names: goldenViewModel (2), recordBatteryReceiptOnly (1), oneSpelling (2), presumedThings (5), proseNumerics (3),
+  seedLoopTotality (2), seedNeverRendered (1), sourceCitationIntegrity (1), styleLaw (1), contractTestAntiVacuity (1), writerReach (the file).
+- The rest of list 2 and the 1c rows on Economics, Overview and the people belong to SECTIONS' files.
+- To record at the end: safetyReaderBytes (cover, overview, defence), proseNumerics' rows that left, chartProportionCensus.
+
+## What was compared
+Eight settlements (a thorpe to a metropolis, a siege, two crises, a famine), the start commit's own export against this one, word by word: no word of
+today's print is gone but the chapter numbers. What is printed less often: the settlement's name and "Settlement dossier" in the heads, "and" between two
+people, a tie's kind (once for its group), the three heads over the people.
+
+## What was measured
+On the built site in Chromium, from the press on "Export PDF" to the file (first export, then a second one), the start commit's build beside it:
+
+| | Before | Vellum, A4 | Plain or no picture |
+|---|---|---|---|
+| Village | 2.2 s, 1.1 s | 2.3 s, 1.3 s | |
+| Town | 2.9 s, 1.7 s | 3.0 s, 1.9 s | 2.9 s, 1.9 s (every picture a 404) |
+| Metropolis | 5.5 s, 4.2 s | 6.1 s, 5.1 s | 6.2 s, 4.9 s (plain, US Letter) |
+
+Sixteen prints (six sizes of place, siege, two crises, famine, nobody, war and faith, narrated with and without an appendix, a maker's own house,
+Campaign State, Timeline Packet, plain, US Letter) read by `pdftotext -bbox` and `pdfimages`: no word off the sheet or in the foot, no word over another,
+no heading alone at a foot, each picture held once.
 
 ## Next
-The guide, the tests.
+Every state printed and looked at on the three lanes together; the time of an export in a browser; the gates.
 
-## Red, and why
-Not run yet over the whole of `tests/pdf`; that is the next step.
+## Decided here
+- `leaves.py` stays Python: it makes the settled pictures byte for byte, a port would make others.
+- The cover's painting is never stretched. It stands on the foot of the sheet; US Letter shows less sky, and a cover with more to say shows a larger
+  piece of the painting's paper.
+- A name too long for the cover's 46 points is set in 34, then 22. In the head of a sheet it is cut at a word.
+- NOTES on free room stays drawn (ruling 8): a text there would have to know the room before the page is laid out.
+
+## How to run the proof again
+`npx vitest run tests/pdf/bookFrame.test.jsx tests/pdf/coverFootApart.test.js tests/pdf/printPaletteContract.test.js tests/docs/brandAndStyle.test.js`
+`npx vitest run tests/build/aiMediaProvenance.test.js tests/build/brandDerivatives.test.js tests/build/thirdPartyNoticesPage.test.js`

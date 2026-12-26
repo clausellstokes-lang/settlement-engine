@@ -1,6 +1,6 @@
 # STATE of CHOICES, `lane/pdf-choices-2026-12-26`
 
-FRAME ONE is merged here.
+FRAME is merged here up to its second push (the covers, the leaves, the guide).
 
 ## What the other two can take now
 
@@ -22,15 +22,21 @@ FRAME ONE is merged here.
 - The size by region and the sheet in force: `src/lib/printSheet.js`. The kept choice: `displayPrefs.printSize` (null: none made) and
   `printPaper`, with `setPrintSize` and `setPrintPaper`. The export reads the store itself, so no caller's bag got a key.
 - The panel: "Size" and "Paper" after "Text", only for the PDF.
-- The pictures: `src/lib/printArt.js`. Nine at most, side by side, 12 seconds each at the longest; plain paper asks for none. The covers are
-  asked for as `cover-thorpe`, `cover-hamlet`, `cover-village`, `cover-town`, `cover-city`, `cover-metropolis`.
+- The pictures: `src/lib/printArt.js`. Nine at most, side by side, 12 seconds each at the longest; plain paper asks for none, and a draft does
+  not ask for `title-notes`. A cover is asked for as `cover-<size>`, the size in the record's own word: `cover-thorp`, as the file stands.
+  `tests/lib/printArt.test.js` holds every address to a file in `public/print/`.
 - Magic and Traditions: composed in `src/lib/printedPages.js`, drawn by `sections/Magic.jsx` and `sections/Traditions.jsx`.
   `tests/lib/printedPages.test.jsx` draws the site's tab and the printed page and compares their letters whole, in every state.
 - The Guide's sentence, the site's search and its index; "printer friendly" and "print at home" lead to the export. The comments of the campaign PDF.
 
 ## What is next
 
-Looking at the panel at three widths by day and by night; printing the two sheets in every state; the build and what the first page loads.
+The build and what the first page loads; then FRAME's and SECTIONS' next pushes merged and the named tests again on them.
+
+Looked at: the panel at 1440, 820 and 390 px by day and by night (44 px high at phone width; the size follows the browser's region); the two
+sheets for a thorp, a village with a maker's own rites, a town, a metropolis, a siege, a town without magic, on both sizes and both papers.
+A real export in a browser from the button to the file: 46 sheets on A4 and vellum, each picture in the file once, none fetched before the
+press; 7.7 s the first time and 2.9 s the second on a dev server; Letter on plain paper holds no picture but the seal.
 
 ## What is red and why
 
@@ -56,6 +62,18 @@ Nothing known of this lane's own.
 3. Where only the maker's own rites may print (the Timeline Packet, which says so in its description), the page is
    `inc('traditions') ? traditions : traditions.filter((rite) => rite.own)`.
 4. The props `customTraditions` and `nameById` of `<Traditions>` can go; `voices` stays: a row carries `card`, the key of its quote.
+
+**FRAME, `primitives/Dense.jsx :: FactColumns`:** in three columns a longer value runs over its label ("Religion: Wary outside the faith's own
+houses", on Magic in some settlements). Tried and right: the label `flexShrink: 0` in place of `flex: 1`, the value `flex: 1, textAlign: 'right'`,
+both for `columns > 2` alone.
+
+**FRAME, an old fault that a second export can show (measured, not cured here; the start commit has it too):** a short document followed by a
+dossier in the same process, such as the Timeline Packet and then the Canon Dossier. The second one loses full stops from its text layer and
+can break a line inside a word ("without e / ver"). Two whole dossiers one after another do not show it. Read as the cause, not proved: the
+renderer's font keeps one object for each letter form, and a form first met as a part of another is kept without the letter it stands for, so
+the line breaker counts one letter wrong. Two cures: a new worker for each export (`generateSettlementPDF.js`; a second export then costs about
+what a first one does), or every letter of the eight faces asked for once before the first document. I built neither; say which you want, or
+take it into the closing report.
 
 ## How to run the proof again
 

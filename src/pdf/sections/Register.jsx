@@ -22,6 +22,7 @@ export function KindRow({ stood = null, of, k, kind, sub = [], count = 0, width 
   return (
     <View id={id} wrap={wrap} style={{ flexDirection: 'row', borderTop: first ? `0.75pt solid ${palette.ink}` : 'none' }}>
       <View style={{ width, paddingRight: 10, paddingTop: 5 }}>
+        {first ? <View render={({ pageNumber }) => { movedOn(stood, of, k, pageNumber); return null; }} /> : null}{/* where the kind begins, or its second row would not know that it moved on */}
         {first ? <Text style={label}>{count ? `${kind} (${count})` : kind}</Text> : <Text style={label} render={({ pageNumber }) => (movedOn(stood, of, k, pageNumber) ? kind : '')} />}
         {first ? sub.map((line) => <Text key={line} style={{ ...type.label_plain, marginTop: 1.5 }}>{line}</Text>) : null}
       </View>
