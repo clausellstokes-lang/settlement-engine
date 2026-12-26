@@ -3,20 +3,31 @@
 Lane: lane/r3-crises-2026-12-26, cut from the joined copy at 9211ccf9. No pull request, by the order.
 Field: the five crises no round had read (recently_betrayed, infiltrated, insurgency, slave_revolt, wartime), two crises at once, and a crisis taken away again.
 
-## NOW (2026-12-26, taken up again at 08:05 UTC)
+## STOPPED 08:32 UTC, 2026-12-26, at commit 9bacc8db43
 
+The chair paused all work on contradictions until the site is open. The lane has NOT ended and is not proved; nothing of it goes into the release. The commit that adds this section changes this page alone. Whoever goes on needs this file, crises.md beside it, and docs/chair/2026-12-25/round-2/ORDER.md.
 The owner's line binds this lane: what somebody meets who forges with the button, reads and makes one change or two is cured; the rest stands under "Left for after the opening". No new search.
 
-### Done
-- The newest head of the joined copy, b2d019e5, is merged in.
-- The sweeps on this head: births green. Of the changed settlements one question was red, 18, and the question was wrong: rounds that were changed are walked still, so a night watch stands beside them. It asks that now of patrols that have stopped.
-- The sweep of changed settlements is two files, each under a minute: round3CrisesChanged.test.js (a crisis laid on) and round3CrisesTaken.test.js (one taken away). No birth and no question was dropped.
-- Two finds of other readers were asked in a run. Both stand; neither falls under the owner's line (see "Left for after the opening", 1 and 2).
+### Done and proved
+- The cures of classes 1 to 43. The newest head of the joined copy, b2d019e5, is merged in.
+- The three sweep files are green at 9bacc8db43. On 9211ccf979 each of the forty questions they hold is red in at least one of the three. Run them: `npx vitest run --maxWorkers=2 tests/domain/coherence/round3Crises`. Each file takes under a minute.
+- Question 18 was asked too widely and is set right: rounds that were changed are walked still, so a night watch stands beside them; it is denied only by patrols that have stopped. The sweep of changed settlements is two files now, round3CrisesChanged.test.js (a crisis laid on) and round3CrisesTaken.test.js (one taken away); no birth and no question was dropped.
+- Types, strict types and lint: green at 9bacc8db43 (the push hook).
+- The two finds of other readers were asked in a run and fall outside the owner's line (see "Left for after the opening", 1 and 2).
 
-### In hand
-1. The sweeps on 9211ccf979; the fence of the riders.
-2. The named tests of the touched files with the folders tests/domain/coherence and tests/domain/townEdit, in eight parts, two workers; their reds against the joined copy.
-3. Build, boot-smoke, types, strict types, lint. Then the end commit, "R3 CRISES END:".
+### Half done: the named tests
+395 test files, the ones that name a touched file with the folders tests/domain/coherence and tests/domain/townEdit, were cut into eight parts. ONE part, 49 files, came to its end. Of the other seven NO RESULT IS KNOWN. The list is made anew by searching tests for the names of the files in `git diff --name-only b2d019e5 HEAD -- src` (leave out the nine closed files). A part takes ten minutes and more with one worker.
+
+### Red, and why
+Of the part that ended, over the joined copy b2d019e5:
+1. OURS, A TRUE FAULT, NOT CURED: tests/build/engineChunkLazy.test.js, "the law is out of vite's own eager first-paint derivation". src/domain/crisis/crisisHooks.js takes rowMarkText from src/domain/display/crisisStoppedRow.js (class 11, a stopped house is passed over), and that file takes in src/domain/fortune/fortuneLaw.js, so the law loads with the first page. With that one import out the test is green. Cure: ask for a stopped house without that import, or let the caller hand it in; then run the sweeps, for question 10 holds class 11.
+2. OURS, THE GROUND CHANGED ON PURPOSE: tests/domain/crisisPage.test.js, R1 C, still holds "one of a power that loses by the crisis"; the sentence is now "one of a power that the crisis hits" (class 31; "New words", 15). Set the test to it, the reason in one line.
+3. OURS, THE GROUND CHANGED ON PURPOSE: tests/domain/dailyLifeNewLines.test.js (a), the lines N31 and N34 of the gathering places have an exclusion more, for an outbreak and a slave revolt (class 27). Set the two rows, the reason in one line.
+4. NOT OURS: tests/domain/editWorldFactResources.test.js, A2 and A6, red on the joined copy too.
+
+### Open
+- Not asked at all: tests/property/espionageRiderDormancyFence.test.js, the recorded settlements and view models, the build, boot-smoke, the lists that only shrink.
+- What comes next, in this order: reds 1 to 3; the fence; the seven parts, two workers, their reds over the joined copy; the newest head of the joined copy and the sweeps again; build, boot-smoke, types, strict types, lint; the end commit, "R3 CRISES END:".
 
 ### After the join: THEIRS
 Six questions of tests/helpers/round3CrisesFaults.js (3, 12, 35, 37, 38, 40) are counted by nobody here, because other lanes cure their classes. When those lanes are joined: set `THEIRS = Object.freeze([])`, run `npx vitest run --maxWorkers=2 tests/domain/coherence/round3Crises`, and a question that is red then is open again. 35 stays in the list (below, 3).
@@ -87,4 +98,4 @@ Six questions of tests/helpers/round3CrisesFaults.js (3, 12, 35, 37, 38, 40) are
 2. Everybody whom an infiltration brings leaves with it, as the inquiry's leader and the newcomers' speaker already do. Two more kinds stay as they were, by the rule that a member of a standing power is that power's own: the claimants whom an empty seat brings stay as lords, and the creditor's agent as a merchant. If they too should leave when the crisis is taken away, say so.
 
 ## Red, and why
-See NOW, at the head.
+See STOPPED, at the head.
