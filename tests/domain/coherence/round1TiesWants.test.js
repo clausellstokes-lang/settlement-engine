@@ -57,7 +57,7 @@ describe('a want and the rest of the settlement', () => {
     expect(found(({ s, c, want, intent }) => {
       const said = intent?.target?.kind === 'npc' ? pairTies(s, c, intent.target.id).map((/** @type {any} */ t) => `${t.description} ${t.tension}`).join(' ') : '';
       return (/a useful favour before they ask for one/.test(want) && /has asked/.test(said)) || (/^Keep the friendship with .+ quiet/.test(want) && /praised each other after every one/.test(said)) || (/a reason to doubt them/.test(want) && /found out about a precaution/.test(said))
-        || (/from reaching anyone outside the family/.test(want) && /rivals have learned that/.test(said)) || (/whether they can be trusted/.test(want) && /trust each other completely/.test(said)) || (/from calling in the debt/.test(want) && /is calling in/.test(said));
+        || (/from reaching anyone outside the family/.test(want) && /rivals have started asking/.test(said)) || (/whether they can be trusted/.test(want) && /trust each other completely/.test(said)) || (/from calling in the debt/.test(want) && /is calling in/.test(said));
     })).toEqual([]);
   });
   test('the one who speaks for a power in a conflict does not want to speak for it once', () => {

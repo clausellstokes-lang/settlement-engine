@@ -17,7 +17,7 @@ import { genSettSummary } from '../../generators/narrativeGenerator.js';
 import { factsOf } from '../facts/factsOf.js';
 import { nameOf } from '../rulingPower.js';
 import { secretRows } from './personAttribute.js';
-import { unmark } from '../people/chosenLines.js';
+import { isChosen, isPicked, unmark } from '../people/chosenLines.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ fork: (label: string) => any }} Stream */
@@ -65,14 +65,17 @@ export function goalsAnew(settlement, ids, stream) {
 }
 
 /**
- * The secrets that say what is no longer so, written again.
+ * The secrets that say what is no longer so, written again. A maker's own stands (`people/chosenLines.js`): a typed one always, and one they chose
+ * from the list but where its words name what is gone.
  * @param {Rec} settlement @param {(secret: Rec) => boolean} stale does the secret say it? @param {Stream} root the stream's root, one label a person
+ * @param {(secret: Rec) => boolean} [names] does it name somebody or something that is gone? The same question, unless it says more
  * @returns {{ touched: string[], emptied: string[] }} the people whose secret was asked for again, and those left with none
  */
-export function secretsAnew(settlement, stale, root) {
+export function secretsAnew(settlement, stale, root, names = stale) {
   let people = list(settlement.npcs);
   const seed = String(settlement._seed ?? settlement.id);
-  const asked = people.filter((p) => p.secret && stale(rec(p.secret)));
+  const goes = (/** @type {Rec} */ p) => (['secret.what', 'secret.stakes'].some((path) => isChosen(p, path)) ? isPicked(p, 'secret.what') && names(rec(p.secret)) : stale(rec(p.secret)));
+  const asked = people.filter((p) => p.secret && goes(p));
   /** @type {string[]} */
   const touched = [];
   /** @type {string[]} */
@@ -89,7 +92,7 @@ export function secretsAnew(settlement, stale, root) {
   for (const was of asked.filter((p) => !rareRowOf(p.secret))) {
     const at = people.findIndex((p) => p.id === was.id);
     const card = people[at];
-    if (!stale(rec(card.secret))) continue;
+    if (!goes(card)) continue;
     const held = new Set(people.filter((p) => p !== card).map((p) => text(rec(p.secret).what)).filter(Boolean));
     let secret = null;
     for (let n = 0; n < SECRET_TRIES && !secret; n += 1) {

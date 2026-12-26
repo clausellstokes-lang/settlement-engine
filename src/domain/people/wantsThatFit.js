@@ -121,7 +121,7 @@ export const WANTS_DENIED_BY_TIE = Object.freeze({
   'Clear the debt to {other} without anyone ever learning there was one.': /Someone else has learned what favour|spoke of the debt in front of|written down before witnesses/,
   'Find out whether {other} can still pay.': /has offered to clear what is left/,
   'Make {other} pay back part of the debt this season.': /has offered to clear what is left/,
-  'Keep the family trouble with {other} from reaching anyone outside the family.': /rivals have learned that/,
+  'Keep the family trouble with {other} from reaching anyone outside the family.': /rivals have started asking/,
   'Give {below} a task that will show whether they can be trusted.': FULL_TRUST,
 });
 /** What a want of these two families is called where it is counted: the forge's own words (`generators/people/goals.js :: GOAL_INTENT_KEYS`), for the wants this file hands out in another's place. @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */

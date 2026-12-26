@@ -124,7 +124,7 @@ const PERSON_LINES = Object.freeze([
   ['secret', W.secretHead, (_t, c) => withStop(typeof c.secret === 'string' ? c.secret : text(c.secret?.what))],
   ['presentation', W.dealing, (_t, c) => text(c.presentation?.behaviour)],
   ['hook', W.hook, (_t, c) => text(list(c.plotHooks)[0])],
-  ['constraint', W.constraint, (t, c) => text(constraintShown(npcOnImportsOf(t, c).activeConstraint, t))],
+  ['constraint', W.constraint, (t, c) => text(constraintShown(npcOnImportsOf(t, c).activeConstraint, t, c))],
   ['tie', W.tie, (t, c) => { const told = personAttributeOptions(t, c.id, 'tie'); return text(told.ok && told.current ? personOf(t, told.current)?.name : ''); }],
 ]);
 

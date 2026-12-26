@@ -4,6 +4,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES } from '../../../src/data/people/goalFamilies.js';
+import { HANDLER_TIE_ARCHETYPES, STRESS_ECONOMIC_EFFECTS } from '../../../src/data/npcData.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { KEY_OF_WANT, WANTS_DENIED_BY_TIE, wantsThatFit } from '../../../src/domain/people/wantsThatFit.js';
 import { intentKeyOf } from '../../../src/generators/people/goals.js';
@@ -51,6 +52,12 @@ describe('a stored want', () => {
     const card = person('Cooper', 'Answer the next move by Organized Crime against the Elders, quickly and in public.', intent);
     expect(settled(card, { powerStructure: { factions: [], factionRelationships: [pair] } }).goal.short).toBe('Find out how many members of the Elders are still friendly with Organized Crime.');
     expect(settled(card, { powerStructure: { factions: [], factionRelationships: [{ ...pair, narrative: 'The Elders are hunting Organized Crime in earnest.' }] } })).toBe(card);
+  });
+  test('every word that denies one is said by a line of some tie', () => {
+    const said = Object.values({ ...HANDLER_TIE_ARCHETYPES, ...STRESS_ECONOMIC_EFFECTS }).flatMap((kind) => ['desc', 'tension'].flatMap((side) => (/** @type {any} */ (kind)[side]?.lines ?? []).flatMap((/** @type {any} */ row) => [typeof row === 'function' ? row : row?.line, row?.twin])
+      .filter((line) => typeof line === 'function').map((line) => String(line({ name: 'Ada Reed' }, { name: 'Ben Hollow' }, {})))));
+    expect(said.length).toBeGreaterThan(300);
+    for (const [want, denied] of Object.entries(WANTS_DENIED_BY_TIE)) for (const words of denied.source.split(/\|(?![^(]*\))/)) expect(said.some((line) => new RegExp(words).test(line)), `${want} ${words}`).toBe(true);
   });
   test('every line that a tie can deny is a line of a list, and every kind is counted as the forge counts it', () => {
     const lines = JSON.stringify([GOAL_FAMILY_LINES, GOAL_RESERVE_LINES]);

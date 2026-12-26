@@ -179,7 +179,7 @@ export function runTownChange(kinds, save, change) {
   // a power its new size calls otherwise is one power under two names (placeChange.js): the record's list holds the one no more and the other now
   const calledAnew = renamed && !asItWas ? result.delta.filter((l) => l.op !== 'change' && l.thing.kind === 'power' && renamed.some((/** @type {[string, string]} */ [from, to]) => l.thing.name === (l.op === 'add' ? to : from)) && !placed.some((x) => lineKey(x) === lineKey(l))) : [];
   const delta = [...placed, ...calledAnew];
-  return { ok: true, town: { ...row, settlement: whole }, delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left, ...atPeace], settled) };
+  return { ok: true, town: { ...row, settlement: whole }, delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left, ...atPeace, ...ownWordsLeft(/** @type {any} */ (stood), /** @type {any} */ (whole), left)], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */
@@ -197,6 +197,7 @@ export function applyTownChange(save, change) {
 }
 import { gonePowerLines, stillLeft } from './gonePowers.js'; // a power that left the list; at the end, so no cited line moves
 import { powersThatStayed, stepEnd, stepEndLines, throughRenames } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
+import { ownWordsLeft } from './ownWordsLeft.js'; // a maker's line that names what is gone; at the end, so no cited line moves
 import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
 import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves

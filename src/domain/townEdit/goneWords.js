@@ -42,12 +42,13 @@ const linesOfCrisis = (type) => (/** @type {Record<string, Rec[]>} */ (STRESS_IN
 /**
  * The goals and the secrets that say it, by their own writers.
  * @param {Rec} settlement @param {(card: Rec) => boolean} goalSays @param {(secret: Rec) => boolean} secretSays @param {any} stream @param {string} cause
+ * @param {(secret: Rec) => boolean} [secretNames] whether a secret names what is gone, where `secretSays` asks more
  * @returns {{ lines: DeltaLine[], left: LeftLine[] }}
  */
-function peopleSpeakAnew(settlement, goalSays, secretSays, stream, cause) {
+function peopleSpeakAnew(settlement, goalSays, secretSays, stream, cause, secretNames) {
   const was = new Map(peopleOf(settlement).map((/** @type {Rec} */ p) => [String(p.id), structuredClone(p)]));
   goalsAnew(settlement, new Set(peopleOf(settlement).filter(goalSays).map((/** @type {Rec} */ p) => String(p.id))), stream.fork('goals'));
-  const { emptied } = secretsAnew(settlement, secretSays, stream.fork('secret'));
+  const { emptied } = secretsAnew(settlement, secretSays, stream.fork('secret'), secretNames);
   /** @type {DeltaLine[]} */
   const lines = [];
   for (const p of peopleOf(settlement)) {
@@ -86,7 +87,8 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
   const ofThisCrisis = (/** @type {Rec | null | undefined} */ i) => i?.family === 'CRISIS' && (!String(i.kind ?? '').includes(':') || String(i.kind).startsWith(`${type}:`));
   const { lines, left } = peopleSpeakAnew(settlement,
     (p) => [p.goal?.intent?.short, p.goal?.intent?.long].some(ofThisCrisis) || (!!gone && [p.goal?.short, p.goal?.long].some((w) => gone.test(String(w ?? '')))),
-    (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(asThePoolsSpell(heldCardLine(w)))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis');
+    (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(asThePoolsSpell(heldCardLine(w)))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis',
+    (secret) => !!gone && gone.test(`${secret.what ?? ''} ${secret.stakes ?? ''}`));
 
   // the founding's one line about the crisis of today; the rest of the history is held
   const founding = settlement.history?.founding;

@@ -11,6 +11,7 @@
 import { pricedText } from '../domain/display/priceLines.js';
 import { wantOnPrices } from '../domain/display/wantOnPrices.js';
 import { pricesOf } from '../domain/facts/prices.js';
+import { isChosen } from '../domain/people/chosenLines.js';
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -33,7 +34,7 @@ export function settlePriceLines(settlement) {
   settleField(s.powerStructure, 'recentConflict', s);
   settleField(s, 'arrivalScene', s);
   for (const npc of Array.isArray(s.npcs) ? s.npcs : []) {
-    const [short, long] = [wantOnPrices(npc?.goal?.short, s), wantOnPrices(npc?.goal?.long, s)];
+    const [short, long] = ['short', 'long'].map((part) => (isChosen(npc ?? {}, `goal.${part}`) ? npc.goal?.[part] : wantOnPrices(npc?.goal?.[part], s))); // one its maker chose stands
     if (short !== npc?.goal?.short || long !== npc?.goal?.long) npc.goal = { ...npc.goal, short, long };
   }
 }

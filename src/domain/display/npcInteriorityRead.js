@@ -39,7 +39,7 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
-import { wantOnPrices } from './wantOnPrices.js';
+import { wantOnPrices } from './wantOnPrices.js'; import { isChosen } from '../people/chosenLines.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
@@ -369,7 +369,7 @@ export function npcOnImportsOf(settlement, npc) {
   const over = {};
   if (position !== stored) over.structuralPosition = position;
   if (half && !comesIn(half[1], settlement)) over.structuralPosition = String(position).replace(HOLDS_AND_BUYS_IN, '.');
-  if (whole && !comesIn(whole[1], settlement)) over.activeConstraint = '';
+  if (whole && card && !isChosen(card, 'activeConstraint') && !comesIn(whole[1], settlement)) over.activeConstraint = ''; // one its maker chose stands
   return Object.keys(over).length ? /** @type {T} */ ({ ...card, ...over }) : npc;
 }
 

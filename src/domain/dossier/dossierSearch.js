@@ -249,7 +249,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       text: [
         npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npcOnImportsOf(view, npc).structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? toldTrait(npc, t.value) : '')),
-        ...(dmFieldsSearchable ? [constraintShown(npcOnImportsOf(view, npc).activeConstraint, /** @type {never} */ (view)), toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
+        ...(dmFieldsSearchable ? [constraintShown(npcOnImportsOf(view, npc).activeConstraint, /** @type {never} */ (view), npc), toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
       ],
       kinds: [npc.title, officeAsHeld(npc), npc.role],
       prominence: dmFieldsSearchable ? rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power) : 0, // no page prints either to a reader, so their order tells neither

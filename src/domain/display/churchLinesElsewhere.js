@@ -31,7 +31,7 @@ import { HOUSE_LABEL_WORDS, earlierPrintedNames, institutionEarlierLabel, instit
 import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
 import { HOUSE_NAME_LINES_BY_CULTURE } from '../../data/houseNameLinesByCulture.js';
 import { HOUSE_ROLE_WORDS_BY_CULTURE } from '../../data/houseRoleWordsByCulture.js';
-import { RITE_LINES } from '../../data/riteLines.js';
+import { RITE_LINES } from '../../data/riteLines.js'; import { isChosen } from '../people/chosenLines.js';
 
 export { HOUSE_NAMES_BY_CULTURE };
 
@@ -144,11 +144,10 @@ const WHOLE_LINES_SAID_ANEW = new Set(LINES_SAID_ANEW.map(([was]) => was));
 
 /**
  * A person's constraint as this town prints it. Only a line that is, whole, one of the writers' own is said again (the two that name a
- * church, and those of `linesSaidAnew.js`): a constraint typed on the person's page carries no mark of its maker, and not a letter of it
- * may move.
- * @template T @param {T} line @param {Parameters<typeof churchWordsHeld>[0]} record @returns {T}
+ * church, and those of `linesSaidAnew.js`), and none that its maker chose or typed (`people/chosenLines.js`), of which not a letter may move.
+ * @template T @param {T} line @param {Parameters<typeof churchWordsHeld>[0]} record @param {unknown} card whose constraint it is @returns {T}
  */
-export const constraintShown = (line, record) => (typeof line === 'string' && (WHOLE_LINES_SAID_ANEW.has(line) || CONSTRAINT_PHRASES.some((p) => { p.re.lastIndex = 0; return p.re.test(line); })) ? churchLineShown(line, record) : line);
+export const constraintShown = (line, record, card) => (typeof line === 'string' && !(card && typeof card === 'object' && isChosen(/** @type {Record<string, unknown>} */ (card), 'activeConstraint')) && (WHOLE_LINES_SAID_ANEW.has(line) || CONSTRAINT_PHRASES.some((p) => { p.re.lastIndex = 0; return p.re.test(line); })) ? churchLineShown(line, record) : line);
 
 /**
  * A line read for the words of its place alone (`data/placeLines.js`), in every culture: the hooks of the history, which name no house of
