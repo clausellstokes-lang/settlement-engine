@@ -41,7 +41,8 @@ afterEach(() => {
 
 describe('the sheet', () => {
   test('nothing chosen: the region\'s size, on vellum, with every picture', async () => {
-    const props = await exported();
+    expect((await exported()).art.titles.Notes, 'a draft has no part "Notes"').toBeNull();
+    const props = await exported({ phase: 'canon' });
     expect(props).toMatchObject({ sheetSize: 'A4', paper: 'vellum' });
     expect([...Object.values(props.art.leaves), props.art.cover, ...Object.values(props.art.titles)].every((p) => p.startsWith('data:image/jpeg;base64,'))).toBe(true);
     vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US');
