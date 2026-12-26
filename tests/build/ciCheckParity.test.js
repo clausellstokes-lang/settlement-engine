@@ -434,19 +434,20 @@ describe('npm run check ↔ parallel ci.yml gate parity', () => {
     expect(verdictRuns).toContain('if [ "$SHARDS_RESULT" != success ]; then');
   });
 
-  it('the browser cases run in eight parts, and the deploy gates\' one verdict passes on nothing less than all of them', () => {
+  it('the browser cases run in twelve parts, and the deploy gates\' one verdict passes on nothing less than all of them', () => {
     // 2026-12-22 (the chair): the one job was cut at 45 minutes with 112 of its 627 cases done (run 51056404164), so the
     // cases run as Playwright's own `--shard` parts and `e2e` keeps the id and the name that ci.yml's deploy job and
     // scripts/vercel-ignore-build.mjs require. A part that is red, cut or skipped makes the matrix anything but `success`.
+    // 2026-12-26: twelve parts, since four of the eight were cut at 45 minutes in two runs (ci.yml has the measures).
     const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
     const parts = jobBody(ci, 'e2e-shard');
     const verdict = jobBody(ci, 'e2e');
     expect(parts, 'ci.yml must declare the e2e-shard matrix job').toBeTruthy();
     const list = parts.match(/^\s*shard:\s*\[([^\]]+)\]\s*$/m)?.[1].split(',').map((n) => Number(n.trim()));
-    expect(list, 'the matrix must list its parts explicitly').toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(list, 'the matrix must list its parts explicitly').toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(parts).toMatch(/^\s*fail-fast:\s*false\s*$/m);
     const partRuns = runCommands(parts).join('\n');
-    expect(partRuns).toMatch(/npx playwright test --project=chromium --shard=\$\{\{ matrix\.shard \}\}\/8 --reporter=github,json/);
+    expect(partRuns).toMatch(/npx playwright test --project=chromium --shard=\$\{\{ matrix\.shard \}\}\/12 --reporter=github,json/);
     expect(partRuns, 'the phone\'s audit runs too').toMatch(/npx playwright test e2e\/mobile-pointer-targets\.spec\.js --project=mobile-safari/);
     expect(parts, 'and in one part alone').toMatch(/matrix\.shard == 1/);
     expect(verdict).toMatch(/^\s*name:\s*Chromium end-to-end\s*$/m);

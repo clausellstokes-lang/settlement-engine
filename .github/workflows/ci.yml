@@ -382,11 +382,11 @@ jobs:
   # `--shard=<i>/8` is Playwright's own partition (fullyParallel splits it by case): about 79 cases a part, 29 minutes.
   # The verdict job below keeps the id and the name the two deploy gates read.
   e2e-shard:  # deploy-gate: optional — required transitively: the `e2e` verdict needs it and passes on nothing less
-    name: Chromium end-to-end · part ${{ matrix.shard }} of 8
+    name: Chromium end-to-end · part ${{ matrix.shard }} of 12
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     # PINNED to ubuntu-24.04, NOT ubuntu-latest (CI-FIT, 2026-11-10). GitHub moved `ubuntu-latest` to Ubuntu 26.04,
     # and the pinned Playwright 1.60.0 cannot install a browser there: master's scheduled run 42635256465
     # (2026-11-09 14:30 UTC, commit db832c892, the same commit green on 2026-11-07) failed this job in under a
@@ -429,11 +429,15 @@ jobs:
     # (scripts/ensure-playwright-browsers.mjs): if a browser the image serves does not launch, it
     # falls back to the old `npx playwright install --with-deps`, so a broken image costs time,
     # never a vacuous run. `--ipc=host`: Chromium's shared memory, as Playwright's Docker guide
-    # advises. The cap of 45 stands until a run concludes in the image (then the house rule).
+    # advises. The cap of 45 stood until a run concluded in the image (then the house rule).
+    # TWELVE PARTS AND A CAP OF 75 (2026-12-26). The suite has 1,093 cases now. In eight parts of 137 the longest
+    # CONCLUDED one took 42.7 minutes (run 51775352061, part 1), and four were CUT at 45: part 2 of that run, and parts
+    # 2, 3 and 8 of run 51938633846, with 86 to 123 of their cases done. Twelve parts hold about 92 cases each; the cap
+    # follows the house rule: 42.7 x 1.5 = 64 -> 75. A part that is cut is a red verdict, never a green one.
     container:
       image: mcr.microsoft.com/playwright:v1.60.0-noble
       options: --ipc=host
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -467,7 +471,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npx playwright test --project=chromium --shard=${{ matrix.shard }}/8 --reporter=github,json 2>&1 | tee e2e-chromium.log
+          npx playwright test --project=chromium --shard=${{ matrix.shard }}/12 --reporter=github,json 2>&1 | tee e2e-chromium.log
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-chromium.json
 
@@ -516,7 +520,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-part-${{ matrix.shard }}-of-8
+          name: e2e-part-${{ matrix.shard }}-of-12
           path: |
             playwright-chromium.json
             playwright-mobile.json
