@@ -261,3 +261,53 @@
 8. NOTED FOR THE LEGAL READING: neither the terms nor the privacy page names a lowest age. It is the owner's to decide.
 
 9. NEXT: PICK-UP-HERE.md, "In this order".
+
+
+## AD-9 (07:35 UTC, 2026-12-26). The stop: every lane is saved, the next chair takes over; the look is finished but for two cards; the print is nearly there; finished work waits to be read
+
+1. THE STOP. On the owner's word of 07:21 UTC all work stopped and this chair hands over. Every builder saved, pushed and ended; the STATE file of each lane begins with a part "STOPPED". Nothing is half
+   written outside the lanes. PICK-UP-HERE.md holds the table of heads and the order of what is left.
+
+2. THE FRONT LANE, `lane/front-2026-12-25` at ddcceed445, is the chair's own and holds the look of the site. New since AD-8, each on the owner's word:
+   - every page lies on vellum, a grain made by arithmetic (scripts/gen-vellum.mjs), in the light look and in the dark one;
+   - in the dark look the arrow at the head is ebony with gold letters and blue twine, the seal is blue, and the road in the forging film is blue; the light look and everything printed or mailed keep red;
+   - the arrow's painting is cut clean at its edges, its wood runs straight, its feather stands free between two twines;
+   - on the pages the seal has its spilled wax; on the arrow's plate, in icons and in print it stays round;
+   - the picture beside a link to the site is a small copy of it (scripts/derive-brand-marks.mjs): arrow, plate, ribbon, the owner's own words; the link's title too;
+   - on a phone the home page shows the three sample settlements under its opening picture (src/components/home/HomePhoneSamples.jsx).
+   Red there and older than this work: homeLanding two cases (the exact village), and the names listed in AD-8's lanes.
+
+3. ORDERED AND NOT BEGUN, both on the front lane and in `api/` and `supabase/functions/og-image`:
+   - the card of a shared settlement on the model of the site's own card: size, people and age on the arrow, the name alone in the middle, SettlementForge with the seal and the maker's name on the ribbon; only
+     over the Gallery's default pictures, never over a picture of the maker's own; it may draw only what the shared page itself shows;
+   - a link carries the dark card when the one who shares it is in the dark look, by choice or by the clock.
+
+4. THE PRINT (`docs/chair/2026-12-26/pdf-look/ORDER.md`): the owner wants its new look in the real export before the opening, with US Letter and plain paper as choices. Three lanes from c2ecf2eaa6: `pdf-choices`
+   3e0f56bbf8 is whole, `pdf-sections` f7c86e10ca and `pdf-frame` 5024463ae2 have the merge, the named tests and the last printing in front of them. Every export now draws in a worker of its own (built on `pdf-choices`), since a
+   short document drawn first could damage the text of the next one. One commit of `pdf-frame`, 4603825245, stands on GitHub although its push was refused; its gates were run by hand afterwards and were green.
+
+5. READING IS WHAT WAITS. A second reading chair was seated on `lane/reads-2026-12-26` (1e6374c713): a board that builders and the chair of the join look at by themselves. A verdict stands for one commit id only.
+   At the stop no lane of the board is cleared; what was found stands there for `r2-after` (its cures are ready as a patch), `conflict-people`, `r1-ties`, `r2-persons`, `slips-power` and `slips-defence`.
+   What others wait for is read first: `r2-after`, `r1-voices`, `r1-ties`, which go into `slips-people` and only so into the join; `r1-wealth` and `r2-trade`, which go into `slips-economy`. By themselves:
+   `conflict-people`, `r2-persons`, `r2-force`, `slips-defence`, `slips-power`. After them round 3. Rulings that stand and are not opened again:
+   - a line that a maker typed always stands and is told under "What is left"; a line that a maker chose, and whose own words name what is gone, is dealt again;
+   - a dispute counts among the things that can be gone; a conflict ends when a party of it is no longer a power of the place, unless its maker wrote words on it or chose it by hand;
+   - a rivals' quarrel that was raised under another power goes when the first power is seated again, unless its maker wrote words on it or chose it;
+   - words are cured, not figures; no draw moves; no new row, heading or feature; both cures stay where both can be true, and where two lanes reword one line the slips lane's wording stands.
+
+6. ROUND 3 of the owner's standing order (settlements read whole, every fault first taken as a kind): three groups, their lists in `docs/chair/2026-12-26/round-3/`. `r3-crises` 28376989e1, `r3-lands` 8f8e8670ba,
+   `r3-copies` a1102b533f: the lists stand, the first cures are laid, none has ended.
+
+7. NAMED BY THE BUILDERS AT THE STOP, not to be lost:
+   - r1-ties: a power born with a share of nought is lost after any two steps of a change, with the wants and conflicts that hang on it. Older than the lane. To be cured before the release.
+   - r2-after: a circle of imports among houseKept.js, houseCrisis.js, crisisQuarrels.js and peaceEnds.js; its cure is named there.
+   - slips-power: three readers ask whether a force keeps order (facts/patrols.js, facts/orderForce.js, display/forceTruths.js); one is enough, after the join.
+   - slips-defence: the reader's face was settled for the loose structure alone; the other structures and the kinds of crime are to be gone through in the same way.
+   - r1-voices: a share served live by the server tells a tie as it is stored. A change of the database, so it is the owner's.
+   - the join: tests/property/statecraftExposureBand.test.js is red since r2-trade and r2-force came in: two counts fall under their floors. Ask first whether a power's figure moved on purpose; the floor is
+     not lowered alone.
+   - the join: crisisQuarrels.js of conflict-people takes newNamesOf from houseKept.js; at the merge it must take it from newNames.js, or three edit files wait for each other.
+
+8. WAITS ON THE OWNER, asked once each: whether the grain of the paper also lies over the background paintings; whether the seal in print gets its spilled wax; whether other languages come before or after the opening.
+
+9. NEXT: PICK-UP-HERE.md, "In this order".
