@@ -27,7 +27,7 @@ export const KIND_NOUNS = Object.freeze({
   smith_repairs: 'smiths and bowyers', rackets: 'hired muscle', training: 'trainers', wards: 'enchanters', skilled_hire: 'specialists for hire',
   magic_travel: 'teleportation circles', magic_items: 'dealers in magic', birth: 'midwives', pilgrimage: 'places of pilgrimage', loans: 'lenders',
   keeping: 'bankers', burial: 'gravediggers', baths: 'baths', company: 'companions for hire', printing: 'printers', pawn: 'pawnbrokers',
-  killers: 'assassins', childcare: 'carers for children', secret_messages: 'ways to send secret messages', minds: 'dream parlours',
+  killers: 'assassins', secret_messages: 'ways to send secret messages', minds: 'dream parlours',
   forged_papers: 'forgers', animals: 'animal handlers', insurance: 'insurers', interpreters: 'interpreters', slave_trade: 'slavers',
 });
 /** The noun of a kind that has none of its own. */

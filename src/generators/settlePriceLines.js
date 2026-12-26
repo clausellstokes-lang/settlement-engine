@@ -3,7 +3,7 @@
  *
  * Prices are worked last, so each was written knowing none. Here each is said over on the prices the settlement stores
  * (`domain/display/priceLines.js`): the outlook's hooks, how the settlement lives, its last quarrel, the way in, and what its people
- * want. Called once, at the end of `generateSettlementPipeline.js`, after the prices.
+ * want. The way in is held against the account too: a trade that it stops is not shown at work. Called once, at the end of `generateSettlementPipeline.js`, after the prices.
  *
  * It writes the record it is handed, and touches none that stores no prices. No randomness, no clock.
  * @enforced-by tests/domain/display/priceLines.test.js
@@ -11,6 +11,7 @@
 import { pricedText } from '../domain/display/priceLines.js';
 import { wantOnPrices } from '../domain/display/wantOnPrices.js';
 import { pricesOf } from '../domain/facts/prices.js';
+import { sceneOnTheAccount } from './narrative/arrivalScene.js';
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -31,6 +32,7 @@ export function settlePriceLines(settlement) {
   for (const hook of Array.isArray(s.economicViability?.plotHooks) ? s.economicViability.plotHooks : []) settleField(hook, 'hook', s);
   settleField(s.economicState, 'situationDesc', s);
   settleField(s.powerStructure, 'recentConflict', s);
+  if (typeof s.arrivalScene === 'string') s.arrivalScene = sceneOnTheAccount(s); // the trades it shows at work, on the account that stops them
   settleField(s, 'arrivalScene', s);
   for (const npc of Array.isArray(s.npcs) ? s.npcs : []) {
     const [short, long] = [wantOnPrices(npc?.goal?.short, s), wantOnPrices(npc?.goal?.long, s)];

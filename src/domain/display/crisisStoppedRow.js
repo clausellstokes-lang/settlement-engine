@@ -134,6 +134,9 @@ const MARK_LINES = Object.freeze([
   Object.freeze({ text: 'Curtailed by the war.', needs: Object.freeze(['crisis: wartime']), kind: 'wartime' }),
   Object.freeze({ text: 'Stopped by the revolt.', needs: Object.freeze(['crisis: slave_revolt']), kind: 'slave_revolt' }),
   Object.freeze({ text: 'Stopped by the occupiers.', needs: Object.freeze(['crisis: occupied']), kind: 'occupied' }),
+  // a chain of services of which the revolt or the occupiers stop some and not all (`chainUnderCrisis.js`), in the siege's own word for a part
+  Object.freeze({ text: 'Curtailed by the revolt.', needs: Object.freeze(['crisis: slave_revolt']), kind: 'slave_revolt:curtailed' }),
+  Object.freeze({ text: 'Curtailed by the occupiers.', needs: Object.freeze(['crisis: occupied']), kind: 'occupied:curtailed' }),
 ]);
 
 /**
@@ -194,7 +197,7 @@ export function crisisMarkText(settlement, crisis) {
 }
 
 /** The same, as one word after a service's name where no description prints (the Institutions tab's doors). VETOABLE. @type {Readonly<Record<string, string>>} */
-export const STOPPED_WORD = Object.freeze({ under_siege: 'stopped', plague_onset: 'curtailed', famine: 'scarce', 'under_siege:curtailed': 'curtailed', wartime: 'curtailed', slave_revolt: 'stopped', occupied: 'stopped' });
+export const STOPPED_WORD = Object.freeze({ under_siege: 'stopped', plague_onset: 'curtailed', famine: 'scarce', 'under_siege:curtailed': 'curtailed', wartime: 'curtailed', slave_revolt: 'stopped', occupied: 'stopped', 'slave_revolt:curtailed': 'curtailed', 'occupied:curtailed': 'curtailed' });
 
 /** The food a failed source names. @type {Readonly<Record<string, string>>} */
 const FOOD_OF_FAILED_SOURCE = Object.freeze({ grain: GRAIN, mill: GRAIN, livestock: LIVESTOCK, fish: FISH, game: GAME });

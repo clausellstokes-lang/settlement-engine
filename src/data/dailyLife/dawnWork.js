@@ -89,8 +89,8 @@ export const DAWN_WORK = Object.freeze({
 
   /** `craft`: the craft power is 25 or more. */
   craft: frozen([
-    { id: 'C0', text: 'The smiths light their fires before sunrise. Guild callers go from shop to shop, and apprentices haul water before the bell.', needs: ['institution: smith', 'guild'] },
-    { id: 'C1', text: 'The forges are lit before sunrise, and the first hammering is heard as it grows light.', needs: ['institution: smith'] },
+    { id: 'C0', text: 'The smiths light their fires before sunrise. Guild callers go from shop to shop, and apprentices haul water before the bell.', needs: ['institution: smith', 'guild', 'trade at work: ironwork'] },
+    { id: 'C1', text: 'The forges are lit before sunrise, and the first hammering is heard as it grows light.', needs: ['institution: smith', 'trade at work: ironwork'] },
     { id: 'C2', text: 'By first light the workshops have been open for some time.', needs: [] },
   ]),
 
@@ -103,21 +103,21 @@ export const DAWN_WORK = Object.freeze({
   /** `merchant`: the merchant power is 30 or more. */
   merchant: frozen([
     { id: 'M0', text: 'Merchant caravans set off before light. Porters and apprentices queue at the warehouses.', needs: ['route open', 'institution: warehouse'] },
-    { id: 'M1', text: 'Traders set out their goods at {market} in the dark, to be ready when the first buyers come.', needs: ['market'] },
+    { id: 'M1', text: 'Traders set out their goods at {market} in the dark, to be ready when the first buyers come.', needs: ['market'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'M2', text: 'Before light, goods are carried out of the warehouses to where they will be sold.', needs: ['institution: warehouse'] },
     { id: 'M3', text: 'The merchants are out before light themselves, seeing their loads made ready and sent off.', needs: ['route open'] },
     { id: 'M4', text: 'Boats are loaded and unloaded at {docks} from first light, and the merchants are there to watch.', needs: ['docks', 'navigable'] },
-    { id: 'M5', text: 'The first bargains of the day are struck at the merchants\' stalls before it is light.', needs: ['market'] },
+    { id: 'M5', text: 'The first bargains of the day are struck at the merchants\' stalls before it is light.', needs: ['market'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'M6', text: 'The merchants are up before anyone else and already doing business.', needs: [] },
   ]),
 
   /** `default`: the calm place (LINES-1b: B18 to B26 the calm small place's lines). */
   default: frozen([
-    { id: 'B0', text: 'The bakers light their ovens first, then the smiths their forges. The watch changes as the gates open.', needs: ['institution: bakery', 'institution: smith', 'guardPresence', 'watch', 'gate'], excludes: ['crisis: under_siege'] },
-    { id: 'B1', text: 'The bakers have the first bread out as people wake.', needs: ['institution: bakery'] },
-    { id: 'B2', text: 'Most mornings the first thing you hear is hammering from the forge.', needs: ['institution: smith'] },
-    { id: 'B3', text: 'The first grain of the day is on its way to {mill}.', needs: ['institution: mill'] },
-    { id: 'B4', text: 'Stalls go up at {market} at first light, and the first buyers come soon after.', needs: ['market'], excludes: ['crisis: under_siege'] },
+    { id: 'B0', text: 'The bakers light their ovens first, then the smiths their forges. The watch changes as the gates open.', needs: ['institution: bakery', 'institution: smith', 'guardPresence', 'watch', 'gate', 'trade at work: ironwork', 'trade at work: baking'], excludes: ['crisis: under_siege'] },
+    { id: 'B1', text: 'The bakers have the first bread out as people wake.', needs: ['institution: bakery', 'trade at work: baking'] },
+    { id: 'B2', text: 'Most mornings the first thing you hear is hammering from the forge.', needs: ['institution: smith', 'trade at work: ironwork'] },
+    { id: 'B3', text: 'The first grain of the day is on its way to {mill}.', needs: ['institution: mill', 'trade at work: milling'] },
+    { id: 'B4', text: 'Stalls go up at {market} at first light, and the first buyers come soon after.', needs: ['market'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'B5', text: 'Those who kept guard through the night hand over at first light and go home to sleep.', needs: ['guardPresence'] },
     { id: 'B6', text: 'The gates are opened, and people begin to come and go.', needs: ['gate'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'B7', text: 'Each household draws its water before anyone starts work.', needs: ['institution: waterSource', 'tier: ≤ village'] },

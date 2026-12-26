@@ -45,7 +45,7 @@ import { resourceShortageImport } from '../resourceSemantics.js';
 import { SPENT_GROUND_YIELD, SPENT_GROUND_WORKERS, GROUNDS_WORKED_OFF_CHAIN, INPUT_GAP_HELD_EVERYWHERE, HOUSE_TRADE_INPUT, HOUSE_NEED_INPUT } from '../../data/crisisDependence.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { groundHeldByMagic } from '../magicReliance.js';
-import { accountMarksOf } from './accountMarks.js';
+import { accountMarksOf, goodsMarked } from './accountMarks.js'; import { wareNameOf } from '../display/wareNames.js';
 import { warHoldsIron } from './warIronHook.js'; // BIRTH-3 (BR9): the iron hook's own predicate (EG1: import-free)
 import { BUYER_IMPORT_WORDS, BUYS_AND_WORKS, MATERIAL_OF, RUNS_ON_BOUGHT, SOURCE_GROUNDS, TAKERS, isSourceHouse } from './houseKinds.js'; // BIRTH-1: an import-free leaf (EG1)
 import { groundGives, groundOfFamily, groundsKeptOf, impliedGroundsOf, impliedGroundsShown, sourceStoryOf, ventureOnPage, idOfHouse } from './supplyStory.js'; // BIRTH-2: the one reading of the grounds and the stories (EG1); BIRTH-3 (BR8): of the stored record alone
@@ -973,6 +973,24 @@ export function neverHeldGroundsUsed(record) {
   return list;
 }
 
+/** What each deposit gives, by its ware. A pit, a mine or a quarry proves none of it here where the ware comes from outside. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+const DEPOSIT_WARES = Object.freeze({
+  iron_deposits: Object.freeze(['iron_ore', 'bar_iron']), coal_deposits: Object.freeze(['coal']), stone_quarry: Object.freeze(['stone']), gemstone_deposits: Object.freeze(['gems']),
+  precious_metals: Object.freeze(['precious_ore']), salt_flats: Object.freeze(['salt']), desert_salt: Object.freeze(['salt']), glass_sand: Object.freeze(['glass_sand']), river_clay: Object.freeze(['clay']),
+});
+/**
+ * A deposit that only an institution proves, though its ware is on the list of imports, or the account marks somebody who works it as buying it: the pages that read the
+ * record say that it is brought in, and this list says the same. @param {InputRecord | null | undefined} record @param {string} ground @returns {boolean}
+ */
+function depositFromOutside(record, ground) {
+  const wares = Object.prototype.hasOwnProperty.call(DEPOSIT_WARES, ground) ? DEPOSIT_WARES[ground] : [];
+  if (!wares.length) return false;
+  const lines = arr(/** @type {{ primaryImports?: unknown } | null | undefined} */ (record?.economicState)?.primaryImports).map(str);
+  if (lines.some((line) => (goodsOfEntryName(line) || []).some((good) => wares.includes(good)))) return true;
+  const bought = goodsMarked(record, ['bought']) || [];
+  return wares.some((ware) => bought.includes(String(wareNameOf(ware))));
+}
+
 /**
  * BIRTH-2: THE TOWN'S GROUNDS AS THE PAGE READS THEM, beyond the stored lists (the Resources tab's Nearby Resources): the
  * grounds the houses imply, there or used up (the failed venture proves none; BIRTH-3, BR8: read off the stored rows), and
@@ -981,7 +999,8 @@ export function neverHeldGroundsUsed(record) {
  */
 export const impliedGroundsOnPage = (record) => {
   if (record && typeof record === 'object' && /** @type {Record<symbol, unknown>} */ (record)[AT_THE_ECONOMY]) return { there: [], used: [] };
-  const shown = impliedGroundsShown(/** @type {Parameters<typeof impliedGroundsShown>[0]} */ (record));
+  const told = impliedGroundsShown(/** @type {Parameters<typeof impliedGroundsShown>[0]} */ (record));
+  const shown = told.there.some((g) => depositFromOutside(record, g)) ? { ...told, there: told.there.filter((g) => !depositFromOutside(record, g)) } : told;
   const never = neverHeldGroundsUsed(record).filter((g) => !shown.used.includes(g) && !shown.there.includes(g));
   return never.length ? { there: shown.there, used: [...shown.used, ...never] } : shown;
 };

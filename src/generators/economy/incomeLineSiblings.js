@@ -11,8 +11,8 @@
 
 // BAR8 J-INCOME item 1: the trade's ordinary lines and their reader, in an import-free leaf the printed export may read; re-exported
 // under the same names, so no importer of this module changes
-import { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js';
-export { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf };
+import { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js';
+export { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf };
 
 /** The grain line that sells a surplus, and its twin for a town whose own fields do not cover what it eats. */
 
@@ -56,11 +56,7 @@ export const ALCHEMY_UNDER_SIEGE_LINE = 'Remedies and healing potions, sold only
 export const REMEDIES_LINE = 'A small trade in remedies and simple preparations, made here.';
 export const REMEDIES_SHORT_LINE = 'Herbs and reagents are running short, so few remedies are made here.';
 export const GRAIN_BOUGHT_LINE = 'Grain bought in farming country, to be sold again or made into other goods here. It earns only while supplies keep coming.';
-export const WOOL_LOCAL_LINE = 'Local flocks give the wool. Weavers and fullers here turn it into cloth that sells across the region.';
-export const WOOL_LOCAL_WORKED_LINE = 'Local flocks provide raw wool, and some of it is worked into cloth here.';
 export const WOOL_BOUGHT_LINE = 'Cloth made here from wool that is bought in sheep country. The work stops when the wool does not come.';
-export const FISH_EXPORT_LINE = 'Catch landed and sold fresh or preserved. Much of the salt fish goes to other settlements in the region.';
-export const FISH_LANDED_LINE = 'Catch landed here and sold fresh or preserved.';
 export const FISH_SOLD_LINE = 'Fish is sold here, fresh or preserved.';
 /** The fish lines' twin where every fishery near the place is fished out and salted fish is bought in (D5; #77). */
 export const FISH_BOUGHT_LINE = 'The fishery here is fished out; the fish sold now is salted and bought in.';

@@ -263,7 +263,8 @@ export function workGoods(plan, { before, calm, lost } = {}) {
     const cut = barred(w) || !!was;
     const local = W > NOTHING ? Math.min(1, here / W) : 1;
     const brought = Math.min((1 - local) * arrives(w), came);
-    const over = W > NOTHING ? Math.max(0, here / W - 1) : made > NOTHING ? 1 : 0;
+    const firm = here - (plan.thin[w] || 0); // what worked-out ground still gives fills a want, and is never a plenty
+    const over = W > NOTHING ? Math.max(0, firm / W - 1) : firm > NOTHING && made > NOTHING ? 1 : 0;
     const kept = GOODS_TABLE[w].crop === true && !plan.surplus; // no more of the harvest is sold than is left over
     let taken = { local, brought, over: kept ? 0 : over };
     const plainly = priceOfWare(w, taken, usual, carriage, carried(w));
@@ -292,7 +293,7 @@ export function workGoods(plan, { before, calm, lost } = {}) {
     goods[w] = {
       wish: W, demand: D, made, home: home[w], local, brought, over: kept ? 0 : over, there, given: D > NOTHING || given[w] === 0 ? given[w] : Math.min(1, taken.local + taken.brought), from: there > NOTHING ? outside / there : 0,
       sold: 0, bought: outside * D, lacking: (1 - met) * D, price: within(price), plain: within(price), step: stepOfPrice(within(price)), unknown: (W <= NOTHING && made <= NOTHING) || GOODS_TABLE[w].beneath === true, cut, part,
-      root, pushes: pushesOfWare(w, root, taken, { usual, carriage, road: carried(w), unmade: barred(w) && made <= NOTHING }, brings && brings.ware, input),
+      root, pushes: pushesOfWare(w, root, taken, { usual, carriage, road: carried(w), unmade: barred(w) && made <= NOTHING, maker: (plan.makers[w]?.length ?? 0) > 0 ? lackedInput(goods, w) : undefined }, brings && brings.ware, input),
     };
   }
   for (const w of WARES) if (w !== 'grain') goods[w].sold = plan.stays?.has(w) || (GOODS_TABLE[w].crop && !plan.surplus) ? 0 : left[w];
@@ -326,14 +327,27 @@ function heldBackBy({ missing, harvest, input, tightest }) {
 }
 
 /**
+ * What is said of a ware that is short though it is made here: the first of its inputs that is short, or that mostly comes from outside, else that there is too little of it.
+ * @param {Record<string, WareAccount>} goods the inputs' own accounts, worked before it @param {string} w @returns {string}
+ */
+export function lackedInput(goods, w) {
+  const inputs = (GOODS_TABLE[w].of || []).map(({ any }) => any.reduce((best, i) => ((goods[i]?.there ?? 0) > (goods[best]?.there ?? 0) ? i : best))).filter((i) => goods[i]);
+  const short = inputs.find((i) => goods[i].there < NUM.scant);
+  if (short) return `short:${goods[short].root}`;
+  const bought = inputs.find((i) => goods[i].from >= NUM.fromOutside);
+  return bought ? `outside:${bought}` : 'short';
+}
+
+/**
  * What pushes the price of a ware, before a crisis' own step (priceOfWare's factors, and its inputs').
  * @param {string} w @param {string} root @param {{ local: number, brought: number, over: number }} parts as the price took them
- * @param {{ usual: number, carriage: number, road: boolean, unmade?: boolean }} at `unmade`: nothing brings it any more and nobody here makes it @param {string | null} brings the input that adds most for being brought
+ * @param {{ usual: number, carriage: number, road: boolean, unmade?: boolean, maker?: string }} at `unmade`: nothing brings it any more and nobody here makes it; `maker`: somebody here makes it, and this is what is said of what they lack (`lackedInput`) @param {string | null} brings the input that adds most for being brought
  * @param {number} input what the inputs brought make of the price
  */
-function pushesOfWare(w, root, { local, brought, over }, { usual, carriage, road, unmade }, brings, input) {
+function pushesOfWare(w, root, { local, brought, over }, { usual, carriage, road, unmade, maker }, brings, input) {
   const there = local + brought;
-  const short = root !== w ? `short:${root}` : GOODS_TABLE[w].of && !unmade ? 'makers' : 'short';
+  // too few hands to make it only where nobody here makes it; where somebody does, what they lack, or plainly too little
+  const short = root !== w ? `short:${root}` : maker ?? (GOODS_TABLE[w].of && !unmade ? 'makers' : 'short');
   if (there <= NOTHING) return pushesOf([[short, NUM.dearest]]);
   return pushesOf([
     [short, detPow(1 / there, GOODS_TABLE[w].wait ? NUM.waits : 1)],

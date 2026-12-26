@@ -256,6 +256,34 @@ export const UNLOADED = Object.freeze([[/\b(?:slabs|bars) of salt\b/i, 'salt'], 
 /** @param {Readonly<Record<string, unknown>>} table @param {unknown} pool @returns {string | undefined} */
 const keyOfPool = (table, pool) => Object.keys(table).find((k) => table[k] === pool);
 
+/** A word on a trade at work, among a line's own marks. */
+const AT_WORK = /^trade at work: /;
+
+/**
+ * The scene on the finished account of goods. It is composed before the account is worked, so a line that shows a trade at work may stand where the account then stops
+ * every house of it. Such a line gives way here to its own twin, without a draw; a line that fails on anything else stands as it was dealt.
+ * @param {any} settlement the finished record @returns {string | null | undefined} the scene
+ */
+export function sceneOnTheAccount(settlement) {
+  const scene = settlement?.arrivalScene;
+  if (typeof scene !== 'string' || !scene) return scene;
+  const name = settlement.name;
+  /** @type {object | undefined} */ let held;
+  const admits = (/** @type {any} */ line, scoped = false) => declarationAdmits(declarationOf(line), /** @type {any} */ (held ??= factsOf(settlement)), { crisisScoped: scoped }).admitted;
+  const said = (/** @type {any} */ line) => { const t = textOf(line); return typeof t === 'function' ? t(name) : t; };
+  const template = (/** @type {any} */ line) => { const t = textOf(line); return typeof t === 'function' ? t('{name}') : t; };
+  let out = scene;
+  for (const sense of ARRIVAL_SENSES) for (const pool of [sense.lines, sense.dominant || []]) for (const line of /** @type {any[]} */ (pool)) {
+    const needs = (line?.needs || []).filter((/** @type {string} */ mark) => AT_WORK.test(mark));
+    if (!needs.length || !out.includes(said(line)) || admits({ text: '', needs }, true)) continue;
+    const family = line.twinOf ?? template(line);
+    const others = /** @type {any[]} */ (pool).filter((l) => l !== line && l && typeof l === 'object' && (l.twinOf === family || template(l) === family));
+    const next = others.filter((l) => admits(l, true)).pop();
+    if (next) out = out.split(said(line)).join(said(next));
+  }
+  return out;
+}
+
 /**
  * The arrival scene, beat by beat. Same settlement + same stream ⇒ same paragraph.
  * @param {any} settlement

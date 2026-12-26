@@ -474,7 +474,7 @@ export const FACT_DIMENSIONS = Object.freeze({
   // house whose own service is building stands and is not short (`tradeAtWork.js :: BUILDING_HOUSE_IDS`, by catalogue id);
   // false where none stands. "Nothing new goes up" presumes its absence.
   // `livestock`: a house that keeps, drives or slaughters animals has them, or their goods are sold: full pens presume it
-  'trade at work': dim({ shape: 'presence', home: 'tradeAtWork', keys: ['fish', 'kilns', 'clay kilns', 'charcoal kilns', 'stone', 'arcane', 'dairy', 'cloth', 'ironwork', 'herbs', 'spice', 'cut stone', 'woodwork', 'leather', 'dyed cloth', 'ironwork in full', 'fish taken here', 'building', 'livestock'],
+  'trade at work': dim({ shape: 'presence', home: 'tradeAtWork', keys: ['fish', 'kilns', 'clay kilns', 'charcoal kilns', 'stone', 'arcane', 'dairy', 'cloth', 'ironwork', 'herbs', 'spice', 'cut stone', 'woodwork', 'leather', 'dyed cloth', 'ironwork in full', 'fish taken here', 'building', 'livestock', 'milling', 'baking'],
     reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (typeof f.tradeAtWork === 'function' && key ? f.tradeAtWork(key) : undefined) }),
   // ROUND 2, trade 15 (vetoable by the owner, new vocabulary): `trade at a stand: <trade>`: every house of the trade here is stopped, by the account of goods or by a
   // siege (`tradeAtWork.js :: tradeAtAStandOf`). A line that tells of work under way presumes its absence; a trade that is only short goes on.

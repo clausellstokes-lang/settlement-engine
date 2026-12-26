@@ -37,7 +37,7 @@ export const CHILD_WARNINGS = Object.freeze({
     { id: 'U0', text: 'crowds that gather quickly', needs: ['population: ≥ middling'] },
     { id: 'U1', text: 'getting mixed up in the grown-ups\' quarrels', needs: [] },
     { id: 'U2', text: 'repeating what they hear said at home about those in charge', needs: [] },
-    { id: 'U3', text: 'hanging about {market} when tempers are short', needs: ['market'] },
+    { id: 'U3', text: 'hanging about {market} when tempers are short', needs: ['market'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'U4', text: 'loitering by {inn} when voices are raised', needs: ['institution: tavern'] },
     { id: 'U5', text: 'taking sides in arguments that are not theirs', needs: [] },
     { id: 'U6', text: 'carrying tales from one household to another', needs: [] },
@@ -52,7 +52,7 @@ export const CHILD_WARNINGS = Object.freeze({
     { id: 'E1', text: 'asking for what the household cannot spare', needs: [] },
     { id: 'E2', text: 'wasting anything that could still be mended or used again', needs: [] },
     { id: 'E3', text: 'losing anything, however small, that the household paid for', needs: [] },
-    { id: 'E4', text: 'handling goods at {market} that there is no coin to buy', needs: ['market'] },
+    { id: 'E4', text: 'handling goods at {market} that there is no coin to buy', needs: ['market'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'E5', text: 'begging favours from neighbours who have little enough themselves', needs: [] },
     { id: 'E6', text: 'breaking or spoiling what cannot easily be replaced', needs: [] },
     { id: 'E7', text: 'giving anything away without asking first', needs: [] },
@@ -118,8 +118,8 @@ export const CHILD_WARNINGS = Object.freeze({
   /** `none`: the record holds no real kind (whole sentences; LINES-1b X8 to X17 the usual things of a small place). */
   none: frozen([
     { id: 'X0', text: 'Children are told to mind the deep well, the strangers\' road and the woods at twilight.', needs: ['institution: waterSource', 'route open', 'timber at hand'] },
-    { id: 'X1', text: 'Children are told to keep close in the crowd at {market} and not get lost among the stalls.', needs: ['market', 'population: ≥ middling'] },
-    { id: 'X2', text: 'Children are kept back from the forge and its sparks, and must not stray too far from home.', needs: ['institution: smith'] },
+    { id: 'X1', text: 'Children are told to keep close in the crowd at {market} and not get lost among the stalls.', needs: ['market', 'population: ≥ middling'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
+    { id: 'X2', text: 'Children are kept back from the forge and its sparks, and must not stray too far from home.', needs: ['institution: smith', 'trade at work: ironwork'] },
     { id: 'X3', text: 'Children may not play too near the water or stray too far from home.', needs: ['navigable'] },
     { id: 'X4', text: 'Children are warned to keep away from the edge of {docks}, and to be home before dark.', needs: ['docks'] },
     { id: 'X5', text: 'Children are warned not to climb about on {bridge}, and to be home before dark.', needs: ['institution: bridge'] },

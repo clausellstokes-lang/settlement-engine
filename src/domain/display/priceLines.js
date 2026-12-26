@@ -24,7 +24,7 @@
  */
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { pricesOf } from '../facts/prices.js';
-import { goodIsWanting, wantingText } from './wantingLines.js';
+import { goodIsGone, goodIsWanting, wantingText } from './wantingLines.js';
 import { goodsOfListName } from '../supply/listNameGoods.js';
 
 /** @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> }>} PriceLine */
@@ -176,7 +176,9 @@ export function pricedText(text, record, named) {
   if (typeof text !== 'string') return text;
   const held = pricesOf(record);
   if (!held) return text;
-  const prices = named ? { ...held, dearAny: named.dear === true } : held;
+  // a ware that somebody stands still for want of is not dear: it is not there (`wantingLines.js :: goodIsGone`)
+  const there = (/** @type {ReadonlyArray<string>} */ wares) => wares.filter((ware) => !goodIsGone([ware], record));
+  const prices = { ...held, dear: there(held.dear), veryDear: there(held.veryDear), ...(named ? { dearAny: named.dear === true } : {}) };
   /** @type {string} */
   let out = text;
   for (const said of SENTENCES) {

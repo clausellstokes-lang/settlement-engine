@@ -138,13 +138,13 @@ E6. The class: a good is called late, short, held by one hand or cut off, while 
    Closed: src/domain/display/wantingLines.js, asked by pricedText last: seventeen hooks of the outlook and two of a shortage. Each names its goods; it stands where one is dear or an
    institution is marked short of one, and elsewhere tells of the same trouble while the good still comes. A tension that names a critical resource asks the same. The collector of hooks
    asks it too, so a settlement saved before is said right.
-E7. The class, asked after the six: a ground that is worked out still gives, so its ware is priced as plenty and whoever works it bears no mark. LOOKED UP, NOT CURED: the cure moves more than marks and prices.
+E7. The class, asked after the six: a ground that is worked out still gives, so its ware is priced as plenty and whoever works it bears no mark. LOOKED UP HERE, AND CURED AFTER IT BY THE CHAIR'S WORD: the cure moves more than marks and prices.
    The cause: the recipes do ask whether the ground is worked out, and one that is wholly spent is held to a part of what a place of its size uses (goodsTownInputs.js, goodsPlanOf). The hole is the ground that
    is worked out and helped by magic in part (magicReliance.js, groundHeldByMagic, "part"): it counts as half a sound one, and half a mine or a pit is many times what a small place uses.
    The cure that was tried: hold such a ground to NUM.yields.half of the use, as a spent one is held to NUM.yields.spent. It does what was asked: the ware is bought, its price is no longer that of
    plenty, and whoever hangs on it is marked.
    What it moves beside: on living land (honey, hides, feathers) the lists of what is sold, since the forge settles them by the same account; on dug ground (salt, ore, stone, gems) no list, but where a mine or a
-   quarry gains its mark the forge deals the aims of people there anew. Names, institutions, powers and counts stay. It is one line, and it waits for the chair's word.
+   quarry gains its mark the forge deals the aims of people there anew. Names, institutions, powers and counts stay. The chair has ruled since: cured for every ground, docs/chair/2026-12-25/round-1/STATE-economy.md.
 No draw moved: no price, name, count or step differs for the same seed; the stored outlook hooks and crisis titles of a new birth follow the rules above.
 Tests set to the new truth, each with its reason in the file:
 - what is asked is new: slipsEconomyWords, pageCensusFindings, priceLines, generalStateProseDesk, foodCrisisHeadingReadsRecord, foodModelSingleWriter, foodMagicChannelPrint, bar4CorpusEcoKinds,
