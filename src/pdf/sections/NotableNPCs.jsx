@@ -140,7 +140,7 @@ function Person({ chapter = null, npc, group = '', at = 0, last = false, opens =
 }
 
 /**
- * THE PEOPLE OF THE PLAYERS' PDF: each card as the reader's page words it, handed whole (lib/printedPages.js :: readersPeopleOf). Nothing is worked out
+ * THE PEOPLE OF THE PLAYERS' PDF: each card as the reader's page words it, handed whole (utils/playersPages.js :: readersPeopleOf). Nothing is worked out
  * here, so nothing can stand here that the page has not; a person their maker closed is a name at the end.
  */
 function ReadersPeople({ settlement, chapter, narrativeMode, index, people }) {

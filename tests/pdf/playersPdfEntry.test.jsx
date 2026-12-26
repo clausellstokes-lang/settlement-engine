@@ -17,7 +17,7 @@ vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }
 vi.mock('@react-pdf/renderer', async (original) => (await import('../helpers/playersMocks.js')).renderer(original));
 import { DAY, drawnToFile, foundInFile, playersFileOf } from './playersPdf.shared.jsx';
 import { fetchPartyLinkDossier } from '../../src/lib/gallery.js';
-import { playersPagesOf } from '../../src/lib/printedPages.js';
+import { playersPagesOf } from '../../src/utils/playersPages.js';
 import { generatePlayersPDF, generateSettlementPDF } from '../../src/utils/generateSettlementPDF.js';
 import { PDF_VARIANTS, PLAYERS_VARIANT, dmRitesChapterVisible, faithChapterVisible, variantSpecOf } from '../../src/pdf/variants.js';
 import { forged } from '../helpers/forgedTown.js';

@@ -124,7 +124,7 @@ export function economicsSlice(active, audience = 'owner') {
     })(),
     // TAIL-EXPORTS-PDF batch 1 (ruling E1): the exports as the tab prints them, and whether a siege stops trade
     // (tradeListDisplay.js :: tradeListsAsPrinted), for the headline that names what the place sells.
-    exportsShown:       tradeListsAsPrinted(s, { audience }).exports,
+    exportsShown:       tradeListsAsPrinted(s, { audience: audience === 'owner' ? 'owner' : 'player' }).exports,
     tradeStopped:       tradeListsAsPrinted(s).tradeStopped,
     criticalImports:    ra?.imports?.critical || [],
     chains,
@@ -200,7 +200,7 @@ export function defenseSlice(active, reads = 'owner') {
   const crimeVeiled = isVeiled(s, 'block:defense.criminalStructure');
   const structure = crimeVeiled ? null : deriveCriminalStructure(s);
   // a reader's note is the one the maker's save drew for the page, where it drew one (defenseDeskRead.js :: criminalRingNoteRead)
-  const served = structure && reads === 'reader' ? publicProseOf(s, 'defense:criminal')?.ringNote : null;
+  const served = structure && reads === 'reader' ? /** @type {any} */ (publicProseOf(s, 'defense:criminal'))?.ringNote : null;
   const criminalStructure = served && typeof served === 'string' ? { ...structure, note: served } : structure;
   const safetyLine = safetyLineSaidOnce(deriveSafetyLine(s, { audience }), s, { audience });
   const criminalFaction = (s?.powerStructure?.factions || []).find(f => (f?.category || '').toLowerCase() === 'criminal') || null;

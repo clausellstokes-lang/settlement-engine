@@ -113,7 +113,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
 }
 
 /**
- * THE POWERS OF THE PLAYERS' PDF, as the reader's page lists them, handed whole (lib/printedPages.js :: readersPowersOf): a power whose share the
+ * THE POWERS OF THE PLAYERS' PDF, as the reader's page lists them, handed whole (utils/playersPages.js :: readersPowersOf): a power whose share the
  * served record does not hold prints none, and one its maker closed is a name. @param {{ powers: Array<{ name: string, mark: string, words: string[] }> }} props
  */
 function ReadersPowers({ powers }) {

@@ -217,7 +217,8 @@ export const PLAYERS_VARIANT = {
   },
 };
 
-/** What a variant is, by its name; one that is not known is the Canon Dossier. @param {string | undefined} variant */
+/** What a variant is, by its name; one that is not known is the Canon Dossier.
+ * @param {string | undefined} variant @returns {{ audience: string, label: string, description: string, chapters: Record<string, any> }} */
 export const variantSpecOf = (variant) => (variant === 'players' ? PLAYERS_VARIANT : PDF_VARIANTS[/** @type {keyof typeof PDF_VARIANTS} */ (variant)] || PDF_VARIANTS.canon_dossier);
 
 /**

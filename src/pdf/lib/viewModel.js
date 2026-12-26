@@ -116,7 +116,7 @@ function viabilitySummaryFor(settlement) {
 }
 
 /** The verdict in words as the maker's save drew it for a reader's page (`viewModel:viability`), never drawn again: a served record has no seed. @param {any} s */
-const servedVerdictOf = (s) => { const served = publicProseOf(s, 'viewModel:viability'); return typeof served?.summary === 'string' ? served.summary : ''; };
+const servedVerdictOf = (s) => { const served = /** @type {any} */ (publicProseOf(s, 'viewModel:viability')); return typeof served?.summary === 'string' ? served.summary : ''; };
 
 /** A crisis in the words of the surface that names it; a reader's page says it in the record's own words wherever it stands. */
 const crisisSaidAt = (surface, s, x, audience) => (audience === 'reader' ? x?.summary || null : crisisSummaryForSurface(x, s?.name, surface, undefined, pickKeyOf(s, s?.name), s));
