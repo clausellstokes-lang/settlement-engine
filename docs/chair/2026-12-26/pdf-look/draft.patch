@@ -1,0 +1,3183 @@
+diff --git a/src/pdf/SettlementPDF.jsx b/src/pdf/SettlementPDF.jsx
+index c2c5ca3820..7a40ed397c 100644
+--- a/src/pdf/SettlementPDF.jsx
++++ b/src/pdf/SettlementPDF.jsx
+@@ -21,6 +21,7 @@
+  *   narrativeMode  — true if the export should pull narrative content where
+  *                    available. Drives the Cover badge and chapter accents.
+  */
++import { PartContext, PartTitle } from './primitives/PageChrome.jsx';
+ import { Document } from '@react-pdf/renderer'; import { keepAsTyped } from '../domain/display/townPrinted.js';
+ import { Cover } from './sections/Cover.jsx';
+ import { TableOfContents } from './sections/TableOfContents.jsx';
+@@ -53,7 +54,7 @@ import { PDF_VARIANTS, shouldInclude, faithChapterVisible, dmRitesChapterVisible
+ const NOTED = new Set(['economics', 'services', 'power', 'defense', 'npcs', 'history', 'resources', 'viability']);
+ 
+ export function SettlementPDF({
+-  settlement,
++  settlement, extraPages = null,
+   aiSettlement = null,
+   aiDailyLife = null,
+   narrativeMode = false,
+@@ -99,7 +100,7 @@ export function SettlementPDF({
+   // a world calendar that no Date can express. react-pdf defaults this to
+   // `new Date()`, so leaving it unset made every export of one unchanged
+   // settlement differ in bytes. Null keeps that default: legacy callers unchanged.
+-  creationDate = null,
++  creationDate = null, sheetSize = 'A4',
+   // ⭐ THE MOUNTED STATE PROSE (owner order "impliment every fix", 2026-09-18) — the
+   // fifty-one sentence-rung dossier positions the SCREEN draws and this document carried
+   // none of, as `{ tab: { mount: paragraph } }`. Built by the CALLER
+@@ -183,23 +184,30 @@ export function SettlementPDF({
+     inc('resourcesProduction') && { key: 'resources', title: 'Resources' },
+     inc('powerStructure') && { key: 'power', title: 'Power' },
+     inc('defenseSecurity') && { key: 'defense', title: 'Defence' },
++    extraPages?.magic && { key: 'magic', title: 'Magic' },
+     inc('viabilityAssessment') && { key: 'viability', title: 'Outlook' },
+     inc('npcQuickRef') && { key: 'npcQuickRef', title: 'NPC quick reference' },
+     inc('notableNpcs') && { key: 'npcs', title: 'NPCs' },
+     inc('relationships') && relationshipsHold(vm.relationships) && { key: 'relationships', title: 'Relationships' },
+     inc('identityDailyLife') && { key: 'dailyLife', title: 'Daily life' },
+-    showTraditions && { key: 'traditions', title: 'Traditions' },
++    (showTraditions || extraPages?.traditions) && { key: 'traditions', title: 'Traditions' },
+     inc('historyFounding') && { key: 'history', title: 'History' },
+     showRumors && { key: 'rumors', title: rumorsHead },
+     showFaithWar && { key: 'faithWar', title: 'Faith and war' },
+     showTimeline && { key: 'timeline', title: 'Timeline' },
+     inc('aiAppendix') && { key: 'aiAppendix', title: 'Guidance' },
+   ].filter(Boolean).map((entry, i) => ({ ...entry, no: String(i + 1).padStart(2, '0'), page: () => pageOf.get(entry.key) }));
++  const PARTS = { Summary: ['overview', 'tonight', 'state', 'plotHooks'], Systems: ['institutions', 'services', 'economics', 'resources', 'power', 'defense', 'magic', 'viability'],
++    World: ['npcQuickRef', 'npcs', 'relationships', 'dailyLife', 'traditions', 'history', 'rumors', 'faithWar'], Notes: ['timeline', 'aiAppendix'] };
++  const parts = Object.entries(PARTS).map(([title, keys]) => ({ title, chapters: keys.map((k) => tocEntries.find((e) => e.key === k)).filter(Boolean) })).filter((p) => p.chapters.length);
++  const partOf = (title) => parts.find((p) => p.title === title) || null;
++  /** What a page's frame is told: the tab it stands under, its own name, and every tab there is. */
++  const under = (title, key) => ({ title, key, page: tocEntries.find((e) => e.key === key)?.title || '', parts, sheetSize });
+   /** What a chapter's head is handed: its number, and the ear for the page it begins on. */
+   const chapterOf = (key) => {
+     const entry = tocEntries.find((e) => e.key === key);
+     const note = NOTED.has(key) && useAi ? vm.ai?.narrativeNotes?.[key] : null; // the page's own passages, on a narrated copy alone (row 1458)
+-    return entry ? { no: entry.no, title: entry.title, note: typeof note === 'string' && note.trim() ? note : null, onPage: (n) => { if (!pageOf.has(key) || n < pageOf.get(key)) pageOf.set(key, n); } } : null;
++    return entry ? { key, no: entry.no, title: entry.title, note: typeof note === 'string' && note.trim() ? note : null, onPage: (n) => { pageOf.set(key, n); } } : null;
+   };
+   // A line that names a chapter by number asks here; a chapter that is not printed has none.
+   const chapterNo = (key) => Number(tocEntries.find((e) => e.key === key)?.no) || null;
+@@ -217,37 +225,38 @@ export function SettlementPDF({
+       creationDate={creationDate ? new Date(creationDate) : undefined}
+       subject={`Settlement dossier${useAi ? ' (narrated)' : ''}`}
+     >
+-      {inc('cover')               && <Cover                settlement={safe} narrativeMode={useAi} vm={vm} isFounder={isFounder} isAnonymous={isAnonymous} now={now} />}
+-      {inc('toc')                 && <TableOfContents      settlement={safe} narrativeMode={useAi} entries={tocEntries} />}
+-      {/* ⛔ ONE HOME PER EXPORT (STYLE-RULINGS-2 B4, the chair's ruling (2) of 2026-11-09): a variant
+-          without History (campaign_state) prints the tension descriptions and the historical
+-          character on the Overview in full; with it, the Overview carries their labels. */}
+-      {inc('overview')            && <Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} />}
+-      {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} audience={variantSpec.audience} />}
+-      {showState                  && <SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} />}
+-      {inc('plotHooks')           && <PlotHooks            settlement={safe} chapter={chapterOf('plotHooks')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {inc('services')            && <Services             settlement={safe} chapter={chapterOf('services')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {inc('institutions')        && <Institutions         settlement={safe} chapter={chapterOf('institutions')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
+-      {inc('economicsTrade')      && <EconomicsTrade       settlement={safe} chapter={chapterOf('economics')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {inc('resourcesProduction') && <ResourcesProduction  settlement={safe} chapter={chapterOf('resources')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {inc('powerStructure')      && <PowerStructure       settlement={safe} chapter={chapterOf('power')} narrativeMode={useAi} vm={vm} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} says={powerSays} />}
+-      {inc('defenseSecurity')     && <DefenseSecurity      settlement={safe} chapter={chapterOf('defense')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {inc('viabilityAssessment') && <ViabilityAssessment  settlement={safe} chapter={chapterOf('viability')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {inc('npcQuickRef')         && <NPCQuickRef          settlement={safe} chapter={chapterOf('npcQuickRef')} narrativeMode={useAi} vm={vm} />}
+-      {inc('notableNpcs')         && <NotableNPCs          settlement={safe} chapter={chapterOf('npcs')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} />}
+-      {inc('relationships') && relationshipsHold(vm.relationships) && <Relationships        settlement={safe} chapter={chapterOf('relationships')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} chapter={chapterOf('dailyLife')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+-      {showTraditions             && <Traditions           settlement={safe} chapter={chapterOf('traditions')} narrativeMode={useAi} vm={vm} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
+-      {inc('historyFounding')     && <HistoryFounding      settlement={safe} chapter={chapterOf('history')} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
+-      {showRumors                 && <TownRumors           settlement={safe} chapter={chapterOf('rumors')} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} />}
+-      {/* ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided,
+-          because `inc` lives here and no chapter can see the variant. Daily life carries it wherever the variant includes that chapter; `campaign_state`
+-          drops it and keeps this one, so there it is fed here instead. Never both. */}
+-      {showFaithWar               && <FaithWar             settlement={safe} chapter={chapterOf('faithWar')} narrativeMode={useAi} vm={vm} stateProse={inc('identityDailyLife') ? null : stateProse} />}
+-      {showTimeline               && <TimelineChapter      settlement={safe} chapter={chapterOf('timeline')} narrativeMode={useAi} vm={vm} />}
+-      {inc('aiAppendix')          && <AIAppendix           settlement={safe} chapter={chapterOf('aiAppendix')} narrativeMode={useAi} vm={vm} />}
++      {inc('cover') && <Cover sheetSize={sheetSize}                settlement={safe} narrativeMode={useAi} vm={vm} isFounder={isFounder} isAnonymous={isAnonymous} now={now} />}
++      {inc('toc') && <TableOfContents settlement={safe} narrativeMode={useAi} parts={parts} sheetSize={sheetSize} />}
++      {partOf('Summary') && <PartTitle part={partOf('Summary')} name={safe.name || 'Settlement'} pageOf={pageOf} sheetSize={sheetSize} art="public/print/title-summary.jpg" />}
++      {inc('overview') && <PartContext.Provider value={under('Summary', 'overview')}><Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} /></PartContext.Provider>}
++      {inc('tonightAtTheTable') && <PartContext.Provider value={under('Summary', 'tonight')}><TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} audience={variantSpec.audience} /></PartContext.Provider>}
++      {showState && <PartContext.Provider value={under('Summary', 'state')}><SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} /></PartContext.Provider>}
++      {inc('plotHooks') && <PartContext.Provider value={under('Summary', 'plotHooks')}><PlotHooks            settlement={safe} chapter={chapterOf('plotHooks')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {partOf('Systems') && <PartTitle part={partOf('Systems')} name={safe.name || 'Settlement'} pageOf={pageOf} sheetSize={sheetSize} art="public/print/title-systems.jpg" />}
++      {inc('institutions') && <PartContext.Provider value={under('Systems', 'institutions')}><Institutions         settlement={safe} chapter={chapterOf('institutions')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} /></PartContext.Provider>}
++      {inc('services') && <PartContext.Provider value={under('Systems', 'services')}><Services             settlement={safe} chapter={chapterOf('services')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {inc('economicsTrade') && <PartContext.Provider value={under('Systems', 'economics')}><EconomicsTrade       settlement={safe} chapter={chapterOf('economics')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {inc('resourcesProduction') && <PartContext.Provider value={under('Systems', 'resources')}><ResourcesProduction  settlement={safe} chapter={chapterOf('resources')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {inc('powerStructure') && <PartContext.Provider value={under('Systems', 'power')}><PowerStructure       settlement={safe} chapter={chapterOf('power')} narrativeMode={useAi} vm={vm} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} says={powerSays} /></PartContext.Provider>}
++      {inc('defenseSecurity') && <PartContext.Provider value={under('Systems', 'defense')}><DefenseSecurity      settlement={safe} chapter={chapterOf('defense')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {extraPages?.magic && <PartContext.Provider value={under('Systems', 'magic')}><MagicPage settlement={safe} chapter={chapterOf('magic')} page={extraPages.magic} /></PartContext.Provider>}
++      {inc('viabilityAssessment') && <PartContext.Provider value={under('Systems', 'viability')}><ViabilityAssessment  settlement={safe} chapter={chapterOf('viability')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {partOf('World') && <PartTitle part={partOf('World')} name={safe.name || 'Settlement'} pageOf={pageOf} sheetSize={sheetSize} art="public/print/title-world.jpg" />}
++      {inc('npcQuickRef') && <PartContext.Provider value={under('World', 'npcQuickRef')}><NPCQuickRef          settlement={safe} chapter={chapterOf('npcQuickRef')} narrativeMode={useAi} vm={vm} /></PartContext.Provider>}
++      {inc('notableNpcs') && <PartContext.Provider value={under('World', 'npcs')}><NotableNPCs          settlement={safe} chapter={chapterOf('npcs')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} /></PartContext.Provider>}
++      {inc('relationships') && relationshipsHold(vm.relationships) && <PartContext.Provider value={under('World', 'relationships')}><Relationships        settlement={safe} chapter={chapterOf('relationships')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {inc('identityDailyLife') && <PartContext.Provider value={under('World', 'dailyLife')}><IdentityDailyLife    settlement={safe} chapter={chapterOf('dailyLife')} narrativeMode={useAi} vm={vm} stateProse={stateProse} /></PartContext.Provider>}
++      {!showTraditions && extraPages?.traditions && <PartContext.Provider value={under('World', 'traditions')}><TraditionsPage settlement={safe} chapter={chapterOf('traditions')} page={extraPages.traditions} /></PartContext.Provider>}
++      {showTraditions && <PartContext.Provider value={under('World', 'traditions')}><Traditions           settlement={safe} chapter={chapterOf('traditions')} narrativeMode={useAi} vm={vm} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} /></PartContext.Provider>}
++      {inc('historyFounding') && <PartContext.Provider value={under('World', 'history')}><HistoryFounding      settlement={safe} chapter={chapterOf('history')} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} /></PartContext.Provider>}
++      {showRumors && <PartContext.Provider value={under('World', 'rumors')}><TownRumors           settlement={safe} chapter={chapterOf('rumors')} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} /></PartContext.Provider>}
++      {showFaithWar && <PartContext.Provider value={under('World', 'faithWar')}><FaithWar             settlement={safe} chapter={chapterOf('faithWar')} narrativeMode={useAi} vm={vm} stateProse={inc('identityDailyLife') ? null : stateProse} /></PartContext.Provider>}
++      {partOf('Notes') && <PartTitle part={partOf('Notes')} name={safe.name || 'Settlement'} pageOf={pageOf} sheetSize={sheetSize} art="public/print/title-notes.jpg" />}
++      {showTimeline && <PartContext.Provider value={under('Notes', 'timeline')}><TimelineChapter      settlement={safe} chapter={chapterOf('timeline')} narrativeMode={useAi} vm={vm} /></PartContext.Provider>}
++      {inc('aiAppendix') && <PartContext.Provider value={under('Notes', 'aiAppendix')}><AIAppendix           settlement={safe} chapter={chapterOf('aiAppendix')} narrativeMode={useAi} vm={vm} /></PartContext.Provider>}
+     </Document>
+   );
+ }
+ 
+ export default SettlementPDF;
++import { MagicPage, TraditionsPage } from './sections/DraftPages.jsx';
+diff --git a/src/pdf/lib/loraItalicWidths.json b/src/pdf/lib/loraItalicWidths.json
+new file mode 100644
+index 0000000000..2bafaa1eec
+--- /dev/null
++++ b/src/pdf/lib/loraItalicWidths.json
+@@ -0,0 +1 @@
++{"0":0.597,"1":0.354,"2":0.525,"3":0.545,"4":0.527,"5":0.523,"6":0.554,"7":0.452,"8":0.564,"9":0.552," ":0.263,"!":0.272,"\"":0.356,"#":0.808,"$":0.529,"%":0.873,"&":0.683,"'":0.199,"(":0.298,")":0.298,"*":0.513,"+":0.53,",":0.237,"-":0.483,".":0.232,"/":0.654,":":0.25,";":0.271,"<":0.53,"=":0.53,">":0.53,"?":0.473,"@":0.792,"A":0.631,"B":0.619,"C":0.686,"D":0.738,"E":0.619,"F":0.541,"G":0.753,"H":0.773,"I":0.333,"J":0.367,"K":0.667,"L":0.577,"M":0.917,"N":0.762,"O":0.788,"P":0.597,"Q":0.788,"R":0.625,"S":0.566,"T":0.636,"U":0.744,"V":0.665,"W":0.994,"X":0.652,"Y":0.641,"Z":0.612,"[":0.361,"]":0.361,"_":0.71,"a":0.548,"b":0.511,"c":0.473,"d":0.555,"e":0.477,"f":0.325,"g":0.518,"h":0.572,"i":0.324,"j":0.287,"k":0.52,"l":0.283,"m":0.876,"n":0.615,"o":0.521,"p":0.571,"q":0.518,"r":0.455,"s":0.428,"t":0.364,"u":0.593,"v":0.526,"w":0.801,"x":0.545,"y":0.514,"z":0.471,"’":0.196,"‘":0.211,"“":0.388,"”":0.372,"é":0.477,"ä":0.548,"ö":0.521,"ü":0.593,"ß":0.65,"è":0.477,"à":0.548}
+\ No newline at end of file
+diff --git a/src/pdf/lib/notesWord.json b/src/pdf/lib/notesWord.json
+new file mode 100644
+index 0000000000..a16e8cb33f
+--- /dev/null
++++ b/src/pdf/lib/notesWord.json
+@@ -0,0 +1 @@
++{"d":"M1.10 0.06Q0.86 0.06 0.74 -0.06Q0.62 -0.19 0.62 -0.43L0.62 -5.19Q0.62 -5.44 0.74 -5.57Q0.86 -5.70 1.06 -5.70Q1.25 -5.70 1.34 -5.64Q1.43 -5.57 1.56 -5.41L4.62 -1.43L4.42 -1.43L4.42 -5.22Q4.42 -5.45 4.54 -5.58Q4.66 -5.70 4.90 -5.70Q5.13 -5.70 5.25 -5.58Q5.37 -5.45 5.37 -5.22L5.37 -0.42Q5.37 -0.19 5.26 -0.06Q5.14 0.06 4.95 0.06Q4.77 0.06 4.66 -0.01Q4.55 -0.08 4.42 -0.24L1.37 -4.22L1.57 -4.22L1.57 -0.43Q1.57 -0.19 1.45 -0.06Q1.33 0.06 1.10 0.06ZM9.88 0.08Q9.06 0.08 8.45 -0.28Q7.84 -0.64 7.50 -1.29Q7.17 -1.94 7.17 -2.82Q7.17 -3.49 7.36 -4.02Q7.55 -4.55 7.91 -4.93Q8.26 -5.31 8.76 -5.52Q9.26 -5.72 9.88 -5.72Q10.70 -5.72 11.31 -5.36Q11.92 -5.01 12.25 -4.36Q12.59 -3.71 12.59 -2.83Q12.59 -2.17 12.40 -1.63Q12.21 -1.10 11.85 -0.71Q11.49 -0.33 10.99 -0.12Q10.49 0.08 9.88 0.08ZM9.88 -0.80Q10.40 -0.80 10.76 -1.04Q11.13 -1.28 11.32 -1.74Q11.52 -2.19 11.52 -2.82Q11.52 -3.78 11.09 -4.31Q10.66 -4.84 9.88 -4.84Q9.37 -4.84 9.00 -4.60Q8.63 -4.37 8.43 -3.92Q8.24 -3.46 8.24 -2.82Q8.24 -1.87 8.67 -1.34Q9.10 -0.80 9.88 -0.80ZM16.25 0.06Q16.00 0.06 15.87 -0.08Q15.74 -0.22 15.74 -0.46L15.74 -4.78L14.18 -4.78Q13.97 -4.78 13.86 -4.90Q13.74 -5.02 13.74 -5.22Q13.74 -5.42 13.86 -5.53Q13.97 -5.64 14.18 -5.64L18.32 -5.64Q18.53 -5.64 18.65 -5.53Q18.76 -5.42 18.76 -5.22Q18.76 -5.02 18.65 -4.90Q18.53 -4.78 18.32 -4.78L16.76 -4.78L16.76 -0.46Q16.76 -0.22 16.64 -0.08Q16.51 0.06 16.25 0.06ZM20.64 0.00Q20.38 0.00 20.24 -0.14Q20.10 -0.28 20.10 -0.54L20.10 -5.10Q20.10 -5.36 20.24 -5.50Q20.38 -5.64 20.64 -5.64L23.50 -5.64Q23.70 -5.64 23.81 -5.54Q23.91 -5.43 23.91 -5.24Q23.91 -5.04 23.81 -4.93Q23.70 -4.82 23.50 -4.82L21.08 -4.82L21.08 -3.27L23.32 -3.27Q23.53 -3.27 23.63 -3.17Q23.74 -3.06 23.74 -2.86Q23.74 -2.66 23.63 -2.56Q23.53 -2.46 23.32 -2.46L21.08 -2.46L21.08 -0.82L23.50 -0.82Q23.70 -0.82 23.81 -0.71Q23.91 -0.61 23.91 -0.41Q23.91 -0.21 23.81 -0.10Q23.70 0.00 23.50 0.00ZM27.57 0.08Q27.22 0.08 26.86 0.03Q26.51 -0.02 26.20 -0.13Q25.89 -0.24 25.64 -0.40Q25.50 -0.50 25.44 -0.63Q25.38 -0.77 25.40 -0.90Q25.42 -1.03 25.51 -1.13Q25.59 -1.23 25.72 -1.26Q25.85 -1.28 26.00 -1.18Q26.35 -0.98 26.74 -0.88Q27.14 -0.78 27.57 -0.78Q28.20 -0.78 28.49 -1.00Q28.78 -1.21 28.78 -1.54Q28.78 -1.82 28.57 -1.98Q28.37 -2.14 27.87 -2.25L26.99 -2.43Q26.23 -2.59 25.86 -2.97Q25.49 -3.35 25.49 -3.98Q25.49 -4.37 25.65 -4.69Q25.81 -5.01 26.10 -5.24Q26.39 -5.47 26.80 -5.60Q27.20 -5.72 27.69 -5.72Q28.17 -5.72 28.60 -5.60Q29.03 -5.48 29.38 -5.25Q29.50 -5.16 29.55 -5.03Q29.59 -4.90 29.57 -4.78Q29.54 -4.66 29.46 -4.57Q29.37 -4.48 29.24 -4.46Q29.10 -4.45 28.94 -4.54Q28.64 -4.71 28.34 -4.78Q28.03 -4.86 27.68 -4.86Q27.31 -4.86 27.05 -4.75Q26.78 -4.65 26.64 -4.46Q26.50 -4.27 26.50 -4.02Q26.50 -3.73 26.70 -3.56Q26.89 -3.38 27.35 -3.29L28.22 -3.10Q29.02 -2.94 29.40 -2.58Q29.79 -2.22 29.79 -1.62Q29.79 -1.23 29.64 -0.92Q29.48 -0.61 29.19 -0.38Q28.90 -0.16 28.49 -0.04Q28.08 0.08 27.57 0.08Z","width":30.81}
+\ No newline at end of file
+diff --git a/src/pdf/lib/personPage.js b/src/pdf/lib/personPage.js
+new file mode 100644
+index 0000000000..5b3387bbac
+--- /dev/null
++++ b/src/pdf/lib/personPage.js
+@@ -0,0 +1,2 @@
++/** Which sheet each person's own entry stands on, told as the document is laid out, for the quick list. @type {Map<string, number>} */
++export const PERSON_PAGE = new Map();
+diff --git a/src/pdf/primitives/Callout.jsx b/src/pdf/primitives/Callout.jsx
+index ea08bcead8..03a9803299 100644
+--- a/src/pdf/primitives/Callout.jsx
++++ b/src/pdf/primitives/Callout.jsx
+@@ -21,9 +21,10 @@ export function Callout({ tone = 'gold', title, kicker, children }) {
+         </Text>
+       )}
+       {title && (
+-        <Text minPresenceAhead={24} style={{ ...type.section, color: accent, fontSize: pt['13'], marginBottom: 4 }}>
+-          {title}
+-        </Text>
++        <View minPresenceAhead={40} style={{ marginTop: 9, marginBottom: 4 }}>
++          <View style={{ height: 0.75, backgroundColor: palette.ink, marginBottom: 7 }} />
++          <Text style={type.sub}>{title}</Text>
++        </View>
+       )}
+       {children}
+     </View>
+diff --git a/src/pdf/primitives/CardVoice.jsx b/src/pdf/primitives/CardVoice.jsx
+index a9942c11d8..6daf8b2618 100644
+--- a/src/pdf/primitives/CardVoice.jsx
++++ b/src/pdf/primitives/CardVoice.jsx
+@@ -44,9 +44,7 @@ export default function CardVoice({ quotes, kind, id, byline = true }) {
+   if (!q) return null;
+   return (
+     <View style={{ marginTop: 2 }}>
+-      <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35, fontStyle: 'italic' }}>{`“${q.text}”`}</Text>
+-      {/* R3-8: the attribution is a BYLINE on its own line, `Name, role`, no dash; the screen's slot says the same words */}
+-      {byline && <Text style={type.caption}>{q.role ? `${q.name}, ${q.role}` : q.name}</Text>}
++      <Text style={{ ...type.small, fontStyle: 'italic' }}>{`“${q.text}”`}{byline ? <Text style={{ fontStyle: 'normal', color: palette.faint }}>{`  ${q.role ? `${q.name}, ${q.role}` : q.name}`}</Text> : null}</Text>
+     </View>
+   );
+ }
+@@ -62,11 +60,8 @@ export function CardRoots({ lines, id }) {
+   if (!lines || typeof lines !== 'object' || !id || !Object.hasOwn(lines, id)) return null;
+   const { roots = null, bond = null } = lines[id] || {};
+   if (!roots && !bond) return null;
+-  const style = { ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35 };
++  const style = type.small;
+   return (
+-    <View style={{ marginTop: 2 }}>
+-      {roots ? <Text style={style}>{roots}</Text> : null}
+-      {bond ? <Text style={style}>{bond}</Text> : null}
+-    </View>
++    <Text style={{ ...style, marginTop: 1 }}>{[roots, bond].filter(Boolean).join(' ')}</Text>
+   );
+ }
+diff --git a/src/pdf/primitives/Dense.jsx b/src/pdf/primitives/Dense.jsx
+index 450cefca80..cd202907cd 100644
+--- a/src/pdf/primitives/Dense.jsx
++++ b/src/pdf/primitives/Dense.jsx
+@@ -21,7 +21,7 @@
+ import React from 'react';
+ import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
+ import { type, palette, space, pt } from '../theme.js';
+-import { EditableText, EditableProse } from './Editable.jsx';
++import { EditableText, EditableProse } from './Editable.jsx'; import { GroupHead } from './Heading.jsx'; import { PartContext } from './PageChrome.jsx';
+ import { proseToPlainText } from './ProseText.jsx';
+ import { stripZwnj, safe, oneCapital } from '../lib/format.js';
+ 
+@@ -55,117 +55,66 @@ export function SafeText({ children, ...props }) {
+ // prints (row 1477). `chapter.note` is the passage a narration wrote for the page of that name
+ // (row 1458). `eyebrow` stands for a caller with a number of its own.
+ export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
+-  const no = chapter?.no || eyebrow;
++  const part = React.useContext(PartContext);
++  const first = Boolean(part);
+   const band = (
+-    <View
+-      style={{
+-        marginBottom: space.sm,
+-        paddingBottom: 4,
+-        borderBottom: `0.6pt solid ${accent || palette.gold}`,
+-        flexDirection: 'row',
+-        alignItems: 'baseline',
+-        justifyContent: 'space-between',
+-      }}
+-      wrap={false}
+-    >
+-      <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
++    <GroupHead ahead={150} style={{ marginTop: first ? 0 : 34, marginBottom: 9 }}>
++      <View id={chapter?.key ? `chapter-${chapter.key}` : undefined} style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+         {chapter?.onPage && <View render={({ pageNumber }) => { chapter.onPage(pageNumber); return null; }} />}
+-        {no && (
+-          <Text style={{ ...type.label, color: accent || palette.gold, marginRight: 8, fontSize: pt['10'] }}>
+-            {up(no)}
+-          </Text>
+-        )}
+-        <Text style={{ ...type.section, color: palette.ink, fontSize: pt['16'] }}>{val(title)}</Text>
++        <Text style={{ ...type.page_head, flex: 1 }}>{val(title)}</Text>
++        {sub && <Text style={{ ...type.italic, color: palette.muted, paddingBottom: 3 }}>{val(sub)}</Text>}
+       </View>
+-      {sub && (
+-        <Text style={{ ...type.caption, color: palette.muted, fontStyle: 'italic' }}>{val(sub)}</Text>
+-      )}
+-    </View>
++      <View style={{ height: 1.1, backgroundColor: palette.second, marginTop: 5 }} />
++      <View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4 }} />
++    </GroupHead>
+   );
+   if (!chapter?.note) return band;
+   return (
+     <>
+       {band}
+       <View style={{ marginBottom: space.sm }}>
+-        <Text minPresenceAhead={24} style={{ ...type.label, color: palette.ai, fontSize: pt['10'], marginBottom: 3 }}>Narrated</Text>
++        <Text minPresenceAhead={24} style={{ ...type.label, color: palette.ai, marginBottom: 3 }}>Narrated</Text>
+         <Text style={{ ...type.prose, fontStyle: 'italic' }}>{val(proseToPlainText(chapter.note))}</Text>
+       </View>
+     </>
+   );
+ }
+ 
++/** Rows of a fact and its value, a hairline between them, as the site lists them. */
++export function Ledger({ rows, labelWidth = 118 }) {
++  const list = (rows || []).filter((r) => r && (r.value || r.after));
++  if (!list.length) return null;
++  return (
++    <View style={{ marginBottom: 8 }}>
++      {list.map((r, i) => (
++        <View key={r.label} wrap={false} style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 2.4, borderBottom: i < list.length - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
++          <Text style={{ ...type.label, width: labelWidth, paddingRight: 8, paddingTop: 1.97 }}>{`${r.label}:`}</Text>
++<Text style={{ ...type.body, ...(r.of != null ? { width: 84 } : { flex: 1 }) }}><Text style={{ fontWeight: 700, color: palette.ink }}>{val(r.value)}</Text>{r.after ? <Text>{val(r.after)}</Text> : null}</Text>{r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} /></View> : null}
++        </View>
++      ))}
++    </View>
++  );
++}
++
+ // ── ChapterHeadline: single-line insight that sits under the ChapterBand ────
+ // Lets a DM scan the chapter title + headline together to decide whether to
+ // flip past or read deeper. `tone` is still handed by the chapters; the line is plain ink
+ // on the page, with no bar and no ground (row 1472).
+ export function ChapterHeadline({ children }) {
+   if (!children) return null;
+-  return (
+-    <View
+-      style={{
+-        flexDirection: 'row',
+-        alignItems: 'flex-start',
+-        marginBottom: space.sm,
+-      }}
+-      wrap={false}
+-    >
+-      <Text
+-        style={{
+-          fontFamily: 'Lora',
+-          fontSize: pt['9.5'],
+-          fontStyle: 'italic',
+-          color: palette.second,
+-          flex: 1,
+-          lineHeight: 1.35,
+-        }}
+-      >
+-        {typeof children === 'string' ? stripZwnj(children) : children}
+-      </Text>
+-    </View>
+-  );
++  return <Text style={{ ...type.italic, marginBottom: 7 }}>{typeof children === 'string' ? stripZwnj(children) : children}</Text>;
+ }
+ 
+ // ── StatStrip: row of mini-stats ────────────────────────────────────────────
+-export function StatStrip({ stats, marginBottom = space.sm }) {
++export function StatStrip({ stats, marginBottom = 8 }) {
+   if (!stats?.length) return null;
+   return (
+-    <View
+-      style={{
+-        flexDirection: 'row',
+-        borderBottom: `0.4pt solid ${palette.border}`,
+-        marginBottom,
+-      }}
+-      wrap={false}
+-    >
++    <View style={{ flexDirection: 'row', borderBottom: `0.5pt solid ${palette.border}`, borderTop: `0.5pt solid ${palette.border}`, marginBottom, marginTop: 4 }} wrap={false}>
+       {stats.map((s, i) => (
+-        <View
+-          key={`s-${i}`}
+-          style={{
+-            flex: s.flex || 1,
+-            paddingRight: 8,
+-            paddingVertical: 5,
+-          }}
+-        >
+-          {/* RUNG 2: the NAME of the figure beneath it. `label_plain` drops the capitals
+-              and the tracking that served them; the 19 labels its four callers pass are
+-              written as words at the call sites. */}
+-          <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['7'] }}>{up(s.label)}</Text>
+-          <Text
+-            style={{
+-              fontFamily: 'Lora',
+-              fontSize: s.large ? 13 : 11,
+-              fontWeight: 700,
+-              color: s.tone ? palette[s.tone] || palette.ink : palette.ink,
+-              marginTop: 1,
+-            }}
+-          >
+-            {s.value === 0 || s.value ? val(s.value) : '–'}
+-          </Text>
+-          {s.sublabel && (
+-            <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'], marginTop: 1 }}>
+-              {val(s.sublabel)}
+-            </Text>
+-          )}
++        <View key={`s-${i}`} style={{ flex: s.flex || Math.max(String(s.label).length * 1.15, Math.min(String(s.value ?? '').length, 17)), paddingRight: 8, paddingVertical: 5 }}>
++          <Text style={type.label}>{up(s.label)}</Text>
++          <Text style={{ ...type.body_em, marginTop: 1 }}>{s.value === 0 || s.value ? val(s.value) : '–'}</Text>
++          {s.sublabel && <Text style={{ ...type.caption, marginTop: 1 }}>{val(s.sublabel)}</Text>}
+         </View>
+       ))}
+     </View>
+@@ -187,8 +136,8 @@ export function KeyValRow({ pairs, separator = ' · ', style }) {
+             </Text>
+           )}
+           <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'] }}>
+-            <Text style={{ color: palette.faint }}>{up(p.label)}</Text>
+-            <Text style={{ color: palette.ink, fontWeight: 700 }}>{val(` ${p.value}`)}</Text>
++            <Text style={type.label_plain}>{up(p.label)}</Text>
++            <Text style={{ color: palette.second }}>{val(` ${p.value}`)}</Text>
+           </Text>
+         </React.Fragment>
+       ))}
+@@ -355,7 +304,7 @@ export function Tag({ tone = 'muted', children }) {
+         marginBottom: 2,
+       }}
+     >
+-      <Text style={{ ...type.pill, fontSize: pt['8'], color: fg }}>{typeof children === 'string' ? oneCapital(up(children)) : children}</Text>
++      <Text style={{ ...type.pill, color: fg }}>{typeof children === 'string' ? oneCapital(up(children)) : children}</Text>
+     </View>
+   );
+ }
+@@ -371,3 +320,68 @@ export default {
+   ChapterBand, ChapterHeadline, StatStrip, KeyValRow, TwoCol, ThreeCol,
+   BulletList, FieldRow, InlineMeta, GoldRule, HairRule, Tag,
+ };
++
++/** The little ruler the site sets beside a reading: a line with five marks, and thick as far as the reading goes. */
++export function Ruler({ value = 0, max = 100, width = 62 }) {
++  const share = Math.max(0, Math.min(1, (Number(value) || 0) / max));
++  return (
++    <Svg width={width} height={9} viewBox={`0 0 ${width} 9`}>
++      <SvgLine x1={0} y1={6.6} x2={width} y2={6.6} strokeWidth={0.6} stroke={palette.muted} />
++      {[0, 0.25, 0.5, 0.75, 1].map((k) => <SvgLine key={k} x1={0.3 + k * (width - 0.6)} y1={2.6} x2={0.3 + k * (width - 0.6)} y2={6.6} strokeWidth={0.6} stroke={palette.muted} />)}
++      <SvgRect x={0} y={5.6} width={share * width} height={2} fill={palette.ink} />
++    </Svg>
++  );
++}
++
++/** A register's column heads: small brown capitals over a ruled line. @param {{ cells: Array<[string, any]> }} props each head and its column's own style */
++export function RegisterHead({ cells }) {
++  return (
++    <View style={{ flexDirection: 'row', borderBottom: `0.75pt solid ${palette.muted}`, paddingBottom: 2, marginTop: 4 }}>
++      {cells.map(([name, style]) => <Text key={name} style={{ ...type.label, color: palette.muted, fontSize: 7.4, ...style }}>{name}</Text>)}
++    </View>
++  );
++}
++
++/** One-word facts in columns across the whole page, read down each, as the site sets them: the label at the left, its word at the right. */
++export function FactColumns({ rows, columns = 3 }) {
++  const list = rows.filter((r) => r && r.value); const per = Math.ceil(list.length / columns);
++  return (
++    <View style={{ flexDirection: 'row', marginBottom: 8 }}>
++      {Array.from({ length: columns }, (_, c) => (
++        <View key={c} style={{ flex: 1, marginRight: c < columns - 1 ? 18 : 0 }}>
++          {list.slice(c * per, (c + 1) * per).map((r) => (
++            <View key={r.label} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: columns > 2 ? 4 : 2.6, borderBottom: `0.5pt solid ${palette.border}` }}>
++              <Text style={{ ...type.label, letterSpacing: 0.5, flex: 1, paddingTop: 1.97, paddingRight: 6 }}>{`${r.label}:`}</Text>
++              {columns > 2 ? <Text style={{ ...type.body, color: palette.ink }}>{val(r.value)}</Text> : <><Text style={{ ...type.body, color: palette.ink, fontWeight: 700, width: r.of != null ? 58 : undefined }}>{val(r.value)}</Text>{r.of != null ? <View style={{ marginTop: 3 }}><Ruler value={r.of} width={52} /></View> : null}</>}
++            </View>
++          ))}
++        </View>
++      ))}
++    </View>
++  );
++}
++
++/** Words in columns, read down each: a list of goods or grounds, as the page sets it. */
++export function WordColumns({ items, columns = 3, style = undefined }) {
++  const per = Math.ceil(items.length / columns);
++  return (
++    <View style={{ flexDirection: 'row', ...style }}>
++      {Array.from({ length: columns }, (_, c) => (
++        <View key={c} style={{ flex: 1, paddingRight: c < columns - 1 ? 12 : 0 }}>
++          {items.slice(c * per, (c + 1) * per).map((w, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{w}</Text>)}
++        </View>
++      ))}
++    </View>
++  );
++}
++
++/** A group and its name: the red name in a column of its own at the left, what belongs to it beside it, a hairline between two. */
++export function LabelBlock({ label, first = false, children, labelWidth = 118, wrap = false }) {
++  return (
++    <View wrap={wrap} style={{ flexDirection: 'row', paddingVertical: 4.6, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
++      <Text style={{ ...type.label, width: labelWidth, paddingRight: 12, paddingTop: 3, letterSpacing: 0.6 }}>{label}</Text>
++      <View style={{ flex: 1 }}>{children}</View>
++    </View>
++  );
++}
++import { Svg, Line as SvgLine, Rect as SvgRect } from '@react-pdf/renderer';
+diff --git a/src/pdf/primitives/Heading.jsx b/src/pdf/primitives/Heading.jsx
+index faa606a512..f22b363452 100644
+--- a/src/pdf/primitives/Heading.jsx
++++ b/src/pdf/primitives/Heading.jsx
+@@ -16,7 +16,7 @@ import { type, palette, space } from '../theme.js';
+ import { oneCapital } from '../lib/format.js';
+ 
+ /** The room, in points, a heading keeps under it before the page may end. */
+-export const HEADING_AHEAD = 48;
++export const HEADING_AHEAD = 64;
+ 
+ /**
+  * What opens a group: under it `ahead` points must be free, else it goes to the next page with what follows. The renderer moves a piece only
+@@ -35,14 +35,13 @@ const LEVELS = {
+   4: type.sub_alt,
+ };
+ 
+-export function Heading({ level = 2, children, color, eyebrow, marginTop = space.md, marginBottom = space.sm, ahead = HEADING_AHEAD }) {
++export function Heading({ level = 2, children, color, eyebrow, marginTop = 11, marginBottom = 5, ahead = HEADING_AHEAD, line = true }) {
+   const baseStyle = LEVELS[level] || type.section;
+-  const style = color ? { ...baseStyle, color } : baseStyle;
++  const style = color && level > 3 ? { ...baseStyle, color } : baseStyle;
+   return (
+-    <GroupHead ahead={ahead} style={{ marginTop, marginBottom }}>
+-      {eyebrow && (
+-        <Text style={{ ...type.sub_alt, color: palette.muted, marginBottom: 2 }}>{eyebrow}</Text>
+-      )}
++    <GroupHead ahead={ahead} style={{ marginTop: Math.max(line ? 11 : 0, marginTop), marginBottom: Math.max(4, marginBottom) }}>
++      {level <= 3 && line && <View style={{ height: 0.75, backgroundColor: palette.ink, marginBottom: 7 }} />}
++      {eyebrow && <Text style={{ ...type.sub_alt, marginBottom: 2 }}>{eyebrow}</Text>}
+       <Text style={style}>{typeof children === 'string' ? oneCapital(children) : children}</Text>
+     </GroupHead>
+   );
+diff --git a/src/pdf/primitives/HouseCountersealSeal.jsx b/src/pdf/primitives/HouseCountersealSeal.jsx
+index 8fe6a3bea5..bb13c23058 100644
+--- a/src/pdf/primitives/HouseCountersealSeal.jsx
++++ b/src/pdf/primitives/HouseCountersealSeal.jsx
+@@ -31,12 +31,12 @@ export function countersealEmblemName(seed) {
+  * @param {number} [props.size=14]
+  * @param {'light'|'dark'} [props.mode='light']
+  */
+-export function HouseCountersealSeal({ seed, size = 14, mode = 'light' }) {
++export function HouseCountersealSeal({ seed, size = 14, mode = 'light', ink = null }) {
+   if (!seed) return null;
+   const name = countersealEmblemName(seed);
+   const nodes = EMBLEM_PATHS[name];
+   if (!nodes) return null;
+-  const p = devicePalette(mode);
++  const p = ink ? { ink } : devicePalette(mode);
+   const strokeCommon = { fill: 'none', stroke: p.ink, strokeLineCap: 'round', strokeLineJoin: 'round' };
+   return (
+     <Svg width={size} height={size} viewBox={`0 0 ${EMBLEM_VIEWBOX} ${EMBLEM_VIEWBOX}`}>
+diff --git a/src/pdf/primitives/PageChrome.jsx b/src/pdf/primitives/PageChrome.jsx
+index 8bf440df96..f4a69ca111 100644
+--- a/src/pdf/primitives/PageChrome.jsx
++++ b/src/pdf/primitives/PageChrome.jsx
+@@ -1,87 +1,127 @@
+ /**
+- * PageChrome — wraps a Page with consistent header / footer / page-number.
+- *
+- * Every interior page in the dossier (everything except the cover) is built
+- * by passing children to <PageChrome>. It renders an absolute-positioned
+- * header (settlement name + edition badge) and footer (brand + page X / Y)
+- * inside the marginTop / marginBottom regions of the page, leaving the body
+- * area free for section content.
+- *
+- * The narrativeMode flag swaps the right-hand header chip for a slate
+- * "Narrated" tag so a quick fan of the printed copy reads at-a-glance which
+- * pages came from the AI lens vs raw data.
++ * PageChrome: a page's frame. Every page of the dossier is a page of its own here too: it starts at the
++ * top of a new sheet, says at its head which settlement and which tab it belongs to, and the four tab names there can be pressed on a screen.
+  */
+-import { Page, View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
+-import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
++import React from 'react';
++import { Page, View, Image, Link, Canvas } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
++import { sheet, palette, type, page as pageGeo, SIZE } from '../theme.js';
++import { HouseCountersealSeal } from './HouseCountersealSeal.jsx';
++import { BRAND_SEAL_PNG } from '../assets/brandSeal.js';
++import NOTES_WORD from '../lib/notesWord.json';
+ 
+-// ⛔ A FIXED TEXT CARRIES NO lineHeight (LANDING-7 lane C, 2026-11-06). @react-pdf/layout
+-// re-resolves a page's ALREADY-resolved styles on every relayout of a page split
+-// (relayoutPage → resolvePageStyles), and a resolved lineHeight is a bare number, so each
+-// pass multiplies it by the fontSize again. A body node passes through a few relayouts; a
+-// FIXED node is carried to every page of the chapter and compounds without bound —
+-// `type.caption`'s 1.35 became 10.8 on page 1, 3.5e5 on page 2, ×64 a page after, and
+-// 6.4e21 on page 11, where pdfkit refused the footer's border ("unsupported number"), so no
+-// chapter of eleven pages or more could print (the metropolis Institutions chapter). The
+-// footer is one line, so the font's own leading is the right one: the caption's family and
+-// size, nothing to re-multiply. Pinned by tests/pdf/pageChromeFixedLeading.test.jsx.
+-const FOOTER_TEXT = { fontFamily: type.caption.fontFamily, fontSize: type.caption.fontSize, color: palette.faint };
++export const PartContext = React.createContext(null);
++const H = pageGeo.A4.marginH;
++// a fixed text carries no lineHeight (the renderer multiplies it at every relayout)
++const HEAD = { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.muted };
++const FOOT = { fontFamily: 'Nunito', fontSize: SIZE.label, color: palette.faint };
+ 
+-export function PageChrome({ settlement, narrativeMode = false, children, ...pageProps }) {
+-  const name = settlement?.name || 'Settlement';
++export function Foot() {
++  return (
++    <View fixed style={{ position: 'absolute', bottom: 21, left: H, right: H, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
++      <View style={{ flexDirection: 'row', alignItems: 'center' }}><Image src={BRAND_SEAL_PNG} style={{ height: 16, marginRight: 5 }} /><Text style={FOOT}>SettlementForge</Text></View>
++      <Text style={FOOT} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
++    </View>
++  );
++}
+ 
++/**
++ * The leaf a sheet stands on. In a bound book of vellum the yellower hair side always faces a hair side and the paler flesh side a flesh side, so
++ * two sheets that lie open together match and the next two differ. Four leaves, turned about for the left hand, give every sheet another than its neighbour.
++ */
++const LEAF = 'public/print/leaf-'; // DRAFT: read from the disk, so only node draws it
++export function Leaf() {
+   return (
+-    <Page size={pageGeo.A4.size} style={sheet.page} wrap {...pageProps}>
+-      {/* ── Fixed header ──────────────────────────────────────────────── */}
+-      <View
+-        fixed
+-        style={{
+-          position: 'absolute',
+-          top: 22,
+-          left: pageGeo.A4.marginH,
+-          right: pageGeo.A4.marginH,
+-          flexDirection: 'row',
+-          alignItems: 'center',
+-          justifyContent: 'space-between',
+-          borderBottom: `0.5pt solid ${palette.border}`,
+-          paddingBottom: 6,
+-        }}
+-      >
+-        <Text style={{ ...type.label, color: palette.muted }}>{name}</Text>
+-        {narrativeMode ? (
+-          <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ai }}>Narrated</Text>
+-        ) : (
+-          <Text style={{ ...type.label, color: palette.faint, fontSize: pt['8'] }}>
+-            Settlement dossier
+-          </Text>
+-        )}
+-      </View>
++    <View fixed style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} render={({ pageNumber }) => {
++      const right = pageNumber % 2 === 1; const opening = Math.floor(pageNumber / 2); const n = Math.floor(opening / 2) % 2;
++      return <Image src={`${LEAF}${opening % 2 ? 'hair' : 'flesh'}-${(right ? n : 1 - n) + 1}.jpg`} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, ...(right ? {} : { transform: 'scale(-1, 1)' }) }} />;
++    }} />
++  );
++}
+ 
+-      {/* ── Page body ─────────────────────────────────────────────────── */}
+-      {children}
++const TABS = ['Summary', 'Systems', 'World', 'Notes'];
++/** The head every page carries: whose dossier it is, the page's name from its second sheet on, and the tabs with the one it stands under. */
++export function RunningHead({ name, title, part, parts }) {
++  const line = `0.7pt solid ${palette.ink}`; const word = { ...type.label, fontSize: 7.4 };
++  return (
++    <View fixed style={{ position: 'absolute', top: 21, left: H, right: H, height: 21, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'stretch' }}>
++      <View style={{ flex: 1, justifyContent: 'flex-end', borderBottom: line }}><Text style={{ ...HEAD, fontWeight: 700, color: palette.ink, marginBottom: 5 }} render={({ subPageNumber }) => (subPageNumber > 1 && title ? `${name} · ${title}, continued` : name)} /></View>
++      <View style={{ flexDirection: 'row', alignItems: 'stretch' }}>
++        {TABS.filter((t) => parts.some((p) => p.title === t)).map((t) => (t === part
++          ? <View key={t} style={{ borderTop: line, borderLeft: line, borderRight: line, justifyContent: 'flex-end', paddingHorizontal: 9, paddingBottom: 5.7 }}><Text style={{ ...word, color: palette.ink, fontWeight: 800 }}>{t}</Text></View>
++          : <Link key={t} src={`#part-${t}`} style={{ textDecoration: 'none', justifyContent: 'flex-end', paddingHorizontal: 9, paddingBottom: 5, borderBottom: line }}><Text style={{ ...word, color: palette.faint }}>{t}</Text></Link>))}
++      </View>
++    </View>
++  );
++}
+ 
+-      {/* ── Fixed footer ──────────────────────────────────────────────── */}
+-      <View
+-        fixed
+-        style={{
+-          position: 'absolute',
+-          bottom: 24,
+-          left: pageGeo.A4.marginH,
+-          right: pageGeo.A4.marginH,
+-          flexDirection: 'row',
+-          justifyContent: 'space-between',
+-          alignItems: 'center',
+-          borderTop: `0.5pt solid ${palette.border}`,
+-          paddingTop: 6,
+-        }}
+-      >
+-        <Text style={FOOTER_TEXT}>SettlementForge</Text>
+-        <Text
+-          style={FOOTER_TEXT}
+-          render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+-        />
++/** A tab's title page: its name in the middle of a whole sheet, and under it the pages that belong to it, each with its number. */
++export function PartTitle({ part, name, pageOf, sheetSize = 'A4', art }) {
++  const W = sheetSize === 'LETTER' ? 612 : 595.28; const HGT = sheetSize === 'LETTER' ? 792 : 841.89;
++  const rows = part.chapters.length; const block = 118 + rows * 23;
++  return (
++    <Page size={sheetSize} style={{ backgroundColor: palette.card, padding: 0 }} id={`part-${part.title}`}>
++      <View style={{ height: HGT - 1 }}>
++      <Image src={art} style={{ position: 'absolute', top: 0, left: 0, width: W + 1, height: HGT + 1 }} />
++      <View style={{ position: 'absolute', top: (HGT - block) / 2, left: 0, right: 0, alignItems: 'center' }}>
++        <HouseCountersealSeal seed={name} size={20} ink={palette.muted} />
++        <Text style={{ ...type.label, marginTop: 9 }}>{name}</Text>
++        <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: 46, color: palette.ink, marginTop: 2 }}>{part.title}</Text>
++        <View style={{ width: 268, marginTop: 10 }}>
++          <View style={{ height: 1.1, backgroundColor: palette.second }} /><View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4 }} />
++          {part.chapters.map((c, i) => (
++            <Link key={c.key} src={`#chapter-${c.key}`} style={{ textDecoration: 'none' }}>
++              <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4.5, borderBottom: i < rows - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
++                <Text style={{ fontFamily: 'Lora', fontSize: 11, color: palette.second }}>{c.title}</Text>
++                <Text style={{ fontFamily: 'Lora', fontSize: 11, color: palette.second, width: 40, textAlign: 'right' }} render={() => (pageOf.get(c.key) ? `${pageOf.get(c.key)}` : '')} />
++              </View>
++            </Link>
++          ))}
++        </View>
++      </View>
+       </View>
+     </Page>
+   );
+ }
+ 
++/** What a page leaves free on its last sheet: under the page's own rule the word Notes and dotted lines to write on. Too little room stays bare. */
++export function RuledRest() {
++  return (
++    <Canvas style={{ flexGrow: 1 }} paint={(painter, width, height) => {
++      const top = 15; const first = top + 38; const step = 21;
++      if (height < first + 3 * step) return null;
++      painter.moveTo(0, top).lineTo(width, top).lineWidth(0.75).strokeColor(palette.ink).stroke();
++      painter.save().translate(0, top + 14).path(NOTES_WORD.d).fill(palette.gold).restore();
++      painter.save(); for (let y = first; y <= height - 6; y += step) painter.moveTo(0, y).lineTo(width, y).lineWidth(0.7).dash(0.7, { space: 2.9 }).strokeColor('#8F7B54').stroke(); painter.restore();
++      return null;
++    }} />
++  );
++}
++
++/**
++ * What a list says again at the head of a sheet it runs on to: its column heads, or the name of its group. `of` is the list's own name, `k` the
++ * row's place in it; the row before it stood on another sheet, so the reader is told again what he is reading.
++ */
++const STOOD = new Map();
++export function movedOn(of, k, pageNumber) {
++  if (!STOOD.has(of)) STOOD.set(of, []);
++  const list = STOOD.get(of); const before = list[k - 1]; list[k] = pageNumber;
++  return k > 0 && before != null && before !== pageNumber;
++}
++export function Again({ of, k, children }) {
++  return <View render={({ pageNumber }) => (movedOn(of, k, pageNumber) ? children : null)} />;
++}
++
++export function PageChrome({ settlement, narrativeMode = false, children, ...pageProps }) {
++  const part = React.useContext(PartContext);
++  return (
++    <Page size={part?.sheetSize || pageGeo.A4.size} style={sheet.page} wrap {...pageProps}>
++      <Leaf />
++      {part && <RunningHead name={settlement?.name || 'Settlement'} title={part.page} part={part.title} parts={part.parts} />}
++      {children}
++      <RuledRest />
++      <Foot />
++    </Page>
++  );
++}
++
+ export default PageChrome;
+diff --git a/src/pdf/primitives/Pill.jsx b/src/pdf/primitives/Pill.jsx
+index 6e432322c7..8a73d1cbf7 100644
+--- a/src/pdf/primitives/Pill.jsx
++++ b/src/pdf/primitives/Pill.jsx
+@@ -20,7 +20,7 @@ export function Pill({ tone = 'muted', children, large = false }) {
+         marginBottom: 2,
+       }}
+     >
+-      <Text style={{ ...type.pill, fontSize: large ? 9.5 : 8.5, color: fg }}>{text}</Text>
++      <Text style={{ ...type.pill, color: fg }}>{text}</Text>
+     </View>
+   );
+ }
+diff --git a/src/pdf/primitives/PowerSays.jsx b/src/pdf/primitives/PowerSays.jsx
+index 79e7eec29d..5e876a06a3 100644
+--- a/src/pdf/primitives/PowerSays.jsx
++++ b/src/pdf/primitives/PowerSays.jsx
+@@ -18,12 +18,12 @@ export const powerSaysRowsOf = (says, name) => (says && typeof name === 'string'
+ export default function PowerSays({ rows }) {
+   if (!rows.length) return null;
+   return (
+-    <View style={{ marginTop: 4 }}>
+-      <Text style={{ ...type.body_em, fontSize: pt['8.5'], color: palette.muted, marginBottom: 2 }} minPresenceAhead={24}>What they say</Text>
++    <View style={{ marginTop: 5 }}>
++      <Text style={{ ...type.label, marginBottom: 2 }} minPresenceAhead={28}>What they say</Text>
+       {rows.map(({ label, text }) => (
+-        <View key={label} style={{ flexDirection: 'row', marginBottom: 1.5 }} wrap={false}>
+-          <Text style={{ ...type.body_em, width: 104, paddingRight: 8, fontSize: pt['8.5'], lineHeight: 1.35, color: palette.ink }}>{label}</Text>
+-          <Text style={{ ...type.body, flex: 1, fontSize: pt['8.5'], lineHeight: 1.35, color: palette.second }}>{`“${text}”`}</Text>
++        <View key={label} style={{ flexDirection: 'row', paddingVertical: 1.2 }} wrap={false}>
++          <Text style={{ ...type.small, fontWeight: 700, color: palette.ink, width: 96, paddingRight: 8 }}>{label}</Text>
++          <Text style={{ ...type.small, flex: 1 }}>{`“${text}”`}</Text>
+         </View>
+       ))}
+     </View>
+diff --git a/src/pdf/primitives/StateProse.jsx b/src/pdf/primitives/StateProse.jsx
+index 8f7e9c8ea1..8ff6deabc3 100644
+--- a/src/pdf/primitives/StateProse.jsx
++++ b/src/pdf/primitives/StateProse.jsx
+@@ -116,7 +116,7 @@ export function StateProse({ stateProse, tab, mounts }) {
+         const heading = mounts ? null : HEADING_OF[mount];
+         const said = i > 0 && heading === HEADING_OF[entries[i - 1][0]];
+         return (
+-          <View key={mount} style={{ marginBottom: space.sm }}>
++          <View key={mount} style={{ marginBottom: mounts ? 2 : space.sm }}>
+             {heading && !said && <Heading level={3} marginTop={space.xs} marginBottom={3}>{heading}</Heading>}
+             <Text style={{ ...type.prose, fontStyle: 'italic' }}>{safe(proseToPlainText(paragraph))}</Text>
+           </View>
+diff --git a/src/pdf/sections/Cover.jsx b/src/pdf/sections/Cover.jsx
+index 76088cb277..f92ae31ae2 100644
+--- a/src/pdf/sections/Cover.jsx
++++ b/src/pdf/sections/Cover.jsx
+@@ -125,7 +125,7 @@ function CrisisRow({ chips }) {
+   );
+ }
+ 
+-export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, now = null }) {
++export function Cover({ settlement, narrativeMode = false, vm, isFounder = false, isAnonymous = false, now = null, sheetSize = 'A4' }) {
+   // The export date is the ONE non-reproducible byte on a cover, so it rides the
+   // same injectable seam the World Book cover uses (generateWorldBook opts.now):
+   // a caller/fixture may pass the already-formatted label, and omitting it keeps
+@@ -171,189 +171,40 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
+     ? (!econ.tradeStopped && econ.exportsShown[0] ? toLabel(econ.exportsShown[0]) : null)
+     : (situation.economy?.topExport || null);
+ 
++  const W = sheetSize === 'LETTER' ? 612 : 595.28; const HGT = sheetSize === 'LETTER' ? 792 : 841.89; const H = 54;
++  const id2 = vm?.identity || {}; const access = id2.tradeAccess && id2.tradeAccess !== 'random' ? cap(humanize(id2.tradeAccess)) : null;
++  const line = [tier, popValue && `population ${popValue}`, access, id2.age ? `${id2.age} years old` : null, region && cap(region)].filter(Boolean).join(' · ');
++  const facts = [
++    { label: 'Governed by', value: govName || govLabel, after: govName && govLabel ? ` · ${govLabel}` : '' },
++    prosperity && { label: 'Prosperity', value: cap(prosperity), after: topExport ? ` · Top export: ${goodNamePrinted(topExport)}` : '' },
++    safety && { label: 'Safety', value: String(statusCase(safety)), after: defenseLabel ? ` · Defence: ${statusCase(defenseLabel)}` : '' },
++    ...crisis.slice(0, 2).map((c) => ({ label: 'Active crisis', value: crisisNamePrinted(c.label || c.icon || 'Crisis'), after: c.summary ? ` · ${stripZwnj(c.summary)}` : '' })),
++    { label: 'Printed', value: '', after: date }, { label: 'Campaign', value: '', after: ' ' },
++  ].filter(Boolean);
+   return (
+-    <Page size={pageGeo.A4.size} style={sheet.coverPage}>
+-      <View
+-        style={{
+-          flex: 1,
+-          paddingHorizontal: 60,
+-          paddingVertical: 56,
+-          position: 'relative',
+-        }}
+-      >
+-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+-          <Text style={{ ...type.cover_meta, color: palette.muted }}>Settlement dossier</Text>
+-          <View style={{ flexDirection: 'row', gap: 6 }}>
+-            {/* Founder Edition mark — small gold-inked words, set
+-                to the left of the AI badge when both are present so
+-                "Founder + AI" reads naturally rather than stacking.
+-                ⛔ ONE TIER WORD PER COVER (STYLE-RULINGS-2 B1(d), 2026-11-09): an anonymous export
+-                is the free preview, and a founder is a signed-in account, so the two never name
+-                one export; where a caller passes both, the cover prints the preview's word and
+-                not this pill. tests/pdf/restoredSubsections.test.js (B4) */}
+-            {isFounder && !isAnonymous && (
+-              <View>
+-                <Text style={{ ...type.label, color: palette.ink, fontSize: pt['8'] }}>Founder edition</Text>
+-              </View>
+-            )}
+-            {narrativeMode && (
+-              <View>
+-                <Text style={{ ...type.label, color: palette.ai, fontSize: pt['8'] }}>Narrated</Text>
+-              </View>
+-            )}
+-          </View>
+-        </View>
+-
+-        {/* ── Title block ───────────────────────────────────────── */}
+-        {/* Settlement name is plain Text, not a form field. The cover title
+-            must always render visibly and be extractable by text tools.
+-
+-            THE HOUSE SEAL stands beside it (ODQ §934.17): the same painted wax the
+-            tab icon and the share card carry, struck small at the head of the
+-            dossier the way a seal is struck on a charter. It is an inline data URI
+-            and not a /public URL — @react-pdf reads an <Image src> string off the
+-            filesystem under node and over fetch in the worker, warns on failure and
+-            draws NOTHING, so a URL would let the mark vanish from the paid surface
+-            without one test going red. The title column takes flex so a long
+-            settlement name wraps beside the seal rather than under it. */}
+-        <View style={{ marginTop: 38, flexDirection: 'row', alignItems: 'flex-start' }}>
+-          <View style={{ flex: 1 }}>
+-            <Text style={{ ...type.cover_title, fontSize: pt['50'] }}>
+-              {stripZwnj(name).toUpperCase()}
+-            </Text>
+-            <View style={{ height: 2, width: 80, backgroundColor: palette.gold, marginTop: 14, marginBottom: 12 }} />
+-            <Text style={{ fontFamily: 'Lora', fontSize: pt['13'], color: palette.second, fontStyle: 'italic' }}>
+-              {subtitle}
+-            </Text>
+-          </View>
+-          <Image src={BRAND_SEAL_PNG} style={{ width: 44, height: 44, marginLeft: 20, marginTop: 6 }} />
+-        </View>
+-
+-        {/* ── Headline stat strip ──────────────────────────────── */}
+-        <View style={{ marginTop: 24, flexDirection: 'row' }}>
+-          <StatCell
+-            label="Population"
+-            value={popValue}
+-          />
+-          {prosperity && (
+-            <StatCell
+-              label="Prosperity"
+-              value={cap(prosperity)}
+-              sub={topExport ? `Top export: ${goodNamePrinted(topExport)}` : null}
+-            />
+-          )}
+-          {safety && (
+-            <StatCell
+-              label="Safety"
+-              value={String(statusCase(safety))}
+-              sub={defenseLabel ? `Defence: ${statusCase(defenseLabel)}` : null}
+-            />
+-          )}
+-        </View>
+-        {/* The Prosperity cell's label, where a crisis in force lowered it, says what the place is in
+-            ordinary years (the chair's ruling 1(a), REVIEW-UPKEEP-2): the vm's one sentence. */}
+-        {prosperity && overview.prosperityInCrisis && (
+-          <Text style={{ fontFamily: 'Lora', fontSize: pt['10'], color: palette.second, fontStyle: 'italic', marginTop: 6 }}>
+-            {prosperityInCrisisLed(overview.prosperityInCrisis)}
+-          </Text>
+-        )}
+-        {/* The Safety cell's label, where the law stands two or more steps away or the record holds what the label could
+-            not see, carries the owner's line (PAGE-1 SAFETY): present only in the DM's own document (vm.safetyQualifier). */}
+-        {safety && vm?.safetyQualifier && (
+-          <Text style={{ fontFamily: 'Lora', fontSize: pt['10'], color: palette.second, fontStyle: 'italic', marginTop: 6 }}>
+-            {safetyQualifierLed(vm.safetyQualifier)}
+-          </Text>
+-        )}
+-
+-        {/* ── Power line ───────────────────────────────────────── */}
+-        {(govLabel || govName) && (
+-          <View style={{ marginTop: 14, flexDirection: 'row', alignItems: 'baseline' }}>
+-            <Text
+-              style={{
+-                fontFamily: 'Nunito',
+-                fontSize: pt['8'],
+-                fontWeight: 800,
+-                color: palette.muted,
+-                marginRight: 6,
+-              }}
+-            >
+-              Governed by
+-            </Text>
+-            <Text style={{ fontFamily: 'Lora', fontSize: pt['11'], color: palette.ink, fontWeight: 700 }}>
+-              {govName || govLabel}
+-            </Text>
+-            {govName && govLabel && (
+-              <Text style={{ fontFamily: 'Lora', fontSize: pt['9'], color: palette.muted, marginLeft: 6, fontStyle: 'italic' }}>
+-                · {govLabel}
+-              </Text>
+-            )}
+-          </View>
+-        )}
+-
+-        {/* ── Crises ──────────────────────────────────────────── */}
+-        <CrisisRow chips={crisis} />
+-
+-        {/* ── Spacer pushes footer to bottom ──────────────────── */}
+-        <View style={{ flex: 1 }} />
+-
+-        {/* Anonymous watermark — small parchment-stripe footer above
+-            the standard footer, only visible on PDFs exported without
+-            an account. Discourages bulk scraping for resale and frames
+-            the export as a "free preview" without being obnoxious.
+-            Wanderer/Cartographer/Founder accounts get clean exports. */}
+-        {isAnonymous && (
+-          <View
+-            style={{
+-              marginTop: 8,
+-            }}
+-            wrap={false}
+-          >
+-            <Text style={{ ...type.cover_meta, color: palette.muted, fontSize: pt['8'] }}>
+-              Free preview. Forge your own at settlementforge.com
+-            </Text>
+-          </View>
+-        )}
+-
+-        <View
+-          style={{
+-            flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end',
+-            paddingTop: 12, borderTop: `0.5pt solid ${palette.border}`,
+-          }}
+-        >
+-          {/* The maker's seal, the logo (the owner, 2026-12-25), beside the subject's own seeded counterseal — the
+-              charter close, now in the export too (V-27c structured-path refactor).
+-              The counterseal seeds on the settlement name, the SAME seed the web
+-              colophon uses, so a settlement's mark is identical across surfaces. */}
+-          {/* Three thirds of one line (row 1483): the site, the campaign, the day. */}
+-          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+-            <Image src={BRAND_SEAL_PNG} style={{ width: 14, height: 14, marginRight: 5 }} />
+-            {settlement?.name && (
+-              <View style={{ marginRight: 5 }}><HouseCountersealSeal seed={settlement.name} size={30} /></View>
+-            )}
+-            <Text style={COVER_FOOT}>SettlementForge</Text>
+-          </View>
+-          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', paddingHorizontal: 6 }}>
+-            <Text style={{ ...COVER_FOOT, marginRight: 6 }}>Campaign</Text>
+-            <View style={{ flex: 1 }}>
+-              <EditableText
+-                name="cover.campaign"
+-                defaultValue=""
+-                showField
+-                hideIfEmpty={false}
+-                fallback="–"
+-                style={{ ...type.cover_meta, color: palette.muted }}
+-              />
+-            </View>
+-          </View>
+-          <Text style={{ ...COVER_FOOT, flex: 1, textAlign: 'right' }}>{`Printed ${date}`}</Text>
++    <Page size={sheetSize} style={sheet.coverPage}>
++      <View style={{ height: HGT - 1 }}>
++      <Image src={`${COVER_ART}`} style={{ position: 'absolute', top: 0, left: 0, width: W + 1, height: HGT + 1 }} />
++      <View style={{ position: 'absolute', top: HGT * 0.565, left: H, right: H }}>
++        <Text style={{ ...type.label, marginBottom: 6 }}>Settlement dossier</Text>
++        <Text style={type.cover_title}>{stripZwnj(name)}</Text>
++        <Text style={{ fontFamily: 'Lora', fontSize: 13, color: palette.second, marginTop: 7 }}>{line}</Text>
++        <View style={{ height: 1.1, backgroundColor: palette.second, marginTop: 12 }} /><View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4, marginBottom: 5 }} />
++        <Ledger rows={facts} labelWidth={96} />
++        <View style={{ height: 0.5, backgroundColor: palette.border, marginTop: -8 }} />
++      </View>
++      <View style={{ position: 'absolute', left: H, right: H, bottom: 34, flexDirection: 'row', alignItems: 'center' }}>
++        <Image src={BRAND_SEAL_PNG} style={{ height: 46, marginRight: 11 }} />
++        <View style={{ flex: 1 }}>
++          <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: 14.5, color: palette.ink }}>SettlementForge</Text>
++          <Text style={{ fontFamily: 'Lora', fontSize: 10, color: palette.muted, marginTop: 1 }}>{HOUSE_MOTTO}</Text>
+         </View>
+-        {/* The ceremonial motto caption — adjacent type, never inside the mark. */}
+-        <Text style={{ ...type.cover_meta, color: palette.faint, textAlign: 'center', marginTop: 6, fontSize: pt['7'] || 7 }}>
+-          {HOUSE_MOTTO}
+-        </Text>
++      </View>
+       </View>
+     </Page>
+   );
+ }
+ 
++const COVER_ART = 'public/print/cover-town.jpg'; // DRAFT: read from the disk, so only node draws it
++import { Ledger } from '../primitives/Dense.jsx';
+ export default Cover;
+diff --git a/src/pdf/sections/DefenseSecurity.jsx b/src/pdf/sections/DefenseSecurity.jsx
+index 227de9b199..3ce7ef3a0d 100644
+--- a/src/pdf/sections/DefenseSecurity.jsx
++++ b/src/pdf/sections/DefenseSecurity.jsx
+@@ -66,7 +66,7 @@ function PartHeading({ title, children = null }) {
+ function GroupLabel({ children }) {
+   return (
+     <GroupHead>
+-      <Text style={{ ...type.label_plain, fontSize: pt['8'], color: palette.muted, marginTop: 3, marginBottom: 2 }}>{children}</Text>
++      <Text style={{ ...type.label, marginTop: 6, marginBottom: 1 }}>{children}</Text>
+     </GroupHead>
+   );
+ }
+@@ -74,14 +74,14 @@ function GroupLabel({ children }) {
+ /** One entry on the bare page, a hairline between it and the one before. */
+ function Entry({ first = false, children }) {
+   return (
+-    <View wrap={false} style={{ paddingVertical: 3, ...(first ? {} : { borderTop: `0.4pt solid ${palette.border}` }) }}>
++    <View wrap={false} style={{ paddingVertical: 4, ...(first ? {} : { borderTop: `0.5pt solid ${palette.border}` }) }}>
+       {children}
+     </View>
+   );
+ }
+ 
+-const NAME = { ...type.body_em, fontSize: pt['9.5'], color: palette.ink };
+-const TEXT = { ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 };
++const NAME = { ...type.body_em, fontSize: 10.5 };
++const TEXT = type.small;
+ 
+ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
+   const d = vm.defense;
+@@ -166,18 +166,9 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
+       </Text>
+       {orderByName(d.threatReadiness, (row) => threatPrinted(row.label)).map((row, i) => (
+         <Entry key={`rd-${i}`} first={i === 0}>
+-          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
+-            <Text style={{ ...NAME, flex: 1, marginRight: 6 }}>
+-              {safe(threatPrinted(row.label))}
+-            </Text>
+-            <View style={{ width: 56, height: 4, backgroundColor: palette.border, marginRight: 6, overflow: 'hidden' }}>
+-              <View style={{ width: `${Math.max(0, Math.min(100, row.score))}%`, height: '100%', backgroundColor: palette.muted }} />
+-            </View>
+-            {/* `row.status` is `scoreBand(score)`, the frozen four words of `defenseScoreBands.js`:
+-                they arrive in capitals and are re-cased at the print, as on the page. */}
+-            <Text style={{ ...type.pill, fontSize: pt['8'], color: palette.ink }}>
+-              {scoreWordPrinted(row.status)}
+-            </Text>
++          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
++            <Text style={{ ...NAME, width: 168 }}>{safe(threatPrinted(row.label))}</Text><Text style={{ ...type.label, width: 78 }}>{scoreWordPrinted(row.status)}</Text>
++            <Ruler value={row.score} />
+           </View>
+           {row.assess ? <Text style={TEXT}>{safe(row.assess)}</Text> : null}
+         </Entry>
+@@ -281,19 +272,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
+           <PartHeading title="Supporting capabilities">{prose('supporting')}</PartHeading>
+           {capabilities.map((sc, i) => (
+             <Entry key={`sc-${i}`} first={i === 0}>
+-              <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+-                <Text style={{ ...NAME, marginRight: 6 }}>{safe(capabilityNameShown(sc.label))}</Text>
+-                {capabilityStatusShown(sc)
+-                  ? <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontWeight: 700, flex: 1 }}>{safe(capabilityStatusShown(sc))}</Text>
+-                  : <View style={{ flex: 1 }} />}
+-                {/* ⛔ THE BAND WORD, NEVER THE DIGIT (R-5b item #20): what `DefenseTab` prints for the same score,
+-                    through the same two functions. */}
+-                {sc.score != null && (
+-                  <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.ink, fontWeight: 700, marginLeft: 6 }}>
+-                    {scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, sc.score))))}
+-                  </Text>
+-                )}
+-              </View>
++              <Text style={NAME}>{safe(capabilityNameShown(sc.label))}<Text style={type.label}>{`   ${[capabilityStatusShown(sc), sc.score != null ? scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, sc.score)))) : null].filter(Boolean).map((w) => safe(w)).join(' · ')}`}</Text></Text>
+               {sc.note ? <Text style={TEXT}>{safe(sc.note)}</Text> : null}
+             </Entry>
+           ))}
+@@ -323,3 +302,5 @@ import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameSh
+ import { DOOR, doorClosed } from '../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
+ import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+ import { threatPrinted } from '../../domain/display/threatAssessment.js'; // LISTS W3: the threat as printed
++
++import { Ruler } from '../primitives/Dense.jsx';
+diff --git a/src/pdf/sections/DraftPages.jsx b/src/pdf/sections/DraftPages.jsx
+new file mode 100644
+index 0000000000..72292be968
+--- /dev/null
++++ b/src/pdf/sections/DraftPages.jsx
+@@ -0,0 +1,38 @@
++/** The pages "Magic" and "Traditions" as the site shows them; in this draft their words are handed in ready made. */
++import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
++import { PageChrome } from '../primitives/PageChrome.jsx';
++import { ChapterBand, FactColumns } from '../primitives/Dense.jsx';
++import { Heading } from '../primitives/Heading.jsx';
++import { type, palette } from '../theme.js';
++
++export function MagicPage({ settlement, chapter, page }) {
++  return (
++    <PageChrome settlement={settlement}>
++      <ChapterBand chapter={chapter} title="Magic" />
++      <Heading level={3} line={false}>Magic in this settlement</Heading>
++      <FactColumns rows={page.standing.map(([label, value]) => ({ label, value }))} />
++      <Heading level={3}>Uses of magic</Heading>
++      <FactColumns rows={page.uses.map(([label, value]) => ({ label, value }))} />
++      <Heading level={3}>Reliance on magic</Heading>
++      <Text style={{ ...type.body, marginBottom: 5 }}><Text style={{ fontWeight: 700, color: palette.ink }}>{page.reliance[0]}</Text>{` · ${page.reliance.slice(1).join(' · ')}`}</Text>
++      {page.lines.map((l) => <Text key={l} style={{ ...type.italic, marginBottom: 5 }}>{l}</Text>)}
++      {page.notes.map((l) => <Text key={l} style={{ ...type.small, fontStyle: 'italic' }}>{l}</Text>)}
++    </PageChrome>
++  );
++}
++
++export function TraditionsPage({ settlement, chapter, page }) {
++  return (
++    <PageChrome settlement={settlement}>
++      <ChapterBand chapter={chapter} title="Traditions" />
++      {page.map((t, i) => (
++        <View key={t.name} wrap={false} style={{ paddingTop: i ? 9 : 2, paddingBottom: 10, borderBottom: i < page.length - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
++          <Text style={{ ...type.sub, marginBottom: 2 }}>{t.name}</Text>
++          <Text style={{ ...type.small, color: palette.muted, marginBottom: 3 }}>{t.when}</Text>
++          <Text style={type.body}>{t.text}</Text>
++          {t.quote ? <Text style={{ ...type.small, fontStyle: 'italic', marginTop: 3 }}>{`“${t.quote}”`}<Text style={{ fontStyle: 'normal', color: palette.muted }}>{`  ${t.by}`}</Text></Text> : null}
++        </View>
++      ))}
++    </PageChrome>
++  );
++}
+diff --git a/src/pdf/sections/EconomicsTrade.jsx b/src/pdf/sections/EconomicsTrade.jsx
+index 21ce79a454..6446cab4bd 100644
+--- a/src/pdf/sections/EconomicsTrade.jsx
++++ b/src/pdf/sections/EconomicsTrade.jsx
+@@ -98,6 +98,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm,
+   /** THE ORDER IS THE PAGE'S, A TO Z BY THE WORD PRINTED (LISTS 167); the view's own lists do not move: the cover names their first. @param {readonly unknown[]} list */
+   const byWord = (list) => orderByName(list, (x) => String(label(x) || ''));
+ 
++  const eco = settlement?.economicState || {}; const terrainCriticals = terrainCriticalsOf(settlement);
+   const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
+   const listed = trade.exports.length > 0 || trade.imports.length > 0 || trade.local.length > 0 || neededNamesOf(trade.needed).length > 0;
+   const { fb, food } = foodAccountOf(settlement, settlement?.economicState);
+@@ -123,8 +124,8 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm,
+ 
+       <StatStrip
+         stats={[
+-          { label: 'Prosperity', value: cap(e.prosperity) || '–', sublabel: cap(e.economicComplexity) || null, flex: 2 },
+-          { label: 'Trade route', value: tokenCase(humanize(e.tradeAccess)) || '–' },
++          { label: 'Prosperity', value: cap(e.prosperity) || '–', sublabel: cap(e.economicComplexity) || null, flex: 1 },
++          { label: 'Trade route', value: tokenCase(humanize(e.tradeAccess)) || '–', flex: 1 },
+         ]}
+       />
+       {/* The Prosperity tile's label, where a crisis in force lowered it, says what the place is in
+@@ -145,22 +146,17 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm,
+ 
+       {/* ── Income sources ─────────────────────────────────────── */}
+       <ChapterPart title="Income sources" {...said} mounts={MOUNTS.income}>
+-        {e.incomeSources?.length > 0 && e.incomeSources.map((s, i) => (
+-          <View key={`inc-${i}`} style={{ marginBottom: 3 }} wrap={false}>
+-            <BarMeter
+-              label={safe(cap(churchLineShown(incomeDisplayName(s), settlement) || s.name || 'Source'))} /* CULTURE-TRUE 127 (C2): the label, the key stays */
+-              value={s.percentage || 0}
+-              sublabel={`${num(s.percentage || 0)}%`}
+-              tone={s.isCriminal ? 'bad' : 'gold'}
+-              height={3}
+-            />
+-            {/* The Economics page's row (economicsCrisisMarks.js :: incomeDescShown): its mark, crisis and short, and the
+-                trade's ordinary line for a stored short twin under no mark (LEFT-PDF L1, PDF-2b item 4). */}
+-            {((desc) => (desc ? (
+-              <SafeText style={{ ...type.caption, marginTop: -2, marginLeft: 6 }}>{desc}</SafeText>
+-            ) : null))(incomeDescShown(settlement, s, ordinaryIncomeLineOf))}
+-          </View>
+-        ))}
++        {e.incomeSources?.length > 0 && <RegisterHead cells={[['Source', { width: 146 }], ['What it comes from', { flex: 1 }], ['Share', { width: 40, textAlign: 'right' }]]} />}
++        {e.incomeSources?.length > 0 && e.incomeSources.map((s, i) => {
++          const desc = incomeDescShown(settlement, s, ordinaryIncomeLineOf);
++          return (
++            <View key={`inc-${i}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 1.5, borderTop: i ? `0.5pt solid ${palette.border}` : 'none' }}>
++              <Text style={{ ...type.body_em, width: 146, paddingRight: 8 }}>{safe(cap(churchLineShown(incomeDisplayName(s), settlement) || s.name || 'Source'))}</Text>
++              <Text style={{ ...type.small, flex: 1, paddingTop: 1.4 }}>{desc || ''}</Text>
++              <Text style={{ ...type.body, width: 40, textAlign: 'right' }}>{`${num(s.percentage || 0)}%`}</Text>
++            </View>
++          );
++        })}
+       </ChapterPart>
+ 
+       {/* CENSUS-3c (R-P 2): the revenues that left the trade lists, where the record holds the
+@@ -176,17 +172,17 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm,
+ 
+       {/* ── Trade profile ─────────────────────────────────────── */}
+       {listed ? (
+-        <ChapterPart title="Trade profile">
+-          <ThreeCol
+-            a={
+-              <GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => renderedTradeLabel(e, 'exports', item)}>
+-                <StateProse {...said} mounts={MOUNTS.exports} />
+-              </GoodsList>
+-            }
+-            b={trade.tradeStopped ? null
+-              : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => renderedTradeLabel(e, 'imports', item)} />}
+-            c={<GoodsList title="Produced locally" items={trade.local} empty="None recorded" word={(item) => cap(label(printedName(goodNamePrinted(item))))} />}
+-          />
++        <ChapterPart title="Trade profile" ahead={250}>
++          <View wrap={false} style={{ flexDirection: 'row' }}>
++            <View style={{ flex: 1, paddingRight: 18 }}><GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => renderedTradeLabel(e, 'exports', item)} mark={(item) => (isTransit(item) ? '†' : '')} keyLine={trade.exports.some(isTransit) ? [['†', 'Brought in and sold on']] : []} /></View>
++            <View style={{ flex: 1 }}>{trade.tradeStopped ? null : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => renderedTradeLabel(e, 'imports', item)} mark={(item) => (isTerrainCritical(item, terrainCriticals) ? '*' : isNecessity(item, eco) ? '‡' : '')} keyLine={[trade.imports.some((i) => isTerrainCritical(i, terrainCriticals)) && ['*', 'The land gives too little of it'], trade.imports.some((i) => isNecessity(i, eco) && !isTerrainCritical(i, terrainCriticals)) && ['‡', 'The settlement cannot do without it']].filter(Boolean)} />}</View>
++          </View>
++          <View style={{ marginTop: 5 }}><StateProse {...said} mounts={MOUNTS.exports} /></View>
++          <View wrap={false} style={{ borderTop: `0.5pt solid ${palette.border}`, paddingTop: 6, marginTop: 2 }}>
++            <Text style={{ ...type.label, marginBottom: 2 }}>Produced locally</Text>
++            {trade.local.length > 0 ? <WordColumns items={orderByName(trade.local, (item) => cap(label(printedName(goodNamePrinted(item))))).map((item) => cap(label(printedName(goodNamePrinted(item)))))} />
++              : <SafeText style={{ ...type.small, fontStyle: 'italic' }}>None recorded</SafeText>}
++          </View>
+           <NeededLine needed={trade.needed} />
+         </ChapterPart>
+       ) : (
+@@ -329,7 +325,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm,
+ }
+ 
+ /** One list of goods, A to Z by the word printed, under its name; an empty one says so in words. */
+-function GoodsList({ title, items, empty, word, children = null }) {
++function GoodsList({ title, items, empty, word, mark = () => '', keyLine = [], children = null }) {
+   return (
+     <View>
+       {/* `fixed` in its own column: where the list goes over, its name goes with it (row 1471). It carries no
+@@ -337,8 +333,9 @@ function GoodsList({ title, items, empty, word, children = null }) {
+       <Text fixed style={{ ...type.label, marginBottom: 2 }}>{title}</Text>
+       {children}
+       {items.length > 0
+-        ? <BulletList items={orderByName(items, word)} tone="muted" itemRender={word} />
++        ? orderByName(items, word).map((item, i) => <Text key={i} style={{ ...type.body, lineHeight: 1.4 }}>{word(item)}{mark(item) ? <Text style={{ fontWeight: 700, color: palette.gold }}>{` ${mark(item)}`}</Text> : null}</Text>)
+         : <SafeText style={{ ...type.caption, fontStyle: 'italic' }}>{empty}</SafeText>}
++      {keyLine.length > 0 && <Text style={{ ...type.small, fontStyle: 'italic', marginTop: 3 }}>{keyLine.map(([m, w], i) => <Text key={m}>{i ? '     ' : ''}<Text style={{ fontWeight: 700, fontStyle: 'normal', color: palette.gold }}>{`${m} `}</Text>{w}</Text>)}</Text>}
+     </View>
+   );
+ }
+@@ -441,3 +438,7 @@ function crisisYieldWords(mod) {
+ }
+ import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+ import { magicalGoodOfferedHere } from '../../domain/display/tradeListDisplay.js';
++
++import { WordColumns } from '../primitives/Dense.jsx';
++import { RegisterHead } from '../primitives/Dense.jsx';
++import { isTransit, isNecessity, isTerrainCritical, terrainCriticalsOf } from '../../components/new/tabs/economicsView.js';
+diff --git a/src/pdf/sections/HistoryFounding.jsx b/src/pdf/sections/HistoryFounding.jsx
+index a1ae829cd4..44a34219bf 100644
+--- a/src/pdf/sections/HistoryFounding.jsx
++++ b/src/pdf/sections/HistoryFounding.jsx
+@@ -25,7 +25,7 @@ import { EditableText, EditableProse } from '../primitives/Editable.jsx';
+ import { type, palette, space, pt } from '../theme.js';
+ import { cap, label, humanize } from '../lib/format.js';
+ import { eventKindBesideName, eventKindNameOf, eventKindOfItsName, tensionNameOf } from '../../domain/display/historyKindNames.js';
+-import { StateProse } from '../primitives/StateProse.jsx';
++import { StateProse, statePositions } from '../primitives/StateProse.jsx';
+ // THE STILL-RELEVANT MARK, read from the screen's own derivation (owner addendum X-14b): an
+ // event carries an open thread when it has a plot hook or a current tension names it.
+ import { eventHasOpenThread } from '../../domain/display/historyOpenThreads.js';
+@@ -84,21 +84,27 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
+       {/* The one line on what the past made of the place, as the page prints it: a saying, under the first line (row 1567). */}
+       {h.historicalCharacter ? (
+         <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10'], marginBottom: space.sm }}>
+-          {`“${innerQuotes(h.historicalCharacter)}”`}
++          {`“${innerQuotes(withStop(h.historicalCharacter))}”`}
+         </Text>
+       ) : null}
+ 
+-      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
+-      <StateProse stateProse={stateProse} tab="history" />
+-
+-      {/* ── Founding ──────────────────────────────────────────── */}
+-      {(hasFoundingSummary || hasFoundingDetail) && (
+-        <View style={{ marginBottom: space.sm }}>
++      {/* ── Current tensions ────────────────────────────────────── */}
++      {h.tensions?.length > 0 && (
++        <View>
+           <GroupHead>
+-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+-              Founding
+-            </Text>
++            <View style={{ height: 0.75, backgroundColor: palette.ink, marginTop: 3, marginBottom: 5 }} />
++            <Text style={{ ...type.sub, marginBottom: 3 }}>Current tensions ({h.tensions.length})</Text>
+           </GroupHead>
++          {/* each with its own voice's card first, found by place in the record; then A to Z (LISTS 214) */}
++          {orderByName(tensions.map((t, i) => ({ t, cardId: tensionCardId((settlement?.history?.currentTensions || [])[i]) })), ({ t }) => humanize(t.label || 'Tension')).map(({ t, cardId }, i) => (
++            <TensionRow key={`t-${i}`} tension={t} idx={i} voices={voices} cardId={cardId} />
++          ))}
++        </View>
++      )}
++      {/* ── Founding ──────────────────────────────────────────── */}
++      {(hasFoundingSummary || hasFoundingDetail) && (
++        <View>
++          <Heading level={3}>Founding</Heading>
+           {hasFoundingSummary && (
+             <Callout tone="gold" kicker="Summary">
+               <EditableProse
+@@ -109,48 +115,19 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
+               />
+             </Callout>
+           )}
+-          {hasFoundingDetail && (
+-            <View>
+-              {FOUNDING_FIELDS.map(f =>
+-                nonBlank(h.founding?.[f.key]) ? (
+-                  <View
+-                    key={f.key}
+-                    style={{ flexDirection: 'row', marginBottom: 3, alignItems: 'flex-start' }}
+-                  >
+-                    <Text
+-                      style={{
+-                        ...type.label_plain,
+-                        color: palette.muted,
+-                        fontSize: pt['7.5'],
+-                        width: 110,
+-                        paddingTop: 2,
+-                      }}
+-                    >
+-                      {f.label}
+-                    </Text>
+-                    <View style={{ flex: 1 }}>
+-                      <EditableText
+-                        name={`history.founding.${f.key}`}
+-                        defaultValue={h.founding[f.key]}
+-                        style={{ ...type.body, fontSize: pt['9.5'] }}
+-                      />
+-                    </View>
+-                  </View>
+-                ) : null,
+-              )}
+-            </View>
+-          )}
++          {hasFoundingDetail && <Ledger labelWidth={104} rows={FOUNDING_FIELDS.filter((f) => nonBlank(h.founding?.[f.key])).map((f) => ({ label: f.label, value: '', after: h.founding[f.key] }))} />}
+         </View>
+       )}
+ 
++      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
++      <StateProse stateProse={stateProse} tab="history" mounts={statePositions(stateProse, 'history').map(([m]) => m)} />
++
+       {/* ── Events ───────────────────────────────────────────── */}
+       {events.length > 0 && (
+-        <View style={{ marginBottom: space.sm }}>
++        <View>
+           <GroupHead>
+-            <HairRule />
+-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+-              Past events ({events.length})
+-            </Text>
++            <View style={{ height: 0.75, backgroundColor: palette.ink, marginTop: 2, marginBottom: 5 }} />
++            <Text style={{ ...type.sub, marginBottom: 3 }}>Past events ({events.length})</Text>
+           </GroupHead>
+           <Timeline events={events} age={h.age} />
+           {events.map((ev, i) => (
+@@ -159,21 +136,6 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
+         </View>
+       )}
+ 
+-      {/* ── Current tensions ────────────────────────────────────── */}
+-      {h.tensions?.length > 0 && (
+-        <View>
+-          <GroupHead>
+-            <HairRule />
+-            <Text style={{ ...type.label_plain, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
+-              Current tensions ({h.tensions.length})
+-            </Text>
+-          </GroupHead>
+-          {/* each with its own voice's card first, found by place in the record; then A to Z (LISTS 214) */}
+-          {orderByName(tensions.map((t, i) => ({ t, cardId: tensionCardId((settlement?.history?.currentTensions || [])[i]) })), ({ t }) => humanize(t.label || 'Tension')).map(({ t, cardId }, i) => (
+-            <TensionRow key={`t-${i}`} tension={t} idx={i} voices={voices} cardId={cardId} />
+-          ))}
+-        </View>
+-      )}
+     </PageChrome>
+   );
+ }
+@@ -181,79 +143,22 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
+ // ── Sub-components ─────────────────────────────────────────────
+ 
+ function EventRow({ ev, idx }) {
+-  const sevTone = severityTone(ev.severity);
+   const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'Past');
++  const kind = ev.title ? kindShownBeside(ev.title, ev.type) : null;
++  const fact = (name, words) => (words ? <Text key={name} style={type.small}><Text style={{ ...type.label, color: palette.muted }}>{`${name}: `}</Text>{words}</Text> : null);
+   return (
+-    <View
+-      style={{
+-        flexDirection: 'row',
+-        alignItems: 'flex-start',
+-        paddingVertical: 4,
+-        borderBottom: `0.3pt solid ${palette.border}`,
+-      }}
+-      wrap={false}
+-    >
+-      <View style={{ width: 60, alignItems: 'flex-start' }}>
+-        <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['7.5'] }}>{yearLabel}</Text>
+-        {/* Print has no hover title, so the mark the screen's big dot carries is spelled here. */}
+-        {ev.open && (
+-          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>Still relevant today</Text>
+-        )}
+-        {ev.severity && (
+-          <View style={{ marginTop: 3 }}>
+-            <Tag tone={sevTone}>{cap(ev.severity)}</Tag>
+-          </View>
+-        )}
++    <View wrap={false} style={{ flexDirection: 'row', paddingVertical: 1.3, borderTop: idx ? `0.5pt solid ${palette.border}` : 'none' }}>
++      <View style={{ width: 104, paddingRight: 14, alignItems: 'flex-end' }}>
++        <Text style={{ ...type.label_plain, fontSize: 8.6, color: palette.ink }}>{yearLabel}</Text>
++        {ev.open && <Text style={{ ...type.label_plain, marginTop: 1 }}>Still relevant today</Text>}
+       </View>
+       <View style={{ flex: 1 }}>
+         {(ev.title || ev.type) && (
+-          <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9.5'] }}>
+-            {ev.title || eventKindNameOf(ev.type)}
+-            {ev.title && kindShownBeside(ev.title, ev.type) ? (
+-              <Text style={{ ...type.caption, color: palette.faint, fontSize: pt['8'] }}>
+-                {`  · ${kindShownBeside(ev.title, ev.type)}`}
+-              </Text>
+-            ) : null}
+-          </Text>
+-        )}
+-        {ev.description && (
+-          <EditableProse
+-            name={`history.event.${idx}.description`}
+-            defaultValue={ev.description}
+-            lines={2}
+-            style={{ ...type.body, fontSize: pt['9'] }}
+-          />
+-        )}
+-        {ev.cause && (
+-          <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, marginTop: 1 }}>
+-            <Text style={{ color: palette.faint }}>Cause: </Text>{ev.cause}
+-          </Text>
++          <Text style={{ ...type.body_em, fontSize: 10.5 }}>{ev.title || eventKindNameOf(ev.type)}{kind ? <Text style={type.label}>{`   ${kind}`}</Text> : null}{ev.severity ? <Text style={{ ...type.small, fontStyle: 'italic', fontWeight: 400 }}>{`  ${String(ev.severity).toLowerCase()}`}</Text> : null}</Text>
+         )}
+-        {ev.outcome && (
+-          <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>
+-            <Text style={{ color: palette.faint }}>Outcome: </Text>{ev.outcome}
+-          </Text>
+-        )}
+-        {ev.lastingEffects?.length > 0 && (
+-          <View style={{ marginTop: 2 }}>
+-            <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted, marginBottom: 1 }}>
+-              Lasting effects
+-            </Text>
+-            {ev.lastingEffects.map((le, j) => (
+-              <View key={`le-${idx}-${j}`} style={{ flexDirection: 'row', marginBottom: 1 }}>
+-                <Text style={{ color: palette.cool, marginRight: 4, fontSize: pt['8'] }}>·</Text>
+-                <View style={{ flex: 1 }}>
+-                  <EditableText
+-                    name={`history.event.${idx}.lasting.${j}`}
+-                    defaultValue={typeof le === 'string' ? le : (le?.text || le?.description || '')}
+-                    style={{ ...type.body, fontSize: pt['8.5'] }}
+-                  />
+-                </View>
+-              </View>
+-            ))}
+-          </View>
+-        )}
+-        {/* VERIFIER F12 (X-2): the event's hooks print in the Plot Hooks chapter only. */}
++        {ev.description && <EditableProse name={`history.event.${idx}.description`} defaultValue={withStop(ev.description)} lines={2} style={type.small} />}
++        {fact('Cause', ev.cause)}{fact('Outcome', ev.outcome)}
++        {ev.lastingEffects?.length > 0 && fact('Lasting effects', ev.lastingEffects.map((le) => (typeof le === 'string' ? le : (le?.text || le?.description || ''))).join(' · '))}
+       </View>
+     </View>
+   );
+@@ -264,9 +169,7 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
+   return (
+     <View
+       style={{
+-        marginBottom: 4,
+-        paddingBottom: 3,
+-        borderBottom: `0.3pt solid ${palette.border}`,
++        marginBottom: 0,
+       }}
+       wrap={false}
+     >
+@@ -277,8 +180,7 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
+         {tension.severity && !isSeverityRange(tension.severity) && <Pill tone={sevTone}>{statusCase(cap(tension.severity))}</Pill>}
+       </View>
+       {tension.parties?.length > 0 && (
+-        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 2 }}>
+-          Sides: {orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).map(sideShown).join(' · ')}
++        <Text style={type.small}><Text style={{ ...type.label, color: palette.muted }}>Sides: </Text>{orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).map(sideShown).join(' · ')}
+         </Text>
+       )}
+       {tension.description && (
+@@ -286,7 +188,7 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
+           name={`history.tension.${idx}.description`}
+           defaultValue={tension.description}
+           lines={2}
+-          style={{ ...type.body, fontSize: pt['9'] }}
++          style={type.small}
+         />
+       )}
+       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's History card carries it */}
+@@ -325,42 +227,17 @@ function Timeline({ events, age }) {
+       label: ev.title || (ev.type ? ev.type.replace(/_/g, ' ') : 'Event'),
+     };
+   });
++  const W = 487; const mark = { ...type.label, color: palette.muted, fontSize: 7.4 };
+   return (
+-    <View style={{ marginBottom: 8 }} wrap={false}>
+-      {/* Axis with end labels */}
+-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 2 }}>
+-        <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>Founding ({age} {age === 1 ? 'year' : 'years'} ago)</Text>
+-        <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>Now</Text>
+-      </View>
+-      <View style={{ position: 'relative', height: 24 }}>
+-        {/* Base line */}
+-        <View
+-          style={{
+-            position: 'absolute',
+-            left: 0, right: 0, top: 11,
+-            height: 1,
+-            backgroundColor: palette.border,
+-          }}
+-        />
+-        {/* Dots */}
+-        {/* The big dot is the still-relevant mark, as on screen (X-14b). */}
+-        {items.map(({ ev, i, pct, tone }) => (
+-          <View
+-            key={`tl-${i}`}
+-            style={{
+-              position: 'absolute',
+-              left: `${pct}%`,
+-              top: ev.open ? 5 : 7,
+-              width: ev.open ? 13 : 9,
+-              height: ev.open ? 13 : 9,
+-              marginLeft: ev.open ? -6.5 : -4.5,
+-              borderRadius: ev.open ? 6.5 : 4.5,
+-              backgroundColor: palette[tone] || palette.gold,
+-              borderColor: palette.card,
+-              borderWidth: 1,
+-            }}
+-          />
+-        ))}
++    <View style={{ marginBottom: 4 }} wrap={false}>
++      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={mark}>Founded</Text><Text style={mark}>Now</Text></View>
++      <Svg width={W} height={9} viewBox={`0 0 ${W} 9`}>
++        <SvgLine x1={0} y1={1} x2={W} y2={1} strokeWidth={0.7} stroke={palette.ink} />
++        {[0, W].map((x) => <SvgLine key={x} x1={x ? x - 0.4 : 0.4} y1={1} x2={x ? x - 0.4 : 0.4} y2={9} strokeWidth={0.7} stroke={palette.ink} />)}
++        {items.map(({ i, pct }) => <SvgLine key={i} x1={(pct / 100) * W} y1={1} x2={(pct / 100) * W} y2={6} strokeWidth={0.7} stroke={palette.ink} />)}
++      </Svg>
++      <View style={{ position: 'relative', height: 11 }}>
++        {items.map(({ ev, i, pct }) => <Text key={i} style={{ position: 'absolute', left: Math.min(W - 24, Math.max(0, (pct / 100) * W - 15)), top: 0, width: 30, textAlign: 'center', fontFamily: 'Nunito', fontSize: 8, fontWeight: ev.open ? 800 : 400, color: palette.second }}>{`${ev.yearsAgo ?? 0}y`}</Text>)}
+       </View>
+     </View>
+   );
+@@ -378,3 +255,8 @@ function isSeverityRange(s) {
+ import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
+ import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+ import { sideShown } from '../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves
++
++import { Svg, Line as SvgLine } from '@react-pdf/renderer';
++import { Ledger } from '../primitives/Dense.jsx';
++import { Heading } from '../primitives/Heading.jsx';
++import { RegisterHead } from '../primitives/Dense.jsx';
+diff --git a/src/pdf/sections/IdentityDailyLife.jsx b/src/pdf/sections/IdentityDailyLife.jsx
+index da5414bf89..afeb66362a 100644
+--- a/src/pdf/sections/IdentityDailyLife.jsx
++++ b/src/pdf/sections/IdentityDailyLife.jsx
+@@ -115,10 +115,7 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
+       {/* ── Structured cultural identity ─────────────────────── */}
+       {(culture || cultureBlock.notesAuthored) && (
+         <View style={{ marginBottom: space.sm }}>
+-          <GroupHead>
+-            <HairRule />
+-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Culture</Text>
+-          </GroupHead>
++          <Heading level={3}>Culture</Heading>
+           {scopeLine && (
+             <Text
+               style={{
+@@ -197,37 +194,12 @@ function CultureRows({ culture, rawRows, foodwaysLine, architectureLine }) {
+ 
+   return (
+     <View>
+-      {rows.map(([label, value], index) => (
+-        <View
+-          key={`culture-${label}`}
+-          style={{
+-            flexDirection: 'row',
+-            alignItems: 'flex-start',
+-            paddingVertical: 2,
+-            borderBottom: index < rows.length - 1
+-              ? `0.3pt solid ${palette.border}`
+-              : undefined,
+-          }}
+-        >
+-          <Text
+-            style={{
+-              ...type.label_plain,
+-              color: palette.muted,
+-              width: 78,
+-              fontSize: pt['7'],
+-              marginRight: 5,
+-            }}
+-          >
+-            {tokenCase(label)}
+-          </Text>
+-          <Text style={{ ...type.body, color: palette.ink, flex: 1, fontSize: pt['8.5'] }}>
+-            {value}
+-          </Text>
+-        </View>
+-      ))}
++      <Ledger labelWidth={78} rows={rows.map(([label, value]) => ({ label: tokenCase(label), value: '', after: value }))} />
+     </View>
+   );
+ }
+ 
+ export default IdentityDailyLife;
+ import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
++import { Ledger } from '../primitives/Dense.jsx';
++import { Heading } from '../primitives/Heading.jsx';
+diff --git a/src/pdf/sections/Institutions.jsx b/src/pdf/sections/Institutions.jsx
+index a13fbff4f3..9e3e31bfe5 100644
+--- a/src/pdf/sections/Institutions.jsx
++++ b/src/pdf/sections/Institutions.jsx
+@@ -93,13 +93,9 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
+       {/* ── Per-category blocks ──────────────────────────────── */}
+       {groups.map(({ members: list }) => {
+         const cat = (list[0].category || 'other').toLowerCase();
+-        const catStats = countStatuses(list);
+-        return (
+-          <View key={`cat-${cat}`} style={{ marginBottom: space.sm }}>
+-            <CategoryHeader cat={cat} count={list.length} stats={catStats} />
+-            <CategoryGrid items={list} catKey={cat} entityIndex={index} servicesByHouse={servicesByHouse} backsByHouse={backsByHouse} town={settlement} rawById={rawById} voices={voices} connectionFor={connectionFor} />
+-          </View>
+-        );
++        return list.map((inst, k) => (
++          <InstitutionCard key={`${cat}-${k}`} group={groupPrinted(cat)} at={k} opens={k === 0} inst={inst} idx={`${cat}-${k}`} entityIndex={index} services={servicesByHouse?.get(inst.name)} backs={backsByHouse?.get(institutionDisplayName(inst))} town={settlement} raw={rawById?.get(inst.id)} voices={voices} connection={connectionFor?.(rawById?.get(inst.id)?.name)} />
++        ));
+       })}
+     </PageChrome>
+   );
+@@ -166,190 +162,63 @@ function CategoryGrid({ items, catKey, entityIndex, servicesByHouse, backsByHous
+   );
+ }
+ 
+-function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
++const SMALL = { ...type.small, marginTop: 1 };
++/** A smaller line with its name before it, as the page's entries carry them. */
++function Line({ name, children }) {
++  return <Text style={SMALL}><Text style={type.label_plain}>{`${name}: `}</Text>{children}</Text>;
++}
++function InstitutionCard({ inst, idx, group = '', at = 0, opens = false, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
+   const status = (inst.status || 'healthy').toLowerCase();
+-  // Phase-D: this card is the anchor TARGET for any institution id reference.
+   const anchor = anchorTarget(entityIndex, inst.id);
+   const tone = STATUS_TONE[status] || 'muted';
+-  // §14 — custom institutions added by the user. Print equivalent of the web's
+-  // shimmering gold row: a gold tint (goldBg) + gold outline + a ✦ marker.
+-  const isCustom = String(inst.source || '').toLowerCase() === 'custom';
+-  // E17: the leaf's mark leads the description of ordinary times, as the Institutions tab's card prints it.
+   const description = markedOnPage(town, 'house', raw, inst.description);
+-  const supply = supplyOfHouse(town, raw?.name)?.pill ?? null; // "Trade dependent", as the Institutions page's entry says it
++  const supply = supplyOfHouse(town, raw?.name)?.pill ?? null;
+   const meta = [
+-    inst.subCategory ? { label: 'Type', value: humanize(inst.subCategory) } : null,
+-    inst.leader ? {
+-      label: 'Head',
+-      value: typeof inst.leader === 'string' ? inst.leader : (inst.leader.name || label(inst.leader)),
+-    } : null,
+-    inst.building ? {
+-      label: 'Building',
+-      value: typeof inst.building === 'string' ? inst.building : (inst.building.name || label(inst.building)),
+-    } : null,
+-    inst.staffing ? { label: 'Staff', value: inst.staffing } : null,
+-    inst.capacity ? { label: 'Capacity', value: inst.capacity } : null,
+-    inst.prominence ? { label: 'Scale', value: humanize(inst.prominence) } : null,
+-    inst.chainDepth != null ? { label: 'Chain', value: `depth ${inst.chainDepth}` } : null,
+-    // SW-8 RENAME-POWERS (the owner's map, B2): the source key `faction_boost` stays; its words leave the page.
+-    // ROUND THREE, ruling (b): the other sources ("Required", "Generated", "Cascade", "Coherence Repair")
+-    // are the generator's provenance, the PDF twin of the roster's "REQ": they leave the card. A house a
+-    // power raised says so in words under this row (row 1535); a custom house keeps its own mark.
+-    inst.founded ? {
+-      label: 'Established',
+-      value: typeof inst.founded === 'number' ? `${inst.founded}` : inst.founded,
+-    } : null,
++    inst.subCategory ? ['Type', humanize(inst.subCategory)] : null,
++    inst.leader ? ['Head', typeof inst.leader === 'string' ? inst.leader : (inst.leader.name || label(inst.leader))] : null,
++    inst.building ? ['Building', typeof inst.building === 'string' ? inst.building : (inst.building.name || label(inst.building))] : null,
++    inst.staffing ? ['Staff', inst.staffing] : null, inst.capacity ? ['Capacity', inst.capacity] : null,
++    inst.prominence ? ['Scale', humanize(inst.prominence)] : null, inst.founded ? ['Established', `${inst.founded}`] : null,
+   ].filter(Boolean);
+-
++  const [cName, ...cRest] = connection ? String(connection).split(': ') : [];
+   return (
+-    <View
+-      id={anchor}
+-      style={{
+-        padding: 5,
+-        ...edged(`0.4pt solid ${isCustom ? palette.gold : palette.border}`, `2pt solid ${palette[tone] || palette.muted}`),
+-        borderRadius: 2,
+-        backgroundColor: isCustom ? palette.goldBg : palette.card,
+-        minHeight: 60,
+-      }}
+-      wrap={false}
+-    >
+-      {/* Title row */}
+-      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
+-        <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+-          <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'] }}>
+-            {/* ROUND THREE, ruling (a): the card's title is the house's label, the one display leaf. */}
+-            {houseNameShownIn(raw || inst, town) /* NAMES BUILD 6 (CN-4): the door reads the record's own house, the stored name */}
+-          </Text>
+-          {isCustom && (
+-            <Text style={{ color: palette.gold, fontSize: pt['9'], marginLeft: 3 }}>*</Text>
+-          )}
+-        </View>
+-        {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
+-        {supply && <Pill tone={supplyInkOf(supply) === 'quiet' ? 'muted' : 'bad'}>{supply}</Pill>}
+-      </View>
+-
+-      {meta.length > 0 && <KeyValRow pairs={meta} />}
+-      {inst.source === 'faction_boost' && (
+-        <Text style={{ ...type.caption, color: palette.ink, fontSize: pt['8'] }}>Founded by a power</Text>
+-      )}
+-
+-      {description && (
+-        <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, marginTop: 2, lineHeight: 1.35 }}>
+-          {description}
++    <View id={anchor} wrap={false} style={{ flexDirection: 'row', borderTop: opens ? `0.75pt solid ${palette.ink}` : 'none', paddingTop: opens ? 4 : 0, marginTop: opens ? 3 : 0 }}>
++      <Text style={{ ...type.label, width: 96, paddingRight: 8, paddingTop: 5.2, letterSpacing: 0.6 }} render={({ pageNumber }) => (movedOn(`houses-${group}`, at, pageNumber) || opens ? group : '')} />
++      <View style={{ flex: 1, paddingTop: 2.8, paddingBottom: 3.6, borderTop: opens ? 'none' : `0.5pt solid ${palette.border}` }}>
++        <Text style={{ ...type.body_em, fontSize: 11 }}>
++          {houseNameShownIn(raw || inst, town)}
++          {status !== 'healthy' ? <Text style={{ ...type.pill, color: palette[tone] }}>{`   ${status === 'impaired' ? 'Hampered' : cap(status)}`}</Text> : null}
++          {supply ? <Text style={{ ...type.pill, color: supplyInkOf(supply) === 'quiet' ? palette.faint : palette.bad }}>{`   ${supply}`}</Text> : null}
+         </Text>
+-      )}
+-      {/* THE CARD'S ONE QUOTE (S-G1), as the screen's card carries it */}
+-      {raw && (
+-        <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />
+-      )}
+-
+-      {connection ? (
+-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second, marginTop: 2 }}>{connection}</Text>
+-      ) : null}
+-
+-      {inst.statusReason && (
+-        <Text style={{
+-          ...type.caption,
+-          color: palette[tone] || palette.muted,
+-          fontSize: pt['7.5'],
+-          fontStyle: 'italic',
+-          marginTop: 1,
+-        }}>
+-          {inst.statusReason}
+-        </Text>
+-      )}
+-
+-      {/* X-40/X-45: the powers the house stands behind, the screen's Backs line in print. ONE
+-          text line, label and names together: the two-text block in its own view (the shape
+-          the Services block uses below) made the renderer emit an invalid border geometry
+-          wherever a non-wrapping card met a page break once the heights changed (pdfkit
+-          "unsupported number"); a single line never did, measured lane by lane. */}
+-      {backs.length > 0 && (
+-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second, marginTop: 2 }}>
+-          <Text style={{ color: palette.muted }}>Backs: </Text>
+-          {orderByName(backs.map((b) => powerSentenceName(b)), (b) => b).join(', ')}
+-        </Text>
+-      )}
+-
+-      {services.length > 0 && (
+-        <View style={{ marginTop: 2 }}>
+-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted }}>Services</Text>
+-          {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => (
+-            <Text key={`sv-${idx}-${i}`} style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
+-              <Text style={{ color: palette.ink }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>
+-              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town)))}
+-            </Text>
+-          ))}
+-        </View>
+-      )}
+-
+-      {inst.products?.length > 0 && (
+-        <View style={{ marginTop: 2 }}>
+-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted }}>Produces</Text>
+-          <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
+-            {orderByName(inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean), (w) => w).join(', ')}
++        {meta.map(([k, v]) => <Line key={k} name={k}>{v}</Line>)}
++        {inst.source === 'faction_boost' && <Text style={SMALL}>Founded by a power</Text>}
++        {description && <Text style={{ ...type.body, lineHeight: 1.36 }}>{description}</Text>}
++        {raw && <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />}
++        {(connection || backs.length > 0) && (
++          <Text style={SMALL}>
++            {connection ? (cRest.length ? <><Text style={type.label_plain}>{`${cName}: `}</Text>{cRest.join(': ')}</> : connection) : null}
++            {backs.length > 0 ? <><Text style={type.label_plain}>{`${connection ? '   ' : ''}Backs: `}</Text>{orderByName(backs.map((b) => powerSentenceName(b)), (b) => b).join(', ')}</> : null}
+           </Text>
+-        </View>
+-      )}
+-
+-      {inst.requirements?.length > 0 && (
+-        <View style={{ marginTop: 2 }}>
+-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.warn }}>Needs</Text>
+-          <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
+-            {orderByName(inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean), (w) => w).join(', ')}
++        )}
++        {inst.statusReason && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.statusReason}</Text>}
++        {services.length > 0 && (
++          <Text style={SMALL}>
++            <Text style={type.label_plain}>{'Services: '}</Text>
++            {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => {
++              const said = markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town));
++              return <Text key={`sv-${idx}-${i}`}>{i > 0 ? ' ' : ''}<Text style={{ fontWeight: 700 }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>{said ? `: ${said}` : '.'}</Text>;
++            })}
+           </Text>
+-        </View>
+-      )}
+-
+-      {inst.notableUnits && (
+-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, marginTop: 1 }}>
+-          <Text style={{ color: palette.faint }}>Notable: </Text>
+-          {typeof inst.notableUnits === 'string'
+-            ? inst.notableUnits
+-            : (Array.isArray(inst.notableUnits)
+-              ? orderByName(inst.notableUnits.map(label).filter(Boolean), (w) => w).join(', ')
+-              : '')}
+-        </Text>
+-      )}
+-
+-      {inst.pressures?.length > 0 && (
+-        <View style={{ marginTop: 1 }}>
+-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.bad }}>Pressures</Text>
+-          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+-            {inst.pressures.slice(0, 4).map((p, i) => (
+-              <Tag key={`pr-${idx}-${i}`} tone="warn">{label(p) || humanize(String(p))}</Tag>
+-            ))}
+-          </View>
+-        </View>
+-      )}
+-
+-      {inst.plotHooks?.length > 0 && (
+-        <View style={{ marginTop: 2 }}>
+-          <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.gold }}>Hooks</Text>
+-          {inst.plotHooks.slice(0, 2).map((h, i) => {
+-            const t = hookText(h);
+-            if (!t) return null;
+-            return (
+-              <View key={`ih-${idx}-${i}`} style={{ flexDirection: 'row', marginBottom: 1, alignItems: 'flex-start' }}>
+-                <Text style={{ color: palette.gold, marginRight: 3, fontSize: pt['8'] }}>•</Text>
+-                <Text style={{ ...type.body, fontSize: pt['8'], flex: 1, lineHeight: 1.3 }}>{t}</Text>
+-              </View>
+-            );
+-          })}
+-        </View>
+-      )}
+-
+-      {inst.notes && (
+-        <Text style={{ ...type.italic, fontSize: pt['8'], color: palette.muted, marginTop: 2 }}>
+-          {inst.notes}
+-        </Text>
+-      )}
++        )}
++        {inst.products?.length > 0 && <Line name="Produces">{orderByName(inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean), (w) => w).join(', ')}</Line>}
++        {inst.requirements?.length > 0 && <Line name="Needs">{orderByName(inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean), (w) => w).join(', ')}</Line>}
++        {inst.plotHooks?.length > 0 && inst.plotHooks.slice(0, 2).map((h, i) => (hookText(h) ? <Line key={`h-${i}`} name="Hook">{hookText(h)}</Line> : null))}
++        {inst.notes && <Text style={{ ...SMALL, fontStyle: 'italic' }}>{inst.notes}</Text>}
++      </View>
+     </View>
+   );
+ }
+ 
+-// ── Helpers ────────────────────────────────────────────────────
+-
+ /**
+  * The service rows of `availableServices`, keyed by the DISPLAY name of the institution each
+  * row names (T1-15). Rows naming no house on the roster (proxy attributions such as
+@@ -388,3 +257,4 @@ import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; /
+ import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W4: the stored category as printed
+ import { houseConnectionLines } from '../../domain/dossier/houseConnections.js'; // row 1532
+ import { powerSentenceName } from '../../domain/display/powerSentenceName.js'; // row 1538: a power by the name the page's Backs line prints
++import { movedOn } from '../primitives/PageChrome.jsx';
+diff --git a/src/pdf/sections/NPCQuickRef.jsx b/src/pdf/sections/NPCQuickRef.jsx
+index 8357fa3ca9..7360eed075 100644
+--- a/src/pdf/sections/NPCQuickRef.jsx
++++ b/src/pdf/sections/NPCQuickRef.jsx
+@@ -14,60 +14,25 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
+ import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
+ import { type, palette, pt } from '../theme.js';
+ import { humanize } from '../lib/format.js';
+-import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
++import { anchorTarget } from '../primitives/EntityRef.jsx';
++import { RegisterHead } from '../primitives/Dense.jsx';
++import { PERSON_PAGE } from '../lib/personPage.js';
++import { orderByName } from '../../design/organic/lookOrder.js';
++import { institutionHouseLabel, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
+ 
+-function NPCRow({ npc, index }) {
+-  // Phase-D: each row is the anchor TARGET for this NPC; the faction cell links
+-  // to the faction card when the affiliation resolves in-doc.
+-  const anchor = anchorTarget(index, npc.id);
+-  const factionLinks = !!(index && npc.factionLink && index.resolve?.(npc.factionLink));
++const ROW = { ...type.small, lineHeight: 1.25 };
++const WIDE = { name: 206, house: 120, power: 86, sex: 40 };
++const HEADS = [['Name', { width: WIDE.name }], ['At', { width: WIDE.house }], ['Member of', { width: WIDE.power }], ['Sex', { width: WIDE.sex }], ['Page', { flex: 1, textAlign: 'right' }]];
++function NPCRow({ npc, index, first = false }) {
++  const links = !!(index && npc.factionLink && index.resolve?.(npc.factionLink));
++  const house = npc.house ? nameMarkPrinted(institutionHouseLabel(npc.house)) : '';
+   return (
+-    <View
+-      id={anchor}
+-      style={{
+-        flexDirection: 'row',
+-        alignItems: 'flex-start',
+-        paddingVertical: 3,
+-        borderBottom: `0.3pt solid ${palette.border}`,
+-      }}
+-      wrap={false}
+-    >
+-      <View style={{ flex: 1.4, paddingRight: 4 }}>
+-        <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9.5'] }}>
+-          {npc.name || 'Unnamed'}
+-        </Text>
+-        {npc.title && (
+-          <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8'] }}>
+-            {npc.title}
+-          </Text>
+-        )}
+-      </View>
+-      <View style={{ flex: 1, paddingRight: 4 }}>
+-        {npc.factionLabel && (
+-          <Text style={{ ...type.caption, color: palette.cool, fontSize: pt['7.5'] }}>
+-            {factionLinks
+-              ? <EntityRef id={npc.factionLink} index={index} type="faction" fallback={npc.factionLabel} />
+-              : npc.factionLabel}
+-          </Text>
+-        )}
+-        {(npc.race || npc.gender) && (
+-          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}>
+-            {[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender)]
+-              .filter(Boolean).join(' · ')}
+-          </Text>
+-        )}
+-      </View>
+-    </View>
+-  );
+-}
+-
+-/** The two words over one column of the table (row 1550): each column of the page has its own. */
+-function ColumnHead() {
+-  const word = { ...type.label_plain, color: palette.gold, fontSize: pt['7'] };
+-  return (
+-    <View style={{ flexDirection: 'row', paddingVertical: 3, borderBottom: `1pt solid ${palette.gold}`, marginBottom: 4 }} wrap={false}>
+-      <View style={{ flex: 1.4 }}><Text style={word}>Name</Text></View>
+-      <View style={{ flex: 1 }}><Text style={word}>Member of</Text></View>
++    <View id={anchorTarget(index, npc.id)} wrap={false} style={{ flexDirection: 'row', paddingVertical: 1.35, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
++      <Text style={{ ...ROW, width: WIDE.name, paddingRight: 8 }}><Text style={{ fontWeight: 700, fontSize: 9.4, color: palette.ink }}>{npc.name || 'Unnamed'}</Text>{npc.title ? `, ${npc.title}` : ''}</Text>
++      <Text style={{ ...ROW, width: WIDE.house, paddingRight: 8, color: palette.muted }}>{house}</Text>
++      <Text style={{ ...ROW, width: WIDE.power, paddingRight: 6, color: palette.muted }}>{npc.factionLabel || ''}</Text>
++      <Text style={{ ...ROW, width: WIDE.sex, color: palette.muted }}>{[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender)].filter(Boolean).join(' · ')}</Text>
++      <Text style={{ fontFamily: 'Lora', fontSize: 9.4, flex: 1, textAlign: 'right', color: palette.second }} render={() => (PERSON_PAGE.get(npc.id) ? `${PERSON_PAGE.get(npc.id)}` : '')} />
+     </View>
+   );
+ }
+@@ -100,20 +65,7 @@ export function NPCQuickRef({ settlement, chapter = null, narrativeMode, vm }) {
+ 
+       {/* ── Two-column listing ────────────────────────────────── */}
+       {all.length > 0 && (
+-        <View style={{ flexDirection: 'row', gap: 12 }}>
+-          <View style={{ flex: 1 }}>
+-            <ColumnHead />
+-            {left.map((npc, i) => (
+-              <NPCRow key={`l-${i}`} npc={npc} index={index} />
+-            ))}
+-          </View>
+-          <View style={{ flex: 1 }}>
+-            {right.length > 0 && <ColumnHead />}
+-            {right.map((npc, i) => (
+-              <NPCRow key={`r-${i}`} npc={npc} index={index} />
+-            ))}
+-          </View>
+-        </View>
++        <View><RegisterHead cells={HEADS} />{orderByName(all, (n) => n.name || '').map((npc, i) => <NPCRow key={i} first={i === 0} npc={npc} index={index} />)}</View>
+       )}
+     </PageChrome>
+   );
+diff --git a/src/pdf/sections/NotableNPCs.jsx b/src/pdf/sections/NotableNPCs.jsx
+index 3af6b6f52e..2c2a2978ec 100644
+--- a/src/pdf/sections/NotableNPCs.jsx
++++ b/src/pdf/sections/NotableNPCs.jsx
+@@ -34,10 +34,7 @@ import { resourceKeysInLine } from '../../domain/display/resourceKeysInLine.js';
+ function PersonLine({ label: l, value, index = null, record = null, small = false }) {
+   if (value == null || value === '') return null;
+   return (
+-    <Text style={{ ...type.body, fontSize: small ? pt['8'] : pt['9.5'], lineHeight: 1.35, marginTop: small ? 2 : 0, marginBottom: small ? 0 : 3 }}>
+-      <Text style={{ ...type.label_plain, color: palette.muted, fontSize: small ? pt['7'] : pt['7.5'] }}>{`${l}: `}</Text>
+-      {index ? <ProseText text={String(value)} index={index} record={record} /> : safe(proseToPlainText(value))}
+-    </Text>
++    <Field name={l}>{index ? <ProseText text={String(value)} index={index} record={record} /> : safe(proseToPlainText(value))}</Field>
+   );
+ }
+ 
+@@ -57,64 +54,49 @@ export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voi
+   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
+   const { most: major, some: notable, rest: other } = influenceGroups(all);
+ 
++  const byId = new Map(all.map((n) => [n.id, n]));
++  const less = new Set(other.map((n) => n.id));
++  const groups = orderByGroup(groupCardsByFirstPower(settlement?.npcs || [], settlement).flatMap(({ key, cards }) => cards.map((c) => ({ n: byId.get(c.id || entityIdFor('npc', c)), label: key }))).filter((x) => x.n),
++    { nameOf: (k) => k.n.name, groupOf: (k) => k.label, catchAll: [UNRANKED_GROUP, NO_POWER_GROUP] });
+   return (
+     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+-      <ChapterBand
+-        chapter={chapter}
+-        title="NPCs"
+-        accent={narrativeMode ? palette.ai : palette.gold}
+-      />
+-
+-      <ChapterHeadline tone="gold">
+-        {npcsHeadline(vm.npcs)}
+-      </ChapterHeadline>
+-
+-      {all.length === 0 && (
+-        <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
+-          No NPCs recorded.
+-        </Text>
+-      )}
+-
+-      {major.length > 0 && (
+-        <View style={{ marginBottom: space.sm }}>
+-          <GroupHead>
+-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+-              The most influential
+-            </Text>
+-          </GroupHead>
+-          {major.map((npc, i) => (
+-            <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} lines={lines} town={settlement} />
+-          ))}
+-        </View>
+-      )}
+-
+-      {notable.length > 0 && (
+-        <View style={{ marginBottom: space.sm }}>
+-          <GroupHead ahead={130}>
+-            <HairRule />
+-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+-              Others with influence
+-            </Text>
+-          </GroupHead>
+-          <CompactGrid items={notable} index={index} voices={voices} lines={lines} />
+-        </View>
+-      )}
+-
+-      {other.length > 0 && (
+-        <View>
+-          <GroupHead ahead={110}>
+-            <HairRule />
+-            <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
+-              Everyone else
+-            </Text>
+-          </GroupHead>
+-          <OtherNamesGrid items={other} index={index} />
+-        </View>
+-      )}
++      <ChapterBand chapter={chapter} title="NPCs" />
++      <ChapterHeadline tone="gold">{npcsHeadline(vm.npcs)}</ChapterHeadline>
++      {all.length === 0 && <Text style={{ ...type.body, fontStyle: 'italic' }}>No NPCs recorded.</Text>}
++      {groups.map(({ label: name, members }) => members.map(({ n }, k) => (
++        <Person key={n.id} npc={n} group={name} at={k} last={k === members.length - 1} opens={k === 0 ? `${name}` : ''} count={members.length} index={index} voices={voices} lines={lines} town={settlement} brief={less.has(n.id)} />
++      )))}
+     </PageChrome>
+   );
+ }
+ 
++/** One person, as the page's entry reads: the name and where they stand on one line, then their smaller lines. */
++function Person({ npc, group = '', at = 0, last = false, opens = '', count = 0, index, voices, lines, town, brief = false }) {
++  const house = npc.born && !npc.powerLine ? npc.born : [npc.born ? BORN_OPENS_LINE : npc.house ? nameMarkPrinted(institutionHouseLabel(npc.house)) : '', npc.powerLine].filter(Boolean).join(' · ');
++  const row = (name, value) => (value ? <Field key={name} name={name}>{value}</Field> : null);
++  return (
++    <>
++      {opens ? (
++        <GroupHead ahead={96} style={{ marginTop: 12, marginBottom: 2, borderTop: `0.75pt solid ${palette.ink}`, borderBottom: `0.5pt solid ${palette.border}`, paddingVertical: 4 }}>
++          <Text style={type.label}>{opens}<Text style={{ color: palette.faint, letterSpacing: 0 }}>{`  (${count})`}</Text></Text>
++        </GroupHead>
++      ) : null}
++      <View id={anchorTarget(index, npc.id)} wrap={false} style={{ paddingTop: 4, paddingBottom: 4.6, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
++        <View render={({ pageNumber }) => { PERSON_PAGE.set(npc.id, pageNumber); return null; }} />
++        <Again of={`people-${group}`} k={at}><View style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingBottom: 4, marginBottom: 5 }}><Text style={type.label}>{group}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text></View></Again>
++        <Text style={{ ...type.body, fontSize: 10 }}><Text style={{ fontWeight: 700, fontSize: 11, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}</Text>
++        {!brief && <CardRoots lines={lines} id={personCardId(npc)} />}
++        {!brief && <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />}
++        {!brief && npc.houseMark && <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(npc.houseMark)}</Text>}
++        {!brief && npc.blurb && <Text style={type.small}>{safe(npc.blurb)}</Text>}
++        {!brief && <EntryFacts pairs={[npc.race ? { label: 'Race', value: humanize(npc.race) } : null, npc.gender ? { label: 'Sex', value: humanize(npc.gender) } : null, npc.temperament ? { label: 'Temperament', value: npc.temperament } : null, npc.flaw ? { label: 'Flaw', value: npc.flaw } : null, npc.standingLine ? { label: 'Standing', value: npc.standingLine } : null].filter(Boolean)} />}
++        <PersonLines npc={npc} index={index} record={town} row={row} />
++        {!brief && npc.relationships?.length > 0 && row('Relationships', npc.relationships.map((r) => safe(r?.words)).filter(Boolean).join(' · '))}
++      </View>
++    </>
++  );
++}
++
+ function FullCard({ npc, index, voices = null, lines = null, town = null }) { // NAMES BUILD 6: `town`, the print's record, for a house a motivation's link names
+   const name = safe(npc.name || 'Unnamed');
+   const title = safe(npc.title || '');
+@@ -353,3 +335,26 @@ function CompactCard({ npc, index, voices = null, lines = null }) {
+ }
+ 
+ export default NotableNPCs;
++
++import { groupCardsByFirstPower, UNRANKED_GROUP, NO_POWER_GROUP } from '../../domain/people/cardPowers.js';
++import { orderByGroup } from '../../design/organic/lookOrder.js';
++import { entityIdFor } from '../../domain/dossier/entityLinks.js';
++
++/** The width of the column the labels of an entry stand in. */
++const FIELD = 88;
++/** A line of an entry as a form sets it: the label in its own column, the words beside it and never under it. */
++function Field({ name, children }) {
++  return (
++    <View style={{ flexDirection: 'row', marginTop: 0.5 }}>
++      <Text style={{ ...type.label, color: palette.muted, width: FIELD, paddingTop: 0.76 }}>{`${name}:`}</Text>
++      <Text style={{ ...type.small, flex: 1 }}>{children}</Text>
++    </View>
++  );
++}
++/** The short facts of an entry on one line, each with its label in the page's brown capitals. */
++function EntryFacts({ pairs }) {
++  const [one, ...more] = pairs.filter((p) => p && p.value);
++  return one ? <Field name={one.label}>{one.value}{more.map((p) => <Text key={p.label}>{'     '}<Text style={{ ...type.label, color: palette.muted }}>{`${p.label}: `}</Text>{p.value}</Text>)}</Field> : null;
++}
++import { Again } from '../primitives/PageChrome.jsx';
++import { PERSON_PAGE } from '../lib/personPage.js';
+diff --git a/src/pdf/sections/Overview.jsx b/src/pdf/sections/Overview.jsx
+index 8f52ce1a9d..744d6e526d 100644
+--- a/src/pdf/sections/Overview.jsx
++++ b/src/pdf/sections/Overview.jsx
+@@ -57,8 +57,8 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
+       {/* ── The scene to read aloud, the first thing on the page (row 1488) ── */}
+       {o.arrivalScene && (
+         <View style={{ marginBottom: space.sm }}>
+-          <Heading level={3} marginTop={space.xs} marginBottom={3}>Arrival scene</Heading>
+-          <Text style={{ ...type.prose, fontStyle: 'italic' }}>{safe(proseToPlainText(o.arrivalScene))}</Text>
++          <Heading level={3} line={false}>Arrival scene</Heading>
++          <Opened text={safe(proseToPlainText(o.arrivalScene))} />
+         </View>
+       )}
+       {o.pressureSentence && (
+@@ -73,8 +73,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
+       )}
+ 
+       {/* ── Identity strip ───────────────────────────────────────── */}
+-      <StatStrip
+-        stats={[
++      <FactGrid facts={[
+           { label: 'Size',       value: id.tier },
+           { label: 'Population', value: populationFmt },
+           { label: 'Age',        value: ageFmt },
+@@ -85,8 +84,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
+           { label: 'Prosperity', value: statusCase(o.prosperity), tone: o.prosperityTone },
+           { label: 'Safety',     value: statusCase(o.safetyBand || o.safety), tone: o.safetyTone },
+           { label: 'Stability',  value: statusCase(stabilityPrinted(o.stability)) },
+-        ]}
+-      />
++        ]} />
+       {/* The Prosperity tile's label, where a crisis in force lowered it, says what the place is in
+           ordinary years (the chair's ruling 1(a), REVIEW-UPKEEP-2): the vm's one sentence. */}
+       {o.prosperityInCrisis && (
+@@ -135,12 +133,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
+           {!!SYSTEMS_HEALTH_VINTAGE && (
+             <Text style={{ ...type.caption, color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>{SYSTEMS_HEALTH_VINTAGE}</Text>
+           )}
+-          {health.map((row) => (
+-            <Text key={row.label} style={{ ...type.body, marginBottom: 1 }}>
+-              <Text style={{ color: palette.muted }}>{`${row.label}: `}</Text>
+-              <Text style={{ color: palette.ink, fontWeight: 700 }}>{row.word}</Text>
+-            </Text>
+-          ))}
++          <FactColumns columns={2} rows={health.map((row) => ({ label: row.label, value: row.word, of: levelOf(vm.active, row.label) }))} />
+         </View>
+       )}
+ 
+@@ -153,42 +146,23 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
+           <Heading level={3} marginTop={space.md} marginBottom={3}>
+             Tensions and conflicts
+           </Heading>
+-          {historyNo && o.tensions.some((t) => t.description) ? <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
+-            {`Each tension is described in chapter ${historyNo}, History.`}</Text> : null}
+           {o.tensions.map((t, i) => (
+             <View
+               key={`t-${i}`}
+               style={{
+-                marginBottom: 5,
+-                paddingBottom: 3,
+-                borderBottom: `0.4pt solid ${palette.border}`,
++                marginBottom: 2.2,
++                paddingBottom: 2,
++                borderBottom: `0.5pt solid ${palette.border}`,
+               }}
+               wrap={false}
+             >
+-              <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 1 }}>
+-                {t.severity && <Pill tone={severityTone(t.severity)}>{humanize(t.severity)}</Pill>}
+-                <Text
+-                  style={{
+-                    ...type.body_em,
+-                    fontSize: pt['9.5'],
+-                    color: palette.ink,
+-                    marginLeft: t.severity ? 6 : 0,
+-                    flex: 1,
+-                  }}
+-                >
+-                  {tensionNameOf(t.label || t.type) || 'Tension'}
+-                </Text>
+-              </View>
++              <Text style={{ ...type.body_em, fontSize: 10.5 }}>{tensionNameOf(t.label || t.type) || 'Tension'}{t.severity ? <Text style={type.label}>{`   ${humanize(t.severity)}`}</Text> : null}</Text>
+               {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the description prints once per export, on History
+                   where the variant has it, else here. tests/pdf/restoredSubsections.test.js (B4) */}
+               {!historyPrinted && t.description ? (
+-                <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>{safe(t.description)}</Text>
++                <Text style={type.small}>{safe(t.description)}</Text>
+               ) : null}
+-              {t.parties?.length > 0 && (
+-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 1 }}>
+-                  {t.parties.map(label).filter(Boolean).join(' / ')}
+-                </Text>
+-              )}
++              {t.parties?.length > 0 && <Text style={type.small}>{t.parties.map(label).filter(Boolean).join(' / ')}{historyNo && t.description ? <Text style={{ fontStyle: 'italic' }}>{'  ·  Described in History'}</Text> : null}</Text>}
+               {/* VERIFIER N6 (X-2): a tension's hooks print in the Plot Hooks chapter only, as on screen. */}
+             </View>
+           ))}
+@@ -196,53 +170,26 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
+             <View
+               key={`c-${i}`}
+               style={{
+-                marginBottom: 5,
+-                paddingBottom: 3,
+-                borderBottom: `0.4pt solid ${palette.border}`,
++                marginBottom: 2.2,
++                paddingBottom: 2,
++                borderBottom: `0.5pt solid ${palette.border}`,
+               }}
+               wrap={false}
+             >
+-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+-                {c.intensity && <Pill tone={severityTone(c.intensity)}>{`${humanize(c.intensity)} tension`}</Pill>}
+-                <Text
+-                  style={{
+-                    ...type.body_em,
+-                    fontSize: pt['9.5'],
+-                    color: palette.ink,
+-                    marginLeft: c.intensity ? 6 : 0,
+-                    flex: 1,
+-                  }}
+-                >
+-                  {Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' against ') : 'Conflict'}
+-                </Text>
+-              </View>
+-              {c.issue && (
+-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 1 }}>
+-                  {safe(c.issue)}
+-                </Text>
+-              )}
+-              {c.description && (
+-                <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>
+-                  {safe(c.description)}
+-                </Text>
+-              )}{c.pointPeople ? <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>{safe(c.pointPeople)}</Text> : null}
+-              {c.stakes && (
+-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], fontStyle: 'italic', marginTop: 1 }}>
+-                  At stake: {safe(c.stakes)}
+-                </Text>
+-              )}
++              <Text style={{ ...type.body_em, fontSize: 10.5 }}>{Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' against ') : 'Conflict'}{c.intensity ? <Text style={type.label}>{`   ${humanize(c.intensity)} tension`}</Text> : null}</Text>
++              {c.issue || c.stakes ? <Text style={type.small}>{c.issue ? safe(c.issue) : ''}{c.issue && c.stakes ? ' · ' : ''}{c.stakes ? <Text style={{ fontStyle: 'italic' }}>At stake: {safe(c.stakes)}</Text> : null}</Text> : null}
++              {c.description ? <Text style={type.small}>{safe(c.description)}</Text> : null}
++              {c.pointPeople ? <Text style={type.small}>{safe(c.pointPeople)}</Text> : null}
+               {/* VERIFIER N6 (X-2): a conflict's hooks print in the Plot Hooks chapter only, as on screen. */}
+             </View>
+           ))}
+         </>
+       )}
+ 
+-      {/* ── Character / origin ────────────────────────────────────── */}
+-      {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the historical character prints once per export, on
+-          the History lead where the variant has it, else here. */}
++      {(o.settlementReason || o.character || o.prominentRelationship) && (<View wrap={false} style={{ marginTop: 8, borderTop: `0.75pt solid ${palette.ink}`, flexDirection: 'row' }}>
+       {(o.settlementReason || (o.character && !historyPrinted)) && (
+-        <View style={{ marginTop: space.sm }} wrap={false}>
+-          <Heading level={3} marginTop={space.xs} marginBottom={3}>
++        <View style={{ flex: 1, paddingRight: 18 }}>
++          <Heading level={3} line={false} marginTop={6} marginBottom={3}>
+             {/* THE OWNER'S VETO 3 (2026-11-09, "No." to the ORIGIN heading): the prior label stands, whichever lines print under it. */}
+             Character and origin
+           </Heading>
+@@ -253,22 +200,17 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
+           </Text> : null}
+         </View>
+       )}
+-
+-      {/* ── Prominent relationship ────────────────────────────────── */}
+       {o.prominentRelationship && (
+-        <View style={{ marginTop: space.sm }} wrap={false}>
+-          <Heading level={3} marginTop={space.xs} marginBottom={3}>
++        <View style={{ flex: 1 }}>
++          <Heading level={3} line={false} marginTop={6} marginBottom={3}>
+             Notable connection
+           </Heading>
+-          <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
+-            <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], marginRight: 4 }}>
+-              {prominentPair(o.prominentRelationship) || 'Notable pair'}
+-            </Text>
+-            <Pill tone="cool">{prominentType(o.prominentRelationship) || 'linked'}</Pill>
+-          </View>
++          <Text style={type.body_em}>{prominentPair(o.prominentRelationship) || 'Notable pair'}</Text>
++          <Text style={{ ...type.label, marginTop: 1 }}>{prominentType(o.prominentRelationship) || 'linked'}</Text>
+           {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the tie's own line prints in Relationships (14). */}
+         </View>
+       )}
++      </View>)}
+ 
+       {/* ⛔ NO QUARTERS BLOCK BEFORE THE PLAT (X-47, the owner, 2026-11-03: "No districts or
+           taverns until we get the PLAT working"). The view model keeps `o.quarters` for the
+@@ -333,3 +275,50 @@ function worstFirst(conflicts) {
+   const step = (c) => { const at = INTENSITY_STEPS.indexOf(String(c?.intensity || '').toLowerCase()); return at < 0 ? INTENSITY_STEPS.length : at; };
+   return orderByName(conflicts, (c) => (Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' vs ') : 'Conflict')).sort((a, b) => step(a) - step(b));
+ }
++
++import { Ledger } from '../primitives/Dense.jsx';
++
++import WIDTHS from '../lib/loraItalicWidths.json';
++/** A paragraph whose first letter stands two lines high, as the arrival scene has on the page. The renderer flows no text round a box, so
++ *  the words of the first two lines are counted out by the letter's widths. */
++function Opened({ text, width = 487, size = 10 }) {
++  const cap = 27; const first = text.slice(0, 1); const words = text.slice(1).split(' '); const wide = (s) => [...s].reduce((n, ch) => n + (WIDTHS[ch] ?? 0.55) * size, 0);
++  const lines = []; let k = 0;
++  while (lines.length < 2 && k < words.length) { let line = words[k]; k += 1; while (k < words.length && wide(`${line} ${words[k]}`) <= width - cap - 1) { line += ` ${words[k]}`; k += 1; } lines.push(line); }
++  const style = { ...type.prose, fontStyle: 'italic' };
++  return (
++    <View>
++      <View style={{ flexDirection: 'row' }} wrap={false}>
++        <Text style={{ fontFamily: 'Lora', fontWeight: 700, fontSize: 34, lineHeight: 1, width: cap, color: '#6B4E12', marginTop: -5.5 }}>{first}</Text>
++        <View style={{ flex: 1 }}>{lines.map((l) => <Text key={l} style={style}>{l}</Text>)}</View>
++      </View>
++      {k < words.length ? <Text style={style}>{words.slice(k).join(' ')}</Text> : null}
++    </View>
++  );
++}
++
++/** How long the small ruler beside a scored word is: the page's own figure. */
++function levelOf(r, name) {
++  const dp = r?.defenseProfile || {}; const s = scoresAsShown(r, dp.scores) || {};
++  const n = { 'Monster defence': s.monster, 'Economic resilience': s.economic, 'Magical capability': s.magical, 'Food security': r?.economicState?.foodSecurity?.resilienceScore }[name];
++  return n == null ? null : Math.min(100, Math.max(0, Number(n) || 0));
++}
++import { scoresAsShown } from '../../domain/facts/beastsReadiness.js';
++import { FactColumns } from '../primitives/Dense.jsx';
++/** The first facts in an even grid, four to a row, the name over its word; the last one takes what its row leaves. */
++function FactGrid({ facts }) {
++  const list = facts.filter((f) => f && f.value); const rows = [list.slice(0, 4), list.slice(4)].filter((r) => r.length);
++  return (
++    <View wrap={false} style={{ marginTop: 3, marginBottom: 4, borderTop: `0.5pt solid ${palette.border}` }}>
++      {rows.map((row, i) => (
++        <View key={i} style={{ flexDirection: 'row', borderBottom: `0.5pt solid ${palette.border}`, paddingTop: 3, paddingBottom: 2 }}>
++          {row.map((f, k) => (
++            <View key={f.label} style={{ width: k === row.length - 1 ? undefined : '25%', flex: k === row.length - 1 ? 1 : undefined, paddingRight: 10 }}>
++              <Text style={type.label}>{f.label}</Text><Text style={{ ...type.body_em, marginTop: 0.5 }}>{f.value}</Text>
++            </View>
++          ))}
++        </View>
++      ))}
++    </View>
++  );
++}
+diff --git a/src/pdf/sections/PlotHooks.jsx b/src/pdf/sections/PlotHooks.jsx
+index a10df1e03f..6909e09cc3 100644
+--- a/src/pdf/sections/PlotHooks.jsx
++++ b/src/pdf/sections/PlotHooks.jsx
+@@ -12,7 +12,7 @@ import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/
+ import { PageChrome } from '../primitives/PageChrome.jsx';
+ import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
+ import { hooksHeadline } from '../lib/headlines.js';
+-import { GroupHead, HEADING_AHEAD } from '../primitives/Heading.jsx';
++import { Heading, GroupHead, HEADING_AHEAD } from '../primitives/Heading.jsx';
+ import { type, palette, space, pt } from '../theme.js';
+ import { hookText, humanize } from '../lib/format.js';
+ import { StateProse } from '../primitives/StateProse.jsx';
+@@ -63,20 +63,8 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
+         const source = page.id;
+         return (
+           <Fragment key={`grp-${source}`}>{/* the head stands among the page's own children, so it can move with its first row (row 1471) */}
+-            <GroupHead
+-              ahead={roomOfFirstRow(list)}
+-              style={{
+-                marginTop: space.sm,
+-                flexDirection: 'row',
+-                alignItems: 'center',
+-                marginBottom: 3,
+-                paddingBottom: 2,
+-                borderBottom: `0.5pt solid ${palette.border}`,
+-              }}
+-            >
+-              <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'] }}>{`${page.label} (${list.length})`}</Text>
+-            </GroupHead>
+-            <HookGrid items={list} source={source} printed={printed} />
++            <Heading level={3} line={groups[0].page.id !== source}>{`${page.label} (${list.length})`}</Heading>
++            <HookGrid items={list} source={source} printed={printed} name={page.label} />
+           </Fragment>
+         );
+       })}
+@@ -104,21 +92,17 @@ function roomOfFirstRow(items) {
+  * before reading it (row 1556). Pairs share a row, and a row goes to the next page whole
+  * (row 1471) unless one of its sources is long.
+  */
+-function HookGrid({ items, source, printed }) {
++function HookGrid({ items, source, printed, name = '' }) {
+   const cards = cardsOf(items);
+-  const rows = [];
+-  for (let i = 0; i < cards.length; i += 2) {
+-    rows.push([cards[i], cards[i + 1] || null]);
+-  }
+   return (
+     <View>
+-      {rows.map((pair, ri) => (
+-        <View key={`hr-${source}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3, borderBottom: `0.3pt solid ${palette.border}` }} wrap={pair.some(isLong)}>
+-          <View style={{ flex: 1, marginRight: 5 }}>
+-            <HookCard card={pair[0]} printed={printed} wrap={pair.some(isLong)} />
+-          </View>
+-          <View style={{ flex: 1 }}>
+-            {pair[1] && <HookCard card={pair[1]} printed={printed} wrap={pair.some(isLong)} />}
++      <RegisterHead cells={HOOK_HEADS} />
++      {cards.map((card, i) => (
++        <View key={`h-${source}-${i}`} wrap={isLong(card)} style={{ borderBottom: i < cards.length - 1 ? `0.5pt solid ${palette.border}` : 'none' }}>
++          <Again of={`hooks-${source}`} k={i}><View style={{ marginBottom: 2 }}><Text style={{ ...type.label, marginBottom: 6 }}>{name}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text><RegisterHead cells={HOOK_HEADS} /></View></Again>
++          <View style={{ flexDirection: 'row', paddingVertical: 2.2 }}>
++          <Text style={{ ...type.body_em, fontSize: 9.4, width: 128, paddingRight: 8 }}>{card.source ? printed(card.source) : ''}</Text>
++          <View style={{ flex: 1 }}>{card.hooks.map((h, k) => <Text key={k} style={type.small}>{hookText(h.hook)}</Text>)}</View>
+           </View>
+         </View>
+       ))}
+@@ -126,18 +110,7 @@ function HookGrid({ items, source, printed }) {
+   );
+ }
+ 
+-/** One source and its hooks. @param {{ card: { source: string, hooks: Array<{ hook: unknown }> }, printed: (source: string) => string, wrap: boolean }} props */
+-function HookCard({ card, printed, wrap }) {
+-  return (
+-    <View style={{ paddingVertical: 3 }} wrap={wrap}>
+-      {card.source ? (
+-        <Text style={{ ...type.body_em, fontSize: pt['9'], color: palette.ink }}>{printed(card.source)}</Text>
+-      ) : null}
+-      {card.hooks.map((h, i) => (
+-        <Text key={i} style={{ ...type.body, fontSize: pt['9'], color: palette.ink, lineHeight: 1.35 }}>{hookText(h.hook)}</Text>
+-      ))}
+-    </View>
+-  );
+-}
+-
+ export default PlotHooks;
++import { RegisterHead } from '../primitives/Dense.jsx';
++import { Again } from '../primitives/PageChrome.jsx';
++const HOOK_HEADS = [['Source', { width: 128 }], ['Hook', { flex: 1 }]];
+diff --git a/src/pdf/sections/PowerStructure.jsx b/src/pdf/sections/PowerStructure.jsx
+index 7af11e2a0a..e133dbc880 100644
+--- a/src/pdf/sections/PowerStructure.jsx
++++ b/src/pdf/sections/PowerStructure.jsx
+@@ -54,23 +54,14 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm,
+         {powerHeadline(p, vm.identity)}
+       </ChapterHeadline>
+ 
+-      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
+-      <StateProse stateProse={stateProse} tab="power" />
+-
+-      {/* ── Who runs this settlement (row 1507): plain lines, no box and no score ── */}
+-      <PlainHead>Who runs this settlement</PlainHead>
+-      {p.head ? (
+-        <>
+-          <Fact name="Government" value={p.head.governmentListed} />
+-          <Fact name="The seat" value={withBand(p.head.seatListed, governing)} modifier={governingModifier} />
+-          <Fact name="Ruler" value={p.head.ruler} />
+-        </>
+-      ) : (
+-        <Fact name="Government" value={withBand(governing?.name, governing)} modifier={governingModifier} />
+-      )}
+-      <Fact name="Public legitimacy" value={sentenceCase(p.legitimacy?.label)} />
+-      <Fact name="Stability" value={cap(stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability))} />
+-      <Fact name="Criminal capture" value={cap(p.criminalCapture?.label)} />
++      <PlainHead line={false}>Who runs this settlement</PlainHead>
++      <Ledger rows={[
++        ...(p.head ? [{ label: 'Government', value: p.head.governmentListed }, { label: 'The seat', ...bandOf(p.head.seatListed, governing, governingModifier) }, { label: 'Ruler', value: p.head.ruler }]
++          : [{ label: 'Government', ...bandOf(governing?.name, governing, governingModifier) }]),
++        { label: 'Public legitimacy', value: sentenceCase(p.legitimacy?.label), of: p.legitimacy?.score ?? null },
++        { label: 'Stability', value: cap(stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability)) },
++        { label: 'Criminal capture', value: cap(p.criminalCapture?.label) },
++      ]} />
+ 
+       {/* How this government rules, and the line that says why (the governments, ONE 9): the words under the page's head. */}
+       {[p.head?.how, p.head?.why].filter(Boolean).map((line) => (
+@@ -95,8 +86,11 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm,
+         );
+       })()}
+ 
++      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
++      <StateProse stateProse={stateProse} tab="power" />
++
+       {/* ── The powers (row 1505): a bloc stands under the power it leans on and is not counted beside it ── */}
+-      <PlainHead>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
++      <PlainHead ahead={230}>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
+       {p.factions.map((f, i) => (
+         <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} says={says} settlement={settlement} />
+       ))}
+@@ -114,24 +108,14 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm,
+ }
+ 
+ /** A heading of the chapter as the page writes it: a capital on its first word alone. */
+-function PlainHead({ children }) {
+-  return <GroupHead><Text style={{ ...type.label_em, color: palette.gold, marginBottom: 3, marginTop: space.sm }}>{children}</Text></GroupHead>;
++function PlainHead({ children, line = true, ahead = undefined }) {
++  return <Heading level={3} line={line} ahead={ahead}>{children}</Heading>;
+ }
+ 
+-/** One line of the chapter's head, "Government: Town Council"; nothing where the record holds nothing. */
+-function Fact({ name, value, modifier = '' }) {
+-  if (!value) return null;
+-  return (
+-    <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.ink, marginBottom: 2 }}>
+-      <Text style={{ color: palette.muted }}>{name}: </Text>
+-      <Text style={{ fontWeight: 700 }}>{value}</Text>
+-      {modifier && <Text> · </Text>}
+-      {modifier && <Text style={{ fontStyle: 'italic' }}>{modifier}</Text>}
+-    </Text>
+-  );
++function bandOf(name, row, modifier = '') {
++  return { value: name, after: [row?.powerLabel ? ` (${row.powerLabel.toLowerCase()})` : '', modifier ? ` · ${modifier}` : ''].join('') };
+ }
+ 
+-/** "Officials (strong)" @param {string|undefined} name @param {{ powerLabel?: string|null }|undefined} row */
+ function withBand(name, row) {
+   return name && row?.powerLabel ? `${name} (${row.powerLabel.toLowerCase()})` : name;
+ }
+@@ -199,76 +183,24 @@ function FactionCard({ faction, index, entityIndex, voices = null, says = null,
+   const accent = factionColors[f.category] || (f.isGoverning ? palette.gold : palette.muted);
+   // Phase-D: this card is the anchor TARGET for any faction id reference.
+   const anchor = anchorTarget(entityIndex, f.id);
++  const mark = [f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).join(' · ');
+   return (
+-    <View
+-      id={anchor}
+-      style={{
+-        marginBottom: 6,
+-        padding: 6,
+-        border: `0.4pt solid ${palette.border}`,
+-        borderLeft: `2pt solid ${accent}`,
+-        borderRadius: 2,
+-        backgroundColor: palette.card,
+-      }}
+-      wrap={rows.length > LONGEST_WHOLE}
+-    >
+-      {/* row 1505: "Officials · Holds the seat · 47% · Strong"; the figures of a settlement add up to 100, so each is a share */}
+-      <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.muted, marginBottom: 3 }}>
+-        <Text style={{ ...type.body_em, fontSize: pt['10.5'], color: palette.ink }}>{f.listed}</Text>
+-        {[f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).map((part) => ` · ${part}`).join('')}
+-      </Text>
+-      {f.crisisNote && (
+-        <Text style={{ ...type.caption, color: palette.bad, fontSize: pt['8'], fontStyle: 'italic', marginTop: 2 }}>
+-          {f.crisisNote}
+-        </Text>
+-      )}
+-      {f.blurb && (
+-        <EditableProse
+-          name={`power.faction.${index}.blurb`}
+-          defaultValue={f.blurb}
+-          lines={2}
+-          style={{ ...type.body, fontSize: pt['9'] }}
+-        />
+-      )}
+-      {f.description && f.description !== f.blurb && (
+-        <EditableProse
+-          name={`power.faction.${index}.description`}
+-          defaultValue={f.description}
+-          lines={2}
+-          style={{ ...type.caption, fontSize: pt['8.5'], color: palette.muted, marginTop: 2 }}
+-        />
+-      )}
+-      {/* THE CARD'S ONE QUOTE (S-G1), as the screen's roster row carries it */}
++    <View id={anchor} wrap={rows.length > LONGEST_WHOLE} style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingTop: index ? 8 : 0, paddingBottom: 9 }}>
++      <Text style={{ ...type.body_em, fontSize: 11 }}>{f.listed}<Text style={{ ...type.label, fontWeight: 700 }}>{`   ${mark}`}</Text></Text>
++      {f.crisisNote && <Text style={{ ...type.small, color: palette.bad, fontStyle: 'italic' }}>{f.crisisNote}</Text>}
++      {f.blurb && <EditableProse name={`power.faction.${index}.blurb`} defaultValue={f.blurb} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
++      {f.description && f.description !== f.blurb && <EditableProse name={`power.faction.${index}.description`} defaultValue={f.description} lines={2} style={{ ...type.body, lineHeight: 1.42 }} />}
+       <CardVoice quotes={voices} kind="power" id={powerCardId(f.name, settlement)} />
+       <PowerSays rows={rows} />
+-      {f.modifiers?.length > 0 && (
+-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginTop: 3 }}>
+-          {f.modifiers.map((m, mi) => (
+-            <Tag
+-              key={`mod-${index}-${mi}`}
+-              tone={m.delta != null ? (m.delta > 0 ? 'good' : 'bad') : 'muted'}
+-            >
+-              {m.delta != null ? `${m.delta > 0 ? '+' : ''}${m.delta} ` : ''}
+-              {m.label}
+-            </Tag>
+-          ))}
+-        </View>
+-      )}
+-      {f.subFactions?.length > 0 && (
+-        <View style={{ marginTop: 3 }}>
+-          <Text style={{ ...type.label, fontSize: pt['7'], color: palette.muted }}>GROUPS WITHIN</Text>
+-          {f.subFactions.map((sf, si) => (
+-            <Text key={`sf-${index}-${si}`} style={{ ...type.caption, fontSize: pt['8'], color: palette.second }}>
+-              · {label(sf)}
+-              {Array.isArray(sf?.members) && sf.members.length > 0 && (
+-                <Text style={{ color: palette.muted }}> - {sf.members.map(label).filter(Boolean).join(', ')}</Text>
+-              )}
+-            </Text>
+-          ))}
+-        </View>
+-      )}
++      {f.modifiers?.length > 0 && <Text style={type.small}>{f.modifiers.map((m) => `${m.delta != null ? `${m.delta > 0 ? '+' : ''}${m.delta} ` : ''}${m.label}`).join(' · ')}</Text>}
++      {f.subFactions?.length > 0 && f.subFactions.map((sf, si) => (
++        <Text key={`sf-${index}-${si}`} style={type.small}>{si === 0 ? <Text style={type.label}>{'Groups within: '}</Text> : null}{label(sf)}{Array.isArray(sf?.members) && sf.members.length > 0 ? `: ${sf.members.map(label).filter(Boolean).join(', ')}` : ''}</Text>
++      ))}
+     </View>
+   );
+ }
+ 
+ export default PowerStructure;
++
++import { Heading } from '../primitives/Heading.jsx';
++import { Ledger } from '../primitives/Dense.jsx';
+diff --git a/src/pdf/sections/Relationships.jsx b/src/pdf/sections/Relationships.jsx
+index 3921c8e5b2..4d6d9c467e 100644
+--- a/src/pdf/sections/Relationships.jsx
++++ b/src/pdf/sections/Relationships.jsx
+@@ -51,6 +51,8 @@ export const relationshipsHold = (r) => !!r && (
+ export function Relationships({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
+   const r = vm.relationships;
+   if (!relationshipsHold(r)) return null;
++  const titles = new Map((vm.npcs?.sorted || []).map((n) => [n.name, titleShownIn(n.title, settlement, n.gender)]));
++  const titleOf = (n) => titles.get(n) || '';
+ 
+   return (
+     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+@@ -217,32 +219,23 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
+       {r.internal?.length > 0 && (
+         <View>
+           <GroupHead>
+-            <HairRule />
+-            <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
+-              NPC relationships
+-            </Text>
++            <Text style={{ ...type.sub, marginTop: 4, marginBottom: 3 }}>{`NPC relationships (${r.internal.length})`}</Text>
+           </GroupHead>
+           {/* VERIFIER F13 (X-2: a tie's tension is a FACT of the tie, not a hook) and N9: every tie
+               prints, named by its pair and type rather than the "Link" fallback, with its tension
+               line beside it, as the screen's tie card carries it. */}
+-          {byKindThenName(r.internal, (rel) => tieKindShown(rel.typeName || (rel.type ? humanize(rel.type) : '')), tieName).map((rel, i) => (
+-            <View key={`i-${i}`} style={{ flexDirection: 'row', marginBottom: 2 }} wrap={false}>
+-              <Text style={{ color: palette.cool, marginRight: 4, fontSize: pt['9'] }}>•</Text>
+-              <View style={{ flex: 1 }}>
+-                <Text style={{ ...type.body, fontSize: pt['9'] }}>
+-                  <Text style={{ ...type.body_em, color: palette.ink }}>
+-                    {tieName(rel)}
+-                  </Text>
+-                  {rel.description ? `  ${churchLineShown(rel.description, settlement)}` : ''}
+-                </Text>
+-                {tieTensionLine(rel) ? (
+-                  <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic', marginTop: 1 }}>
+-                    {churchLineShown(tieTensionLine(rel), settlement)}
+-                  </Text>
+-                ) : null}
++          {byKindThenName(r.internal, kindOf, tieName).map((rel, i, list) => {
++            const kind = kindOf(rel); const first = i === 0 || kindOf(list[i - 1]) !== kind; const at = list.slice(0, i).filter((x) => kindOf(x) === kind).length;
++            return (
++              <View key={`i-${i}`} wrap={false} style={{ flexDirection: 'row', borderTop: first ? `0.75pt solid ${palette.ink}` : 'none' }}>
++                <Text style={{ ...type.label, width: 104, paddingRight: 10, paddingTop: 5, letterSpacing: 0.6 }} render={({ pageNumber }) => (movedOn(`ties-${kind}`, at, pageNumber) || first ? kind : '')} />
++                <View style={{ flex: 1, paddingTop: 2.8, paddingBottom: 3.4, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
++                  <TieHead rel={rel} titleOf={titleOf} />
++                  <Text style={type.small}>{rel.description ? churchLineShown(rel.description, settlement) : ''}{tieTensionLine(rel) ? <Text style={{ fontStyle: 'italic' }}>{`${rel.description ? ' ' : ''}${churchLineShown(tieTensionLine(rel), settlement)}`}</Text> : null}</Text>
++                </View>
+               </View>
+-            </View>
+-          ))}
++            );
++          })}
+         </View>
+       )}
+     </PageChrome>
+@@ -271,6 +264,17 @@ function tieName(rel) {
+   return humanize(rel?.label || rel?.title || (rel?.from && rel?.to ? `${rel.from} and ${rel.to}` : 'Tie'));
+ }
+ 
++/** What binds two people, as it is printed. */
++const kindOf = (rel) => tieKindShown(rel.typeName || (rel.type ? humanize(rel.type) : ''));
++
++/** A tie's head: the two people and who they are; what binds them stands in the margin. */
++function TieHead({ rel, titleOf }) {
++  const name = { ...type.body_em, fontSize: 10.5 };
++  if (!(rel?.npc1Name && rel?.npc2Name)) return <Text style={name}>{tieName(rel)}</Text>;
++  const one = (n) => <>{n}{titleOf(n) ? <Text style={{ fontWeight: 400, fontSize: 9.4, color: palette.muted }}>{`, ${titleOf(n)}`}</Text> : null}</>;
++  return <Text style={name}>{one(rel.npc1Name)}<Text style={{ fontWeight: 400, color: palette.muted }}>{'  ·  '}</Text>{one(rel.npc2Name)}</Text>;
++}
++
+ function NeighbourCard({ n, idx }) {
+   return (
+     <View
+@@ -372,3 +376,5 @@ function relInk(relType) {
+ 
+ export default Relationships;
+ import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
++import { movedOn } from '../primitives/PageChrome.jsx';
++import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js';
+diff --git a/src/pdf/sections/ResourcesProduction.jsx b/src/pdf/sections/ResourcesProduction.jsx
+index feb1c419c7..5f479a8589 100644
+--- a/src/pdf/sections/ResourcesProduction.jsx
++++ b/src/pdf/sections/ResourcesProduction.jsx
+@@ -223,19 +223,11 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
+ /** An entry with no name of its own: its text on the bare page, a hairline under it. */
+ const ENTRY = { paddingVertical: 3, borderBottom: `0.3pt solid ${palette.border}` };
+ 
+-function ResourceRow({ kicker, tone, items, customNames = [] }) {
++function ResourceRow({ kicker, items, customNames = [] }) {
+   const customSet = new Set(customNames);
+-  return (
+-    <View style={{ marginBottom: 4 }} wrap={false}>
+-      {/* RUNG 3: 'Abundant', 'Available' and 'Depleted' are the resource's STATE, not a section name. */}
+-      {kicker && <SafeText style={{ ...type.label_plain, color: tone === 'bad' ? palette.bad : palette.muted, marginBottom: 1 }}>{kicker}</SafeText>}
+-      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+-        {/* TAIL-DISPLAY-CIVIC-4 (V11): the catalogue's label, as the tab prints it; §14: a custom resource carries the
+-            print's custom mark "*", and its maker's own name. */}
+-        {items.map((it, i) => <Tag key={`r-${kicker}-${i}`} tone={tone}>{customSet.has(it) ? `${humanize(goodNamePrinted(label(it)))} *` : groundName(it)}</Tag>)}
+-      </View>
+-    </View>
+-  );
++  return <LabelBlock label={kicker}><WordColumns items={items.map((it) => (customSet.has(it) ? `${humanize(goodNamePrinted(label(it)))} *` : groundName(it)))} /></LabelBlock>;
+ }
+ 
+ export default ResourcesProduction;
++
++import { LabelBlock, WordColumns } from '../primitives/Dense.jsx';
+diff --git a/src/pdf/sections/Services.jsx b/src/pdf/sections/Services.jsx
+index d6602eb3e9..ada85f4276 100644
+--- a/src/pdf/sections/Services.jsx
++++ b/src/pdf/sections/Services.jsx
+@@ -113,51 +113,32 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
+ }
+ 
+ function CategoryGrid({ cats, town, priceOf }) {
+-  // Render in pairs so each row is two columns side-by-side, a hairline between two rows.
+-  const rows = [];
+-  for (let i = 0; i < cats.length; i += 2) {
+-    rows.push([cats[i], cats[i + 1] || null]);
+-  }
+-  return (
+-    <View>
+-      {rows.map((pair, ri) => (
+-        <View key={`row-${ri}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 4, borderBottom: `0.3pt solid ${palette.border}` }}>
+-          <View style={{ flex: 1, marginRight: 12 }}>
+-            {pair[0] && <CategoryCard cat={pair[0]} town={town} priceOf={priceOf} />}
+-          </View>
+-          <View style={{ flex: 1 }}>
+-            {pair[1] && <CategoryCard cat={pair[1]} town={town} priceOf={priceOf} />}
+-          </View>
+-        </View>
+-      ))}
+-    </View>
+-  );
++  return <View style={{ borderTop: `0.75pt solid ${palette.ink}`, marginTop: 8 }}>{cats.map((cat, i) => <CategoryCard key={cat.key} first={i === 0} cat={cat} town={town} priceOf={priceOf} />)}</View>;
+ }
+ 
+-function CategoryCard({ cat, town, priceOf }) {
++function CategoryCard({ cat, town, priceOf, first = false }) {
+   const buyable = cat.items.filter((svc) => buyableOnPage(town, svc)).length;
++  const said = cat.items.map((svc) => {
++    const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
++    const priceSaid = priceOf?.(svc);
++    const marks = custom ? [] : [svc && typeof svc === 'object' && !priceSaid?.saysLack ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
++    const price = priceSaid?.words ?? null;
++    const word = [...marks.map((mark) => (price ? mark?.replace(/\.$/, '') : mark)), price].filter(Boolean).join(', ');
++    return { name: `${lineBritish(svcLabel(svc, town))}${custom ? ' *' : ''}`, word };
++  });
++  const per = Math.ceil(said.length / 2);
+   return (
+-    <View>
+-      {/* AR-14c (the chair's ruling, 2026-12-04): the count follows the buyable figure; a kind left with none prints (0)
+-          over its marked rows. */}
+-      <Heading level={3} marginTop={0} marginBottom={3}>{`${tokenCase(stripZwnj(serviceLabel(cat.key)))} (${buyable})`}</Heading>
+-      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+-        {cat.items.map((svc, i) => {
+-          // §14: a custom service carries the print's custom mark "*".
+-          const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
+-          // AR-14: after the door word, the venture's mark the page gives the row, in its words; then its price and the reason, where it isn't the usual one
+-          const priceSaid = priceOf?.(svc);
+-          const marks = custom ? [] : [svc && typeof svc === 'object' && !priceSaid?.saysLack ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
+-          const price = priceSaid?.words ?? null;
+-          const word = [...marks.map((mark) => (price ? mark?.replace(/\.$/, '') : mark)), price].filter(Boolean).join(', ');
+-          return (
+-            <Pill key={`svc-${cat.key}-${i}`} tone={cat.key === 'criminal' ? 'bad' : 'ink'}>
+-              {`${lineBritish(svcLabel(svc, town))}${word ? ` (${word})` : ''}${custom ? ' *' : ''}`}
+-            </Pill>
+-          );
+-        })}
++    <LabelBlock first={first} labelWidth={88} label={`${tokenCase(stripZwnj(serviceLabel(cat.key)))} (${buyable})`}>
++      <View style={{ flexDirection: 'row' }}>
++        {[said.slice(0, per), said.slice(per)].map((half, c) => (
++          <View key={c} style={{ flex: 1, paddingRight: c ? 0 : 14 }}>
++            {half.map((s) => (
++              <Text key={s.name} style={{ ...type.body, fontSize: 9.4, lineHeight: 1.29 }}>{s.name}{s.word ? <Text style={{ ...type.small, color: palette.muted }}>{`  ${s.word}`}</Text> : null}</Text>
++            ))}
++          </View>
++        ))}
+       </View>
+-    </View>
++    </LabelBlock>
+   );
+ }
+ 
+@@ -191,3 +172,5 @@ import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
+ import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+ import { lineBritish } from '../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves
+ import { USUAL_UNLESS_GIVEN, pricesSaidOf } from '../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves
++
++import { LabelBlock } from '../primitives/Dense.jsx';
+diff --git a/src/pdf/sections/SupplyChainFlow.jsx b/src/pdf/sections/SupplyChainFlow.jsx
+index e2adcb8632..96efbd4f11 100644
+--- a/src/pdf/sections/SupplyChainFlow.jsx
++++ b/src/pdf/sections/SupplyChainFlow.jsx
+@@ -53,7 +53,7 @@ export function FactLine({ label, value }) {
+ export function EntryBlock({ name, state = '', facts = [], children }) {
+   const beside = facts.filter(Boolean);
+   return (
+-    <View wrap={false} style={{ paddingVertical: 3, borderBottom: `0.3pt solid ${palette.border}` }}>
++    <View wrap={false} style={{ paddingVertical: 2.7, borderBottom: `0.5pt solid ${palette.border}` }}>
+       <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.second }}>
+         <Text style={{ ...type.body_em, fontSize: pt['9.5'] }}>{safe(name)}</Text>
+         {state ? <Text style={{ color: supplyInkOf(state) === 'quiet' ? palette.muted : palette.bad }}>{safe(` · ${state}`)}</Text> : null}
+@@ -75,18 +75,23 @@ function ChainRow({ chain, word, mark, yieldsAs, instNames, town }) {
+   return (
+     <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} state={word}>
+       {mark ? <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic' }}>{safe(mark)}</Text> : null}
+-      <FactLine label="From" value={source ? `${printedName(goodNamePrinted(printedName(source)))}${chain.resourceDepleted ? ' (depleted)' : ''}` : ''} />
+-      <FactLine label="Via" value={houses.join(', ')} />
+-      <FactLine label={yieldsAs} value={outputs.join(', ')} />
++      <FactsInOne facts={[['From', source ? `${printedName(goodNamePrinted(printedName(source)))}${chain.resourceDepleted ? ' (depleted)' : ''}` : ''], ['Via', houses.join(', ')], [yieldsAs, outputs.join(', ')]]} />
+     </EntryBlock>
+   );
+ }
+ 
++/** The facts under a chain's name, on one line one after the other. */
++function FactsInOne({ facts }) {
++  const said = facts.filter(([, v]) => v);
++  if (!said.length) return null;
++  return <Text style={type.small}>{said.map(([k, v], i) => <Text key={k}><Text style={type.label_plain}>{`${i ? '   ' : ''}${k}: `}</Text>{safe(v)}</Text>)}</Text>;
++}
++
+ /** One need: its name and how many chains serve it, then the chains. The name stays with its first chain. */
+ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
+   return (
+     <>
+-      <Text minPresenceAhead={64} style={{ ...type.label, fontSize: pt['9'], color: palette.muted, marginTop: space.sm }}>
++      <Text minPresenceAhead={64} style={{ ...type.label, marginTop: 7.5, marginBottom: 1 }}>
+         {tokenCase(printedName(printedGroupingOf(safe(needLabel || needKey))))} ({chains.length})
+       </Text>
+       {chains.map((c, i) => (
+diff --git a/src/pdf/sections/SystemStateSnapshot.jsx b/src/pdf/sections/SystemStateSnapshot.jsx
+index dd507a0eb2..720baef648 100644
+--- a/src/pdf/sections/SystemStateSnapshot.jsx
++++ b/src/pdf/sections/SystemStateSnapshot.jsx
+@@ -32,20 +32,7 @@ export function SystemStateSnapshot({ settlement, chapter = null, narrativeMode,
+       {rows.length === 0 && (
+         <Text style={type.body}>The settlement’s underlying conditions have not been assessed.</Text>
+       )}
+-      {rows.map((row, i) => (
+-        <View
+-          key={row.key}
+-          wrap={false}
+-          style={{ paddingVertical: 3, ...(i > 0 ? { borderTop: `0.4pt solid ${palette.border}` } : {}) }}
+-        >
+-          <Text style={type.body}>
+-            {safe(row.label)}: <Text style={{ color: palette.ink, fontWeight: 700 }}>{safe(row.word)}</Text>
+-          </Text>
+-        </View>
+-      ))}
+-      {rows.length > 0 && magicReliance.shown && (
+-        <Text style={{ ...type.body, marginTop: space.sm }}>Reliance on magic: {safe(magicReliance.word)}</Text>
+-      )}
++      <FactColumns rows={[...rows.map((row) => ({ label: safe(row.label), value: safe(row.word) })), ...(rows.length > 0 && magicReliance.shown ? [{ label: 'Reliance on magic', value: safe(magicReliance.word) }] : [])]} />
+       {rows.length > 0 && conditionWords.length > 0 && (
+         <Text style={{ ...type.body, marginTop: space.sm }}>{safe(conditionsSentence(conditionWords))}</Text>
+       )}
+@@ -54,3 +41,4 @@ export function SystemStateSnapshot({ settlement, chapter = null, narrativeMode,
+ }
+ 
+ export default SystemStateSnapshot;
++import { FactColumns } from '../primitives/Dense.jsx';
+diff --git a/src/pdf/sections/TableOfContents.jsx b/src/pdf/sections/TableOfContents.jsx
+index 1d27164d79..a7f96b2995 100644
+--- a/src/pdf/sections/TableOfContents.jsx
++++ b/src/pdf/sections/TableOfContents.jsx
+@@ -1,55 +1,30 @@
+-/**
+- * TableOfContents — second page, indexes the dossier chapters.
+- *
+- * Driven by an `entries` array passed from SettlementPDF so that adding /
+- * removing chapters in later phases automatically updates the ToC. We render
+- * a simple two-column row per entry: zero-padded number, chapter title, and
+- * optional muted note (e.g. "narrative + raw" hint).
+- *
+- * Page numbers (row 1477): react-pdf lays every chapter out, then asks each `render` node
+- * once more with the final count, in document order. A chapter's head tells its page the
+- * first time (`entry.page()` reads it), so this page, asked again last, can print it.
+- */
+-import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
+-import { PageChrome } from '../primitives/PageChrome.jsx';
+-import { Section } from '../primitives/Section.jsx';
+-import { type, palette } from '../theme.js';
+-
+-// No lineHeight on a text that is resolved again (PageChrome.jsx says why).
+-const PAGE_TEXT = { fontFamily: type.caption.fontFamily, fontSize: type.caption.fontSize, color: palette.muted, width: 60, textAlign: 'right' };
++import { Page, View, Link } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
++import { Foot, Leaf, RunningHead } from '../primitives/PageChrome.jsx';
++import { sheet, type, palette } from '../theme.js';
+ import { safe } from '../lib/format.js';
+-
+-export function TableOfContents({ settlement, narrativeMode = false, entries = [] }) {
++// no lineHeight on a text that is resolved again
++const PAGE = { fontFamily: 'Lora', fontSize: 10, color: palette.second, width: 40, textAlign: 'right', paddingTop: 1.2 };
++export function TableOfContents({ settlement, parts = [], sheetSize = 'A4' }) {
+   return (
+-    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+-      <Section title="Contents">
+-        <View>
+-          {entries.map((entry, i) => (
+-            <View
+-              key={`toc-${i}`}
+-              style={{
+-                flexDirection: 'row',
+-                alignItems: 'flex-end',
+-                paddingVertical: 6,
+-                borderBottom: i < entries.length - 1 ? `0.4pt solid ${palette.border}` : 'none',
+-              }}
+-            >
+-              <Text style={{ ...type.label_em, color: palette.gold, width: 30 }}>
+-                {entry.no || String(i + 1).padStart(2, '0')}
+-              </Text>
+-              <Text style={{ ...type.body_em, flex: 1, color: palette.ink }}>{safe(entry.title)}</Text>
+-              {entry.note && (
+-                <Text style={{ ...type.caption, color: palette.muted }}>{safe(entry.note)}</Text>
+-              )}
+-              {entry.page && (
+-                <Text style={PAGE_TEXT} render={() => (entry.page() ? `page ${entry.page()}` : '')} />
+-              )}
+-            </View>
++    <Page size={sheetSize} style={sheet.page}>
++      <Leaf />
++      <Text style={type.page_head}>Contents</Text>
++      <View style={{ height: 1.1, backgroundColor: palette.second, marginTop: 5 }} /><View style={{ height: 0.5, backgroundColor: palette.second, marginTop: 1.4 }} />
++      {parts.map((p) => (
++        <View key={p.title} wrap={false} style={{ marginTop: 20 }}>
++          <Text style={{ ...type.label, marginBottom: 3 }}>{p.title}</Text>
++          {p.chapters.map((c) => (
++            <Link key={c.key} src={`#chapter-${c.key}`} style={{ textDecoration: 'none' }}>
++              <View style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 5.5, borderBottom: `0.5pt solid ${palette.border}` }}>
++                <Text style={{ ...type.body_em, flex: 1 }}>{safe(c.title)}</Text>
++                <Text style={PAGE} render={() => (c.page() ? `${c.page()}` : '')} />
++              </View>
++            </Link>
+           ))}
+         </View>
+-      </Section>
+-    </PageChrome>
++      ))}
++      <Foot />
++    </Page>
+   );
+ }
+-
+ export default TableOfContents;
+diff --git a/src/pdf/sections/TonightAtTheTable.jsx b/src/pdf/sections/TonightAtTheTable.jsx
+index 82e86ea8ba..80cc880e68 100644
+--- a/src/pdf/sections/TonightAtTheTable.jsx
++++ b/src/pdf/sections/TonightAtTheTable.jsx
+@@ -136,12 +136,10 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
+       <CrisisSections settlement={settlement} narrated={vm?.narrativeMode ? vm.active : null} printedFacts={sheet.facts} />
+ 
+       {/* the rule and the notes field stand whole on one page; more crises, fewer lines of notes */}
+-      <View wrap={false}>
+-        <GoldRule />
+-        <NotesField name="tonight.scratch" lines={[6, 6, 4][sheet.crisis?.count ?? 0] ?? 2} label="Notes for tonight" />
+-      </View>
++      <Heading level={3} ahead={120}>Notes for tonight</Heading>
+     </PageChrome>
+   );
+ }
+ 
+ export default TonightAtTheTable;
++import { Heading } from '../primitives/Heading.jsx';
+diff --git a/src/pdf/sections/TownRumors.jsx b/src/pdf/sections/TownRumors.jsx
+index 2e32927859..89bc6a8c74 100644
+--- a/src/pdf/sections/TownRumors.jsx
++++ b/src/pdf/sections/TownRumors.jsx
+@@ -35,15 +35,15 @@ export function TownRumors({ settlement, chapter = null, narrativeMode = false,
+ /** One rumor, as the tab's card holds it. HOOK-FREE. @param {{ rumor: PrintedRumor }} props */
+ function Rumor({ rumor }) {
+   return (
+-    <View wrap={false} style={{ marginBottom: space.sm, padding: 6, borderLeft: `2pt solid ${palette.gold}`, backgroundColor: palette.card }}>
+-      <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'] }}>{safe(rumor.telling)}</Text>
+-      <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, marginTop: 2 }}>{safe(rumor.heard)}</Text>
+-      <Text style={{ ...type.body_em, fontSize: pt['8'], color: palette.gold, marginTop: 4 }}>{OFF_THE_RECORD}</Text>
+-      <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.ink, marginTop: 1 }}>
+-        {rumor.kind ? <Text style={type.body_em}>{`${safe(rumor.kind)}.`}</Text> : null}
++    <View wrap={false} style={{ paddingTop: 5, paddingBottom: 7, borderBottom: `0.5pt solid ${palette.border}` }}>
++      <Text style={{ ...type.body_em, fontSize: 11 }}>{safe(rumor.telling)}</Text>
++      <Text style={type.small}>{safe(rumor.heard)}</Text>
++      <Text style={{ ...type.label_plain, fontSize: 8.6, marginTop: 4 }}>{OFF_THE_RECORD}</Text>
++      <Text style={type.small}>
++        {rumor.kind ? <Text style={{ fontWeight: 700, color: palette.ink }}>{`${safe(rumor.kind)}.`}</Text> : null}
+         {rumor.kind ? ` ${safe(rumor.so)}` : safe(rumor.so)}
+       </Text>
+-      {rumor.card?.tab ? <Text style={{ ...type.body, fontSize: pt['8'], color: palette.second, marginTop: 1 }}>{`${safe(rumor.card.tab)}: ${safe(rumor.card.name)}`}</Text> : null}
++      {rumor.card?.tab ? <Text style={{ ...type.small, color: palette.muted }}>{`${safe(rumor.card.tab)}: ${safe(rumor.card.name)}`}</Text> : null}
+     </View>
+   );
+ }
+diff --git a/src/pdf/sections/ViabilityAssessment.jsx b/src/pdf/sections/ViabilityAssessment.jsx
+index ecd3c7d2c2..4cfae64242 100644
+--- a/src/pdf/sections/ViabilityAssessment.jsx
++++ b/src/pdf/sections/ViabilityAssessment.jsx
+@@ -70,12 +70,7 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
+       {/* ── Reliance on magic: only where a chain is named or a paragraph speaks of it (row 1570) ── */}
+       {(magicChains || magicProse) && (
+         <View style={{ marginBottom: space.sm }} wrap={false}>
+-          <GroupHead>
+-            <HairRule />
+-            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+-              Reliance on magic
+-            </Text>
+-          </GroupHead>
++          <Heading level={3}>Reliance on magic</Heading>
+           {magicChains ? (
+             <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{`Supply chains that run on magic: ${magicChains}.`}</Text>
+           ) : null}
+@@ -264,3 +259,4 @@ const stressWords = (c) => (typeof c === 'string' ? c
+ 
+ export default ViabilityAssessment;
+ import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
++import { Heading } from '../primitives/Heading.jsx';
+diff --git a/src/pdf/theme.js b/src/pdf/theme.js
+index e94c0e8aa4..a984f621a8 100644
+--- a/src/pdf/theme.js
++++ b/src/pdf/theme.js
+@@ -24,47 +24,34 @@ import { color, legacy as L } from '../design/tokens.js';
+ // Neutrals that legitimately equal the screen tokens reference them directly (so a
+ // re-skin of those flows straight through). The chromatic accents are print-tuned
+ // darker variants of their named screen token — see the header + the contract test.
++export const PAPER = '#F5EBD3'; // what a sheet shows until its leaf of vellum is drawn
+ export const palette = {
+-  ink:     L.INK,      // = ink-900; primary text (print neutral == screen)
+-  second:  '#3d2b1a',  // body text — print brown near ink-800 (L.INK_DEEP)
+-  muted:   '#6b5340',  // captions/meta — print brown, darker than muted-500 (L.MUTED)
+-  faint:   '#6b5340',  // the smallest meta: the brown of the captions (row 1474: no words in a paler one)
+-  gold:    '#a0762a',  // section accents/badges — print-tuned darker than gold-500 (L.GOLD)
+-  goldBg:  '#f5ede0',  // gold tint for callouts
+-  card:    L.CARD,     // = CARD (#FFFBF5); page background (print neutral == screen)
+-  border:  '#e0d0b0',  // dividers/table borders — near parchment-200 (L.BORDER)
+-
+-  // Tone accents — print-tuned darker variants of the screen status tokens.
+-  good:        '#3d2b1a',   // ok/allied: the brown of the words beside it (row 1473: no green in the print)
+-  goodBg:      L.CARD,
+-  warn:        '#a0762a',   // friction/mid stress — matches print gold
+-  warnBg:      'rgba(160,118,42,0.08)',
+-  bad:         '#8b1a1a',   // critical/hostile/criminal — darker than red-600 (L.RED)
+-  badBg:       '#fde8e8',
+-  cool:        L.BLUE,      // = blue; patron/client/infrastructure (print == screen)
+-  coolBg:      '#f0f4ff',
+-
+-  // Narrated — the slate the site gives to AI Notes and to every narrated passage (row 1582; the
+-  // owner's ruling of 2026-07-18, design/tokens.js: slate in violet's place). Text, ground, rule.
+-  ai:          color['slate-700'],
+-  aiTint:      color['slate-100'],
+-  aiRule:      color['slate-500'],
++  ink:     '#1B1408',  // heads and names
++  second:  '#2C2210',  // running text
++  muted:   '#5C4630',  // the smaller lines
++  faint:   '#6B5340',
++  gold:    '#8B2E2E',  // the red of the site's labels
++  goldBg:  PAPER,
++  card:    PAPER,
++  border:  '#B09C70',  // hairlines
++  good: '#2C2210', goodBg: PAPER, warn: '#6B5340', warnBg: PAPER, bad: '#8B2E2E', badBg: PAPER, cool: '#2C2210', coolBg: PAPER,
++  ai: color['slate-700'], aiTint: color['slate-100'], aiRule: color['slate-500'],
+ };
+ 
+ // Faction / category colors — match the tab components
+ export const factionColors = {
+-  government:    '#a0762a',
+-  military:      '#8b1a1a',
+-  economy:       '#7a5a1a',
+-  religious:     '#2a3a7a',
+-  magic:         '#5a2a8a',
+-  criminal:      '#5a2a8a',
+-  infrastructure:'#3d6b8a',
+-  crafts:        '#7a5a1a',
+-  defense:       '#8b1a1a',
+-  entertainment: '#a06a8a',
+-  adventuring:   '#a0762a',
+-  other:         '#6b5340',
++  government:    '#6B5340',
++  military:      '#6B5340',
++  economy:       '#6B5340',
++  religious:     '#6B5340',
++  magic:         '#6B5340',
++  criminal:      '#6B5340',
++  infrastructure:'#6B5340',
++  crafts:        '#6B5340',
++  defense:       '#6B5340',
++  entertainment: '#6B5340',
++  adventuring:   '#6B5340',
++  other:         '#6B5340',
+ };
+ 
+ // ── Relationship colors — DELETED, NOT MOVED (§67.2) ────────────────────────
+@@ -124,41 +111,28 @@ Font.registerHyphenationCallback(word => [word]);
+ 
+ // ── Type scale ───────────────────────────────────────────────────────────────
+ // Print-tuned. Body 10pt, labels 8.5pt, page heads 28pt, cover title 56pt.
++// THE SITE'S FIVE SIZES, on paper: a chapter's name, a section, the reading size, the smaller lines, the label.
++export const SIZE = { name: 22, section: 14.5, body: 10, small: 8.8, label: 8 };
++const LABEL = { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.75 };
+ export const type = {
+-  cover_title: { fontFamily: 'Lora', fontSize: 56, fontWeight: 700, lineHeight: 1.1, color: palette.ink },
+-  cover_meta:  { fontFamily: 'Nunito', fontSize: 11, color: palette.muted, letterSpacing: 0.3 },
+-
+-  page_head:   { fontFamily: 'Lora', fontSize: 28, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
+-  section:     { fontFamily: 'Lora', fontSize: 18, fontWeight: 700, color: palette.ink, lineHeight: 1.25 },
+-  // One capital, as the site's headings (row 1468): no transform, and no tracking cut for capitals.
+-  sub:         { fontFamily: 'Nunito', fontSize: 12, fontWeight: 800, color: palette.gold },
+-  sub_alt:     { fontFamily: 'Nunito', fontSize: 11, fontWeight: 800, color: palette.muted },
+-
+-  body:        { fontFamily: 'Lora', fontSize: 10, color: palette.second, lineHeight: 1.45 },
+-  body_em:     { fontFamily: 'Lora', fontSize: 10, color: palette.ink, fontWeight: 700, lineHeight: 1.45 },
+-  prose:       { fontFamily: 'Lora', fontSize: 10.5, color: palette.second, lineHeight: 1.55 },
+-  italic:      { fontFamily: 'Lora', fontSize: 10, color: palette.second, fontStyle: 'italic', lineHeight: 1.5 },
+-
+-  label:       { fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700 },
+-  label_em:    { fontFamily: 'Nunito', fontSize: 9.5, color: palette.ink, fontWeight: 800 },
+-
+-  // THE LABEL RUNG WITHOUT THE CAPITALS — `label`'s non-shouting sibling, for the two rungs
+-  // of the ladder that stopped shouting on screen (components/new/labelLadder.js): the FIELD
+-  // NAME and the STATUS VALUE. `label` itself is unchanged and stays correct for rung 1, the
+-  // section eyebrow, which keeps its capitals.
+-  //
+-  // ⚠ THE TRACKING GOES WITH THE TRANSFORM, and that is the whole reason this is a style and
+-  // not a `textTransform: 'none'` written nine times. `letterSpacing: 0.2` exists to open up
+-  // CAPITALS; positive tracking on sentence case is a typographic error, so a site that
+-  // merely turned the transform off would print a correctly-cased word badly spaced. Both
+-  // declarations are dropped together, once, where the next author cannot forget the second.
+-  label_plain: { fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700, textTransform: 'none', letterSpacing: 0 },
+-
+-  caption:     { fontFamily: 'Nunito', fontSize: 8, color: palette.muted, lineHeight: 1.35 },
+-  pill:        { fontFamily: 'Nunito', fontSize: 8.5, fontWeight: 700, letterSpacing: 0.2 },
+-
+-  numeric_xl:  { fontFamily: 'Lora', fontSize: 28, fontWeight: 700, color: palette.ink, lineHeight: 1 },
+-  numeric:     { fontFamily: 'Lora', fontSize: 16, fontWeight: 700, color: palette.ink },
++  cover_title: { fontFamily: 'Lora', fontSize: 46, fontWeight: 700, lineHeight: 1.05, color: palette.ink },
++  cover_meta:  { fontFamily: 'Nunito', fontSize: SIZE.small, color: palette.muted },
++  page_head:   { fontFamily: 'Lora', fontSize: SIZE.name, fontWeight: 700, color: palette.ink, lineHeight: 1.15 },
++  section:     { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
++  sub:         { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
++  sub_alt:     LABEL,
++  body:        { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, lineHeight: 1.5 },
++  body_em:     { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.ink, fontWeight: 700, lineHeight: 1.5 },
++  prose:       { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, lineHeight: 1.5 },
++  italic:      { fontFamily: 'Lora', fontSize: SIZE.body, color: palette.second, fontStyle: 'italic', lineHeight: 1.5 },
++  small:       { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.second, lineHeight: 1.42 },
++  label:       LABEL,
++  label_em:    LABEL,
++  label_plain: { fontFamily: 'Nunito', fontSize: SIZE.label, color: palette.faint, fontWeight: 700, textTransform: 'none', letterSpacing: 0 },
++  caption:     { fontFamily: 'Lora', fontSize: SIZE.small, color: palette.muted, lineHeight: 1.42 },
++  pill:        { fontFamily: 'Nunito', fontSize: SIZE.label, fontWeight: 700, letterSpacing: 0.2 },
++  numeric_xl:  { fontFamily: 'Lora', fontSize: SIZE.name, fontWeight: 700, color: palette.ink, lineHeight: 1 },
++  numeric:     { fontFamily: 'Lora', fontSize: SIZE.section, fontWeight: 700, color: palette.ink },
+ };
+ 
+ // ── Raw point-size tokens ──────────────────────────────────────────────────────
+@@ -170,10 +144,8 @@ export const type = {
+ // byte-identical (zero visual change). With these in place the no-raw-fontsize
+ // lint rule can go to error across the PDF subsystem too. Values are PDF points.
+ export const pt = {
+-  // Nothing is printed under 8 points (row 1474): the three smaller keys give the floor.
+-  '6.5': 8, '7': 8, '7.5': 8, '8': 8, '8.5': 8.5, '9': 9, '9.5': 9.5,
+-  '10': 10, '10.5': 10.5, '11': 11, '12': 12, '13': 13, '14': 14, '16': 16,
+-  '22': 22, '50': 50,
++  '6.5': 8, '7': 8, '7.5': 8.8, '8': 8.8, '8.5': 8.8, '9': 8.8, '9.5': 10, '10': 10, '10.5': 10, '11': 10, '12': 10, '13': 14.5, '14': 14.5, '16': 14.5,
++  '22': 22, '50': 46,
+ };
+ 
+ // ── Spacing scale ────────────────────────────────────────────────────────────
+@@ -191,8 +163,8 @@ export const space = {
+ // ── Page geometry ────────────────────────────────────────────────────────────
+ // A4: 595.28 × 841.89 pt. Letter: 612 × 792 pt. Both portrait.
+ export const page = {
+-  A4:     { size: 'A4',     marginTop: 51, marginBottom: 62, marginH: 45 },  // ~18mm/22mm/16mm
+-  letter: { size: 'LETTER', marginTop: 51, marginBottom: 62, marginH: 48 },
++  A4:     { size: 'A4',     marginTop: 58, marginBottom: 46, marginH: 54 },  // ~18mm/22mm/16mm
++  letter: { size: 'LETTER', marginTop: 51, marginBottom: 46, marginH: 48 },
+ };
+ 
+ // ── Shared StyleSheets ───────────────────────────────────────────────────────
