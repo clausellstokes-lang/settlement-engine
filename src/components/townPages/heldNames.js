@@ -44,7 +44,7 @@ function goodsHeld(base, side) {
   // a ware that began to pass since the lists were written is printed and not filed: it is taken off by the label the page prints
   const passing = side === 'export' ? printed.exports.map(String).filter((label) => !named.has(plain(label))) : [];
   return [...filed.filter((label) => !shown.size || shown.has(plain(label))), ...passing]
-    .map((label) => ({ key: `${side}:${label}`, name: upperFirst(String(goodNamePrinted(tradePillWord(label, word)))), fits: true, held: true, side, label, row: label, change: { kind: `remove-${side}`, label } }));
+    .map((label) => ({ key: `${side}:${label}`, name: upperFirst(String(goodNamePrinted(tradePillWord(label, word), base))), fits: true, held: true, side, label, row: label, change: { kind: `remove-${side}`, label } }));
 }
 
 /** Every name of a kind the settlement has. @param {string} of @param {any} base @returns {HeldEntry[]} */
@@ -107,7 +107,7 @@ function goneNames(before, after, altogether = false) {
   const gone = (was, now, keyOf) => { const held = new Set(list(now).map(keyOf)); return list(was).filter((x) => !held.has(keyOf(x))); };
   const standing = new Set(list(after?.npcs).map((p) => String(p?.name)));
   const goods = (side) => gone(before?.economicState?.[side], after?.economicState?.[side], plain).filter((label) => !kept(label))
-    .map((label) => ({ name: upperFirst(String(goodNamePrinted(tradePillWord(tradeMarkOf(label).label, side === 'primaryExports' ? 'exports' : 'imports')))), words: [String(label).replace(/\s*\([^)]*\)\s*$/, '')], anyCase: true }));
+    .map((label) => ({ name: upperFirst(String(goodNamePrinted(tradePillWord(tradeMarkOf(label).label, side === 'primaryExports' ? 'exports' : 'imports'), after || before))), words: [String(label).replace(/\s*\([^)]*\)\s*$/, '')], anyCase: true }));
   return [
     ...gone(before?.npcs, after?.npcs, (p) => String(p?.id)).filter((p) => !standing.has(String(p.name))).map((p) => ({ name: String(p.name), words: [String(p.name).replace(/\s*\(.*\)$/, '')], anyCase: false })),
     ...gone(before?.institutions, after?.institutions, (i) => String(i?.name)).map((i) => ({ name: houseLabel(i.name, before), words: [...new Set([String(i.name), houseName(i.name, before)])], anyCase: false })),

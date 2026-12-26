@@ -139,7 +139,7 @@ const isChoice = (thing, change) => {
 };
 
 /** The import that stands in an export's way, as a sentence names it. @param {string} label */
-const importNamed = (label) => { const said = String(goodNamePrinted(tradeMarkOf(label).label)); return `${said.charAt(0).toLowerCase()}${said.slice(1)}`; };
+const importNamed = (label, town) => { const said = String(goodNamePrinted(tradeMarkOf(label).label, town)); return `${said.charAt(0).toLowerCase()}${said.slice(1)}`; };
 
 /**
  * THE PAGE FOR A KIND: a person's one page (TOWN PAGES 4) for `person` (a new person, from the plus on the NPCs page) and
@@ -214,7 +214,7 @@ function AddingPage({ kind, saveId, onClose }) {
     const has = heldGoods(base);
     // AN EXPORT OF WHAT THE SETTLEMENT IMPORTS never enters the exports (row 416): the column says so of its name, which stands in red
     const barred = (of, r) => (of === 'export' ? has.imports.find((held) => !reconcileTradeLists([r.label], [held]).length) || '' : '');
-    const good = (of, r) => ({ key: `${of}:${r.label}`, name: String(goodNamePrinted(r.label)), fits: r.fit.fits && !barred(of, r), barred: barred(of, r), side: of, label: r.label, row: r, change: { kind: `add-${of}`, label: r.label } });
+    const good = (of, r) => ({ key: `${of}:${r.label}`, name: String(goodNamePrinted(r.label, base)), fits: r.fit.fits && !barred(of, r), barred: barred(of, r), side: of, label: r.label, row: r, change: { kind: `add-${of}`, label: r.label } });
     return [...held, ...other([...goodChoices(base).groups.flatMap((g) => g.rows).filter((r) => goodListed(r.label, 'export', has.exports)).map((r) => good('export', r)),
       ...importChoices().filter((label) => goodListed(label, 'import', has.imports)).map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held')).map((r) => good('import', r))])];
   }, [base, custom, kind]);
@@ -315,7 +315,7 @@ function AddingPage({ kind, saveId, onClose }) {
     if (kind === 'crisis') return { name, desc: r.note, needs: saidOnce(r.fit.reasons.map((x) => crisisReasonSentence(x, { ...townFacts, crisis: r.type }))), notes: r.hook ? [`${W.atTable} ${r.hook}`] : [], facts: [] };
     if (kind === 'trade') {
       const [reason, fact] = entry.side === 'import' ? [importReasonSentence, importFactSentence] : [goodReasonSentence, goodFactSentence];
-      return { name, desc: entry.fits ? goodTells(town, entry.side, false) : null, needs: saidOnce([...r.fit.reasons.map((x) => reason(x, townFacts)), entry.barred ? goodImportedSentence(town, importNamed(entry.barred)) : null]), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
+      return { name, desc: entry.fits ? goodTells(town, entry.side, false) : null, needs: saidOnce([...r.fit.reasons.map((x) => reason(x, townFacts)), entry.barred ? goodImportedSentence(town, importNamed(entry.barred, base)) : null]), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
     }
     return { name, desc: descOf(r), needs: saidOnce(oneLinePerFact(r.fit.reasons, fitContext(r)).map((x) => reasonSentence(x, fitContext(r)))),
       notes: saidOnce([r.required ? W.coreTitle : null, takesInSentence(r.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base, r.name)]), facts: factRows(r) };

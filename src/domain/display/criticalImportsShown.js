@@ -66,14 +66,15 @@ export const ONE_GOOD_NAMES = Object.freeze(/** @type {Record<string, ReadonlyAr
  * ROUND 2, wealth: by group, each A to Z: what the institutions that stand are short of, then what the land cannot give.
  * @param {ReadonlyArray<string>} needs the needs no import meets (`tradeListsAsPrinted().needed`)
  * @param {ReadonlyArray<string>} [wanted] those of them the institutions name (`tradeListsAsPrinted().wanted`)
+ * @param {unknown} [record] whose needs they are
  * @returns {string[]}
  */
-export function neededNamesOf(needs, wanted = []) {
+export function neededNamesOf(needs, wanted = [], record = null) {
   const goods = new Set(wanted); // an institution's want is a good's name already, never the name of the ground that gives it
   const bare = (/** @type {string} */ n) => plainGoodName((goods.has(n) ? '' : resourceDisplayName(n)) || n);
   const lowered = (/** @type {string} */ n) => n.charAt(0).toLowerCase() + n.slice(1);
   const first = new Set(wanted.map((n) => lowered(bare(n))));
   const shown = neededNamesShown(needs.map((n) => lowered(bare(n))));
-  const printed = (/** @type {string[]} */ names) => orderByName(names.map((n) => lowered(goodNamePrinted(upperFirst(n)))), String); // row 1455: the printed name, last
+  const printed = (/** @type {string[]} */ names) => orderByName(names.map((n) => lowered(goodNamePrinted(upperFirst(n), record))), String); // row 1455: the printed name, last
   return [...printed(shown.filter((n) => first.has(n))), ...printed(shown.filter((n) => !first.has(n)))];
 }

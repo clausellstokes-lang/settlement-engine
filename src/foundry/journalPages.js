@@ -393,8 +393,8 @@ function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settleme
     // The resource label seam: a trade list may carry a raw RESOURCE_DATA key beside an
     // authored phrase, and the VTT journal printed both exactly as the record spells them.
     // F11 / CENSUS-3b unit 3: the journal reads the SCREEN's lists (one display reader).
-    kv('Exports', orderByName(trade.exports.map(x => `${goodNamePrinted(tradePillWord(x, 'exports'))}${exportTail(settlement, x)}`).filter(Boolean), w => w).join(', ')),
-    kv('Imports', orderByName(trade.imports.map(x => `${goodNamePrinted(tradePillWord(x, 'imports'))}${tooFew.includes(x) ? TOO_FEW_TAIL : ''}`).filter(Boolean), w => w).join(', ')),
+    kv('Exports', orderByName(trade.exports.map(x => `${goodNamePrinted(tradePillWord(x, 'exports'), settlement)}${exportTail(settlement, x)}`).filter(Boolean), w => w).join(', ')),
+    kv('Imports', orderByName(trade.imports.map(x => `${goodNamePrinted(tradePillWord(x, 'imports'), settlement)}${tooFew.includes(x) ? TOO_FEW_TAIL : ''}`).filter(Boolean), w => w).join(', ')),
     kv('Food security', statusCase(foodWordPrinted(foodWordShown(settlement)?.label))), // SURFACES-3 item 1: the food word's one home, or no row (its own Surplus/Balanced/Deficit went)
     (e.incomeSources || []).length ? md('', '## Income sources', e.incomeSources.map((s, i) =>
       `- ${esc(label(incomeDisplayName(s)) || incomeDisplayName(s))}${incomeWord[i] ? ` (${esc(incomeWord[i])})` : ''}: ${esc(Math.round(s.percentage))}%`)) : null,
@@ -777,7 +777,7 @@ function groundEntry(row, settlement) {
   const worth = row.status !== 'failed' && card?.exportValue ? `${card.exportValue} value` : null;
   const needs = String(row.processing || '').replace(/^Needs: /, '').split(', ').filter(Boolean)
     .map((name, i) => (i ? name.charAt(0).toLowerCase() + name.slice(1) : name)).join(', ');
-  const goods = row.output ? upFirst(String(row.output).split(', ').map((x) => printedName(goodNamePrinted(x))).join(', ')) : null;
+  const goods = row.output ? upFirst(String(row.output).split(', ').map((x) => printedName(goodNamePrinted(x, settlement))).join(', ')) : null;
   return md(
     `- ${[`**${esc(goodNamePrinted(plainGoodName(resourceDisplayName(row.resource))))}**`, upFirst(state) && esc(upFirst(state)), worth && esc(upFirst(worth))].filter(Boolean).join(' · ')}`,
     needs ? `  - Needs: ${esc(needs)}` : null,

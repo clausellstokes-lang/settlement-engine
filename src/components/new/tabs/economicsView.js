@@ -193,8 +193,8 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
-    shownExports: orderByName(shownExports, (e) => goodNamePrinted(tradePillWord(e, 'exports'))), shownImports: orderByName(shownImports, (imp) => goodNamePrinted(tradePillWord(imp, 'imports'))),
-    unmetNeeds, houseWants, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(goodNamePrinted(String(p).replace(/_/g, ' '))))),
+    shownExports: orderByName(shownExports, (e) => goodNamePrinted(tradePillWord(e, 'exports'), s)), shownImports: orderByName(shownImports, (imp) => goodNamePrinted(tradePillWord(imp, 'imports'), s)),
+    unmetNeeds, houseWants, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(goodNamePrinted(String(p).replace(/_/g, ' '), s)))),
     exportMarks: tradeMarksOnPage(shownExports),
     shownCriticals: shownCriticalsOf(terrainCriticals, shownImports),
     tradeStopped: tradeStoppedHere(s),

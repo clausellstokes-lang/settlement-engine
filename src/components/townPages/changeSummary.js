@@ -36,8 +36,8 @@ export const forItsSize = (words, name) => {
 };
 /** A role as a maker reads it ("the miller" as "Miller"). @param {unknown} role */
 const roleOf = (role) => { const words = String(role || '').replace(/^the\s+/i, ''); return words.charAt(0).toUpperCase() + words.slice(1); };
-/** A good by its name alone: how a crisis lets it travel ("(naval route only)") is the Economics page's to say. @param {unknown} label @returns {string} */
-const goodSaid = (label) => String(goodNamePrinted(tradeMarkOf(label).label));
+/** A good by its name alone: how a crisis lets it travel ("(naval route only)") is the Economics page's to say. @param {unknown} label @param {any} [town] whose good @returns {string} */
+const goodSaid = (label, town = null) => String(goodNamePrinted(tradeMarkOf(label).label, town));
 const isGood = (/** @type {any} */ thing) => thing?.kind === 'export' || thing?.kind === 'import';
 /** One thing of a delta by its own record, not by what it prints; a good that only took or lost a mark is the same good. @param {any} thing */
 const identityOf = (thing) => isGood(thing) ? `${thing.kind}\u0000${tradeMarkOf(thing.label ?? thing.name).label}` : `${thing?.kind}\u0000${thing?.name ?? thing?.label ?? thing?.id ?? thing?.type ?? ''}`;
@@ -73,8 +73,8 @@ export function summary(step, before, after, options = {}) {
       case 'institution': return houseLabel(thing.name, after || before);
       case 'power': return thing.name;
       case 'person': return personName(thing.id);
-      case 'export': return exportLine(goodSaid(thing.label));
-      case 'import': return importLine(goodSaid(thing.label));
+      case 'export': return exportLine(goodSaid(thing.label, after || before));
+      case 'import': return importLine(goodSaid(thing.label, after || before));
       case 'crisis': return crisisName(thing.type);
       case 'part': return partPage(thing.name);
       case 'words': return namedPage(thing.name);
@@ -127,7 +127,7 @@ export function summary(step, before, after, options = {}) {
     }
     const ofKind = changed ? null : kinds[line.op]?.[/** @type {'power' | 'export' | 'import'} */ (line.thing?.kind)];
     if (ofKind) {
-      const name = String((line.thing.kind === 'power' ? line.thing.name : goodSaid(line.thing.label)) || '');
+      const name = String((line.thing.kind === 'power' ? line.thing.name : goodSaid(line.thing.label, after || before)) || '');
       if (name && !ofKind.includes(name)) ofKind.push(name);
       continue;
     }

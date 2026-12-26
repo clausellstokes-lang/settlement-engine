@@ -121,25 +121,25 @@ function LedgerHead({ eco, settlement, tradeLabel, headerRung, economyRung }) {
 }
 
 /** A trade pill's name with what the live pill carries beside the word (the custom endpoint's "✦"), and its title. */
-function tradeItem(eco, list, raw, word, extra = {}) {
+function tradeItem(eco, list, raw, word, extra = {}, town = null) {
   const ownership = tradeLabelOwnership(eco, list, raw);
   const title = ownership.members.length ? `Includes ${ownership.members.join(', ')}` : ownership.mixed ? 'Also a custom good' : undefined;
   const tail = ownership.customOnly
     ? (ownership.members.length ? <span> · {ownership.members.length} custom ✦</span> : <span>✦</span>)
     : ownership.mixed ? <span>{ownership.members.length ? ` · ${ownership.members.length} custom ✦` : ' · also custom ✦'}</span> : null;
-  return { name: <span className={extra.className} title={title}><LedgerMentions text={ownership.customOnly ? word : goodNamePrinted(word)} structural />{extra.tail}{tail}</span>, mark: extra.mark || null };
+  return { name: <span className={extra.className} title={title}><LedgerMentions text={ownership.customOnly ? word : goodNamePrinted(word, town)} structural />{extra.tail}{tail}</span>, mark: extra.mark || null };
 }
 
 /** The Trade Profile's body (exports, imports, the needs line, the posture, neighbours, local production). */
 function LedgerTrade({ v, s, eco, posture }) {
   const transit = TRANSIT_KEYS[LEDGER_CHOICES.transitKey];
   const exports = v.shownExports.map((e) => tradeItem(eco, 'exports', e, tradePillWord(e, 'exports'),
-    { tail: exportTail(s, e), ...(isTransit(e) ? { className: transit.mark ? undefined : 'lk-ledger-transit', mark: transit.mark } : {}) }));
+    { tail: exportTail(s, e), ...(isTransit(e) ? { className: transit.mark ? undefined : 'lk-ledger-transit', mark: transit.mark } : {}) }, s));
   const tooFew = importsTooFew(s, v.shownImports);
   const imports = v.tradeStopped ? [] : v.shownImports.map((imp) => tradeItem(eco, 'imports', imp, tradePillWord(imp, 'imports'), {
     className: isNecessity(imp, eco) && !isTerrainCritical(imp, v.terrainCriticals) ? 'lk-ledger-necessity' : undefined,
     mark: `${isTerrainCritical(imp, v.terrainCriticals) ? TERRAIN_MARK : ''}${tooFew.includes(imp) ? TOO_FEW_MARK : ''}` || null,
-  }));
+  }, s));
   const necessity = eco.necessityImports?.length > 0;
   const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(neighbourLinksShown(eco.tradeLinks, s, v.offerAudience)) : [];
   return curlyNode(
@@ -171,7 +171,7 @@ function LedgerTrade({ v, s, eco, posture }) {
               {necessity && <span className="lk-ledger-necessity">The settlement cannot do without it</span>}
             </p>
           )}
-          {neededNamesOf(v.unmetNeeds, v.houseWants).length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds, v.houseWants).join(', ')}.</p>}
+          {neededNamesOf(v.unmetNeeds, v.houseWants, s).length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds, v.houseWants, s).join(', ')}.</p>}
         </div>
       </div>
       {posture}
@@ -189,7 +189,7 @@ function LedgerTrade({ v, s, eco, posture }) {
       )}
       {v.shownLocal.length > 0 && (
         <div className="lk-ledger-part">
-          <Roll label="Produced locally" items={v.shownLocal.map((p) => <LedgerMentions key={p} text={upperFirst(printedName(goodNamePrinted(p.replace(/_/g, ' '))))} structural />)} />
+          <Roll label="Produced locally" items={v.shownLocal.map((p) => <LedgerMentions key={p} text={upperFirst(printedName(goodNamePrinted(p.replace(/_/g, ' '), s)))} structural />)} />
         </div>
       )}
     </>,
@@ -219,7 +219,7 @@ function LedgerFlows({ eco, town, offerAudience, exports }) {
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${printedName(facts.resource)}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
           ...(facts.institutions.length > 0 ? [{ label: 'Via', value: townPrinted(orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ')) }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
-          ...(outs.length > 0 ? [{ label: yieldLabelOf(line), value: <CommaLine inLine items={orderByName(outs.slice(0, 3).map((o) => printedName(goodNamePrinted(o))), (o) => o)} /> }] : []),
+          ...(outs.length > 0 ? [{ label: yieldLabelOf(line), value: <CommaLine inLine items={orderByName(outs.slice(0, 3).map((o) => printedName(goodNamePrinted(o, town))), (o) => o)} /> }] : []),
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
@@ -329,7 +329,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
       )}
       <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />
 
-      {!(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds, v.houseWants).length > 0 || v.shownLocal.length > 0) && <TradeMarkFold head={LEDGER_HEADS['economics-trade']} id="economics-trade" />}{(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds, v.houseWants).length > 0 || v.shownLocal.length > 0) && ( /* TOWN PAGES 3: the Trade Profile for the maker alone where there is none */
+      {!(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds, v.houseWants, s).length > 0 || v.shownLocal.length > 0) && <TradeMarkFold head={LEDGER_HEADS['economics-trade']} id="economics-trade" />}{(v.shownExports.length > 0 || v.shownImports.length > 0 || neededNamesOf(v.unmetNeeds, v.houseWants, s).length > 0 || v.shownLocal.length > 0) && ( /* TOWN PAGES 3: the Trade Profile for the maker alone where there is none */
         <SectionFold head={LEDGER_HEADS['economics-trade']} id="economics-trade">
           <LedgerTrade v={v} s={s} eco={eco}
             posture={<LedgerLines mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]} />} />

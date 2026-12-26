@@ -25,7 +25,7 @@ import { printedName, terrainPrinted } from '../../../domain/display/printedName
 import { commoditiesListed, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
 // The economics' view file stands where it stands on this lane; the joiner brings the view files together (T-29).
 import { upperFirst } from './economicsView.js';
-import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor as valueStripeOf } from './resourcesView.js';
+import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportNamed, exportsOf, valColor as valueStripeOf } from './resourcesView.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 
 /**
@@ -203,7 +203,7 @@ export function LedgerCard({ chain, stage, settlement = null, moved = false }) {
   const value = stage === 'failed' ? null : upperFirst(`${chain.exportValue} value`);
   if (stage === 'unexploited') {
     const needs = housesStillNeeded(settlement, chain?.processingInstitutions);
-    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), (chain.finalProducts || []).slice(0, moved ? 0 : 2).map((g) => goodNamePrinted(g))];
+    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => goodNamePrinted(plainGoodName(g), settlement)), (chain.finalProducts || []).slice(0, moved ? 0 : 2).map((g) => goodNamePrinted(g, settlement))];
     return (
       <Entry name={name} word="Unexploited" kind={value} todayStripe={cardStripeOf(stage)}
         lines={[...(needs.length > 0 ? [{ label: 'Needs', value: orderByName(needs.map((n) => printedName(institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n)), (n) => n).join(', ') }] : []), ...(moved ? [] : drawsOnOf(chain.dependsOn))]}>
@@ -213,7 +213,7 @@ export function LedgerCard({ chain, stage, settlement = null, moved = false }) {
   }
   if (stage === 'failed') return <Entry name={name} word="Failed this year" todayStripe={cardStripeOf(stage)} />;
   if (stage === 'partial') {
-    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g))];
+    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => goodNamePrinted(plainGoodName(g), settlement))];
     return (
       <Entry name={name} word="Partially exploited" kind={value} todayStripe={cardStripeOf(stage)} lines={drawsOnOf(chain.dependsOn)}>
         <FlowLine steps={steps} />
@@ -239,7 +239,7 @@ export function ledgerEntriesOf(r) {
   const groups = exploitationOf(r);
   return {
     unexploited: groups.unexploited.map((x, i) => ({ key: `u${i}`, filed: x.filed, props: { chain: x.card, stage: 'unexploited', settlement: r, moved: x.moved } })),
-    partial: groups.partial.map((x, i) => ({ key: `p${i}`, filed: x.filed, props: { chain: x.card, stage: 'partial', moved: x.moved } })),
+    partial: groups.partial.map((x, i) => ({ key: `p${i}`, filed: x.filed, props: { chain: x.card, stage: 'partial', settlement: r, moved: x.moved } })),
     full: groups.full.map((x, i) => ({ key: `f${i}`, filed: x.filed, props: { chain: x.card, stage: 'full', settlement: r } })),
     failed: groups.failed.map((x, i) => ({ key: `x${i}`, filed: x.filed, props: { chain: x.card, stage: 'failed' } })),
   };
@@ -302,7 +302,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
         <SectionFold head={RESOURCES_HEADS['resources-exports']} open={false} id="resources-exports">
           {/* X-50, a sentence once on a tab (row 633 made this line a sentence): it stands under the first entry it is true of. */}
           {exportsShown.map((e, i) => (
-            <Entry key={i} name={upperFirst(printedName(e.product || e.good || e.name))} todayStripe={valueStripeOf(e.value || 'medium')}>{exportsShown.findIndex((x) => x.reason === e.reason) === i ? printedName(e.reason) || null : null}</Entry>
+            <Entry key={i} name={upperFirst(exportNamed(e, r))} todayStripe={valueStripeOf(e.value || 'medium')}>{exportsShown.findIndex((x) => x.reason === e.reason) === i ? printedName(e.reason) || null : null}</Entry>
           ))}
         </SectionFold>
       )}

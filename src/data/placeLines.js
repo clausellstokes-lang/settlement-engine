@@ -216,6 +216,13 @@ export const PLACE_LINES = Object.freeze([
   where(/\bPowerful people (are resisting|resisted) an inquiry into officials whose corruption (has|had) come to light\b/g, 'Powerful people $1 an inquiry into officials whose corruption $2 come to light', ['tier: ≥ village'], 'Some of the leading households $1 questions about bribes that $2 come to light'),
   where(/\bThere (is|was) proof that officials (took|had taken) bribes, and the ones named\b/g, 'There $1 proof that officials $2 bribes, and the ones named', ['tier: ≥ village'], 'There $1 proof that some of those in charge $2 bribes, and the ones named'),
   where(/\bCorruption among officials (has|had) been exposed, but those in power (are|were) stifling the investigation\b/g, 'Corruption among officials $1 been exposed, but those in power $2 stifling the investigation', ['tier: ≥ village'], 'It $1 come out that bribes were taken here, but those in power $2 refusing to look into it'),
+  // class 15: where no magic exists the alchemist sells remedies (the names of goods: domain/display/goodNamesPrinted.js)
+  where(/^Potions and alchemical wares\./g, 'Potions and alchemical wares.', ['magic'], 'Remedies and alchemical wares.'),
+  where(/^Sells potions and alchemical goods\./g, 'Sells potions and alchemical goods.', ['magic'], 'Sells remedies and alchemical goods.'),
+  where(/^A shop of alchemical wares and potions,/g, 'A shop of alchemical wares and potions,', ['magic'], 'A shop of alchemical wares and remedies,'),
+  where(/^Reagents, remedies, and healing potions\./g, 'Reagents, remedies, and healing potions.', ['magic'], 'Reagents and remedies.'),
+  where(/^Herbal remedies and a few potions, made and sold by the local alchemist\./g, 'Herbal remedies and a few potions, made and sold by the local alchemist.', ['magic'], 'Herbal remedies, made and sold by the local alchemist.'),
+  where(/^Remedies and healing potions, sold only\b/g, 'Remedies and healing potions, sold only', ['magic'], 'Remedies, sold only'),
   // class 14: a stone worn nameless, a feud and a family older than memory want a place whose founding nobody living saw
   where(/ The oldest markers have lost their names to the weather and are kept clear anyway\./g, ' The oldest markers have lost their names to the weather and are kept clear anyway.', ['older than memory'], ''),
   where(/\bTwo families have been feuding over a boundary marker for longer than anyone can remember\./g, 'Two families have been feuding over a boundary marker for longer than anyone can remember.', ['older than memory'], 'Two families have been feuding over a boundary marker since the first years here.'),

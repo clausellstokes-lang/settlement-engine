@@ -87,11 +87,11 @@ function goodsOf(view, reader) {
   };
   for (const raw of lists.exports) {
     const mark = tradeMarkOf(raw);
-    put(goodNamePrinted(tradeMarkOf(tradePillWord(raw, 'exports')).label), mark.kinds.includes('transit') ? [TRADE_HEADS.exports, TRADE_HEADS.transit] : [TRADE_HEADS.exports], true);
+    put(goodNamePrinted(tradeMarkOf(tradePillWord(raw, 'exports')).label, view), mark.kinds.includes('transit') ? [TRADE_HEADS.exports, TRADE_HEADS.transit] : [TRADE_HEADS.exports], true);
   }
-  if (!lists.tradeStopped) for (const raw of lists.arriving) put(goodNamePrinted(tradePillWord(raw, 'imports')), [TRADE_HEADS.imports], true);
-  for (const raw of lists.local) put(printedName(goodNamePrinted(String(raw).replace(/_/g, ' '))), [TRADE_HEADS.local], false);
-  for (const name of neededNamesOf(lists.needed, lists.wanted)) put(name, [TRADE_HEADS.needed], false);
+  if (!lists.tradeStopped) for (const raw of lists.arriving) put(goodNamePrinted(tradePillWord(raw, 'imports'), view), [TRADE_HEADS.imports], true);
+  for (const raw of lists.local) put(printedName(goodNamePrinted(String(raw).replace(/_/g, ' '), view)), [TRADE_HEADS.local], false);
+  for (const name of neededNamesOf(lists.needed, lists.wanted, view)) put(name, [TRADE_HEADS.needed], false);
   return [...goods.values()].map((row, i) => ({
     // what stands in brackets only explains the good: "timber (for large vessels)" is a timber
     type: 'good', key: `good:${i}`, tab: 'economics', id: null, names: [row.good.replace(/\s*\([^()]*\)\s*$/, '') || row.good], text: [row.good, row.route], kinds: row.heads, prominence: row.heads.length, raw: row, meta: { at: TRADE_PLACE },

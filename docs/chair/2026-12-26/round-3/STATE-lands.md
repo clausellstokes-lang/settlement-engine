@@ -10,7 +10,15 @@ Done since then:
 - Class 8, the great fair where no road goes. Class 12, the tension over bribed officials in a thorp or a hamlet.
 - lane/join-7-2026-12-25 merged at b2d019e5.
 
-Next: class 15 (magical goods where magic does not exist), then the red proof on 9211ccf979, then the whole proof of ORDER.md.
+- Class 15: `src/domain/display/goodNamesPrinted.js :: goodNamePrinted(name, record)` tells a good without magic where the record's world has none, and every
+  list on the site, the search, the column "What changes" and the VTT journal hand it their settlement. Sentences: `placeLines.js`, class 15. Its sweep:
+  tests/domain/coherence/round3LandsNoMagic.test.js.
+
+Next: the red proof on 9211ccf979, then the whole proof of ORDER.md, then the end line.
+
+## For the print's lane (src/pdf is theirs, and was not touched for class 15)
+The book still names a magical good in a world without magic. The cure is one word at each place: hand `settlement` to `goodNamePrinted` as its second
+argument in `EconomicsTrade.jsx` (three places), `SupplyChainFlow.jsx`, `ResourcesProduction.jsx`, `Cover.jsx` and `lib/viewModelBodySlices.js`.
 
 ## Merged in
 lane/join-7-2026-12-25 at 096f81229c, and lane/slips-people-2026-12-25 at cbde799d4d, which holds nearly every other lane at work (this lane's first cure stands

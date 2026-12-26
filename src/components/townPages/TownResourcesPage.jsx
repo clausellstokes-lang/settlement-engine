@@ -91,7 +91,7 @@ export default function TownResourcesPage({ saveId, onClose }) {
     // where some other route on this land gives it, the route is the reason, else the land
     const byRoute = !entry.fits && PLACE_ROUTES.some((r) => getCompatibleResources(r, terrain).some((c) => c.key === key && c.offered));
     return { name: entry.name, desc, needs: entry.fits ? [] : [byRoute ? notOnRouteLine(route) : notInLandLine(terrain)], notes: [],
-      facts: /** @type {Array<[string, string]>} */ (tradeGoods?.length ? [[W.tradeGoods, aToZ(tradeGoods.map((/** @type {string} */ good) => String(goodNamePrinted(good)))).join(', ')]] : []) };
+      facts: /** @type {Array<[string, string]>} */ (tradeGoods?.length ? [[W.tradeGoods, aToZ(tradeGoods.map((/** @type {string} */ good) => String(goodNamePrinted(good, base)))).join(', ')]] : []) };
   };
   const beside = (/** @type {{ key: string, name: string }} */ entry) => {
     const now = stateOf(entry.key);

@@ -18,6 +18,8 @@ import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import { exploitationGroupsShown } from '../../../domain/display/validationOnPage.js';
 import { resourcesByState } from '../../../domain/display/resourcesSaid.js';
+import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
+import { printedName } from '../../../domain/display/printedNames.js';
 
 /** ResourcesTab :: valColor, unchanged (the value's colour, drawn only as a stripe under the accent that draws one). */
 export const valColor = (v) => (v === 'high' ? swatch['#1A5A28'] : v === 'medium' ? swatch['#A0762A'] : swatch['#6B5340']);
@@ -77,5 +79,7 @@ export const gapStripeOf = (sev) => (sev === 'high' ? swatch.danger : sev === 'm
 export function exportsOf(res, r = null) {
   if (!(res.exports?.length > 0)) return [];
   // A to Z by the name each entry prints (the owner's word of 2026-12-12): the page prints no value (E-71 point 2 (e)).
-  return orderByName(r ? exportPotentialShown(r) : res.exports, (e) => String(e.product || e.good || e.name || ''));
+  return orderByName(r ? exportPotentialShown(r) : res.exports, (e) => exportNamed(e, r));
 }
+/** An export's name as the page prints it, each good of it by its printed name. @param {any} e @param {any} r the settlement @returns {string} */
+export const exportNamed = (e, r) => String(e.product || e.good || e.name || '').split(', ').map((g) => printedName(goodNamePrinted(g, r))).join(', ');

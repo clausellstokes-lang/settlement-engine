@@ -42,12 +42,30 @@ export const GOOD_NAMES_REWORDED = Object.freeze({
   'Grain (a little, beside its own harvest)': 'Grain (beside its own harvest)',
 });
 
+/** WHERE NO MAGIC EXISTS (round 3 of 2026-12-26, lands.md class 15) a good is told without it: what the alchemist sells is a remedy, and the grove gives
+ * sacred herbs. The keys stand. */
+/** @type {Readonly<Record<string, string>>} */
+export const GOOD_NAMES_WITHOUT_MAGIC = Object.freeze({
+  'Ritual components': 'Sacred herbs',
+  'Potions and elixirs': 'Remedies and tinctures',
+  'Alchemical trade (potions, reagents)': 'Alchemical trade (remedies, reagents)',
+  'Arcane reagents': 'Reagents',
+  Potions: 'Remedies',
+  potions: 'draughts',
+  'healing potions': 'remedies',
+  'Healing potions': 'Remedies',
+});
+
+/** Whether the world this record stands in has no magic at all, as its maker set it. @param {unknown} record @returns {boolean} */
+const withoutMagic = (record) => /** @type {{ config?: { magicExists?: unknown } | null } | null | undefined} */ (record)?.config?.magicExists === false;
+
 /**
  * The printed name of a good: the table's word for an exact key, every other value as given.
  * @template T
  * @param {T} name
+ * @param {unknown} [record] the settlement whose page prints it: where it has no magic, the good is told without it
  * @returns {T | string}
  */
-export const goodNamePrinted = (name) =>
-  typeof name !== 'string' ? name : Object.hasOwn(GOOD_NAMES_PRINTED, name) ? GOOD_NAMES_PRINTED[name]
+export const goodNamePrinted = (name, record) =>
+  typeof name !== 'string' ? name : withoutMagic(record) && Object.hasOwn(GOOD_NAMES_WITHOUT_MAGIC, name) ? GOOD_NAMES_WITHOUT_MAGIC[name] : Object.hasOwn(GOOD_NAMES_PRINTED, name) ? GOOD_NAMES_PRINTED[name]
     : Object.hasOwn(GOOD_NAMES_REWORDED, name) ? GOOD_NAMES_REWORDED[name] : name;
