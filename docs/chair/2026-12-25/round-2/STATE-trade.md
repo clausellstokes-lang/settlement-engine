@@ -1,10 +1,10 @@
 # Round 2, trade: the state of the lane
 
 Lane: lane/r2-trade-2026-12-25. The list is trade.md beside this file. No pull request, by the order.
-Merged in: lane/r1-wealth-2026-12-25 (the incomes are reckoned again on the finished record there), lane/slips-economy-2026-12-25 with its third round, and lane/join-7-2026-12-25 at 14e1cbe85d.
+Merged in, each at its end: lane/r1-wealth-2026-12-25, lane/slips-economy-2026-12-25, lane/join-7-2026-12-25. Where they met: both sides' words are kept, the wiring census and the state prose were made anew by their own scripts.
 
 ## What stands
-All seventeen classes have a cure in the code, and each has a sweep that is red on the start commit and green here: tests/domain/coherence/round2TradeBirths.test.js, round2TradeCrises.test.js and round2TradeChanged.test.js, with what each class asks in tests/helpers/round2Trade.js. The rules of the shares, of the income lines and of a source that is gone stand in round2TradeIncomes.test.js and round2TradeGoods.test.js. The older tests of the touched files are being read against the start commit.
+All seventeen classes are cured. Each has a sweep that is red on the start commit and green here, over births of every size, births in a crisis and changed settlements: tests/domain/coherence/round2TradeBirths.test.js, round2TradeCrises.test.js, round2TradeChanged.test.js. What each class asks stands in tests/helpers/round2Trade.js; it names no module of the cure, so it reads an older commit as well. The rules of the shares, of the income lines and of a source that is gone stand in round2TradeIncomes.test.js and round2TradeGoods.test.js.
 
 1. An income whose trade has stopped. Cured: src/domain/display/incomesToday.js. The share is read by the one reading that prints the mark (economicsCrisisMarks.js). Stopped is nothing today; short, scarce or curtailed keeps a part; what is lost is shared out among the others. The stored shares do not move, so crime, powers, prosperity, prices and the treasury do not either. A place with no mark gets its own list back. A crisis that is lifted leaves nothing behind.
 2. Goods sold from a source that is spent or failed. Cured: src/domain/supply/sourceGone.js, asked by tradeListDisplay.js for the exports and for what is made here.
@@ -28,32 +28,51 @@ All seventeen classes have a cure in the code, and each has a sweep that is red 
 - Shares of the incomes are told as of today, on the page, in the print and in the journal; the record keeps the shares of ordinary times.
 - A trade that is only short keeps half, the part an institution without its trade works at already; in a famine it keeps what the food record says is left.
 - Costly goods are wanted only where somebody can pay for them.
-- Prices of rooms to let follow a crisis that empties the road, and no longer the price of food.
-- Three pools are closed and nothing takes their place.
+- Prices of rooms to let follow a crisis that empties the road, as the inn's do. Food still counts in the price of a room, and is no longer told as its reason: such a price stands with no reason beside it.
+- Four pools are closed and nothing takes their place: the contradicted story, one kind of service missing, the complete catalogue, the complete catalogue of a metropolis.
+- Under a siege Market Taxes and Spellcasting Services bear the word curtailed. An older test held that a market inside the walls bears no mark.
 
 ## New sentences
-- "{settlement} eats a good deal more than the {good} and its lesser sources of food can give." (annex, FOOD SOURCES)
-- "The {access} at {settlement} is busy enough and the market is open." (annex, DS-ECO-1)
-- "Too little of it comes" and " (too little comes)" (tradeToday.js)
-- " (stopped)" and " (curtailed)" after an export (tradeToday.js)
-- "Ground rents on public buildings and house plots", "Ground rents on stalls and house plots", "Ground rents on house plots" (incomeLineOfPlace.js)
-- "Duties on goods sold at the market" (incomeLineOfPlace.js)
-- "Tolls on river traffic.", "Tolls on river traffic and dock fees.", "Tolls on river traffic and ferry rights." (incomeLineOfPlace.js)
-- "Offerings, and fees for burials." (incomeLineOfPlace.js)
-- "Offerings from pilgrims, and what they spend here on relics and other goods." (incomeLineOfPlace.js)
-- "the people of the country around it" (settlementOriginProse.js)
-- Four lines of DS-DEF-12 lose the words "a little" (annex, CAPACITY).
+1. "{settlement} eats a good deal more than the {good} and its lesser sources of food can give." (annex, FOOD SOURCES)
+2. "The {access} at {settlement} is busy enough and the market is open." (annex, DS-ECO-1)
+3. "Too little of it comes" and " (too little comes)" (tradeToday.js)
+4. " (stopped)" and " (curtailed)" after an export (tradeToday.js)
+5. "Ground rents on public buildings and house plots", "Ground rents on stalls and house plots", "Ground rents on house plots" (incomeLineOfPlace.js)
+6. "Duties on goods sold at the market" (incomeLineOfPlace.js)
+7. "Tolls on river traffic.", "Tolls on river traffic and dock fees.", "Tolls on river traffic and ferry rights." (incomeLineOfPlace.js)
+8. "Offerings, and fees for burials." (incomeLineOfPlace.js)
+9. "Offerings from pilgrims, and what they spend here on relics and other goods." (incomeLineOfPlace.js)
+10. "the people of the country around it" (settlementOriginProse.js)
+11. Four lines of DS-DEF-12 lose the words "a little" (annex, CAPACITY).
 
-## Files that other lanes hold
-- tradeListDisplay.js, economicsCrisisMarks.js, crisisStoppedRow.js, linesResaid.js: r1-wealth and slips-economy.
-- src/domain/voices, src/data/voices/saidLines.js: r1-voices. goals.js: r1-ties. linesThatFit.js, titleSecretsPresentations.js, linesSaidBefore.js: slips-people.
+## Lines changed in files that other lanes hold
+- tradeListDisplay.js (r1-wealth): exportsAsPrinted and localProductionAsPrinted ask sourceGoneHere; namedOnce; both helpers stand at the foot.
+- economicsCrisisMarks.js, crisisStoppedRow.js, linesResaid.js (r1-wealth, slips-economy): the mark of a trade that is stopped for a want; the incomes a siege curtails; three old lines said over.
+- settlementQuickGuide.js (r1-wealth): passingTradeEarns asks for a siege.
+- src/domain/voices/cardWords.js, cardsOf.js, voicePlan.js and src/data/voices/saidLines.js (r1-voices): the state of the house is handed to its pool.
+- src/generators/people/goals.js (r1-ties): one call, goodsBroughtIn.
+- src/domain/people/linesThatFit.js, src/data/people/titleSecretsPresentations.js, linesSaidBefore.js (slips-people): dealingThatFits, and the rows that exclude a trade at a stand.
+- src/domain/facts/factVocabulary.js, factsOf.js, factLayers.js: two facts, grows nearly all and trade at a stand.
 
-## What is next
-The older tests of the touched files, lane/join-7-2026-12-25 if it moves again, then the proof.
-A keeper's way of dealing and a want are dealt at a birth. After a change they are asked again by r2-after; what they presume is declared here (TITLE_LINE_DECLARATIONS, goodsOfNeedBroughtIn).
+## Left, and why
+- A want and a way of dealing are dealt at a birth. A changed settlement keeps them until r2-after asks them again at the end of a change; what they presume is declared here (TITLE_LINE_DECLARATIONS, goodsOfNeedBroughtIn).
+- The narrative that is asked of the model (supabase/functions/generate-narrative/prompts.ts) is handed the stored shares of the first three incomes, not those of today. That function is deployed by the owner's hand, so it is left.
+- The reading of the faith (faithReading.js) and the choice of a ruler (seatCircumstances.js) weigh the stored shares, by the chair's word that nothing but the share moves.
+
+## Recorded files and registers that moved
+Not recorded again, by the order. Settlements forged on the start commit and here differ in these places alone: the goods a power wants and the imports named for them (class 11), the prices and reasons of rooms to let (class 12), the words of the settlement's reason (class 10), the goods named in a want (class 16), a way of dealing beside a stopped forge (class 15), the reckoned marks of the record itself.
+- Red before and still red, with other values: tests/property/generatorGoldenMaster.test.js, tests/property/espionageDormancyFence.test.js (the driven corpus), tests/generators/rosterFinalUnderHeldRoster.test.js, tests/domain/worldFactRederive.test.js.
+- tests/property/espionageRiderDormancyFence.test.js: its number stands.
+- Undeclared lines: incomeLineOfPlace.js, "Duties on goods sold at the market", "tolls on river traffic", "Offerings from pilgrims, and what they spend here on relics and other goods." Each is printed only after the roster was asked.
+- Named figures: incomesToday.js, one (the first three incomes); growsMoreThanEats.js, one (85, the chair's word); STATE_FACTORS of weightWorking.js has one more reader. The ceiling of named constants would go from 599 to 601.
+- Measured anew in their own tests, each with its reason: proseWiringCensus.walker, ruinFilterRoster.walker, institutionLabelSeam.census, dossierStateProseProjection.contract.
+
+## What is red and why
+Nothing is red by this lane. A test that is red here is red without it too, on the start commit with the same three lanes merged in, by the same name.
 
 ## How to run the proof
 npx vitest run tests/domain/coherence tests/domain/townEdit
+npx vitest run tests/property/espionageRiderDormancyFence.test.js
 node scripts/wiring-census.mjs --check, then node scripts/generate-dossier-state-prose.mjs --check
 sh scripts/gate-tail.sh npm run typecheck:ratchet, the same with typecheck:domain:strict and lint
 npm run build, then node scripts/boot-smoke.mjs --dist dist
