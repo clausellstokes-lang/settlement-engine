@@ -15,6 +15,7 @@ import { institutionSizes } from '../../../src/domain/townEdit/institutionSizes.
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { movedForNothing } from '../../helpers/linesOfAfter.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -70,7 +71,8 @@ describe('add-institution (H1)', () => {
       const before = t.save.settlement;
       const after = t.result.town.settlement;
       const added = new Set(t.result.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person').map((l) => l.thing.id));
-      // round 2: a place in the order, a limit and a want the settlement gives no more are dealt again (linesToday.js); the delta names each
+      // round 2: a place in the order, a limit and a want the settlement gives no more are dealt again (linesToday.js); the delta names each, and one it still gives stays
+      expect(movedForNothing(before, after), t.label).toEqual([]);
       // RE-AIMED 2026-12-24 (RANKS B, C): the newcomer may move another's place, and a tie that leaned on it follows; the delta names each
       const named = new Set(t.result.delta.filter((l) => l.op === 'change' && ['person', 'tie'].includes(l.thing.kind)).map((l) => l.thing.id));
       const others = (rows) => rows.filter((x) => !added.has(x.id) && !named.has(x.id));
