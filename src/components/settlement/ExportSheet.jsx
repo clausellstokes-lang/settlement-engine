@@ -89,6 +89,16 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  // While the panel is open and a PDF is what it would make, the exporter is fetched and one worker stands ready, so that the press does
+  // not wait for their start. When the panel goes, an idle worker goes with it; one that is drawing is not idle and draws on.
+  useEffect(() => {
+    if (!open || effectiveFormat !== 'pdf' || typeof Worker !== 'function') return undefined;
+    let gone = false;
+    const exporter = import('../../utils/generateSettlementPDF.js').catch(() => null); // the press itself tells of a file that does not load
+    exporter.then((m) => { if (!gone) m?.readyPdfWorker(); });
+    return () => { gone = true; exporter.then((m) => m?.dropIdlePdfWorker()); };
+  }, [open, effectiveFormat]);
+
   if (!open) return null;
 
   // the four kinds are offered on a canon settlement alone; off it the pick is this phase's own (never a stale canon one)
