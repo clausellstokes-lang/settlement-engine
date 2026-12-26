@@ -66,7 +66,8 @@ desk), changeLogMakerAlone, presumedThings.walker, proseMoveGrammar.walker, doss
 dossierStateProseProjection (the pinned measures of the corpus), fortuneLawSafety, presumptionClasses.walker, proseWiringCensus.walker, samenessHideable.walker, usageCodes.walker, safetyReaderBytes,
 dossierPhoneFloorAllViews, governingModifierSurfaces, pageCensus.walker, pdfCureIncomeMixServed, titleKeyDoor127, labelJoins, searchResultsAsPage, aboutTown, sampleWordsShown, sessionNoticesReadThePage.
 Red there too, met at the second reading: cultureTrueGrid.players, tailCrisisBatch2. Red by lane/reports as it came with the last merge: aiFallbackTotality (the surface log-client-error has no driver).
-Red by lane/last-small as it came with the same merge: recordBatteryReceiptOnly, for its settlements that needed review need none since that lane's 55dbfc9a. Whoever holds the test may want a planted fault there.
+Red there too, met at the third reading: composeStateProse (two counts of the corpus).
+Red by lane/last-small as it came with the same merge: generalStateProseDesk (one case) and recordBatteryReceiptOnly, for its settlements that needed review need none since that lane's 55dbfc9a. Whoever holds the test may want a planted fault there.
 They were compared by name; where such a test pins a count or a print of the page, this lane's lines move the figure further.
 NEW BY THIS LANE, and left for the chair, for its register may only shrink: factLayers.walker, POOLS. Three pools of the Defence page now ask a fact of a later layer: DS-DEF-11 WALLED-STRAINED (force: paid,
 force: volunteers), DS-DEF-2 Economic Survival: WEAK (force: paid) and DS-DEF-5 garrison PRESENT (danger coming). They are asked at the print, never at a draw. Its READERS arm is red at the start commit too.
@@ -90,7 +91,7 @@ npx vite build, then node scripts/boot-smoke.mjs --dist dist
 
 No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and the card of military contracts that rested on a hireling hall.
 
-What was run where: after the second reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
+What was run where: after the second and again after the third reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
 number has not moved), every test of the first list that had been red, types, strict types, lint, the build and the smoke. The wider list of the first turn ran before the last merges.
 Births made with the cures of the second and the third reading and without them are the same to the letter.
 
