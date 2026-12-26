@@ -160,3 +160,6 @@
    above its words (`src/pdf/primitives/Heading.jsx`, `src/pdf/sections/Register.jsx :: KindRow`, the powers' heads in `NotableNPCs.jsx` and `PlayersPDF.jsx`, `Overview.jsx`, `AIAppendix.jsx`), so the line goes to the next page with it. A way, read
    in the code and not tried: the empty view that `GroupHead` puts before every head stays behind when the head moves on; let it note its page as `PageChrome.jsx :: movedOn` does, and let the head draw its line only when both stand on one page; the first
    group under a title takes `line={false}`. The measure, as a test beside the print's others: no line across a page has another line above it with no words between the two. It goes into `lane/pdf-players-2026-12-26` or the join after it.
+
+11. ADDED AT 21:10 UTC, ONE SENTENCE FOR THE PRICING PAGE, not built: "However long the writing takes, you pay no more." It stands right after the first paragraph of the credit packs (`src/copy/pricingPage.js`, band3.packs.lead), which says already that the price is seen before the order. It holds because
+   the press takes the price that was shown, and a price that has changed since is shown anew before anything is taken (the engine's STATE, PRESS). It belongs to `lane/enhance-page-2026-12-26` or the join after it.
