@@ -27,6 +27,7 @@ import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { lineText } from '../../../src/domain/facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
 import { withStop } from '../../../src/domain/display/townText.js';
+import { eventHookBeside } from '../../../src/domain/display/historyBesideItself.js';
 import { speakTierNoun } from '../../../src/domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../../src/domain/display/stateProse/weaveBlock.js';
 
@@ -39,6 +40,10 @@ const SAMPLE = [
   ...TIERS.flatMap((tier) => Array.from({ length: 5 }, (_, n) => ({ plan: 'C', seed: `dp-${tier}-${n + 100}`, config: { settType: tier } }))),
 ];
 const HOOK_POOLS = [...HISTORICAL_EVENTS_DATA.map((d) => d.plotHooks).filter(Array.isArray), ...Object.values(NPC_FACTION_LOYALTY).filter(Array.isArray)];
+const POOL_LINES = HOOK_POOLS.flatMap((p) => p).map((line) => {
+  const stored = String(lineText(line));
+  return { line, forms: new Set([stored, ...[0, 5, 20, 90].map((yearsAgo) => withStop(eventHookBeside(stored, { yearsAgo })))]) };
+});
 
 /**
  * The refused-and-printed findings of one town, over the lines it prints. @param {any} town
@@ -59,7 +64,8 @@ function findings(town, descOf, hooks) {
   }
   for (const text of hooks) {
     // RE-AIMED 2026-12-22: the collector prints a stored hook with its stop (townText.js :: withStop); the pool stores it without
-    const line = HOOK_POOLS.flatMap((p) => p).find((l) => lineText(l) === text || withStop(String(lineText(l))) === text);
+    // RE-AIMED 2026-12-25 (slips-power): and a hook of an event some years past as past, so each line of a pool is known by that form too
+    const line = POOL_LINES.find(({ forms }) => forms.has(text))?.line;
     if (line && !admits(line)) out.push(`hook: ${text.slice(0, 60)}`);
   }
   return out;
@@ -82,7 +88,7 @@ describe('S-A census: the final record refuses no stored line the page prints (a
     const stored = towns.flatMap(({ id, town }) => findings(town, (i) => (typeof i.desc === 'string' ? i.desc.trim() : ''), collectPlotHooks(town).map((h) => h.text)).map((x) => `${id} ${x}`));
     expect(stored.some((x) => x.startsWith('V:dp-metropolis-2 desc Customs house'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-12 desc Charcoal burner'))).toBe(true);
-    expect(stored.some((x) => x.startsWith('C:dp-hamlet-26 hook: Someone is sabotaging both guilds'))).toBe(true);
+    expect(stored.some((x) => x.startsWith('C:dp-hamlet-26 hook: Someone sabotaged both guilds'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-106 hook: A journeyman denied mastership'))).toBe(true); // HOOKS 3 (2026-12-21, the chair's ruling (a)): re-aimed from 'V:dp-town-107 hook: Three guards have gone missing' (the town no longer draws it since the hook stores grew); a stored person's hook is witnessed in finalRecordCensusPlanted.test.js
   }, 120000); // as below
 

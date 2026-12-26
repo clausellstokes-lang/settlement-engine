@@ -376,7 +376,7 @@ function RowPress({ words, part, its, show }) {
   return (
     <details className="lk-dr-row__more lk-secfold" data-part={part} ref={its.pressRef} open={its.open} onToggle={(e) => { if (e.currentTarget.open !== its.open) turn(); }}>
       <summary className="lk-dr-row__ctl lk-secfold__summary" aria-controls={its.id}
-        onClick={(e) => { e.preventDefault(); usedTool('bookmark', its.open ? 'close' : 'open', { part }); turn(); }}>{words}</summary>
+        onClick={(e) => { e.preventDefault(); usedTool('bookmark', its.open ? 'close' : 'open', { part: part === 'sections' ? 'sections' : 'actions' }); turn(); }}>{words}</summary>
     </details>
   );
 }

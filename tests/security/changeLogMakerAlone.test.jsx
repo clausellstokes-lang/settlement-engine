@@ -76,7 +76,7 @@ describe('the maker reads it, and only the maker', () => {
     await act(async () => { fireEvent.click(await screen.findByText('Notes')); });
     await act(async () => { fireEvent.click(await screen.findByText('Chronicle')); });
     // the page of the Chronicle is a late part of its own: 15 s for its first load, as at every such boundary (npcAuthoringScope :: openMara)
-    expect(await screen.findByText('Every change to this settlement, newest first. Only you see it.', {}, { timeout: 15_000 })).toBeTruthy();
+    expect(await screen.findByText('Every change to this settlement, newest first. Off the record.', {}, { timeout: 15_000 })).toBeTruthy();
     await screen.findByText(`Wants:`, { exact: false }).catch(() => null);
     expect(document.body.textContent).toContain(`Removed ${WORD}.`);
     expect(document.body.textContent).toContain(`${WORD} at rest.`);

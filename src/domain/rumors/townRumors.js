@@ -361,6 +361,7 @@ function mattersOf(facts) {
         half: lose ? { matter: 'trouble', trouble: type, power: lose, rightPower: power, wrongIs: 'side', card: { kind: 'power', id: power } } : null });
     }
   }
+  const owing = new Set(recordsOf(debtorFirst(s.relationships, s.npcs)).filter((t) => str(t.type) === 'debtor_creditor').map((t) => str(t.from)));
   for (const t of recordsOf(debtorFirst(s.relationships, s.npcs))) {
     const a = str(t.from); const b = str(t.to);
     if (!people.has(a) || !people.has(b)) continue;
@@ -371,7 +372,8 @@ function mattersOf(facts) {
     }
     if (str(t.type) === 'debtor_creditor') {
       out.debt.push({ key: `debt::${str(t.id)}`, true: { matter: 'debt', person: a, other: b, tie: str(t.id), card: { kind: 'person', id: a } },
-        half: { matter: 'debt', person: b, other: a, wrongIs: 'side', tie: str(t.id), card: { kind: 'person', id: a } } });
+        // told the wrong way round it names one who owes nobody: of a true debtor the talk would be of their own debt, which another rumour may tell
+        half: owing.has(b) ? null : { matter: 'debt', person: b, other: a, wrongIs: 'side', tie: str(t.id), card: { kind: 'person', id: a } } });
     }
   }
   const rels = powerTiesOf(s).map((r) => ({ type: r.type, pair: listOf(r.pair) }))
