@@ -12,6 +12,8 @@ import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { bootHostedChain } from './hostedDefaultHarness.js';
 
+import { CREDIT_CARRIES_USD, MOST_CREDITS } from '../../supabase/functions/_shared/enhancePrice.ts';
+
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const FILE = 'supabase/migrations/271_enhancements.sql';
 const id = (/** @type {number} */ n) => `c271c271-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -509,6 +511,95 @@ describe('271: enhancements', () => {
       expect(c.changes.map((/** @type {any} */ x) => x.acts[0].name)).toEqual(['early', 'late']);
       expect([await on(id(97)), await on(earlier, OTHER, THEIRS)]).toEqual([null, null]);
     });
+  });
+
+  describe('THE ACCOUNT\'S OWN DAY (247)', () => {
+    /** The most a run can be reserved at: the dearest price there is, whatever the settlement. */
+    const MOST = MOST_CREDITS * CREDIT_CARRIES_USD;
+    const reserve = async (who) => (await asServer('select public.reserve_ai_spend($1, $2) as r', [who, MOST]))[0].r;
+    beforeEach(() => db.exec('delete from public.ai_spend_reservations; delete from public.ai_usage_events; delete from public.money_events;'));
+    it('holds three runs of the dearest choice on the largest settlement, for a free account that has bought credits as for one that pays by the month; one for any other', async () => {
+      await q("insert into public.money_events (event_key, user_id, occurred_at, kind, amount_cents, description) values ('sess:a', $1, now(), 'credit_pack', 499, 'Credit pack (25 credits)'), ('sess:b', $2, now(), 'subscription_start', 599, 'x')", [MAKER, OTHER]);
+      await q("update public.profiles set tier = 'free' where id = $1", [MAKER]);
+      for (const who of [MAKER, OTHER]) {
+        const told = [];
+        for (let i = 0; i < 4; i += 1) told.push(await reserve(who));
+        expect(told.map((r) => r.allowed)).toEqual([true, true, true, false]);
+        expect(told[3].reason).toBe('account_day');
+      }
+      await q("update public.profiles set tier = 'premium' where id = $1", [MAKER]);
+      await db.exec('delete from public.ai_spend_reservations; delete from public.money_events;');
+      expect([(await reserve(MAKER)).allowed, (await reserve(MAKER)).reason]).toEqual([true, 'account_day']);
+    });
+    it('a higher number that the operator set stays, and a lower one rises, when the file is run again', async () => {
+      const [{ value }] = await q("select value from public.system_config where key = 'ai_account_day'");
+      try {
+        await q("update public.system_config set value = '{\"unpaid_usd\": 2, \"paid_usd\": 90, \"note\": 1}' where key = 'ai_account_day'");
+        await db.exec(readFileSync(FILE, 'utf8'));
+        expect((await q("select value from public.system_config where key = 'ai_account_day'"))[0].value).toEqual({ unpaid_usd: 7, paid_usd: 90, note: 1 });
+      } finally { await q("update public.system_config set value = $1::jsonb where key = 'ai_account_day'", [JSON.stringify(value)]); }
+    });
+  });
+
+  it('A RUN ENDS ITSELF BEFORE THE DATABASE GIVES IT BACK: the function\'s own limit is under the longest a run may live, which is said once', async () => {
+    const [{ s: longest }] = await q('select extract(epoch from public._enhancement_run_longest())::int as s');
+    const own = Number(readFileSync('supabase/functions/generate-narrative/index.ts', 'utf8').match(/^const RUN_DEADLINE_MS = ([\d_]+);$/m)[1].replaceAll('_', ''));
+    expect([longest, own < longest * 1000 - 15_000]).toEqual([150, true]); // room for the row, the versions and a slow answer
+    expect(readFileSync(FILE, 'utf8').match(/interval '150/g)).toHaveLength(1);
+  });
+
+  describe('a pack that is returned', () => {
+    /** As the payment's own notice asks: the word of the server stands in its key. */
+    const asWebhook = async (sql, params) => {
+      await db.exec("set request.jwt.claim.role = 'service_role';");
+      try { return await asServer(sql, params); } finally { await db.exec("reset request.jwt.claim.role;"); }
+    };
+    const pack = (who, credits, session) => asWebhook("select public.system_grant_credits($1, $2, 'purchase', $3::jsonb) as r", [who, credits, JSON.stringify({ stripe_session_id: session })]);
+    const back = async (session, why = 'full_refund') => (await asWebhook('select public.system_clawback_credits($1, $2) as r', [session, why]))[0].r;
+    it('UNTOUCHED, beside other credits: a full refund takes the whole pack back once, and not one of the others', async () => {
+      await grant(MAKER, 9, 'promo');
+      await pack(MAKER, 25, 'cs_first');
+      await pack(MAKER, 60, 'cs_back');
+      await spendAt(5);
+      expect(await balance()).toBe(89);
+      expect(await back('cs_back')).toMatchObject({ ok: true, amount: 60, prev: 89, next: 29 });
+      expect([await balance(), (await back('cs_back')).reason, await balance()]).toEqual([29, 'already_clawed_back', 29]);
+      expect((await spendAt(29)).balance).toBe(0); // what is left can be spent to the last
+      expect((await spendAt(1)).ok).toBe(false);
+    });
+    it('AS IT STANDS, not changed here: a refund of a PART takes the whole pack back all the same, the rest of the refund nothing more; what was spent of it stands as a debt', async () => {
+      await pack(MAKER, 25, 'cs_part');
+      await spendAt(10);
+      expect(await back('cs_part', 'partial_refund')).toMatchObject({ ok: true, amount: 25, next: -10 });
+      expect((await back('cs_part')).reason).toBe('already_clawed_back');
+      await pack(MAKER, 25, 'cs_next');
+      expect(await balance()).toBe(15);
+    });
+  });
+
+  it('THE NUMBERS: runs by choice with what they took and cost, packs, credits, PDFs and texts, for two days both counted; for the server alone', async () => {
+    const numbers = async (a, b) => (await asServer('select public.enhancement_numbers($1, $2) as n', [a, b]))[0].n;
+    const RUN = "insert into public.settlement_enhancement_runs (user_id, request_key, choice, asked, credits, state, begun_at, seconds, bill_usd, continues, texts_asked, texts_plain, corrected) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 40, 3, 2)";
+    const rows = [['fine', 9, 'finished', '2026-03-01T00:00:00Z', 40, 0.4], ['fine', 9, 'finished', '2026-03-02T23:59:59Z', 60, 0.5], ['fine', 9, 'given_back', '2026-03-02T10:00:00Z', 130, 0.1], ['quick', 5, 'finished', '2026-03-01T10:00:00Z', 30, 0.2], ['quick', 5, 'finished', '2026-03-03T00:00:00Z', 30, 9]];
+    for (const [i, [choice, asked, state, at, seconds, bill]] of rows.entries()) await q(RUN, [MAKER, `n${i}`, choice, asked, asked, state, at, seconds, bill, i === 1]);
+    await q("insert into public.money_events (event_key, user_id, occurred_at, kind, amount_cents, description, status) values ('n:a', $1, '2026-03-01', 'credit_pack', 499, 'Credit pack (25 credits)', 'paid'), ('n:b', $1, '2026-03-02', 'credit_pack', 499, 'Credit pack (25 credits)', 'refunded'), ('n:c', $1, '2026-03-02', 'credit_pack', 1999, 'Credit pack (130 credits)', 'paid'), ('n:d', $1, '2026-03-02', 'subscription_start', 599, 'x', 'paid')", [MAKER]);
+    for (const [kind, source, amount] of [['grant', 'purchase', 180], ['grant', 'promo', 7], ['grant', 'refund', 9], ['spend', 'narrative', 23], ['spend', 'purchase_clawback', 25]]) await q("insert into public.credit_ledger (user_id, kind, source, amount, created_at) values ($1, $2, $3, $4, '2026-03-02')", [MAKER, kind, source, amount]);
+    await q("update public.profiles set credits = 155 where id = $1", [MAKER]);
+    await q("update public.profiles set credits = 1000 where id = $1", [STAFF]);
+    for (const [event, props] of [['enhancement_pdf', { kind: 'full', outcome: 'made' }], ['enhancement_pdf', { kind: 'players', outcome: 'made' }], ['enhancement_pdf', { kind: 'players', outcome: 'failed' }], ['enhancement_text_edited', { kind: 'person' }]]) {
+      await q("insert into public.analytics_events (event, props, created_at, session_id, consent_tier, batch_id, seq) values ($1, $2::jsonb, '2026-03-02', gen_random_uuid(), 'product', gen_random_uuid(), 1)", [event, JSON.stringify(props)]);
+    }
+    const n = await numbers('2026-03-01', '2026-03-02');
+    expect(n.choices).toEqual([
+      expect.objectContaining({ choice: 'quick', ordered: 1, finished: 1, given_back: 0, credits: 5, bill_usd: 0.2, bill_usd_per_credit: 0.04 }),
+      expect.objectContaining({ choice: 'fine', ordered: 3, finished: 2, given_back: 1, continued: 1, credits: 18, bill_usd: 1, bill_usd_per_credit: 0.0556, seconds_middle: 50, seconds_slowest_of_ten: 58, texts_asked: 120, texts_plain: 9, corrected: 6 }),
+    ]);
+    expect(n.packs).toEqual([{ credits: 25, sold: 2, cents: 998, returned: 1 }, { credits: 130, sold: 1, cents: 1999, returned: 0 }]);
+    expect(n.credits).toEqual({ bought: 180, spent: 23, given_back: 9, returned: 25, outstanding: 155 });
+    expect([n.pdfs, n.texts_edited]).toEqual([{ full: 1, players: 1 }, 1]);
+    expect(await numbers('2020-01-01', '2020-01-02')).toMatchObject({ choices: [], packs: [], texts_edited: 0 });
+    for (const who of [MAKER, STAFF, null]) expect(await refusal(as(who, "select public.enhancement_numbers('2026-03-01', '2026-03-02')"))).toMatch(/permission denied/);
+    await q('delete from public.analytics_events');
   });
 
   describe('nothing is free', () => {

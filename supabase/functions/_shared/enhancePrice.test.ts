@@ -4,7 +4,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import {
-  CHOICE_KEYS, CLAUDE_RATES, CREDIT_CARRIES_USD, creditsForMicros, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, LETTERS_PER_TOKEN,
+  CHOICE_KEYS, CLAUDE_RATES, CREDIT_CARRIES_USD, creditsForMicros, effortOf, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, LETTERS_PER_TOKEN,
   maxTokensOf, mostARunCostsMicros, type PlannedCall, RATES_READ_ON, usdOfUse,
 } from './enhancePrice.ts';
 
@@ -45,8 +45,9 @@ Deno.test('the sum counts every call whole: its letters a tenth dearer than meas
   // As the trial left them (2026-12-26): what a call may write, by hand.
   assertEquals(LETTERS_PER_TOKEN, 2.7);
   assertEquals(CHOICE_KEYS.map((k) => ENHANCE_CHOICES[k].room), [
-    { thesis: 1_200, parts: 2_600, reading: 4_500 }, { thesis: 1_200, parts: 2_600, reading: 4_000 }, { thesis: 2_000, parts: 7_000, reading: 7_000 },
+    { thesis: 1_200, parts: 2_600, reading: 3_500 }, { thesis: 1_200, parts: 3_500, reading: 2_500 }, { thesis: 2_000, parts: 4_500, reading: 2_500 },
   ]);
+  assertEquals(CHOICE_KEYS.map((k) => (['thesis', 'parts', 'reading'] as const).map((kind) => effortOf(k, kind))), [['medium', 'medium', 'low'], ['medium', 'medium', 'low'], ['high', 'high', 'low']]);
 });
 
 Deno.test('credits: the sum over 0.10 dollars, rounded up, at least one, and never short by a rounding of the machine', () => {

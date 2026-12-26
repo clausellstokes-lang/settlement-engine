@@ -273,6 +273,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_end_pause()": 'TRIGGER', // 263
   "_enhanced_copy_served(settlements)": 'NOBODY', // 271
   "_enhancement_held(settlements)": 'NOBODY', // 271
+  "_enhancement_run_longest()": 'NOBODY', // 271
   "_enhancement_run_came_to(uuid,text,jsonb)": 'NOBODY', // 271
   "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_eye_press(uuid,text[],boolean)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
@@ -640,6 +641,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "enforce_version_history_cap()": 'TRIGGER',
   "enhancement_players_copy(uuid)": 'USER', // 271
   "enhancement_run_state(uuid,uuid,text)": 'SERVER', // 271
+  "enhancement_numbers(date,date)": 'SERVER', // 271
   "enhancement_stands_on(uuid,uuid,uuid)": 'SERVER', // 271
   "expire_stale_transfer_cases()": 'SERVER',
   "export_custom_content_archive(uuid)": 'USER',

@@ -57,7 +57,7 @@ import { runDetached } from '../_shared/edgeLifetime.ts';
 
 import { safeJsonParse, deepClone, getByPath, applyMutated, isEmptyPayload } from './jsonUtils.ts';
 import {
-  CHOICE_KEYS, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, maxTokensOf, MOST_CREDITS,
+  CHOICE_KEYS, effortOf, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, maxTokensOf, MOST_CREDITS,
   mostARunCostsMicros, usdOfUse,
 } from '../_shared/enhancePrice.ts';
 import type { CallKind, EnhanceChoice } from '../_shared/enhancePrice.ts';
@@ -510,7 +510,7 @@ const NOT_FINISHED = 'The enhancement was not finished. Your credits are back.';
 /** The credits do not reach (the page says the same of its own, src/store/aiRequestLifecycle.js :: creditsShortWords). */
 const creditsShortWords = (cost: number, balance: unknown) => `You need ${cost} ${cost === 1 ? 'credit' : 'credits'} for this. You have ${balance}.`;
 /** An enhancement's three stages share the run's time: the parts must end this long before the run does, for the last reading. */
-const LAST_READING_MS = 40_000;
+const LAST_READING_MS = 50_000;
 /** What is left of the run's time when the last reading must have ended: for its corrections, the row that is kept, and the closing line. */
 const CLOSING_MS = 5_000;
 const UNAVAILABLE = 'The enhancement is unavailable for now. No credits were charged. Try again later.';
@@ -755,7 +755,8 @@ async function callClaude(
   usageTelemetry: AiUsageRecord[],
   runSignal: AbortSignal,
 ): Promise<string> {
-  const { model, effort } = ENHANCE_CHOICES[choice];
+  const { model } = ENHANCE_CHOICES[choice];
+  const effort = effortOf(choice, call.kind);
   const maxTokens = maxTokensOf(choice, call.kind, call.textTokens);
   runSignal.throwIfAborted(); // a run that has stopped asks nobody, and counts no call that did not go out
   const started = Date.now();
@@ -1956,14 +1957,16 @@ export async function handleGenerateNarrative(
           let corrected = 0;
           if (succeededFields.length > 0 && !runSignal.aborted) {
             send({ status: 'phase', phase: 'reading' });
-            try {
-              const { prompt, addresses } = readingPrompt(input, plan, written, notes, confirmedAiGuidance);
-              const taken = takeCorrections(await ask('reading', prompt, readingTokens(plan.texts), readingEnds), plan, written, notes, gate, addresses);
-              corrected = taken.taken;
-              if (taken.refused.length) console.warn('[generate-narrative] corrections refused', JSON.stringify(taken.refused.slice(0, 8)));
-            } catch (e) {
-              console.error('[generate-narrative] the last reading failed:', (e as Error).message);
-            }
+            await Promise.all(plan.readings.map(async (texts, i) => {
+              try {
+                const { prompt, addresses } = readingPrompt(input, plan, texts, written, i === 0 ? notes : null, confirmedAiGuidance);
+                const taken = takeCorrections(await ask('reading', prompt, readingTokens(texts), readingEnds), plan, written, notes, gate, addresses);
+                corrected += taken.taken;
+                if (taken.refused.length) console.warn('[generate-narrative] corrections refused', JSON.stringify(taken.refused.slice(0, 8)));
+              } catch (e) {
+                console.error('[generate-narrative] the last reading failed:', (e as Error).message);
+              }
+            }));
           }
 
           const { result, words, over } = finished(input, plan, written, notes);

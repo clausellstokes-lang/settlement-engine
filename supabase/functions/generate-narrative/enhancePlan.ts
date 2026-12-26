@@ -3,7 +3,7 @@
  * generate-narrative/enhancePlan.ts: THE CALLS OF AN ENHANCEMENT.
  *
  * One run is: the thesis (the opening account); then, side by side, the texts its maker could have written by hand, page by page in as few calls as
- * hold them, and one call for the notes and lists that have a place of their own; then the last reading. This module says which calls a settlement asks
+ * hold them, and one call for the notes and lists that have a place of their own; then the last reading, a slice of the lines to a call. This module says which calls a settlement asks
  * for, builds each prompt, reads each answer line by line through the gate, and takes the corrections of the last reading. The quote, the price at the
  * press and the run all stand on `planEnhancement`, so what is priced is what is sent.
  *
@@ -25,8 +25,13 @@ import { asLaid, makerTexts, partAt, PERSON_LINES, takenOver, withEnhancedWords 
 
 /** The parts that have a place of their own in an enhancement, all written by one call. */
 export const NOTE_PARTS = ['tabNotes', 'dmCompass', 'identityMarkers', 'frictionPoints', 'connectionsMap'] as const;
-/** The most letters of standing text one call writes anew: more, and it runs too long; fewer, and the writer sees too few neighbours. */
-const CALL_LETTERS = 6_500;
+/**
+ * The most letters of standing text one call writes anew. The trial set it: at the dearest choice such a call thinks and writes some 4,000 tokens, so it is
+ * done in 70 seconds even where the model writes no more than sixty a second. Fewer letters, and the writer sees too few neighbours.
+ */
+const CALL_LETTERS = 3_200;
+/** The most texts one call of the last reading holds against the record, for the same reason. */
+const READ_AT_ONCE = 150;
 
 /** The limit of the text the opening account may write, in tokens. */
 export const THESIS_TEXT_TOKENS = 600;
@@ -125,6 +130,12 @@ export function callsOf(texts: Text[]): Text[][] {
   }
   close();
   return out;
+}
+
+/** The texts as the last reading takes them: in the order of the dossier, in slices of about the same size. There is always one, for the account and the notes. */
+export function readingsOf(texts: Text[]): Text[][] {
+  const many = Math.max(1, Math.ceil(texts.length / READ_AT_ONCE));
+  return Array.from({ length: many }, (_, i) => texts.slice(Math.round(i * texts.length / many), Math.round((i + 1) * texts.length / many)));
 }
 
 /** The most tokens a text may be written to: longer by a little more than half, a text of a few words up to a short sentence. */
@@ -347,16 +358,16 @@ function standingOf(s: any): ReadLine[] {
 
 const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is]), ...(t.gm ? { gm: true as const } : null), text });
 /** Tokens of corrections: a fixed room, and more where there is more to read. */
-export const readingTokens = (texts: Text[]) => Math.max(2_000, Math.min(6_000, texts.length * 8));
+export const readingTokens = (texts: Text[]) => Math.max(1_500, texts.length * 10);
 
 /** Of the account and the notes, those the players read too. */
 const OPEN_NOTES = new Set(['thesis', 'identityMarkers']);
 
-/** The last reading's prompt over the whole dossier as it stands. */
-export function readingPrompt(run: EnhancementInput, plan: EnhancementPlan, written: Written, notes: Notes, guidance: string): { prompt: string; addresses: Set<string> } {
+/** The last reading, one call of it: `texts` as they stand, and the account and the notes where they are handed over. */
+export function readingPrompt(run: EnhancementInput, plan: { facts: Record<string, unknown> }, texts: Text[], written: Written, notes: Notes | null, guidance: string): { prompt: string; addresses: Set<string> } {
   const lines: ReadLine[] = [
-    ...noteLines(notes).map(({ part, text, ...l }) => ({ ...l, ...(OPEN_NOTES.has(part) ? null : { gm: true as const }), text: String(stripTokens(text)) })),
-    ...plan.texts.map((t) => numbered(t, written.get(t.n) ?? t.words)),
+    ...noteLines(notes ?? {}).map(({ part, text, ...l }) => ({ ...l, ...(OPEN_NOTES.has(part) ? null : { gm: true as const }), text: String(stripTokens(text)) })),
+    ...texts.map((t) => numbered(t, written.get(t.n) ?? t.words)),
   ];
   return { prompt: buildLastReadingPrompt(plan.facts, lines, standingOf(run.settlement), guidance, heldNames(run.held)), addresses: new Set(lines.map((l) => l.address)) };
 }
@@ -416,6 +427,8 @@ export type EnhancementPlan = {
   texts: Text[];
   /** The texts each call writes. */
   pages: Text[][];
+  /** The texts each call of the last reading reads; the first reads the account and the notes as well. */
+  readings: Text[][];
   notes: AskedPart[];
   before: Before | null;
   facts: Record<string, unknown>;
@@ -429,6 +442,7 @@ export function planEnhancement(run: EnhancementInput): EnhancementPlan {
   const thesis = 't'.repeat(THESIS_LETTERS);
   const texts = textsOf(run);
   const pages = callsOf(texts);
+  const readings = readingsOf(texts);
   const notes = askedNotes(run.settlement, { pinnedNpcIds: run.pinnedNpcIds ?? [] });
   const before = earlierOf(run.continues, texts);
   const facts = factsOf(run.settlement, run.summary);
@@ -438,13 +452,13 @@ export function planEnhancement(run: EnhancementInput): EnhancementPlan {
     ...(notes.length ? [{ kind: 'parts' as const, letters: notesPrompt(notes, thesis, run, before, guidance).length, textTokens: notesTokens(notes) }] : []),
   ];
   // The last reading reads every text once: at the most each may be written to, beside its number and what it is about.
-  calls.push({
+  calls.push(...readings.map((slice, i): PlannedCall => ({
     kind: 'reading',
-    letters: buildLastReadingPrompt(facts, texts.map((t) => numbered(t, '')), standingOf(run.settlement), guidance, heldNames(run.held)).length,
-    promptTokens: calls.reduce((sum, c) => sum + c.textTokens, 0),
-    textTokens: readingTokens(texts),
-  });
-  return { texts, pages, notes, before, facts, calls, longestPrompt: Math.max(...calls.map((c) => c.letters + (c.promptTokens ?? 0) * LETTERS_PER_TOKEN)) };
+    letters: buildLastReadingPrompt(facts, slice.map((t) => numbered(t, '')), standingOf(run.settlement), guidance, heldNames(run.held)).length,
+    promptTokens: textsTokens(slice) + (i === 0 ? THESIS_TEXT_TOKENS + notesTokens(notes) : 0),
+    textTokens: readingTokens(slice),
+  })));
+  return { texts, pages, readings, notes, before, facts, calls, longestPrompt: Math.max(...calls.map((c) => c.letters + (c.promptTokens ?? 0) * LETTERS_PER_TOKEN)) };
 }
 
 /** The gate of a run: what the writers were shown is what they may name and count, and what is held back is named by nobody else's text. What has

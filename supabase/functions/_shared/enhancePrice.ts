@@ -26,16 +26,18 @@ export type EnhanceChoice = 'quick' | 'fine' | 'finest';
 export type CallKind = 'thesis' | 'parts' | 'reading';
 export type ChoiceProfile = {
   model: ClaudeModel;
+  /** How hard the writer thinks. The last reading thinks little whatever the choice: it found the same at any effort, in a fraction of the time. */
   effort: 'medium' | 'high';
+  readingEffort: 'low';
   /** Tokens to think in, beside the text: a call's `max_tokens` counts both. Set from the trial (scripts/enhance-trial). */
   room: Readonly<Record<CallKind, number>>;
 };
 
 /** The three choices, cheapest first. Mirrored for the page in src/config/pricing.js (a test holds the two together). */
 export const ENHANCE_CHOICES: Readonly<Record<EnhanceChoice, Readonly<ChoiceProfile>>> = Object.freeze({
-  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', room: Object.freeze({ thesis: 1_200, parts: 2_600, reading: 4_500 }) }),
-  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', room: Object.freeze({ thesis: 1_200, parts: 2_600, reading: 4_000 }) }),
-  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', room: Object.freeze({ thesis: 2_000, parts: 7_000, reading: 7_000 }) }),
+  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 1_200, parts: 2_600, reading: 3_500 }) }),
+  fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 1_200, parts: 3_500, reading: 2_500 }) }),
+  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 2_000, parts: 4_500, reading: 2_500 }) }),
 });
 export const CHOICE_KEYS = Object.freeze(['quick', 'fine', 'finest'] as const);
 export const DEFAULT_CHOICE: EnhanceChoice = 'fine';
@@ -71,6 +73,9 @@ export type PlannedCall = {
 export function maxTokensOf(choice: EnhanceChoice, kind: CallKind, textTokens: number): number {
   return textTokens + ENHANCE_CHOICES[choice].room[kind];
 }
+
+/** How hard a call of this kind thinks. */
+export const effortOf = (choice: EnhanceChoice, kind: CallKind) => (kind === 'reading' ? ENHANCE_CHOICES[choice].readingEffort : ENHANCE_CHOICES[choice].effort);
 
 const tokensOf = (letters: number) => Math.ceil(letters / COUNTED_LETTERS_PER_TOKEN);
 

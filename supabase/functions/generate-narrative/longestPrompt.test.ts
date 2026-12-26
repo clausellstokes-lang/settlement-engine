@@ -148,7 +148,7 @@ for (const size of ['city', 'metropolis']) {
       const settlement = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} }) as Row;
       assertEquals(settlement.tier, size);
       const told = await run({ type: 'narrative', settlement });
-      assertEquals([told.status, told.prompts.length], [200, planOf(settlement).calls.length - 1]); // nothing was written, so nothing is read over
+      assertEquals([told.status, told.prompts.length], [200, planOf(settlement).calls.filter((c) => c.kind !== 'reading').length]); // nothing was written, so nothing is read over
       const changed = await run({ type: 'progression', settlement, changeType: 'addStressor', changeLabel: 'A siege.', priorNarrative: { ...settlement, thesis: 'Before.' } });
       assertEquals([changed.status, changed.prompts.length > 1], [200, true]);
       assertEquals(Math.max(...told.prompts, ...changed.prompts) < LIMIT, true);

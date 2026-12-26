@@ -40,6 +40,7 @@ import { realmShape } from '../src/lib/constructionUsage.js';
 import {
   extractPulseSummary, extractProposalDecision, extractPartyImpact, extractStressorTransitions,
 } from '../src/lib/pulseFingerprint.js';
+import { ENHANCEMENT_EVENT_FIELDS } from '../supabase/functions/ingest-events/enhancementEvents.ts';
 import { extractCanonizeUsage } from '../src/lib/spatialCanonizeUsage.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -81,6 +82,9 @@ export function extractorPropKeys() {
     world_stressor_transitions: topKeys(transitions),
     // settlementSlice.js generation path: configArchetype(config) → the one extractor-derived key
     generation_completed: ['config_archetype'],
+    // ingest-events takes each of these with exactly these fields, or not at all
+    ...Object.fromEntries(Object.entries(ENHANCEMENT_EVENT_FIELDS).map(([name, fields]) => [name, Object.keys(fields)])),
+    ai_generation_started: ['choice'], ai_generation_completed: ['choice'], ai_generation_failed: ['choice'],
   };
 }
 

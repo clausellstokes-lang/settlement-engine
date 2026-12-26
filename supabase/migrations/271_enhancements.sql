@@ -23,6 +23,9 @@
 --   7. public.enhancement_players_copy(p_enhancement): the enhanced settlement as a reader by link would see it, with today's hides, every secret hidden.
 --   8. NO ENHANCEMENT IS FREE: the claim of 118 is closed to every caller, and a sign-up gives no credit any more.
 --   9. The deletion of an account (266's function) takes its enhancements with it at once.
+--  10. THE ACCOUNT'S OWN DAY (247): its two numbers rise, so that a day holds three runs of the dearest choice on the largest settlement for an account
+--      that has paid anything, and one for any other. A higher number that the operator set stays.
+--  11. public.enhancement_numbers(p_from, p_to): the enhancements, the packs and the credits of a range of days, in totals, for the server alone.
 --
 -- -- WHAT HOLDS
 --   spend_credits_at has every belt of the original: the session's belt, the active account, the lock on the profile, the staff's bypass (never
@@ -402,6 +405,16 @@ $$;
 revoke all on function public.give_back_enhancement(uuid, text, jsonb) from public, anon, authenticated;
 grant execute on function public.give_back_enhancement(uuid, text, jsonb) to service_role;
 
+-- The longest a run may live, said here and nowhere else in the database: the hosting's limit on its smallest plan. The function ends its runs before it
+-- (generate-narrative/index.ts :: RUN_DEADLINE_MS).
+create or replace function public._enhancement_run_longest()
+returns interval
+language sql
+immutable
+set search_path = public, pg_temp
+as $$ select interval '150 seconds' $$;
+revoke all on function public._enhancement_run_longest() from public, anon, authenticated;
+
 -- A RUN THAT DIED: the hosting ends a request within 150 seconds on its smallest plan, and a run ends itself before that. What still works after it has no
 -- end coming. Asked at every press on the settlement, at every question after a run, and every minute by the job. It answers how many it gave back.
 create or replace function public.give_back_dead_enhancements(p_settlement uuid default null)
@@ -415,7 +428,7 @@ declare
   d   record;
 begin
   for d in select x.id from public.settlement_enhancement_runs x
-            where x.state = 'working' and x.begun_at < now() - interval '150 seconds' and (p_settlement is null or x.settlement_id = p_settlement)
+            where x.state = 'working' and x.begun_at < now() - public._enhancement_run_longest() and (p_settlement is null or x.settlement_id = p_settlement)
             order by x.begun_at limit 200 for update skip locked loop
     begin
       if public.give_back_enhancement(d.id, 'died') then v_n := v_n + 1; end if;
@@ -452,7 +465,7 @@ begin
   select * into r from public.settlement_enhancement_runs x
    where x.user_id = p_user and case when p_key is not null then x.request_key = p_key else x.settlement_id = p_settlement end
    order by x.begun_at desc limit 1;
-  if r.state = 'working' and r.begun_at < now() - interval '150 seconds' then
+  if r.state = 'working' and r.begun_at < now() - public._enhancement_run_longest() then
     perform public.give_back_dead_enhancements(r.settlement_id);
     select * into r from public.settlement_enhancement_runs x where x.id = r.id;
   end if;
@@ -1160,3 +1173,56 @@ begin
 end;
 $$;
 revoke all on function public.purge_operator_records_on_profile_deletion() from public, anon, authenticated, service_role;
+
+-- -- 10. the account's own day (247) ------------------------------------------------------------------------------------------------------
+-- Three runs at the dearest price a run can have, for an account that has paid anything; one for any other. A higher number stays as it was set.
+insert into public.system_config (key, value) values ('ai_account_day', '{"unpaid_usd": 7, "paid_usd": 20}'::jsonb)
+  on conflict (key) do update set value = system_config.value || jsonb_build_object(
+    'unpaid_usd', greatest(coalesce((system_config.value ->> 'unpaid_usd')::numeric, 0), 7), 'paid_usd', greatest(coalesce((system_config.value ->> 'paid_usd')::numeric, 0), 20));
+
+-- -- 11. the numbers of the enhancements ---------------------------------------------------------------------------------------------------
+-- Two days, both counted, by UTC. Totals alone: no account, no settlement, no word of a text.
+--   choices: by choice, the runs that were pressed and how they ended, the credits they kept, the model's bill of all of them, the same for one credit, and
+--            the seconds of the finished ones, the middle one and the slowest of ten.
+--   packs:   by pack, how many were sold and for how much, and how many of them were returned or disputed.
+--   credits: what packs brought in, what was spent and what went back in these days; `outstanding`: what all accounts but the staff's hold now.
+--   pdfs, texts_edited: what the page told of them (enhancement_pdf, enhancement_text_edited); raw events are kept for 90 days (262).
+create or replace function public.enhancement_numbers(p_from date, p_to date)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  with span as (select p_from::timestamp at time zone 'utc' as a, (p_to + 1)::timestamp at time zone 'utc' as b),
+       runs as (select r.* from public.settlement_enhancement_runs r, span where r.begun_at >= span.a and r.begun_at < span.b),
+       choices as (
+         select r.choice, count(*) as ordered, count(*) filter (where r.state = 'finished') as finished, count(*) filter (where r.state = 'given_back') as given_back,
+                count(*) filter (where r.continues) as continued, coalesce(sum(r.credits) filter (where r.state = 'finished'), 0) as credits, coalesce(sum(r.bill_usd), 0) as bill_usd,
+                percentile_cont(0.5) within group (order by r.seconds) filter (where r.state = 'finished') as seconds_middle,
+                percentile_cont(0.9) within group (order by r.seconds) filter (where r.state = 'finished') as seconds_slowest_of_ten,
+                coalesce(sum(r.texts_asked), 0) as texts_asked, coalesce(sum(r.texts_plain), 0) as texts_plain, coalesce(sum(r.corrected), 0) as corrected
+           from runs r group by r.choice),
+       packs as (
+         select coalesce(substring(m.description from '[(]([0-9]+) credits[)]')::integer, 0) as credits, count(*) as sold, sum(m.amount_cents) as cents,
+                count(*) filter (where m.status <> 'paid') as returned
+           from public.money_events m, span where m.kind in ('credit_pack', 'auto_reload') and m.occurred_at >= span.a and m.occurred_at < span.b group by 1),
+       ledger as (select l.* from public.credit_ledger l, span where l.created_at >= span.a and l.created_at < span.b),
+       told as (select e.event, e.props from public.analytics_events e, span
+                 where e.event in ('enhancement_pdf', 'enhancement_text_edited') and e.created_at >= span.a and e.created_at < span.b)
+  select jsonb_build_object(
+    'choices', (select coalesce(jsonb_agg(to_jsonb(c) || jsonb_build_object('bill_usd_per_credit', case when c.credits > 0 then round(c.bill_usd / c.credits, 4) end)
+                         order by array_position(array['quick', 'fine', 'finest'], c.choice)), '[]'::jsonb) from choices c),
+    'packs', (select coalesce(jsonb_agg(to_jsonb(p) order by p.credits), '[]'::jsonb) from packs p),
+    'credits', jsonb_build_object(
+      'bought', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'grant' and l.source in ('purchase', 'auto_reload')),
+      'spent', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'spend' and l.source <> 'purchase_clawback' and coalesce(l.metadata ->> 'elevated', 'false') <> 'true'),
+      'given_back', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'grant' and l.source = 'refund'),
+      'returned', (select coalesce(sum(l.amount), 0) from ledger l where l.kind = 'spend' and l.source = 'purchase_clawback'),
+      'outstanding', (select coalesce(sum(p.credits), 0) from public.profiles p where p.credits > 0 and coalesce(p.role, '') not in ('developer', 'admin'))),
+    'pdfs', (select jsonb_build_object('full', count(*) filter (where t.props ->> 'kind' = 'full'), 'players', count(*) filter (where t.props ->> 'kind' = 'players'))
+               from told t where t.event = 'enhancement_pdf' and t.props ->> 'outcome' = 'made'),
+    'texts_edited', (select count(*) from told t where t.event = 'enhancement_text_edited'));
+$$;
+revoke all on function public.enhancement_numbers(date, date) from public, anon, authenticated;
+grant execute on function public.enhancement_numbers(date, date) to service_role;

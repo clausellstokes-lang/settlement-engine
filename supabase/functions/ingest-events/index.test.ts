@@ -541,3 +541,17 @@ scopedEnv.test('research and market are stored only where the account\'s own row
 scopedEnv.test('a row that says on adds nothing the batch did not ask for', async () => {
   assertEquals(await sendAsking({ essential: true, research: true, market: true }, { consent: 'product' }), OFF);
 });
+
+scopedEnv.test("an enhancement's event with a field that is none of its own, or a word where a code belongs, is refused and never stored; the rest of its batch stands", async () => {
+  const order = { choice: 'fine', enough: true };
+  const sent = await sendBatch({ events: [
+    { event: 'enhancement_order_closed', seq: 0, props: order },
+    { event: 'enhancement_order_closed', seq: 1, props: { ...order, field: 'An orc warband camps to the north.' } },
+    { event: 'enhancement_order_closed', seq: 2, props: { ...order, choice: 'Ada Moor' } },
+    { event: 'ai_generation_started', seq: 3, props: { type: 'narrative', choice: 'finest' } },
+  ] }, counted);
+  assertEquals(sent.body.rejected, [{ seq: 1, reason: 'unknown_field' }, { seq: 2, reason: 'unknown_value' }]);
+  const said = sent.rows.map((r) => { const { _vband, ...props } = r.props as Record<string, unknown>; return [r.event, props]; }); // the band of the caller's pace is the server's own
+  assertEquals(said, [['enhancement_order_closed', order], ['ai_generation_started', { type: 'narrative', choice: 'finest' }]]);
+  assertEquals(sent.told, [{ p_stored: 2, p_refused: 2, p_dropped: 0 }]);
+});

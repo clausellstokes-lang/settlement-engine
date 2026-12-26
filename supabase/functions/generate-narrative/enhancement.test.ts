@@ -308,8 +308,9 @@ scopedEnv.test("each call names its choice's model and effort and room to think,
     const { w, press } = world();
     await press({ choice, quotedCredits: 60, modelPreference: 'anthropic_claude_haiku_4_5' });
     assertEquals(w.requests.length, 4); // the opening account; the texts and the notes; the last reading
-    for (const { url, headers, body } of w.requests) {
-      assertEquals([url, headers['anthropic-version'], body.model, body.output_config], ['https://api.anthropic.com/v1/messages', '2026-10-21', model, { effort }]);
+    for (const [i, { url, headers, body }] of w.requests.entries()) {
+      // the last reading thinks little at every choice
+      assertEquals([url, headers['anthropic-version'], body.model, body.output_config], ['https://api.anthropic.com/v1/messages', '2026-10-21', model, { effort: i === 3 ? 'low' : effort }]);
       assertEquals(Object.keys(body).sort(), ['max_tokens', 'messages', 'model', 'output_config']);
       assertEquals(body.messages.map((m: Row) => m.role), ['user']);
     }

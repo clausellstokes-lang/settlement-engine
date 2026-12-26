@@ -211,6 +211,7 @@ const NO_STAFF_RIGHT = {
   'current_user_has_premium_access()': "a person's own plan", 'profile_has_premium_access(uuid)': "a person's own plan", 'enforce_save_limit()': "a person's own plan", 'first_hundred_roll()': 'who the roll leaves out',
   'reserve_ai_spend(uuid,numeric)': "the size of a person's own day", 'list_founder_chairs_public()': 'the ring drawn on a chair',
   'report_usage(text,timestamp with time zone,timestamp with time zone,jsonb)': "the kind of account an AI call is counted under",
+  'enhancement_numbers(date,date)': "whose credits are counted as outstanding: the staff's are not", // 271
 };
 
 describe('7: the bodies that read a role', () => {

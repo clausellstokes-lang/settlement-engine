@@ -82,18 +82,23 @@ Deno.test('the plan prices the last reading at all the texts written to their li
   assertEquals(PLAN.calls.map((c) => c.kind), ['thesis', 'parts', 'parts', 'reading']);
   assertEquals(PLAN.calls.at(-1)!.promptTokens, PLAN.calls.slice(0, -1).reduce((sum, c) => sum + c.textTokens, 0));
   assertEquals(PLAN.calls[1].textTokens, textsTokens(PLAN.texts));
+  // more texts than one call can read in its time are read in slices, side by side, each text once; the account and the notes with the first
+  const town = planEnhancement({ ...RUN, settlement: { ...TOWN, npcs: Array.from({ length: 200 }, (_x, i) => ({ id: `p${i}`, name: `Person ${i}`, goal: { short: 'x' }, secret: { what: 'y' } })) } });
+  assertEquals(town.readings.flat().map((t) => t.n), town.texts.map((t) => t.n));
+  assertEquals([town.readings.length, town.readings.every((r) => r.length <= 150), town.calls.filter((c) => c.kind === 'reading').length], [3, true, 3]);
+  assertEquals([readingPrompt(RUN, town, town.readings[1], new Map(), null, '').addresses.size, planEnhancement({ ...RUN, settlement: { name: 'X' } }).readings], [town.readings[1].length, [[]]]);
   assertEquals(PLAN.texts.every((t) => textsTokens([t]) * 2.7 > t.words.length * 1.5), true);
   // a page is cut where a call would grow too long, never inside a person
   const many = { ...TOWN, npcs: Array.from({ length: 40 }, (_x, i) => ({ id: `p${i}`, name: `Person ${i}`, goal: { short: 'x'.repeat(300) }, secret: { what: 'y'.repeat(300) } })) };
   const calls = callsOf(textsOf({ ...RUN, settlement: many }));
-  assertEquals([calls.length > 3, calls.every((c) => c.reduce((n, t) => n + t.words.length, 0) <= 6_500)], [true, true]);
+  assertEquals([calls.length > 3, calls.every((c) => c.reduce((n, t) => n + t.words.length, 0) <= 3_200)], [true, true]);
   assertEquals(calls.every((c, i) => i === 0 || c[0].part !== calls[i - 1].at(-1)!.part), true);
 });
 
 Deno.test('the last reading reads every text as it stands now, and corrects at an address it was shown and through the gate', () => {
   const written: Written = new Map([[by('They set prices.').n, 'They set prices, loudly.']]);
   const notes: Notes = { thesis: 'A town by the sea.' };
-  const { prompt, addresses } = readingPrompt(RUN, PLAN, written, notes, '');
+  const { prompt, addresses } = readingPrompt(RUN, PLAN, PLAN.texts, written, notes, '');
   assertEquals([addresses.size, prompt.includes('They set prices, loudly.'), prompt.includes('"text":"They set prices."')], [PLAN.texts.length + 1, true, false]);
   // what no maker writes is shown beside, and is no line to correct
   assertEquals([prompt.includes('The bread runs out.'), addresses.has('stress.crisisHook')], [true, false]);

@@ -240,6 +240,13 @@ not a product funnel), **diagnostic** (health/latency/failure taxonomy), and
 - `canon_phase_changed`
 - `event_edit_applied`
 - `ai_generation_started`, `ai_generation_failed`, `ai_verifier_report`
+- `enhancement_page_viewed`, `enhancement_quoted`, `enhancement_choice_changed`, `enhancement_order_shown`, `enhancement_order_closed`, `enhancement_ordered`,
+  `enhancement_price_changed` — **funnel-leg** (`EVENTS_REV` 19): the road from the page Enhancement to its order. What a run came to is no event: the server's own
+  rows hold it (`settlement_enhancement_runs`), and `enhancement_numbers(from, to)` (migration 271) adds them up.
+- `credits_window_shown`, `credits_pack_chosen`, `credits_checkout_started`, `credits_checkout_returned` — **funnel-leg** (`EVENTS_REV` 19): the road to a pack. What was
+  sold is `money_events`, never these.
+- `enhancement_pdf`, `enhancement_text_edited`, `enhancement_removed` — **diagnostic** (`EVENTS_REV` 19): what becomes of an enhancement; the first two are counted by
+  `enhancement_numbers`.
 - `narrative_view_toggled`, `world_pulse_previewed`
 - `world_pulse_previewed`, `party_impact_recorded`, `world_stressor_transitions`
 - `simulation_rules_updated`, `chronicle_generated`, `regional_channel_status_changed`
