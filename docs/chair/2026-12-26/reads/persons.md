@@ -21,7 +21,7 @@ Proposed: SENT BACK for 1 to 5, or cured by the reader on the lane: 2, 4, 5, 8 a
 Read since, at 294b141953: "does it reach every page". The nine points stand as they are; point 1 was met again, on the pressing line and the notable connection alike, on the pages and in the journal.
 
 10. MUST, certain. src/generators/power/settlementNarrative.js :: genRelNarrative, for the pressing line: the reader's face. NOT FOR THE BUILDER: the cure is made and tried (one question more at a pick that is there
-    already; no draw moves, and nothing but that line in the births that were compared). The reader lays it on this lane after its end line.
+    already; no draw moves, and nothing but that line in the births that were compared). It is on no lane yet: the first chair holds it (see BOARD.md).
 
 Read since, at 294b141953: "the changes after a birth", and the cures of 1e23fd9517 beside it. Points 1, 3 and 4 were run again on 1e23fd9517 and are cured. The fuller's secret stands now
 when cloth is only short (point 6). Nothing new is to be cured by the builder.
